@@ -39,9 +39,10 @@ function createTables(sqlite: Database) {
 
 export function testDb(): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
+  // 表を作ってから migration を当てる（D1 と同じ順。marts の表は sync が作り、migration は control と索引の足し替えを持つ）
+  createTables(sqlite)
   const migrations = new URL('../migrations/', import.meta.url)
   for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'))
-  createTables(sqlite)
   const db: Db = {
     prepare: (sql) => new SqliteStatement(sqlite, sql),
     async batch(statements) {
