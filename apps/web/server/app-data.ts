@@ -1,13 +1,14 @@
-// 自治体の頁（アプリ型）のデータ。apps/api の歳出・事業・事業評価の検索から、1年度の款項目・評価シートの区分ごとの数と事業の一覧の1頁目を組む。
-// 頁の loader は最初の画面に要る分（loadYearSnapshot）だけを読み、残り（loadYearExtras）は loader が defer で HTML の後ろに流す。
+// 自治体の頁（アプリ型）のデータ。apps/api の歳出・事業・事業評価の検索から、1年度の款項目と事業の一覧の1頁目を組む。
+// 頁の loader は開いたタブに要る分（loadYearSnapshot）だけを読む。事業の一覧は事業のタブの頁だけで読む。
 // 事業の続き・詳細は画面が web の /api から読む（jurisdiction/app/api.ts）。評価シートと事業のつながりは api のつなぎの表を引くだけで、新しく判断しない
 import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
-import { listQuery, type Kan, type YearData, type YearExtras, type Snapshot } from '../jurisdiction/app/data'
+import { listQuery, type Kan, type YearData, type Snapshot } from '../jurisdiction/app/data'
 import { listKey, readListPage } from '../jurisdiction/app/api'
 import type { Env } from './env'
 import { apiCall, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { loadAccountTotals, shownSettlementYears, type CatalogEntry } from './jurisdiction'
 import { appPageYears, type PageTab } from '../jurisdiction/types'
+import { jurisdictionPath } from '../jurisdiction/path'
 
 const ACCOUNT = '一般会計'
 
@@ -35,7 +36,7 @@ async function all<R extends { next_page_token?: string | null }, T>(page: (toke
 }
 
 /** 1年度の款項目を全部。出典は頁ごとの応答に、その頁の行が指すものだけが載るので、全部の頁から集める */
-async function subjectsOf(env: Env, code: string, year: number, kind: Kind) {
+export async function subjectsOf(env: Env, code: string, year: number, kind: Kind) {
   const origins: WebOpOutput<'search_expenditure_subjects'>['origins'] = []
   const { rows } = await all(
     (token) => apiCall(env)('search_expenditure_subjects', { document_kind: kind, fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [ACCOUNT] } }, page_size: 1000, ...(token ? { page_token: token } : {}) } as SubjectBody),
@@ -49,6 +50,15 @@ async function subjectsOf(env: Env, code: string, year: number, kind: Kind) {
 
 const fieldOf = (cofog: string | null | undefined) => ((cofog ? frameOf(cofog) : undefined) ?? OTHER_FRAME).id
 const short = (id: string) => id.slice(0, 12)
+
+/** 自治体の頁の予算・決算のタブの path。頁に無い年度（頁は最新の数年だけを出す）・資料は null */
+export function yearTabPath(entry: CatalogEntry, year: number, kind: Kind): string | null {
+  // 決算を収録していない自治体は頁に年度の段が無い（案内だけの頁。pageBase が null）
+  if (shownSettlementYears(entry.settlementYears).length === 0) return null
+  if (!appYears(entry).some((y) => y.year === year)) return null
+  if (!(kind === 'initial' ? entry.initialYears : entry.settlementYears).includes(year)) return null
+  return `${jurisdictionPath(entry.code)}/${year}/${kind === 'initial' ? 'budget' : 'settlement'}`
+}
 
 /** 頁の年度（自治体の頁で選べる年度と同じ。jurisdiction/types.ts の appPageYears）。決算のある年度は決算、決算より後の年度は当初予算を読む */
 export function appYears(entry: Pick<CatalogEntry, 'initialYears' | 'settlementYears'>): { year: number; kind: Kind }[] {
@@ -103,7 +113,6 @@ function yearDataOf(rows0: { rows: SubjectRows; kind: Kind; origin: string | nul
 type SubjectRows = Awaited<ReturnType<typeof subjectsOf>>['rows']
 
 /** 頁の1年度の、最初の画面に要る分。開いた年度の款項目と、タブが要るもの（予算・決算は会計ごとの総額、事業は一覧の1頁目）だけを読む。
- * 評価シート・お金のかかる事業は残り（loadYearExtras）として、loader が defer で後から流す（pending）。
  * tab を渡さない（ホームのまちの札）ときは款項目と年度の一覧だけを返し、残りは読まない（札は総額と分野ごとの額しか出さない） */
 export async function loadYearSnapshot(env: Env, entry: CatalogEntry, year: number, opt: { tab?: PageTab } = {}): Promise<Snapshot> {
   const { tab } = opt
@@ -125,7 +134,7 @@ export async function loadYearSnapshot(env: Env, entry: CatalogEntry, year: numb
   const fallback: Kind | undefined = tab === 'projects' && me.kind === 'settlement' && has('initial') ? 'initial' : undefined
   const projectPage = tab === 'projects'
     ? Promise.all([readListPage(apiCall(env), queryOf(docKind)), fallback ? readListPage(apiCall(env), queryOf(fallback)).catch(() => undefined) : undefined]).then(([own, alt]) =>
-        own.total === 0 && alt && alt.total > 0 ? { kind: fallback!, page: alt } : { kind: docKind, page: own },
+        own.rows.length === 0 && alt && alt.rows.length > 0 ? { kind: fallback!, page: alt } : { kind: docKind, page: own },
       )
     : Promise.resolve(undefined)
   const ownSubjects = subjectsAs(docKind)
@@ -154,25 +163,9 @@ export async function loadYearSnapshot(env: Env, entry: CatalogEntry, year: numb
     ...(prev ? { prev: { year: prev.year, kind: prev.kind } } : {}),
     // 会計の札は款項目と同じ資料のものだけ渡す（事業のタブで当初予算の事業を並べたときは、決算で読んだ札を捨てる）
     ...(accountTotals && subjects.kind === docKind ? { accounts: accountTotals } : {}),
-    ...(allPage ? { hasProjects: allPage.total > 0, lists: { [listKey(allQuery)]: allPage } } : { lists: {} }),
-    // ホームは残りを読まないので、待つものが無い
-    ...(tab ? { pending: true as const } : {}),
+    ...(allPage ? { hasProjects: allPage.rows.length > 0, lists: { [listKey(allQuery)]: allPage } } : { lists: {} }),
   }
   return snapshot
-}
-
-/** 頁の1年度の残り（最初の画面に要らない分）。その年度の評価シートの区分ごとの数と、事業の一覧（すべて）の1頁目。
- * 前の年度があれば、新しく始めた事業の一覧の1頁目も読む（まとめの「新しく始める事業」）。
- * 款項目は読まない（分野は画面が開いた年度の款項目から引く。withExtras） */
-export async function loadYearExtras(env: Env, code: string, year: number, kind: Kind, prev?: { year: number; kind: Kind }): Promise<YearExtras> {
-  const at = { code, year, years: { [year]: { kind } as YearData }, prev }
-  const allQuery = listQuery(at, 'all')
-  const newQuery = prev ? listQuery(at, 'new') : undefined
-  const [allPage, newPage] = await Promise.all([
-    readListPage(apiCall(env), allQuery),
-    newQuery ? readListPage(apiCall(env), newQuery) : undefined,
-  ])
-  return { hasProjects: allPage.total > 0, lists: { [listKey(allQuery)]: allPage, ...(newQuery && newPage ? { [listKey(newQuery)]: newPage } : {}) } }
 }
 
 /** 前の年度の分野ごとの末端の科目。やめた事業を分野で絞るときだけ、画面が読む */

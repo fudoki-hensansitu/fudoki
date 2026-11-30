@@ -1,7 +1,7 @@
 import { Database } from 'bun:sqlite'
 import { readdirSync, readFileSync } from 'node:fs'
 import columnsJson from './columns.json'
-import type { Db, Statement } from './db'
+import type { Db, Statement } from './shared/repository/db'
 import { createApp } from './app'
 
 // テスト用: bun:sqlite を D1 の prepare / bind / all / first / batch に被せる。

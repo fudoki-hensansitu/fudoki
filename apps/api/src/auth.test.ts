@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import { createApp } from './app'
 import type { AuthDeps } from './auth/api-key'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { TEST_API_KEY, TEST_ORG_ID, TEST_USER_ID, authEnv, memoryCache, testDb, workosStub } from './testing'
 
 const LIST = '/v1/jurisdictions'

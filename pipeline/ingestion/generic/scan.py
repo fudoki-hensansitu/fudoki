@@ -95,6 +95,8 @@ RUN_TOGETHER = re.compile(r'[△▲−–-]?[0-9]{1,3}(?:,[0-9]{3})+|0(?=[1-9△
 def _split(word: Word, cuts: list[float]) -> list[Word]:
     """Cut a piece that crosses vertical rules, giving each side its share of the characters."""
     inside = [x for x in cuts if word.x0 + 1 < x < word.x1 - 1]
+    if (grouped := document_quirk('code_after_amount')) is not None and grouped.module.cuts_after_group(grouped.value):
+        inside = sorted(set(inside))  # a page of stacked tables draws each rule once per table
     if not inside or len(word.text) < 2:
         return [word]
     pieces, start, used = [], word.x0, 0
@@ -192,7 +194,9 @@ def _paddle_pieces(line: dict, children: list[Word], corrected: bool, cuts: list
         # (only where cutting by a share of the box would put the rule at another digit than the grouping says)
         share = lambda x: round((x - child.x0) / ((child.x1 - child.x0) / max(1, len(child.text))))
         if (ordered and ordered[-1].text == ',' and re.fullmatch(r'[0-9]{4,}', child.text)
-                and crossing and any(share(x) != 3 for x in crossing)):
+                and crossing and (any(share(x) != 3 for x in crossing)
+                                  or ((after := document_quirk('code_after_amount')) is not None
+                                      and after.module.cuts_after_group(after.value)))):
             # The group after a comma has three digits: a longer run that a rule crosses is the end of one amount
             # and the first digits of the next cell's (`0005` = `000` + `5` of `…,051,000` | `5,918,437,000`, 281000).
             width = (child.x1 - child.x0) / len(child.text)
@@ -427,7 +431,9 @@ def page(observation_page: dict, pdf: Path, corrections: AmountDictionary | None
                           for other, full in marks)}
     gone |= fragments
     if (after := document_quirk('code_after_amount')) is not None:
-        trimmed = after.module.read_twice([o for _, o in readings if o['id'] not in gone], cuts)
+        trimmed = after.module.read_twice([o for _, o in readings if o['id'] not in gone],
+                                          sorted(set(cuts)) if after.module.cuts_after_group(after.value) else cuts,
+                                          after.module.cuts_after_group(after.value))
         gone |= {o['id'] for region in observation_page['regions'] for o in region['observations']
                  if o.get('parent_id') in trimmed}
     else:
@@ -1244,8 +1250,14 @@ def declared_unread(built, logicals_: list, columns: dict | None, observation: d
                            and b.excluded['bbox'][0] <= cx <= b.excluded['bbox'][2]
                            and b.excluded['bbox'][1] <= cy <= b.excluded['bbox'][3]
                            for logical in logicals_ for b in logical.bands)
-            if not unit and not bracket and not ruled and not declined and any(b.page == page_['page_number'] and b.kind == 'amount'
-                                and b.x0 - b.offset < cx < b.x1 - b.offset and b.body_top < cy < b.body_bottom
+            # A framed block read on its own (`framed_blocks`: the 節 block under a 目's frame) is the nearer table of
+            # the ink: in a column of it the conversion declares out (its 説明), the ink is no figure of the page's
+            # amount columns whose body runs over the block (131211 R5 当初 p3, a bracket the 説明 wraps).
+            within = lambda b: (b.page == page_['page_number'] and b.x0 - b.offset < cx < b.x1 - b.offset
+                                and b.body_top < cy < b.body_bottom)
+            undeclared = [b for logical in logicals_ for b in logical.bands if within(b) and b.kind is None and b.excluded]
+            if not unit and not bracket and not ruled and not declined and any(b.kind == 'amount' and within(b) and not any(
+                    b.body_top < o.body_top and o.body_bottom < b.body_bottom for o in undeclared)
                                 for logical in logicals_ for b in logical.bands):
                 built.unowned.append({'kind': 'unread ink in amount column', 'page': page_['page_number'], 'box': box})
         # A line the strip seam cut and no single re-read gave back (`settle_seams`) stops the conversion in any
@@ -1325,7 +1337,22 @@ def read_pages(source: dict, options: dict, settings: dict | None, selected: lis
     printed = add_name_readings(printed, options.get('name_readings'))
     if (marks := document_quirk('bracket_marks')) is not None:
         printed = marks.module.drop(printed)
-    return read_units(printed, options.get('unit_readings')), observation, variants
+    return read_units(printed, options.get('unit_readings')), read_ink(observation, options.get('amount_readings')), variants
+
+
+def read_ink(observation: dict, readings: list[dict] | None) -> dict:
+    """The unread ink a declared amount reading covers is read (`amount_readings`: the `△` OCR left unread before a
+    figure it read, declared with the figure over both, 栃木県の当初予算書 R8 p9)."""
+    boxes = [(r['page'], box) for r in readings or () for box in r['boxes']]
+    if not boxes:
+        return observation
+
+    def inside(number: int, ink: list[float]) -> bool:  # the whole ink, not only its centre: ink running past is unread
+        return any(page == number and box[0] <= ink[0] and ink[2] <= box[2] and box[1] <= ink[1] and ink[3] <= box[3]
+                   for page, box in boxes)
+    pages_ = [{**page_, 'unread_ink': [ink for ink in page_['unread_ink'] if not inside(page_['page_number'], ink)]}
+              if page_.get('unread_ink') else page_ for page_ in observation.get('pages', [])]
+    return {**observation, 'pages': pages_}
 
 
 def build_table(source: dict, options: dict, *, stop: bool = True, rules: dict | None = None):
@@ -1348,7 +1375,10 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
     from ingestion.generic.repair import Report
     from ingestion.generic.units import check as check_units
     from ingestion.lib.node_tables import coverage_regions
-    if source.get('format') != 'pdf' or source.get('pdf_type') != 'scan':
+    # A text PDF whose text layer lacks the digits (a font without a ToUnicode map) is read from its pinned OCR
+    # observations too; the declaration carries them (`ocr_inputs`), so a text PDF without any is still refused.
+    if source.get('format') != 'pdf' or not (
+            source.get('pdf_type') == 'scan' or (source.get('pdf_type') == 'text' and source.get('ocr'))):
         raise ValueError('The scan builder requires a scan PDF')
     selected = scope_pages(source, options['account'], options.get('pages'))
     settings = effective_settings(source, options, text_pdf=False)
@@ -1429,11 +1459,12 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
     built.unowned = [u for u in built.unowned if not (u['kind'] == 'unread ink in amount column'
                                                       and inner_tables is not None and inner_tables.in_prose(blocks, u['page'], u['box'], 'excluded' in inner))]
     # Ink a declared reading covers (`amount_readings`, `code_readings`: what OCR left unread, read from the rendered
-    # page) is read: the reading stands for it.
+    # page) is read: the reading stands for it. A line the strip seam cut is the same ink (`settle_seams` records it
+    # in `unread_ink` too), so the reading stands for that as well.
     declared = [(r['page'], box) for r in options.get('amount_readings', ()) for box in r['boxes']]
     declared += [(r['page'], r['box']) for r in options.get('code_readings', ())]
     built.unowned = [u for u in built.unowned if not (
-        u['kind'] == 'unread ink in amount column'
+        u['kind'] in ('unread ink in amount column', 'unread strip seam')
         and any(page == u['page'] and box[0] <= (u['box'][0] + u['box'][2]) / 2 <= box[2]
                 and box[1] <= (u['box'][1] + u['box'][3]) / 2 <= box[3] for page, box in declared))]
     # Ink the rendered page shows to be only pieces of the column rules (`rule_pieces`: 多摩市 R2 決算 p1, a cell
@@ -1455,7 +1486,9 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
         and any(page == u['page'] and box[0] <= (u['box'][0] + u['box'][2]) / 2 <= box[2]
                 and box[1] <= (u['box'][1] + u['box'][3]) / 2 <= box[3] for page, box in headings))]
     built.notes.extend(recovered)
-    report.unit = check_units(built, kind, options['account'], bool(options.get('partial')))
+    report.unit = check_units(built, kind, options['account'], bool(options.get('partial')),
+                              direction=source.get('direction') or 'expenditure',
+                              rounded=document_quirk('rounded_items'))
     if report.unit['stopped'] and stop:
         raise ValueError(f'Unit check failed: {report.unit}')
     kept, notes, amounts, unresolved, codes = split_notes(built)

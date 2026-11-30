@@ -14,7 +14,7 @@ import type { ReceiptOgInput } from './og-receipt'
 import { yearView } from '../jurisdiction/app/data'
 import { perHeadParts } from '../home/per-head'
 import { appYears, loadFieldSubjects, loadYearSnapshot } from './app-data'
-import { loadCatalog, loadCatalogEntry, loadSettlementSummary, searchCatalog, type CatalogEntry } from './jurisdiction'
+import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, type CatalogEntry } from './jurisdiction'
 import { apiCall, FudokiApiError } from './fudoki-api'
 import { TAB_SLUGS } from '../jurisdiction/types'
 
@@ -31,7 +31,7 @@ export const catalog = (env: Env) => {
   return p
 }
 
-/** ホーム（/）とサイドバーの検索に載せる、決算を収録している自治体 */
+/** ホーム（/）とヘッダーの検索に載せる、決算を収録している自治体 */
 export async function homeEntries(env: Env): Promise<MapEntry[]> {
   return (await catalog(env))
     .filter((e) => e.settlementYears.length > 0)
@@ -82,7 +82,7 @@ export async function receiptOgInput(env: Env, code: string, year?: number): Pro
   return { name: entry.name, year: y, settled: v.word === '決算', total: v.total, perHead: sum, rows: v.fields.map((f, i) => ({ name: f.name, yen: parts[i]! })) }
 }
 
-/** 収録のある自治体の頁を含む sitemap。API に繋がらなくても入口・アシスタント・まち比べだけで答える */
+/** 収録のある自治体の頁を含む sitemap。API に繋がらなくても入口・紹介・まち比べだけで答える */
 export async function sitemapResponse(env: Env): Promise<Response> {
   try {
     return new Response(sitemapXml(await catalog(env), pageYearsOf), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
@@ -141,8 +141,15 @@ const BROWSER_CACHE = 'public, max-age=300'
 /** 一覧の1件を、検索の候補の形にする */
 const toMapEntry = (e: CatalogEntry): MapEntry => ({ code: e.code, name: e.name, prefecture: e.prefecture, kind: jurisdictionKind(e.code, e.name), path: jurisdictionPath(e.code) })
 
-/** 町を探す（/api/jurisdictions?name=&cursor=）。決算を収録した自治体を名前で探し、api の頁送り（list_jurisdictions の page_token）のまま TOWN_PAGE 件ずつ返す。
- * 一覧を全部は読まない。next は続きの cursor（無ければ null）。?code= ならその自治体だけを配列で返す（うちのまちの名前を引く） */
+/** 名前で探す。名前の部分一致か都道府県名の頭の一致（api の list_jurisdictions の name と同じ）。名前がその語で始まる自治体を先に、あとはコード順 */
+function matchByName(entries: CatalogEntry[], q: string): CatalogEntry[] {
+  const name = q.normalize('NFKC')
+  const hit = name ? entries.filter((e) => e.name.includes(name) || e.prefecture.startsWith(name)) : entries
+  return hit.map((e) => ({ e, head: !name || e.name.startsWith(name) ? 0 : 1 })).sort((a, b) => a.head - b.head || a.e.code.localeCompare(b.e.code)).map((x) => x.e)
+}
+
+/** 町を探す（/api/jurisdictions?name=&cursor=）。決算を収録した自治体を名前で探し、TOWN_PAGE 件ずつ返す。
+ * 全国の一覧（catalog、同じ isolate で1分使い回す）から web で絞る。next は続きの cursor（読んだ件数。無ければ null）。?code= ならその自治体だけを配列で返す（うちのまちの名前を引く） */
 export async function jurisdictionSearchResponse(env: Env, request: Request): Promise<Response> {
   try {
     await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)
@@ -155,12 +162,17 @@ export async function jurisdictionSearchResponse(env: Env, request: Request): Pr
     const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
     // 決算が一般会計の外にしか無い自治体は、頁に年度が無いので出さない
     const shown = (e: CatalogEntry) => e.settlementYears.length > 0
-    if (code !== null) return json((await searchCatalog(env, { code, pageSize: 1 })).entries.filter(shown).map(toMapEntry))
-    const page = await searchCatalog(env, { ...(q ? { name: q } : {}), pageSize: TOWN_PAGE, ...(cursor ? { pageToken: cursor } : {}) })
-    return json({ entries: page.entries.filter(shown).map(toMapEntry), next: page.next })
+    if (code !== null) {
+      const entry = await loadCatalogEntry(env, code)
+      return json(entry && shown(entry) ? [toMapEntry(entry)] : [])
+    }
+    if (cursor !== undefined && !/^\d+$/.test(cursor)) throw new HttpError(400, 'INVALID_ARGUMENT', '続きの印が古いか、形が違います')
+    const start = cursor === undefined ? 0 : Number(cursor)
+    const hits = matchByName((await catalog(env)).filter(shown), q)
+    const end = start + TOWN_PAGE
+    return json({ entries: hits.slice(start, end).map(toMapEntry), next: end < hits.length ? String(end) : null })
   } catch (e) {
     if (e instanceof HttpError) return errorResponse(e)
-    if (e instanceof FudokiApiError && e.status === 400) return errorResponse(new HttpError(400, 'INVALID_ARGUMENT', '続きの印が古いか、形が違います'))
     return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))
   }
 }
@@ -191,6 +203,26 @@ export async function fieldSubjectsResponse(env: Env, request: Request, code: st
     if (!/^\d{6}$/.test(code) || !/^\d{4}$/.test(yearText) || (kind !== 'initial' && kind !== 'settlement')) throw new HttpError(400, 'INVALID_ARGUMENT', '自治体コード・年度・資料の形が違います')
     await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)
     return new Response(JSON.stringify(await loadFieldSubjects(env, code, Number(yearText), kind)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
+  } catch (e) {
+    if (e instanceof HttpError) return errorResponse(e)
+    return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))
+  }
+}
+
+/** 1回で引ける事業の行の数。目1つの事業の行より十分多く、URL が長くなりすぎない数 */
+const MAX_PROJECT_LINKS = 100
+
+/** 事業の行（内訳の ID）から事業の ID（/api/jurisdictions/:code/:year/project-links?kind=&detail=...）。お金の流れの表で事業の行を出したときに、その行の分だけ読む。
+ * 誰でも呼べるので IP ごとの流量と形の検査で守る */
+export async function projectLinksResponse(env: Env, request: Request, code: string, yearText: string): Promise<Response> {
+  try {
+    const params = new URL(request.url).searchParams
+    const kind = params.get('kind')
+    const ids = [...new Set(params.getAll('detail'))]
+    if (!/^\d{6}$/.test(code) || !/^\d{4}$/.test(yearText) || (kind !== 'initial' && kind !== 'settlement')) throw new HttpError(400, 'INVALID_ARGUMENT', '自治体コード・年度・資料の形が違います')
+    if (!ids.length || ids.length > MAX_PROJECT_LINKS || ids.some((id) => !/^[0-9a-f]{64}$/.test(id))) throw new HttpError(400, 'INVALID_ARGUMENT', `内訳の ID は 1〜${MAX_PROJECT_LINKS} 件の 64 桁の16進で渡してください`)
+    await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)
+    return new Response(JSON.stringify(await loadProjectIdsByDetail(env, code, Number(yearText), kind, ids)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
   } catch (e) {
     if (e instanceof HttpError) return errorResponse(e)
     return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))

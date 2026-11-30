@@ -1,6 +1,6 @@
 // 公開の REST（/v1/*）の API キーを、WorkOS の検証 API で確かめる（docs/prd/public-api-auth/dd.md の「REST（API キー）」）。
 // キーの値はキャッシュの鍵にもログにも残さず、SHA-256 だけを使う。
-import type { Env } from '../db'
+import type { Env } from '../env'
 
 /** 風土記の REST が受けるキーの permission。補助金など他のサービスのキーは別の permission を持つ */
 export const API_KEY_PERMISSION = 'fudoki:read'

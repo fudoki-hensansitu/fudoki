@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { insertCoverage, insertJurisdiction, insertOrigin, testDb } from './testing'
 import { callWebOp } from './web-ops'
 
@@ -36,13 +36,14 @@ beforeEach(() => {
   insertCoverage(sqlite, { jurisdiction_code: '130001', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000, 40_000, 20_000, 10_000) })
 })
 
-describe('比べる資料の歳出の根（list_expenditures）', () => {
-  test('指定した資料の会計すべてを、一般会計を先に、総額と分野ごとの額つきで返す（同じ資料を2回指定しても1回）', async () => {
+describe('歳出の根の額（list_expenditures）', () => {
+  test('資料の会計すべてを、一般会計を先に、総額と分野ごとの額つきで返す', async () => {
     const v = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement' }
-    const { expenditures } = await call('list_expenditures', { versions: [v, v, { jurisdiction_code: '131016', fiscal_year: 2023, document_kind: 'settlement' }] })
+    const { expenditures } = await call('list_expenditures', v)
+    const id = (account: string) => JSON.stringify([v.jurisdiction_code, v.fiscal_year, v.document_kind, account])
     expect(expenditures).toEqual([
-      { ...v, account_name: '一般会計', account_kind: '一般会計', ...amounts(70_000, 40_000, 20_000, 10_000) },
-      { ...v, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', ...NO_AMOUNTS },
+      { expenditure_id: id('一般会計'), ...v, amendment_number: null, account_name: '一般会計', account_kind: '一般会計', ...amounts(70_000, 40_000, 20_000, 10_000) },
+      { expenditure_id: id('国民健康保険事業会計'), ...v, amendment_number: null, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', ...NO_AMOUNTS },
     ])
   })
 })

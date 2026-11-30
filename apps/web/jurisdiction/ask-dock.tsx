@@ -3,7 +3,7 @@ import * as React from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowSquareOutIcon, ArrowUpIcon, NotePencilIcon, QuotesIcon, RobotIcon, XIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
-import { StartForm } from '../chat/start-form'
+import { SessionVerifier, StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { QUOTE_PREFIX } from '../chat/history'
 import { Hint } from '@/components/hint'
@@ -75,7 +75,7 @@ function BackToTop({ hidden }: { hidden: boolean }) {
         onClick={() => scrollPageTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
         tabIndex={off ? -1 : 0}
         aria-hidden={off}
-        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] left-4 z-20 grid size-11 place-items-center rounded-full border bg-background text-muted-foreground shadow-md transition-[opacity,transform] duration-200 hover:border-primary hover:text-foreground max-md:bottom-[calc(16px+var(--bottom-nav))] md:left-[calc(var(--nav-w)+16px)] motion-reduce:transition-none ${off ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] left-4 z-20 grid size-11 place-items-center rounded-full border bg-background text-muted-foreground shadow-md transition-[opacity,transform] duration-200 hover:border-primary hover:text-foreground motion-reduce:transition-none ${off ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
       >
         <ArrowUpIcon className="size-4" aria-hidden="true" />
       </button>
@@ -84,8 +84,24 @@ function BackToTop({ hidden }: { hidden: boolean }) {
 }
 
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問` }: {
+/** 作り置きの答え（「気になる」の問い） */
+export type PresetAnswer = { answer: string; follow: string[]; source: string }
+/** 頁から聞く欄を動かす手 */
+export interface AskHandle {
+  /** 作り置きの答えのある問いで会話を開く。server の会話は続けて聞くときに作る */
+  openPreset: (question: string) => void
+  /** 新しい会話で聞く欄を開く */
+  openAsk: () => void
+  /** 頁の別の入力（入口の AI に聞く面）で始めた会話を、下の会話で開く */
+  openSession: (id: string, session: StoredSession) => void
+  /** 送るときに AI に渡す、見ている頁の説明 */
+  describe: () => string
+}
+
+export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true }: {
   name: string
+  /** 下の聞く欄を開いた状態で始めるか。頁の中に別の聞く欄がある入口の頁では閉じて始め、右下のボタンで開く */
+  startOpen?: boolean
   /** 入力欄と右下のボタンの文言。無ければ「name について質問」 */
   ask?: string
   /** 見ている頁の説明。無ければ「name の頁」（比べる頁のように、自治体の頁でないときに渡す） */
@@ -97,9 +113,15 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   section?: string
   /** 詳細に開いている事業・評価シートなど（送るときに読む） */
   detail?: () => string
+  /** 問いに作り置きの答えがあれば返す（「気になる」の問い） */
+  preset?: (question: string) => PresetAnswer | undefined
+  handle?: React.RefObject<AskHandle | null>
 }) {
-  const [open, setOpen] = React.useState(true)
-  const [chat, setChat] = React.useState<{ id: string; session: StoredSession }>()
+  const [open, setOpen] = React.useState(startOpen)
+  // key は会話の画面を作り直す単位。作り置きの答えから始めた会話は、続けて聞いて server の会話ができると id だけが変わる
+  // title は会話の見出し。最初に聞いた問いにする（頁の名前だと、どの会話も同じ見出しになる）
+  const [chat, setChat] = React.useState<{ id: string; key: string; session: StoredSession; live: boolean; title: string }>()
+  const connectRef = React.useRef<(() => Promise<{ id: string; session: StoredSession }>) | undefined>(undefined)
   const [drawer, setDrawer] = React.useState(false)
   const [quote, setQuote] = React.useState('')
   const dock = React.useRef<HTMLDivElement>(null)
@@ -292,11 +314,44 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   }
 
   const start = (id: string, session: StoredSession) => {
-    setChat({ id, session })
+    setChat({ id, key: id, session, live: true, title: session.pending ?? name })
     setDrawer(true)
     setOpen(false)
     setQuote('')
   }
+  React.useImperativeHandle(handle, () => ({
+    openPreset: (question) => {
+      const found = preset?.(question)
+      if (!found) return
+      const at = Date.now().toString(36)
+      const session: StoredSession = {
+        token: '',
+        expiresAt: 0,
+        entry: location.pathname,
+        messages: [
+          { id: `preset-q-${at}`, role: 'user', parts: [{ type: 'text', text: question }] },
+          { id: `preset-a-${at}`, role: 'assistant', parts: [{ type: 'text', text: found.answer }], metadata: { follow: found.follow, source: found.source } },
+        ],
+      }
+      void import('../chat/conversation').catch(() => {})
+      setChat({ id: `preset-${at}`, key: `preset-${at}`, session, live: false, title: question })
+      setDrawer(true)
+      setOpen(false)
+      setQuote('')
+    },
+    openAsk: () => restart(),
+    openSession: start,
+    describe,
+  }))
+  const connect = async () => {
+    if (!connectRef.current) throw new Error('会話を始められませんでした')
+    // 待つ間に別の問いを開いたら、その会話には付けない
+    const key = chat?.key
+    const made = await connectRef.current()
+    setChat((c) => (c && c.key === key ? { ...c, id: made.id, live: true } : c))
+    return made
+  }
+
   const restart = () => {
     setChat(undefined)
     setDrawer(false)
@@ -315,9 +370,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     >
       <span aria-hidden="true" className="mb-2 h-1.5 w-10 rounded-full bg-border md:hidden" />
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2" onPointerDown={(e) => e.stopPropagation()}>
-        <span className="flex items-center gap-2 text-sm text-muted-foreground"><RobotIcon className="size-4 text-primary" aria-hidden="true" />{name}について</span>
+        <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><RobotIcon className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="truncate">{chat.title}</span></span>
         <div className="flex items-center gap-1 text-muted-foreground">
-          <Hint label="会話を別の頁で開く"><Link href={`/s/${chat.id}`} aria-label="会話を別の頁で開く" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><ArrowSquareOutIcon className="size-4" /></Link></Hint>
+          {chat.live ? <Hint label="会話を別の頁で開く"><Link href={`/s/${chat.id}`} aria-label="会話を別の頁で開く" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><ArrowSquareOutIcon className="size-4" /></Link></Hint> : null}
           <Hint label="新しい会話"><button type="button" onClick={restart} aria-label="新しい会話" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><NotePencilIcon className="size-4" /></button></Hint>
           <Hint label="閉じる（Esc）"><button type="button" onClick={hideDrawer} aria-label="閉じる" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><XIcon className="size-4" /></button></Hint>
         </div>
@@ -337,7 +392,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   return (
     <>
       <BackToTop hidden={docked || drawer} />
-      <div ref={dock} onBlur={onDockBlur} onFocus={() => { focusedAt.current = Date.now(); anchor.current = window.scrollY }} className={`fixed inset-x-0 bottom-0 z-20 max-md:bottom-(--bottom-nav) md:left-(--nav-w) md:right-(--side-panel,0px) bg-gradient-to-t from-background from-60% to-transparent px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 transition-[opacity,transform] duration-200 motion-reduce:transition-none ${docked ? '' : 'pointer-events-none translate-y-4 opacity-0'}`} inert={!docked}>
+      <div ref={dock} onBlur={onDockBlur} onFocus={() => { focusedAt.current = Date.now(); anchor.current = window.scrollY }} className={`fixed inset-x-0 bottom-0 z-20 md:right-(--side-panel,0px) bg-gradient-to-t from-background from-60% to-transparent px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 transition-[opacity,transform] duration-200 motion-reduce:transition-none ${docked ? '' : 'pointer-events-none translate-y-4 opacity-0'}`} inert={!docked}>
         <div className="mx-auto max-w-[720px]">
           <StartForm
             sitekey={sitekey}
@@ -352,7 +407,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
         type="button"
         onClick={show}
         aria-keyshortcuts="/"
-        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] max-md:bottom-[calc(16px+var(--bottom-nav))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${docked || drawer ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${docked || drawer ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
         tabIndex={docked || drawer ? -1 : 0}
         aria-hidden={docked || drawer}
       >
@@ -374,7 +429,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
           >
             <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <React.Suspense fallback={<p className="p-6 text-sm text-muted-foreground">会話を開いています…</p>}>
-                <Conversation key={chat.id} id={chat.id} stored={chat.session} header={header} scroller={scroller} context={describe} beforeComposer={chip} onSend={() => setQuote('')} />
+                <Conversation key={chat.key} id={chat.key} stored={chat.session} startAtTop={!chat.live} autoFocus={chat.live} connect={connect} preset={preset} header={header} scroller={scroller} context={describe} beforeComposer={<>{chat.live ? null : <SessionVerifier sitekey={sitekey} connectRef={connectRef} />}{chip}</>} onSend={() => setQuote('')} />
               </React.Suspense>
             </div>
           </div>

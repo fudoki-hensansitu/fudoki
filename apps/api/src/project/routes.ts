@@ -1,9 +1,7 @@
 // 事業の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, routes } from '../shared/http'
-import { ProjectId, ProjectOutput, ProjectSearchOutput } from './model'
-import { getProject, searchProjects } from './queries'
-import { PROJECT_SEARCH_EXAMPLE, projectTools as t } from './tools'
+import { PROJECT_SEARCH_EXAMPLE, ProjectId, ProjectOutput, ProjectSearchOutput, projectTools as t } from './usecase'
 
 const getRoute = createRoute({
   method: 'get',
@@ -26,5 +24,5 @@ const searchRoute = createRoute({
 })
 
 export const projectRoutes = routes()
-  .openapi(searchRoute, async (c) => c.json(await searchProjects(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getRoute, async (c) => c.json(await getProject(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(searchRoute, async (c) => c.json(await t.search.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('param')), 200))

@@ -1,7 +1,20 @@
-// REST の route が共有する応答の schema と、入力の検査の失敗を 400 にする hook。
+// REST の route が共有する Hono の型・応答の schema と、入力の検査の失敗を 400 にする hook。
 import { OpenAPIHono, z } from '@hono/zod-openapi'
-import { errorBody } from '../errors'
-import type { AppEnv } from './context'
+import { DEFAULT_PAGE_SIZE, errorBody, MAX_PAGE_SIZE } from './domain'
+import { pageSizeDescription, type Ctx } from './usecase'
+
+/** 資格情報を確かめた呼び出し元。問い合わせの処理（repository.ts・domain.ts）には渡さない */
+export interface Caller {
+  userId: string
+  credential: 'api_key'
+}
+
+/** 集約の routes の Hono の型。ctx は root（app.ts）の middleware が要求ごとに置く。binding は root だけが読む */
+export type AppEnv = { Variables: { ctx: Ctx; json: unknown; caller: Caller } }
+
+/** REST の query の page_size（文字列で届くので整数にする）。MCP は shared/usecase の pageSize */
+export const queryPageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
+  z.coerce.number().int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
 
 export const MAX_BODY_BYTES = 16 * 1024
 

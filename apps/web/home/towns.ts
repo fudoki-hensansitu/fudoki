@@ -1,5 +1,5 @@
 // 住んでいるまち（1つ）と最近見たまち。ブラウザ（localStorage）にだけ置き、サーバーには送らない。
-// サイドバーとホームが同じものを読むので、変えたら window に知らせる。住んでいるまちのコードは前のホームと同じ鍵（saveHomeCode、fudoki:home-jurisdiction）を正にし、前に選んだ人はそのまま引き継ぐ
+// ヘッダー・自治体の頁とホームが同じものを読むので、変えたら window に知らせる。住んでいるまちのコードは前のホームと同じ鍵（saveHomeCode、fudoki:home-jurisdiction）を正にし、前に選んだ人はそのまま引き継ぐ
 import * as React from 'react'
 import { loadHomeCode, loadRecent, saveHomeCode, type RecentJurisdiction } from './recent'
 import type { MapEntry } from '../jurisdiction/index-table'
@@ -22,7 +22,7 @@ const searchTowns = (q: string, cursor: string | null, signal?: AbortSignal): Pr
 /** 打ち終えるのを待つ間 */
 const TYPING_MS = 150
 
-/** 名前で自治体を探す候補（まちを探す・まち比べ）。開いている間だけ、打った語の1頁目を読み、more で続きを足す。
+/** 名前で自治体を探す候補（まちを探す）。開いている間だけ、打った語の1頁目を読み、more で続きを足す。
  * 全部を手元に取らず、一覧の末尾の印（MoreDots）が見えたら more を呼ぶ。entries は undefined が読んでいる、null が読めなかった。word は entries を読んだ語 */
 export function useTownSearch(open: boolean, q: string) {
   // 読んだ頁は、どの語で読んだかと一緒に持つ（続きは同じ語で読む）

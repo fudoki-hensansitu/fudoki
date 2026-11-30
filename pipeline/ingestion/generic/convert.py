@@ -287,6 +287,13 @@ def excluded_regions(built, logicals, codes, observed) -> list[dict]:
               and TOTAL_ROW.search(normalize(note.get('label') or ''))]
     regions += [{'kind': '総括', 'reason': '合計の行。款の和には入れない統制値。見開きでは見出しの語が反対の頁にある。',
                  'page': note['page'], 'bbox': list(note['box'])} for note in totals]
+    if (uncounted := document_quirk('uncounted_subject_lines')) is not None:
+        # The lines of the subject column the workflow declares no 款・項・目 (a group of 款, a part of one printed again).
+        for note in built.notes:
+            line = uncounted.module.declared(uncounted.value, note.get('label')) \
+                if note.get('kind') == 'total amount' and note.get('box') else None
+            if line is not None:
+                regions.append({'kind': line['kind'], 'reason': line['reason'], 'page': note['page'], 'bbox': list(note['box'])})
     return regions
 
 
@@ -673,7 +680,8 @@ def correct_parents(nodes: list[dict], rules: list[dict] | None) -> list[str]:
                 raise ValueError(f'A parent correction must find one {what}: {rule["id"]} ({len(found)})')
             return found[0]
         child = one(rule['page'], rule['code'], rule['name'], 'item', rule.get('axis'))
-        parent = one(rule['parent_page'], rule['parent_code'], rule['parent_name'], 'parent')
+        # (`parent_axis` tells a 目 from the 節 under it that prints the same code and name, 132292 R8 介護保険の歳入 p11)
+        parent = one(rule['parent_page'], rule['parent_code'], rule['parent_name'], 'parent', rule.get('parent_axis'))
         child['parent_node_key'] = parent['node_key']
         notes.append(f'{rule["page"]}頁 {rule["code"] or ""}{rule["name"]}→{rule["parent_code"] or ""}{rule["parent_name"]}の下')
     return notes

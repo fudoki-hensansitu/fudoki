@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { RENDER_RESULT_TEXT } from './app'
 import { authedApp } from './testing'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import type { Database } from 'bun:sqlite'
 import { insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
 import { VIEW_HTML, VIEW_URI } from './gen/view'
@@ -53,7 +53,7 @@ describe('MCP Apps の View', () => {
   test('Directory exposes stable tool names with English capability descriptions', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; title: string; description: string; inputSchema: { properties: Record<string, { enum?: string[] }> } }[]
     expect(tools.map((t) => t.name).sort()).toEqual([
-      'get_evaluation', 'get_evaluation_sheet', 'get_expenditure_line', 'get_project', 'get_revenue', 'get_revenue_line', 'list_jurisdictions',
+      'get_evaluation', 'get_evaluation_sheet', 'get_expenditure_line', 'get_project', 'get_revenue', 'get_revenue_line', 'list_evaluations', 'list_expenditures', 'list_jurisdictions',
       'render_expenditure_view', 'search_evaluation_sheets', 'search_expenditure_details', 'search_expenditure_subjects',
       'search_projects',
       'search_revenue_details',

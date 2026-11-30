@@ -4,7 +4,7 @@ import { authedApp } from './testing'
 import columnsJson from './columns.json'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { tools as operations } from './app'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { insertDetail, insertOrigin, insertSubject, testDb } from './testing'
 
 let db: Db
@@ -291,6 +291,8 @@ describe('MCP', () => {
       'get_project',
       'get_revenue',
       'get_revenue_line',
+      'list_evaluations',
+      'list_expenditures',
       'list_jurisdictions',
       'render_expenditure_view',
       'search_evaluation_sheets',
@@ -526,6 +528,8 @@ describe('MCP 2026-07-28', () => {
       'get_project',
       'get_revenue',
       'get_revenue_line',
+      'list_evaluations',
+      'list_expenditures',
       'list_jurisdictions',
       'render_expenditure_view',
       'search_evaluation_sheets',

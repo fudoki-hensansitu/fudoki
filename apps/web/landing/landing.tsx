@@ -9,7 +9,7 @@ import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { Footer } from '../nav/footer'
 import { HOME } from '../home-data'
-import { Logo } from '../nav/site-nav'
+import { Logo } from '../nav/brand'
 
 const DOCS = 'https://docs.fudoki.dev'
 const HOME_PATH = '/'
@@ -120,7 +120,6 @@ const COUNCIL_POINTS = [
 
 const FAQ: [string, React.ReactNode][] = [
   ['数字は正しいですか', '自治体が公開した予算書・決算書・事業評価から読み込み、資料の中で重ねて印字された合計どうしが合うかを確かめています。どの数字も資料の頁まで辿れます。'],
-  ['偏った見せ方ではありませんか', '風土記は評価を書かず、まちに順位や良し悪しの色も付けません。事業評価は自治体が自分で振り返った結果です。'],
   [
     'うちのまちは入っていますか',
     <>
@@ -141,7 +140,7 @@ export function Landing() {
       {/* 冒頭: 緑の面に問いの見出し・できるようになること・ボタン。下に実際の画面を、面の縁にまたがせて並べる */}
       <header>
         <div className="rounded-3xl bg-brand px-6 pt-12 pb-40 text-center text-brand-foreground sm:pt-16 sm:pb-64">
-          {/* 白抜きのロゴ（DESIGN.md の Logo）。サイドバーの無いスマホでも風土記の頁だと分かるように、見出しの上に置く */}
+          {/* 白抜きのロゴ（DESIGN.md の Logo）。風土記の頁だと分かるように、見出しの上に置く */}
           <p className="flex justify-center">
             <Logo className="h-9 w-auto sm:h-10" />
             <span className="sr-only">風土記</span>
@@ -208,10 +207,11 @@ export function Landing() {
           title="隣のまちと比べられる"
           body="1人あたりいくら使ったか、借金や貯金はどれくらいか。問いを選ぶと、まちごとの答えが地図に並びます。"
           links={
-            <Link href="/compare" className={textLink}>
+            // まち比べはサンプル（apps/samples）の頁なので、Void の Link で移らず読み直す
+            <a href="/compare" className={textLink}>
               まち比べを開く
               <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </Link>
+            </a>
           }
         >
           <PhoneStage tone="sakura">
@@ -247,10 +247,6 @@ export function Landing() {
           body="「子育てにいくら使ってる？」と聞くと、風土記のデータから答えます。ChatGPT や Claude など、いつもの AI からも使えます。"
           links={
             <>
-              <Link href="/assistant" className={textLink}>
-                アシスタントに聞く
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
-              </Link>
               <a href={DOCS} target="_blank" rel="noopener" className={textLink}>
                 いつもの AI につなぐ
                 <ArrowSquareOutIcon className="size-4" aria-hidden="true" />

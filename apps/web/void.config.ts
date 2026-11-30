@@ -4,7 +4,7 @@
 import { defineConfig } from 'void/config'
 import { SW_REGISTER } from './pwa'
 import { THEME_SCRIPT } from './nav/theme'
-import { NAV_SCRIPT } from './nav/nav-state'
+import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import prefectures from '../../packages/jurisdictions/prefectures.json'
 
 // PR ごとの preview の build か。cf previews deploy と deploy-preview-web.yml が CLOUDFLARE_PREVIEW_BUILD=true で build する。
@@ -20,6 +20,8 @@ const shared = {
     { binding: 'WEB', service: 'fudoki-api', entrypoint: 'Web' },
     // 出典の頁の文字を読む内部の RPC（apps/api の SourcePages）。頁の文字は apps/api が D1 から読む
     { binding: 'SOURCES', service: 'fudoki-api', entrypoint: 'SourcePages' },
+    // 小さなサンプル（apps/samples）をまとめた Worker。fudoki.dev/<名前> と /samples の下を渡す（middleware/00.samples.ts）。サンプルは自分の入口を持たない
+    { binding: 'SAMPLES', service: 'fudoki-samples' },
   ],
   // 値は server/limits.ts の CHAT_RATE_LIMIT・VIEW_RATE_LIMIT と同じ（試験が照合する）。namespace は apps/api の 1001・1004 と別にする
   ratelimits: [
@@ -44,9 +46,8 @@ export default defineConfig({
       // ホームと自治体の頁（都道府県自体の頁・市区町村の頁・年度・タブ・分野）。データは取り込みのときだけ変わる
       '/': 3600,
       ...Object.fromEntries(Object.values(prefectures.slugs).flatMap((slug) => [[`/${slug}`, 3600], [`/${slug}/*`, 3600]])),
-      // まち比べ（一覧と問いの頁。選んだまちの ?town は画面が読むので key に入れない）
-      '/compare': 3600,
-      '/compare/*': 3600,
+      // まち比べの地図のデータ（routes/data/compare-map.json.ts）。頁は apps/samples が出し、loader が Service Binding でここを読む
+      '/data/compare-map.json': 3600,
       '/sitemap.xml': 3600,
       // 事業の sitemap（目次と自治体ごと）。事業は取り込みのときだけ変わるので1日置く
       '/sitemap-projects.xml': 86400,
@@ -91,8 +92,9 @@ export default defineConfig({
       { rel: 'llms-txt', href: '/llms.txt' },
     ],
     // service worker（routes/sw.js.ts）は繋がらないときの案内だけを持つ。
-    // テーマ（nav/theme.ts）とサイドバーの開閉（nav/nav-state.ts）は描く前に当てる。サーバーはどちらでも HTML を書き分けない
-    script: [{ innerHTML: THEME_SCRIPT }, { innerHTML: NAV_SCRIPT }, { innerHTML: SW_REGISTER }],
+    // テーマ（nav/theme.ts）は描く前に当てる。サーバーはテーマで HTML を書き分けない。
+    // 住んでいるまちを選んだ人のホームは、描く前にそのまちの頁へ移す（home/redirect.ts）
+    script: [{ innerHTML: HOME_REDIRECT_SCRIPT }, { innerHTML: THEME_SCRIPT }, { innerHTML: SW_REGISTER }],
   },
   worker: {
     compatibility_date: '2026-08-23',

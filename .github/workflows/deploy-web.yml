@@ -7,7 +7,11 @@ on:
     paths:
       - apps/web/**
       - apps/api/src/rpc.ts
-      - apps/api/src/*/model.ts
+      - apps/api/src/web-ops.ts
+      - apps/api/src/*/domain.ts
+      - apps/api/src/*/repository.ts
+      - apps/api/src/*/usecase.ts
+      - apps/api/src/shared/**
       - packages/**
       - package.json
       - bun.lock

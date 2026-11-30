@@ -52,14 +52,51 @@ const srcOf = (n: { origin_id: string; source_page?: number | null }, origins?: 
 const line = (n: ApiSubject, origins?: OriginUrls): Line => ({ id: n.subject_id, name: n.name, ...amount(n), ...srcOf(n, origins) })
 
 type ApiJurisdiction = WebOpOutput<'list_jurisdictions'>['jurisdictions'][number]
-/** 1回で最大の件数（api の MAX_JURISDICTION_PAGE_SIZE）を取り、ページ送りを減らす */
-const listJurisdictions = (env: Env, token?: string, prefectureCode?: string) =>
-  apiCall(env)('list_jurisdictions', { page_size: 100, ...(prefectureCode ? { prefecture_code: prefectureCode } : {}), ...(token ? { page_token: token } : {}) })
+type ApiExpenditure = WebOpOutput<'list_expenditures'>['expenditures'][number]
+type ApiEvaluation = WebOpOutput<'list_evaluations'>['evaluations'][number]
 
-/** API の自治体の1件を、頁が使う形にする。人口は web の D1 から足す */
-function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 'prefecture_name' | 'official_url' | 'coverage' | 'evaluations'>, populations: Population[]): CatalogEntry {
-  const general = (kind: DocumentKind) => [...new Set(j.coverage.filter((c) => c.document_kind === kind && c.accounts.some((a) => a.account_name === ACCOUNT)).map((c) => c.fiscal_year))].sort((a, b) => a - b)
-  const accountsOf = (kind: DocumentKind) => Object.fromEntries(j.coverage.filter((c) => c.document_kind === kind).map((c) => [String(c.fiscal_year), c.accounts.map((a) => a.account_name)]))
+/** next_page_token が尽きるまで読む */
+async function readAll<T>(page: (token?: string) => Promise<{ next_page_token: string | null; items: T[] }>): Promise<T[]> {
+  const out: T[] = []
+  let token: string | undefined
+  do {
+    const r = await page(token)
+    out.push(...r.items)
+    token = r.next_page_token ?? undefined
+  } while (token)
+  return out
+}
+
+/** 自治体の一覧（自治体の表だけ）。1回で最大の件数（api の MAX_JURISDICTION_PAGE_SIZE）を取り、ページ送りを減らす */
+const readJurisdictions = (env: Env, prefectureCode?: string) =>
+  readAll((token) =>
+    apiCall(env)('list_jurisdictions', { page_size: 100, ...(prefectureCode ? { prefecture_code: prefectureCode } : {}), ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.jurisdictions, next_page_token: r.next_page_token }))
+  )
+/** 収録した歳出の資料（資料×会計）。code を渡すとその自治体だけ */
+const readExpenditures = (env: Env, code?: string) =>
+  readAll((token) =>
+    apiCall(env)('list_expenditures', { page_size: 1000, ...(code ? { jurisdiction_code: code } : {}), ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
+  )
+/** 収録した事業評価の年度。code を渡すとその自治体だけ */
+const readEvaluations = (env: Env, code?: string) =>
+  readAll((token) =>
+    apiCall(env)('list_evaluations', { page_size: 1000, ...(code ? { jurisdiction_code: code } : {}), ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.evaluations, next_page_token: r.next_page_token }))
+  )
+
+const groupBy = <T extends { jurisdiction_code: string }>(rows: T[]) => {
+  const out = new Map<string, T[]>()
+  for (const r of rows) out.set(r.jurisdiction_code, [...(out.get(r.jurisdiction_code) ?? []), r])
+  return out
+}
+
+/** API の自治体の1件と、その自治体の歳出の資料・事業評価を、頁が使う形にする。人口は web の D1 から足す */
+function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 'prefecture_name' | 'official_url'>, expenditures: ApiExpenditure[], evaluations: ApiEvaluation[], populations: Population[]): CatalogEntry {
+  const general = (kind: DocumentKind) => [...new Set(expenditures.filter((e) => e.document_kind === kind && e.account_name === ACCOUNT).map((e) => e.fiscal_year))].sort((a, b) => a - b)
+  const accountsOf = (kind: DocumentKind) => {
+    const out: Record<string, string[]> = {}
+    for (const e of expenditures) if (e.document_kind === kind && !(out[String(e.fiscal_year)] ??= []).includes(e.account_name)) out[String(e.fiscal_year)]!.push(e.account_name)
+    return out
+  }
   return {
     code: j.jurisdiction_code,
     name: j.name,
@@ -67,50 +104,40 @@ function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 
     settlementYears: general('settlement'),
     initialYears: general('initial'),
     accounts: { initial: accountsOf('initial'), settlement: accountsOf('settlement') },
-    evaluationYears: j.evaluations.map((e) => e.fiscal_year).sort((a, b) => a - b),
+    evaluationYears: [...new Set(evaluations.map((e) => e.fiscal_year))].sort((a, b) => a - b),
     officialUrl: j.official_url,
     population: populations.at(-1) ?? null,
     populations,
   }
 }
 
-/** 全自治体と収録範囲（list jurisdictions）。一覧が要る頁（ホーム・検索・sitemap）が使う。prefectureCode を渡すとその都道府県の分だけ（自治体の頁の近隣）。
- * 人口（web の D1）は自治体の頁の近隣には要らないので、withPopulations が false なら読まない */
-export async function loadCatalog(env: Env, prefectureCode?: string, withPopulations = true): Promise<CatalogEntry[]> {
-  const rows: ApiJurisdiction[] = []
-  let token: string | undefined
-  do {
-    const r = await listJurisdictions(env, token, prefectureCode)
-    rows.push(...r.jurisdictions)
-    token = r.next_page_token ?? undefined
-  } while (token)
-  const populations = withPopulations ? await loadPopulations(env, rows.map((j) => j.jurisdiction_code)) : new Map<string, Population[]>()
-  return rows.map((j) => toCatalogEntry(j, populations.get(j.jurisdiction_code) ?? []))
+/** 全自治体と収録範囲（自治体の一覧・歳出の資料・事業評価の年度）。一覧が要る頁（ホーム・町の検索・sitemap）が使う */
+export async function loadCatalog(env: Env): Promise<CatalogEntry[]> {
+  const [rows, expenditures, evaluations] = await Promise.all([readJurisdictions(env), readExpenditures(env), readEvaluations(env)])
+  const populations = await loadPopulations(env, rows.map((j) => j.jurisdiction_code))
+  const exp = groupBy(expenditures)
+  const evals = groupBy(evaluations)
+  return rows.map((j) => toCatalogEntry(j, exp.get(j.jurisdiction_code) ?? [], evals.get(j.jurisdiction_code) ?? [], populations.get(j.jurisdiction_code) ?? []))
 }
 
-/** 名前で自治体を探す1頁（list_jurisdictions を決算を収録した自治体に絞り、page_token で続きを読む）。名前がその語で始まる自治体が先。人口は足さない */
-export async function searchCatalog(env: Env, input: { name?: string; code?: string; pageSize: number; pageToken?: string }): Promise<{ entries: CatalogEntry[]; next: string | null }> {
-  const r = await apiCall(env)('list_jurisdictions', {
-    document_kind: 'settlement',
-    page_size: input.pageSize,
-    ...(input.name ? { name: input.name } : {}),
-    ...(input.code ? { code: input.code } : {}),
-    ...(input.pageToken ? { page_token: input.pageToken } : {}),
-  })
-  return { entries: r.jurisdictions.map((j) => toCatalogEntry(j, [])), next: r.next_page_token ?? null }
+/** 都道府県の自治体の名前とコード（自治体の頁の近隣）。収録の範囲は読まない */
+export async function loadPrefectureJurisdictions(env: Env, prefectureCode: string): Promise<{ code: string; name: string }[]> {
+  return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: j.jurisdiction_code, name: j.name }))
 }
 
-/** 1つの自治体と収録範囲（get jurisdiction）。収録の無いコードは null */
+/** 1つの自治体と収録範囲（自治体・その歳出の資料・事業評価の年度を並べて読む）。無いコードは null */
 export async function loadCatalogEntry(env: Env, code: string): Promise<CatalogEntry | null> {
-  const [j, populations] = await Promise.all([
+  const [j, expenditures, evaluations, populations] = await Promise.all([
     apiCall(env)('get_jurisdiction', { jurisdiction_code: code }).catch((e) => {
       if (e instanceof FudokiApiError && e.status === 404) return null
       throw e
     }),
+    readExpenditures(env, code),
+    readEvaluations(env, code),
     loadPopulations(env, [code]),
   ])
   if (!j) return null
-  return toCatalogEntry(j, populations.get(code) ?? [])
+  return toCatalogEntry(j, expenditures, evaluations, populations.get(code) ?? [])
 }
 
 /** 検索の続きを最後まで引く。科目の表と内訳の表のどちらにも使う */
@@ -142,21 +169,18 @@ const byAmount = (a: { amount_yen: number | null }, b: { amount_yen: number | nu
 /** 目の内訳として出す分け方。節があれば節、無ければ事業（備考・説明の欄）。分け方の違う内訳は混ぜない */
 const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown['節']?.length ? byBreakdown['節'] : (byBreakdown['事業'] ?? [])
 
-/** その年度・資料・会計の事業の行（内訳の ID）から事業の ID。事業の行を押して事業の頁へ移るのに使う */
-async function projectIdsByDetail(env: Env, code: string, year: number, kind: DocumentKind, account: string): Promise<Map<string, string>> {
+/** 事業の行（内訳の ID）から事業の ID。お金の流れの表で事業の行を出したときに、ブラウザがその行の分だけ読む。
+ * 事業の年度の表の内訳の ID の索引で引く（年度の事業を全件読むと品川で約 9 秒かかった） */
+export async function loadProjectIdsByDetail(env: Env, code: string, year: number, kind: DocumentKind, detailIds: string[]): Promise<Record<string, string>> {
   const column = kind === 'initial' ? 'initial_expenditure_detail_id' : 'settlement_expenditure_detail_id'
-  const out = new Map<string, string>()
-  let token: string | undefined
-  do {
-    const r = await apiCall(env)('search_projects', {
-      fiscal_year: { min: year, max: year },
-      where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [account] } },
-      page_size: 1000,
-      ...(token ? { page_token: token } : {}),
-    })
-    for (const y of r.project_years) if (y[column]) out.set(y[column], y.project_id)
-    token = r.next_page_token ?? undefined
-  } while (token)
+  // 年度・自治体の条件と合わせても API の bind 上限（90）に収まる件数
+  const chunks = Array.from({ length: Math.ceil(detailIds.length / 50) }, (_, i) => detailIds.slice(i * 50, (i + 1) * 50))
+  // 区切った分の一部が読めなくても、読めた分は返す（読めなかった行はブラウザが後で読み直す）。全部読めなければ失敗にする
+  const pages = await Promise.allSettled(chunks.map((ids) => apiCall(env)('search_projects', { fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, [column]: { eq: ids } }, page_size: ids.length })))
+  const done = pages.flatMap((p) => (p.status === 'fulfilled' ? [p.value] : []))
+  if (!done.length) throw (pages[0] as PromiseRejectedResult).reason
+  const out: Record<string, string> = {}
+  for (const r of done) for (const y of r.project_years) if (y[column]) out[y[column]] = y.project_id
   return out
 }
 
@@ -172,11 +196,7 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
   // 年度・資料・自治体・会計・分け方・深さの条件と合わせても API の bind 上限（90）に収まる件数。区切った分は並べて読む
   const chunks = Array.from({ length: Math.ceil(mokuIds.length / 50) }, (_, i) => mokuIds.slice(i * 50, (i + 1) * 50))
   const origins: OriginUrls = new Map()
-  // 事業の頁へ移れるよう、事業の行には事業の ID を添える。読めなくても内訳は出す
-  const [pages, projectIds] = await Promise.all([
-    Promise.all(chunks.map((ids) => searchAll(env, 'details', code, year, { depth: { eq: [1] }, breakdown: { eq: ['節', '事業'] }, subject_id: { eq: ids } }, kind, account, origins))),
-    projectIdsByDetail(env, code, year, kind, account).catch(() => new Map<string, string>()),
-  ])
+  const pages = await Promise.all(chunks.map((ids) => searchAll(env, 'details', code, year, { depth: { eq: [1] }, breakdown: { eq: ['節', '事業'] }, subject_id: { eq: ids } }, kind, account, origins)))
   for (const rows of pages) {
     const groups = new Map<string, Record<string, ApiDetail[]>>()
     for (const n of rows) {
@@ -184,10 +204,8 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
       ;(byBreakdown[n.breakdown] ??= []).push(n)
       groups.set(n.subject_id, byBreakdown)
     }
-    const toSetsu = (n: ApiDetail): Setsu => {
-      const projectId = n.breakdown === '事業' ? projectIds.get(n.detail_id) : undefined
-      return { name: n.name, ...amount(n), ...(n.expenditure_setsu_id ? { setsuId: n.expenditure_setsu_id } : {}), ...(projectId ? { projectId } : {}), ...srcOf(n, origins) }
-    }
+    // 事業の行は内訳の ID を添え、事業の ID は表がその行を出したときに読む（loadProjectIdsByDetail）
+    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.expenditure_setsu_id ? { setsuId: n.expenditure_setsu_id } : {}), ...(n.breakdown === '事業' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
     for (const [moku, byBreakdown] of groups) {
       const picked = pickBreakdown(byBreakdown)
       setsuByMoku.set(moku, [...picked].sort(byAmount).map(toSetsu))

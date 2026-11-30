@@ -5,7 +5,7 @@
 1. `project_year` は `project_year_id`・`project_id`・`fiscal_year` と、当初予算・決算の事業の行（`initial_expenditure_detail_id`・`settlement_expenditure_detail_id`）だけを持つ。
 2. `project` は名前・会計を持たない。
 3. 事業の年度の名前・会計・款項目・科目・金額（`budget_yen`・`settled_yen`）は、指した内訳（`expenditure_detail`）から API が JOIN で引く。自治体は事業から引く。事業の名前・会計は最新の年度の行から引く。
-4. API の行の形は変えない。表に無く JOIN で引く列の説明は `apps/api/src/columns.ts` に書く。
+4. API の行の形は変えない。表に無く JOIN で引く列の説明は `apps/api/src/columns.ts` に書く。（`columns.ts` は [ADR 0055](0055-api-layers-per-aggregate.md) で `apps/api/src/shared/repository/columns.ts` に移った。行の形は ADR 0055 の 6 で resource に置き換える）
 
 事業の年度の名前・款項目・金額は内訳の値の写しで、同じ値を2つの表で保つことになっていた（表どうしで値を写さない）。
 

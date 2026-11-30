@@ -366,6 +366,8 @@ def _split_code(line_text: str) -> tuple[str | None, str]:
         return None, line_text
     if found and AGE.match(line_text, found.end()):  # `1歳6箇月児健康診査…`: an age in a name
         return None, line_text
+    if found and found.group(0) == found.group(1) and line_text.startswith('世紀', found.end()):
+        return None, line_text  # `21世紀林業創造の森使用料`: a century in a name (not `1.世紀…`, a code set apart)
     if found and READING.match(line_text, found.end()):  # `73（ナナサン）歯科健診事業`: the number's reading, a name
         return None, line_text
     if found and int(unicodedata.normalize('NFKC', found.group(1))) == 0 and document_quirk('zero_codes') is not None:
@@ -650,6 +652,9 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
             code, name = held  # `(2)７歳以上…` is item 2; `(26所 児童定員…)` is no item number
         if code is not None and (full := document_quirk('full_width_names')) is not None and full.module.names(raw_text):
             code, name = None, line_text
+        if (code is not None and not name and not money and entries and entries[-1][3]
+                and (wraps := document_quirk('bracketed_number_wraps')) is not None and wraps.module.wraps(raw_text)):
+            code, name = None, line_text  # `返還金・戻入金` / `（２）`: the bracketed end of the name above
         script = re.match(r'([0-9]+)(?=[０-９])', raw_text)
         if stops is not None and (stopped := stops.module.split(raw_text)) is not None:
             code, name = stopped[0], normalize(stopped[1])  # `6．５歳児…`: item 6, not 6.5
@@ -838,6 +843,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     kind_names = quirk(settings, 'names_end_with_kind_words')
     remainder = quirk(settings, 'bracketed_remainder')
     department = quirk(settings, 'department_line')
+    short_wrapped = quirk(settings, 'short_wrapped_names')
     bracket_heading = quirk(settings, 'bracket_heading_amount_below')
     headings = quirk(settings, 'headings')
     glued = quirk(settings, 'glued_numbers')
@@ -883,6 +889,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             last_at[slot] = int(code)
     # The amounts beside a line in the axis's own amount column, where they part the items (the quirk).
     parting = quirk(settings, 'amounts_beside_names')
+    ending = quirk(settings, 'amount_ends_name')  # an amount in the axis's column ends the name beside it
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     # A rule-bounded cell with exactly one code is one item.
@@ -919,6 +926,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         ordered = sorted(ix)
         slack = 3 + (name_column.module.slack(label) if name_column is not None else 0)
         for position, i in enumerate(ordered):
+            before = entries[ordered[position - 1]][0] if position else None
+            if ending is not None and before and entries[i][0] \
+                    and ending.module.ends(column_amounts, Item(group, before[0].page, [before], None, '', 0), entries[i][0], limit):
+                return False  # the quirk `amount_ends_name`: the name ended on the line before, this line is the next item
             if entries[i][2] is not None or not entries[i][0]:
                 continue
             if not start - 3 <= entries[i][0][0].x0 <= name_start + slack:
@@ -1050,6 +1061,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         left_slack = remainder.module.slack(label) if label and remainder is not None else 3
         wrapped = (previous is not None and code is None and label and not previous.amounts and not marked
                    and not ABOLISHED.fullmatch(label_text)
+                   and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                    and not (beside(label) and any(beside(line) and not beside(line) & beside(label) for line in previous.lines))
                    and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                    and not (headings is not None and headings.module.indented_under(label, previous))
@@ -1065,6 +1077,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous, label, money, code, bracketed, limit, left_slack))
         wrapped = wrapped or (department is not None and department.module.continues(
             previous, label, money, code, left_slack))
+        wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
         if wrapped:  # a wrapped name; its amount may be printed on the last line
             previous.lines.append(label)
             previous.name += normalize(text(label))
@@ -1502,6 +1515,15 @@ def title_amount(line: list[Glyph]) -> tuple[str | None, list[Glyph]]:
     return kind, run
 
 
+def one_heading(group: Group) -> bool:
+    """Whether an `indent` group's columns stand under one heading: one column, or (the quirk `merged_subject_heading`)
+    a narrow code column of the 項 beside the column of the names, under one heading (read as one, or as 項 and 目)."""
+    if len(group.bands) == 1:
+        return True
+    merged = document_quirk('merged_subject_heading')
+    return merged is not None and merged.module.one_heading(group.bands)
+
+
 def untitled(group: Group) -> bool:
     """A subject group whose 款 is printed as a title: its first column is not 款, or one header spans the
     columns (`款項目`) and the 款 column prints nothing (a 款 code taken out as an ancestor's is not nothing)."""
@@ -1510,7 +1532,7 @@ def untitled(group: Group) -> bool:
     first = group.bands[0]
     if group.mode in ('bands', 'names') and first.header[-1] in SUBJECT_LEVELS[1:]:
         return True
-    if group.mode == 'indent' and len(group.bands) == 1 and first.header[-1] in SUBJECT_LEVELS[1:] \
+    if group.mode == 'indent' and one_heading(group) and first.header[-1] in SUBJECT_LEVELS[1:] \
             and SUBJECT_LEVELS[0] not in first.header:
         # one column of the 項 and the 目 (`項 目`, 栃木県の予算書) under a title naming the 款. A column headed by the 款
         # as well (`款 項 目`, 世田谷区の予算書 R5) holds the 款 itself.
@@ -1522,7 +1544,7 @@ def title_shift(group: Group) -> bool:
     """Whether the group's columns sit one level below a title's 款 (an `indent` group's columns include the 款's,
     unless its one column is headed by a level below: `項 目`)."""
     if group.mode == 'indent':
-        return (len(group.bands) == 1 and bool(group.bands[0].header) and group.bands[0].header[-1] in SUBJECT_LEVELS[1:]
+        return (one_heading(group) and bool(group.bands[0].header) and group.bands[0].header[-1] in SUBJECT_LEVELS[1:]
                 and SUBJECT_LEVELS[0] not in group.bands[0].header)
     return untitled(group)
 
@@ -2110,6 +2132,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     bracketed = quirk(document, 'bracketed_subjects')
     # So is one marked `○` (`marked_subjects`): `○衛生費都負担金` is no misread of the open `1 民生費都負担金` (132055 R5).
     marked_subjects = quirk(document, 'marked_subjects')
+    between_lines = quirk(document, 'amounts_between_name_lines')
     # `repeated_heading_owns_nothing`: a heading the page prints again takes no amount of the line it is on.
     owners = ('node', 'total') if quirk(document, 'repeated_heading_owns_nothing') is not None else ('node', 'repeat', 'total')
     for logical in logicals:
@@ -2139,6 +2162,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     skipped: list[Logical] = []
     gaps = document_quirk('code_gap_wraps')
     labelled = document_quirk('labelled_amount_cells')
+    uncounted = document_quirk('uncounted_subject_lines')
     open_headings: dict[str, tuple[int, float]] = {}  # per axis: the depth and line start of the open department heading
     summing: dict[str, list] = {}  # per axis: the depth, amount and items' sum so far of the open declared heading
     for logical in logicals:
@@ -2164,6 +2188,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             if not group.subject:
                 column = [w for band in logical.bands if band.kind == 'amount' and band.header[:1] == (group.axis,)
                           and group.x1 - 1 <= band.x0 for w in band.words if is_amount(w.text)]
+                if not column and group.axis in group.bands[0].header[1:]:
+                    # The axis printed under a heading of its own (`予算現額／節／区分` and `予算現額／節／金額`,
+                    # 栃木県の決算の歳入): its amount column is the band under the same headings.
+                    prefix = group.bands[0].header[:group.bands[0].header.index(group.axis) + 1]
+                    column = [w for band in logical.bands if band.kind == 'amount' and band.header[:len(prefix)] == prefix
+                              and group.x1 - 1 <= band.x0 for w in band.words if is_amount(w.text)]
                 group_items = items(group, header, margins.get(group.axis), roles, limits.get(group.axis), logical.ocr,
                                     bool(layout and layout.get(group.axis, {}).get('amount_brackets')),
                                     (layout or {}).get(group.axis), column_amounts=column)
@@ -2186,9 +2216,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if (between := quirk(document, 'code_between_name_lines')) is not None:
                     group_items = between.module.join(group_items)  # a 節 name wrapped round its code (132292)
                 if (centered := quirk((layout or {}).get(group.axis), 'centered_codes')) is not None:
-                    group_items = centered.module.regroup(group_items)
+                    group_items = centered.module.regroup(group_items, centered.value)
                 if (digit_set := quirk(document, 'digit_set_codes')) is not None:
                     digit_set.module.measure(group_items, digit_set.value)
+            if group.subject and uncounted is not None:
+                group_items = uncounted.module.split(uncounted.value, group_items)
             for position, item in enumerate(group_items):
                 # 01.01.01.01から流用 starts with digits. A parenthesised remark joined to an item's
                 # name (`需用費（同事業、委託料へ流用 △1,815,000）`) does not make the item a note.
@@ -2197,6 +2229,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     item.role = 'annotation'  # a transfer note annotates the subject row
                 elif item.code is None and TOTAL.search(item.name):
                     item.role = 'total'
+                elif (group.subject and item.code is None and uncounted is not None
+                      and uncounted.module.declared(uncounted.value, item.name) is not None):
+                    item.role = 'total'  # a group of 款 or a part of one printed again: the quirk `uncounted_subject_lines`
                 elif item.code is None and not item.amounts and not group.subject:
                     item.heading = heads_items(layout, group_items, position)
                     item.role = 'node' if item.heading else 'note'
@@ -2704,7 +2739,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     previous = next((s for s in stack if s.level == item.level), None)
                 if previous is not None and repeats(previous, item, logical.ocr) and not (
                         item.code is None and item.lines and any(q is not None and q.module.marked(item.lines[0])
-                                                                 for q in (bracketed, marked_subjects))):
+                                                                 for q in (bracketed, marked_subjects))) and not (
+                        # (the quirk `amounts_between_name_lines`: a codeless name one character off the open heading
+                        # with amounts in its own row is a subject the year drops, not the heading misread)
+                        between_lines is not None and item.code is None and previous.code is not None
+                        and normalize(previous.name or '') != normalize(item.name or '')
+                        and prints_row_amounts(item, logical)):
                     item.key = previous.key  # a repeated subject heading on a continuation page
                     item.role = 'repeat'
                     shown = next((g for g in item.glyphs[:3] if CODE.match(normalize(g.text))), None)
@@ -2756,6 +2796,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     # The quirk `repeated_code_at_top`: the open item's code printed again, alone, at the top of a
                     # continuation page. The code is the open item's (a coverage exclusion), not a new item.
                     item.key, item.role = again.key, 'repeat'
+                    repeated_codes.extend(g for g in item.glyphs if re.search(r'[0-9０-９]', g.text))
+                    continue
+                if (item.role == 'node' and item.code is not None and not normalize(item.name or '')
+                        and not item.amounts and stack and normalize(stack[-1].code or '') == '0'
+                        and quirk((layout or {}).get(item.group.axis), 'bare_code_under_dropped') is not None):
+                    # The quirk `bare_code_under_dropped`: a bare number on the row of a subject numbered 0 (dropped
+                    # this year) is no item (a coverage exclusion).
+                    item.role = 'repeat'
                     repeated_codes.extend(g for g in item.glyphs if re.search(r'[0-9０-９]', g.text))
                     continue
                 ranks = levels[item.group.axis]
@@ -3171,6 +3219,8 @@ def prints_row_amounts(item: Item, logical: Logical) -> bool:
     prints its name only; a codeless subject of the same name with amounts of its own is a subject (a 目 the year drops,
     `ＳＤＧｓ推進費 0 148,882` under the 項 `ＳＤＧｓ推進費`, 131237 当初予算 R5 p184)."""
     first = item.lines[0] if item.lines else item.glyphs
+    if item.lines and document_quirk('amounts_between_name_lines') is not None:
+        first = [g for line in item.lines for g in line]  # the row runs the name's height (the quirk)
     top, bottom = min(g.y0 for g in first), max(g.y1 for g in first)
     own = []  # the amount columns right after the subject's: a breakdown's columns further right are not its row
     for band in sorted((b for b in logical.bands if b.x0 >= item.group.x1 - .5 and b.kind is not None), key=lambda b: b.x0):

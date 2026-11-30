@@ -1,13 +1,17 @@
 // 集約の型（*/model.ts）の enum と、dbt の accepted_values（columns.json）が同じ値かを照合する（docs/prd/aggregate-api/dd.md）。
 import { describe, expect, test } from 'bun:test'
-import { DETAIL_TABLE, PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE, SUBJECT_TABLE, TABLES, type ColumnSpec } from './columns'
-import { DIRECTIONS, DirectionCode, EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/model'
-import { ProjectRow, ProjectYearRow } from './project/model'
+import { DETAIL_TABLE, PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE, SUBJECT_TABLE, TABLES, type ColumnSpec } from './shared/repository/columns'
+import { DIRECTIONS, DirectionCode } from './evaluation/domain'
+import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
+import { ProjectRow, ProjectYearRow } from './project/repository'
 import { z } from 'zod'
-import { DocumentKind } from './shared/model'
-import { Breakdown, DetailRow, LocationKind, LocationRow, OriginRow, SubjectRow } from './expenditure/model'
-import { JurisdictionList } from './jurisdiction/model'
-import { RevenueCategory, RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow } from './revenue/model'
+import { DocumentKind } from './shared/domain'
+import { Breakdown, LocationKind } from './expenditure/domain'
+import { DetailRow, LocationRow, SubjectRow } from './expenditure/repository'
+import { OriginRow } from './shared/repository/origin'
+import { JurisdictionList } from './jurisdiction/usecase'
+import { RevenueCategory } from './revenue/domain'
+import { RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow } from './revenue/repository'
 
 /** 科目・内訳は表に無い列も検索の中で求めて返すので（ADR 0047）、検索の対象の列と照合する */
 // 表に無い列を JOIN で引く検索・事業は、その列の一覧と照合する

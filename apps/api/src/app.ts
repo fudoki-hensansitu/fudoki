@@ -1,18 +1,18 @@
-import { createRoute, z } from '@hono/zod-openapi'
+import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi'
 import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotocol/server'
 import { HTTPException } from 'hono/http-exception'
 import iconSvg from './favicon.svg?raw'
-import { ApiError, errorBody, invalid } from './errors'
 import { VIEW_HTML, VIEW_URI } from './gen/view'
 import { ORIGIN_PDF_PATH } from './expenditure/routes'
 import { apiRoutes } from './rpc'
-import type { Ctx } from './shared/context'
-import { MAX_BODY_BYTES, routes } from './shared/http'
-import type { Tool } from './shared/tool'
+import type { Env } from './env'
+import { ApiError, errorBody, invalid } from './shared/domain'
+import { MAX_BODY_BYTES, validationHook, type AppEnv } from './shared/http'
+import { serving } from './shared/repository/serving'
+import type { Ctx, Tool } from './shared/usecase'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
 import { jurisdictionNames, suggestionsFor } from './suggestions'
 import { tools } from './tools'
-import { serving } from './web-ops'
 import { workerAuthDeps, type AuthDeps } from './auth/api-key'
 import { apiKeyAuth } from './auth/middleware'
 
@@ -221,8 +221,11 @@ export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrig
   return handler.fetch(raw, { parsedBody: body })
 }
 
+/** root の Hono の型。集約の routes（shared/http の AppEnv）に、Worker の binding を足す */
+type RootEnv = AppEnv & { Bindings: Env }
+
 export function createApp(authDeps: AuthDeps = workerAuthDeps()) {
-  const app = routes()
+  const app = new OpenAPIHono<RootEnv>({ defaultHook: validationHook as never })
   app.openAPIRegistry.registerComponent('securitySchemes', 'apiKey', {
     type: 'http',
     scheme: 'bearer',
@@ -259,7 +262,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps()) {
     if (!on) {
       return c.json(errorBody('UNAVAILABLE', '提供を停止しています'), 503, { 'Cache-Control': 'no-store' })
     }
-    c.set('ctx', { db: c.env.DB })
+    c.set('ctx', { db: c.env.DB, originPdf: c.env.ORIGIN_PDF })
     await next()
   })
 

@@ -1,28 +1,15 @@
-// まち比べ（/compare・/compare/<問い>）の値。東京都の市区町村（島しょを含む）について、全部の問いの値を一度に組む。
-// 決算状況調（web の D1 の local_finance）と人口（population）は1回の SELECT ずつ、分野の額は api の list_expenditures にまとめて聞く。
-// 頁は CDN（ISR）に置くので、ここを通るのは1時間に1回ほど
+// まち比べ（apps/samples の /compare・/compare/<問い>）の地図のデータ。東京都の市区町村（島しょを含む）について、全部の問いの値を一度に組む。
+// 決算状況調（web の D1 の local_finance）と人口（population）は1回の SELECT ずつ、分野の額は api の list_expenditures に年度で絞って1回で聞く。
+// /data/compare-map.json（routes/data/compare-map.json.ts）が返し、CDN（ISR）に置くので、ここを通るのは1時間に1回ほど
 import { PREFECTURE_MAPS } from '../jurisdiction/map.generated'
 import { jurisdictionPath } from '../jurisdiction/path'
-import { FIELD_OF_QUESTION, QUESTIONS } from '../compare/questions'
+import { FIELD_OF_QUESTION, QUESTIONS, type CompareMap, type MapTown } from '@fudoki/fiscal/compare'
 import { loadFieldTotals, type FieldTotals } from './compare'
 import type { Population } from '../jurisdiction/types'
 import type { Env } from './env'
 import { logError } from './log'
 import { readPopulations } from './population'
 
-export type MapTown = {
-  code: string
-  name: string
-  path: string
-  /** タイルの列・行。島しょは本土の下の段に並べる */
-  col: number
-  row: number
-  pop: number | null
-  /** 問いの slug ごとの値。無いもの（未収録）は null */
-  values: Record<string, number | null>
-}
-/** partial は一部を読めなかった（D1 の決算・人口、api の失敗）印。その頁は CDN に置かない */
-export type CompareMap = { prefecture: string; cols: number; rows: number; year: number | null; towns: MapTown[]; partial: boolean }
 
 const PREFECTURE = PREFECTURE_MAPS.find((m) => m.code === '13')!
 
@@ -30,9 +17,6 @@ const FINANCE_SQL =
   'SELECT jurisdiction_code, fiscal_year, expenditure_total_yen, local_bond_balance_yen, fund_balance_yen, current_balance_ratio, real_balance_yen FROM local_finance ' +
   'WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)) AND fiscal_year = (SELECT max(fiscal_year) FROM local_finance WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)))'
 type FinanceRow = { jurisdiction_code: string; fiscal_year: number; expenditure_total_yen: number | null; local_bond_balance_yen: number | null; fund_balance_yen: number | null; current_balance_ratio: number | null; real_balance_yen: number | null }
-
-// list_expenditures は1回に10資料まで
-const VERSIONS_PER_CALL = 10
 
 /** 読めなければ null（D1 の無い手元は空の配列） */
 async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | null> {
@@ -46,22 +30,15 @@ async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | nu
   }
 }
 
-/** year 年度の決算（一般会計）の分野の額。収録の無い資料は入らない。api を読めなかった束があれば failed */
+/** year 年度の決算（一般会計）の分野の額。収録の無い資料は入らない。api を読めなければ failed */
 async function loadFields(env: Env, codes: string[], year: number): Promise<{ totals: Map<string, FieldTotals>; failed: boolean }> {
-  const out = new Map<string, FieldTotals>()
-  let failed = false
-  const chunks = Array.from({ length: Math.ceil(codes.length / VERSIONS_PER_CALL) }, (_, i) => codes.slice(i * VERSIONS_PER_CALL, (i + 1) * VERSIONS_PER_CALL))
-  await Promise.all(
-    chunks.map(async (chunk) => {
-      const versions = chunk.map((code) => ({ code, year, kind: 'settlement' as const }))
-      const totalsOf = await loadFieldTotals(env, versions).catch((e) => (logError(e), (failed = true), () => undefined))
-      for (const v of versions) {
-        const t = totalsOf(v)
-        if (t) out.set(v.code, t)
-      }
-    }),
-  )
-  return { totals: out, failed }
+  try {
+    const all = await loadFieldTotals(env, year)
+    return { totals: new Map(codes.flatMap((c) => (all.has(c) ? [[c, all.get(c)!] as const] : []))), failed: false }
+  } catch (e) {
+    logError(e)
+    return { totals: new Map(), failed: true }
+  }
 }
 
 const per = (yen: number | null | undefined, pop: number | null) => (yen == null || !pop ? null : yen / pop)
@@ -103,3 +80,20 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
   })
   return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null || failed }
 }
+
+/** /data/compare-map.json の応答。ISR（void.config.ts の revalidate）に1時間置く。一部を読めなかった応答・読めなかった 502 は x-revalidate: 0 と no-store にして
+ * CDN に残さない（直ったあとも1時間欠けたまま出続けるため。web のほかの応答と同じく x-revalidate で決め、Cache-Control も揃える） */
+export async function compareMapResponse(env: Env): Promise<Response> {
+  const json = { 'Content-Type': 'application/json; charset=utf-8' }
+  const uncached = { 'Cache-Control': 'no-store', 'x-revalidate': '0' }
+  try {
+    const map = await loadCompareMap(env)
+    return new Response(JSON.stringify(map), { headers: { ...json, ...(map.partial ? uncached : { 'Cache-Control': `public, max-age=${MAP_TTL}`, 'x-revalidate': String(MAP_TTL) }) } })
+  } catch (e) {
+    logError(e)
+    return new Response(JSON.stringify({ error: { code: 'UNAVAILABLE', message: 'まち比べのデータを組めませんでした' } }), { status: 502, headers: { ...json, ...uncached } })
+  }
+}
+
+/** 地図のデータを置く秒数（void.config.ts の revalidate と同じ） */
+const MAP_TTL = 3600

@@ -4,7 +4,7 @@
 
 ## tool
 
-- `list_jurisdictions`: 自治体ごとの `evaluations`（`evaluation_id`・`fiscal_year`）を返す。収録の有無と ID はここで確かめる。
+- `list_evaluations`: 自治体ごとの事業評価の年度（`evaluation_id`・`fiscal_year`）を返す。収録の有無と ID はここで確かめる。自治体コードは `list_jurisdictions` で引く。
 - `get_evaluation`: 1つの自治体・年度の事業評価と、評価シートの一覧（`next_page_token` でページ送り）。
 - `get_evaluation_sheet`: 評価シート1枚と、その指標・指標の値。
 - `search_evaluation_sheets`: 評価シートを年度（5年以内）・自治体・事業名・評価などで絞る。
@@ -15,7 +15,7 @@
 
 ## 手順
 
-1. `list_jurisdictions` で自治体コード（6桁）と、収録している事業評価の年度を確かめる。無ければ収録していないと答える（出典に無いとは言えない）。
+1. `list_jurisdictions` で自治体コード（6桁）を引き、`list_evaluations` で収録している事業評価の年度を確かめる。無ければ収録していないと答える（出典に無いとは言えない）。
 2. 事業名が分かれば `search_evaluation_sheets` の `where` で絞る（`contains` など）。一覧が要るなら `get_evaluation`。
 3. 事業の推移と評価を合わせて問われたら、評価シートは `search_evaluation_sheets` の `project_ids` に事業IDを渡して引く（シートの `project_ids` がつながった事業）。
 4. 指標や実績を問われたら `get_evaluation_sheet` で指標の値まで取る。前年度の列を対象年度として読まない。確かめられない値は推測せず不明とする。
