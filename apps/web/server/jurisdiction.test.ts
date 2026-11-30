@@ -15,7 +15,6 @@ import prefectures from '../../../packages/jurisdictions/prefectures.json'
 import registry from '../../../packages/jurisdictions/jurisdictions.json'
 import { TOPIC_SEGMENTS } from '../jurisdiction/path'
 import { appYears } from './app-data'
-import { withExtras, type Snapshot } from '../jurisdiction/app/data'
 
 const id = (n: number) => n.toString(16).padStart(64, '0')
 type Row = Record<string, unknown> & { node_id: string; fiscal_year: number }

@@ -23,8 +23,7 @@ export type YearData = {
 }
 /** 会計ごとの総額（款の和）。一般会計が先頭 */
 export type AccountTotal = { name: string; yen: number; amountMissing?: true }
-/** 1年度の頁のデータ。years は開いた年度の款項目、評価シートの数・事業の1頁目はその年度の分。
- * 自治体の頁の loader は最初の画面に要る分だけを読み（pending）、残り（YearExtras）は loader が defer で後から流し、画面が Suspense と use() で待って withExtras で足す */
+/** 1年度の頁のデータ。years は開いた年度の款項目、事業の1頁目はその年度の分（事業のタブの頁だけ） */
 export type Snapshot = {
   code: string
   name: string
@@ -41,26 +40,6 @@ export type Snapshot = {
   hasProjects?: boolean
   /** 事業の一覧の1頁目（listKey ごと） */
   lists: Record<string, ListPage>
-  /** 評価シートなど、最初の画面に要らない分（YearExtras）をまだ持たない */
-  pending?: true
-  /** 残り（YearExtras）を読めなかった */
-  failed?: true
-}
-
-/** 最初の画面に要らない、1年度の残りのデータ。評価シートの区分ごとの数と、事業の一覧（すべて・新しく始めた事業）の1頁目 */
-export type YearExtras = {
-  hasProjects: boolean
-  lists: Record<string, ListPage>
-}
-
-/** 頁のデータに残り（YearExtras）を足す */
-export function withExtras(d: Snapshot, x: YearExtras): Snapshot {
-  const { pending: _, ...rest } = d
-  return {
-    ...rest,
-    hasProjects: d.hasProjects ?? x.hasProjects,
-    lists: { ...x.lists, ...d.lists },
-  }
 }
 
 export type Field = DomainFrame & { yen: number }
@@ -92,7 +71,6 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
   const mokuRows: ProjRow[] = y.kan
     .flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => ({ id: `moku:${m.id}`, fy: year, name: m.name, dept: null, path: [k.name, o.name, m.name], subject: m.id, yen: m.yen, started: null, ended: null, details: [] }))))
     .sort((a, b) => b.yen - a.yen)
-  const top = d.hasProjects ? (page('all')?.rows ?? []) : d.hasProjects === false ? mokuRows.slice(0, 10) : []
   // NEW はその年度に始めた事業（予算書に新しく出てきた事業）だけ
   const isNew = (p: Pick<ProjRow, 'started'>) => p.started === year
   // やめた事業は前の年度で終えた事業（DB の事業の終えた年度）だけ
@@ -113,12 +91,7 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
     page,
     /** まだ分からないときは undefined */
     hasProjects: d.hasProjects,
-    /** 評価シートなどをまだ読んでいない */
-    pending: !!d.pending,
-    /** 評価シートなどを読めなかった */
-    failed: !!d.failed,
     /** お金のかかる事業（1頁目） */
-    top,
     mokuRows,
     isNew,
     isEnded,

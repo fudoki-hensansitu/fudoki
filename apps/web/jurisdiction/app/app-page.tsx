@@ -68,7 +68,7 @@ import { Chip } from '../chip'
 import { MyTownBadge } from '../my-town-badge'
 import type { Question, QuestionFeed } from '../questions/types'
 import { Title, titleVariants } from '@/components/ui/title'
-import { withExtras, yearView, type AccountTotal, type Proj, type Snapshot, type YearExtras, type YearView } from './data'
+import { yearView, type AccountTotal, type Proj, type Snapshot, type YearView } from './data'
 import { fieldSubjects, listKey, listPage, projectLatest, projectLinks, type ListPage, type ListQuery, type ProjectFull } from './api'
 import { ClientSuspense, FAILED, Resources, type Loaded } from './resource'
 import { Amt, yenParts } from './amount'
@@ -97,7 +97,7 @@ const perHead = (y: number, pop: number) => {
 const r = (y: number) => `R${y - 2018}`
 
 // ---------- 選んだもの（詳細） ----------
-type Ctx = { d: Snapshot; page: PageData; years: number[]; v: YearView; res: Resources; /** 事業の頁へ移る */ openProject: (id: string) => void; go: Go; openField: (id: string) => void; /** 予算・決算のタブの頁で loader が読んだ流れ */ flow?: PageFlow; /** 予算・決算のタブの頁なのに流れを読めなかった（API に繋がらなかった） */ flowFailed: boolean; /** 流れの会計を変える（?account= の頁へ移る） */ pickAccount: (account: string) => void; /** loader が defer で渡す流れの節 */ setsu?: Promise<MokuBreakdowns>; /** loader が defer で渡す残り（評価シート・お金のかかる事業）。useFullView が use() で待つ */ extras?: Promise<YearExtras>; prevFieldSubjects?: Record<string, string[]>; /** 年度を移る（タブの見出しの年度の切り替え） */ setYear: (y: number) => void; /** 年度の頁の URL（今のタブのまま） */ yearHref: (y: number) => string }
+type Ctx = { d: Snapshot; page: PageData; years: number[]; v: YearView; res: Resources; /** 事業の頁へ移る */ openProject: (id: string) => void; go: Go; openField: (id: string) => void; /** 予算・決算のタブの頁で loader が読んだ流れ */ flow?: PageFlow; /** 予算・決算のタブの頁なのに流れを読めなかった（API に繋がらなかった） */ flowFailed: boolean; /** 流れの会計を変える（?account= の頁へ移る） */ pickAccount: (account: string) => void; /** loader が defer で渡す流れの節 */ setsu?: Promise<MokuBreakdowns>; prevFieldSubjects?: Record<string, string[]>; /** 年度を移る（タブの見出しの年度の切り替え） */ setYear: (y: number) => void; /** 年度の頁の URL（今のタブのまま） */ yearHref: (y: number) => string }
 /** 文脈に添える、開いている事業の評価シートの数の上限（文脈の長さの上限に収める） */
 const DETAIL_SOURCES = 3
 /** 開いている事業を、アシスタントに渡す文脈の行にする。金額は at（無ければ事業が持つ年度と資料）のもの */
@@ -115,24 +115,6 @@ function describeProject(p: Loaded<ProjectFull> | undefined, at?: { year: number
 
 const AppContext = React.createContext<Ctx>(null!)
 const useApp = () => React.useContext(AppContext)
-const extrasKeyOf = (d: Snapshot) => `extras:${d.code}:${d.year}`
-
-/** 評価シート・お金のかかる事業・新しく始めた事業を足した年度の見方。loader が defer で渡す残りを use() で待つので、Full（ClientSuspense）の中で呼ぶ。
- * 読めなかったら止めずに failed を立てる（画面が「読み込めませんでした」を出す） */
-function useFullView(): YearView {
-  const { d, v, res, extras, prevFieldSubjects } = useApp()
-  const x = d.pending ? React.use(res.get(extrasKeyOf(d), () => extras ?? Promise.reject(new Error('残りが渡されていない')))) : undefined
-  // 残りに入っている事業の一覧の1頁目は、一覧の key で置き場に入れる（一覧が読み直さない）
-  if (x && x !== FAILED) for (const [k, page] of Object.entries(x.lists)) if (!res.peek(k)) res.set(k, page)
-  return React.useMemo(() => (x === undefined ? v : yearView(x === FAILED ? { ...d, failed: true } : withExtras(d, x), prevFieldSubjects)), [x, d, v, prevFieldSubjects])
-}
-function FullView({ children }: { children: (v: YearView) => React.ReactNode }) {
-  return children(useFullView())
-}
-/** 残り（defer）を待って描く部分。待つあいだと、サーバーの描画・hydration のあいだは fallback */
-const Full = ({ fallback, children }: { fallback: React.ReactNode; children: (v: YearView) => React.ReactNode }) => (
-  <ClientSuspense fallback={fallback}><FullView>{children}</FullView></ClientSuspense>
-)
 
 // ---------- 小さな部品 ----------
 function FieldIcon({ id, className }: { id: string; className?: string }) {
@@ -681,7 +663,7 @@ function FieldMenu({ v, fields, setFields }: { v: YearView; fields: string[]; se
 }
 
 function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter: string; setFilter: (f: string) => void; /** 選んだ分野（空はすべて） */ fields: string[]; setFields: (f: string[]) => void; /** 探す語（URL の ?q=） */ q: string; setQ: (q: string) => void }) {
-  const { d, v, res } = useApp()
+  const { v, res } = useApp()
   // 入力は少し待ってから絞る（打つたびに API を呼ばない）。待つあいだと読むあいだは前の一覧を出したまま
   const [text, setText] = React.useState(q)
   // 戻る・URL から語が変わったら入力欄も合わせる
@@ -720,13 +702,13 @@ function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter
         <Input value={text} onChange={(e) => onText(e.target.value)} placeholder="事業名・担当の課で探す" className="h-9 rounded-full pl-9" aria-label="事業を探す" />
       </div>
       <div className="flex min-w-0 items-center gap-2">
-        {/* メニューは分野と同じくいつも出す。新しく始める・やめたは残り（defer）が届き、前の年度と比べられるときだけ選べる */}
-        <Full fallback={<KindMenu v={v} filter={filter} setFilter={setFilter} />}>{(v) => <KindMenu v={v} filter={filter} setFilter={setFilter} />}</Full>
+        {/* メニューは分野と同じくいつも出す。新しく始める・やめたは事業の収録があり、前の年度と比べられるときだけ選べる */}
+        <KindMenu v={v} filter={filter} setFilter={setFilter} />
         <FieldMenu v={v} fields={fields} setFields={setFields} />
       </div>
-      {/* 事業の収録があるかは、事業のタブの頁なら loader が渡し、他のタブの頁（スマホで横に並ぶ事業のタブ）では残り（defer）で届く。
-          事業の頁は一覧を読まないので、閉じて事業のタブの頁の loader が届くまでは読み込み中を出す（「事業が無い」と取り違えない） */}
-      {v.hasProjects === undefined && !d.pending ? <RowsSkeleton /> : v.hasProjects === undefined ? <Full fallback={<RowsSkeleton />}>{(v) => (v.failed && v.hasProjects === undefined ? <LoadFailed /> : body(v))}</Full> : body(v)}
+      {/* 事業の収録があるかと一覧の1頁目は、事業のタブの頁の loader が渡す。他のタブの頁（スマホで横に並ぶ事業のタブ）と、
+          閉じた事業の頁からは、事業のタブへ移って loader が届くまで読み込み中を出す（「事業が無い」と取り違えない） */}
+      {v.hasProjects === undefined ? <RowsSkeleton /> : body(v)}
     </div>
   )
 }
@@ -932,8 +914,7 @@ const projectOfPath = () => {
 /** 事業の頁の URL の段 */
 const projectSegment = (id: string) => `projects/${encodeURIComponent(id)}`
 
-export function AppPage({ res, data, snapshot: base, flow, extras: extrasProp, setsu, sitekey, initialProject, initialProjectFull, initialTab, questions: questionsProp }: { /** 頁のデータの置き場。Suspense の外で作って渡す（初めて描く前に止まると、中で作った state は捨てられて読み直しが繰り返される） */ res: Resources; data: PageData; /** 開いた年度の頁のデータ。年度・タブを移ると loader が読み直して渡す */ snapshot: Snapshot; flow?: PageFlow; /** loader が defer で渡す残り（評価シート・お金のかかる事業・新しく始めた事業） */ extras?: Promise<YearExtras>; /** loader が defer で渡す流れの節 */ setsu?: Promise<MokuBreakdowns>; sitekey: string; /** 事業の頁（/2026/projects/<project_id>）で開いた事業 */ initialProject?: string; /** 事業の頁で loader が読んだ事業の中身（サーバーでも事業の頁を描く） */ initialProjectFull?: ProjectFull; initialTab?: TabKey; /** 「気になる」のタブの頁で loader が読んだ問い */ questions?: QuestionFeed }) {
-  // 最初の画面に要らない分（評価シート・お金のかかる事業・新しく始めた事業）は loader が defer で流し、使う部分が Full（Suspense と use()）で待つ
+export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initialProject, initialProjectFull, initialTab, questions: questionsProp }: { /** 頁のデータの置き場。Suspense の外で作って渡す（初めて描く前に止まると、中で作った state は捨てられて読み直しが繰り返される） */ res: Resources; data: PageData; /** 開いた年度の頁のデータ。年度・タブを移ると loader が読み直して渡す */ snapshot: Snapshot; flow?: PageFlow; /** loader が defer で渡す流れの節 */ setsu?: Promise<MokuBreakdowns>; sitekey: string; /** 事業の頁（/2026/projects/<project_id>）で開いた事業 */ initialProject?: string; /** 事業の頁で loader が読んだ事業の中身（サーバーでも事業の頁を描く） */ initialProjectFull?: ProjectFull; initialTab?: TabKey; /** 「気になる」のタブの頁で loader が読んだ問い */ questions?: QuestionFeed }) {
   const d = base
   const vision = data.vision?.text
   const emblem = data.emblem?.src ?? null
@@ -1178,7 +1159,7 @@ export function AppPage({ res, data, snapshot: base, flow, extras: extrasProp, s
           </div>
           </div>
           {v ? (
-            <AppContext.Provider value={{ d, page: data, years, v, res, openProject, go, openField, flow, flowFailed, pickAccount, setsu, extras: extrasProp, prevFieldSubjects, setYear, yearHref }}>
+            <AppContext.Provider value={{ d, page: data, years, v, res, openProject, go, openField, flow, flowFailed, pickAccount, setsu, prevFieldSubjects, setYear, yearHref }}>
               {projectPage ? (
                 <div key={projectPage} className="pt-6"><ProjectPage id={projectPage} /></div>
               ) : (
