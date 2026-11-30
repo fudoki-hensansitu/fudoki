@@ -90,7 +90,7 @@ flowchart LR
   index は `(sha256, page)`。`page_id` に unique の検査を付ける。タイトルと公式の URL は今と同じく `evaluation_origin`・`budget_proposal_origin` から引く。
 - 対象は D1 の `evaluation_origin`・`budget_proposal_origin` にある出典だけにする（marts で出典の表と結ぶ）。取り込みの宣言（`origins.json`）のある自治体の分だけになり、今の `source-text:save` の対象（選定の全件）より狭くなる。api の照合は今も D1 の出典の記録を要るので、アシスタントが読める範囲は変わらない。同じ sha256 が評価とプレスの両方にあるときは、sha256 ごとに1つにまとめる。
 - 1行は最大 12,000字×3バイトで約 36KB になり、`sync_d1.py` の1文の上限 `MAX_STATEMENT_BYTES`（60,000バイト。D1 の上限 100KB の内側）に収まる。
-- D1 に写すために手で直すもの: `serving/columns.py` の `MODELS`（marts の dir に `source` を足す）・`TABLES`・`PRIMARY_KEYS`・`INDEXES`、`serving/sync_d1.py` の `TABLE_ORDER`。そのうえで `serving:columns` が `columns.json` を作り直し、`serving:sync` がほかの表と同じく差分で D1 に写す。
+- D1 に写すために手で直すもの: `serving/columns.py` の `MODELS`（marts の dir に `source` を足す）・`TABLES`・`PRIMARY_KEYS`、`serving/sync_d1.py` の `TABLE_ORDER`、表と索引の migration（`apps/api/migrations`、ADR 0057）。そのうえで `serving:columns` が `columns.json` を作り直し、`serving:sync` がほかの表と同じく差分で D1 に写す。
 - 差分の同期は D1 の行を全列読み戻して比べ、1回の呼び出しで `READ_ROWS_PER_CALL`（4,000行）を読む。頁の文字では1回が百MB を超えうるので、`sync_d1.py` で表ごとに読み戻す行数を変えられるようにし、`source_page_text` は1回が数MB に収まる行数にする。
 
 ### api の公開と内部の区別

@@ -23,12 +23,11 @@ class SqliteStatement implements Statement {
 
 interface TableJson {
   primary_key: string
-  indexes: string[][]
   columns: { name: string; type: string; nullable?: boolean }[]
 }
 const TABLES = (columnsJson as unknown as { tables: Record<string, TableJson> }).tables
 
-/** columns.json の主キーと index で表を作る（D1 と同じ形）。 */
+/** apps/api/migrations を当てた D1 と同じ形の SQLite。 */
 export function testDb(): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
   // 表と索引は D1 と同じく migration から作る

@@ -17,8 +17,6 @@ class ColumnsTest(unittest.TestCase):
             self.assertEqual(set(names), set(descriptions[table]), table)
             self.assertIn(spec['primary_key'], names)
             self.assertFalse(next(c for c in spec['columns'] if c['name'] == spec['primary_key'])['nullable'])
-            for cols in spec['indexes']:
-                self.assertLessEqual(set(cols), set(names))
             for column in spec['columns']:
                 self.assertTrue(column['description'], f'{table}.{column["name"]} に description が無い')
                 self.assertEqual(column['description'], descriptions[table].get(column['name']))
@@ -42,13 +40,29 @@ class ColumnsTest(unittest.TestCase):
         self.assertIn('t.c', str(e.exception))
         self.assertEqual(columns.SQL_TYPES['number'], 'real')
 
-    def test_ddl(self):
-        spec = {'primary_key': 'id', 'indexes': [['a', 'b']],
-                'columns': [{'name': 'id', 'type': 'string'}, {'name': 'a', 'type': 'integer'},
-                            {'name': 'b', 'type': 'boolean'}]}
-        self.assertEqual(columns.create_table_sql('t', spec, 't__new'),
-                         'create table "t__new" (\n  "id" text primary key,\n  "a" integer,\n  "b" integer\n)')
-        self.assertEqual(columns.create_index_sql('t', spec), ['create index "t_a_b" on "t" (a, b)'])
+    def test_migrations_create_columns_json_tables(self):
+        """apps/api/migrations を素の SQLite に当てた表の列が columns.json と同じ（同期が止まらない）。"""
+        from serving import sync_d1
+
+        con = migrated()
+        tables = columns.load()
+        for name, spec in tables.items():
+            got = [list(r) for r in con.execute(f"select name, type, pk from pragma_table_info('{name}')")]
+            self.assertTrue(sync_d1.schema_matches(spec, got), f'{name}: migration の列が columns.json と違う')
+        con.close()
+
+
+def migrated():
+    """apps/api/migrations を名前の順に当てた SQLite（D1 と同じ）。"""
+    import sqlite3
+
+    con = sqlite3.connect(':memory:')
+    for path in sorted(MIGRATIONS.glob('*.sql')):
+        con.executescript(path.read_text(encoding='utf-8'))
+    return con
+
+
+MIGRATIONS = columns.PIPELINE.parent / 'apps/api/migrations'
 
 
 if __name__ == '__main__':
