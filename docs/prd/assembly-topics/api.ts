@@ -25,9 +25,9 @@ type Topic = {
   shares: {                      // 終わった直近3年度＋今年度
     fiscal_year: number          // 2025 は R7
     share: number                // 0〜1。論点の区間 ÷ その年度に論点へ振った区間
-    partial: boolean             // 今年度（途中）
+    partial: boolean             // 途中の年度（今年度か、取り込みが年度の途中から始まる年度）
   }[]
-  growth: number | null          // 終わった年度の最初と最後の差
+  growth: number | null          // 途中でない年度の最初と最後の差
   members: number                // 取り上げた議員の数
   seats: number | null           // 議会の定数。members が超えたら null
 }

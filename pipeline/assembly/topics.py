@@ -489,8 +489,10 @@ def emit_generation(code: str, chunks: list[Chunk], vectors: np.ndarray, found: 
 
 
 def grow(d1: D1, code: str) -> None:
-    settings = read_json(settings_path(code))
     _, generations = load_topics(code, require_names=True)
+    if not generations:
+        raise Invalid('論点がまだ無い。先に --init を流す')
+    settings = read_json(settings_path(code))
     _, speeches = read_minutes(d1, code)
     chunks = member_chunks(speeches)
     # 手続きの束に振れた区間は束ねに入れない（束ねても手続きの束に戻るだけ）
@@ -513,6 +515,9 @@ def trend_material(d1: D1, code: str) -> None:
     done, current = window_of(date.today())
     rows = [(r[0], fiscal_year_of(meetings[c.meeting_id].held_on)) for c, r in zip(chunks, result) if r]
     shares = shares_of(rows, (done, current))
+    # 取り込みが年度の途中から始まる年度は途中の年度として増減に使わない（api の partialYear と同じ）
+    started = min((m.held_on for m in meetings.values()), default=None)
+    done = [y for y in done if not started or started <= f'{y}-04-30']
     by_topic = {t['topic_id']: t for t in topics}
     flows = flows_of(meetings, speeches, chunks, result)
     stats = []

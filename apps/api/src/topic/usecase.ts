@@ -11,8 +11,8 @@ const notFound = (message: string) => new ApiError(404, 'NOT_FOUND', message)
 
 const TOPICS =
   'A topic is a group of council members\' speech chunks (about 300 characters each) whose vectors are close, grouped and named by AI from the council minutes (Fudoki\'s judgment). ' +
-  'shares are, per fiscal year, the topic\'s chunks divided by all chunks assigned to any topic that year (council members only; officials are not counted), over the last three finished fiscal years and the current one (partial). ' +
-  'growth is the difference between the first and last finished years. members counts council members who raised the topic in that window; seats is the council size. '
+  'shares are, per fiscal year, the topic\'s chunks divided by all chunks assigned to any topic that year (council members only; officials are not counted), over the last three finished fiscal years and the current one; partial marks a year with only part of its meetings (the current year, or a year before the minutes were ingested from its start). ' +
+  'growth is the difference between the first and last complete (not partial) years. members counts council members who raised the topic in that window; seats is the council size. '
 
 export const ListAssemblyTopicsInput = z.strictObject({
   jurisdiction_code: JurisdictionCode,

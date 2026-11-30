@@ -9,7 +9,7 @@ export const TopicId = z.string().regex(/^\d{6}:t\d{3,}$/).describe('論点の I
 export const YearShare = z.strictObject({
   fiscal_year: FiscalYear,
   share: z.number().min(0).max(1).describe('その年度にどれかの論点に振った議員の区間のうち、この論点の区間の割合'),
-  partial: z.boolean().describe('今年度（途中）'),
+  partial: z.boolean().describe('年度の途中までの数字（今年度か、会議録の取り込みが年度の途中から始まる年度）。growth には使わない'),
 })
 
 /** 論点。一覧・詳細・傾向で同じ形 */
@@ -20,7 +20,7 @@ export const Topic = z.strictObject({
   summary: z.string().describe('何が話されているかの2〜3文。AI が会議録から書いた'),
   domain: z.string().describe('分野（風土記の分野の id。bosai・fukushi・kyoiku など）'),
   shares: z.array(YearShare).describe('終わった直近3年度と今年度の発言の割合'),
-  growth: z.number().nullable().describe('終わった年度の最初と最後の割合の差。終わった年度が2つ未満なら空'),
+  growth: z.number().nullable().describe('途中でない（partial でない）年度の最初と最後の割合の差。そうした年度が2つ未満なら空'),
   members: z.int().min(0).describe('窓（終わった直近3年度と今年度）の中でこの論点を取り上げた議員の数'),
   seats: z.int().nullable().describe('議会の定数。members が定数を超えたら空'),
 })
@@ -62,7 +62,11 @@ export type TrendJson = z.infer<typeof TrendJson>
 
 export type Council = { jurisdiction_code: string; effective_on: string; seats: number; source_url: string }
 
-export type Window = { done: number[]; current: number }
+/** started は取り込んだ最初の会議の日。それより前に始まる年度は途中から（partial） */
+export type Window = { done: number[]; current: number; started?: string | null }
+
+/** 年度が途中までの数字か: 今年度か、取り込みが年度の最初の月より後から始まる年度 */
+const partialYear = (w: Window, y: number) => y === w.current || (!!w.started && w.started > `${y}-04-30`)
 
 /** 窓: 終わった直近3年度と今年度 */
 export function windowOf(today: string): Window {
@@ -95,7 +99,7 @@ export function statsOf(
 ): Topic {
   const years = [...window.done, window.current]
   const mine = new Map(counts.filter((c) => c.topic_id === row.topic_id).map((c) => [c.fiscal_year, c.n]))
-  const shares = years.map((y) => ({ fiscal_year: y, share: totals.get(y) ? (mine.get(y) ?? 0) / totals.get(y)! : 0, partial: y === window.current }))
+  const shares = years.map((y) => ({ fiscal_year: y, share: totals.get(y) ? (mine.get(y) ?? 0) / totals.get(y)! : 0, partial: partialYear(window, y) }))
   const done = shares.filter((s) => !s.partial && totals.get(s.fiscal_year))
   return {
     ...row,

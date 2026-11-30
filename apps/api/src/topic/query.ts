@@ -2,9 +2,9 @@
 // 集約をまたいで読むのはこのファイルだけ（docs/adr/0055-api-layers-per-aggregate.md）。
 import { roleOf, speakerOf } from '../assembly/domain'
 import { MEETING_TABLE, readMeetings, readPlenaryOfficialLabels, readSpeechesWithNext, SPEECH_TABLE, type SpeechRow } from '../assembly/repository'
-import councilsJson from '../assembly/councils.json'
 import type { Ctx } from '../shared/repository/db'
 import { seatsOn, statsOf, totalsOf, windowOf, windowStart, type Council, type FlowMeeting, type Topic, type TopicRow, type Window } from './domain'
+import councilsJson from './councils.json'
 import { CHUNK_TABLE, topicRange } from './repository'
 
 const COUNCILS = councilsJson.councils as Council[]
@@ -18,10 +18,10 @@ export const today = () => new Date().toISOString().slice(0, 10)
 
 type Count = { topic_id: string; fiscal_year: number; n: number }
 
-/** 自治体の全部の論点の、窓の中の年度ごとの区間の数と議員の数 */
-async function countsOf(ctx: Ctx, code: string, w: Window): Promise<{ counts: Count[]; members: Map<string, number> }> {
+/** 自治体の全部の論点の、窓の中の年度ごとの区間の数と議員の数、取り込んだ最初の会議の日 */
+async function countsOf(ctx: Ctx, code: string, w: Window): Promise<{ counts: Count[]; members: Map<string, number>; started: string | null }> {
   const [lo, hi] = topicRange(code)
-  const [counts, members] = await ctx.db.batch([
+  const [counts, members, first] = await ctx.db.batch([
     ctx.db
       .prepare(
         `SELECT c."topic_id" AS topic_id, ${FISCAL_YEAR} AS fiscal_year, COUNT(*) AS n FROM ${CHUNK_TABLE} c JOIN ${MEETING_TABLE} m ON m."meeting_id" = c."meeting_id" WHERE c."topic_id" >= ? AND c."topic_id" < ? AND m."held_on" >= ? GROUP BY c."topic_id", fiscal_year`
@@ -32,8 +32,10 @@ async function countsOf(ctx: Ctx, code: string, w: Window): Promise<{ counts: Co
         `SELECT c."topic_id" AS topic_id, COUNT(DISTINCT s."member_name") AS n FROM ${CHUNK_TABLE} c JOIN ${MEETING_TABLE} m ON m."meeting_id" = c."meeting_id" JOIN ${SPEECH_TABLE} s ON s."meeting_id" = c."meeting_id" AND s."seq" = c."seq" WHERE c."topic_id" >= ? AND c."topic_id" < ? AND m."held_on" >= ? GROUP BY c."topic_id"`
       )
       .bind(lo, hi, windowStart(w)),
+    ctx.db.prepare(`SELECT MIN("held_on") AS started FROM ${MEETING_TABLE} WHERE "jurisdiction_code" = ?`).bind(code),
   ])
   return {
+    started: (first!.results[0] as { started: string | null } | undefined)?.started ?? null,
     counts: (counts!.results as Count[]).map((c) => ({ ...c, fiscal_year: Number(c.fiscal_year), n: Number(c.n) })),
     members: new Map((members!.results as { topic_id: string; n: number }[]).map((r) => [r.topic_id, Number(r.n)])),
   }
@@ -41,8 +43,8 @@ async function countsOf(ctx: Ctx, code: string, w: Window): Promise<{ counts: Co
 
 /** 論点に数字を付ける。窓に区間の無い論点は外す */
 export async function withStats(ctx: Ctx, code: string, rows: TopicRow[], on = today()): Promise<Topic[]> {
-  const w = windowOf(on)
-  const { counts, members } = await countsOf(ctx, code, w)
+  const { counts, members, started } = await countsOf(ctx, code, windowOf(on))
+  const w = { ...windowOf(on), started }
   const totals = totalsOf(counts)
   const seats = seatsOn(COUNCILS, code, on)
   const present = new Set(counts.map((c) => c.topic_id))
