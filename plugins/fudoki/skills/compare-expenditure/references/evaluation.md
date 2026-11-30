@@ -9,7 +9,7 @@
 - `get_evaluation_sheet`: 評価シート1枚と、その指標・指標の値。
 - `search_evaluation_sheets`: 評価シートを年度（5年以内）・自治体・事業名・評価などで絞る。
 - `search_projects`: 予算書・決算書の事業を年度をまたいでつないだ事業の年度を、年度・自治体・名前などで絞る（予算書・決算書に事業の内訳がある自治体）。新しく始めた・やめた事業は事業の `first_year`・`last_year`（`*_kind` が `confirmed` のもの）で分かる。
-- `get_project`: 事業1つの年度ごとの当初予算額・支出済額と、直下の事業。
+- `get_project`: 事業1つの年度ごとの当初予算額・支出済額。直下の事業は `search_projects` の `parent_project_id` で引く。
 
 `fiscal_year` は西暦の整数。事業評価では評価された実績の年度。
 

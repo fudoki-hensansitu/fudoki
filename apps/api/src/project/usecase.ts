@@ -40,7 +40,7 @@ const searchDescription =
   `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_LIST} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_BINDS}.`
 
 const getDescription =
-  'Return one project by project_id: its years and child projects. ' +
+  'Return one project by project_id and its years. Child projects are not included: find them with search_projects (where parent_project_id eq [this project_id]). ' +
   'Evaluation sheets are not included: find them with search_evaluation_sheets (project_ids [this project_id]). ' +
   'first_year_kind before_coverage means the previous year is not covered, so the project may be older; last_year_kind latest means it is in the latest covered year, unknown means the next year is not covered. ' +
   PROJECTS
