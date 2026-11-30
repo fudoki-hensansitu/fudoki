@@ -459,16 +459,17 @@ def init(d1: D1, code: str, redo: bool) -> None:
     settings['min_score'] = round(float(np.quantile(best, settings['score_quantile'])), 4)
     for old in (TOPICS_DIR / code).glob('*-*.json') if redo else []:
         old.unlink()
-    write_json(settings_path(code), settings)
     emit_generation(code, chunks, vectors, found, start=1)
+    write_json(settings_path(code), settings)
     print(f'束 {len(found)}、束に入らない区間 {float((labels < 0).mean()):.0%}。類似度の下限 {settings["min_score"]}', flush=True)
 
 
 def emit_generation(code: str, chunks: list[Chunk], vectors: np.ndarray, found: list[tuple[np.ndarray, np.ndarray]], start: int) -> None:
     day = date.today().isoformat()
-    if (TOPICS_DIR / code / f'topics-{day}.json').exists():
-        # 同じ日に2回足すと前の回を上書きし、その回の論点の区間が消える
-        raise Invalid(f'{code}: 今日の回（topics-{day}.json）がもうある。足すのは翌日にする')
+    # 同じ日に2回足すと前の回を上書きし、その回の論点の区間が消える。書く前に今日の回の置き場が空いているかを見る
+    taken = [f.name for f in (TOPICS_DIR / code / f'topics-{day}.json', TOPICS_DIR / code / f'centroids-{day}.json') if f.exists()]
+    if taken:
+        raise Invalid(f'{code}: 今日の回（{"・".join(taken)}）がもうある。足すのは翌日にする')
     names, centroids, material = [], {}, []
     for n, (center, idx) in enumerate(found, start):
         tid = f'{code}:t{n:03d}'
