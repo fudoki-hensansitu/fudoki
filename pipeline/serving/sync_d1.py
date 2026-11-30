@@ -450,7 +450,9 @@ def diff_table(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, d
     key = spec['primary_key']
     cols = ', '.join(f'"{n}"' for n in names)
     where = and_where('', scope) if scope else ''
-    d1_scope = f' and {scope}' if scope else ''
+    # D1 では自治体の条件に + を付けて自治体の索引を使わせず、主キーの範囲で読む。索引を使うと文ごとに範囲の外も含めて
+    # その自治体の行を全部読み（63自治体で project の1文が約41万行）、D1 が溢れて本番の頁が 502 になった（11-30）
+    d1_scope = f' and +{scope}' if scope else ''
     ranges = key_ranges(con, name, key, where)
     per_call = max(1, READ_ROWS_BY_TABLE.get(name, READ_ROWS_PER_CALL) // range_rows_of(name))
     diff = TableDiff()
