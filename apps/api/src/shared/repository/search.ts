@@ -68,7 +68,6 @@ export function buildWhere(
       throw invalid(`${column} の prefix・suffix・contains は escape 後に ${MAX_GLOB_BYTES} バイト以内にしてください（* ? [ は 3 バイトになります）`)
     bind(column, 'GLOB', pattern)
   }
-  const byJurisdiction = where?.jurisdiction_code?.eq !== undefined
   for (const [column, cond] of Object.entries(where ?? {})) {
     if (cond === undefined) continue
     const type = t.types.get(column)
@@ -83,11 +82,7 @@ export function buildWhere(
       bind(column, '=', cond.eq ? 1 : 0)
       continue
     }
-    // 自治体で絞るときは、IS NULL を索引で引かせない（+）。統計の無い SQLite（D1）は IS NULL を等号と同じに見積もるので、事業の一覧
-    // （自治体の eq と parent_project_id の is_null）で親の索引を選び、全国の親の無い事業を読んでから自治体を絞っていた（狛江 R7 で
-    // 58,744 行 → 18,024 行、2026-11-30 に本番 D1 で計測）。自治体で絞らないときは、IS NULL の索引が唯一の手掛かりなので残す
-    // （外すと project を全部なめる）
-    if (cond.is_null !== undefined) parts.push(`${byJurisdiction ? '+' : ''}"${column}" IS ${cond.is_null ? '' : 'NOT '}NULL`)
+    if (cond.is_null !== undefined) parts.push(`"${column}" IS ${cond.is_null ? '' : 'NOT '}NULL`)
     if (type === 'string' || type === 'integer') {
       list('eq', false)
       list('not_eq', true)
