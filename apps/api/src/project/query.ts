@@ -1,13 +1,12 @@
 // 事業の集約の read model。事業・事業の年度の表は外部キーだけを持ち、名前・会計・款項目・科目・金額は
 // 歳出の集約の内訳（expenditure_detail）とその科目・根から JOIN で引く。集約をまたいで読むのはこのファイルだけ
-// （docs/adr/0055-api-layers-per-aggregate.md）。事業・年度・直下の事業は1つの batch（トランザクション）で読む。
+// （docs/adr/0055-api-layers-per-aggregate.md）。事業と年度は1つの batch（トランザクション）で読む。
 // 評価シートは別の集約なので返さない（事業の ID で評価シートの検索から引く）。
 import { z } from 'zod'
 import { ApiError, MAX_BINDS } from '../shared/domain'
 import { COFOG_CODE_COLUMNS, columnsOf, described, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { MAX_CHILDREN } from './domain'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 
 // 事業・事業の年度の表は外部キーだけを持ち、名前・会計・款項目・科目・金額は指した内訳（expenditure_detail）から、
@@ -176,22 +175,20 @@ export type ProjectYearRow = z.infer<typeof ProjectYearRow>
 
 const Y = PROJECT_YEAR_TABLE
 
-/** 事業と、その年度・直下の事業 */
-export async function getProject(ctx: Ctx, input: { project_id: string }): Promise<{ project: ProjectRow; years: ProjectYearRow[]; children: ProjectRow[] }> {
+/** 事業と、その年度。直下の事業は search_projects の parent_project_id で引く */
+export async function getProject(ctx: Ctx, input: { project_id: string }): Promise<{ project: ProjectRow; years: ProjectYearRow[] }> {
   const { db } = ctx
   const id = input.project_id
-  const [root, years, children] = await db.batch([
+  const [root, years] = await db.batch([
     db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ?`).bind(id),
     db.prepare(`SELECT ${Y.selectList} FROM ${Y.table} WHERE "project_id" = ? ORDER BY "fiscal_year"`).bind(id),
-    db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "parent_project_id" = ? ORDER BY "name", "project_id" LIMIT ?`).bind(id, MAX_CHILDREN),
   ])
   const r = root!.results[0]
   if (!r) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
   return {
     project: toRow(PROJECT_COLUMNS, r),
     years: years!.results.map((y) => toRow(Y.columns, y)),
-    children: children!.results.map((c) => toRow(PROJECT_COLUMNS, c)),
-  } as { project: ProjectRow; years: ProjectYearRow[]; children: ProjectRow[] }
+  } as { project: ProjectRow; years: ProjectYearRow[] }
 }
 
 /** 事業の年度を探す。条件には事業の始め・終え・親も使える（検索の中で事業と JOIN する）。行の事業は projects で返す */
