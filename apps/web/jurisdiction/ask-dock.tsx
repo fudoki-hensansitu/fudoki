@@ -340,7 +340,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     openAsk: () => restart(),
     openSession: start,
     describe,
-  }), [preset])
+  }))
   const connect = async () => {
     if (!connectRef.current) throw new Error('会話を始められませんでした')
     // 待つ間に別の問いを開いたら、その会話には付けない

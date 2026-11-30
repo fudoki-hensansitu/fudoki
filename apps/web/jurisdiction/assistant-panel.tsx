@@ -1,8 +1,7 @@
-// 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（マーク・問い・打っては消す入力・例のカード）を、そのまちに絞って戻したもの。
+// 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、そのまちに絞って戻したもの。
 // 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
 import { BankIcon, ChartBarIcon, ListNumbersIcon, ScalesIcon } from '@phosphor-icons/react'
-import { Mark } from '../nav/brand'
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
@@ -67,10 +66,7 @@ export function AssistantPanel({ name, sitekey, context, onStart }: {
   const placeholder = useTypedPlaceholder(typed)
   return (
     <section aria-labelledby="assistant-title" className="mx-auto flex w-full max-w-3xl flex-col items-center py-10">
-      <div className="flex size-20 items-center justify-center rounded-full bg-accent">
-        <Mark className="size-10 text-primary" />
-      </div>
-      <Title size="h1" as="h2" id="assistant-title" className="mt-6 mb-8 text-center">
+      <Title size="h1" as="h2" id="assistant-title" className="mb-8 text-center">
         {name}の何が知りたいですか？
       </Title>
       <div className="w-full">
