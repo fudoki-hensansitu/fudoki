@@ -94,7 +94,7 @@ const boundary = {
       }
     }
     return {
-      Literal: (node) => typeof node.value === 'string' && node.parent?.type !== 'ImportDeclaration' && checkSql(node, node.value),
+      Literal: (node) => typeof node.value === 'string' && checkSql(node, node.value),
       TemplateElement: (node) => checkSql(node, node.value.cooked ?? node.value.raw),
       Program(node) {
         if (from.kind === 'unplaced') context.report({ node, message: '置き場の決まっていないファイル。集約の中は domain・repository・query・usecase・routes、shared の中は domain・repository・usecase・http のどれかに置く' })
