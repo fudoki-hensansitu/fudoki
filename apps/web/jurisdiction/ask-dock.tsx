@@ -92,10 +92,16 @@ export interface AskHandle {
   openPreset: (question: string) => void
   /** 新しい会話で聞く欄を開く */
   openAsk: () => void
+  /** 頁の別の入力（入口の AI に聞く面）で始めた会話を、下の会話で開く */
+  openSession: (id: string, session: StoredSession) => void
+  /** 送るときに AI に渡す、見ている頁の説明 */
+  describe: () => string
 }
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle }: {
+export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true }: {
   name: string
+  /** 下の聞く欄を開いた状態で始めるか。頁の中に別の聞く欄がある入口の頁では閉じて始め、右下のボタンで開く */
+  startOpen?: boolean
   /** 入力欄と右下のボタンの文言。無ければ「name について質問」 */
   ask?: string
   /** 見ている頁の説明。無ければ「name の頁」（比べる頁のように、自治体の頁でないときに渡す） */
@@ -111,7 +117,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   preset?: (question: string) => PresetAnswer | undefined
   handle?: React.RefObject<AskHandle | null>
 }) {
-  const [open, setOpen] = React.useState(true)
+  const [open, setOpen] = React.useState(startOpen)
   // key は会話の画面を作り直す単位。作り置きの答えから始めた会話は、続けて聞いて server の会話ができると id だけが変わる
   // title は会話の見出し。最初に聞いた問いにする（頁の名前だと、どの会話も同じ見出しになる）
   const [chat, setChat] = React.useState<{ id: string; key: string; session: StoredSession; live: boolean; title: string }>()
@@ -334,7 +340,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       setQuote('')
     },
     openAsk: () => restart(),
-  }), [preset])
+    openSession: start,
+    describe,
+  }))
   const connect = async () => {
     if (!connectRef.current) throw new Error('会話を始められませんでした')
     // 待つ間に別の問いを開いたら、その会話には付けない
