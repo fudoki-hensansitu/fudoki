@@ -14,7 +14,7 @@ import type { ReceiptOgInput } from './og-receipt'
 import { yearView } from '../jurisdiction/app/data'
 import { perHeadParts } from '../home/per-head'
 import { appYears, loadFieldSubjects, loadYearSnapshot } from './app-data'
-import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, searchCatalog, type CatalogEntry } from './jurisdiction'
+import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, type CatalogEntry } from './jurisdiction'
 import { apiCall, FudokiApiError } from './fudoki-api'
 import { TAB_SLUGS } from '../jurisdiction/types'
 
@@ -141,8 +141,15 @@ const BROWSER_CACHE = 'public, max-age=300'
 /** 一覧の1件を、検索の候補の形にする */
 const toMapEntry = (e: CatalogEntry): MapEntry => ({ code: e.code, name: e.name, prefecture: e.prefecture, kind: jurisdictionKind(e.code, e.name), path: jurisdictionPath(e.code) })
 
-/** 町を探す（/api/jurisdictions?name=&cursor=）。決算を収録した自治体を名前で探し、api の頁送り（list_jurisdictions の page_token）のまま TOWN_PAGE 件ずつ返す。
- * 一覧を全部は読まない。next は続きの cursor（無ければ null）。?code= ならその自治体だけを配列で返す（うちのまちの名前を引く） */
+/** 名前で探す。名前の部分一致か都道府県名の頭の一致（api の list_jurisdictions の name と同じ）。名前がその語で始まる自治体を先に、あとはコード順 */
+function matchByName(entries: CatalogEntry[], q: string): CatalogEntry[] {
+  const name = q.normalize('NFKC')
+  const hit = name ? entries.filter((e) => e.name.includes(name) || e.prefecture.startsWith(name)) : entries
+  return hit.map((e) => ({ e, head: !name || e.name.startsWith(name) ? 0 : 1 })).sort((a, b) => a.head - b.head || a.e.code.localeCompare(b.e.code)).map((x) => x.e)
+}
+
+/** 町を探す（/api/jurisdictions?name=&cursor=）。決算を収録した自治体を名前で探し、TOWN_PAGE 件ずつ返す。
+ * 全国の一覧（catalog、同じ isolate で1分使い回す）から web で絞る。next は続きの cursor（読んだ件数。無ければ null）。?code= ならその自治体だけを配列で返す（うちのまちの名前を引く） */
 export async function jurisdictionSearchResponse(env: Env, request: Request): Promise<Response> {
   try {
     await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)
@@ -155,12 +162,17 @@ export async function jurisdictionSearchResponse(env: Env, request: Request): Pr
     const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
     // 決算が一般会計の外にしか無い自治体は、頁に年度が無いので出さない
     const shown = (e: CatalogEntry) => e.settlementYears.length > 0
-    if (code !== null) return json((await searchCatalog(env, { code, pageSize: 1 })).entries.filter(shown).map(toMapEntry))
-    const page = await searchCatalog(env, { ...(q ? { name: q } : {}), pageSize: TOWN_PAGE, ...(cursor ? { pageToken: cursor } : {}) })
-    return json({ entries: page.entries.filter(shown).map(toMapEntry), next: page.next })
+    if (code !== null) {
+      const entry = await loadCatalogEntry(env, code)
+      return json(entry && shown(entry) ? [toMapEntry(entry)] : [])
+    }
+    if (cursor !== undefined && !/^\d+$/.test(cursor)) throw new HttpError(400, 'INVALID_ARGUMENT', '続きの印が古いか、形が違います')
+    const start = cursor === undefined ? 0 : Number(cursor)
+    const hits = matchByName((await catalog(env)).filter(shown), q)
+    const end = start + TOWN_PAGE
+    return json({ entries: hits.slice(start, end).map(toMapEntry), next: end < hits.length ? String(end) : null })
   } catch (e) {
     if (e instanceof HttpError) return errorResponse(e)
-    if (e instanceof FudokiApiError && e.status === 400) return errorResponse(new HttpError(400, 'INVALID_ARGUMENT', '続きの印が古いか、形が違います'))
     return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))
   }
 }

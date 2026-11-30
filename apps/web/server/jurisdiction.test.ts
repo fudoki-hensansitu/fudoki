@@ -45,19 +45,22 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
   return { fetch: async (req: Request) => {
     const url = new URL(req.url)
     const jurisdictions = [
-      { jurisdiction_code: code, name, prefecture_name: '東京都', population: [], evaluations: [], coverage: [2024, 2025].map((fiscal_year) => ({ fiscal_year, document_kind: 'settlement', accounts: [{ account_name: '一般会計' }] })) },
-      { jurisdiction_code: '131016', name: '千代田区', prefecture_name: '東京都', population: [], evaluations: [], coverage: [] },
-      { jurisdiction_code: '130001', name: '東京都', prefecture_name: '東京都', population: [], evaluations: [], coverage: [] },
+      { jurisdiction_code: code, name, prefecture_name: '東京都', official_url: null },
+      { jurisdiction_code: '131016', name: '千代田区', prefecture_name: '東京都', official_url: null },
+      { jurisdiction_code: '130001', name: '東京都', prefecture_name: '東京都', official_url: null },
     ]
-    if (url.pathname === '/v1/jurisdictions') {
-      // 公開 REST と同じ絞り込み（名前の部分一致・コード・資料区分の収録）だけを真似る
-      const q = url.searchParams
-      const hits = jurisdictions.filter((j) => (!q.get('name') || j.name.includes(q.get('name')!)) && (!q.get('code') || j.jurisdiction_code === q.get('code')) && (!q.get('document_kind') || j.coverage.some((c) => c.document_kind === q.get('document_kind'))))
-      // page_size が1なら1件ずつ頁を送る（token は次の位置）
+    const expenditures = [2024, 2025].map((fiscal_year) => ({ jurisdiction_code: code, fiscal_year, document_kind: 'settlement', account_name: '一般会計' }))
+    // 公開 REST と同じ絞り込み（コード・都道府県・自治体）と頁送り（token は次の位置）だけを真似る
+    const q = url.searchParams
+    const page = <T,>(key: string, hits: T[]) => {
       const size = Number(q.get('page_size') ?? 100)
       const at = Number(q.get('page_token')?.replace('p', '') ?? 0)
-      return Response.json({ jurisdictions: hits.slice(at, at + size), next_page_token: at + size < hits.length ? `p${at + size}` : null })
+      return Response.json({ [key]: hits.slice(at, at + size), next_page_token: at + size < hits.length ? `p${at + size}` : null })
     }
+    if (url.pathname === '/v1/jurisdictions')
+      return page('jurisdictions', jurisdictions.filter((j) => (!q.get('code') || j.jurisdiction_code === q.get('code')) && (!q.get('prefecture_code') || j.jurisdiction_code.startsWith(q.get('prefecture_code')!))))
+    if (url.pathname === '/v1/expenditures') return page('expenditures', expenditures.filter((e) => !q.get('jurisdiction_code') || e.jurisdiction_code === q.get('jurisdiction_code')))
+    if (url.pathname === '/v1/evaluations') return page('evaluations', [])
     const one = url.pathname.match(/^\/v1\/jurisdictions\/(\d{6})$/)
     if (one) {
       const j = jurisdictions.find((x) => x.jurisdiction_code === one[1])
@@ -163,10 +166,11 @@ describe('自治体の検索（/api/jurisdictions）', () => {
     expect(hits.entries.map((h) => [h.name, h.path])).toEqual([['中野区', '/tokyo/nakano']])
     expect(hits.next).toBeNull()
     expect(await (await get('/api/jurisdictions?name=存在しない')).json()).toEqual({ entries: [], next: null })
-    // 続きの印は api の page_token としてそのまま渡す（1件目より後には当たる自治体が無い）
-    expect(await (await get('/api/jurisdictions?name=&cursor=p1')).json()).toEqual({ entries: [], next: null })
-    // 続きの印は api の page_token の形だけを通す
+    // 続きの印は読んだ件数（決算の収録のある自治体は1件だけなので、1件目より後には無い）
+    expect(await (await get('/api/jurisdictions?name=&cursor=1')).json()).toEqual({ entries: [], next: null })
+    // 続きの印は数だけを通す
     expect((await get('/api/jurisdictions?name=中野&cursor=a%2Fb')).status).toBe(400)
+    expect((await get('/api/jurisdictions?name=中野&cursor=p1')).status).toBe(400)
     expect((await get(`/api/jurisdictions?name=中野&cursor=${'a'.repeat(513)}`)).status).toBe(400)
     // うちのまちの名前はコードで引く。決算の収録の無い自治体は返さない
     expect(((await (await get('/api/jurisdictions?code=131148')).json()) as { name: string }[]).map((h) => h.name)).toEqual(['中野区'])

@@ -1,10 +1,11 @@
 // 歳出の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT } from '../shared/domain'
 import { DETAIL_TABLE, SUBJECT_TABLE } from '../shared/repository/columns'
 import { originPdf } from '../shared/repository/origin-pdf'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
 import { DetailRow, ExpenditureTotals, getLine, listExpenditures, LocationRow, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
 // --- 入力と出力（docs/prd/aggregate-api/dd.md）。search は表の行のまま平らに返す ---
@@ -48,13 +49,36 @@ export type SubjectSearchOutput = z.infer<typeof SubjectSearchOutput>
 export type DetailSearchOutput = z.infer<typeof DetailSearchOutput>
 
 
-const Version = z.strictObject({ jurisdiction_code: JurisdictionCode, fiscal_year: FiscalYear, document_kind: DocumentKind })
-export const ExpenditureListInput = z.strictObject({ versions: z.array(Version).min(1).max(10).describe('引く資料（自治体・年度・資料区分）') })
+export const UncoveredSource = z
+  .strictObject({ title: z.string(), url: z.string(), description: z.string() })
+  .meta({ id: 'UncoveredSource', description: '収録の無い年度で使える、風土記の外の統計の出典。' })
+
+export const UNCOVERED_SOURCES_HELP =
+  '収録の無い自治体・年度の決算を見たいときの、風土記の外の統計の出典（どの自治体でも同じ）。風土記はこの数字を取り込まない。' +
+  'どれも普通会計の決算で、事業（目）の単位は無く、風土記の一般会計とは範囲が違い合計も一致しない。当初予算と未公表の年度の数字は無い。'
+
+export const ExpenditureListInput = z.strictObject({
+  jurisdiction_code: JurisdictionCode.optional(),
+  fiscal_year: FiscalYear.optional(),
+  document_kind: DocumentKind.optional(),
+  account_name: z.string().min(1).max(MAX_TEXT).regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません').optional().describe('会計の名前（例: 一般会計）。完全一致。'),
+  page_size: pageSize(MAX_EXPENDITURE_PAGE_SIZE, DEFAULT_EXPENDITURE_PAGE_SIZE, 'expenditures'),
+  page_token: pageTokenOf('jurisdiction_code, fiscal_year, document_kind and account_name'),
+})
 export type ExpenditureListInput = z.output<typeof ExpenditureListInput>
-export const ExpenditureList = z.strictObject({ expenditures: z.array(ExpenditureTotals).describe('指定した資料の会計すべて。一般会計が先') })
+export const ExpenditureList = z.strictObject({
+  expenditures: z.array(ExpenditureTotals).describe('自治体コード・年度・資料区分の順。同じ資料は一般会計が先。'),
+  next_page_token: nextPageToken,
+  uncovered_sources: z.array(UncoveredSource).describe(UNCOVERED_SOURCES_HELP),
+})
 export type ExpenditureList = z.infer<typeof ExpenditureList>
 
-
+const listDescription =
+  'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with the total and the amount per COFOG division. ' +
+  'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. ' +
+  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
+  'When a wanted settlement year is not covered (for example, the municipality has not published its settlement document), do not treat it as zero; point the user to uncovered_sources, which hold official statistics at kan/kou level for the ordinary account (普通会計), not comparable to Fudoki general-account totals. ' +
+  'Use returned jurisdiction_code, fiscal_year, document_kind and account_name directly in search_expenditure_subjects and search_expenditure_details.'
 
 export const SUBJECT_SEARCH_EXAMPLE = {
   document_kind: 'settlement',
@@ -126,14 +150,14 @@ export const expenditureTools = {
     view: true,
     run: (ctx: Ctx, input: z.output<typeof LineInputSchema>) => getLine(ctx, input),
   },
-  // まち比べ（web だけ）。比べる資料の歳出の根の額と、似たまち（全自治体の額を web へ渡さず、D1 で並べて上位だけを返す）
+  // 収録の範囲（資料×会計）と、その総額・分野の額。自治体の頁の年度・まち比べ・町の検索もこれから組む
   list: {
     name: 'list_expenditures',
-    title: 'Expenditure totals of documents',
-    description: 'Return the totals of the given expenditure documents (web only).',
+    title: 'Expenditure coverage and totals',
+    description: listDescription,
     input: ExpenditureListInput,
     output: ExpenditureList,
-    run: (ctx: Ctx, input: ExpenditureListInput) => listExpenditures(ctx, input),
+    run: async (ctx: Ctx, input: ExpenditureListInput) => ({ ...(await listExpenditures(ctx, input)), uncovered_sources: UNCOVERED_SOURCES }),
   },
 } satisfies Record<string, Tool>
 

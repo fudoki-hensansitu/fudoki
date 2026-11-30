@@ -1,10 +1,10 @@
 // 事業評価の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
+import { JurisdictionCode, MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
 import { EVALUATION_SHEET_SEARCH } from '../shared/repository/columns'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
 import { Outlook } from './domain'
-import { countSheets, EvaluationOriginRow, EvaluationRow, getEvaluation, getSheet, IndicatorRow, IndicatorValueRow, searchSheets, SheetRow } from './repository'
+import { countSheets, EvaluationOriginRow, EvaluationRow, getEvaluation, getSheet, IndicatorRow, IndicatorValueRow, listEvaluations, searchSheets, SheetRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 
@@ -78,11 +78,33 @@ const getSheetDescription =
 
 export const EvaluationInput = z.strictObject({ evaluation_id: EvaluationId, page_size: pageSize(), page_token: pageTokenOf('evaluation_id') })
 
+export const EvaluationListInput = z.strictObject({
+  jurisdiction_code: JurisdictionCode.optional(),
+  page_size: pageSize(),
+  page_token: pageTokenOf('jurisdiction_code'),
+})
+export const EvaluationList = z.strictObject({
+  evaluations: z.array(EvaluationRow).describe('自治体コード・年度の順。'),
+  next_page_token: nextPageToken,
+})
+
+const LIST_EVALUATIONS_DESCRIPTION =
+  'List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. ' +
+  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions). Pass evaluation_id to get_evaluation, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.'
+
 const COUNT_SHEETS_DESCRIPTION =
   'Count evaluation sheets matching the same input as search_evaluation_sheets. Rows are grouped by direction_code; each row\'s outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. ' +
   'Use it for "how many projects were judged to end or be reviewed" style questions instead of paging through search results. page_size, page_token and order_by are ignored.'
 
 export const evaluationTools = {
+  list: {
+    name: 'list_evaluations',
+    title: 'Project evaluation years',
+    description: LIST_EVALUATIONS_DESCRIPTION,
+    input: EvaluationListInput,
+    output: EvaluationList,
+    run: (ctx: Ctx, input: z.output<typeof EvaluationListInput>) => listEvaluations(ctx, input),
+  },
   get: {
     name: 'get_evaluation',
     title: 'Project evaluation year',

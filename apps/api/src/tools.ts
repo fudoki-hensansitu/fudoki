@@ -9,6 +9,7 @@ import type { Tool } from './shared/usecase'
 /** MCP の tool。並びは tools/list の順 */
 export const tools: Tool[] = [
   jurisdictionTools.list,
+  expenditureTools.list,
   expenditureTools.searchSubjects,
   expenditureTools.searchDetails,
   expenditureTools.getLine,
@@ -16,6 +17,7 @@ export const tools: Tool[] = [
   revenueTools.searchSubjects,
   revenueTools.searchDetails,
   revenueTools.getLine,
+  evaluationTools.list,
   evaluationTools.get,
   evaluationTools.getSheet,
   evaluationTools.searchSheets,

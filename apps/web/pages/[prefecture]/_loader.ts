@@ -12,7 +12,7 @@ import { assetPath, EMBLEMS, emblemOf, prefectureCodeOf } from '../../jurisdicti
 import { VISIONS } from '../../jurisdiction/visions'
 import type { Env } from '../../server/env'
 import type { CatalogEntry } from '../../server/jurisdiction'
-import { ACCOUNT, loadCatalog, loadCatalogEntry, loadFlowParts, loadMokuBreakdowns, loadRevenueFlow, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
+import { ACCOUNT, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenueFlow, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
 import { appYears, loadYearSnapshot } from '../../server/app-data'
 import type { Snapshot } from '../../jurisdiction/app/data'
 import type { MokuBreakdowns } from '../../jurisdiction/types'
@@ -273,10 +273,10 @@ export const jurisdictionHead = (p: JurisdictionProps): Head => {
 const NEARBY_COUNT = 3
 
 /** 近い順の自治体。都道府県の図（map.generated.ts）のタイルの位置で測り、図の無い自治体は自治体コードの近さで測る */
-function nearby(entry: CatalogEntry, candidates: CatalogEntry[]): CatalogEntry[] {
+function nearby<T extends { code: string }>(entry: CatalogEntry, candidates: T[]): T[] {
   const tiles = new Map<string, { col: number; row: number }>(PREFECTURE_MAPS.flatMap((m) => m.tiles.map((t) => [t.code, t] as const)))
   const here = tiles.get(entry.code)
-  const distance = (e: CatalogEntry) => {
+  const distance = (e: T) => {
     const t = tiles.get(e.code)
     return here && t ? Math.hypot(t.col - here.col, t.row - here.row) : 1e3 + Math.abs(Number(e.code) - Number(entry.code))
   }
@@ -292,12 +292,12 @@ export async function resolveJurisdiction(env: Env, path: string): Promise<Juris
   if (!code) return null
   // 自分の1件と、近隣に並べる同じ都道府県の自治体を並べて読む。全国の一覧は読まない
   const prefectureCode = prefectureCodeOf(code)
-  const [entry, entries, finance, revenue] = await Promise.all([loadCatalogEntry(env, code), loadCatalog(env, code.slice(0, 2), false), loadLocalFinance(env, code), loadRevenue(env, code)])
+  const [entry, entries, finance, revenue] = await Promise.all([loadCatalogEntry(env, code), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code), loadRevenue(env, code)])
   if (!entry) return null
   // 都道府県の頁はある前提でリンクする（都道府県自体の頁ではリンクしない）
   const prefecturePath = entry.code !== prefectureCode ? jurisdictionPath(prefectureCode) : null
-  // 都道府県自体の頁も、同じ都道府県の中から近くの数件だけ並べる（全部の自治体の頁へは sitemap.xml から辿れる）
-  const samePrefecture = entries.filter((e) => e.code !== entry.code && e.code !== prefectureCode && e.settlementYears.length > 0)
+  // 都道府県自体の頁も、同じ都道府県の中から近くの数件だけ並べる（全部の自治体の頁へは sitemap.xml から辿れる）。収録の有無は見ない
+  const samePrefecture = entries.filter((e) => e.code !== entry.code && e.code !== prefectureCode)
   const neighbors = nearby(entry, samePrefecture)
     .map((e) => ({ code: e.code, name: e.name, path: jurisdictionPath(e.code), ...(EMBLEMS[e.code] ? { logo: assetPath(e.code, 'emblem.svg') } : {}) }))
   const data = pageBase(entry)

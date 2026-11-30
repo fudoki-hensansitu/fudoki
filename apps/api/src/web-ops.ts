@@ -30,6 +30,7 @@ export const WEB_OPS = {
   search_revenue_subjects: ofTool(revenueTools.searchSubjects),
   search_revenue_details: ofTool(revenueTools.searchDetails),
   get_revenue_line: ofTool(revenueTools.getLine),
+  list_evaluations: ofTool(evaluationTools.list),
   get_evaluation: ofTool(evaluationTools.get),
   get_evaluation_sheet: ofTool(evaluationTools.getSheet),
   search_evaluation_sheets: ofTool(evaluationTools.searchSheets),
