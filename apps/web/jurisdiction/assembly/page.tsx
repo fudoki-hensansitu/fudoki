@@ -175,7 +175,8 @@ function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
 function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; scale: number; onClose: () => void; onAsk: () => void }) {
   const [detail, setDetail] = React.useState<AssemblyTopicDetail | null>(null)
   const [failed, setFailed] = React.useState(false)
-  const [wide, setWide] = React.useState(false)
+  // パネルは押してから描くので、初回から画面幅で決める（PC で一度モーダルを開かない）
+  const [wide, setWide] = React.useState(() => matchMedia(WIDE_QUERY).matches)
   const dialog = React.useRef<HTMLDialogElement>(null)
   React.useEffect(() => {
     let live = true
@@ -207,11 +208,16 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
     }
   }, [onClose])
   // スマホのドロワーはモーダル。<dialog> の showModal で、背景を inert にし、フォーカスを中に閉じ込め、閉じたら開いたカードへ戻す
-  React.useEffect(() => {
+  // 閉じるときは dialog が DOM から外れる前に close し、開いたカードへフォーカスを明示的に戻す
+  React.useLayoutEffect(() => {
     const el = dialog.current
     if (wide || !el) return
+    const back = document.activeElement instanceof HTMLElement ? document.activeElement : null
     el.showModal()
-    return () => el.close()
+    return () => {
+      el.close()
+      back?.focus()
+    }
   }, [wide])
   const content = (
     <div className="flex flex-col gap-6 p-5 pb-16">
