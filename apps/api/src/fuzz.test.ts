@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { createApp } from './app'
-import { ApiError } from './errors'
+import { ApiError, MAX_BINDS } from './shared/domain'
 import { tools as operations } from './app'
-import { decodeToken } from './shared/paging'
-import { SUBJECT_TABLE } from './columns'
-import { MAX_BINDS, countBinds, searchInputFor } from './shared/search'
+import { decodeToken } from './shared/repository/paging'
+import { SUBJECT_TABLE } from './shared/repository/columns'
+import { countBinds } from './shared/repository/search'
+import { searchInputFor } from './shared/usecase'
 import { insertSubject, testDb } from './testing'
 
 const searchInput = searchInputFor(SUBJECT_TABLE)

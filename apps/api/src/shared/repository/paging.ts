@@ -1,26 +1,5 @@
 // ページの token: base64url(JSON {o: offset, h: 問い合わせの指紋})。
-import { z } from 'zod'
-import { invalid } from '../errors'
-import { DEFAULT_PAGE_SIZE, MAX_OFFSET, MAX_PAGE_SIZE } from './search'
-
-export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
-
-export const nextPageToken = z.string().nullable().describe(NEXT_PAGE_TOKEN_HELP)
-
-export const pageTokenOf = (keep: string) =>
-  z
-    .string()
-    .max(512)
-    .regex(/^[A-Za-z0-9_-]*$/, 'page_token の形式が不正です')
-    .optional()
-    .describe(`next_page_token from the previous response. Keep ${keep} unchanged.`)
-
-const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (1–${max}; default ${def}).`
-/** MCP は型を強制しない整数、REST の query は文字列から整数にする */
-export const pageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
-export const queryPageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.coerce.number().int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
+import { invalid, MAX_OFFSET } from '../domain'
 
 const b64 = (s: string) => btoa(s).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
 const unb64 = (s: string) => atob(s.replaceAll('-', '+').replaceAll('_', '/'))

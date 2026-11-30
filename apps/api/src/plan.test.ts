@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { DETAIL_TABLE, SUBJECT_TABLE } from './columns'
-import { buildWhere } from './shared/search'
+import { DETAIL_TABLE, SUBJECT_TABLE } from './shared/repository/columns'
+import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
 // 年を IN に展開すると、複合 index の後続の列（document_kind・jurisdiction_code）が使われる。

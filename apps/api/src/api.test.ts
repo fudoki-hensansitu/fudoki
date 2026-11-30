@@ -4,7 +4,7 @@ import { createApp } from './app'
 import columnsJson from './columns.json'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { tools as operations } from './app'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { insertDetail, insertOrigin, insertSubject, testDb } from './testing'
 
 let db: Db

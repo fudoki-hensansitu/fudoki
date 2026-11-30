@@ -2,10 +2,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
-import type { Db } from './db'
-import { EvaluationOutput, SheetOutput, SheetSearchOutput, type SheetCountOutput } from './evaluation/model'
+import type { Db } from './shared/repository/db'
+import { EvaluationOutput, SheetOutput, SheetSearchOutput, type SheetCountOutput } from './evaluation/usecase'
 import { callWebOp } from './web-ops'
-import { ProjectOutput, ProjectSearchOutput } from './project/model'
+import { ProjectOutput, ProjectSearchOutput } from './project/usecase'
 import { insertDetail, insertSubject, testDb } from './testing'
 
 let db: Db

@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { createApp } from './app'
-import { UNCOVERED_SOURCES } from './jurisdiction/queries'
-import type { Db } from './db'
+import { UNCOVERED_SOURCES } from './jurisdiction/domain'
+import type { Db } from './shared/repository/db'
 import { insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
 
 let db: Db

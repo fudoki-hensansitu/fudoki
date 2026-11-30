@@ -1,7 +1,7 @@
 // web（風土記のサイト）の Worker だけが Service Binding（entrypoint: Web）で呼ぶ内部の RPC。HTTP の route を持たないので、インターネットからは呼べない（ADR 0044）。
 // 公開の REST・MCP と同じ問い合わせを呼び、入口だけを分ける。bun の試験は cloudflare:workers を読めないので、処理は web-ops.ts に置く
 import { WorkerEntrypoint } from 'cloudflare:workers'
-import type { Env } from './db'
+import type { Env } from './env'
 import { assistantTools, callAssistantTool, callWebOp, type AssistantTool, type AssistantToolResult, type WebResult } from './web-ops'
 
 export class Web extends WorkerEntrypoint<Env> {

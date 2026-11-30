@@ -1,11 +1,8 @@
 // 歳出の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
-import { originPdf } from '../origin-pdf'
-import { ErrorBody, getErrors, ok, postErrors, routes } from '../shared/http'
-import { queryPageSize, pageTokenOf } from '../shared/paging'
-import { DetailSearchOutput, LineId, LineOutput, SubjectSearchOutput } from './model'
-import { getLine, searchDetails, searchSubjects } from './queries'
-import { DETAIL_SEARCH_EXAMPLE, SUBJECT_SEARCH_EXAMPLE, expenditureTools as t } from './tools'
+import { ErrorBody, getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
+import { pageTokenOf } from '../shared/usecase'
+import { DETAIL_SEARCH_EXAMPLE, DetailSearchOutput, LineId, LineOutput, originPdfResponse, SUBJECT_SEARCH_EXAMPLE, SubjectSearchOutput, expenditureTools as t } from './usecase'
 
 export const ORIGIN_PDF_PATH = '/v1/expenditures/origins/:origin_id/pdf'
 
@@ -57,7 +54,7 @@ const originPdfRoute = createRoute({
 })
 
 export const expenditureRoutes = routes()
-  .openapi(searchSubjectsRoute, async (c) => c.json(await searchSubjects(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(searchDetailsRoute, async (c) => c.json(await searchDetails(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getLineRoute, async (c) => c.json(await getLine(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
-  .openapi(originPdfRoute, (c) => originPdf(c.env.DB, c.env.ORIGIN_PDF, c.req.raw, c.req.valid('param').origin_id) as never)
+  .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
+  .openapi(originPdfRoute, (c) => originPdfResponse(c.get('ctx'), c.req.raw, c.req.valid('param').origin_id) as never)

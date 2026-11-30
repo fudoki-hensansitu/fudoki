@@ -1,5 +1,5 @@
 import { createApp } from '../src/app'
-import { OriginPdfRelay as Relay, type RelayNamespace } from '../src/origin-pdf'
+import { OriginPdfRelay as Relay, type RelayNamespace } from '../src/shared/repository/origin-pdf'
 
 // 時間を進める操作・storage削除は試験用Workerにだけ存在する。
 export class OriginPdfRelay extends Relay {

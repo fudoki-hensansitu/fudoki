@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { createApp, RENDER_RESULT_TEXT } from './app'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import type { Database } from 'bun:sqlite'
 import { insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
 import { VIEW_HTML, VIEW_URI } from './gen/view'

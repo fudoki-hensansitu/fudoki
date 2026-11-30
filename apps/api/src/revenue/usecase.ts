@@ -1,9 +1,59 @@
-// 歳入の集約の MCP の tool。REST の route（routes.ts）も同じ説明・schema・処理を使う。
-import type { Tool } from '../shared/tool'
-import type { SearchInput } from '../shared/search'
-import { RevenueDetailSearchInput, RevenueDetailSearchOutput, RevenueInput, RevenueLineInput, RevenueLineOutput, RevenueOutput, RevenueSubjectSearchInput, RevenueSubjectSearchOutput } from './model'
-import { getRevenue, getRevenueLine, searchRevenueDetails, searchRevenueSubjects } from './queries'
-import { INPUT_HELP } from '../expenditure/tools'
+// 歳入の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
+import { z } from 'zod'
+import { DocumentKind, FiscalYear, JurisdictionCode } from '../shared/domain'
+import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from '../shared/repository/columns'
+import { OriginRow } from '../shared/repository/origin'
+import { INPUT_HELP, nextPageToken, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { Revenue } from './domain'
+import { getRevenue, getRevenueLine, RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
+
+export const RevenueInput = z.strictObject({
+  jurisdiction_code: JurisdictionCode,
+  fiscal_year: FiscalYear.optional().describe('Only this fiscal year (Gregorian). All covered years when omitted.'),
+  document_kind: DocumentKind.optional().describe('Only this document kind. Never add initial and settlement amounts.'),
+  account_kind: z.string().max(50).optional().describe('Only this account kind (e.g. "一般会計"). All accounts when omitted.'),
+})
+
+/** REST の query（文字列で届く年度を数にする） */
+export const RevenueQuery = RevenueInput.extend({
+  fiscal_year: z.coerce.number().int().min(1900).max(2200).optional().describe(RevenueInput.shape.fiscal_year.description ?? ''),
+})
+
+export const RevenueOutput = z.strictObject({
+  revenues: z.array(Revenue).describe('Newest fiscal year first; the general account first within a document'),
+})
+export type RevenueOutput = z.infer<typeof RevenueOutput>
+export type RevenueInput = z.infer<typeof RevenueInput>
+
+export const RevenueSubjectSearchInput = searchInputFor(REVENUE_SUBJECT_TABLE)
+export const RevenueSubjectSearchOutput = z.strictObject({
+  subjects: z.array(RevenueSubjectRow),
+  next_page_token: nextPageToken,
+  origins: z.array(OriginRow).describe('結果の行が指す出典。行の origin_id から引く。'),
+})
+export type RevenueSubjectSearchOutput = z.infer<typeof RevenueSubjectSearchOutput>
+
+export const RevenueDetailSearchInput = searchInputFor(REVENUE_DETAIL_TABLE)
+export const RevenueDetailSearchOutput = z.strictObject({
+  details: z.array(RevenueDetailRow),
+  next_page_token: nextPageToken,
+  origins: z.array(OriginRow).describe('結果の行が指す出典。行の origin_id から引く。'),
+})
+export type RevenueDetailSearchOutput = z.infer<typeof RevenueDetailSearchOutput>
+
+export const RevenueLineId = z.string().regex(/^[0-9a-f]{64}$/).describe('subject_id from a revenue search response (64 lowercase hexadecimal characters).')
+export const RevenueLineInput = z.strictObject({ line_id: RevenueLineId })
+export type RevenueLineInput = z.infer<typeof RevenueLineInput>
+
+/** 歳入の科目と、その子の科目（款なら項、項なら目） */
+export const RevenueLineOutput = z.strictObject({
+  line: RevenueSubjectRow,
+  child_subjects: z.array(RevenueSubjectRow).describe('子の科目（款なら項、項なら目）。ページを切らずに返す。'),
+  locations: z.array(RevenueLocationRow).describe('行と子の科目が印字された位置。subject_id を line_id で引く。'),
+  origins: z.array(OriginRow).describe('行と子の科目が印字された出典。'),
+})
+export type RevenueLineOutput = z.infer<typeof RevenueLineOutput>
+
 
 const getRevenueDescription =
   'Get revenue (歳入) of one municipality: for each document (fiscal year, document kind) and account, the total and the kan (款) with printed amounts. ' +
@@ -52,7 +102,7 @@ export const revenueTools = {
     description: getRevenueDescription,
     input: RevenueInput,
     output: RevenueOutput,
-    run: (ctx, input) => getRevenue(ctx, input as RevenueInput),
+    run: (ctx: Ctx, input: RevenueInput) => getRevenue(ctx, input),
   },
   searchSubjects: {
     name: 'search_revenue_subjects',
@@ -60,7 +110,7 @@ export const revenueTools = {
     description: searchSubjectsDescription,
     input: RevenueSubjectSearchInput,
     output: RevenueSubjectSearchOutput,
-    run: (ctx, input) => searchRevenueSubjects(ctx, input as SearchInput),
+    run: (ctx: Ctx, input: z.output<typeof RevenueSubjectSearchInput>) => searchRevenueSubjects(ctx, input),
   },
   searchDetails: {
     name: 'search_revenue_details',
@@ -68,7 +118,7 @@ export const revenueTools = {
     description: searchDetailsDescription,
     input: RevenueDetailSearchInput,
     output: RevenueDetailSearchOutput,
-    run: (ctx, input) => searchRevenueDetails(ctx, input as SearchInput),
+    run: (ctx: Ctx, input: z.output<typeof RevenueDetailSearchInput>) => searchRevenueDetails(ctx, input),
   },
   getLine: {
     name: 'get_revenue_line',
@@ -76,6 +126,6 @@ export const revenueTools = {
     description: getLineDescription,
     input: RevenueLineInput,
     output: RevenueLineOutput,
-    run: (ctx, input) => getRevenueLine(ctx, input as RevenueLineInput),
+    run: (ctx: Ctx, input: RevenueLineInput) => getRevenueLine(ctx, input),
   },
 } satisfies Record<string, Tool>

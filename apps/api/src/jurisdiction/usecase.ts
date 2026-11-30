@@ -1,14 +1,35 @@
-// 自治体の集約の MCP の tool。REST の route（routes.ts）も同じ説明・schema・処理を使う。
+// 自治体の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { pageSize, pageTokenOf, queryPageSize } from '../shared/paging'
-import { DocumentKind } from '../shared/model'
-import type { Tool } from '../shared/tool'
-import { JurisdictionList } from './model'
-import { DEFAULT_JURISDICTION_PAGE_SIZE, MAX_JURISDICTION_PAGE_SIZE, listJurisdictions, type ListInput } from './queries'
+import { DocumentKind, JurisdictionCode } from '../shared/domain'
+import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
+import { DEFAULT_JURISDICTION_PAGE_SIZE, MAX_JURISDICTION_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
+import { getJurisdiction, JurisdictionDetailRow, JurisdictionSummary, listJurisdictions } from './repository'
+
+export const UncoveredSource = z
+  .strictObject({ title: z.string(), url: z.string(), description: z.string() })
+  .meta({ id: 'UncoveredSource', description: '収録の無い年度で使える、風土記の外の統計の出典。' })
+
+export const UNCOVERED_SOURCES_HELP =
+  '収録の無い自治体・年度の決算を見たいときの、風土記の外の統計の出典（どの自治体でも同じ）。風土記はこの数字を取り込まない。' +
+  'どれも普通会計の決算で、事業（目）の単位は無く、風土記の一般会計とは範囲が違い合計も一致しない。当初予算と未公表の年度の数字は無い。'
+
+export const JurisdictionList = z.strictObject({
+  jurisdictions: z.array(JurisdictionSummary).describe('自治体コードの昇順。'),
+  next_page_token: nextPageToken,
+  uncovered_sources: z.array(UncoveredSource).describe(UNCOVERED_SOURCES_HELP),
+})
+export type JurisdictionList = z.infer<typeof JurisdictionList>
+
+/** 1つの自治体（会計ごとの出典まで） */
+export const JurisdictionDetail = JurisdictionDetailRow.extend({
+  uncovered_sources: z.array(UncoveredSource).describe(UNCOVERED_SOURCES_HELP),
+})
+export type JurisdictionDetail = z.infer<typeof JurisdictionDetail>
+
 
 const MAX_NAME = 50
 
-const filters = {
+export const filters = {
   name: z
     .string()
     .max(MAX_NAME)
@@ -30,7 +51,6 @@ const filters = {
 }
 
 export const ListInputSchema = z.strictObject({ ...filters, page_size: pageSize(MAX_JURISDICTION_PAGE_SIZE, DEFAULT_JURISDICTION_PAGE_SIZE, 'municipalities') })
-export const ListQuerySchema = z.strictObject({ ...filters, page_size: queryPageSize(MAX_JURISDICTION_PAGE_SIZE, DEFAULT_JURISDICTION_PAGE_SIZE, 'municipalities') })
 
 const listDescription =
   'List municipality names, six-digit jurisdiction codes, prefectures, and what Fudoki covers: expenditure (fiscal years, document kinds and accounts), project evaluation years (evaluation_id for get_evaluation). ' +
@@ -46,6 +66,16 @@ export const jurisdictionTools = {
     description: listDescription,
     input: ListInputSchema,
     output: JurisdictionList,
-    run: (ctx, input) => listJurisdictions(ctx, input as ListInput),
+    run: async (ctx: Ctx, input: z.output<typeof ListInputSchema>) => ({ ...(await listJurisdictions(ctx, input)), uncovered_sources: UNCOVERED_SOURCES }),
+  },
+  // REST だけ（get_jurisdiction）と web の内部の RPC が使う。MCP の tool には載せない
+  get: {
+    name: 'get_jurisdiction',
+    title: 'Municipality and coverage sources',
+    description:
+      'Return one municipality by its six-digit code with expenditure coverage with the source documents of each account, and project evaluation years.',
+    input: z.strictObject({ jurisdiction_code: JurisdictionCode }),
+    output: JurisdictionDetail,
+    run: async (ctx: Ctx, input: { jurisdiction_code: string }) => ({ ...(await getJurisdiction(ctx, input.jurisdiction_code)), uncovered_sources: UNCOVERED_SOURCES }),
   },
 } satisfies Record<string, Tool>

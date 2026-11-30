@@ -1,19 +1,47 @@
+// 操作（usecase）の共通の部品: 操作の型（Tool）、ページの入力、検索の入力の schema と説明。
+// 各集約の usecase.ts が操作を定義し、MCP（root の tools.ts）・REST（各集約の routes.ts）・web の内部の RPC（root の web-ops.ts）が同じ操作を呼ぶ。
 import { z } from 'zod'
-import { DOCUMENT_KINDS, type ColumnSpec, type FiscalTable } from '../columns'
-import { invalid } from '../errors'
+import { DEFAULT_PAGE_SIZE, MAX_BINDS, MAX_LIST, MAX_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT, MAX_YEARS } from './domain'
+import { DOCUMENT_KINDS, type ColumnSpec, type FiscalTable } from './repository/columns'
+import type { Ctx } from './repository/db'
+import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
-// 構造化した問い合わせ入力（ADR 0022）。列名は許可列の enum からだけ、値はすべて bind し、SQL に連結しない。
-// 文字列の構文解析を持たない。列どうしは AND、eq の配列の中は OR（IN）。
+export type { Ctx }
 
-export const MAX_LIST = 100 // eq / not_eq の個数
-export const MAX_TEXT = 200 // 文字列の長さ
-export const MAX_BINDS = 90 // fiscal_year（IN の年）と where の bind の総数。D1 は1文の bind が100までで、LIMIT・OFFSET に2つ使う
-export const MAX_GLOB_BYTES = 50 // D1 の GLOB のパターンは50バイトまで
-export const MAX_OFFSET = 100_000 // page_token の位置の上限。走査する行を抑える
-export const MAX_YEARS = 5
-export const MAX_ORDER_KEYS = 5
-export const DEFAULT_PAGE_SIZE = 100
-export const MAX_PAGE_SIZE = 1000
+export interface Tool {
+  name: string
+  /** MCP の tool の title（英語） */
+  title: string
+  /** MCP の tool の description。REST の route の description にも同じ文を使う */
+  description: string
+  input: z.ZodObject
+  output: z.ZodType
+  /** MCP Apps の View（render_expenditure_view）で描けるか */
+  view?: boolean
+  run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
+}
+
+// --- ページの入力と出力 ---
+
+export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
+
+export const nextPageToken = z.string().nullable().describe(NEXT_PAGE_TOKEN_HELP)
+
+export const pageTokenOf = (keep: string) =>
+  z
+    .string()
+    .max(512)
+    .regex(/^[A-Za-z0-9_-]*$/, 'page_token の形式が不正です')
+    .optional()
+    .describe(`next_page_token from the previous response. Keep ${keep} unchanged.`)
+
+export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (1–${max}; default ${def}).`
+/** MCP は型を強制しない整数、REST の query は文字列から整数にする */
+export const pageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
+  z.int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
+
+
+// --- 検索の入力（where・order_by の列は表の列） ---
 
 const oneOrMore = (o: object) => Object.values(o).some((v) => v !== undefined)
 const KEYS_MESSAGE = '条件のキーが1つ以上必要です'
@@ -69,101 +97,6 @@ export const conditionOf = (type: ColumnSpec['type']) =>
         ? numberCondition
         : booleanCondition
 
-type Condition = Record<string, unknown>
-
-/** 条件が bind する値の数 */
-function bindsOf(c: Condition): number {
-  let n = 0
-  for (const [key, v] of Object.entries(c)) {
-    if (v === undefined || key === 'is_null') continue
-    n += Array.isArray(v) ? v.length : 1
-  }
-  return n
-}
-
-export function countBinds(
-  fiscalYear: { min: number; max: number },
-  where: Record<string, Condition | undefined> | undefined
-): number {
-  let n = 1 + Math.max(0, fiscalYear.max - fiscalYear.min + 1) // document_kind（無い表でも数えて上限を揃える）と fiscal_year の IN
-  for (const c of Object.values(where ?? {})) if (c !== undefined) n += bindsOf(c)
-  return n
-}
-
-/** GLOB の特殊文字 `* ? [` を `[*]` `[?]` `[[]` にする。BINARY の index が前方一致に効き、等値と同じ大文字小文字の区別になる。 */
-export const globEscape = (text: string) => text.replace(/[*?[]/g, (m) => `[${m}]`)
-
-/** 必須の列（資料区分と年度）は where に書かず、入力の最上位で受ける */
-const REQUIRED_COLUMNS = new Set(['document_kind', 'fiscal_year'])
-
-/** 資料区分・fiscal_year の範囲と where を、値を bind した WHERE に組み立てる。 */
-export function buildWhere(
-  t: FiscalTable,
-  documentKind: string | undefined,
-  fiscalYear: { min: number; max: number },
-  where: Record<string, Condition | undefined> | undefined
-): { sql: string; params: (string | number)[] } {
-  // 範囲（>= AND <=）にすると複合 index の後続の列が効かないので、幅が5年以内の年を IN に展開する。
-  const years = Array.from({ length: Math.min(MAX_YEARS, Math.max(0, fiscalYear.max - fiscalYear.min + 1)) }, (_, i) => fiscalYear.min + i)
-  const parts = [`"fiscal_year" IN (${years.map(() => '?').join(', ')})`]
-  const params: (string | number)[] = [...years]
-  if (t.hasDocumentKind) {
-    parts.push('"document_kind" = ?')
-    params.push(documentKind!)
-  }
-  const bind = (column: string, op: string, value: string | number) => {
-    parts.push(`"${column}" ${op} ?`)
-    params.push(value)
-  }
-  const glob = (column: string, pattern: string) => {
-    // 生成後（escape と前後の * を含む）の UTF-8 バイト数で数える
-    if (new TextEncoder().encode(pattern).length > MAX_GLOB_BYTES)
-      throw invalid(`${column} の prefix・suffix・contains は escape 後に ${MAX_GLOB_BYTES} バイト以内にしてください（* ? [ は 3 バイトになります）`)
-    bind(column, 'GLOB', pattern)
-  }
-  for (const [column, cond] of Object.entries(where ?? {})) {
-    if (cond === undefined) continue
-    const type = t.types.get(column)
-    if (type === undefined || REQUIRED_COLUMNS.has(column)) throw invalid(`where に使えない列です: ${column}`)
-    const list = (key: 'eq' | 'not_eq', negate: boolean) => {
-      const values = cond[key] as (string | number)[] | undefined
-      if (values === undefined) return
-      parts.push(`"${column}" ${negate ? 'NOT IN' : 'IN'} (${values.map(() => '?').join(', ')})`)
-      params.push(...values)
-    }
-    if (type === 'boolean') {
-      bind(column, '=', cond.eq ? 1 : 0)
-      continue
-    }
-    if (cond.is_null !== undefined) parts.push(`"${column}" IS ${cond.is_null ? '' : 'NOT '}NULL`)
-    if (type === 'string' || type === 'integer') {
-      list('eq', false)
-      list('not_eq', true)
-    }
-    if (type === 'string') {
-      if (cond.prefix !== undefined) glob(column, `${globEscape(cond.prefix as string)}*`)
-      if (cond.suffix !== undefined) glob(column, `*${globEscape(cond.suffix as string)}`)
-      if (cond.contains !== undefined) glob(column, `*${globEscape(cond.contains as string)}*`)
-    } else {
-      if (cond.min !== undefined) bind(column, '>=', cond.min as number)
-      if (cond.max !== undefined) bind(column, '<=', cond.max as number)
-    }
-  }
-  return { sql: parts.join(' AND '), params }
-}
-
-/** キーを並べ替えた JSON。page_token の指紋に使う。入力は schema を通った有限の深さの JSON。 */
-export function canonicalJson(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
-  if (typeof value === 'object' && value !== null)
-    return `{${Object.entries(value)
-      .filter(([, v]) => v !== undefined)
-      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-      .map(([k, v]) => `${JSON.stringify(k)}:${canonicalJson(v)}`)
-      .join(',')}}`
-  return JSON.stringify(value) ?? 'null'
-}
-
 const DOCUMENT_KIND_INPUT = z
   .enum(DOCUMENT_KINDS)
   .describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
@@ -206,7 +139,7 @@ function checkSearch(v: ShapeValue, ctx: z.RefinementCtx) {
     ctx.addIssue({ code: 'custom', path: ['fiscal_year'], message: 'fiscal_year は max >= min にしてください' })
   else if (v.fiscal_year.max - v.fiscal_year.min + 1 > MAX_YEARS)
     ctx.addIssue({ code: 'custom', path: ['fiscal_year'], message: `fiscal_year は ${MAX_YEARS} 年以内にしてください` })
-  const binds = countBinds(v.fiscal_year, v.where as Record<string, Condition | undefined> | undefined)
+  const binds = countBinds(v.fiscal_year, v.where as Record<string, Record<string, unknown> | undefined> | undefined)
   if (binds > MAX_BINDS)
     ctx.addIssue({ code: 'custom', path: ['where'], message: `資料区分・年と条件の値の合計は ${MAX_BINDS} 個までです（今 ${binds} 個）` })
   const seen = new Set<string>()
@@ -232,3 +165,9 @@ export function yearSearchInputWith<E extends z.ZodRawShape>(t: FiscalTable, ext
 }
 
 export type SearchInput = z.output<ReturnType<typeof yearSearchInputFor>> & { document_kind?: string }
+
+/** 歳出・歳入の科目・内訳の検索の入力の説明 */
+export const INPUT_HELP =
+  `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_LIST} values, eq is OR), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
+  `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_BINDS} in total. Column meanings are in the output schema descriptions.`

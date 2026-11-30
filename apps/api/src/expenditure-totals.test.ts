@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { insertCoverage, insertJurisdiction, insertOrigin, testDb } from './testing'
 import { callWebOp } from './web-ops'
 
