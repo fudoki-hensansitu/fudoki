@@ -2,7 +2,7 @@
 
 状態: 提案（2026-11-30、[議会の論点の設計](../prd/assembly-topics/dd.md) のレビュー待ち）。[ADR 0054](0054-assembly-minutes-direct-to-d1.md) の例外を `pipeline/assembly/topics.py` に広げる。
 
-1. 会議録を論点に束ねた結果（`assembly_topic`・`assembly_topic_chunk`・`assembly_topic_excerpt`）は、`pipeline/assembly/topics.py` が手元で計算し、D1 に直接書く。R2・dbt・marts・`sync_d1.py` を通さない。
+1. 会議録を論点に束ねた結果（`assembly_topic`・`assembly_topic_chunk`）は、`pipeline/assembly/topics.py` が手元で計算し、D1 に直接書く。R2・dbt・marts・`sync_d1.py` を通さない。
 2. 表は script が `create table if not exists` で作る。論点は増やすだけで書き直さないので、版は持たない。
 3. 会議の追加（`--assign`）は増えた会議と取り直した会議（区間の hash が変わった会議）だけを書く。
 4. 手元で人が流し、CI・Actions では回さない。`ingest.py` と同時に流さない。
@@ -17,4 +17,4 @@
 ## Consequences
 
 - `pipeline/AGENTS.md` の「D1 に書くのは `sync_d1.py` だけ」の例外に `topics.py` を足す（実装の PR で）。
-- 最初の束ね（`--init`）は本番 D1 に約8万行を書くので、流す前に費用を確かめる。その後は増えた会議と足した論点の分だけ。
+- 最初の束ね（`--init`）は本番 D1 に約1.2万行（index を含む）を書くので、流す前に費用を確かめる。その後は増えた会議と足した論点の分だけ。
