@@ -29,18 +29,9 @@ interface TableJson {
 const TABLES = (columnsJson as unknown as { tables: Record<string, TableJson> }).tables
 
 /** columns.json の主キーと index で表を作る（D1 と同じ形）。 */
-function createTables(sqlite: Database) {
-  for (const [table, t] of Object.entries(TABLES)) {
-    const cols = t.columns.map((c) => `"${c.name}" ${c.type === 'string' ? 'text' : c.type === 'number' ? 'real' : 'integer'}`)
-    sqlite.exec(`CREATE TABLE ${table} (${cols.join(', ')}, PRIMARY KEY (${t.primary_key}))`)
-    for (const index of t.indexes) sqlite.exec(`CREATE INDEX ${table}_${index.join('_')} ON ${table} (${index.join(', ')})`)
-  }
-}
-
 export function testDb(): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
-  // 表を作ってから migration を当てる（D1 と同じ順。marts の表は sync が作り、migration は control と索引の足し替えを持つ）
-  createTables(sqlite)
+  // 表と索引は D1 と同じく migration から作る
   const migrations = new URL('../migrations/', import.meta.url)
   for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'))
   const db: Db = {

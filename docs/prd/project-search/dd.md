@@ -64,7 +64,7 @@
 - 本番 D1 の計測（2026-11-30、狛江 R7 の一覧、web が送る形＝一般会計・予算額ありで絞る）: 今は 57,934 行。`+"parent_project_id" IS NULL` で親の索引を外すと 17,214 行で、内訳は「狛江の事業を全部 10,313・親の無い事業の年度 1,504・候補695件の会計と金額の確認 約2,000」。複合索引で 10,313 が 1,504 になるので、約5,000行の見込み。`+` は自治体で絞らない検索で project を全部なめるので使わない
 - 2段で読む: `search_projects` は1文目で頁の年度の ID だけを選び（SQLite は使わない列の LEFT JOIN を省くので、並びと条件に要る JOIN だけが全候補に走る）、2文目でその行を ID で引く。名前・款項目の JOIN は頁の行だけに走る（狛江 R7 で 2文目は約140行）
 - 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）で固定する
-- 本番 D1 には migration（`apps/api/migrations/0004_project_jurisdiction_parent_index.sql`）で索引だけを足し替える。索引の集合が変わると sync は表ごと作り直す（約416k ×（表2回＋索引2本）≒ 約167万行）が、索引を作るだけなら書き込みは約42万行で済む。名前を sync_d1 の `index_name` と同じにするので、次の同期は columns.json と一致と見て作り直さない（yuito 11-30「pipelineとは別にmigration作っても良い」）
+- 本番 D1 には migration（`apps/api/migrations/0005_project_jurisdiction_parent_index.sql`。その前の 0004 は今の marts の表と索引を if not exists で写したもので、本番では何もしない）で索引だけを足し替える。索引の集合が変わると sync は表ごと作り直す（約416k ×（表2回＋索引2本）≒ 約167万行）が、索引を作るだけなら書き込みは約42万行で済む。名前を sync_d1 の `index_name` と同じにするので、次の同期は columns.json と一致と見て作り直さない（yuito 11-30「pipelineとは別にmigration作っても良い」）
 
 ## web の直し
 
