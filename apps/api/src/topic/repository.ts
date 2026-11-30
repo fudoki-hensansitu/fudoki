@@ -1,0 +1,26 @@
+// 議会の論点の集約の表と同梱の JSON。表は pipeline/assembly/topics.py が書く（ADR 0056）。傾向は trends/<自治体コード>.json を同梱して読む。
+import type { Ctx } from '../shared/repository/db'
+import { TrendJson, type TopicRow } from './domain'
+import chuo from './trends/131024.json'
+
+export const TOPIC_TABLE = 'assembly_topic'
+export const CHUNK_TABLE = 'assembly_topic_chunk'
+
+/** 傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
+const TRENDS: Record<string, TrendJson> = Object.fromEntries([chuo].map((t) => [t.jurisdiction_code, TrendJson.parse(t)]))
+
+export const trendJsonOf = (code: string): TrendJson | undefined => TRENDS[code]
+
+/** 自治体の論点の topic_id の範囲（131024: から 131024; の手前まで）。区間の表の topic_id の索引で引ける */
+export const topicRange = (code: string) => [`${code}:`, `${code};`] as const
+
+const TOPIC_COLUMNS = '"topic_id", "name", "short", "summary", "domain"'
+
+export async function listTopicRows(ctx: Ctx, code: string): Promise<TopicRow[]> {
+  const r = await ctx.db.prepare(`SELECT ${TOPIC_COLUMNS} FROM ${TOPIC_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "topic_id"`).bind(code).all<TopicRow>()
+  return r.results
+}
+
+export async function getTopicRow(ctx: Ctx, topicId: string): Promise<TopicRow | null> {
+  return ctx.db.prepare(`SELECT ${TOPIC_COLUMNS} FROM ${TOPIC_TABLE} WHERE "jurisdiction_code" = ? AND "topic_id" = ?`).bind(topicId.slice(0, 6), topicId).first<TopicRow>()
+}

@@ -293,15 +293,18 @@ describe('MCP', () => {
   test('initialize → tools/list → tools/call', async () => {
     const init = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '0' } })
     expect(init.body.result.serverInfo.name).toBe('fudoki-api')
-    expect(init.body.result.instructions).toContain('read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets and projects followed')
+    expect(init.body.result.instructions).toContain('read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and the topics discussed in municipal councils')
     const list = await rpc('tools/list')
     expect(list.body.result.tools.map((t: { name: string }) => t.name).sort()).toEqual([
+      'get_assembly_topic',
+      'get_assembly_trend',
       'get_evaluation',
       'get_evaluation_sheet',
       'get_expenditure_line',
       'get_project',
       'get_revenue',
       'get_revenue_line',
+      'list_assembly_topics',
       'list_evaluations',
       'list_expenditures',
       'list_jurisdictions',
@@ -533,12 +536,15 @@ describe('MCP 2026-07-28', () => {
   test('initialize なしで tools/list と tools/call が通る', async () => {
     const list = await rpcBody(await modern('tools/list'))
     expect(list.result.tools.map((t: { name: string }) => t.name).sort()).toEqual([
+      'get_assembly_topic',
+      'get_assembly_trend',
       'get_evaluation',
       'get_evaluation_sheet',
       'get_expenditure_line',
       'get_project',
       'get_revenue',
       'get_revenue_line',
+      'list_assembly_topics',
       'list_evaluations',
       'list_expenditures',
       'list_jurisdictions',

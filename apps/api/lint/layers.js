@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 
-const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project'])
+const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project', 'assembly', 'topic'])
 /** 下から上への順。routes と shared/http は同じ高さ */
 const LEVEL = { domain: 0, repository: 1, query: 1, usecase: 2, routes: 3, http: 3 }
 const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'query', 'usecase', 'routes'])
@@ -17,9 +17,13 @@ const DOMAIN_PACKAGES = new Set(['zod'])
 const GENERATED = new Set(['columns.json'])
 
 /** D1 の表（pipeline の生成物 columns.json）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る */
-const TABLE_NAMES = new Set(Object.keys(JSON.parse(readFileSync(new URL('../src/columns.json', import.meta.url), 'utf8')).tables))
+// 議会の表は pipeline の script が D1 に直接書くので columns.json に無い（migration 0006）
+const TABLE_NAMES = new Set([
+  ...Object.keys(JSON.parse(readFileSync(new URL('../src/columns.json', import.meta.url), 'utf8')).tables),
+  'assembly_meeting', 'assembly_speech', 'assembly_member', 'assembly_topic', 'assembly_topic_chunk',
+])
 /** 表の持ち主の集約。表の名前が集約の名前か「集約_」で始まるものと、ここに挙げたもの。どれでもない表（fiscal_origin など）は shared */
-const TABLE_OWNERS = { fiscal_revenue_category: 'revenue' }
+const TABLE_OWNERS = { fiscal_revenue_category: 'revenue', assembly_topic: 'topic', assembly_topic_chunk: 'topic' }
 const ownerOf = (table) => (TABLE_NAMES.has(table) ? (TABLE_OWNERS[table] ?? [...AGGREGATES].find((a) => table === a || table.startsWith(`${a}_`)) ?? null) : null)
 /** SQL の FROM・JOIN の直後に書いた表の名前（大文字小文字を問わない） */
 const TABLE_REF = /\b(?:FROM|JOIN)\s+"?([a-z_][a-z0-9_]*)"?/gi

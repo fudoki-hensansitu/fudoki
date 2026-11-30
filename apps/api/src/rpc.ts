@@ -6,8 +6,9 @@ import { jurisdictionRoutes } from './jurisdiction/routes'
 import { projectRoutes } from './project/routes'
 import { revenueRoutes } from './revenue/routes'
 import { routes } from './shared/http'
+import { topicRoutes } from './topic/routes'
 
-export const apiRoutes = routes().route('/', jurisdictionRoutes).route('/', expenditureRoutes).route('/', evaluationRoutes).route('/', projectRoutes).route('/', revenueRoutes)
+export const apiRoutes = routes().route('/', jurisdictionRoutes).route('/', expenditureRoutes).route('/', evaluationRoutes).route('/', projectRoutes).route('/', revenueRoutes).route('/', topicRoutes)
 
 /** 公開の REST の型。web は使わない（web は内部の RPC の WebRpc を使う） */
 export type AppType = typeof apiRoutes
