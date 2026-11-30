@@ -59,10 +59,12 @@
 
 ### 索引
 
-- `project` に `(jurisdiction_code, parent_project_id)` を足し、`(jurisdiction_code)` は消す（前の列だけの検索もこの索引で引ける）。`(parent_project_id)` は内訳の事業（親の ID の `eq`）に使うので残す
-- 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）に1件足して固定する。D1 を overloaded にしないための安全なので、unit テストの範囲（公開 API の安全性）に入る
-- 見込み: 狛江 R7 の一覧で約1.5万〜1.8万行（今は約5.8万行）。複合索引で減るのは自治体の親の無い事業を読む分だけで、候補の行ごとに当初予算・決算の JOIN（会計と額の条件のため）が走るからである。実装の PR で、本番 D1 の EXPLAIN と `meta.rows_read` を取って確かめる
-- 索引の名前の集合が変わると、sync は project の表を作り直す（`project__new` を作り、全行を入れて照合し、入れ替える。`pipeline/serving/sync_d1.py`）。書き込みは約416k ×（表2回＋索引2本）≒ **約167万行**。今の請求期間（11-30 から）の書き込みの込み分（5,000万行）に収まる
+索引は足さない。一覧（自治体の `eq` と `parent_project_id` の `is_null`）が全国分を読んでいた原因は、統計の無い SQLite が `IS NULL` を等号と同じに見積もり、`(parent_project_id)` の索引を選んでいたことである（全国の親の無い事業 約5.1万行を読んでから自治体を絞る）。
+
+- 検索の SQL（`buildWhere`）は `IS NULL`・`IS NOT NULL` を `+"列" IS NULL` と書き、索引で引かせない。null の行は多いので、索引で引いて得をする場面が無い。これで一覧は `(jurisdiction_code)` の索引で引く
+- 本番 D1 の計測（2026-11-30、狛江 R7 の一覧・頁の11件）: 58,744 行 → 18,024 行。前に考えた複合索引 `(jurisdiction_code, parent_project_id)` の見込み（約1.5万〜1.8万行）と同じで、索引を作り直す書き込み（約167万行）が要らない。残りの行は、候補の行ごとの当初予算・決算の JOIN（会計と額の条件のため）の分である
+- `(parent_project_id)` の索引は内訳の事業（親の ID の `eq`）に使うので残す
+- 親の索引を使わないことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）で固定する。手元の SQLite は本番と同じ計画を選ばないので、`+` が付いていて親の索引が計画に出ないことを見る
 
 ## web の直し
 

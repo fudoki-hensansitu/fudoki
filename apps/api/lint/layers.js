@@ -3,6 +3,7 @@
 // path から求めた（集約・shared・root、層）で判定する。import の書き方（./x と ../集約/x）に依らないよう、相対 path を解決してから比べる。
 // query は集約の read model（集約をまたぐ読み取り）で、repository と同じ高さ。他の集約の repository を import してよいのは query だけ。
 // SQL の文字列に書いた表の名前も見る: 集約・shared の中で、他の集約の表を FROM・JOIN に書けるのは query だけ。
+import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 
 const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project'])
@@ -15,11 +16,13 @@ const DOMAIN_PACKAGES = new Set(['zod'])
 /** shared/repository が読む生成物（pipeline の出力先なので path を動かさない） */
 const GENERATED = new Set(['columns.json'])
 
+/** D1 の表（pipeline の生成物 columns.json）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る */
+const TABLE_NAMES = new Set(Object.keys(JSON.parse(readFileSync(new URL('../src/columns.json', import.meta.url), 'utf8')).tables))
 /** 表の持ち主の集約。表の名前が集約の名前か「集約_」で始まるものと、ここに挙げたもの。どれでもない表（fiscal_origin など）は shared */
 const TABLE_OWNERS = { fiscal_revenue_category: 'revenue' }
-const ownerOf = (table) => TABLE_OWNERS[table] ?? [...AGGREGATES].find((a) => table === a || table.startsWith(`${a}_`)) ?? null
-/** SQL の FROM・JOIN の直後に書いた表の名前（`${...}` で埋めた名前は import の検査が見る） */
-const TABLE_REF = /\b(?:FROM|JOIN)\s+"?([a-z_][a-z0-9_]*)"?/g
+const ownerOf = (table) => (TABLE_NAMES.has(table) ? (TABLE_OWNERS[table] ?? [...AGGREGATES].find((a) => table === a || table.startsWith(`${a}_`)) ?? null) : null)
+/** SQL の FROM・JOIN の直後に書いた表の名前（大文字小文字を問わない） */
+const TABLE_REF = /\b(?:FROM|JOIN)\s+"?([a-z_][a-z0-9_]*)"?/gi
 
 /** src からの相対 path（拡張子なし）を（集約・shared・root、層）にする */
 function place(rel) {
@@ -75,17 +78,23 @@ const boundary = {
       const reason = violation(from, to, spec, spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/'))
       if (reason) context.report({ node: source, message: reason })
     }
-    /** SQL の文字列に書いた、他の集約の表 */
+    /**
+     * SQL の文字列に書いた、他の集約の表。FROM・JOIN の直後の名前と、repository の中の表の名前だけの文字列（`const T = 'expenditure'`
+     * を置いて `FROM ${T}` と書く形）を見る。名前だけの文字列は、SQL を持たない層では値（`kind: 'project'` など）と区別できないので見ない。
+     * 他のファイルから import した表の定数は、import の検査が見る
+     */
     const checkSql = (node, text) => {
       if (from.kind === 'root' || from.kind === 'outside' || from.layer === 'query') return
-      for (const [, table] of text.matchAll(TABLE_REF)) {
+      const tables = [...text.matchAll(TABLE_REF)].map((m) => m[1].toLowerCase())
+      if (from.layer === 'repository' && TABLE_NAMES.has(text.trim())) tables.push(text.trim())
+      for (const table of tables) {
         const owner = ownerOf(table)
         if (owner && owner !== from.aggregate)
-          context.report({ node, message: `${label(from)} の SQL が ${owner} の集約の表（${table}）を読んでいる。集約をまたぐ読み取りは持ち主の集約の query.ts（read model）に置く` })
+          context.report({ node, message: `${label(from)} が ${owner} の集約の表（${table}）を読んでいる。集約をまたぐ読み取りは持ち主の集約の query.ts（read model）に置く` })
       }
     }
     return {
-      Literal: (node) => typeof node.value === 'string' && checkSql(node, node.value),
+      Literal: (node) => typeof node.value === 'string' && node.parent?.type !== 'ImportDeclaration' && checkSql(node, node.value),
       TemplateElement: (node) => checkSql(node, node.value.cooked ?? node.value.raw),
       Program(node) {
         if (from.kind === 'unplaced') context.report({ node, message: '置き場の決まっていないファイル。集約の中は domain・repository・query・usecase・routes、shared の中は domain・repository・usecase・http のどれかに置く' })
