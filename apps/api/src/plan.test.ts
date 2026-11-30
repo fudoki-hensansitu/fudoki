@@ -55,6 +55,14 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH p USING INDEX project_jurisdiction_code_parent_project_id \(jurisdiction_code=\? AND parent_project_id=\?\)/)
   })
 
+  // 複合索引の前の列（jurisdiction_code）を持たない検索は、親の索引が唯一の手掛かりになる。IS NULL に + を付けると使えなくなり、project を全部なめる
+  test('自治体で絞らない親の is_null は、親の索引で引く（project を全部なめない）', () => {
+    const t = PROJECT_YEAR_SEARCH
+    const w = buildWhere(t, undefined, { min: 2025, max: 2025 }, { parent_project_id: { is_null: true } })
+    const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT ${t.selectList} FROM ${t.table} WHERE ${w.sql} LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
+    expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH p USING INDEX project_parent_project_id/)
+  })
+
   test('自治体のページの収録範囲は jurisdiction_code の index で引く', () => {
     const rows = sqlite
       .query(`EXPLAIN QUERY PLAN SELECT * FROM expenditure WHERE jurisdiction_code IN (SELECT jurisdiction_code FROM jurisdiction ORDER BY jurisdiction_code LIMIT ? OFFSET ?)`)
