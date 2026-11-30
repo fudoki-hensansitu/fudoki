@@ -663,7 +663,7 @@ function FieldMenu({ v, fields, setFields }: { v: YearView; fields: string[]; se
 }
 
 function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter: string; setFilter: (f: string) => void; /** 選んだ分野（空はすべて） */ fields: string[]; setFields: (f: string[]) => void; /** 探す語（URL の ?q=） */ q: string; setQ: (q: string) => void }) {
-  const { d, v, res } = useApp()
+  const { v, res } = useApp()
   // 入力は少し待ってから絞る（打つたびに API を呼ばない）。待つあいだと読むあいだは前の一覧を出したまま
   const [text, setText] = React.useState(q)
   // 戻る・URL から語が変わったら入力欄も合わせる
