@@ -4,7 +4,7 @@
 
 - [aggregate-api の dd](../prd/aggregate-api/dd.md) の「`search` の応答は平らな行で、列は `columns.json` の契約のまま」「`get` も表の行のまま返す」（:107 の `locations` を含む）
 - 同じ dd の :40・:109（列の説明の正本を `columns.json` の1つにし、`described` で API に付ける）は、表の行の型にだけ残す
-- [ADR 0050](0050-expenditure-subject-detail-split.md) の4（API の行の形は変えない）。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md)・[ADR 0047](0047-no-derived-columns-on-expenditure-rows.md) の API の行についての記述には、この ADR への注記を足す
+- [ADR 0050](0050-project-tables-hold-keys-only.md) の4（API の行の形は変えない）。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md)・[ADR 0047](0047-serving-tables-hold-no-derivable-columns.md) の API の行についての記述には、この ADR への注記を足す
 
 ## Context
 

@@ -71,7 +71,6 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
   const mokuRows: ProjRow[] = y.kan
     .flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => ({ id: `moku:${m.id}`, fy: year, name: m.name, dept: null, path: [k.name, o.name, m.name], subject: m.id, yen: m.yen, started: null, ended: null, details: [] }))))
     .sort((a, b) => b.yen - a.yen)
-  const top = d.hasProjects ? (page('all')?.rows ?? []) : d.hasProjects === false ? mokuRows.slice(0, 10) : []
   // NEW はその年度に始めた事業（予算書に新しく出てきた事業）だけ
   const isNew = (p: Pick<ProjRow, 'started'>) => p.started === year
   // やめた事業は前の年度で終えた事業（DB の事業の終えた年度）だけ
@@ -93,7 +92,6 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
     /** まだ分からないときは undefined */
     hasProjects: d.hasProjects,
     /** お金のかかる事業（1頁目） */
-    top,
     mokuRows,
     isNew,
     isEnded,
