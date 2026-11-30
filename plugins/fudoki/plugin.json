@@ -40,13 +40,13 @@
             {
               "description": "収録範囲を確認する。公開データのみ、認証不要。",
               "prompt": "中野区で収録されている年度、当初予算・決算、会計、出典を教えて。",
-              "tools_triggered": "list_jurisdictions",
+              "tools_triggered": "list_jurisdictions, list_expenditures",
               "expected_behavior": "中野区（131148）の収録範囲を返す。返却された年度・資料区分・会計・出典URLだけを案内し、未収録をゼロ円としない。"
             },
             {
               "description": "条件付きの検索。中野区2025年度決算一般会計は2026-10-14に収録を確認。",
               "prompt": "中野区の2025年度決算、一般会計の目を、金額の大きい順に3件見せて。",
-              "tools_triggered": "list_jurisdictions, search_expenditure_subjects",
+              "tools_triggered": "list_jurisdictions, list_expenditures, search_expenditure_subjects",
               "expected_behavior": "search_expenditure_subjects で document_kind=settlement、fiscal_year=min/max 2025、jurisdiction_code=131148、account_name=一般会計、level=目に絞り、amount_yen降順で3件。円単位と出典を示す。"
             },
             {
@@ -58,14 +58,14 @@
             {
               "description": "COFOG分類の集計。検索上限に達したら総額を断言しない。",
               "prompt": "中野区の2025年度決算一般会計について、COFOGの社会保護（10）の目を集計し、暫定分類と分類できない項目の扱いも説明して。",
-              "tools_triggered": "list_jurisdictions, search_expenditure_subjects",
+              "tools_triggered": "list_jurisdictions, list_expenditures, search_expenditure_subjects",
               "expected_behavior": "同じ自治体・年度・資料区分・会計の目（level=目）に限定し、cofog_code prefix=10で検索する。next_page_tokenを辿り、分類状態と欠損を示す。全件取得できなければ取得分の小計と明記する。"
             },
             {
-              "description": "事業評価の評価シートを引く。収録は list_jurisdictions の evaluations にある自治体・年度のみ。公開データのみ、認証不要。",
+              "description": "事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、認証不要。",
               "prompt": "品川区の2024年度の事業評価で、評価がCの事業を教えて。",
-              "tools_triggered": "list_jurisdictions, search_evaluation_sheets",
-              "expected_behavior": "list_jurisdictionsで品川区（131091）の2024年度の事業評価があるか確かめ、search_evaluation_sheetsでfiscal_year=2024、jurisdiction_code=131091、direction_code を C にまとまる区分（improve・resize・reduce）で絞る（返った outlook.grade が C）。事業名と出典の資料名・物理頁を示し、評価で自治体どうしを順位付けせず、評価シートの金額を歳出に足さない。"
+              "tools_triggered": "list_evaluations, search_evaluation_sheets",
+              "expected_behavior": "list_evaluationsで品川区（131091）の2024年度の事業評価があるか確かめ、search_evaluation_sheetsでfiscal_year=2024、jurisdiction_code=131091、direction_code を C にまとまる区分（improve・resize・reduce）で絞る（返った outlook.grade が C）。事業名と出典の資料名・物理頁を示し、評価で自治体どうしを順位付けせず、評価シートの金額を歳出に足さない。"
             }
           ],
           "negative": [

@@ -148,6 +148,22 @@ const readProjects = async (ctx: Ctx, sheetIds: string[]) =>
 const byProjects = (projectIds: string[] | undefined): Condition | undefined =>
   projectIds ? { sql: `"sheet_id" IN (SELECT "sheet_id" FROM ${L} WHERE "project_id" IN (SELECT value FROM json_each(?)))`, params: [JSON.stringify(projectIds)] } : undefined
 
+/** 自治体の事業評価の年度（自治体コード・年度の順） */
+export async function listEvaluations(ctx: Ctx, input: { jurisdiction_code?: string; page_size: number; page_token?: string }): Promise<{ evaluations: EvaluationRow[]; next_page_token: string | null }> {
+  const code = input.jurisdiction_code
+  const fp = ['evaluations', code ?? null]
+  const offset = await decodeToken(input.page_token, fp)
+  const where = code === undefined ? '' : 'WHERE "jurisdiction_code" = ? '
+  const { results } = await ctx.db
+    .prepare(`SELECT ${selectListOf(EVALUATION_TABLE)} FROM ${EVALUATION_TABLE} ${where}ORDER BY "jurisdiction_code", "fiscal_year", "evaluation_id" LIMIT ? OFFSET ?`)
+    .bind(...(code === undefined ? [] : [code]), input.page_size + 1, offset)
+    .all()
+  return {
+    evaluations: rows(EVALUATION_TABLE, results.slice(0, input.page_size)) as EvaluationRow[],
+    next_page_token: results.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null,
+  }
+}
+
 export interface EvaluationInput {
   evaluation_id: string
   page_size?: number

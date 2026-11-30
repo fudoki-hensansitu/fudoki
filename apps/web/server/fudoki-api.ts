@@ -54,6 +54,12 @@ function restRequest(name: WebOpName, input: Record<string, unknown>): Request |
       for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
       return new Request(url)
     }
+    case 'list_expenditures':
+    case 'list_evaluations': {
+      const url = new URL(name === 'list_expenditures' ? '/v1/expenditures' : '/v1/evaluations', API_ORIGIN)
+      for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
+      return new Request(url)
+    }
     case 'get_jurisdiction':
       return new Request(`${API_ORIGIN}/v1/jurisdictions/${id('jurisdiction_code')}`)
     case 'get_project':

@@ -18,7 +18,7 @@ const op = <I extends z.ZodObject, O extends z.ZodType>(input: I, output: O, run
 const ofTool = <T extends { input: z.ZodObject; output: z.ZodType; run(ctx: Ctx, input: never): Promise<unknown> }>(t: T) =>
   op(t.input as T['input'], t.output as T['output'], (ctx, input) => (t.run as (ctx: Ctx, input: unknown) => Promise<unknown>)(ctx, input))
 
-/** web が呼べる操作。名前は公開の MCP の tool と同じ（get_jurisdiction は REST だけ、list_expenditures・count_evaluation_sheets は web だけにある操作） */
+/** web が呼べる操作。名前は公開の MCP の tool と同じ（get_jurisdiction は REST だけ、count_evaluation_sheets は web だけにある操作） */
 export const WEB_OPS = {
   list_jurisdictions: ofTool(jurisdictionTools.list),
   get_jurisdiction: ofTool(jurisdictionTools.get),
@@ -30,6 +30,7 @@ export const WEB_OPS = {
   search_revenue_subjects: ofTool(revenueTools.searchSubjects),
   search_revenue_details: ofTool(revenueTools.searchDetails),
   get_revenue_line: ofTool(revenueTools.getLine),
+  list_evaluations: ofTool(evaluationTools.list),
   get_evaluation: ofTool(evaluationTools.get),
   get_evaluation_sheet: ofTool(evaluationTools.getSheet),
   search_evaluation_sheets: ofTool(evaluationTools.searchSheets),

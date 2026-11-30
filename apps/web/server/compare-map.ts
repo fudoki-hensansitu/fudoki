@@ -1,5 +1,5 @@
 // まち比べ（apps/samples の /compare・/compare/<問い>）の地図のデータ。東京都の市区町村（島しょを含む）について、全部の問いの値を一度に組む。
-// 決算状況調（web の D1 の local_finance）と人口（population）は1回の SELECT ずつ、分野の額は api の list_expenditures にまとめて聞く。
+// 決算状況調（web の D1 の local_finance）と人口（population）は1回の SELECT ずつ、分野の額は api の list_expenditures に年度で絞って1回で聞く。
 // /data/compare-map.json（routes/data/compare-map.json.ts）が返し、CDN（ISR）に置くので、ここを通るのは1時間に1回ほど
 import { PREFECTURE_MAPS } from '../jurisdiction/map.generated'
 import { jurisdictionPath } from '../jurisdiction/path'
@@ -18,9 +18,6 @@ const FINANCE_SQL =
   'WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)) AND fiscal_year = (SELECT max(fiscal_year) FROM local_finance WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)))'
 type FinanceRow = { jurisdiction_code: string; fiscal_year: number; expenditure_total_yen: number | null; local_bond_balance_yen: number | null; fund_balance_yen: number | null; current_balance_ratio: number | null; real_balance_yen: number | null }
 
-// list_expenditures は1回に10資料まで
-const VERSIONS_PER_CALL = 10
-
 /** 読めなければ null（D1 の無い手元は空の配列） */
 async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | null> {
   const statement = env.DB?.prepare(FINANCE_SQL).bind(JSON.stringify(codes))
@@ -33,22 +30,15 @@ async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | nu
   }
 }
 
-/** year 年度の決算（一般会計）の分野の額。収録の無い資料は入らない。api を読めなかった束があれば failed */
+/** year 年度の決算（一般会計）の分野の額。収録の無い資料は入らない。api を読めなければ failed */
 async function loadFields(env: Env, codes: string[], year: number): Promise<{ totals: Map<string, FieldTotals>; failed: boolean }> {
-  const out = new Map<string, FieldTotals>()
-  let failed = false
-  const chunks = Array.from({ length: Math.ceil(codes.length / VERSIONS_PER_CALL) }, (_, i) => codes.slice(i * VERSIONS_PER_CALL, (i + 1) * VERSIONS_PER_CALL))
-  await Promise.all(
-    chunks.map(async (chunk) => {
-      const versions = chunk.map((code) => ({ code, year, kind: 'settlement' as const }))
-      const totalsOf = await loadFieldTotals(env, versions).catch((e) => (logError(e), (failed = true), () => undefined))
-      for (const v of versions) {
-        const t = totalsOf(v)
-        if (t) out.set(v.code, t)
-      }
-    }),
-  )
-  return { totals: out, failed }
+  try {
+    const all = await loadFieldTotals(env, year)
+    return { totals: new Map(codes.flatMap((c) => (all.has(c) ? [[c, all.get(c)!] as const] : []))), failed: false }
+  } catch (e) {
+    logError(e)
+    return { totals: new Map(), failed: true }
+  }
 }
 
 const per = (yen: number | null | undefined, pop: number | null) => (yen == null || !pop ? null : yen / pop)

@@ -101,22 +101,26 @@ export type SubjectRow = z.infer<typeof SubjectRow>
 export type DetailRow = z.infer<typeof DetailRow>
 export type LocationRow = z.infer<typeof LocationRow>
 
-// --- 歳出の根の額（web のまち比べだけが内部の RPC で使う） ---
+// --- 歳出の根（資料×会計）。収録の範囲と、その総額・分野の額 ---
 
 /** 総額（款の和）・COFOG の大分類ごとの額（末端の科目の和）・分類の無い額（総額との差）の列 */
 export const AMOUNT_COLUMNS = ['total_yen', ...COFOG_DIVISIONS.map((d) => `cofog_${d}_yen` as const), 'cofog_unclassified_yen'] as const
 
 /** 歳出の根の1行（資料×会計）と、その額 */
-export const ExpenditureTotals = z.strictObject(
-  described('expenditure', {
-    jurisdiction_code: z.string(),
-    fiscal_year: z.int(),
-    document_kind: DocumentKind,
-    account_name: z.string(),
-    account_kind: z.string(),
-    ...(Object.fromEntries(AMOUNT_COLUMNS.map((c) => [c, Yen.nullable()])) as Record<(typeof AMOUNT_COLUMNS)[number], z.ZodNullable<typeof Yen>>),
-  })
-)
+export const ExpenditureTotals = z
+  .strictObject(
+    described('expenditure', {
+      expenditure_id: z.string(),
+      jurisdiction_code: z.string(),
+      fiscal_year: z.int(),
+      document_kind: DocumentKind,
+      amendment_number: z.int().nullable(),
+      account_name: z.string(),
+      account_kind: z.string(),
+      ...(Object.fromEntries(AMOUNT_COLUMNS.map((c) => [c, Yen.nullable()])) as Record<(typeof AMOUNT_COLUMNS)[number], z.ZodNullable<typeof Yen>>),
+    })
+  )
+  .meta({ id: 'Expenditure', description: '歳出の根（自治体・年度・資料・会計ごとの1行）と、その総額・分野の額。' })
 export type ExpenditureTotals = z.infer<typeof ExpenditureTotals>
 
 
@@ -198,14 +202,27 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   } as LineResult
 }
 
-const TOTALS_SELECT = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', ...AMOUNT_COLUMNS].map((c) => `c."${c}"`).join(', ')
+const TOTALS_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', ...AMOUNT_COLUMNS].map((c) => `"${c}"`).join(', ')
 
-/** 指定した資料（自治体・年度・資料区分）の歳出の根と、その総額・分野ごとの額 */
-export async function listExpenditures(ctx: Ctx, input: { versions: { jurisdiction_code: string; fiscal_year: number; document_kind: string }[] }): Promise<{ expenditures: ExpenditureTotals[] }> {
+export interface ExpenditureListQuery {
+  jurisdiction_code?: string
+  fiscal_year?: number
+  document_kind?: string
+  account_name?: string
+  page_size: number
+  page_token?: string
+}
+
+/** 歳出の根を、自治体・年度・資料区分・会計で絞って並べる（自治体・年度・資料区分の順、同じ資料は一般会計が先） */
+export async function listExpenditures(ctx: Ctx, input: ExpenditureListQuery): Promise<{ expenditures: ExpenditureTotals[]; next_page_token: string | null }> {
+  const filters = (['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const).filter((k) => input[k] !== undefined)
+  const where = filters.length ? filters.map((k) => `"${k}" = ?`).join(' AND ') : '1 = 1'
+  const fp = ['expenditures', ...filters.map((k) => [k, input[k]])]
+  const offset = await decodeToken(input.page_token, fp)
   const sql =
-    `SELECT ${TOTALS_SELECT} FROM ${COVERAGE_TABLE} c WHERE EXISTS (SELECT 1 FROM json_each(?) v WHERE ` +
-    `c."jurisdiction_code" = json_extract(v.value, '$.jurisdiction_code') AND c."fiscal_year" = json_extract(v.value, '$.fiscal_year') AND c."document_kind" = json_extract(v.value, '$.document_kind')) ` +
-    `ORDER BY c."jurisdiction_code", c."fiscal_year", c."document_kind", c."account_kind" <> '一般会計', c."account_name"`
-  const { results } = await ctx.db.prepare(sql).bind(JSON.stringify(input.versions)).all<ExpenditureTotals>()
-  return { expenditures: results }
+    `SELECT ${TOTALS_SELECT} FROM ${COVERAGE_TABLE} WHERE ${where} ` +
+    `ORDER BY "jurisdiction_code", "fiscal_year", "document_kind", "amendment_number", "account_kind" <> '一般会計', "account_name", "expenditure_id" LIMIT ? OFFSET ?`
+  const { results } = await ctx.db.prepare(sql).bind(...filters.map((k) => input[k]!), input.page_size + 1, offset).all<ExpenditureTotals>()
+  const more = results.length > input.page_size
+  return { expenditures: results.slice(0, input.page_size), next_page_token: more ? await nextToken(offset + input.page_size, fp) : null }
 }

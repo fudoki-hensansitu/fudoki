@@ -1,5 +1,7 @@
 # 自治体と収録範囲の参照の設計
 
+> 2026-11-30 改訂（#1131）: 収録の範囲は `list_jurisdictions` から外した。歳出の収録は `list_expenditures`、事業評価の年度は `list_evaluations` で引く。自治体の集約が歳出・評価の表を読まないようにするため（ADR 0055）。以下は当時の記述。
+
 要件は [PRD](prd.md) に置く。配信の構成（marts を D1 に写し、Worker が REST と MCP に出す）は [ADR 0022](../../adr/0022-serve-marts-via-worker-d1-rest-and-mcp.md)、自治体マスタは [ADR 0015](../../adr/0015-jurisdiction-master.md) に従う。
 
 ## データ
