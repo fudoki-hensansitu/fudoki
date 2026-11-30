@@ -21,6 +21,8 @@ import type { Field } from './app/data'
 import { reiwa, type LocalFinance } from './types'
 import { MAX_TEXT } from '../chat/composer'
 import { cn } from '@/lib/utils'
+import { COFOG_WORDS } from '@fudoki/fiscal/cofog-words'
+import { frameOf } from './domains'
 
 type Metric = 'debt' | 'savings'
 type Term = { word: string; type: 'field' | 'metric'; value: string }
@@ -33,21 +35,18 @@ const METRIC_WORDS: [word: string, metric: Metric][] = [
   ['積立金', 'savings'],
 ]
 
-// 分野の名前（「福祉・子育て」とその前後）と仕事の例（保育園・ごみ…）、よく言い換えられる語を分野へ寄せる
-const FIELD_EXTRA: Record<string, string[]> = {
-  fukushi: ['保育', '高齢者', '障害'],
-  kyoiku: ['学校', '小学校', '中学校'],
-  kurashi: ['住宅', '再開発'],
-  sangyo: ['道路', '商店'],
-  bunka: ['スポーツ'],
-}
-
+// 分野の名前（「福祉・子育て」とその前後）と、住民の言い方を COFOG に引く語表（保育園→10.4 なら福祉・子育て）から語を集める。
+// 自治体にその分野の支出が無い語はチップにしない
 function buildTerms(fields: Field[], hasFinance: boolean): Term[] {
+  const shown = new Set(fields.map((f) => f.id))
   const terms = new Map<string, Term>()
-  for (const f of fields) {
-    if (f.id === 'other' || f.id === 'boei') continue
-    const words = [f.name, ...f.name.split('・'), ...f.examples.split('・'), ...(FIELD_EXTRA[f.id] ?? [])]
-    for (const w of words) if (w.length >= 2 && !terms.has(w)) terms.set(w, { word: w, type: 'field', value: f.id })
+  const add = (word: string, field: string) => {
+    if (word.length >= 2 && shown.has(field) && !terms.has(word)) terms.set(word, { word, type: 'field', value: field })
+  }
+  for (const f of fields) if (f.id !== 'other' && f.id !== 'boei') for (const w of [f.name, ...f.name.split('・')]) add(w, f.id)
+  for (const [word, code] of COFOG_WORDS) {
+    const field = frameOf(code)?.id
+    if (field) add(word, field)
   }
   if (hasFinance) for (const [w, m] of METRIC_WORDS) terms.set(w, { word: w, type: 'metric', value: m })
   return [...terms.values()]
