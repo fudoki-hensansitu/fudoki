@@ -227,7 +227,7 @@ export function AskInput({
             const field = t.type === 'field' ? fields.find((f) => f.id === t.value) : undefined
             if (t.type === 'field' && !field) return null
             return (
-              <li key={`${t.type}:${t.value}`} className="animate-in fade-in slide-in-from-top-1 duration-300">
+              <li key={`${t.type}:${t.value}`} className="animate-in fade-in slide-in-from-top-1 duration-300 motion-reduce:animate-none">
                 {field ? (
                   <FieldPreview field={field} total={total} label={amountLabel} query={fieldQuery(t.value)} href={fieldHref(t.value)} />
                 ) : (
