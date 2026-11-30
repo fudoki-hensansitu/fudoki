@@ -13,8 +13,8 @@ import { VISIONS } from '../../jurisdiction/visions'
 import type { Env } from '../../server/env'
 import type { CatalogEntry } from '../../server/jurisdiction'
 import { ACCOUNT, loadCatalog, loadCatalogEntry, loadFlowParts, loadMokuBreakdowns, loadRevenueFlow, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
-import { appYears, loadYearExtras, loadYearSnapshot } from '../../server/app-data'
-import type { Snapshot, YearExtras } from '../../jurisdiction/app/data'
+import { appYears, loadYearSnapshot } from '../../server/app-data'
+import type { Snapshot } from '../../jurisdiction/app/data'
 import type { MokuBreakdowns } from '../../jurisdiction/types'
 import { siteKey } from '../../server/site-key'
 import { loadLocalFinance } from '../../server/local-finance'
@@ -42,8 +42,6 @@ export type JurisdictionProps = JurisdictionView & {
   snapshot?: Snapshot
   /** 予算・決算のタブの頁（/tokyo/nakano/2025/settlement?account=…）の流れ。API に繋がらなければ無く、画面が読み直しを出す */
   flow?: PageFlow
-  /** 最初の画面に要らない残り（評価シート・お金のかかる事業・新しく始めた事業）。defer で HTML の後ろに流す */
-  extras?: Promise<YearExtras>
   /** 流れの目ごとの節。defer で HTML の後ろに流す */
   setsu?: Promise<MokuBreakdowns>
   /** 「気になる」のタブの頁（/tokyo/shinagawa/questions）の問いと作り置きの答え */
@@ -235,11 +233,7 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
     c.header('x-revalidate', '0')
     c.header('Cache-Control', 'no-store')
   }
-  // 最初の画面に要らない分は defer で渡し、頁を描いた後に同じ応答の後ろで届ける
-  const pageYears = entry ? appYears(entry) : []
-  const kind = pageYears.find((y) => y.year === year)?.kind
-  const prevYear = pageYears.find((y) => y.year === year - 1)
-  const extras = entry && kind && !props.project ? defer(() => loadYearExtras(env, entry.code, year, kind, prevYear)) : undefined
+  // 目の節は最初の画面に要らないので defer で渡し、頁を描いた後に同じ応答の後ろで届ける
   const mokuIdsOf = (drills: PageFlow['drills']) => drills.flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => m.id)))
   const mokuIds = flow ? [...mokuIdsOf(flow.drills), ...flow.loose.map((m) => m.id)] : []
   // 歳入の目の節も同じ defer で渡す（目の id は歳出と重ならない）。歳入の節が読めなくても歳出の節は出す
@@ -253,7 +247,7 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
         return { setsu: Object.fromEntries([...expenditure.setsu, ...revenue]), projects: Object.fromEntries(expenditure.projects) }
       })
     : undefined
-  return { ...props, ...(headline ? { data: { ...props.data, headline } } : {}), ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(extras ? { extras } : {}), ...(setsu ? { setsu } : {}) }
+  return { ...props, ...(headline ? { data: { ...props.data, headline } } : {}), ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(setsu ? { setsu } : {}) }
 }
 
 /** 本文の分野ごとの和（目の和）を、分野の流れ（loadSettlementSummary の areas）と同じ並び（大きい順、「その他」は最後）にする */
