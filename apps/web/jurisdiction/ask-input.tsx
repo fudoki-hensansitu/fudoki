@@ -138,7 +138,8 @@ export function AskInput({
   const [touch, setTouch] = React.useState(false)
   React.useEffect(() => setTouch(matchMedia('(pointer: coarse)').matches), [])
   const [value, setValue] = React.useState<TokenInputValue>([])
-  // ui-sdk は変換中の文字を値に入れないので、空欄の印（data-empty）が残って placeholder の後ろに打った文字が並ぶ。変換中は placeholder を消す
+  // ui-sdk は変換中の文字を値に入れないので、空欄の印（data-empty）が残って placeholder の後ろに打った文字が並ぶ。変換中は placeholder を消す。
+  // placeholder は文字の流れの外（absolute）に置く。流れの中だと、全部消したときにカーソルが placeholder の後ろに回って改行されて見える
   const [composing, setComposing] = React.useState(false)
   const terms = React.useMemo(() => buildTerms(fields, finance.length > 0), [fields, finance.length])
   const scan = React.useMemo(() => matcher(terms), [terms])
@@ -224,7 +225,7 @@ export function AskInput({
             onCompositionEnd={() => setComposing(false)}
             className={cn(
               // oxlint-disable-next-line design/text-size -- Composer と同じく、PC で大きく打てる入力欄は見出しではないので段の外の 20px を許す
-              'max-h-48 min-w-0 flex-1 overflow-y-auto py-4 pl-5 text-base leading-7 outline-none before:pointer-events-none before:text-muted-foreground sm:py-6 sm:pl-7 sm:text-xl sm:leading-8',
+              'relative max-h-48 min-w-0 flex-1 overflow-y-auto py-4 pl-5 text-base leading-7 outline-none before:pointer-events-none before:absolute before:inset-x-0 before:top-4 before:truncate before:pl-5 before:text-muted-foreground sm:py-6 sm:pl-7 sm:text-xl sm:leading-8 sm:before:top-6 sm:before:pl-7',
               !composing && 'data-empty:before:content-[attr(aria-placeholder)]',
             )}
           />
