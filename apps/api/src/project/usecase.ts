@@ -2,7 +2,6 @@
 import { z } from 'zod'
 import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
 import { nextPageToken, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
-import { MAX_CHILDREN } from './domain'
 import { getProject, PROJECT_YEAR_SEARCH, ProjectRow, ProjectYearRow, searchProjects } from './query'
 
 export const ProjectId = RowId('project_id from search_projects or a parent_project_id')
@@ -10,7 +9,6 @@ export const ProjectId = RowId('project_id from search_projects or a parent_proj
 export const ProjectOutput = z.strictObject({
   project: ProjectRow,
   years: z.array(ProjectYearRow).describe('事業の年度（年度の順）。'),
-  children: z.array(ProjectRow).describe(`直下の事業（予算書の入れ子の1つ下）。${MAX_CHILDREN} 件まで。`),
 })
 export type ProjectOutput = z.infer<typeof ProjectOutput>
 

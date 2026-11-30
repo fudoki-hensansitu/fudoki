@@ -102,7 +102,7 @@ describe('事業', () => {
       insert('project_year', { project_year_id: yid, project_id: pid, fiscal_year: fy, initial_expenditure_detail_id: budget, settlement_expenditure_detail_id: settled })
   })
 
-  test('事業は年度と直下の事業を返し、評価シートはつなぎの表で引く', async () => {
+  test('事業は年度を返し、直下の事業は親で検索し、評価シートはつなぎの表で引く', async () => {
     const body = ProjectOutput.parse(await (await get(`/v1/projects/${P}`)).json())
     expect(body.years.map((y) => y.fiscal_year)).toEqual([2024, 2026])
     // 金額・科目は当初予算と決算の内訳から、名前は当初予算の内訳から引き、事業の名前は最新の年度のもの
@@ -111,8 +111,9 @@ describe('事業', () => {
       ['子育て支援事業費', 1100, null, 's-initial-2026', null],
     ])
     expect(body.project.name).toBe('子育て支援事業費')
-    expect(body.children.map((c) => c.project_id)).toEqual([CHILD])
-    expect(Object.keys(body).sort()).toEqual(['children', 'project', 'years'])
+    expect(Object.keys(body).sort()).toEqual(['project', 'years'])
+    const children = ProjectSearchOutput.parse(await (await post('/v1/projects:search', { fiscal_year: { min: 2026, max: 2026 }, where: { parent_project_id: { eq: [P] } } })).json())
+    expect(children.projects.map((c) => c.project_id)).toEqual([CHILD])
     const sheets = await (await post('/v1/evaluations/sheets:search', { fiscal_year: { min: 2024, max: 2026 }, project_ids: [P] })).json()
     expect(sheets.sheets.map((s: { sheet_id: string; project_ids: string[] }) => [s.sheet_id, s.project_ids])).toEqual([[H('0'), [P]]])
     expect((await get(`/v1/projects/${H('f')}`)).status).toBe(404)

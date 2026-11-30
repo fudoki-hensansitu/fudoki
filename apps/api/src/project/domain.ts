@@ -41,6 +41,3 @@ export const Project = z.strictObject({
   years: z.array(ProjectYear).min(1),
 })
 export type Project = z.infer<typeof Project>
-
-/** 1つの事業の直下の事業の上限 */
-export const MAX_CHILDREN = 500

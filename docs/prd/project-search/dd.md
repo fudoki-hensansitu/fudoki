@@ -39,7 +39,7 @@
 }
 ```
 
-- `ProjectRow`・`ProjectYearRow` は `get_project` と同じ型を使う。ただし `get_project` の応答は `{ project, years, children }` で、年度は事業の中ではなく横に並ぶ。この形の違いは今回は揃えない
+- `ProjectRow`・`ProjectYearRow` は `get_project` と同じ型を使う。ただし `get_project` の応答は `{ project, years }` で、年度は事業の中ではなく横に並ぶ。この形の違いは今回は揃えない
 - COFOG の列（`years.initial_cofog_code` など）は今と同じく条件にだけ使い、行には出さない
 - 年度の行は最大で 1000件 × 5年度 = 5,000行になる（今は最大1,000行）。そこで、2年度以上を指すときは `page_size` の最大を200にする
 
@@ -95,7 +95,7 @@
 1. 年度の列に `years.` を付けるか、今の平らな名前のままにするか（案: 付ける）
 2. 2年度以上の範囲で年度の列で並べるのを断るか、最大・最小などで並べるか（案: 断る）
 3. 2年度以上を指すときの `page_size` の最大（案: 200）
-4. `get_project` の `children` を残すか。web は使っていない（内訳の事業は、金額つきで検索で引いている）（案: この PR では触らない）
+4. ~~`get_project` の `children` を残すか~~ 外した（2026-11-30）。web は使っておらず、直下の事業は `search_projects` の `parent_project_id` で引ける
 
 ## 切り替え
 
