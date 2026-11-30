@@ -2,6 +2,8 @@
 status: done
 ---
 
+
+> 2026-11-30 改訂（#1131）: 収録の範囲は `list_jurisdictions` から外した。歳出の収録は `list_expenditures`、事業評価の年度は `list_evaluations` で引く。自治体の集約が歳出・評価の表を読まないようにするため（ADR 0055）。以下は当時の記述。
 # 自治体と収録範囲の参照
 
 ## Problem
