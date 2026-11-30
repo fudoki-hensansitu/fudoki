@@ -109,6 +109,7 @@ const IDLE_MS = 400
 export function AskInput({
   fields,
   total,
+  amountLabel,
   finance,
   fieldQuery,
   fieldHref,
@@ -120,6 +121,7 @@ export function AskInput({
 }: {
   fields: Field[]
   total: number
+  amountLabel: string
   finance: LocalFinance[]
   fieldQuery: (field: string) => ListQuery
   fieldHref: (field: string) => string
@@ -190,11 +192,11 @@ export function AskInput({
           submitShortcut="enter"
           onSubmit={submit}
           disabled={pending}
-          getTokenDescription={(t) => (t.type === 'field' ? '分野' : '財政の指標')}
+          getTokenDescription={(t) => (t.type === 'field' ? '分野。Backspace で外せます' : '財政の指標。Backspace で外せます')}
           renderToken={(t) => (
             <TokenInputToken className="mx-1 inline-flex items-center gap-1 rounded-full bg-accent px-2 align-baseline text-accent-foreground data-selected:bg-primary data-selected:text-primary-foreground">
               {t.label}
-              <TokenInputTokenRemove aria-label={`${t.label}を外す`} className="grid size-4 cursor-pointer place-items-center text-muted-foreground">
+              <TokenInputTokenRemove className="grid size-4 cursor-pointer place-items-center text-muted-foreground">
                 <XIcon className="size-3" aria-hidden="true" />
               </TokenInputTokenRemove>
             </TokenInputToken>
@@ -221,15 +223,19 @@ export function AskInput({
       {over ? <p className="text-sm text-destructive tabular-nums">{`${question.length} / ${MAX_TEXT}字まで送れます`}</p> : null}
       {chips.length > 0 ? (
         <ul aria-label="打った語の下見" aria-live="polite" className="grid gap-3 sm:grid-cols-2">
-          {chips.map((t) => (
-            <li key={`${t.type}:${t.value}`} className="animate-in fade-in slide-in-from-top-1 duration-300">
-              {t.type === 'field' ? (
-                <FieldPreview field={fields.find((f) => f.id === t.value)!} total={total} query={fieldQuery(t.value)} href={fieldHref(t.value)} />
-              ) : (
-                <MetricPreview metric={t.value as Metric} finance={finance} href={financeHref} />
-              )}
-            </li>
-          ))}
+          {chips.map((t) => {
+            const field = t.type === 'field' ? fields.find((f) => f.id === t.value) : undefined
+            if (t.type === 'field' && !field) return null
+            return (
+              <li key={`${t.type}:${t.value}`} className="animate-in fade-in slide-in-from-top-1 duration-300">
+                {field ? (
+                  <FieldPreview field={field} total={total} label={amountLabel} query={fieldQuery(t.value)} href={fieldHref(t.value)} />
+                ) : (
+                  <MetricPreview metric={t.value as Metric} finance={finance} href={financeHref} />
+                )}
+              </li>
+            )
+          })}
         </ul>
       ) : null}
     </div>
@@ -267,12 +273,12 @@ function useTopProjects(q: ListQuery) {
   return rows?.key === key ? rows.rows : undefined
 }
 
-function FieldPreview({ field, total, query, href }: { field: Field; total: number; query: ListQuery; href: string }) {
+function FieldPreview({ field, total, label, query, href }: { field: Field; total: number; label: string; query: ListQuery; href: string }) {
   const rows = useTopProjects(query)
   const share = total > 0 ? Math.round((field.yen / total) * 1000) / 10 : null
   return (
     <div className={cardClass}>
-      <p className="text-sm text-muted-foreground">{field.name}</p>
+      <p className="text-sm text-muted-foreground">{`${field.name}・${label}`}</p>
       <p className="flex items-baseline gap-2">
         <Amt yen={field.yen} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} />
         {share != null ? <span className="text-sm text-muted-foreground">{`一般会計の${share}%`}</span> : null}

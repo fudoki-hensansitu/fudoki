@@ -53,6 +53,8 @@ function useTypedPlaceholder(examples: string[]) {
 export type AskLookup = {
   fields: Field[]
   total: number
+  /** 分野の金額の年度と資料（R8年度予算） */
+  amountLabel: string
   finance: LocalFinance[]
   fieldQuery: (field: string) => ListQuery
   fieldHref: (field: string) => string
