@@ -1,0 +1,314 @@
+// 自治体の頁の入口の聞く欄（試作）。打った文の中の分野・財政の語を、変換を確定して手が止まったところでチップに変え、
+// 送る前に入力欄の下へその語の下見（分野の金額と主な事業・借金と貯金）を出す。送るとチップは語のまま文に戻して AI に渡す
+import * as React from 'react'
+import { ArrowRightIcon, XIcon } from '@phosphor-icons/react'
+import {
+  createTokenInputController,
+  TokenInput,
+  TokenInputEditor,
+  TokenInputToken,
+  TokenInputTokenRemove,
+  type Token,
+  type TokenInputValue,
+  type TokenInputValueChangeDetails,
+} from '@ui-sdk/react/token-input'
+import { Spinner } from '@/components/ui/spinner'
+import { titleVariants } from '@/components/ui/title'
+import { Link } from '../nav/link'
+import { Amt } from './app/amount'
+import { listPage, type ListQuery, type ProjRow } from './app/api'
+import type { Field } from './app/data'
+import { reiwa, type LocalFinance } from './types'
+import { MAX_TEXT } from '../chat/composer'
+import { cn } from '@/lib/utils'
+
+type Metric = 'debt' | 'savings'
+type Term = { word: string; type: 'field' | 'metric'; value: string }
+
+const METRIC_WORDS: [word: string, metric: Metric][] = [
+  ['借金', 'debt'],
+  ['地方債', 'debt'],
+  ['貯金', 'savings'],
+  ['基金', 'savings'],
+  ['積立金', 'savings'],
+]
+
+// 分野の名前（「福祉・子育て」とその前後）と仕事の例（保育園・ごみ…）、よく言い換えられる語を分野へ寄せる
+const FIELD_EXTRA: Record<string, string[]> = {
+  fukushi: ['保育', '高齢者', '障害'],
+  kyoiku: ['学校', '小学校', '中学校'],
+  kurashi: ['住宅', '再開発'],
+  sangyo: ['道路', '商店'],
+  bunka: ['スポーツ'],
+}
+
+function buildTerms(fields: Field[], hasFinance: boolean): Term[] {
+  const terms = new Map<string, Term>()
+  for (const f of fields) {
+    if (f.id === 'other' || f.id === 'boei') continue
+    const words = [f.name, ...f.name.split('・'), ...f.examples.split('・'), ...(FIELD_EXTRA[f.id] ?? [])]
+    for (const w of words) if (w.length >= 2 && !terms.has(w)) terms.set(w, { word: w, type: 'field', value: f.id })
+  }
+  if (hasFinance) for (const [w, m] of METRIC_WORDS) terms.set(w, { word: w, type: 'metric', value: m })
+  return [...terms.values()]
+}
+
+type Hit = { start: number; end: number; term: Term; label: string }
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// 日本語は語の区切りが無いので、長い語を先に試して「保育園」を「保育」より優先する
+function matcher(terms: Term[]) {
+  if (terms.length === 0) return () => []
+  const pattern = new RegExp([...terms].sort((a, b) => b.word.length - a.word.length).map((t) => escape(t.word)).join('|'), 'g')
+  const byWord = new Map(terms.map((t) => [t.word, t]))
+  return (value: TokenInputValue, skip: Set<string>): Hit[] => {
+    const hits: Hit[] = []
+    let offset = 0
+    for (const s of value) {
+      if (typeof s !== 'string') {
+        offset += 1
+        continue
+      }
+      for (const m of s.matchAll(pattern)) {
+        if (skip.has(m[0])) continue
+        hits.push({ start: offset + m.index, end: offset + m.index + m[0].length, term: byWord.get(m[0])!, label: m[0] })
+      }
+      offset += s.length
+    }
+    return hits
+  }
+}
+
+const lengthOf = (value: TokenInputValue) => value.reduce((n, s) => n + (typeof s === 'string' ? s.length : 1), 0)
+const toQuestion = (value: TokenInputValue) => value.map((s) => (typeof s === 'string' ? s : s.label)).join('').trim()
+const tokenOf = (h: Hit): Token => ({ type: h.term.type, value: h.term.value, label: h.label })
+
+function withTokens(value: TokenInputValue, hits: Hit[]): TokenInputValue {
+  const out: TokenInputValue = []
+  let offset = 0
+  for (const s of value) {
+    if (typeof s !== 'string') {
+      out.push(s)
+      offset += 1
+      continue
+    }
+    let at = 0
+    for (const h of hits.filter((x) => x.start >= offset && x.end <= offset + s.length)) {
+      out.push(s.slice(at, h.start - offset), tokenOf(h))
+      at = h.end - offset
+    }
+    out.push(s.slice(at))
+    offset += s.length
+  }
+  return out.filter((s) => s !== '')
+}
+
+const IDLE_MS = 400
+
+export function AskInput({
+  fields,
+  total,
+  finance,
+  fieldQuery,
+  fieldHref,
+  financeHref,
+  onSubmit,
+  pending = false,
+  placeholder,
+  onFocus,
+}: {
+  fields: Field[]
+  total: number
+  finance: LocalFinance[]
+  fieldQuery: (field: string) => ListQuery
+  fieldHref: (field: string) => string
+  financeHref: string
+  onSubmit: (text: string) => void | boolean | Promise<void | boolean>
+  pending?: boolean
+  placeholder: string
+  onFocus?: () => void
+}) {
+  const [prompt] = React.useState(createTokenInputController)
+  const [value, setValue] = React.useState<TokenInputValue>([])
+  const terms = React.useMemo(() => buildTerms(fields, finance.length > 0), [fields, finance.length])
+  const scan = React.useMemo(() => matcher(terms), [terms])
+  // 元に戻すでチップを文字に戻した語は、また手が止まってもチップにしない
+  const dismissed = React.useRef(new Set<string>())
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  const convert = () => {
+    const editor = prompt.editor
+    const selection = editor.selection()
+    if (editor.composing() || !selection || selection.start !== selection.end) return
+    const current = prompt.getValue()
+    const hits = scan(current, dismissed.current)
+    if (hits.length === 0) return
+    if (selection.start === lengthOf(current)) {
+      prompt.setValue(withTokens(current, hits), { reason: 'imperative' })
+      prompt.focus({ at: 'end' })
+      return
+    }
+    // 文の途中を直しているときは、カーソルのすぐ前の語だけを変える（カーソルを動かさないため）
+    const hit = hits.find((h) => h.end === selection.start)
+    if (hit) prompt.insert(tokenOf(hit), { at: { start: hit.start, end: hit.end }, reason: 'imperative' })
+  }
+
+  const onChange = (next: TokenInputValue, details: TokenInputValueChangeDetails) => {
+    setValue(next)
+    if (details.reason === 'undo') for (const t of details.removed) dismissed.current.add(t.label)
+    clearTimeout(timer.current)
+    if (details.reason === 'input-change' || details.reason === 'paste') timer.current = setTimeout(convert, IDLE_MS)
+  }
+  React.useEffect(() => () => clearTimeout(timer.current), [])
+
+  const question = toQuestion(value)
+  const over = question.length > MAX_TEXT
+  const canSend = !pending && !over && question.length > 0
+  const submit = () => {
+    if (!canSend) return
+    const sent = value
+    clearTimeout(timer.current)
+    prompt.clear()
+    dismissed.current.clear()
+    void Promise.resolve()
+      .then(() => onSubmit(question))
+      .then(
+        (ok) => ok === false && prompt.getValue().length === 0 && prompt.setValue(sent),
+        () => prompt.getValue().length === 0 && prompt.setValue(sent),
+      )
+  }
+
+  const chips = uniqueTokens(value)
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex min-h-14 items-end rounded-[28px] border bg-background shadow-[var(--shadow-pill)] focus-within:border-ring sm:min-h-18 sm:rounded-[36px] dark:bg-card">
+        <TokenInput
+          controller={prompt}
+          onValueChange={onChange}
+          submitShortcut="enter"
+          onSubmit={submit}
+          disabled={pending}
+          getTokenDescription={(t) => (t.type === 'field' ? '分野' : '財政の指標')}
+          renderToken={(t) => (
+            <TokenInputToken className="mx-1 inline-flex items-center gap-1 rounded-full bg-accent px-2 align-baseline text-accent-foreground data-selected:bg-primary data-selected:text-primary-foreground">
+              {t.label}
+              <TokenInputTokenRemove aria-label={`${t.label}を外す`} className="grid size-4 cursor-pointer place-items-center text-muted-foreground">
+                <XIcon className="size-3" aria-hidden="true" />
+              </TokenInputTokenRemove>
+            </TokenInputToken>
+          )}
+        >
+          <TokenInputEditor
+            aria-label="風土記の AI への質問"
+            placeholder={placeholder}
+            onFocus={onFocus}
+            // oxlint-disable-next-line design/text-size -- Composer と同じく、PC で大きく打てる入力欄は見出しではないので段の外の 20px を許す
+            className="max-h-48 min-w-0 flex-1 overflow-y-auto py-4 pl-5 text-base leading-7 outline-none before:pointer-events-none before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] sm:py-6 sm:pl-7 sm:text-xl sm:leading-8"
+          />
+        </TokenInput>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={!canSend}
+          aria-label="送る"
+          className="m-2 grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground sm:m-3 sm:size-13 [&_svg]:size-5 sm:[&_svg]:size-6"
+        >
+          {pending ? <Spinner /> : <ArrowRightIcon />}
+        </button>
+      </div>
+      {over ? <p className="text-sm text-destructive tabular-nums">{`${question.length} / ${MAX_TEXT}字まで送れます`}</p> : null}
+      {chips.length > 0 ? (
+        <ul aria-label="打った語の下見" aria-live="polite" className="grid gap-3 sm:grid-cols-2">
+          {chips.map((t) => (
+            <li key={`${t.type}:${t.value}`} className="animate-in fade-in slide-in-from-top-1 duration-300">
+              {t.type === 'field' ? (
+                <FieldPreview field={fields.find((f) => f.id === t.value)!} total={total} query={fieldQuery(t.value)} href={fieldHref(t.value)} />
+              ) : (
+                <MetricPreview metric={t.value as Metric} finance={finance} href={financeHref} />
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
+function uniqueTokens(value: TokenInputValue): Token[] {
+  const seen = new Map<string, Token>()
+  for (const s of value) if (typeof s !== 'string' && !seen.has(`${s.type}:${s.value}`)) seen.set(`${s.type}:${s.value}`, s)
+  return [...seen.values()].slice(-4)
+}
+
+const cardClass = 'flex h-full flex-col gap-2 rounded-[var(--radius-card)] border bg-card p-4 text-left'
+
+const topProjects = new Map<string, Promise<ProjRow[]>>()
+function useTopProjects(q: ListQuery) {
+  const key = JSON.stringify(q)
+  const [rows, setRows] = React.useState<{ key: string; rows: ProjRow[] | null }>()
+  React.useEffect(() => {
+    let live = true
+    let p = topProjects.get(key)
+    if (!p) {
+      p = listPage(q).then((x) => x.rows.slice(0, 3))
+      p.catch(() => topProjects.delete(key))
+      topProjects.set(key, p)
+    }
+    p.then(
+      (r) => live && setRows({ key, rows: r }),
+      () => live && setRows({ key, rows: null }),
+    )
+    return () => {
+      live = false
+    }
+  }, [key])
+  return rows?.key === key ? rows.rows : undefined
+}
+
+function FieldPreview({ field, total, query, href }: { field: Field; total: number; query: ListQuery; href: string }) {
+  const rows = useTopProjects(query)
+  const share = total > 0 ? Math.round((field.yen / total) * 1000) / 10 : null
+  return (
+    <div className={cardClass}>
+      <p className="text-sm text-muted-foreground">{field.name}</p>
+      <p className="flex items-baseline gap-2">
+        <Amt yen={field.yen} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} />
+        {share != null ? <span className="text-sm text-muted-foreground">{`一般会計の${share}%`}</span> : null}
+      </p>
+      {rows === undefined ? (
+        <div className="flex flex-col gap-2" aria-hidden="true">
+          {['w-4/5', 'w-3/5', 'w-2/3'].map((w) => <div key={w} className={cn('h-4 animate-pulse rounded bg-muted', w)} />)}
+        </div>
+      ) : rows && rows.length > 0 ? (
+        <ol className="flex flex-col gap-1 text-sm">
+          {rows.map((r) => (
+            <li key={r.id} className="flex justify-between gap-3">
+              <span className="truncate">{r.name}</span>
+              <Amt yen={r.yen} className="text-muted-foreground" plainUnit />
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      <Link href={href} className="mt-auto self-start text-sm text-primary underline-offset-4 hover:underline">事業を見る</Link>
+    </div>
+  )
+}
+
+function MetricPreview({ metric, finance, href }: { metric: Metric; finance: LocalFinance[]; href: string }) {
+  const latest = finance.at(-1)
+  if (!latest) return null
+  const debt = metric === 'debt'
+  return (
+    <div className={cardClass}>
+      <p className="text-sm text-muted-foreground">{`${debt ? 'まちの借金（地方債の残り）' : 'まちの貯金（積立金の残り）'}・${reiwa(latest.year)}決算`}</p>
+      <Amt yen={debt ? latest.localBondBalance : latest.fundBalance} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} />
+      <p className="text-sm text-muted-foreground">
+        {debt ? '貯金は ' : '借金は '}
+        <Amt yen={debt ? latest.fundBalance : latest.localBondBalance} plainUnit />
+      </p>
+      <Link href={href} className="mt-auto self-start text-sm text-primary underline-offset-4 hover:underline">財政の指標を見る</Link>
+    </div>
+  )
+}

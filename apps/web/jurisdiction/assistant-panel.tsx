@@ -5,6 +5,10 @@ import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/re
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
+import { AskInput } from './ask-input'
+import type { Field } from './app/data'
+import type { ListQuery } from './app/api'
+import type { LocalFinance } from './types'
 
 /** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
 const TYPED = ['新しく始めた事業で一番大きいのは？', 'やめた事業は？', '予算より多く使った事業は？']
@@ -45,8 +49,20 @@ function useTypedPlaceholder(examples: string[]) {
   return text
 }
 
-export function AssistantPanel({ sitekey, context, onStart }: {
+/** 語をチップにして下見を出すのに使う、開いた年度の分野と財政の指標 */
+export type AskLookup = {
+  fields: Field[]
+  total: number
+  finance: LocalFinance[]
+  fieldQuery: (field: string) => ListQuery
+  fieldHref: (field: string) => string
+  financeHref: string
+}
+
+export function AssistantPanel({ sitekey, context, onStart, lookup }: {
   sitekey: string
+  /** 無ければ語をチップにしない、ふつうの入力欄にする */
+  lookup?: AskLookup
   /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
   /** 始めた会話を頁の下の会話で開く */
@@ -70,6 +86,7 @@ export function AssistantPanel({ sitekey, context, onStart }: {
           placeholder={placeholder}
           context={context}
           onStart={onStart}
+          composer={lookup ? (p) => <AskInput {...lookup} {...p} placeholder={placeholder} /> : undefined}
           after={(start, pending) => (
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
               {examples.map((e) => (

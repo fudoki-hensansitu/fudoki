@@ -1140,7 +1140,12 @@ export function AppPage({ res, data, snapshot: base, flow, extras: extrasProp, s
           <>
             {hero}
             <Separator />
-            <AssistantPanel sitekey={sitekey} context={() => ask.current?.describe()} onStart={(id, session) => ask.current?.openSession(id, session)} />
+            <AssistantPanel
+              sitekey={sitekey}
+              context={() => ask.current?.describe()}
+              onStart={(id, session) => ask.current?.openSession(id, session)}
+              lookup={v ? { fields: v.fields, total: v.total, finance: data.finance ?? [], fieldQuery: (f) => v.query('all', { subjects: v.subjectsOf(f) }), fieldHref: (f) => `${pageHref(v.year, 'projects')}?field=${f}`, financeHref: pageHref(v.year, 'overview') } : undefined}
+            />
           </>
         ) : (
         <>
