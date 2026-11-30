@@ -77,7 +77,10 @@ create table assembly_topic_run (
   active integer not null,              -- 1 が画面に出す版
   min_score real not null,              -- 振るときの類似度の下限
   min_margin real not null,             -- 1位と2位の差の下限
-  model text not null                   -- 埋め込みの model（ruri-v3-130m）
+  model text not null,                  -- 埋め込みの model（ruri-v3-130m）
+  trend_on text,                        -- 直近の傾向を書いた日（書くまで NULL）
+  trend_lead text,                      -- 1行のまとめ
+  trend_items text                      -- JSON: [{ kind: rising|settling, topic_id, title, body, inferred }]
 );
 -- 論点
 create table assembly_topic (
@@ -120,27 +123,11 @@ create table assembly_topic_excerpt (
   char_end integer not null,
   primary key (run_id, topic_id, meeting_id, seq)
 );
--- 直近の傾向。版ごとに最新の1行を出す
-create table assembly_trend (
-  run_id text not null,
-  generated_on text not null,
-  lead text not null,                   -- 1行のまとめ
-  items text not null,                  -- JSON: [{ kind: rising|settling, emoji, topic_id, title, body, inferred }]
-  primary key (run_id, generated_on)
-);
--- 議会の定数（条例で決まる宣言）
-create table assembly_council (
-  jurisdiction_code text not null,
-  effective_from text not null,         -- 定数が効く日（選挙の日）
-  seats integer not null,
-  source_url text not null,             -- 定数条例
-  primary key (jurisdiction_code, effective_from)
-);
 ```
 
 - 版を主キーに含めるので、束ね直しは新しい版の行を全部書いてから `assembly_topic_run.active` を1文で切り替え、そのあと古い版の行を消す。途中の状態は画面に出ず、傾向も版ごとにあるので消えた論点を指さない。
 - `items` の文の中の論点名は AI に書かせず、画面が `topic_id` から差し込む。`inferred` は会議録に無い推測を含む項目の印。
-- 定数の宣言の正は `pipeline/assembly/councils.json`（自治体コード・効く日・定数・条例の URL）に置き、`topics.py` が表に写す。自治体マスタ（`packages/jurisdictions`）は名前とコードだけを持つので、定数は置かない。
+- 表は5つ。傾向の文は版ごとに1つなので `assembly_topic_run` の列に持ち、議会の定数は条例の宣言なので D1 に写さず、集約 `assembly` の中の `councils.json`（自治体コード・効く日・定数・条例の URL）を api が同梱して読む（11-30 yuito）。自治体マスタ（`packages/jurisdictions`）は名前とコードだけを持つので、定数は置かない。
 - 中心は base64 の文字列で持つ（D1 の書き込みの道具が blob を扱えない）。区間のベクトルは手元のキャッシュだけに置き、D1・R2 には置かない（作り直せる。api は R2 を持たない）。
 
 ### 4. 画面の数字（SQL）
@@ -149,7 +136,7 @@ create table assembly_council (
 
 - **年度ごとの発言の割合**: その年度の、その論点の議員の区間の長さの合計 ÷ その年度の `assembly_topic_meeting.member_chars` の合計。議員の区間かは `assembly_speech.speaker_kind = 'member'` で見る。
 - **取り上げた議員**: 窓の中で、その論点に振れた議員の区間を1つ以上持つ `member_name` の数（`count(distinct member_name)`、NULL は数えない）。
-- **定数**: 窓の最後の日に効いている `assembly_council.seats`。3年の間の入れ替わりで定数を超えたら、札は「32人」と数だけを出し、席の点は出さない（点を定数で止めると読み違える）。
+- **定数**: 窓の最後の日に効いている `councils.json` の定数。3年の間の入れ替わりで定数を超えたら、札は「32人」と数だけを出し、席の点は出さない（点を定数で止めると読み違える）。
 - **議会での流れ**: `assembly_topic_excerpt` を `assembly_meeting`・`assembly_speech` と結び、開催日の新しい順。全文は `body` を返して画面が開閉する。
 
 ### 5. api（集約 `assembly`）
@@ -184,7 +171,7 @@ create table assembly_council (
 ### 8. 更新の仕方
 
 - **会議録を足したとき**: `ingest.py` の後に `topics.py --assign`。`assembly_topic_meeting` に無い会議と `content_hash` の変わった会議だけを、有効な版の中心と閾値で振り、流れは新しい会議が上位に入った論点だけ入れ替える。
-- **傾向**: `--trend` で書き直し、`assembly_trend` に1行足す。月に1回まで。
+- **傾向**: `--trend` で、有効な版の `trend_on`・`trend_lead`・`trend_items` を書き直す。月に1回まで。
 - **束ね直し**: 年度が替わって窓が動くとき（年1回）か、新しい区間のうち論点なしが半分を超えたときに `--recluster`。新しい版の論点と古い版の論点を、**同じ区間がどれだけ同じ論点に振られたか**（両方の版に振られた区間の重なり、Jaccard 0.5 以上で1対1）で対応させ、対応した論点は topic_id と名前・要約を引き継ぐ。中心どうしの類似度は0.9前後に固まるので使わない。新しい版の行を全部書き、傾向も書いてから `active` を切り替える。
 
 ### 9. 費用
