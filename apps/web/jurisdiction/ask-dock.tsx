@@ -100,7 +100,7 @@ export interface AskHandle {
 
 export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
   name: string
-  /** 右下の「name について質問」のボタンを出すか。頁の中に別の聞く欄がある入口の頁では出さない（会話を始めた後の「会話に戻る」は出す） */
+  /** 下の聞く欄と右下の「name について質問」のボタンを出すか。頁の中に別の聞く欄がある入口の頁では出さない（会話を始めた後の「会話に戻る」と会話のシートは出す） */
   launcher?: boolean
   /** 下の聞く欄を開いた状態で始めるか。頁の中に別の聞く欄がある入口の頁では閉じて始め、右下のボタンで開く */
   startOpen?: boolean
@@ -169,6 +169,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       const node = sel?.anchorNode
       const inside = (n: Node | null | undefined) => !!n && (dock.current?.contains(n) || sheet.current?.contains(n))
       if (inside(node)) return
+      // 入力欄の中の選択（打った文を選び直すなど）は頁の文ではない
+      const el = node instanceof Element ? node : node?.parentElement
+      if (el?.closest('input, textarea, [contenteditable="true"]')) return
       const text = sel && !sel.isCollapsed ? sel.toString().replace(/\s+/g, ' ').trim() : ''
       setQuote(text.slice(0, QUOTE_MAX))
     }
@@ -390,7 +393,8 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     </div>
   ) : null
 
-  const docked = open && !chat
+  // 入口の頁では、文を選んだときや前の頁から開いたままのときも下の聞く欄を出さない（頁の聞く欄と被る、2026-11-30 yuito）
+  const docked = open && !chat && launcher
   const hideLauncher = docked || drawer || (!launcher && !chat)
   return (
     <>
