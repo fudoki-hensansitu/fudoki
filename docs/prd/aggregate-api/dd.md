@@ -136,7 +136,7 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 ## 本番の切り替え
 
 1. merge の前に、本番 D1 へ新しい表を sync する（旧表は残る）。
-2. merge で api・web が deploy される。deploy-web の発火の paths に `apps/api/src/rpc.ts`・`apps/api/src/*/model.ts` を足す（web が api の型を import するため）。web が先に出ると新しい path で古い api を叩くので、deploy-api も動く push では deploy-web は自分では出さず、deploy-api の成功（`workflow_run`）から出す。
+2. merge で api・web が deploy される。deploy-web の発火の paths に `apps/api/src/rpc.ts`・`apps/api/src/*/model.ts` を足す（web が api の型を import するため）。（`model.ts` の記述は当時のもの。今の paths は ADR 0055 の層の置き場に合わせている）web が先に出ると新しい path で古い api を叩くので、deploy-api も動く push では deploy-web は自分では出さず、deploy-api の成功（`workflow_run`）から出す。
 3. 新しい Worker の動作を確かめてから `serving:sync --drop-legacy` で旧表を消す。
 
 本番 D1 への書き込みは yuito の go を取ってから行う。

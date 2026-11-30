@@ -51,7 +51,9 @@ const boundary = {
   create(context) {
     const file = context.filename ?? context.getFilename()
     const src = file.slice(0, file.lastIndexOf(`${sep}src${sep}`) + 5)
-    if (!file.includes(`${sep}src${sep}`)) return {}
+    // filename の形が変わって src が見つからないときは、黙って素通りさせずに失敗させる
+    if (!file.includes(`${sep}src${sep}`))
+      return { Program: (node) => context.report({ node, message: `src の下のファイルとして読めない（${file}）。境界を検査できないので、oxlint が渡す filename の形を確かめる` }) }
     const relOf = (path) => relative(src, path).split(sep).join('/').replace(/\.(?:ts|tsx|js)$/, '')
     const from = place(relOf(file))
     const check = (node, source) => {

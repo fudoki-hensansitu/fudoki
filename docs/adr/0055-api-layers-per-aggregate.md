@@ -100,7 +100,7 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
 移す順は次のとおり。どの段も、公開の REST・MCP の応答は 4 まで変えない。1〜3 は1つの PR で済ませた（2026-11-30。OpenAPI・MCP の tool・内部 RPC の schema が変わっていないことを書き出して比べた）。
 
-1. apps/api に oxlint と層の rule を入れ、今の配置のまま回す。今の違反には disable の注釈と理由を付ける（ファイルは動かさない）
+1. apps/api に oxlint と層の rule を入れ、今の配置のまま回す。oxlint は層の rule だけを有効にし、既定の rule（correctness など）は切る。今の違反には disable の注釈と理由を付ける（ファイルは動かさない）
 2. 移動と改名をする（`model.ts` → `domain.ts`、`queries.ts` → `repository.ts`、`tools.ts` → `usecase.ts`、shared を4つに分ける）。`paging`・`search`・`context`・`errors` は分けないと置けないので、この段で中身も分ける。あわせて次を直す
    - `structure.test.ts`（`shared/search.ts` の有無を見ている）
    - `source-pages.test.ts`（読むモジュールをファイル名で固定している）
