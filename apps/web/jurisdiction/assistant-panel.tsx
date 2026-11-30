@@ -1,11 +1,13 @@
-// 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、そのまちに絞って戻したもの。
+// 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
 // 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
-import { BankIcon, ChartBarIcon, ListNumbersIcon, ScalesIcon } from '@phosphor-icons/react'
+import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
 
+/** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
+const TYPED = ['新しく始めた事業で一番大きいのは？', 'やめた事業は？', '予算より多く使った事業は？']
 const TYPE_MS = 90
 const ERASE_MS = 35
 const HOLD_MS = 1800
@@ -43,31 +45,24 @@ function useTypedPlaceholder(examples: string[]) {
   return text
 }
 
-export function AssistantPanel({ name, sitekey, context, onStart }: {
-  name: string
+export function AssistantPanel({ sitekey, context, onStart }: {
   sitekey: string
   /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
   /** 始めた会話を頁の下の会話で開く */
   onStart: (id: string, session: StoredSession) => void
 }) {
-  const typed = React.useMemo(() => [
-    `${name}で一番お金のかかる事業は？`,
-    `${name}の歳出は前の年からどう変わった？`,
-    `${name}は子育てにいくら使っている？`,
-    `${name}の借金と貯金はどれくらい？`,
-  ], [name])
   const examples = [
-    { title: '何に使っているか', icon: <ChartBarIcon />, question: `${name}は何にいくら使っている？` },
-    { title: 'お金のかかる事業', icon: <ListNumbersIcon />, question: `${name}でお金のかかる事業を教えて` },
-    { title: '借金と貯金', icon: <BankIcon />, question: `${name}の借金と貯金は？` },
-    { title: '前の年と比べる', icon: <ScalesIcon />, question: `${name}の歳出を前の年と比べて` },
+    { title: '使い残し', icon: <CoinsIcon />, question: '予算を使い切れなかった事業は？' },
+    { title: '急に増えた', icon: <TrendUpIcon />, question: 'ここ数年で急に増えた事業は？' },
+    { title: '成果と予算', icon: <ScalesIcon />, question: '成果が出ていないのに予算が増えた事業は？' },
+    { title: '借金と貯金', icon: <BankIcon />, question: '借金は多い？貯金はある？' },
   ]
-  const placeholder = useTypedPlaceholder(typed)
+  const placeholder = useTypedPlaceholder(TYPED)
   return (
     <section aria-labelledby="assistant-title" className="mx-auto flex w-full max-w-3xl flex-col items-center py-10">
       <Title size="h1" as="h2" id="assistant-title" className="mb-8 text-center">
-        {name}の何が知りたいですか？
+        気になる使い方を見つけよう
       </Title>
       <div className="w-full">
         <StartForm
