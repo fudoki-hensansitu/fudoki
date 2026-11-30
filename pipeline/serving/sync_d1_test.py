@@ -339,6 +339,15 @@ class SyncTest(unittest.TestCase):
                     break
             self.duck.execute(f'insert into main."{name}" values ({", ".join("?" for _ in names)})', [row[n] for n in names])
 
+    def line(self, key, origin_id, code):
+        """科目の行（その位置の line_id は科目の subject_id）と、根の歳出・位置を warehouse に足す。"""
+        expenditure = f'e{code}'
+        if not self.duck.execute('select 1 from main."expenditure" where "expenditure_id" = ?', [expenditure]).fetchall():
+            self.duck.execute('insert into main."expenditure" ("expenditure_id", "jurisdiction_code") values (?, ?)', [expenditure, code])
+        self.duck.execute('insert into main."expenditure_subject" ("subject_id", "expenditure_id") values (?, ?)', [key, expenditure])
+        self.duck.execute('insert into main."expenditure_location" ("line_id", "origin_id", "kind") values (?, ?, ?)',
+                          [key, origin_id, 'pdf'])
+
     def sync(self, **kw):
         self.d1.log.clear()
         messages = []
@@ -410,14 +419,10 @@ class SyncTest(unittest.TestCase):
             self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code", "title") values (?, ?, ?)',
                               [key, code, title])
 
-        def location(key, origin_id):
-            self.duck.execute('insert into main."expenditure_location" ("line_id", "origin_id", "kind") values (?, ?, ?)',
-                              [key, origin_id, 'pdf'])
-
         origin('a1', '000001', 'x')
         origin('b1', '000002', 'x')
-        location('la', 'a1')
-        location('lb', 'b1')
+        self.line('la', 'a1', '000001')
+        self.line('lb', 'b1', '000002')
         self.sync()
         before = {name: self.d1.rows(name, spec['primary_key']) for name, spec in self.tables.items()}
         # 000002 だけを build し直した warehouse: 000001 の行は無く、000002 は1行変わり1行増え、位置が1行消える
@@ -426,7 +431,7 @@ class SyncTest(unittest.TestCase):
         self.add('jurisdiction', ['000002'], value='changed')
         origin('b1', '000002', 'changed')
         origin('b2', '000002', 'x')
-        location('lb2', 'b2')
+        self.line('lb2', 'b2', '000002')
         messages = self.sync(jurisdictions=['000002'])
         self.assertFalse([s for s in self.d1.writes() if s.startswith(('drop table "', 'alter table', 'create table'))], messages)
         self.assertEqual(self.d1.rows('fiscal_origin', 'origin_id')[0], before['fiscal_origin'][0])  # a1
@@ -466,6 +471,24 @@ class SyncTest(unittest.TestCase):
         self.assertTrue(any('project_year: D1 の列・index が違うが' in m for m in messages), messages)
         self.assertNotIn('project_year_project_id_fiscal_year', {r[0] for r in self.d1.con.execute("select name from sqlite_master where type='index'")})
 
+    def test_jurisdiction_sends_no_subquery_to_d1(self):
+        """自治体で絞った同期は、親の表で絞る表も D1 には値を並べて読み、副問い合わせを投げない（63自治体で CPU の上限を超えた）。"""
+        self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code") values (\'o1\', \'000001\'), (\'o2\', \'000002\')')
+        self.line('l1', 'o1', '000001')
+        self.line('l2', 'o2', '000002')
+        self.duck.execute('insert into main."project" ("project_id", "jurisdiction_code") values (\'p1\', \'000001\'), (\'p2\', \'000002\')')
+        self.duck.execute('update main."project_year" set "project_id" = case when "project_year_id" < \'%064x\' then \'p1\' else \'p2\' end' % 300)
+        self.sync()
+        self.duck.execute('update main."project_year" set "project_id" = \'p1\' where "project_id" = \'p2\' and "project_year_id" < \'%064x\'' % 400)
+        self.duck.execute('delete from main."expenditure_location" where "line_id" = \'l1\'')
+        self.duck.execute('update main."expenditure_location" set "kind" = \'csv\' where "line_id" = \'l2\'')
+        messages = self.sync(jurisdictions=['000001'])
+        self.assertFalse([s for s in self.d1.log if 'select' in s.split('from', 1)[-1]], messages)
+        # 000001 の位置は消え、000002 の位置（同期の外）は書き換わらない。事業の年度は 000001 の事業に移った行だけ書く
+        self.assertEqual([r[0] for r in self.d1.rows('expenditure_location', 'line_id')], ['l2'])
+        self.assertEqual(self.d1.rows('expenditure_location', 'line_id')[0][2], 'pdf')
+        moved = self.duck.execute('select count(*) from main."project_year" where "project_id" = \'p1\'').fetchone()[0]
+        self.assertEqual(self.d1.con.execute('select count(*) from project_year where project_id = \'p1\'').fetchone()[0], moved)
 
     def test_jurisdiction_skips_missing_table_without_its_rows(self):
         self.sync()
@@ -476,13 +499,16 @@ class SyncTest(unittest.TestCase):
     def test_deletes_children_before_parents(self):
         """親の行を消す前に子の行を消す。途中で止まっても、親の消えた子の行が残らない。"""
         self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code") values (\'o1\', \'000001\')')
-        self.duck.execute('insert into main."expenditure_location" ("line_id", "origin_id", "kind") values (\'l1\', \'o1\', \'pdf\')')
+        self.line('l1', 'o1', '000001')
         self.sync()
-        self.duck.execute('delete from main."expenditure_location"')
-        self.duck.execute('delete from main."fiscal_origin"')
+        for name in ('expenditure_location', 'expenditure_subject', 'expenditure', 'fiscal_origin'):
+            self.duck.execute(f'delete from main."{name}"')
         self.sync(jurisdictions=['000001'])
         deletes = [s for s in self.d1.writes() if s.startswith('delete from')]
-        self.assertEqual([s.split('"')[1] for s in deletes], ['expenditure_location', 'fiscal_origin'])
+        tables = [s.split('"')[1] for s in deletes]
+        self.assertLess(tables.index('expenditure_location'), tables.index('expenditure_subject'))
+        self.assertLess(tables.index('expenditure_subject'), tables.index('expenditure'))
+        self.assertLess(tables.index('expenditure_location'), tables.index('fiscal_origin'))
         self.assertEqual(self.d1.rows('expenditure_location', 'line_id'), [])
 
 

@@ -24,6 +24,7 @@ D1 の `sync_state` に置く印（token）で確かめる。同期は書き始�
 `--jurisdiction` は、表ごとにその自治体の行だけを D1 と warehouse の両方から選んで突き合わせ、差を書く。他の自治体の行は読むだけで
 消さないので、その自治体だけを build した warehouse から本番へ流せる。自治体コードを持たない表は親の表の自治体で絞る（`PARENT_SCOPE`）。
 列・index が違う表があれば止める（作り直しは全自治体の行が要る）。
+D1 では、親の値の集合を手元で作って列の索引で読み（`SCOPE_KEYS`）、副問い合わせを投げない。
 
 可用性は担保しない。D1 は warehouse から作り直せる写しで、失敗した同期の途中や後では、API がエラーを返したり
 表の世代が混ざったりし得る（Cloudflare の公式文書は REST の query/raw に複数文を渡したときの原子性を保証していない）。
@@ -210,6 +211,16 @@ PARENT_SCOPE = {
     'evaluation_indicator': ('sheet_id', 'evaluation_sheet'),
     'evaluation_indicator_value': ('indicator_id', 'evaluation_indicator'),
     'project_year': ('project_id', 'project'),
+}
+
+
+# 自治体コードを持たない表を D1 で絞るときの、表の列と、その列の値を持つ元の表・列。値の集合は元の表の自治体の行から作る。
+# D1 には副問い合わせ（`in (select ...)`）を投げず、手元で作った値の集合を列の索引で読む。科目・内訳の位置は出典の
+# origin_id に索引が無いので、行の ID（科目・内訳の主キー）で読む。
+SCOPE_KEYS: dict[str, tuple[str, list[tuple[str, str]]]] = {
+    **{table: (column, [(parent, column)]) for table, (column, parent) in PARENT_SCOPE.items()},
+    'expenditure_location': ('line_id', [('expenditure_subject', 'subject_id'), ('expenditure_detail', 'detail_id')]),
+    'revenue_location': ('line_id', [('revenue_subject', 'subject_id'), ('revenue_detail', 'detail_id')]),
 }
 
 
@@ -419,12 +430,21 @@ class TableDiff:
     def changes(self) -> int:
         return len(self.deletes) + len(self.writes)
 
+    def add(self, name: str, names: list[str], key: str, got: list[list], want: list[list]) -> None:
+        """同じ範囲の D1 の行（got）と warehouse の行（want）の差を足す。"""
+        deletes, writes = diff_rows(names, key, got, want)
+        if deletes or writes:
+            self.deletes += deletes
+            self.writes += writes
+            self.problems += [f'{name}: {p}' for p in compare_rows(names, key, got, want)]
+
 
 def diff_table(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, d1_table: str, scope: str = '') -> TableDiff:
     """主キーの範囲ごとに D1 の d1_table を読み、warehouse の name と全列で突き合わせる。
 
     1回の cf 呼び出しは READ_ROWS_PER_CALL 行（1行が大きい表は READ_ROWS_BY_TABLE の行数）ほどにまとめる。メモリにあるのはその分と、差のある主キーだけ。
-    scope（自治体の条件）は D1 と warehouse の両方に掛ける。範囲の外の D1 の行は読まず、消す行にも出ない。
+    scope（自治体コードの条件）は D1 と warehouse の両方に掛ける。範囲の外の D1 の行は読まず、消す行にも出ない。
+    自治体コードを持たない表を絞るときは diff_by_keys を使う。
     """
     names = [c['name'] for c in spec['columns']]
     key = spec['primary_key']
@@ -439,13 +459,119 @@ def diff_table(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, d
         results = d1.batch([{'sql': f'select {cols} from "{d1_table}" where {range_condition(key, lo, hi)}{d1_scope} order by "{key}"'}
                             for lo, hi in group])
         for (lo, hi), result in zip(group, results):
-            got = result['results']['rows']
-            want = range_rows(con, name, names, key, lo, hi, where)
-            deletes, writes = diff_rows(names, key, got, want)
-            if deletes or writes:
-                diff.deletes += deletes
-                diff.writes += writes
-                diff.problems += [f'{name}: {p}' for p in compare_rows(names, key, got, want)]
+            diff.add(name, names, key, result['results']['rows'], range_rows(con, name, names, key, lo, hi, where))
+    return diff
+
+
+def in_list(column: str, values: Sequence[str]) -> str:
+    return f'"{column}" in ({", ".join(literal(v) for v in values)})'
+
+
+def key_chunks(values: Sequence[str], counts: dict[str, int], rows: int) -> list[tuple[list[str], int]]:
+    """値を、warehouse でその値を持つ行の数がおよそ rows になるように分ける（1文は DELETE_KEYS_PER_STATEMENT 個まで）。
+    warehouse に無い値（D1 にだけある行）は1行と数える。"""
+    chunks: list[tuple[list[str], int]] = []
+    chunk: list[str] = []
+    total = 0
+    for v in values:
+        chunk.append(v)
+        total += counts.get(v, 1)
+        if total >= rows or len(chunk) >= DELETE_KEYS_PER_STATEMENT:
+            chunks.append((chunk, total))
+            chunk, total = [], 0
+    if chunk:
+        chunks.append((chunk, total))
+    return chunks
+
+
+def read_by_keys(d1: D1, chunks: list[tuple[list[str], int]], sql: Callable[[list[str]], str], per_call: int
+                 ) -> Iterator[tuple[list[str], list[list]]]:
+    """値の塊ごとに1文で D1 を読む。1回の cf 呼び出しは見込みの行数がおよそ per_call になるようにまとめる。"""
+    i = 0
+    while i < len(chunks):
+        group = [chunks[i]]
+        total = chunks[i][1]
+        i += 1
+        while i < len(chunks) and total + chunks[i][1] <= per_call:
+            group.append(chunks[i])
+            total += chunks[i][1]
+            i += 1
+        results = d1.batch([{'sql': sql(values)} for values, _ in group])
+        for (values, _), result in zip(group, results):
+            yield values, result['results']['rows']
+
+
+class ScopeKeys:
+    """自治体で絞った同期で、自治体コードを持たない表を絞る値の集合（SCOPE_KEYS）。warehouse と D1 の両方の自治体の行から作る。
+
+    D1 は自治体コードの索引か、親の値の集合で列の索引を読む。同じ表・列は一度だけ読む。
+    """
+
+    def __init__(self, d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table], jurisdictions: Sequence[str]):
+        self.d1, self.con, self.tables, self.jurisdictions = d1, con, tables, jurisdictions
+        self.cache: dict[tuple[str, str], set[str]] = {}
+
+    def counts(self, table: str, column: str) -> dict[str, int]:
+        return dict(self.con.execute(f'select "{column}", count(*) from main."{table}" group by 1').fetchall())
+
+    def d1_values(self, table: str, column: str) -> set[str]:
+        """D1 の table の自治体の行の column の値（親の表は書く前の D1 の行で決める）。"""
+        if (table, column) in self.cache:
+            return self.cache[table, column]
+        values: set[str] = set()
+        if table in SCOPE_KEYS:
+            by, _ = SCOPE_KEYS[table]
+            chunks = key_chunks(sorted(self.keys(table)), self.counts(table, by), READ_ROWS_PER_CALL * 5)
+            for _, rows in read_by_keys(self.d1, chunks, lambda vs: f'select "{column}" from "{table}" where {in_list(by, vs)}',
+                                        READ_ROWS_PER_CALL * 5):
+                values |= {r[0] for r in rows}
+        else:
+            for j in self.jurisdictions:
+                rows = self.d1.batch([{'sql': f'select "{column}" from "{table}" where "jurisdiction_code" = {literal(j)}'}])
+                values |= {r[0] for r in rows[0]['results']['rows']}
+        self.cache[table, column] = values
+        return values
+
+    def keys(self, table: str) -> set[str]:
+        """table を絞る列（SCOPE_KEYS）の値の集合。"""
+        _, sources = SCOPE_KEYS[table]
+        values: set[str] = set()
+        for source, column in sources:
+            names = [c['name'] for c in self.tables[source]['columns']]
+            values |= {r[0] for r in self.con.execute(
+                f'select distinct "{column}" from main."{source}"{and_where("", scope_condition(source, names, self.jurisdictions))}'
+            ).fetchall()}
+            values |= self.d1_values(source, column)
+        return values
+
+    def row_counts(self, table: str) -> tuple[int, int]:
+        """D1 と warehouse の table の、絞る列の値が集合にある行の数。D1 には副問い合わせを投げない。"""
+        by, _ = SCOPE_KEYS[table]
+        keys = sorted(self.keys(table))
+        counts = self.counts(table, by)
+        chunks = [(vs, 1) for vs, _ in key_chunks(keys, {}, DELETE_KEYS_PER_STATEMENT)]
+        d1 = sum(rows[0][0] for _, rows in read_by_keys(
+            self.d1, chunks, lambda vs: f'select count(*) from "{table}" where {in_list(by, vs)}', DELETE_KEYS_PER_STATEMENT * 8))
+        return d1, sum(counts.get(k, 0) for k in keys)
+
+
+def diff_by_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, scope_keys: ScopeKeys) -> TableDiff:
+    """自治体コードを持たない表を、絞る列（SCOPE_KEYS）の値の塊ごとに D1 と warehouse の両方で読んで突き合わせる。
+
+    D1 には値を並べた `in (...)` だけを投げ、列の索引で読む。副問い合わせで親の表を絞ると、D1 の SQLite が文ごとに
+    範囲の全体を読み直し、63自治体の同期で project_year の読みが CPU の上限（7429）を超えた。
+    """
+    names = [c['name'] for c in spec['columns']]
+    key = spec['primary_key']
+    cols = ', '.join(f'"{n}"' for n in names)
+    by, _ = SCOPE_KEYS[name]
+    chunks = key_chunks(sorted(scope_keys.keys(name)), scope_keys.counts(name, by), range_rows_of(name))
+    diff = TableDiff()
+    for values, got in read_by_keys(d1, chunks, lambda vs: f'select {cols} from "{name}" where {in_list(by, vs)} order by "{key}"',
+                                    READ_ROWS_BY_TABLE.get(name, READ_ROWS_PER_CALL)):
+        want = [[d1_value(v) for v in row] for row in con.execute(
+            f'select {cols} from main."{name}" where {in_list(by, values)} order by "{key}"').fetchall()]
+        diff.add(name, names, key, got, want)
     return diff
 
 
@@ -485,11 +611,13 @@ def verify(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, d1_ta
     return problems
 
 
-def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, keys: Sequence[str], scope: str = '') -> list[str]:
-    """書いた・消した主キーの行だけを D1 から読み戻して warehouse と比べ、行数は（scope の）全体で比べる。"""
+def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, keys: Sequence[str], scope: str = '',
+                counts: Callable[[], tuple[int, int]] | None = None) -> list[str]:
+    """書いた・消した主キーの行だけを D1 から読み戻して warehouse と比べ、行数は（scope の）全体で比べる。
+    counts は自治体コードを持たない表の D1 と warehouse の行数を、同じ値の集合で数える関数（副問い合わせを D1 に投げない）。"""
     problems = []
     where = and_where('', scope) if scope else ''
-    total, want = count_rows(d1, name, scope), warehouse_count(con, name, where)
+    total, want = counts() if counts else (count_rows(d1, name, scope), warehouse_count(con, name, where))
     if total != want:
         problems.append(f'{name}: 行数 D1 {total} != warehouse {want}')
     names = [c['name'] for c in spec['columns']]
@@ -502,8 +630,8 @@ def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, 
     for i in range(0, len(chunks), group_size):
         group = chunks[i:i + group_size]
         # Read by primary key only: the keys already come from the scope. With the scope's subquery as well, D1's SQLite
-        # (no ANALYZE statistics) drives the read by the parent's index (expenditure_detail's expenditure_id) and walks
-        # every row of the scope for each statement, which exceeded D1's CPU limit on a 55-jurisdiction sync.
+        # drove the read by the parent's index (expenditure_detail's expenditure_id) and walked every row of the scope
+        # for each statement, which exceeded D1's CPU limit on a 55-jurisdiction sync.
         results = d1.batch([{'sql': f'select {cols} from "{name}" where "{key}" in ({", ".join(literal(k) for k in chunk)})'
                                     f' order by "{key}"'} for chunk in group])
         for chunk, result in zip(group, results):
@@ -740,7 +868,7 @@ def run(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, Table],
 
 
 def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table], diffs: dict[str, TableDiff],
-                scopes: dict[str, str] | None = None) -> list[str]:
+                scopes: dict[str, str] | None = None, scope_keys: ScopeKeys | None = None) -> list[str]:
     """差分の表に書いて、書いた・消した主キーを読み戻す。
 
     消す行は参照する表から（TABLE_ORDER の逆順）、書く行は参照される表から流す。途中で止まっても、親より先に
@@ -764,8 +892,9 @@ def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table]
         for batch in pack(insert_statements(name, names, rows)):
             d1.batch(batch)
     for name in changed:
+        count = (lambda name=name: scope_keys.row_counts(name)) if scope_keys and name in SCOPE_KEYS else None
         problems += verify_keys(d1, con, name, tables[name], sorted(diffs[name].writes + diffs[name].deletes),
-                                (scopes or {}).get(name, ''))
+                                (scopes or {}).get(name, ''), count)
     return problems
 
 
@@ -796,10 +925,13 @@ def run_scoped(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, 
         skipped.append(name)
         log(f'{name}: D1 の列・index が違うが、その自治体の行がどちらにも無いので触らない')
     diffs: dict[str, TableDiff] = {}
+    # 自治体コードを持たない表を絞る値の集合は、書く前の D1 から作る（書いたあとの数え直しも同じ集合で数える）
+    scope_keys = ScopeKeys(d1, con, tables, jurisdictions)
     for name in [n for n in ordered(tables) if n not in skipped]:
         spec = tables[name]
         from_snapshot = bool(snapshot and snapshot.usable(name, spec))
         diff = diffs[name] = (snapshot_diff(con, name, spec, jurisdictions) if from_snapshot
+                              else diff_by_keys(d1, con, name, spec, scope_keys) if name in SCOPE_KEYS
                               else diff_table(d1, con, name, spec, name, scopes[name]))
         rows = warehouse_count(con, name, and_where('', scopes[name]))
         cost = rows_written(len(diff.deletes), spec) + 2 * rows_written(len(diff.writes), spec)
@@ -808,7 +940,7 @@ def run_scoped(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, 
     if dry_run:
         log('dry-run: D1 には書いていない')
         return 0
-    if problems := write_diffs(d1, con, tables, diffs, scopes):
+    if problems := write_diffs(d1, con, tables, diffs, scopes, scope_keys):
         for p in problems:
             log(f'照合に失敗: {p}')
         log('中止。もう一度同期を流す')
