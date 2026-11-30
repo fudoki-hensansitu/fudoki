@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { DETAIL_TABLE, SUBJECT_TABLE } from './shared/repository/columns'
+import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 

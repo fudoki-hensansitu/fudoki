@@ -20,7 +20,7 @@
 - `order_by`: 事業の列（`project_id`・`first_year`・`last_year`）か、年度の列（`years.budget_yen`・`years.settled_yen`・`years.name`）。年度の列で並べるのは、`fiscal_year` が1年度のときだけにする（2年度以上は 400 `INVALID_ARGUMENT`）。最後に `project_id` を足す。NULL はどの列でも、昇順・降順とも最後にする（`NULLS LAST`）。今は何もしていないので、昇順では NULL が先頭に来ている
 - `page_size`（既定100、最大1000）・`page_token`: 件数は事業の数で数える
 
-`years.` を付けるのは、AIP-160 の書き方（子のフィールドを `.` でたどる）に合わせ、条件が事業と年度のどちらに掛かるかを入力で分かるようにするためである。SQL では列名をそのまま使わず、`years.` を外して年度の別名（`y`）の列に対応させる。対応は検索の表の定義（`columns.ts`）に持つ。
+`years.` を付けるのは、AIP-160 の書き方（子のフィールドを `.` でたどる）に合わせ、条件が事業と年度のどちらに掛かるかを入力で分かるようにするためである。SQL では列名をそのまま使わず、`years.` を外して年度の別名（`y`）の列に対応させる。対応は事業の read model（`apps/api/src/project/query.ts`）に持つ。
 
 ## 意味
 

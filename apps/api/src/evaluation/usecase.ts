@@ -1,10 +1,10 @@
 // 事業評価の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { JurisdictionCode, MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
-import { EVALUATION_SHEET_SEARCH } from '../shared/repository/columns'
+import { countSheets, EVALUATION_SHEET_SEARCH, searchSheets } from './query'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
 import { Outlook } from './domain'
-import { countSheets, EvaluationOriginRow, EvaluationRow, getEvaluation, getSheet, IndicatorRow, IndicatorValueRow, listEvaluations, searchSheets, SheetRow } from './repository'
+import { EvaluationOriginRow, EvaluationRow, getEvaluation, getSheet, IndicatorRow, IndicatorValueRow, listEvaluations, SheetRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 

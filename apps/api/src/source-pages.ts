@@ -2,7 +2,7 @@
 // HTTP の route・MCP には載せず、web のアシスタントが内部の RPC（source-pages-entrypoint.ts）から呼ぶだけ。
 // 出典の利用条件が無断の転載を禁じるため、本文は公開の REST・MCP には返さない。この表を読むモジュールはここだけにする（source-pages.test.ts）。
 import { z } from 'zod'
-import { EVALUATION_ORIGIN_TABLE } from './shared/repository/columns'
+import { EVALUATION_ORIGIN_TABLE } from './evaluation/repository'
 import type { Db } from './shared/repository/db'
 
 /** 頁の文字の表。公開の route・tool から読まないよう、表名は columns.ts に置かずここに書く */
