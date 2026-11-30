@@ -98,8 +98,10 @@ export interface AskHandle {
   describe: () => string
 }
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true }: {
+export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
   name: string
+  /** 下の聞く欄と右下の「name について質問」のボタンを出すか。頁の中に別の聞く欄がある入口の頁では出さない（会話を始めた後の「会話に戻る」と会話のシートは出す） */
+  launcher?: boolean
   /** 下の聞く欄を開いた状態で始めるか。頁の中に別の聞く欄がある入口の頁では閉じて始め、右下のボタンで開く */
   startOpen?: boolean
   /** 入力欄と右下のボタンの文言。無ければ「name について質問」 */
@@ -167,6 +169,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       const node = sel?.anchorNode
       const inside = (n: Node | null | undefined) => !!n && (dock.current?.contains(n) || sheet.current?.contains(n))
       if (inside(node)) return
+      // 入力欄の中の選択（打った文を選び直すなど）は頁の文ではない
+      const el = node instanceof Element ? node : node?.parentElement
+      if (el?.closest('input, textarea, [contenteditable="true"]')) return
       const text = sel && !sel.isCollapsed ? sel.toString().replace(/\s+/g, ' ').trim() : ''
       setQuote(text.slice(0, QUOTE_MAX))
     }
@@ -388,7 +393,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     </div>
   ) : null
 
-  const docked = open && !chat
+  // 入口の頁では、文を選んだときや前の頁から開いたままのときも下の聞く欄を出さない（頁の聞く欄と被る、2026-11-30 yuito）
+  const docked = open && !chat && launcher
+  const hideLauncher = docked || drawer || (!launcher && !chat)
   return (
     <>
       <BackToTop hidden={docked || drawer} />
@@ -407,9 +414,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
         type="button"
         onClick={show}
         aria-keyshortcuts="/"
-        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${docked || drawer ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
-        tabIndex={docked || drawer ? -1 : 0}
-        aria-hidden={docked || drawer}
+        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${hideLauncher ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        tabIndex={hideLauncher ? -1 : 0}
+        aria-hidden={hideLauncher}
       >
         <RobotIcon className="size-4 text-primary" aria-hidden="true" />
         {chat ? '会話に戻る' : ask}

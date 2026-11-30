@@ -5,6 +5,12 @@
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn/ui",
       "sourceType": "github"
+    },
+    "ui-sdk": {
+      "computedHash": "61f4f1e71e94a803af95c8116793de98004c9633c00dcaac9893e63fb5b642d0",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
     }
   },
   "version": 1

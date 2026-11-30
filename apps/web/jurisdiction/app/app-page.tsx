@@ -1086,9 +1086,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
       </div>
       <div className="flex flex-col items-center gap-2">
-        {/* 住んでいるまちの頁なら、名前のすぐ上に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、跳ねないよう枠は誰にでも出す */}
-        <div className="flex h-8 items-center"><MyTownBadge code={data.code} /></div>
-        <Title size="h1" as="h1">{data.name}</Title>
+        {/* 住んでいるまちの頁なら、名前のすぐ右に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、
+            跳ねないよう名前の横に重ねて置き、場所を取らない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
+        <div className="relative">
+          <Title size="h1" as="h1">{data.name}</Title>
+          <div className="absolute top-1/2 left-full ml-3 -translate-y-1/2"><MyTownBadge code={data.code} /></div>
+        </div>
         {vision ? <p className="max-w-[36em] text-base leading-snug text-muted-foreground">{vision}</p> : null}
         <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2 whitespace-nowrap text-xs text-muted-foreground sm:gap-x-6 sm:text-sm">
           <span className="inline-flex items-center gap-1 sm:gap-2"><MapPinIcon className="size-3.5 sm:size-4" aria-hidden="true" />{data.prefecturePath ? <Button variant="link" size="inline" nativeButton={false} render={<Link href={data.prefecturePath} />}>{data.prefecture}</Button> : data.prefecture}</span>
@@ -1100,7 +1103,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
-            <Link key={key} href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key} className={cn('flex flex-col items-start gap-1 rounded-xl border bg-card p-4 text-left no-underline', opening === key && 'border-primary')}>
+            <Link key={key} href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key} className={cn('flex flex-col items-start gap-1 rounded-xl border bg-background p-4 text-left no-underline transition-colors hover:border-primary hover:bg-accent', opening === key && 'border-primary')}>
               {opening === key ? <Spinner className="size-5 text-primary" /> : <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />}
               <span className="text-base font-semibold text-foreground">{t.label}</span>
               <span className="text-xs text-muted-foreground">{sub}</span>
@@ -1121,7 +1124,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
           <>
             {hero}
             <Separator />
-            <AssistantPanel sitekey={sitekey} context={() => ask.current?.describe()} onStart={(id, session) => ask.current?.openSession(id, session)} />
+            <AssistantPanel
+              sitekey={sitekey}
+              context={() => ask.current?.describe()}
+              onStart={(id, session) => ask.current?.openSession(id, session)}
+              lookup={v ? { fields: v.fields, total: v.total, finance: data.finance ?? [], fieldQuery: (f) => v.query('all', cofogOf([f])), amountLabel: `${reiwa(v.year)}${v.word}`, fieldHref: (f) => `${pageHref(v.year, 'projects')}?field=${f}`, financeHref: pageHref(v.year, 'overview') } : undefined}
+            />
           </>
         ) : (
         <>
@@ -1193,7 +1201,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         </>
         )}
       </div>
-      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} />
+      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} launcher={!hub} />
     </div>
   )
 }
