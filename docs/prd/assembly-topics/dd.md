@@ -138,105 +138,12 @@ ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）�
 
 #### ドメインモデル
 
-```mermaid
-classDiagram
-    direction LR
-    namespace 会議録 {
-        class Meeting["会議 Meeting（root）"] {
-            id
-            jurisdictionCode
-            kind（本会議・予算特別委員会…）
-            bodyName
-            heldOn
-            fiscalYear
-            sourceUrl
-        }
-        class Speech["発言 Speech"] {
-            seq
-            speaker
-            body
-        }
-        class Speaker["話し手 Speaker（値）"] {
-            kind（member・official・chair・other）
-            role（議員・地域振興課長…）
-            name（フルネームか姓、無ければ null）
-        }
-    }
-    namespace 論点 {
-        class AssemblyTopics["自治体の議会の論点（root）"] {
-            jurisdictionCode
-        }
-        class Topic["論点 Topic"] {
-            id（131024:t001）
-            jurisdictionCode
-            name
-            short
-            summary
-            domain（DOMAIN_FRAMES）
-        }
-        class Assignment["区間の振り Assignment"] {
-            meetingId
-            seq
-            span
-            score
-        }
-        class Excerpt["流れの抜き出し Excerpt"] {
-            meetingId
-            seq
-            span
-        }
-        class Span["位置 Span（値）"] {
-            start（UTF-16）
-            end
-        }
-        class TopicStats["数字 TopicStats（値）"] {
-            shares（年度ごとの割合と途中の印）
-            growth（終わった年度の最初と最後の差）
-            members
-            seats
-        }
-        class Window["窓 Window（値）"] {
-            finishedYears（直近3年度）
-            currentYear（途中）
-        }
-        class Council["議会の定数 Council（値、同梱の JSON）"] {
-            effectiveFrom
-            seats
-            sourceUrl
-        }
-        class Trend["傾向 Trend（自治体ごと、同梱の JSON）"] {
-            lead
-            items
-        }
-        class TrendItem["傾向の項目 TrendItem"] {
-            kind（rising・settling）
-            topicId
-            title
-            body
-            inferred
-        }
-    }
-    Meeting "1" *-- "1..*" Speech : 発言を持つ
-    Speech "1" *-- "1" Speaker
-    AssemblyTopics "1" *-- "0..*" Topic
-    AssemblyTopics "1" *-- "0..1" Trend
-    Topic "1" *-- "0..*" Assignment : 振られた区間
-    Topic "1" *-- "0..5" Excerpt : 流れ
-    Assignment *-- Span
-    Excerpt *-- Span
-    Assignment ..> Speech : meetingId・seq で指す
-    Excerpt ..> Speech : meetingId・seq で指す
-    Topic ..> TopicStats : 窓で求める
-    TopicStats ..> Window
-    TopicStats ..> Council : 窓の最後の日の定数
-    Trend "1" *-- "0..8" TrendItem
-    TrendItem ..> Topic : topicId で指す（応答では論点を中に入れる）
-```
+集約ごとの型・守ること・表は [domain-model.ts](./domain-model.ts) を正本にする（domain-modeling skill の形。図は `domain-viz.json` と合わせて skill の `domain_viz.py` で描く）。要点:
 
-- **会議録は印字を正にする**: `Speech` は本文を区間に分けない（区間の切り方は埋め込みの都合で変わるので論点の側に持つ、11-30 yuito）。`Speaker` は `speaker_label`・`speaker_kind`・`member_name` から作る値で、表には分けて持たない。
-- **論点なしの区間は論点に属さない**: 表には行があるが、分母と `--grow` の元にだけ使う。api の domain には出さず、`topic/query.ts` の SQL で数える。
-- **論点は ID と名前を変えない**: `Topic` は足すだけで、`Assignment` は会議を足すたびに増える。`Excerpt` は論点ごとに新しい5会議までで、会議を足すたびに入れ替わる。
-- **数字は値で、表に持たない**: `TopicStats` は `Assignment` と会議録から、`Window` を当てて毎回求める（4.）。`Trend` と `Council` は api が同梱する JSON から読み、D1 の行ではない。
+- **会議（root）**: 本会議・委員会の1回で、発言を印字のまま持つ。発言の本文は区間に分けない（区間の切り方は埋め込みの都合で変わるので論点の側に持つ、11-30 yuito）。話し手は議員・区側・進行・その他の和で、議員は印字とフルネーム、区側は印字と役職・姓を持つ。
+- **議会の論点（root）**: 1つの自治体の議会の論点で、論点（と流れの抜き出し）・区間・傾向を持つ。区間の振りは「論点あり（論点・類似度）」と「論点なし」の和で、論点なしは議員の区間だけが持ち、割合の分母と `--grow` の元になる。
+- **守ること（議会の論点）**: 論点 ID と名前は変えない（割る・合わせるときを除く）。傾向の項目は同じ集約の実在する論点を指し、論点を割る・合わせるときは同じ書き込みで傾向の指す先も直す。項目は向きごとに4つ、流れは論点ごとに5会議まで。hash が変わった会議は区間と流れを振り直す。
+- **値**: 画面の数字（論点の数字・年度の割合・窓）は区間の振りと会議録から読むたびに求め、表に持たない。議会の定数は api が同梱する JSON で、どの集約にも入れない。傾向は今は Git の JSON なので論点と同じ書き込みにできず、読むときに `trendOf` が指す先の無い項目を落とす。
 
 `domain.ts` に置くロジック（I/O を持たない関数）:
 
