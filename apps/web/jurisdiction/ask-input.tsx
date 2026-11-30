@@ -117,6 +117,7 @@ export function AskInput({
   pending = false,
   placeholder,
   onFocus,
+  onPreview,
 }: {
   fields: Field[]
   total: number
@@ -129,12 +130,16 @@ export function AskInput({
   pending?: boolean
   placeholder: string
   onFocus?: () => void
+  /** 下見を出しているか（出している間は頁が例の問いを隠す） */
+  onPreview?: (showing: boolean) => void
 }) {
   const [prompt] = React.useState(createTokenInputController)
   // 指で触る端末では Enter を改行にし、送るボタンで送る（Composer と同じ）
   const [touch, setTouch] = React.useState(false)
   React.useEffect(() => setTouch(matchMedia('(pointer: coarse)').matches), [])
   const [value, setValue] = React.useState<TokenInputValue>([])
+  // ui-sdk は変換中の文字を値に入れないので、空欄の印（data-empty）が残って placeholder の後ろに打った文字が並ぶ。変換中は placeholder を消す
+  const [composing, setComposing] = React.useState(false)
   const terms = React.useMemo(() => buildTerms(fields, finance.length > 0), [fields, finance.length])
   const scan = React.useMemo(() => matcher(terms), [terms])
   // 元に戻すでチップを文字に戻した語は、また手が止まってもチップにしない
@@ -146,11 +151,14 @@ export function AskInput({
     const selection = editor.selection()
     if (editor.composing() || !selection || selection.start !== selection.end) return
     const current = prompt.getValue()
-    const hits = scan(current, dismissed.current)
-    if (hits.length === 0) return
+    const length = lengthOf(current)
     // 文の途中を直している間は変えない。ui-sdk の insert・replace は語の後ろに空白を足し、setValue はカーソルを末尾へ送るため。
     // 途中の語も、次に末尾で打って手が止まったときに変わる
-    if (selection.start !== lengthOf(current)) return
+    if (selection.start !== length) return
+    // 末尾の語はまだ打っている途中かもしれない（「保育」の後に「園」が来る）ので、後ろに1字来てから変える。
+    // 値が語（チップ）で終わると、ui-sdk は次の変換の文字をチップの前に入れてしまうこともある
+    const hits = scan(current, dismissed.current).filter((h) => h.end < length)
+    if (hits.length === 0) return
     prompt.setValue(withTokens(current, hits), { reason: 'imperative' })
     prompt.focus({ at: 'end' })
   }
@@ -181,6 +189,8 @@ export function AskInput({
   }
 
   const chips = uniqueTokens(value)
+  const showing = chips.length > 0
+  React.useEffect(() => onPreview?.(showing), [showing, onPreview])
 
   return (
     <div className="flex flex-col gap-3">
@@ -206,8 +216,17 @@ export function AskInput({
             aria-label="風土記の AI への質問"
             placeholder={placeholder}
             onFocus={onFocus}
-            // oxlint-disable-next-line design/text-size -- Composer と同じく、PC で大きく打てる入力欄は見出しではないので段の外の 20px を許す
-            className="max-h-48 min-w-0 flex-1 overflow-y-auto py-4 pl-5 text-base leading-7 outline-none before:pointer-events-none before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] sm:py-6 sm:pl-7 sm:text-xl sm:leading-8"
+            onCompositionStart={() => {
+              // 変換の途中で値を書き換えると変換が切れるので、待っている変換をやめる。変換を確定すると input-change でまた待つ
+              clearTimeout(timer.current)
+              setComposing(true)
+            }}
+            onCompositionEnd={() => setComposing(false)}
+            className={cn(
+              // oxlint-disable-next-line design/text-size -- Composer と同じく、PC で大きく打てる入力欄は見出しではないので段の外の 20px を許す
+              'max-h-48 min-w-0 flex-1 overflow-y-auto py-4 pl-5 text-base leading-7 outline-none before:pointer-events-none before:text-muted-foreground sm:py-6 sm:pl-7 sm:text-xl sm:leading-8',
+              !composing && 'data-empty:before:content-[attr(aria-placeholder)]',
+            )}
           />
         </TokenInput>
         <button

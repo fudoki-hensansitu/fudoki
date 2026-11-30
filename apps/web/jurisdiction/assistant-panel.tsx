@@ -77,6 +77,8 @@ export function AssistantPanel({ sitekey, context, onStart, lookup }: {
     { title: '借金と貯金', icon: <BankIcon />, question: '借金は多い？貯金はある？' },
   ]
   const placeholder = useTypedPlaceholder(TYPED)
+  // 打った語の下見を出している間は、例の問いを隠す（下見と並ぶと入力欄の下が混む）
+  const [previewing, setPreviewing] = React.useState(false)
   return (
     <section aria-labelledby="assistant-title" className="mx-auto flex w-full max-w-3xl flex-col items-center py-10">
       <Title size="h1" as="h2" id="assistant-title" className="mb-8 text-center">
@@ -88,8 +90,8 @@ export function AssistantPanel({ sitekey, context, onStart, lookup }: {
           placeholder={placeholder}
           context={context}
           onStart={onStart}
-          composer={lookup ? (p) => <AskInput {...lookup} {...p} placeholder={placeholder} /> : undefined}
-          after={(start, pending) => (
+          composer={lookup ? (p) => <AskInput {...lookup} {...p} placeholder={placeholder} onPreview={setPreviewing} /> : undefined}
+          after={(start, pending) => previewing ? null : (
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
               {examples.map((e) => (
                 <li key={e.title}>

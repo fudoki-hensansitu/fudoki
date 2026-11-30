@@ -1217,7 +1217,7 @@ export function AppPage({ res, data, snapshot: base, flow, extras: extrasProp, s
         </>
         )}
       </div>
-      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} />
+      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} launcher={!hub} />
     </div>
   )
 }

@@ -98,8 +98,10 @@ export interface AskHandle {
   describe: () => string
 }
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true }: {
+export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
   name: string
+  /** 右下の「name について質問」のボタンを出すか。頁の中に別の聞く欄がある入口の頁では出さない（会話を始めた後の「会話に戻る」は出す） */
+  launcher?: boolean
   /** 下の聞く欄を開いた状態で始めるか。頁の中に別の聞く欄がある入口の頁では閉じて始め、右下のボタンで開く */
   startOpen?: boolean
   /** 入力欄と右下のボタンの文言。無ければ「name について質問」 */
@@ -389,6 +391,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   ) : null
 
   const docked = open && !chat
+  const hideLauncher = docked || drawer || (!launcher && !chat)
   return (
     <>
       <BackToTop hidden={docked || drawer} />
@@ -407,9 +410,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
         type="button"
         onClick={show}
         aria-keyshortcuts="/"
-        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${docked || drawer ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
-        tabIndex={docked || drawer ? -1 : 0}
-        aria-hidden={docked || drawer}
+        className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-20 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-3 text-sm shadow-md transition-[opacity,transform] duration-200 hover:border-primary motion-reduce:transition-none ${hideLauncher ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        tabIndex={hideLauncher ? -1 : 0}
+        aria-hidden={hideLauncher}
       >
         <RobotIcon className="size-4 text-primary" aria-hidden="true" />
         {chat ? '会話に戻る' : ask}
