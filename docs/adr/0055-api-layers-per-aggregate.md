@@ -29,12 +29,13 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
 ## Decision
 
-1. **集約の中に層を切る**。中心は型（domain）である。各集約は次の4つを持ち、大きくなったら同じ名前の dir に分ける。
+1. **集約の中に層を切る**。中心は型（domain）である。各集約は次の4つ（要るものは query も）を持ち、大きくなったら同じ名前の dir に分ける。
 
    ```
    <集約>/
      domain.ts      ドメインの型（resource）と、ドメインのロジック（不変条件・計算・判定）。zod と shared/domain だけを import する
-     repository.ts  D1 の SQL、表の行の型、表の行をドメインの型に直す変換
+     repository.ts  その集約の表の名前と定義、D1 の SQL、表の行の型、表の行をドメインの型に直す変換
+     query.ts       read model。集約をまたいで読む SQL（事業 × 歳出の内訳・科目など）。repository と同じ高さ
      usecase.ts     操作（入力の schema・出力の schema・処理）。今の tools.ts の Tool。出力はドメインの型
      routes.ts      REST の route。usecase の Tool を呼ぶ
    ```
@@ -42,24 +43,30 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 2. **依存は下向きだけにする**（緩い層）。上の層から下の層へは、どの層でも import してよい（usecase → domain、routes → domain の応答の schema など）。下から上は禁止する。加えて、**routes → repository** は禁止し、REST も web 向けの内部 RPC も usecase を通す。
 
    ```
-   routes → usecase → repository → domain
+   routes → usecase → repository・query → domain
    ```
+
+   query は repository と同じ高さで、自分の集約の repository を import してよい。repository は query を import しない。routes は query も直に呼ばない。
 
    ドメインのロジックは、I/O を持たない関数として domain に置く（年度の範囲の検査、金額の段階の選び方など）。usecase は入力の検査・repository の呼び出し・domain の関数の組み立てだけを持ち、自分で判断を書かない。repository は SQL と表の行 → ドメインの型の変換だけを持つ。
 
-3. **集約の間は domain だけを import する**。他の集約の repository・usecase・routes は import しない。集約をまたぐ SQL（事業の年度 → 歳出の内訳の JOIN、事業評価 → 事業のつなぎ）は、表の定義を shared/repository に置き、読むときの JOIN で解く。resource に別の集約の値を入れ子にするときも、表に写さず JOIN で引く。
+3. **集約の間は domain だけを import する**。他の集約の repository・usecase・routes は import しない。例外は query で、他の集約の repository を import してよい。
+   - **表は持ち主の集約の repository に置く**。表の名前が集約の名前か「集約_」で始まるもの（`expenditure_subject` は歳出、`project_year` は事業）と、`fiscal_revenue_category`（歳入）。どれでもない表（`fiscal_origin`・`source_page_text`・`control`）は shared に置く
+   - **集約をまたぐ読み取りは read model にし、持ち主の集約の `query.ts` に置く**（2026-11-30 yuito: read model は domain には書かない。集約に属しているので集約の中に書く）。持ち主は読み取りの主語の集約である。事業の年度の名前・金額を歳出の内訳から引く読み取りは `project/query.ts`、評価シートを指した科目の COFOG で絞る検索は `evaluation/query.ts`
+   - domain には他の集約の表も read model も書かない。resource に別の集約の値を入れ子にするときも、表に写さず query の JOIN で引く
+   - 事業を歳出の集約に入れない理由: 歳出の根は年度 × 資料 × 会計の1冊（`expenditure`）で、事業は年度をまたぐので根が合わない。事業の根は `project` である
 
 4. **共通の部品は shared に、層ごとに置く**。
 
    | 置き場 | 中身（今のファイル） |
    | --- | --- |
    | `shared/domain.ts` | 集約をまたぐ値（`FiscalYear`・`JurisdictionCode`・出典）、`ApiError`・`invalid`・`errorBody`（`errors.ts` から。エラーの body は REST・MCP・内部 RPC と出典の PDF の中継で同じ形なので domain に置く）、入力の上限 `MAX_*`（`shared/search.ts` から） |
-   | `shared/repository/` | `columns.ts`、検索の SQL（`search.ts`: `buildWhere`・`searchRows`・`countBinds`）、page token の符号化（`paging.ts`）、`Db`・`Ctx`（`db.ts`）、歳出・歳入が共有する出典の行（`origin.ts` の `OriginRow`）、停止スイッチの SQL（`serving.ts`）、出典の PDF の SQL と中継（`origin-pdf.ts`） |
+   | `shared/repository/` | `columns.ts`（`columns.json` の読み込みと、検索の対象を組む部品 `searchView`・`viewOf`・`pathExprs`。表の名前と SQL は持たない）、検索の SQL（`search.ts`: `buildWhere`・`searchRows`・`countBinds`）、page token の符号化（`paging.ts`）、`Db`・`Ctx`（`db.ts`）、歳出・歳入が共有する出典の行（`origin.ts` の `OriginRow`）、停止スイッチの SQL（`serving.ts`）、出典の PDF の SQL と中継（`origin-pdf.ts`） |
    | `shared/usecase.ts` | `Tool` の型と `Ctx` の再 export、ページの入力と出力（`pageSize`・`pageTokenOf`・`nextPageToken`）、検索の入力の schema（`searchInputFor` など）と説明（`INPUT_HELP`） |
    | `shared/http.ts` | Hono の `AppEnv`（`ctx` だけを持ち、binding は持たない）、REST の query の `queryPageSize`、route の部品 |
 
    - `columns.json` は pipeline が書く生成物で、pipeline の出力先・CI の paths・試験の fixture が今の path（`apps/api/src/columns.json`）を指している。なので path は動かさず、読む `columns.ts` だけを shared/repository に移す
-   - VIEW の JOIN が集約をまたぐので、`columns.ts` は集約ごとには割らない
+   - 表の定義は持ち主の集約の repository に、集約をまたぐ VIEW は query に置き、`columns.ts` には集約を知らない部品だけを残す（初めは VIEW の JOIN が集約をまたぐので割らなかった。read model の置き場を決めて割った）
 
 5. **束ねるのは root だけ**。集約は root を import しない。root のファイルは次のとおり置く。
 
@@ -85,6 +92,7 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
    - 違反はファイルごとに全部出る（oxlint の既定）
    - 例外は、違反する import の行の `// oxlint-disable-next-line layers/boundary -- <理由>` で持つ。`--report-unused-disable-directives` を付けて回し、**使われなくなった例外も失敗**にする
    - `import type` も同じ依存として数える（型が中心なので）
+   - **SQL の文字列に書いた表も見る**。import の検査は、表の名前を文字列で直に書いた SQL をすり抜ける（自治体の収録が `expenditure`・`evaluation` を SQL で直に読んでいた）。集約・shared のファイルの文字列とテンプレートの `FROM`・`JOIN` の直後の表の名前を読み、他の集約の表なら失敗にする（query は除く）。`${…}` で埋めた表の名前は、表の定数の import の検査が見る
    - 試験（`*.test.ts`）と `apps/api/tests/` は `ignorePatterns` で外す
    - `../../../packages/…` の相対 import は、shared と root からだけ許す
    - `pipeline/verify/boundaries.ts`（apps・packages が pipeline を import しない、web と api の binding など、repo をまたぐ決まり）はそのまま残す。集約の中の層は持っていないので重ならない
@@ -92,7 +100,9 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 ## Considered Options
 
 - **層を最上位に切る**（`domain/<集約>.ts`・`repository/<集約>.ts`・`routes/<集約>.ts`）: 層の規則は書きやすい。ただ、1つの集約を直すのに4つの dir をまたぐ。集約の間の規則（domain だけ）も、path から集約を読み取る必要があって書きにくい
-- **集約の中に層を切る（この ADR）**: 集約を直すときは1つの dir の中で済む。集約の間の規則は「`../<他の集約>/domain` 以外を禁止」と書ける。表の定義が集約をまたぐので、shared/repository が要る
+- **集約の中に層を切る（この ADR）**: 集約を直すときは1つの dir の中で済む。集約の間の規則は「`../<他の集約>/domain` 以外を禁止（query からは repository も可）」と書ける
+- **集約をまたぐ読み取りを shared/repository に置く**: 初めはこうした。ただ持ち主が見えず、どの集約の操作がどの表を読むかを lint で止められない。read model を query.ts として持ち主の集約に置けば、例外が1か所に集まる
+- **read model を domain に置く**: domain が表と SQL を知ることになり、型を DB から独立させる目的に反する（yuito 2026-11-30）
 - **interface の層を置く**（REST・MCP・内部 RPC の adapter を分ける）: adapter はどれも薄く、REST は `routes.ts` で足りる。yuito の判断で置かない（2026-11-30）
 - **今のまま lint だけ足す**: `model.ts` に型と表の対応が同居しているので、規則を足した時点で全集約が違反になる。どこに移せばよいかの置き場も無い
 

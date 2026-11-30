@@ -1,23 +1,21 @@
 // 事業評価の集約の問い合わせ。根・シート・出典は1つの batch（トランザクション）で読み、同期の入れ替えをまたいで食い違わないようにする。
 import { z } from 'zod'
 import { ApiError, DEFAULT_PAGE_SIZE } from '../shared/domain'
-import {
-  described,
-  EVALUATION_INDICATOR_TABLE,
-  EVALUATION_INDICATOR_VALUE_TABLE,
-  EVALUATION_ORIGIN_TABLE,
-  EVALUATION_SHEET_PROJECT_TABLE,
-  EVALUATION_SHEET_SEARCH,
-  EVALUATION_SHEET_TABLE,
-  EVALUATION_TABLE,
-  columnsOf,
-  selectListOf,
-  toRow,
-} from '../shared/repository/columns'
+import { columnsOf, described, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import { buildWhere, searchRows, withExtra, type Condition, type SearchQuery } from '../shared/repository/search'
+import type { Condition } from '../shared/repository/search'
 import { DirectionCode, Outlook, outlookOf } from './domain'
+
+// --- 事業評価の集約の表。ほかの集約はこの表を読まない（query.ts を除く） ---
+/** 事業評価の根（自治体 × 評価した事業を行った年度）と予算案の根（自治体 × 予算の年度） */
+export const EVALUATION_TABLE = 'evaluation'
+export const EVALUATION_ORIGIN_TABLE = 'evaluation_origin'
+export const EVALUATION_INDICATOR_TABLE = 'evaluation_indicator'
+export const EVALUATION_INDICATOR_VALUE_TABLE = 'evaluation_indicator_value'
+/** 評価シート。1枚 = 小事業の1年度 */
+export const EVALUATION_SHEET_TABLE = fiscalTable('evaluation_sheets', 'evaluation_sheet')
+export const EVALUATION_SHEET_PROJECT_TABLE = 'evaluation_sheet_project'
 
 // 表の行。列は表（columns.json）のまま。列の集合・型・null の可否・accepted_values は model.test.ts が照合する。
 
@@ -118,15 +116,15 @@ export type IndicatorValueRow = z.infer<typeof IndicatorValueRow>
 
 type EvaluationResult = { evaluation: EvaluationRow; sheets: SheetRow[]; next_page_token: string | null; origins: EvaluationOriginRow[] }
 type SheetResult = { sheet: SheetRow; indicators: IndicatorRow[]; indicator_values: IndicatorValueRow[]; origins: EvaluationOriginRow[] }
-type SheetSearchResult = { sheets: SheetRow[]; next_page_token: string | null; origins: EvaluationOriginRow[] }
-type SheetCountResult = { counts: { outlook: z.infer<typeof Outlook>; size: number }[] }
+export type SheetSearchResult = { sheets: SheetRow[]; next_page_token: string | null; origins: EvaluationOriginRow[] }
+export type SheetCountResult = { counts: { outlook: z.infer<typeof Outlook>; size: number }[] }
 
-const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, selectList: selectListOf(EVALUATION_ORIGIN_TABLE) }
-const S = EVALUATION_SHEET_TABLE
+export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, selectList: selectListOf(EVALUATION_ORIGIN_TABLE) }
+export const S = EVALUATION_SHEET_TABLE
 const rows = (table: string, results: Record<string, unknown>[]) => results.map((r) => toRow(columnsOf(table), r))
 const L = EVALUATION_SHEET_PROJECT_TABLE
 /** シートの行に、方向性の区分から組み立てた outlook と、つないだ事業を足す */
-const withDerived =
+export const withDerived =
   (projects: Map<string, string[]>) =>
   <T extends Record<string, unknown>>(row: T) => ({
     ...row,
@@ -141,11 +139,11 @@ const projectsOf = (results: Record<string, unknown>[]) => {
   for (const r of results) out.set(r.sheet_id as string, [...(out.get(r.sheet_id as string) ?? []), r.project_id as string])
   return out
 }
-const readProjects = async (ctx: Ctx, sheetIds: string[]) =>
+export const readProjects = async (ctx: Ctx, sheetIds: string[]) =>
   sheetIds.length ? projectsOf((await ctx.db.prepare(LINKS_OF_SHEETS).bind(JSON.stringify(sheetIds)).all()).results) : new Map<string, string[]>()
 
 /** project_ids の入力を、つないだ事業で絞る条件にする */
-const byProjects = (projectIds: string[] | undefined): Condition | undefined =>
+export const byProjects = (projectIds: string[] | undefined): Condition | undefined =>
   projectIds ? { sql: `"sheet_id" IN (SELECT "sheet_id" FROM ${L} WHERE "project_id" IN (SELECT value FROM json_each(?)))`, params: [JSON.stringify(projectIds)] } : undefined
 
 /** 自治体の事業評価の年度（自治体コード・年度の順） */
@@ -219,24 +217,4 @@ export async function getSheet(ctx: Ctx, input: { sheet_id: string }): Promise<S
     indicator_values: rows(V, values!.results),
     origins: rows(ORIGIN.table, origins!.results),
   } as unknown as SheetResult
-}
-
-export type SheetSearch = SearchQuery & { project_ids?: string[] }
-
-export async function searchSheets(ctx: Ctx, input: SheetSearch): Promise<SheetSearchResult> {
-  const { rows: found, ...rest } = await searchRows(EVALUATION_SHEET_SEARCH, ORIGIN, ctx, input, { extra: byProjects(input.project_ids) })
-  const sheets = found.map((r) => Object.fromEntries(S.columns.map((c) => [c.name, r[c.name] ?? null])))
-  const projects = await readProjects(ctx, sheets.map((r) => r.sheet_id as string))
-  return { sheets: sheets.map(withDerived(projects)), ...rest } as unknown as SheetSearchResult
-}
-
-/** 条件に当たるシートの数を、方向性の区分ごとに数える（web の事業評価の A〜D の札。シートを全部は読まない）。並び・頁の入力は使わない */
-export async function countSheets(ctx: Ctx, input: SheetSearch): Promise<SheetCountResult> {
-  const T = EVALUATION_SHEET_SEARCH
-  const where = withExtra(buildWhere(T, undefined, input.fiscal_year, input.where as never), byProjects(input.project_ids))
-  const r = await ctx.db
-    .prepare(`SELECT "direction_code", COUNT(*) AS n FROM ${T.table} WHERE ${where.sql} GROUP BY "direction_code" ORDER BY "direction_code"`)
-    .bind(...where.params)
-    .all<{ direction_code: string | null; n: number }>()
-  return { counts: r.results.map((c) => ({ outlook: outlookOf(c.direction_code), size: Number(c.n) })) } as SheetCountResult
 }

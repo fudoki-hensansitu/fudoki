@@ -1,10 +1,9 @@
 // 事業の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
-import { PROJECT_YEAR_SEARCH } from '../shared/repository/columns'
 import { nextPageToken, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { MAX_CHILDREN } from './domain'
-import { getProject, ProjectRow, ProjectYearRow, searchProjects } from './repository'
+import { getProject, PROJECT_YEAR_SEARCH, ProjectRow, ProjectYearRow, searchProjects } from './query'
 
 export const ProjectId = RowId('project_id from search_projects or a parent_project_id')
 
