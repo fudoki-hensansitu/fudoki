@@ -7,11 +7,12 @@
 3. 会議の追加（`--assign`）は増えた会議と取り直した会議（`content_hash` が変わった会議）だけを書く。
 4. 手元で人が流し、CI・Actions では回さない。`ingest.py` と同時に流さない。
 5. 区間のベクトルは手元のキャッシュ（`pipeline/.cache/assembly/`）にだけ置く。D1 に置くのは論点の中心だけ。
+6. 論点の名前・要約と傾向の文は API を呼ばず、流している手元の AI が書き、その JSON を `pipeline/assembly/topics/` に commit してから D1 に書く。
 
 ## Considered Options
 
 - **dbt・marts に乗せる**: 埋め込みの model と HDBSCAN を CI の build で毎回回すことになり、重い（model の取得と数十分の計算）。会議録の表自体が ADR 0054 で `sync_d1.py` の外にあるので、marts から参照するにも D1 から読み戻す道が要る。
-- **手元から直接書く（この ADR）**: 足すのは script 1本。`sync_d1.py` は自分の表しか触らないので消されない。代わりに、論点は手元のキャッシュと D1 の版からしか作り直せない。
+- **手元から直接書く（この ADR）**: 足すのは script 1本。`sync_d1.py` は自分の表しか触らないので消されない。代わりに、束ねは手元のキャッシュと D1 の版からしか作り直せない（AI の文は Git から戻せる）。
 
 ## Consequences
 
