@@ -132,6 +132,9 @@ export function AskInput({
   onFocus?: () => void
 }) {
   const [prompt] = React.useState(createTokenInputController)
+  // 指で触る端末では Enter を改行にし、送るボタンで送る（Composer と同じ）
+  const [touch, setTouch] = React.useState(false)
+  React.useEffect(() => setTouch(matchMedia('(pointer: coarse)').matches), [])
   const [value, setValue] = React.useState<TokenInputValue>([])
   const terms = React.useMemo(() => buildTerms(fields, finance.length > 0), [fields, finance.length])
   const scan = React.useMemo(() => matcher(terms), [terms])
@@ -146,14 +149,11 @@ export function AskInput({
     const current = prompt.getValue()
     const hits = scan(current, dismissed.current)
     if (hits.length === 0) return
-    if (selection.start === lengthOf(current)) {
-      prompt.setValue(withTokens(current, hits), { reason: 'imperative' })
-      prompt.focus({ at: 'end' })
-      return
-    }
-    // 文の途中を直しているときは、カーソルのすぐ前の語だけを変える（カーソルを動かさないため）
-    const hit = hits.find((h) => h.end === selection.start)
-    if (hit) prompt.insert(tokenOf(hit), { at: { start: hit.start, end: hit.end }, reason: 'imperative' })
+    // 文の途中を直している間は変えない。ui-sdk の insert・replace は語の後ろに空白を足し、setValue はカーソルを末尾へ送るため。
+    // 途中の語も、次に末尾で打って手が止まったときに変わる
+    if (selection.start !== lengthOf(current)) return
+    prompt.setValue(withTokens(current, hits), { reason: 'imperative' })
+    prompt.focus({ at: 'end' })
   }
 
   const onChange = (next: TokenInputValue, details: TokenInputValueChangeDetails) => {
@@ -189,7 +189,8 @@ export function AskInput({
         <TokenInput
           controller={prompt}
           onValueChange={onChange}
-          submitShortcut="enter"
+          submitShortcut={touch ? 'mod+enter' : 'enter'}
+          copy="label"
           onSubmit={submit}
           disabled={pending}
           getTokenDescription={(t) => (t.type === 'field' ? '分野。Backspace で外せます' : '財政の指標。Backspace で外せます')}
@@ -250,20 +251,13 @@ function uniqueTokens(value: TokenInputValue): Token[] {
 
 const cardClass = 'flex h-full flex-col gap-2 rounded-[var(--radius-card)] border bg-card p-4 text-left'
 
-const topProjects = new Map<string, Promise<ProjRow[]>>()
 function useTopProjects(q: ListQuery) {
   const key = JSON.stringify(q)
   const [rows, setRows] = React.useState<{ key: string; rows: ProjRow[] | null }>()
   React.useEffect(() => {
     let live = true
-    let p = topProjects.get(key)
-    if (!p) {
-      p = listPage(q).then((x) => x.rows.slice(0, 3))
-      p.catch(() => topProjects.delete(key))
-      topProjects.set(key, p)
-    }
-    p.then(
-      (r) => live && setRows({ key, rows: r }),
+    listPage(q).then(
+      (x) => live && setRows({ key, rows: x.rows.slice(0, 3) }),
       () => live && setRows({ key, rows: null }),
     )
     return () => {
