@@ -63,7 +63,7 @@ import { Hint } from '@/components/hint'
 import { AskDock, type AskHandle, type PresetAnswer } from '../ask-dock'
 import { scrollPageTo } from '../../nav/page-scroll'
 import { appPageYears, formatAsOf, formatPeople, reiwa, yearName, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow, type YearTotal, TAB_SLUGS, FINANCE_SLUG, hasDocument, type PageTab } from '../types'
-import { QuestionFeedView } from '../questions/feed'
+import { AssistantPanel } from '../assistant-panel'
 import { Chip } from '../chip'
 import { MyTownBadge } from '../my-town-badge'
 import type { Question, QuestionFeed } from '../questions/types'
@@ -911,7 +911,7 @@ function YearMenu({ years, current, onChange }: { years: number[]; current: numb
 
 // ---------- 頁 ----------
 /** 聞く欄の文言。いま見ているタブのことを聞けると伝える（自治体の名前は頁の頭にあるので繰り返さない） */
-const askLabel = (tab: TabKey) => (tab === 'questions' ? '気になることを質問' : `${{ money: '予算', settled: '決算', projects: '事業', overview: '財政' }[tab]}について質問`)
+const askLabel = (tab: TabKey) => (tab === 'questions' ? undefined : `${{ money: '予算', settled: '決算', projects: '事業', overview: '財政' }[tab]}について質問`)
 const TABS: { key: TabKey; label: string; icon: Icon }[] = [
   { key: 'money', label: '予算', icon: WalletIcon },
   { key: 'settled', label: '決算', icon: ReceiptIcon },
@@ -1140,7 +1140,7 @@ export function AppPage({ res, data, snapshot: base, flow, extras: extrasProp, s
           <>
             {hero}
             <Separator />
-            <div className="pt-6"><QuestionFeedView feed={questions} onOpen={(q) => ask.current?.openPreset(q.q)} onAsk={() => ask.current?.openAsk()} /></div>
+            <AssistantPanel name={data.name} sitekey={sitekey} context={() => ask.current?.describe()} onStart={(id, session) => ask.current?.openSession(id, session)} />
           </>
         ) : (
         <>
