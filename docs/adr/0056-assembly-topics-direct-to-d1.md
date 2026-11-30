@@ -4,7 +4,7 @@
 
 1. 会議録を論点に束ねた結果（`assembly_topic`・`assembly_topic_chunk`）は、`pipeline/assembly/topics.py` が手元で計算し、D1 に直接書く。R2・dbt・marts・`sync_d1.py` を通さない。
 2. 表は script が `create table if not exists` で作る。論点は増やすだけで書き直さないので、版は持たない。
-3. 会議の追加（`--assign`）は増えた会議と取り直した会議（区間の hash が変わった会議）だけを書く。
+3. 会議の追加（`--assign`）は手元で全部振り直し、D1 の行との差分（増えた会議・取り直して変わった会議）だけを書く。
 4. 手元で人が流し、CI・Actions では回さない。`ingest.py` と同時に流さない。
 5. 区間のベクトルは手元のキャッシュ（`pipeline/.cache/assembly/`）にだけ置く。D1 に置くのは論点の中心だけ。
 6. 論点の名前・要約と傾向の文は API を呼ばず、流している手元の AI が書く。名前・要約は `pipeline/assembly/topics/` に commit してから D1 に書き、傾向の文と束ねの閾値は D1 に置かない（傾向は api が同梱する JSON、閾値は Git）。

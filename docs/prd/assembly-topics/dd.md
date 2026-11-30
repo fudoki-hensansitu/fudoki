@@ -61,7 +61,7 @@
 
 - **分野**: web の既存の分野（`packages/fiscal/domains.ts` の `DOMAIN_FRAMES`、事業タブの絞り込みと同じ）から AI が選ぶ。頁のチップは論点のある分野だけ出す。試作の6分野（子育て・教育など）は独自だったのでやめる。
 - **AI の文の置き場**: 名付けの JSON は `pipeline/assembly/topics/<自治体コード>/topics-<束ねた日>.json` に commit し、`topics.py` が D1 の `assembly_topic` に書く。傾向の JSON は api の集約の中の `apps/api/src/topic/trends/<自治体コード>.json` に commit し、api が同梱して読む（D1 には書かない、11-30 yuito）。文は書くたびに変わるので1回だけ書き、Git に残して同じ文で作り直せるようにする。人は PR で文を読んでから出す。
-- **`--refetch` との整合**: 区間の行に区間の本文の hash（`chunk_hash`、手元のベクトルのキャッシュと同じ鍵）を持つ。`--assign` は D1 の本文から全部の区間を切り直して手元で振り（ベクトルはキャッシュから引くので速い）、D1 の行との差分だけを書く。行は会議・発言の順・位置・hash・論点で比べるので、本文が変わった区間も、進行の発言が挟まって後ろの発言の順がずれた区間も、差分で入れ替わる。
+- **`--refetch` との整合**: `--assign` は D1 の本文から全部の区間を切り直して手元で振り（ベクトルはキャッシュから引くので速い）、D1 の行との差分だけを書く。行は会議・発言の順・位置・論点・類似度で比べるので、本文が変わった区間（類似度や論点が変わる）も、進行の発言が挟まって後ろの発言の順がずれた区間も、差分で入れ替わる。位置・論点・類似度が同じなら、画面の文は本文から読むので行を書き直す必要は無い。区間の hash は手元のベクトルのキャッシュの鍵にだけ使い、D1 には持たない（11-30 yuito）。
 
 ### 3. 表（D1、api の database）
 
@@ -85,7 +85,6 @@ create table assembly_topic_chunk (
   seq integer not null,
   char_start integer not null,          -- body の UTF-16 の位置
   char_end integer not null,
-  chunk_hash text not null,             -- 区間の本文の hash。--refetch で本文が変わった会議を見分ける
   topic_id text not null,
   score real not null,                  -- 論点の中心との類似度。流れの会議を選ぶのに使う
   primary key (meeting_id, seq, char_start)

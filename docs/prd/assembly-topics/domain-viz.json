@@ -195,10 +195,6 @@
                 "type": "integer"
               },
               {
-                "name": "chunk_hash",
-                "type": "text"
-              },
-              {
                 "name": "topic_id",
                 "type": "text",
                 "key": "FK",

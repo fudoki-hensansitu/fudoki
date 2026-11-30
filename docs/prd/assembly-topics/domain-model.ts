@@ -13,7 +13,6 @@ type 自治体コード = string       // 全国地方公共団体コード6桁�
 type 会議ID = string
 type 論点ID = string             // 131024:t001。自治体コードを含む
 type 発言の順 = number           // 会議の中の発言の番号
-type 区間hash = string           // 区間の本文の hash。手元のベクトルのキャッシュと同じ鍵
 type 分野コード = string         // DOMAIN_FRAMES の id。分野マスタのコード
 type 中心 = string               // 論点の中心のベクトル（float32 の base64）
 
@@ -86,7 +85,6 @@ type 区間 = {
   会議: 会議ID                   // PK・FK
   順: 発言の順                   // PK・FK
   位置: 位置                     // PK は始めの位置
-  hash: 区間hash
   類似度: 類似度                 // 論点の中心との類似度。流れの会議を選ぶのに使う
 }
 type 傾向 = {
