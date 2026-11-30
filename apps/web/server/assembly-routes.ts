@@ -14,8 +14,19 @@ const TOPIC_ID = /^\d{6}:t\d{3,}$/
 /** 論点の一覧（全部）と傾向。会議録の無いまちは論点が空で傾向は null */
 export async function loadAssembly(env: Env, code: string): Promise<{ topics: AssemblyTopic[]; trend: AssemblyTrend | null }> {
   const call = apiCall(env)
+  // 論点は区間の数に合わせて束ねるので1議会で数百を超えない。分野の絞り込みと傾向からの参照に全部が要るので、頁を送って全部読む
+  const all = async () => {
+    const topics: AssemblyTopic[] = []
+    let page_token: string | undefined
+    do {
+      const page = await call('list_assembly_topics', { jurisdiction_code: code, page_size: 200, ...(page_token ? { page_token } : {}) })
+      topics.push(...page.topics)
+      page_token = page.next_page_token ?? undefined
+    } while (page_token)
+    return { topics }
+  }
   const [list, trend] = await Promise.all([
-    call('list_assembly_topics', { jurisdiction_code: code, page_size: 200 }),
+    all(),
     call('get_assembly_trend', { jurisdiction_code: code }).catch((e) => {
       if (e instanceof FudokiApiError && e.status === 404) return null
       throw e

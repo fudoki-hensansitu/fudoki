@@ -167,7 +167,8 @@ def window_of(today: date) -> tuple[list[int], int]:
 
 
 def shares_of(rows: Iterable[tuple[str, int]], window: tuple[list[int], int]) -> dict[str, dict[int, float]]:
-    """(論点, 年度) の区間から、年度ごとの割合（論点の区間 ÷ その年度に論点へ振った区間）を求める。"""
+    """(論点, 年度) の区間から、年度ごとの割合（論点の区間 ÷ その年度に論点へ振った区間）を求める。
+    どの論点にも区間の無い年度は割合を持たない（増減にも使わない。api の statsOf と同じ）。"""
     years = [*window[0], window[1]]
     count: dict[str, dict[int, int]] = {}
     total = {y: 0 for y in years}
@@ -177,7 +178,7 @@ def shares_of(rows: Iterable[tuple[str, int]], window: tuple[list[int], int]) ->
         total[year] += 1
         count.setdefault(topic_id, {}).setdefault(year, 0)
         count[topic_id][year] += 1
-    return {t: {y: (c.get(y, 0) / total[y] if total[y] else 0.0) for y in years} for t, c in count.items()}
+    return {t: {y: c.get(y, 0) / total[y] for y in years if total[y]} for t, c in count.items()}
 
 
 def growth_of(shares: dict[int, float], done: list[int]) -> float | None:
@@ -187,9 +188,11 @@ def growth_of(shares: dict[int, float], done: list[int]) -> float | None:
 
 def flow_meetings(best: dict[str, tuple[float, str]], n: int = FLOW_MEETINGS, drop: float = FLOW_DROP) -> list[str]:
     """会議ごとの一番高い類似度 (score, held_on) から、下の drop を外した会議を開催日の新しい順に n まで（percent_rank と同じ切り方）。"""
-    ranked = sorted(best.items(), key=lambda kv: kv[1][0])
-    m = len(ranked)
-    kept = [mid for i, (mid, _) in enumerate(ranked) if m == 1 or i / (m - 1) >= drop]
+    scores = sorted(v[0] for v in best.values())
+    m, top = len(scores), scores[-1] if scores else 0.0
+    # percent_rank: 自分より低い会議の数 ÷ (会議の数 − 1)。同点は同じ順位。一番高い会議は同点でも残す
+    rank = lambda score: sum(1 for x in scores if x < score) / (m - 1) if m > 1 else 0.0
+    kept = [mid for mid, (score, _) in best.items() if score == top or rank(score) >= drop]
     return sorted(kept, key=lambda mid: (best[mid][1], mid), reverse=True)[:n]
 
 
@@ -328,6 +331,9 @@ def load_topics(code: str, require_names: bool) -> tuple[list[dict], list[Genera
                 if t['domain'] not in domains:
                     raise Invalid(f'{names_file.name}: {tid} の分野 {t["domain"]} が DOMAIN_FRAMES に無い（{sorted(domains)}）')
             topics.append({**t, 'centroid': centroids[tid]})
+        if extra := set(centroids) - set(ids):
+            # 名付けの JSON から論点を消すと、その区間が他の論点に振り直される。外すときは name を「手続き」にする
+            raise Invalid(f'{names_file.name}: 中心にある {sorted(extra)} が名付けに無い。外すなら name を「{PROCEDURE}」にする')
         generations.append(Generation(ids, normalize(np.stack([decode_vector(centroids[i]) for i in ids]))))
     return topics, generations
 
@@ -460,6 +466,9 @@ def init(d1: D1, code: str, redo: bool) -> None:
 
 def emit_generation(code: str, chunks: list[Chunk], vectors: np.ndarray, found: list[tuple[np.ndarray, np.ndarray]], start: int) -> None:
     day = date.today().isoformat()
+    if (TOPICS_DIR / code / f'topics-{day}.json').exists():
+        # 同じ日に2回足すと前の回を上書きし、その回の論点の区間が消える
+        raise Invalid(f'{code}: 今日の回（topics-{day}.json）がもうある。足すのは翌日にする')
     names, centroids, material = [], {}, []
     for n, (center, idx) in enumerate(found, start):
         tid = f'{code}:t{n:03d}'

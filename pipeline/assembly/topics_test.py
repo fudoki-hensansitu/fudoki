@@ -76,9 +76,9 @@ class NumbersTest(unittest.TestCase):
         self.assertAlmostEqual(s['a'][2024], 2 / 3)
         self.assertAlmostEqual(s['b'][2024], 1 / 3)
         self.assertEqual(s['a'][2025], 1.0)
-        self.assertEqual(s['a'][2023], 0.0)  # 区間の無い年度は0
+        self.assertNotIn(2023, s['a'])        # どの論点にも区間の無い年度は割合を持たない
         self.assertNotIn(2022, s['b'])        # 窓の外は数えない
-        self.assertAlmostEqual(growth_of(s['a'], [2023, 2024, 2025]), 1.0)
+        self.assertAlmostEqual(growth_of(s['a'], [2023, 2024, 2025]), 1 / 3)
 
     def test_flow_keeps_top_70_percent_then_newest(self):
         best = {f'm{i}': (i / 10, f'2025-0{i}-01') for i in range(1, 10)}
@@ -86,6 +86,8 @@ class NumbersTest(unittest.TestCase):
         self.assertEqual(flow_meetings(best), ['m9', 'm8', 'm7', 'm6', 'm5'])
         best = {'old': (0.99, '2024-01-01'), 'new': (0.1, '2025-01-01'), 'mid': (0.5, '2024-06-01')}
         self.assertEqual(flow_meetings(best), ['mid', 'old'])
+        # 同点の会議は同じ順位。一番高い会議どうしが同点でも残す
+        self.assertEqual(flow_meetings({'a': (0.9, '2025-01-01'), 'b': (0.9, '2025-02-01')}), ['b', 'a'])
 
 
 if __name__ == '__main__':

@@ -40,6 +40,8 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
   const ask = React.useRef<AskHandle | null>(null)
   const [field, setField] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState<AssemblyTopic | null>(null)
+  // AI に聞くときはパネルを閉じるので、聞いている論点はパネルと別に持つ
+  const [asking, setAsking] = React.useState<AssemblyTopic | null>(null)
   const byId = React.useMemo(() => new Map(topics.map((t) => [t.topic_id, t])), [topics])
   const fields = FRAMES.filter((f) => topics.some((t) => t.domain === f.id))
   const shown = field ? topics.filter((t) => t.domain === field) : topics
@@ -83,8 +85,11 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
           </>
         )}
       </div>
-      {open ? <TopicPanel key={open.topic_id} topic={open} scale={scale} onClose={() => setOpen(null)} onAsk={() => { setOpen(null); ask.current?.openAsk() }} /> : null}
-      <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} ask={`${name}の議会について質問`} detail={() => (open ? `開いている論点: ${open.name}（topic_id ${open.topic_id}）。${open.summary}` : '')} handle={ask} startOpen={false} />
+      {open ? <TopicPanel key={open.topic_id} topic={open} scale={scale} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
+      <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} ask={`${name}の議会について質問`} detail={() => {
+        const t = open ?? asking
+        return t ? `開いている論点: ${t.name}（topic_id ${t.topic_id}）。${t.summary}` : ''
+      }} handle={ask} startOpen={false} />
     </div>
   )
 }
@@ -171,6 +176,7 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
   const [detail, setDetail] = React.useState<AssemblyTopicDetail | null>(null)
   const [failed, setFailed] = React.useState(false)
   const [wide, setWide] = React.useState(false)
+  const dialog = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
     let live = true
     fetch(`/api/assembly-topics/${encodeURIComponent(topic.topic_id)}`)
@@ -200,6 +206,32 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
       setSidePanel(0)
     }
   }, [onClose])
+  // スマホのドロワーはモーダル: 開いたら中へフォーカスを移し、Tab を中に閉じ込め、閉じたら開いたカードへ戻す
+  React.useEffect(() => {
+    if (wide) return
+    const back = document.activeElement as HTMLElement | null
+    const root = dialog.current
+    root?.focus()
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !root) return
+      const items = [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      if (!items.length) return
+      const first = items[0]!
+      const last = items.at(-1)!
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === root)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', trap)
+    return () => {
+      window.removeEventListener('keydown', trap)
+      back?.focus()
+    }
+  }, [wide])
   const content = (
     <div className="flex flex-col gap-6 p-5 pb-16">
       <div className="flex items-start gap-2">
@@ -235,8 +267,8 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
     <aside aria-labelledby="topic-panel-title" className="fixed top-0 right-0 bottom-0 z-30 overflow-y-auto border-l glass" style={{ width: PANEL_WIDTH }}>{content}</aside>
   ) : (
     <div className="fixed inset-0 z-40">
-      <button type="button" aria-label="閉じる" onClick={onClose} className="absolute inset-0 bg-(--night) opacity-30" />
-      <div role="dialog" aria-modal="true" aria-labelledby="topic-panel-title" className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-2xl glass">
+      <button type="button" aria-label="閉じる" tabIndex={-1} onClick={onClose} className="absolute inset-0 bg-(--night) opacity-30" />
+      <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="topic-panel-title" className="absolute inset-x-0 outline-none bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-2xl glass">
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-muted" aria-hidden="true" />
         {content}
       </div>

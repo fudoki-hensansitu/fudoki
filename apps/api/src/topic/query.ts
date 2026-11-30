@@ -54,8 +54,8 @@ export async function flowOf(ctx: Ctx, topicId: string): Promise<FlowMeeting[]> 
   const picked = await ctx.db
     .prepare(
       `WITH per AS (SELECT "meeting_id", MAX("score") AS best FROM ${CHUNK_TABLE} WHERE "topic_id" = ? GROUP BY "meeting_id"),
-       ranked AS (SELECT per."meeting_id" AS meeting_id, m."held_on" AS held_on, PERCENT_RANK() OVER (ORDER BY per.best) AS pr, COUNT(*) OVER () AS total FROM per JOIN ${MEETING_TABLE} m ON m."meeting_id" = per."meeting_id")
-       SELECT meeting_id FROM ranked WHERE pr >= ? OR total = 1 ORDER BY held_on DESC, meeting_id DESC LIMIT ?`
+       ranked AS (SELECT per."meeting_id" AS meeting_id, m."held_on" AS held_on, per.best AS best, PERCENT_RANK() OVER (ORDER BY per.best) AS pr, MAX(per.best) OVER () AS top FROM per JOIN ${MEETING_TABLE} m ON m."meeting_id" = per."meeting_id")
+       SELECT meeting_id FROM ranked WHERE pr >= ? OR best = top ORDER BY held_on DESC, meeting_id DESC LIMIT ?`
     )
     .bind(topicId, FLOW_DROP, FLOW_MEETINGS)
     .all<{ meeting_id: string }>()
@@ -69,9 +69,13 @@ export async function flowOf(ctx: Ctx, topicId: string): Promise<FlowMeeting[]> 
     .all<{ meeting_id: string; seq: number; char_start: number; char_end: number }>()
   const best = new Map<string, (typeof chunks.results)[number]>()
   for (const c of chunks.results) if (!best.has(c.meeting_id)) best.set(c.meeting_id, c)
-  const keys = ids.map((id) => best.get(id)!)
+  // 二つの読み取りの間に論点が書き直されて区間の無くなった会議は、会議や発言の無い会議と同じく外す
+  const keys = ids.flatMap((id) => {
+    const k = best.get(id)
+    return k ? [k] : []
+  })
   const [meetings, speeches, labels] = await Promise.all([
-    readMeetings(ctx, ids),
+    readMeetings(ctx, keys.map((k) => k.meeting_id)),
     readSpeechesWithNext(ctx, keys),
     readPlenaryOfficialLabels(ctx, topicId.slice(0, 6), `${Number(today().slice(0, 4)) - 2}${today().slice(4)}`),
   ])
