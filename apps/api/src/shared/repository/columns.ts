@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import columnsJson from './columns.json'
+import columnsJson from '../../columns.json'
 
 export type ColumnType = 'string' | 'integer' | 'number' | 'boolean'
 

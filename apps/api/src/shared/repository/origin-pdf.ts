@@ -1,6 +1,6 @@
 import { ORIGIN_TABLE } from './columns'
 import type { Db } from './db'
-import { ApiError, errorBody, invalid } from './errors'
+import { ApiError, errorBody, invalid } from '../domain'
 
 export const PDF_LIMITS = { bytes: 32 * 1024 * 1024, timeoutMs: 20_000, ttlMs: 24 * 60 * 60 * 1000, requests: 120, fetches: 6, entries: 16 } as const
 const CHUNK_BYTES = 64 * 1024

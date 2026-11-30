@@ -1,9 +1,28 @@
-// 事業の集約の MCP の tool。REST の route（routes.ts）も同じ説明・schema・処理を使う。
+// 事業の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { MAX_BINDS, MAX_LIST, MAX_YEARS, type SearchInput } from '../shared/search'
-import type { Tool } from '../shared/tool'
-import { ProjectId, ProjectOutput, ProjectSearchInput, ProjectSearchOutput } from './model'
-import { getProject, searchProjects } from './queries'
+import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
+import { PROJECT_YEAR_SEARCH } from '../shared/repository/columns'
+import { nextPageToken, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { MAX_CHILDREN } from './domain'
+import { getProject, ProjectRow, ProjectYearRow, searchProjects } from './repository'
+
+export const ProjectId = RowId('project_id from search_projects or a parent_project_id')
+
+export const ProjectOutput = z.strictObject({
+  project: ProjectRow,
+  years: z.array(ProjectYearRow).describe('事業の年度（年度の順）。'),
+  children: z.array(ProjectRow).describe(`直下の事業（予算書の入れ子の1つ下）。${MAX_CHILDREN} 件まで。`),
+})
+export type ProjectOutput = z.infer<typeof ProjectOutput>
+
+/** 条件には事業の年度の列に加え、事業の始め・終え・親（first_year・first_year_kind・last_year・last_year_kind・parent_project_id）も使える */
+export const ProjectSearchInput = yearSearchInputFor(PROJECT_YEAR_SEARCH)
+export const ProjectSearchOutput = z.strictObject({
+  project_years: z.array(ProjectYearRow),
+  projects: z.array(ProjectRow).describe('この頁の事業の年度が属する事業（project_id の順）。'),
+  next_page_token: nextPageToken,
+})
+export type ProjectSearchOutput = z.infer<typeof ProjectSearchOutput>
 
 export const PROJECT_SEARCH_EXAMPLE = {
   fiscal_year: { min: 2026, max: 2026 },
@@ -36,7 +55,7 @@ export const projectTools = {
     description: getDescription,
     input: z.strictObject({ project_id: ProjectId }),
     output: ProjectOutput,
-    run: (ctx, input) => getProject(ctx, input as { project_id: string }),
+    run: (ctx: Ctx, input: { project_id: string }) => getProject(ctx, input),
   },
   search: {
     name: 'search_projects',
@@ -44,6 +63,6 @@ export const projectTools = {
     description: searchDescription,
     input: ProjectSearchInput,
     output: ProjectSearchOutput,
-    run: (ctx, input) => searchProjects(ctx, input as SearchInput),
+    run: (ctx: Ctx, input: z.output<typeof ProjectSearchInput>) => searchProjects(ctx, input),
   },
 } satisfies Record<string, Tool>

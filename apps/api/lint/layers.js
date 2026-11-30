@@ -1,0 +1,76 @@
+// api の層の境界を見る oxlint の JS plugin（docs/adr/0055-api-layers-per-aggregate.md）。
+// src/<集約>/{domain,repository,usecase,routes} と src/shared/{domain,repository,usecase,http} の import を、
+// path から求めた（集約・shared・root、層）で判定する。import の書き方（./x と ../集約/x）に依らないよう、相対 path を解決してから比べる。
+import { dirname, relative, resolve, sep } from 'node:path'
+
+const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project'])
+/** 下から上への順。routes と shared/http は同じ高さ */
+const LEVEL = { domain: 0, repository: 1, usecase: 2, routes: 3, http: 3 }
+const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'usecase', 'routes'])
+const SHARED_LAYERS = new Set(['domain', 'repository', 'usecase', 'http'])
+/** domain が import してよい外部の module（型だけを持つ層にする） */
+const DOMAIN_PACKAGES = new Set(['zod'])
+/** shared/repository が読む生成物（pipeline の出力先なので path を動かさない） */
+const GENERATED = new Set(['columns.json'])
+
+/** src からの相対 path（拡張子なし）を（集約・shared・root、層）にする */
+function place(rel) {
+  const parts = rel.split('/')
+  if (parts[0] === '..') return { kind: 'outside' }
+  if (parts.length === 1) return { kind: 'root', name: parts[0] }
+  const layer = parts[1].replace(/\.[^.]+$/, '')
+  if (AGGREGATES.has(parts[0])) return AGGREGATE_LAYERS.has(layer) ? { kind: 'aggregate', aggregate: parts[0], layer } : { kind: 'unplaced' }
+  if (parts[0] === 'shared') return SHARED_LAYERS.has(layer) ? { kind: 'shared', layer } : { kind: 'unplaced' }
+  return { kind: 'root', name: rel }
+}
+
+const label = (p) => (p.kind === 'aggregate' ? `${p.aggregate}/${p.layer}` : p.kind === 'shared' ? `shared/${p.layer}` : p.kind)
+
+/** 違反なら理由を返す */
+function violation(from, to, spec, pkg) {
+  if (from.kind === 'root') return null
+  if (to.kind === 'package') {
+    if (from.layer === 'domain' && !DOMAIN_PACKAGES.has(pkg)) return `domain は zod と shared/domain だけを import する（${spec}）`
+    return null
+  }
+  if (to.kind === 'outside') return from.kind === 'shared' ? null : `集約の外の相対 import（${spec}）は shared と root からだけにする`
+  if (to.kind === 'root') {
+    if (from.kind === 'shared' && from.layer === 'repository' && GENERATED.has(to.name)) return null
+    return `集約・shared は root（${spec}）を import しない。共通の部品は shared の層に置く`
+  }
+  if (to.kind === 'unplaced') return null // 置き場の決まっていないファイルは、そのファイルの lint で出る
+  if (from.kind === 'shared' && to.kind === 'aggregate') return `shared は集約（${label(to)}）を import しない`
+  if (from.kind === 'aggregate' && to.kind === 'aggregate' && to.aggregate !== from.aggregate)
+    return to.layer === 'domain' ? null : `集約の間は domain だけを import する（${label(from)} → ${label(to)}）`
+  if (LEVEL[to.layer] > LEVEL[from.layer]) return `下の層から上の層を import しない（${label(from)} → ${label(to)}）`
+  if (LEVEL[from.layer] === LEVEL.routes && to.layer === 'repository') return `routes は repository を直に呼ばず usecase を通す（${label(from)} → ${label(to)}）`
+  return null
+}
+
+const boundary = {
+  create(context) {
+    const file = context.filename ?? context.getFilename()
+    const src = file.slice(0, file.lastIndexOf(`${sep}src${sep}`) + 5)
+    if (!file.includes(`${sep}src${sep}`)) return {}
+    const relOf = (path) => relative(src, path).split(sep).join('/').replace(/\.(?:ts|tsx|js)$/, '')
+    const from = place(relOf(file))
+    const check = (node, source) => {
+      if (!source || typeof source.value !== 'string') return
+      const spec = source.value
+      const to = spec.startsWith('.') ? place(relOf(resolve(dirname(file), spec.replace(/\?.*$/, '')))) : { kind: 'package' }
+      const reason = violation(from, to, spec, spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/'))
+      if (reason) context.report({ node: source, message: reason })
+    }
+    return {
+      Program(node) {
+        if (from.kind === 'unplaced') context.report({ node, message: '置き場の決まっていないファイル。集約・shared の中は domain・repository・usecase・routes（shared は http）のどれかに置く' })
+      },
+      ImportDeclaration: (node) => check(node, node.source),
+      ExportNamedDeclaration: (node) => check(node, node.source),
+      ExportAllDeclaration: (node) => check(node, node.source),
+      ImportExpression: (node) => check(node, node.source),
+    }
+  },
+}
+
+export default { meta: { name: 'layers' }, rules: { boundary } }

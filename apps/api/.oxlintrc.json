@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // api の層の境界（lint/layers.js、docs/adr/0055-api-layers-per-aggregate.md）だけを有効にする
+  "jsPlugins": ["./lint/layers.js"],
+  "categories": { "correctness": "off" },
+  "rules": { "layers/boundary": "error" },
+  "ignorePatterns": ["**/*.test.ts", "src/gen/**"]
+}

@@ -1,10 +1,10 @@
 // 公開の MCP の tool の一覧。公開の /mcp（app.ts）と、web のアシスタントの tool（web-ops.ts の assistantTools）が同じ並び・説明・schema を使う
-import { evaluationTools } from './evaluation/tools'
-import { expenditureTools } from './expenditure/tools'
-import { jurisdictionTools } from './jurisdiction/tools'
-import { projectTools } from './project/tools'
-import { revenueTools } from './revenue/tools'
-import type { Tool } from './shared/tool'
+import { evaluationTools } from './evaluation/usecase'
+import { expenditureTools } from './expenditure/usecase'
+import { jurisdictionTools } from './jurisdiction/usecase'
+import { projectTools } from './project/usecase'
+import { revenueTools } from './revenue/usecase'
+import type { Tool } from './shared/usecase'
 
 /** MCP の tool。並びは tools/list の順 */
 export const tools: Tool[] = [

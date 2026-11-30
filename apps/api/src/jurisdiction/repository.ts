@@ -1,6 +1,9 @@
 // 自治体の集約の問い合わせ。自治体と収録範囲を1つの batch で読み、同期の入れ替えをまたいで食い違わないようにする。
+import { z } from 'zod'
+import { ApiError, DocumentKind } from '../shared/domain'
 import {
   COVERAGE_TABLE,
+  described,
   EVALUATION_TABLE,
   JURISDICTION_COLUMNS,
   JURISDICTION_SELECT_LIST,
@@ -8,32 +11,72 @@ import {
   ORIGIN_LINK_TABLE,
   ORIGIN_TABLE,
   toRow,
-} from '../columns'
-import { ApiError } from '../errors'
-import type { Ctx } from '../shared/context'
-import { decodeToken, nextToken } from '../shared/paging'
-import type { Coverage, CoverageWithOrigins, JurisdictionDetail, JurisdictionList } from './model'
+} from '../shared/repository/columns'
+import type { Ctx } from '../shared/repository/db'
+import { decodeToken, nextToken } from '../shared/repository/paging'
+import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
 
-/**
- * 収録の無い自治体・年度・資料区分で、利用者を案内する統計の出典。数字は風土記に取り込まない（ADR 0037）。
- * 自治体が決算書を公開していない年度も、総務省の地方財政状況調査が普通会計の決算を款・項まで公開している。
- */
-export const UNCOVERED_SOURCES = [
-  {
-    title: '市町村決算カード（総務省）',
-    url: 'https://www.soumu.go.jp/iken/zaisei/card.html',
-    description: '市町村ごとの普通会計の決算を、目的別（款）・性質別で1枚にまとめたもの。都道府県別の Excel。',
-  },
-  {
-    title: '地方財政状況調査 市町村分 調査表（e-Stat）',
-    url: 'https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755',
-    description:
-      '全市町村の普通会計の決算。表07〜13「歳出内訳及び財源内訳」が目的別の款・項（一部の款は項まで）を持つ。データセットの「調査年」は決算年度の翌年。',
-  },
-]
+// --- 表の行（docs/prd/aggregate-api/dd.md）。一覧は要約、1つの自治体は会計ごとの出典まで ---
 
-export const MAX_JURISDICTION_PAGE_SIZE = 100
-export const DEFAULT_JURISDICTION_PAGE_SIZE = 20
+export const CoverageOrigin = z
+  .strictObject(described('fiscal_origin', { origin_id: z.string(), title: z.string(), url: z.string(), format: z.string() }))
+  .meta({ id: 'CoverageOrigin', description: '明細が指す出典（予算書・決算書の1冊）。' })
+
+const coverageAccount = described('expenditure', { account_name: z.string(), account_kind: z.string() })
+const coverageOf = <A extends z.ZodObject>(account: A, id: string) =>
+  z
+    .strictObject({
+      fiscal_year: z.int().describe('会計年度（西暦）'),
+      document_kind: DocumentKind,
+      accounts: z.array(account).describe('明細がある会計。一般会計が先。'),
+    })
+    .meta({ id, description: '明細がある年度・資料区分と、その会計。' })
+
+export const Coverage = coverageOf(z.strictObject(coverageAccount), 'Coverage')
+export const CoverageWithOrigins = coverageOf(
+  z.strictObject({ ...coverageAccount, origins: z.array(CoverageOrigin).describe('この会計の明細が指す出典すべて。') }),
+  'CoverageWithOrigins'
+)
+export type Coverage = z.infer<typeof Coverage>
+export type CoverageWithOrigins = z.infer<typeof CoverageWithOrigins>
+
+export const COVERAGE_HELP =
+  '収録範囲（年度の昇順、同じ年度は当初予算・決算の順）。空なら、この自治体の明細は収録していない。明細があることを示し、会計全体・全事業を収録し終えたことは保証しない。'
+
+export const jurisdictionFields = described('jurisdiction', {
+  jurisdiction_code: z.string(),
+  name: z.string(),
+  prefecture_code: z.string(),
+  prefecture_name: z.string(),
+  ocd_id: z.string(),
+  official_url: z.string().nullable(),
+})
+const EvaluationRef = z
+  .strictObject({ evaluation_id: z.string(), fiscal_year: z.int().describe('評価した事業を行った年度') })
+  .meta({ id: 'EvaluationRef', description: '収録した事業評価の年度。get_evaluation に evaluation_id を渡す。' })
+export const refs = {
+  evaluations: z.array(EvaluationRef).describe('収録した事業評価（年度の昇順）。'),
+}
+
+/** 一覧の1行（要約） */
+export const JurisdictionSummary = z
+  .strictObject({
+    ...jurisdictionFields,
+    coverage: z.array(Coverage).describe(COVERAGE_HELP),
+    ...refs,
+  })
+  .meta({ id: 'JurisdictionSummary', description: '自治体と、その収録範囲の要約。' })
+export type JurisdictionSummary = z.infer<typeof JurisdictionSummary>
+
+
+/** 1つの自治体（会計ごとの出典まで） */
+export const JurisdictionDetailRow = z.strictObject({
+  ...jurisdictionFields,
+  coverage: z.array(CoverageWithOrigins).describe(COVERAGE_HELP),
+  ...refs,
+})
+type JurisdictionDetailRow = z.infer<typeof JurisdictionDetailRow>
+
 
 interface CoverageRow {
   jurisdiction_code: string
@@ -105,7 +148,7 @@ export interface ListInput {
   page_token?: string
 }
 
-export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<JurisdictionList> {
+export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ jurisdictions: JurisdictionSummary[]; next_page_token: string | null }> {
   const { db } = ctx
   const name = input.name?.normalize('NFKC').trim() || undefined
   const code = input.code
@@ -155,14 +198,13 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<Jur
         ...toRow(JURISDICTION_COLUMNS, r),
         coverage: (nested.get(code) ?? []).map((c) => ({ ...c, accounts: c.accounts.map(({ origins: _, ...a }) => a) })),
         evaluations: yearsOf.get(code)?.evaluations ?? [],
-      } as JurisdictionList['jurisdictions'][number]
+      } as JurisdictionSummary
     }),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
-    uncovered_sources: UNCOVERED_SOURCES,
   }
 }
 
-export async function getJurisdiction(ctx: Ctx, code: string): Promise<JurisdictionDetail> {
+export async function getJurisdiction(ctx: Ctx, code: string): Promise<JurisdictionDetailRow> {
   const { db } = ctx
   const one = '?'
   const [self, coverage, years] = await db.batch([
@@ -177,6 +219,18 @@ export async function getJurisdiction(ctx: Ctx, code: string): Promise<Jurisdict
     ...toRow(JURISDICTION_COLUMNS, raw),
     coverage: nestCoverage(coverage!.results as unknown as CoverageRow[], true).get(code) ?? [],
     evaluations: y?.evaluations ?? [],
-    uncovered_sources: UNCOVERED_SOURCES,
-  } as JurisdictionDetail
+  } as JurisdictionDetailRow
+}
+
+/** 自治体コードの名前（次の質問の候補と、MCP の View が自治体コードの代わりに出す名前） */
+export async function namesOf(ctx: Ctx, codes: string[]): Promise<Record<string, string>> {
+  if (!codes.length) return {}
+  // D1 は1文の bind を100個までに制限するので、100件ずつに分けて1つの batch で読む
+  const chunks = Array.from({ length: Math.ceil(codes.length / 100) }, (_, i) => codes.slice(i * 100, i * 100 + 100))
+  const pages = await ctx.db.batch<{ jurisdiction_code: string; name: string }>(
+    chunks.map((c) =>
+      ctx.db.prepare(`SELECT "jurisdiction_code", "name" FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" IN (${c.map(() => '?').join(', ')})`).bind(...c)
+    )
+  )
+  return Object.fromEntries(pages.flatMap((p) => p.results).map((r) => [r.jurisdiction_code, r.name]))
 }

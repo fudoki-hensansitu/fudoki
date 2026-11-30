@@ -1,9 +1,7 @@
 // 歳入の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, routes } from '../shared/http'
-import { RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueOutput, RevenueQuery, RevenueSubjectSearchOutput } from './model'
-import { getRevenue, getRevenueLine, searchRevenueDetails, searchRevenueSubjects } from './queries'
-import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, revenueTools as t } from './tools'
+import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueOutput, RevenueQuery, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'
 
 const getRevenueRoute = createRoute({
   method: 'get',
@@ -46,7 +44,7 @@ const getLineRoute = createRoute({
 })
 
 export const revenueRoutes = routes()
-  .openapi(getRevenueRoute, async (c) => c.json(await getRevenue(c.get('ctx'), c.req.valid('query')), 200))
-  .openapi(searchSubjectsRoute, async (c) => c.json(await searchRevenueSubjects(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(searchDetailsRoute, async (c) => c.json(await searchRevenueDetails(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getLineRoute, async (c) => c.json(await getRevenueLine(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(getRevenueRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), c.req.valid('param')), 200))

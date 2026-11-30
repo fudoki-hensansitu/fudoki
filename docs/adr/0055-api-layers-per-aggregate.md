@@ -53,10 +53,10 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
    | 置き場 | 中身（今のファイル） |
    | --- | --- |
-   | `shared/domain.ts` | 集約をまたぐ値（`FiscalYear`・`JurisdictionCode`・出典）、`ApiError` と `invalid`（`errors.ts` から）、入力の上限 `MAX_*`（`shared/search.ts` から） |
-   | `shared/repository/` | `columns.ts`、検索の部品（`buildWhere`・`searchRows`）、page token の符号化（`shared/paging.ts` から）、`Ctx`・`Db`（`shared/context.ts`・`db.ts` から）、停止スイッチの SQL（`web-ops.ts` の `serving` から）、出典の PDF の SQL と取得（`origin-pdf.ts`） |
-   | `shared/usecase.ts` | `Tool` の型、ページの入力（`pageSize`・`pageTokenOf`）、検索の入力の説明（`INPUT_HELP`） |
-   | `shared/http.ts` | Hono の `AppEnv`、`errorBody`、route の部品 |
+   | `shared/domain.ts` | 集約をまたぐ値（`FiscalYear`・`JurisdictionCode`・出典）、`ApiError`・`invalid`・`errorBody`（`errors.ts` から。エラーの body は REST・MCP・内部 RPC と出典の PDF の中継で同じ形なので domain に置く）、入力の上限 `MAX_*`（`shared/search.ts` から） |
+   | `shared/repository/` | `columns.ts`、検索の SQL（`search.ts`: `buildWhere`・`searchRows`・`countBinds`）、page token の符号化（`paging.ts`）、`Db`・`Ctx`（`db.ts`）、歳出・歳入が共有する出典の行（`origin.ts` の `OriginRow`）、停止スイッチの SQL（`serving.ts`）、出典の PDF の SQL と中継（`origin-pdf.ts`） |
+   | `shared/usecase.ts` | `Tool` の型と `Ctx` の再 export、ページの入力と出力（`pageSize`・`pageTokenOf`・`nextPageToken`）、検索の入力の schema（`searchInputFor` など）と説明（`INPUT_HELP`） |
+   | `shared/http.ts` | Hono の `AppEnv`（`ctx` だけを持ち、binding は持たない）、REST の query の `queryPageSize`、route の部品 |
 
    - `columns.json` は pipeline が書く生成物で、pipeline の出力先・CI の paths・試験の fixture が今の path（`apps/api/src/columns.json`）を指している。なので path は動かさず、読む `columns.ts` だけを shared/repository に移す
    - VIEW の JOIN が集約をまたぐので、`columns.ts` は集約ごとには割らない
@@ -65,10 +65,10 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
    | ファイル | 役目 |
    | --- | --- |
-   | `app.ts` | 各集約の routes の mount、middleware、MCP の登録（`mcpServer()`）。MCP の登録は今と同じく root に残す。tool の並び・描画の tool・View の resource・suggestions の `_meta` を1か所で持つため |
+   | `app.ts` | 各集約の routes の mount、middleware、MCP の登録（`mcpServer()`）。MCP の登録は今と同じく root に残す。tool の並び・描画の tool・View の resource・suggestions の `_meta` を1か所で持つため。binding（`env.ts` の `Env`）を読み、要求ごとの `Ctx`（D1 と PDF の中継）を作って集約へ渡す |
    | `tools.ts` | MCP の tool の並びの正本。各集約の usecase の `Tool` を集める |
-   | `web-ops.ts`・`web-entrypoint.ts`・`rpc.ts` | web 向けの内部 RPC と、web に渡す型。web だけの操作（`list_expenditures`・`count_evaluation_sheets`・`get_jurisdiction` の web 向けの形）も、各集約の usecase に置いてから呼ぶ |
-   | `suggestions.ts` | 次に呼ぶ候補。自治体の表を引く SQL は shared/repository に出す |
+   | `web-ops.ts`・`web-entrypoint.ts`・`rpc.ts` | web 向けの内部 RPC と、web に渡す型。web だけの操作（`list_expenditures`・`count_evaluation_sheets`・`get_jurisdiction`）も、各集約の usecase の `Tool` に置いてから呼ぶ（MCP の並びの `tools.ts` には載せない） |
+   | `suggestions.ts` | 次に呼ぶ候補。自治体の名前を引く SQL は自治体の repository（`namesOf`）に出す |
    | `source-pages.ts`・`source-pages-entrypoint.ts` | 出典の頁の文字の内部 RPC。今の place のまま |
    | `index.ts`・`testing.ts`・`gen/`・`assets.d.ts` | 入口・試験の部品・生成物。層の検査の外 |
 
@@ -98,7 +98,7 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
 ## Consequences
 
-移す順は次のとおり。どの段も、公開の REST・MCP の応答は 4 まで変えない。
+移す順は次のとおり。どの段も、公開の REST・MCP の応答は 4 まで変えない。1〜3 は1つの PR で済ませた（2026-11-30。OpenAPI・MCP の tool・内部 RPC の schema が変わっていないことを書き出して比べた）。
 
 1. apps/api に oxlint と層の rule を入れ、今の配置のまま回す。今の違反には disable の注釈と理由を付ける（ファイルは動かさない）
 2. 移動と改名をする（`model.ts` → `domain.ts`、`queries.ts` → `repository.ts`、`tools.ts` → `usecase.ts`、shared を4つに分ける）。`paging`・`search`・`context`・`errors` は分けないと置けないので、この段で中身も分ける。あわせて次を直す

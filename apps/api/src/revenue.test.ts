@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import type { Db } from './db'
+import type { Db } from './shared/repository/db'
 import { insertOrigin, testDb } from './testing'
-import { RevenueOutput } from './revenue/model'
+import { RevenueOutput } from './revenue/usecase'
 import { callWebOp } from './web-ops'
 
 // 歳入の根・款・区分（get_revenue）。款の和が総額で、区分は款の名前で辞書を引く

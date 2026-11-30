@@ -1,10 +1,8 @@
 // 事業評価の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
-import { getErrors, ok, postErrors, routes } from '../shared/http'
-import { pageTokenOf, queryPageSize } from '../shared/paging'
-import { EvaluationId, EvaluationOutput, SheetId, SheetOutput, SheetSearchOutput } from './model'
-import { getEvaluation, getSheet, searchSheets } from './queries'
-import { SHEET_SEARCH_EXAMPLE, evaluationTools as t } from './tools'
+import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
+import { pageTokenOf } from '../shared/usecase'
+import { EvaluationId, EvaluationOutput, SHEET_SEARCH_EXAMPLE, SheetId, SheetOutput, SheetSearchOutput, evaluationTools as t } from './usecase'
 
 const getRoute = createRoute({
   method: 'get',
@@ -41,6 +39,6 @@ const searchSheetsRoute = createRoute({
 
 // sheets:search は {evaluation_id} より先に登録する（同じ形の path を取り合わないように）
 export const evaluationRoutes = routes()
-  .openapi(searchSheetsRoute, async (c) => c.json(await searchSheets(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getSheetRoute, async (c) => c.json(await getSheet(c.get('ctx'), c.req.valid('param')), 200))
-  .openapi(getRoute, async (c) => c.json(await getEvaluation(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
+  .openapi(searchSheetsRoute, async (c) => c.json(await t.searchSheets.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(getSheetRoute, async (c) => c.json(await t.getSheet.run(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))

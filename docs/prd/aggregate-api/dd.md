@@ -34,7 +34,7 @@
 | 予算案 | `apps/api/src/budget-proposal/model.ts` | `marts/budget_proposal/` | `budget_proposal`（根）・`budget_proposal_origin`・`budget_measure` | `apps/api/src/budget-proposal/` |
 | 事業 | `apps/api/src/project/model.ts` | `marts/project/` | `project`・`project_year` | `apps/api/src/project/` |
 
-- 型は API の interface なので api の中に置く。各集約の dir の `model.ts` に、zod の schema と、そこから導く TS の型を置く。ドメインの型（集約の全体）と、API の応答の型（`ExpenditureSummary`・`EvaluationSummary` などの部分）を同じ file に並べる。共通の値（出典・年度・円・自治体コード）は `apps/api/src/shared/model.ts`。web は `@fudoki/api` の exports から型を import する（package を増やさない）。
+- 型は API の interface なので api の中に置く。（[ADR 0055](../../adr/0055-api-layers-per-aggregate.md) で、集約の dir は `domain.ts`・`repository.ts`・`usecase.ts`・`routes.ts` に分けた。以下の `model.ts` の記述は当時のもの）各集約の dir の `model.ts` に、zod の schema と、そこから導く TS の型を置く。ドメインの型（集約の全体）と、API の応答の型（`ExpenditureSummary`・`EvaluationSummary` などの部分）を同じ file に並べる。共通の値（出典・年度・円・自治体コード）は `apps/api/src/shared/model.ts`。web は `@fudoki/api` の exports から型を import する（package を増やさない）。
 - `model.ts` は副作用・I/O を持たない（zod と型だけ）。web が import しても Worker の処理を引き込まないようにする。
 - 既存の `@fudoki/fiscal`（COFOG・節のマスタ）と `@fudoki/jurisdictions`（自治体の registry）はマスタとして残し、`model.ts` から参照する。
 - 列の説明の正は dbt の `_models.yml`（→ `columns.json`）の1つにする。zod の schema は列の説明を `columns.json` から引いて `.describe()` に付ける。型と `_models.yml` の照合（列の集合・nullable・accepted_values）は、warehouse を使わず yml と TS を突き合わせる静的な検査にし、CI の verify で回す。

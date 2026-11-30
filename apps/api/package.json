@@ -15,7 +15,8 @@
     "view": "bun ui/build.ts",
     "test:e2e": "E2E_TELEMETRY_DISABLED=1 e2e run",
     "inspect": "mcp-inspector --web --transport http --server-url https://api.fudoki.dev/mcp",
-    "dev:ui": "bun run view && bun --watch tests/server.ts --preview"
+    "dev:ui": "bun run view && bun --watch tests/server.ts --preview",
+    "lint": "oxlint --report-unused-disable-directives-severity=error src"
   },
   "devDependencies": {
     "@cloudflare/config": "catalog:",
@@ -30,6 +31,7 @@
     "@types/react-dom": "catalog:",
     "e2e": "0.23.1",
     "miniflare": "4.20260730.0",
+    "oxlint": "1.93.0",
     "pdfjs-dist": "6.5.438",
     "playwright": "1.65.1",
     "postcss": "8.5.32",
