@@ -47,11 +47,14 @@ jobs:
           fetch-depth: 0
       # 手動の実行（refresh-check からの起動を含む）は自治体コード（空なら全件）。push は最後に成功した push の同期からの差分
       # （取り消された run・落ちた run の範囲も次の run が拾う）。見つからなければ全件
+      # R2 への保存は手動の実行でも push と同じ起点から流す（workflow を止めていた間の merge の表を、同期の前に置く）
       - id: scope
         env:
           CODES: ${{ inputs.jurisdictions }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          # API が落ちたら step ごと落とす（全件に倒すより軽い。次の run が最後の成功から拾う）
+          last=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-d1.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
           if [ "${{ github.event_name }}" != push ]; then
             args=""
             for c in $CODES; do
@@ -59,10 +62,11 @@ jobs:
               args="$args --jurisdiction $c"
             done
             echo "args=${args:---all}" >> "$GITHUB_OUTPUT"
+            if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null && git merge-base --is-ancestor "$last" HEAD; then
+              echo "since=$last" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
-          # API が落ちたら step ごと落とす（全件に倒すより軽い。次の run が最後の成功から拾う）
-          last=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-d1.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
           if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null && git merge-base --is-ancestor "$last" HEAD; then
             echo "args=--since $last" >> "$GITHUB_OUTPUT"
             echo "since=$last" >> "$GITHUB_OUTPUT"
@@ -104,7 +108,7 @@ jobs:
       # 一部の scan の表は mutool で字を読む（generic/patterns/components/clipped_words.py）
       - if: steps.scope.outputs.since != ''
         run: mise install conda:mupdf@1.28.6
-      # 手動の実行は R2 に置かない（置くのは merge された宣言の表だけ）。since が古くても、受領書の宣言と指紋が今と同じ表は変換し直さない（store.to_convert）
+      # 置くのは main に merge された宣言の表だけ（store job は main でしか動かない）。since が古くても、受領書の宣言と指紋が今と同じ表は変換し直さない（store.to_convert）
       # 落ちた管理 JSON があっても、ほかは置き終えてから job を落とす。sync はそれでも流す（下の sync の if）
       # push は宣言・選定・自治体の列を持つ seed が変わった自治体だけを流す。共通の seed・dbt のモデル・build のコードの
       # 変更は自治体に絞れないので push では流さず、refresh-check の後の全件か手動の実行で出す
