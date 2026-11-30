@@ -64,6 +64,15 @@ function restRequest(name: WebOpName, input: Record<string, unknown>): Request |
       return new Request(`${API_ORIGIN}/v1/jurisdictions/${id('jurisdiction_code')}`)
     case 'get_project':
       return new Request(`${API_ORIGIN}/v1/projects/${id('project_id')}`)
+    case 'list_assembly_topics': {
+      const url = new URL('/v1/assembly-topics', API_ORIGIN)
+      for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
+      return new Request(url)
+    }
+    case 'get_assembly_topic':
+      return new Request(`${API_ORIGIN}/v1/assembly-topics/${id('topic_id')}`)
+    case 'get_assembly_trend':
+      return new Request(`${API_ORIGIN}/v1/assembly-topics/trends/${id('jurisdiction_code')}`)
     case 'search_expenditure_subjects':
       return post('/v1/expenditures/subjects:search')
     case 'search_expenditure_details':
