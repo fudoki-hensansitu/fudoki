@@ -8,7 +8,7 @@
 行の差分だけを書く（ADR 0040）。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
 表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない（ADR 0057）。
 1. 表ごとに D1 の列（名前・型・主キー）を columns.json と比べる。表が無い・列が違う表があれば、何も書かずに止める
-   （migration を足して当ててから流し直す）。索引は比べない。
+   （migration を当てて、無ければ足して当ててから流し直す）。索引は比べない。
 2. 主キーの範囲（warehouse の主キー順に RANGE_ROWS 行ずつ）ごとに D1 の行を読み、warehouse の同じ範囲と
    主キーで突き合わせて全列を比べ、消す行と書く行を決める。
 3. 消す行の delete と、書く行の `insert or replace` を流す。変わった範囲を読み戻して突き合わせ、行数も比べる。
@@ -393,7 +393,7 @@ def check_schemas(d1: D1, tables: dict[str, Table], log: Callable[[str], None]) 
     """D1 の列が columns.json と同じなら表ごとの索引の数を、違えば理由を出して None を返す。"""
     wrong, indexes = read_schemas(d1, tables)
     for name in wrong:
-        log(f'{name}: D1 の列が columns.json と違う（表が無い・列・型・主キー）。apps/api/migrations に migration を足して当ててから流し直す')
+        log(f'{name}: D1 の列が columns.json と違う（表が無い・列・型・主キー）。当たっていない migration があれば `cf d1 migrations apply <db> --dir apps/api/migrations`（手元は --local）で当て、columns.json の変更なら apps/api/migrations に migration を足して当ててから流し直す')
     return None if wrong else indexes
 
 
