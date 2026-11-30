@@ -1368,7 +1368,8 @@
       "primary_key": "project_id",
       "indexes": [
         [
-          "jurisdiction_code"
+          "jurisdiction_code",
+          "parent_project_id"
         ],
         [
           "parent_project_id"

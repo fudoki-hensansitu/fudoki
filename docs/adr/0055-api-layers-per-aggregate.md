@@ -92,7 +92,7 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
    - 違反はファイルごとに全部出る（oxlint の既定）
    - 例外は、違反する import の行の `// oxlint-disable-next-line layers/boundary -- <理由>` で持つ。`--report-unused-disable-directives` を付けて回し、**使われなくなった例外も失敗**にする
    - `import type` も同じ依存として数える（型が中心なので）
-   - **SQL の文字列に書いた表も見る**。import の検査は、表の名前を文字列で直に書いた SQL をすり抜ける（自治体の収録が `expenditure`・`evaluation` を SQL で直に読んでいた）。集約・shared のファイルの文字列とテンプレートの `FROM`・`JOIN` の直後の表の名前を読み、他の集約の表なら失敗にする（query は除く）。`${…}` で埋めた表の名前は、表の定数の import の検査が見る
+   - **SQL の文字列に書いた表も見る**。import の検査は、表の名前を文字列で直に書いた SQL をすり抜ける（自治体の収録が `expenditure`・`evaluation` を SQL で直に読んでいた）。集約・shared のファイルの文字列とテンプレートの `FROM`・`JOIN` の直後の表の名前（大文字小文字を問わない）を読み、他の集約の表なら失敗にする（query は除く）。表は `columns.json` に実在する名前だけを数える。同じファイルに表の名前の定数を置いて `${…}` で埋める形は、repository の中の「表の名前だけの文字列」を見て止める（SQL を持たない層では `kind: 'project'` のような値と区別できないので見ない）。他のファイルから import した表の定数は、import の検査が見る
    - 試験（`*.test.ts`）と `apps/api/tests/` は `ignorePatterns` で外す
    - `../../../packages/…` の相対 import は、shared と root からだけ許す
    - `pipeline/verify/boundaries.ts`（apps・packages が pipeline を import しない、web と api の binding など、repo をまたぐ決まり）はそのまま残す。集約の中の層は持っていないので重ならない

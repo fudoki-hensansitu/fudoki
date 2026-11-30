@@ -59,10 +59,12 @@
 
 ### 索引
 
-- `project` に `(jurisdiction_code, parent_project_id)` を足し、`(jurisdiction_code)` は消す（前の列だけの検索もこの索引で引ける）。`(parent_project_id)` は内訳の事業（親の ID の `eq`）に使うので残す
-- 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）に1件足して固定する。D1 を overloaded にしないための安全なので、unit テストの範囲（公開 API の安全性）に入る
-- 見込み: 狛江 R7 の一覧で約1.5万〜1.8万行（今は約5.8万行）。複合索引で減るのは自治体の親の無い事業を読む分だけで、候補の行ごとに当初予算・決算の JOIN（会計と額の条件のため）が走るからである。実装の PR で、本番 D1 の EXPLAIN と `meta.rows_read` を取って確かめる
-- 索引の名前の集合が変わると、sync は project の表を作り直す（`project__new` を作り、全行を入れて照合し、入れ替える。`pipeline/serving/sync_d1.py`）。書き込みは約416k ×（表2回＋索引2本）≒ **約167万行**。今の請求期間（11-30 から）の書き込みの込み分（5,000万行）に収まる
+- `project` に `(jurisdiction_code, parent_project_id)` を足し、`(jurisdiction_code)` は消す（前の列だけの検索もこの索引で引ける）。`(parent_project_id)` は内訳の事業（親の ID の `eq`）と、自治体で絞らない親の `is_null` に使うので残す
+- 原因: 統計の無い SQLite は `IS NULL` を等号と同じに見積もる。自治体の索引だけだと、一覧（自治体の `eq` と親の `is_null`）で `(parent_project_id)` の索引を選び、全国の親の無い事業 約5.1万行を読んでから自治体を絞っていた
+- 本番 D1 の計測（2026-11-30、狛江 R7 の一覧、web が送る形＝一般会計・予算額ありで絞る）: 今は 57,934 行。`+"parent_project_id" IS NULL` で親の索引を外すと 17,214 行で、内訳は「狛江の事業を全部 10,313・親の無い事業の年度 1,504・候補695件の会計と金額の確認 約2,000」。複合索引で 10,313 が 1,504 になるので、約5,000行の見込み。`+` は自治体で絞らない検索で project を全部なめるので使わない
+- 2段で読む: `search_projects` は1文目で頁の年度の ID だけを選び（SQLite は使わない列の LEFT JOIN を省くので、並びと条件に要る JOIN だけが全候補に走る）、2文目でその行を ID で引く。名前・款項目の JOIN は頁の行だけに走る（狛江 R7 で 2文目は約140行）
+- 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）で固定する
+- 本番 D1 には migration（`apps/api/migrations/0005_project_jurisdiction_parent_index.sql`。その前の 0004 は今の marts の表と索引を if not exists で写したもので、本番では何もしない）で索引だけを足し替える。索引の集合が変わると sync は表ごと作り直す（約416k ×（表2回＋索引2本）≒ 約167万行）が、索引を作るだけなら書き込みは約42万行で済む。名前を sync_d1 の `index_name` と同じにするので、次の同期は columns.json と一致と見て作り直さない（yuito 11-30「pipelineとは別にmigration作っても良い」）
 
 ## web の直し
 

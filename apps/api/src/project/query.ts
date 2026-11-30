@@ -93,6 +93,9 @@ ${s.join}`
 }
 
 
+/** 事業の年度を ID で引く副問い合わせ（事業の年度を外側にする。検索の2文目） */
+const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year-first')})`
+
 /** 事業の年度（JOIN した後の行）。FROM に置く副問い合わせ */
 export const PROJECT_YEAR_TABLE = viewOf('project_years', `(${projectYearSelect()})`, primaryKeyOf(PROJECT_YEAR_BASE), PROJECT_YEAR_COLUMNS)
 
@@ -194,10 +197,17 @@ export async function getProject(ctx: Ctx, input: { project_id: string }): Promi
 /** 事業の年度を探す。条件には事業の始め・終え・親も使える（検索の中で事業と JOIN する）。行の事業は projects で返す */
 export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ project_years: ProjectYearRow[]; projects: ProjectRow[]; next_page_token: string | null }> {
   const byYearKey = PROJECT_YEAR_KEY_COLUMNS.some((c) => (input.where as Record<string, { eq?: unknown } | undefined> | undefined)?.[c]?.eq !== undefined)
-  const { rows, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input)
-  const years = rows.map((r) => Object.fromEntries(Y.columns.map((c) => [c.name, r[c.name] ?? null])))
-  const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
+  // 2段で読む。1文目は条件と並びで頁の年度の ID だけを選び（名前・款項目の JOIN を全候補に走らせない）、2文目でその行を ID で引く。
+  // 狛江 R7 の一覧（11件）で、1文で読むと 18,024 行、2段だと 12,974 + 143 行（2026-11-30 本番 D1）
+  const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true })
+  const yearIds = keys.map((k) => k.project_year_id as string)
   const { db } = ctx
+  const yearRows = yearIds.length
+    ? (await db.prepare(`SELECT ${Y.selectList} FROM ${PROJECT_YEAR_BY_ID} WHERE "project_year_id" IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(yearIds)).all()).results
+    : []
+  const byId = new Map(yearRows.map((r) => [r.project_year_id as string, r]))
+  const years = yearIds.flatMap((id) => (byId.has(id) ? [Object.fromEntries(Y.columns.map((c) => [c.name, (byId.get(id) as Record<string, unknown>)[c.name] ?? null]))] : []))
+  const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
   const chunks = Array.from({ length: Math.ceil(ids.length / MAX_BINDS) }, (_, i) => ids.slice(i * MAX_BINDS, (i + 1) * MAX_BINDS))
   const found = chunks.length
     ? await db.batch(chunks.map((c) => db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" IN (${c.map(() => '?').join(', ')}) ORDER BY "project_id"`).bind(...c)))
