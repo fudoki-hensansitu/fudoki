@@ -267,7 +267,7 @@ function uniqueTokens(value: TokenInputValue): Token[] {
   return [...seen.values()].slice(-4)
 }
 
-const cardClass = 'flex h-full flex-col gap-2 rounded-[var(--radius-card)] border bg-card p-4 text-left'
+const cardClass = 'flex h-full flex-col gap-2 rounded-[var(--radius-card)] border bg-background p-4 text-left'
 
 function useTopProjects(q: ListQuery) {
   const key = JSON.stringify(q)
