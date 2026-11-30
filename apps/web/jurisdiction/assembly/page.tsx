@@ -2,6 +2,7 @@
 // （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
 import * as React from 'react'
 import { BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
+import { MoreDots } from '@/components/more-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
@@ -26,6 +27,8 @@ const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
 const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
 const WIDE_QUERY = '(min-width: 768px)'
 const PANEL_WIDTH = 520
+/** 論点の札は手元に全部あるが、下まで来たら続きを描く（web の一覧は無限スクロール） */
+const STEP = 20
 
 const percent = (v: number) => `${(v * 100).toFixed(1)}%`
 const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${(Math.abs(v) * 100).toFixed(1)}%`
@@ -78,9 +81,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
                   </button>
                 ))}
               </div>
-              <div className="grid gap-x-8 @3xl:grid-cols-2">
-                {shown.map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => setOpen(t)} />)}
-              </div>
+              <TopicCards key={field ?? ''} topics={shown} scale={scale} open={open} onOpen={setOpen} />
             </section>
           </>
         )}
@@ -127,6 +128,19 @@ function TrendSection({ trend, onOpen }: { trend: AssemblyTrend; onOpen: (topicI
         )
       })}
     </section>
+  )
+}
+
+/** 論点の札の一覧。分野を変えたら key で数え直す */
+function TopicCards({ topics, scale, open, onOpen }: { topics: AssemblyTopic[]; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
+  const [n, setN] = React.useState(STEP)
+  return (
+    <>
+      <div className="grid gap-x-8 @3xl:grid-cols-2">
+        {topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+      </div>
+      {topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
+    </>
   )
 }
 
