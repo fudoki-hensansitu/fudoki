@@ -1,13 +1,14 @@
 // 議会の論点の集約の表と同梱の JSON。表は pipeline/assembly/topics.py が書く（ADR 0056）。傾向は trends/<自治体コード>.json を同梱して読む。
 import type { Ctx } from '../shared/repository/db'
 import { TrendJson, type TopicRow } from './domain'
-import chuo from './trends/131024.json'
+import t131024 from './trends/131024.json'
+import t133621 from './trends/133621.json'
 
 export const TOPIC_TABLE = 'assembly_topic'
 export const CHUNK_TABLE = 'assembly_topic_chunk'
 
 /** 傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
-const TRENDS: Record<string, TrendJson> = Object.fromEntries([chuo].map((t) => [t.jurisdiction_code, TrendJson.parse(t)]))
+const TRENDS: Record<string, TrendJson> = Object.fromEntries([t131024, t133621].map((t) => [t.jurisdiction_code, TrendJson.parse(t)]))
 
 export const trendJsonOf = (code: string): TrendJson | undefined => TRENDS[code]
 
