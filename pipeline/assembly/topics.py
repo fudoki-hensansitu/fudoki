@@ -257,7 +257,8 @@ def cluster(vectors: np.ndarray, settings: dict) -> np.ndarray:
     c = settings['cluster']
     z = umap.UMAP(n_components=c['umap_components'], n_neighbors=c['umap_neighbors'], min_dist=0.0, metric='cosine',
                   random_state=c['seed']).fit_transform(vectors)
-    return HDBSCAN(min_cluster_size=c['min_cluster_size'], min_samples=c['min_samples']).fit_predict(z)
+    return HDBSCAN(min_cluster_size=c['min_cluster_size'], min_samples=c['min_samples'],
+                   cluster_selection_method=c.get('selection', 'eom')).fit_predict(z)
 
 
 def centroids_of(vectors: np.ndarray, labels: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
@@ -439,9 +440,13 @@ def init(d1: D1, code: str, redo: bool) -> None:
     chunks = member_chunks(speeches)
     print(f'議員の区間 {len(chunks)}', flush=True)
     vectors = Vectors(settings['model']).of([c.text for c in chunks])
-    # 束の最小の大きさは区間の数に合わせる（大きな議会で細かい束が数百に割れないように）。試作の中央区（約1.5万区間）で25
-    settings['cluster']['min_cluster_size'] = max(25, round(len(chunks) / 600))
+    # 束の最小の大きさは区間の数に合わせる（大きな議会で細かい束が数百に割れないように）。試作の中央区（約1.5万区間）で25、小さな村議会（数百区間）は10
+    settings['cluster']['min_cluster_size'] = max(10, round(len(chunks) / 600))
     labels = cluster(vectors, settings)
+    if labels.max() >= 0 and np.bincount(labels[labels >= 0]).max() > 0.3 * len(chunks):
+        # 一つの議題の多い小さな議会では、大きな束一つに呑まれる。葉の束で切り直す（神津島村で束3→30前後）
+        settings['cluster']['selection'] = 'leaf'
+        labels = cluster(vectors, settings)
     found = centroids_of(vectors, labels)
     best = np.max(vectors @ np.stack([c for c, _ in found]).T, axis=1)
     # 類似度の下限は、全部の議員の区間の1位の類似度の下から4割の値（上位6割を振る、試作の値）
