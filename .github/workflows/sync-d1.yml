@@ -64,6 +64,8 @@ jobs:
             echo "args=${args:---all}" >> "$GITHUB_OUTPUT"
             if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null && git merge-base --is-ancestor "$last" HEAD; then
               echo "since=$last" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::最後に成功した push の同期が見つからず（または履歴に無く）、R2 への保存を飛ばす。merge 済みで R2 に無い表は build から外れる（prepare の not_stored）"
             fi
             exit 0
           fi
