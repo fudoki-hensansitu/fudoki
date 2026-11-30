@@ -18,7 +18,7 @@
     "dev:ui": "bun run view && bun --watch tests/server.ts --preview"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.0",
+    "cf": "catalog:",
     "@cloudflare/config": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
     "@e2e-dev/web": "0.16.0",
