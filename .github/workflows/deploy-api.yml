@@ -1,5 +1,5 @@
 name: deploy-api
-# main に入った API の変更を api.fudoki.dev へデプロイする。D1 の migration・データの投入はしない
+# main に入った API の変更を api.fudoki.dev へデプロイする。D1 の migration を当ててから出す（ADR 0057）。データの投入は sync-d1
 on:
   push:
     branches: [main]
@@ -31,6 +31,12 @@ jobs:
           version: 2026.8.6
       - run: bun install --frozen-lockfile
       - run: bun run --cwd apps/api test
+      # api の D1 の表と索引の形を deploy の前に揃える。当たっているものは飛ばす（d1_migrations に記録がある）
+      - working-directory: apps/api
+        run: mise exec -- cf d1 migrations apply b9b6f209-083e-45b3-a896-1014a17a15f9 --dir migrations
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - run: bun run deploy:api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

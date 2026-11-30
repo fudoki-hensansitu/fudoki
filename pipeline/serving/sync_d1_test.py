@@ -2,6 +2,7 @@ import sqlite3
 import unittest
 
 from serving import columns, sync_d1
+from serving.columns_test import migrated
 
 
 class LiteralTest(unittest.TestCase):
@@ -54,13 +55,6 @@ class StatementTest(unittest.TestCase):
         stmts = iter(['x' * (sync_d1.MAX_BATCH_BYTES * 2 // 5)] * 5)
         batches = list(sync_d1.pack(stmts))
         self.assertEqual([len(b) for b in batches], [2, 2, 1])
-
-    def test_ddl_loads_in_sqlite(self):
-        con = sqlite3.connect(':memory:')
-        for name, spec in columns.load().items():
-            con.execute(columns.create_table_sql(name, spec))
-            for sql in columns.create_index_sql(name, spec):
-                con.execute(sql)
 
 
 class ByteLimitTest(unittest.TestCase):
@@ -118,80 +112,6 @@ class CompareTest(unittest.TestCase):
         self.assertEqual([sync_d1.d1_value(v) for v in (True, False, None, 3, 1.5)], [1, 0, None, 3, 1.5])
 
 
-class SwapTest(unittest.TestCase):
-    def setUp(self):
-        self.tables = columns.load()
-
-    def run_sql(self, con, statements):
-        for s in statements:
-            con.execute(s['sql'])
-
-    def tables_of(self, con):
-        return {r[0] for r in con.execute("select name from sqlite_master where type='table'")}
-
-    def create(self, con, suffix, value):
-        for name, sp in self.tables.items():
-            con.execute(columns.create_table_sql(name, sp, name + suffix))
-            con.execute(f'insert into "{name}{suffix}" ("{sp["primary_key"]}") values (\'{value}\')')
-
-    def assert_all_new(self, con, label):
-        self.assertEqual(self.tables_of(con), set(self.tables) | {'control'}, label)
-        idx = {r[0] for r in con.execute("select name from sqlite_master where type='index' and name not like 'sqlite_%'")}
-        for name, sp in self.tables.items():
-            self.assertEqual(con.execute(f'select "{sp["primary_key"]}" from "{name}"').fetchall(), [('new',)], label)
-            self.assertTrue({columns.index_name(name, c) for c in sp['indexes']} <= idx, label)
-
-    def fresh(self):
-        con = sqlite3.connect(':memory:')
-        con.execute('create table control (key text primary key, value text not null)')
-        con.execute("insert into control values ('serving', 'on')")
-        return con
-
-    def test_swap_replaces_old_generation(self):
-        con = self.fresh()
-        self.create(con, '', 'old')
-        for name, sp in self.tables.items():
-            for sql in columns.create_index_sql(name, sp):
-                con.execute(sql)
-        self.create(con, '__new', 'new')
-        self.run_sql(con, sync_d1.swap_statements(self.tables))
-        self.assert_all_new(con, 'swap')
-
-    def test_swap_first_time(self):
-        con = self.fresh()
-        self.create(con, '__new', 'new')
-        self.run_sql(con, sync_d1.swap_statements(self.tables))
-        self.assert_all_new(con, 'first')
-
-    def test_next_sync_rebuilds_after_swap_stopped_at_any_statement(self):
-        """入れ替えがどの文で止まっても（成功後に応答を失って再送が失敗する場合を含む）、次の同期で全表とも作り直される。"""
-        statements = sync_d1.swap_statements(self.tables)
-        for first_time in (False, True):
-            for stop in range(len(statements) + 1):
-                con = self.fresh()
-                if not first_time:
-                    self.create(con, '', 'old')
-                self.create(con, '__new', 'new')
-                self.run_sql(con, statements[:stop])
-                if stop == len(statements):  # 成功したのに応答を失い、再送すると失敗する
-                    with self.assertRaises(sqlite3.OperationalError):
-                        self.run_sql(con, statements)
-                # 次の同期: 残骸を捨て、__new を作り直して照合後に入れ替える
-                self.run_sql(con, sync_d1.cleanup_statements())
-                self.assertFalse({n for n in self.tables_of(con) if n.endswith(('__new', '__old'))})
-                self.create(con, '__new', 'new')
-                self.run_sql(con, sync_d1.swap_statements(self.tables))
-                self.assert_all_new(con, f'first_time={first_time} stop={stop}')
-
-    def test_cleanup_leaves_real_tables(self):
-        con = self.fresh()
-        self.create(con, '', 'old')
-        self.create(con, '__old', 'x')
-        self.create(con, '__new', 'x')
-        self.run_sql(con, sync_d1.cleanup_statements())
-        self.assertEqual(self.tables_of(con), set(self.tables) | {'control'})
-
-
 class ScopeTest(unittest.TestCase):
     def test_condition_selects_same_rows_in_duckdb_and_sqlite(self):
         """自治体コードの列を持つ表はその列で、持たない表は親の表の自治体で絞る。両者で同じ行を選ぶ。"""
@@ -243,16 +163,6 @@ class ScopeTest(unittest.TestCase):
         self.assertEqual(sorted(seen), sorted(keys + ['', 'zz', '0004']))
         self.assertEqual(sync_d1.key_ranges(d, 't', 'k', " where jurisdiction_code = '9'"), [(None, None)])
 
-    def test_swap_with_empty_tables(self):
-        """該当行が0件の表でも、空の表を作って入れ替えが通る。"""
-        tables = columns.load()
-        con = sqlite3.connect(':memory:')
-        for name, sp in tables.items():
-            con.execute(columns.create_table_sql(name, sp, f'{name}__new'))
-        for s in sync_d1.swap_statements(tables):
-            con.execute(s['sql'])
-        for name in tables:
-            self.assertEqual(con.execute(f'select count(*) from "{name}"').fetchone()[0], 0)
 
 
 class DiffRowsTest(unittest.TestCase):
@@ -284,8 +194,7 @@ class FakeD1:
     local = True
 
     def __init__(self):
-        self.con = sqlite3.connect(':memory:')
-        self.con.execute('create table control (key text primary key, value text not null)')
+        self.con = migrated()  # 本番と同じく、表と索引は migration が作る
         self.calls = 0
         self.log: list[str] = []
 
@@ -304,6 +213,10 @@ class FakeD1:
     def writes(self):
         """表への書き込み（写しの印の sync_state を除く）。"""
         return [s for s in self.log if s.startswith(('insert', 'delete', 'create', 'drop', 'alter')) and '"sync_state"' not in s]
+
+    def ddl(self):
+        """表・索引の形を変える文。同期は書かない。"""
+        return [s for s in self.log if s.startswith(('create', 'drop', 'alter')) and '"sync_state"' not in s]
 
 
 class SyncTest(unittest.TestCase):
@@ -351,7 +264,7 @@ class SyncTest(unittest.TestCase):
     def sync(self, **kw):
         self.d1.log.clear()
         messages = []
-        code = sync_d1.run(self.d1, self.duck, self.tables, False, kw.get('jurisdictions'), kw.get('full', False), messages.append)
+        code = sync_d1.run(self.d1, self.duck, self.tables, False, kw.get('jurisdictions'), messages.append)
         self.assertEqual(code, 0, messages)
         return messages
 
@@ -361,12 +274,12 @@ class SyncTest(unittest.TestCase):
             want = [[sync_d1.d1_value(v) for v in r] for r in self.duck.execute(f'select * from main."{name}" order by "{key}"').fetchall()]
             self.assertEqual(self.d1.rows(name, key), want, name)
 
-    def test_first_sync_rebuilds_then_nothing_to_write(self):
+    def test_first_sync_fills_then_nothing_to_write(self):
         self.sync()
         self.assert_same()
+        self.assertEqual(self.d1.ddl(), [])
         self.sync()
-        # 変わっていなければ、残骸の drop 以外は何も書かない
-        self.assertEqual([s for s in self.d1.writes() if not s.endswith(('__new"', '__old"'))], [])
+        self.assertEqual(self.d1.writes(), [])
 
     def test_changed_rows_only(self):
         self.sync()
@@ -376,11 +289,10 @@ class SyncTest(unittest.TestCase):
         self.add('project_year', [f'{1:064x}', f'{999:064x}'])
         self.sync()
         self.assert_same()
-        writes = [s for s in self.d1.writes() if not s.endswith(('__new"', '__old"'))]
+        writes = self.d1.writes()
         self.assertEqual(len(writes), 2, writes)  # delete 1文と insert 1文
         self.assertTrue(writes[0].startswith('delete from "project_year"'))
         self.assertEqual(writes[1].count('),(') + 1, 3)
-        self.assertFalse([s for s in self.d1.log if 'pragma' not in s and 'select' in s and '__new' in s])
 
     def test_rows_missing_in_d1_are_refilled(self):
         """途中で止まった同期の続きも、D1 の今の中身と比べて埋まる。"""
@@ -390,28 +302,34 @@ class SyncTest(unittest.TestCase):
         self.sync()
         self.assert_same()
 
-    def test_schema_change_rebuilds_that_table_only(self):
+    def test_column_difference_stops_before_writing(self):
+        """D1 の列が columns.json と違えば（migration を当てていない）、何も書かずに止める。"""
+        self.sync()
+        self.add('project_year', [f'{1:064x}'])
+        self.d1.con.execute('alter table project_year add column extra text')
+        for jurisdictions in (None, ['000001']):
+            self.d1.log.clear()
+            messages = []
+            self.assertEqual(sync_d1.run(self.d1, self.duck, self.tables, False, jurisdictions, messages.append), 1)
+            self.assertTrue(any(m.startswith('project_year: D1 の列が columns.json と違う') for m in messages), messages)
+            self.assertEqual(self.d1.writes(), [])
+
+    def test_index_difference_does_not_stop(self):
+        """索引は migration が決めるので、columns.json と比べない。"""
         self.sync()
         self.d1.con.execute('drop index "project_year_project_id_fiscal_year"')
-        messages = self.sync()
+        self.add('project_year', [f'{1:064x}'])
+        self.sync()
+        self.sync(jurisdictions=['000001'])
         self.assert_same()
-        self.assertIn('alter table "project_year__new" rename to "project_year"', self.d1.log)
-        self.assertEqual([s for s in self.d1.log if s.startswith('alter table')], ['alter table "project_year__new" rename to "project_year"'], messages)
-        self.assertIn('project_year_project_id_fiscal_year', {r[0] for r in self.d1.con.execute("select name from sqlite_master where type='index'")})
+        self.assertEqual(self.d1.ddl(), [])
 
-    def test_many_changes_rebuild(self):
+    def test_many_changes_are_written_as_diff(self):
         self.sync()
         self.duck.execute('update main."project_year" set "project_id" = \'all\'')
         self.sync()
         self.assert_same()
-        self.assertIn('alter table "project_year__new" rename to "project_year"', self.d1.log)
-
-    def test_full_rebuilds_every_table(self):
-        self.sync()
-        self.sync(full=True)
-        self.assert_same()
-        self.assertEqual(len([s for s in self.d1.log if s.startswith('alter table')]), len(self.tables))
-
+        self.assertEqual(self.d1.ddl(), [])
 
     def test_jurisdiction_writes_only_that_jurisdiction(self):
         """その自治体だけの warehouse から流しても、他の自治体の行（親で絞る表も）は消えない。"""
@@ -441,7 +359,7 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.d1.rows('project_year', 'project_year_id'), before['project_year'])
 
     def test_only_listed_tables_are_synced(self):
-        """--table で絞った同期は、その表だけを作り直し、ほかの表の D1 の行には触れない。"""
+        """--table で絞った同期は、その表だけを書き、ほかの表の D1 の行には触れない。"""
         self.sync()
         before = {name: self.d1.rows(name, spec['primary_key']) for name, spec in self.tables.items()}
         self.add('jurisdiction', ['000009'], value='new')
@@ -450,26 +368,11 @@ class SyncTest(unittest.TestCase):
         self.d1.log.clear()
         messages = []
         only = {'fiscal_origin': self.tables['fiscal_origin']}
-        self.assertEqual(sync_d1.run(self.d1, self.duck, only, False, None, False, messages.append), 0, messages)
+        self.assertEqual(sync_d1.run(self.d1, self.duck, only, False, None, messages.append), 0, messages)
         self.assertIn('z9', [r[0] for r in self.d1.rows('fiscal_origin', 'origin_id')])
         for name in self.tables:
             if name != 'fiscal_origin':
                 self.assertEqual(self.d1.rows(name, self.tables[name]['primary_key']), before[name], name)
-
-    def test_jurisdiction_stops_on_schema_change_with_its_rows(self):
-        self.sync()
-        self.d1.con.execute('drop table "jurisdiction"')
-        messages = []
-        self.assertEqual(sync_d1.run(self.d1, self.duck, self.tables, False, ['000001'], False, messages.append), 1)
-        self.assertIn('jurisdiction', messages[-1])
-
-    def test_jurisdiction_skips_schema_change_without_its_rows(self):
-        """列が違っても、その自治体の行がどちらにも無い表（project_year は自治体 NULL）は触らずに同期する。"""
-        self.sync()
-        self.d1.con.execute('drop index "project_year_project_id_fiscal_year"')
-        messages = self.sync(jurisdictions=['000001'])
-        self.assertTrue(any('project_year: D1 の列・index が違うが' in m for m in messages), messages)
-        self.assertNotIn('project_year_project_id_fiscal_year', {r[0] for r in self.d1.con.execute("select name from sqlite_master where type='index'")})
 
     def test_jurisdiction_sends_no_subquery_to_d1(self):
         """自治体で絞った同期は、親の表で絞る表も D1 には値を並べて読み、副問い合わせを投げない（63自治体で CPU の上限を超えた）。"""
@@ -490,11 +393,12 @@ class SyncTest(unittest.TestCase):
         moved = self.duck.execute('select count(*) from main."project_year" where "project_id" = \'p1\'').fetchone()[0]
         self.assertEqual(self.d1.con.execute('select count(*) from project_year where project_id = \'p1\'').fetchone()[0], moved)
 
-    def test_jurisdiction_skips_missing_table_without_its_rows(self):
+    def test_jurisdiction_stops_on_missing_table(self):
         self.sync()
         self.d1.con.execute('drop table "evaluation"')
-        messages = self.sync(jurisdictions=['000001'])
-        self.assertTrue(any('evaluation: D1 の列・index が違うが' in m for m in messages), messages)
+        messages = []
+        self.assertEqual(sync_d1.run(self.d1, self.duck, self.tables, False, ['000001'], messages.append), 1)
+        self.assertTrue(any(m.startswith('evaluation:') for m in messages), messages)
 
     def test_deletes_children_before_parents(self):
         """親の行を消す前に子の行を消す。途中で止まっても、親の消えた子の行が残らない。"""
@@ -538,7 +442,7 @@ class SnapshotSyncTest(SyncTest):
         messages = []
         snapshot = sync_d1.Snapshot(self.snapshot_path, self.tables, verify_all)
         snapshot.attach(self.duck)
-        code = sync_d1.run(self.d1, self.duck, self.tables, False, jurisdictions, False, messages.append, snapshot)
+        code = sync_d1.run(self.d1, self.duck, self.tables, False, jurisdictions, messages.append, snapshot)
         self.duck.close()
         if code == 0 and snapshot.new_token:
             snapshot.save(self.warehouse, list(self.tables), jurisdictions)
@@ -593,12 +497,28 @@ class SnapshotSyncTest(SyncTest):
         self.sync_snapshot()
         self.duck.execute('update main."project_year" set "project_id" = \'all\'')
         from unittest import mock
-        with mock.patch.object(sync_d1, 'swap_statements', side_effect=RuntimeError('stopped')):
+        with mock.patch.object(sync_d1, 'write_diffs', side_effect=RuntimeError('stopped')):
             with self.assertRaises(RuntimeError):
                 self.sync_snapshot()
         self.assertEqual(self.d1.con.execute('select count(*) from sync_state').fetchone()[0], 0)
         messages = self.sync_snapshot()
         self.assertFalse([m for m in messages if '写しと比べた' in m], messages)
+        self.assert_same()
+
+    def test_sync_failing_before_writes_keeps_token(self):
+        """差分を出す途中で落ちた同期（D1 に書いていない）は印を消さず、次の同期も写しを使う。"""
+        self.sync_snapshot()
+        self.add('project_year', [f'{1:064x}'])
+        from unittest import mock
+        import duckdb
+        with mock.patch.object(sync_d1, 'snapshot_diff', side_effect=RuntimeError('D1 CPU')):
+            with self.assertRaises(RuntimeError):
+                self.sync_snapshot()
+        self.duck.close()  # 落ちた回は写しを attach したまま
+        self.duck = duckdb.connect(str(self.warehouse))
+        self.assertEqual(self.d1.con.execute('select count(*) from sync_state').fetchone()[0], 1)
+        messages = self.sync_snapshot()
+        self.assertTrue(any('写しと比べた' in m for m in messages), messages)
         self.assert_same()
 
     def test_jurisdiction_sync_keeps_snapshot_complete(self):

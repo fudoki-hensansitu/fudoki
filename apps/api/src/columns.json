@@ -2,7 +2,6 @@
   "tables": {
     "jurisdiction": {
       "primary_key": "jurisdiction_code",
-      "indexes": [],
       "columns": [
         {
           "name": "jurisdiction_code",
@@ -44,7 +43,6 @@
     },
     "fiscal_origin": {
       "primary_key": "origin_id",
-      "indexes": [],
       "columns": [
         {
           "name": "origin_id",
@@ -104,16 +102,6 @@
     },
     "expenditure": {
       "primary_key": "expenditure_id",
-      "indexes": [
-        [
-          "jurisdiction_code"
-        ],
-        [
-          "fiscal_year",
-          "document_kind",
-          "jurisdiction_code"
-        ]
-      ],
       "columns": [
         {
           "name": "expenditure_id",
@@ -237,14 +225,6 @@
     },
     "expenditure_origin_link": {
       "primary_key": "link_id",
-      "indexes": [
-        [
-          "expenditure_id"
-        ],
-        [
-          "origin_id"
-        ]
-      ],
       "columns": [
         {
           "name": "link_id",
@@ -268,15 +248,6 @@
     },
     "expenditure_subject": {
       "primary_key": "subject_id",
-      "indexes": [
-        [
-          "expenditure_id",
-          "level"
-        ],
-        [
-          "parent_subject_id"
-        ]
-      ],
       "columns": [
         {
           "name": "subject_id",
@@ -365,20 +336,6 @@
     },
     "expenditure_detail": {
       "primary_key": "detail_id",
-      "indexes": [
-        [
-          "subject_id",
-          "breakdown",
-          "depth"
-        ],
-        [
-          "parent_detail_id"
-        ],
-        [
-          "expenditure_id",
-          "breakdown"
-        ]
-      ],
       "columns": [
         {
           "name": "detail_id",
@@ -491,7 +448,6 @@
     },
     "expenditure_location": {
       "primary_key": "line_id",
-      "indexes": [],
       "columns": [
         {
           "name": "line_id",
@@ -591,16 +547,6 @@
     },
     "revenue": {
       "primary_key": "revenue_id",
-      "indexes": [
-        [
-          "jurisdiction_code"
-        ],
-        [
-          "fiscal_year",
-          "document_kind",
-          "jurisdiction_code"
-        ]
-      ],
       "columns": [
         {
           "name": "revenue_id",
@@ -658,14 +604,6 @@
     },
     "revenue_origin_link": {
       "primary_key": "link_id",
-      "indexes": [
-        [
-          "revenue_id"
-        ],
-        [
-          "origin_id"
-        ]
-      ],
       "columns": [
         {
           "name": "link_id",
@@ -689,15 +627,6 @@
     },
     "revenue_subject": {
       "primary_key": "subject_id",
-      "indexes": [
-        [
-          "revenue_id",
-          "level"
-        ],
-        [
-          "parent_subject_id"
-        ]
-      ],
       "columns": [
         {
           "name": "subject_id",
@@ -762,18 +691,6 @@
     },
     "revenue_detail": {
       "primary_key": "detail_id",
-      "indexes": [
-        [
-          "subject_id",
-          "depth"
-        ],
-        [
-          "parent_detail_id"
-        ],
-        [
-          "revenue_id"
-        ]
-      ],
       "columns": [
         {
           "name": "detail_id",
@@ -851,7 +768,6 @@
     },
     "revenue_location": {
       "primary_key": "line_id",
-      "indexes": [],
       "columns": [
         {
           "name": "line_id",
@@ -929,7 +845,6 @@
     },
     "fiscal_revenue_category": {
       "primary_key": "kan_name",
-      "indexes": [],
       "columns": [
         {
           "name": "kan_name",
@@ -954,11 +869,6 @@
     },
     "evaluation": {
       "primary_key": "evaluation_id",
-      "indexes": [
-        [
-          "jurisdiction_code"
-        ]
-      ],
       "columns": [
         {
           "name": "evaluation_id",
@@ -982,11 +892,6 @@
     },
     "evaluation_origin": {
       "primary_key": "origin_id",
-      "indexes": [
-        [
-          "evaluation_id"
-        ]
-      ],
       "columns": [
         {
           "name": "origin_id",
@@ -1040,15 +945,6 @@
     },
     "evaluation_sheet": {
       "primary_key": "sheet_id",
-      "indexes": [
-        [
-          "evaluation_id"
-        ],
-        [
-          "jurisdiction_code",
-          "fiscal_year"
-        ]
-      ],
       "columns": [
         {
           "name": "sheet_id",
@@ -1212,15 +1108,6 @@
     },
     "evaluation_sheet_project": {
       "primary_key": "link_id",
-      "indexes": [
-        [
-          "sheet_id"
-        ],
-        [
-          "project_id",
-          "fiscal_year"
-        ]
-      ],
       "columns": [
         {
           "name": "link_id",
@@ -1268,11 +1155,6 @@
     },
     "evaluation_indicator": {
       "primary_key": "indicator_id",
-      "indexes": [
-        [
-          "sheet_id"
-        ]
-      ],
       "columns": [
         {
           "name": "indicator_id",
@@ -1326,11 +1208,6 @@
     },
     "evaluation_indicator_value": {
       "primary_key": "value_id",
-      "indexes": [
-        [
-          "indicator_id"
-        ]
-      ],
       "columns": [
         {
           "name": "value_id",
@@ -1366,15 +1243,6 @@
     },
     "project": {
       "primary_key": "project_id",
-      "indexes": [
-        [
-          "jurisdiction_code",
-          "parent_project_id"
-        ],
-        [
-          "parent_project_id"
-        ]
-      ],
       "columns": [
         {
           "name": "project_id",
@@ -1431,21 +1299,6 @@
     },
     "project_year": {
       "primary_key": "project_year_id",
-      "indexes": [
-        [
-          "project_id",
-          "fiscal_year"
-        ],
-        [
-          "fiscal_year"
-        ],
-        [
-          "initial_expenditure_detail_id"
-        ],
-        [
-          "settlement_expenditure_detail_id"
-        ]
-      ],
       "columns": [
         {
           "name": "project_year_id",
@@ -1481,12 +1334,6 @@
     },
     "source_page_text": {
       "primary_key": "page_id",
-      "indexes": [
-        [
-          "sha256",
-          "page"
-        ]
-      ],
       "columns": [
         {
           "name": "page_id",

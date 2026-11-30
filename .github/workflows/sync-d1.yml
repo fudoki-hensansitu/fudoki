@@ -160,7 +160,7 @@ jobs:
     if: ${{ !cancelled() && needs.store.outputs.none != 'true' && (needs.store.result == 'success' || needs.store.outputs.store == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    # serving:sync は同時に2つ流せない（`<表>__new` が衝突する）。前の同期を止めず、順に流す。
+    # serving:sync は同時に2つ流せない（同じ行を2つの同期が書き合う）。前の同期を止めず、順に流す。
     # 待てる job は1本だけで、それより前の待ちは取り消される。範囲は store job が「最後に成功した run」から決めるので、
     # 待っている間に前の同期が終わっても、範囲が広いだけで取りこぼさない（書くのは D1 との差分だけ）
     concurrency:
