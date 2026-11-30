@@ -12,7 +12,7 @@
 
 1. 束ねる・名付ける・傾向を書く処理は手元の script `pipeline/assembly/topics.py` で回し、結果を D1 に差分で書く（ADR 0056）。
 2. D1 には「論点」「区間がどの論点か」「会議ごとの処理の印と区間の長さ」「流れの抜き出し」の4つを置く。束ねの閾値は Git、傾向の文と議会の定数は api が同梱する JSON から読む。議員の数・割合は表に持たず SQL で求める（ADR 0047 の考え）。
-3. api に集約 `assembly` を足し、内部の RPC だけに載せる。web は頁と詳細のパネルを出し、深掘りの質問は会話のアシスタントの tool で答える。
+3. api に集約 `assembly`（会議録）と `topic`（論点）を足し、公開の REST・MCP と内部の RPC の両方に載せる（11-30 yuito「すぐ出て良い」）。web は頁と詳細のパネルを出し、深掘りの質問は会話のアシスタントの tool で答える。
 
 ## Goals / Non-Goals
 
@@ -22,7 +22,6 @@
 - Goal: 本番 D1 の書き込みを、増えた会議の分と足した論点の分に抑える。
 - Non-Goal: 議員ごとの頁・議員ごとの集計。1人の議員の発言をまとめて並べない（著作権法40条）。流れの話し手は役職と名前を出す（6.）。
 - Non-Goal: 問いと答弁の対応。流れの区側は「議員の発言の直後の区側の発言」で、答えとは書かない（ADR 0054 の4）。
-- Non-Goal: 公開の REST・MCP。web で形が固まってから足す。
 - Non-Goal: 中央区以外。読み方が揃った自治体から足す。
 - Non-Goal: 2次元の地図（UMAP の散布図）。試作で「見てもわからない」となった（2026-11-30 yuito）。
 
@@ -124,9 +123,125 @@ create table assembly_topic_excerpt (
 - **定数**: 窓の最後の日に効いている `councils.json` の定数。3年の間の入れ替わりで定数を超えたら、札は「32人」と数だけを出し、席の点は出さない（点を定数で止めると読み違える）。
 - **議会での流れ**: `assembly_topic_excerpt` を `assembly_meeting`・`assembly_speech` と結び、開催日の新しい順。全文は `body` を返して画面が開閉する。
 
-### 5. api（集約 `assembly`）
+### 5. api（集約 `assembly`・`topic`）
 
-`apps/api/src/assembly/` に ADR 0055 の4層を切る。操作は内部の RPC（`web-ops.ts` の `WEB_OPS`）だけに載せ、公開の MCP の `tools.ts` には足さない。`assembly_*` を読むのはこの集約だけで、apps/AGENTS.md の「内部の RPC だけが読む表は、参照するモジュールを試験で限る」に従って試験で限る。
+ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）は ADR 0054 で取り込む元の記録で、論点は風土記がそれを束ねた判断なので、作られ方も変わる頻度も違う。
+
+| 集約 | dir | root | 持つ表 |
+| --- | --- | --- | --- |
+| 会議録 | `apps/api/src/assembly/` | 会議（`Meeting`） | `assembly_meeting`・`assembly_speech`・`assembly_member` |
+| 論点 | `apps/api/src/topic/` | 論点（`Topic`） | `assembly_topic`・`assembly_topic_meeting`・`assembly_topic_chunk`・`assembly_topic_excerpt` |
+
+- 表の持ち主は ADR 0055 の3の決まり（表の名前の頭）で決まるが、`assembly_topic*` は `assembly_` でも始まるので、長い方の頭（`assembly_topic`）の集約が持つとこの dd で決める。
+- 操作は最初から公開する（11-30 yuito）。usecase の `Tool` を MCP の並び（root の `tools.ts`）・REST（`topic/routes.ts`）・内部の RPC（`web-ops.ts` の `WEB_OPS`）の3つに載せる。REST は `GET /v1/jurisdictions/{code}/assembly-topics`・`GET /v1/assembly-topics/{topic_id}`・`GET /v1/jurisdictions/{code}/assembly-trend` で、ほかの公開の操作と同じく API キー・入力の上限・停止スイッチに従う。応答の話し手には議員の名前が入るが、論点ごとの流れ（5会議まで）だけで、1人の議員の発言を並べる操作は持たない（著作権法40条）。
+- 論点の操作は会議録の表と JOIN する（割合の分母・議員の数・流れ）。これは集約をまたぐ読み取りなので `topic/query.ts` に置き、`assembly/repository.ts` を import する（ADR 0055 の3の例外）。`topic/domain.ts` には会議録の型を書かない。
+
+#### ドメインモデル
+
+```mermaid
+classDiagram
+    direction LR
+    namespace 会議録 {
+        class Meeting["会議 Meeting（root）"] {
+            id
+            jurisdictionCode
+            kind（本会議・予算特別委員会…）
+            bodyName
+            heldOn
+            fiscalYear
+            sourceUrl
+        }
+        class Speech["発言 Speech"] {
+            seq
+            speaker
+            body
+        }
+        class Speaker["話し手 Speaker（値）"] {
+            kind（member・official・chair・other）
+            role（議員・地域振興課長…）
+            name（フルネームか姓、無ければ null）
+        }
+    }
+    namespace 論点 {
+        class Topic["論点 Topic（root）"] {
+            id（131024:t001）
+            jurisdictionCode
+            name
+            short
+            summary
+            domain（DOMAIN_FRAMES）
+        }
+        class Assignment["区間の振り Assignment"] {
+            meetingId
+            seq
+            span
+            score
+        }
+        class Excerpt["流れの抜き出し Excerpt"] {
+            meetingId
+            seq
+            span
+        }
+        class Span["位置 Span（値）"] {
+            start（UTF-16）
+            end
+        }
+        class TopicStats["数字 TopicStats（値）"] {
+            shares（年度ごとの割合と途中の印）
+            growth（終わった年度の最初と最後の差）
+            members
+            seats
+        }
+        class Window["窓 Window（値）"] {
+            finishedYears（直近3年度）
+            currentYear（途中）
+        }
+        class Trend["傾向 Trend（値、同梱の JSON）"] {
+            lead
+            items
+        }
+        class TrendItem["傾向の項目 TrendItem"] {
+            kind（rising・settling）
+            topicId
+            title
+            body
+            inferred
+        }
+        class Council["議会の定数 Council（値、同梱の JSON）"] {
+            effectiveFrom
+            seats
+            sourceUrl
+        }
+    }
+    Meeting "1" *-- "1..*" Speech : 発言を持つ
+    Speech "1" *-- "1" Speaker
+    Topic "1" *-- "0..*" Assignment : 振られた区間
+    Topic "1" *-- "0..5" Excerpt : 流れ
+    Assignment *-- Span
+    Excerpt *-- Span
+    Assignment ..> Speech : meetingId・seq で指す
+    Excerpt ..> Speech : meetingId・seq で指す
+    Topic ..> TopicStats : 窓で求める
+    TopicStats ..> Window
+    TopicStats ..> Council : 窓の最後の日の定数
+    Trend "1" *-- "0..8" TrendItem
+    TrendItem ..> Topic : topicId で指す
+```
+
+- **会議録は印字を正にする**: `Speech` は本文を区間に分けない（区間の切り方は埋め込みの都合で変わるので論点の側に持つ、11-30 yuito）。`Speaker` は `speaker_label`・`speaker_kind`・`member_name` から作る値で、表には分けて持たない。
+- **論点は ID と名前を変えない**: `Topic` は足すだけで、`Assignment` は会議を足すたびに増える。`Excerpt` は論点ごとに新しい5会議までで、会議を足すたびに入れ替わる。
+- **数字は値で、表に持たない**: `TopicStats` は `Assignment` と会議録から、`Window` を当てて毎回求める（4.）。`Trend` と `Council` は api が同梱する JSON から読む値で、D1 の行ではない。
+
+`domain.ts` に置くロジック（I/O を持たない関数）:
+
+| 集約 | 関数 | 中身 |
+| --- | --- | --- |
+| 会議録 | `speakerOf(label, kind, memberName)` | 話し手を役職と名前に分ける（下の「話し手」の規則）。議員は役職を「議員」、名前は `memberName` |
+| 会議録 | `fiscalYearOf(heldOn)` | 4月〜翌3月で年度を決める |
+| 論点 | `windowOf(today)` | 終わった直近3年度と今年度 |
+| 論点 | `statsOf(rows, window, council)` | 年度ごとの割合、増減（終わった年度だけ）、議員の数、定数（超えたら点を出さない印） |
+| 論点 | `seatsOn(councils, date)` | その日に効いている定数 |
+| 論点 | `trendOf(json, topics)` | 傾向の JSON を検査し、指している論点が無い項目を落とす |
 
 | 操作 | 入力 | 返す |
 | --- | --- | --- |
@@ -135,7 +250,7 @@ create table assembly_topic_excerpt (
 | `get_assembly_trend` | 自治体コード | 傾向（同梱の JSON の lead・items に、D1 の論点の名前を結んで返す） |
 
 - 話し手は `speaker_label` を役職と名前に分けて返す（11-30 yuito）。本会議の「区長（山本泰人君）」は括弧の外が役職、括弧の中から末尾の「君」を外したものが名前。議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」「かみや副委員長」も役職を「議員」にそろえ（11-30 yuito。委員は委員会での呼び方で、同じ議員）、名前は `member_name`（フルネーム）を出す。`member_name` が NULL のときは印字から「議員」「君」・委員・副委員長などを外した残りを出す。区側の「平川地域振興課長」は、本会議の「役職（姓名君）」に出た役職で末尾が一致するものを役職にし、残りを姓にする。分けられないときは印字のまま1つで返す。
-- 深掘りの質問は `ASSISTANT_TOOLS`（`web-ops.ts`）に `get_assembly_topic` を足して会話に渡す。`tools.ts` の MCP の tool は経由しない。
+- 深掘りの質問は `ASSISTANT_TOOLS`（`web-ops.ts`）に `get_assembly_topic` を足して会話に渡す。会話は MCP を経由しない（今のアシスタントと同じ）。
 - web は本番の api を Service Binding で呼ぶ（preview も同じ。手元は公開の REST に読み替える）ので、**api の PR を先に merge・deploy し、web の PR はその後**に出す。
 
 ### 6. web（頁）
@@ -186,8 +301,7 @@ create table assembly_topic_excerpt (
 
 ## 未決事項
 
-- `--grow` を流す閾値（案は新しい区間の半分が論点なし）と、論点を割る目安（案は議員の区間の1割）。
-- 公開の REST・MCP に出す時期と形。
+- なし。`--grow` を流す閾値は新しい区間の半分が論点なし、論点を割る目安は議員の区間の1割（11-30 yuito）。公開の REST・MCP は最初から出す（11-30 yuito）。
 
 ## 進め方
 
