@@ -80,13 +80,14 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
    - **試験**: `model.test.ts`（表の行の型と `columns.json` の照合）は repository に残す。resource の契約は、今ある `Output.parse` の試験（`api.test.ts`・`evaluation-project.test.ts`）で守る。変換を項目ごとに確かめる試験は書かない
    - MCP の SDK は、応答（`structuredContent`）を出力の schema で検証する。そのため変換と strict なドメインの型がずれると、その tool の呼び出しが全部失敗する。resource を変える PR では、全 tool を一度呼ぶ試験を通す
 
-7. **lint で守る**。`pipeline/verify/boundaries.ts`（`bun run lint` と CI の verify-apps で回る import の境界の検査）を、次のように作り直して規則を足す。
-   - 違反は最初の1件で止めず、全部集めて出す
-   - path から（集約・shared・root、層）を求める。`domain.ts` と `domain/` は同じ層として扱う
-   - 例外は `{from, to, reason}` の一覧で持つ。**使われなくなった例外も失敗**にし、直したら必ず消させる
+7. **oxlint で守る**。apps/api に oxlint を入れ、層の規則を jsPlugin の rule（`apps/api/lint/layers.js`）で書く。web と同じく `bun run lint` と CI の verify-apps で回す。
+   - oxlint の組み込みの `no-restricted-imports` は import の文字列の glob で比べるだけで、`./repository` と `../project/repository` のような書き方の違いを1つの規則にしにくい。そのため rule は import を絶対 path に解決し、path から（集約・shared・root、層）を求めて判定する。`domain.ts` と `domain/` は同じ層として扱う
+   - 違反はファイルごとに全部出る（oxlint の既定）
+   - 例外は、違反する import の行の `// oxlint-disable-next-line layers/boundary -- <理由>` で持つ。`--report-unused-disable-directives` を付けて回し、**使われなくなった例外も失敗**にする
    - `import type` も同じ依存として数える（型が中心なので）
-   - 試験（`*.test.ts`）は検査の外のままにする。`apps/api/tests/` も外す
+   - 試験（`*.test.ts`）と `apps/api/tests/` は `ignorePatterns` で外す
    - `../../../packages/…` の相対 import は、shared と root からだけ許す
+   - `pipeline/verify/boundaries.ts`（apps・packages が pipeline を import しない、web と api の binding など、repo をまたぐ決まり）はそのまま残す。集約の中の層は持っていないので重ならない
 
 ## Considered Options
 
@@ -99,7 +100,7 @@ apps/api は集約ごとの dir（`jurisdiction/`・`expenditure/`・`revenue/`�
 
 移す順は次のとおり。どの段も、公開の REST・MCP の応答は 4 まで変えない。
 
-1. `boundaries.ts` を作り直し、今の配置のまま規則を足す。今の違反は例外の一覧に載せる（ファイルは動かさない）
+1. apps/api に oxlint と層の rule を入れ、今の配置のまま回す。今の違反には disable の注釈と理由を付ける（ファイルは動かさない）
 2. 移動と改名をする（`model.ts` → `domain.ts`、`queries.ts` → `repository.ts`、`tools.ts` → `usecase.ts`、shared を4つに分ける）。`paging`・`search`・`context`・`errors` は分けないと置けないので、この段で中身も分ける。あわせて次を直す
    - `structure.test.ts`（`shared/search.ts` の有無を見ている）
    - `source-pages.test.ts`（読むモジュールをファイル名で固定している）
