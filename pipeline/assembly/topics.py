@@ -439,6 +439,8 @@ def init(d1: D1, code: str, redo: bool) -> None:
     chunks = member_chunks(speeches)
     print(f'議員の区間 {len(chunks)}', flush=True)
     vectors = Vectors(settings['model']).of([c.text for c in chunks])
+    # 束の最小の大きさは区間の数に合わせる（大きな議会で細かい束が数百に割れないように）。試作の中央区（約1.5万区間）で25
+    settings['cluster']['min_cluster_size'] = max(25, round(len(chunks) / 600))
     labels = cluster(vectors, settings)
     found = centroids_of(vectors, labels)
     best = np.max(vectors @ np.stack([c for c, _ in found]).T, axis=1)
