@@ -1,13 +1,12 @@
 // 事業の集約の read model。事業・事業の年度の表は外部キーだけを持ち、名前・会計・款項目・科目・金額は
 // 歳出の集約の内訳（expenditure_detail）とその科目・根から JOIN で引く。集約をまたいで読むのはこのファイルだけ
-// （docs/adr/0055-api-layers-per-aggregate.md）。事業・年度・直下の事業は1つの batch（トランザクション）で読む。
+// （docs/adr/0055-api-layers-per-aggregate.md）。事業と年度は1つの batch（トランザクション）で読む。
 // 評価シートは別の集約なので返さない（事業の ID で評価シートの検索から引く）。
 import { z } from 'zod'
 import { ApiError, MAX_BINDS } from '../shared/domain'
 import { COFOG_CODE_COLUMNS, columnsOf, described, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { MAX_CHILDREN } from './domain'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 
 // 事業・事業の年度の表は外部キーだけを持ち、名前・会計・款項目・科目・金額は指した内訳（expenditure_detail）から、
@@ -93,6 +92,9 @@ ${s.join}`
 }
 
 
+/** 事業の年度を ID で引く副問い合わせ（事業の年度を外側にする。検索の2文目） */
+const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year-first')})`
+
 /** 事業の年度（JOIN した後の行）。FROM に置く副問い合わせ */
 export const PROJECT_YEAR_TABLE = viewOf('project_years', `(${projectYearSelect()})`, primaryKeyOf(PROJECT_YEAR_BASE), PROJECT_YEAR_COLUMNS)
 
@@ -173,31 +175,36 @@ export type ProjectYearRow = z.infer<typeof ProjectYearRow>
 
 const Y = PROJECT_YEAR_TABLE
 
-/** 事業と、その年度・直下の事業 */
-export async function getProject(ctx: Ctx, input: { project_id: string }): Promise<{ project: ProjectRow; years: ProjectYearRow[]; children: ProjectRow[] }> {
+/** 事業と、その年度。直下の事業は search_projects の parent_project_id で引く */
+export async function getProject(ctx: Ctx, input: { project_id: string }): Promise<{ project: ProjectRow; years: ProjectYearRow[] }> {
   const { db } = ctx
   const id = input.project_id
-  const [root, years, children] = await db.batch([
+  const [root, years] = await db.batch([
     db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ?`).bind(id),
     db.prepare(`SELECT ${Y.selectList} FROM ${Y.table} WHERE "project_id" = ? ORDER BY "fiscal_year"`).bind(id),
-    db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "parent_project_id" = ? ORDER BY "name", "project_id" LIMIT ?`).bind(id, MAX_CHILDREN),
   ])
   const r = root!.results[0]
   if (!r) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
   return {
     project: toRow(PROJECT_COLUMNS, r),
     years: years!.results.map((y) => toRow(Y.columns, y)),
-    children: children!.results.map((c) => toRow(PROJECT_COLUMNS, c)),
-  } as { project: ProjectRow; years: ProjectYearRow[]; children: ProjectRow[] }
+  } as { project: ProjectRow; years: ProjectYearRow[] }
 }
 
 /** 事業の年度を探す。条件には事業の始め・終え・親も使える（検索の中で事業と JOIN する）。行の事業は projects で返す */
 export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ project_years: ProjectYearRow[]; projects: ProjectRow[]; next_page_token: string | null }> {
   const byYearKey = PROJECT_YEAR_KEY_COLUMNS.some((c) => (input.where as Record<string, { eq?: unknown } | undefined> | undefined)?.[c]?.eq !== undefined)
-  const { rows, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input)
-  const years = rows.map((r) => Object.fromEntries(Y.columns.map((c) => [c.name, r[c.name] ?? null])))
-  const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
+  // 2段で読む。1文目は条件と並びで頁の年度の ID だけを選び（名前・款項目の JOIN を全候補に走らせない）、2文目でその行を ID で引く。
+  // 狛江 R7 の一覧（11件）で、1文で読むと 18,024 行、2段だと 12,974 + 143 行（2026-11-30 本番 D1）
+  const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true })
+  const yearIds = keys.map((k) => k.project_year_id as string)
   const { db } = ctx
+  const yearRows = yearIds.length
+    ? (await db.prepare(`SELECT ${Y.selectList} FROM ${PROJECT_YEAR_BY_ID} WHERE "project_year_id" IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(yearIds)).all()).results
+    : []
+  const byId = new Map(yearRows.map((r) => [r.project_year_id as string, r]))
+  const years = yearIds.flatMap((id) => (byId.has(id) ? [Object.fromEntries(Y.columns.map((c) => [c.name, (byId.get(id) as Record<string, unknown>)[c.name] ?? null]))] : []))
+  const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
   const chunks = Array.from({ length: Math.ceil(ids.length / MAX_BINDS) }, (_, i) => ids.slice(i * MAX_BINDS, (i + 1) * MAX_BINDS))
   const found = chunks.length
     ? await db.batch(chunks.map((c) => db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" IN (${c.map(() => '?').join(', ')}) ORDER BY "project_id"`).bind(...c)))
