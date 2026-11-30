@@ -3,6 +3,7 @@ import type { Ctx } from '../shared/repository/db'
 import { TrendJson, type TopicRow } from './domain'
 import t131024 from './trends/131024.json'
 import t131105 from './trends/131105.json'
+import t131164 from './trends/131164.json'
 import t133621 from './trends/133621.json'
 import t133647 from './trends/133647.json'
 import t134015 from './trends/134015.json'
@@ -11,7 +12,7 @@ export const TOPIC_TABLE = 'assembly_topic'
 export const CHUNK_TABLE = 'assembly_topic_chunk'
 
 /** 傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
-const TRENDS: Record<string, TrendJson> = Object.fromEntries([t131024, t131105, t133621, t133647, t134015].map((t) => [t.jurisdiction_code, TrendJson.parse(t)]))
+const TRENDS: Record<string, TrendJson> = Object.fromEntries([t131024, t131105, t131164, t133621, t133647, t134015].map((t) => [t.jurisdiction_code, TrendJson.parse(t)]))
 
 export const trendJsonOf = (code: string): TrendJson | undefined => TRENDS[code]
 
