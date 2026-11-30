@@ -11,7 +11,7 @@
 会議録の発言を AI が論点に束ね、自治体の頁の「議会」に、論点ごとの「何が話されているか」「何人の議員が取り上げたか」「年度ごとの発言の割合」「議会での流れ（議員の発言と、その直後の区側の発言）」と、頭の「直近の傾向」（関心が集まっていること・落ち着いてきたこと）を出す。
 
 1. 束ねる・名付ける・傾向を書く処理は手元の script `pipeline/assembly/topics.py` で回し、結果を D1 に差分で書く（ADR 0056）。
-2. D1 には「束ねの設定と傾向の文」「論点」「区間がどの論点か」「会議ごとの処理の印と区間の長さ」「流れの抜き出し」を置く。議会の定数は api が同梱する宣言から読む。議員の数・割合は表に持たず SQL で求める（ADR 0047 の考え）。
+2. D1 には「論点」「区間がどの論点か」「会議ごとの処理の印と区間の長さ」「流れの抜き出し」の4つを置く。束ねの閾値は Git、傾向の文と議会の定数は api が同梱する JSON から読む。議員の数・割合は表に持たず SQL で求める（ADR 0047 の考え）。
 3. api に集約 `assembly` を足し、内部の RPC だけに載せる。web は頁と詳細のパネルを出し、深掘りの質問は会話のアシスタントの tool で答える。
 
 ## Goals / Non-Goals
@@ -54,7 +54,7 @@
 | 切る | 議員と区側の発言を区間に切る。「。」で切った文を約300字まで足し、60字未満の残りは捨てる。位置は **`assembly_speech.body` の UTF-16 の位置**（JS の文字列の位置と同じ。Python は `utf-16-le` に直して数える）。注記〔 〕は埋め込むときだけ外し、位置は元の本文で持つ |
 | ベクトル | ruri-v3-130m。区間の hash ごとに手元（`pipeline/.cache/assembly/vectors/`）に置き、同じ区間は埋め込み直さない |
 | 束ねる（`--init`・`--grow`） | `--init` は全期間の議員の区間、`--grow` はどの論点にも振れなかった区間だけで UMAP 5次元＋HDBSCAN。区側は答弁の型が似て部署で束になりやすいので束ねに入れない |
-| 閾値を決める（`--init`） | 束の中心に振ったときの類似度の分布から、**絶対値の閾値**（類似度の下限・margin の下限）を決めて `assembly_topic_run` に書く。試作の値は margin 0.015・類似度は上位60%に当たる値 |
+| 閾値を決める（`--init`） | 束の中心に振ったときの類似度の分布から、**絶対値の閾値**（類似度の下限・margin の下限）を決めて `pipeline/assembly/topics/<自治体コード>/settings.json`（閾値・埋め込みの model・最初に束ねた日）に書いて commit する。`--assign`・`--grow` はここから読む。試作の値は margin 0.015・類似度は上位60%に当たる値 |
 | 振る | 議員・区側の区間を、論点の中心と閾値で振る。`--assign` も同じ閾値を使うので、どの環境でも同じ結果になる |
 | 名付ける（`--init`・`--grow`） | 束ごとに中心に近い区間を10本ほど書き出し、手元の AI が名前・短い名前・要約（2〜3文）・分野を JSON に書く。手続きの束（開会・採決・休憩）は「手続き」と書いて外す |
 | 流れ | 論点ごとに、中心に近い区間を持つ会議の上位70%から新しい順に5会議。会議ごとに一番近い議員の区間から1〜2文、その発言の直後の区側の発言（進行は飛ばす。先に議員が話したら無し）から1〜2文の位置を抜く |
@@ -62,7 +62,7 @@
 | 書く | AI の JSON を検査（形・topic_id の過不足・分野が `DOMAIN_FRAMES` にあるか・各4項目まで）してから 3. の表に書く |
 
 - **分野**: web の既存の分野（`packages/fiscal/domains.ts` の `DOMAIN_FRAMES`、事業タブの絞り込みと同じ）から AI が選ぶ。頁のチップは論点のある分野だけ出す。試作の6分野（子育て・教育など）は独自だったのでやめる。
-- **AI の文の置き場**: 名付けと傾向の JSON は `pipeline/assembly/topics/<自治体コード>/` に commit する（名前は `topics-<束ねた日>.json`・`trend-<日付>.json`）。文は書くたびに変わるので論点ごとに1回だけ書き、Git に残して D1 をいつでも同じ文で作り直せるようにする。人は PR で文を読んでから D1 に書く。
+- **AI の文の置き場**: 名付けの JSON は `pipeline/assembly/topics/<自治体コード>/topics-<束ねた日>.json` に commit し、`topics.py` が D1 の `assembly_topic` に書く。傾向の JSON は api の集約の中の `apps/api/src/assembly/trends/<自治体コード>.json` に commit し、api が同梱して読む（D1 には書かない、11-30 yuito）。文は書くたびに変わるので1回だけ書き、Git に残して同じ文で作り直せるようにする。人は PR で文を読んでから出す。
 - **`--refetch` との整合**: `assembly_topic_meeting` に振ったときの `content_hash` を持つ。`--assign` は `assembly_meeting.content_hash` と違う会議の区間・抜き出しを消して振り直す。
 
 ### 3. 表（D1、api の database）
@@ -70,17 +70,6 @@
 `topics.py` が `create table if not exists` で作る（ADR 0054 の2と同じ）。論点は増やすだけで、行を消すのは取り直した会議と、手で割った論点の区間だけ（版は持たない、11-30 yuito）。
 
 ```sql
--- 束ねの設定と直近の傾向。自治体ごとに1行
-create table assembly_topic_run (
-  jurisdiction_code text primary key,
-  clustered_on text not null,           -- 最初に束ねた日
-  min_score real not null,              -- 振るときの類似度の下限
-  min_margin real not null,             -- 1位と2位の差の下限
-  model text not null,                  -- 埋め込みの model（ruri-v3-130m）
-  trend_on text,                        -- 直近の傾向を書いた日（書くまで NULL）
-  trend_lead text,                      -- 1行のまとめ
-  trend_items text                      -- JSON: [{ kind: rising|settling, topic_id, title, body, inferred }]
-);
 -- 論点
 create table assembly_topic (
   jurisdiction_code text not null,
@@ -123,7 +112,7 @@ create table assembly_topic_excerpt (
 
 - 論点を書き直さないので、途中の状態を画面に見せないための版は要らない。手で論点を割るときだけその論点の行を書き直し、その間の数分は頁の数字が欠けるが、頁は ISR のキャッシュが受ける。
 - topic_id はチャンクの表で自治体を区別しないので、`t001` ではなく `131024:t001` のように自治体コードを頭に付ける。
-- 表は5つ。傾向の文は自治体ごとに1つなので `assembly_topic_run` の列に持ち、議会の定数は条例の宣言なので D1 に写さず、集約 `assembly` の中の `councils.json`（自治体コード・効く日・定数・条例の URL）を api が同梱して読む（11-30 yuito）。自治体マスタ（`packages/jurisdictions`）は名前とコードだけを持つので、定数は置かない。
+- 表は4つ（11-30 yuito）。束ねの閾値と model は手元の `topics.py` しか使わないので Git の `settings.json`、傾向の文は PR で読んでから出すので api が同梱する JSON、議会の定数は条例の宣言なので集約 `assembly` の中の `councils.json`（自治体コード・効く日・定数・条例の URL）に置き、どれも D1 に写さない。傾向を変えるときは PR の merge と deploy で出る。自治体マスタ（`packages/jurisdictions`）は名前とコードだけを持つので、定数は置かない。
 - 中心は base64 の文字列で持つ（D1 の書き込みの道具が blob を扱えない）。区間のベクトルは手元のキャッシュだけに置き、D1・R2 には置かない（作り直せる。api は R2 を持たない）。
 
 ### 4. 画面の数字（SQL）
@@ -143,7 +132,7 @@ create table assembly_topic_excerpt (
 | --- | --- | --- |
 | `list_assembly_topics` | 自治体コード・分野（任意） | 論点（名前・短い名前・要約・分野・議員の数・定数・年度ごとの割合と途中の印） |
 | `get_assembly_topic` | 自治体コード・topic_id | 上に加えて流れ（会議・日・会議の場・出典の URL・議員と区側の抜き出しの位置と全文・話し手の役職と名前） |
-| `get_assembly_trend` | 自治体コード | 最新の傾向（lead・items と論点の名前） |
+| `get_assembly_trend` | 自治体コード | 傾向（同梱の JSON の lead・items に、D1 の論点の名前を結んで返す） |
 
 - 話し手は `speaker_label` を役職と名前に分けて返す（11-30 yuito）。本会議の「区長（山本泰人君）」は括弧の外が役職、括弧の中から末尾の「君」を外したものが名前。議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」「かみや副委員長」も役職を「議員」にそろえ（11-30 yuito。委員は委員会での呼び方で、同じ議員）、名前は `member_name`（フルネーム）を出す。`member_name` が NULL のときは印字から「議員」「君」・委員・副委員長などを外した残りを出す。区側の「平川地域振興課長」は、本会議の「役職（姓名君）」に出た役職で末尾が一致するものを役職にし、残りを姓にする。分けられないときは印字のまま1つで返す。
 - 深掘りの質問は `ASSISTANT_TOOLS`（`web-ops.ts`）に `get_assembly_topic` を足して会話に渡す。`tools.ts` の MCP の tool は経由しない。
@@ -167,7 +156,7 @@ create table assembly_topic_excerpt (
 ### 8. 更新の仕方
 
 - **会議録を足したとき**: `ingest.py` の後に `topics.py --assign`。`assembly_topic_meeting` に無い会議と `content_hash` の変わった会議だけを、論点の中心と閾値で振り、流れは新しい会議が上位に入った論点だけ入れ替える。
-- **傾向**: `--trend` で、`assembly_topic_run` の `trend_on`・`trend_lead`・`trend_items` を書き直す。月に1回まで。
+- **傾向**: `--trend` が材料を書き出し、手元の AI が `apps/api/src/assembly/trends/<自治体コード>.json` を書き直して PR にする。merge で deploy されて画面に出る。月に1回まで。
 - **新しい論点を足す**: 振れなかった議員の区間（論点なし）が、最後に足した後の新しい区間の半分を超えたら `--grow`。論点なしの区間だけで束ね、出た束を新しい論点として足す（ID は続きの番号）。今ある論点の ID・名前・中心・閾値には触らず、足した論点の中心でもう一度振るのは論点なしだった区間だけ。11-30 yuito「一定の閾値を超えたら束ね直す」。
 - **年度が替わったとき**: 何もしない。数字は SQL の窓で切るので、話されなくなった論点は割合が下がり、窓に区間が無くなれば一覧から外れる。
 - **論点を割る（手作業、まれ）**: 1つの論点の区間が議員の区間の1割を超えるなど大きくなりすぎたら、その論点の区間だけで束ね、元の ID を一番大きい束に残し、残りを新しい ID にする。その論点の区間と流れだけを書き直す。
