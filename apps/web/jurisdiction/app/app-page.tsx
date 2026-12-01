@@ -51,6 +51,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { RequestTown } from '../../nav/request-town'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { toggleVariants } from '@/components/ui/toggle'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon, NewIcon, PlanIcon, SizeIcon, StopIcon, UpIcon } from '../fresh-icons'
@@ -606,7 +607,7 @@ const KINDS = [
   { id: 'ended', label: 'やめた', icon: <StopIcon className="size-4 text-primary" /> },
 ] as const
 // 絞り込みのボタン（Apple の pop-up / pull-down button と同じく、押すとメニューが開き、今の値をボタンに出す）。絞っている間は緑地にする
-const filterTrigger = (on: boolean) => cn('inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-full border px-4 text-sm transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-card')
+const filterTrigger = cn(toggleVariants({ variant: 'chip', size: 'chip' }))
 /** 事業の区分（新しく始める・やめた）。1つだけ選ぶ（引く年度の資料が違うので重ねられない）。既定は「すべての事業」。
  */
 function KindMenu({ v, filter, setFilter }: { v: YearView; filter: string; setFilter: (f: string) => void }) {
@@ -617,7 +618,7 @@ function KindMenu({ v, filter, setFilter }: { v: YearView; filter: string; setFi
   const picked = KINDS.find((k) => k.id === value)
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="事業の区分で絞る" className={filterTrigger(!!picked)}>
+      <DropdownMenuTrigger aria-label="事業の区分で絞る" data-on={!!picked || undefined} className={filterTrigger}>
         <span className="min-w-0 truncate">{picked?.label ?? 'すべての事業'}</span>
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
       </DropdownMenuTrigger>
@@ -647,7 +648,7 @@ function FieldMenu({ v, fields, setFields }: { v: YearView; fields: string[]; se
   const label = !value.length ? 'すべての分野' : value.length === 1 ? fieldName(v, value[0]!) : `${fieldName(v, value[0]!)} ほか${value.length - 1}`
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="分野で絞る" className={filterTrigger(value.length > 0)}>
+      <DropdownMenuTrigger aria-label="分野で絞る" data-on={value.length > 0 || undefined} className={filterTrigger}>
         {value.length === 1 ? <FieldIcon id={value[0]!} className="size-4 shrink-0" /> : null}
         <span className="min-w-0 truncate">{label}</span>
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -879,7 +880,7 @@ function YearMenu({ years, current, onChange }: { years: number[]; current: numb
   return (
     <DropdownMenu>
       {/* 選んでいる年度を出すので、広い画面の年度の丸（選択中）と同じく緑地に白字にする。大きさは事業の絞り込みのボタンに揃える */}
-      <DropdownMenuTrigger className={filterTrigger(true)}>
+      <DropdownMenuTrigger data-on className={filterTrigger}>
         {yearName(current)}
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
       </DropdownMenuTrigger>

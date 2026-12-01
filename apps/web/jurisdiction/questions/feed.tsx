@@ -1,6 +1,7 @@
 // 「気になる」のタブ。問いの札を1列に流し、押すとその問いと作り置きの答えから AI との会話が始まる。
 // 札は答えの冒頭だけを出し、下を薄くして続きがあると見せる（全文は会話で読む）。分野のチップで分野ごとのフィードに切り替える（?field=）。チップはスクロールしても上に残す
 import * as React from 'react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { ArrowRightIcon, RobotIcon } from '@phosphor-icons/react'
 import { Markdown } from '../../chat/markdown'
@@ -16,6 +17,9 @@ import type { Question, QuestionFeed } from './types'
 /** 分野をまたぐ問いは、分野の分け方と同じ「その他」に入れる */
 const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
 const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
+
+/** 分野の絞り込みの「すべて」の値 */
+const ALL = 'all'
 
 /** 分野のバッジ。事業の頁の分野と同じ形 */
 function Category({ field }: { field?: string }) {
@@ -78,7 +82,6 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
   if (!feed) return <FeedSkeleton />
   const fields = FRAMES.filter((f) => feed.questions.some((q) => (q.field ?? OTHER_FRAME.id) === f.id))
   const items = feedOf(feed, field)
-  const chip = (on: boolean) => cn('inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-4 text-sm transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-card')
   const ask = (
     <Card interactive render={<button type="button" onClick={onAsk} />}>
       <CardContent className="flex items-center gap-4">
@@ -97,15 +100,15 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
         <Title size="h1" as="h2" id="q-feed-title">気になること</Title>
         <p className="text-base leading-relaxed text-muted-foreground">住民が気になりそうな問いに、予算書・決算書の数字で答えています。押すと、その答えから AI に続けて聞けます。</p>
       </div>
-      <div role="group" aria-label="分野" className="sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
-        <button type="button" aria-pressed={!field} onClick={() => pick(null)} className={chip(!field)}>すべて</button>
+      <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) pick(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
+        <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
         {fields.map((f) => (
-          <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => pick(f.id)} className={chip(field === f.id)}>
+          <ToggleGroupItem key={f.id} value={f.id}>
             <FieldIcon id={f.id} className="size-4" />
             {f.name}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
       <div className="flex flex-col">
         {items.map((q) => <QuestionCard key={q.id} q={q} onOpen={onOpen} />)}
       </div>

@@ -1,6 +1,7 @@
 // 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、直近の傾向・分野のチップ・論点の札で並べ、札を押すと詳細を開く
 // （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
 import * as React from 'react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { ArrowRightIcon, BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
@@ -40,6 +41,9 @@ const dateLabel = (d: string) => {
   return `${y >= 2019 ? `R${y - 2018}` : y}年${m}月${day}日`
 }
 
+/** 分野の絞り込みの「すべて」の値 */
+const ALL = 'all'
+
 export function AssemblyPage({ code, name, path, sitekey, topics, trend }: AssemblyProps) {
   const ask = React.useRef<AskHandle | null>(null)
   const [field, setField] = React.useState<string | null>(null)
@@ -51,7 +55,6 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
   const shown = field ? topics.filter((t) => t.domain === field) : topics
   // 発言の割合の棒は全部の論点で同じ物差しにする
   const scale = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
-  const chip = (on: boolean) => cn('inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-4 text-sm transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background')
 
   return (
     <div className="@container">
@@ -73,15 +76,15 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
             {trend ? <TrendSection trend={trend} onOpen={(id) => setOpen(byId.get(id) ?? null)} /> : null}
             <section aria-labelledby="topics-title" className="flex flex-col gap-4">
               <Title size="h2" id="topics-title">議会の論点</Title>
-              <div role="group" aria-label="分野" className="sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
-                <button type="button" aria-pressed={!field} onClick={() => setField(null)} className={chip(!field)}>すべて</button>
+              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
+                <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
                 {fields.map((f) => (
-                  <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => setField(f.id)} className={chip(field === f.id)}>
+                  <ToggleGroupItem key={f.id} value={f.id}>
                     <FieldIcon id={f.id} className="size-4" />
                     {f.name}
-                  </button>
+                  </ToggleGroupItem>
                 ))}
-              </div>
+              </ToggleGroup>
               <TopicCards key={field ?? ''} topics={shown} scale={scale} open={open} onOpen={setOpen} />
             </section>
           </>
