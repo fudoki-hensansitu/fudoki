@@ -3,6 +3,7 @@
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { Hint } from '@/components/hint'
 import { Toggle, toggleVariants } from '@/components/ui/toggle'
+import { cn } from '@/lib/utils'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type * as React from 'react'
 import { reiwa, yearName } from './types'
@@ -20,7 +21,8 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
   const recent = years.slice(0, RECENT_YEARS)
   const older = years.slice(RECENT_YEARS)
   const olderPicked = older.includes(current)
-  const pill = toggleVariants({ variant: 'pill', size: 'pill' })
+  // cva は class を重ねるだけなので、base の rounded-lg を variant の rounded-full で上書きするため cn に通す
+  const pill = cn(toggleVariants({ variant: 'pill', size: 'pill' }))
   const label = (y: number) => (
     <>
       {yearName(y)}
