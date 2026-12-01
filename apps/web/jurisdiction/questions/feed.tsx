@@ -1,6 +1,7 @@
 // 「気になる」のタブ。問いの札を1列に流し、押すとその問いと作り置きの答えから AI との会話が始まる。
 // 札は答えの冒頭だけを出し、下を薄くして続きがあると見せる（全文は会話で読む）。分野のチップで分野ごとのフィードに切り替える（?field=）。チップはスクロールしても上に残す
 import * as React from 'react'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { ArrowRightIcon, RobotIcon } from '@phosphor-icons/react'
 import { Markdown } from '../../chat/markdown'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -40,7 +41,7 @@ function QuestionCard({ q, onOpen }: { q: Question; onOpen: (q: Question) => voi
     return () => ro.disconnect()
   }, [])
   return (
-    <article className="group/q relative flex flex-col gap-3 border-b py-6 first:pt-2">
+    <article className="group/q relative flex flex-col gap-3 border-b py-6 transition-transform first:pt-2 active:scale-[0.99] motion-reduce:transition-none">
       {/* 札の全体を押せるようにする。答えの冒頭のリンクは会話の中で押す */}
       <button type="button" onClick={() => onOpen(q)} className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="sr-only">{q.q}</span>
@@ -79,11 +80,13 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
   const items = feedOf(feed, field)
   const chip = (on: boolean) => cn('inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-4 text-sm transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-card')
   const ask = (
-    <button type="button" onClick={onAsk} className="flex items-center gap-4 rounded-xl border bg-card p-5 text-left">
-      <RobotIcon className="size-6 shrink-0 text-primary" aria-hidden="true" />
-      <Title size="h3" as="span" className="min-w-0 flex-1">ほかのことを聞く</Title>
-      <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-    </button>
+    <Card interactive render={<button type="button" onClick={onAsk} />}>
+      <CardContent className="flex items-center gap-4">
+        <RobotIcon className="size-6 shrink-0 text-primary" aria-hidden="true" />
+        <CardTitle as="span" className="min-w-0 flex-1">ほかのことを聞く</CardTitle>
+        <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+      </CardContent>
+    </Card>
   )
   // 問いをまだ作っていないまちは、見出しも分野も出さず質問の入口だけを置く
   if (!feed.questions.length) return <div className="mx-auto max-w-[640px]">{ask}</div>

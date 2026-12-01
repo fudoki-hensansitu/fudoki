@@ -40,7 +40,7 @@ import {
 import { MoreDots } from '@/components/more-dots'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
@@ -374,10 +374,12 @@ function AccountCards({ accounts, account, setAccount }: { accounts: AccountTota
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2" role="radiogroup" aria-label="会計">
       {accounts.map((x) => (
-        <button key={x.name} type="button" role="radio" aria-checked={x.name === account} onClick={() => setAccount(x.name)} data-selected={x.name === account || undefined} className="flex min-w-0 flex-col items-start rounded-xl bg-card px-4 py-3 text-left ring-1 ring-inset ring-transparent transition-colors hover:bg-accent data-selected:bg-accent data-selected:ring-primary">
-          <span className="max-w-full text-xs text-muted-foreground [overflow-wrap:anywhere]">{x.name}</span>
-          <Amt yen={x.yen} className="text-base text-primary" />
-        </button>
+        <Card key={x.name} size="sm" interactive render={<button type="button" role="radio" aria-checked={x.name === account} onClick={() => setAccount(x.name)} data-selected={x.name === account || undefined} />} className="min-w-0">
+          <CardContent className="flex flex-col items-start">
+            <span className="max-w-full text-xs text-muted-foreground [overflow-wrap:anywhere]">{x.name}</span>
+            <Amt yen={x.yen} className="text-base text-primary" />
+          </CardContent>
+        </Card>
       ))}
     </div>
   )
@@ -1104,19 +1106,23 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
-            <Link key={key} href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key} className={cn('flex flex-col items-start gap-1 rounded-xl border bg-background p-4 text-left no-underline transition-colors hover:border-primary hover:bg-accent', opening === key && 'border-primary')}>
-              {opening === key ? <Spinner className="size-5 text-primary" /> : <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />}
-              <span className="text-base font-semibold text-foreground">{t.label}</span>
-              <span className="text-xs text-muted-foreground">{sub}</span>
-            </Link>
+            <Card key={key} interactive render={<Link href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key || undefined} />}>
+              <CardContent className="flex flex-col items-start gap-1">
+                {opening === key ? <Spinner className="size-5 text-primary" /> : <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />}
+                <CardTitle size="headline" as="span">{t.label}</CardTitle>
+                <span className="text-xs text-muted-foreground">{sub}</span>
+              </CardContent>
+            </Card>
           )
         })}
         {/* 議会は会議録から束ねた論点の頁。お金の使い道を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md） */}
-        <Link href={`${data.path}/assembly`} className="flex flex-col items-start gap-1 rounded-xl border bg-card p-4 text-left no-underline max-sm:col-span-2">
-          <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-          <span className="text-base font-semibold text-foreground">議会</span>
-          <span className="text-xs text-muted-foreground">議会で話されていること</span>
-        </Link>
+        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
+          <CardContent className="flex flex-col items-start gap-1">
+            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <CardTitle size="headline" as="span">議会</CardTitle>
+            <span className="text-xs text-muted-foreground">議会で話されていること</span>
+          </CardContent>
+        </Card>
       </nav>
     </section>
   )
@@ -1186,14 +1192,16 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
                       {(() => {
                         const other = TABS.find((t) => t.key === (tab === 'money' ? 'settled' : 'money'))!
                         return (
-                          <Link href={tab === 'money' ? pageHref(latestOf('settlement'), 'settled') : pageHref(latestOf('initial'), 'money')} className="flex items-center gap-4 rounded-xl border bg-card p-5 no-underline">
-                            <other.icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
-                            <span className="flex min-w-0 flex-1 flex-col gap-1">
-                              <Title size="h3" as="span">{tab === 'money' ? '決算を見る' : '予算を見る'}</Title>
-                              <span className="text-sm text-muted-foreground">{tab === 'money' ? '実際に何に使ったか' : '何に使う予定か'}</span>
-                            </span>
-                            <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                          </Link>
+                          <Card interactive render={<Link href={tab === 'money' ? pageHref(latestOf('settlement'), 'settled') : pageHref(latestOf('initial'), 'money')} />}>
+                            <CardContent className="flex items-center gap-4">
+                              <other.icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                                <CardTitle as="span">{tab === 'money' ? '決算を見る' : '予算を見る'}</CardTitle>
+                                <span className="text-sm text-muted-foreground">{tab === 'money' ? '実際に何に使ったか' : '何に使う予定か'}</span>
+                              </span>
+                              <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                            </CardContent>
+                          </Card>
                         )
                       })()}
                     </div>
