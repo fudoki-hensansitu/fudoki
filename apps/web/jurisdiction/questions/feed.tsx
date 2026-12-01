@@ -18,10 +18,10 @@ import type { Question, QuestionFeed } from './types'
 const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
 const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
 
-/** 分野のバッジ。事業の頁の分野と同じ形 */
 /** 分野の絞り込みの「すべて」の値 */
 const ALL = 'all'
 
+/** 分野のバッジ。事業の頁の分野と同じ形 */
 function Category({ field }: { field?: string }) {
   return (
     <span className="flex">
@@ -100,7 +100,7 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
         <Title size="h1" as="h2" id="q-feed-title">気になること</Title>
         <p className="text-base leading-relaxed text-muted-foreground">住民が気になりそうな問いに、予算書・決算書の数字で答えています。押すと、その答えから AI に続けて聞けます。</p>
       </div>
-      <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) pick(v[0] === ALL ? null : v[0]) }} className="w-auto sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
+      <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) pick(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
         <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
         {fields.map((f) => (
           <ToggleGroupItem key={f.id} value={f.id}>

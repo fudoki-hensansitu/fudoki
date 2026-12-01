@@ -19,7 +19,7 @@ const toggleVariants = cva(
           "h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        chip: "h-9 min-w-0 max-w-full px-4 [&_svg:not([class*='size-'])]:size-4",
+        chip: "h-9 min-w-0 max-w-full gap-2 px-4 [&_svg:not([class*='size-'])]:size-4",
         pill: "h-8 px-3",
       },
     },

@@ -76,7 +76,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
             {trend ? <TrendSection trend={trend} onOpen={(id) => setOpen(byId.get(id) ?? null)} /> : null}
             <section aria-labelledby="topics-title" className="flex flex-col gap-4">
               <Title size="h2" id="topics-title">議会の論点</Title>
-              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
+              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
                 <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
                 {fields.map((f) => (
                   <ToggleGroupItem key={f.id} value={f.id}>
