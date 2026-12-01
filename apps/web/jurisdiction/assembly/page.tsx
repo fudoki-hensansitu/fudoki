@@ -1,7 +1,8 @@
 // 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、直近の傾向・分野のチップ・論点の札で並べ、札を押すと詳細を開く
 // （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
 import * as React from 'react'
-import { BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
+import { ArrowRightIcon, BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
@@ -258,10 +259,13 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
           ))
         )}
       </section>
-      <button type="button" onClick={onAsk} className="flex items-center gap-3 rounded-xl border bg-card p-4 text-left">
-        <ChatCircleDotsIcon className="size-6 shrink-0 text-primary" aria-hidden="true" />
-        <span className="min-w-0 flex-1 text-base font-semibold">この論点について AI に聞く</span>
-      </button>
+      <Card interactive render={<button type="button" onClick={onAsk} />}>
+        <CardContent className="flex items-center gap-4">
+          <ChatCircleDotsIcon className="size-6 shrink-0 text-primary" aria-hidden="true" />
+          <CardTitle size="headline" as="span" className="min-w-0 flex-1">この論点について AI に聞く</CardTitle>
+          <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+        </CardContent>
+      </Card>
     </div>
   )
   return wide ? (
