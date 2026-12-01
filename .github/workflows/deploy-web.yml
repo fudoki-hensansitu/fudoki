@@ -76,3 +76,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # CDN（Void の ISR）の KV から、今出した版以外の key を消す。Void は deploy ごとの ID で key を分けて期限なしで書くので、消さないと溜まり続ける。
+      # token に Workers KV Storage Edit が要る。deploy の後なので、失敗しても出した版はそのまま
+      - if: steps.order.outputs.wait != 'true'
+        working-directory: apps/web
+        run: bun scripts/prune-isr-cache.ts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
