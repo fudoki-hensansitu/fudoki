@@ -43,8 +43,10 @@ for (const prefix of PREFIXES) {
 console.log(`deploy ${id}: 残す ${kept} 件、古い版 ${stale.length} 件${dryRun ? '（--dry-run なので消さない）' : ''}`)
 if (dryRun) process.exit(0)
 
-// bulk delete は1回に1万件まで
+// bulk delete は1回に1万件まで。消し損ねた key（unsuccessful_keys）は次の deploy で古い版として拾い直すので、ここでは数えるだけ
+let failed = 0
 for (let i = 0; i < stale.length; i += 10_000) {
-  await call('/bulk/delete', { method: 'POST', body: JSON.stringify(stale.slice(i, i + 10_000)) })
+  const { result } = await call<{ unsuccessful_keys?: string[] }>('/bulk/delete', { method: 'POST', body: JSON.stringify(stale.slice(i, i + 10_000)) })
+  failed += result?.unsuccessful_keys?.length ?? 0
 }
-console.log(`古い版 ${stale.length} 件を消した`)
+console.log(`古い版 ${stale.length - failed} 件を消した${failed ? `（${failed} 件は消せず、次の deploy で消す）` : ''}`)
