@@ -9,11 +9,11 @@
       "pipeline"
     ],
     "catalog": {
-      "@types/bun": "1.4.4",
+      "@types/bun": "1.4.5",
       "typescript": "7.0.2",
       "zod": "4.6.7",
       "@cloudflare/config": "0.32.1",
-      "vite": "8.3.7",
+      "vite": "8.3.8",
       "@cloudflare/vite-plugin": "2.0.0-rc.4",
       "react": "19.3.1",
       "react-dom": "19.3.1",
