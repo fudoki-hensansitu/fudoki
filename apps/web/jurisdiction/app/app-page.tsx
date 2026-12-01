@@ -4,6 +4,7 @@ import * as React from 'react'
 import { useNavigation, useRouter } from '@void/react'
 import {
   CaretLeftIcon,
+  ChatsCircleIcon,
   ArrowRightIcon,
   ArrowSquareOutIcon,
   BankIcon,
@@ -1099,7 +1100,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
           {data.officialUrl ? <span className="inline-flex items-center gap-1 sm:gap-2"><GlobeIcon className="size-3.5 sm:size-4" aria-hidden="true" /><Button variant="link" size="inline" nativeButton={false} render={<a href={data.officialUrl} target="_blank" rel="noopener" />}>公式サイト</Button></span> : null}
         </div>
       </div>
-      <nav aria-label="お金の使い道を見る" className="grid w-full max-w-[720px] grid-cols-2 gap-3 sm:grid-cols-4">
+      <nav aria-label="お金の使い道を見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-5">
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
@@ -1110,6 +1111,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             </Link>
           )
         })}
+        {/* 議会は会議録から束ねた論点の頁。お金の使い道を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md） */}
+        <Link href={`${data.path}/assembly`} className="flex flex-col items-start gap-1 rounded-xl border bg-card p-4 text-left no-underline max-sm:col-span-2">
+          <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+          <span className="text-base font-semibold text-foreground">議会</span>
+          <span className="text-xs text-muted-foreground">議会で話されていること</span>
+        </Link>
       </nav>
     </section>
   )

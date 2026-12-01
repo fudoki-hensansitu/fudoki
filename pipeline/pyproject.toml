@@ -25,6 +25,13 @@ paddle-ocr = [
     "paddlex==3.7.2",
     "pillow==13.0.0",
 ]
+# 議会の論点（assembly/topics.py）の埋め込みと束ね。手元で流すときだけ入れる（--extra topics）
+topics = [
+    "scikit-learn==1.9.1",
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+    "umap-learn==0.6.0",
+]
 # runtime="paddle" だけが要る。既定の onnxruntime には不要（ADR 0032）
 paddle-native = [
     "paddlepaddle==3.3.1",

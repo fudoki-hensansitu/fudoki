@@ -1,0 +1,214 @@
+{
+  "title": "議会の論点のドメインモデル",
+  "lead": "dd.md の 5. を集約ごとに型で書いたもの。厳密さより読みやすさを優先する。型の正本は domain-model.ts、api の入力と応答は api.ts。",
+  "overview": {
+    "intro": "会議録は取り込んだ元の記録、議会の論点は風土記がそれを束ねた判断。論点はベクトルの近い議員の区間の束。論点と傾向は、論点を割る・合わせる書き込みで傾向の指す先も直す決まりがあるので1つの集約にする。",
+    "aggregates": [
+      {
+        "name": "会議",
+        "label": "本会議・委員会の1回",
+        "responsibility": "発言を印字のまま持つ。ingest.py が取り込み、取り直したら発言を丸ごと入れ替える",
+        "children": [
+          {
+            "name": "発言"
+          },
+          {
+            "name": "話し手",
+            "parent": "発言"
+          }
+        ]
+      },
+      {
+        "name": "議会の論点",
+        "label": "1つの自治体の議会の論点",
+        "responsibility": "論点（区間の束）と傾向を持つ。topics.py と手元の AI が書き、api は読むだけ",
+        "invariant": "1つの区間は1つの論点にだけある。傾向の項目は同じ集約の実在する論点を指す",
+        "children": [
+          {
+            "name": "論点"
+          },
+          {
+            "name": "区間",
+            "parent": "論点"
+          },
+          {
+            "name": "傾向",
+            "parent": "議会の論点"
+          },
+          {
+            "name": "傾向の項目",
+            "parent": "傾向"
+          }
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "区間",
+        "to": "会議",
+        "label": "会議・発言の順で指す"
+      }
+    ],
+    "notes": [
+      "画面の数字（論点の数字・年度の割合・窓）と議会での流れは値で、論点の区間と会議録から読むたびに求める。表に持たない",
+      "どの論点にも入らない区間は持たない。論点を足すときの元は topics.py が手元で求める",
+      "議会の定数は条例の宣言で、api が同梱する JSON。どの集約にも入れない",
+      "傾向は今は Git の JSON（topic/trends/）に置くので、論点と同じ書き込みにはできない。読むときに指す先の無い項目を落とし、api から書くようになったら D1 に移す"
+    ]
+  },
+  "db": {
+    "intro": "D1 の表。会議録は ingest.py、論点は topics.py が手元から直接書く（ADR 0054・0056）。",
+    "domains": [
+      {
+        "name": "会議録（assembly）",
+        "tables": [
+          {
+            "name": "assembly_meeting",
+            "root": true,
+            "columns": [
+              {
+                "name": "meeting_id",
+                "type": "text",
+                "key": "PK"
+              },
+              {
+                "name": "jurisdiction_code",
+                "type": "text"
+              },
+              {
+                "name": "kind",
+                "type": "text"
+              },
+              {
+                "name": "body_name",
+                "type": "text"
+              },
+              {
+                "name": "held_on",
+                "type": "text"
+              },
+              {
+                "name": "source_url",
+                "type": "text"
+              },
+              {
+                "name": "content_hash",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "name": "assembly_speech",
+            "columns": [
+              {
+                "name": "meeting_id",
+                "type": "text",
+                "key": "PK, FK",
+                "ref": "assembly_meeting"
+              },
+              {
+                "name": "seq",
+                "type": "integer",
+                "key": "PK"
+              },
+              {
+                "name": "speaker_label",
+                "type": "text"
+              },
+              {
+                "name": "speaker_kind",
+                "type": "text"
+              },
+              {
+                "name": "member_name",
+                "type": "text",
+                "optional": true
+              },
+              {
+                "name": "body",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "議会の論点（topic）",
+        "tables": [
+          {
+            "name": "assembly_topic",
+            "root": true,
+            "columns": [
+              {
+                "name": "jurisdiction_code",
+                "type": "text",
+                "key": "PK"
+              },
+              {
+                "name": "topic_id",
+                "type": "text",
+                "key": "PK"
+              },
+              {
+                "name": "name",
+                "type": "text"
+              },
+              {
+                "name": "short",
+                "type": "text"
+              },
+              {
+                "name": "summary",
+                "type": "text"
+              },
+              {
+                "name": "domain",
+                "type": "text"
+              },
+              {
+                "name": "centroid",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "name": "assembly_topic_chunk",
+            "columns": [
+              {
+                "name": "meeting_id",
+                "type": "text",
+                "key": "PK, FK",
+                "ref": "assembly_meeting"
+              },
+              {
+                "name": "seq",
+                "type": "integer",
+                "key": "PK"
+              },
+              {
+                "name": "char_start",
+                "type": "integer",
+                "key": "PK"
+              },
+              {
+                "name": "char_end",
+                "type": "integer"
+              },
+              {
+                "name": "topic_id",
+                "type": "text",
+                "key": "FK",
+                "ref": "assembly_topic",
+                "judgment": true
+              },
+              {
+                "name": "score",
+                "type": "real"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

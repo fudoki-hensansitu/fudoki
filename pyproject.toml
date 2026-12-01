@@ -11,9 +11,17 @@ dependencies = ["fudoki-pipeline"]
 [project.optional-dependencies]
 # root から `uv sync --extra paddle-ocr` を通すための pipeline 側 extra への参照。
 paddle-ocr = ["fudoki-pipeline[paddle-ocr]"]
+topics = ["fudoki-pipeline[topics]"]
 
 [tool.uv.sources]
 fudoki-pipeline = { workspace = true }
+# Linux は CUDA 抜きの torch を使う（PyPI の torch は CUDA を同梱して数 GB になる）。Mac は PyPI のまま
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.uv.workspace]
 members = ["pipeline"]

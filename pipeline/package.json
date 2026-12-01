@@ -25,6 +25,7 @@
     "serving:sync": "uv run python -m serving.sync_d1",
     "publish": "uv run python -m serving.publish",
     "assembly:ingest": "uv run python -m assembly.ingest",
+    "assembly:topics": "uv run --extra topics python -m assembly.topics",
     "serving:queria": "uv run python -m serving.queria",
     "test:dbt": "uv run python -m unittest discover -s dbt/scripts -p '*_test.py'"
   },
