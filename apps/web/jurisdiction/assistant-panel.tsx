@@ -1,10 +1,15 @@
 // 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
 // 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
+import { Card, CardContent } from '@/components/ui/card'
 import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
+import { AskInput } from './ask-input'
+import type { Field } from './app/data'
+import type { ListQuery } from './app/api'
+import type { LocalFinance } from './types'
 
 /** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
 const TYPED = ['新しく始めた事業で一番大きいのは？', 'やめた事業は？', '予算より多く使った事業は？']
@@ -45,8 +50,22 @@ function useTypedPlaceholder(examples: string[]) {
   return text
 }
 
-export function AssistantPanel({ sitekey, context, onStart }: {
+/** 語をチップにして下見を出すのに使う、開いた年度の分野と財政の指標 */
+export type AskLookup = {
+  fields: Field[]
+  total: number
+  /** 分野の金額の年度と資料（R8年度予算） */
+  amountLabel: string
+  finance: LocalFinance[]
+  fieldQuery: (field: string) => ListQuery
+  fieldHref: (field: string) => string
+  financeHref: string
+}
+
+export function AssistantPanel({ sitekey, context, onStart, lookup }: {
   sitekey: string
+  /** 無ければ語をチップにしない、ふつうの入力欄にする */
+  lookup?: AskLookup
   /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
   /** 始めた会話を頁の下の会話で開く */
@@ -59,6 +78,8 @@ export function AssistantPanel({ sitekey, context, onStart }: {
     { title: '借金と貯金', icon: <BankIcon />, question: '借金は多い？貯金はある？' },
   ]
   const placeholder = useTypedPlaceholder(TYPED)
+  // 打った語の下見を出している間は、例の問いを隠す（下見と並ぶと入力欄の下が混む）
+  const [previewing, setPreviewing] = React.useState(false)
   return (
     <section aria-labelledby="assistant-title" className="mx-auto flex w-full max-w-3xl flex-col items-center py-10">
       <Title size="h1" as="h2" id="assistant-title" className="mb-8 text-center">
@@ -70,22 +91,20 @@ export function AssistantPanel({ sitekey, context, onStart }: {
           placeholder={placeholder}
           context={context}
           onStart={onStart}
-          after={(start, pending) => (
+          composer={lookup ? (p) => <AskInput {...lookup} {...p} placeholder={placeholder} onPreview={setPreviewing} /> : undefined}
+          after={(start, pending) => previewing ? null : (
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
               {examples.map((e) => (
                 <li key={e.title}>
-                  <button
-                    type="button"
-                    disabled={pending}
-                    onClick={() => void start(e.question)}
-                    className="flex h-full w-full flex-col gap-2 rounded-[var(--radius-card)] border bg-background p-4 text-left transition-colors hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50 sm:p-5"
-                  >
-                    <span className="flex items-center gap-2 text-base font-medium [&_svg]:size-5 [&_svg]:text-muted-foreground">
-                      {e.icon}
-                      {e.title}
-                    </span>
-                    <span className="text-base leading-relaxed text-muted-foreground">「{e.question}」</span>
-                  </button>
+                  <Card interactive render={<button type="button" disabled={pending} onClick={() => void start(e.question)} />} className="h-full w-full">
+                    <CardContent className="flex flex-col gap-2">
+                      <span className="flex items-center gap-2 text-base font-medium [&_svg]:size-5 [&_svg]:text-muted-foreground">
+                        {e.icon}
+                        {e.title}
+                      </span>
+                      <span className="text-base leading-relaxed text-muted-foreground">「{e.question}」</span>
+                    </CardContent>
+                  </Card>
                 </li>
               ))}
             </ul>

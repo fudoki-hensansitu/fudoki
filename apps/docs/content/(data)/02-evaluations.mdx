@@ -23,7 +23,7 @@ sidebar:
 
 | tool | REST | 返すもの |
 | --- | --- | --- |
-| `get_project` | `GET /v1/projects/{project_id}` | 事業 1 つの年度ごとの当初予算額・支出済額と、直下の事業 |
+| `get_project` | `GET /v1/projects/{project_id}` | 事業 1 つの年度ごとの当初予算額・支出済額（直下の事業は `search_projects` の `parent_project_id` で引く） |
 | `search_projects` | `POST /v1/projects:search` | 事業の年度を年度・自治体・名前・款項目などで絞って一覧する |
 
 評価シートは事業と多対多でつながります（予算書は1つの事業を所管課ごとの行に分け、評価シートは小事業ごとに1枚あることがあるため）。シートの `project_ids` がつながった事業で、事業に付いた評価シートは `search_evaluation_sheets` の `project_ids` に事業IDを渡して引きます。

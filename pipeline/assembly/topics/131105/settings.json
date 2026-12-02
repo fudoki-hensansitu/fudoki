@@ -1,0 +1,14 @@
+{
+  "model": "cl-nagoya/ruri-v3-130m",
+  "clustered_on": "2026-11-30",
+  "cluster": {
+    "umap_components": 5,
+    "umap_neighbors": 15,
+    "min_cluster_size": 37,
+    "min_samples": 10,
+    "seed": 42
+  },
+  "min_margin": 0.015,
+  "score_quantile": 0.4,
+  "min_score": 0.9484
+}

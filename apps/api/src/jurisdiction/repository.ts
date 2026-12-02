@@ -1,10 +1,15 @@
 // 自治体の集約の問い合わせ。自治体の表だけを読む（収録の範囲は歳出・評価の集約の操作で引く）。
 import { z } from 'zod'
 import { ApiError } from '../shared/domain'
-import { described, JURISDICTION_COLUMNS, JURISDICTION_SELECT_LIST, JURISDICTION_TABLE, toRow } from '../shared/repository/columns'
+import { columnsOf, described, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
+
+/** 自治体マスタ。収録の無い自治体も含む全自治体 */
+export const JURISDICTION_TABLE = 'jurisdiction'
+const JURISDICTION_COLUMNS = columnsOf(JURISDICTION_TABLE)
+const JURISDICTION_SELECT_LIST = selectListOf(JURISDICTION_TABLE)
 
 export const JurisdictionRow = z
   .strictObject(

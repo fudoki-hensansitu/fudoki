@@ -1,7 +1,7 @@
 // 歳出の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT } from '../shared/domain'
-import { DETAIL_TABLE, SUBJECT_TABLE } from '../shared/repository/columns'
+import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { originPdf } from '../shared/repository/origin-pdf'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'

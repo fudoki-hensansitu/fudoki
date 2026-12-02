@@ -127,8 +127,12 @@ export interface Condition {
 export const withExtra = (where: Condition, extra: Condition | undefined): Condition =>
   extra ? { sql: `${where.sql} AND ${extra.sql}`, params: [...where.params, ...extra.params] } : where
 
-/** origin が null の表（事業の年度など、行が出典を指さない表）は出典を読まない。合計件数は数えない（一覧と同じだけ D1 を走査するため） */
-export async function searchRows(t: FiscalTable, origin: OriginSource | null, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition } = {}) {
+/**
+ * origin が null の表（事業の年度など、行が出典を指さない表）は出典を読まない。合計件数は数えない（一覧と同じだけ D1 を走査するため）。
+ * keysOnly は主キーの列だけを返す。SQLite は使わない列の LEFT JOIN（主キーで引く表）を省くので、並べ替えに要る JOIN だけが全候補に走る。
+ * 行は呼び出し側が頁の分だけ主キーで引き直す（事業の年度の一覧）
+ */
+export async function searchRows(t: FiscalTable, origin: OriginSource | null, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; keysOnly?: boolean } = {}) {
   const { db } = ctx
   const where = withExtra(buildWhere(t, input.document_kind, input.fiscal_year, input.where as never), opts.extra)
   const order = [...(input.order_by ?? [])]
@@ -139,7 +143,7 @@ export async function searchRows(t: FiscalTable, origin: OriginSource | null, ct
   const offset = await decodeToken(token, fp)
   const results = await db.batch([
     db
-      .prepare(`SELECT ${t.selectList} FROM ${t.table} WHERE ${where.sql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)
+      .prepare(`SELECT ${opts.keysOnly ? `"${t.primaryKey}"` : t.selectList} FROM ${t.table} WHERE ${where.sql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)
       .bind(...where.params, limit + 1, offset),
     ...(origin
       ? [
@@ -156,7 +160,7 @@ export async function searchRows(t: FiscalTable, origin: OriginSource | null, ct
   const origins = results[1]
   const more = page.results.length > limit
   return {
-    rows: page.results.slice(0, limit).map((r) => toRow(t.columns, r)),
+    rows: page.results.slice(0, limit).map((r) => toRow(opts.keysOnly ? t.columns.filter((c) => c.name === t.primaryKey) : t.columns, r)),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     origins: origins?.results ?? [],
   }

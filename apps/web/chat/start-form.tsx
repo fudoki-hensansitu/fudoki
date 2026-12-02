@@ -80,6 +80,7 @@ export function StartForm({
   context,
   onStart,
   before,
+  composer,
   after,
 }: {
   sitekey: string
@@ -96,6 +97,8 @@ export function StartForm({
   onStart?: (id: string, session: StoredSession) => void
   /** 入力欄の上に出すもの（選んだ文など） */
   before?: React.ReactNode
+  /** 入力欄を差し替える（自治体の頁の入口の、語をチップにする聞く欄）。無ければ Composer */
+  composer?: (p: { onSubmit: (text: string) => Promise<boolean>; pending: boolean; onFocus: () => void }) => React.ReactNode
   /** 入力欄の下に出すもの。渡す start でその質問の会話を始める（自治体の頁の AI に聞く面の例のカード） */
   after?: (start: (text: string) => Promise<boolean>, pending: boolean) => React.ReactNode
 }) {
@@ -145,7 +148,7 @@ export function StartForm({
         </div>
       ) : null}
       {before}
-      <Composer onSubmit={start} pending={pending} placeholder={placeholder} onFocus={warm} />
+      {composer ? composer({ onSubmit: start, pending, onFocus: () => void warm() }) : <Composer onSubmit={start} pending={pending} placeholder={placeholder} onFocus={warm} />}
       <div ref={widget} className={challenge ? 'mt-3 flex justify-center' : 'hidden'} />
       {error ? <p role="alert" className="mt-3 text-sm text-destructive">{error}</p> : null}
       {after?.(start, pending)}

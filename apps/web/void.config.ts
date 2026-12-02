@@ -115,7 +115,9 @@ export default defineConfig({
     // vite.config.ts の previewDomains が build の出力に足す（*.fudoki.dev の DNS・証明書は Cloudflare が作る。api・docs は明示のレコードが勝つ）
     routes: [{ pattern: 'fudoki.dev', custom_domain: true }],
     workers_dev: false,
-    observability: { enabled: true, head_sampling_rate: 1, traces: { enabled: true, head_sampling_rate: 1 } },
+    // Workers Logs は月2,000万件を超えると課金。件数の8割強は trace の span（1頁で api への RPC・D1 の span が十数件）なので trace は1%だけ残す。
+    // 呼び出しのログ（頁1回で1件、7割は AI の crawler）は全部残す
+    observability: { enabled: true, head_sampling_rate: 1, traces: { enabled: true, head_sampling_rate: 0.01 } },
     ...shared,
     // web 自身のデータの D1。preview は別の D1（fudoki-web-preview）にし、試した会話を本番の記録に混ぜない。
     // migration は deploy-web・deploy-preview-web が deploy の前に当てる。人口は scripts/sync-data/population.py が両方に入れる

@@ -12,7 +12,7 @@
   "dependencies": {
     "@fudoki/fiscal": "workspace:*",
     "@phosphor-icons/react": "2.1.10",
-    "hono": "4.13.19",
+    "hono": "4.13.21",
     "react": "catalog:",
     "react-dom": "catalog:",
     "three": "0.187.0",
@@ -24,11 +24,11 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@types/three": "0.187.0",
-    "@void/react": "1.10.0",
-    "cf": "1.0.0-rc.0",
+    "@void/react": "1.11.0",
+    "cf": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "void": "1.10.0"
+    "void": "1.11.0"
   }
 }

@@ -1,5 +1,7 @@
 """D1 に写す表の契約と、API が読む `apps/api/src/columns.json` の生成器（ADR 0022）。
 
+列（名前・型・主キー・説明）だけを持つ。D1 の表と索引の形は `apps/api/migrations` が決める（ADR 0057）。
+
 D1 の表は marts の表を同名・同列・同順で写したもの。列・順序・型は warehouse の information_schema から、
 説明は marts の `_models.yml`（財政・自治体マスタ・事業評価）から引く。warehouse は read_only で開く（構築は dbt:build）。
 
@@ -40,30 +42,9 @@ PRIMARY_KEYS = {'jurisdiction': 'jurisdiction_code',
                 'evaluation_indicator': 'indicator_id', 'evaluation_indicator_value': 'value_id',
                 'project': 'project_id', 'project_year': 'project_year_id',
                 'source_page_text': 'page_id'}
-# index（docs/prd/aggregate-api/dd.md）。科目は根の下の段・子、内訳は科目の下・子・根の下の事業。
-# 科目・内訳は自治体・年度を持たないので（ADR 0047）、根を自治体コードと年度・資料区分で引いてから根の ID で引く
-INDEXES = {
-    'expenditure': [['jurisdiction_code'], ['fiscal_year', 'document_kind', 'jurisdiction_code']],
-    'expenditure_origin_link': [['expenditure_id'], ['origin_id']],
-    'expenditure_subject': [['expenditure_id', 'level'], ['parent_subject_id']],
-    'expenditure_detail': [['subject_id', 'breakdown', 'depth'], ['parent_detail_id'], ['expenditure_id', 'breakdown']],
-    'revenue': [['jurisdiction_code'], ['fiscal_year', 'document_kind', 'jurisdiction_code']],
-    'revenue_origin_link': [['revenue_id'], ['origin_id']],
-    'revenue_subject': [['revenue_id', 'level'], ['parent_subject_id']],
-    'revenue_detail': [['subject_id', 'depth'], ['parent_detail_id'], ['revenue_id']],
-    'evaluation': [['jurisdiction_code']],
-    'evaluation_origin': [['evaluation_id']],
-    'evaluation_sheet': [['evaluation_id'], ['jurisdiction_code', 'fiscal_year']],
-    'evaluation_sheet_project': [['sheet_id'], ['project_id', 'fiscal_year']],
-    'evaluation_indicator': [['sheet_id']],
-    'evaluation_indicator_value': [['indicator_id']],
-    'project': [['jurisdiction_code'], ['parent_project_id']],
-    'project_year': [['project_id', 'fiscal_year'], ['fiscal_year'], ['initial_expenditure_detail_id'], ['settlement_expenditure_detail_id']],
-    'source_page_text': [['sha256', 'page']],
-}
-
 TYPES = {'VARCHAR': 'string', 'INTEGER': 'integer', 'BIGINT': 'integer', 'HUGEINT': 'integer', 'BOOLEAN': 'boolean',
          'DOUBLE': 'number', 'FLOAT': 'number'}
+# D1（SQLite）の列の型。表は migration（apps/api/migrations）が作り、sync はこの型と D1 の列を照合する
 SQL_TYPES = {'string': 'text', 'integer': 'integer', 'boolean': 'integer', 'number': 'real'}
 
 
@@ -130,7 +111,7 @@ def build(columns: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     accepted = model_accepted_values()
     tables = {}
     for table in TABLES:
-        spec: dict = {'primary_key': PRIMARY_KEYS[table], 'indexes': INDEXES.get(table, [])}
+        spec: dict = {'primary_key': PRIMARY_KEYS[table]}
         spec['columns'] = [{'name': name, 'type': type_, 'nullable': name not in not_null[table],
                             'description': descriptions[table].get(name)}
                            for name, type_ in columns[table]]
@@ -147,24 +128,6 @@ def render(columns: dict[str, list[tuple[str, str]]] | None = None) -> str:
 
 def load(path: Path = OUTPUT) -> dict:
     return json.loads(path.read_text(encoding='utf-8'))['tables']
-
-
-def create_table_sql(name: str, spec: dict, table_name: str | None = None) -> str:
-    """列は NOT NULL を付けない（marts の検査が正で、D1 は写すだけ）。"""
-    lines = []
-    for column in spec['columns']:
-        pk = ' primary key' if column['name'] == spec['primary_key'] else ''
-        lines.append(f'  "{column["name"]}" {SQL_TYPES[column["type"]]}{pk}')
-    return f'create table "{table_name or name}" (\n' + ',\n'.join(lines) + '\n)'
-
-
-def index_name(table: str, columns: list[str]) -> str:
-    return f'{table}_{"_".join(columns)}'
-
-
-def create_index_sql(name: str, spec: dict) -> list[str]:
-    return [f'create index "{index_name(name, cols)}" on "{name}" ({", ".join(f"{c}" for c in cols)})'
-            for cols in spec['indexes']]
 
 
 def main() -> int:

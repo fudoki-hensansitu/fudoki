@@ -24,25 +24,16 @@ class SqliteStatement implements Statement {
 
 interface TableJson {
   primary_key: string
-  indexes: string[][]
   columns: { name: string; type: string; nullable?: boolean }[]
 }
 const TABLES = (columnsJson as unknown as { tables: Record<string, TableJson> }).tables
 
-/** columns.json の主キーと index で表を作る（D1 と同じ形）。 */
-function createTables(sqlite: Database) {
-  for (const [table, t] of Object.entries(TABLES)) {
-    const cols = t.columns.map((c) => `"${c.name}" ${c.type === 'string' ? 'text' : c.type === 'number' ? 'real' : 'integer'}`)
-    sqlite.exec(`CREATE TABLE ${table} (${cols.join(', ')}, PRIMARY KEY (${t.primary_key}))`)
-    for (const index of t.indexes) sqlite.exec(`CREATE INDEX ${table}_${index.join('_')} ON ${table} (${index.join(', ')})`)
-  }
-}
-
+/** apps/api/migrations を当てた D1 と同じ形の SQLite。 */
 export function testDb(): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
+  // 表と索引は D1 と同じく migration から作る
   const migrations = new URL('../migrations/', import.meta.url)
   for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'))
-  createTables(sqlite)
   const db: Db = {
     prepare: (sql) => new SqliteStatement(sqlite, sql),
     async batch(statements) {

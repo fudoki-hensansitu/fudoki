@@ -20,7 +20,7 @@
 - `order_by`: 事業の列（`project_id`・`first_year`・`last_year`）か、年度の列（`years.budget_yen`・`years.settled_yen`・`years.name`）。年度の列で並べるのは、`fiscal_year` が1年度のときだけにする（2年度以上は 400 `INVALID_ARGUMENT`）。最後に `project_id` を足す。NULL はどの列でも、昇順・降順とも最後にする（`NULLS LAST`）。今は何もしていないので、昇順では NULL が先頭に来ている
 - `page_size`（既定100、最大1000）・`page_token`: 件数は事業の数で数える
 
-`years.` を付けるのは、AIP-160 の書き方（子のフィールドを `.` でたどる）に合わせ、条件が事業と年度のどちらに掛かるかを入力で分かるようにするためである。SQL では列名をそのまま使わず、`years.` を外して年度の別名（`y`）の列に対応させる。対応は検索の表の定義（`columns.ts`）に持つ。
+`years.` を付けるのは、AIP-160 の書き方（子のフィールドを `.` でたどる）に合わせ、条件が事業と年度のどちらに掛かるかを入力で分かるようにするためである。SQL では列名をそのまま使わず、`years.` を外して年度の別名（`y`）の列に対応させる。対応は事業の read model（`apps/api/src/project/query.ts`）に持つ。
 
 ## 意味
 
@@ -39,7 +39,7 @@
 }
 ```
 
-- `ProjectRow`・`ProjectYearRow` は `get_project` と同じ型を使う。ただし `get_project` の応答は `{ project, years, children }` で、年度は事業の中ではなく横に並ぶ。この形の違いは今回は揃えない
+- `ProjectRow`・`ProjectYearRow` は `get_project` と同じ型を使う。ただし `get_project` の応答は `{ project, years }` で、年度は事業の中ではなく横に並ぶ。この形の違いは今回は揃えない
 - COFOG の列（`years.initial_cofog_code` など）は今と同じく条件にだけ使い、行には出さない
 - 年度の行は最大で 1000件 × 5年度 = 5,000行になる（今は最大1,000行）。そこで、2年度以上を指すときは `page_size` の最大を200にする
 
@@ -59,10 +59,12 @@
 
 ### 索引
 
-- `project` に `(jurisdiction_code, parent_project_id)` を足し、`(jurisdiction_code)` は消す（前の列だけの検索もこの索引で引ける）。`(parent_project_id)` は内訳の事業（親の ID の `eq`）に使うので残す
-- 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）に1件足して固定する。D1 を overloaded にしないための安全なので、unit テストの範囲（公開 API の安全性）に入る
-- 見込み: 狛江 R7 の一覧で約1.5万〜1.8万行（今は約5.8万行）。複合索引で減るのは自治体の親の無い事業を読む分だけで、候補の行ごとに当初予算・決算の JOIN（会計と額の条件のため）が走るからである。実装の PR で、本番 D1 の EXPLAIN と `meta.rows_read` を取って確かめる
-- 索引の名前の集合が変わると、sync は project の表を作り直す（`project__new` を作り、全行を入れて照合し、入れ替える。`pipeline/serving/sync_d1.py`）。書き込みは約416k ×（表2回＋索引2本）≒ **約167万行**。今の請求期間（11-30 から）の書き込みの込み分（5,000万行）に収まる
+- `project` に `(jurisdiction_code, parent_project_id)` を足し、`(jurisdiction_code)` は消す（前の列だけの検索もこの索引で引ける）。`(parent_project_id)` は内訳の事業（親の ID の `eq`）と、自治体で絞らない親の `is_null` に使うので残す
+- 原因: 統計の無い SQLite は `IS NULL` を等号と同じに見積もる。自治体の索引だけだと、一覧（自治体の `eq` と親の `is_null`）で `(parent_project_id)` の索引を選び、全国の親の無い事業 約5.1万行を読んでから自治体を絞っていた
+- 本番 D1 の計測（2026-11-30、狛江 R7 の一覧、web が送る形＝一般会計・予算額ありで絞る）: 今は 57,934 行。`+"parent_project_id" IS NULL` で親の索引を外すと 17,214 行で、内訳は「狛江の事業を全部 10,313・親の無い事業の年度 1,504・候補695件の会計と金額の確認 約2,000」。複合索引で 10,313 が 1,504 になるので、約5,000行の見込み。`+` は自治体で絞らない検索で project を全部なめるので使わない
+- 2段で読む: `search_projects` は1文目で頁の年度の ID だけを選び（SQLite は使わない列の LEFT JOIN を省くので、並びと条件に要る JOIN だけが全候補に走る）、2文目でその行を ID で引く。名前・款項目の JOIN は頁の行だけに走る（狛江 R7 で 2文目は約140行）
+- 統計の無い SQLite は、等号2つの複合索引を等号1つの索引より安く見積もるので、`INDEXED BY` は使わない。planner が複合索引を選ぶことは `apps/api/src/plan.test.ts`（EXPLAIN の回帰テスト）で固定する
+- 本番 D1 には migration（`apps/api/migrations/0005_project_jurisdiction_parent_index.sql`。その前の 0004 は今の marts の表と索引を if not exists で写したもので、本番では何もしない）で索引だけを足し替える。索引を作るだけなら書き込みは約42万行で済む（yuito 11-30「pipelineとは別にmigration作っても良い」）。ADR 0057 から、索引は migration だけが決め、sync は索引を比べず表も作り直さない
 
 ## web の直し
 
@@ -93,11 +95,11 @@
 1. 年度の列に `years.` を付けるか、今の平らな名前のままにするか（案: 付ける）
 2. 2年度以上の範囲で年度の列で並べるのを断るか、最大・最小などで並べるか（案: 断る）
 3. 2年度以上を指すときの `page_size` の最大（案: 200）
-4. `get_project` の `children` を残すか。web は使っていない（内訳の事業は、金額つきで検索で引いている）（案: この PR では触らない）
+4. ~~`get_project` の `children` を残すか~~ 外した（2026-11-30）。web は使っておらず、直下の事業は `search_projects` の `parent_project_id` で引ける
 
 ## 切り替え
 
 1. 停止スイッチは off のまま進める（本番の api は 503 のまま）。そうすれば、api と web の deploy のあいだにある、古い web が新しい api の応答を読む時間を気にしなくてよい
-2. pipeline の `INDEXES` を直して merge する。`apps/api/src/columns.json` も変わるので deploy-api が走る。sync が project の表を作り直したら、本番 D1 で EXPLAIN を取り、効いていることを確かめる
+2. migration を merge する（ADR 0057 から deploy-api が当てる）。当たったら本番 D1 で EXPLAIN を取り、効いていることを確かめる
 3. api と web の検索の変更を同じ PR で merge する
 4. 停止スイッチを戻すのは yuito の判断。戻したら、自治体の頁・事業のタブ・事業の頁の D1 の読み取りを1日分見る。ISR に置いた頁の古い `next` の token は 400 になるので、戻す前に deploy で CDN が空になっていることを確かめる

@@ -5,7 +5,7 @@
 - **見せる**: 自治体ごとのページ（apps/web）。住民が「この町は何にいくら使っているか」を読める形にする
 - **配る**: 同じデータを出典つきで REST・MCP・オープンデータとして配る（apps/api）。誰でも無料で使える（商用での利用は利用規約の条件に従う）
 
-扱うのは**お金の使い道**に絞る。中心は予算・決算・事業評価（と、その土台の基本構想などの計画）で、歳出は**事業単位（目とその下の事業階層）まで**集約した AI ready なデータにする。**選挙**（候補者・結果など）は風土記に載せず、別のサイトで扱う。避難場所や公共施設のような生活情報は、自治体の全部を載せるとコンセプトがぼやけるため風土記には取り込まない。自治体からそうしたデータの構造化を頼まれたら、取り込まずに構造化だけを引き受ける。
+扱うのは**お金の使い道**に絞る。中心は予算・決算・事業評価（と、その土台の基本構想などの計画）で、歳出は**事業単位（目とその下の事業階層）まで**集約した AI ready なデータにする。議会は予算を議決し決算を認定する場なので、**お金の使い道を誰が・何を気にして決めているか**として、会議録を AI が論点に束ねて載せる（論点はお金に限らない）。**選挙**（候補者・結果など）は風土記に載せず、別のサイトで扱う。避難場所や公共施設のような生活情報は、自治体の全部を載せるとコンセプトがぼやけるため風土記には取り込まない。自治体からそうしたデータの構造化を頼まれたら、取り込まずに構造化だけを引き受ける。
 
 評価を書くときも、出典に書かれたことと風土記の判断を区別し、根拠を出典まで辿れる形にする。理由が資料に無ければ、わからないと書く。
 
@@ -248,5 +248,5 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 - データ源を調べるとき → `docs/survey/`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
 - 歳出・歳入のドメインモデルとクラス図 → `docs/prd/fiscal-records/fiscal-domain-model.md`
-- 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から skillctrl で取得。取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json`）。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す
+- 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から）・`.agents/skills/ui-sdk/`（`vercel-labs/ui` から。web の聞く欄の TokenInput に使う）。どちらも skillctrl で取得し、取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json` にある。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す
 - PR レビュー → Pullfrog。設定の正本は `.github/pullfrog.config.sh`（変えるときはこの script を直して実行する）。初回レビューは自動、追加コミットの再レビューは無効（`review.re-review=false`）。追加レビューは必要時に `@pullfrog` で依頼する

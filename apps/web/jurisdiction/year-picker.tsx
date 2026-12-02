@@ -2,6 +2,8 @@
 // hrefOf を渡すと直近の年度をリンクにする（検索エンジンが年度の頁を辿れるように）。押したときは頁を読み直さず onChange で切り替える
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { Hint } from '@/components/hint'
+import { Toggle, toggleVariants } from '@/components/ui/toggle'
+import { cn } from '@/lib/utils'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type * as React from 'react'
 import { reiwa, yearName } from './types'
@@ -19,7 +21,8 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
   const recent = years.slice(0, RECENT_YEARS)
   const older = years.slice(RECENT_YEARS)
   const olderPicked = older.includes(current)
-  const pill = (on: boolean) => `inline-flex h-8 items-center rounded-full px-3 text-sm ${on ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`
+  // cva は class を重ねるだけなので、base の rounded-lg を variant の rounded-full で上書きするため cn に通す
+  const pill = cn(toggleVariants({ variant: 'pill', size: 'pill' }))
   const label = (y: number) => (
     <>
       {yearName(y)}
@@ -31,19 +34,19 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
       {recent.map((y) => (
         <Hint key={y} label={reiwa(y)}>
           {hrefOf ? (
-            <a href={hrefOf(y)} aria-current={y === current ? 'page' : undefined} onClick={(e) => inPageClick(e, () => onChange(y))} className={`no-underline ${pill(y === current)}`}>
+            <a href={hrefOf(y)} aria-current={y === current ? 'page' : undefined} onClick={(e) => inPageClick(e, () => onChange(y))} className={`no-underline ${pill}`}>
               {label(y)}
             </a>
           ) : (
-            <button type="button" aria-pressed={y === current} onClick={() => onChange(y)} className={pill(y === current)}>
+            <Toggle variant="pill" size="pill" pressed={y === current} onPressedChange={() => onChange(y)}>
               {label(y)}
-            </button>
+            </Toggle>
           )}
         </Hint>
       ))}
       {older.length > 0 ? (
         <DropdownMenu>
-          <DropdownMenuTrigger className={`inline-flex items-center gap-1 ${pill(olderPicked)}`}>
+          <DropdownMenuTrigger data-on={olderPicked || undefined} className={pill}>
             {olderPicked ? reiwa(current) : 'それより前'}
             <CaretDownIcon className="size-3.5" aria-hidden="true" />
           </DropdownMenuTrigger>

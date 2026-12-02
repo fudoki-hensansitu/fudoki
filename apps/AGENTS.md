@@ -18,12 +18,12 @@
 ## api（`@fudoki/api`）
 
 - Cloudflare Workers + D1（ADR 0022・0038）。集約ごとの dir（`src/jurisdiction/`・`src/expenditure/` など）に層を切る（ADR 0055）: ドメインの型とロジック（`domain.ts`）・D1 の SQL と表の行の型（`repository.ts`）・操作の入出力と処理（`usecase.ts`、MCP の tool・REST・内部の RPC が呼ぶ）・REST の route（`routes.ts`、`@hono/zod-openapi`）。依存は下向きだけで、routes は repository を呼ばず、集約の間は domain だけを import する。共通の部品は `src/shared/` の同じ名前の層（`domain.ts`・`repository/`・`usecase.ts`・`http.ts`）。境界は `bun run --cwd apps/api lint`（oxlint の `lint/layers.js`）が見る。設計は `docs/prd/aggregate-api/dd.md`
-- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。REST は `/v1/jurisdictions*`・`/v1/expenditures/*`・`/v1/evaluations/*`・`/v1/projects*`
+- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。REST は `/v1/jurisdictions*`・`/v1/expenditures/*`・`/v1/evaluations/*`・`/v1/projects*`・`/v1/assembly-topics*`（議会の論点。表は pipeline の script が D1 に直接書き、migration 0006 は手元・試験の D1 を作るためだけに同じ形を持つ）
 - `src/rpc.ts` が型 `AppType` と、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う
 - 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く（`docs/prd/page-words/dd.md`）
 - 公開か内部かは api のインターフェース（REST の route・MCP の tool・内部の RPC）だけが持ち、D1・marts・`columns.json` には持たせない。内部の RPC だけが読む表は、参照するモジュールを試験で限る
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
-- 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。公開列の契約は生成物 `src/columns.json`（読むのは `src/shared/repository/columns.ts`）。D1 の migration は `migrations/`
+- 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。公開列の契約は生成物 `src/columns.json`（読むのは `src/shared/repository/columns.ts`）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く（ADR 0055）。D1 の表と索引の形は `migrations/` だけが決め、deploy-api が deploy の前に当てる（ADR 0057）
 - MCP Apps の View（結果の表）は `ui/`。`bun run --cwd apps/api view` が生成物 `src/gen/view.ts` に書く。`src/gen/` は commit せず、生成物を import する script は `bun run view &&` を前に付ける
 - 描画できる tool を変えるときは `src/app.ts` の `RENDER_DESCRIPTION` も同じ commit で直す
 - デプロイ・運用のハマりどころは `.agents/skills/cloudflare-api-ops/`

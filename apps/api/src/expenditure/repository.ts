@@ -1,12 +1,82 @@
 // 歳出の集約の問い合わせ。行と出典は1つの batch（トランザクション）で読み、同期の入れ替えをまたいで食い違わないようにする。
 import { z } from 'zod'
 import { ApiError, DEFAULT_PAGE_SIZE, DocumentKind, Yen } from '../shared/domain'
-import { COVERAGE_TABLE, DETAIL_TABLE, LOCATION_SELECT_LIST, LOCATION_TABLE, ORIGIN_SELECT_LIST, ORIGIN_TABLE, SUBJECT_TABLE, described, toRow, type Row } from '../shared/repository/columns'
+import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
 import { Breakdown, COFOG_DIVISIONS, LocationKind } from './domain'
+
+// --- 歳出の集約の表（expenditure・expenditure_subject・expenditure_detail・expenditure_location）。ほかの集約はこの表を読まない（query.ts を除く） ---
+
+const SUBJECT_LEAF: ColumnSpec = {
+  name: 'is_leaf',
+  type: 'boolean',
+  nullable: false,
+  description:
+    '科目の子を持たないか（目と、目の無い項）。同じ資料の is_leaf の行の和が歳出の総額。例外は神戸市の2025年度一般会計で、170,000円足りない（内訳の表の is_subject_remainder を見る）。',
+}
+const SUBJECT_REMAINDER: ColumnSpec = {
+  name: 'is_subject_remainder',
+  type: 'boolean',
+  nullable: false,
+  description:
+    '末端でない科目（目を持つ項など）の直下の枝の根か。子の科目と並んで科目の額の一部を構成する（神戸市の福祉局の冊が目を立てずに印字した項の分、ADR 0030）。神戸市の2025年度一般会計は、科目の is_leaf の和にこの行を足しても款の和に 38,000円足りない（冊をまたいで足せない節がノードに無い）。depth = 1 の和の規則の外。',
+}
+
+/** 行の名前が印字された頁。位置の表は line_id が主キーなので1行を引く */
+const sourcePage = (id: 'subject_id' | 'detail_id') => `(SELECT l."source_page" FROM expenditure_location l WHERE l."line_id" = x."${id}")`
+
+/** 根 e と、所属の起点の科目 subject の親 p・祖父母 g の JOIN。科目の検索では表そのもの（x）が起点 */
+const rootAndPath = (subject: 'x' | 's') =>
+  `JOIN expenditure e ON e."expenditure_id" = x."expenditure_id" ` +
+  `LEFT JOIN expenditure_subject p ON p."subject_id" = ${subject}."parent_subject_id" LEFT JOIN expenditure_subject g ON g."subject_id" = p."parent_subject_id"`
+
+/** 款・項・目。同じ資料・会計の款の和が総額（目・is_leaf の和は出典しだいで小さくなる） */
+export const SUBJECT_TABLE = searchView(
+  'subjects',
+  'expenditure_subject',
+  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4), 'level', 'code', 'name',
+    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf',
+    'cofog_status', 'cofog_code', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
+  {
+    ...pathExprs('x'),
+    source_page: sourcePage('subject_id'),
+    amount_phase: AMOUNT_PHASE,
+    is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
+  },
+  `expenditure_subject x ${rootAndPath('x')}`,
+  { is_leaf: SUBJECT_LEAF },
+  'expenditure'
+)
+
+/** 科目の下の内訳。同じ科目・同じ breakdown の depth = 1 の和が科目の額 */
+export const DETAIL_TABLE = searchView(
+  'details',
+  'expenditure_detail',
+  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4),
+    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
+    'breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
+    'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
+  {
+    ...pathExprs('s'),
+    source_page: sourcePage('detail_id'),
+    amount_phase: AMOUNT_PHASE,
+    is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_detail c WHERE c."parent_detail_id" = x."detail_id")`,
+    is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
+  },
+  `expenditure_detail x JOIN expenditure_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`,
+  { is_leaf: DETAIL_LEAF, is_subject_remainder: SUBJECT_REMAINDER },
+  'expenditure'
+)
+
+/** 科目・内訳の行が印字された位置（line_id は subject_id か detail_id） */
+export const LOCATION_TABLE = 'expenditure_location'
+export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
+
+/** 歳出の根。科目・内訳の表に行がある自治体・年度・資料区分・会計。出典（冊）とは結ぶ表で組になる */
+export const COVERAGE_TABLE = 'expenditure'
 
 // --- 表の行（docs/prd/aggregate-api/dd.md）。列の型と説明は columns.json から作る ---
 

@@ -209,7 +209,7 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
   // 当初予算を開いたとき（決算のある年度の予算のタブも）の最新の決算だけを本文と同じ段で読む
   const latestSettled = props.data.settlementYears.at(-1)
   const newest = year === appPageYears(props.data)[0]
-  const [snapshot, expenditureFlow, revenueFlow, settledSummary] = await Promise.all([
+  const [snapshot, expenditureFlow, revenueFlow, settledSummary, revenue] = await Promise.all([
     // 事業の頁は事業の中身（projectFull）だけを出すので、款項目だけを読み、事業の一覧は読まない（閉じると事業のタブの頁へ移り、そこで読む）
     entry ? within(loadYearSnapshot(env, entry, year, props.project ? {} : { tab: props.tab === 'questions' ? 'money' : (props.tab ?? 'overview') }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
     entry && phase ? within(loadFlowParts(env, entry.code, year, 'moku', phase, account), FLOW_WAIT_MS)
@@ -219,6 +219,8 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
     // 流れの左に出す一般会計の歳入。読めない・収録の無いときは空にして、歳出の流れだけを描く（頁は止めない）
     entry && phase && account === ACCOUNT ? within(loadRevenueFlow(env, entry.code, year, phase), FLOW_WAIT_MS).catch(() => []) : [],
     newest && latestSettled !== undefined && (latestSettled !== year || phase === 'initial' || props.tab === 'questions') ? within(loadSettlementSummary(env, props.data.code, latestSettled), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
+    // 歳入の款（入る→使う）は予算・決算のタブだけが出すので、そのタブだけで読む
+    entry && phase ? loadRevenue(env, entry.code) : undefined,
   ])
   const flow = expenditureFlow && revenueFlow.length ? { ...expenditureFlow, revenue: revenueFlow } : expenditureFlow
   const opened = snapshot?.years[String(year)]
@@ -247,7 +249,8 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
         return { setsu: Object.fromEntries([...expenditure.setsu, ...revenue]), projects: Object.fromEntries(expenditure.projects) }
       })
     : undefined
-  return { ...props, ...(headline ? { data: { ...props.data, headline } } : {}), ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(setsu ? { setsu } : {}) }
+  const data = headline || revenue ? { ...props.data, ...(headline ? { headline } : {}), ...(revenue ? { revenue } : {}) } : undefined
+  return { ...props, ...(data ? { data } : {}), ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(setsu ? { setsu } : {}) }
 }
 
 /** 本文の分野ごとの和（目の和）を、分野の流れ（loadSettlementSummary の areas）と同じ並び（大きい順、「その他」は最後）にする */
@@ -292,7 +295,7 @@ export async function resolveJurisdiction(env: Env, path: string): Promise<Juris
   if (!code) return null
   // 自分の1件と、近隣に並べる同じ都道府県の自治体を並べて読む。全国の一覧は読まない
   const prefectureCode = prefectureCodeOf(code)
-  const [entry, entries, finance, revenue] = await Promise.all([loadCatalogEntry(env, code), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code), loadRevenue(env, code)])
+  const [entry, entries, finance] = await Promise.all([loadCatalogEntry(env, code), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code)])
   if (!entry) return null
   // 都道府県の頁はある前提でリンクする（都道府県自体の頁ではリンクしない）
   const prefecturePath = entry.code !== prefectureCode ? jurisdictionPath(prefectureCode) : null
@@ -302,7 +305,7 @@ export async function resolveJurisdiction(env: Env, path: string): Promise<Juris
     .map((e) => ({ code: e.code, name: e.name, path: jurisdictionPath(e.code), ...(EMBLEMS[e.code] ? { logo: assetPath(e.code, 'emblem.svg') } : {}) }))
   const data = pageBase(entry)
   if (!data) return { kind: 'empty', entry, neighbors }
-  const page: PageData = { ...data, prefecturePath, ...(prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance, revenue }
+  const page: PageData = { ...data, prefecturePath, ...(prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance }
   ENTRY_OF.set(page, entry)
   return { kind: 'page', data: page }
 }

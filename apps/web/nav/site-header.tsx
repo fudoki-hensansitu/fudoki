@@ -51,21 +51,15 @@ function useTheme() {
 
 /** 下へ読み進めている間は隠し、上へ戻したら出す。隠れている間は html に data-header-hidden を付け、頁の中で上に貼り付く帯が --site-header で上へ詰める。
  * 会話を横に開いて本文が自分でスクロールしている間（data-side-panel）は、ヘッダーは本文の外にあるので隠さない。
- * scrolled は本文がヘッダーの下に潜っているか。頁の頭では区切りの線を出さず、本文が潜ったときだけ出す（Apple の scroll edge） */
+ * 区切りの線は頁の頭でも常に出す（2026-11-30 yuito） */
 function useHideOnScroll() {
   const [hidden, setHidden] = React.useState(false)
-  const [scrolled, setScrolled] = React.useState(false)
   const { path } = useRouter()
   React.useEffect(() => setHidden(false), [path])
   React.useEffect(() => {
     let last = pageScrollY()
-    // 本文が自分でスクロールしている間（会話を横に開いた広い画面）は、本文がヘッダーの下に潜らないので線を出さない
-    const syncScrolled = (y: number) => setScrolled(!pageScroller() && y > 0)
-    // 再読込・戻るで途中の位置から開いたときも、最初から線を出す
-    syncScrolled(last)
     const onScroll = () => {
       const y = pageScrollY()
-      syncScrolled(y)
       const d = y - last
       if (Math.abs(d) < 6) return
       setHidden(!pageScroller() && d > 0 && y > 56)
@@ -76,7 +70,7 @@ function useHideOnScroll() {
   React.useEffect(() => {
     document.documentElement.toggleAttribute('data-header-hidden', hidden)
   }, [hidden])
-  return { hidden, setHidden, scrolled }
+  return { hidden, setHidden }
 }
 
 /** まちを探す。狭い画面は虫眼鏡の icon だけ、広い画面は MCP などと同じく「検索」の文字も付ける（2026-11-25 yuito）。押すか ⌘K で候補のパレット（TownPalette）を開く */
@@ -174,7 +168,7 @@ function NarrowMenu({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => voi
 }
 
 export function SiteHeader() {
-  const { hidden, setHidden, scrolled } = useHideOnScroll()
+  const { hidden, setHidden } = useHideOnScroll()
   const [theme, pickTheme] = useTheme()
   // 初めの描画はサーバーもブラウザも town=null なので、hydrate はずれない
   const { town } = useMyTown()
@@ -198,7 +192,7 @@ export function SiteHeader() {
         </div>
       </div>
       {/* 区切りの線は本文がヘッダーの下に潜ったときだけ出す */}
-      <Separator className={`transition-opacity duration-200 motion-reduce:transition-none ${scrolled ? 'opacity-100' : 'opacity-0'}`} />
+      <Separator />
     </header>
   )
 }

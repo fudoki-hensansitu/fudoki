@@ -4,6 +4,7 @@ import * as React from 'react'
 import { useNavigation, useRouter } from '@void/react'
 import {
   CaretLeftIcon,
+  ChatsCircleIcon,
   ArrowRightIcon,
   ArrowSquareOutIcon,
   BankIcon,
@@ -39,7 +40,7 @@ import {
 import { MoreDots } from '@/components/more-dots'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
@@ -50,6 +51,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { RequestTown } from '../../nav/request-town'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { toggleVariants } from '@/components/ui/toggle'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon, NewIcon, PlanIcon, SizeIcon, StopIcon, UpIcon } from '../fresh-icons'
@@ -373,10 +375,12 @@ function AccountCards({ accounts, account, setAccount }: { accounts: AccountTota
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2" role="radiogroup" aria-label="会計">
       {accounts.map((x) => (
-        <button key={x.name} type="button" role="radio" aria-checked={x.name === account} onClick={() => setAccount(x.name)} data-selected={x.name === account || undefined} className="flex min-w-0 flex-col items-start rounded-xl bg-card px-4 py-3 text-left ring-1 ring-inset ring-transparent transition-colors hover:bg-accent data-selected:bg-accent data-selected:ring-primary">
-          <span className="max-w-full text-xs text-muted-foreground [overflow-wrap:anywhere]">{x.name}</span>
-          <Amt yen={x.yen} className="text-base text-primary" />
-        </button>
+        <Card key={x.name} size="sm" interactive render={<button type="button" role="radio" aria-checked={x.name === account} onClick={() => setAccount(x.name)} data-selected={x.name === account || undefined} />} className="min-w-0">
+          <CardContent className="flex flex-col items-start">
+            <span className="max-w-full text-xs text-muted-foreground [overflow-wrap:anywhere]">{x.name}</span>
+            <Amt yen={x.yen} className="text-base text-primary" />
+          </CardContent>
+        </Card>
       ))}
     </div>
   )
@@ -603,7 +607,7 @@ const KINDS = [
   { id: 'ended', label: 'やめた', icon: <StopIcon className="size-4 text-primary" /> },
 ] as const
 // 絞り込みのボタン（Apple の pop-up / pull-down button と同じく、押すとメニューが開き、今の値をボタンに出す）。絞っている間は緑地にする
-const filterTrigger = (on: boolean) => cn('inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-full border px-4 text-sm transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-card')
+const filterTrigger = cn(toggleVariants({ variant: 'chip', size: 'chip' }))
 /** 事業の区分（新しく始める・やめた）。1つだけ選ぶ（引く年度の資料が違うので重ねられない）。既定は「すべての事業」。
  */
 function KindMenu({ v, filter, setFilter }: { v: YearView; filter: string; setFilter: (f: string) => void }) {
@@ -614,7 +618,7 @@ function KindMenu({ v, filter, setFilter }: { v: YearView; filter: string; setFi
   const picked = KINDS.find((k) => k.id === value)
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="事業の区分で絞る" className={filterTrigger(!!picked)}>
+      <DropdownMenuTrigger aria-label="事業の区分で絞る" data-on={!!picked || undefined} className={filterTrigger}>
         <span className="min-w-0 truncate">{picked?.label ?? 'すべての事業'}</span>
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
       </DropdownMenuTrigger>
@@ -644,7 +648,7 @@ function FieldMenu({ v, fields, setFields }: { v: YearView; fields: string[]; se
   const label = !value.length ? 'すべての分野' : value.length === 1 ? fieldName(v, value[0]!) : `${fieldName(v, value[0]!)} ほか${value.length - 1}`
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="分野で絞る" className={filterTrigger(value.length > 0)}>
+      <DropdownMenuTrigger aria-label="分野で絞る" data-on={value.length > 0 || undefined} className={filterTrigger}>
         {value.length === 1 ? <FieldIcon id={value[0]!} className="size-4 shrink-0" /> : null}
         <span className="min-w-0 truncate">{label}</span>
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -876,7 +880,7 @@ function YearMenu({ years, current, onChange }: { years: number[]; current: numb
   return (
     <DropdownMenu>
       {/* 選んでいる年度を出すので、広い画面の年度の丸（選択中）と同じく緑地に白字にする。大きさは事業の絞り込みのボタンに揃える */}
-      <DropdownMenuTrigger className={filterTrigger(true)}>
+      <DropdownMenuTrigger data-on className={filterTrigger}>
         {yearName(current)}
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
       </DropdownMenuTrigger>
@@ -1086,9 +1090,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
       </div>
       <div className="flex flex-col items-center gap-2">
-        {/* 住んでいるまちの頁なら、名前のすぐ上に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、跳ねないよう枠は誰にでも出す */}
-        <div className="flex h-8 items-center"><MyTownBadge code={data.code} /></div>
-        <Title size="h1" as="h1">{data.name}</Title>
+        {/* 住んでいるまちの頁なら、名前のすぐ右に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、
+            跳ねないよう名前の横に重ねて置き、場所を取らない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
+        <div className="relative">
+          <Title size="h1" as="h1">{data.name}</Title>
+          <div className="absolute top-1/2 left-full ml-3 -translate-y-1/2"><MyTownBadge code={data.code} /></div>
+        </div>
         {vision ? <p className="max-w-[36em] text-base leading-snug text-muted-foreground">{vision}</p> : null}
         <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2 whitespace-nowrap text-xs text-muted-foreground sm:gap-x-6 sm:text-sm">
           <span className="inline-flex items-center gap-1 sm:gap-2"><MapPinIcon className="size-3.5 sm:size-4" aria-hidden="true" />{data.prefecturePath ? <Button variant="link" size="inline" nativeButton={false} render={<Link href={data.prefecturePath} />}>{data.prefecture}</Button> : data.prefecture}</span>
@@ -1096,17 +1103,27 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
           {data.officialUrl ? <span className="inline-flex items-center gap-1 sm:gap-2"><GlobeIcon className="size-3.5 sm:size-4" aria-hidden="true" /><Button variant="link" size="inline" nativeButton={false} render={<a href={data.officialUrl} target="_blank" rel="noopener" />}>公式サイト</Button></span> : null}
         </div>
       </div>
-      <nav aria-label="お金の使い道を見る" className="grid w-full max-w-[720px] grid-cols-2 gap-3 sm:grid-cols-4">
+      <nav aria-label="お金の使い道を見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-5">
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
-            <Link key={key} href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key} className={cn('flex flex-col items-start gap-1 rounded-xl border bg-card p-4 text-left no-underline', opening === key && 'border-primary')}>
-              {opening === key ? <Spinner className="size-5 text-primary" /> : <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />}
-              <span className="text-base font-semibold text-foreground">{t.label}</span>
-              <span className="text-xs text-muted-foreground">{sub}</span>
-            </Link>
+            <Card key={key} interactive render={<Link href={pageHref(y, key)} onClick={() => setOpening(key)} aria-busy={opening === key || undefined} />}>
+              <CardContent className="flex flex-col items-start gap-1">
+                {opening === key ? <Spinner className="size-5 text-primary" /> : <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />}
+                <CardTitle size="headline" as="span">{t.label}</CardTitle>
+                <span className="text-xs text-muted-foreground">{sub}</span>
+              </CardContent>
+            </Card>
           )
         })}
+        {/* 議会は会議録から束ねた論点の頁。お金の使い道を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md） */}
+        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
+          <CardContent className="flex flex-col items-start gap-1">
+            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <CardTitle size="headline" as="span">議会</CardTitle>
+            <span className="text-xs text-muted-foreground">議会で話されていること</span>
+          </CardContent>
+        </Card>
       </nav>
     </section>
   )
@@ -1121,7 +1138,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
           <>
             {hero}
             <Separator />
-            <AssistantPanel sitekey={sitekey} context={() => ask.current?.describe()} onStart={(id, session) => ask.current?.openSession(id, session)} />
+            <AssistantPanel
+              sitekey={sitekey}
+              context={() => ask.current?.describe()}
+              onStart={(id, session) => ask.current?.openSession(id, session)}
+              lookup={v ? { fields: v.fields, total: v.total, finance: data.finance ?? [], fieldQuery: (f) => v.query('all', cofogOf([f])), amountLabel: `${reiwa(v.year)}${v.word}`, fieldHref: (f) => `${pageHref(v.year, 'projects')}?field=${f}`, financeHref: pageHref(v.year, 'overview') } : undefined}
+            />
           </>
         ) : (
         <>
@@ -1171,14 +1193,16 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
                       {(() => {
                         const other = TABS.find((t) => t.key === (tab === 'money' ? 'settled' : 'money'))!
                         return (
-                          <Link href={tab === 'money' ? pageHref(latestOf('settlement'), 'settled') : pageHref(latestOf('initial'), 'money')} className="flex items-center gap-4 rounded-xl border bg-card p-5 no-underline">
-                            <other.icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
-                            <span className="flex min-w-0 flex-1 flex-col gap-1">
-                              <Title size="h3" as="span">{tab === 'money' ? '決算を見る' : '予算を見る'}</Title>
-                              <span className="text-sm text-muted-foreground">{tab === 'money' ? '実際に何に使ったか' : '何に使う予定か'}</span>
-                            </span>
-                            <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                          </Link>
+                          <Card interactive render={<Link href={tab === 'money' ? pageHref(latestOf('settlement'), 'settled') : pageHref(latestOf('initial'), 'money')} />}>
+                            <CardContent className="flex items-center gap-4">
+                              <other.icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                                <CardTitle as="span">{tab === 'money' ? '決算を見る' : '予算を見る'}</CardTitle>
+                                <span className="text-sm text-muted-foreground">{tab === 'money' ? '実際に何に使ったか' : '何に使う予定か'}</span>
+                              </span>
+                              <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                            </CardContent>
+                          </Card>
                         )
                       })()}
                     </div>
@@ -1193,7 +1217,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         </>
         )}
       </div>
-      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} />
+      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} ask={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} launcher={!hub} />
     </div>
   )
 }

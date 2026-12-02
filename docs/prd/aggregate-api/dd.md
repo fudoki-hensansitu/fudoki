@@ -88,8 +88,8 @@
 
 - 根の ID（`expenditure_id`・`evaluation_id`・`budget_proposal_id`）と結ぶ表・事業の年度の ID（`link_id`・`project_year_id`）は、主キーの組の sha256 の16進にする。NULL（補正号の無い当初・決算）は空文字にして hash に入れる。`evaluation_id`・`budget_proposal_id` は組の先頭に集約の名前（`evaluation`・`budget_proposal`）を入れて hash し、自治体・年度だけの組が他の根の ID と重ならないようにする。`expenditure_id` は組に資料区分・会計を含むので集約の名前を入れない。
 - `project_id` は事業の最初の年度の行の、年度と資料区分を除いた鍵（自治体・会計・款・項・目・名前の並び）の sha256 の16進（64桁）。同じ鍵の別の事業は始めた年度を足して分ける（ADR 0052）。sync の読み戻しは主キーの先頭1文字で分けるので、接頭辞を付けない。
-- index（`pipeline/serving/columns.py` の `INDEXES`）: `expenditure_subject`・`expenditure_detail` の `expenditure_id`、`expenditure_origin_link` の `expenditure_id`・`origin_id`、`evaluation_sheet` の `evaluation_id`、`budget_measure` の `budget_proposal_id`、`project_year` の `project_id`・`budget_detail_id`・`settlement_detail_id`。今ある index は新しい表名で引き継ぐ。
-- D1 の schema は sync（`pipeline/serving/sync_d1.py`）が作るので、表の migration は作らない（今と同じ）。`columns.py` の `TABLES`・`PRIMARY_KEYS`・`INDEXES`・`MODELS` と `columns.json` を新しい表で作り直し、旧表は `LEGACY_TABLES` に移す。
+- index（2026-11-30 から `apps/api/migrations`、ADR 0057。当時は `pipeline/serving/columns.py` の `INDEXES`）: `expenditure_subject`・`expenditure_detail` の `expenditure_id`、`expenditure_origin_link` の `expenditure_id`・`origin_id`、`evaluation_sheet` の `evaluation_id`、`budget_measure` の `budget_proposal_id`、`project_year` の `project_id`・`budget_detail_id`・`settlement_detail_id`。今ある index は新しい表名で引き継ぐ。
+- D1 の schema は sync（`pipeline/serving/sync_d1.py`）が作るので、表の migration は作らない（今と同じ。2026-11-30 に ADR 0057 で、表と索引の形は migration で持つことにした）。`columns.py` の `TABLES`・`PRIMARY_KEYS`・`MODELS` と `columns.json` を新しい表で作り直し（index は migration に書く）、旧表は `LEGACY_TABLES` に移す。
 - 名前の変わらない `jurisdiction`・`population`・`population_origin` は、merge の前に sync すると古い Worker も新しい表を読む。この3表は列を変えない。
 
 ## API
@@ -102,7 +102,7 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 | 歳出 | `POST /v1/expenditures/subjects:search`・`POST /v1/expenditures/details:search`・`GET /v1/expenditures/lines/{line_id}`（科目か内訳と、その直下。印字の位置と出典まで）・`GET /v1/expenditures/origins/{origin_id}/pdf` | `search_expenditure_subjects`・`search_expenditure_details`・`get_expenditure_line` |
 | 事業評価 | `GET /v1/evaluations/{evaluation_id}`（根・出典・シートの要約。シートはページ）・`GET /v1/evaluations/sheets/{sheet_id}`（指標まで）・`POST /v1/evaluations/sheets:search` | `get_evaluation`・`get_evaluation_sheet`・`search_evaluation_sheets` |
 | 予算案 | `GET /v1/budget-proposals/{budget_proposal_id}`（施策まで）・`POST /v1/budget-proposals/measures:search` | `get_budget_proposal`・`search_budget_measures` |
-| 事業 | `GET /v1/projects/{project_id}`（年度と直下の事業まで。評価シート・施策は返さない）・`POST /v1/projects:search` | `get_project`・`search_projects` |
+| 事業 | `GET /v1/projects/{project_id}`（年度まで。直下の事業・評価シート・施策は返さない）・`POST /v1/projects:search` | `get_project`・`search_projects` |
 
 - `get_expenditure_line` は `line`（`kind` が `subject` か `detail` の union。列は表の行のまま）・`child_subjects`（科目のときの子の科目）・`details`（科目なら直下、内訳なら子を breakdown ごとに。ページ）・`locations`・`origins` を返す。科目と内訳の取得を1つにし、View の drill（行を押して直下を開く）を1回の呼び出しで描けるようにした。`locations` は表の行（`kind` と頁・枠・行番号の列）のままにし、ドメインの `Location` の union には組み直さない（View の出典の表示がこの列を読む）。
 - 自治体の一覧の行は要約（人口の推移・収録範囲・事業評価と予算案の ID と年度。`evaluations`・`budget_proposals` が `{evaluation_id|budget_proposal_id, fiscal_year}` の配列で、`get_evaluation`・`get_budget_proposal` に渡す ID をここで引ける）にし、会計ごとの出典は `GET /v1/jurisdictions/{jurisdiction_code}` だけが返す（今の `view=FULL` はなくす）。MCP には一覧だけを出す（出典は検索の結果の `origins` に載る）。
