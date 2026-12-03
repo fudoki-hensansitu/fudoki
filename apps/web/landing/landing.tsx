@@ -6,6 +6,7 @@
 import * as React from 'react'
 import { ArrowDownIcon, ArrowRightIcon, ArrowSquareOutIcon, BracketsCurlyIcon, ChartLineUpIcon, CheckCircleIcon, CodeIcon, DeviceMobileIcon, EnvelopeSimpleIcon, PlugsConnectedIcon, StackIcon, ScalesIcon, UsersThreeIcon, XCircleIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
+import { Card } from '@/components/ui/card'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { Footer } from '../nav/footer'
@@ -125,7 +126,7 @@ const SURFACES = [
 const API_POINTS = [
   { icon: PlugsConnectedIcon, title: 'MCP', body: 'ChatGPT・Claude・Cursor などに URL を1つ登録すると、AI が風土記の記録を引いて答えます。', href: DOCS },
   { icon: BracketsCurlyIcon, title: 'REST API', body: 'api.fudoki.dev に JSON で問い合わせます。ブラウザからも呼べます。', href: `${DOCS}/rest` },
-  { icon: StackIcon, title: '使える記録', body: '予算・決算の歳出と歳入を事業・節まで、事業評価、年度をまたいでつないだ事業。どの行も出典の資料と頁を指します。', href: `${DOCS}/data` },
+  { icon: StackIcon, title: '使える記録', body: '予算・決算の歳出と歳入を事業・節まで、事業評価、年度をまたいでつないだ事業、議会の論点。出典の資料を指し、PDF なら額が印字された頁も指します。', href: `${DOCS}/data` },
 ] as const
 
 const STEPS = [
@@ -216,7 +217,7 @@ export function Landing() {
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {SURFACES.map(({ id, icon: Icon, tag, title, who, body }) => (
             <li key={id}>
-              <a href={`#${id}`} className="group flex h-full flex-col rounded-3xl border bg-background p-6 transition-colors duration-150 hover:border-primary hover:bg-accent motion-reduce:transition-none sm:p-8">
+              <Card interactive render={<a href={`#${id}`} />} className="h-full gap-0 p-6 text-base sm:p-8">
                 <span className="flex items-center gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-primary">
                     <Icon className="size-5" aria-hidden="true" />
@@ -232,7 +233,7 @@ export function Landing() {
                   {tag}の章へ
                   <ArrowDownIcon className="size-4" aria-hidden="true" />
                 </span>
-              </a>
+              </Card>
             </li>
           ))}
         </ul>
