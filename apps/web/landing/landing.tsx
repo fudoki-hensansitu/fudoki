@@ -1,9 +1,10 @@
 // 風土記について（/about）。利用者に風土記を知ってもらう LP。中身は marketingskills の copywriting の LP の型（できるようになること → やり方 → 機能 → 困りごととの比べ → 不安への答え → 呼びかけ）に沿う（2026-11-18 yuito）。
+// 同じ記録を出す2つの形、読むアプリと使う API を章に分ける（2026-12-03 yuito「api とアプリケーションを明確に分けて」）。冒頭の後に2つの入口を並べ、アプリの章（やり方・機能・比べ）と API の章（AI につなぐ・REST・使える記録）を続ける。
 // 組み方は fluz.app/us の構成に倣う（2026-11-19 yuito）: 緑の面に中央の大見出し、面の縁にまたがる画面の絵、色の面に画面を載せて左右に振る機能の節、暗い帯の比べの表、色の面の呼びかけ。
 // 色・文字・余白は風土記の token と Title の段のまま。色の面（paper・sakura・kincha・ai・night）は読み物の絵の面としてだけ使う（DESIGN.md）。
 // 動くのは冒頭の絵の浮き上がりと、機能の節の録画だけ（見えている間だけ流し、動きを減らす設定では止める）
 import * as React from 'react'
-import { ArrowRightIcon, ArrowSquareOutIcon, ChartLineUpIcon, CheckCircleIcon, EnvelopeSimpleIcon, ScalesIcon, UsersThreeIcon, XCircleIcon } from '@phosphor-icons/react'
+import { ArrowDownIcon, ArrowRightIcon, ArrowSquareOutIcon, BracketsCurlyIcon, ChartLineUpIcon, CheckCircleIcon, CodeIcon, DeviceMobileIcon, EnvelopeSimpleIcon, PlugsConnectedIcon, StackIcon, ScalesIcon, UsersThreeIcon, XCircleIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
@@ -12,6 +13,7 @@ import { HOME } from '../home-data'
 import { Logo } from '../nav/brand'
 
 const DOCS = 'https://docs.fudoki.dev'
+const MCP_URL = 'https://api.fudoki.dev/mcp'
 const HOME_PATH = '/'
 /** 都知事杯オープンデータ・ハッカソン 2026 の FinalStage の配信（風土記の発表の 9分15秒から）。風土記はここでデータ活用賞（審査委員特別賞）を受けた（2026-11-19 yuito） */
 const AWARD_VIDEO = 'https://www.youtube.com/watch?v=ABHPUTt3NCA&t=555s'
@@ -97,9 +99,38 @@ function Feature({ tag, title, body, links, flip, children }: { tag: string; tit
   )
 }
 
+/** 章の扉。アプリと API の章の始まりに置き、札の名前・見出し・一文で何の章かを示す */
+function Chapter({ id, icon: Icon, tag, title, lead }: { id: string; icon: React.ComponentType<{ className?: string }>; tag: string; title: React.ReactNode; lead: React.ReactNode }) {
+  return (
+    <div className="rounded-3xl bg-card px-6 py-12 text-center sm:py-16">
+      <span className="mx-auto grid size-12 place-items-center rounded-full bg-background text-primary">
+        <Icon className="size-6" aria-hidden="true" />
+      </span>
+      <span className="mt-4 inline-block rounded-full border px-3 py-1 text-xs font-medium">{tag}</span>
+      <Title size="h1" as="h2" id={`${id}-h`} className="mt-4">
+        {title}
+      </Title>
+      <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{lead}</p>
+    </div>
+  )
+}
+
+/** 冒頭の後に並べる2つの入口。同じ記録を、読むアプリと使う API で出す */
+const SURFACES = [
+  { id: 'app', icon: DeviceMobileIcon, tag: 'アプリ', title: '読む', who: '住んでいる人に', body: 'まちを選ぶと、決まったこと・進めている事業・議会の論点が、資料を開かずに読めます。' },
+  { id: 'api', icon: CodeIcon, tag: 'API', title: '使う', who: 'つくる人・調べる人に', body: '同じ記録を、出典つき・全国同じ形で取り出せます。いつもの AI につないだり、自分のサービスに組み込んだり。' },
+] as const
+
+/** API の章の札。docs.fudoki.dev に書いてあることだけを書く */
+const API_POINTS = [
+  { icon: PlugsConnectedIcon, title: 'MCP', body: 'ChatGPT・Claude・Cursor などに URL を1つ登録すると、AI が風土記の記録を引いて答えます。', href: DOCS },
+  { icon: BracketsCurlyIcon, title: 'REST API', body: 'api.fudoki.dev に JSON で問い合わせます。ブラウザからも呼べます。', href: `${DOCS}/rest` },
+  { icon: StackIcon, title: '使える記録', body: '予算・決算の歳出と歳入を事業・節まで、事業評価、年度をまたいでつないだ事業。どの行も出典の資料と頁を指します。', href: `${DOCS}/data` },
+] as const
+
 const STEPS = [
   { title: 'まちを選ぶ', body: '名前か、今いる場所から', shot: 'step-town', alt: 'ホームの「住んでいるまちを選ぶ」。まちの名前を入れる欄と「現在地から選ぶ」のボタン' },
-  { title: '何にいくら使っているかを見る', body: 'その年の予算を分野ごとに、住民1人あたりの額で', shot: 'step-fields', alt: '品川区の予算の「何に使う？」。福祉・子育て 50.7%、教育 13.2% など、分野ごとの額と割合の棒' },
+  { title: '分野ごとに見る', body: 'その年の予算を、福祉・教育などの分野ごとに、住民1人あたりの額で', shot: 'step-fields', alt: '品川区の予算の「何に使う？」。福祉・子育て 50.7%、教育 13.2% など、分野ごとの額と割合の棒' },
   { title: '気になった事業を開く', body: 'お金のかかる順に、中身と年ごとの額まで', shot: 'step-project', alt: '品川区「私立保育園費」の年度ごとの当初予算・決算・評価' },
 ]
 
@@ -129,7 +160,7 @@ const FAQ: [string, React.ReactNode][] = [
   [
     'お金や登録は要りますか',
     <>
-      見る・聞く・ふだんの調べものなら要りません。製品やサービスに組み込むなど商用で使うときは、事前にお問い合わせください。詳しくは<a href={`${DOCS}/terms`}>利用規約</a>をご覧ください。
+      アプリで見る・聞く、API・MCP でふだんの調べものに使うなら要りません（API key も要りません）。製品やサービスに組み込むなど商用で使うときは、事前にお問い合わせください。詳しくは<a href={`${DOCS}/terms`}>利用規約</a>をご覧ください。
     </>,
   ],
 ]
@@ -156,6 +187,11 @@ export function Landing() {
             <ArrowRightIcon className="size-4" aria-hidden="true" />
           </Link>
           <p className="mt-4 text-sm">登録なし・無料</p>
+          <p className="mt-2 text-sm">
+            <a href="#api" className="underline underline-offset-4">
+              API・MCP で使う方へ
+            </a>
+          </p>
         </div>
         {/* 中央はお金の流れの図（2026-11-18 yuito）。左右は分野と事業の画面で、幅の広い画面だけに出す */}
         <div className="relative -mt-28 grid items-end gap-4 px-4 sm:-mt-52 sm:px-8 md:grid-cols-4">
@@ -171,80 +207,152 @@ export function Landing() {
         </div>
       </header>
 
-      {/* やり方 */}
-      <section className="mt-28 sm:mt-40" aria-labelledby="how-h">
-        <Title size="h1" as="h2" id="how-h" className="text-center">
-          まちを選ぶだけ
+      {/* 2つの入口。同じ記録を、読むアプリと使う API で出していることを、冒頭のすぐ後で分けて見せる */}
+      <section className="mt-28 sm:mt-40" aria-labelledby="surfaces-h">
+        <Title size="h1" as="h2" id="surfaces-h" className="text-center">
+          同じ記録を、アプリと API で
         </Title>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-card">
-              <div className="p-6 pb-8">
-                <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-medium text-primary-foreground">{i + 1}</span>
-                <Title size="h3" className="mt-4">
-                  {s.title}
+        <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">風土記は、まちが決めたこと・進めている事業・議会で話されていることを、全国同じ形で記録しています。その記録を、読むためのアプリと、使うための API の2つで出しています。</p>
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          {SURFACES.map(({ id, icon: Icon, tag, title, who, body }) => (
+            <li key={id}>
+              <a href={`#${id}`} className="group flex h-full flex-col rounded-3xl border bg-background p-6 transition-colors duration-150 hover:border-primary hover:bg-accent motion-reduce:transition-none sm:p-8">
+                <span className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-primary">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="inline-block rounded-full border px-3 py-1 text-xs font-medium">{tag}</span>
+                </span>
+                <Title size="h2" as="h3" className="mt-6">
+                  {title}
                 </Title>
-                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{s.body}</p>
-              </div>
-              <div className="mt-auto px-6">
-                <Shot name={s.shot} width={780} height={880} alt={s.alt} className="overflow-hidden rounded-t-2xl border-x border-t bg-background px-5 pt-5" />
-              </div>
+                <span className="mt-1 text-sm text-muted-foreground">{who}</span>
+                <span className="mt-4 text-base leading-relaxed text-muted-foreground">{body}</span>
+                <span className="mt-6 inline-flex items-center gap-1 text-base font-medium text-primary">
+                  {tag}の章へ
+                  <ArrowDownIcon className="size-4" aria-hidden="true" />
+                </span>
+              </a>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      {/* できるようになること。色の面に実際の画面と操作の録画を載せ、左右を入れ替えて並べる */}
-      <section className="mt-28 grid gap-24 sm:mt-40 sm:gap-32" aria-label="風土記でできること">
-        <Feature tag="事業" title="税金がどの事業に回ったか、追える" body="税金や国・都からのお金が、福祉や教育に分かれ、一つ一つの事業に届くまでを、図と表でたどれます。">
-          <PhoneStage tone="paper">
-            <Clip src="/about/projects.mp4" poster="/about/projects-poster.webp" width={780} height={1520} label="品川区の事業の一覧で「保育」「学校」と入れて事業を絞り込む操作の録画" />
-          </PhoneStage>
-        </Feature>
-        <Feature
-          flip
-          tag="まち比べ"
-          title="隣のまちと比べられる"
-          body="1人あたりいくら使ったか、借金や貯金はどれくらいか。問いを選ぶと、まちごとの答えが地図に並びます。"
-          links={
-            // まち比べはサンプル（apps/samples）の頁なので、Void の Link で移らず読み直す
-            <a href="/compare" className={textLink}>
-              まち比べを開く
-              <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </a>
-          }
-        >
-          <PhoneStage tone="sakura">
-            <Clip src="/about/compare.mp4" poster="/about/compare-poster.webp" width={780} height={1520} label="まち比べで問いを「1人あたりの借金」「1人あたりの貯金」「福祉・子育ての割合」と替え、東京都のまちの地図の塗りが替わる操作の録画" />
-          </PhoneStage>
-        </Feature>
-        <Feature tag="出典" title="その数字が、資料のどこにあるか確かめられる" body="事業の予算・決算・事業評価から、自治体の資料のその頁を開けます。">
-          <SheetStage tone="kincha">
-            <div className="overflow-hidden rounded-2xl bg-background p-4 shadow-(--shadow-sheet) sm:p-6">
-              <Shot name="project" width={1190} height={600} alt="品川区「私立保育園費」の年度ごとの当初予算・決算・評価。どの額にも資料を開く印が付いている" />
-            </div>
-            <figure className="overflow-hidden rounded-2xl bg-page text-page-foreground shadow-(--shadow-sheet) sm:ml-12">
-              <div className="relative">
-                <img src="/home/origin.webp" width={2136} height={879} loading="lazy" decoding="async" className="block h-auto w-full" alt={`${origin.jurisdiction}の${origin.document} ${origin.page}頁の切り抜き。「${origin.name}」の使った額 ${yen(origin.amount)}`} />
-                <i className="absolute rounded-sm border-2 border-primary" style={markStyle} aria-hidden="true" />
+      {/* アプリの章: やり方 → 機能 → 困りごととの比べ */}
+      <section id="app" className="mt-28 scroll-mt-8 sm:mt-40" aria-labelledby="app-h">
+        <Chapter id="app" icon={DeviceMobileIcon} tag="アプリ" title="自分のまちを、読む" lead="fudoki.dev でまちを選ぶと、そのまちで何が決まり、何が始まるかが、事業や議会の論点ごとに分かります。分からないことは、その場で AI に聞けます。" />
+
+        {/* やり方 */}
+        <div className="mt-20 sm:mt-28">
+          <Title size="h1" as="h3" className="text-center">
+            まちを選ぶだけ
+          </Title>
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-card">
+                <div className="p-6 pb-8">
+                  <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-medium text-primary-foreground">{i + 1}</span>
+                  <Title size="h3" className="mt-4">
+                    {s.title}
+                  </Title>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{s.body}</p>
+                </div>
+                <div className="mt-auto px-6">
+                  <Shot name={s.shot} width={780} height={880} alt={s.alt} className="overflow-hidden rounded-t-2xl border-x border-t bg-background px-5 pt-5" />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* できるようになること。色の面に実際の画面と操作の録画を載せ、左右を入れ替えて並べる */}
+        <div className="mt-28 grid gap-24 sm:mt-40 sm:gap-32">
+          <Feature tag="事業" title="税金がどの事業に回ったか、追える" body="税金や国・都からのお金が、福祉や教育に分かれ、一つ一つの事業に届くまでを、図と表でたどれます。">
+            <PhoneStage tone="paper">
+              <Clip src="/about/projects.mp4" poster="/about/projects-poster.webp" width={780} height={1520} label="品川区の事業の一覧で「保育」「学校」と入れて事業を絞り込む操作の録画" />
+            </PhoneStage>
+          </Feature>
+          <Feature
+            flip
+            tag="まち比べ"
+            title="隣のまちと比べられる"
+            body="1人あたりいくら使ったか、借金や貯金はどれくらいか。問いを選ぶと、まちごとの答えが地図に並びます。"
+            links={
+              // まち比べはサンプル（apps/samples）の頁なので、Void の Link で移らず読み直す
+              <a href="/compare" className={textLink}>
+                まち比べを開く
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
+              </a>
+            }
+          >
+            <PhoneStage tone="sakura">
+              <Clip src="/about/compare.mp4" poster="/about/compare-poster.webp" width={780} height={1520} label="まち比べで問いを「1人あたりの借金」「1人あたりの貯金」「福祉・子育ての割合」と替え、東京都のまちの地図の塗りが替わる操作の録画" />
+            </PhoneStage>
+          </Feature>
+          <Feature tag="出典" title="その数字が、資料のどこにあるか確かめられる" body="事業の予算・決算・事業評価から、自治体の資料のその頁を開けます。">
+            <SheetStage tone="kincha">
+              <div className="overflow-hidden rounded-2xl bg-background p-4 shadow-(--shadow-sheet) sm:p-6">
+                <Shot name="project" width={1190} height={600} alt="品川区「私立保育園費」の年度ごとの当初予算・決算・評価。どの額にも資料を開く印が付いている" />
               </div>
-              <figcaption className="border-t px-4 py-3 text-xs">
-                {origin.jurisdiction} · {origin.document} {origin.page}頁
-              </figcaption>
-            </figure>
-          </SheetStage>
-        </Feature>
+              <figure className="overflow-hidden rounded-2xl bg-page text-page-foreground shadow-(--shadow-sheet) sm:ml-12">
+                <div className="relative">
+                  <img src="/home/origin.webp" width={2136} height={879} loading="lazy" decoding="async" className="block h-auto w-full" alt={`${origin.jurisdiction}の${origin.document} ${origin.page}頁の切り抜き。「${origin.name}」の使った額 ${yen(origin.amount)}`} />
+                  <i className="absolute rounded-sm border-2 border-primary" style={markStyle} aria-hidden="true" />
+                </div>
+                <figcaption className="border-t px-4 py-3 text-xs">
+                  {origin.jurisdiction} · {origin.document} {origin.page}頁
+                </figcaption>
+              </figure>
+            </SheetStage>
+          </Feature>
+        </div>
+
+        {/* 困りごとと、風土記で調べるときの比べ。暗い帯に置く */}
+        <div className="mt-28 rounded-3xl bg-night px-4 py-16 text-night-foreground sm:mt-40 sm:px-12 sm:py-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <Title size="h1" as="h3">
+              公開されているのに、読めない
+            </Title>
+            <p className="mt-4 text-base leading-relaxed">自治体の予算・決算は誰でも見られます。ただ、数百頁の PDF で、まちごとに書き方も違います。自分の暮らしに関わる事業を探すだけで、半日かかります。</p>
+          </div>
+          <div className="about-night-line mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border">
+            <div className="about-night-line hidden grid-cols-2 border-b text-sm font-medium sm:grid">
+              <p className="px-4 py-4 sm:px-6">風土記</p>
+              <p className="about-night-line border-l px-4 py-4 sm:px-6">予算書の PDF</p>
+            </div>
+            <ul className="about-night-line divide-y">
+              {COMPARE.map(([ours, theirs]) => (
+                <li key={ours} className="about-night-line grid py-2 text-base sm:grid-cols-2 sm:py-0">
+                  <p className="flex items-start gap-3 px-4 py-2 sm:px-6 sm:py-4">
+                    <CheckCircleIcon className="mt-1 size-5 shrink-0 text-kincha" aria-label="風土記" />
+                    {ours}
+                  </p>
+                  <p className="about-night-line about-night-dim flex items-start gap-3 px-4 py-2 sm:border-l sm:px-6 sm:py-4">
+                    <XCircleIcon className="mt-1 size-5 shrink-0" aria-label="予算書の PDF" />
+                    {theirs}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* API の章: AI につなぐ → REST・使える記録 → 条件 */}
+      <section id="api" className="mt-28 scroll-mt-8 sm:mt-40" aria-labelledby="api-h">
+        <Chapter id="api" icon={CodeIcon} tag="API" title="同じ記録を、自分の AI やサービスで使う" lead="アプリが読んでいるのと同じ記録を、MCP と REST で配っています。登録も API key も要りません。" />
+
+        <div className="mt-20 grid gap-24 sm:mt-28 sm:gap-32">
         <Feature
-          flip
-          tag="AI"
+          tag="MCP"
           title={
             <>
-              分からないことは、
+              いつもの AI から、
               <br />
-              そのまま聞ける
+              まちのことを聞ける
             </>
           }
-          body="「子育てにいくら使ってる？」と聞くと、風土記のデータから答えます。ChatGPT や Claude など、いつもの AI からも使えます。"
+          body="ChatGPT や Claude に風土記をつなぐと、「子育てにいくら使ってる？」のような問いに、風土記の記録から出典つきで答えます。"
           links={
             <>
               <a href={DOCS} target="_blank" rel="noopener" className={textLink}>
@@ -260,35 +368,32 @@ export function Landing() {
             </div>
           </SheetStage>
         </Feature>
-      </section>
-
-      {/* 困りごとと、風土記で調べるときの比べ。暗い帯に置く */}
-      <section className="mt-28 rounded-3xl bg-night px-4 py-16 text-night-foreground sm:mt-40 sm:px-12 sm:py-24" aria-labelledby="pain-h">
-        <div className="mx-auto max-w-2xl text-center">
-          <Title size="h1" as="h2" id="pain-h">
-            公開されているのに、読めない
-          </Title>
-          <p className="mt-4 text-base leading-relaxed">自治体の予算・決算は誰でも見られます。ただ、数百頁の PDF で、まちごとに書き方も違います。自分の暮らしに関わる事業を探すだけで、半日かかります。</p>
         </div>
-        <div className="about-night-line mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border">
-          <div className="about-night-line hidden grid-cols-2 border-b text-sm font-medium sm:grid">
-            <p className="px-4 py-4 sm:px-6">風土記</p>
-            <p className="about-night-line border-l px-4 py-4 sm:px-6">予算書の PDF</p>
-          </div>
-          <ul className="about-night-line divide-y">
-            {COMPARE.map(([ours, theirs]) => (
-              <li key={ours} className="about-night-line grid py-2 text-base sm:grid-cols-2 sm:py-0">
-                <p className="flex items-start gap-3 px-4 py-2 sm:px-6 sm:py-4">
-                  <CheckCircleIcon className="mt-1 size-5 shrink-0 text-kincha" aria-label="風土記" />
-                  {ours}
-                </p>
-                <p className="about-night-line about-night-dim flex items-start gap-3 px-4 py-2 sm:border-l sm:px-6 sm:py-4">
-                  <XCircleIcon className="mt-1 size-5 shrink-0" aria-label="予算書の PDF" />
-                  {theirs}
-                </p>
-              </li>
-            ))}
-          </ul>
+
+        <ul className="mt-20 grid gap-4 sm:mt-28 md:grid-cols-3">
+          {API_POINTS.map(({ icon: Icon, title, body, href }) => (
+            <li key={title} className="flex flex-col rounded-3xl bg-card p-6">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-background text-primary">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <Title size="h3" className="mt-4">
+                {title}
+              </Title>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{body}</p>
+              <a href={href} target="_blank" rel="noopener" className={cn(textLink, 'mt-4 md:mt-auto md:pt-4')}>
+                ドキュメント
+                <ArrowSquareOutIcon className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 rounded-3xl border p-6 sm:p-8">
+          <p className="text-sm text-muted-foreground">MCP サーバーの URL</p>
+          <p className="mt-2 font-mono text-base break-all">{MCP_URL}</p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            誰でも無料で使えます。製品やサービスに組み込むなど商用で使うときは、<a href={`${DOCS}/terms`} className="text-primary underline underline-offset-4">利用規約</a>の条件に従ってください。
+          </p>
         </div>
       </section>
 
@@ -365,6 +470,11 @@ export function Landing() {
           <ArrowRightIcon className="size-4" aria-hidden="true" />
         </Link>
         <p className="mt-4 text-sm">登録なし・無料</p>
+        <p className="mt-2 text-sm">
+          <a href={DOCS} target="_blank" rel="noopener" className="underline underline-offset-4">
+            API・MCP のドキュメント
+          </a>
+        </p>
       </section>
 
       <Footer />
