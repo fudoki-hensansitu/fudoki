@@ -136,6 +136,13 @@ describe('議会の論点', () => {
     expect(trend.items.map((i) => i.topic.topic_id)).toEqual([`${C}:t001`])
   })
 
+  test('preview のダミー（seeds/preview.sql）は今の表の形に入り、論点として読める', async () => {
+    sqlite.exec(readFileSync(join(import.meta.dir, '../seeds/preview.sql'), 'utf8'))
+    const topics = await listTopics(db, C)
+    expect(topics.map((t) => t.topic_id).sort()).toEqual([`${C}:t901`, `${C}:t902`, `${C}:t903`])
+    expect(topics.every((t) => t.members > 0)).toBe(true)
+  })
+
   test('話し手は議員を「議員」とフルネームにそろえ、区側は役職と名前に分ける', () => {
     expect(speakerOf('小栗委員', 'member', null)).toEqual({ role: '議員', name: '小栗' })
     expect(speakerOf('かみや副委員長', 'member', '神谷かみや')).toEqual({ role: '議員', name: '神谷かみや' })

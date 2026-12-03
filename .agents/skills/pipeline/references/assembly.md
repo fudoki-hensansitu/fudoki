@@ -32,7 +32,7 @@
 
 ## 論点に束ねる（`bun run --cwd apps/web assembly:topics`）
 
-- 論点は web の D1 に置く（ADR 0059）。script は `apps/web/scripts/assembly-topics/topics.py` で、会議録は api の D1 から読むだけ。本番では api の本番の D1 を読み、web の本番と preview の D1 の両方に書く。
+- 論点は web の D1 に置く（ADR 0059）。script は `apps/web/scripts/assembly-topics/topics.py` で、会議録は api の D1 から読むだけ。本番では api の本番の D1 を読み、web の本番の D1 にだけ書く。preview の D1 はダミー（`apps/web/seeds/preview.sql`）で、deploy-preview-web が入れ直す。
 - 会議録を足したら `ingest.py` の後に `--assign` を流す（web の D1 との差分だけを書く）。`ingest.py` と同時に流さない。会議録を取り直した（`--refetch`）ときも流す。区間に写した開催日・議員の名前・直後の区側の発言が古くなるため。
 - 名付けと傾向の文は API を使わず、流している手元の AI が書く。`--init`・`--grow` は下書きと材料を書き出して止まり、AI が `apps/web/scripts/assembly-topics/topics/<自治体コード>/topics-<日>.json` を埋める。傾向は `--trend` の材料から `apps/web/server/assembly/trends/<自治体コード>.json` に書き、`server/assembly/topics.ts` に import を足す。傾向の無い自治体の論点は D1 に書かない。
 - `--init` のやり直しは論点の ID が振り直されるので、yuito の合意を取ってから（`--redo`）。埋め込みに torch を使うので root の `--extra topics` で入れる（Linux は CPU 版。`assembly:topics` の script が付ける）。

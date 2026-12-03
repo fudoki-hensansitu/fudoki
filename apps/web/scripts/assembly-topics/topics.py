@@ -5,8 +5,9 @@
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --assign   # 論点と区間を web の D1 との差分だけ書く
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --grow     # 論点なしの区間だけで束ね、足す論点の下書きを書き出す
 
-会議録は api の D1（fudoki-api の assembly_*、pipeline/assembly/ingest.py が書く）から読むだけで、書くのは web の D1（fudoki-web と
-fudoki-web-preview の assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。`--local` は両方とも手元の D1（miniflare）を使う。
+会議録は api の D1（fudoki-api の assembly_*、pipeline/assembly/ingest.py が書く）から読むだけで、書くのは web の本番の D1（fudoki-web の
+assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。preview の D1 には seeds/preview.sql のダミーを入れ、ここからは書かない。
+`--local` は両方とも手元の D1（miniflare）を使う。
 
 流れ（設計は docs/prd/assembly-topics/dd.md の 2. と 8.）:
 1. `--init` が束ね、閾値を `topics/<自治体コード>/settings.json`、論点の下書きを `topics/<自治体コード>/topics-<束ねた日>.json`
@@ -50,9 +51,9 @@ TOPICS_DIR = HERE / 'topics'
 TRENDS_DIR = WEB / 'server/assembly/trends'
 TRENDS_TS = WEB / 'server/assembly/topics.ts'
 DOMAINS_TS = REPO / 'packages/fiscal/domains.ts'
-# 会議録を読む api の D1（fudoki-api）と、論点を書く web の D1（void.config.ts と同じ）
+# 会議録を読む api の D1（fudoki-api）と、論点を書く web の本番の D1（void.config.ts と同じ）。preview の D1 はダミー（seeds/preview.sql）
 API_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
-WEB_DATABASES = {'production': '760c7476-6e46-4b44-b174-1bfdd1b4f957', 'preview': '5b2c16b3-f008-4901-8660-2c66db3c714d'}
+WEB_DATABASE_ID = '760c7476-6e46-4b44-b174-1bfdd1b4f957'
 API_PERSIST_TO = REPO / 'apps/api/.cloudflare/state'
 WEB_PERSIST_TO = WEB / '.cloudflare/state'
 BATCH_INTERVAL_SECONDS = 2.0
@@ -657,8 +658,7 @@ def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool, move: bo
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--local', action='store_true', help='手元の D1（miniflare）を読み書きする。付けなければ api の本番の D1 を読み、web の本番と preview の D1 に書く')
-    parser.add_argument('--only', choices=sorted(WEB_DATABASES), help='本番で書く web の D1 を一つに絞る')
+    parser.add_argument('--local', action='store_true', help='手元の D1（miniflare）を読み書きする。付けなければ api の本番の D1 を読み、web の本番の D1 に書く')
     parser.add_argument('--api-persist-to', type=Path, default=API_PERSIST_TO, help='--local の api の D1 の状態の置き場')
     parser.add_argument('--web-persist-to', type=Path, default=WEB_PERSIST_TO, help='--local の web の D1 の状態の置き場')
     parser.add_argument('--jurisdiction', required=True, help='自治体コード（131024 中央区など）')
@@ -673,10 +673,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.local:
         api = D1(API_DATABASE_ID, local=True, persist_to=args.api_persist_to, name='api（手元）')
-        webs = [D1(WEB_DATABASES['production'], local=True, persist_to=args.web_persist_to, name='web（手元）')]
+        webs = [D1(WEB_DATABASE_ID, local=True, persist_to=args.web_persist_to, name='web（手元）')]
     else:
         api = D1(API_DATABASE_ID, name='fudoki-api')
-        webs = [D1(i, name=f'fudoki-web（{k}）') for k, i in WEB_DATABASES.items() if not args.only or k == args.only]
+        webs = [D1(WEB_DATABASE_ID, name='fudoki-web')]
     try:
         if args.init:
             init(api, args.jurisdiction, args.redo)

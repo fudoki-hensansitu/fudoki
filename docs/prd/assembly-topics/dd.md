@@ -6,7 +6,7 @@
 
 要件は [prd.md](./prd.md)。置き場は [ADR 0059](../../adr/0059-assembly-topics-in-web-d1.md)（[ADR 0056](../../adr/0056-assembly-topics-direct-to-d1.md) を置き換えた）。
 
-> **2026-12-03 の置き換え（ADR 0059）**: 論点の表（3.）は api の D1 から web の D1（`apps/web/migrations/0004_assembly_topics.sql`）に移り、api の集約 `topic` と論点の REST・MCP・RPC（5.）はやめた。論点の数字と流れは web の `server/assembly/topics.ts` が web の D1 から読み、流れの発言の本文だけを api の会議録の口（`get_assembly_meeting`）から読む。web は api の D1 と JOIN できないので、区間の行に開催日・議員の名前・直後の区側の発言の番号を写し、委員会の区側の印字を分ける本会議の役職を自治体ごとの行（`assembly_topic_minutes`）に写す。AI との会話の論点の tool は web の tool（`server/assembly/tools.ts`）。script は `apps/web/scripts/assembly-topics/topics.py`。以下の 3.〜5. の api の置き場・JOIN の書き方は当時の設計として残す。
+> **2026-12-03 の置き換え（ADR 0059）**: 論点の表（3.）は api の D1 から web の D1（`apps/web/migrations/0004_assembly_topics.sql`）に移り、api の集約 `topic` と論点の REST・MCP・RPC（5.）はやめた。論点の数字と流れは web の `server/assembly/topics.ts` が web の D1 から読み、流れの発言の本文だけを api の会議録の口（`get_assembly_meeting`）から読む。web は api の D1 と JOIN できないので、区間の行に開催日・議員の名前・直後の区側の発言の番号を写し、委員会の区側の印字を分ける本会議の役職を自治体ごとの行（`assembly_topic_minutes`）に写す。AI との会話の論点の tool は web の tool（`server/assembly/tools.ts`）。script は `apps/web/scripts/assembly-topics/topics.py` で、本番の論点は web の本番の D1 にだけ書く。preview の D1 には中央区の試しの論点（`apps/web/seeds/preview.sql`）を deploy-preview-web が入れ直す。以下の 3.〜5. の api の置き場・JOIN の書き方は当時の設計として残す。
 
 ## Summary
 
