@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
-import { TABLES, type ColumnSpec } from './shared/repository/columns'
+import { DIRECT_TABLES, TABLES, type ColumnSpec } from './shared/repository/columns'
+import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
 import { DIRECTIONS, DirectionCode } from './evaluation/domain'
 import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
 import { z } from 'zod'
@@ -25,7 +26,7 @@ const VIEWS: Record<string, readonly ColumnSpec[]> = {
   project: PROJECT_COLUMNS,
   project_year: PROJECT_YEAR_COLUMNS,
 }
-const columnsOfTable = (table: string) => VIEWS[table] ?? TABLES[table]!.columns
+const columnsOfTable = (table: string) => VIEWS[table] ?? (TABLES[table] ?? DIRECT_TABLES[table])!.columns
 
 const values = (table: string, column: string) => {
   const spec = columnsOfTable(table).find((c) => c.name === column)
@@ -102,6 +103,28 @@ describe('API の行の schema と表の列', () => {
         type: c.type,
         nullable: c.nullable !== false,
         ...(c.values || got.values ? { values: [...(c.values ?? [])].sort() } : {}),
+      })
+    }
+  })
+})
+
+// 会議録は表の列の一部を返す（取り直しの印・会議の ID・自治体コードは返さない列がある）。返す列は表と同じ型にする
+describe('会議録の行の schema と表の列', () => {
+  test.each([
+    ['assembly_meeting', shapeOf(PublicMeeting)],
+    ['assembly_speech', shapeOf(PublicSpeech)],
+    ['assembly_member', shapeOf(MemberRow)],
+  ] as const)('%s', (table, shape) => {
+    const columns = columnsOfTable(table)
+    for (const [name, schema] of Object.entries(shape)) {
+      const c = columns.find((x) => x.name === name)
+      expect(c, `${table}.${name}`).toBeDefined()
+      const got = describeColumn(schema)
+      expect({ column: name, ...got }).toEqual({
+        column: name,
+        type: c!.type,
+        nullable: c!.nullable !== false,
+        ...(c!.values || got.values ? { values: [...(c!.values ?? [])].sort() } : {}),
       })
     }
   })

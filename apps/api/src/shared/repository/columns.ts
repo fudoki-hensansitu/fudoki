@@ -62,10 +62,13 @@ function columnSpec(table: string, c: YmlColumn): ColumnSpec {
 const d1Nodes = (kind: 'synced' | 'direct') =>
   Object.values(YMLS).flatMap((doc) => (kind === 'synced' ? [...(doc.models ?? []), ...(doc.seeds ?? [])] : (doc.sources ?? []).flatMap((s) => s.tables))).filter((n) => n.config?.meta?.d1)
 
+const specOf = (n: YmlNode) => ({ primary_key: n.config!.meta!.d1!.primary_key, columns: (n.columns ?? []).map((c) => columnSpec(n.name, c)) })
+
 /** 同期が marts・seed から写す D1 の表（api が列の契約として引く表） */
-export const TABLES: Record<string, TableSpec> = Object.fromEntries(
-  d1Nodes('synced').map((n) => [n.name, { primary_key: n.config!.meta!.d1!.primary_key as string, columns: (n.columns ?? []).map((c) => columnSpec(n.name, c)) }])
-)
+export const TABLES: Record<string, TableSpec> = Object.fromEntries(d1Nodes('synced').map((n) => [n.name, specOf(n) as TableSpec]))
+
+/** dbt を通らず D1 に直接書く表（会議録など。models/d1/_sources.yml）。主キーは複数の列のことがある */
+export const DIRECT_TABLES: Record<string, { primary_key: string | string[]; columns: ColumnSpec[] }> = Object.fromEntries(d1Nodes('direct').map((n) => [n.name, specOf(n)]))
 
 /** 公開の口・一括の配布に出さない D1 の表と、その理由（meta.d1.private）。公開が既定（ADR 0058） */
 export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
@@ -181,7 +184,7 @@ export const nullableIf = (schema: z.ZodType, c: ColumnSpec) => (c.nullable === 
 
 /** 表の列をすべて引く SELECT の列の並び */
 export const selectListOf = (table: string) => selectList(TABLES[table]!.columns)
-export const columnsOf = (table: string) => TABLES[table]!.columns
+export const columnsOf = (table: string) => (TABLES[table] ?? DIRECT_TABLES[table])!.columns
 export const primaryKeyOf = (table: string) => TABLES[table]!.primary_key
 
 /** 指した科目の COFOG で絞るための列（initial_・settlement_ の科目ごと）。値は科目にだけあり、検索の中で科目から引く */
@@ -208,7 +211,7 @@ export const viewOf = (kind: FiscalTable['kind'], table: string, primaryKey: str
  * 列の集合・型・null の可否・accepted_values が yml と合うかは model.test.ts が照合する。
  */
 export function described<T extends z.ZodRawShape>(table: string | readonly ColumnSpec[], shape: T): T {
-  const columns = typeof table === 'string' ? TABLES[table]!.columns : table
+  const columns = typeof table === 'string' ? (TABLES[table] ?? DIRECT_TABLES[table])!.columns : table
   return Object.fromEntries(
     Object.entries(shape).map(([name, schema]) => [name, (schema as z.ZodType).describe(columns.find((c) => c.name === name)?.description ?? '')])
   ) as unknown as T

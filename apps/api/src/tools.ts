@@ -1,4 +1,5 @@
 // 公開の MCP の tool の一覧。公開の /mcp（app.ts）と、web のアシスタントの tool（web-ops.ts の assistantTools）が同じ並び・説明・schema を使う
+import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
 import { jurisdictionTools } from './jurisdiction/usecase'
@@ -27,4 +28,7 @@ export const tools: Tool[] = [
   topicTools.list,
   topicTools.get,
   topicTools.trend,
+  assemblyTools.listMeetings,
+  assemblyTools.getMeeting,
+  assemblyTools.listMembers,
 ]

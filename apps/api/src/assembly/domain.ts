@@ -1,5 +1,5 @@
 // 会議録の集約: 本会議・委員会の1回（会議）と、その発言を印字のまま持つ。取り込みは pipeline/assembly/ingest.py（ADR 0054）。
-// 操作は持たない（論点の集約 topic が読む）。
+// 会議録は公開の REST・MCP でそのまま配る（ADR 0058）。論点の集約 topic も読む。
 import { z } from 'zod'
 
 /** 発言。話し手は印字を役職と名前に分けたもの */
@@ -11,7 +11,11 @@ export const Speech = z.strictObject({
 })
 export type Speech = z.infer<typeof Speech>
 
-export type SpeakerKind = 'member' | 'chair' | 'official' | 'other'
+/** 会議の種類（dbt の accepted_values と同じ。model.test.ts が照合する） */
+export const MEETING_KINDS = ['plenary', 'budget', 'settlement', 'committee', 'special', 'steering'] as const
+/** 話し手の種類 */
+export const SPEAKER_KINDS = ['member', 'chair', 'official', 'other'] as const
+export type SpeakerKind = (typeof SPEAKER_KINDS)[number]
 
 /** 4月〜翌3月の年度（2025 は R7） */
 export function fiscalYearOf(heldOn: string): number {
