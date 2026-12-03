@@ -13,11 +13,11 @@ yuito 12-03「論点はd1へ移して会議録は配布したら良い」「議�
 ## Decision
 
 1. 会議録は api の公開の REST・MCP で配る（`/v1/assembly-meetings`・`/v1/assembly-meetings/{id}`・`/v1/assembly-members`、tool は `list_assembly_meetings`・`get_assembly_meeting`・`list_assembly_members`）
-2. 論点の表は web の D1 に置く。表は `apps/web/migrations/0004_assembly_topics.sql` で作る。本番の論点は本番の D1（fudoki-web）にだけ書き、preview の D1（fudoki-web-preview）には中央区の試しの論点3つ（`apps/web/seeds/preview.sql`）を deploy-preview-web が毎回入れ直す。api の論点の REST・MCP・RPC はやめる。api の D1 の元の表は、移し替えが読むので出さない表（`meta.d1.private`）として残し、web の本番で論点が出ることを確かめた後の PR で消す
+2. 論点の表は web の D1 に置く。表は `apps/web/migrations/0004_assembly_topics.sql` で作る。本番の論点は本番の D1（fudoki-web）にだけ書き、preview の D1（fudoki-web-preview）には中央区の試しの論点3つ（`apps/web/seeds/preview.sql`）を deploy-preview-web が毎回入れ直す。api の論点の REST・MCP・RPC はやめる。api の D1 の元の表は移し替えの後に消す（`apps/api/migrations/0007_drop_assembly_topics.sql`）
 3. web は api の D1 と JOIN できないので、論点の区間の行に開催日・議員の名前・直後の区側の発言の番号を写す。委員会の区側の印字を分ける本会議の役職は、自治体ごとの行（`assembly_topic_minutes`）に写す。数字（割合・議員の数）は web の D1 だけで出し、流れの発言の本文だけを会議録の口（`get_assembly_meeting`）から読む
 4. 論点を作る script（`topics.py`）と論点の名付け・傾向は `apps/web/scripts/assembly-topics/` と `apps/web/server/assembly/` に移す。会議録は api の D1 から読むだけで、書くのは web の D1 だけ。手元で人が流すこと、名前・要約・傾向を手元の AI が書いて Git に置くこと、区間のベクトルを手元のキャッシュにだけ置くことは ADR 0056 と変えない
 5. AI との会話の論点の tool（`list_assembly_topics`・`get_assembly_topic`・`get_assembly_trend`）は web の tool にする（[ADR 0053](0053-assistant-tools-without-mcp.md) の web の tool と同じ置き方）
-6. 移し替えは一度だけ `topics.py --move` で、api の D1 の区間をそのまま web の D1 に写す（振り直さない）。済んだら `--move` を消す
+6. 移し替えは一度だけ `topics.py --move` で、api の D1 の区間をそのまま web の D1 に写した（振り直さない。12-03 に9自治体の論点 719・区間 19,714 を写し、数が合った）。写し終えたので `--move` は消した
 
 ## Alternatives
 
@@ -27,7 +27,7 @@ yuito 12-03「論点はd1へ移して会議録は配布したら良い」「議�
 
 ## Consequences
 
-- 本番は、merge の前に web の本番の D1 に migration 0004 を当て、9自治体の `--move` を流す。merge の後の deploy-api と deploy-web の間は、古い web が消えた api の論点の操作を呼ぶ時間がある（ISR の写しが返る頁は影響を受けない）。元の表は残すので、`--move` が抜けていても流し直せる
+- 本番は、merge の前に web の本番の D1 に migration 0004 を当て、9自治体の `--move` を流す。merge の後の deploy-api と deploy-web の間は、古い web が消えた api の論点の操作を呼ぶ時間がある（ISR の写しが返る頁は影響を受けない）。写し終えた後に api の D1 の元の表を消したので、web の D1 の論点を作り直すときは `--assign` で振り直す（移した区間と全く同じにはならないことがある）
 - 会議録を足した後の `--assign` は web の本番にだけ書く。preview の頁はダミーの論点で形を確かめるだけで、本番の論点の中身は確かめられない。ダミーは区間の位置で本番の会議録を指すので、会議録を取り直して発言の番号がずれたら `seeds/preview.sql` を作り直す
 - 手元の論点のベクトルのキャッシュは `pipeline/.cache/assembly/` から `apps/web/.cache/assembly-topics/` に移る（移さなければ埋め込み直す）
 - 区間に写した値は、会議録を取り直したとき（`ingest.py --refetch`）に古くなりうる。`--assign` を流し直すと差分で直る
