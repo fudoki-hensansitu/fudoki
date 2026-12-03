@@ -1,14 +1,14 @@
 [tools]
-"npm:cf" = "1.0.0-beta.28"
-node = "24.22.1"
-bun = "1.3.14"
-duckdb = "1.5.5"
-python = "3.13.15"
-uv = "0.12.5"
+"npm:cf" = "1.0.0-rc.6"
+node = "24.22.3"
+bun = "1.4.5"
+duckdb = "1.5.6"
+python = "3.13.18"
+uv = "0.13.10"
 # Reads text PDFs (ingestion/lib/poppler.py). The script lets conda-forge's build find its CJK data.
-"conda:poppler" = { version = "26.10.0", postinstall = "python3 \"{{config_root}}/pipeline/scripts/fix_poppler_datadir.py\"" }
+"conda:poppler" = { version = "26.11.0", postinstall = "python3 \"{{config_root}}/pipeline/scripts/fix_poppler_datadir.py\"" }
 # workflow は release の発行元 workflow を固定する（mise 2026.9.2 以降で効く。CI の 2026.8.6 は無視するが、CI は fnox を使わない）
-fnox = { version = "1.46.0", workflow = "release.yml" }
+fnox = { version = "1.50.0", workflow = "release.yml" }
 
 [env]
 # secret ではない（dashboard の URL にも出る）。CI は GitHub secret から渡している。
