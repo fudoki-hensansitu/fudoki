@@ -1,9 +1,9 @@
-// 風土記について（/about）。利用者に風土記を知ってもらう LP。中身は marketingskills の copywriting の LP の型（できるようになること → 読むアプリと使う API の分け → やり方 → 機能 → 困りごととの比べ → 不安への答え → 呼びかけ）に沿う（2026-11-18 yuito）。
+// 風土記について（/about）。利用者に風土記を知ってもらう LP。中身は marketingskills の copywriting の LP の型（できるようになること → やり方 → 機能 → 困りごととの比べ → 不安への答え → 呼びかけ）に沿う（2026-11-18 yuito）。
 // 組み方は fluz.app/us の構成に倣う（2026-11-19 yuito）: 緑の面に中央の大見出し、面の縁にまたがる画面の絵、色の面に画面を載せて左右に振る機能の節、暗い帯の比べの表、色の面の呼びかけ。
 // 色・文字・余白は風土記の token と Title の段のまま。色の面（paper・sakura・kincha・ai・night）は読み物の絵の面としてだけ使う（DESIGN.md）。
 // 動くのは冒頭の絵の浮き上がりと、機能の節の録画だけ（見えている間だけ流し、動きを減らす設定では止める）
 import * as React from 'react'
-import { ArrowRightIcon, ArrowSquareOutIcon, ChartLineUpIcon, CheckCircleIcon, CodeIcon, DeviceMobileIcon, EnvelopeSimpleIcon, ScalesIcon, UsersThreeIcon, XCircleIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, ArrowSquareOutIcon, ChartLineUpIcon, CheckCircleIcon, EnvelopeSimpleIcon, ScalesIcon, UsersThreeIcon, XCircleIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
@@ -97,24 +97,6 @@ function Feature({ tag, title, body, links, flip, children }: { tag: string; tit
   )
 }
 
-/** 同じ記録の2つの出し方。アプリ（読む）と API（使う）を分けて書く（2026-12-03 yuito「api とアプリケーションを明確に分けて」） */
-const SURFACES = [
-  {
-    icon: DeviceMobileIcon,
-    tag: 'アプリ',
-    title: '読む',
-    who: '住んでいる人に',
-    body: 'まちを選ぶと、決まったことや進めている事業、議会の論点が読めます。ほかのまちと比べたり、分からないことを聞いたりもできます。',
-  },
-  {
-    icon: CodeIcon,
-    tag: 'API',
-    title: '使う',
-    who: 'つくる人・調べる人に',
-    body: '同じ記録を、出典つき・全国同じ形で取り出せます。REST・MCP・オープンデータで、自分のサービスに組み込んだり、ChatGPT や Claude につないだりできます。',
-  },
-] as const
-
 const STEPS = [
   { title: 'まちを選ぶ', body: '名前か、今いる場所から', shot: 'step-town', alt: 'ホームの「住んでいるまちを選ぶ」。まちの名前を入れる欄と「現在地から選ぶ」のボタン' },
   { title: '何にいくら使っているかを見る', body: 'その年の予算を分野ごとに、住民1人あたりの額で', shot: 'step-fields', alt: '品川区の予算の「何に使う？」。福祉・子育て 50.7%、教育 13.2% など、分野ごとの額と割合の棒' },
@@ -188,46 +170,6 @@ export function Landing() {
           </div>
         </div>
       </header>
-
-      {/* 読むアプリと使う API。同じ記録を2つの形で出していることを、冒頭のすぐ後で分けて見せる */}
-      <section className="mt-28 sm:mt-40" aria-labelledby="surfaces-h">
-        <div className="mx-auto max-w-2xl text-center">
-          <Title size="h1" as="h2" id="surfaces-h">
-            同じ記録を、アプリと API で
-          </Title>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">風土記は、まちが決めたこと・進めている事業・議会で話されていることを、全国同じ形で記録しています。その記録を、読むためのアプリと、使うための API の2つで出しています。</p>
-        </div>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
-          {SURFACES.map(({ icon: Icon, tag, title, who, body }) => (
-            <li key={tag} className="flex flex-col rounded-3xl bg-card p-6 sm:p-10">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-background text-primary">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="inline-block rounded-full border px-3 py-1 text-xs font-medium">{tag}</span>
-              </div>
-              <Title size="h2" as="h3" className="mt-6">
-                {title}
-              </Title>
-              <p className="mt-1 text-sm text-muted-foreground">{who}</p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{body}</p>
-              <div className="mt-6 pt-2 md:mt-auto">
-                {tag === 'アプリ' ? (
-                  <Link className={textLink} href={HOME_PATH}>
-                    うちのまちを見る
-                    <ArrowRightIcon className="size-4" aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <a href={DOCS} target="_blank" rel="noopener" className={textLink}>
-                    API のドキュメントを見る
-                    <ArrowSquareOutIcon className="size-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {/* やり方 */}
       <section className="mt-28 sm:mt-40" aria-labelledby="how-h">
