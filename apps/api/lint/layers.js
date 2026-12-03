@@ -5,6 +5,7 @@
 // SQL の文字列に書いた表の名前も見る: 集約・shared の中で、他の集約の表を FROM・JOIN に書けるのは query だけ。
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
+import { parse } from 'yaml'
 
 const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project', 'assembly', 'topic'])
 /** 下から上への順。routes と shared/http は同じ高さ */
@@ -13,15 +14,17 @@ const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'query', 'usecase', 'r
 const SHARED_LAYERS = new Set(['domain', 'repository', 'usecase', 'http'])
 /** domain が import してよい外部の module（型だけを持つ層にする） */
 const DOMAIN_PACKAGES = new Set(['zod'])
-/** shared/repository が読む生成物（pipeline の出力先なので path を動かさない） */
-const GENERATED = new Set(['columns.json'])
-
-/** D1 の表（pipeline の生成物 columns.json）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る */
-// 議会の表は pipeline の script が D1 に直接書くので columns.json に無い（migration 0006）
-const TABLE_NAMES = new Set([
-  ...Object.keys(JSON.parse(readFileSync(new URL('../src/columns.json', import.meta.url), 'utf8')).tables),
-  'assembly_meeting', 'assembly_speech', 'assembly_member', 'assembly_topic', 'assembly_topic_chunk',
-])
+/**
+ * D1 の表（dbt の yml の meta.d1 を持つ model・seed と、models/d1 の source。ADR 0058）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る。
+ * yml は shared/repository/columns.ts が import するものと同じものを読む
+ */
+const COLUMNS_TS = new URL('../src/shared/repository/columns.ts', import.meta.url)
+const TABLE_NAMES = new Set(
+  [...readFileSync(COLUMNS_TS, 'utf8').matchAll(/^import \w+Yml from '([^']+\.yml)'$/gm)].flatMap(([, path]) => {
+    const doc = parse(readFileSync(new URL(path, COLUMNS_TS), 'utf8'))
+    return [...(doc.models ?? []), ...(doc.seeds ?? []), ...(doc.sources ?? []).flatMap((s) => s.tables)].filter((n) => n.config?.meta?.d1).map((n) => n.name)
+  })
+)
 /** 表の持ち主の集約。表の名前が集約の名前か「集約_」で始まるものと、ここに挙げたもの。どれでもない表（fiscal_origin など）は shared */
 const TABLE_OWNERS = { fiscal_revenue_category: 'revenue', assembly_topic: 'topic', assembly_topic_chunk: 'topic' }
 const ownerOf = (table) => (TABLE_NAMES.has(table) ? (TABLE_OWNERS[table] ?? [...AGGREGATES].find((a) => table === a || table.startsWith(`${a}_`)) ?? null) : null)
@@ -50,7 +53,6 @@ function violation(from, to, spec, pkg) {
   }
   if (to.kind === 'outside') return from.kind === 'shared' ? null : `集約の外の相対 import（${spec}）は shared と root からだけにする`
   if (to.kind === 'root') {
-    if (from.kind === 'shared' && from.layer === 'repository' && GENERATED.has(to.name)) return null
     return `集約・shared は root（${spec}）を import しない。共通の部品は shared の層に置く`
   }
   if (to.kind === 'unplaced') return null // 置き場の決まっていないファイルは、そのファイルの lint で出る

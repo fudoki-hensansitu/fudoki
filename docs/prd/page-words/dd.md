@@ -90,15 +90,15 @@ flowchart LR
   index は `(sha256, page)`。`page_id` に unique の検査を付ける。タイトルと公式の URL は今と同じく `evaluation_origin`・`budget_proposal_origin` から引く。
 - 対象は D1 の `evaluation_origin`・`budget_proposal_origin` にある出典だけにする（marts で出典の表と結ぶ）。取り込みの宣言（`origins.json`）のある自治体の分だけになり、今の `source-text:save` の対象（選定の全件）より狭くなる。api の照合は今も D1 の出典の記録を要るので、アシスタントが読める範囲は変わらない。同じ sha256 が評価とプレスの両方にあるときは、sha256 ごとに1つにまとめる。
 - 1行は最大 12,000字×3バイトで約 36KB になり、`sync_d1.py` の1文の上限 `MAX_STATEMENT_BYTES`（60,000バイト。D1 の上限 100KB の内側）に収まる。
-- D1 に写すために手で直すもの: `serving/columns.py` の `MODELS`（marts の dir に `source` を足す）・`TABLES`・`PRIMARY_KEYS`、`serving/sync_d1.py` の `TABLE_ORDER`、表と索引の migration（`apps/api/migrations`、ADR 0057）。そのうえで `serving:columns` が `columns.json` を作り直し、`serving:sync` がほかの表と同じく差分で D1 に写す。
+- D1 に写すために手で直すもの: marts の `_models.yml` の `config.meta.d1`（主キーと、出さない理由の `private`）と列の `data_type`（ADR 0058）、`serving/sync_d1.py` の `TABLE_ORDER`、表と索引の migration（`apps/api/migrations`、ADR 0057）。そのうえで `serving:sync` がほかの表と同じく差分で D1 に写す。
 - 差分の同期は D1 の行を全列読み戻して比べ、1回の呼び出しで `READ_ROWS_PER_CALL`（4,000行）を読む。頁の文字では1回が百MB を超えうるので、`sync_d1.py` で表ごとに読み戻す行数を変えられるようにし、`source_page_text` は1回が数MB に収まる行数にする。
 
 ### api の公開と内部の区別
 
-公開か内部かは api のインターフェースだけが知る。D1・marts・`columns.json` には公開・内部の区別を持たせない。
+api の D1 は公開が既定で、`source_page_text` は dbt の yml（`meta.d1.private`）で出さない表と宣言する（ADR 0058。2026-12-03 までは区別を D1 に持たせなかった）。
 
 - 公開の REST・MCP は、route・tool ごとに読む表を名前で指している（`columns.ts`）。`source_page_text` を読むのは内部の RPC（`source-pages.ts`）だけにする。表名の定数は `columns.ts` に置かず、`source-pages.ts` に書く。
-- 区別は apps/api の試験で守る。`src` の本番の `.ts`（`*.test.ts`・`testing.ts`・`gen/` を除く）のうち、`source_page_text` の表名を含むのが `source-pages.ts` だけであることと、`columns.json` の全部の表をなめるコードが本番に無いことを確かめる。
+- 区別は apps/api の試験で守る。`src` の本番の `.ts`（`*.test.ts`・`testing.ts`・`gen/` を除く）のうち、出さない表の名前を含むのが決めたモジュール（`source_page_text` は `source-pages.ts`）だけであることと、表の全部をなめるコードが本番に無いことを確かめる。
 - `readSourcePage` は R2 の代わりに D1 の `source_page_text` を `(sha256, page)` で引き、`page_count` は `max(page)` で引く。出典の照合（`evaluation_origin`・`budget_proposal_origin`）は今のまま。本文は marts で切ってあるので、`truncated` は api で数え直さず D1 の列をそのまま返す。
 - R2 の binding `SOURCE_TEXT` と `SourceTextBucket` の型は消す。`pipeline/verify/boundaries.ts` に、api が R2 の binding を持たないことの検査を足す。web の `read_source_page` と Service Binding は変えない。
 
@@ -113,7 +113,7 @@ flowchart LR
 
 ## Cross-Cutting Concerns
 
-- 利用条件: 頁の文字は資料の文章そのもの。公開の REST・MCP・画面に出さない。marts や `columns.json` からまとめて書き出す配布（自治体別 CSV・Fiscal Data Package）を作るときは、この表を入れない。
+- 利用条件: 頁の文字は資料の文章そのもの。公開の REST・MCP・画面に出さない。marts や D1 の表の宣言からまとめて書き出す配布（自治体別 CSV・Fiscal Data Package）を作るときは、この表を入れない。
 - 容量: 今の source-text は全 4,245件で 402MB（中央値 25KB）で、予算書・決算書の分を含む。D1 に写す前に、評価・プレスだけの合計と今の D1 の大きさを測る。
 - D1 の書き込み: D1 は書いた行の数（index の分を含む）で数える。対象を最大の 1,674件、平均50頁とすると約8万頁、index 込みで20万行前後。Workers Paid の込み枠（月 5,000万行）の 0.5% 程度で、以降は `serving:sync` の差分だけ。本番 D1 への書き込みは確認を取ってから。
 - Poppler の版: 語は版で変わるので、取り込みと頁の文字は mise で固定した版を確かめる（`ingestion/lib/poppler.py` の `require`）。

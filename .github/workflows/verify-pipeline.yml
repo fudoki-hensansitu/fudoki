@@ -5,8 +5,8 @@ on:
     paths:
       - pipeline/**
       - packages/**
-      # 列の契約（serving/columns_test.py）が読む
-      - apps/api/src/columns.json
+      # 表の契約の検査（serving/contract_test.py）が migration を当てて yml と照合する
+      - apps/api/migrations/**
       - docs/adr/**
       - package.json
       - bun.lock

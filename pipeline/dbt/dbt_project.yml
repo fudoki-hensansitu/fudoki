@@ -15,3 +15,9 @@ models:
       +materialized: table
     marts:
       +materialized: table
+
+data_tests:
+  fudoki:
+    # models/d1/_sources.yml は D1 に直接書く表の宣言で、warehouse に表が無い。列の検査は宣言（null の可否・値の集合）として持ち、流さない
+    d1:
+      +enabled: false

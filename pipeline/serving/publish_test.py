@@ -37,7 +37,6 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/ingestion/project/origins.json',
             'pipeline/serving/sync_d1.py',
             'packages/jurisdictions/src/index.ts',
-            'apps/api/src/columns.json',
             'uv.lock',
             'pyproject.toml',
             'mise.toml',

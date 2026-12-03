@@ -7,7 +7,7 @@
 
 行の差分だけを書く（ADR 0040）。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
 表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない（ADR 0057）。
-1. 表ごとに D1 の列（名前・型・主キー）を columns.json と比べる。表が無い・列が違う表があれば、何も書かずに止める
+1. 表ごとに D1 の列（名前・型・主キー）を dbt の yml（serving/contract.py）と比べる。表が無い・列が違う表があれば、何も書かずに止める
    （migration を当てて、無ければ足して当ててから流し直す）。索引は比べない。
 2. 主キーの範囲（warehouse の主キー順に RANGE_ROWS 行ずつ）ごとに D1 の行を読み、warehouse の同じ範囲と
    主キーで突き合わせて全列を比べ、消す行と書く行を決める。
@@ -29,7 +29,7 @@ D1 では、親の値の集合を手元で作って列の索引で読み（`SCOP
 
 前提:
 - 書き込むのはこの script だけで、同時に2つ以上実行しない（同じ行を2つの同期が書き合う）。
-- 写す列は `apps/api/src/columns.json`（serving:columns）が正。warehouse と食い違えば止まる。D1 の表と索引は migration が作る。
+- 写す表と列は dbt の yml（`config.meta.d1` を持つ marts の model・seed、serving/contract.py）が正。warehouse と食い違えば止まる。D1 の表と索引は migration が作る。
 - D1 の上限（1文の SQL 100KB）を守るため、行は表ごとに流し、全行を一度にメモリへ載せない。
   値は SQL の literal に埋め込む（D1 の REST は params に NULL を渡せない）。boolean は 0/1。
 - 主キーの範囲は DuckDB と SQLite で同じ式（`>=`・`<` の文字列比較）で切る。主キーは sha の hex なので両者の順序は一致する。
@@ -57,7 +57,7 @@ from typing import Any, Callable, Iterator, Sequence
 
 import duckdb
 
-from serving import columns as contract
+from serving import contract
 
 LOCAL_PERSIST_TO = contract.PIPELINE.parent / 'apps/api/.cloudflare/state'
 LOCAL_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
@@ -80,7 +80,7 @@ READ_ROWS_BY_TABLE = {'source_page_text': 200}
 # delete の1文に入れる主キーの数
 DELETE_KEYS_PER_STATEMENT = 500
 
-# 写しが D1 と同じかを確かめる印を置く表（D1 の中だけに置き、columns.json の表ではない）
+# 写しが D1 と同じかを確かめる印を置く表（D1 の中だけに置き、yml の source に運用の表として宣言する）
 SYNC_STATE = 'sync_state'
 SNAPSHOT_KEY = 'snapshot'
 # 写しを attach する名前
@@ -108,7 +108,7 @@ LEGACY_TABLES = ['fiscal_expenditure_subject', 'fiscal_expenditure_detail', 'fis
                  # 歳出・歳入で共有する fiscal_origin へ改名した（docs/prd/fiscal-revenue/dd.md）
                  'expenditure_origin']
 
-Table = dict  # columns.json の1表
+Table = dict  # contract.load() の1表
 
 
 def literal(value: Any) -> str:
@@ -368,7 +368,7 @@ def schema_statements(names: Sequence[str]) -> list[dict]:
 
 
 def schema_matches(spec: Table, columns: list[list]) -> bool:
-    """D1 の表の列（名前・型・主キー）が columns.json と同じか。表が無ければ columns は空。索引は migration が決めるので比べない。"""
+    """D1 の表の列（名前・型・主キー）が yml と同じか。表が無ければ columns は空。索引は migration が決めるので比べない。"""
     want = [[c['name'], contract.SQL_TYPES[c['type']], 1 if c['name'] == spec['primary_key'] else 0] for c in spec['columns']]
     got = [[n, (t or '').lower(), 1 if pk else 0] for n, t, pk in columns]
     return got == want
@@ -380,7 +380,7 @@ def ordered(tables: dict[str, Table]) -> list[str]:
 
 
 def read_schemas(d1: D1, tables: dict[str, Table]) -> tuple[list[str], dict[str, int]]:
-    """列が columns.json と違う（表が無い）表と、表ごとの索引の数（書き込み行数の見積もりに使う）。"""
+    """列が yml と違う（表が無い）表と、表ごとの索引の数（書き込み行数の見積もりに使う）。"""
     results = d1.batch(schema_statements(ordered(tables)))
     indexes: dict[str, int] = {}
     for tbl, _ in results[-1]['results']['rows']:
@@ -390,10 +390,10 @@ def read_schemas(d1: D1, tables: dict[str, Table]) -> tuple[list[str], dict[str,
 
 
 def check_schemas(d1: D1, tables: dict[str, Table], log: Callable[[str], None]) -> dict[str, int] | None:
-    """D1 の列が columns.json と同じなら表ごとの索引の数を、違えば理由を出して None を返す。"""
+    """D1 の列が yml と同じなら表ごとの索引の数を、違えば理由を出して None を返す。"""
     wrong, indexes = read_schemas(d1, tables)
     for name in wrong:
-        log(f'{name}: D1 の列が columns.json と違う（表が無い・列・型・主キー）。当たっていない migration があれば `cf d1 migrations apply <db> --dir apps/api/migrations`（手元は --local）で当て、columns.json の変更なら apps/api/migrations に migration を足して当ててから流し直す')
+        log(f'{name}: D1 の列が dbt の yml と違う（表が無い・列・型・主キー）。当たっていない migration があれば `cf d1 migrations apply <db> --dir apps/api/migrations`（手元は --local）で当て、yml の列の変更なら apps/api/migrations に migration を足して当ててから流し直す')
     return None if wrong else indexes
 
 
@@ -631,7 +631,7 @@ def spec_json(spec: Table) -> str:
 class Snapshot:
     """写しの file と、それが D1 の今の中身と同じか（D1 の印と写しの印が一致するか）。
 
-    all_tables は columns.json の全表。写しは全表がそろい、表の定義が columns.json と同じときだけ、次の同期の写しの元にできる。
+    all_tables は yml で D1 に写すと宣言した全表。写しは全表がそろい、表の定義が yml と同じときだけ、次の同期の写しの元にできる。
     """
 
     def __init__(self, path: Path, all_tables: dict[str, Table], verify_all: bool = False):
@@ -747,12 +747,12 @@ def sync(d1: D1 | None, warehouse: Path, dry_run: bool, jurisdictions: Sequence[
     con = open_warehouse(warehouse)
     snapshot = Snapshot(snapshot_path, tables, verify_all) if snapshot_path and d1 and not dry_run else None
     try:
-        if contract.build(contract.warehouse_columns(warehouse, con)) != {'tables': tables}:
-            raise SystemExit('columns.json が warehouse と食い違う。serving:columns で書き直す')
+        if mismatches := contract.warehouse_mismatches(con, tables):
+            raise SystemExit('dbt の yml（列・data_type）が warehouse と食い違う。marts の _models.yml を直す\n' + '\n'.join(mismatches))
         if only:
             unknown = sorted(set(only) - tables.keys())
             if unknown:
-                raise SystemExit(f'columns.json に無い表: {", ".join(unknown)}')
+                raise SystemExit(f'yml で D1 に写すと宣言していない表: {", ".join(unknown)}')
             tables = {name: spec for name, spec in tables.items() if name in only}
         if snapshot:
             snapshot.attach(con)

@@ -37,7 +37,7 @@
 - 型は API の interface なので api の中に置く。（[ADR 0055](../../adr/0055-api-layers-per-aggregate.md) で、集約の dir は `domain.ts`・`repository.ts`・`usecase.ts`・`routes.ts` に分けた。以下の `model.ts` の記述は当時のもの）各集約の dir の `model.ts` に、zod の schema と、そこから導く TS の型を置く。ドメインの型（集約の全体）と、API の応答の型（`ExpenditureSummary`・`EvaluationSummary` などの部分）を同じ file に並べる。共通の値（出典・年度・円・自治体コード）は `apps/api/src/shared/model.ts`。web は `@fudoki/api` の exports から型を import する（package を増やさない）。
 - `model.ts` は副作用・I/O を持たない（zod と型だけ）。web が import しても Worker の処理を引き込まないようにする。
 - 既存の `@fudoki/fiscal`（COFOG・節のマスタ）と `@fudoki/jurisdictions`（自治体の registry）はマスタとして残し、`model.ts` から参照する。
-- 列の説明の正は dbt の `_models.yml`（→ `columns.json`）の1つにする。zod の schema は列の説明を `columns.json` から引いて `.describe()` に付ける。型と `_models.yml` の照合（列の集合・nullable・accepted_values）は、warehouse を使わず yml と TS を突き合わせる静的な検査にし、CI の verify で回す。
+- 列の説明の正は dbt の `_models.yml` の1つにする（2026-12-03 から api が yml をそのまま読む。ADR 0058）。zod の schema は列の説明を yml から引いて `.describe()` に付ける。型と `_models.yml` の照合（列の集合・nullable・accepted_values）は、warehouse を使わず yml と TS を突き合わせる静的な検査にし、CI の verify で回す。
 - web が Hono RPC で公開 API を呼ぶ記述は [ADR 0044](../../adr/0044-separate-web-and-public-api.md) で置き換えた（2026-11-13）。web は api の内部の RPC を使う。
 - api の各集約の dir は `model.ts`（zod の schema と型）・`routes.ts`（Hono の route）・`tools.ts`（MCP の tool）・`queries.ts`（SQL）・`assemble.ts`（D1 の行から応答の型を組み立てる）を持つ。REST は `@hono/zod-openapi` の `createRoute` と `.openapi()` を集約ごとに書き下ろし、`app.route()` でまとめて `AppType` を export する（今は操作の一覧からループで登録しているので型が外に出ない）。web は内部の RPC（entrypoint `Web`）で、MCP の tool と同じ名前・schema の操作を呼ぶ。MCP の tool は同じ zod の schema と `queries.ts` を使って登録する。1つの schema から REST・OpenAPI・MCP の tool・web の型が出る。検索の共通部品（`search.ts` の where の組み立て・上限）と、3つの出典の表を `sha256`・`origin_id` で引く照会は `apps/api/src/shared/` に置く。
 
@@ -106,9 +106,9 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 
 - `get_expenditure_line` は `line`（`kind` が `subject` か `detail` の union。列は表の行のまま）・`child_subjects`（科目のときの子の科目）・`details`（科目なら直下、内訳なら子を breakdown ごとに。ページ）・`locations`・`origins` を返す。科目と内訳の取得を1つにし、View の drill（行を押して直下を開く）を1回の呼び出しで描けるようにした。`locations` は表の行（`kind` と頁・枠・行番号の列）のままにし、ドメインの `Location` の union には組み直さない（View の出典の表示がこの列を読む）。
 - 自治体の一覧の行は要約（人口の推移・収録範囲・事業評価と予算案の ID と年度。`evaluations`・`budget_proposals` が `{evaluation_id|budget_proposal_id, fiscal_year}` の配列で、`get_evaluation`・`get_budget_proposal` に渡す ID をここで引ける）にし、会計ごとの出典は `GET /v1/jurisdictions/{jurisdiction_code}` だけが返す（今の `view=FULL` はなくす）。MCP には一覧だけを出す（出典は検索の結果の `origins` に載る）。
-- API の行の schema（`SubjectRow` など）は zod で列ごとに手で書き、説明だけを `columns.json` から付ける（`described`）。列の集合・型・null の可否・accepted_values が `columns.json` と合うかは `model.test.ts` で照合する。
+- API の行の schema（`SubjectRow` など）は zod で列ごとに手で書き、説明だけを dbt の yml から付ける（`described`）。列の集合・型・null の可否・accepted_values が yml と合うかは `model.test.ts` で照合する。
 - `get` は応答の型（`model.ts` の部分の型）で検査してから返し、OpenAPI と MCP の出力 schema もその schema から作る。1回の応答が CPU の上限（200ms）と D1 の行数に収まるよう、子が多いもの（事業評価のシート、品川で年652枚）はページにする。歳出の根を丸ごと返す `get` は作らない（1つの根の内訳が最大9,300行）。
-- `search` は今の構造化 JSON の入力（必須の条件・where・order_by・ページ）を共通の部品で受ける。応答は平らな行で、行の列は `columns.json` の契約のまま。列の説明は入力・出力の schema に `.describe()` で付け、足し方の決まり（今の `sum_rules`）はその tool の description に書く。列の説明を返すだけの操作（今の `describe_expenditure_columns`）は作らない。
+- `search` は今の構造化 JSON の入力（必須の条件・where・order_by・ページ）を共通の部品で受ける。応答は平らな行で、行の列は dbt の yml の契約のまま。列の説明は入力・出力の schema に `.describe()` で付け、足し方の決まり（今の `sum_rules`）はその tool の description に書く。列の説明を返すだけの操作（今の `describe_expenditure_columns`）は作らない。
 - 事業評価・予算案の `get` も歳出と同じく表の行のまま返す（`EvaluationOutput` は `evaluation`・`sheets`（ページ）・`origins`、`SheetOutput` は `sheet`・`indicators`・`indicator_values`・`origins`、`BudgetProposalOutput` は `budget_proposal`・`measures`（1,000 件まで）・`origins`）。ドメインの型（`Evaluation` など）には組み直さない。
 - kill switch・流量・入力の上限は今の仕組みを全操作に掛ける。
 - MCP Apps の View（`apps/api/ui/`）は tool 名と応答の形で描き方を決めている（`ui/types.ts` の `toolFor`、`render_expenditure_view`、`bridge.ts`。web の `VIEW_TOOLS` と View の中継は ADR 0053 でやめた）。新しい tool 名に付け替え、`src/gen/view.ts` を作り直す。`render_expenditure_view` は名前を残す。

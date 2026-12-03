@@ -2,17 +2,22 @@ version: 2
 models:
 - name: expenditure_subject
   description: 歳出の科目の表。一つの資料（自治体・年度・資料区分・会計）の款・項・目の印字と、印字の無い款・項を子の和で補った値。同じ資料で level を一つに絞るか末端（子の無い科目）の行を足すと総額。自治体・年度・会計は根 expenditure に、所属する款・項・目と子の有無は持たず親を辿って求める（ADR 0047）。目より下は expenditure_detail、印字の位置は expenditure_location。
+  config:
+    meta: {d1: {primary_key: subject_id}}
   columns:
   - name: subject_id
+    data_type: varchar
     description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
     data_tests:
     - not_null
     - unique
   - name: node_key
+    data_type: varchar
     description: 今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。
     data_tests: &id001
     - not_null
   - name: parent_subject_id
+    data_type: varchar
     description: 親の科目（款は NULL）。
     data_tests:
     - relationships:
@@ -20,6 +25,7 @@ models:
           to: ref('expenditure_subject')
           field: subject_id
   - name: expenditure_id
+    data_type: varchar
     description: 歳出の根（自治体・年度・資料区分・補正号・会計）の ID。expenditure の expenditure_id。
     data_tests:
     - not_null
@@ -28,6 +34,7 @@ models:
           to: ref('expenditure')
           field: expenditure_id
   - name: level
+    data_type: varchar
     description: 科目の段（款・項・目）。足すときは同じ資料で一つの段か末端に絞る。
     data_tests:
     - not_null
@@ -38,17 +45,22 @@ models:
           - 項
           - 目
   - name: code
+    data_type: varchar
     description: 出典の番号をNFKC・前後trimした値。番号がない段はNULL。
   - name: name
+    data_type: varchar
     description: 出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。
     data_tests: &id002
     - not_null
   - name: amount_yen
+    data_type: bigint
     description: 資料区分の金額（円）。決算（根の document_kind = settlement）は支出済額、当初予算（initial）は当初予算額。出典の金額を円換算し、見出しの対応を適用する。立川の繰越内訳は支出済額＋本年度支出額。当初予算 CSV の親と、款・項の金額を印字しない資料の款・項は子の和で、印字ではない。出典で空欄の末端（決算で支出の無い予備費、その年度に廃した目の括弧書きなど）は 0。
     data_tests: *id001
   - name: cofog_status
+    data_type: varchar
     description: 風土記の判断。目だけにassigned・tentative・unclassifiable・out-of-scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。
   - name: cofog_code
+    data_type: varchar
     description: 風土記が目に割り当てたCOFOGコード。一つのコードだけを持ち、上位は前方一致で求める。assigned・tentativeのときだけ値を持つ。
     data_tests:
     - relationships:
@@ -56,12 +68,15 @@ models:
           to: ref('cofog_master')
           field: cofog_code
   - name: is_interfund_transfer
+    data_type: boolean
     description: 会計間の繰出の印。科目の目で名称が「<会計名>繰出金」の形のものと、科目以外の軸で名称が「繰出金」または「<会計名>繰出金」のもの（法定の節・備考や説明の内訳）に付ける。節・備考の同名でも会計で終わらない内訳（例：保険基盤安定繰出金）は一会計の中の法定の負担で移転ではないため含まない。印は枝の最も上だけに付け、同じ目の下で節と備考の両方には付けない（節が優先）。節の軸が無い自治体は備考・説明の軸で拾う（131041）。節も備考も無い自治体（132012）は拾えない。印は網羅ではない。印の付いた金額はそのまま足せる（二重なし）。金額の消去はしない（ADR 0023）。
     data_tests: &id003
     - not_null
   - name: interfund_transfer_to
+    data_type: varchar
     description: 繰出の受け手の会計の種類（account_kind_map で引く）。受け手が未収録でも付ける。名称末尾の【所管課】を除き、自身・祖先に印字された会計名で特定する。送り出す会計自身の種類を示す祖先名は使わない。受け手不明の節は、同じ目の備考・説明の一つの軸にある所管課付きの繰出内訳が節の全額と一致し、受け手の種類が一つに定まる場合も特定する。全額と1種類を確認できる軸が複数ある場合も、種類が一致するときだけ特定する。既存の受け手別内訳の印はその位置を維持する。いずれの根拠でも特定できなければNULL（「特別会計」とだけ印字された受け手は「不明」）。
   - name: origin_id
+    data_type: varchar
     description: 出典選定のファイルを指すSHA由来のID。
     data_tests:
     - not_null
@@ -71,16 +86,21 @@ models:
           field: origin_id
 - name: expenditure_detail
   description: 歳出の内訳の表。科目の下の印字（事業・節・その他の分け方の枝）。同じ科目・同じ breakdown の depth = 1 の行を足すと科目の額になる。分け方・深さを混ぜて足さない。根の値・所属する款・項・目・子の有無は持たない（ADR 0047）。
+  config:
+    meta: {d1: {primary_key: detail_id}}
   columns:
   - name: detail_id
+    data_type: varchar
     description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
     data_tests:
     - not_null
     - unique
   - name: node_key
+    data_type: varchar
     description: 今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。
     data_tests: *id001
   - name: parent_detail_id
+    data_type: varchar
     description: 親の内訳。枝の根（科目の直下）は NULL。
     data_tests:
     - relationships:
@@ -88,6 +108,7 @@ models:
           to: ref('expenditure_detail')
           field: detail_id
   - name: subject_id
+    data_type: varchar
     description: 枝が属する科目（ほぼ目。目の無い項や、項の直下に付く内訳もある）。
     data_tests:
     - not_null
@@ -96,6 +117,7 @@ models:
           to: ref('expenditure_subject')
           field: subject_id
   - name: expenditure_id
+    data_type: varchar
     description: 歳出の根（自治体・年度・資料区分・補正号・会計）の ID。expenditure の expenditure_id。
     data_tests:
     - not_null
@@ -104,6 +126,7 @@ models:
           to: ref('expenditure')
           field: expenditure_id
   - name: breakdown
+    data_type: varchar
     description: 風土記の判断。枝の分け方（事業・節・その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。
     data_tests:
     - not_null
@@ -114,24 +137,32 @@ models:
           - 節
           - その他
   - name: source_heading
+    data_type: varchar
     description: 出典の見出し（備考・説明・節・細節など）。CSV は科目。
     data_tests: *id001
   - name: node_kind
+    data_type: varchar
     description: 段の名前（内訳1・事項・節・細々節・細目など）。科目の軸の深さ以外は印字見出し、なければ内訳＋深さ（ADR 0025）。
     data_tests: *id001
   - name: depth
+    data_type: bigint
     description: 科目の直下を 1 とする深さ。
     data_tests: *id001
   - name: code
+    data_type: varchar
     description: 出典の番号をNFKC・前後trimした値。番号がない段はNULL。
   - name: name
+    data_type: varchar
     description: 出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。
     data_tests: *id002
   - name: department
+    data_type: varchar
     description: 名称の最後の【…】の中身（所管課。後ろに「13人」などの注記が続くこともある）。【】が無く末尾が [] のときは、中身が課・部・局・室・所・係・センター・委員会・館で終わるものを所管課とする（中央区・八王子など。[1人分]・[84カ所] のような数を含む注記は外す）。印字からの機械的な切り出しで、無ければ NULL。
   - name: amount_yen
+    data_type: bigint
     description: 資料区分の金額（円）。決算（根の document_kind = settlement）は支出済額、当初予算（initial）は当初予算額。出典の金額を円換算し、見出しの対応を適用する。立川の繰越内訳は支出済額＋本年度支出額。当初予算 CSV の親は子の和の集計で印字ではない。印字がない段は NULL。 金額を欠く行があると depth = 1 の和は科目の額と閉じない。
   - name: expenditure_setsu_id
+    data_type: varchar
     description: 節の軸のノードの法定の節の ID（setsu-master の expenditure_setsu_id。年度に合う定義を選ぶ）。節以外の軸は NULL。備考・事業説明の中の節の見出しは軸が違うため今回の範囲外とした。
     data_tests:
     - relationships:
@@ -139,11 +170,14 @@ models:
           to: ref('setsu_master')
           field: expenditure_setsu_id
   - name: is_interfund_transfer
+    data_type: boolean
     description: 会計間の繰出の印。科目の目で名称が「<会計名>繰出金」の形のものと、科目以外の軸で名称が「繰出金」または「<会計名>繰出金」のもの（法定の節・備考や説明の内訳）に付ける。節・備考の同名でも会計で終わらない内訳（例：保険基盤安定繰出金）は一会計の中の法定の負担で移転ではないため含まない。印は枝の最も上だけに付け、同じ目の下で節と備考の両方には付けない（節が優先）。節の軸が無い自治体は備考・説明の軸で拾う（131041）。節も備考も無い自治体（132012）は拾えない。印は網羅ではない。印の付いた金額はそのまま足せる（二重なし）。金額の消去はしない（ADR 0023）。
     data_tests: *id003
   - name: interfund_transfer_to
+    data_type: varchar
     description: 繰出の受け手の会計の種類（account_kind_map で引く）。受け手が未収録でも付ける。名称末尾の【所管課】を除き、自身・祖先に印字された会計名で特定する。送り出す会計自身の種類を示す祖先名は使わない。受け手不明の節は、同じ目の備考・説明の一つの軸にある所管課付きの繰出内訳が節の全額と一致し、受け手の種類が一つに定まる場合も特定する。全額と1種類を確認できる軸が複数ある場合も、種類が一致するときだけ特定する。既存の受け手別内訳の印はその位置を維持する。いずれの根拠でも特定できなければNULL（「特別会計」とだけ印字された受け手は「不明」）。
   - name: origin_id
+    data_type: varchar
     description: 出典選定のファイルを指すSHA由来のID。
     data_tests:
     - not_null
@@ -153,13 +187,17 @@ models:
           field: origin_id
 - name: expenditure_location
   description: 科目・内訳の表の1行が印字された出典の位置。kind で形が違う（pdf は頁と枠、csv は行番号）。
+  config:
+    meta: {d1: {primary_key: line_id}}
   columns:
   - name: line_id
+    data_type: varchar
     description: 科目の表の subject_id か内訳の表の detail_id。
     data_tests:
     - not_null
     - unique
   - name: origin_id
+    data_type: varchar
     description: 出典選定のファイルを指すSHA由来のID。
     data_tests:
     - not_null
@@ -168,6 +206,7 @@ models:
           to: ref('fiscal_origin')
           field: origin_id
   - name: kind
+    data_type: varchar
     description: 出典の形式。pdf（頁と枠を持つ）か csv（行番号を持つ）。
     data_tests:
     - not_null
@@ -177,38 +216,54 @@ models:
           - pdf
           - csv
   - name: source_page
+    data_type: bigint
     description: kind が pdf のときだけ。項目が印字された頁で、出典ファイル（origin_id が指す1つの PDF）の1始まりのページ番号。紙面に印刷されたページ番号ではなく、分冊・抜粋のファイルではそのファイルの中での番号。
   - name: source_x0
+    data_type: double
     description: 項目の印字の枠の左端。PDFだけ（頁`source_page`の左上原点のpt）。保存済みの取り込み表で値が無ければNULL（自治体によりy0・y1だけが入り、x0・x1がNULLのことがある）。名称が次の頁へ続く項目は y0 が y1 より大きいことがある。
   - name: source_y0
+    data_type: double
     description: 項目の印字の枠の上端。PDFだけ（頁`source_page`の左上原点のpt）。保存済みの取り込み表で値が無ければNULL（自治体によりy0・y1だけが入り、x0・x1がNULLのことがある）。名称が次の頁へ続く項目は y0 が y1 より大きいことがある。
   - name: source_x1
+    data_type: double
     description: 項目の印字の枠の右端。PDFだけ（頁`source_page`の左上原点のpt）。保存済みの取り込み表で値が無ければNULL（自治体によりy0・y1だけが入り、x0・x1がNULLのことがある）。名称が次の頁へ続く項目は y0 が y1 より大きいことがある。
   - name: source_y1
+    data_type: double
     description: 項目の印字の枠の下端。PDFだけ（頁`source_page`の左上原点のpt）。保存済みの取り込み表で値が無ければNULL（自治体によりy0・y1だけが入り、x0・x1がNULLのことがある）。名称が次の頁へ続く項目は y0 が y1 より大きいことがある。
   - name: amount_source_page
+    data_type: bigint
     description: kind が pdf のときだけ。採用した金額の頁。source_page と同じ数え方。不明ならNULL。
   - name: amount_source_x0
+    data_type: double
     description: 採用した金額の印字の枠の左端。PDFだけ（頁`amount_source_page`の左上原点のpt）。印字が一つで全額のときだけ入れ、複数の印字を足した額・金額が無い・位置が不明ならNULL（頁が最初の頁として入っていても座標はNULL）。4つの座標は全部NULLか全部非NULL。
   - name: amount_source_y0
+    data_type: double
     description: 採用した金額の印字の枠の上端。PDFだけ（頁`amount_source_page`の左上原点のpt）。印字が一つで全額のときだけ入れ、複数の印字を足した額・金額が無い・位置が不明ならNULL（頁が最初の頁として入っていても座標はNULL）。4つの座標は全部NULLか全部非NULL。
   - name: amount_source_x1
+    data_type: double
     description: 採用した金額の印字の枠の右端。PDFだけ（頁`amount_source_page`の左上原点のpt）。印字が一つで全額のときだけ入れ、複数の印字を足した額・金額が無い・位置が不明ならNULL（頁が最初の頁として入っていても座標はNULL）。4つの座標は全部NULLか全部非NULL。
   - name: amount_source_y1
+    data_type: double
     description: 採用した金額の印字の枠の下端。PDFだけ（頁`amount_source_page`の左上原点のpt）。印字が一つで全額のときだけ入れ、複数の印字を足した額・金額が無い・位置が不明ならNULL（頁が最初の頁として入っていても座標はNULL）。4つの座標は全部NULLか全部非NULL。
   - name: source_line
+    data_type: bigint
     description: kind が csv のときだけ。出典ファイルの1始まりの物理行（見出しの行が1行目）。末端は印字された行の開始行、CSVに行の無い親（款〜節）は子孫の行のうち最も小さい開始行。
   - name: amount_source_line
+    data_type: bigint
     description: kind が csv のときだけ。採用した金額の行。CSVの親の集計額はNULL。
 - name: expenditure
   description: 歳出の根。一つの資料（自治体・年度・資料区分・補正号）の一つの会計。科目・内訳の表に行があるものだけで、検索で返る範囲と一致する。行があることを示し、会計全体・全事業を収録し終えたことは保証しない。出典の選定結果は使わないので、収録が無い理由（未収録か出典が無いか）は区別しない。
+  config:
+    meta: {d1: {primary_key: expenditure_id}}
   columns:
   - name: expenditure_id
+    data_type: varchar
     description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名から作る ID（sha256）。
     data_tests:
     - not_null
     - unique
   - name: jurisdiction_code
+    data_type: varchar
     description: 自治体コード。
     data_tests:
     - not_null
@@ -217,10 +272,12 @@ models:
           to: ref('jurisdiction')
           field: jurisdiction_code
   - name: fiscal_year
+    data_type: bigint
     description: 会計年度（西暦）。
     data_tests:
     - not_null
   - name: document_kind
+    data_type: varchar
     description: 資料区分（settlement 決算・initial 当初予算）。
     data_tests:
     - not_null
@@ -230,48 +287,67 @@ models:
           - settlement
           - initial
   - name: amendment_number
+    data_type: bigint
     description: 補正予算の号数。補正予算以外はNULL。
   - name: account_name
+    data_type: varchar
     description: 出典の会計名。科目の表の account_name と同じ値で、検索の条件にそのまま使える。
     data_tests:
     - not_null
   - name: account_kind
+    data_type: varchar
     description: 自治体共通の会計の種類（風土記の判断）。
     data_tests:
     - not_null
   - name: total_yen
+    data_type: bigint
     description: 総額（円）。款の行の金額の和（会計の合計）。科目の表に行が無ければNULL。
   - name: cofog_01_yen
+    data_type: bigint
     description: COFOG の大分類 01（行政・議会）の額（円）。科目の表の末端の行のうち cofog_code が 01 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_02_yen
+    data_type: bigint
     description: COFOG の大分類 02（防衛）の額（円）。科目の表の末端の行のうち cofog_code が 02 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_03_yen
+    data_type: bigint
     description: COFOG の大分類 03（防災・安全）の額（円）。科目の表の末端の行のうち cofog_code が 03 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_04_yen
+    data_type: bigint
     description: COFOG の大分類 04（産業・交通）の額（円）。科目の表の末端の行のうち cofog_code が 04 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_05_yen
+    data_type: bigint
     description: COFOG の大分類 05（環境）の額（円）。科目の表の末端の行のうち cofog_code が 05 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_06_yen
+    data_type: bigint
     description: COFOG の大分類 06（住まい・まちづくり）の額（円）。科目の表の末端の行のうち cofog_code が 06 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_07_yen
+    data_type: bigint
     description: COFOG の大分類 07（健康・医療）の額（円）。科目の表の末端の行のうち cofog_code が 07 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_08_yen
+    data_type: bigint
     description: COFOG の大分類 08（文化・スポーツ）の額（円）。科目の表の末端の行のうち cofog_code が 08 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_09_yen
+    data_type: bigint
     description: COFOG の大分類 09（教育）の額（円）。科目の表の末端の行のうち cofog_code が 09 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_10_yen
+    data_type: bigint
     description: COFOG の大分類 10（福祉・子育て）の額（円）。科目の表の末端の行のうち cofog_code が 10 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_unclassified_yen
+    data_type: bigint
     description: total_yen から大分類の額の和を引いた残り（円）。COFOG コードの無い末端の行（cofog_status が unclassifiable・out-of-scope の目と、目の無い項）と、末端の和に入らない額（目を立てずに印字された項の内訳など）。大分類の額とこの額を足すと total_yen になる。科目の表に行が無ければNULL。
 - name: expenditure_origin_link
   description: 歳出の根と出典（冊）の組。1冊が複数の会計にまたがり、1つの会計が分冊になることもある。
+  config:
+    meta: {d1: {primary_key: link_id}}
   columns:
   - name: link_id
+    data_type: varchar
     description: expenditure_id と origin_id から作る ID（sha256）。
     data_tests:
     - not_null
     - unique
   - name: expenditure_id
+    data_type: varchar
     description: 歳出の根。expenditure の expenditure_id。
     data_tests:
     - not_null
@@ -280,6 +356,7 @@ models:
           to: ref('expenditure')
           field: expenditure_id
   - name: origin_id
+    data_type: varchar
     description: 出典。fiscal_origin の origin_id。
     data_tests:
     - not_null

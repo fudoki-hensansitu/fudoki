@@ -1,5 +1,5 @@
 import { Miniflare } from 'miniflare'
-import columns from '../src/columns.json'
+import { TABLES } from '../src/shared/repository/columns'
 import { readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
@@ -79,11 +79,11 @@ export async function fixture(real = false) {
   await mf.ready
   const db = await mf.getD1Database('DB')
   await db.exec(readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8').replace(/^--.*$/gm, '').replaceAll('\n', ' '))
-  for (const [name, table] of Object.entries(columns.tables)) {
+  for (const [name, table] of Object.entries(TABLES)) {
     await db.exec(`CREATE TABLE ${name} (${table.columns.map((c) => `"${c.name}" ${c.type === 'string' ? 'TEXT' : 'REAL'}`).join(',')}, PRIMARY KEY (${table.primary_key}))`)
   }
-  async function insert(table: keyof typeof columns.tables, row: Record<string, unknown>) {
-    const data = Object.fromEntries(columns.tables[table].columns.filter((c) => ('nullable' in c && c.nullable === false)).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
+  async function insert(table: string, row: Record<string, unknown>) {
+    const data = Object.fromEntries(TABLES[table]!.columns.filter((c) => c.nullable === false).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
     Object.assign(data, row)
     await db.prepare(`INSERT INTO ${table} (${Object.keys(data).join(',')}) VALUES (${Object.keys(data).map(() => '?').join(',')})`).bind(...Object.values(data) as never[]).run()
   }

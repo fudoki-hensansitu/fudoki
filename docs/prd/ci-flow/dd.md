@@ -111,7 +111,7 @@ ingestion-store-check は、管理 JSON（`jurisdictions/**/*.json`）を変え�
 変えたモデルとその下流だけを build する案は採らない。
 
 - dbt は全件でも6.5分で、待ちの大半は前処理である。前処理は build を絞っても縮まない
-- 全件になる理由の多く（`prepare.py`・`ingestion/project`・serving のコード・`columns.json`・`uv.lock` や duckdb の版）を、`state:modified` は検出しない
+- 全件になる理由の多く（`prepare.py`・`ingestion/project`・serving のコード・`uv.lock` や duckdb の版）を、`state:modified` は検出しない
 - `--defer` は、本番と PR の warehouse が同じ名前（`warehouse`）なので、そのままでは main の表を指せない
 
 ### 進める順

@@ -6,6 +6,10 @@ on:
       - apps/**
       - packages/**
       - pipeline/verify/boundaries.ts
+      # api は D1 の表の契約を dbt の yml から読む（ADR 0058）
+      - pipeline/dbt/models/marts/**/_models.yml
+      - pipeline/dbt/models/d1/**
+      - pipeline/dbt/seeds/**/_seeds.yml
       - DESIGN.md
       - package.json
       - bun.lock

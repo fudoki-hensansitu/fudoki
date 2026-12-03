@@ -243,7 +243,7 @@ export function createApp() {
   // kill switch より前に置き、preflight（OPTIONS）は D1 を読まずに返す。
   app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], maxAge: 86400 }))
 
-  // kill switch: control の serving が 'on' 以外なら 503。読めないときも止める。
+  // kill switch: 運用の設定の serving が 'on' 以外なら 503（shared/repository/serving.ts）。読めないときも止める。
   app.use('*', async (c, next) => {
     // /health は D1 を読まない（叩かれても課金が増えず、kill switch が off でも Worker の生死を返す）
     if (c.req.path === '/health') return next()

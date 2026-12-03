@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
-import columnsJson from './columns.json'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
+import { TABLES } from './shared/repository/columns'
 import { insertDetail, insertOrigin, insertSubject, testDb } from './testing'
 
 let db: Db
@@ -605,12 +605,12 @@ describe('MCP 2026-07-28', () => {
 })
 
 describe('operation の応答は output の schema に合う', () => {
-  // marts の列と columns.json がずれたら、実行時ではなくここで落とす。
-  // 上の fixture は列を疎にしているので、この describe では非 NULL の列を columns.json から全部埋めた行を使う。
+  // marts の列（dbt の yml）と応答の schema がずれたら、実行時ではなくここで落とす。
+  // 上の fixture は列を疎にしているので、この describe では非 NULL の列を yml から全部埋めた行を使う。
   // 決算と当初予算で ID が違う（同じ node_key の行でも別の行）
   const IDS = { settlement: { P: id('e1'), C: id('e2'), D: id('e3') }, initial: { P: id('f1'), C: id('f2'), D: id('f3') } } as const
   const filled = (table: string, row: Record<string, string | number>) => {
-    const cols = (columnsJson as unknown as { tables: Record<string, { columns: { name: string; type: string; nullable: boolean }[] }> }).tables[table]!.columns
+    const cols = TABLES[table]!.columns
     const dflt = (type: string) => (type === 'string' ? 'x' : 1)
     return { ...Object.fromEntries(cols.filter((c) => !c.nullable).map((c) => [c.name, dflt(c.type)])), ...row }
   }

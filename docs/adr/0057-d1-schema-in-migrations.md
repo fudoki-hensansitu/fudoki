@@ -1,6 +1,6 @@
 # ADR 0057: D1 の表と索引の形は migration で決め、同期は表を作り直さない
 
-状態: 採用（2026-11-30）。[ADR 0040](0040-sync-d1-by-row-diff.md) の1・4と `--full`（表を `<表>__new` に作り直して入れ替える）を置き換える。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md) の「表は sync が作り、migration では作らない」も置き換える。
+状態: 採用（2026-11-30）。列の契約の置き場（`columns.json`）は [ADR 0058](0058-d1-contract-in-dbt-yml.md) が dbt の yml に置き換えた。[ADR 0040](0040-sync-d1-by-row-diff.md) の1・4と `--full`（表を `<表>__new` に作り直して入れ替える）を置き換える。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md) の「表は sync が作り、migration では作らない」も置き換える。
 
 ## Context
 

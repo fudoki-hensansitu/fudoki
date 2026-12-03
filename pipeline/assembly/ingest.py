@@ -9,7 +9,7 @@
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
-  表はこの script が自分で作る（create table if not exists）。
+  表はこの script が自分で作る（create table if not exists）。表と列は dbt の `models/d1/_sources.yml` にも宣言する（ADR 0058。違うと contract_test.py が落ちる）。
 - 推定でしか決まらない項目（問いと答えの対応・款・理事者の役職）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる（ADR 0054）。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。

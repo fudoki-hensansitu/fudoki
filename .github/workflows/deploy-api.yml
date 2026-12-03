@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - apps/api/**
+      # D1 の表の契約（列の説明など）は dbt の yml から build のときに読む（ADR 0058）
+      - pipeline/dbt/models/marts/**/_models.yml
+      - pipeline/dbt/models/d1/**
+      - pipeline/dbt/seeds/**/_seeds.yml
       - packages/**
       - package.json
       - bun.lock

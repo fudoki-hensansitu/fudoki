@@ -17,7 +17,7 @@ export const EVALUATION_INDICATOR_VALUE_TABLE = 'evaluation_indicator_value'
 export const EVALUATION_SHEET_TABLE = fiscalTable('evaluation_sheets', 'evaluation_sheet')
 export const EVALUATION_SHEET_PROJECT_TABLE = 'evaluation_sheet_project'
 
-// 表の行。列は表（columns.json）のまま。列の集合・型・null の可否・accepted_values は model.test.ts が照合する。
+// 表の行。列は表（dbt の yml）のまま。列の集合・型・null の可否・accepted_values は model.test.ts が照合する。
 
 export const EvaluationRow = z
   .strictObject(

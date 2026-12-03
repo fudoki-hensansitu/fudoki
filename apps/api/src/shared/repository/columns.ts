@@ -1,10 +1,18 @@
 import { z } from 'zod'
-import columnsJson from '../../columns.json'
+import jurisdictionYml from '../../../../../pipeline/dbt/models/marts/jurisdiction/_models.yml'
+import fiscalYml from '../../../../../pipeline/dbt/models/marts/fiscal/_models.yml'
+import expenditureYml from '../../../../../pipeline/dbt/models/marts/expenditure/_models.yml'
+import revenueYml from '../../../../../pipeline/dbt/models/marts/revenue/_models.yml'
+import evaluationYml from '../../../../../pipeline/dbt/models/marts/evaluation/_models.yml'
+import projectYml from '../../../../../pipeline/dbt/models/marts/project/_models.yml'
+import sourceYml from '../../../../../pipeline/dbt/models/marts/source/_models.yml'
+import seedsYml from '../../../../../pipeline/dbt/seeds/fiscal/_seeds.yml'
+import d1SourcesYml from '../../../../../pipeline/dbt/models/d1/_sources.yml'
 
 export type ColumnType = 'string' | 'integer' | 'number' | 'boolean'
 
-// columns.json は pipeline/serving の生成物（D1 の表と列の契約）。手で編集しない。
-// 表は marts と同名（docs/prd/fiscal-serving-tables/dd.md）。
+// D1 の表と列の契約は dbt の yml だけが持つ（ADR 0058）。build のときに yml をそのまま読み、生成物は作らない。
+// 読み方は pipeline/serving/contract.py と同じ（試験 contract.test.ts が照合する）。表は marts と同名（docs/prd/fiscal-serving-tables/dd.md）。
 export interface ColumnSpec {
   name: string
   type: ColumnType
@@ -15,12 +23,54 @@ export interface ColumnSpec {
   values?: (string | number)[]
 }
 
-interface TableSpec {
+export interface TableSpec {
   primary_key: string
   columns: ColumnSpec[]
 }
 
-export const TABLES = (columnsJson as unknown as { tables: Record<string, TableSpec> }).tables
+interface YmlColumn {
+  name: string
+  data_type?: string
+  description?: string
+  data_tests?: (string | Record<string, { values?: (string | number)[]; arguments?: { values: (string | number)[] } }>)[]
+}
+interface YmlNode {
+  name: string
+  config?: { meta?: { d1?: { primary_key: string | string[]; private?: string } } }
+  columns?: YmlColumn[]
+}
+interface Yml {
+  models?: YmlNode[]
+  seeds?: YmlNode[]
+  sources?: { tables: YmlNode[] }[]
+}
+
+/** D1 の表を宣言した yml。pipeline/serving/contract.py の YMLS と同じ並び */
+export const YMLS = { jurisdictionYml, fiscalYml, expenditureYml, revenueYml, evaluationYml, projectYml, sourceYml, seedsYml, d1SourcesYml } as Record<string, Yml>
+
+const DATA_TYPES: Record<string, ColumnType> = { varchar: 'string', bigint: 'integer', double: 'number', boolean: 'boolean' }
+
+function columnSpec(table: string, c: YmlColumn): ColumnSpec {
+  const type = DATA_TYPES[c.data_type ?? '']
+  if (!type) throw new Error(`${table}.${c.name}: data_type が ${c.data_type}（${Object.keys(DATA_TYPES).join(', ')} のどれかにする）`)
+  const tests = c.data_tests ?? []
+  const accepted = tests.find((t) => typeof t === 'object' && 'accepted_values' in t) as Record<string, { values?: (string | number)[]; arguments?: { values: (string | number)[] } }> | undefined
+  const values = accepted && (accepted.accepted_values!.arguments ?? accepted.accepted_values!).values
+  return { name: c.name, type, nullable: !tests.includes('not_null'), description: c.description ?? null, ...(values ? { values } : {}) }
+}
+
+const d1Nodes = (kind: 'synced' | 'direct') =>
+  Object.values(YMLS).flatMap((doc) => (kind === 'synced' ? [...(doc.models ?? []), ...(doc.seeds ?? [])] : (doc.sources ?? []).flatMap((s) => s.tables))).filter((n) => n.config?.meta?.d1)
+
+/** 同期が marts・seed から写す D1 の表（api が列の契約として引く表） */
+export const TABLES: Record<string, TableSpec> = Object.fromEntries(
+  d1Nodes('synced').map((n) => [n.name, { primary_key: n.config!.meta!.d1!.primary_key as string, columns: (n.columns ?? []).map((c) => columnSpec(n.name, c)) }])
+)
+
+/** 公開の口・一括の配布に出さない D1 の表と、その理由（meta.d1.private）。公開が既定（ADR 0058） */
+export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
+  [...d1Nodes('synced'), ...d1Nodes('direct')].flatMap((n) => (n.config!.meta!.d1!.private ? [[n.name, n.config!.meta!.d1!.private]] : []))
+)
 
 export const selectList = (columns: ColumnSpec[]) => columns.map((c) => `"${c.name}"`).join(', ')
 
@@ -154,8 +204,8 @@ export const viewOf = (kind: FiscalTable['kind'], table: string, primaryKey: str
 })
 
 /**
- * 手で書いた行の schema の各列に、columns.json（dbt の _models.yml）の説明を付ける。
- * 列の集合・型・null の可否・accepted_values が columns.json と合うかは model.test.ts が照合する。
+ * 手で書いた行の schema の各列に、dbt の yml の説明を付ける。
+ * 列の集合・型・null の可否・accepted_values が yml と合うかは model.test.ts が照合する。
  */
 export function described<T extends z.ZodRawShape>(table: string | readonly ColumnSpec[], shape: T): T {
   const columns = typeof table === 'string' ? TABLES[table]!.columns : table

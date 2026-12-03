@@ -225,9 +225,6 @@ seeds:
         data_tests: [not_null]
 
   - name: fiscal_revenue_category
-    meta:
-      # **判断そのもの。** 歳入の款の名前と、自治体をまたいで比べる区分の対応。
-      role: judgment-rule
     description: |
       歳入の款の名前と、風土記が自治体の頁で使う区分（まちの税・国・都道府県から配られるお金・
       国・都道府県の支出金・借入れ・その他）の対応。**fudoki の判断。** 款の名前は地方自治法施行規則で決まり、
@@ -237,14 +234,20 @@ seeds:
       区分は表に写さず、使う所で JOIN する。辞書に無い款の名前は tests/fiscal_revenue_category_coverage.sql が止める
       （[docs/prd/fiscal-revenue/dd.md](../../../../docs/prd/fiscal-revenue/dd.md)）。
     config:
+      meta:
+        # **判断そのもの。** 歳入の款の名前と、自治体をまたいで比べる区分の対応。
+        role: judgment-rule
+        d1: {primary_key: kan_name}
       column_types:
         kan_name: varchar
         category: varchar
     columns:
       - name: kan_name
+        data_type: varchar
         description: 歳入の款の名前（取り込みの印字を整えた名前。revenue_subject.name と完全一致で突き合わせる）。
         data_tests: [unique, not_null]
       - name: category
+        data_type: varchar
         description: |
           風土記が自治体の頁で使う歳入の区分。**fudoki の判断。** まちの税・国・都道府県から配られるお金
           （譲与税・交付金・地方交付税など、使い道を決めずに配られるお金）・国・都道府県の支出金・借入れ・その他。

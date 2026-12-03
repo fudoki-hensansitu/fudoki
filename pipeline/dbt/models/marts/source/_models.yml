@@ -2,11 +2,19 @@ version: 2
 models:
 - name: source_page_text
   description: 出典の頁の文字（事業評価の PDF）。頁1つが1行。文字の層の語を行にまとめ、列を空白で揃えた形。文字が1字も無い出典は行が無い。
+  config:
+    meta:
+      d1:
+        primary_key: page_id
+        # 出さない表。api の D1 には置くが、公開の口・一括の配布には出さない（ADR 0058）
+        private: 出典の文章そのもので、自治体から転載の許諾を得ていない。web のアシスタントだけが内部の口（SourcePages）で読む
   columns:
   - name: page_id
+    data_type: varchar
     description: 頁の識別子。sha256 と頁から作る。
     data_tests: [not_null, unique]
   - name: jurisdiction_code
+    data_type: varchar
     description: 全国地方公共団体コード（6桁）。jurisdiction の jurisdiction_code。
     data_tests:
     - not_null
@@ -15,14 +23,18 @@ models:
           to: ref('jurisdiction')
           field: jurisdiction_code
   - name: sha256
+    data_type: varchar
     description: 出典 PDF の sha256。evaluation_origin の origin_id と同じ値。
     data_tests: [not_null]
   - name: page
+    data_type: bigint
     description: 物理頁（1始まり）。
     data_tests: [not_null]
   - name: text
+    data_type: varchar
     description: 頁の文字。12,000字を超える分は切る。文字の無い頁は空文字。
     data_tests: [not_null]
   - name: truncated
+    data_type: boolean
     description: 12,000字で切ったか。
     data_tests: [not_null]

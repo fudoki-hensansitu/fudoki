@@ -1,4 +1,4 @@
-// 集約の型（*/model.ts）の enum と、dbt の accepted_values（columns.json）が同じ値かを照合する（docs/prd/aggregate-api/dd.md）。
+// 集約の型（*/model.ts）の enum と、dbt の accepted_values（yml）が同じ値かを照合する（docs/prd/aggregate-api/dd.md）。
 import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
@@ -51,13 +51,13 @@ describe('型と表の値', () => {
   })
 })
 
-// API の行の schema（手で書いた zod）が、columns.json の列の集合・型・null の可否・accepted_values と合うか。
-// 表の列を変えたら columns.json が変わり、ここで schema の書き直しを求める。
+// API の行の schema（手で書いた zod）が、dbt の yml の列の集合・型・null の可否・accepted_values と合うか。
+// 表の列を yml で変えたら、ここで schema の書き直しを求める。
 
 type Shape = Record<string, z.ZodType>
 const shapeOf = (schema: z.ZodType) => (schema as unknown as { shape: Shape }).shape
 
-/** zod の列の schema を columns.json の型の語彙にする */
+/** zod の列の schema を yml の型の語彙にする */
 function describeColumn(schema: z.ZodType): { type: string; nullable: boolean; values?: (string | number)[] } {
   let s = schema as z.ZodType & { def: { type: string; innerType?: z.ZodType; entries?: Record<string, string> } }
   let nullable = false
