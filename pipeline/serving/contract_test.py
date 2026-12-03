@@ -22,6 +22,26 @@ MIGRATIONS = contract.PIPELINE.parent / 'apps/api/migrations'
 
 
 class ContractTest(unittest.TestCase):
+    def test_ymls_list_every_yml_that_declares_d1(self):
+        """YMLS は手で並べた一覧なので、meta.d1 を持つ yml を足して一覧に載せ忘れると、その表は契約から漏れる。
+        dbt の yml を全部見て、meta.d1 を持つものが YMLS と同じであり、api の columns.ts の import とも同じことを確かめる。"""
+        import re
+
+        import yaml
+
+        def declares_d1(path):
+            doc = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
+            if not isinstance(doc, dict):
+                return False
+            nodes = [*doc.get('models', []), *doc.get('seeds', []), *(t for s in doc.get('sources', []) if isinstance(s, dict) for t in s.get('tables', []))]
+            return any(isinstance(n, dict) and contract._d1(n) is not None for n in nodes)
+
+        found = {p for p in contract.DBT.glob('**/*.yml') if 'target' not in p.parts and 'dbt_packages' not in p.parts and declares_d1(p)}
+        self.assertEqual(sorted(map(str, found)), sorted(map(str, contract.YMLS)), 'meta.d1 を持つ yml と YMLS がずれている')
+        columns_ts = (contract.PIPELINE.parent / 'apps/api/src/shared/repository/columns.ts').read_text(encoding='utf-8')
+        imported = {(contract.PIPELINE / m).resolve() for m in re.findall(r"from '(?:\.\./)+pipeline/(dbt/[^']+\.yml)'", columns_ts)}
+        self.assertEqual(sorted(map(str, imported)), sorted(str(p.resolve()) for p in contract.YMLS), 'api の columns.ts の import と YMLS がずれている')
+
     def test_every_d1_table_is_declared_in_dbt(self):
         """D1 の表はすべて dbt の yml（marts の model・seed の meta.d1 か、models/d1 の source）に載せる。
         公開が既定なので、載せ忘れた表は「出さない」の宣言も無いまま出てしまう。表を足したらどちらかを選ぶ（ADR 0058）。"""

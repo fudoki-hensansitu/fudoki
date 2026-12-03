@@ -76,6 +76,9 @@ const PRIVATE_READERS: Record<string, string[]> = {
   control: ['shared/repository/serving.ts'],
   // 同期の印。api は読まない
   sync_state: [],
+  // web の D1 に移した論点の元の表。api は読まない（ADR 0059）
+  assembly_topic: [],
+  assembly_topic_chunk: [],
 }
 
 test('出さない表を読むのは決めたモジュールだけで、表の全部をなめるコードも無い', () => {

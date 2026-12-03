@@ -1,6 +1,6 @@
 # ADR 0055: api は集約の中に層を切り、ドメインの型を返す
 
-状態: 提案（2026-11-30）。採用すると次の決定を置き換える。
+状態: 提案（2026-11-30）。`columns.json`（D1 の表の契約と列の説明の置き場）は [ADR 0058](0058-d1-contract-in-dbt-yml.md) が dbt の yml に置き換えた。以下の `columns.json` は今は yml と読む。採用すると次の決定を置き換える。
 
 - [aggregate-api の dd](../prd/aggregate-api/dd.md) の「`search` の応答は平らな行で、列は `columns.json` の契約のまま」「`get` も表の行のまま返す」（:107 の `locations` を含む）
 - 同じ dd の :40・:109（列の説明の正本を `columns.json` の1つにし、`described` で API に付ける）は、表の行の型にだけ残す

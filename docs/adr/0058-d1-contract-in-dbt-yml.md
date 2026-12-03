@@ -1,6 +1,6 @@
 # ADR 0058: api の D1 は公開を既定にし、表の契約と出さない表を dbt の yml に宣言する
 
-状態: 採用（2026-12-03）。[page-words の dd](../prd/page-words/dd.md) の「api の公開と内部の区別」（D1・marts・`columns.json` に公開・内部の区別を持たせない）を置き換える。[ADR 0057](0057-d1-schema-in-migrations.md) の3・4・6のうち `columns.json` を契約の置き場とした部分を置き換える（表と索引の形を migration で決めることは変えない）。
+状態: 採用（2026-12-03）。[page-words の dd](../prd/page-words/dd.md) の「api の公開と内部の区別」（D1・marts・`columns.json` に公開・内部の区別を持たせない）を置き換える。[ADR 0057](0057-d1-schema-in-migrations.md) の3・4・6のうち `columns.json` を契約の置き場とした部分を置き換える（表と索引の形を migration で決めることは変えない）。[ADR 0047](0047-serving-tables-hold-no-derivable-columns.md) の4と [ADR 0055](0055-api-layers-per-aggregate.md) の `columns.json` も yml と読み替える。
 
 ## Context
 
