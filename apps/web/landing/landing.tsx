@@ -252,7 +252,7 @@ export function Landing() {
               <li key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-card">
                 <div className="p-6 pb-8">
                   <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-medium text-primary-foreground">{i + 1}</span>
-                  <Title size="h3" className="mt-4">
+                  <Title size="h3" as="h4" className="mt-4">
                     {s.title}
                   </Title>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground">{s.body}</p>
