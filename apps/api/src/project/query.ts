@@ -128,7 +128,7 @@ export const PROJECT_VIEW = `(SELECT p."project_id", p."jurisdiction_code",
 FROM ${PROJECT_TABLE} p)`
 export const PROJECT_SELECT_LIST = selectList(PROJECT_COLUMNS)
 
-// 行。表（columns.json）の列と、表に写さず JOIN で引く列（上の PROJECT_COLUMNS・PROJECT_YEAR_COLUMNS）。
+// 行。表（dbt の yml）の列と、表に写さず JOIN で引く列（上の PROJECT_COLUMNS・PROJECT_YEAR_COLUMNS）。
 // 列の集合・型・null の可否・accepted_values は model.test.ts が照合する。
 
 export const ProjectRow = z

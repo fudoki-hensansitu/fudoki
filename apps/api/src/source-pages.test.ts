@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { readSourcePage } from './source-pages'
 import { testDb } from './testing'
+import { PRIVATE_TABLES } from './shared/repository/columns'
 
 const SHA = 'a'.repeat(64)
 const OTHER = 'b'.repeat(64)
@@ -66,14 +67,29 @@ test('事業評価の出典は、Wayback Machine の写しでなく自治体の�
   }
 })
 
-// 頁の文字は資料の文章そのものなので、公開の REST・MCP から読めないようにする。
-// 公開か内部かは api のインターフェースだけが持つ（D1・columns.json には区別が無い）ので、表を読むモジュールを限って守る
-test('頁の文字の表を読むのは内部の RPC（source-pages.ts）だけで、表の全部をなめるコードも無い', () => {
+// 出さない表（dbt の yml の meta.d1.private、ADR 0058）は、公開の REST・MCP から読めないようにする。
+// 表を読むモジュールを限って守る。出さない表を足したら、読んでよいモジュールをここに書く
+const PRIVATE_READERS: Record<string, string[]> = {
+  // 頁の文字は資料の文章そのもの。web のアシスタントだけが内部の RPC で読む
+  source_page_text: ['source-pages.ts'],
+  // 公開を止めるスイッチ（運用の設定）
+  control: ['shared/repository/serving.ts'],
+  // 同期の印。api は読まない
+  sync_state: [],
+  // web の D1 に移した論点の元の表。api は読まない（ADR 0059）
+  assembly_topic: [],
+  assembly_topic_chunk: [],
+}
+
+test('出さない表を読むのは決めたモジュールだけで、表の全部をなめるコードも無い', () => {
+  expect(Object.keys(PRIVATE_READERS).sort()).toEqual(Object.keys(PRIVATE_TABLES).sort())
   const src = new URL('./', import.meta.url)
   const files = (readdirSync(src, { recursive: true }) as string[])
     .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f) && f !== 'testing.ts' && !f.startsWith('gen/'))
-  const readers = files.filter((f) => readFileSync(new URL(f, src), 'utf8').includes('source_page_text'))
-  expect(readers).toEqual(['source-pages.ts'])
+  for (const [table, allowed] of Object.entries(PRIVATE_READERS)) {
+    const readers = files.filter((f) => new RegExp(`\\b${table}\\b`).test(readFileSync(new URL(f, src), 'utf8')))
+    expect(readers.sort(), table).toEqual(allowed)
+  }
   const scans = files.filter((f) => /Object\.(keys|entries|values)\(\s*TABLES\s*\)|\bin TABLES\b/.test(readFileSync(new URL(f, src), 'utf8')))
   expect(scans).toEqual([])
 })

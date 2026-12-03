@@ -1,6 +1,6 @@
 # ADR 0056: 議会の論点も手元の script から D1 に直接書く
 
-状態: 提案（2026-11-30、[議会の論点の設計](../prd/assembly-topics/dd.md) のレビュー待ち）。[ADR 0054](0054-assembly-minutes-direct-to-d1.md) の例外を `pipeline/assembly/topics.py` に広げる。
+状態: 置き換え済み（2026-12-03、[ADR 0059](0059-assembly-topics-in-web-d1.md) が論点を web の D1 に移した）。提案時（2026-11-30）は [ADR 0054](0054-assembly-minutes-direct-to-d1.md) の例外を `pipeline/assembly/topics.py` に広げた。
 
 1. 会議録を論点に束ねた結果（`assembly_topic`・`assembly_topic_chunk`）は、`pipeline/assembly/topics.py` が手元で計算し、D1 に直接書く。R2・dbt・marts・`sync_d1.py` を通さない。
 2. 表は script が `create table if not exists` で作る。論点は増やすだけで書き直さないので、版は持たない。

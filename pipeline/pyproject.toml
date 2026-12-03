@@ -25,7 +25,7 @@ paddle-ocr = [
     "paddlex==3.7.2",
     "pillow==13.0.0",
 ]
-# 議会の論点（assembly/topics.py）の埋め込みと束ね。手元で流すときだけ入れる（--extra topics）
+# 議会の論点（apps/web/scripts/assembly-topics/topics.py）の埋め込みと束ね。手元で流すときだけ入れる（root から --extra topics）
 topics = [
     "scikit-learn==1.9.1",
     "sentence-transformers==6.3.0",

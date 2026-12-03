@@ -2,6 +2,7 @@
 // bun の試験は cloudflare:workers を読めないので、処理はここに置く。型（WebOps）は web が @fudoki/api/rpc から import する
 import { z } from 'zod'
 import type { Env } from './env'
+import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
 import { jurisdictionTools } from './jurisdiction/usecase'
@@ -12,7 +13,6 @@ import { serving } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
 import { jurisdictionNames, suggestionsFor } from './suggestions'
 import { tools } from './tools'
-import { topicTools } from './topic/usecase'
 import type { Suggestion } from '../../../packages/fiscal/suggestions'
 
 const op = <I extends z.ZodObject, O extends z.ZodType>(input: I, output: O, run: (ctx: Ctx, input: z.output<I>) => Promise<unknown>) => ({ input, output, run })
@@ -38,9 +38,9 @@ export const WEB_OPS = {
   count_evaluation_sheets: ofTool(evaluationTools.countSheets),
   get_project: ofTool(projectTools.get),
   search_projects: ofTool(projectTools.search),
-  list_assembly_topics: ofTool(topicTools.list),
-  get_assembly_topic: ofTool(topicTools.get),
-  get_assembly_trend: ofTool(topicTools.trend),
+  list_assembly_meetings: ofTool(assemblyTools.listMeetings),
+  get_assembly_meeting: ofTool(assemblyTools.getMeeting),
+  list_assembly_members: ofTool(assemblyTools.listMembers),
 }
 
 export type WebOpName = keyof typeof WEB_OPS

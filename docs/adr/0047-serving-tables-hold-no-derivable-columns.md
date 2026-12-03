@@ -1,6 +1,6 @@
 # ADR 0047: 歳出の表には、木と根から求まる列を持たない
 
-状態: 採用（2026-11-15）。次の3つを置き換える。
+状態: 採用（2026-11-15）。4の `columns.json`（D1 の表の契約）は [ADR 0058](0058-d1-contract-in-dbt-yml.md) が dbt の yml に置き換えた。次の3つを置き換える。
 
 - [ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md) の「ノードの行に所属する款・項の名前を marts に持つ」と「marts の列はすべて公開する」（科目・内訳の検索の列について）
 - [ADR 0038](0038-split-serving-tables-by-grain.md) の表の列（[配信する表の設計](../prd/fiscal-serving-tables/dd.md) の列の表）

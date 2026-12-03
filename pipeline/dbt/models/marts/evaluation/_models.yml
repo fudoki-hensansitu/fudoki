@@ -2,11 +2,15 @@ version: 2
 models:
 - name: evaluation_origin
   description: 事業評価の資料（評価シート）の出典。PDF 1つが1行。
+  config:
+    meta: {d1: {primary_key: origin_id}}
   columns:
   - name: origin_id
+    data_type: varchar
     description: 出典の識別子。PDF の sha256。
     data_tests: [not_null, unique]
   - name: evaluation_id
+    data_type: varchar
     description: 事業評価の根。evaluation の evaluation_id。
     data_tests:
     - not_null
@@ -15,6 +19,7 @@ models:
           to: ref('evaluation')
           field: evaluation_id
   - name: jurisdiction_code
+    data_type: varchar
     description: 全国地方公共団体コード（6桁）。jurisdiction の jurisdiction_code。
     data_tests:
     - not_null
@@ -23,25 +28,34 @@ models:
           to: ref('jurisdiction')
           field: jurisdiction_code
   - name: fiscal_year
+    data_type: bigint
     description: 評価した事業を実施した会計年度（西暦）。
     data_tests: [not_null]
   - name: title
+    data_type: varchar
     description: 資料の名前。
   - name: url
+    data_type: varchar
     description: 資料（PDF）の URL。
     data_tests: [not_null]
   - name: landing_url
+    data_type: varchar
     description: 資料を載せた自治体のページの URL。
   - name: sha256
+    data_type: varchar
     description: 読んだ PDF の sha256。
     data_tests: [not_null]
 - name: evaluation_sheet
   description: 事務事業評価シート。1枚（1事業）が1行。金額は出典の印字（千円・円）を円にしたもの。文章の欄（目的・取組・課題）は持たない。
+  config:
+    meta: {d1: {primary_key: sheet_id}}
   columns:
   - name: sheet_id
+    data_type: varchar
     description: 行の ID。origin_id と頁（1頁に複数の事業を並べる様式は頁と頁の中の順）から作る（sha256）。
     data_tests: [not_null, unique]
   - name: evaluation_id
+    data_type: varchar
     description: 事業評価の根。evaluation の evaluation_id。
     data_tests:
     - not_null
@@ -50,6 +64,7 @@ models:
           to: ref('evaluation')
           field: evaluation_id
   - name: origin_id
+    data_type: varchar
     description: 出典。evaluation_origin の origin_id。
     data_tests:
     - not_null
@@ -58,52 +73,72 @@ models:
           to: ref('evaluation_origin')
           field: origin_id
   - name: jurisdiction_code
+    data_type: varchar
     description: 全国地方公共団体コード（6桁）。
     data_tests: [not_null]
   - name: fiscal_year
+    data_type: bigint
     description: 評価した事業を実施した会計年度（西暦）。
     data_tests: [not_null]
   - name: page
+    data_type: bigint
     description: 出典の PDF の頁（1始まり、印字の頁番号ではない）。
     data_tests: [not_null]
   - name: name
+    data_type: varchar
     description: シートの事業名（品川は小事業名）。
     data_tests: [not_null]
   - name: account_name
+    data_type: varchar
     description: シートの予算科目の会計。
   - name: kan_name
+    data_type: varchar
     description: シートの予算科目の款。
   - name: kou_name
+    data_type: varchar
     description: シートの予算科目の項。
   - name: moku_name
+    data_type: varchar
     description: シートの予算科目の目。
   - name: jigyo_name
+    data_type: varchar
     description: シートの予算科目の事業。
   - name: kan_code
+    data_type: varchar
     description: シートの予算科目の款の番号（印字のまま）。
   - name: kou_code
+    data_type: varchar
     description: シートの予算科目の項の番号（印字のまま）。
   - name: moku_code
+    data_type: varchar
     description: シートの予算科目の目の番号（印字のまま）。
   - name: department
+    data_type: varchar
     description: シートの担当部署。
   - name: division
+    data_type: varchar
     description: シートの担当課。
   - name: budget_yen
+    data_type: bigint
     description: シートの予算額（円）。品川は予算・決算（概要）の計の予算現額。他の自治体は宣言（origins.json の note）の欄。
   - name: settled_yen
+    data_type: bigint
     description: シートの決算額（円）。品川は予算・決算（概要）の計の決算額。他の自治体は宣言（origins.json の note）の欄。
   - name: grade_label
+    data_type: varchar
     description: 評価の区分の印字（シートの表記、例「改善・見直しする事業」「現状維持」）。自治体ごとに書き方が違うので、自治体をまたいで比べるときは direction_code を使う。
   - name: direction
+    data_type: varchar
     description: 今後の方向性の印字（シートの表記、例「手法等の改善」）。
   - name: direction_code
+    data_type: varchar
     description: 風土記の判断。今後の方向性の印字（方向性の欄の無い様式は評価の区分の印字）を共通の区分に当てたもの。new（新しく始める）・expand（広げる）・keep（今のまま続ける）・statutory（法令で決まっている）・as_planned（計画どおり続ける）・improve（やり方を見直す）・resize（対象・規模を見直す）・reduce（縮小・一部をやめる）・merge（ほかの事業へ統合）・complete（完了）・end（やめる）・consider_end（やめるか検討中）。当て方は ingestion/project/sheet の既定と origins.json の directions。当たらなければ空。A〜D の4区分は持たず、API がこの区分からまとめる。
     data_tests:
     - accepted_values:
         arguments:
           values: ['new', 'expand', 'keep', 'statutory', 'as_planned', 'improve', 'resize', 'reduce', 'merge', 'complete', 'end', 'consider_end']
   - name: initial_expenditure_subject_id
+    data_type: varchar
     description: 風土記の判断。シートの予算科目（会計・款・項・目の番号。番号が無ければ名前）が1つに当たる、同じ年度の当初予算書の目。expenditure_subject の subject_id。会計は会計の種類か名前の頭で比べ、印字が無ければ全部の会計から1つに当たるときだけ採る。当たらなければ空。
     data_tests:
     - relationships:
@@ -111,6 +146,7 @@ models:
           to: ref('expenditure_subject')
           field: subject_id
   - name: settlement_expenditure_subject_id
+    data_type: varchar
     description: 風土記の判断。initial_expenditure_subject_id と同じ当て方で、同じ年度の決算書の目。当たらなければ空。
     data_tests:
     - relationships:
@@ -119,11 +155,15 @@ models:
           field: subject_id
 - name: evaluation_sheet_project
   description: 評価シートと事業のつながり。シート×事業が1行。1枚が所管課ごとの複数の事業につながることも、複数の枚（小事業）が1つの事業につながることもある。シートの金額は事業の金額と足さない。つなぎ方は風土記の判断（ingestion/project/link_sheets.py、docs/prd/evaluation-model/dd.md）。
+  config:
+    meta: {d1: {primary_key: link_id}}
   columns:
   - name: link_id
+    data_type: varchar
     description: 行の ID。シートと事業から作る（sha256）。
     data_tests: [not_null, unique]
   - name: sheet_id
+    data_type: varchar
     description: evaluation_sheet の sheet_id。
     data_tests:
     - not_null
@@ -132,12 +172,15 @@ models:
           to: ref('evaluation_sheet')
           field: sheet_id
   - name: jurisdiction_code
+    data_type: varchar
     description: 全国地方公共団体コード（6桁）。
     data_tests: [not_null]
   - name: fiscal_year
+    data_type: bigint
     description: シートの事業を実施した会計年度（西暦）。事業の年度は project_id とこの年度で決まる。
     data_tests: [not_null]
   - name: project_id
+    data_type: varchar
     description: project の project_id。
     data_tests:
     - not_null
@@ -146,6 +189,7 @@ models:
           to: ref('project')
           field: project_id
   - name: method
+    data_type: varchar
     description: 風土記の判断の当て方。code（科目の番号で目を決め、その下で事業名が当たった）・subject_name（科目の名前で目を決めた）・name（目が決まらず、自治体・年度の中で事業名が1つの事業にだけ当たった）・seed（人の判断、seed の evaluation_sheet_link）。
     data_tests:
     - not_null
@@ -154,11 +198,15 @@ models:
           values: ['code', 'subject_name', 'name', 'seed']
 - name: evaluation_indicator
   description: 評価シートの指標。シートに印字された順に1つが1行。
+  config:
+    meta: {d1: {primary_key: indicator_id}}
   columns:
   - name: indicator_id
+    data_type: varchar
     description: 行の ID。シートと指標の順から作る（sha256）。
     data_tests: [not_null, unique]
   - name: sheet_id
+    data_type: varchar
     description: evaluation_sheet の sheet_id。
     data_tests:
     - not_null
@@ -167,25 +215,35 @@ models:
           to: ref('evaluation_sheet')
           field: sheet_id
   - name: position
+    data_type: bigint
     description: シートの中での順（1始まり）。
     data_tests: [not_null]
   - name: name
+    data_type: varchar
     description: 指標名。
   - name: unit
+    data_type: varchar
     description: 単位（シートの表記）。
   - name: definition
+    data_type: varchar
     description: 指標の定義（シートの表記）。
   - name: final_target_text
+    data_type: varchar
     description: 目標（達成年度）の欄の値（シートの表記のまま）。
   - name: final_target_year_text
+    data_type: varchar
     description: 目標の達成年度（シートの表記のまま、例「令和8年度」）。
 - name: evaluation_indicator_value
   description: 指標の年度ごとの目標と実績。値はシートの表記のまま（文字列）。
+  config:
+    meta: {d1: {primary_key: value_id}}
   columns:
   - name: value_id
+    data_type: varchar
     description: 行の ID。指標と年度から作る（sha256）。
     data_tests: [not_null, unique]
   - name: indicator_id
+    data_type: varchar
     description: evaluation_indicator の indicator_id。
     data_tests:
     - not_null
@@ -194,19 +252,26 @@ models:
           to: ref('evaluation_indicator')
           field: indicator_id
   - name: fiscal_year
+    data_type: bigint
     description: 会計年度（西暦）。
     data_tests: [not_null]
   - name: target_text
+    data_type: varchar
     description: その年度の目標（シートの表記のまま）。
   - name: actual_text
+    data_type: varchar
     description: その年度の実績（シートの表記のまま）。
 - name: evaluation
   description: 事業評価の根。自治体の1年度（評価した事業を行った年度）分の事務事業評価。評価シートがある年度が1行。
+  config:
+    meta: {d1: {primary_key: evaluation_id}}
   columns:
   - name: evaluation_id
+    data_type: varchar
     description: 自治体コードと年度から作る ID（sha256）。
     data_tests: [not_null, unique]
   - name: jurisdiction_code
+    data_type: varchar
     description: 全国地方公共団体コード（6桁）。
     data_tests:
     - not_null
@@ -215,5 +280,6 @@ models:
           to: ref('jurisdiction')
           field: jurisdiction_code
   - name: fiscal_year
+    data_type: bigint
     description: 評価した事業を実施した会計年度（西暦）。
     data_tests: [not_null]

@@ -41,7 +41,8 @@
     "shadcn": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "yaml": "2.9.1"
   },
   "dependencies": {
     "@fudoki/ui": "workspace:*",

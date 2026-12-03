@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { readdirSync, readFileSync } from 'node:fs'
-import columnsJson from './columns.json'
+import { TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 
 // テスト用: bun:sqlite を D1 の prepare / bind / all / first / batch に被せる。
@@ -20,12 +20,6 @@ class SqliteStatement implements Statement {
     return (this.db.query(this.sql).get(...(this.params as never[])) as T | null) ?? null
   }
 }
-
-interface TableJson {
-  primary_key: string
-  columns: { name: string; type: string; nullable?: boolean }[]
-}
-const TABLES = (columnsJson as unknown as { tables: Record<string, TableJson> }).tables
 
 /** apps/api/migrations を当てた D1 と同じ形の SQLite。 */
 export function testDb(): { db: Db; sqlite: Database } {
@@ -94,7 +88,7 @@ export function insertLocation(sqlite: Database, row: Record<string, string | nu
   insertRow(sqlite, 'expenditure_location', { kind: 'pdf' }, row)
 }
 
-/** origin の列は columns.json にあるものだけ入れる。 */
+/** origin の列は dbt の yml にあるものだけ入れる。 */
 export function insertOrigin(sqlite: Database, row: Record<string, string | number | null>) {
   const names = new Set(TABLES.fiscal_origin!.columns.map((c) => c.name))
   const full = Object.entries({ jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', format: 'pdf', ...row }).filter(([k]) => names.has(k))

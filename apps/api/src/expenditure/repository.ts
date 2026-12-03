@@ -78,7 +78,7 @@ export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
 /** 歳出の根。科目・内訳の表に行がある自治体・年度・資料区分・会計。出典（冊）とは結ぶ表で組になる */
 export const COVERAGE_TABLE = 'expenditure'
 
-// --- 表の行（docs/prd/aggregate-api/dd.md）。列の型と説明は columns.json から作る ---
+// --- 表の行（docs/prd/aggregate-api/dd.md）。列の型と説明は dbt の yml から作る ---
 
 const amountPhase = z.enum(['executed', 'approved'])
 const level = z.enum(['款', '項', '目'])

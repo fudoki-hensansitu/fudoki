@@ -4,7 +4,7 @@ from datetime import date
 
 import numpy as np
 
-from assembly.topics import Generation, assign, chunks_of, diff_rows, fiscal_year_of, flow_meetings, growth_of, shares_of, window_of
+from topics import Generation, MeetingInfo, Speech, assign, chunk_rows, chunks_of, diff_rows, fiscal_year_of, flow_meetings, growth_of, minutes_row, role_of, shares_of, window_of
 
 
 class ChunksTest(unittest.TestCase):
@@ -88,6 +88,42 @@ class NumbersTest(unittest.TestCase):
         self.assertEqual(flow_meetings(best), ['mid', 'old'])
         # 同点の会議は同じ順位。一番高い会議どうしが同点でも残す
         self.assertEqual(flow_meetings({'a': (0.9, '2025-01-01'), 'b': (0.9, '2025-02-01')}), ['b', 'a'])
+
+
+
+class WebRowsTest(unittest.TestCase):
+    """web の D1 の行に写す値。web は api の D1 と JOIN できないので、ここで写し間違えると数字と流れがずれる"""
+
+    meetings = {
+        'm1': MeetingInfo('m1', '2026-06-10', '本会議', 'plenary'),
+        'm2': MeetingInfo('m2', '2023-06-10', '本会議', 'plenary'),
+        'm3': MeetingInfo('m3', '2026-09-01', '決算特別委員会', 'committee'),
+    }
+    speeches = [
+        Speech('m1', 1, 'member', '青木一郎', '六番（青木一郎議員）', ''),
+        Speech('m1', 2, 'chair', None, '議長', ''),
+        Speech('m1', 3, 'official', None, '区長（山本泰人君）', ''),
+        Speech('m1', 4, 'member', '馬場二郎', '七番（馬場二郎議員）', ''),
+        Speech('m1', 5, 'member', '青木一郎', '六番（青木一郎議員）', ''),
+        Speech('m2', 1, 'official', None, '教育長（古い人君）', ''),
+        Speech('m3', 1, 'official', None, '平川地域振興課長', ''),
+    ]
+
+    def test_chunk_rows_copy_held_on_member_and_answer(self):
+        rows = chunk_rows(self.meetings, self.speeches, [('m1', 1, 0, 300, 'x:t001', 0.912345), ('m1', 4, 0, 300, 'x:t002', 0.9)])
+        self.assertEqual(rows[('m1', 1, 0)], (300, 'x:t001', 0.9123, '2026-06-10', '青木一郎', 3))
+        # 区側が答える前に議員が話したら直後の区側の発言は無し
+        self.assertEqual(rows[('m1', 4, 0)], (300, 'x:t002', 0.9, '2026-06-10', '馬場二郎', None))
+
+    def test_minutes_row_takes_recent_plenary_roles(self):
+        started, roles = minutes_row(self.meetings, self.speeches, date(2026, 12, 3))
+        self.assertEqual(started, '2023-06-10')
+        # 2年より前の本会議と委員会の印字は役職に入れない
+        self.assertEqual(roles, '["区長"]')
+
+    def test_role_of(self):
+        self.assertEqual(role_of('区長（山本泰人君）'), '区長')
+        self.assertIsNone(role_of('平川地域振興課長'))
 
 
 if __name__ == '__main__':

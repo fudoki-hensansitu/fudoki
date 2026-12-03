@@ -1,8 +1,8 @@
 import sqlite3
 import unittest
 
-from serving import columns, sync_d1
-from serving.columns_test import migrated
+from serving import contract, sync_d1
+from serving.contract_test import migrated
 
 
 class LiteralTest(unittest.TestCase):
@@ -135,7 +135,7 @@ class ScopeTest(unittest.TestCase):
 
     def test_every_table_can_be_scoped(self):
         """新しい表が自治体コードの列も親の表も持たなければ、ここで気づく。"""
-        for name, spec in columns.load().items():
+        for name, spec in contract.load().items():
             sync_d1.scope_condition(name, [c['name'] for c in spec['columns']], ['131202'])
 
     def test_ranges_cover_all_keys_in_duckdb_and_sqlite(self):
@@ -228,7 +228,7 @@ class SyncTest(unittest.TestCase):
         import duckdb
         from unittest import mock
 
-        self.tables = columns.load()
+        self.tables = contract.load()
         self.duck = duckdb.connect()
         for name, spec in self.tables.items():
             cols = ', '.join(f'"{c["name"]}" {self.DUCK[c["type"]]}' for c in spec['columns'])
@@ -303,7 +303,7 @@ class SyncTest(unittest.TestCase):
         self.assert_same()
 
     def test_column_difference_stops_before_writing(self):
-        """D1 の列が columns.json と違えば（migration を当てていない）、何も書かずに止める。"""
+        """D1 の列が dbt の yml と違えば（migration を当てていない）、何も書かずに止める。"""
         self.sync()
         self.add('project_year', [f'{1:064x}'])
         self.d1.con.execute('alter table project_year add column extra text')
@@ -311,11 +311,11 @@ class SyncTest(unittest.TestCase):
             self.d1.log.clear()
             messages = []
             self.assertEqual(sync_d1.run(self.d1, self.duck, self.tables, False, jurisdictions, messages.append), 1)
-            self.assertTrue(any(m.startswith('project_year: D1 の列が columns.json と違う') for m in messages), messages)
+            self.assertTrue(any(m.startswith('project_year: D1 の列が dbt の yml と違う') for m in messages), messages)
             self.assertEqual(self.d1.writes(), [])
 
     def test_index_difference_does_not_stop(self):
-        """索引は migration が決めるので、columns.json と比べない。"""
+        """索引は migration が決めるので、yml と比べない。"""
         self.sync()
         self.d1.con.execute('drop index "project_year_project_id_fiscal_year"')
         self.add('project_year', [f'{1:064x}'])

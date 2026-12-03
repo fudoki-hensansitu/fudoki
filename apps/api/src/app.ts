@@ -112,7 +112,7 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
     },
     // stateless で tool・resource の一覧は変わらず、通知を送る経路も無いので、listChanged は名乗らない
     {
-      instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and the topics discussed in municipal councils. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what a council has been discussing.',
+      instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
       capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
     }
   )
@@ -243,7 +243,7 @@ export function createApp() {
   // kill switch より前に置き、preflight（OPTIONS）は D1 を読まずに返す。
   app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], maxAge: 86400 }))
 
-  // kill switch: control の serving が 'on' 以外なら 503。読めないときも止める。
+  // kill switch: 運用の設定の serving が 'on' 以外なら 503（shared/repository/serving.ts）。読めないときも止める。
   app.use('*', async (c, next) => {
     // /health は D1 を読まない（叩かれても課金が増えず、kill switch が off でも Worker の生死を返す）
     if (c.req.path === '/health') return next()

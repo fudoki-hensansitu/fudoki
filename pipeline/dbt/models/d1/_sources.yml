@@ -1,0 +1,210 @@
+version: 2
+# dbt を通らず、D1（fudoki-api）に直接書く表。表は warehouse に無いので、dbt はここの検査を流さない（dbt_project.yml の data_tests）。
+# D1 の表はすべて、marts の model・seed（config.meta.d1）か、ここの source に載せる。載っていない表があると
+# pipeline/serving/contract_test.py が落ちる。公開が既定で、出さない表は meta.d1.private に理由を書く（ADR 0058）。
+# 表の形は apps/api/migrations が決める。列の並び・型・主キーはそれと同じにする。
+sources:
+- name: d1
+  description: dbt を通らず D1 に直接書く表。
+  tables:
+  - name: control
+    description: 配信の停止スイッチ（ADR 0022）。key が serving の行の value が off のとき、api は REST・MCP の応答を止める。
+    config:
+      meta:
+        d1:
+          primary_key: key
+          private: 運用のための設定で、データではない
+    columns:
+    - name: key
+      data_type: varchar
+      description: 設定の名前。
+      data_tests: [not_null]
+    - name: value
+      data_type: varchar
+      description: 設定の値。
+      data_tests: [not_null]
+  - name: sync_state
+    description: 同期（pipeline/serving/sync_d1.py）が写しと D1 が同じかを確かめる印。表は sync_d1.py が自分で作る（migration には無い）。
+    config:
+      meta:
+        d1:
+          primary_key: key
+          private: 運用のための印で、データではない
+    columns:
+    - name: key
+      data_type: varchar
+      description: 印の名前。
+      data_tests: [not_null]
+    - name: value
+      data_type: varchar
+      description: 印の値。
+      data_tests: [not_null]
+  - name: assembly_meeting
+    description: 議会の会議（本会議・委員会の1回）。pipeline/assembly/ingest.py が会議録のサイトから取って書く（ADR 0054）。
+    config:
+      meta:
+        d1: {primary_key: meeting_id}
+    columns:
+    - name: meeting_id
+      data_type: varchar
+      description: 会議の ID。自治体コードと、会議録のシステムが会議に付けた ID をつないだもの（例 131024:r08_yosan20260305）。
+      data_tests: [not_null]
+    - name: jurisdiction_code
+      data_type: varchar
+      description: 全国地方公共団体コード（6桁）。
+      data_tests: [not_null]
+    - name: title
+      data_type: varchar
+      description: 会議録の題名（印字のまま）。
+      data_tests: [not_null]
+    - name: kind
+      data_type: varchar
+      description: 会議の種類。plenary 本会議・budget 予算の特別委員会・settlement 決算の特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会。
+      data_tests:
+      - not_null
+      - accepted_values:
+          arguments:
+            values: ['plenary', 'budget', 'settlement', 'committee', 'special', 'steering']
+    - name: body_name
+      data_type: varchar
+      description: 会議の場の名前（本会議・予算特別委員会・企画総務委員会など）。
+      data_tests: [not_null]
+    - name: held_on
+      data_type: varchar
+      description: 開催日（YYYY-MM-DD）。
+      data_tests: [not_null]
+    - name: source_url
+      data_type: varchar
+      description: 会議録の公開 URL（出典）。
+      data_tests: [not_null]
+    - name: agenda
+      data_type: varchar
+      description: 会議録に印字された日程・付議事件（印字のまま。無ければ空文字）。
+      data_tests: [not_null]
+    - name: content_hash
+      data_type: varchar
+      description: 取った会議録の sha256 の先頭16桁。取り直したときに変わったかを見る。
+      data_tests: [not_null]
+  - name: assembly_speech
+    description: 会議の発言。会議録の「○」で区切った1つが1行（ADR 0054）。問いと答弁の対応のように推定でしか決まらないものは持たない。
+    config:
+      meta:
+        d1: {primary_key: [meeting_id, seq]}
+    columns:
+    - name: meeting_id
+      data_type: varchar
+      description: 会議の ID。assembly_meeting の meeting_id。
+      data_tests: [not_null]
+    - name: seq
+      data_type: bigint
+      description: 会議の中での発言の順番（1から）。
+      data_tests: [not_null]
+    - name: speaker_label
+      data_type: varchar
+      description: 話し手。会議録の「○」の後ろの印字のまま。
+      data_tests: [not_null]
+    - name: speaker_kind
+      data_type: varchar
+      description: 話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外。
+      data_tests:
+      - not_null
+      - accepted_values:
+          arguments:
+            values: ['member', 'chair', 'official', 'other']
+    - name: member_name
+      data_type: varchar
+      description: 議員のフルネーム。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。
+    - name: body
+      data_type: varchar
+      description: 発言の全文（会議録の印字のまま）。
+      data_tests: [not_null]
+  - name: assembly_member
+    description: 議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人だけを持つ（ADR 0054）。
+    config:
+      meta:
+        d1: {primary_key: [jurisdiction_code, name]}
+    columns:
+    - name: jurisdiction_code
+      data_type: varchar
+      description: 全国地方公共団体コード（6桁）。
+      data_tests: [not_null]
+    - name: name
+      data_type: varchar
+      description: 議員のフルネーム。assembly_speech の member_name と同じ値。
+      data_tests: [not_null]
+    - name: surname
+      data_type: varchar
+      description: 姓。
+      data_tests: [not_null]
+    - name: given
+      data_type: varchar
+      description: 名。
+      data_tests: [not_null]
+  - name: assembly_topic
+    description: 議会の論点。議員の発言を AI で束ねて名付けたもので、**風土記の判断**。web の D1 に移した（ADR 0059）。web の本番で移ったことを確かめた後の PR で消す。
+    config:
+      meta:
+        d1:
+          primary_key: [jurisdiction_code, topic_id]
+          private: web の D1 に移した論点の元の表。移し替え（topics.py --move）が読むだけで、確かめた後に消す（ADR 0059）
+    columns:
+    - name: jurisdiction_code
+      data_type: varchar
+      description: 全国地方公共団体コード（6桁）。
+      data_tests: [not_null]
+    - name: topic_id
+      data_type: varchar
+      description: 論点の ID（例 131024:t001）。一度振った ID は変えない。
+      data_tests: [not_null]
+    - name: name
+      data_type: varchar
+      description: 論点の名前。**風土記の判断**（AI が名付けた）。
+      data_tests: [not_null]
+    - name: short
+      data_type: varchar
+      description: 論点の短い名前。**風土記の判断**。
+      data_tests: [not_null]
+    - name: summary
+      data_type: varchar
+      description: 論点の要約。**風土記の判断**（AI が書いた）。
+      data_tests: [not_null]
+    - name: domain
+      data_type: varchar
+      description: 論点の分野（packages/fiscal/domains.ts の id）。**風土記の判断**。
+      data_tests: [not_null]
+    - name: centroid
+      data_type: varchar
+      description: 論点の中心のベクトル（float32 の base64）。区間を論点に振るときに使う。
+      data_tests: [not_null]
+  - name: assembly_topic_chunk
+    description: 論点に振った発言の区間。発言を300字ほどに切った区間を、近い論点に振ったもの。**風土記の判断**。web の D1 に移した（ADR 0059）。
+    config:
+      meta:
+        d1:
+          primary_key: [meeting_id, seq, char_start]
+          private: web の D1 に移した論点の元の表。移し替え（topics.py --move）が読むだけで、確かめた後に消す（ADR 0059）
+    columns:
+    - name: meeting_id
+      data_type: varchar
+      description: 会議の ID。assembly_speech の meeting_id。
+      data_tests: [not_null]
+    - name: seq
+      data_type: bigint
+      description: 発言の順番。assembly_speech の seq。
+      data_tests: [not_null]
+    - name: char_start
+      data_type: bigint
+      description: 区間の始まり（発言の body の UTF-16 の位置）。
+      data_tests: [not_null]
+    - name: char_end
+      data_type: bigint
+      description: 区間の終わり（発言の body の UTF-16 の位置）。
+      data_tests: [not_null]
+    - name: topic_id
+      data_type: varchar
+      description: 振った論点の ID。assembly_topic の topic_id。
+      data_tests: [not_null]
+    - name: score
+      data_type: double
+      description: 論点の中心との類似度。
+      data_tests: [not_null]

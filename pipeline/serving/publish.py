@@ -34,7 +34,6 @@ PIPELINE = ROOT / 'pipeline'
 INPUTS = (
     re.compile(r'^pipeline/'),
     re.compile(r'^packages/(jurisdictions|fiscal)/'),
-    re.compile(r'^apps/api/src/columns\.json$'),
     re.compile(r'^(uv\.lock|pyproject\.toml|mise\.toml)$'),
 )
 # 入力の中で marts に効かないもの・build が管理 JSON から生成するもの
@@ -49,7 +48,7 @@ IGNORED = (
 )
 # build と同期の入口。ingestion/project は様式を名前で import する（importlib）ので丸ごと入口にする
 BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
-                 'serving/columns.py')
+                 'serving/contract.py')
 BUILD_PACKAGES = ('dbt/models', 'ingestion/project')
 # 関数の中の import を追わない module。manifest は変換器の検査（check_code）と指紋のときだけ、storage は保存の検査
 # （prepare_save）のときだけ変換器と木の検査を import する。build（prepare.py）は check_code=False で読み、fetch・verify だけを使う。

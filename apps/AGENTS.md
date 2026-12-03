@@ -7,7 +7,8 @@
 - 頁: ホーム（`/`。住んでいるまちのダッシュボードと、ほかのまちの検索）、紹介（`/about`）、会話（`/s/:id`・`/api/*`。会話は自治体の頁の入力から始める）、自治体の頁（`/tokyo/nakano`）、`/favicon.svg`・`/robots.txt`、samples のまち比べが読む地図のデータ（`/data/compare-map.json`）。`/spending`・`/compare` などサンプルの path は samples へ渡す（下の samples）。他は 404 で、HTML を望む要求には見つからない頁（`pages/404.tsx`、`middleware/01.site.ts` が rewrite する）を返す
 - [Void](https://void.cloud/)（Vite）で build する。設定は `void.config.ts`。頁は `pages/`（layout のヘッダーを残して SPA で移る）、API・sitemap・PWA は `routes/`、ファイル（icon・録画・出典の切り抜き）は `public/`（Workers static assets）
 - データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない（ADR 0044）
-- web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ（ADR 0042））だけ
+- web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ（ADR 0042）と、議会の論点（ADR 0059））だけ
+- 議会の論点: 論点と区間は web の D1、流れの発言の本文は api の会議録の口から読む（`server/assembly/`）。論点を作るのは手元で人が流す `scripts/assembly-topics/topics.py`（`bun run --cwd apps/web assembly:topics`、Python なので試験は verify-pipeline が `test:topics` で回す）。手順は `.agents/skills/pipeline/references/assembly.md`
 - 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（出典の頁 `read_source_page`・人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。出典の頁の文字は AI にだけ渡し、画面と保存には出さない。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
 - 自治体の OG 画像は `/jurisdictions/<code>/og.png` を Worker が頁と同じデータから描く（`server/og-render.ts`）
 - 自治体の頁の loader は最初の画面に要る分だけを await し、評価シート・お金のかかる事業・流れの図の節は Void の `defer` で同じ応答の後ろに流し、画面は使う部分だけを Suspense と `use()` で待つ（defer の値の script に hash を付けられないので、CSP は inline の script を許す）。頁の中の操作で後から要るもの（やめた事業を分野で絞るときの前の年度の分野の科目など）だけ、ブラウザが `/api/jurisdictions/<code>/<year>/*` から読む
@@ -18,12 +19,12 @@
 ## api（`@fudoki/api`）
 
 - Cloudflare Workers + D1（ADR 0022・0038）。集約ごとの dir（`src/jurisdiction/`・`src/expenditure/` など）に層を切る（ADR 0055）: ドメインの型とロジック（`domain.ts`）・D1 の SQL と表の行の型（`repository.ts`）・操作の入出力と処理（`usecase.ts`、MCP の tool・REST・内部の RPC が呼ぶ）・REST の route（`routes.ts`、`@hono/zod-openapi`）。依存は下向きだけで、routes は repository を呼ばず、集約の間は domain だけを import する。共通の部品は `src/shared/` の同じ名前の層（`domain.ts`・`repository/`・`usecase.ts`・`http.ts`）。境界は `bun run --cwd apps/api lint`（oxlint の `lint/layers.js`）が見る。設計は `docs/prd/aggregate-api/dd.md`
-- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。REST は `/v1/jurisdictions*`・`/v1/expenditures/*`・`/v1/evaluations/*`・`/v1/projects*`・`/v1/assembly-topics*`（議会の論点。表は pipeline の script が D1 に直接書き、migration 0006 は手元・試験の D1 を作るためだけに同じ形を持つ）
+- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。REST は `/v1/jurisdictions*`・`/v1/expenditures/*`・`/v1/evaluations/*`・`/v1/projects*`・`/v1/assembly-meetings*`・`/v1/assembly-members`（会議録を印字のまま配る、ADR 0059。会議録の表は pipeline の script が D1 に直接書き、migration 0006 は手元・試験の D1 を作るためだけに同じ形を持つ）
 - `src/rpc.ts` が型 `AppType` と、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う
 - 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く（`docs/prd/page-words/dd.md`）
-- 公開か内部かは api のインターフェース（REST の route・MCP の tool・内部の RPC）だけが持ち、D1・marts・`columns.json` には持たせない。内部の RPC だけが読む表は、参照するモジュールを試験で限る
+- api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る（ADR 0058）
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
-- 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。公開列の契約は生成物 `src/columns.json`（読むのは `src/shared/repository/columns.ts`）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く（ADR 0055）。D1 の表と索引の形は `migrations/` だけが決め、deploy-api が deploy の前に当てる（ADR 0057）
+- 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。列の契約は dbt の yml（`pipeline/dbt` の marts の `_models.yml`・seed・`models/d1/_sources.yml`）だけが持ち、`src/shared/repository/columns.ts` が build のときにそのまま import する（ADR 0058。bun は yml を読め、Worker の build は `vite.config.ts` の plugin が読む）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く（ADR 0055）。D1 の表と索引の形は `migrations/` だけが決め、deploy-api が deploy の前に当てる（ADR 0057）
 - MCP Apps の View（結果の表）は `ui/`。`bun run --cwd apps/api view` が生成物 `src/gen/view.ts` に書く。`src/gen/` は commit せず、生成物を import する script は `bun run view &&` を前に付ける
 - 描画できる tool を変えるときは `src/app.ts` の `RENDER_DESCRIPTION` も同じ commit で直す
 - デプロイ・運用のハマりどころは `.agents/skills/cloudflare-api-ops/`
