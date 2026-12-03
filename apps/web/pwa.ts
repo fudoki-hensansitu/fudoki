@@ -3,9 +3,9 @@
 // service worker は「繋がらないときの案内」だけを持つ。会話・データは常に通信で取るので、頁も API もキャッシュしない
 import { BACKGROUND_DARK, BACKGROUND_LIGHT } from './tokens'
 export const MANIFEST = JSON.stringify({
-  name: '風土記（fudoki）— いま、まちで何が動いている？',
+  name: '風土記（fudoki）— 役所の分厚い資料、読んでおきました。',
   short_name: '風土記',
-  description: 'いま、まちで何が動いている？ 風土記は、まちが決めたこと、動かしている事業、議会で話されていることを記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
+  description: '風土記は、まちが決めたこと、進めている事業、議会で話されていることを記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
   lang: 'ja',
   start_url: '/',
   scope: '/',

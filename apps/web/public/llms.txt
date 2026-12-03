@@ -1,6 +1,6 @@
 # 風土記
 
-> まちの営みの記録。自治体が決めたこと、動かしている事業、議会で話されていることを、事業の単位まで出典と並べて見せるサイト。同じ記録を、全国同じ形で MCP と REST から配っています。
+> まちの営みの記録。自治体が決めたこと、進めている事業、議会で話されていることを、事業の単位まで出典と並べて見せるサイト。同じ記録を、全国同じ形で MCP と REST から配っています。
 
 自治体の頁は https://fudoki.dev/<都道府県>/<自治体>（例: https://fudoki.dev/tokyo/shinagawa）。この頁（まとめ）は最新の年度を出します。タブの頁は年度と /projects（事業）・/budget（予算）・/settlement（決算）を付けます（例: /tokyo/shinagawa/2024/budget）。頁の一覧は sitemap にあります。
 
@@ -13,6 +13,6 @@
 
 ## Pages
 
-- [ホーム](https://fudoki.dev/): まちを選んで、そのまちで何が決まり、何が動いているかを見る
+- [ホーム](https://fudoki.dev/): まちを選んで、そのまちで何が決まり、何が始まるかを見る
 - [風土記について](https://fudoki.dev/about)
 - [sitemap](https://fudoki.dev/sitemap.xml)

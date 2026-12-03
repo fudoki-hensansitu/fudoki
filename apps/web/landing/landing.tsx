@@ -137,7 +137,7 @@ const FAQ: [string, React.ReactNode][] = [
 export function Landing() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 pt-4 pb-28 sm:px-8 sm:pt-8 md:pb-10">
-      {/* 冒頭: 緑の面に問いの見出し・できるようになること・ボタン。下に実際の画面を、面の縁にまたがせて並べる */}
+      {/* 冒頭: 緑の面に見出し・できるようになること・ボタン。下に実際の画面を、面の縁にまたがせて並べる */}
       <header>
         <div className="rounded-3xl bg-brand px-6 pt-12 pb-40 text-center text-brand-foreground sm:pt-16 sm:pb-64">
           {/* 白抜きのロゴ（DESIGN.md の Logo）。風土記の頁だと分かるように、見出しの上に置く */}
@@ -146,9 +146,9 @@ export function Landing() {
             <span className="sr-only">風土記</span>
           </p>
           <Title size="display" as="h1" className="mt-10 leading-tight sm:mt-12">
-            いま、まちで
+            役所の分厚い資料、
             <br />
-            何が動いている？
+            読んでおきました。
           </Title>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed">住んでいるまちで何が決まり、今年なにを始めるのか。予算書や会議録を開かなくても、事業や議会の論点ごとに分かります。</p>
           <Link className={cn(fillButton, 'mt-8')} href={HOME_PATH}>
@@ -358,7 +358,7 @@ export function Landing() {
       {/* 終わりの呼びかけ */}
       <section className="mt-28 rounded-3xl bg-brand px-6 py-20 text-center text-brand-foreground sm:mt-40 sm:py-28" aria-labelledby="cta-h">
         <Title size="h1" as="h2" id="cta-h">
-          うちのまちで何が動いているか見てみよう
+          うちのまちで決まったことを見てみよう
         </Title>
         <Link className={cn(fillButton, 'mt-8')} href={HOME_PATH}>
           まちを選ぶ
