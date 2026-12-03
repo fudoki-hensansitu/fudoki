@@ -19,8 +19,8 @@ const PAPER_X = 656
 const PAPER_W = 460
 const PAD = 30
 
-const TAGLINE = '私のお金はどこへ行った？'
-const LEAD = ['自治体が何にいくら使い、', 'どう振り返ったかを、', '事業ごとにわかりやすく。']
+const TAGLINE = 'いま、まちで何が動いている？'
+const LEAD = ['まちが決めたこと、', '動かしている事業を、', '出典つきでわかりやすく。']
 /** 分野（COFOG 大分類の画面の名前）と、ダミーの1人あたりの金額 */
 const ROWS: [string, number][] = [
   ['福祉・子育て', 214800],

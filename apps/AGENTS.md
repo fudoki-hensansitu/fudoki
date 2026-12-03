@@ -49,7 +49,7 @@
 
 ### spending
 
-「私のお金はどこへ行った？」に絞ったサンプル（`fudoki.dev/spending`）。まちを選ぶと、最新の決算を住民1人あたりに割ったレシートが出る。月給（額面）を入れると、その人が払う住民税のうちそのまちの分を見積もり（`spending/lib/tax.ts`）、その額を分野に割って刷り直す。入れた額は保存・送信せず、URL・シェアにも載せない。
+風土記のお金の切り口で、「私のお金はどこへ行った？」に絞ったサンプル（`fudoki.dev/spending`）。本体のコピーはお金を主語にせず、この見出しはここだけで使う。まちを選ぶと、最新の決算を住民1人あたりに割ったレシートが出る。月給（額面）を入れると、その人が払う住民税のうちそのまちの分を見積もり（`spending/lib/tax.ts`）、その額を分野に割って刷り直す。入れた額は保存・送信せず、URL・シェアにも載せない。
 
 - 頁: まちを選ぶ頁（`/spending`）とレシートの頁（`/spending/<自治体コード>?year=`）。path の頭は `spending/lib/fudoki.ts` の `BASE`。レシートの演出（数え上げ・紙送り・押し出された紙の three.js）は `spending/receipt/`
 - 画面は同じ origin の本体の `/api/jurisdictions*`・`/jurisdictions/<code>/emblem.svg`・`receipt.png` を呼ぶ。loader は Service Binding で本体から読み（`spending/server/snapshot.ts`）、手元の `vite dev` では middleware がこれらを公開の fudoki.dev へ中継する。web がこれらの path や応答の形を変えるときは spending も直す

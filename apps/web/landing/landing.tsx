@@ -146,18 +146,18 @@ export function Landing() {
             <span className="sr-only">風土記</span>
           </p>
           <Title size="display" as="h1" className="mt-10 leading-tight sm:mt-12">
-            私のお金は
+            いま、まちで
             <br />
-            どこへ行った？
+            何が動いている？
           </Title>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed">住んでいるまちが何にいくら使い、今年なにを始めるのか。予算書を開かなくても、事業ごとに分かります。</p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed">住んでいるまちで何が決まり、今年なにを始めるのか。予算書や会議録を開かなくても、事業や議会の論点ごとに分かります。</p>
           <Link className={cn(fillButton, 'mt-8')} href={HOME_PATH}>
-            うちのまちの使い道を見る
+            うちのまちを見る
             <ArrowRightIcon className="size-4" aria-hidden="true" />
           </Link>
           <p className="mt-4 text-sm">登録なし・無料</p>
         </div>
-        {/* 中央はお金の流れの図（2026-11-18 yuito。「どこへ行った？」に答える）。左右は分野と事業の画面で、幅の広い画面だけに出す */}
+        {/* 中央はお金の流れの図（2026-11-18 yuito）。左右は分野と事業の画面で、幅の広い画面だけに出す */}
         <div className="relative -mt-28 grid items-end gap-4 px-4 sm:-mt-52 sm:px-8 md:grid-cols-4">
           <div className="hidden translate-y-10 overflow-hidden rounded-3xl border bg-background p-5 md:block">
             <Shot name="step-fields" width={780} height={880} alt="" />

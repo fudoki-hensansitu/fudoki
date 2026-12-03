@@ -12,7 +12,7 @@ const operationRoutes = Object.values(spec.paths)
 
 export default defineConfig({
   title: '風土記 Docs',
-  description: '私のお金はどこへ行った？ 自治体の予算・決算・事業評価をわかりやすく見せ、オープンデータにする風土記を、MCP と REST で使うための文書。',
+  description: 'まちの営みを記録する風土記の記録（予算・決算・事業評価・議会の論点）を、全国同じ形で MCP と REST から使うための文書。',
   // ロゴは本体サイト（fudoki.dev）への戻り口にする。別の「サイトへ戻る」リンクは置かない
   logo: { image: { light: '/logo.svg', dark: '/logo-dark.svg', alt: '風土記' }, text: '', href: 'https://fudoki.dev/' },
   content: { root: 'content' },
