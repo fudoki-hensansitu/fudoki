@@ -112,7 +112,7 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
     },
     // stateless で tool・resource の一覧は変わらず、通知を送る経路も無いので、listChanged は名乗らない
     {
-      instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years, municipal council minutes and the topics discussed in councils. Use it for questions about municipal spending, project evaluations, how a project changed over the years, what was said in a council meeting or what a council has been discussing.',
+      instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
       capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
     }
   )

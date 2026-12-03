@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 import { parse } from 'yaml'
 
-const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project', 'assembly', 'topic'])
+const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project', 'assembly'])
 /** 下から上への順。routes と shared/http は同じ高さ */
 const LEVEL = { domain: 0, repository: 1, query: 1, usecase: 2, routes: 3, http: 3 }
 const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'query', 'usecase', 'routes'])
@@ -26,7 +26,7 @@ const TABLE_NAMES = new Set(
   })
 )
 /** 表の持ち主の集約。表の名前が集約の名前か「集約_」で始まるものと、ここに挙げたもの。どれでもない表（fiscal_origin など）は shared */
-const TABLE_OWNERS = { fiscal_revenue_category: 'revenue', assembly_topic: 'topic', assembly_topic_chunk: 'topic' }
+const TABLE_OWNERS = { fiscal_revenue_category: 'revenue' }
 const ownerOf = (table) => (TABLE_NAMES.has(table) ? (TABLE_OWNERS[table] ?? [...AGGREGATES].find((a) => table === a || table.startsWith(`${a}_`)) ?? null) : null)
 /** SQL の FROM・JOIN の直後に書いた表の名前（大文字小文字を問わない） */
 const TABLE_REF = /\b(?:FROM|JOIN)\s+"?([a-z_][a-z0-9_]*)"?/gi

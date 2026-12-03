@@ -7,6 +7,8 @@ on:
       - packages/**
       # 表の契約の検査（serving/contract_test.py）が migration を当てて yml と照合する
       - apps/api/migrations/**
+      # 議会の論点の script は web にあるが、Python なのでここで検査する
+      - apps/web/scripts/assembly-topics/**
       - docs/adr/**
       - package.json
       - bun.lock
@@ -50,6 +52,7 @@ jobs:
       - run: bun run typecheck
       - run: bun run --cwd pipeline lint
       - run: bun run --cwd pipeline test
+      - run: bun run --cwd apps/web test:topics
       # Saves even when later checks fail, so a failing test does not keep the cache empty.
       # Keeps only wheels built from sdists, which are the ones that need the cache.
       - if: always() && steps.uv-sync.outcome == 'success' && steps.uv-cache.outputs.cache-hit != 'true'

@@ -6,7 +6,6 @@ import { jurisdictionTools } from './jurisdiction/usecase'
 import { projectTools } from './project/usecase'
 import { revenueTools } from './revenue/usecase'
 import type { Tool } from './shared/usecase'
-import { topicTools } from './topic/usecase'
 
 /** MCP の tool。並びは tools/list の順 */
 export const tools: Tool[] = [
@@ -25,9 +24,6 @@ export const tools: Tool[] = [
   evaluationTools.searchSheets,
   projectTools.get,
   projectTools.search,
-  topicTools.list,
-  topicTools.get,
-  topicTools.trend,
   assemblyTools.listMeetings,
   assemblyTools.getMeeting,
   assemblyTools.listMembers,

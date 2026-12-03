@@ -12,6 +12,7 @@ import { writeUsage, type Usage } from './usage'
 import { writeChatTurn } from './chat-log'
 import { SOURCE_PAGE_TOOL, sourcePageTool } from './source-pages'
 import { POPULATION_TOOL, populationTool } from './population'
+import { assemblyTopicTools } from './assembly/tools'
 import { LOCAL_FINANCE_TOOL, localFinanceTool } from './local-finance'
 import { FETCH_PAGE_TOOL, fetchPageTool } from './fetch-page'
 import { SHOW_MONEY_FLOW_TOOL, showMoneyFlowTool } from './views/money-flow'
@@ -187,6 +188,7 @@ export async function handleChat(c: ApiRequest): Promise<Response> {
     tools[POPULATION_TOOL] = populationTool(env)
     tools[LOCAL_FINANCE_TOOL] = localFinanceTool(env)
     tools[SHOW_LOCAL_FINANCE_TOOL] = showLocalFinanceTool(env)
+    Object.assign(tools, assemblyTopicTools({ ...env, DB: env.DB }))
   }
 
   let messages

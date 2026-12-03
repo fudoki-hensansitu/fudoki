@@ -1,22 +1,27 @@
-"""議会の会議録の議員の発言を論点に束ね、論点と論点に振った区間を D1 に差分で書く（手元で人が流す。ADR 0056）。
+"""議会の会議録の議員の発言を論点に束ね、論点と論点に振った区間を web の D1 に差分で書く（手元で人が流す。ADR 0059）。
 
-    bun run --cwd pipeline assembly:topics -- --local --jurisdiction 131024 --init     # 全期間で束ね、名付けの材料と論点の下書きを書き出す
-    bun run --cwd pipeline assembly:topics -- --local --jurisdiction 131024 --trend    # 傾向の材料を書き出す
-    bun run --cwd pipeline assembly:topics -- --local --jurisdiction 131024 --assign   # 論点と区間を D1 との差分だけ書く
-    bun run --cwd pipeline assembly:topics -- --local --jurisdiction 131024 --grow     # 論点なしの区間だけで束ね、足す論点の下書きを書き出す
+    bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --init     # 全期間で束ね、名付けの材料と論点の下書きを書き出す
+    bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --trend    # 傾向の材料を書き出す
+    bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --assign   # 論点と区間を web の D1 との差分だけ書く
+    bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --grow     # 論点なしの区間だけで束ね、足す論点の下書きを書き出す
+
+会議録は api の D1（fudoki-api の assembly_*、pipeline/assembly/ingest.py が書く）から読むだけで、書くのは web の D1（fudoki-web と
+fudoki-web-preview の assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。`--local` は両方とも手元の D1（miniflare）を使う。
 
 流れ（設計は docs/prd/assembly-topics/dd.md の 2. と 8.）:
 1. `--init` が束ね、閾値を `topics/<自治体コード>/settings.json`、論点の下書きを `topics/<自治体コード>/topics-<束ねた日>.json`
-   （中心は `centroids-<束ねた日>.json`）に書き、名付けの材料（中心に近い区間）を `.cache/assembly/<自治体コード>/naming-<束ねた日>.json` に出して止まる。
+   （中心は `centroids-<束ねた日>.json`）に書き、名付けの材料（中心に近い区間）を `.cache/assembly-topics/<自治体コード>/naming-<束ねた日>.json` に出して止まる。
 2. 手元の AI が下書きの name・short・summary・domain を埋める。手続きの束（開会・採決など）は name を「手続き」にして外す。
-3. `--trend` が傾向の材料（年度ごとの割合・増減・流れ）を `.cache/assembly/<自治体コード>/trend.json` に出し、
-   手元の AI が `apps/api/src/topic/trends/<自治体コード>.json` を書く。
-4. `--assign` が下書きと傾向を検査し、論点と区間を D1 に差分で書く。会議録を足した後もこれだけを流す。
+3. `--trend` が傾向の材料（年度ごとの割合・増減・流れ）を `.cache/assembly-topics/<自治体コード>/trend.json` に出し、
+   手元の AI が `server/assembly/trends/<自治体コード>.json` を書く。
+4. `--assign` が下書きと傾向を検査し、論点と区間を web の D1 に差分で書く。会議録を足した後もこれだけを流す。
 
 - 振り方は「論点を足した回」ごとに順に決める。最初の回の論点で振り、振れなかった区間だけを次の回の論点で振る。
   会議録を足しても論点を足しても、振れた区間の論点は変わらない。
-- 区間のベクトルは `.cache/assembly/vectors/` に区間の hash ごとに置き、同じ区間は埋め込み直さない。
-- `ingest.py` と同時に流さない（同じ表を読む・書く）。
+- 区間のベクトルは `.cache/assembly-topics/vectors/` に区間の hash ごとに置き、同じ区間は埋め込み直さない。
+- 区間の行には、web が api の D1 と JOIN せずに数字を出せるよう、開催日・議員の名前・直後の区側の発言の番号を写す。
+- `ingest.py` と同時に流さない（会議録を読み直す途中で書き換わる）。
+- `--move` は api の D1 にあった論点の区間をそのまま web の D1 へ写す（ADR 0059 の移し替えの1回だけ。済んだら消す）。
 """
 from __future__ import annotations
 
@@ -31,51 +36,41 @@ import time
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Iterable, Iterator, Sequence
+from typing import Iterable, Sequence
 
 import numpy as np
 
-from serving.sync_d1 import D1, LOCAL_DATABASE_ID, LOCAL_PERSIST_TO, literal, pack
+from cf_d1 import D1, literal, pack
 
-PIPELINE = Path(__file__).resolve().parents[1]
-REPO = PIPELINE.parent
-CACHE = PIPELINE / '.cache/assembly'
-TOPICS_DIR = Path(__file__).resolve().parent / 'topics'
-TRENDS_DIR = REPO / 'apps/api/src/topic/trends'
+HERE = Path(__file__).resolve().parent
+WEB = HERE.parents[1]
+REPO = WEB.parents[1]
+CACHE = WEB / '.cache/assembly-topics'
+TOPICS_DIR = HERE / 'topics'
+TRENDS_DIR = WEB / 'server/assembly/trends'
+TRENDS_TS = WEB / 'server/assembly/topics.ts'
 DOMAINS_TS = REPO / 'packages/fiscal/domains.ts'
+# 会議録を読む api の D1（fudoki-api）と、論点を書く web の D1（void.config.ts と同じ）
+API_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
+WEB_DATABASES = {'production': '760c7476-6e46-4b44-b174-1bfdd1b4f957', 'preview': '5b2c16b3-f008-4901-8660-2c66db3c714d'}
+API_PERSIST_TO = REPO / 'apps/api/.cloudflare/state'
+WEB_PERSIST_TO = WEB / '.cloudflare/state'
 BATCH_INTERVAL_SECONDS = 2.0
 
 TOPIC = 'assembly_topic'
 CHUNK = 'assembly_topic_chunk'
-SCHEMA = [
-    f'''create table if not exists "{TOPIC}" (
-        "jurisdiction_code" text not null,
-        "topic_id" text not null,               -- 131024:t001。一度振った id は変えない
-        "name" text not null,
-        "short" text not null,
-        "summary" text not null,
-        "domain" text not null,                 -- DOMAIN_FRAMES の id
-        "centroid" text not null,               -- 中心のベクトル（float32 の base64）
-        primary key ("jurisdiction_code", "topic_id")
-    )''',
-    f'''create table if not exists "{CHUNK}" (
-        "meeting_id" text not null,
-        "seq" integer not null,
-        "char_start" integer not null,          -- body の UTF-16 の位置
-        "char_end" integer not null,
-        "topic_id" text not null,
-        "score" real not null,                  -- 論点の中心との類似度
-        primary key ("meeting_id", "seq", "char_start")
-    )''',
-    f'create index if not exists "{CHUNK}_topic" on "{CHUNK}" ("topic_id")',
-]
+MINUTES = 'assembly_topic_minutes'
+# 区間の行の値（鍵 (会議, 順, 始め) のほか）。表は migrations/0004_assembly_topics.sql
+CHUNK_VALUES = ('char_end', 'topic_id', 'score', 'held_on', 'member_name', 'answer_seq')
+# 委員会の区側の印字を分けるのに使う本会議の役職は、直近2年の本会議から取る
+ROLE_YEARS = 2
 
 CHUNK_CHARS = 300      # 「。」で切った文をこの字数に届くまで足す
 MIN_CHUNK_CHARS = 60   # これより短い残りは捨てる
 PROCEDURE = '手続き'   # 名付けでこの名前にした束は論点にしない
 MAX_TREND_ITEMS = 4    # 傾向の項目は向きごとにこの数まで
 FLOW_MEETINGS = 5
-FLOW_DROP = 0.3        # 流れは区間の類似度の下の3割の会議を外す（api の topic/query.ts の percent_rank と同じ）
+FLOW_DROP = 0.3        # 流れは区間の類似度の下の3割の会議を外す（server/assembly/topics.ts の percent_rank と同じ）
 
 
 # ---- 区間 ----
@@ -168,7 +163,7 @@ def window_of(today: date) -> tuple[list[int], int]:
 
 def shares_of(rows: Iterable[tuple[str, int]], window: tuple[list[int], int]) -> dict[str, dict[int, float]]:
     """(論点, 年度) の区間から、年度ごとの割合（論点の区間 ÷ その年度に論点へ振った区間）を求める。
-    どの論点にも区間の無い年度は割合を持たない（増減にも使わない。api の statsOf と同じ）。"""
+    どの論点にも区間の無い年度は割合を持たない（増減にも使わない。server/assembly/domain.ts の statsOf と同じ）。"""
     years = [*window[0], window[1]]
     count: dict[str, dict[int, int]] = {}
     total = {y: 0 for y in years}
@@ -344,9 +339,8 @@ def check_trend(code: str, topic_ids: set[str]) -> dict:
     if not path.exists():
         raise Invalid(f'{path.relative_to(REPO)} が無い。--trend で材料を出し、手元の AI が傾向を書いてから流す')
     trend = read_json(path)
-    repository = TRENDS_DIR.parent / 'repository.ts'
-    if f"'./trends/{code}.json'" not in repository.read_text(encoding='utf-8'):
-        raise Invalid(f'{repository.relative_to(REPO)} が trends/{code}.json を import していない。import と TRENDS の並びに足す')
+    if f"'./trends/{code}.json'" not in TRENDS_TS.read_text(encoding='utf-8'):
+        raise Invalid(f'{TRENDS_TS.relative_to(REPO)} が trends/{code}.json を import していない。import と TRENDS の並びに足す')
     for k in ('jurisdiction_code', 'written_on', 'lead', 'items'):
         if k not in trend:
             raise Invalid(f'{path.name}: {k} が無い')
@@ -383,10 +377,12 @@ class MeetingInfo:
     meeting_id: str
     held_on: str
     body_name: str
+    kind: str
 
 
 def read_minutes(d1: D1, code: str) -> tuple[dict[str, MeetingInfo], list[Speech]]:
-    rows = d1.batch([{'sql': f'select "meeting_id", "held_on", "body_name" from "assembly_meeting" where "jurisdiction_code" = {literal(code)} order by "meeting_id"'}])
+    """会議録を api の D1 から読む（読むだけ）。"""
+    rows = d1.batch([{'sql': f'select "meeting_id", "held_on", "body_name", "kind" from "assembly_meeting" where "jurisdiction_code" = {literal(code)} order by "meeting_id"'}])
     meetings = {r[0]: MeetingInfo(*r) for r in rows[0]['results']['rows']}
     speeches: list[Speech] = []
     ids = list(meetings)
@@ -401,14 +397,44 @@ def member_chunks(speeches: list[Speech]) -> list[Chunk]:
     return [Chunk(s.meeting_id, s.seq, a, b, t) for s in speeches if s.kind == 'member' for a, b, t in chunks_of(s.body)]
 
 
-def read_rows(d1: D1, code: str) -> tuple[dict[str, tuple], dict[tuple, tuple]]:
+def role_of(plenary_label: str) -> str | None:
+    """本会議の区側の印字「役職（姓名君）」から役職を取る。"""
+    m = re.match(r'^(.+?)[（(].+[）)]$', plenary_label)
+    return m.group(1).strip() if m else None
+
+
+def minutes_row(meetings: dict[str, MeetingInfo], speeches: list[Speech], today: date) -> tuple[str, str]:
+    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日, 直近2年の本会議の区側の役職の JSON)。"""
+    since = date(today.year - ROLE_YEARS, today.month, min(today.day, 28)).isoformat()
+    plenary = {m.meeting_id for m in meetings.values() if m.kind == 'plenary' and m.held_on >= since}
+    roles = sorted({r for s in speeches if s.kind == 'official' and s.meeting_id in plenary if (r := role_of(s.label))})
+    return min(m.held_on for m in meetings.values()), json.dumps(roles, ensure_ascii=False)
+
+
+def chunk_rows(meetings: dict[str, MeetingInfo], speeches: list[Speech], assigned: Iterable[tuple[str, int, int, int, str, float]]) -> dict[tuple, tuple]:
+    """論点に振った区間 (会議, 順, 始め, 終わり, 論点, 類似度) に、開催日・議員の名前・直後の区側の発言の番号を写した行。鍵は (会議, 順, 始め)。"""
+    by_key = {(s.meeting_id, s.seq): s for s in speeches}
+    out = {}
+    for meeting_id, seq, start, end, topic_id, score in assigned:
+        speech = by_key.get((meeting_id, seq))
+        if speech is None:
+            raise Invalid(f'区間の発言が会議録に無い: {meeting_id} {seq}')
+        official = next_official(by_key, meeting_id, seq)
+        out[(meeting_id, seq, start)] = (end, topic_id, round(float(score), 4), meetings[meeting_id].held_on, speech.member_name, official.seq if official else None)
+    return out
+
+
+def read_rows(d1: D1, code: str) -> tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]:
+    """web の D1 にある論点・区間・会議録の範囲の行。"""
     r = d1.batch([
         {'sql': f'select "topic_id", "name", "short", "summary", "domain", "centroid" from "{TOPIC}" where "jurisdiction_code" = {literal(code)}'},
-        {'sql': f'select "meeting_id", "seq", "char_start", "char_end", "topic_id", "score" from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'},
+        {'sql': f'select "meeting_id", "seq", "char_start", {", ".join(chr(34) + c + chr(34) for c in CHUNK_VALUES)} from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'},
+        {'sql': f'select "started_on", "official_roles" from "{MINUTES}" where "jurisdiction_code" = {literal(code)}'},
     ])
     topics = {row[0]: tuple(row[1:]) for row in r[0]['results']['rows']}
-    chunks = {(row[0], row[1], row[2]): (row[3], row[4], round(float(row[5]), 4)) for row in r[1]['results']['rows']}
-    return topics, chunks
+    chunks = {(row[0], row[1], row[2]): (row[3], row[4], round(float(row[5]), 4), *row[6:]) for row in r[1]['results']['rows']}
+    minutes = r[2]['results']['rows']
+    return topics, chunks, tuple(minutes[0]) if minutes else None
 
 
 def write(d1: D1, statements: list[str]) -> None:
@@ -515,7 +541,7 @@ def trend_material(d1: D1, code: str) -> None:
     done, current = window_of(date.today())
     rows = [(r[0], fiscal_year_of(meetings[c.meeting_id].held_on)) for c, r in zip(chunks, result) if r]
     shares = shares_of(rows, (done, current))
-    # 取り込みが年度の途中から始まる年度は途中の年度として増減に使わない（api の partialYear と同じ）
+    # 取り込みが年度の途中から始まる年度は途中の年度として増減に使わない（server/assembly/domain.ts の途中の年度と同じ）
     started = min((m.held_on for m in meetings.values()), default=None)
     done = [y for y in done if not started or started <= f'{y}-04-30']
     by_topic = {t['topic_id']: t for t in topics}
@@ -529,7 +555,7 @@ def trend_material(d1: D1, code: str) -> None:
     pick = ranked[:8] + ranked[-8:]
     out = {
         'how': '終わった年度の割合の増減の上位・下位の論点と、その流れ（議員の区間と直後の区側の発言）。'
-               f'apps/api/src/topic/trends/{code}.json に lead（全体の見立て）と items（direction は rising か settling、topic_id・title・body）を'
+               f'apps/web/server/assembly/trends/{code}.json に lead（全体の見立て）と items（direction は rising か settling、topic_id・title・body）を'
                f'向きごとに{MAX_TREND_ITEMS}つまで書く。事実の言い直しでなく考察で、「〜と考えられます」の調子。理由が流れから読めない論点は項目にしない',
         'window': {'done': done, 'current': current},
         'topics': [s | {'flow': flows.get(s['topic_id'], [])} for s in pick],
@@ -539,7 +565,7 @@ def trend_material(d1: D1, code: str) -> None:
 
 
 def flows_of(meetings: dict[str, MeetingInfo], speeches: list[Speech], chunks: list[Chunk], result: list) -> dict[str, list[dict]]:
-    """論点ごとの議会での流れ（api の get_assembly_topic と同じ選び方）。"""
+    """論点ごとの議会での流れ（server/assembly/topics.ts の流れと同じ選び方）。"""
     by_key = {(s.meeting_id, s.seq): s for s in speeches}
     best: dict[str, dict[str, tuple[float, Chunk]]] = {}
     for c, r in zip(chunks, result):
@@ -573,14 +599,16 @@ def next_official(by_key: dict[tuple, Speech], meeting_id: str, seq: int) -> Spe
     return None
 
 
-def assign_and_write(d1: D1, code: str, dry_run: bool) -> None:
-    if not dry_run:
-        d1.batch([{'sql': sql} for sql in SCHEMA])
-    _, _, chunks, result, topics = assigned_chunks(d1, code, require_names=True)
-    check_trend(code, {t['topic_id'] for t in topics})
-    tables = d1.batch([{'sql': "select \"name\" from sqlite_master where \"type\" = 'table'"}])
-    have = {r[0] for r in tables[0]['results']['rows']}
-    old_topics, old_chunks = read_rows(d1, code) if {TOPIC, CHUNK} <= have else ({}, {})
+def moved_chunks(api: D1, code: str) -> list[tuple]:
+    """api の D1 にあった論点の区間 (会議, 順, 始め, 終わり, 論点, 類似度)。ADR 0059 の移し替えの1回だけ使う。"""
+    r = api.batch([{'sql': f'select "meeting_id", "seq", "char_start", "char_end", "topic_id", "score" from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'}])
+    return [tuple(row) for row in r[0]['results']['rows']]
+
+
+def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], minutes: tuple[str, str] | None,
+                   old: tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]) -> tuple[list[str], int, int, int]:
+    """web の D1 の今の行との差分を書く文。(文, 論点の文の数, 消す区間, 書く区間)"""
+    old_topics, old_chunks, old_minutes = old
     statements: list[str] = []
     for t in topics:
         values = (t['name'], t['short'], t['summary'], t['domain'], t['centroid'])
@@ -588,47 +616,76 @@ def assign_and_write(d1: D1, code: str, dry_run: bool) -> None:
             cols = {'jurisdiction_code': code, 'topic_id': t['topic_id'], 'name': t['name'], 'short': t['short'],
                     'summary': t['summary'], 'domain': t['domain'], 'centroid': t['centroid']}
             statements.append(f'insert or replace into "{TOPIC}" ({", ".join(chr(34) + k + chr(34) for k in cols)}) values ({", ".join(literal(v) for v in cols.values())})')
-    new = {(c.meeting_id, c.seq, c.start): (c.end, r[0], r[1]) for c, r in zip(chunks, result) if r}
-    deletes, upserts = diff_rows(old_chunks, new)
+    n_topics = len(statements)
+    if minutes and minutes != old_minutes:
+        statements.append(f'insert or replace into "{MINUTES}" ("jurisdiction_code", "started_on", "official_roles") values ({literal(code)}, {literal(minutes[0])}, {literal(minutes[1])})')
+    deletes, upserts = diff_rows(old_chunks, chunks)
     for meeting_id, seq, start in deletes:
         statements.append(f'delete from "{CHUNK}" where "meeting_id" = {literal(meeting_id)} and "seq" = {seq} and "char_start" = {start}')
+    columns = ', '.join(f'"{c}"' for c in ('meeting_id', 'seq', 'char_start', *CHUNK_VALUES))
     for row in upserts:
-        statements.append(f'insert or replace into "{CHUNK}" ("meeting_id", "seq", "char_start", "char_end", "topic_id", "score") values ({", ".join(literal(v) for v in row)})')
-    gone = sorted(set(old_topics) - {t['topic_id'] for t in topics})
-    print(f'論点 {len(topics)}（書く {len(statements) - len(deletes) - len(upserts)}、D1 にだけあるもの {gone or "なし"}）。'
-          f'議員の区間 {len(chunks)} のうち論点に振れた {len(new)}。区間の行は消す {len(deletes)}・書く {len(upserts)}', flush=True)
-    if dry_run or not statements:
-        print('書かない' if dry_run else '差分なし。何も書かない')
-        return
-    write(d1, statements)
-    print(f'書いた: {len(statements)} 文 / cf {d1.calls} 回')
+        statements.append(f'insert or replace into "{CHUNK}" ({columns}) values ({", ".join(literal(v) for v in row)})')
+    return statements, n_topics, len(deletes), len(upserts)
+
+
+def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool, move: bool = False) -> None:
+    if move:
+        topics, _ = load_topics(code, require_names=True)
+        meetings, speeches = read_minutes(api, code)
+        assigned = moved_chunks(api, code)
+        print(f'api の D1 の論点の区間 {len(assigned)} を写す', flush=True)
+    else:
+        meetings, speeches, chunks, result, topics = assigned_chunks(api, code, require_names=True)
+        assigned = [(c.meeting_id, c.seq, c.start, c.end, r[0], r[1]) for c, r in zip(chunks, result) if r]
+        print(f'議員の区間 {len(chunks)} のうち論点に振れた {len(assigned)}', flush=True)
+    check_trend(code, {t['topic_id'] for t in topics})
+    if unknown := {row[4] for row in assigned} - {t['topic_id'] for t in topics}:
+        raise Invalid(f'区間の論点が名付けに無い: {sorted(unknown)[:5]}')
+    rows = chunk_rows(meetings, speeches, assigned)
+    minutes = minutes_row(meetings, speeches, date.today()) if meetings else None
+    for web in webs:
+        old = read_rows(web, code)
+        statements, n_topics, n_deletes, n_upserts = statements_for(code, topics, rows, minutes, old)
+        gone = sorted(set(old[0]) - {t['topic_id'] for t in topics})
+        print(f'{web.name}: 論点 {len(topics)}（書く {n_topics}、D1 にだけあるもの {gone or "なし"}）。区間の行は消す {n_deletes}・書く {n_upserts}', flush=True)
+        if dry_run or not statements:
+            print('  書かない' if dry_run else '  差分なし。何も書かない', flush=True)
+            continue
+        write(web, statements)
+        print(f'  書いた: {len(statements)} 文 / cf {web.calls} 回', flush=True)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    target = parser.add_mutually_exclusive_group(required=True)
-    target.add_argument('--database-id', help='D1 の database id（本番）')
-    target.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）')
-    parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
+    parser.add_argument('--local', action='store_true', help='手元の D1（miniflare）を読み書きする。付けなければ api の本番の D1 を読み、web の本番と preview の D1 に書く')
+    parser.add_argument('--only', choices=sorted(WEB_DATABASES), help='本番で書く web の D1 を一つに絞る')
+    parser.add_argument('--api-persist-to', type=Path, default=API_PERSIST_TO, help='--local の api の D1 の状態の置き場')
+    parser.add_argument('--web-persist-to', type=Path, default=WEB_PERSIST_TO, help='--local の web の D1 の状態の置き場')
     parser.add_argument('--jurisdiction', required=True, help='自治体コード（131024 中央区など）')
     step = parser.add_mutually_exclusive_group(required=True)
     step.add_argument('--init', action='store_true', help='全期間の議員の区間で束ね、論点の下書きと名付けの材料を書き出す')
     step.add_argument('--grow', action='store_true', help='論点なしの区間だけで束ね、足す論点の下書きを書き出す')
     step.add_argument('--trend', action='store_true', help='傾向の材料を書き出す')
-    step.add_argument('--assign', action='store_true', help='論点と区間を D1 に差分で書く')
+    step.add_argument('--assign', action='store_true', help='論点と区間を web の D1 に差分で書く')
+    step.add_argument('--move', action='store_true', help='api の D1 にあった論点の区間を web の D1 に写す（移し替えの1回だけ）')
     parser.add_argument('--redo', action='store_true', help='--init をやり直す（論点の ID が振り直される）')
-    parser.add_argument('--dry-run', action='store_true', help='--assign で書く数だけ出す')
+    parser.add_argument('--dry-run', action='store_true', help='--assign・--move で書く数だけ出す')
     args = parser.parse_args()
-    d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
+    if args.local:
+        api = D1(API_DATABASE_ID, local=True, persist_to=args.api_persist_to, name='api（手元）')
+        webs = [D1(WEB_DATABASES['production'], local=True, persist_to=args.web_persist_to, name='web（手元）')]
+    else:
+        api = D1(API_DATABASE_ID, name='fudoki-api')
+        webs = [D1(i, name=f'fudoki-web（{k}）') for k, i in WEB_DATABASES.items() if not args.only or k == args.only]
     try:
         if args.init:
-            init(d1, args.jurisdiction, args.redo)
+            init(api, args.jurisdiction, args.redo)
         elif args.grow:
-            grow(d1, args.jurisdiction)
+            grow(api, args.jurisdiction)
         elif args.trend:
-            trend_material(d1, args.jurisdiction)
+            trend_material(api, args.jurisdiction)
         else:
-            assign_and_write(d1, args.jurisdiction, args.dry_run)
+            assign_and_write(api, webs, args.jurisdiction, args.dry_run, move=args.move)
     except Invalid as error:
         print(f'止めた: {error}', file=sys.stderr)
         return 1

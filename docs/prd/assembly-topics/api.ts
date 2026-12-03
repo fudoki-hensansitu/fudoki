@@ -1,4 +1,5 @@
-// 議会の論点の api の入力と応答（dd.md の 5.）。実装では apps/api/src/topic/ の zod に書き直す。
+// 議会の論点の api の入力と応答（dd.md の 5.）。2026-12-03 に api の論点の口はやめ、web の tool（apps/web/server/assembly/tools.ts）と
+// 頁の型（apps/web/server/assembly/domain.ts）に移した（ADR 0059）。当時の設計として残す。
 // tsc --strict --noEmit --lib es2022 で検査する。厳密さより読みやすさを優先し、値の形はコメントに書く。
 // 項目名はほかの api にそろえて snake_case。
 

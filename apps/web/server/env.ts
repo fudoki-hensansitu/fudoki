@@ -31,7 +31,7 @@ export interface Env {
   VIEW_RATE_LIMIT?: RateLimiter
   /** 利用状況（会話の本文・IP は書かない） */
   CHAT_USAGE?: AnalyticsDataset
-  /** web 自身のデータ。会話の保存（server/chat-log.ts。IP は書かない）と住民基本台帳人口（server/population.ts）。無ければ書かず、人口も出さない */
+  /** web 自身のデータ。会話の保存（server/chat-log.ts。IP は書かない）・住民基本台帳人口（server/population.ts）・議会の論点（server/assembly/）。無ければ書かず、人口と論点も出さない */
   DB?: WebDatabase
   /** Workers AI のモデル ID。config の var で切り替える */
   CHAT_MODEL?: string
