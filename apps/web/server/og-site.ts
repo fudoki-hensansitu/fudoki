@@ -19,8 +19,8 @@ const PAPER_X = 656
 const PAPER_W = 460
 const PAD = 30
 
-const TAGLINE = '私のお金はどこへ行った？'
-const LEAD = ['自治体が何にいくら使い、', 'どう振り返ったかを、', '事業ごとにわかりやすく。']
+const TAGLINE = ['役所の分厚い資料、', '読んでおきました。']
+const LEAD = ['まちが決めたこと、', '進めている事業を、', '出典つきでわかりやすく。']
 /** 分野（COFOG 大分類の画面の名前）と、ダミーの1人あたりの金額 */
 const ROWS: [string, number][] = [
   ['福祉・子育て', 214800],
@@ -54,8 +54,8 @@ export function siteOgSvg(): string {
   const logo = `<g transform="translate(${LEFT - 4} 92) scale(2.9)" color="${ON_BRAND}">${LOGO_G.replace(/style="fill:var\(--shu, (#[0-9a-f]+)\)"/i, 'fill="$1"')}</g>`
   const left =
     logo +
-    text(TAGLINE, 38, LEFT, 300, ON_BRAND, 'start', 0.04) +
-    `<rect x="${LEFT}" y="336" width="480" height="1" fill="${ON_BRAND}" fill-opacity="0.18"/>` +
+    TAGLINE.map((line, i) => text(line, 38, LEFT, 262 + i * 50, ON_BRAND, 'start', 0.04)).join('') +
+    `<rect x="${LEFT}" y="340" width="480" height="1" fill="${ON_BRAND}" fill-opacity="0.18"/>` +
     LEAD.map((line, i) => text(line, 26, LEFT, 396 + i * 44, ON_BRAND, 'start', 0.04, 0.82)).join('')
 
   const x0 = PAPER_X + PAD

@@ -134,7 +134,7 @@ export function OtherTowns({ className }: { className?: string }) {
  * ロゴのマークと1行の見出し。読み込み中は読み上げだけに残す
  */
 export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
-  const title = '私のお金はどこへ行った？'
+  const title = '役所の分厚い資料、読んでおきました。'
   const shown = mode !== 'hidden'
   return (
     <header className={shown ? 'ob-rise mb-7 sm:mb-8' : 'sr-only'}>

@@ -7,7 +7,7 @@ import { formatYen, reiwa } from '../jurisdiction/types'
 export const INK = '#2f5d43'
 const PAPER = '#f4f1e6'
 const TEXT = '#2b2723'
-const TAGLINE = '私のお金はどこへ行った？'
+const TAGLINE = '役所の分厚い資料、読んでおきました。'
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
 const LEFT = 80
@@ -115,7 +115,7 @@ export function ogSvg(o: OgInput): string {
     head +
     `<g fill="${TEXT}" fill-opacity="0.65">${text(`${reiwa(o.year)}に使ったお金`, 26, LEFT + 2, 352, 0.02)}</g>` +
     `<g fill="${INK}">${amount(o.total, 92, 36, LEFT - 2, 448)}</g>` +
-    `<g fill="${TEXT}">${text(TAGLINE, 26, LEFT + 2, 548, 0.06)}</g>` +
+    `<g fill="${TEXT}">${text(TAGLINE, 22, LEFT + 2, 548, 0.06)}</g>` +
     sankey(o.areas) +
     (o.credit ? `<g fill="${TEXT}" fill-opacity="0.5">${text(o.credit, 14, LEFT + 2, 600, 0.02)}</g>` : '') +
     '</svg>'

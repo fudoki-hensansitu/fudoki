@@ -1,14 +1,14 @@
-<img src="docs/brand/cover.jpg" alt="風土記 — 私のお金はどこへ行った？ 諸国の使いが巻物の報告を役人に差し出す墨絵" width="640">
+<img src="docs/brand/cover.jpg" alt="風土記 — 諸国の使いが巻物の報告を役人に差し出す墨絵" width="640">
 
 [![verify-apps](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml) [![verify-pipeline](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml)
 [![License: MIT (code)](https://img.shields.io/badge/license-MIT%20(code)-blue)](#license)
 
 [ドキュメント](https://docs.fudoki.dev/) · [MCP で使う](https://docs.fudoki.dev/mcp) · [REST で使う](https://docs.fudoki.dev/rest) · [データの読み方](https://docs.fudoki.dev/data)
 
-**私のお金はどこへ行った？**
+**まちの営みを記録する。**
 
-自治体のデータは公開されているのに、PDF か自治体ごとに形の違う CSV なので読みにくく、「この市はこの事業にいくら使っているか」を機械で引けず、市や年をまたいで比べることも事実上できない。
-風土記は、自治体の予算・決算・事業評価を**わかりやすく見せ**、**誰でも使えて、誰でも書き足せるオープンデータ**にする。見せるのは自治体ごとのページ、配るのは AI からそのまま問い合わせられる REST・MCP。
+自治体が何を決め、何に取り組んでいるかの資料（予算・決算・事業評価・議会の会議録）は公開されているのに、PDF か自治体ごとに形の違う CSV なので読みにくく、「この市はこの事業にいくら使っているか」「議会で何が話されているか」を機械で引けず、市や年をまたいで比べることも事実上できない。
+風土記は、その記録を事業や議会の論点の単位まで**わかりやすく見せ**、**全国同じ形で、誰でも使えるオープンデータ**にする。見せるのは自治体ごとのページ、配るのは AI からそのまま問い合わせられる REST・MCP。
 
 ## QuickStart
 
