@@ -358,7 +358,7 @@ export function Landing() {
       {/* 終わりの呼びかけ */}
       <section className="mt-28 rounded-3xl bg-brand px-6 py-20 text-center text-brand-foreground sm:mt-40 sm:py-28" aria-labelledby="cta-h">
         <Title size="h1" as="h2" id="cta-h">
-          うちのまちの使い道を見てみよう
+          うちのまちで何が動いているか見てみよう
         </Title>
         <Link className={cn(fillButton, 'mt-8')} href={HOME_PATH}>
           まちを選ぶ
