@@ -27,8 +27,8 @@ const Conversation = React.lazy(() => import('../chat/conversation').then((m) =>
 
 /** 画面の文字として AI に渡す長さの上限（頁・年度・節・選んだ文と合わせて MAX_CONTEXT に収める） */
 const SCREEN_TEXT_MAX = 1200
-/** 画面の文字に入れない要素。サイトのナビ・読み上げから外したものを除く（聞く欄・会話は呼ぶ側で除く） */
-const SCREEN_SKIP = 'nav, script, style, noscript, template, [aria-hidden="true"], [hidden], [inert]'
+/** 画面の文字に入れない要素。サイトのナビ・読み上げから外したもの、頁の中に出した会話（data-screen-skip）を除く（聞く欄・下の会話は呼ぶ側で除く） */
+const SCREEN_SKIP = 'nav, script, style, noscript, template, [aria-hidden="true"], [hidden], [inert], [data-screen-skip]'
 
 /** 画面の表示範囲に見えている文字を、頁の順に読む。宣言なしで、いま見ている画面を AI に伝える */
 const screenText = (exclude: (Node | null)[]) => {
@@ -92,8 +92,6 @@ export interface AskHandle {
   openPreset: (question: string) => void
   /** 新しい会話で聞く欄を開く */
   openAsk: () => void
-  /** 頁の別の入力（入口の AI に聞く面）で始めた会話を、下の会話で開く */
-  openSession: (id: string, session: StoredSession) => void
   /** 送るときに AI に渡す、見ている頁の説明 */
   describe: () => string
 }
@@ -345,7 +343,6 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       setQuote('')
     },
     openAsk: () => restart(),
-    openSession: start,
     describe,
   }))
   const connect = async () => {
