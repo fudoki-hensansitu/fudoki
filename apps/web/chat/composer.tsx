@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 /** server/limits.ts の MAX_USER_TEXT と同じ。超えたら送れないことを先に見せる */
 export const MAX_TEXT = 2000
 
-/** 入口と会話の画面で共有する、丸い入力欄。Enter で送り、Shift+Enter で改行する（変換中の Enter は確定に使う。指で触る端末では Enter も改行）。
+/** 入口と会話の画面で共有する、丸い入力欄。Enter で送り、Shift+Enter で改行する（変換中の Enter は確定に使う）。
  * 高さは field-sizing: content で文に合わせて伸ばし、上限を超えたら枠の中で縦に流す */
 export function Composer({
   onSubmit,
@@ -19,6 +19,7 @@ export function Composer({
   autoFocus,
   onFocus,
   compact = false,
+  transitionName,
 }: {
   /** false を返すか reject したら、送れなかったとして入力を戻す */
   onSubmit: (text: string) => void | boolean | Promise<void | boolean>
@@ -34,6 +35,8 @@ export function Composer({
   onFocus?: () => void
   /** 会話の画面の続きの入力向けの小さい大きさ（入口の hero は大きい） */
   compact?: boolean
+  /** view-transition-name。入口と会話の画面の入力欄に同じ名前を付け、移るときに入力欄を滑らせる */
+  transitionName?: string
 }) {
   const [text, setText] = React.useState('')
   const over = text.length > MAX_TEXT
@@ -56,7 +59,7 @@ export function Composer({
     submit()
   }
   return (
-      <form onSubmit={onSubmitForm}>
+      <form onSubmit={onSubmitForm} style={transitionName ? { viewTransitionName: transitionName } : undefined}>
         {/* group の has-disabled は送るボタンの disabled にも効くので、空の間も枠と送るボタンを薄くしない */}
         <InputGroup
           data-disabled={disabled || undefined}
@@ -79,7 +82,7 @@ export function Composer({
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               // 変換中の Enter は確定に使う。Safari は確定の直後の Enter を keyCode 229 で送る
-              if (e.key !== 'Enter' || e.shiftKey || matchMedia('(pointer: coarse)').matches) return
+              if (e.key !== 'Enter' || e.shiftKey) return
               e.preventDefault()
               if (!e.nativeEvent.isComposing && e.keyCode !== 229) submit()
             }}

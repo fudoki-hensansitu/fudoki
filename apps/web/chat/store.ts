@@ -15,6 +15,20 @@ export interface StoredSession {
 
 const key = (id: string) => `fudoki:chat:${id}`
 
+// 入口から会話の画面へ移るときに渡す会話。移った先が sessionStorage を読む前の最初の描画から会話を描けるようにする（移りの view transition が空の画面を写さないように）。
+// ブラウザの中で移るときだけ置くので、サーバーの描画と hydrate では空のまま
+let handoff: { id: string; session: StoredSession } | undefined
+export function handOff(id: string, session: StoredSession) {
+  handoff = { id, session }
+}
+/** その会話を渡されていれば受け取る（一度だけ） */
+export function takeHandoff(id: string): StoredSession | undefined {
+  if (handoff?.id !== id) return undefined
+  const { session } = handoff
+  handoff = undefined
+  return session
+}
+
 export function loadSession(id: string): StoredSession | undefined {
   try {
     const raw = sessionStorage.getItem(key(id))
