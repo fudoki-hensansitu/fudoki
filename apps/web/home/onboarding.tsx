@@ -17,7 +17,7 @@ import { Title } from '@/components/ui/title'
 
 type Locate = { busy?: boolean; error?: string; denied?: boolean; hit?: MapEntry }
 
-/** 住んでいるまちを聞く札。名前の入力欄をはじめから出し、「現在地から選ぶ」をスマホでは下、PC では右隣に置く。ホームの「リセット」のあともここに戻る */
+/** 住んでいるまちを聞く札。見出し「住んでいるまちを選ぶ」は札の上に置く（home.tsx。2026-12-04 yuito「住んでいるまちを選ぶを見出しに引き上げれば良いか」）。名前の入力欄をはじめから出し、「現在地から選ぶ」をスマホでは下、PC では右隣に置く。ホームの「リセット」のあともここに戻る */
 export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEntry) => void }) {
   const [loc, setLoc] = React.useState<Locate | null>(null)
   const locate = async () => {
@@ -32,8 +32,7 @@ export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEn
     }
   }
   return (
-    <section className={'ob-rise rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7'}>
-      <Title size="h2" className="mb-4">住んでいるまちを選ぶ</Title>
+    <div className={'ob-rise rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7'}>
       {/* 一覧を読めなかったときに「未収録」と誤って伝えないよう、検索と現在地を出さない */}
       {listed ? (
         <>
@@ -62,7 +61,7 @@ export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEn
       ) : (
         <p className="text-sm opacity-80">今は自治体の一覧を読み込めません。少し時間をおいて開き直してください。</p>
       )}
-    </section>
+    </div>
   )
 }
 
