@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 /** server/limits.ts の MAX_USER_TEXT と同じ。超えたら送れないことを先に見せる */
 export const MAX_TEXT = 2000
 
-/** 入口と会話の画面で共有する、丸い入力欄。Enter で送り、Shift+Enter で改行する（変換中の Enter は確定に使う。指で触る端末では Enter も改行）。
+/** 入口と会話の画面で共有する、丸い入力欄。Enter で送り、Shift+Enter で改行する（変換中の Enter は確定に使う）。
  * 高さは field-sizing: content で文に合わせて伸ばし、上限を超えたら枠の中で縦に流す */
 export function Composer({
   onSubmit,
@@ -79,7 +79,7 @@ export function Composer({
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               // 変換中の Enter は確定に使う。Safari は確定の直後の Enter を keyCode 229 で送る
-              if (e.key !== 'Enter' || e.shiftKey || matchMedia('(pointer: coarse)').matches) return
+              if (e.key !== 'Enter' || e.shiftKey) return
               e.preventDefault()
               if (!e.nativeEvent.isComposing && e.keyCode !== 229) submit()
             }}
