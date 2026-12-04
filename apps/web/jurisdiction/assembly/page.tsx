@@ -1,4 +1,4 @@
-// 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、全体と分野ごとの傾向・分野のチップ・論点の札（急上昇・落ち着いているの印つき）で並べ、札を押すと詳細を開く
+// 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、全体の傾向と、束（関心が集まっている・落ち着いてきた・分野）のチップで1つずつ見せる論点の札で並べ、札を押すと詳細を開く
 // （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -45,20 +45,30 @@ const dateLabel = (d: string) => {
   return `${y >= 2019 ? `R${y - 2018}` : y}年${m}月${day}日`
 }
 
-/** 分野の絞り込みの「すべて」の値 */
-const ALL = 'all'
+/** 論点の束。傾向の2つ（関心が集まっている・落ち着いてきた）を先に、その後に分野を並べる。傾向の束の論点は分野の束にも出る */
+type Group = { id: string; name: string; icon: React.ReactNode; topics: AssemblyTopic[]; trend?: string }
 
 export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields: fieldTrends }: AssemblyProps) {
   const ask = React.useRef<AskHandle | null>(null)
-  const [field, setField] = React.useState<string | null>(null)
+  const [picked, setPicked] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState<AssemblyTopic | null>(null)
   // AI に聞くときはパネルを閉じるので、聞いている論点はパネルと別に持つ
   const [asking, setAsking] = React.useState<AssemblyTopic | null>(null)
   // 傾向は節を立てず、論点の札に向きの印を付け、項目の見立ての文はその論点を開いたパネルに出す
   const trendOf = React.useMemo(() => new Map([...(trend?.items ?? [])].reverse().map((i) => [i.topic.topic_id, i])), [trend])
-  const fields = FRAMES.filter((f) => topics.some((t) => fieldOf(t) === f.id))
-  const shown = field ? topics.filter((t) => fieldOf(t) === field) : topics
-  const fieldTrendOf = React.useMemo(() => new Map((fieldTrends?.fields ?? []).map((f) => [f.domain, f.trend])), [fieldTrends])
+  // 「すべて」は持たず、いつも1つの束を見せる（12-04 yuito「全てはなくしてカテゴリごとに集約」）。最初は先頭の束
+  const groups = React.useMemo<Group[]>(() => {
+    const byId = new Map(topics.map((t) => [t.topic_id, t]))
+    const fieldTrendOf = new Map((fieldTrends?.fields ?? []).map((f) => [f.domain, f.trend]))
+    const directions = (['rising', 'settling'] as const).map((d) => {
+      const { group: name, Icon } = DIRECTION[d]
+      const ids = new Set((trend?.items ?? []).filter((i) => i.direction === d).map((i) => i.topic.topic_id))
+      return { id: d, name, icon: <Icon className="size-4" aria-hidden="true" />, topics: [...ids].flatMap((id) => byId.get(id) ?? []) }
+    })
+    const fields = FRAMES.map((f) => ({ id: f.id, name: f.name, icon: <FieldIcon id={f.id} className="size-4" />, topics: topics.filter((t) => fieldOf(t) === f.id), trend: fieldTrendOf.get(f.id) }))
+    return [...directions, ...fields].filter((g) => g.topics.length)
+  }, [topics, trend, fieldTrends])
+  const group = groups.find((g) => g.id === picked) ?? groups[0]
   // 発言の割合の棒は全部の論点で同じ物差しにする
   const scale = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
 
@@ -90,16 +100,15 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
                   </div>
                 ) : null}
               </div>
-              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
-                <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
-                {fields.map((f) => (
-                  <ToggleGroupItem key={f.id} value={f.id}>
-                    <FieldIcon id={f.id} className="size-4" />
-                    {f.name}
+              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={group ? [group.id] : []} onValueChange={(v) => { if (v[0]) setPicked(v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
+                {groups.map((g) => (
+                  <ToggleGroupItem key={g.id} value={g.id}>
+                    {g.icon}
+                    {g.name}
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
-              <TopicGroups key={field ?? ''} topics={shown} fields={fields} fieldTrendOf={fieldTrendOf} trendOf={trendOf} scale={scale} open={open} onOpen={setOpen} />
+              {group ? <TopicGroup key={group.id} group={group} trendOf={trendOf} scale={scale} open={open} onOpen={setOpen} /> : null}
             </section>
           </>
         )}
@@ -115,42 +124,29 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
 
 /** 傾向の向きの印。札の頭に付け、急上昇か落ち着いているかだけを出す */
 const DIRECTION = {
-  rising: { label: '急上昇', Icon: TrendUpIcon, className: 'text-primary' },
-  settling: { label: '落ち着いている', Icon: TrendDownIcon, className: 'text-(--ai)' },
+  rising: { label: '急上昇', group: '関心が集まっている', Icon: TrendUpIcon, className: 'text-primary' },
+  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, className: 'text-(--ai)' },
 } as const
 
 /**
- * 論点の札の一覧。分野の並び（チップと同じ）で束ね、分野ごとに見出し・分野の傾向・札を縦一列に置く。
- * 札は分野の順に並べた先頭から STEP ずつ描く。分野を変えたら key で数え直す
+ * 1つの束の論点の札。見出し・論点の数・分野の傾向・札を縦一列に置く。札は先頭から STEP ずつ描き、束を変えたら key で数え直す
  */
-function TopicGroups({ topics, fields, fieldTrendOf, trendOf, scale, open, onOpen }: { topics: AssemblyTopic[]; fields: typeof FRAMES; fieldTrendOf: ReadonlyMap<string, string>; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
+function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
   const [n, setN] = React.useState(STEP)
-  const ordered = fields.flatMap((f) => topics.filter((t) => fieldOf(t) === f.id))
-  const drawn = ordered.slice(0, n)
   return (
     <>
-      <div className={cn(COLUMN, 'flex flex-col gap-12 pt-2')}>
-        {fields.map((f) => {
-          const all = ordered.filter((t) => fieldOf(t) === f.id)
-          const items = drawn.filter((t) => fieldOf(t) === f.id)
-          if (!items.length) return null
-          const fieldTrend = fieldTrendOf.get(f.id)
-          return (
-            <section key={f.id} aria-labelledby={`field-${f.id}`} className="flex flex-col">
-              <div className="flex flex-col gap-2 border-b pb-4">
-                <Title size="h3" id={`field-${f.id}`} className="inline-flex items-center gap-2">
-                  <FieldIcon id={f.id} className="size-5 text-primary" />
-                  {f.name}
-                  <span className="text-base font-normal tabular-nums text-muted-foreground">{all.length}</span>
-                </Title>
-                {fieldTrend ? <p className="text-base leading-relaxed text-muted-foreground">{fieldTrend}</p> : null}
-              </div>
-              {items.map((t) => <TopicCard key={t.topic_id} topic={t} direction={trendOf.get(t.topic_id)?.direction} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
-            </section>
-          )
-        })}
-      </div>
-      {ordered.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
+      <section aria-labelledby={`group-${group.id}`} className={cn(COLUMN, 'flex flex-col pt-2')}>
+        <div className="flex flex-col gap-2 border-b pb-4">
+          <Title size="h3" id={`group-${group.id}`} className="inline-flex items-center gap-2 [&_svg]:size-5 [&_svg]:text-primary">
+            {group.icon}
+            {group.name}
+            <span className="text-base font-normal tabular-nums text-muted-foreground">{group.topics.length}</span>
+          </Title>
+          {group.trend ? <p className="text-base leading-relaxed text-muted-foreground">{group.trend}</p> : null}
+        </div>
+        {group.topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} direction={trendOf.get(t.topic_id)?.direction} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+      </section>
+      {group.topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
     </>
   )
 }
