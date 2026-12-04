@@ -66,8 +66,6 @@ CHUNK = 'assembly_topic_chunk'
 MINUTES = 'assembly_topic_minutes'
 # 区間の行の値（鍵 (会議, 順, 始め) のほか）。表は migrations/0004_assembly_topics.sql
 CHUNK_VALUES = ('char_end', 'topic_id', 'score', 'held_on', 'member_name', 'answer_seq')
-# 委員会の区側の印字を分けるのに使う本会議の役職は、直近2年の本会議から取る
-ROLE_YEARS = 2
 
 CHUNK_CHARS = 300      # 「。」で切った文をこの字数に届くまで足す
 MIN_CHUNK_CHARS = 60   # これより短い残りは捨てる
@@ -406,18 +404,9 @@ def member_chunks(speeches: list[Speech]) -> list[Chunk]:
     return [Chunk(s.meeting_id, s.seq, a, b, t) for s in speeches if s.kind == 'member' for a, b, t in chunks_of(s.body)]
 
 
-def role_of(plenary_label: str) -> str | None:
-    """本会議の区側の印字「役職（姓名君）」から役職を取る。"""
-    m = re.match(r'^(.+?)[（(].+[）)]$', plenary_label)
-    return m.group(1).strip() if m else None
-
-
-def minutes_row(meetings: dict[str, MeetingInfo], speeches: list[Speech], today: date) -> tuple[str, str]:
-    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日, 直近2年の本会議の区側の役職の JSON)。"""
-    since = date(today.year - ROLE_YEARS, today.month, min(today.day, 28)).isoformat()
-    plenary = {m.meeting_id for m in meetings.values() if m.kind == 'plenary' and m.held_on >= since}
-    roles = sorted({r for s in speeches if s.kind == 'official' and s.meeting_id in plenary if (r := role_of(s.label))})
-    return min(m.held_on for m in meetings.values()), json.dumps(roles, ensure_ascii=False)
+def minutes_row(meetings: dict[str, MeetingInfo]) -> tuple[str]:
+    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日,)。区側の役職と名前は会議録の取り込みが発言ごとに持つ（ADR 0060）。"""
+    return (min(m.held_on for m in meetings.values()),)
 
 
 def chunk_rows(meetings: dict[str, MeetingInfo], speeches: list[Speech], assigned: Iterable[tuple[str, int, int, int, str, float]]) -> dict[tuple, tuple]:
@@ -438,7 +427,7 @@ def read_rows(d1: D1, code: str) -> tuple[dict[str, tuple], dict[tuple, tuple], 
     r = d1.batch([
         {'sql': f'select "topic_id", "name", "short", "summary", "domain", "centroid" from "{TOPIC}" where "jurisdiction_code" = {literal(code)}'},
         {'sql': f'select "meeting_id", "seq", "char_start", {", ".join(chr(34) + c + chr(34) for c in CHUNK_VALUES)} from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'},
-        {'sql': f'select "started_on", "official_roles" from "{MINUTES}" where "jurisdiction_code" = {literal(code)}'},
+        {'sql': f'select "started_on" from "{MINUTES}" where "jurisdiction_code" = {literal(code)}'},
     ])
     topics = {row[0]: tuple(row[1:]) for row in r[0]['results']['rows']}
     chunks = {(row[0], row[1], row[2]): (row[3], row[4], round(float(row[5]), 4), *row[6:]) for row in r[1]['results']['rows']}
@@ -665,7 +654,7 @@ def next_official(by_key: dict[tuple, Speech], meeting_id: str, seq: int) -> Spe
     return None
 
 
-def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], minutes: tuple[str, str] | None,
+def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], minutes: tuple[str] | None,
                    old: tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]) -> tuple[list[str], int, int, int]:
     """web の D1 の今の行との差分を書く文。(文, 論点の文の数, 消す区間, 書く区間)"""
     old_topics, old_chunks, old_minutes = old
@@ -678,7 +667,7 @@ def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], mi
             statements.append(f'insert or replace into "{TOPIC}" ({", ".join(chr(34) + k + chr(34) for k in cols)}) values ({", ".join(literal(v) for v in cols.values())})')
     n_topics = len(statements)
     if minutes and minutes != old_minutes:
-        statements.append(f'insert or replace into "{MINUTES}" ("jurisdiction_code", "started_on", "official_roles") values ({literal(code)}, {literal(minutes[0])}, {literal(minutes[1])})')
+        statements.append(f'insert or replace into "{MINUTES}" ("jurisdiction_code", "started_on") values ({literal(code)}, {literal(minutes[0])})')
     deletes, upserts = diff_rows(old_chunks, chunks)
     for meeting_id, seq, start in deletes:
         statements.append(f'delete from "{CHUNK}" where "meeting_id" = {literal(meeting_id)} and "seq" = {seq} and "char_start" = {start}')
@@ -697,7 +686,7 @@ def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool) -> None:
     if unknown := {row[4] for row in assigned} - {t['topic_id'] for t in topics}:
         raise Invalid(f'区間の論点が名付けに無い: {sorted(unknown)[:5]}')
     rows = chunk_rows(meetings, speeches, assigned)
-    minutes = minutes_row(meetings, speeches, date.today()) if meetings else None
+    minutes = minutes_row(meetings) if meetings else None
     for web in webs:
         old = read_rows(web, code)
         statements, n_topics, n_deletes, n_upserts = statements_for(code, topics, rows, minutes, old)

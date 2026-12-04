@@ -4,7 +4,7 @@ from datetime import date
 
 import numpy as np
 
-from topics import Generation, MeetingInfo, Speech, assign, chunk_rows, chunks_of, diff_rows, fiscal_year_of, flow_meetings, growth_of, minutes_row, role_of, shares_of, window_of
+from topics import Generation, MeetingInfo, Speech, assign, chunk_rows, chunks_of, diff_rows, fiscal_year_of, flow_meetings, growth_of, minutes_row, shares_of, window_of
 
 
 class ChunksTest(unittest.TestCase):
@@ -115,16 +115,8 @@ class WebRowsTest(unittest.TestCase):
         # 区側が答える前に議員が話したら直後の区側の発言は無し
         self.assertEqual(rows[('m1', 4, 0)], (300, 'x:t002', 0.9, '2026-06-10', '馬場二郎', None))
 
-    def test_minutes_row_takes_recent_plenary_roles(self):
-        started, roles = minutes_row(self.meetings, self.speeches, date(2026, 12, 3))
-        self.assertEqual(started, '2023-06-10')
-        # 2年より前の本会議と委員会の印字は役職に入れない
-        self.assertEqual(roles, '["区長"]')
-
-    def test_role_of(self):
-        self.assertEqual(role_of('区長（山本泰人君）'), '区長')
-        self.assertIsNone(role_of('平川地域振興課長'))
-
+    def test_minutes_row_starts_at_first_meeting(self):
+        self.assertEqual(minutes_row(self.meetings), ('2023-06-10',))
 
 if __name__ == '__main__':
     unittest.main()

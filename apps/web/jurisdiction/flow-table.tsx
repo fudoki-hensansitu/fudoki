@@ -118,8 +118,8 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
   const projectIdOf = React.useCallback((n: Node) => (n.detailId ? links[n.detailId] : undefined), [links])
   const columns = React.useMemo(() => column.columns([
     column.accessor('name', {
-      // 事業は節の下ではない（目の別の分け方）ので、矢印でなく「・」でつなぐ
-      header: () => LEVELS.slice(0, depth + 1).join(' → ') + (hasProjects ? '・事業' : ''),
+      // 段の名前（款・項・目…）は各行の頭に出るので、列の見出しは「項目」だけにする（2026-12-04 yuito「ここ「項目」で良いのでは？」）
+      header: () => '項目',
       filterFn: 'includesString',
       cell: (c) => {
         const row = c.row

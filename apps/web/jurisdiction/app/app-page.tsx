@@ -56,6 +56,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon, NewIcon, PlanIcon, SizeIcon, StopIcon, UpIcon } from '../fresh-icons'
 import { YearPicker } from '../year-picker'
+import { BackTitle } from '../back-title'
 import { Flow } from '../flow'
 import { FlowTable, type FlowQuery } from '../flow-table'
 import { COFOG_NAMES } from '@fudoki/fiscal/cofog-master'
@@ -1086,16 +1087,17 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
   React.useEffect(() => void (idle && setOpening(null)), [idle])
   const hero = (
     <section className="flex min-h-[50svh] flex-col items-center justify-center gap-6 py-10 text-center">
-      <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
-        {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
+      {/* 住んでいるまちの頁なら、紋章の下の縁に「私のまち」の札を名札のようにまたがせる。名前のすぐ上で（2026-11-25 yuito「地名の近くの方が良い」）、
+          中央の軸に乗る。名前の右に置くと頭の並びから飛び出して見え、狭い画面では長い名前で横にはみ出す（2026-12-04 yuito「私の街が飛び出ていて気になる」）。
+          札は描いた後に出るので、紋章に重ねて場所を取らず、跳ねさせない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
+      <div className="relative">
+        <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
+          {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
+        </div>
+        <div className="absolute bottom-0 left-1/2 w-max -translate-x-1/2 translate-y-1/2"><MyTownBadge code={data.code} /></div>
       </div>
       <div className="flex flex-col items-center gap-2">
-        {/* 住んでいるまちの頁なら、名前のすぐ右に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、
-            跳ねないよう名前の横に重ねて置き、場所を取らない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
-        <div className="relative">
-          <Title size="h1" as="h1">{data.name}</Title>
-          <div className="absolute top-1/2 left-full ml-3 -translate-y-1/2"><MyTownBadge code={data.code} /></div>
-        </div>
+        <Title size="h1" as="h1">{data.name}</Title>
         {vision ? <p className="max-w-[36em] text-base leading-snug text-muted-foreground">{vision}</p> : null}
         <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2 whitespace-nowrap text-xs text-muted-foreground sm:gap-x-6 sm:text-sm">
           <span className="inline-flex items-center gap-1 sm:gap-2"><MapPinIcon className="size-3.5 sm:size-4" aria-hidden="true" />{data.prefecturePath ? <Button variant="link" size="inline" nativeButton={false} render={<Link href={data.prefecturePath} />}>{data.prefecture}</Button> : data.prefecture}</span>
@@ -1104,6 +1106,14 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         </div>
       </div>
       <nav aria-label="まちのことを見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-5">
+        {/* 議会は会議録から束ねた論点の頁。まちの物事を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md）。予算より前に置く（2026-12-04 yuito「議会は予算よりも前に配置してほしい」） */}
+        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
+          <CardContent className="flex flex-col items-start gap-1">
+            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <CardTitle size="headline" as="span">議会</CardTitle>
+            <span className="text-xs text-muted-foreground">議会で話されていること</span>
+          </CardContent>
+        </Card>
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
@@ -1116,14 +1126,6 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             </Card>
           )
         })}
-        {/* 議会は会議録から束ねた論点の頁。まちの物事を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md） */}
-        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
-          <CardContent className="flex flex-col items-start gap-1">
-            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-            <CardTitle size="headline" as="span">議会</CardTitle>
-            <span className="text-xs text-muted-foreground">議会で話されていること</span>
-          </CardContent>
-        </Card>
       </nav>
     </section>
   )
@@ -1160,10 +1162,9 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             ) : v ? (
               // 帯は初めから、戻る・頁の名前（左寄せ、頁の h1）・年度の切り替え（右）の1行にする（財政は年度を持たない）
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <Link href={data.path} aria-label={`${data.name}へ戻る`} className="-ml-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground"><CaretLeftIcon className="size-5" aria-hidden="true" /></Link>
-                <Title size="headline" as="h1" className="min-w-0 flex-1 truncate">{TABS.find((t) => t.key === tab)?.label}</Title>
+                <BackTitle href={data.path} town={data.name} title={TABS.find((t) => t.key === tab)?.label ?? ''} />
                 {tab !== 'overview' ? (
-                  <div className="shrink-0">
+                  <div className="ms-auto shrink-0">
                     <div className="md:hidden"><YearMenu years={years} current={v.year} onChange={setYear} /></div>
                     <div className="max-md:hidden"><YearPicker years={years} current={v.year} onChange={setYear} hrefOf={yearHref} /></div>
                   </div>

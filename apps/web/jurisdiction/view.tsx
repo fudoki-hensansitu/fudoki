@@ -6,6 +6,7 @@ import { Link } from '../nav/link'
 import { RequestTown } from '../nav/request-town'
 import type { JurisdictionProps } from '../pages/[prefecture]/_loader'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Title } from '@/components/ui/title'
 import { AppPage } from './app/app-page'
 import { Resources } from './app/resource'
 
@@ -13,11 +14,11 @@ export function JurisdictionView(props: JurisdictionProps) {
   if (props.kind === 'empty')
     return (
       <main className="j-static">
-        <h1>{props.entry.name}</h1>
+        <Title size="h1">{props.entry.name}</Title>
         <p>この自治体の決算は、風土記にまだ収録されていません。</p>
         {props.neighbors.length ? (
           <>
-            <h2>同じ都道府県で収録している自治体</h2>
+            <Title size="h2" className="mt-8">同じ都道府県で収録している自治体</Title>
             <p>
               {props.neighbors.map((n, i) => (
                 <span key={n.code}>
