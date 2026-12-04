@@ -37,6 +37,8 @@ class SplitTest(unittest.TestCase):
         self.assertIsNone(split(label, '', rules, frozenset({'副参事'})))
         role = label.removeprefix('登り')
         self.assertEqual(split(label, '', rules, frozenset({'副参事', role})), ('name_role', role, '登り'))
+        # 長い役職が一覧に無いとき、短い役職で切って名前に組織の名前を残さない（止める）
+        self.assertIsNone(split('松下区議会事務局長', '', rules, frozenset({'局長'})))
         # 葛飾は印字の全体を括弧で囲む
         self.assertEqual(split('（青木克德区長）', '', rules, roles), ('name_role', '区長', '青木克德'))
         # 一覧に無い役職は分けない（止める）
@@ -81,6 +83,15 @@ class AssignTest(unittest.TestCase):
         unmatched = assign(speakers, [('plenary', {'副区長'}, []), ('committee', set(), committee)], ['地域振興課長'])
         self.assertEqual(unmatched, [])
         self.assertEqual([(s.speaker_role, s.speaker_name) for s in committee], [('副区長', '田中'), ('地域振興課長', '平川')])
+
+    def test_bare_role_in_name_role(self):
+        # 豊島: 委員会の冒頭の欄は名前ごと役職に見えるので、名前の無い印字は境目のある印字か宣言の役職だけで決める
+        speakers = Speakers(plenary=('role_paren_name',), committee=('name_role',), roles=('防災危機管理課長',))
+        plenary = [official('環境清掃部長（山田太郎）')]
+        committee = [official('環境清掃部長'), official('小嶋防災危機管理課長')]
+        meetings = [('plenary', set(), plenary), ('committee', {'小嶋防災危機管理課長'}, committee)]
+        self.assertEqual(assign(speakers, meetings, []), [])
+        self.assertEqual([(s.speaker_role, s.speaker_name) for s in committee], [('環境清掃部長', None), ('防災危機管理課長', '小嶋')])
 
     def test_unmatched_and_non_official(self):
         speakers = Speakers(plenary=('name_role',), committee=('name_role',), roles=('区長',))
