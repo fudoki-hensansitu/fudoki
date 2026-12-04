@@ -1,16 +1,11 @@
 // 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
-// 送ると右のパネルを開かずに、この面をそのまま会話にして答える。答えの中に表や図（show_ の tool）を描く
+// 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { ArrowSquareOutIcon, BankIcon, CoinsIcon, NotePencilIcon, RobotIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
-import { Hint } from '@/components/hint'
-import { Link } from '../nav/link'
+import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
-
-// 会話の本体（AI SDK など）は重いので、会話を始めたときに読む
-const Conversation = React.lazy(() => import('../chat/conversation').then((m) => ({ default: m.Conversation })))
 
 /** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
 const TYPED = ['新しく始めた事業で一番大きいのは？', 'やめた事業は？', '予算より多く使った事業は？']
@@ -51,37 +46,13 @@ function useTypedPlaceholder(examples: string[]) {
   return text
 }
 
-export function AssistantPanel({ sitekey, context }: {
+export function AssistantPanel({ sitekey, context, onStart }: {
   sitekey: string
   /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
+  /** 始めた会話を頁の下の会話で開く */
+  onStart: (id: string, session: StoredSession) => void
 }) {
-  // 始めた会話。あればこの面を会話にする
-  const [chat, setChat] = React.useState<{ id: string; session: StoredSession }>()
-  const top = React.useRef<HTMLDivElement>(null)
-  const restart = () => {
-    setChat(undefined)
-    requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' }))
-  }
-  if (chat) {
-    const header = (
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2 px-4 py-2">
-        <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><RobotIcon className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="truncate">{chat.session.pending ?? '会話'}</span></span>
-        <div className="flex items-center gap-1 text-muted-foreground">
-          <Hint label="会話を別の頁で開く"><Link href={`/s/${chat.id}`} aria-label="会話を別の頁で開く" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><ArrowSquareOutIcon className="size-4" /></Link></Hint>
-          <Hint label="新しい会話"><button type="button" onClick={restart} aria-label="新しい会話" className="rounded-md p-2 hover:bg-secondary hover:text-foreground"><NotePencilIcon className="size-4" /></button></Hint>
-        </div>
-      </div>
-    )
-    // 会話は頁の文脈（画面に見えている文字）に入れない（data-screen-skip）
-    return (
-      <div ref={top} data-screen-skip className="scroll-mt-(--site-header)">
-        <React.Suspense fallback={<p className="py-10 text-center text-sm text-muted-foreground">会話を開いています…</p>}>
-          <Conversation key={chat.id} id={chat.id} stored={chat.session} header={header} context={context} />
-        </React.Suspense>
-      </div>
-    )
-  }
   // 札の見出しは問いそのもの、中身は答えの見本（このまちの数字ではなく、どう答えるかの例）。下を薄くして、押すと続きが読めると見せる
   const examples = [
     { icon: <CoinsIcon />, question: '予算を使い切れなかった事業は？', sample: '決算書の予算額と支出済額を事業ごとに突き合わせて、使い残しの大きい順に並べます。差が出た理由は、事業評価シートに書いてあればそのまま引き、書いていなければ「資料からはわからない」と答えます。' },
@@ -100,7 +71,7 @@ export function AssistantPanel({ sitekey, context }: {
           sitekey={sitekey}
           placeholder={placeholder}
           context={context}
-          onStart={(id, session) => setChat({ id, session })}
+          onStart={onStart}
           after={(start, pending) => (
             <ul className="mt-6 flex flex-col gap-3">
               {examples.map((e) => (

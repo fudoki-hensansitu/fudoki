@@ -1135,8 +1135,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
 
   return (
     <div className="@container">
-      {/* 下に余白を取るのは、下に聞く欄を出す頁だけ（入口の頁は頁の中で会話する） */}
-      <div className={`mx-auto max-w-[1120px] px-4 ${hub ? '' : 'pb-48'}`}>
+      <div className="mx-auto max-w-[1120px] px-4 pb-48">
         {hub ? (
           <>
             {hero}
@@ -1144,6 +1143,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             <AssistantPanel
               sitekey={sitekey}
               context={() => ask.current?.describe()}
+              onStart={(id, session) => ask.current?.openSession(id, session)}
             />
           </>
         ) : (
