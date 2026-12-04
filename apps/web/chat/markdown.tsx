@@ -5,6 +5,20 @@ import { Link } from '../nav/link'
 
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' } as const
 
+/** 生の URL の代わりに出す文字。PDF は「PDF 26頁」、それ以外は host 名 */
+function bareLabel(href: string): string {
+  try {
+    const url = new URL(href)
+    if (/\.pdf$/i.test(url.pathname)) {
+      const page = /(?:^|&)page=(\d+)/.exec(url.hash.slice(1))?.[1]
+      return page ? `PDF ${page}頁` : 'PDF'
+    }
+    return url.hostname.replace(/^www\./, '')
+  } catch {
+    return href
+  }
+}
+
 function inline(tokens: Token[] | undefined): React.ReactNode[] {
   return (tokens ?? []).map((t, i) => {
     switch (t.type) {
@@ -23,7 +37,9 @@ function inline(tokens: Token[] | undefined): React.ReactNode[] {
         // 頁の path（作り置きの答えの事業へのリンク）は同じタブで開く（// と /\ はブラウザが別の origin に解く）。http(s) 以外（javascript: など）はリンクにしない
         if (/^\/(?![/\\])/.test(link.href)) return <Link key={i} href={link.href} className="text-primary underline underline-offset-4">{inline(link.tokens)}</Link>
         if (!/^https?:\/\//i.test(link.href)) return <React.Fragment key={i}>{inline(link.tokens)}</React.Fragment>
-        return <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{inline(link.tokens)}</a>
+        // 生の URL（文字が URL そのもの）は長い URL を見せず、資料の種類と頁だけの短い文字にする
+        const label = link.text === link.href ? bareLabel(link.href) : null
+        return <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{label ?? inline(link.tokens)}</a>
       }
       case 'text': {
         const text = t as Tokens.Text

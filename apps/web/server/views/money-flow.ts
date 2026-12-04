@@ -63,7 +63,8 @@ export function showMoneyFlowTool(env: Env) {
           `${entry.name}の${reiwa(year)}${label}（一般会計）: ${flow.words[0]}お金 ${yenText(flow.revenue)}、${flow.words[1]}お金 ${yenText(flow.expenditure)}。`,
           `${flow.words[0]}お金の多い順: ${flow.incoming.slice(0, 3).map((n) => `${n.label} ${yenText(n.yen)}`).join('、')}。`,
           `${flow.words[1]}お金の多い分野: ${flow.outgoing.filter((n) => n.tone === 'out').slice(0, 3).map((n) => `${n.label} ${yenText(n.yen)}`).join('、')}。`,
-          doc.origin ? `出典: ${doc.origin.title} ${doc.origin.url}` : '',
+          // 答えにもこの形で書くよう、資料名のリンクで渡す（URL を生で書かせない）
+          doc.origin ? `出典: [${doc.origin.title}](${doc.origin.url})` : '',
         ].filter(Boolean).join('\n')
         return viewResult(message, {
           kind: 'money_flow',
