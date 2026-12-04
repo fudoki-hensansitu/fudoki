@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 
 from assembly.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
 from assembly.kensaku import classify
+from assembly.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
 KGTP_SESSIONS = ('1', '2', '3')  # 定例会・臨時会・委員会
@@ -37,6 +38,7 @@ CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
 class Voices:
     code: str
     cgi: str  # voiweb.exe の URL
+    speakers: Speakers
     marks: dict[str, str] = field(default_factory=dict)  # 発言の印 -> 話し手の区分
     role_field: bool = False  # 印字が「名前　役職」で、名前の後ろの全角の空白の次の欄が役職（世田谷）
     headings: str = ''  # 発言でない印（世田谷の「△日程第一を上程いたします。」）
@@ -118,12 +120,15 @@ class Voices:
         parts = re.split(r'<A NAME="HUID\d+"></A>', text, flags=re.I)[1:]
         # 出席者の欄の名前は字の間を空けて揃えてある（「田　　中　ゆうたろう」）。空白を詰めて名前を探す
         attendance = ''
+        head: list[str] = []
         speeches: list[Speech] = []
         for part in parts:
             lines = strip_tags(part)
             if not lines or lines[0][0] not in MARKS:
                 # 発言の印の無い錨は、出席者の欄などの続き
                 attendance += re.sub(r'\s', '', ''.join(lines))
+                if not speeches:
+                    head += lines
                 continue
             mark = lines[0][0]
             if mark in self.headings:
@@ -136,7 +141,8 @@ class Voices:
                 take += 1
             if self.role_field and take < len(fields) and not ''.join(fields[:take]).endswith('）'):
                 take += 1
-            label = re.sub(r'[\s　]', '', ''.join(fields[:take]))
+            printed = '　'.join(fields[:take])
+            label = re.sub(r'[\s　]', '', printed)
             rest = '　'.join(fields[take:])
             speaker_kind, member_name = classify(label, attendance)
             group = re.fullmatch(r'(.+?)（(.+?)(委員|議員)）', label)
@@ -164,11 +170,17 @@ class Voices:
                 if not re.match(r'^([（〔].*[）〕]|午[前後].+(休憩|開議|再開|開会))$', line):
                     body.append(line)
             text_body = '\n'.join(body)
-            speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text_body))
+            speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text_body, printed))
+        meeting.head_roles = head_roles(head)
         return meeting, speeches
 
 
 VOICES = [
-    Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe', CHAIR_MEMBER_OFFICIAL),
-    Voices('131121', 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe', CHAIR_MEMBER_OFFICIAL, role_field=True, headings='△'),
+    # 本会議「区長（岸本聡子）」、委員会「副区長（渡辺）」「都市整備部長」
+    Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
+           Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'role_only')), CHAIR_MEMBER_OFFICIAL),
+    # 「◎山戸　保健福祉政策部長」
+    Voices('131121', 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe',
+           Speakers(plenary=('name_space_role',), committee=('name_space_role',)), CHAIR_MEMBER_OFFICIAL,
+           role_field=True, headings='△'),
 ]

@@ -13,6 +13,7 @@ import {
   windowOf,
   windowStart,
   type Council,
+  type Fields,
   type FlowMeeting,
   type SpeakerKind,
   type Topic,
@@ -31,11 +32,25 @@ import t131229 from './trends/131229.json'
 import t133621 from './trends/133621.json'
 import t133647 from './trends/133647.json'
 import t134015 from './trends/134015.json'
+import f131024 from './fields/131024.json'
+import f131105 from './fields/131105.json'
+import f131121 from './fields/131121.json'
+import f131156 from './fields/131156.json'
+import f131164 from './fields/131164.json'
+import f131229 from './fields/131229.json'
+import f133621 from './fields/133621.json'
+import f133647 from './fields/133647.json'
+import f134015 from './fields/134015.json'
 
 const COUNCILS = councilsJson.councils as Council[]
 /** 傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
 const TRENDS: Record<string, TrendJson> = Object.fromEntries(
   ([t131024, t131105, t131121, t131156, t131164, t131229, t133621, t133647, t134015] as TrendJson[]).map((t) => [t.jurisdiction_code, t])
+)
+
+/** 分野の要約の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
+const FIELDS: Record<string, Fields> = Object.fromEntries(
+  ([f131024, f131105, f131121, f131156, f131164, f131229, f133621, f133647, f134015] as Fields[]).map((f) => [f.jurisdiction_code, f])
 )
 
 export const TOPIC_ID = /^\d{6}:t\d{3,}$/
@@ -64,10 +79,10 @@ const topicRange = (code: string) => [`${code}:`, `${code};`] as const
 const TOPIC_COLUMNS = 'topic_id, name, short, summary, domain'
 
 type Count = { topic_id: string; fiscal_year: number; n: number }
-type Minutes = { started_on: string; official_roles: string }
+type Minutes = { started_on: string }
 
 async function minutesOf(db: WebDatabase, code: string): Promise<Minutes | null> {
-  return (await all<Minutes>(db, 'SELECT started_on, official_roles FROM assembly_topic_minutes WHERE jurisdiction_code = ?', code))[0] ?? null
+  return (await all<Minutes>(db, 'SELECT started_on FROM assembly_topic_minutes WHERE jurisdiction_code = ?', code))[0] ?? null
 }
 
 /** 自治体の全部の論点の、窓の中の年度ごとの区間の数と議員の数 */
@@ -109,6 +124,11 @@ export async function getTrend(db: WebDatabase, code: string, on = today()): Pro
   return trendOf(json, new Map(topics.map((t) => [t.topic_id, t])))
 }
 
+/** 分野の要約。書いていないまちは null */
+export function getFields(code: string): Fields | null {
+  return FIELDS[code] ?? null
+}
+
 /** 論点と議会での流れ。論点が無いか、窓の中で話されていなければ null */
 export async function getTopic(source: TopicSource, topicId: string, on = today()): Promise<TopicDetail | null> {
   const code = topicId.slice(0, 6)
@@ -132,27 +152,31 @@ async function flowOf({ db, call }: TopicSource, topicId: string): Promise<FlowM
   )
   const ids = picked.map((r) => r.meeting_id)
   if (!ids.length) return []
-  const [chunks, minutes] = await Promise.all([
-    all<ChunkKey>(
-      db,
-      `SELECT meeting_id, seq, char_start, char_end, answer_seq FROM assembly_topic_chunk WHERE topic_id = ? AND meeting_id IN (${ids.map(() => '?').join(', ')}) ORDER BY meeting_id, score DESC, seq, char_start`,
-      topicId,
-      ...ids
-    ),
-    minutesOf(db, topicId.slice(0, 6)),
-  ])
+  const chunks = await all<ChunkKey>(
+    db,
+    `SELECT meeting_id, seq, char_start, char_end, answer_seq FROM assembly_topic_chunk WHERE topic_id = ? AND meeting_id IN (${ids.map(() => '?').join(', ')}) ORDER BY meeting_id, score DESC, seq, char_start`,
+    topicId,
+    ...ids
+  )
   const best = new Map<string, ChunkKey>()
   for (const c of chunks) if (!best.has(c.meeting_id)) best.set(c.meeting_id, c)
-  const roles = minutes ? (JSON.parse(minutes.official_roles) as string[]) : []
   // 二つの読み取りの間に論点が書き直されて区間の無くなった会議と、会議録から消えた会議は外す
-  const flows = await Promise.all(ids.map((id) => (best.has(id) ? flowMeeting(call, best.get(id)!, roles) : null)))
+  const flows = await Promise.all(ids.map((id) => (best.has(id) ? flowMeeting(call, best.get(id)!) : null)))
   return flows.filter((f): f is FlowMeeting => f !== null)
 }
 
-type MinutesSpeech = { seq: number; speaker_label: string; speaker_kind: SpeakerKind; member_name: string | null; body: string }
+type MinutesSpeech = {
+  seq: number
+  speaker_label: string
+  speaker_kind: SpeakerKind
+  speaker_role: string | null
+  speaker_name: string | null
+  member_name: string | null
+  body: string
+}
 
 /** 会議の議員の発言と直後の区側の発言を会議録の口から読む。直後の区側の発言が近ければ1回、遠ければ2回 */
-async function flowMeeting(call: ApiCall, k: ChunkKey, roles: readonly string[]): Promise<FlowMeeting | null> {
+async function flowMeeting(call: ApiCall, k: ChunkKey): Promise<FlowMeeting | null> {
   const near = k.answer_seq !== null && k.answer_seq - k.seq < SPEECH_PAGE
   try {
     const [first, answer] = await Promise.all([
@@ -163,7 +187,7 @@ async function flowMeeting(call: ApiCall, k: ChunkKey, roles: readonly string[])
     const member = speeches.find((s) => s.seq === k.seq)
     const official = speeches.find((s) => s.seq === k.answer_seq && s.speaker_kind === 'official')
     if (!member) return null
-    const speech = (s: MinutesSpeech) => ({ seq: s.seq, ...speakerOf(s.speaker_label, s.speaker_kind, s.member_name, roles), body: s.body })
+    const speech = (s: MinutesSpeech) => ({ seq: s.seq, ...speakerOf(s), body: s.body })
     const m = first.meeting
     return {
       meeting_id: m.meeting_id,

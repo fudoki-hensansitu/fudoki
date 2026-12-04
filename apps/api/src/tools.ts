@@ -7,9 +7,12 @@ import { projectTools } from './project/usecase'
 import { revenueTools } from './revenue/usecase'
 import type { Tool } from './shared/usecase'
 
-/** MCP の tool。並びは tools/list の順 */
+/** MCP の tool。並びは tools/list の順。議会は予算より前に置く（2026-12-04 yuito「議会は予算よりも前に配置してほしい」） */
 export const tools: Tool[] = [
   jurisdictionTools.list,
+  assemblyTools.listMeetings,
+  assemblyTools.getMeeting,
+  assemblyTools.listMembers,
   expenditureTools.list,
   expenditureTools.searchSubjects,
   expenditureTools.searchDetails,
@@ -24,7 +27,4 @@ export const tools: Tool[] = [
   evaluationTools.searchSheets,
   projectTools.get,
   projectTools.search,
-  assemblyTools.listMeetings,
-  assemblyTools.getMeeting,
-  assemblyTools.listMembers,
 ]

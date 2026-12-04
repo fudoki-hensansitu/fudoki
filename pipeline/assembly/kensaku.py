@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 
 from assembly.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
+from assembly.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
 ROLE = r'(副?議長|副?委員長|副?会長|委員|議員|理事)'  # 会長は分科会、理事は理事会
@@ -27,6 +28,7 @@ def reiwa_label(n: int) -> str:
 class Kensaku:
     code: str
     tenant: str  # https://www.kensakusystem.jp/<tenant>/
+    speakers: Speakers
     _token: str | None = None
 
     @property
@@ -87,12 +89,14 @@ class Kensaku:
                           reiwa_date(held), self.url(local_id), '', sha(page))
 
         first = next((i for i, l in enumerate(lines) if l.startswith('○') and not HEADINGS.match(split_label(l)[0])), -1)
+        meeting.head_roles = head_roles(lines if first == -1 else lines[:first])
         # 出席者の欄の名前は字の間を空けて揃えてある（「岩　崎　ふみひろ」）。空白を詰めて名前を探す
         attendance = re.sub(r'\s', '', ''.join(lines if first == -1 else lines[:first]))
         speeches: list[Speech] = []
         if first == -1:
             return meeting, speeches
         label: str | None = None
+        printed = ''
         body: list[str] = []
 
         def flush() -> None:
@@ -100,30 +104,30 @@ class Kensaku:
                 return
             speaker_kind, member_name = classify(label, attendance)
             text = '\n'.join(l for l in body if not re.match(r'^([（〔].*[）〕]|〇.*)$', l))
-            speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text))
+            speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
 
         for line in lines[first:]:
             if line.startswith('○'):
-                head, rest = split_label(line)
+                head, rest, raw = split_label(line)
                 if HEADINGS.match(head):
                     flush()
                     label, body = None, []
                     continue
                 flush()
-                label, body = head, ([rest] if rest else [])
+                label, printed, body = head, raw, ([rest] if rest else [])
             elif label is not None:
                 body.append(line)
         flush()
         return meeting, speeches
 
 
-def split_label(line: str) -> tuple[str, str]:
-    """「○鈴木まさし議長　　ただいまから」を印字と本文に分ける。印字の後ろは全角の空白。
+def split_label(line: str) -> tuple[str, str, str]:
+    """「○鈴木まさし議長　　ただいまから」を (印字, 本文, 空白を詰める前の印字) に分ける。印字の後ろは全角の空白。
     「○岸　大介委員」のように名前の中にも空白があるので、役職や括弧で終わるところまでを印字にし、印字の中の空白は詰める。"""
     m = re.match(r'^○(.+?(?:議長|委員長|委員|議員|長|）|君|さん|監|理事|官|者|幹))(?:[\s　]+(.*))?$', line)
     if not m:
         m = re.match(r'^○([^\s　]+)[\s　]*(.*)$', line)
-    return (re.sub(r'[\s　]', '', m.group(1)), m.group(2) or '') if m else (line[1:], '')
+    return (re.sub(r'[\s　]', '', m.group(1)), m.group(2) or '', m.group(1)) if m else (line[1:], '', line[1:])
 
 
 def classify(label: str, attendance: str) -> tuple[str, str | None]:
@@ -178,4 +182,11 @@ def classify(label: str, attendance: str) -> tuple[str, str | None]:
     return ('official' if re.search(r'長|参事|管理者|監|理事|課|官|主幹|委員|書記', label) else 'other'), None
 
 
-KENSAKU = [Kensaku('131105', 'meguro'), Kensaku('131164', 'toshima'), Kensaku('131229', 'katsushika')]
+KENSAKU = [
+    # 本会議「青木英二区長」、委員会「青木財政課長」
+    Kensaku('131105', 'meguro', Speakers(plenary=('name_role',), committee=('name_role',))),
+    # 本会議「区長（高際みゆき）」、委員会「直江税務課長」
+    Kensaku('131164', 'toshima', Speakers(plenary=('role_paren_name',), committee=('name_role',))),
+    # 本会議「（青木克德区長）」、委員会「（財政課長）」「（区長）」。本会議の役職の一覧は委員会の印字から集まる
+    Kensaku('131229', 'katsushika', Speakers(plenary=('name_role',), committee=('role_only',))),
+]

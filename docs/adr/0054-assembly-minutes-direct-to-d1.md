@@ -1,6 +1,6 @@
 # ADR 0054: 議会の会議録は手元の script から D1 に差分で直接書く
 
-状態: 採用（2026-11-24、同日に4・5、11-25 に6を足した）。D1 に書くのを `serving/sync_d1.py` だけに絞る決まり（[ADR 0040](0040-sync-d1-by-row-diff.md) の運用）の例外を決める。
+状態: 採用（2026-11-24、同日に4・5、11-25 に6を足した）。2（表を script が作る）と4の理事者の役職は [ADR 0060](0060-assembly-speaker-rules.md) が置き換えた（表は migration が作り、区側の役職と名前は議会ごとに宣言した印字のルールで分けて持つ）。D1 に書くのを `serving/sync_d1.py` だけに絞る決まり（[ADR 0040](0040-sync-d1-by-row-diff.md) の運用）の例外を決める。
 
 1. 議会の会議録は、`pipeline/assembly/ingest.py` が議会のサイトから取り、発言に切って D1 の `assembly_meeting`・`assembly_speech`・`assembly_member` に書く。R2・dbt・marts・`sync_d1.py` を通さない。
 2. 書くのは入れる先の D1 にまだ無い会議だけ（差分）。取り直し（`--refetch`）は取った HTML の hash が変わったときだけ入れ替える。表は script が `create table if not exists` で作り、migration は置かない。

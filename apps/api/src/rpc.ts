@@ -8,7 +8,8 @@ import { projectRoutes } from './project/routes'
 import { revenueRoutes } from './revenue/routes'
 import { routes } from './shared/http'
 
-export const apiRoutes = routes().route('/', jurisdictionRoutes).route('/', expenditureRoutes).route('/', evaluationRoutes).route('/', projectRoutes).route('/', revenueRoutes).route('/', assemblyRoutes)
+// 並びは OpenAPI（docs の API リファレンス）の順。議会は予算より前に置く（2026-12-04 yuito）
+export const apiRoutes = routes().route('/', jurisdictionRoutes).route('/', assemblyRoutes).route('/', expenditureRoutes).route('/', evaluationRoutes).route('/', projectRoutes).route('/', revenueRoutes)
 
 /** 公開の REST の型。web は使わない（web は内部の RPC の WebRpc を使う） */
 export type AppType = typeof apiRoutes
