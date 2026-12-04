@@ -1,7 +1,7 @@
 // 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
 // 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
@@ -71,11 +71,12 @@ export function AssistantPanel({ sitekey, context, onStart, lookup }: {
   /** 始めた会話を頁の下の会話で開く */
   onStart: (id: string, session: StoredSession) => void
 }) {
+  // 札の見出しは問いそのもの、中身は答えの見本（このまちの数字ではなく、どう答えるかの例）。下を薄くして、押すと続きが読めると見せる
   const examples = [
-    { title: '使い残し', icon: <CoinsIcon />, question: '予算を使い切れなかった事業は？' },
-    { title: '急に増えた', icon: <TrendUpIcon />, question: 'ここ数年で急に増えた事業は？' },
-    { title: '成果と予算', icon: <ScalesIcon />, question: '成果が出ていないのに予算が増えた事業は？' },
-    { title: '借金と貯金', icon: <BankIcon />, question: '借金は多い？貯金はある？' },
+    { icon: <CoinsIcon />, question: '予算を使い切れなかった事業は？', sample: '決算書の予算額と支出済額を事業ごとに突き合わせて、使い残しの大きい順に並べます。差が出た理由は、事業評価シートに書いてあればそのまま引き、書いていなければ「資料からはわからない」と答えます。' },
+    { icon: <TrendUpIcon />, question: 'ここ数年で急に増えた事業は？', sample: '同じ事業を年度をまたいで追いかけ、増えた額と増えた率の両方で並べます。新しく始まった事業と、前からある事業が膨らんだものは分けて見せます。' },
+    { icon: <ScalesIcon />, question: '成果が出ていないのに予算が増えた事業は？', sample: '事業評価シートの指標の達成度と、次の年度の予算を並べて見ます。達成度が低いのに予算が増えた事業を挙げ、シートに書かれた今後の方針もあわせて示します。' },
+    { icon: <BankIcon />, question: '借金は多い？貯金はある？', sample: '地方債の残高と基金の残高を住民1人あたりにして、規模の近いまちと比べます。将来負担比率や実質公債費比率が、国の基準からどれだけ離れているかも見ます。' },
   ]
   const placeholder = useTypedPlaceholder(TYPED)
   // 打った語の下見を出している間は、例の問いを隠す（下見と並ぶと入力欄の下が混む）
@@ -93,16 +94,16 @@ export function AssistantPanel({ sitekey, context, onStart, lookup }: {
           onStart={onStart}
           composer={lookup ? (p) => <AskInput {...lookup} {...p} placeholder={placeholder} onPreview={setPreviewing} /> : undefined}
           after={(start, pending) => previewing ? null : (
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <ul className="mt-6 flex flex-col gap-3">
               {examples.map((e) => (
-                <li key={e.title}>
-                  <Card interactive render={<button type="button" disabled={pending} onClick={() => void start(e.question)} />} className="h-full w-full">
+                <li key={e.question}>
+                  <Card interactive render={<button type="button" disabled={pending} onClick={() => void start(e.question)} />} className="w-full">
                     <CardContent className="flex flex-col gap-2">
-                      <span className="flex items-center gap-2 text-base font-medium [&_svg]:size-5 [&_svg]:text-muted-foreground">
+                      <CardTitle as="span" className="flex items-start gap-2 [&_svg]:mt-1 [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-primary">
                         {e.icon}
-                        {e.title}
-                      </span>
-                      <span className="text-base leading-relaxed text-muted-foreground">「{e.question}」</span>
+                        {e.question}
+                      </CardTitle>
+                      <span aria-hidden="true" className="q-fade block max-h-20 overflow-hidden text-base leading-relaxed text-muted-foreground">{e.sample}</span>
                     </CardContent>
                   </Card>
                 </li>
