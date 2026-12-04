@@ -9,8 +9,8 @@ INSERT INTO assembly_topic (jurisdiction_code, topic_id, name, short, summary, d
   ('131024', '131024:t901', '（試し）学童クラブ', '学童クラブ', 'preview の頁を確かめるための試しの論点です。本番の論点ではありません。', 'fukushi', ''),
   ('131024', '131024:t902', '（試し）不登校と学び', '不登校と学び', 'preview の頁を確かめるための試しの論点です。本番の論点ではありません。', 'kyoiku', ''),
   ('131024', '131024:t903', '（試し）自転車と駐輪場', '自転車と駐輪場', 'preview の頁を確かめるための試しの論点です。本番の論点ではありません。', 'kurashi', '');
-INSERT INTO assembly_topic_minutes (jurisdiction_code, started_on) VALUES
-  ('131024', '2024-02-09');
+INSERT INTO assembly_topic_minutes (jurisdiction_code, started_on, official_roles) VALUES
+  ('131024', '2024-02-09', '[]');
 INSERT INTO assembly_topic_chunk (meeting_id, seq, char_start, char_end, topic_id, score, held_on, member_name, answer_seq) VALUES
   ('131024:r06_bunkyou20240213', 80, 375, 796, '131024:t902', 0.9555, '2024-02-13', '小栗智恵子', 81),
   ('131024:r06_hukushi20240214', 47, 0, 355, '131024:t901', 0.9676, '2024-02-14', 'ほづみゆうき', 48),

@@ -92,7 +92,8 @@ def name_role(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str
         return None
     for n in range(1, min(MAX_NAME, len(head) - 2) + 1):
         role = head[n:]
-        if role in roles:
+        # 一覧に括弧つきの役職（「都市計画課長（参事）」）があれば、括弧の無い短い役職より先に当てる
+        if note and role + note in roles or role in roles:
             return role + note, head[:n]
     return None
 

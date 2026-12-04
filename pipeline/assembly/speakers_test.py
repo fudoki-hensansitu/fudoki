@@ -29,6 +29,9 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(split('荒牧広志副区長', '', rules, roles), ('name_role', '副区長', '荒牧広志'))
         self.assertEqual(split('青木財政課長', '', rules, roles), ('name_role', '財政課長', '青木'))
         self.assertEqual(split('川島都市計画課長（参事）', '', rules, roles), ('name_role', '都市計画課長（参事）', '川島'))
+        # 括弧つきの役職だけが一覧にあっても、短い「課長」で切らずに括弧つきの役職を当てる
+        self.assertEqual(split('川島都市計画課長（参事）', '', rules, frozenset({'課長', '都市計画課長（参事）'})),
+                         ('name_role', '都市計画課長（参事）', '川島'))
         # 葛飾は印字の全体を括弧で囲む
         self.assertEqual(split('（青木克德区長）', '', rules, roles), ('name_role', '区長', '青木克德'))
         # 一覧に無い役職は分けない（止める）

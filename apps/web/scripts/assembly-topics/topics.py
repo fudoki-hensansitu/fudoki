@@ -601,7 +601,8 @@ def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], mi
             statements.append(f'insert or replace into "{TOPIC}" ({", ".join(chr(34) + k + chr(34) for k in cols)}) values ({", ".join(literal(v) for v in cols.values())})')
     n_topics = len(statements)
     if minutes and minutes != old_minutes:
-        statements.append(f'insert or replace into "{MINUTES}" ("jurisdiction_code", "started_on") values ({literal(code)}, {literal(minutes[0])})')
+        # official_roles は使わない。前の版の web が deploy の間も読むので列は残し、空の一覧を書く（ADR 0060。次の migration で消す）
+        statements.append(f'insert or replace into "{MINUTES}" ("jurisdiction_code", "started_on", "official_roles") values ({literal(code)}, {literal(minutes[0])}, \'[]\')')
     deletes, upserts = diff_rows(old_chunks, chunks)
     for meeting_id, seq, start in deletes:
         statements.append(f'delete from "{CHUNK}" where "meeting_id" = {literal(meeting_id)} and "seq" = {seq} and "char_start" = {start}')
