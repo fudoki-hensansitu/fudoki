@@ -25,8 +25,7 @@
 - api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る（ADR 0058）
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
 - 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。列の契約は dbt の yml（`pipeline/dbt` の marts の `_models.yml`・seed・`models/d1/_sources.yml`）だけが持ち、`src/shared/repository/columns.ts` が build のときにそのまま import する（ADR 0058。bun は yml を読め、Worker の build は `vite.config.ts` の plugin が読む）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く（ADR 0055）。D1 の表と索引の形は `migrations/` だけが決め、deploy-api が deploy の前に当てる（ADR 0057）
-- MCP Apps の View（結果の表）は `ui/`。`bun run --cwd apps/api view` が生成物 `src/gen/view.ts` に書く。`src/gen/` は commit せず、生成物を import する script は `bun run view &&` を前に付ける
-- 描画できる tool を変えるときは `src/app.ts` の `RENDER_DESCRIPTION` も同じ commit で直す
+- MCP は tool だけを出し、UI（MCP Apps の View）は持たない（ADR 0061）
 - デプロイ・運用のハマりどころは `.agents/skills/cloudflare-api-ops/`
 
 ## docs（`@fudoki/docs`）

@@ -4,5 +4,5 @@
   "jsPlugins": ["./lint/layers.js"],
   "categories": { "correctness": "off" },
   "rules": { "layers/boundary": "error" },
-  "ignorePatterns": ["**/*.test.ts", "src/gen/**"]
+  "ignorePatterns": ["**/*.test.ts"]
 }

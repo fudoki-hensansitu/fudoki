@@ -3,7 +3,6 @@ import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotoc
 import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
 import iconSvg from './favicon.svg?raw'
-import { VIEW_HTML, VIEW_URI } from './gen/view'
 import { ORIGIN_PDF_PATH } from './expenditure/routes'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
@@ -86,22 +85,6 @@ export const OPENAPI_CONFIG = {
 // module scope なら起動時の処理で、要求ごとの cpuMs に数えられない。
 preloadSchemas()
 
-/** MCP Apps（io.modelcontextprotocol/ui）の View の HTML の MIME type */
-export const VIEW_MIME_TYPE = 'text/html;profile=mcp-app'
-
-/** View を描く tool の名前。データを返す tool には View を付けず、この tool だけが View を指す（iframe を tool 呼び出しごとに作り直させないため） */
-export const RENDER_TOOL = 'render_expenditure_view'
-
-/** 描画 tool の結果の text。データは structuredContent（View 用）にあり、text には写さない */
-export const RENDER_RESULT_TEXT = 'Display requested. The display data is in structuredContent.'
-
-const RENDER_DESCRIPTION =
-  'Render expenditure search results (search_expenditure_subjects, search_expenditure_details) and breakdowns (get_expenditure_line) as tables and charts in clients that support MCP Apps. ' +
-  'Use it only when a table or chart is clearer than text: the user asks to see a list, a breakdown or a comparison, or the result has many rows. ' +
-  'Not needed when a single amount or a yes/no settles the question. Call it once, after the data tool, with the same input. ' +
-  "Accepts tool (one of those names) and arguments (the selected tool's input). " +
-  "Returns the selected tool's result in structuredContent and a text acknowledgement."
-
 function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
   const server = new McpServer(
     {
@@ -110,33 +93,24 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
       version: '1.0.0',
       icons: [{ src: MCP_ICON_SRC, mimeType: 'image/svg+xml', sizes: ['any'] }],
     },
-    // stateless で tool・resource の一覧は変わらず、通知を送る経路も無いので、listChanged は名乗らない
+    // stateless で tool の一覧は変わらず、通知を送る経路も無いので、listChanged は名乗らない
     {
       instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
-      capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
+      capabilities: { tools: { listChanged: false } },
     }
   )
-  // MCP Apps に対応した host は、tool の _meta.ui.resourceUri の View に結果を描く。非対応の client は _meta を無視し、structuredContent と text だけを使う。
-  // stateless なので client の対応を見て出し分けられない（2025 年代の client は要求ごとに initialize を送らない）。そのため常に付ける
-  server.registerResource(
-    'view',
-    VIEW_URI,
-    { title: '風土記 expenditure view', description: 'MCP Apps View for expenditure search results and node breakdowns as tables and charts.', mimeType: VIEW_MIME_TYPE },
-    // URI に中身のハッシュを入れてあり、同じ URI の中身は変わらない
-    async (uri) => ({ contents: [{ uri: uri.href, mimeType: VIEW_MIME_TYPE, text: VIEW_HTML, _meta: { ui: { prefersBorder: true, csp: { connectDomains: [apiOrigin] } } } }] })
-  )
-  /** stubText を渡すと text をその一文にする（描画 tool 用。データは structuredContent で View に渡り、AI は直前のデータ tool の結果で読んでいるので、同じ内容を text で二重に返さない） */
-  const toolResult = async (op: Tool, args: Record<string, unknown>, withNames: boolean, stubText?: string) => {
+  const toolResult = async (op: Tool, args: Record<string, unknown>) => {
     try {
       const out = await op.run(ctx, args)
-      // structuredContent が正本。text は structuredContent を読めない client のための同じ内容の写し（MCP の SHOULD）。描画 tool だけは例外で、stubText の一文にする（ADR 0022）
+      // structuredContent が正本。text は structuredContent を読めない client のための同じ内容の写し（MCP の SHOULD、ADR 0022）
       let meta: Record<string, unknown> = { apiOrigin }
-      if (withNames) {
+      // 次の質問の候補を出す tool は、候補の文に使う自治体名も _meta に載せる
+      if (op.suggests) {
         const names = await jurisdictionNames(ctx, out)
         const suggestions = suggestionsFor(op.name, out, names)
         meta = { apiOrigin, jurisdictionNames: names, ...(suggestions.length > 0 ? { [SUGGESTIONS_META_KEY]: suggestions } : {}) }
       }
-      return { content: [{ type: 'text' as const, text: stubText ?? JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }
+      return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }
     } catch (e) {
       // 想定外の例外の詳細（SQL のエラーなど）は返さず、ログにだけ出す
       if (!(e instanceof ApiError)) console.error(e)
@@ -157,38 +131,7 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
         outputSchema: op.output,
         annotations: annotations(op.title),
       },
-      // View が追加ページの取得や drill で直接呼ぶので、自治体名の _meta はデータ tool にも付ける（描画 tool と同じ結果にする）
-      (args: Record<string, unknown>) => toolResult(op, args, !!op.view)
-    )
-  }
-  const RENDER_TITLE = 'Display expenditure results'
-  // View を描く tool は1つだけ。データ tool と同じ問い合わせを受けて結果を返し、View のテンプレートを指す
-  const viewOps = tools.filter((op) => op.view)
-  if (viewOps.length > 0) {
-    const names = viewOps.map((op) => op.name) as [string, ...string[]]
-    server.registerTool(
-      RENDER_TOOL,
-      {
-        title: RENDER_TITLE,
-        description: RENDER_DESCRIPTION,
-        inputSchema: z.strictObject({
-          tool: z.enum(names).describe('Name of the data tool whose result will be displayed.'),
-          arguments: z.record(z.string(), z.unknown()).describe('Input for the selected data tool.'),
-        }),
-        // outputSchema は付けない: 結果の形が tool 引数で変わる（対象 tool の output のどれか）ため、単一の schema にできない
-        annotations: annotations(RENDER_TITLE),
-        // 旧キー ui/resourceUri は ext-apps の registerAppTool と同じく併記する（仕様では GA 前に外す deprecated）
-        _meta: { ui: { resourceUri: VIEW_URI }, 'ui/resourceUri': VIEW_URI },
-      },
-      async (args: { tool: string; arguments: Record<string, unknown> }) => {
-        const op = viewOps.find((o) => o.name === args.tool)!
-        const parsed = op.input.safeParse(args.arguments)
-        if (!parsed.success) {
-          const message = parsed.error.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; ')
-          return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(errorBody('INVALID_ARGUMENT', message)) }] }
-        }
-        return toolResult(op, parsed.data as Record<string, unknown>, true, RENDER_RESULT_TEXT)
-      }
+      (args: Record<string, unknown>) => toolResult(op, args)
     )
   }
   return server
@@ -232,7 +175,7 @@ export function createApp() {
   // kill switch より前に置き、停止中も crawler に拒否を返す。
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  // sandbox iframe は opaque origin（Origin: null）。PDF の公開中継だけ資格情報なしで読ませる。
+  // PDF の公開中継は、どの origin のページからも資格情報なしで読ませる（sandbox の iframe の opaque origin も含む）。
   app.use(ORIGIN_PDF_PATH, async (c, next) => {
     await next()
     c.res.headers.set('Access-Control-Allow-Origin', '*')

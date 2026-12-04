@@ -1,12 +1,7 @@
 {
   "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "paths": { "@/*": ["./ui/*"] }
-  },
   "include": [
     "src",
-    "ui",
     "cloudflare.config.ts",
     "build.ts",
     "openapi.ts",

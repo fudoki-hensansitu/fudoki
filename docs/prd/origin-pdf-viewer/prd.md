@@ -4,6 +4,8 @@ status: done
 
 # 出典 PDF の該当箇所の表示
 
+MCP の UI（MCP Apps の View）の中で出典 PDF を開く表示は [ADR 0061](../../adr/0061-drop-mcp-apps-view.md)（2026-12-04）でやめた。残っているのは中継（`/v1/expenditures/origins/{id}/pdf`）だけ。
+
 ## Problem
 
 数字が怪しいと思った利用者は、出典の PDF を開き、該当の頁を探し、さらに頁の中で項目と金額を探す必要がある。MCP の UI の中では、PDF をそのまま埋め込んで表示できない。頁へのリンク（`#page=N`）は、Safari やダウンロード扱いの PDF では効かない。

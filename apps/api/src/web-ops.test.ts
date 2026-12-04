@@ -40,14 +40,14 @@ test('kill switch が off なら内部の口も止める', async () => {
   expect(await callAssistantTool(env, 'list_jurisdictions', {})).toMatchObject({ ok: false, status: 503 })
 })
 
-test('アシスタントの tool は公開の /mcp の tool（描画 tool を除く）と同じ名前・説明に、web だけの操作を足したもの', async () => {
+test('アシスタントの tool は公開の /mcp の tool と同じ名前・説明に、web だけの操作を足したもの', async () => {
   const { env } = setup()
   const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
   const init = { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18' }, body }
   const pub = ((await rpcBody(await createApp().fetch(new Request('https://api.fudoki.dev/mcp', init), env))) as { result: { tools: { name: string; description: string; inputSchema: unknown }[] } }).result.tools
   const defs = assistantTools()
   const byName = new Map(defs.map((d) => [d.name, d]))
-  for (const t of pub.filter((t) => t.name !== 'render_expenditure_view')) expect(byName.get(t.name)).toMatchObject({ description: t.description, inputSchema: { type: 'object' } })
+  for (const t of pub) expect(byName.get(t.name)).toMatchObject({ description: t.description, inputSchema: { type: 'object' } })
   expect(defs.map((d) => d.name)).toContain('count_evaluation_sheets')
   for (const d of defs) expect(Object.keys(WEB_OPS)).toContain(d.name)
 })

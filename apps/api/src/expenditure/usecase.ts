@@ -129,7 +129,7 @@ export const expenditureTools = {
     description: searchSubjectsDescription,
     input: SubjectSearchInput,
     output: SubjectSearchOutput,
-    view: true,
+    suggests: true,
     run: (ctx: Ctx, input: z.output<typeof SubjectSearchInput>) => searchSubjects(ctx, input),
   },
   searchDetails: {
@@ -138,7 +138,7 @@ export const expenditureTools = {
     description: searchDetailsDescription,
     input: DetailSearchInput,
     output: DetailSearchOutput,
-    view: true,
+    suggests: true,
     run: (ctx: Ctx, input: z.output<typeof DetailSearchInput>) => searchDetails(ctx, input),
   },
   getLine: {
@@ -147,7 +147,7 @@ export const expenditureTools = {
     description: getLineDescription,
     input: LineInputSchema,
     output: LineOutput,
-    view: true,
+    suggests: true,
     run: (ctx: Ctx, input: z.output<typeof LineInputSchema>) => getLine(ctx, input),
   },
   // 収録の範囲（資料×会計）と、その総額・分野の額。自治体の頁の年度・まち比べ・町の検索もこれから組む
