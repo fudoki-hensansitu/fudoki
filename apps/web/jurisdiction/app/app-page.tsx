@@ -1086,16 +1086,17 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
   React.useEffect(() => void (idle && setOpening(null)), [idle])
   const hero = (
     <section className="flex min-h-[50svh] flex-col items-center justify-center gap-6 py-10 text-center">
-      <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
-        {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
+      {/* 住んでいるまちの頁なら、紋章の下の縁に「私のまち」の札を名札のようにまたがせる。名前のすぐ上で（2026-11-25 yuito「地名の近くの方が良い」）、
+          中央の軸に乗る。名前の右に置くと頭の並びから飛び出して見え、狭い画面では長い名前で横にはみ出す（2026-12-04 yuito「私の街が飛び出ていて気になる」）。
+          札は描いた後に出るので、紋章に重ねて場所を取らず、跳ねさせない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
+      <div className="relative">
+        <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
+          {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
+        </div>
+        <div className="absolute bottom-0 left-1/2 w-max -translate-x-1/2 translate-y-1/2"><MyTownBadge code={data.code} /></div>
       </div>
       <div className="flex flex-col items-center gap-2">
-        {/* 住んでいるまちの頁なら、名前のすぐ右に「私のまち」の札（2026-11-25 yuito「地名の近くの方が良い」）。札は描いた後に出るので、
-            跳ねないよう名前の横に重ねて置き、場所を取らない（上に空の枠を置くと紋章と名前の間が空きすぎる、2026-11-30 yuito） */}
-        <div className="relative">
-          <Title size="h1" as="h1">{data.name}</Title>
-          <div className="absolute top-1/2 left-full ml-3 -translate-y-1/2"><MyTownBadge code={data.code} /></div>
-        </div>
+        <Title size="h1" as="h1">{data.name}</Title>
         {vision ? <p className="max-w-[36em] text-base leading-snug text-muted-foreground">{vision}</p> : null}
         <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2 whitespace-nowrap text-xs text-muted-foreground sm:gap-x-6 sm:text-sm">
           <span className="inline-flex items-center gap-1 sm:gap-2"><MapPinIcon className="size-3.5 sm:size-4" aria-hidden="true" />{data.prefecturePath ? <Button variant="link" size="inline" nativeButton={false} render={<Link href={data.prefecturePath} />}>{data.prefecture}</Button> : data.prefecture}</span>
