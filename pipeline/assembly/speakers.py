@@ -31,8 +31,8 @@ RULES = ('role_paren_name', 'name_space_role', 'name_role', 'role_only')
 ROLE_NOTE = re.compile(r'(参事|兼務|心得|事務取扱|取扱|代理|担当|事務代理)$')
 # 出席説明員の欄の役職の語尾。これで終わる2字以上の語を役職として拾う
 ROLE_TAIL = re.compile(r'(長|参事|監|官|理事|主幹|幹事|書記|委員)$')
-# `role_only` の役職の語尾
-ROLE_END = re.compile(r'(長|参事|主事|監|官|理事|主幹|幹事|書記|委員|管理者|代理者|参考人|公述人)$')
+# `role_only` の役職の語尾（「担当課」は葛飾「（総合庁舎推進担当課）」。印字に「長」が無いのでそのまま持つ）
+ROLE_END = re.compile(r'(長|参事|主事|監|官|理事|主幹|幹事|書記|委員|管理者|代理者|参考人|公述人|担当課)$')
 HONORIFIC = re.compile(r'(君|さん|議員)$')
 # 名前に残れば役職の途中で切っている（「松下区議会事務」と「局長」）。長い役職が一覧に無いので止める
 NOT_NAME = re.compile(r'議会|委員|監査|事務|福祉|総務|教育')
@@ -66,7 +66,9 @@ def squeeze(text: str) -> str:
 
 
 def unwrap(label: str) -> str:
-    """葛飾の「（青木克德区長）」「（区長）」の外側の括弧を外す。"""
+    """葛飾の「（青木克德区長）」「（区長）」の外側の括弧を外す。「（総務部副参事）（法規担当）」は「総務部副参事（法規担当）」にする。"""
+    if m := re.fullmatch(r'（([^（）]+)）(（[^（）]+）)', label):
+        return m.group(1) + m.group(2)
     m = re.fullmatch(r'（([^（）]+)）', label)
     return m.group(1) if m else label
 
@@ -105,6 +107,9 @@ def name_role(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str
 
 def role_only(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str | None] | None:
     role = unwrap(label)
+    # 葛飾の委員会は副区長だけ姓を付ける（「（小林副区長）」）。副区長の前に部課の名前は付かないので、前は名前
+    if m := re.fullmatch(r'(.+)副区長', role):
+        return '副区長', m.group(1)
     # 役職で終わらない印字（「廣瀬」）は名前かもしれないので分けない（止める）
     return (role, None) if ROLE_END.search(re.sub(r'(（[^（）]*）|［[^［］]*］)+$', '', role)) else None
 

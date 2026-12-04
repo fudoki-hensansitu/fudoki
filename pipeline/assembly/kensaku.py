@@ -164,6 +164,8 @@ def classify(label: str, attendance: str) -> tuple[str, str | None]:
     # 葛飾は印字を括弧で囲む（「（伊藤よしのり委員長）」「（区長）」）
     if m := re.fullmatch(r'（(.+)）', label):
         label = m.group(1)
+    if label == '議長':  # 葛飾の委員会に出た議長
+        return 'chair', None
     # 本会議: ２４番（吉野正人議員）・議長（鈴木まさし議員）・豊島 R6「21番（森とおる）」・目黒「７番（かいでん和弘委員長）」
     # 括弧の前が番や議長でないもの（「再開発担当課長（心得）」）は区側
     if m := (re.match(r'^(.+?)（(.+?)議員）$', label)
@@ -180,7 +182,10 @@ def classify(label: str, attendance: str) -> tuple[str, str | None]:
         kind = 'chair' if m.group(3) in ('議長', '副議長', '委員長', '会長') and not m.group(2) and not other_body else 'member'
         # 「理事」は区の役職にもある。名前が出席者の欄で確かめられるときだけ議員にする
         if m.group(3) == '理事' and not known(head):
-            return 'official', None
+            # 字体だけ違う名前（葛飾「齋藤大介理事」、欄は「齊藤大介」）は議員。どの名前かは決めない
+            variants = str.maketrans('齋齊斎', '斉斉斉')
+            same = len(head) >= 3 and head.translate(variants) in attendance.translate(variants)
+            return ('member' if same else 'official'), None
         if other_body:
             return kind, next((head[:n] for n in range(len(head), 1, -1) if head[:n] in attendance), None)
         return kind, known(head)
@@ -224,5 +229,5 @@ KENSAKU = [
     # 本会議「区長（高際みゆき）」、委員会「直江税務課長」
     Kensaku('131164', 'toshima', Speakers(plenary=('role_paren_name',), committee=('name_role',), roles=TOSHIMA_ROLES, head=False)),
     # 本会議「（青木克德区長）」、委員会「（財政課長）」「（区長）」。本会議の役職の一覧は委員会の印字から集まる
-    Kensaku('131229', 'katsushika', Speakers(plenary=('name_role',), committee=('role_only',))),
+    Kensaku('131229', 'katsushika', Speakers(plenary=('name_role',), committee=('role_only',), roles=('教育委員', '監査委員'))),
 ]
