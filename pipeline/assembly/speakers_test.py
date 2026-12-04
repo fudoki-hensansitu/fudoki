@@ -32,6 +32,11 @@ class SplitTest(unittest.TestCase):
         # 括弧つきの役職だけが一覧にあっても、短い「課長」で切らずに括弧つきの役職を当てる
         self.assertEqual(split('川島都市計画課長（参事）', '', rules, frozenset({'課長', '都市計画課長（参事）'})),
                          ('name_role', '都市計画課長（参事）', '川島'))
+        # 括弧の中が役職の続きと決まらないときは、括弧まで一覧にあるときだけ分ける
+        label = '登り副参事（計画・特命担当）（シティプロモーション推進課長）'
+        self.assertIsNone(split(label, '', rules, frozenset({'副参事'})))
+        role = label.removeprefix('登り')
+        self.assertEqual(split(label, '', rules, frozenset({'副参事', role})), ('name_role', role, '登り'))
         # 葛飾は印字の全体を括弧で囲む
         self.assertEqual(split('（青木克德区長）', '', rules, roles), ('name_role', '区長', '青木克德'))
         # 一覧に無い役職は分けない（止める）

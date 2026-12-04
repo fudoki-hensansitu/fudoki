@@ -88,12 +88,12 @@ def name_role(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str
     text = unwrap(label)
     m = re.fullmatch(r'(.+?)((?:（[^（）]+）)*)', text)
     head, note = (m.group(1), m.group(2)) if m else (text, '')
-    if note and not all(ROLE_NOTE.search(n) for n in re.findall(r'（([^（）]+)）', note)):
-        return None
+    # 括弧の中が役職の続きか決まらない印字（「副参事（計画・特命担当）（シティプロモーション推進課長）」）は、括弧まで一覧にあるときだけ当てる
+    noted = all(ROLE_NOTE.search(n) for n in re.findall(r'（([^（）]+)）', note))
     for n in range(1, min(MAX_NAME, len(head) - 2) + 1):
         role = head[n:]
         # 一覧に括弧つきの役職（「都市計画課長（参事）」）があれば、括弧の無い短い役職より先に当てる
-        if note and role + note in roles or role in roles:
+        if note and role + note in roles or noted and role in roles:
             return role + note, head[:n]
     return None
 
