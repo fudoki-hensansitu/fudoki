@@ -22,7 +22,6 @@ assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。preview 
 - 区間のベクトルは `.cache/assembly-topics/vectors/` に区間の hash ごとに置き、同じ区間は埋め込み直さない。
 - 区間の行には、web が api の D1 と JOIN せずに数字を出せるよう、開催日・議員の名前・直後の区側の発言の番号を写す。
 - `ingest.py` と同時に流さない（会議録を読み直す途中で書き換わる）。
-- `--move` は api の D1 にあった論点の区間をそのまま web の D1 へ写す（ADR 0059 の移し替えの1回だけ。済んだら消す）。
 """
 from __future__ import annotations
 
@@ -600,12 +599,6 @@ def next_official(by_key: dict[tuple, Speech], meeting_id: str, seq: int) -> Spe
     return None
 
 
-def moved_chunks(api: D1, code: str) -> list[tuple]:
-    """api の D1 にあった論点の区間 (会議, 順, 始め, 終わり, 論点, 類似度)。ADR 0059 の移し替えの1回だけ使う。"""
-    r = api.batch([{'sql': f'select "meeting_id", "seq", "char_start", "char_end", "topic_id", "score" from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'}])
-    return [tuple(row) for row in r[0]['results']['rows']]
-
-
 def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], minutes: tuple[str, str] | None,
                    old: tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]) -> tuple[list[str], int, int, int]:
     """web の D1 の今の行との差分を書く文。(文, 論点の文の数, 消す区間, 書く区間)"""
@@ -629,16 +622,10 @@ def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], mi
     return statements, n_topics, len(deletes), len(upserts)
 
 
-def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool, move: bool = False) -> None:
-    if move:
-        topics, _ = load_topics(code, require_names=True)
-        meetings, speeches = read_minutes(api, code)
-        assigned = moved_chunks(api, code)
-        print(f'api の D1 の論点の区間 {len(assigned)} を写す', flush=True)
-    else:
-        meetings, speeches, chunks, result, topics = assigned_chunks(api, code, require_names=True)
-        assigned = [(c.meeting_id, c.seq, c.start, c.end, r[0], r[1]) for c, r in zip(chunks, result) if r]
-        print(f'議員の区間 {len(chunks)} のうち論点に振れた {len(assigned)}', flush=True)
+def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool) -> None:
+    meetings, speeches, chunks, result, topics = assigned_chunks(api, code, require_names=True)
+    assigned = [(c.meeting_id, c.seq, c.start, c.end, r[0], r[1]) for c, r in zip(chunks, result) if r]
+    print(f'議員の区間 {len(chunks)} のうち論点に振れた {len(assigned)}', flush=True)
     check_trend(code, {t['topic_id'] for t in topics})
     if unknown := {row[4] for row in assigned} - {t['topic_id'] for t in topics}:
         raise Invalid(f'区間の論点が名付けに無い: {sorted(unknown)[:5]}')
@@ -667,9 +654,8 @@ def main() -> int:
     step.add_argument('--grow', action='store_true', help='論点なしの区間だけで束ね、足す論点の下書きを書き出す')
     step.add_argument('--trend', action='store_true', help='傾向の材料を書き出す')
     step.add_argument('--assign', action='store_true', help='論点と区間を web の D1 に差分で書く')
-    step.add_argument('--move', action='store_true', help='api の D1 にあった論点の区間を web の D1 に写す（移し替えの1回だけ）')
     parser.add_argument('--redo', action='store_true', help='--init をやり直す（論点の ID が振り直される）')
-    parser.add_argument('--dry-run', action='store_true', help='--assign・--move で書く数だけ出す')
+    parser.add_argument('--dry-run', action='store_true', help='--assign で書く数だけ出す')
     args = parser.parse_args()
     if args.local:
         api = D1(API_DATABASE_ID, local=True, persist_to=args.api_persist_to, name='api（手元）')
@@ -685,7 +671,7 @@ def main() -> int:
         elif args.trend:
             trend_material(api, args.jurisdiction)
         else:
-            assign_and_write(api, webs, args.jurisdiction, args.dry_run, move=args.move)
+            assign_and_write(api, webs, args.jurisdiction, args.dry_run)
     except Invalid as error:
         print(f'止めた: {error}', file=sys.stderr)
         return 1
