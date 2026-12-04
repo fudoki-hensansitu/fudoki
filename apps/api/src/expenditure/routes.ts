@@ -1,11 +1,9 @@
 // 歳出の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
-import { ErrorBody, getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
+import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
 import { pageTokenOf } from '../shared/usecase'
 import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
-import { DETAIL_SEARCH_EXAMPLE, ExpenditureList, DetailSearchOutput, LineId, LineOutput, originPdfResponse, SUBJECT_SEARCH_EXAMPLE, SubjectSearchOutput, expenditureTools as t } from './usecase'
-
-export const ORIGIN_PDF_PATH = '/v1/expenditures/origins/:origin_id/pdf'
+import { DETAIL_SEARCH_EXAMPLE, ExpenditureList, DetailSearchOutput, LineId, LineOutput, SUBJECT_SEARCH_EXAMPLE, SubjectSearchOutput, expenditureTools as t } from './usecase'
 
 const listRoute = createRoute({
   method: 'get',
@@ -59,23 +57,8 @@ const getLineRoute = createRoute({
   responses: { ...ok(LineOutput), ...getErrors },
 })
 
-const originPdfRoute = createRoute({
-  method: 'get',
-  path: '/v1/expenditures/origins/{origin_id}/pdf',
-  operationId: 'get_origin_pdf',
-  summary: '出典の PDF を表示する',
-  description:
-    '出典 ID が指す自治体の公開 PDF を中継する。32 MiB・20秒、取得6回/分（同一URL1回/分）、閲覧120回/分、成功PDFを24時間・最大16 URL保持。上限は全利用者合計。取得 URL（percent-encoding）と取得日時を X-Origin-Url・X-Origin-Fetched-At で返す。取り込み時の内容との一致は保証しない。query・任意 URL・リダイレクト・CSV は受け付けない。',
-  request: { params: z.object({ origin_id: z.string().min(1).max(256) }) },
-  responses: {
-    200: { description: 'PDF', content: { 'application/pdf': { schema: z.string().openapi({ format: 'binary' }) } } },
-    ...Object.fromEntries([400, 404, 429, 502, 503, 504].map((status) => [status, { description: '表示できない', content: { 'application/json': { schema: ErrorBody } } }])),
-  },
-})
-
 export const expenditureRoutes = routes()
   .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
   .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
-  .openapi(originPdfRoute, (c) => originPdfResponse(c.get('ctx'), c.req.raw, c.req.valid('param').origin_id) as never)

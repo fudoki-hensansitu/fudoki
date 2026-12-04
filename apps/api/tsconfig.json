@@ -5,9 +5,7 @@
     "cloudflare.config.ts",
     "build.ts",
     "openapi.ts",
-    "vite.config.ts",
-    "tests",
-    "e2e.config.ts"
+    "vite.config.ts"
   ],
   "exclude": []
 }

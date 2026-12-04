@@ -32,7 +32,7 @@
 - Goal: 頁の文字は marts の表にし、`serving:sync` で D1 に写す。api は公開の REST・MCP には出さず、fudoki の web だけが呼べる内部の口から返す。公開か内部かは api のインターフェースが決め、データの側には持たせない。
 - Goal: api から R2 の binding を外す。api が元の PDF に触れる口を無くす。
 - Non-Goal: fiscal の取り込みを bbox へ移すこと。fiscal は今の `observe.py` のまま使う。
-- Non-Goal: 予算書・決算書の頁の文字（#560 で外した）。元の PDF を配ること（中継は公式 URL から取るまま、[origin-pdf-viewer](../origin-pdf-viewer/dd.md)）。
+- Non-Goal: 予算書・決算書の頁の文字（#560 で外した）。元の PDF を配ること（出典は公式 URL を案内する。中継は [ADR 0062](../../adr/0062-drop-origin-pdf-relay.md) でやめた）。
 - Non-Goal: 事業の出典に OCR をかけること。スキャンの評価資料・プレスの OCR の観測をどこに宣言し保存するかは、 bbox ができたあとに決める（fiscal の `scan.read_pages` は管理 JSON の `ocr_inputs` を前提にしている）。
 
 ## Design

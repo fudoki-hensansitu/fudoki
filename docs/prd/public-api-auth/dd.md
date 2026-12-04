@@ -15,12 +15,12 @@
 - `/v1/*` と `/mcp` は匿名で読める。`/v1/*` は CORS `*`。
 - 流量の制限は Cloudflare の WAF の IP あたり 20回/10秒だけ。呼び出し元は記録していない（api はエラーしかログに出さない）。
 - web は内部の RPC（`Web`・`SourcePages`）だけで読む（#605）。この設計の影響を受けない。
-- 出典の PDF の中継（`/v1/expenditures/origins/{id}/pdf`）は ADR 0044 の 8 により認証なし・CORS `*` のまま残す。
+- 出典の PDF の中継は [ADR 0062](../../adr/0062-drop-origin-pdf-relay.md) でやめ、`/v1/*` に認証の例外は無い。
 - ChatGPT の plugin は掲載済み、Claude の connector は審査中で、どちらも認証なしで繋いでいる（[submission](../mcp-distribution/submission.md)）。
 
 ## Goals / Non-Goals
 
-- Goal: `/v1/*`（PDF の中継を除く）と `/mcp` は、有効な資格情報が無ければ 401 を返す。
+- Goal: `/v1/*` と `/mcp` は、有効な資格情報が無ければ 401 を返す。
 - Goal: MCP は OAuth だけで繋ぐ。claude.ai・ChatGPT などは利用者が Google でログインして承認すれば使える。
 - Goal: REST は API キーで呼べる（ADR 0044 の 4）。OAuth のトークンは MCP だけで受ける。
 - Goal: 呼び出しを利用者ごとに記録し、利用者ごとに流量を制限する。
@@ -101,10 +101,10 @@ REST の client ── Authorization: Bearer <API キー> ──▶ api.fudoki.d
 
 ### 適用する範囲と順序
 
-- 認証は `/v1/*`（PDF の中継を除く）と `api.fudoki.dev/mcp` にかける。`/`・`/health`・`/openapi.json`・`/robots.txt`・`/.well-known/*` はかけない。
+- 認証は `/v1/*` と `api.fudoki.dev/mcp` にかける。`/`・`/health`・`/openapi.json`・`/robots.txt`・`/.well-known/*` はかけない。
 - 認証の middleware は kill switch（D1 を読む）より前に置く。資格情報の無い要求は D1 を読まずに 401 を返す。
 - 検証した利用者 ID と資格情報の種類（`api_key`・`oauth`）、OAuth の場合は client ID を、request の context（`c.var.caller`）に置く。問い合わせの処理（`queries.ts`・`model.ts`）には渡さない。
-- `/v1/*` の CORS は外す。キーをブラウザの JavaScript に置かせないため。PDF の中継の CORS `*` は残す。
+- `/v1/*` の CORS は外す。キーをブラウザの JavaScript に置かせないため。
 
 ### 記録と流量の制限
 
@@ -124,7 +124,7 @@ REST の client ── Authorization: Bearer <API キー> ──▶ api.fudoki.d
 1. WorkOS の環境を作る（Google のログイン、Connect の CIMD・DCR、Resource Indicator、developers の organization、API キーの permission）。
 2. アカウントの頁を作って公開する。
 3. api に認証・記録・流量の制限を入れ、`/mcp` と `/v1/*` を同時に認証必須に切り替える。匿名の猶予は設けない。
-4. 同じ PR で docs.fudoki.dev・llms.txt・`/.well-known/mcp/server-card.json`・agent readiness の案内・plugin bundle（`plugins/fudoki`）・OpenAPI（`OPENAPI_CONFIG` に `http`/`bearer` の securityScheme、PDF の中継以外の operation に `security`。docs.fudoki.dev のリファレンスはここから作られる）・[policies](../mcp-distribution/policies.md)・privacy・terms・[submission](../mcp-distribution/submission.md)（「アカウント・API key は不要」と審査の test case）を認証つきに直す。
+4. 同じ PR で docs.fudoki.dev・llms.txt・`/.well-known/mcp/server-card.json`・agent readiness の案内・plugin bundle（`plugins/fudoki`）・OpenAPI（`OPENAPI_CONFIG` に `http`/`bearer` の securityScheme、すべての operation に `security`。docs.fudoki.dev のリファレンスはここから作られる）・[policies](../mcp-distribution/policies.md)・privacy・terms・[submission](../mcp-distribution/submission.md)（「アカウント・API key は不要」と審査の test case）を認証つきに直す。
 5. ChatGPT のアプリと Claude の connector を OAuth の設定で出し直し、審査を受ける。審査用には専用の Google アカウントを作って渡す。OpenAI は MFA・確認コードなしで入れるテスト用のアカウントを求めるが、Google は見慣れない端末からのログインに本人確認を求めることがある。それで差し戻されたら、審査の通し方を yuito と決め直す（AuthKit のパスワードのログインを審査用のアカウントだけに限れるかは確かめていない。全員に開くなら Google だけという決定を変えることになる）。3 から審査が通るまで、ChatGPT に掲載中のアプリは使えない（2026-11-13 yuito 了承）。
 
 ## テスト
@@ -136,10 +136,10 @@ AGENTS.md の方針に従い、公開 API の安全性に当たるものを unit
 - organization scope のキー・developers 以外の organization のキー・`fudoki:read` を持たないキーは 403。
 - query string に資格情報が付いた要求は 400。
 - WorkOS・JWKS が落ちているときは 503 で、キャッシュに残らない。
-- PDF の中継・`/health`・`/.well-known/oauth-protected-resource/mcp` は資格情報なしで通る。
+- `/health`・`/.well-known/oauth-protected-resource/mcp` は資格情報なしで通る。
 - 資格情報の無い要求で D1 を読まない。
 - アプリの `console` のログにキーの値が出ない。invocation log・traces に出ないことは、移行の 3 で本番に `?api_key=` を投げ、Workers Logs に保存された URL に query が無いことで確かめる（`wrangler tail` では確かめない）。
-- `/openapi.json` が Bearer の securityScheme を持ち、PDF の中継以外の operation に `security` が付く。
+- `/openapi.json` が Bearer の securityScheme を持ち、すべての operation に `security` が付く。
 
 JWT の検証は、テストで作った鍵の JWKS を渡して確かめる。WorkOS の検証 API は fetch を差し替える。
 

@@ -41,10 +41,9 @@ export function installTracking() {
       const url = new URL(anchor.href, location.href)
       if (url.protocol !== 'https:' && url.protocol !== 'http:') return
       const linkText = (anchor.textContent ?? '').trim().slice(0, 100)
-      // 出典の PDF（自治体のサイトと、api の PDF 中継 /v1/expenditures/origins/:id/pdf）
-      const relay = url.pathname.match(/\/origins\/([^/]+)\/pdf$/)
-      if (relay || /\.pdf$/i.test(url.pathname)) {
-        const fileName = relay ? `origin-${relay[1]}.pdf` : (url.pathname.split('/').pop() ?? '')
+      // 出典の PDF（自治体のサイト）
+      if (/\.pdf$/i.test(url.pathname)) {
+        const fileName = url.pathname.split('/').pop() ?? ''
         track('file_download', { file_extension: 'pdf', file_name: safeDecode(fileName), link_url: url.href, link_text: linkText })
       } else if (url.host !== location.host) {
         track('click', { link_url: url.href, link_domain: url.hostname, link_text: linkText, outbound: 'true' })
