@@ -13,6 +13,7 @@ import {
   windowOf,
   windowStart,
   type Council,
+  type Fields,
   type FlowMeeting,
   type SpeakerKind,
   type Topic,
@@ -31,11 +32,25 @@ import t131229 from './trends/131229.json'
 import t133621 from './trends/133621.json'
 import t133647 from './trends/133647.json'
 import t134015 from './trends/134015.json'
+import f131024 from './fields/131024.json'
+import f131105 from './fields/131105.json'
+import f131121 from './fields/131121.json'
+import f131156 from './fields/131156.json'
+import f131164 from './fields/131164.json'
+import f131229 from './fields/131229.json'
+import f133621 from './fields/133621.json'
+import f133647 from './fields/133647.json'
+import f134015 from './fields/134015.json'
 
 const COUNCILS = councilsJson.councils as Council[]
 /** 傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
 const TRENDS: Record<string, TrendJson> = Object.fromEntries(
   ([t131024, t131105, t131121, t131156, t131164, t131229, t133621, t133647, t134015] as TrendJson[]).map((t) => [t.jurisdiction_code, t])
+)
+
+/** 分野の要約の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
+const FIELDS: Record<string, Fields> = Object.fromEntries(
+  ([f131024, f131105, f131121, f131156, f131164, f131229, f133621, f133647, f134015] as Fields[]).map((f) => [f.jurisdiction_code, f])
 )
 
 export const TOPIC_ID = /^\d{6}:t\d{3,}$/
@@ -107,6 +122,11 @@ export async function getTrend(db: WebDatabase, code: string, on = today()): Pro
   if (!json) return null
   const topics = await listTopics(db, code, undefined, on)
   return trendOf(json, new Map(topics.map((t) => [t.topic_id, t])))
+}
+
+/** 分野の要約。書いていないまちは null */
+export function getFields(code: string): Fields | null {
+  return FIELDS[code] ?? null
 }
 
 /** 論点と議会での流れ。論点が無いか、窓の中で話されていなければ null */

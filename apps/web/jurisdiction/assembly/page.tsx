@@ -14,7 +14,7 @@ import { setSidePanel } from '../../nav/page-scroll'
 import { RequestTown } from '../../nav/request-town'
 import { AskDock, type AskHandle } from '../ask-dock'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../domains'
-import type { AssemblyTopic, AssemblyTopicDetail, AssemblyTrend } from '../../server/assembly-routes'
+import type { AssemblyFields, AssemblyTopic, AssemblyTopicDetail, AssemblyTrend } from '../../server/assembly-routes'
 
 export type AssemblyProps = {
   code: string
@@ -23,10 +23,13 @@ export type AssemblyProps = {
   sitekey: string
   topics: AssemblyTopic[]
   trend: AssemblyTrend | null
+  fields: AssemblyFields | null
 }
 
 const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
 const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
+/** 分野の枠に無い domain は「その他」に寄せる */
+const fieldOf = (t: AssemblyTopic) => (FIELD_NAME.has(t.domain) ? t.domain : OTHER_FRAME.id)
 const WIDE_QUERY = '(min-width: 768px)'
 const PANEL_WIDTH = 520
 /** 論点の札は手元に全部あるが、下まで来たら続きを描く（web の一覧は無限スクロール） */
@@ -44,7 +47,7 @@ const dateLabel = (d: string) => {
 /** 分野の絞り込みの「すべて」の値 */
 const ALL = 'all'
 
-export function AssemblyPage({ code, name, path, sitekey, topics, trend }: AssemblyProps) {
+export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields: summaries }: AssemblyProps) {
   const ask = React.useRef<AskHandle | null>(null)
   const [field, setField] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState<AssemblyTopic | null>(null)
@@ -53,8 +56,9 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
   const byId = React.useMemo(() => new Map(topics.map((t) => [t.topic_id, t])), [topics])
   // 傾向の項目の見立ての文は頁の頭に並べず、その論点を開いたパネルに出す
   const trendOf = React.useMemo(() => new Map([...(trend?.items ?? [])].reverse().map((i) => [i.topic.topic_id, i])), [trend])
-  const fields = FRAMES.filter((f) => topics.some((t) => t.domain === f.id))
-  const shown = field ? topics.filter((t) => t.domain === field) : topics
+  const fields = FRAMES.filter((f) => topics.some((t) => fieldOf(t) === f.id))
+  const shown = field ? topics.filter((t) => fieldOf(t) === field) : topics
+  const summaryOf = React.useMemo(() => new Map((summaries?.fields ?? []).map((f) => [f.domain, f.summary])), [summaries])
   // 発言の割合の棒は全部の論点で同じ物差しにする
   const scale = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
 
@@ -77,7 +81,10 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
           <>
             {trend ? <TrendSection trend={trend} onOpen={(id) => setOpen(byId.get(id) ?? null)} /> : null}
             <section aria-labelledby="topics-title" className="flex flex-col gap-4">
-              <Title size="h2" id="topics-title">議会の論点</Title>
+              <div className="flex max-w-[720px] flex-col gap-2">
+                <Title size="h2" id="topics-title">議会の論点</Title>
+                {summaries ? <p className="text-base leading-relaxed">{summaries.overview}</p> : null}
+              </div>
               <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
                 <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
                 {fields.map((f) => (
@@ -87,7 +94,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
-              <TopicCards key={field ?? ''} topics={shown} scale={scale} open={open} onOpen={setOpen} />
+              <TopicGroups key={field ?? ''} topics={shown} fields={fields} summaryOf={summaryOf} scale={scale} open={open} onOpen={setOpen} />
             </section>
           </>
         )}
@@ -141,27 +148,49 @@ function TrendSection({ trend, onOpen }: { trend: AssemblyTrend; onOpen: (topicI
   )
 }
 
-/** 論点の札の一覧。広い画面でも横に並べず、直近の傾向と同じ幅で縦一列に置く。分野を変えたら key で数え直す */
-function TopicCards({ topics, scale, open, onOpen }: { topics: AssemblyTopic[]; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
+/**
+ * 論点の札の一覧。分野の並び（チップと同じ）で束ね、分野ごとに見出し・分野の要約・札を縦一列に置く。
+ * 札は分野の順に並べた先頭から STEP ずつ描く。分野を変えたら key で数え直す
+ */
+function TopicGroups({ topics, fields, summaryOf, scale, open, onOpen }: { topics: AssemblyTopic[]; fields: typeof FRAMES; summaryOf: ReadonlyMap<string, string>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
   const [n, setN] = React.useState(STEP)
+  const ordered = fields.flatMap((f) => topics.filter((t) => fieldOf(t) === f.id))
+  const drawn = ordered.slice(0, n)
   return (
     <>
-      <div className="flex max-w-[720px] flex-col">
-        {topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+      <div className="flex max-w-[720px] flex-col gap-12 pt-2">
+        {fields.map((f) => {
+          const all = ordered.filter((t) => fieldOf(t) === f.id)
+          const items = drawn.filter((t) => fieldOf(t) === f.id)
+          if (!items.length) return null
+          const summary = summaryOf.get(f.id)
+          return (
+            <section key={f.id} aria-labelledby={`field-${f.id}`} className="flex flex-col">
+              <div className="flex flex-col gap-2 border-b pb-4">
+                <Title size="h3" id={`field-${f.id}`} className="inline-flex items-center gap-2">
+                  <FieldIcon id={f.id} className="size-5 text-primary" />
+                  {f.name}
+                  <span className="text-base font-normal tabular-nums text-muted-foreground">{all.length}</span>
+                </Title>
+                {summary ? <p className="text-base leading-relaxed text-muted-foreground">{summary}</p> : null}
+              </div>
+              {items.map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+            </section>
+          )
+        })}
       </div>
-      {topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
+      {ordered.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
     </>
   )
 }
 
 function TopicCard({ topic, scale, active, onOpen }: { topic: AssemblyTopic; scale: number; active: boolean; onOpen: () => void }) {
   return (
-    <article className={cn('relative flex flex-col gap-3 border-b py-6 transition-transform active:scale-[0.99]', active && 'border-l-2 border-l-primary pl-4')}>
+    <article className={cn('relative flex flex-col gap-2 border-b py-5 transition-transform active:scale-[0.99]', active && 'border-l-2 border-l-primary pl-4')}>
       <button type="button" onClick={onOpen} className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="sr-only">{topic.name}を開く</span>
       </button>
-      <span className="inline-flex items-center gap-1 text-sm text-muted-foreground"><FieldIcon id={topic.domain} className="size-4 text-primary" />{FIELD_NAME.get(topic.domain) ?? 'その他'}</span>
-      <Title size="h3">{topic.name}</Title>
+      <Title size="headline" as="h4">{topic.name}</Title>
       <p className="line-clamp-2 text-base leading-relaxed">{topic.summary}</p>
       <Figures topic={topic} scale={scale} />
     </article>

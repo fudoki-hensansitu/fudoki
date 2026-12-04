@@ -2,6 +2,7 @@
 
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --init     # 全期間で束ね、名付けの材料と論点の下書きを書き出す
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --trend    # 傾向の材料を書き出す
+    bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --fields   # 分野の要約の材料を書き出す
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --assign   # 論点と区間を web の D1 との差分だけ書く
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --grow     # 論点なしの区間だけで束ね、足す論点の下書きを書き出す
 
@@ -15,7 +16,9 @@ assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。preview 
 2. 手元の AI が下書きの name・short・summary・domain を埋める。手続きの束（開会・採決など）は name を「手続き」にして外す。
 3. `--trend` が傾向の材料（年度ごとの割合・増減・流れ）を `.cache/assembly-topics/<自治体コード>/trend.json` に出し、
    手元の AI が `server/assembly/trends/<自治体コード>.json` を書く。
-4. `--assign` が下書きと傾向を検査し、論点と区間を web の D1 に差分で書く。会議録を足した後もこれだけを流す。
+4. `--fields` が分野の要約の材料（分野ごとの論点の名前と要約）を `.cache/assembly-topics/<自治体コード>/fields.json` に出し、
+   手元の AI が `server/assembly/fields/<自治体コード>.json` を書く。
+5. `--assign` が下書きと傾向と分野の要約を検査し、論点と区間を web の D1 に差分で書く。会議録を足した後もこれだけを流す。
 
 - 振り方は「論点を足した回」ごとに順に決める。最初の回の論点で振り、振れなかった区間だけを次の回の論点で振る。
   会議録を足しても論点を足しても、振れた区間の論点は変わらない。
@@ -48,6 +51,7 @@ REPO = WEB.parents[1]
 CACHE = WEB / '.cache/assembly-topics'
 TOPICS_DIR = HERE / 'topics'
 TRENDS_DIR = WEB / 'server/assembly/trends'
+FIELDS_DIR = WEB / 'server/assembly/fields'
 TRENDS_TS = WEB / 'server/assembly/topics.ts'
 DOMAINS_TS = REPO / 'packages/fiscal/domains.ts'
 # 会議録を読む api の D1（fudoki-api）と、論点を書く web の本番の D1（void.config.ts と同じ）。preview の D1 はダミー（seeds/preview.sql）
@@ -536,6 +540,49 @@ def grow(d1: D1, code: str) -> None:
     print(f'足す束 {len(found)}。名付けてから --trend・--assign を流す', flush=True)
 
 
+FIELD_ORDER = ('bosai', 'fukushi', 'kyoiku', 'iryo', 'kurashi', 'sangyo', 'kankyo', 'bunka', 'gyosei', 'boei', 'other')
+MAX_OVERVIEW = 100
+MAX_FIELD_SUMMARY = 90
+
+
+def check_fields(code: str, topics: list[dict]) -> dict:
+    """分野の要約の JSON を検査する。論点のある分野ごとに1つずつ、頁の並び（packages/fiscal/domains.ts）で持つ（12-04 yuito「category ごとに要約」）。"""
+    path = FIELDS_DIR / f'{code}.json'
+    if not path.exists():
+        raise Invalid(f'{path.relative_to(REPO)} が無い。--fields で材料を出し、手元の AI が分野の要約を書いてから流す')
+    fields = read_json(path)
+    if f"'./fields/{code}.json'" not in TRENDS_TS.read_text(encoding='utf-8'):
+        raise Invalid(f'{TRENDS_TS.relative_to(REPO)} が fields/{code}.json を import していない。import と FIELDS の並びに足す')
+    for k in ('jurisdiction_code', 'written_on', 'overview', 'fields'):
+        if k not in fields:
+            raise Invalid(f'{path.name}: {k} が無い')
+    if fields['jurisdiction_code'] != code:
+        raise Invalid(f'{path.name}: jurisdiction_code が {code} でない')
+    if not 0 < len(fields['overview'].strip()) <= MAX_OVERVIEW:
+        raise Invalid(f'{path.name}: overview は {MAX_OVERVIEW} 字まで')
+    want = [d for d in FIELD_ORDER if any(t['domain'] == d for t in topics)]
+    got = [f.get('domain') for f in fields['fields']]
+    if got != want:
+        raise Invalid(f'{path.name}: fields は論点のある分野を頁の並びで1つずつ持つ（要る {want}、ある {got}）')
+    for f in fields['fields']:
+        if not 0 < len(str(f.get('summary') or '').strip()) <= MAX_FIELD_SUMMARY:
+            raise Invalid(f'{path.name}: {f["domain"]} の summary は {MAX_FIELD_SUMMARY} 字まで')
+    return fields
+
+
+def fields_material(d1: D1, code: str) -> None:
+    _, _, _, _, topics = assigned_chunks(d1, code, require_names=True)
+    out = {
+        'how': f'分野ごとの論点の名前と要約。apps/web/server/assembly/fields/{code}.json に overview（議会の論点の全体の要約、{MAX_OVERVIEW}字まで）と'
+               f'fields（論点のある分野を {"・".join(FIELD_ORDER)} の順に1つずつ、domain と summary（{MAX_FIELD_SUMMARY}字まで、70字ほど））を書く。'
+               '論点の要約を束ねた事実の要約で、具体的な事柄を2〜3個挙げ、です・ます調。推測は書かない（推測は傾向に書く）',
+        'fields': [{'domain': d, 'topics': [{'name': t['name'], 'summary': t['summary']} for t in topics if t['domain'] == d]}
+                   for d in FIELD_ORDER if any(t['domain'] == d for t in topics)],
+    }
+    write_json(CACHE / code / 'fields.json', out)
+    print(f'分野の要約の材料: {(CACHE / code / "fields.json").relative_to(REPO)}（分野 {len(out["fields"])}）', flush=True)
+
+
 def trend_material(d1: D1, code: str) -> None:
     meetings, speeches, chunks, result, topics = assigned_chunks(d1, code, require_names=True)
     done, current = window_of(date.today())
@@ -627,6 +674,7 @@ def assign_and_write(api: D1, webs: list[D1], code: str, dry_run: bool) -> None:
     assigned = [(c.meeting_id, c.seq, c.start, c.end, r[0], r[1]) for c, r in zip(chunks, result) if r]
     print(f'議員の区間 {len(chunks)} のうち論点に振れた {len(assigned)}', flush=True)
     check_trend(code, {t['topic_id'] for t in topics})
+    check_fields(code, topics)
     if unknown := {row[4] for row in assigned} - {t['topic_id'] for t in topics}:
         raise Invalid(f'区間の論点が名付けに無い: {sorted(unknown)[:5]}')
     rows = chunk_rows(meetings, speeches, assigned)
@@ -653,6 +701,7 @@ def main() -> int:
     step.add_argument('--init', action='store_true', help='全期間の議員の区間で束ね、論点の下書きと名付けの材料を書き出す')
     step.add_argument('--grow', action='store_true', help='論点なしの区間だけで束ね、足す論点の下書きを書き出す')
     step.add_argument('--trend', action='store_true', help='傾向の材料を書き出す')
+    step.add_argument('--fields', action='store_true', help='分野の要約の材料を書き出す')
     step.add_argument('--assign', action='store_true', help='論点と区間を web の D1 に差分で書く')
     parser.add_argument('--redo', action='store_true', help='--init をやり直す（論点の ID が振り直される）')
     parser.add_argument('--dry-run', action='store_true', help='--assign で書く数だけ出す')
@@ -670,6 +719,8 @@ def main() -> int:
             grow(api, args.jurisdiction)
         elif args.trend:
             trend_material(api, args.jurisdiction)
+        elif args.fields:
+            fields_material(api, args.jurisdiction)
         else:
             assign_and_write(api, webs, args.jurisdiction, args.dry_run)
     except Invalid as error:

@@ -85,6 +85,17 @@ export type TrendJson = {
   items: { direction: 'rising' | 'settling'; topic_id: string; title: string; body: string }[]
 }
 
+/** 分野の要約。議会の論点を分野ごとに束ねて読むための、論点の要約から書いた要約（傾向と違い推測は書かない） */
+export type Fields = {
+  jurisdiction_code: string
+  /** 書いた日（YYYY-MM-DD） */
+  written_on: string
+  /** 議会の論点の全体の要約 */
+  overview: string
+  /** 論点のある分野ごとの要約 */
+  fields: { domain: string; summary: string }[]
+}
+
 export type Council = { jurisdiction_code: string; effective_on: string; seats: number; source_url: string }
 
 /** started は取り込んだ最初の会議の日。それより前に始まる年度は途中から（partial） */
