@@ -145,7 +145,7 @@ function NarrowMenu({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => voi
   ]
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label="メニュー" className="-me-2 size-11 shrink-0 text-muted-foreground md:hidden" />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label="メニュー" className="size-11 shrink-0 text-muted-foreground md:hidden" />}>
         <ListIcon className="size-5" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-52">
@@ -177,15 +177,17 @@ export function SiteHeader() {
       data-hidden={hidden || undefined}
       // 隠れている間も link は tab 順に残るので、focus が入ったら出す
       onFocus={() => setHidden(false)}
-      className="glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
+      className="site-header glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
     >
-      {/* 狭い画面で指で押す所（検索・メニュー）は 44px にする（Apple HIG の最小の押せる大きさ） */}
-      <div className="flex h-14 items-center gap-3 px-4 md:px-6">
+      {/* 狭い画面で指で押す所（検索・メニュー）は 44px にする（Apple HIG の最小の押せる大きさ）。
+          左右の端は自治体の頁の本文と帯（max-w-[1120px] px-4）と同じ縦の線にそろえる（2026-12-04 yuito「headerと予算のところの縦のlineがズレている」）。
+          右の icon は帯の戻る矢印（-ml-2）と同じく、押せる枠でなく絵の端を線に合わせる（-me-2） */}
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-4">
         <Link href={town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
           {/* 色は svg に付ける（a { color: inherit } に負けて黒くならないように） */}
           <Logo className="block h-7 w-auto text-primary" />
         </Link>
-        <div className="ms-auto flex items-center gap-1">
+        <div className="ms-auto -me-2 flex items-center gap-1">
           <TownSearch />
           <WideActions theme={theme} onPick={pickTheme} />
           <NarrowMenu theme={theme} onPick={pickTheme} />

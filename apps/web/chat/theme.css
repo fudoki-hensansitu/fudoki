@@ -83,4 +83,6 @@
   :root[data-side-panel] { overflow: hidden; --site-header: 0px; }
   :root[data-side-panel] .site { height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
   :root[data-side-panel] .site-main { flex: 1; min-height: 0; overflow-y: auto; margin-right: var(--side-panel); }
+  /* ヘッダーの中身も本文と同じ幅の中に置き、左右の端を本文の縦の線にそろえる（会話の下に右の icon が潜らない） */
+  :root[data-side-panel] .site-header { padding-right: var(--side-panel); }
 }
