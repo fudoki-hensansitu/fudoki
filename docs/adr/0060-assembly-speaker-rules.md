@@ -27,7 +27,7 @@ yuito 12-04「判定ロジックをいくつかのruleに分けてどれを割�
 4. 宣言したどのルールにも当たらない区側の印字があれば、取り込みは何も書かずに止まり、当たらない印字を並べる。黙って分けないままにしない。印字の形が違えばルールを足し、役職が一覧に無いだけなら `Speakers.roles` に足して流し直す
 5. 入れ済みの発言は `ingest.py --reparse` で手元の写しから読み直し、役職と名前だけを書く。印字・区分・発言の数が D1 と違う会議（読み方が変わった会議）は書かずに出す
 6. 会議録の表の形も `apps/api/migrations` で決める（[ADR 0057](0057-d1-schema-in-migrations.md) と同じ）。`ingest.py` は表を作らず、D1 の列が yml と違えば書く前に止まる
-7. api の会議録の口（`get_assembly_meeting`）は `speaker_role`・`speaker_name` を返し、web はそれで話し手を見せる。論点の側の役職の一覧（`official_roles`）はやめる。列は、前の版の web が deploy の間も読むのでこの変更では残して空の一覧を書き、この変更の deploy の後の migration で消す
+7. api の会議録の口（`get_assembly_meeting`）は `speaker_role`・`speaker_name` を返し、web はそれで話し手を見せる。論点の側の役職の一覧（`official_roles`）はやめる。列は、前の版の web が deploy の間も読むのでこの変更では残し、web の migration 0005 で既定値を空の一覧にして書かなくてよくする。列はこの変更の deploy の後の migration で消す
 
 ## Alternatives
 
