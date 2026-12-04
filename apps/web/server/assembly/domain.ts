@@ -166,19 +166,23 @@ const MEMBER_SUFFIX = /(?:副委員長|委員長|副議長|議長|委員|議員|
 export type SpeakerKind = 'member' | 'chair' | 'official' | 'other'
 
 /**
- * 印字の話し手を役職と名前に分ける。
+ * 話し手を役職と名前で見せる。
  * - 議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」も役職を「議員」にそろえ、名前はフルネーム（無ければ印字から呼び方を外したもの）。
- * - 区側は本会議の「区長（山本泰人君）」なら括弧の外が役職・中が名前。委員会の「平川地域振興課長」は、本会議に出た役職（roles）で末尾が一致するものを役職、残りを姓にする。
- * - 分けられないときは印字のまま役職に入れる。
+ * - 区側は会議録の取り込みが議会ごとに宣言した印字のルールで分けた役職と名前（speaker_role・speaker_name、ADR 0060）。
+ * - それ以外（進行など）は印字のまま役職に入れる。
  */
-export function speakerOf(label: string, kind: SpeakerKind, memberName: string | null, roles: readonly string[] = []): { role: string; name: string | null } {
-  const paren = label.match(/^(.*?)[（(](.+?)[）)]$/)
-  if (kind === 'member') {
-    const raw = (paren ? paren[2]! : label).replace(MEMBER_SUFFIX, '').trim()
-    return { role: '議員', name: memberName ?? (raw || null) }
+export function speakerOf(s: {
+  speaker_label: string
+  speaker_kind: SpeakerKind
+  speaker_role: string | null
+  speaker_name: string | null
+  member_name: string | null
+}): { role: string; name: string | null } {
+  if (s.speaker_kind === 'member') {
+    const paren = s.speaker_label.match(/^(.*?)[（(](.+?)[）)]$/)
+    const raw = (paren ? paren[2]! : s.speaker_label).replace(MEMBER_SUFFIX, '').trim()
+    return { role: '議員', name: s.member_name ?? (raw || null) }
   }
-  if (kind !== 'official') return { role: label, name: null }
-  if (paren) return { role: paren[1]!.trim(), name: paren[2]!.replace(/君$/, '').trim() || null }
-  const role = [...roles].sort((a, b) => b.length - a.length).find((r) => label.endsWith(r) && label.length > r.length)
-  return role ? { role, name: label.slice(0, label.length - role.length) } : { role: label, name: null }
+  if (s.speaker_kind === 'official') return { role: s.speaker_role ?? s.speaker_label, name: s.speaker_name }
+  return { role: s.speaker_label, name: null }
 }

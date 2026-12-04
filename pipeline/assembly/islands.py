@@ -16,6 +16,7 @@ import urllib.error
 import pypdfium2
 
 from assembly.common import Unreadable, Meeting, Member, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
+from assembly.speakers import Speakers, head_roles
 
 # 「〇４番（井口 保君）」「○総務課長（兼務）（榎本雅仁君）」。印は○（U+25CB）と〇（U+3007）の両方がある
 SPEAKER = re.compile(r'^[○〇]([^\n]{1,60}?（[^（）\n]{1,30}?(?:君|議員)）)[\s　]*(.*)$')
@@ -76,7 +77,7 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
             if re.match(r'^[\s　]*(出席議員|欠席議員|応招)', l):
                 break
             agenda_lines.append(l.strip())
-    meeting = Meeting(meeting_id, code, title, 'plenary', '本会議', held_on, url, '\n'.join(agenda_lines), sha(text))
+    meeting = Meeting(meeting_id, code, title, 'plenary', '本会議', held_on, url, '\n'.join(agenda_lines), sha(text), head_roles(head))
 
     speeches: list[Speech] = []
     label: str | None = None
@@ -87,7 +88,7 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
             return
         body = '\n'.join(p for p in paragraphs if p)
         speaker_kind, member_name = classify(label, members)
-        speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, body))
+        speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, body, label))
 
     for line in lines[first:]:
         if m := SPEAKER.match(line):
@@ -129,8 +130,13 @@ def classify(label: str, members: dict[str, Member]) -> tuple[str, str | None]:
     return 'official', None
 
 
+# 3村とも本会議だけで、印字は「村長（前田弘君）」「福祉課長（保育園園長兼務）（田島孝二君）」
+ISLAND_SPEAKERS = Speakers(plenary=('role_paren_name',), committee=('role_paren_name',))
+
+
 class Kozushima:
     """神津島村。議会の頁に会議録の記事が並び、記事ごとに PDF が1冊付く。"""
+    speakers = ISLAND_SPEAKERS
     code = '133647'
     base = 'https://www.vill.kouzushima.tokyo.jp'
     index = f'{base}/busyo/gikai/'
@@ -163,6 +169,7 @@ class Kozushima:
 
 class ToshimaMura:
     """利島村。議会情報の頁に、年の見出しの下へ議案書と議事録の PDF が並ぶ。議事録の中身は会議録の様式。"""
+    speakers = ISLAND_SPEAKERS
     code = '133621'
     base = 'https://www.toshimamura.org'
     index = f'{base}/about/assembly.html'
@@ -204,6 +211,7 @@ class ToshimaMura:
 
 class Hachijo:
     """八丈町。年ごとの頁（r8-kairoku）に、会期の見出しの下へ号ごとの PDF が「１号 Ｒ8.9.4」の名前で並ぶ。"""
+    speakers = ISLAND_SPEAKERS
     code = '134015'
     base = 'https://www.town.hachijo.tokyo.jp/chousei/chougikai/katsushin/kaigi-kiroku/kairoku'
 

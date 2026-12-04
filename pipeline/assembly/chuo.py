@@ -5,6 +5,7 @@ import re
 from datetime import date
 
 from assembly.common import Meeting, Member, Speech, http, reiwa_date, sha, strip_tags
+from assembly.speakers import Speakers, head_roles
 
 
 def to_lines(page: str) -> list[str]:
@@ -26,6 +27,8 @@ def path_of(local_id: str) -> str:
 class Chuo:
     code = '131024'
     base = 'https://www.kugikai.city.chuo.lg.jp'
+    # 本会議「区長（山本泰人君）」、委員会「平川地域振興課長」「川島都市計画課長（参事）」（委員会の出席説明員の欄も「山本区長」と続けて印字する）
+    speakers = Speakers(plenary=('role_paren_name',), committee=('name_role',))
 
     def list_ids(self, from_reiwa: int) -> list[str]:
         """会議録検索の「年」の値は令和の年 + 30（38 = 令和8）。令和 from_reiwa 年から今年までを見る。"""
@@ -86,11 +89,13 @@ class Chuo:
         attendees = [m.group(1) + m.group(2) for line in head
                      if (m := re.match(r'^(?:委員長|副委員長|委員|議長|副議長)[\s　]+(\S+)[\s　]+(\S+)$', line))]
         meeting_id = f'{self.code}:{local_id}'
-        meeting = Meeting(meeting_id, self.code, title, kind, body_name, self.held_on(title, path), self.url(local_id), agenda, sha(page))
+        meeting = Meeting(meeting_id, self.code, title, kind, body_name, self.held_on(title, path), self.url(local_id), agenda, sha(page),
+                          head_roles(head))
 
         speeches: list[Speech] = []
         if first != -1:
             label: str | None = None
+            printed = ''
             body: list[str] = []
 
             def flush() -> None:
@@ -98,7 +103,7 @@ class Chuo:
                     return
                 text = '\n'.join(l for l in body if not re.match(r'^（.+）$', l))
                 speaker_kind, member_name = classify(label, members, attendees)
-                speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text))
+                speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
 
             for line in lines[first:]:
                 if line.startswith('○'):
@@ -106,7 +111,8 @@ class Chuo:
                     rest = line[1:].replace('(', '（').replace(')', '）')
                     # 「十四番（太田　太議員）」のように括弧の中に空白があるときは、閉じ括弧までを名前にする
                     m = re.match(r'^([^\s　（]*（[^）]*）\S*?|\S+?)(?:[\s　]+(.*))?$', rest)
-                    label = re.sub(r'[\s　]', '', m.group(1) if m else rest)
+                    printed = m.group(1) if m else rest
+                    label = re.sub(r'[\s　]', '', printed)
                     body = [m.group(2)] if m and m.group(2) else []
                 elif label is not None:
                     body.append(line)

@@ -34,12 +34,15 @@ export const PublicSpeech = z
       seq: z.int(),
       speaker_label: z.string(),
       speaker_kind: z.enum(SPEAKER_KINDS),
+      speaker_role: z.string().nullable(),
+      speaker_name: z.string().nullable(),
       member_name: z.string().nullable(),
       body: z.string(),
     })
   )
   .meta({ id: 'AssemblySpeech', description: '会議の発言。会議録の「○」で区切った1つ。話し手は印字のまま。' })
 export type PublicSpeech = z.infer<typeof PublicSpeech>
+const SPEECH_SELECT_LIST = Object.keys(PublicSpeech.shape).map((c) => `"${c}"`).join(', ')
 
 export const MemberRow = z
   .strictObject(described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }))
@@ -80,7 +83,7 @@ export async function getMeetingRow(ctx: Ctx, meetingId: string): Promise<Public
 /** 会議の発言を seq の順に、from_seq から limit 件 */
 export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: number, limit: number): Promise<PublicSpeech[]> {
   const r = await ctx.db
-    .prepare(`SELECT "seq", "speaker_label", "speaker_kind", "member_name", "body" FROM ${SPEECH_TABLE} WHERE "meeting_id" = ? AND "seq" >= ? ORDER BY "seq" LIMIT ?`)
+    .prepare(`SELECT ${SPEECH_SELECT_LIST} FROM ${SPEECH_TABLE} WHERE "meeting_id" = ? AND "seq" >= ? ORDER BY "seq" LIMIT ?`)
     .bind(meetingId, fromSeq, limit)
     .all<PublicSpeech>()
   return r.results
