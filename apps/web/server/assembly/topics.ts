@@ -48,7 +48,7 @@ const TRENDS: Record<string, TrendJson> = Object.fromEntries(
   ([t131024, t131105, t131121, t131156, t131164, t131229, t133621, t133647, t134015] as TrendJson[]).map((t) => [t.jurisdiction_code, t])
 )
 
-/** 分野の要約の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
+/** 分野ごとの傾向の JSON。自治体を足すときは import を足す（topics.py がここに載っているかを検査する） */
 const FIELDS: Record<string, Fields> = Object.fromEntries(
   ([f131024, f131105, f131121, f131156, f131164, f131229, f133621, f133647, f134015] as Fields[]).map((f) => [f.jurisdiction_code, f])
 )
@@ -124,7 +124,7 @@ export async function getTrend(db: WebDatabase, code: string, on = today()): Pro
   return trendOf(json, new Map(topics.map((t) => [t.topic_id, t])))
 }
 
-/** 分野の要約。書いていないまちは null */
+/** 分野ごとの傾向。書いていないまちは null */
 export function getFields(code: string): Fields | null {
   return FIELDS[code] ?? null
 }

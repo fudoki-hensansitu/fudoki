@@ -1,9 +1,9 @@
-// 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、直近の傾向・分野のチップ・論点の札で並べ、札を押すと詳細を開く
+// 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、全体の傾向と、束（関心が集まっている・落ち着いてきた・分野）のチップで1つずつ見せる論点の札で並べ、札を押すと詳細を開く
 // （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { ArrowRightIcon, BuildingOfficeIcon, CaretRightIcon, ChatCircleDotsIcon, TrendDownIcon, TrendUpIcon, UserIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, BuildingOfficeIcon, ChatCircleDotsIcon, TrendDownIcon, TrendUpIcon, UserIcon, XIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
@@ -34,9 +34,10 @@ const WIDE_QUERY = '(min-width: 768px)'
 const PANEL_WIDTH = 520
 /** 論点の札は手元に全部あるが、下まで来たら続きを描く（web の一覧は無限スクロール） */
 const STEP = 20
+/** 論点の欄の1列。広い画面では頁の中央に寄せる */
+const COLUMN = 'mx-auto w-full max-w-[720px]'
 
 const percent = (v: number) => `${(v * 100).toFixed(1)}%`
-const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${(Math.abs(v) * 100).toFixed(1)}%`
 const fiscalLabel = (y: number) => (y >= 2019 ? `R${y - 2018}` : String(y))
 /** 2026-03-17 → R8年3月17日 */
 const dateLabel = (d: string) => {
@@ -44,21 +45,30 @@ const dateLabel = (d: string) => {
   return `${y >= 2019 ? `R${y - 2018}` : y}年${m}月${day}日`
 }
 
-/** 分野の絞り込みの「すべて」の値 */
-const ALL = 'all'
+/** 論点の束。傾向の2つ（関心が集まっている・落ち着いてきた）を先に、その後に分野を並べる。傾向の束の論点は分野の束にも出る */
+type Group = { id: string; name: string; icon: React.ReactNode; topics: AssemblyTopic[]; trend?: string; direction?: keyof typeof DIRECTION }
 
-export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields: summaries }: AssemblyProps) {
+export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields: fieldTrends }: AssemblyProps) {
   const ask = React.useRef<AskHandle | null>(null)
-  const [field, setField] = React.useState<string | null>(null)
+  const [picked, setPicked] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState<AssemblyTopic | null>(null)
   // AI に聞くときはパネルを閉じるので、聞いている論点はパネルと別に持つ
   const [asking, setAsking] = React.useState<AssemblyTopic | null>(null)
-  const byId = React.useMemo(() => new Map(topics.map((t) => [t.topic_id, t])), [topics])
-  // 傾向の項目の見立ての文は頁の頭に並べず、その論点を開いたパネルに出す
+  // 傾向は節を立てず、論点の札に向きの印を付け、項目の見立ての文はその論点を開いたパネルに出す
   const trendOf = React.useMemo(() => new Map([...(trend?.items ?? [])].reverse().map((i) => [i.topic.topic_id, i])), [trend])
-  const fields = FRAMES.filter((f) => topics.some((t) => fieldOf(t) === f.id))
-  const shown = field ? topics.filter((t) => fieldOf(t) === field) : topics
-  const summaryOf = React.useMemo(() => new Map((summaries?.fields ?? []).map((f) => [f.domain, f.summary])), [summaries])
+  // 「すべて」は持たず、いつも1つの束を見せる（12-04 yuito「全てはなくしてカテゴリごとに集約」）。最初は先頭の束
+  const groups = React.useMemo<Group[]>(() => {
+    const byId = new Map(topics.map((t) => [t.topic_id, t]))
+    const fieldTrendOf = new Map((fieldTrends?.fields ?? []).map((f) => [f.domain, f.trend]))
+    const directions = (['rising', 'settling'] as const).map((d) => {
+      const { group: name, Icon } = DIRECTION[d]
+      const ids = new Set((trend?.items ?? []).filter((i) => i.direction === d).map((i) => i.topic.topic_id))
+      return { id: d, name, icon: <Icon className="size-4" aria-hidden="true" />, topics: [...ids].flatMap((id) => byId.get(id) ?? []), direction: d }
+    })
+    const fields = FRAMES.map((f) => ({ id: f.id, name: f.name, icon: <FieldIcon id={f.id} className="size-4" />, topics: topics.filter((t) => fieldOf(t) === f.id), trend: fieldTrendOf.get(f.id) }))
+    return [...directions, ...fields].filter((g) => g.topics.length)
+  }, [topics, trend, fieldTrends])
+  const group = groups.find((g) => g.id === picked) ?? groups[0]
   // 発言の割合の棒は全部の論点で同じ物差しにする
   const scale = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
 
@@ -78,22 +88,22 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
           </section>
         ) : (
           <>
-            {trend ? <TrendSection trend={trend} onOpen={(id) => setOpen(byId.get(id) ?? null)} /> : null}
             <section aria-labelledby="topics-title" className="flex flex-col gap-4">
-              <div className="flex max-w-[720px] flex-col gap-2">
+              {/* 論点の欄は頁の中央の1列（COLUMN）に寄せる。チップの帯は画面の幅いっぱい（@container の幅）に敷いて画面の端で切れるようにし、チップの頭だけ列にそろえる */}
+              <div className={cn(COLUMN, 'flex flex-col gap-4')}>
                 <Title size="h2" id="topics-title">議会の論点</Title>
-                {summaries ? <p className="text-base leading-relaxed">{summaries.overview}</p> : null}
+                {trend ? <p className="text-base leading-relaxed">{trend.lead}</p> : null}
               </div>
-              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-4 py-2 [scrollbar-width:none]">
-                <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
-                {fields.map((f) => (
-                  <ToggleGroupItem key={f.id} value={f.id}>
-                    <FieldIcon id={f.id} className="size-4" />
-                    {f.name}
+              {/* チップは傾向の束と分野の束を切り替える。分野だけの切り替えではないので、届く名前を束にする */}
+              <ToggleGroup aria-label="論点のまとまり" variant="chip" size="chip" value={group ? [group.id] : []} onValueChange={(v) => { if (v[0]) setPicked(v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
+                {groups.map((g) => (
+                  <ToggleGroupItem key={g.id} value={g.id}>
+                    {g.icon}
+                    {g.name}
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
-              <TopicGroups key={field ?? ''} topics={shown} fields={fields} summaryOf={summaryOf} scale={scale} open={open} onOpen={setOpen} />
+              {group ? <TopicGroup key={group.id} group={group} trendOf={trendOf} scale={scale} open={open} onOpen={setOpen} /> : null}
             </section>
           </>
         )}
@@ -108,87 +118,46 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
 }
 
 /**
- * 直近の傾向。全体の見立て（lead）の下に、向きごとの項目を角丸の囲みの行で並べる（iOS のグループの一覧の組み方）。
- * 行は項目の名前と増減だけにし、項目の見立ての文は押して開く論点のパネルで読む。
+ * 傾向の向き。札の頭には短い label の印を付け、パネルと束の見出しには group を出す（文はどちらも関心が集まっている・落ち着いてきたを前提に書かれている）。
+ * 色はデータの面の token だけで塗る（DESIGN.md。絵の色 --ai はデータの面に使わない）。集まっている方を青丹で強め、落ち着いた方は地の文の色に寄せる。
+ * 色は印の文字（markClass）と見出しのアイコン（headingClass）で分ける。見出しの文字は分野の束と同じ地の文の色のままにする
  */
-function TrendSection({ trend, onOpen }: { trend: AssemblyTrend; onOpen: (topicId: string) => void }) {
-  const groups = [
-    { direction: 'rising' as const, label: '関心が集まっている', Icon: TrendUpIcon },
-    { direction: 'settling' as const, label: '落ち着いてきた', Icon: TrendDownIcon },
-  ]
-  return (
-    <section aria-labelledby="trend-title" className="flex max-w-[720px] flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Title size="h2" id="trend-title">直近の傾向</Title>
-        <p className="text-base leading-relaxed">{trend.lead}</p>
-        <p className="text-sm text-muted-foreground">風土記の見立て。発言の割合の移り変わりと議会での流れから AI が書きました。</p>
-      </div>
-      {groups.map(({ direction, label, Icon }) => {
-        const items = trend.items.filter((i) => i.direction === direction)
-        if (!items.length) return null
-        return (
-          <div key={direction} className="flex flex-col gap-2">
-            <Title size="headline" as="h3" className="inline-flex items-center gap-2 px-1 text-muted-foreground"><Icon className="size-4" aria-hidden="true" />{label}</Title>
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-              {items.map((i) => (
-                <li key={i.topic.topic_id + i.title}>
-                  <button type="button" onClick={() => onOpen(i.topic.topic_id)} className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
-                    <span className="min-w-0 flex-1 text-base leading-snug">{i.title}</span>
-                    {i.topic.growth !== null ? <span className={cn('shrink-0 text-sm tabular-nums', i.topic.growth > 0 ? 'text-primary' : 'text-(--ai)')}>{signed(i.topic.growth)}</span> : null}
-                    <CaretRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
-    </section>
-  )
-}
+const DIRECTION = {
+  rising: { label: '急上昇', group: '関心が集まっている', Icon: TrendUpIcon, markClass: 'text-primary', headingClass: '[&_svg]:text-primary' },
+  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, markClass: 'text-muted-foreground', headingClass: '[&_svg]:text-muted-foreground' },
+} as const
 
 /**
- * 論点の札の一覧。分野の並び（チップと同じ）で束ね、分野ごとに見出し・分野の要約・札を縦一列に置く。
- * 札は分野の順に並べた先頭から STEP ずつ描く。分野を変えたら key で数え直す
+ * 1つの束の論点の札。見出し・分野の傾向・札を縦一列に置く（論点の数は出さない、12-04 yuito）。札は先頭から STEP ずつ描き、束を変えたら key で数え直す
  */
-function TopicGroups({ topics, fields, summaryOf, scale, open, onOpen }: { topics: AssemblyTopic[]; fields: typeof FRAMES; summaryOf: ReadonlyMap<string, string>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
+function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
   const [n, setN] = React.useState(STEP)
-  const ordered = fields.flatMap((f) => topics.filter((t) => fieldOf(t) === f.id))
-  const drawn = ordered.slice(0, n)
   return (
     <>
-      <div className="flex max-w-[720px] flex-col gap-12 pt-2">
-        {fields.map((f) => {
-          const all = ordered.filter((t) => fieldOf(t) === f.id)
-          const items = drawn.filter((t) => fieldOf(t) === f.id)
-          if (!items.length) return null
-          const summary = summaryOf.get(f.id)
-          return (
-            <section key={f.id} aria-labelledby={`field-${f.id}`} className="flex flex-col">
-              <div className="flex flex-col gap-2 border-b pb-4">
-                <Title size="h3" id={`field-${f.id}`} className="inline-flex items-center gap-2">
-                  <FieldIcon id={f.id} className="size-5 text-primary" />
-                  {f.name}
-                  <span className="text-base font-normal tabular-nums text-muted-foreground">{all.length}</span>
-                </Title>
-                {summary ? <p className="text-base leading-relaxed text-muted-foreground">{summary}</p> : null}
-              </div>
-              {items.map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
-            </section>
-          )
-        })}
-      </div>
-      {ordered.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
+      <section aria-labelledby={`group-${group.id}`} className={cn(COLUMN, 'flex flex-col pt-2')}>
+        <div className="flex flex-col gap-2 border-b pb-4">
+          {/* 束の見出しのアイコンは、傾向の束なら札の印と同じ色にする（同じ意味を同じ色に）。色はアイコンだけにし、見出しの文字は分野の束と同じにする */}
+          <Title size="h3" id={`group-${group.id}`} className={cn('inline-flex items-center gap-2 [&_svg]:size-5', group.direction ? DIRECTION[group.direction].headingClass : '[&_svg]:text-primary')}>
+            {group.icon}
+            {group.name}
+          </Title>
+          {group.trend ? <p className="text-base leading-relaxed text-muted-foreground">{group.trend}</p> : null}
+        </div>
+        {group.topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} direction={trendOf.get(t.topic_id)?.direction} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+      </section>
+      {group.topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
     </>
   )
 }
 
-function TopicCard({ topic, scale, active, onOpen }: { topic: AssemblyTopic; scale: number; active: boolean; onOpen: () => void }) {
+function TopicCard({ topic, direction, scale, active, onOpen }: { topic: AssemblyTopic; direction?: keyof typeof DIRECTION; scale: number; active: boolean; onOpen: () => void }) {
+  const mark = direction ? DIRECTION[direction] : null
   return (
     <article className={cn('relative flex flex-col gap-2 border-b py-5 transition-transform active:scale-[0.99]', active && 'border-l-2 border-l-primary pl-4')}>
       <button type="button" onClick={onOpen} className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="sr-only">{topic.name}を開く</span>
       </button>
+      {mark ? <span className={cn('inline-flex items-center gap-1 text-sm font-medium', mark.markClass)}><mark.Icon className="size-4" aria-hidden="true" />{mark.label}</span> : null}
       <Title size="headline" as="h4">{topic.name}</Title>
       <p className="line-clamp-2 text-base leading-relaxed">{topic.summary}</p>
       <Figures topic={topic} scale={scale} />
@@ -196,10 +165,13 @@ function TopicCard({ topic, scale, active, onOpen }: { topic: AssemblyTopic; sca
   )
 }
 
-/** 札の下の2つの図: 発言の割合（年度ごとの棒）と取り上げた議員（定数の席の点） */
+/**
+ * 札の下の2つの図: 発言の割合（年度ごとの棒）と取り上げた議員（定数の席の点）。
+ * 2つのラベルは上端でそろえ、席の点は小さく固定して左の棒より重く見せない。幅の狭い画面では2列に収まらない（12px の点を10列並べると156px 要る）ので縦に積む
+ */
 function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
   return (
-    <div className="grid grid-cols-2 items-end gap-6 pt-1">
+    <div className="grid grid-cols-2 items-start gap-6 pt-1 @max-sm:grid-cols-1">
       <div className="flex flex-col gap-2">
         <span className="text-xs text-muted-foreground">発言の割合</span>
         <div className="flex h-16 items-end gap-2">
@@ -215,8 +187,8 @@ function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
       <div className="flex flex-col gap-2">
         <span className="text-xs text-muted-foreground">取り上げた議員 <span className="tabular-nums text-foreground">{topic.seats ? `${topic.members} / ${topic.seats}人` : `${topic.members}人`}</span></span>
         {topic.seats ? (
-          <div className="grid grid-cols-10 gap-1" aria-hidden="true">
-            {Array.from({ length: topic.seats }, (_, i) => <span key={i} className={cn('aspect-square rounded-full', i < topic.members ? 'bg-primary' : 'bg-muted')} />)}
+          <div className="grid w-fit grid-cols-10 gap-1" aria-hidden="true">
+            {Array.from({ length: topic.seats }, (_, i) => <span key={i} className={cn('size-3 rounded-full', i < topic.members ? 'bg-primary' : 'bg-muted')} />)}
           </div>
         ) : null}
       </div>
@@ -284,7 +256,7 @@ function TopicPanel({ topic, trend, scale, onClose, onAsk }: { topic: AssemblyTo
       <Figures topic={topic} scale={scale} />
       {trend ? (
         <section aria-labelledby="topic-trend-title" className="flex flex-col gap-1">
-          <Title size="h3" id="topic-trend-title">{trend.direction === 'rising' ? '関心が集まっている' : '落ち着いてきた'}</Title>
+          <Title size="h3" id="topic-trend-title">{DIRECTION[trend.direction].group}</Title>
           <p className="text-base leading-relaxed">{trend.body}</p>
           <p className="text-sm text-muted-foreground">風土記の見立て（AI が書いた推測）</p>
         </section>

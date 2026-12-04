@@ -85,15 +85,16 @@ export type TrendJson = {
   items: { direction: 'rising' | 'settling'; topic_id: string; title: string; body: string }[]
 }
 
-/** 分野の要約。議会の論点を分野ごとに束ねて読むための、論点の要約から書いた要約（傾向と違い推測は書かない） */
+/**
+ * 分野ごとの傾向。議会の論点を分野ごとに束ねて読むときの、その分野で関心が集まっていること・落ち着いてきたことの見立て。
+ * 傾向（Trend）と同じく風土記の推測で、見立てを書ける分野だけを持つ（12-04 yuito「事実が知りたいんじゃなくてトレンド」）
+ */
 export type Fields = {
   jurisdiction_code: string
   /** 書いた日（YYYY-MM-DD） */
   written_on: string
-  /** 議会の論点の全体の要約 */
-  overview: string
-  /** 論点のある分野ごとの要約 */
-  fields: { domain: string; summary: string }[]
+  /** 分野ごとの傾向。頁の分野の並びで、見立てを書けた分野だけ */
+  fields: { domain: string; trend: string }[]
 }
 
 export type Council = { jurisdiction_code: string; effective_on: string; seats: number; source_url: string }
