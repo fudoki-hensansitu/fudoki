@@ -56,6 +56,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon, NewIcon, PlanIcon, SizeIcon, StopIcon, UpIcon } from '../fresh-icons'
 import { YearPicker } from '../year-picker'
+import { BackTitle } from '../back-title'
 import { Flow } from '../flow'
 import { FlowTable, type FlowQuery } from '../flow-table'
 import { COFOG_NAMES } from '@fudoki/fiscal/cofog-master'
@@ -1161,10 +1162,9 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             ) : v ? (
               // 帯は初めから、戻る・頁の名前（左寄せ、頁の h1）・年度の切り替え（右）の1行にする（財政は年度を持たない）
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <Link href={data.path} aria-label={`${data.name}へ戻る`} className="-ml-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground"><CaretLeftIcon className="size-5" aria-hidden="true" /></Link>
-                <Title size="headline" as="h1" className="min-w-0 flex-1 truncate">{TABS.find((t) => t.key === tab)?.label}</Title>
+                <BackTitle href={data.path} town={data.name} title={TABS.find((t) => t.key === tab)?.label ?? ''} />
                 {tab !== 'overview' ? (
-                  <div className="shrink-0">
+                  <div className="ms-auto shrink-0">
                     <div className="md:hidden"><YearMenu years={years} current={v.year} onChange={setYear} /></div>
                     <div className="max-md:hidden"><YearPicker years={years} current={v.year} onChange={setYear} hrefOf={yearHref} /></div>
                   </div>
