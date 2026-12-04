@@ -32,7 +32,7 @@ class LazyChatTransport extends DefaultChatTransport<ChatMessage> {
 
 /** 頁の端からこの距離以内なら、その側のフェードは出さない */
 const FADE_EDGE_PX = 4
-/** 一番下からこの距離以内なら、読み終えて追っていると見なす */
+/** 下へ動かしてこの距離以内まで一番下に近づいたら、読み終えて追っていると見なす */
 const NEAR_BOTTOM_PX = 120
 
 /** follow・source は作り置きの答え（自治体の頁の「気になる」）にだけ付く。follow は答えのあとに出す続きの問い */
@@ -229,9 +229,11 @@ export function Conversation({
     send(stored.pending, stored.pendingContext)
   }, [id, stored, send])
 
-  // 一番下を読んでいる間は、送ったときも配信中も画面全体を最下部へ追う。利用者が上へ遡ったら追わない
+  // 一番下を読んでいる間は、送ったときも配信中も画面全体を最下部へ追う。利用者が少しでも上へ動かしたらすぐ追うのをやめ、下端の近くまで戻したらまた追う
+  // （下端からの距離だけで決めると、少し上へ動かしても下端の近くの間は下へ引き戻される）
   // 上下のフェード（scroll-fade と同じ見え方）は、頁の端にいる側では出さない
   const pinned = React.useRef(!startAtTop)
+  const lastTop = React.useRef(0)
   const [fade, setFade] = React.useState({ top: false, bottom: false })
   const box = React.useCallback(() => {
     const el = scroller?.current
@@ -242,7 +244,11 @@ export function Conversation({
   const measure = React.useCallback(() => {
     const b = box()
     const rest = b.height - b.top - b.view
-    pinned.current = rest < NEAR_BOTTOM_PX
+    // 上へ動いたら外す。下に付いたまま会話が縮んで位置が詰まったとき（rest が 0）は外さない。
+    // 付け直すのは、下へ動かして下端の近くに来たときと、下端に着いたときだけ（止まっている間に会話が伸びても付け直さない）
+    if (b.top < lastTop.current - 1 && rest > 1) pinned.current = false
+    else if (rest <= 1 || (b.top > lastTop.current + 1 && rest < NEAR_BOTTOM_PX)) pinned.current = true
+    lastTop.current = b.top
     const top = b.top > FADE_EDGE_PX
     const bottom = rest > FADE_EDGE_PX
     setFade((f) => (f.top === top && f.bottom === bottom ? f : { top, bottom }))
