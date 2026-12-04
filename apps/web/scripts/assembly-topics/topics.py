@@ -351,11 +351,16 @@ def check_trend(code: str, topic_ids: set[str]) -> dict:
     if trend['jurisdiction_code'] != code:
         raise Invalid(f'{path.name}: jurisdiction_code が {code} でない')
     per: dict[str, int] = {}
+    seen: set[str] = set()
     for item in trend['items']:
         if item.get('direction') not in ('rising', 'settling'):
             raise Invalid(f'{path.name}: direction は rising か settling: {item}')
         if item.get('topic_id') not in topic_ids:
             raise Invalid(f'{path.name}: 論点に無い topic_id を指している: {item.get("topic_id")}')
+        # 項目の見立ての文は論点のパネルに出すので、1つの論点を指す項目は1つまで
+        if item['topic_id'] in seen:
+            raise Invalid(f'{path.name}: 同じ論点を2つ以上の項目が指している: {item["topic_id"]}')
+        seen.add(item['topic_id'])
         if not str(item.get('title') or '').strip() or not str(item.get('body') or '').strip():
             raise Invalid(f'{path.name}: title・body が空: {item.get("topic_id")}')
         per[item['direction']] = per.get(item['direction'], 0) + 1
@@ -570,8 +575,8 @@ def check_fields(code: str, topics: list[dict]) -> dict:
     return fields
 
 
-def fields_material(d1: D1, code: str) -> None:
-    _, _, _, _, topics = assigned_chunks(d1, code, require_names=True)
+def fields_material(code: str) -> None:
+    topics, _ = load_topics(code, require_names=True)
     out = {
         'how': f'分野ごとの論点の名前と要約。apps/web/server/assembly/fields/{code}.json に overview（議会の論点の全体の要約、{MAX_OVERVIEW}字まで）と'
                f'fields（論点のある分野を {"・".join(FIELD_ORDER)} の順に1つずつ、domain と summary（{MAX_FIELD_SUMMARY}字まで、70字ほど））を書く。'
@@ -720,7 +725,7 @@ def main() -> int:
         elif args.trend:
             trend_material(api, args.jurisdiction)
         elif args.fields:
-            fields_material(api, args.jurisdiction)
+            fields_material(args.jurisdiction)
         else:
             assign_and_write(api, webs, args.jurisdiction, args.dry_run)
     except Invalid as error:
