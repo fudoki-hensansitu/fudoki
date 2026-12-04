@@ -17,7 +17,15 @@ const [y1, , y3] = w.done as [number, number, number]
 
 let sqlite: Database
 let db: WebDatabase
-type Speech = { seq: number; speaker_label: string; speaker_kind: 'member' | 'chair' | 'official' | 'other'; member_name: string | null; body: string }
+type Speech = {
+  seq: number
+  speaker_label: string
+  speaker_kind: 'member' | 'chair' | 'official' | 'other'
+  speaker_role: string | null
+  speaker_name: string | null
+  member_name: string | null
+  body: string
+}
 type Meeting = { meeting_id: string; held_on: string; body_name: string; source_url: string; speeches: Speech[] }
 let minutes: Map<string, Meeting>
 const calls: unknown[] = []
@@ -41,8 +49,10 @@ const insert = (table: string, row: Record<string, string | number | null>) => {
 function meeting(id: string, heldOn: string, bodyName = '本会議') {
   minutes.set(`${C}:${id}`, { meeting_id: `${C}:${id}`, held_on: heldOn, body_name: bodyName, source_url: `https://example.test/${id}`, speeches: [] })
 }
-function speech(id: string, seq: number, kind: Speech['speaker_kind'], label: string, member: string | null, body = 'あ'.repeat(400)) {
-  minutes.get(`${C}:${id}`)!.speeches.push({ seq, speaker_label: label, speaker_kind: kind, member_name: member, body })
+/** official の member は会議録の取り込みが分けた [役職, 名前] */
+function speech(id: string, seq: number, kind: Speech['speaker_kind'], label: string, member: string | null | [string, string | null], body = 'あ'.repeat(400)) {
+  const [role, name] = Array.isArray(member) ? member : [null, null]
+  minutes.get(`${C}:${id}`)!.speeches.push({ seq, speaker_label: label, speaker_kind: kind, speaker_role: role, speaker_name: name, member_name: Array.isArray(member) ? null : member, body })
 }
 /** 区間。開催日・議員の名前・直後の区側の発言は topics.py が会議録から写すもの */
 function chunk(id: string, seq: number, start: number, topic: string, score: number, answer: number | null = null) {
@@ -69,12 +79,12 @@ beforeEach(() => {
   calls.length = 0
   for (const [t, name, domain] of [['t001', '保育', 'fukushi'], ['t002', '防災', 'bosai'], ['t003', '昔の論点', 'gyosei']] as const)
     insert('assembly_topic', { jurisdiction_code: C, topic_id: `${C}:${t}`, name, short: name, summary: `${name}の要約`, domain, centroid: '' })
-  insert('assembly_topic_minutes', { jurisdiction_code: C, started_on: `${y1 - 2}-05-01`, official_roles: JSON.stringify(['地域振興課長', '区長']) })
+  insert('assembly_topic_minutes', { jurisdiction_code: C, started_on: `${y1 - 2}-05-01` })
   // 終わった最初の年度: 保育3・防災1（議員 A・B）。3月の会議はその年度に入る
   meeting('a', `${y1 + 1}-03-10`)
   speech('a', 1, 'member', '六番（青木一郎議員）', '青木一郎')
   speech('a', 2, 'chair', '議長', null)
-  speech('a', 3, 'official', '区長（山本泰人君）', null, '区長の答え')
+  speech('a', 3, 'official', '区長（山本泰人君）', ['区長', '山本泰人'], '区長の答え')
   speech('a', 4, 'member', '七番（馬場二郎議員）', '馬場二郎')
   chunk('a', 1, 0, 't001', 0.95, 3)
   chunk('a', 1, 300, 't001', 0.91, 3)
@@ -83,7 +93,7 @@ beforeEach(() => {
   // 終わった最後の年度: 保育1・防災3（議員 B）。委員会の区側の印字は本会議の役職で分ける
   meeting('b', `${y3}-10-01`, '決算特別委員会')
   speech('b', 1, 'member', '馬場委員', '馬場二郎')
-  speech('b', 2, 'official', '平川地域振興課長', null, '課長の発言')
+  speech('b', 2, 'official', '平川地域振興課長', ['地域振興課長', '平川'], '課長の発言')
   chunk('b', 1, 0, 't001', 0.93, 2)
   for (const s of [300, 600, 900]) chunk('b', 1, s, 't002', 0.9, 2)
   // 窓の外の論点は一覧に出さない
@@ -143,10 +153,12 @@ describe('議会の論点', () => {
     expect(topics.every((t) => t.members > 0)).toBe(true)
   })
 
-  test('話し手は議員を「議員」とフルネームにそろえ、区側は役職と名前に分ける', () => {
-    expect(speakerOf('小栗委員', 'member', null)).toEqual({ role: '議員', name: '小栗' })
-    expect(speakerOf('かみや副委員長', 'member', '神谷かみや')).toEqual({ role: '議員', name: '神谷かみや' })
-    expect(speakerOf('委員長', 'chair', null)).toEqual({ role: '委員長', name: null })
-    expect(speakerOf('総務課長', 'official', null, ['地域振興課長'])).toEqual({ role: '総務課長', name: null })
+  test('話し手は議員を「議員」とフルネームにそろえ、区側は取り込みが分けた役職と名前にする', () => {
+    const s = (speaker_label: string, speaker_kind: Speech['speaker_kind'], member_name: string | null, speaker_role: string | null = null, speaker_name: string | null = null) =>
+      speakerOf({ speaker_label, speaker_kind, member_name, speaker_role, speaker_name })
+    expect(s('小栗委員', 'member', null)).toEqual({ role: '議員', name: '小栗' })
+    expect(s('かみや副委員長', 'member', '神谷かみや')).toEqual({ role: '議員', name: '神谷かみや' })
+    expect(s('委員長', 'chair', null)).toEqual({ role: '委員長', name: null })
+    expect(s('（財政課長）', 'official', null, '財政課長')).toEqual({ role: '財政課長', name: null })
   })
 })

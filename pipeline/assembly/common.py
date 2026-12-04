@@ -43,6 +43,10 @@ class Meeting:
     source_url: str
     agenda: str
     content_hash: str
+    # 冒頭の出席説明員の欄で、役職と名前が空白で分かれていた役職（列ではない。speakers.head_roles）
+    head_roles: set[str] = field(default_factory=set, compare=False)
+
+    COLUMNS = ('meeting_id', 'jurisdiction_code', 'title', 'kind', 'body_name', 'held_on', 'source_url', 'agenda', 'content_hash')
 
 
 @dataclass
@@ -53,12 +57,18 @@ class Speech:
     speaker_kind: str
     member_name: str | None
     body: str
+    printed: str = ''                # 印字を空白を詰める前のまま（列ではない。世田谷の「山戸　保健福祉政策部長」）
+    speaker_role: str | None = None  # 区側の話し手の役職と名前。議会ごとに宣言したルールで分ける（speakers.py）
+    speaker_name: str | None = None
+
+    COLUMNS = ('meeting_id', 'seq', 'speaker_label', 'speaker_kind', 'member_name', 'body', 'speaker_role', 'speaker_name')
 
 
 @dataclass
 class State:
     meetings: dict[str, str] = field(default_factory=dict)  # local id -> content_hash
     members: dict[str, Member] = field(default_factory=dict)
+    roles: set[str] = field(default_factory=set)  # D1 に入れ済みの区側の役職（speakers.assign の役職の一覧の元）
 
 
 def sha(text: str) -> str:

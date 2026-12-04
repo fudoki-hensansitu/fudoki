@@ -22,7 +22,7 @@ beforeEach(() => {
     insert('assembly_meeting', { meeting_id: `${C}:${id}`, jurisdiction_code: C, title: `会議 ${id}`, kind, body_name: '本会議', held_on: heldOn, source_url: `https://example.test/${id}`, agenda: '', content_hash: 'h' })
   insert('assembly_meeting', { meeting_id: '131016:x', jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })
   for (let seq = 1; seq <= 5; seq++)
-    insert('assembly_speech', { meeting_id: `${C}:a`, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
+    insert('assembly_speech', { meeting_id: `${C}:a`, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', speaker_role: seq % 2 ? null : '区長', speaker_name: seq % 2 ? null : '山本泰人', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
   insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', surname: '青木', given: '一郎' })
 })
 
@@ -50,7 +50,7 @@ test('会議の発言を seq の順に、続きの seq で辿れる', async () =
   const first = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2`)).json())
   expect(first.meeting.title).toBe('会議 a')
   expect(first.speeches.map((s) => s.seq)).toEqual([1, 2])
-  expect(first.speeches[1]).toEqual({ seq: 2, speaker_label: '区長（山本泰人君）', speaker_kind: 'official', member_name: null, body: '発言 2' })
+  expect(first.speeches[1]).toEqual({ seq: 2, speaker_label: '区長（山本泰人君）', speaker_kind: 'official', speaker_role: '区長', speaker_name: '山本泰人', member_name: null, body: '発言 2' })
   expect(first.next_from_seq).toBe(3)
   const last = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?from_seq=5&page_size=2`)).json())
   expect(last.speeches.map((s) => s.seq)).toEqual([5])

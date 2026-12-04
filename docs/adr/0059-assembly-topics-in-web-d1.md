@@ -1,6 +1,6 @@
 # ADR 0059: 議会の論点は web の D1 に置き、会議録は api の公開の口で配る
 
-状態: 採用（2026-12-03）。[ADR 0056](0056-assembly-topics-direct-to-d1.md) を置き換える。[ADR 0054](0054-assembly-minutes-direct-to-d1.md)（会議録を手元から api の D1 に書く）は変えない。
+状態: 採用（2026-12-03）。[ADR 0056](0056-assembly-topics-direct-to-d1.md) を置き換える。[ADR 0054](0054-assembly-minutes-direct-to-d1.md)（会議録を手元から api の D1 に書く）は変えない。3の本会議の役職を写すことは [ADR 0060](0060-assembly-speaker-rules.md) が置き換えた（区側の役職と名前は会議録の取り込みが持つ）。
 
 ## Context
 

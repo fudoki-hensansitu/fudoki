@@ -118,6 +118,12 @@ sources:
       data_type: varchar
       description: 発言の全文（会議録の印字のまま）。
       data_tests: [not_null]
+    - name: speaker_role
+      data_type: varchar
+      description: 区側（speaker_kind が official）の話し手の役職（「区長」「財政課長」「都市計画課長（参事）」）。議会ごとに宣言した印字の形のルールで speaker_label から分ける。区側でなければ NULL。
+    - name: speaker_name
+      data_type: varchar
+      description: 区側の話し手の名前（印字のまま。姓だけのことがある）。印字に名前が無い（「（財政課長）」）か区側でなければ NULL。
   - name: assembly_member
     description: 議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人だけを持つ（ADR 0054）。
     config:

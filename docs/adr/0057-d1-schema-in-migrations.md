@@ -33,4 +33,4 @@ yuito 11-30「columns.jsonにdbの定義は書くべきでないのでは？」�
 - 列を足す・変えるときは、marts・`columns.json` と一緒に migration（`alter table ... add column` など）を書く。migration を当てる前の同期は止まる。deploy-api が先に当てるが、同期の方が先に走ったときは、その run は赤くなり、次の run が拾う
 - 列が変わって全行の値が変わるときは、差分で全行を書く。既存の行の置き換えは削除と挿入の2回分になるので、作り直したときの最大2倍ほど書き込む。事業 ID の振り直しのように表の大半が変わるのは稀なので、同期を簡単にする方を取る
 - `columns.json` から `indexes` が消えると、写し（`--snapshot`）の表の定義が変わったとみなされ、次の同期は1回だけ D1 を読んで比べる（書き込みは増えない）
-- 同期の写しの印を置く `sync_state` と、会議録の `assembly_*`（[ADR 0054](0054-assembly-minutes-direct-to-d1.md)）は、今までどおり書く script が自分で作る
+- 同期の写しの印を置く `sync_state` と、会議録の `assembly_*`（[ADR 0054](0054-assembly-minutes-direct-to-d1.md)）は、今までどおり書く script が自分で作る（会議録の表は 2026-12-04 から migration で作る。[ADR 0060](0060-assembly-speaker-rules.md)）
