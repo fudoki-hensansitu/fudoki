@@ -10,7 +10,8 @@ export default defineConfig({
     previewUrls: false,
     limits: { cpuMs: 200 },
     exports: {
-      OriginPdfRelay: exports.durableObject({ storage: 'sqlite' }),
+      // 出典の PDF の中継の保持（ADR 0062）。class を消したので namespace を退役させる
+      OriginPdfRelay: exports.durableObject({ state: 'deleted' }),
       // 事業評価の検索（AI Search）の回数を数えていた。class を消したので namespace を退役させる
       EvaluationSearchQuota: exports.durableObject({ state: 'deleted' }),
       // web のアシスタントだけが Service Binding で呼ぶ内部の RPC（src/source-pages-entrypoint.ts）
@@ -23,7 +24,6 @@ export default defineConfig({
     observability: { enabled: true, headSamplingRate: 0.1, traces: { enabled: true, headSamplingRate: 0.01 } },
     env: {
       DB: bindings.d1({ name: 'fudoki-api', id: 'b9b6f209-083e-45b3-a896-1014a17a15f9' }),
-      ORIGIN_PDF: bindings.durableObject({ worker: 'fudoki-api', exportName: 'OriginPdfRelay' }),
     },
   },
 })

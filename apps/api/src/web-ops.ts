@@ -80,7 +80,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   const parsed = target.input.safeParse(input)
   if (!parsed.success) return fail(400, 'INVALID_ARGUMENT', parsed.error.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; '))
   try {
-    return { ok: true, value: await (target.run as (ctx: Ctx, input: unknown) => Promise<unknown>)({ db: env.DB, originPdf: env.ORIGIN_PDF }, parsed.data) }
+    return { ok: true, value: await (target.run as (ctx: Ctx, input: unknown) => Promise<unknown>)({ db: env.DB }, parsed.data) }
   } catch (e) {
     if (e instanceof ApiError) return fail(e.status, e.code, e.message)
     // 想定外の例外の詳細（SQL のエラーなど）は返さず、ログにだけ出す

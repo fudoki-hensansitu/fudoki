@@ -2,7 +2,6 @@
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT } from '../shared/domain'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
-import { originPdf } from '../shared/repository/origin-pdf'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
@@ -161,5 +160,3 @@ export const expenditureTools = {
   },
 } satisfies Record<string, Tool>
 
-/** 出典の PDF を中継する（REST の get_origin_pdf）。URL は利用者から受け取らず、出典の宣言からだけ解決する */
-export const originPdfResponse = (ctx: Ctx, request: Request, originId: string) => originPdf(ctx.db, ctx.originPdf, request, originId)

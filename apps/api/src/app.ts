@@ -3,7 +3,6 @@ import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotoc
 import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
 import iconSvg from './favicon.svg?raw'
-import { ORIGIN_PDF_PATH } from './expenditure/routes'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid } from './shared/domain'
@@ -175,13 +174,6 @@ export function createApp() {
   // kill switch より前に置き、停止中も crawler に拒否を返す。
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  // PDF の公開中継は、どの origin のページからも資格情報なしで読ませる（sandbox の iframe の opaque origin も含む）。
-  app.use(ORIGIN_PDF_PATH, async (c, next) => {
-    await next()
-    c.res.headers.set('Access-Control-Allow-Origin', '*')
-    c.res.headers.set('Access-Control-Expose-Headers', 'X-Origin-Url, X-Origin-Fetched-At')
-  })
-
   // REST はブラウザからも直接読める（風土記の web は使わず、内部の RPC で読む）。資格情報は送らせない。
   // kill switch より前に置き、preflight（OPTIONS）は D1 を読まずに返す。
   app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], maxAge: 86400 }))
@@ -194,7 +186,7 @@ export function createApp() {
     if (!on) {
       return c.json(errorBody('UNAVAILABLE', '提供を停止しています'), 503, { 'Cache-Control': 'no-store' })
     }
-    c.set('ctx', { db: c.env.DB, originPdf: c.env.ORIGIN_PDF })
+    c.set('ctx', { db: c.env.DB })
     await next()
   })
 
@@ -249,7 +241,6 @@ export function createApp() {
 
   // 集約ごとの route（rpc.ts）
   app.route('/', apiRoutes)
-  app.all(ORIGIN_PDF_PATH, (c) => c.json(errorBody('METHOD_NOT_ALLOWED', 'GET だけを受け付けます'), 405, { Allow: 'GET' }))
 
   app.doc31('/openapi.json', OPENAPI_CONFIG)
 

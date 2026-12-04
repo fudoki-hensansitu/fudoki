@@ -1,6 +1,6 @@
 # ADR 0061: 公開の MCP は tool だけを出し、MCP Apps の View をやめる
 
-状態: 採用（2026-12-04）。[ADR 0053](0053-assistant-tools-without-mcp.md) の「公開の MCP（`/mcp`）と描画 tool・View は外部の client 向けにそのまま残る」を置き換える。jurisdiction-coverage の dd で入れ、mcp-ui-react-shadcn の dd で React に移した View をやめる（View の設計は消した。git の履歴に残る）。
+状態: 採用（2026-12-04）。決定4（中継を残す）は [ADR 0062](0062-drop-origin-pdf-relay.md)（2026-12-04）で置き換えた。[ADR 0053](0053-assistant-tools-without-mcp.md) の「公開の MCP（`/mcp`）と描画 tool・View は外部の client 向けにそのまま残る」を置き換える。jurisdiction-coverage の dd で入れ、mcp-ui-react-shadcn の dd で React に移した View をやめる（View の設計は消した。git の履歴に残る）。
 
 ## Context
 
