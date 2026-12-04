@@ -30,6 +30,9 @@ class LazyChatTransport extends DefaultChatTransport<ChatMessage> {
   }
 }
 
+/** 入口の聞く欄と会話の画面の入力欄に付ける view-transition-name。頁全体の会話（/s/:id）にだけ付ける（drawer の会話は頁を移らない） */
+export const ASK_COMPOSER = 'ask-composer'
+
 /** 頁の端からこの距離以内なら、その側のフェードは出さない */
 const FADE_EDGE_PX = 4
 /** 下へ動かしてこの距離以内まで一番下に近づいたら、読み終えて追っていると見なす */
@@ -367,7 +370,7 @@ export function Conversation({
         <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-full h-10 bg-gradient-to-t from-background to-transparent transition-opacity duration-200 ${fade.bottom ? 'opacity-100' : 'opacity-0'}`} />
         <div className={`mx-auto w-full max-w-3xl px-4 pt-2 ${scroller ? 'pb-[max(1rem,env(safe-area-inset-bottom))]' : 'pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-12'}`}>
           {beforeComposer}
-          <Composer onSubmit={send} onStop={stop} busy={busy} placeholder="続けて聞く" autoFocus={autoFocus} compact />
+          <Composer onSubmit={send} onStop={stop} busy={busy} placeholder="続けて聞く" autoFocus={autoFocus} compact transitionName={scroller ? undefined : ASK_COMPOSER} />
         </div>
       </div>
     </div>

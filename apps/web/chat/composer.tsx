@@ -19,6 +19,7 @@ export function Composer({
   autoFocus,
   onFocus,
   compact = false,
+  transitionName,
 }: {
   /** false を返すか reject したら、送れなかったとして入力を戻す */
   onSubmit: (text: string) => void | boolean | Promise<void | boolean>
@@ -34,6 +35,8 @@ export function Composer({
   onFocus?: () => void
   /** 会話の画面の続きの入力向けの小さい大きさ（入口の hero は大きい） */
   compact?: boolean
+  /** view-transition-name。入口と会話の画面の入力欄に同じ名前を付け、移るときに入力欄を滑らせる */
+  transitionName?: string
 }) {
   const [text, setText] = React.useState('')
   const over = text.length > MAX_TEXT
@@ -56,7 +59,7 @@ export function Composer({
     submit()
   }
   return (
-      <form onSubmit={onSubmitForm}>
+      <form onSubmit={onSubmitForm} style={transitionName ? { viewTransitionName: transitionName } : undefined}>
         {/* group の has-disabled は送るボタンの disabled にも効くので、空の間も枠と送るボタンを薄くしない */}
         <InputGroup
           data-disabled={disabled || undefined}

@@ -3,12 +3,15 @@ import * as React from 'react'
 import { useRouter } from '@void/react'
 import { Composer } from './composer'
 import { MAX_CONTEXT } from './history'
-import { saveSession, type StoredSession } from './store'
+import { handOff, saveSession, type StoredSession } from './store'
+import { loadConversation } from './conversation-loader'
 import { mountTurnstile } from './turnstile'
 
 type Turnstile = Awaited<ReturnType<typeof mountTurnstile>>
 /** Turnstile を置き終えるのを待つ上限 */
 const MOUNT_WAIT_MS = 10_000
+/** 会話の画面へ移る前に、会話の本体を読み終えるのを待つ上限 */
+const HANDOFF_WAIT_MS = 1500
 
 /** Turnstile を置き、それを通して server に会話（id・token）を作る。widget は確かめの操作が要るときだけ見せる */
 function useSessionMaker(sitekey: string, onError: (message: string) => void) {
@@ -81,6 +84,7 @@ export function StartForm({
   onStart,
   before,
   after,
+  transitionName,
 }: {
   sitekey: string
   placeholder: string
@@ -98,6 +102,8 @@ export function StartForm({
   before?: React.ReactNode
   /** 入力欄の下に出すもの。渡す start でその質問の会話を始める（自治体の頁の AI に聞く面の例のカード） */
   after?: (start: (text: string) => Promise<boolean>, pending: boolean) => React.ReactNode
+  /** 入力欄の view-transition-name。会話の画面の入力欄と同じ名前にすると、移るときに入力欄が会話の画面の位置へ滑って見える */
+  transitionName?: string
 }) {
   const router = useRouter()
   const [pending, setPending] = React.useState(false)
@@ -108,7 +114,7 @@ export function StartForm({
     setPending(true)
     setError(undefined)
     // 会話の本体は lazy に読むので、Turnstile と POST を待つ間に取り始めておく（移った先・drawer の lazy はこれを使う）
-    void import('./conversation').catch(() => {})
+    const loading = loadConversation().catch(() => undefined)
     try {
       const body = await create()
       const pendingContext = context?.()?.slice(0, MAX_CONTEXT)
@@ -121,8 +127,11 @@ export function StartForm({
         onStart(body.id, session)
         return true
       }
-      // 頁を読み直さずに移る（ヘッダーはそのまま）
-      await router.visit(`/s/${body.id}`)
+      // 頁を読み直さずに移る（ヘッダーはそのまま）。入口の続きに見えるよう view transition でつなぐ（styles/app.css）。
+      // 会話の本体を読み終えるのを少しだけ待ち、移った先の最初の描画から会話を描けるようにする
+      handOff(body.id, session)
+      await Promise.race([loading, new Promise((r) => setTimeout(r, HANDOFF_WAIT_MS))])
+      await router.visit(`/s/${body.id}`, { viewTransition: true })
       return true
     } catch (e) {
       setPending(false)
@@ -145,7 +154,7 @@ export function StartForm({
         </div>
       ) : null}
       {before}
-      <Composer onSubmit={start} pending={pending} placeholder={placeholder} onFocus={warm} />
+      <Composer onSubmit={start} pending={pending} placeholder={placeholder} onFocus={warm} transitionName={transitionName} />
       <div ref={widget} className={challenge ? 'mt-3 flex justify-center' : 'hidden'} />
       {error ? <p role="alert" className="mt-3 text-sm text-destructive">{error}</p> : null}
       {after?.(start, pending)}

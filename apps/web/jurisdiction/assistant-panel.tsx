@@ -68,6 +68,7 @@ export function AssistantPanel({ sitekey, context }: {
           sitekey={sitekey}
           placeholder={placeholder}
           context={context}
+          transitionName="ask-composer"
           after={(start, pending) => (
             <ul className="mt-6 flex flex-col gap-3">
               {examples.map((e) => (

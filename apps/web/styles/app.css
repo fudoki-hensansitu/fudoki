@@ -65,3 +65,16 @@
 @media (prefers-contrast: more) {
   .glass { background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 -1px 0 var(--foreground); }
 }
+
+/* 入口の聞く欄から会話の画面（/s/:id）へ移るときの view transition（chat/start-form.tsx だけが使う）。切り替わったより、入口の続きに見せる（2026-12-04 yuito「切り替わったというよりも延長って感じで」）。
+   ヘッダーは動かさず、入口はふっと薄れ、会話は少し下から浮かんで現れ、入力欄（ask-composer）は会話の画面の位置へ滑る */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(root) { animation: 180ms ease-out both fudoki-vt-out; }
+::view-transition-new(root) { animation: 360ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both fudoki-vt-in; }
+::view-transition-group(ask-composer) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes fudoki-vt-out { to { opacity: 0; } }
+@keyframes fudoki-vt-in { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
