@@ -46,14 +46,7 @@ flowchart LR
 - ページは自治体を単位に切り、一つの自治体の収録範囲をページで分けない。`page_size` は 1〜100、既定 20。62 自治体の全量は既定で 4 ページになる。既定を小さめにしたのは、自治体ごとの収録範囲が年度・会計の数に比例して増え、1 回の応答が AI の文脈を圧迫しないようにするため。`page_token` は既存の操作と同じ形式（位置と、`page_size` 以外の入力の指紋）で、条件を変えた token は 400 にする。
 - 自治体のページと、その自治体の収録範囲（`origin` と結合）を1つの batch（D1 のトランザクション）で読む。
 
-## MCP Apps の View
+## 次の質問の候補
 
-MCP Apps（`io.modelcontextprotocol/ui`、仕様 2026-01-26）に対応した host には、tool の結果を表で見せる。
-
-- `list_jurisdictions`・`search_expenditure_nodes`・`get_expenditure_node` の tool に `_meta.ui.resourceUri` を付け、旧キー `ui/resourceUri` も併記する（ext-apps の `registerAppTool` と同じ。仕様では deprecated）。列の説明だけを返す `describe_expenditure_columns` には付けない。ChatGPT も同じキーを読むので、`openai/outputTemplate` は付けない。
-- 仕様はサーバが client の対応を見てから UI 付きの tool を登録すること（SHOULD）を求めるが、stateless の handler は 2025 年代の client の `initialize` を要求ごとに見られないので、常に付ける。非対応の client は `_meta` を無視し、`structuredContent` と text の応答はこれまでと同じである（描画 tool の text だけは例外で、ADR 0022 に従い定型の一文にする）。
-- View は `ui://fudoki/view-<HTML の SHA-256 の先頭 12 桁>.html` の1つのリソースで、`text/html;profile=mcp-app` で返す。host は URI でキャッシュするので、中身を変えたら URI が変わるようにした。
-- host の既定の CSP は inline の script だけを許し、外部の script と通信を許さない。そこで `@modelcontextprotocol/ext-apps` の `App` を `ui/view.ts` から Bun.build で bundle し、HTML に inline した `src/gen/view.ts` を build の前に生成する（`bun run --cwd apps/api view`。当初は commit して `view.test.ts` で最新かを検査していたが、依存の更新のたびに CI が落ちるので commit をやめた）。約 560KB で、大半は ext-apps が同梱する MCP の SDK と zod。追加のデータ（次のページ・内訳）は fetch せず、host 経由で同じ tool を呼ぶ。
-- 明細の出典へのリンクは、PDF なら URL に `#page=<source_page>`（金額は `amount_source_page`）を付け、リンクの横に「◯ページ」と書く。`#page` は Chrome・Edge・Firefox・Acrobat の PDF ビューアでは効くが、Safari やダウンロード扱いの PDF では効かないため。頁が NULL の明細と CSV の出典（頁ではなく行）には `#page` を付けない。CSV は「◯行目」と書く。収録範囲の出典は頁なしのリンクにする。PDF を View に埋め込むことはしない（出典の配り方を決めてから別に扱う）。
-- `search_expenditure_nodes`・`get_expenditure_node` の結果の `_meta["fudoki.dev/suggestions"]` に、次の質問の候補 `[{ label, prompt }]`（最大3つ）を入れる。結果から決定的に作り、`structuredContent` と text には載せない。View は使わず、風土記の web チャットが回答の下にチップで出す。
-- リンクは iframe の中から直接開けないことがあるので、host に `ui/open-link` で開かせる。
+- `search_expenditure_subjects`・`search_expenditure_details`・`get_expenditure_line` の結果の `_meta["fudoki.dev/suggestions"]` に、次の質問の候補 `[{ label, prompt }]`（最大3つ）を入れる。結果から決定的に作り、`structuredContent` と text には載せない。風土記の web チャットが回答の下にチップで出す。
+- MCP Apps の View（表とグラフ）はここで入れたが、[ADR 0061](../../adr/0061-drop-mcp-apps-view.md) でやめた。

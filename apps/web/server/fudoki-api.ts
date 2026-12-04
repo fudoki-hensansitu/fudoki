@@ -107,10 +107,10 @@ export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRp
       if (!res.ok) return { ok: false, status: res.status, code: body?.error?.code ?? 'UNAVAILABLE', message: body?.error?.message ?? `${name} ${res.status}` }
       return { ok: true, value: body as never }
     },
-    // アシスタントの tool は公開の MCP の tools/list・tools/call に読み替える（描画 tool は除く）。web だけの操作は手元では出ない
+    // アシスタントの tool は公開の MCP の tools/list・tools/call に読み替える。web だけの操作は手元では出ない
     async tools() {
       const result = (await mcpCall(fetcher, 'tools/list', {})) as { tools: AssistantTool[] }
-      return result.tools.filter((t) => t.name !== 'render_expenditure_view').map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
+      return result.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
     },
     async runTool(name, input) {
       const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown; _meta?: unknown }

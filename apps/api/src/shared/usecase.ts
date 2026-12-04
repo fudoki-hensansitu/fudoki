@@ -16,8 +16,8 @@ export interface Tool {
   description: string
   input: z.ZodObject
   output: z.ZodType
-  /** MCP Apps の View（render_expenditure_view）で描けるか */
-  view?: boolean
+  /** 結果に次の質問の候補（と候補の文に使う自治体名）を _meta で付けるか */
+  suggests?: boolean
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
 }
 

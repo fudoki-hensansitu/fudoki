@@ -24,7 +24,7 @@ status: in-progress
 ## 関連
 
 - [自治体と収録範囲の参照](../jurisdiction-coverage/prd.md): MCP の表と検索前の収録範囲の確認。
-- [出典 PDF の該当箇所の表示](../origin-pdf-viewer/prd.md): MCP の UI で確認する出典 PDF。
+- [出典 PDF の該当箇所の表示](../origin-pdf-viewer/prd.md): 出典 PDF の中継。MCP の UI での表示は [ADR 0061](../../adr/0061-drop-mcp-apps-view.md) でやめた。
 
 ## この作業の実施範囲（2026-10-14）
 

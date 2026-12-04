@@ -1,6 +1,6 @@
 # ADR 0044: web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする
 
-状態: 採用（2026-11-13）。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md) の「認証なしで公開する」を置き換える。web が公開 API を使い web 専用の口を作らないとした 2026-11-12 の方針（[aggregate-api の dd](../prd/aggregate-api/dd.md) の Hono RPC の項）も置き換える。
+状態: 採用（2026-11-13）。[ADR 0022](0022-serve-marts-via-worker-d1-rest-and-mcp.md) の「認証なしで公開する」を置き換える。web が公開 API を使い web 専用の口を作らないとした 2026-11-12 の方針（[aggregate-api の dd](../prd/aggregate-api/dd.md) の Hono RPC の項）も置き換える。決定8の理由の MCP Apps の View は [ADR 0061](0061-drop-mcp-apps-view.md)（2026-12-04）でやめた。中継は残し、認証なしで配るかは REST の認証を入れるときに決め直す。
 
 1. web（サーバーの loader・アシスタント）は、apps/api の内部の RPC（`WorkerEntrypoint`、HTTP の route を持たない）だけを Service Binding で呼ぶ。出典の頁の文字の RPC（`SourcePages`）と同じ形にし、web 用の口は一つの entrypoint にまとめる。
 2. ブラウザから `api.fudoki.dev` を呼ばない。頁のデータ（年度・タブ・流れ図の会計の切り替えを含む）は頁の遷移にして loader が渡し、CDN に置く。遷移せずに取るデータ（町の検索・ホームのうちのまちの札・事業一覧の続きの頁・事業の詳細など）は web の `/api/*` に置き、CDN に置かない。web の口は `/api/*` だけにする。

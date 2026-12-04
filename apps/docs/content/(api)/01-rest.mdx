@@ -68,7 +68,7 @@ sidebar:
 
 応答の `origins` に、行の `origin_id` が指す出典（資料名・公開 URL・形式・SHA-256）が入ります。1 つの自治体（`GET /v1/jurisdictions/{jurisdiction_code}`）は会計ごとの出典も返します。
 
-`GET /v1/expenditures/origins/{origin_id}/pdf` は自治体の公開 PDF を表示用に中継します。取得 URL は `X-Origin-Url`（percent-encoding 済み。`decodeURIComponent` で戻す）、取得日時は `X-Origin-Fetched-At` で返し、取り込み時との一致は検査しません。上限は [MCP の表示](/mcp#表で見るmcp-apps)と同じです。
+`GET /v1/expenditures/origins/{origin_id}/pdf` は自治体の公開 PDF を表示用に中継します。取得 URL は `X-Origin-Url`（percent-encoding 済み。`decodeURIComponent` で戻す）、取得日時は `X-Origin-Fetched-At` で返し、取り込み時との一致は検査しません。取得は 32 MiB・20 秒まで、全利用者の合計で閲覧 120 回/分・取得 6 回/分（同じ URL は 1 回/分）です。取得結果は 24 時間再利用し、保持は 16 URL までです。
 
 ## エラーに対処する
 

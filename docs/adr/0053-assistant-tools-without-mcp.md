@@ -1,6 +1,6 @@
 # ADR 0053: web のアシスタントは MCP を使わず、内部の口を AI SDK の tool に包んで渡す
 
-状態: 採用（2026-11-19）。[ADR 0044](0044-separate-web-and-public-api.md) の決定3の実装を決める。
+状態: 採用（2026-11-19）。[ADR 0044](0044-separate-web-and-public-api.md) の決定3の実装を決める。公開の MCP に残した描画 tool・View は [ADR 0061](0061-drop-mcp-apps-view.md)（2026-12-04）でやめた。
 
 1. web のアシスタントは apps/api の MCP に繋がない。apps/api の内部の口（entrypoint `Web`）が、アシスタントに渡す tool の定義（名前・説明・入力の JSON Schema）を `tools()` で、呼び出しを `runTool()` で返し、web が AI SDK の tool に包んで AI に渡す。
 2. 渡す tool は、公開の MCP の tool（同じ説明・schema）に、web の内部の口だけにある操作を足したもの。今は評価シートを方向性の区分ごとに数える `count_evaluation_sheets`。web だけのデータ（人口・決算状況調の財政の指標）と、出典の頁・許可したドメインの頁を読む tool は web が持つ。

@@ -91,7 +91,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
 
 /** アシスタントに渡す操作と説明。公開の MCP の tool は同じ説明を使い、web だけの操作はここで書く。名前は WEB_OPS の名前 */
 const ASSISTANT_TOOLS: { name: WebOpName; description: string; suggests: boolean }[] = [
-  ...tools.map((t) => ({ name: t.name as WebOpName, description: t.description, suggests: !!t.view })),
+  ...tools.map((t) => ({ name: t.name as WebOpName, description: t.description, suggests: !!t.suggests })),
   { name: 'count_evaluation_sheets', description: evaluationTools.countSheets.description, suggests: false },
 ]
 
