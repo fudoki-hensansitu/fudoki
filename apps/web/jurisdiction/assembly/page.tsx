@@ -3,16 +3,16 @@
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { ArrowRightIcon, BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, BuildingOfficeIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { FieldIcon } from '../../home/parts'
-import { Link } from '../../nav/link'
 import { setSidePanel } from '../../nav/page-scroll'
 import { RequestTown } from '../../nav/request-town'
 import { AskDock, type AskHandle } from '../ask-dock'
+import { BackTitle } from '../back-title'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../domains'
 import type { AssemblyTopic, AssemblyTopicDetail, AssemblyTrend } from '../../server/assembly-routes'
 
@@ -60,8 +60,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
     <div className="@container">
       <div className="sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none glass border-b">
         <div className="mx-auto flex h-[52px] max-w-[1120px] items-center gap-2 px-4">
-          <Link href={path} aria-label={`${name}へ戻る`} className="-ml-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground"><CaretLeftIcon className="size-5" aria-hidden="true" /></Link>
-          <Title size="headline" as="h1" className="min-w-0 flex-1 truncate">議会</Title>
+          <BackTitle href={path} town={name} title="議会" />
         </div>
       </div>
       <div className="mx-auto flex max-w-[1120px] flex-col gap-10 px-4 pt-6 pb-48">
