@@ -585,17 +585,6 @@ function Overview() {
   const { v, page } = useApp()
   return (
     <div className="flex flex-col gap-8">
-      {/* ホームのまちの札と同じく、濃い緑の地に総額と1人あたりを載せる。事業の件数は出さない */}
-      <section className="rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7">
-        <p className="text-sm opacity-80">{reiwa(v.year)}の{v.word}（一般会計）</p>
-        <Amt yen={v.total} className={cn(titleVariants({ size: 'display' }), 'mt-1 block')} />
-        {v.perHead != null ? (
-          <p className="mt-2 text-sm opacity-80">
-            1人あたり <Amt yen={v.perHead} />
-          </p>
-        ) : null}
-      </section>
-
       {/* 借金と貯金・事業に回ったお金・財政の指標（市区町村は決算状況調、都道府県は地方財政状況調査。web の D1 から loader が頁のデータに入れる） */}
       <FinanceSections finance={page.finance} year={v.year} population={page.population} prefecture={page.code.slice(2, 5) === '000'} />
       <Elsewhere />

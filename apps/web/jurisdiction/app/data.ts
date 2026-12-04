@@ -78,8 +78,6 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
   return {
     year,
     total: y.total,
-    /** 人口の無い自治体は null */
-    perHead: d.pop ? y.total / d.pop : null,
     origin: y.origin,
     originTitle: y.originTitle,
     fields,
