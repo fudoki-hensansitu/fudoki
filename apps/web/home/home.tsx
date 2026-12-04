@@ -88,7 +88,11 @@ export function Home({ listed, featured }: HomeProps) {
       <Intro mode={!ready ? 'hidden' : 'full'} />
       {!ready || leaving ? <Loading /> : (
         <>
-          <AskTown listed={listed} onPick={pick} />
+          {/* 緑の札の見出しは札の上に出す（2026-12-04 yuito「住んでいるまちを選ぶを見出しに引き上げれば良いか」）。下の「他のまちを見る」と同じ段 */}
+          <section aria-labelledby="my-town">
+            <Title size="h3" as="h2" id="my-town" className="mb-3">住んでいるまちを選ぶ</Title>
+            <AskTown listed={listed} onPick={pick} />
+          </section>
           <FeaturedTowns featured={featured} listed={listed} />
         </>
       )}
