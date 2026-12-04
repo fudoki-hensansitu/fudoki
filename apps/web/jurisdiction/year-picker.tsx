@@ -1,4 +1,5 @@
 // 年度の切り替え。直近の年度はボタン、それより前はメニュー。自治体の頁と試作の頁で使う
+// 横には古い順に左から並べ、時間が右へ進むようにする（今年度が右端。2026-12-04 yuito「今年度を一番右にした方が直感的では？」）。それより前のメニューは左端
 // hrefOf を渡すと直近の年度をリンクにする（検索エンジンが年度の頁を辿れるように）。押したときは頁を読み直さず onChange で切り替える
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { Hint } from '@/components/hint'
@@ -31,7 +32,22 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
   )
   return (
     <div role="group" aria-label="年度" className="flex gap-1">
-      {recent.map((y) => (
+      {older.length > 0 ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger data-on={olderPicked || undefined} className={pill}>
+            {olderPicked ? reiwa(current) : 'それより前'}
+            <CaretDownIcon className="size-3.5" aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-auto">
+            <DropdownMenuRadioGroup value={olderPicked ? String(current) : ''} onValueChange={(v) => onChange(Number(v))}>
+              {older.map((y) => (
+                <DropdownMenuRadioItem key={y} value={String(y)}>{reiwa(y)}</DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+      {[...recent].reverse().map((y) => (
         <Hint key={y} label={reiwa(y)}>
           {hrefOf ? (
             <a href={hrefOf(y)} aria-current={y === current ? 'page' : undefined} onClick={(e) => inPageClick(e, () => onChange(y))} className={`no-underline ${pill}`}>
@@ -44,21 +60,6 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
           )}
         </Hint>
       ))}
-      {older.length > 0 ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger data-on={olderPicked || undefined} className={pill}>
-            {olderPicked ? reiwa(current) : 'それより前'}
-            <CaretDownIcon className="size-3.5" aria-hidden="true" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-auto">
-            <DropdownMenuRadioGroup value={olderPicked ? String(current) : ''} onValueChange={(v) => onChange(Number(v))}>
-              {older.map((y) => (
-                <DropdownMenuRadioItem key={y} value={String(y)}>{reiwa(y)}</DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : null}
     </div>
   )
 }
