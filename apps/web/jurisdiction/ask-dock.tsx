@@ -92,8 +92,6 @@ export interface AskHandle {
   openPreset: (question: string) => void
   /** 新しい会話で聞く欄を開く */
   openAsk: () => void
-  /** 頁の別の入力（入口の AI に聞く面）で始めた会話を、下の会話で開く */
-  openSession: (id: string, session: StoredSession) => void
   /** 送るときに AI に渡す、見ている頁の説明 */
   describe: () => string
 }
@@ -345,7 +343,6 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       setQuote('')
     },
     openAsk: () => restart(),
-    openSession: start,
     describe,
   }))
   const connect = async () => {

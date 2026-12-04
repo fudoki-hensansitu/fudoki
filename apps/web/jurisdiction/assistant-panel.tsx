@@ -1,10 +1,9 @@
 // 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
-// 送ると頁の下の会話（AskDock の drawer）で会話を始め、答えの中に表や図（show_ の tool）を描く
+// 送ると会話の画面（/s/:id）へ移って答え、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
-import type { StoredSession } from '../chat/store'
 import { Title } from '@/components/ui/title'
 
 /** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
@@ -46,12 +45,10 @@ function useTypedPlaceholder(examples: string[]) {
   return text
 }
 
-export function AssistantPanel({ sitekey, context, onStart }: {
+export function AssistantPanel({ sitekey, context }: {
   sitekey: string
   /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
-  /** 始めた会話を頁の下の会話で開く */
-  onStart: (id: string, session: StoredSession) => void
 }) {
   // 札の見出しは問いそのもの、中身は答えの見本（このまちの数字ではなく、どう答えるかの例）。下を薄くして、押すと続きが読めると見せる
   const examples = [
@@ -71,7 +68,6 @@ export function AssistantPanel({ sitekey, context, onStart }: {
           sitekey={sitekey}
           placeholder={placeholder}
           context={context}
-          onStart={onStart}
           after={(start, pending) => (
             <ul className="mt-6 flex flex-col gap-3">
               {examples.map((e) => (

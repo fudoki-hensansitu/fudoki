@@ -1143,7 +1143,6 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             <AssistantPanel
               sitekey={sitekey}
               context={() => ask.current?.describe()}
-              onStart={(id, session) => ask.current?.openSession(id, session)}
             />
           </>
         ) : (
