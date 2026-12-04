@@ -73,7 +73,8 @@ function useHideOnScroll() {
   return { hidden, setHidden }
 }
 
-/** まちを探す。狭い画面は虫眼鏡の icon だけ、広い画面は MCP などと同じく「検索」の文字も付ける（2026-11-25 yuito）。押すか ⌘K で候補のパレット（TownPalette）を開く */
+/** まちを探す。ヘッダーの中でいちばんよく使う所なので、ほかの項目と違って検索欄の形（薄い灰色の地の角丸）にし、右に縦の線を引いて分ける（2026-12-04 yuito「searchだけもうちょい目立たせてほしい」）。
+ * 欄の形をしたボタンで、押すか ⌘K で候補のパレット（TownPalette）を開く。狭い画面はロゴとメニューの間の幅いっぱいに伸ばす */
 function TownSearch() {
   const [open, setOpen] = React.useState(false)
   React.useEffect(() => {
@@ -88,11 +89,18 @@ function TownSearch() {
   }, [])
   return (
     <>
-      {/* 広い画面は MCP・フィードバックと同じ icon と文字の大きさで「検索」と出し、狭い画面は icon だけにする */}
-      <Button variant="ghost" size="lg" onClick={() => setOpen(true)} aria-label="まちを探す" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" className="shrink-0 text-muted-foreground max-md:size-11">
-        <MagnifyingGlassIcon className="size-5 md:size-4" aria-hidden="true" />
-        <span className="hidden md:inline">検索</span>
-      </Button>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="まちを探す"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K"
+        className="flex h-11 w-full max-w-56 min-w-0 cursor-pointer items-center gap-2 rounded-full bg-muted px-4 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:h-9"
+      >
+        <MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 flex-1 truncate text-left">まちを検索</span>
+        <kbd className="hidden shrink-0 font-sans text-xs md:inline">⌘K</kbd>
+      </button>
       <TownPalette open={open} onOpenChange={setOpen} />
     </>
   )
@@ -104,6 +112,7 @@ const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 function WideActions({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) {
   return (
     <div className="hidden items-center gap-1 md:flex">
+      <Separator orientation="vertical" className="mx-2 data-vertical:h-5 data-vertical:self-center" />
       <Button variant="ghost" size="lg" nativeButton={false} render={<a href={MCP} {...EXTERNAL} />} className="text-muted-foreground">
         <PlugIcon aria-hidden="true" />
         MCP
@@ -187,7 +196,7 @@ export function SiteHeader() {
           {/* 色は svg に付ける（a { color: inherit } に負けて黒くならないように） */}
           <Logo className="block h-7 w-auto text-primary" />
         </Link>
-        <div className="ms-auto -me-2 flex items-center gap-1">
+        <div className="-me-2 flex min-w-0 flex-1 items-center justify-end gap-1">
           <TownSearch />
           <WideActions theme={theme} onPick={pickTheme} />
           <NarrowMenu theme={theme} onPick={pickTheme} />
