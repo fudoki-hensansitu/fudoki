@@ -119,11 +119,12 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
 
 /**
  * 傾向の向き。札の頭には短い label の印を付け、パネルと束の見出しには group を出す（文はどちらも関心が集まっている・落ち着いてきたを前提に書かれている）。
- * 色はデータの面の token だけで塗る（DESIGN.md。絵の色 --ai はデータの面に使わない）。集まっている方を青丹で強め、落ち着いた方は地の文の色に寄せる
+ * 色はデータの面の token だけで塗る（DESIGN.md。絵の色 --ai はデータの面に使わない）。集まっている方を青丹で強め、落ち着いた方は地の文の色に寄せる。
+ * 色は印の文字（markClass）と見出しのアイコン（headingClass）で分ける。見出しの文字は分野の束と同じ地の文の色のままにする
  */
 const DIRECTION = {
-  rising: { label: '急上昇', group: '関心が集まっている', Icon: TrendUpIcon, className: 'text-primary' },
-  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, className: 'text-muted-foreground' },
+  rising: { label: '急上昇', group: '関心が集まっている', Icon: TrendUpIcon, markClass: 'text-primary', headingClass: '[&_svg]:text-primary' },
+  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, markClass: 'text-muted-foreground', headingClass: '[&_svg]:text-muted-foreground' },
 } as const
 
 /**
@@ -135,8 +136,8 @@ function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; tre
     <>
       <section aria-labelledby={`group-${group.id}`} className={cn(COLUMN, 'flex flex-col pt-2')}>
         <div className="flex flex-col gap-2 border-b pb-4">
-          {/* 束の見出しのアイコンは、傾向の束なら札の印と同じ色にする（同じ意味を同じ色に） */}
-          <Title size="h3" id={`group-${group.id}`} className={cn('inline-flex items-center gap-2 [&_svg]:size-5', group.direction ? DIRECTION[group.direction].className : '[&_svg]:text-primary')}>
+          {/* 束の見出しのアイコンは、傾向の束なら札の印と同じ色にする（同じ意味を同じ色に）。色はアイコンだけにし、見出しの文字は分野の束と同じにする */}
+          <Title size="h3" id={`group-${group.id}`} className={cn('inline-flex items-center gap-2 [&_svg]:size-5', group.direction ? DIRECTION[group.direction].headingClass : '[&_svg]:text-primary')}>
             {group.icon}
             {group.name}
           </Title>
@@ -156,7 +157,7 @@ function TopicCard({ topic, direction, scale, active, onOpen }: { topic: Assembl
       <button type="button" onClick={onOpen} className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="sr-only">{topic.name}を開く</span>
       </button>
-      {mark ? <span className={cn('inline-flex items-center gap-1 text-sm font-medium', mark.className)}><mark.Icon className="size-4" aria-hidden="true" />{mark.label}</span> : null}
+      {mark ? <span className={cn('inline-flex items-center gap-1 text-sm font-medium', mark.markClass)}><mark.Icon className="size-4" aria-hidden="true" />{mark.label}</span> : null}
       <Title size="headline" as="h4">{topic.name}</Title>
       <p className="line-clamp-2 text-base leading-relaxed">{topic.summary}</p>
       <Figures topic={topic} scale={scale} />
