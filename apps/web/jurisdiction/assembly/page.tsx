@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { ArrowRightIcon, BuildingOfficeIcon, CaretLeftIcon, ChatCircleDotsIcon, UserIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, BuildingOfficeIcon, CaretLeftIcon, CaretRightIcon, ChatCircleDotsIcon, TrendDownIcon, TrendUpIcon, UserIcon, XIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
@@ -51,6 +51,8 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
   // AI に聞くときはパネルを閉じるので、聞いている論点はパネルと別に持つ
   const [asking, setAsking] = React.useState<AssemblyTopic | null>(null)
   const byId = React.useMemo(() => new Map(topics.map((t) => [t.topic_id, t])), [topics])
+  // 傾向の項目の見立ての文は頁の頭に並べず、その論点を開いたパネルに出す
+  const trendOf = React.useMemo(() => new Map([...(trend?.items ?? [])].reverse().map((i) => [i.topic.topic_id, i])), [trend])
   const fields = FRAMES.filter((f) => topics.some((t) => t.domain === f.id))
   const shown = field ? topics.filter((t) => t.domain === field) : topics
   // 発言の割合の棒は全部の論点で同じ物差しにする
@@ -90,7 +92,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
           </>
         )}
       </div>
-      {open ? <TopicPanel key={open.topic_id} topic={open} scale={scale} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
+      {open ? <TopicPanel key={open.topic_id} topic={open} trend={trendOf.get(open.topic_id)} scale={scale} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
       <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} ask={`${name}の議会について質問`} detail={() => {
         const t = open ?? asking
         return t ? `開いている論点: ${t.name}（topic_id ${t.topic_id}）。${t.summary}` : ''
@@ -99,32 +101,36 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend }: Assem
   )
 }
 
+/**
+ * 直近の傾向。全体の見立て（lead）の下に、向きごとの項目を角丸の囲みの行で並べる（iOS のグループの一覧の組み方）。
+ * 行は項目の名前と増減だけにし、項目の見立ての文は押して開く論点のパネルで読む。
+ */
 function TrendSection({ trend, onOpen }: { trend: AssemblyTrend; onOpen: (topicId: string) => void }) {
   const groups = [
-    { direction: 'rising' as const, label: '関心が集まっていること' },
-    { direction: 'settling' as const, label: '落ち着いてきたこと' },
+    { direction: 'rising' as const, label: '関心が集まっている', Icon: TrendUpIcon },
+    { direction: 'settling' as const, label: '落ち着いてきた', Icon: TrendDownIcon },
   ]
   return (
-    <section aria-labelledby="trend-title" className="flex max-w-[720px] flex-col gap-4">
-      <div className="flex flex-col gap-1">
+    <section aria-labelledby="trend-title" className="flex max-w-[720px] flex-col gap-6">
+      <div className="flex flex-col gap-2">
         <Title size="h2" id="trend-title">直近の傾向</Title>
-        <p className="text-sm text-muted-foreground">風土記の見立て。会議録の発言の割合の移り変わりと、議会での流れから AI が書きました。</p>
+        <p className="text-base leading-relaxed">{trend.lead}</p>
+        <p className="text-sm text-muted-foreground">風土記の見立て。発言の割合の移り変わりと議会での流れから AI が書きました。</p>
       </div>
-      <p className="text-base leading-relaxed">{trend.lead}</p>
-      {groups.map(({ direction, label }) => {
+      {groups.map(({ direction, label, Icon }) => {
         const items = trend.items.filter((i) => i.direction === direction)
         if (!items.length) return null
         return (
           <div key={direction} className="flex flex-col gap-2">
-            <Title size="h3">{label}</Title>
-            <ul className="flex list-disc flex-col gap-3 pl-5">
+            <Title size="headline" as="h3" className="inline-flex items-center gap-2 px-1 text-muted-foreground"><Icon className="size-4" aria-hidden="true" />{label}</Title>
+            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
               {items.map((i) => (
-                <li key={i.topic.topic_id + i.title} className="text-base leading-relaxed">
-                  <span className="font-semibold">{i.title}</span> {i.body}{' '}
-                  <button type="button" onClick={() => onOpen(i.topic.topic_id)} className="inline underline underline-offset-4 hover:decoration-2">
-                    {i.topic.short}
+                <li key={i.topic.topic_id + i.title}>
+                  <button type="button" onClick={() => onOpen(i.topic.topic_id)} className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                    <span className="min-w-0 flex-1 text-base leading-snug">{i.title}</span>
+                    {i.topic.growth !== null ? <span className={cn('shrink-0 text-sm tabular-nums', i.topic.growth > 0 ? 'text-primary' : 'text-(--ai)')}>{signed(i.topic.growth)}</span> : null}
+                    <CaretRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   </button>
-                  {i.topic.growth !== null ? <span className={cn('ml-1 tabular-nums', i.topic.growth > 0 ? 'text-primary' : 'text-(--ai)')}>{signed(i.topic.growth)}</span> : null}
                 </li>
               ))}
             </ul>
@@ -135,12 +141,12 @@ function TrendSection({ trend, onOpen }: { trend: AssemblyTrend; onOpen: (topicI
   )
 }
 
-/** 論点の札の一覧。分野を変えたら key で数え直す */
+/** 論点の札の一覧。広い画面でも横に並べず、直近の傾向と同じ幅で縦一列に置く。分野を変えたら key で数え直す */
 function TopicCards({ topics, scale, open, onOpen }: { topics: AssemblyTopic[]; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
   const [n, setN] = React.useState(STEP)
   return (
     <>
-      <div className="grid gap-x-8 @3xl:grid-cols-2">
+      <div className="flex max-w-[720px] flex-col">
         {topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
       </div>
       {topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
@@ -190,7 +196,7 @@ function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
   )
 }
 
-function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; scale: number; onClose: () => void; onAsk: () => void }) {
+function TopicPanel({ topic, trend, scale, onClose, onAsk }: { topic: AssemblyTopic; trend?: AssemblyTrend['items'][number]; scale: number; onClose: () => void; onAsk: () => void }) {
   const [detail, setDetail] = React.useState<AssemblyTopicDetail | null>(null)
   const [failed, setFailed] = React.useState(false)
   // パネルは押してから描くので、初回から画面幅で決める（PC で一度モーダルを開かない）
@@ -248,6 +254,13 @@ function TopicPanel({ topic, scale, onClose, onAsk }: { topic: AssemblyTopic; sc
       </div>
       <p className="text-base leading-relaxed">{topic.summary}</p>
       <Figures topic={topic} scale={scale} />
+      {trend ? (
+        <section aria-labelledby="topic-trend-title" className="flex flex-col gap-1">
+          <Title size="h3" id="topic-trend-title">{trend.direction === 'rising' ? '関心が集まっている' : '落ち着いてきた'}</Title>
+          <p className="text-base leading-relaxed">{trend.body}</p>
+          <p className="text-sm text-muted-foreground">風土記の見立て（AI が書いた推測）</p>
+        </section>
+      ) : null}
       <section aria-labelledby="flow-title" className="flex flex-col gap-4">
         <Title size="h3" id="flow-title">議会での流れ</Title>
         {failed ? <p className="text-sm text-muted-foreground">読み込めませんでした。少し待ってから開き直してください。</p> : !detail ? (
