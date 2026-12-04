@@ -152,7 +152,7 @@ export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
         <Title size="h1">{title}</Title>
       </div>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        予算書は数百頁、会議録はそれ以上。眠くなる前に、風土記が全国ぶん読んでおきました。あなたの宿題は、まちを選ぶことだけ。
+        予算書は数百頁、会議録はそれ以上。眠くなる前に、風土記が読んでおきました。あなたの宿題は、まちを選ぶことだけ。
       </p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="まちを選ぶと分かること">
         {KNOWS.map(({ icon: Icon, text }) => (
