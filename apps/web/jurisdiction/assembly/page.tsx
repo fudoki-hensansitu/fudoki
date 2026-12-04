@@ -129,7 +129,7 @@ const DIRECTION = {
 } as const
 
 /**
- * 1つの束の論点の札。見出し・論点の数・分野の傾向・札を縦一列に置く。札は先頭から STEP ずつ描き、束を変えたら key で数え直す
+ * 1つの束の論点の札。見出し・分野の傾向・札を縦一列に置く（論点の数は出さない、12-04 yuito）。札は先頭から STEP ずつ描き、束を変えたら key で数え直す
  */
 function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
   const [n, setN] = React.useState(STEP)
@@ -140,7 +140,6 @@ function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; tre
           <Title size="h3" id={`group-${group.id}`} className="inline-flex items-center gap-2 [&_svg]:size-5 [&_svg]:text-primary">
             {group.icon}
             {group.name}
-            <span className="text-base font-normal tabular-nums text-muted-foreground">{group.topics.length}</span>
           </Title>
           {group.trend ? <p className="text-base leading-relaxed text-muted-foreground">{group.trend}</p> : null}
         </div>
