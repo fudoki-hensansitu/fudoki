@@ -46,7 +46,7 @@ const dateLabel = (d: string) => {
 }
 
 /** 論点の束。傾向の2つ（関心が集まっている・落ち着いてきた）を先に、その後に分野を並べる。傾向の束の論点は分野の束にも出る */
-type Group = { id: string; name: string; icon: React.ReactNode; topics: AssemblyTopic[]; trend?: string }
+type Group = { id: string; name: string; icon: React.ReactNode; topics: AssemblyTopic[]; trend?: string; direction?: keyof typeof DIRECTION }
 
 export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields: fieldTrends }: AssemblyProps) {
   const ask = React.useRef<AskHandle | null>(null)
@@ -63,7 +63,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
     const directions = (['rising', 'settling'] as const).map((d) => {
       const { group: name, Icon } = DIRECTION[d]
       const ids = new Set((trend?.items ?? []).filter((i) => i.direction === d).map((i) => i.topic.topic_id))
-      return { id: d, name, icon: <Icon className="size-4" aria-hidden="true" />, topics: [...ids].flatMap((id) => byId.get(id) ?? []) }
+      return { id: d, name, icon: <Icon className="size-4" aria-hidden="true" />, topics: [...ids].flatMap((id) => byId.get(id) ?? []), direction: d }
     })
     const fields = FRAMES.map((f) => ({ id: f.id, name: f.name, icon: <FieldIcon id={f.id} className="size-4" />, topics: topics.filter((t) => fieldOf(t) === f.id), trend: fieldTrendOf.get(f.id) }))
     return [...directions, ...fields].filter((g) => g.topics.length)
@@ -94,7 +94,8 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
                 <Title size="h2" id="topics-title">議会の論点</Title>
                 {trend ? <p className="text-base leading-relaxed">{trend.lead}</p> : null}
               </div>
-              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={group ? [group.id] : []} onValueChange={(v) => { if (v[0]) setPicked(v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
+              {/* チップは傾向の束と分野の束を切り替える。分野だけの切り替えではないので、届く名前を束にする */}
+              <ToggleGroup aria-label="論点のまとまり" variant="chip" size="chip" value={group ? [group.id] : []} onValueChange={(v) => { if (v[0]) setPicked(v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
                 {groups.map((g) => (
                   <ToggleGroupItem key={g.id} value={g.id}>
                     {g.icon}
@@ -116,10 +117,13 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
   )
 }
 
-/** 傾向の向きの印。札の頭に付け、急上昇か落ち着いているかだけを出す */
+/**
+ * 傾向の向き。札の頭には短い label の印を付け、パネルと束の見出しには group を出す（文はどちらも関心が集まっている・落ち着いてきたを前提に書かれている）。
+ * 色はデータの面の token だけで塗る（DESIGN.md。絵の色 --ai はデータの面に使わない）。集まっている方を青丹で強め、落ち着いた方は地の文の色に寄せる
+ */
 const DIRECTION = {
   rising: { label: '急上昇', group: '関心が集まっている', Icon: TrendUpIcon, className: 'text-primary' },
-  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, className: 'text-(--ai)' },
+  settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, className: 'text-muted-foreground' },
 } as const
 
 /**
@@ -131,7 +135,8 @@ function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; tre
     <>
       <section aria-labelledby={`group-${group.id}`} className={cn(COLUMN, 'flex flex-col pt-2')}>
         <div className="flex flex-col gap-2 border-b pb-4">
-          <Title size="h3" id={`group-${group.id}`} className="inline-flex items-center gap-2 [&_svg]:size-5 [&_svg]:text-primary">
+          {/* 束の見出しのアイコンは、傾向の束なら札の印と同じ色にする（同じ意味を同じ色に） */}
+          <Title size="h3" id={`group-${group.id}`} className={cn('inline-flex items-center gap-2 [&_svg]:size-5', group.direction ? DIRECTION[group.direction].className : '[&_svg]:text-primary')}>
             {group.icon}
             {group.name}
           </Title>
@@ -161,11 +166,11 @@ function TopicCard({ topic, direction, scale, active, onOpen }: { topic: Assembl
 
 /**
  * 札の下の2つの図: 発言の割合（年度ごとの棒）と取り上げた議員（定数の席の点）。
- * 2つのラベルは上端でそろえ、席の点は小さく固定して左の棒より重く見せない
+ * 2つのラベルは上端でそろえ、席の点は小さく固定して左の棒より重く見せない。幅の狭い画面では2列に収まらない（12px の点を10列並べると156px 要る）ので縦に積む
  */
 function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
   return (
-    <div className="grid grid-cols-2 items-start gap-6 pt-1">
+    <div className="grid grid-cols-2 items-start gap-6 pt-1 @max-sm:grid-cols-1">
       <div className="flex flex-col gap-2">
         <span className="text-xs text-muted-foreground">発言の割合</span>
         <div className="flex h-16 items-end gap-2">
@@ -250,7 +255,7 @@ function TopicPanel({ topic, trend, scale, onClose, onAsk }: { topic: AssemblyTo
       <Figures topic={topic} scale={scale} />
       {trend ? (
         <section aria-labelledby="topic-trend-title" className="flex flex-col gap-1">
-          <Title size="h3" id="topic-trend-title">{DIRECTION[trend.direction].label}</Title>
+          <Title size="h3" id="topic-trend-title">{DIRECTION[trend.direction].group}</Title>
           <p className="text-base leading-relaxed">{trend.body}</p>
           <p className="text-sm text-muted-foreground">風土記の見立て（AI が書いた推測）</p>
         </section>
