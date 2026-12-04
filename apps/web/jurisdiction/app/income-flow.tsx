@@ -137,10 +137,10 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
 function Stat({ tone, word, sub, yen, per }: { tone: 'in' | 'out'; word: string; sub: string; yen: number; per: { label: string; yen: number } | null }) {
   const big = cn(titleVariants({ size: 'h1' }), 'block leading-tight', tone === 'in' ? 'text-(--kincha-ink)' : 'text-primary')
   return (
-    <div className="rounded-2xl bg-card px-4 py-4 sm:px-5 sm:py-4">
+    <div className="min-w-0 rounded-2xl bg-card px-4 py-4 sm:px-5 sm:py-4">
       <p className="text-sm text-muted-foreground">{word}</p>
-      {/* 総額と1人あたりは同じ大きさ・同じ見出しの付け方で並べる（狭い幅は上下） */}
-      <div className="mt-1 flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-end">
+      {/* 総額と1人あたりは同じ大きさ・同じ見出しの付け方で並べる。札の幅に収まらなければ折り返して上下にする（会話の欄のように画面より狭い所でも札からはみ出さない） */}
+      <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-1">
         <span className="flex flex-col">
           <span className="text-xs text-muted-foreground">{sub}</span>
           <Amt yen={yen} className={big} />
