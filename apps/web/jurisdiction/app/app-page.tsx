@@ -1104,6 +1104,14 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         </div>
       </div>
       <nav aria-label="まちのことを見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-5">
+        {/* 議会は会議録から束ねた論点の頁。まちの物事を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md）。予算より前に置く（2026-12-04 yuito「議会は予算よりも前に配置してほしい」） */}
+        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
+          <CardContent className="flex flex-col items-start gap-1">
+            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <CardTitle size="headline" as="span">議会</CardTitle>
+            <span className="text-xs text-muted-foreground">議会で話されていること</span>
+          </CardContent>
+        </Card>
         {doors.map(({ key, sub, year: y }) => {
           const t = TABS.find((x) => x.key === key)!
           return (
@@ -1116,14 +1124,6 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
             </Card>
           )
         })}
-        {/* 議会は会議録から束ねた論点の頁。まちの物事を誰が・何を気にして決めているか（docs/prd/assembly-topics/dd.md） */}
-        <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
-          <CardContent className="flex flex-col items-start gap-1">
-            <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-            <CardTitle size="headline" as="span">議会</CardTitle>
-            <span className="text-xs text-muted-foreground">議会で話されていること</span>
-          </CardContent>
-        </Card>
       </nav>
     </section>
   )

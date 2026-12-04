@@ -21,6 +21,7 @@ sidebar:
 | tool | 使いどころ |
 | --- | --- |
 | `list_jurisdictions` | 自治体の名前・6桁のコード・都道府県を返す |
+| `list_assembly_meetings`・`get_assembly_meeting`・`list_assembly_members` | 議会の会議録を返す。会議の一覧、会議と発言（印字のまま。問いと答弁の対応は持たない）、議員の名前。収録している自治体は一部 |
 | `list_expenditures` | 収録している歳出の資料（年度・資料区分・会計）と、その総額・分野の額を返す |
 | `search_expenditure_subjects` | 科目（款・項・目）を自治体・年度・段・COFOG などで絞って一覧する |
 | `search_expenditure_details` | 科目の下の内訳（事業・節）を分け方・所管課などで絞って一覧する |
@@ -28,7 +29,6 @@ sidebar:
 | `get_revenue`・`search_revenue_subjects`・`search_revenue_details`・`get_revenue_line` | 歳入を返す。`get_revenue` は会計ごとの款と区分、`search_revenue_subjects`・`get_revenue_line` は款・項・目を歳出の科目と同じ形で、`search_revenue_details` は目の下の節を歳出の内訳と同じ形で返す |
 | `list_evaluations`・`get_evaluation`・`get_evaluation_sheet`・`search_evaluation_sheets` | 収録した事業評価の年度と、評価シート・指標を返す（[事業評価と事業](/evaluations)） |
 | `get_project`・`search_projects` | 予算書・決算書の事業を年度をまたいでつないだものを返す（[事業評価と事業](/evaluations)） |
-| `list_assembly_meetings`・`get_assembly_meeting`・`list_assembly_members` | 議会の会議録を返す。会議の一覧、会議と発言（印字のまま。問いと答弁の対応は持たない）、議員の名前。収録している自治体は一部 |
 
 ## 使えないことと上限
 
