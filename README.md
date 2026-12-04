@@ -1,7 +1,7 @@
 <img src="docs/brand/cover.jpg" alt="風土記 — 諸国の使いが巻物の報告を役人に差し出す墨絵" width="640">
 
 [![verify-apps](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml) [![verify-pipeline](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml)
-[![License: MIT (code)](https://img.shields.io/badge/license-MIT%20(code)-blue)](#license)
+[![License: PolyForm Noncommercial (code)](https://img.shields.io/badge/license-PolyForm%20Noncommercial%20(code)-blue)](#license)
 
 [ドキュメント](https://docs.fudoki.dev/) · [MCP で使う](https://docs.fudoki.dev/mcp) · [REST で使う](https://docs.fudoki.dev/rest) · [データの読み方](https://docs.fudoki.dev/data)
 
@@ -55,6 +55,7 @@ bun run test
 
 | 層 | 誰のものか | ライセンス |
 |---|---|---|
-| コード（`pipeline/` `packages/` `apps/`） | 風土記 | [MIT](LICENSE) |
+| コード（`pipeline/` `packages/` `apps/`） | 風土記 | [PolyForm Noncommercial 1.0.0](LICENSE)。商用で使うときは [support@fudoki.dev](mailto:support@fudoki.dev) に別のライセンスを問い合わせる |
+| plugin（`plugins/fudoki/`） | 風土記 | [MIT](plugins/fudoki/LICENSE) |
 | 風土記の判断（COFOG 分類列・科目や事業名の対応） | 風土記 | 配布物の descriptor で列ごとに宣言する（CC BY 4.0 の予定） |
 | 出典・取り込み表・配布明細の出典由来の列 | **各自治体** | 各出典の利用条件 |
