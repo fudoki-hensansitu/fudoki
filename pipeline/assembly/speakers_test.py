@@ -44,6 +44,9 @@ class SplitTest(unittest.TestCase):
 
     def test_role_only(self):
         self.assertEqual(split('（財政課長）', '', ('role_only',), frozenset()), ('role_only', '財政課長', None))
+        self.assertEqual(split('都市整備部参事［道路担当］', '', ('role_only',), frozenset()), ('role_only', '都市整備部参事［道路担当］', None))
+        # 姓だけの印字を役職にしない（止める）
+        self.assertIsNone(split('廣瀬', '', ('role_only',), frozenset()))
 
     def test_rules_in_order(self):
         rules = ('role_paren_name', 'role_only')

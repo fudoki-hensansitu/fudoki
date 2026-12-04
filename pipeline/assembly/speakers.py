@@ -31,6 +31,8 @@ RULES = ('role_paren_name', 'name_space_role', 'name_role', 'role_only')
 ROLE_NOTE = re.compile(r'(参事|兼務|心得|事務取扱|取扱|代理|担当|事務代理)$')
 # 出席説明員の欄の役職の語尾。これで終わる2字以上の語を役職として拾う
 ROLE_TAIL = re.compile(r'(長|参事|監|官|理事|主幹|幹事|書記|委員)$')
+# `role_only` の役職の語尾
+ROLE_END = re.compile(r'(長|参事|主事|監|官|理事|主幹|幹事|書記|委員|管理者|代理者|参考人|公述人)$')
 HONORIFIC = re.compile(r'(君|さん|議員)$')
 MAX_NAME = 10  # 名前の長さの上限（「ブランシャー明日香」は9字）
 
@@ -99,7 +101,9 @@ def name_role(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str
 
 
 def role_only(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str | None] | None:
-    return unwrap(label), None
+    role = unwrap(label)
+    # 役職で終わらない印字（「廣瀬」）は名前かもしれないので分けない（止める）
+    return (role, None) if ROLE_END.search(re.sub(r'(（[^（）]*）|［[^［］]*］)+$', '', role)) else None
 
 
 SPLITTERS: dict[str, Callable[[str, str, frozenset[str]], tuple[str, str | None] | None]] = {
