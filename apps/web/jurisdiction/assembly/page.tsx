@@ -80,7 +80,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
         ) : (
           <>
             <section aria-labelledby="topics-title" className="flex flex-col gap-4">
-              {/* 論点の欄は頁の中央の1列（COLUMN）に寄せる。チップの帯は幅いっぱいに敷き、チップの頭だけ列にそろえる */}
+              {/* 論点の欄は頁の中央の1列（COLUMN）に寄せる。チップの帯は画面の幅いっぱい（@container の幅）に敷いて画面の端で切れるようにし、チップの頭だけ列にそろえる */}
               <div className={cn(COLUMN, 'flex flex-col gap-4')}>
                 <Title size="h2" id="topics-title">議会の論点</Title>
                 {trend ? (
@@ -90,7 +90,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
                   </div>
                 ) : null}
               </div>
-              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-auto rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 -mx-4 flex gap-2 overflow-x-auto glass px-[max(16px,calc((100%-720px)/2+16px))] py-2 [scrollbar-width:none]">
+              <ToggleGroup aria-label="分野" variant="chip" size="chip" value={[field ?? ALL]} onValueChange={(v) => { if (v[0]) setField(v[0] === ALL ? null : v[0]) }} className="w-[100cqw] rounded-none sticky top-[calc(var(--site-header)+52px)] z-10 mx-[calc(50%-50cqw)] flex gap-2 overflow-x-auto glass px-[max(16px,calc((100cqw-720px)/2))] py-2 [scrollbar-width:none]">
                 <ToggleGroupItem value={ALL}>すべて</ToggleGroupItem>
                 {fields.map((f) => (
                   <ToggleGroupItem key={f.id} value={f.id}>
