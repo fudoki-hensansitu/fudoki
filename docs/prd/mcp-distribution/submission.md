@@ -27,7 +27,7 @@ support/privacy/terms の項目調査・本番設定との照合・運用方針�
 
 Anthropic MCP Directory の英語掲載文案（MCP connector 用。Plugin bundle・OpenAI の別申請とは区別する。2026-10-28 のレビュー対応としてローカルで準備。公開反映・申請画面の更新・審査担当への返信は未実施）:
 
-> Search Japanese municipal initial-budget and settlement expenditure data down to individual projects. Check which fiscal years, document kinds and accounts are covered, compare spending on consistent terms, and inspect breakdowns and sources. For covered municipalities and years, also read project evaluation sheets (grades and indicators) and budget proposal measures, each with its source document and page. COFOG classifications are judgments made by 風土記 and include provisional classifications. Access is read-only and requires no authentication. Individual transactions, revenue data and write operations are not supported. On clients supporting MCP Apps, expenditure search results and node breakdowns can be shown as tables and charts.
+> Search Japanese municipal initial-budget and settlement expenditure data down to individual projects. Check which fiscal years, document kinds and accounts are covered, compare spending on consistent terms, and inspect breakdowns and sources. For covered municipalities and years, also read project evaluation sheets (grades and indicators) and budget proposal measures, each with its source document and page. COFOG classifications are judgments made by 風土記 and include provisional classifications. Access is read-only and requires no authentication. Individual transactions, revenue data and write operations are not supported.
 
 日本語の併記案:
 
