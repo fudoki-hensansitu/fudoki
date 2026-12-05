@@ -142,8 +142,8 @@ class Voices:
             while take < len(fields) and ''.join(fields[:take]).count('（') > ''.join(fields[:take]).count('）'):
                 take += 1
             # 役職の欄が無い杉並でも、参考人などは名前と役職を空白で分ける（「◎廣瀬　参考人　　皆様、」「◎渡辺　副区長　　では、」）。
-            # 印字と本文の間は全角の空白2つ（空の欄が挟まる）が既定だが、1つでも同じように分ける
-            if not self.role_field and take == 1 and len(fields) > 2 and NAMED_ROLE.fullmatch(fields[1]):
+            # 印字と本文の間の全角の空白は2つ（空の欄が挟まる）が既定で、1つでも、本文が次の行から始まっても同じように分ける
+            if not self.role_field and take == 1 and len(fields) > 1 and NAMED_ROLE.fullmatch(fields[1]):
                 take = 2
             # 印字と本文の間に空白が無い（「○議長（木梨もりよし議員）御静粛に」）
             if take == 1 and (glued := GLUED.match(fields[0])):
