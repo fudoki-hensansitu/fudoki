@@ -291,7 +291,11 @@ def main() -> int:
                 members[name] = new_members[name] = member
 
     parsed, skipped = parse_all(source, pages, members)
-    changed = [p for p in parsed if not (p[3] and state.meetings.get(p[0]) == p[1].content_hash)]
+    # 頁が同じでも、読み方が変わって印字か区分が D1 と違う会議は入れ替える（--reparse が書かずに出す会議）
+    same_page = {m.meeting_id for i, m, _, replace in parsed if replace and state.meetings.get(i) == m.content_hash}
+    current = read_speakers(d1, sorted(same_page))
+    changed = [p for p in parsed if p[1].meeting_id not in same_page
+               or [(s.speaker_label, s.speaker_kind) for s in p[2]] != [r[:2] for r in current.get(p[1].meeting_id, [])]]
     unchanged = len(parsed) - len(changed)
     if not split_speakers(source, changed, state.roles):
         return 1

@@ -32,6 +32,8 @@ MARKS = '○◆◎△◇□■●▲'
 CHAIR_MEMBER_OFFICIAL = {'○': 'chair', '◆': 'member', '◎': 'official'}
 # 閉じた時刻の後ろは議案説明資料などの添付で、発言ではない
 CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
+NAMED_ROLE = re.compile(r'参考人|公述人|副区長|理事')
+GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
 
 
 @dataclass
@@ -139,6 +141,13 @@ class Voices:
             take = 1
             while take < len(fields) and ''.join(fields[:take]).count('（') > ''.join(fields[:take]).count('）'):
                 take += 1
+            # 役職の欄が無い杉並でも、参考人などは名前と役職を空白で分ける（「◎廣瀬　参考人　　皆様、」「◎渡辺　副区長　　では、」）。
+            # 印字と本文の間の全角の空白は2つ（空の欄が挟まる）が既定で、1つでも、本文が次の行から始まっても同じように分ける
+            if not self.role_field and take == 1 and len(fields) > 1 and NAMED_ROLE.fullmatch(fields[1]):
+                take = 2
+            # 印字と本文の間に空白が無い（「○議長（木梨もりよし議員）御静粛に」）
+            if take == 1 and (glued := GLUED.match(fields[0])):
+                fields[0:1] = [glued.group(1), glued.group(2)]
             if self.role_field and take < len(fields) and not ''.join(fields[:take]).endswith('）'):
                 take += 1
             printed = '　'.join(fields[:take])
@@ -176,9 +185,9 @@ class Voices:
 
 
 VOICES = [
-    # 本会議「区長（岸本聡子）」、委員会「副区長（渡辺）」「都市整備部長」
+    # 本会議「区長（岸本聡子）」、委員会「副区長（渡辺）」「廣瀬　参考人」「都市整備部長」
     Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
-           Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'role_only')), CHAIR_MEMBER_OFFICIAL),
+           Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'name_space_role', 'role_only')), CHAIR_MEMBER_OFFICIAL),
     # 「◎山戸　保健福祉政策部長」
     Voices('131121', 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe',
            Speakers(plenary=('name_space_role',), committee=('name_space_role',)), CHAIR_MEMBER_OFFICIAL,
