@@ -527,8 +527,10 @@ def _leading_amount(glyph: Glyph) -> Glyph:
     return Glyph(found.group(1), glyph.x0, glyph.y0, glyph.x0 + len(found.group(1)) * width, glyph.y1, glyph.page, glyph.offset)
 
 
-# Headings of an amount column that sort by source of funds: names of items as well (`保険料` under `通信運搬費`).
-FUNDING_HEADINGS = {'その他', '一般会計繰入金', '一般財源', '国庫支出金', '国都支出金', '都支出金', '地方債', '市債', '保険料'}
+# Headings of an amount column that sort by source of funds: names of items as well (`保険料` under `通信運搬費`,
+# `介護保険料` under `生活扶助費`, 131091).
+FUNDING_HEADINGS = {'その他', '一般会計繰入金', '一般財源', '国庫支出金', '国都支出金', '都支出金', '地方債', '市債', '保険料',
+                    '介護保険料', '国民健康保険料', '支払基金交付金'}
 
 
 def is_amount_kind(label: str) -> bool:
