@@ -1,5 +1,6 @@
 import sqlite3
 import unittest
+import unittest.mock
 
 from serving import contract, sync_d1
 from serving.contract_test import migrated
@@ -557,6 +558,15 @@ class SnapshotSyncTest(SyncTest):
         self.assertFalse([m for m in messages if '写しと比べた' in m], messages)
         self.assert_same()
         self.assert_snapshot_matches_d1()
+
+
+class MainTest(unittest.TestCase):
+    def test_arguments_parse(self):
+        # 引数の既定値が消えた名前を指すと、本番の同期が build の後に落ちる（#1153 で contract.WAREHOUSE を失った）
+        with self.assertRaises(SystemExit) as raised, unittest.mock.patch('sys.argv', ['sync_d1', '--help']), \
+                unittest.mock.patch('sys.stdout'):
+            sync_d1.main()
+        self.assertEqual(raised.exception.code, 0)
 
 
 if __name__ == '__main__':
