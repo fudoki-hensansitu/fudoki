@@ -59,6 +59,7 @@ import duckdb
 
 from serving import contract
 
+WAREHOUSE = contract.PIPELINE / '.build/warehouse.duckdb'
 LOCAL_PERSIST_TO = contract.PIPELINE.parent / 'apps/api/.cloudflare/state'
 LOCAL_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
 
@@ -888,7 +889,7 @@ def main() -> int:
     parser.add_argument('--database-id', help='D1 の database id（--local なら省略可）')
     parser.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く。リモートには触れない')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
-    parser.add_argument('--warehouse', type=Path, default=contract.WAREHOUSE)
+    parser.add_argument('--warehouse', type=Path, default=WAREHOUSE)
     parser.add_argument('--jurisdiction', action='append', metavar='自治体コード',
                         help='その自治体の行だけを差分で書く（複数指定可）。他の自治体の行には触れない。省略は全件')
     parser.add_argument('--dry-run', action='store_true', help='書かずに、書く予定の行数を出す（D1 を指定すれば D1 を読んで差分を数える）')
