@@ -20,13 +20,13 @@ const fillButton = 'inline-flex items-center gap-2 rounded-full bg-brand-fill px
 const textLink = 'inline-flex items-center gap-1 text-base font-medium text-primary underline-offset-4 hover:underline'
 
 /** 写せる1行。押すと中身をクリップボードに写し、少しの間だけ印を変える */
-function CopyLine({ text, prompt, className }: { text: string; prompt?: string; className?: string }) {
+function CopyLine({ text, prompt, wrap, className }: { text: string; prompt?: string; wrap?: boolean; className?: string }) {
   const [copied, setCopied] = React.useState(false)
   const copy = () => {
     void navigator.clipboard?.writeText(text).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
-    })
+    }, () => {})
   }
   return (
     <div className={cn('flex items-center gap-3 rounded-2xl bg-background py-2 pr-2 pl-4 text-left text-foreground shadow-(--shadow-pill)', className)}>
@@ -35,7 +35,8 @@ function CopyLine({ text, prompt, className }: { text: string; prompt?: string; 
           {prompt}
         </span>
       )}
-      <code className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{text}</code>
+      {/* 文の1行は折り返して全部見せ、コマンドは1行のまま横に送る（送れるようにキーボードでも触れる） */}
+      {wrap ? <code className="min-w-0 flex-1 font-mono text-sm break-all">{text}</code> : <code tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{text}</code>}
       <button type="button" onClick={copy} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-card hover:text-foreground motion-reduce:transition-none" aria-label={copied ? '写しました' : '写す'}>
         {copied ? <CheckIcon className="size-5 text-primary" aria-hidden="true" /> : <CopyIcon className="size-5" aria-hidden="true" />}
       </button>
@@ -71,7 +72,7 @@ const STATS = [
 
 /** つなぎ方。monid の「Skill / MCP / CLI」に当たる */
 const WAYS = [
-  { icon: ChatTextIcon, title: 'ひとこと', body: 'エージェントのチャットに1行。', line: HANDOFF, href: DOCS },
+  { icon: ChatTextIcon, title: 'ひとこと', body: 'Claude Code・Codex・Cursor のチャットに1行。', line: HANDOFF, href: DOCS },
   { icon: PlugsConnectedIcon, title: 'MCP', body: 'リモートの MCP サーバーを追加。', line: MCP_URL, href: `${DOCS}/mcp` },
   { icon: BracketsCurlyIcon, title: 'REST', body: 'ターミナルから、そのまま。', line: 'curl https://api.fudoki.dev/v1/jurisdictions', prompt: '$', href: `${DOCS}/rest` },
 ] as const
@@ -116,8 +117,15 @@ export function ApiHome() {
         </Title>
         <div className="mx-auto mt-10 max-w-xl">
           <p className="text-base font-medium">これをエージェントに渡すだけ！</p>
-          <CopyLine text={HANDOFF} className="mt-3" />
-          <p className="mt-3 text-sm">あとは、エージェントにおまかせ。</p>
+          <CopyLine text={HANDOFF} wrap className="mt-3" />
+          {/* 一言で済むのは MCP を自分で足せるエージェントだけ。アプリは設定から足すので手順へ送る */}
+          <p className="mt-3 text-sm">
+            Claude Code・Codex・Cursor なら、あとはおまかせ。ChatGPT・Claude のアプリは
+            <a href={DOCS} target="_blank" rel="noopener" className="underline underline-offset-4">
+              設定から
+            </a>
+            。
+          </p>
         </div>
       </header>
 
@@ -171,7 +179,7 @@ export function ApiHome() {
           PDF を読ませるのは、やめました。
         </Title>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed">エージェントが受け取るのは、出典つきの JSON だけ。</p>
-        <ul className="mx-auto mt-12 grid max-w-4xl gap-8 sm:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-3">
           {STATS.map(({ value, note }) => (
             <li key={value}>
               <Title size="display" as="p">
@@ -200,7 +208,7 @@ export function ApiHome() {
               </Title>
               <p className="mt-1 text-base text-muted-foreground">{w.body}</p>
               <div className="mt-6 md:mt-auto md:pt-6">
-                <CopyLine text={w.line} prompt={'prompt' in w ? w.prompt : undefined} />
+                <CopyLine text={w.line} prompt={'prompt' in w ? w.prompt : undefined} wrap={w.line === HANDOFF} />
                 <a href={w.href} target="_blank" rel="noopener" className={cn(textLink, 'mt-4')}>
                   手順
                   <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -217,7 +225,7 @@ export function ApiHome() {
           まちのことは、エージェントに調べさせよう。
         </Title>
         <p className="mt-4 text-base">登録なし・API key なし・無料ではじめる。</p>
-        <CopyLine text={HANDOFF} className="mx-auto mt-8 max-w-xl" />
+        <CopyLine text={HANDOFF} wrap className="mx-auto mt-8 max-w-xl" />
         <a className={cn(fillButton, 'mt-8')} href={DOCS} target="_blank" rel="noopener">
           はじめる
           <ArrowRightIcon className="size-4" aria-hidden="true" />
