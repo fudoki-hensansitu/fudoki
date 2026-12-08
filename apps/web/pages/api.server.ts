@@ -1,8 +1,8 @@
 // fudoki API プラットフォームの home（/api）。本文は landing/api.tsx が描く
 import { defineHandler, defineHead } from 'void'
 
-const TITLE = 'fudoki API プラットフォーム｜次の読み手は、AI。'
-const DESCRIPTION = 'まちの予算・決算・事業・議会の記録を、全国同じ形・出典つきで。AI エージェントがそのまま読める MCP と REST で配っています。登録なし・API key なし・無料。'
+const TITLE = 'fudoki API プラットフォーム｜あなたのエージェントを、全国のまちの記録に。'
+const DESCRIPTION = '予算書も会議録も、エージェントの tool に。全国のまちの予算・決算・事業・議会の記録を、出典つきの JSON で。MCP の URL を渡すだけ。登録なし・API key なし・無料。'
 const SERVICE = {
   '@context': 'https://schema.org',
   '@type': 'WebAPI',
