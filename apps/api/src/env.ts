@@ -5,4 +5,5 @@ export interface Env {
   DB: Db
   FREE_TIER?: CounterNamespace
   GA_API_SECRET?: string
+  API_CALLER_KEY?: string
 }

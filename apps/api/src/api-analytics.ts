@@ -14,15 +14,15 @@ export interface ApiCall {
 
 const short = (s: string) => s.slice(0, 100)
 
-async function clientId(caller: string, secret: string): Promise<string> {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+async function clientId(caller: string, callerKey: string): Promise<string> {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(callerKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
   const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(caller)))
   return [...mac.slice(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-export async function gaPayload(call: ApiCall, secret: string) {
+export async function gaPayload(call: ApiCall, callerKey: string) {
   return {
-    client_id: await clientId(call.caller, secret),
+    client_id: await clientId(call.caller, callerKey),
     ...(call.country && /^[A-Z]{2}$/.test(call.country) ? { user_location: { country_id: call.country } } : {}),
     events: [
       {
@@ -41,11 +41,17 @@ export async function gaPayload(call: ApiCall, secret: string) {
   }
 }
 
-export async function sendApiCall(call: ApiCall, secret: string | undefined, fetcher: typeof fetch = fetch): Promise<void> {
-  if (!secret) return
+export interface AnalyticsKeys {
+  apiSecret?: string
+  callerKey?: string
+}
+
+export async function sendApiCall(call: ApiCall, keys: AnalyticsKeys, fetcher: typeof fetch = fetch): Promise<void> {
+  const { apiSecret, callerKey } = keys
+  if (!apiSecret || !callerKey || apiSecret === callerKey) return
   try {
-    const url = `${ENDPOINT}?measurement_id=${GA_MEASUREMENT_ID}&api_secret=${encodeURIComponent(secret)}`
-    const res = await fetcher(url, { method: 'POST', body: JSON.stringify(await gaPayload(call, secret)) })
+    const url = `${ENDPOINT}?measurement_id=${GA_MEASUREMENT_ID}&api_secret=${encodeURIComponent(apiSecret)}`
+    const res = await fetcher(url, { method: 'POST', body: JSON.stringify(await gaPayload(call, callerKey)) })
     if (!res.ok) console.error(`GA4 への送信に失敗: ${res.status}`)
   } catch (e) {
     console.error(e)

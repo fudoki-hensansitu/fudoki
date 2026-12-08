@@ -156,11 +156,25 @@ describe('GA4 への記録', () => {
     expect(payload.user_location).toEqual({ country_id: 'JP' })
   })
 
-  test('api secret が無ければ送らない', async () => {
-    let sent = 0
-    await sendApiCall(call, undefined, (async () => (sent++, new Response())) as unknown as typeof fetch)
-    expect(sent).toBe(0)
-    await sendApiCall(call, 'secret', (async () => (sent++, new Response())) as unknown as typeof fetch)
-    expect(sent).toBe(1)
+  test('api secret と hash の鍵が揃い、別の値のときだけ送る', async () => {
+    const sentUrls: string[] = []
+    const fetcher = (async (url: string) => (sentUrls.push(url), new Response())) as unknown as typeof fetch
+    await sendApiCall(call, {}, fetcher)
+    await sendApiCall(call, { apiSecret: 'ga' }, fetcher)
+    await sendApiCall(call, { callerKey: 'key' }, fetcher)
+    await sendApiCall(call, { apiSecret: 'same', callerKey: 'same' }, fetcher)
+    expect(sentUrls).toHaveLength(0)
+    await sendApiCall(call, { apiSecret: 'ga', callerKey: 'key' }, fetcher)
+    expect(sentUrls).toHaveLength(1)
+    expect(sentUrls[0]).toContain('api_secret=ga')
+    expect(sentUrls[0]).not.toContain('key')
+  })
+
+  test('hash の鍵は Google に送る api secret とは別の値を使う', async () => {
+    let body = ''
+    const fetcher = (async (_url: string, init: RequestInit) => ((body = String(init.body)), new Response())) as unknown as typeof fetch
+    await sendApiCall(call, { apiSecret: 'ga', callerKey: 'key' }, fetcher)
+    expect(JSON.parse(body).client_id).toBe((await gaPayload(call, 'key')).client_id)
+    expect(JSON.parse(body).client_id).not.toBe((await gaPayload(call, 'ga')).client_id)
   })
 })

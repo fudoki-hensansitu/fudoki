@@ -235,7 +235,7 @@ export function createApp() {
           caller,
           day: jstDay(now).day,
         },
-        c.env.GA_API_SECRET
+        { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
       )
     )
   })
