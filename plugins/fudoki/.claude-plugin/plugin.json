@@ -1,7 +1,7 @@
 {
   "name": "fudoki",
-  "version": "0.6.0",
-  "description": "Search Japanese municipal expenditure budgets and settlements at project level. Check coverage and sources before comparing or aggregating amounts. For covered municipalities, also read project evaluation sheets and budget proposal measures.",
+  "version": "0.7.0",
+  "description": "Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents. Read revenue in the same budgets and settlements by subject. For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page. Follow projects across fiscal years, including when they started and ended. Read council meeting minutes speech by speech and the members named in them.",
   "author": {
     "name": "風土記",
     "email": "support@fudoki.dev"

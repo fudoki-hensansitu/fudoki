@@ -43,10 +43,10 @@
 
 ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の束。利用者向けの導入・更新は docs の connect の頁。
 
-- 中身を変えて配るときは `plugins/fudoki/plugin.json` と `.claude-plugin/plugin.json` の version を同時に上げる。Claude は main の定期チェックか portal の「Check for new commits」で取り込む
+- `plugins/fudoki/plugin.json`・`plugins/fudoki/.claude-plugin/plugin.json`・`.claude-plugin/marketplace.json`・`.cursor-plugin/marketplace.json` は `apps/api/plugin.ts` から `bun run --cwd apps/api plugin` で生成し、手で直さない。説明は MCP の tool から組み立て、説明に無い tool があると生成と test が落ちる。中身を変えて配るときは `plugin.ts` の version を上げる。Claude は main の定期チェックか portal の「Check for new commits」で取り込む
 - MCP の tool 定義を変えたら、ChatGPT の app 設定で「ツールを更新」を押す。押さないと旧い tool 定義のまま動く
 - 公式ディレクトリの申請元 repo は後から変えられない。repo を移したら申請を出し直す
-- OpenAI の提出画面は review の test case を positive ちょうど5件・negative ちょうど3件で求める。Claude の custom connector をつなぎ直すと、提出画面の掲載名と認証の選択が初期値に戻るので、提出前に見直す
+- Claude の custom connector をつなぎ直すと、提出画面の掲載名と認証の選択が初期値に戻るので、提出前に見直す
 - connector の allowed link URIs に自治体（第三者）のドメインを入れない
 
 ## samples（`apps/samples`）
