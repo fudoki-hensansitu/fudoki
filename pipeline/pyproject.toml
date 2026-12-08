@@ -10,7 +10,7 @@ dependencies = [
     "certifi==2026.11.20",
     "dbt-core==1.12.7",
     "dbt-duckdb==1.11.1",
-    "duckdb==2.0.0",
+    "duckdb==2.0.1",
     "jsonschema==4.26.0",
     "numpy==2.3.5",
     "pdfplumber==0.11.10",
