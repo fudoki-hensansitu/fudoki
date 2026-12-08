@@ -6,7 +6,7 @@
     "test": "bun test source_selection ingestion/selection.test.ts && bun source_selection/check.ts && bun run ingestion:check && bun run test:python",
     "lint": "bun verify/boundaries.ts && bun verify/python.ts && bun verify/fiscal_csv_breakdown.ts && bun run lint:comments && uv run python verify/comments.py",
     "lint:comments": "cd .. && oxlint -c pipeline/verify/comments/.oxlintrc.json --ignore-pattern '**/skills/shadcn/**' .",
-    "test:python": "uv run python -m unittest discover -s . -p '*_test.py'",
+    "test:python": "uv run python scripts/run_tests.py",
     "ingestion:schema": "uv run python -m ingestion.fiscal.run schema",
     "ingestion:check": "uv run python -m ingestion.fiscal.run check",
     "ingestion:convert": "uv run python -m ingestion.fiscal.run convert",
@@ -25,8 +25,7 @@
     "serving:sync": "uv run python -m serving.sync_d1",
     "publish": "uv run python -m serving.publish",
     "assembly:ingest": "uv run python -m assembly.ingest",
-    "serving:queria": "uv run python -m serving.queria",
-    "test:dbt": "uv run python -m unittest discover -s dbt/scripts -p '*_test.py'"
+    "serving:queria": "uv run python -m serving.queria"
   },
   "dependencies": {
     "@fudoki/fiscal": "workspace:*",
