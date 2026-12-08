@@ -38,7 +38,7 @@ export const loader = defineHandler<Props>(async (c) => {
   const years = j ? appYears(j).map((y) => y.year) : []
   const year = /^\d{4}$/.test(yearText) && years.includes(Number(yearText)) ? Number(yearText) : years[0]
   const og = e && year !== undefined ? { code, name: e.name, year } : undefined
-  return { listed: entries.length > 0, featured, ...(og ? { og } : {}) }
+  return { townListLoaded: entries.length > 0, featured, ...(og ? { og } : {}) }
 })
 
 export const head = defineHead<Props>((_c, props) => {

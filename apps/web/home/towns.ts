@@ -51,7 +51,7 @@ export function useTownSearch(open: boolean, q: string) {
     })
   }
   const entries = page === undefined || (page && page.entries.length === 0 && next !== null) ? undefined : (page?.entries ?? null)
-  return { entries, word: page?.q, hasMore: next !== null, more, moreKey: `${page?.entries.length ?? 0}:${tries}`, retry }
+  return { entries, entriesQuery: page?.q, hasMore: next !== null, more, moreKey: `${page?.entries.length ?? 0}:${tries}`, retry }
 }
 
 export const townOf = (code: string): Promise<MapEntry | undefined | null> =>

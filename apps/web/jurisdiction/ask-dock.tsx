@@ -9,7 +9,8 @@ import { Hint } from '@/components/hint'
 import { reiwa } from './types'
 import { myTownContext } from '../home/towns'
 import { onPageScroll, pageScrollY, scrollPageTo, setSidePanel } from '../nav/page-scroll'
-const DOCK_CLOSE_AFTER = 80
+const DOCK_CLOSE_SCROLL_PX = 80
+const FOCUS_SCROLL_GRACE_MS = 800
 const QUOTE_MAX = 600
 const QUOTE_OPEN_DELAY = 350
 const DRAWER_DRAG_CLOSE = 80
@@ -79,11 +80,11 @@ export interface AskHandle {
   describe: () => string
 }
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, ask = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
+export function AskDock({ name, code, sitekey, year, section, detail, page, askLabel = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
   name: string
   launcher?: boolean
   startOpen?: boolean
-  ask?: string
+  askLabel?: string
   page?: string
   code: string
   sitekey: string
@@ -102,7 +103,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
   const sheet = React.useRef<HTMLDivElement>(null)
   const scroller = React.useRef<HTMLDivElement>(null)
   const anchor = React.useRef(0)
-  const held = React.useRef(false)
+  const pointerHeld = React.useRef(false)
   const cancelReveal = React.useRef(() => {})
   const focusedAt = React.useRef(0)
   const show = React.useCallback(() => {
@@ -120,10 +121,10 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
       setOpen(false)
     }
     const onScroll = (e: Event) => {
-      if (Date.now() - focusedAt.current < 800) { anchor.current = window.scrollY; return }
+      if (Date.now() - focusedAt.current < FOCUS_SCROLL_GRACE_MS) { anchor.current = window.scrollY; return }
       const target = e.target
       if (target === document || target === document.documentElement) {
-        if (Math.abs(window.scrollY - anchor.current) > DOCK_CLOSE_AFTER) close()
+        if (Math.abs(window.scrollY - anchor.current) > DOCK_CLOSE_SCROLL_PX) close()
       } else if (target instanceof Node && !dock.current?.contains(target)) close()
     }
     document.addEventListener('scroll', onScroll, { passive: true, capture: true })
@@ -157,7 +158,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     }
     const onUp = () => reveal()
     const timer = setTimeout(() => {
-      if (held.current) window.addEventListener('pointerup', onUp, { once: true })
+      if (pointerHeld.current) window.addEventListener('pointerup', onUp, { once: true })
       else reveal()
     }, QUOTE_OPEN_DELAY)
     const cancel = () => {
@@ -211,9 +212,9 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
     const mark = () => (lastInput.current = performance.now())
     const press = () => {
       mark()
-      held.current = true
+      pointerHeld.current = true
     }
-    const release = () => (held.current = false)
+    const release = () => (pointerHeld.current = false)
     window.addEventListener('pointerdown', press, true)
     window.addEventListener('pointerup', release, true)
     window.addEventListener('pointercancel', release, true)
@@ -356,7 +357,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
         <div className="mx-auto max-w-[720px]">
           <StartForm
             sitekey={sitekey}
-            placeholder={ask}
+            placeholder={askLabel}
             context={describe}
             onStart={start}
             before={chip}
@@ -372,7 +373,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, ask 
         aria-hidden={hideLauncher}
       >
         <RobotIcon className="size-4 text-primary" aria-hidden="true" />
-        {chat ? '会話に戻る' : ask}
+        {chat ? '会話に戻る' : askLabel}
       </button>
       {chat ? createPortal(
         <>

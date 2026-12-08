@@ -20,7 +20,7 @@ export interface Featured {
 }
 
 export interface HomeProps {
-  listed: boolean
+  townListLoaded: boolean
   featured: Featured[]
 }
 
@@ -28,8 +28,8 @@ function Loading() {
   return <Skeleton className="h-52 rounded-[24px]" aria-busy="true" />
 }
 
-function FeaturedTowns({ featured, listed }: { featured: Featured[]; listed: boolean }) {
-  if (!featured.length && !listed) return null
+function FeaturedTowns({ featured, townListLoaded }: { featured: Featured[]; townListLoaded: boolean }) {
+  if (!featured.length && !townListLoaded) return null
   return (
     <section className="mt-10" aria-labelledby="featured-towns">
       <Title size="h3" as="h2" id="featured-towns" className="mb-3">他のまちを見る</Title>
@@ -63,7 +63,7 @@ function TownList({ featured }: { featured: Featured[] }) {
   )
 }
 
-export function Home({ listed, featured }: HomeProps) {
+export function Home({ townListLoaded, featured }: HomeProps) {
   const { ready, town, set } = useMyTown()
   const router = useRouter()
   const leaving = ready && !!town
@@ -78,9 +78,9 @@ export function Home({ listed, featured }: HomeProps) {
         <>
           <section aria-labelledby="my-town">
             <Title size="h3" as="h2" id="my-town" className="mb-3">住んでいるまちを選ぶ</Title>
-            <AskTown listed={listed} onPick={pick} />
+            <AskTown townListLoaded={townListLoaded} onPick={pick} />
           </section>
-          <FeaturedTowns featured={featured} listed={listed} />
+          <FeaturedTowns featured={featured} townListLoaded={townListLoaded} />
         </>
       )}
       <Footer />

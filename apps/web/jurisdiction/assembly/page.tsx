@@ -29,7 +29,7 @@ const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
 const fieldOf = (t: AssemblyTopic) => (FIELD_NAME.has(t.domain) ? t.domain : OTHER_FRAME.id)
 const WIDE_QUERY = '(min-width: 768px)'
 const PANEL_WIDTH = 520
-const STEP = 20
+const CARD_BATCH_SIZE = 20
 const COLUMN = 'mx-auto w-full max-w-[720px]'
 
 const percent = (v: number) => `${(v * 100).toFixed(1)}%`
@@ -59,7 +59,7 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
     return [...directions, ...fields].filter((g) => g.topics.length)
   }, [topics, trend, fieldTrends])
   const group = groups.find((g) => g.id === picked) ?? groups[0]
-  const scale = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
+  const maxShare = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
 
   return (
     <div className="@container">
@@ -90,13 +90,13 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
-              {group ? <TopicGroup key={group.id} group={group} trendOf={trendOf} scale={scale} open={open} onOpen={setOpen} /> : null}
+              {group ? <TopicGroup key={group.id} group={group} trendOf={trendOf} maxShare={maxShare} open={open} onOpen={setOpen} /> : null}
             </section>
           </>
         )}
       </div>
-      {open ? <TopicPanel key={open.topic_id} topic={open} trend={trendOf.get(open.topic_id)} scale={scale} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
-      <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} ask={`${name}の議会について質問`} detail={() => {
+      {open ? <TopicPanel key={open.topic_id} topic={open} trend={trendOf.get(open.topic_id)} maxShare={maxShare} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
+      <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} askLabel={`${name}の議会について質問`} detail={() => {
         const t = open ?? asking
         return t ? `開いている論点: ${t.name}（topic_id ${t.topic_id}）。${t.summary}` : ''
       }} handle={ask} startOpen={false} />
@@ -109,8 +109,8 @@ const DIRECTION = {
   settling: { label: '落ち着いている', group: '落ち着いてきた', Icon: TrendDownIcon, markClass: 'text-muted-foreground', headingClass: '[&_svg]:text-muted-foreground' },
 } as const
 
-function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; scale: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
-  const [n, setN] = React.useState(STEP)
+function TopicGroup({ group, trendOf, maxShare, open, onOpen }: { group: Group; trendOf: ReadonlyMap<string, AssemblyTrend['items'][number]>; maxShare: number; open: AssemblyTopic | null; onOpen: (t: AssemblyTopic) => void }) {
+  const [n, setN] = React.useState(CARD_BATCH_SIZE)
   return (
     <>
       <section aria-labelledby={`group-${group.id}`} className={cn(COLUMN, 'flex flex-col pt-2')}>
@@ -121,14 +121,14 @@ function TopicGroup({ group, trendOf, scale, open, onOpen }: { group: Group; tre
           </Title>
           {group.trend ? <p className="text-base leading-relaxed text-muted-foreground">{group.trend}</p> : null}
         </div>
-        {group.topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} direction={trendOf.get(t.topic_id)?.direction} scale={scale} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
+        {group.topics.slice(0, n).map((t) => <TopicCard key={t.topic_id} topic={t} direction={trendOf.get(t.topic_id)?.direction} maxShare={maxShare} active={open?.topic_id === t.topic_id} onOpen={() => onOpen(t)} />)}
       </section>
-      {group.topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + STEP)} /> : null}
+      {group.topics.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + CARD_BATCH_SIZE)} /> : null}
     </>
   )
 }
 
-function TopicCard({ topic, direction, scale, active, onOpen }: { topic: AssemblyTopic; direction?: keyof typeof DIRECTION; scale: number; active: boolean; onOpen: () => void }) {
+function TopicCard({ topic, direction, maxShare, active, onOpen }: { topic: AssemblyTopic; direction?: keyof typeof DIRECTION; maxShare: number; active: boolean; onOpen: () => void }) {
   const mark = direction ? DIRECTION[direction] : null
   return (
     <article className={cn('relative flex flex-col gap-2 border-b py-5 transition-transform active:scale-[0.99]', active && 'border-l-2 border-l-primary pl-4')}>
@@ -138,12 +138,12 @@ function TopicCard({ topic, direction, scale, active, onOpen }: { topic: Assembl
       {mark ? <span className={cn('inline-flex items-center gap-1 text-sm font-medium', mark.markClass)}><mark.Icon className="size-4" aria-hidden="true" />{mark.label}</span> : null}
       <Title size="headline" as="h4">{topic.name}</Title>
       <p className="line-clamp-2 text-base leading-relaxed">{topic.summary}</p>
-      <Figures topic={topic} scale={scale} />
+      <Figures topic={topic} maxShare={maxShare} />
     </article>
   )
 }
 
-function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
+function Figures({ topic, maxShare }: { topic: AssemblyTopic; maxShare: number }) {
   return (
     <div className="grid grid-cols-2 items-start gap-6 pt-1 @max-sm:grid-cols-1">
       <div className="flex flex-col gap-2">
@@ -152,7 +152,7 @@ function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
           {topic.shares.map((s) => (
             <div key={s.fiscal_year} className="flex flex-1 flex-col items-center gap-1">
               <span className="text-xs tabular-nums text-muted-foreground">{percent(s.share)}</span>
-              <div className={cn('w-full rounded-t-sm', s.partial ? 'bg-(--shade-3)' : 'bg-primary')} style={{ height: `${Math.max(2, (s.share / scale) * 40)}px` }} />
+              <div className={cn('w-full rounded-t-sm', s.partial ? 'bg-(--shade-3)' : 'bg-primary')} style={{ height: `${Math.max(2, (s.share / maxShare) * 40)}px` }} />
               <span className="text-xs text-muted-foreground">{fiscalLabel(s.fiscal_year)}{s.partial ? '途中' : ''}</span>
             </div>
           ))}
@@ -170,7 +170,7 @@ function Figures({ topic, scale }: { topic: AssemblyTopic; scale: number }) {
   )
 }
 
-function TopicPanel({ topic, trend, scale, onClose, onAsk }: { topic: AssemblyTopic; trend?: AssemblyTrend['items'][number]; scale: number; onClose: () => void; onAsk: () => void }) {
+function TopicPanel({ topic, trend, maxShare, onClose, onAsk }: { topic: AssemblyTopic; trend?: AssemblyTrend['items'][number]; maxShare: number; onClose: () => void; onAsk: () => void }) {
   const [detail, setDetail] = React.useState<AssemblyTopicDetail | null>(null)
   const [failed, setFailed] = React.useState(false)
   const [wide, setWide] = React.useState(() => matchMedia(WIDE_QUERY).matches)
@@ -223,7 +223,7 @@ function TopicPanel({ topic, trend, scale, onClose, onAsk }: { topic: AssemblyTo
         <button type="button" onClick={onClose} aria-label="閉じる" className="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground"><XIcon className="size-5" aria-hidden="true" /></button>
       </div>
       <p className="text-base leading-relaxed">{topic.summary}</p>
-      <Figures topic={topic} scale={scale} />
+      <Figures topic={topic} maxShare={maxShare} />
       {trend ? (
         <section aria-labelledby="topic-trend-title" className="flex flex-col gap-1">
           <Title size="h3" id="topic-trend-title">{DIRECTION[trend.direction].group}</Title>

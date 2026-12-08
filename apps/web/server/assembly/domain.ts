@@ -63,14 +63,14 @@ export type Fields = {
 
 export type Council = { jurisdiction_code: string; effective_on: string; seats: number; source_url: string }
 
-export type Window = { done: number[]; current: number; started?: string | null }
+export type Window = { done: number[]; current: number; minutesStartedOn?: string | null }
 
 export function fiscalYearOf(heldOn: string): number {
   const y = Number(heldOn.slice(0, 4))
   return Number(heldOn.slice(5, 7)) >= 4 ? y : y - 1
 }
 
-const partialYear = (w: Window, y: number) => y === w.current || (!!w.started && w.started > `${y}-04-30`)
+const partialYear = (w: Window, y: number) => y === w.current || (!!w.minutesStartedOn && w.minutesStartedOn > `${y}-04-30`)
 
 export function windowOf(today: string): Window {
   const current = fiscalYearOf(today)

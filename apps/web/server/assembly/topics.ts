@@ -51,8 +51,8 @@ const FIELDS: Record<string, Fields> = Object.fromEntries(
 
 export const TOPIC_ID = /^\d{6}:t\d{3,}$/
 const FLOW_MEETINGS = 5
-const FLOW_DROP = 0.3
-const SPEECH_PAGE = 50
+const FLOW_MIN_PERCENT_RANK = 0.3
+const MAX_SPEECH_PAGE_SIZE = 50
 
 const FISCAL_YEAR = `CASE WHEN substr(held_on, 6, 2) >= '04' THEN CAST(substr(held_on, 1, 4) AS INTEGER) ELSE CAST(substr(held_on, 1, 4) AS INTEGER) - 1 END`
 
@@ -91,7 +91,7 @@ async function countsOf(db: WebDatabase, code: string, w: Window): Promise<{ cou
 
 async function withStats(db: WebDatabase, code: string, rows: TopicRow[], on: string): Promise<Topic[]> {
   const [{ counts, members }, minutes] = await Promise.all([countsOf(db, code, windowOf(on)), minutesOf(db, code)])
-  const w = { ...windowOf(on), started: minutes?.started_on ?? null }
+  const w = { ...windowOf(on), minutesStartedOn: minutes?.started_on ?? null }
   const totals = totalsOf(counts)
   const seats = seatsOn(COUNCILS, code, on)
   const present = new Set(counts.map((c) => c.topic_id))
@@ -132,7 +132,7 @@ async function flowOf({ db, call }: TopicSource, topicId: string): Promise<FlowM
      ranked AS (SELECT meeting_id, held_on, best, PERCENT_RANK() OVER (ORDER BY best) AS pr, MAX(best) OVER () AS top FROM per)
      SELECT meeting_id FROM ranked WHERE pr >= ? OR best = top ORDER BY held_on DESC, meeting_id DESC LIMIT ?`,
     topicId,
-    FLOW_DROP,
+    FLOW_MIN_PERCENT_RANK,
     FLOW_MEETINGS
   )
   const ids = picked.map((r) => r.meeting_id)
@@ -160,7 +160,7 @@ type MinutesSpeech = {
 }
 
 async function flowMeeting(call: ApiCall, k: ChunkKey): Promise<FlowMeeting | null> {
-  const near = k.answer_seq !== null && k.answer_seq - k.seq < SPEECH_PAGE
+  const near = k.answer_seq !== null && k.answer_seq - k.seq < MAX_SPEECH_PAGE_SIZE
   try {
     const [first, answer] = await Promise.all([
       call('get_assembly_meeting', { meeting_id: k.meeting_id, from_seq: k.seq, page_size: near ? k.answer_seq! - k.seq + 1 : 1 }),

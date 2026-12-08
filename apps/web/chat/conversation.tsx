@@ -120,14 +120,14 @@ export function Conversation({
   const connectRef = React.useRef(connect)
   connectRef.current = connect
   const connecting = React.useRef<Promise<void> | undefined>(undefined)
-  const fresh = React.useRef(false)
+  const saveOnNextSend = React.useRef(false)
   const ensureLive = (signal?: AbortSignal) => {
     if (live.current) return Promise.resolve()
     if (!connectRef.current) return Promise.reject(new Error('会話を始められませんでした'))
     connecting.current ??= connectRef.current().then(
       (made) => {
         live.current = { id: made.id, token: made.session.token, expiresAt: made.session.expiresAt }
-        fresh.current = true
+        saveOnNextSend.current = true
       },
       (e) => {
         connecting.current = undefined
@@ -152,8 +152,8 @@ export function Conversation({
           api: '/api/chat',
           prepareSendMessagesRequest: ({ messages }) => {
             if (!live.current) throw new Error('会話を始められませんでした')
-            if (fresh.current) {
-              fresh.current = false
+            if (saveOnNextSend.current) {
+              saveOnNextSend.current = false
               save(messages)
             }
             return {

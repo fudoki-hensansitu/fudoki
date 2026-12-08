@@ -13,7 +13,7 @@ import { Title } from '@/components/ui/title'
 
 type Locate = { busy?: boolean; error?: string; denied?: boolean; hit?: MapEntry }
 
-export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEntry) => void }) {
+export function AskTown({ townListLoaded, onPick }: { townListLoaded: boolean; onPick: (e: MapEntry) => void }) {
   const [loc, setLoc] = React.useState<Locate | null>(null)
   const locate = async () => {
     setLoc({ busy: true })
@@ -27,7 +27,7 @@ export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEn
   }
   return (
     <div className={'ob-rise rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7'}>
-      {listed ? (
+      {townListLoaded ? (
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
