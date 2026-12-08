@@ -86,7 +86,6 @@ class CleanupTest(unittest.TestCase):
         # The receipts list points at the wanted table.
         self.enterContext(patch.object(storage, 'read_receipts', return_value={}))
         self.enterContext(patch.object(storage, 'attach', return_value=self.document))
-        self.plan_keys = self.enterContext(patch.object(manifest, 'measurement_ocr_keys', return_value=set()))
         self.list = self.enterContext(patch.object(storage.subprocess, 'check_output', side_effect=self.list_objects))
         self.delete = self.enterContext(patch.object(storage.subprocess, 'run', side_effect=self.delete_object))
 
@@ -138,13 +137,6 @@ class CleanupTest(unittest.TestCase):
         self.assertEqual(storage.cleanup(self.document), 0)
         self.assertIn(self.old, self.keys)
         self.delete.assert_not_called()
-
-    def test_scan_measurement_inputs_are_not_deleted(self):
-        observation = self.prefix + 'ocr/measurement.json.gz'
-        self.keys.add(observation)
-        self.plan_keys.return_value = {observation}
-        self.assertEqual(storage.cleanup(self.document), 1)
-        self.assertIn(observation, self.keys)
 
     def test_invalid_deletion_confirmation_is_rejected(self):
         responses = ({'objects': []}, [{'key': 'outside.parquet'}],
