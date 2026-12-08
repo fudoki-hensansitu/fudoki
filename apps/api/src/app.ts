@@ -2,6 +2,10 @@ import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi'
 import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotocol/server'
 import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
+import { routePath } from 'hono/route'
+import type { Context } from 'hono'
+import { clientName, sendApiCall } from './api-analytics'
+import { callerKey, exceededBody, freeTierHeaders, freeTierOf, jstDay, type Take } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
@@ -157,6 +161,15 @@ export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrig
   return handler.fetch(raw, { parsedBody: body })
 }
 
+/** 応答を返したあとも続ける仕事。実行 context が無い環境（試験）では待たずに流す */
+function waitUntil(c: Context, promise: Promise<unknown>) {
+  try {
+    c.executionCtx.waitUntil(promise)
+  } catch {
+    promise.catch(() => {})
+  }
+}
+
 /** root の Hono の型。集約の routes（shared/http の AppEnv）に、Worker の binding を足す */
 type RootEnv = AppEnv & { Bindings: Env }
 
@@ -176,7 +189,7 @@ export function createApp() {
 
   // REST はブラウザからも直接読める（風土記の web は使わず、内部の RPC で読む）。資格情報は送らせない。
   // kill switch より前に置き、preflight（OPTIONS）は D1 を読まずに返す。
-  app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], maxAge: 86400 }))
+  app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], exposeHeaders: ['RateLimit', 'RateLimit-Policy', 'Retry-After'], maxAge: 86400 }))
 
   // kill switch: 運用の設定の serving が 'on' 以外なら 503（shared/repository/serving.ts）。読めないときも止める。
   app.use('*', async (c, next) => {
@@ -207,6 +220,58 @@ export function createApp() {
       return c.json(jsonRpcError(e.status === 400 ? -32700 : -32600, e.message), e.status)
     }
     return next()
+  })
+
+  // 無料枠と需要の記録（free-tier.ts・api-analytics.ts）。REST（/v1/*）と MCP を対象にし、枠で数えるのは REST の呼び出しと MCP の tools/call。
+  // body の検査のあとに置き、MCP は parse 済みの body から method と tool の名前を読む。
+  app.use('*', async (c, next) => {
+    const path = c.req.path
+    const isMcp = path === '/mcp' && c.req.method === 'POST'
+    if (!isMcp && !path.startsWith('/v1/')) return next()
+    const body = isMcp ? (c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null) : null
+    const method = typeof body?.method === 'string' ? body.method : null
+    const counted = !isMcp || method === 'tools/call'
+    const now = Date.now()
+    const caller = callerKey(c.req.header('CF-Connecting-IP') ?? '')
+    let take: Take | undefined
+    if (counted) {
+      try {
+        take = await freeTierOf(c.env.FREE_TIER)?.take(caller)
+      } catch (e) {
+        console.error(e) // 数えられないときは通す
+      }
+    }
+    if (take && !take.ok) {
+      const limited = exceededBody(take, now)
+      // MCP は tool の結果（isError）で返す。HTTP の 429 だと client が本文を AI に渡さないことがある
+      c.res = isMcp
+        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
+        : c.json(limited, 429)
+    } else {
+      await next()
+    }
+    if (take) for (const [name, value] of Object.entries(freeTierHeaders(take, now))) c.res.headers.set(name, value)
+    const route = isMcp ? null : routePath(c, -1)
+    const endpoint = isMcp
+      ? method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid')
+      : route && route !== '*' && route !== '/*' ? route : 'unmatched'
+    const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
+    waitUntil(
+      c,
+      sendApiCall(
+        {
+          surface: isMcp ? 'mcp' : 'rest',
+          endpoint,
+          status: c.res.status,
+          client: clientName(body, c.req.header('User-Agent') ?? ''),
+          exceeded: take?.ok === false,
+          country: typeof country === 'string' ? country : undefined,
+          caller,
+          day: jstDay(now).day,
+        },
+        c.env.GA_API_SECRET
+      )
+    )
   })
 
   app.get('/', (c) => {

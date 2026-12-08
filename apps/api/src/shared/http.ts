@@ -20,6 +20,7 @@ const json = <S extends z.ZodType>(schema: S) => ({ 'application/json': { schema
 export const getErrors = {
   400: { description: '入力が不正', content: json(ErrorBody) },
   404: { description: '見つからない', content: json(ErrorBody) },
+  429: { description: '1日の無料枠を使い切った（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
   503: { description: '提供を止めている', content: json(ErrorBody) },
 }
 

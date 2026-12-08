@@ -1,0 +1,36 @@
+---
+title: 回数の上限
+description: 1 つの IP から 1 日 1,000 回まで無料。超えたら待つか相談する。
+slug: limits
+sidebar:
+  icon: /icons/gauge.svg
+---
+
+REST の呼び出しと MCP の tool の呼び出しは、1 つの IP アドレス（IPv6 は /64）から 1 日 1,000 回まで無料です。日は日本時間の 0 時で替わります。
+
+| 項目 | 値 |
+| --- | --- |
+| 数えるもの | `/v1/*` の要求と、MCP の `tools/call` |
+| 数えないもの | MCP の `tools/list` などの接続の要求、`/`・`/openapi.json`・`/health` |
+| 残りの回数 | 応答の `RateLimit`・`RateLimit-Policy` header |
+
+## 上限を超えたとき
+
+REST は HTTP 429 と `Retry-After` を返します。MCP は tool の結果をエラー（`isError`）にして返します。どちらも本文は同じ形で、枠が戻る時刻と相談先が入ります。
+
+```json title="上限を超えたときの本文"
+{
+  "error": {
+    "code": "RESOURCE_EXHAUSTED",
+    "message": "fudoki API プラットフォームの無料枠（1つの IP から1日 1,000 回）を使い切りました。…",
+    "free_tier": { "limit": 1000, "used": 1000, "window": "day", "timezone": "Asia/Tokyo", "reset_at": "2026-12-09T00:00:00+09:00", "retry_after_seconds": 3600 },
+    "more": { "contact": "mailto:support@fudoki.dev", "guide": "https://docs.fudoki.dev/limits" }
+  }
+}
+```
+
+## もっと使いたいとき
+
+[support@fudoki.dev](mailto:support@fudoki.dev) に、用途と 1 日に呼ぶ回数を送ってください。枠を広げる方法を案内します。
+
+短い時間に続けて送る要求は、これとは別に止めることがあります（サービスを守るため）。

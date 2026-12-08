@@ -14,6 +14,8 @@ export default defineConfig({
       OriginPdfRelay: exports.durableObject({ state: 'deleted' }),
       // 事業評価の検索（AI Search）の回数を数えていた。class を消したので namespace を退役させる
       EvaluationSearchQuota: exports.durableObject({ state: 'deleted' }),
+      // 無料枠を呼び出し元（IP）ごとに日本時間の1日で数える（src/free-tier.ts）
+      FreeTierCounter: exports.durableObject({ storage: 'sqlite' }),
       // web のアシスタントだけが Service Binding で呼ぶ内部の RPC（src/source-pages-entrypoint.ts）
       SourcePages: exports.worker(),
       // web の Worker だけが Service Binding で呼ぶ内部の RPC（src/web-entrypoint.ts）。web が api を読む口
@@ -24,6 +26,8 @@ export default defineConfig({
     observability: { enabled: true, headSamplingRate: 0.1, traces: { enabled: true, headSamplingRate: 0.01 } },
     env: {
       DB: bindings.d1({ name: 'fudoki-api', id: 'b9b6f209-083e-45b3-a896-1014a17a15f9' }),
+      FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
+      // GA4 の api secret（GA_API_SECRET）は Worker の secret に手で置く。無ければ呼び出しを GA4 に送らない（src/api-analytics.ts）
     },
   },
 })
