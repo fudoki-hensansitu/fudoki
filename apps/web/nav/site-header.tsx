@@ -1,4 +1,4 @@
-// 全頁の上に置くヘッダー。ロゴ・まちを探す・MCP・フィードバック・X・GitHub・テーマだけを1本に並べる（2026-11-25 yuito「sidenav を header に」）。
+// 全頁の上に置くヘッダー。ロゴ・まちを探す・API・フィードバック・X・GitHub・テーマだけを1本に並べる（2026-11-25 yuito「sidenav を header に」）。
 // pages/layout.tsx が置き、頁の間を移っても描き直さない。下へ読み進めている間は上へ隠し、上へ戻したら出す。
 // ロゴはホームへ。住んでいるまちを選んだ人のホームはそのまちの頁なので（2026-11-19 yuito「ホームイコール登録した町」）、ロゴはそのまちの頁を直接指し、「私のまち」への戻り口になる
 import * as React from 'react'
@@ -15,8 +15,8 @@ import { TownPalette } from './town-palette'
 import { onPageScroll, pageScroller, pageScrollY } from './page-scroll'
 import { useMyTown } from '../home/towns'
 
-const DOCS = 'https://docs.fudoki.dev'
-const MCP = `${DOCS}/mcp`
+/** fudoki API プラットフォームの home（pages/api.tsx）。MCP・REST の入口はここに寄せる */
+const API = '/api'
 const GITHUB = 'https://github.com/fudoki-hensansitu/fudoki'
 /** 風土記の X アカウント。空にすると出さない */
 const X = 'https://x.com/fudokijp'
@@ -108,14 +108,14 @@ function TownSearch() {
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 
-/** 広い画面の右側。MCP とフィードバックは文字で、X・GitHub・テーマは icon で並べる */
+/** 広い画面の右側。API とフィードバックは文字で、X・GitHub・テーマは icon で並べる */
 function WideActions({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) {
   return (
     <div className="hidden items-center gap-1 md:flex">
       <Separator orientation="vertical" className="mx-2 data-vertical:h-5 data-vertical:self-center" />
-      <Button variant="ghost" size="lg" nativeButton={false} render={<a href={MCP} {...EXTERNAL} />} className="text-muted-foreground">
+      <Button variant="ghost" size="lg" nativeButton={false} render={<Link href={API} />} className="text-muted-foreground">
         <PlugIcon aria-hidden="true" />
-        MCP
+        API
       </Button>
       <Button variant="ghost" size="lg" nativeButton={false} render={<a href={FEEDBACK} {...EXTERNAL} />} className="text-muted-foreground">
         <ChatIcon aria-hidden="true" />
@@ -144,10 +144,10 @@ function WideActions({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => vo
   )
 }
 
-/** 狭い画面は、検索欄の幅を残すため、テーマ・MCP・フィードバック・X・GitHub を1つのメニューにまとめる */
+/** 狭い画面は、検索欄の幅を残すため、テーマ・API・フィードバック・X・GitHub を1つのメニューにまとめる */
 function NarrowMenu({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) {
   const links = [
-    { href: MCP, label: 'MCP', icon: <PlugIcon /> },
+    { href: API, label: 'API', icon: <PlugIcon />, internal: true },
     { href: FEEDBACK, label: 'フィードバック', icon: <ChatIcon /> },
     ...(X ? [{ href: X, label: 'X', icon: <XLogoIcon /> }] : []),
     { href: GITHUB, label: 'GitHub', icon: <GithubLogoIcon /> },
@@ -165,7 +165,7 @@ function NarrowMenu({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => voi
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           {links.map((l) => (
-            <DropdownMenuItem key={l.label} render={<a href={l.href} {...EXTERNAL} />} className="gap-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
+            <DropdownMenuItem key={l.label} render={'internal' in l ? <Link href={l.href} /> : <a href={l.href} {...EXTERNAL} />} className="gap-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
               {l.icon}
               {l.label}
             </DropdownMenuItem>

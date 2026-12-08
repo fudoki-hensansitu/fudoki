@@ -190,9 +190,9 @@ export function Landing() {
           </Link>
           <p className="mt-4 text-sm">登録なし・無料</p>
           <p className="mt-2 text-sm">
-            <a href="#api" className="underline underline-offset-4">
+            <Link href="/api" className="underline underline-offset-4">
               API・MCP で使う方へ
-            </a>
+            </Link>
           </p>
         </div>
         {/* 中央はお金の流れの図（2026-11-18 yuito）。左右は分野と事業の画面で、幅の広い画面だけに出す */}
@@ -396,6 +396,10 @@ export function Landing() {
           <p className="mt-4 text-sm text-muted-foreground">
             誰でも無料で使えます。製品やサービスに組み込むなど商用で使うときは、<a href={`${DOCS}/terms`} className="text-primary underline underline-offset-4">利用規約</a>の条件に従ってください。
           </p>
+          <Link href="/api" className={cn(textLink, 'mt-6')}>
+            fudoki API プラットフォームを見る
+            <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

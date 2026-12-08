@@ -1,4 +1,4 @@
-// 頁の末尾（ホームと紹介で共有）。風土記について・利用規約・プライバシーポリシーへはここから辿る
+// 頁の末尾（ホーム・紹介・API の home で共有）。風土記について・fudoki API プラットフォーム・利用規約・プライバシーポリシーへはここから辿る
 import { ArrowSquareOutIcon } from '@phosphor-icons/react'
 import { Link } from './link'
 import { FEEDBACK } from './feedback'
@@ -13,6 +13,9 @@ export function Footer() {
       <span className="flex flex-wrap gap-x-5 gap-y-2">
         <Link href="/about" className="hover:text-foreground">
           風土記について
+        </Link>
+        <Link href="/api" className="hover:text-foreground">
+          fudoki API プラットフォーム
         </Link>
         <a href={`${DOCS}/terms`} target="_blank" rel="noopener" className={ext}>
           利用規約
