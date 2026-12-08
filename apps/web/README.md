@@ -3,8 +3,9 @@
 ホーム（`/`、`home/`。住んでいるまちのダッシュボード、ほかのまちの検索、はじめての流れ）、会話の画面（`/s/:id`、下の「風土記の AI に聞く」）、自治体ごとの頁（`/jurisdictions`・`/tokyo/nakano`、下の「自治体の個別ページ」）を返す。favicon・OG 画像・robots.txtなどのファイルは `public/` に置き、Workers static assets で配る。まち比べ（`/compare`。頁は apps/samples が出し、`middleware/00.samples.ts` が渡す）の地図のデータ `/data/compare-map.json`（`server/compare-map.ts` が決算状況調・人口（web の D1）と歳出の集約（api）から組む）と、sitemap.xml と PWA 用の `/manifest.webmanifest`・`/sw.js`・`/offline`（`pwa.ts`）は `routes/` が返す。service worker は繋がらないときの案内を出すだけで、頁・API はキャッシュしない。PWA のアイコンは `brand/pwa_icons.py` で `public/` に描く。他は 404。main に入ると `.github/workflows/deploy-web.yml` が自動で deploy する（手元からは `bun run --cwd apps/web deploy`）。web を変える PR は `.github/workflows/deploy-preview-web.yml` が `pr-<番号>.fudoki.dev` に preview を出す（binding・var は `void.config.ts` の `preview` の分岐。push のたびに同じ URL を更新し、PR を閉じたら消す。Access で Cloudflare アカウントのログインだけを通す。利用状況は書かない）。
 
 ```bash
-bun run dev:web                        # Cloudflare のログイン無しで立つ。会話は 503
-DEV_WORKERS_AI=true bun run dev:web    # 会話も動かす（Workers AI は手元でも Cloudflare に繋ぐのでログインが要る）
+bun run dev:web                            # Cloudflare のログイン無しで立つ。データは公開の api.fudoki.dev から読み、会話は 503
+DEV_WORKERS_AI=true bun run dev:web        # 会話も動かす（Workers AI は手元でも Cloudflare に繋ぐのでログインが要る）
+DEV_LOCAL_SERVICES=true bun run dev:web    # 手元で動かした dev:api・dev:samples に Service Binding で繋ぐ
 bun run build:web
 ```
 
