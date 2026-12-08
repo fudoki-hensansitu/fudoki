@@ -1,20 +1,16 @@
-/* 会話の画面と入口の島が共有する shadcn の token の対応。色の値は DESIGN.md が正本で、ここでは名前を繋ぐだけ */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* dark: は html の data-theme（サイドバーのテーマの切り替え）を優先し、無ければ端末の設定に従う */
 @custom-variant dark {
   &:where([data-theme=dark], [data-theme=dark] *) { @slot; }
   @media (prefers-color-scheme: dark) { &:where(:root:not([data-theme=light]), :root:not([data-theme=light]) *) { @slot; } }
 }
 
 :root {
-  /* DESIGN.md のとおり、浮かぶ面（select・menu）は明るいときは白、暗いときは card の色 */
   --popover: light-dark(var(--background), var(--card));
   --popover-foreground: var(--foreground);
   --input: var(--border);
   --destructive: var(--shu);
   --destructive-foreground: var(--primary-foreground);
-  /* サイドバーは、付いているか分からないくらいの薄緑（accent を地の色で薄めたもの）。今いる項目と hover は accent で区別する */
   --sidebar: color-mix(in srgb, var(--accent) 25%, var(--background));
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -47,13 +43,11 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-emblem: var(--emblem);
   --color-paper: var(--paper);
-  /* 読み物の絵の面と帯。データの面には使わない */
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-sakura: var(--sakura);
   --color-kincha: var(--kincha);
   --color-ai: var(--ai);
-  /* 出典の頁を写す面（PDF の白） */
   --color-page: var(--page);
   --color-page-foreground: var(--page-foreground);
   --color-brand-fill: var(--brand-fill);
@@ -70,19 +64,13 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* 全頁の骨組み。上にヘッダー（nav/site-header.tsx）、その下に頁の本文。
-   --site-header は頁の中で上に貼り付く帯（sticky）をヘッダーの下に置くための高さ。ヘッダーが隠れている間（data-header-hidden）は 0 にして上へ詰める */
 :root { --site-header: calc(3.5rem + 1px + env(safe-area-inset-top)); }
 :root[data-header-hidden] { --site-header: 0px; }
 .site { min-height: 100svh; }
 .site-main { min-width: 0; }
 @media (min-width: 768px) {
-  /* 会話を横に開いている間は、本文と会話をそれぞれの箱でスクロールさせ、横に並べる（nav/page-scroll.ts）。
-     window のスクロールのままだと、頁のスクロールバーが会話の右に出て二重になり、会話が本文の中に載って見える。
-     ヘッダーは本文の箱の外に残るので、本文の中の帯は箱の頭（0）に貼り付ける */
   :root[data-side-panel] { overflow: hidden; --site-header: 0px; }
   :root[data-side-panel] .site { height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
   :root[data-side-panel] .site-main { flex: 1; min-height: 0; overflow-y: auto; margin-right: var(--side-panel); }
-  /* ヘッダーの中身も本文と同じ幅の中に置き、左右の端を本文の縦の線にそろえる（会話の下に右の icon が潜らない） */
   :root[data-side-panel] .site-header { padding-right: var(--side-panel); }
 }

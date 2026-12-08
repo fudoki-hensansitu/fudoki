@@ -1,11 +1,9 @@
 name: deploy-api
-# main に入った API の変更を api.fudoki.dev へデプロイする。D1 の migration を当ててから出す。データの投入は sync-d1
 on:
   push:
     branches: [main]
     paths:
       - apps/api/**
-      # D1 の表の契約（列の説明など）は dbt の yml から build のときに読む
       - pipeline/dbt/models/marts/**/_models.yml
       - pipeline/dbt/models/d1/**
       - pipeline/dbt/seeds/**/_seeds.yml
@@ -19,13 +17,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-# 前のデプロイを途中で止めず、順に出す
 concurrency:
   group: deploy-api
   cancel-in-progress: false
 jobs:
   deploy:
-    # 手動実行でも main 以外の branch は出さない
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -35,7 +31,6 @@ jobs:
           version: 2026.8.6
       - run: bun install --frozen-lockfile
       - run: bun run --cwd apps/api test
-      # api の D1 の表と索引の形を deploy の前に揃える。当たっているものは飛ばす（d1_migrations に記録がある）
       - working-directory: apps/api
         run: ./node_modules/.bin/cf d1 migrations apply b9b6f209-083e-45b3-a896-1014a17a15f9 --dir migrations
         env:

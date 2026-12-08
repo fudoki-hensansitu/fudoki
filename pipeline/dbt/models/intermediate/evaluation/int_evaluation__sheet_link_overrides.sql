@@ -1,4 +1,3 @@
--- 人の判断（seed の evaluation_sheet_link）を、シートの ID で引ける形にする。
 select s.sheet_id, nullif(k.detail_id, '') as detail_id
 from {{ ref('evaluation_sheet_link') }} k
 join {{ ref('int_evaluation__sheets') }} s

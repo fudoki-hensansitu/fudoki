@@ -1,6 +1,3 @@
-{# Raw CSV rows 1:1 for the numbered layout (01会計…07細々節, each cell 番号+名称). Column roles
-   (kan/kou/moku numbers and names, amounts) are declared here; the tree shape is built in
-   intermediate. Unit conversion, code/name splitting, and cross-account checks belong downstream. #}
 {% set relations = fiscal_csv_layout_relations('numbered') %}
 {% for item in relations %}{% set relation = item['relation'] %}
 select t.source_table_key,

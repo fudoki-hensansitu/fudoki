@@ -1,7 +1,3 @@
--- preview の D1（fudoki-web-preview）に入れる議会の論点のダミー。deploy-preview-web が migration の後に毎回入れ直す
--- 本番の論点は scripts/assembly-topics/topics.py が本番の D1 にだけ書き、preview には写さない
--- 中央区（131024）の試しの論点3つ。区間の位置は会議録にある発言を指すので、詳細のパネルの流れも会議録の口から読める
--- deploy-preview-web はこの注記の行を除いて1回の batch で流す。全部消してから入れるので、何度流しても同じになる
 DELETE FROM assembly_topic_chunk;
 DELETE FROM assembly_topic;
 DELETE FROM assembly_topic_minutes;

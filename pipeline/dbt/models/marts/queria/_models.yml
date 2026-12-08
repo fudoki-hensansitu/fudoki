@@ -1,7 +1,4 @@
 version: 2
-# Queria の公開データセット fudoki に配る表（serving/queria.py が同名・同列のまま写す）。
-# モデル名は queria_<スキーマ>__<テーブル>。説明は Queria の規約（表は概要1文と注意3つまで、列は50字程度）で書く。
-# meta.queria.semantic は Queria のキー・集計の宣言。
 models:
 - name: queria_expenditure__expenditure
   description: |-

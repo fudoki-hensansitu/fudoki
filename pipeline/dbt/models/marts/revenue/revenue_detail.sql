@@ -1,5 +1,3 @@
--- 歳入の内訳の表: 科目の下の節（とその下の印字）。同じ科目の depth = 1 の行を足すと、その科目の額になる
--- （出典の金額が欠ける行を除く）。根の値・所属する款・項・目は持たない。
 with rows as (select * from {{ ref('int_fiscal__revenue_rows') }}),
 subjects as (select * from {{ ref('revenue_subject') }})
 select r.row_id as detail_id,

@@ -1,6 +1,4 @@
 name: deploy-docs
-# main に入った文書の変更を docs.fudoki.dev へデプロイする。
-# API リファレンスは apps/api の route 定義から作るので、API の変更でもデプロイする
 on:
   push:
     branches: [main]
@@ -23,7 +21,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    # 手動実行でも main 以外の branch は出さない
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

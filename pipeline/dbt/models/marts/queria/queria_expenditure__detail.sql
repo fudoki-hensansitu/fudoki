@@ -1,4 +1,3 @@
--- Queria に配る内訳の表（科目の下の事業・節・その他）。1行で根・款・項・目まで読める平たい形を、ここで JOIN して作る
 with d as (select * from {{ ref('expenditure_detail') }})
 select d.detail_id, d.node_key, d.parent_detail_id, d.subject_id, d.expenditure_id, e.jurisdiction_code as local_government_code, e.fiscal_year,
     e.document_kind, e.amendment_number, case e.document_kind when 'settlement' then 'executed' else 'approved' end as amount_phase,

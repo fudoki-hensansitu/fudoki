@@ -1,5 +1,4 @@
 name: verify-apps
-# web・api・docs と、それらが使う packages の型検査・lint・unit テスト。Python は使わない
 on:
   pull_request:
     paths:
@@ -8,7 +7,6 @@ on:
       - pipeline/verify/boundaries.ts
       - pipeline/verify/comments/**
       - pipeline/package.json
-      # api は D1 の表の契約を dbt の yml から読む
       - pipeline/dbt/models/marts/**/_models.yml
       - pipeline/dbt/models/d1/**
       - pipeline/dbt/seeds/**/_seeds.yml
@@ -39,5 +37,4 @@ jobs:
       - run: bun run --filter './apps/*' --filter './packages/*' lint
       - run: bun run --cwd pipeline lint:comments
       - run: bun run --filter './apps/*' --filter './packages/*' test
-      # 公開面が pipeline を import せず、web にデータの binding・api に R2 の binding が無いこと
       - run: bun pipeline/verify/boundaries.ts
