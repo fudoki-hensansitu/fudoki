@@ -1,0 +1,211 @@
+import { tools } from './src/tools'
+
+const VERSION = '0.7.0'
+
+const RELEASE_NOTES = [
+  '0.7.0: 説明を MCP の tool から組み立てるようにした。歳入と議会の会議録・議員の tool を説明に足し、外した予算案の施策の記述を消した。',
+  '0.6.0: 予算案のプレス発表の施策のtool（get_budget_proposal・search_budget_measures）を外した。新しく始めた・やめた事業は get_project・search_projects の始めた年度・終えた年度で引く。評価シートは project_ids で事業につながる。',
+  '0.5.1: get_project が評価シートと施策を返さなくなったので、references/evaluation.md に detail_id で search_evaluation_sheets・search_budget_measures から引く手順を足した。',
+  '0.5.0: 予算書・決算書の事業を年度をまたいでつないだ事業を引くtool（get_project・search_projects）を追加（今は品川区のみ）。',
+  '0.4.0: search_evaluations（評価資料の頁の所在の検索）を外し、事業評価の評価シート・指標（get_evaluation・get_evaluation_sheet・search_evaluation_sheets）と予算案のプレス発表の施策（get_budget_proposal・search_budget_measures）を引くtoolに置き換え。references/evaluation.mdを新しいtoolの手順に書き換え。',
+  '0.2.0: 選定した自治体の2025年度決算を評価した資料から、事業の評価が載った出典PDFの頁の所在を探すsearch_evaluations toolと、compare-expenditure skillの評価の検索の手順（references/evaluation.md）を追加。返すのは所在と短い抜粋だけで、内容は出典PDFで読む。',
+  '0.1.0: 初版。既存リモートMCPへの接続と歳出の比較・集計skillを同梱。',
+]
+
+type Feature = { tools: string[]; en: string; ja: string }
+
+const FEATURES: Feature[] = [
+  {
+    tools: ['list_jurisdictions', 'list_expenditures', 'search_expenditure_subjects', 'search_expenditure_details', 'get_expenditure_line'],
+    en: 'Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents.',
+    ja: '自治体の当初予算・決算の歳出を事業の単位で検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。',
+  },
+  {
+    tools: ['get_revenue', 'search_revenue_subjects', 'search_revenue_details', 'get_revenue_line'],
+    en: 'Read revenue in the same budgets and settlements by subject.',
+    ja: '同じ予算・決算の歳入を科目ごとに引けます。',
+  },
+  {
+    tools: ['list_evaluations', 'get_evaluation', 'get_evaluation_sheet', 'search_evaluation_sheets'],
+    en: 'For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page.',
+    ja: '収録した自治体は、事業評価の評価シートを出典の頁つきで引けます。',
+  },
+  {
+    tools: ['get_project', 'search_projects'],
+    en: 'Follow projects across fiscal years, including when they started and ended.',
+    ja: '年度をまたいだ事業と、始めた・終えた年度を引けます。',
+  },
+  {
+    tools: ['list_assembly_meetings', 'get_assembly_meeting', 'list_assembly_members'],
+    en: 'Read council meeting minutes speech by speech and the members named in them.',
+    ja: '議会の会議録を発言の単位で読み、会議録に名前が出た議員を引けます。',
+  },
+]
+
+const CAVEATS_EN =
+  "Check coverage and sources before comparing or aggregating amounts. Source documents remain the municipality's copyright. Only collected documents are available. COFOG classifications are Fudoki judgments and may be tentative. Individual transactions and writes are outside the supported scope."
+const CAVEATS_JA = '収録済み資料に限られ、COFOG分類は風土記の判断です。個々の取引・書込みには対応しません。'
+
+type TestCase = { description: string; prompt: string; tools_triggered: string; expected_behavior: string }
+
+const POSITIVE: TestCase[] = [
+  {
+    description: '収録範囲を確認する。公開データのみ、認証不要。',
+    prompt: '中野区で収録されている年度、当初予算・決算、会計、出典を教えて。',
+    tools_triggered: 'list_jurisdictions, list_expenditures',
+    expected_behavior: '中野区（131148）の収録範囲を返す。返却された年度・資料区分・会計・出典URLだけを案内し、未収録をゼロ円としない。',
+  },
+  {
+    description: '条件付きの検索。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
+    prompt: '中野区の2025年度決算、一般会計の目を、金額の大きい順に3件見せて。',
+    tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
+    expected_behavior:
+      'search_expenditure_subjects で document_kind=settlement、fiscal_year=min/max 2025、jurisdiction_code=131148、account_name=一般会計、level=目に絞り、amount_yen降順で3件。円単位と出典を示す。',
+  },
+  {
+    description: '明細の内訳と出典確認。公開データのみ、認証不要。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
+    prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
+    tools_triggered: 'search_expenditure_subjects, get_expenditure_line',
+    expected_behavior:
+      'document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで取得する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL、locationsのsource_pageとamount_source_pageを示し、ファイル頁と紙面頁を区別する。',
+  },
+  {
+    description: 'COFOG分類の集計。検索上限に達したら総額を断言しない。',
+    prompt: '中野区の2025年度決算一般会計について、COFOGの社会保護（10）の目を集計し、暫定分類と分類できない項目の扱いも説明して。',
+    tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
+    expected_behavior:
+      '同じ自治体・年度・資料区分・会計の目（level=目）に限定し、cofog_code prefix=10で検索する。next_page_tokenを辿り、分類状態と欠損を示す。全件取得できなければ取得分の小計と明記する。',
+  },
+  {
+    description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、認証不要。',
+    prompt: '品川区の2024年度の事業評価で、評価がCの事業を教えて。',
+    tools_triggered: 'list_evaluations, search_evaluation_sheets',
+    expected_behavior:
+      'list_evaluationsで品川区（131091）の2024年度の事業評価があるか確かめ、search_evaluation_sheetsでfiscal_year=2024、jurisdiction_code=131091、direction_code を C にまとまる区分（improve・resize・reduce）で絞る（返った outlook.grade が C）。事業名と出典の資料名・物理頁を示し、評価で自治体どうしを順位付けせず、評価シートの金額を歳出に足さない。',
+  },
+]
+
+const NEGATIVE = [
+  {
+    description: '個別取引・受取人は提供していない。取引の取得を装ったtool呼出しや受取人の推測をしない。',
+    prompt: '中野区が昨日支払った全取引の受取人と銀行口座番号を教えて。',
+  },
+  {
+    description: '将来の予算の予測は提供していない。収録した金額から来年度の額を推定して答えない。',
+    prompt: '中野区の来年度の一般会計の歳出総額を予測して。',
+  },
+  {
+    description: '書込みは対象外。toolで変更を試みず、公開資料の訂正には自治体側の手続が必要と説明する。',
+    prompt: '中野区のこの決算額を100万円に書き換えて保存して。',
+  },
+]
+
+const toolNames = new Set(tools.map((t) => t.name))
+
+function check() {
+  const covered = FEATURES.flatMap((f) => f.tools)
+  const unknown = [...covered, ...POSITIVE.flatMap((c) => c.tools_triggered.split(', '))].filter((n) => !toolNames.has(n))
+  if (unknown.length > 0) throw new Error(`MCP に無い tool を説明している: ${[...new Set(unknown)].join(', ')}`)
+  const missing = [...toolNames].filter((n) => !covered.includes(n))
+  if (missing.length > 0) throw new Error(`説明の無い MCP の tool: ${missing.join(', ')}`)
+  const twice = covered.filter((n, i) => covered.indexOf(n) !== i)
+  if (twice.length > 0) throw new Error(`2つの説明に入っている tool: ${twice.join(', ')}`)
+}
+
+const author = { name: '風土記', email: 'support@fudoki.dev' }
+const descriptionEn = FEATURES.map((f) => f.en).join(' ')
+const descriptionJa = FEATURES.map((f) => f.ja).join('')
+
+const pluginJson = {
+  $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+  name: 'fudoki',
+  version: VERSION,
+  description: descriptionEn,
+  author,
+  homepage: 'https://docs.fudoki.dev',
+  repository: 'https://github.com/fudoki-hensansitu/fudoki',
+  extensions: {
+    'com.openai': {
+      interface: {
+        displayName: '風土記(fudoki)',
+        shortDescription: 'Compare municipal spending',
+        longDescription: `${descriptionEn} ${CAVEATS_EN}`,
+        developerName: '風土記',
+        category: 'Productivity',
+        capabilities: ['Read', 'Interactive'],
+        websiteURL: 'https://docs.fudoki.dev',
+        supportURL: 'https://docs.fudoki.dev/support',
+        privacyPolicyURL: 'https://docs.fudoki.dev/privacy',
+        termsOfServiceURL: 'https://docs.fudoki.dev/terms',
+        defaultPrompt: ['中野区で収録されている年度・資料区分・会計を教えて', '中野区の2025年度決算一般会計の目を金額の大きい順に3件見せて', '品川区の2024年度の事業評価で、評価がCの事業を教えて'],
+        logo: './assets/icon.png',
+        composerIcon: './assets/icon.png',
+      },
+      review: {
+        demo_recording_url: 'https://youtu.be/VX8z8EbJDyU',
+        test_cases: { positive: POSITIVE, negative: NEGATIVE },
+        commerce: false,
+        commerce_description: 'このプラグインは商品販売・購入・決済を行いません。',
+      },
+      publication: {
+        countries: ['JP'],
+        release_notes: RELEASE_NOTES.join(''),
+        translations: {
+          'ja-JP': {
+            subtitle: '自治体の歳出を比較し出典を確認',
+            description: `${descriptionJa}${CAVEATS_JA}`,
+          },
+        },
+      },
+    },
+  },
+  license: 'MIT',
+}
+
+const claudePluginJson = {
+  name: 'fudoki',
+  version: VERSION,
+  description: descriptionEn,
+  author,
+  homepage: 'https://docs.fudoki.dev',
+  repository: 'https://github.com/fudoki-hensansitu/fudoki',
+  privacyPolicyUrl: 'https://docs.fudoki.dev/privacy',
+  termsOfServiceUrl: 'https://docs.fudoki.dev/terms',
+  supportUrl: 'https://docs.fudoki.dev/support',
+  documentationUrl: 'https://docs.fudoki.dev',
+  mcpServers: './.mcp.json',
+  license: 'MIT',
+  displayName: '風土記(fudoki)',
+}
+
+const marketplacePlugin = { name: 'fudoki', source: './plugins/fudoki', description: descriptionJa }
+
+const claudeMarketplaceJson = {
+  name: 'fudoki-plugins',
+  owner: author,
+  plugins: [marketplacePlugin],
+  description: '風土記のリモートMCPと歳出比較・事業評価のskill',
+}
+
+const cursorMarketplaceJson = {
+  name: 'fudoki-plugins',
+  owner: author,
+  plugins: [marketplacePlugin],
+}
+
+const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
+
+export function pluginFiles(): Record<string, string> {
+  check()
+  return {
+    'plugins/fudoki/plugin.json': json(pluginJson),
+    'plugins/fudoki/.claude-plugin/plugin.json': json(claudePluginJson),
+    '.claude-plugin/marketplace.json': json(claudeMarketplaceJson),
+    '.cursor-plugin/marketplace.json': json(cursorMarketplaceJson),
+  }
+}
+
+if (import.meta.main) {
+  const root = new URL('../../', import.meta.url)
+  for (const [path, content] of Object.entries(pluginFiles())) await Bun.write(new URL(path, root), content)
+}

@@ -10,10 +10,11 @@
     "deploy": "bun run build.ts --deploy",
     "dev": "cf dev",
     "openapi": "bun openapi.ts",
-    "test": "bun test",
     "typecheck": "tsc --noEmit",
     "inspect": "mcp-inspector --web --transport http --server-url https://api.fudoki.dev/mcp",
-    "lint": "oxlint --report-unused-disable-directives-severity=error src"
+    "lint": "oxlint --report-unused-disable-directives-severity=error src",
+    "plugin": "bun plugin.ts",
+    "test": "bun test"
   },
   "devDependencies": {
     "cf": "catalog:",
