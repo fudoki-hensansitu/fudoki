@@ -1,14 +1,3 @@
-"""Tables titled `（款） 1 議会費` / `（項） 1 議会費` above them, the 款・項 printed nowhere in the table (北区の予算説明書).
-
-The table holds the 目 only: its first column is headed `目`, and it closes the 項 with a `計` row. The 款 and the
-項 the table belongs to are printed above it, each on its own line with the level in brackets before the code, and
-repeated on every spread the 項 runs over. They are read as the 款・項 items of the page (`Logical.level_titles`).
-
-The titles print no amount. The 項's amount is the `計` row closing its table: the figure of that row in the column
-the settings name (`header.title_amount`, 北区は `本年度予算額`) is taken out of the column and given to the 項 title,
-so the 目 are checked against it. The row's other figures (前年度・比較) stay where they are, as the row's total. The
-款 is printed with an amount only in the account's summary, which these pages do not read.
-"""
 import re
 
 from ingestion.generic import layout
@@ -18,7 +7,6 @@ TITLE = re.compile(r'^[(（](款|項)[)）]([0-9]+)(.+)$')
 
 
 def titles(logical: layout.Logical) -> list[tuple[str, str, str, list, None]]:
-    """The 款・項 titles above the page's table, top to bottom: level, code, name, name glyphs and no amount."""
     found = []
     pages = sorted({g.page for g in logical.outside})
     for line in (line for page in pages for line in lines([g for g in logical.outside if g.page == page])):
@@ -31,7 +19,6 @@ def titles(logical: layout.Logical) -> list[tuple[str, str, str, list, None]]:
 
 
 def closing_amount(logical: layout.Logical, heading: str) -> list[Glyph] | None:
-    """The figure of the table's `計` row in the `heading` column, taken out of the column (page coordinates)."""
     labels = [band for band in logical.bands if band.header and band.header[-1] == '目']
     columns = [band for band in logical.bands if band.kind == 'amount' and band.header and band.header[-1] == heading]
     totals = [line for band in labels for line in lines(band.words) if normalize(text(line)) == '計']

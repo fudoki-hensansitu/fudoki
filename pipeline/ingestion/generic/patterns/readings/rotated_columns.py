@@ -86,7 +86,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def amount_cells(self, words, page, y, keys, edges):
-        """Amount texts with their own printed positions, keyed per amount column."""
         record = {}
         for key, bounds in zip(keys, edges):
             value, found = self.cell_amount(words, y, bounds)
@@ -117,7 +116,6 @@ class Reader(Reading):
                         continue
                 elif (re.match(r'[0-9]', w['text']) and self.SETSU_EVENT_X[0] <= w['xMin']
                         and w['xMax'] < self.SETSU_EVENT_X[1]):
-                    # Setsu numbers merge with the name head (1報, 10需, 13使用料及び).
                     kind = '節'
                 else:
                     continue
@@ -128,7 +126,6 @@ class Reader(Reading):
             if (event['kind'] == '節' and merged and merged[-1]['kind'] == '節'
                     and merged[-1]['page'] == event['page']
                     and abs(merged[-1]['y'] - event['y']) < 1.2):
-                # One 節 number split across words (2 + 7繰 + 出 + 金).
                 continue
             merged.append(event)
         return merged
@@ -187,8 +184,6 @@ class Reader(Reading):
                 continue
             shared = {e['kind'] for e in events if e is not event and e['page'] == page
                       and abs(e['y'] - y) < 1.2 and e['kind'] in ('款', '項', '目')}
-            # A spread that only continues the open 目 reprints its bare 款・項・目
-            # numbers on one line, with no name or amount: nothing new is printed.
             if kind in ('款', '項', '目') and shared == {'款', '項', '目'} - {kind}:
                 line = {e['kind']: e['word']['text'] for e in events
                         if e['page'] == page and abs(e['y'] - y) < 1.2 and e['kind'] in ('款', '項', '目')}
@@ -200,8 +195,6 @@ class Reader(Reading):
                 if not (kind == '款' and shared == {'項'}):
                     raise ValueError(f'Unmeasured shared heading line at page {page}, y {y}')
             if kind == '款' and shared == {'項'}:
-                # A continued spread reprints the bare kan number on the kou row;
-                # the printed amounts belong to the kou.
                 if event['word']['text'] != current.get('款', {}).get('番号'):
                     raise ValueError(f'Unmeasured shared kan/kou line at page {page}, y {y}')
                 record = {'level': kind, '番号': event['word']['text'],
@@ -238,14 +231,11 @@ class Reader(Reading):
                     current.pop('目', None)
                 current[kind] = record
             parents.append(record)
-        # Hierarchy spans keep reprinted headings from swallowing names.
         for record in parents:
             kinds = {'款': ('款',), '項': ('款', '項'), '目': ('款', '項', '目')}[record['level']]
             end = self.level_end(record['物理頁'], record['上端'], events, kinds)
             record['名称'] = self.names_in(pages, record['level'], record['物理頁'], record['上端'], end,
                                       total_pos)
-        # A continued spread reprints the heading row with identical amounts but
-        # without the vertical name. Share the printed name within one identity.
         groups = {}
         for record in parents:
             if record['level'] == '目':
@@ -280,8 +270,6 @@ class Reader(Reading):
                                     '物理頁': moku['物理頁'], '上端': moku['上端'], '下端': moku['下端'],
                                     '左端': moku.get('左端'), '右端': moku.get('右端')})]
             note = self.note_of(pages, moku['物理頁'], moku['上端'], limit)
-            # The note is kept verbatim in 目_備考 and never becomes rows; its
-            # prose words (no annotation keyword) are a non-adopted breakdown.
             retained.extend(word for line in remark_prose_lines(
                 [[(moku['物理頁'], (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text']) for w in line]
                  for line in self.note_lines(pages, moku['物理頁'], moku['上端'], limit)]) for word in line)
@@ -300,7 +288,6 @@ class Reader(Reading):
         return rows, observed, total, retained
 
     def note_lines(self, pages, page, y, limit):
-        """Printed lines (words left to right) of the 目's 備考 cell, top to bottom."""
         words = self.words_of(pages, page)
         lines = {}
         for w in words:

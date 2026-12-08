@@ -85,7 +85,6 @@ def main() -> None:
     results = []
     layouts = []
     for path in args.manifest or manifest.paths():
-        # The readings are recorded in the notes of the stored tables (the receipts list in R2).
         document = storage.attach(manifest.read(path, check_code=False))
         candidate, changes = plan(document)
         if changes:

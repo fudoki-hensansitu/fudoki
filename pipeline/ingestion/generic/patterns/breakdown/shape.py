@@ -5,14 +5,6 @@ from ingestion.generic.patterns.breakdown.numbering import number_span, nearest_
 
 def shape_depth(item: Item, indent_depth: int, order: list[str], open_items: list,
                 anchors: dict[str, tuple[float, float, int]] | None = None) -> int:
-    """Depth by numbering shape: each shape keeps the level where it first appeared on the
-    axis (numbering restarts under each parent); unnumbered lines sit under the last open item
-    when indented deeper, otherwise they keep the indentation level.
-
-    A shape is one level where its numbers start or end at one position (left-aligned 4 and
-    18 start together, right-aligned 1 and 10 end together). The same shape whose start and
-    end are not at `same_position` as any position seen for it is another level
-    (事業「1 …」 and 節「8 旅費」 indented below it)."""
     shape = shape_of(item)
     if shape is None:
         last = next((p for p in reversed(open_items) if p is not None), None)

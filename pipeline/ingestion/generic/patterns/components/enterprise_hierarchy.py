@@ -22,8 +22,6 @@ def detail(self, pdf, pages, origin, directory):
         split = []
         for token in tokens:
             if token.bbox.left < border < token.bbox.right and token.bbox.top > 115:
-                # Poppler merges the final moku glyph with the first section glyph
-                # on continuation pages. Split only this two-glyph boundary case.
                 if len(token.raw_text) != 2 or token.raw_text[0] != '費':
                     raise ValueError(f'Unmeasured word crossing name/section rule: {token.id}')
                 width = token.bbox.bottom - token.bbox.top
@@ -98,14 +96,6 @@ def detail(self, pdf, pages, origin, directory):
 
 
 def migration_detail_rows(self, rows):
-    """Declare the printed hierarchy for the common node-table migration.
-
-    Enterprise sections are children of moku, and their remarks are children of
-    the section. Budget annotations belong to that section rather than to a
-    remark leaf. Position grains distinguish printed items with equal names.
-    The internal 科目 prefixes also keep independent revenue/capital statements
-    out of the manager's 款_/項_/目_ sibling-completion path.
-    """
     output = []
     for row in rows:
         record = {}

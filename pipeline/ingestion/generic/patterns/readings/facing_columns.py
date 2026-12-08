@@ -68,11 +68,6 @@ class Reader(Reading):
         return spreads, coverage
 
     def ruling_edges(self, pdf, page, workdir):
-        """Horizontal rules crossing the remarks column of one right page.
-
-        The remarks column is ruled into merged cells whose vertical extent decides
-        ownership; Poppler's SVG surface carries those strokes as vector paths.
-        """
         svg = Path(workdir) / f'rules-{page}'
         subprocess.run(['pdftocairo', '-f', str(page), '-l', str(page), '-svg',
                         str(pdf), str(svg)], check=True)
@@ -138,7 +133,6 @@ class Reader(Reading):
         return [(w['text'], [w]) for w in values]
 
     def placed(self, column, page, words, right_page):
-        """Amount-owned print position; right-page words return to display coordinates."""
         shift = self.PAGE_WIDTH if right_page else 0
         boxes = [(w['xMin'] - shift, w['yMin'], w['xMax'] - shift, w['yMax']) for w in words]
         return amount_position_fields(column, page + (1 if right_page else 0), boxes)
@@ -151,13 +145,6 @@ class Reader(Reading):
         return record
 
     def assign_notes(self, edges, words, anchors, account):
-        """Attach each ruled remarks cell's full text to its owning row's 備考.
-
-        Remarks are printed inside merged cells delimited by horizontal rules; a
-        cell's vertical extent decides which rows it covers and the shallowest
-        covered row owns the whole cell. anchors are (path, y, record) tuples in
-        printed order, with record None for the expenditure total row.
-        """
         note_words = [w for w in words if w['xMin'] >= self.NOTE_LEFT and w['text'] != account]
         if not note_words:
             return []
@@ -196,7 +183,6 @@ class Reader(Reading):
         marker = min(labels, key=lambda w: w['xMin'])
         match = re.match(r'([0-9]+)(.*)', marker['text'])
         if not match:
-            # The final expenditure total occupies the same budget columns.
             if ''.join(w['text'] for w in labels) != '歳出合計':
                 raise ValueError(f'Unnumbered printed path at page {page}, y={y}')
             return None
@@ -318,8 +304,6 @@ class Reader(Reading):
                     for first, last in scope['pages'] for p in range(first, last + 1)]
         if not selected or sorted(selected) != list(range(selected[0], selected[-1] + 1)):
             raise ValueError(f'Measured scope for {account} must be one contiguous page range')
-        # The first spread of each account's expenditure scope is the printed
-        # 歳出決算事項別明細総括; detail spreads follow it.
         detail_pages = selected[2:]
         if len(detail_pages) % 2:
             raise ValueError(f'Detail pages for {account} must pair into left/right spreads')

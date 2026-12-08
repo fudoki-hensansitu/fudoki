@@ -1,10 +1,3 @@
-"""Row identities of a built table, for comparing two builds row by row.
-
-A node row is (axis, path, level, depth, page, box); an amount row is (path, header, amount, unit,
-page, box) with the amount's own printed page and box. The path is the (axis, code, name) of every
-node from the root. A node or amount that moves to another parent, page or printed place, or
-changes its value, counts as one row gone and one row added; boxes are compared to 0.5pt.
-"""
 from collections import Counter
 
 

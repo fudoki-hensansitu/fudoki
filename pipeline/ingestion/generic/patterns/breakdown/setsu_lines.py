@@ -1,13 +1,6 @@
-"""The 説明 prints each 事業 with the legal 節 under it, and under a 節 its 細節 or its items (東大和市の予算説明書:
-`1 職員人件費` / `2 給料` / `・特別職給料(2人)`, `10 需用費` / `1 消耗品費`). The 事業 and the 節 print their numbers
-at one place, so the place does not part them: a numbered line named as a legal 節 under its legal number (`setsu_master.csv`) is a 節, under
-the open 事業; another numbered line is a 事業, or a 細節 where its number starts right of the open 節's. A line marked
-`・` is an item of the numbered line above it, or a sibling of the item above it. A line with neither number nor mark is
-such an item whose mark OCR dropped (`施設修繕料` at the marks' place), or, under a 事業 with no 節 open, the 節 itself
-(`1 予備費` / `予備費` / `・予備費`)."""
 from ingestion.generic.patterns.quirks.legal_setsu_codes import _legal, _strip
 
-SLACK = 12.0  # pt: how far right of the open 節's number a 細節's number starts at least (a one-digit 事業 number sits 5pt right of a two-digit 節's)
+SLACK = 12.0
 
 
 def _start(item) -> float | None:
@@ -15,7 +8,6 @@ def _start(item) -> float | None:
 
 
 def _setsu(code: str, name: str) -> bool:
-    """Whether a numbered line is a legal 節: its name is one, under that 節's number (`1 予備費` is a 事業)."""
     legal = {_strip(label): number for label, number in _legal().items()}
     return code.isdigit() and legal.get(_strip(name or '')) == int(code)
 

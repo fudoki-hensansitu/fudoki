@@ -1,7 +1,3 @@
-"""Document quirk: OCR reads the 款 title, the 項 title and the unit notation of one line in boxes cut elsewhere than
-the print (`2総務費(項)1総務管理費` as one box, `(項` and `) 1` or `(単位` and `：千円)` as two, 133035 当初予算). Before the line is cut into
-titles, a box is cut where the 項's mark or the unit notation opens (by the characters' share of its width), and a box
-that only opens a mark (`(項`, `(単位`) is joined to the box after it."""
 import re
 
 SCOPE = 'document'

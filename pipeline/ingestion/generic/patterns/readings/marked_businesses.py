@@ -35,11 +35,6 @@ class Reader(Reading):
         return re.sub(r'\s+', '', value)
 
     def origin_position(self, column, page, words):
-        """One amount column's own printed place in this layout's 原典 coordinates.
-
-        Migration reads `<column>_原典物理頁/_原典xMin/...` as the amount's own
-        position, never inheriting the node's label position.
-        """
         if not words:
             return {f'{column}_{suffix}': None for suffix in
                     ('原典物理頁', '原典xMin', '原典yMin', '原典xMax', '原典yMax')}
@@ -63,7 +58,6 @@ class Reader(Reading):
                 '原典yMax': max(w['ye'] for w in words)}
 
     def rowbox(self, row, page):
-        """One printed row's display box for read-but-not-adopted regions."""
         return [page, [min(w['x'] for w in row), min(w['y'] for w in row),
                        max(w['xe'] for w in row), max(w['ye'] for w in row)]]
 

@@ -1,5 +1,3 @@
-"""Convert raw rows to local Parquet and return references to the caller."""
-
 from __future__ import annotations
 
 import csv
@@ -63,11 +61,6 @@ class ConversionResult:
 def write_conversion(path: Path, rows: Iterable[Mapping[str, object]], *,
                      columns: Sequence[ParquetColumn], context: ConversionContext,
                      batch_size: int = 1000) -> ConversionResult:
-    """Write a new local table without registering inputs or contacting storage.
-
-    PDF adapters supply assembled rows, including original positions and any
-    unresolved observations. Supplied references are returned unchanged.
-    """
     if not isinstance(context, ConversionContext):
         raise TypeError("context must be a ConversionContext")
     path = Path(path)
@@ -85,13 +78,6 @@ def convert_csv(source: Path, destination: Path, *, context: ConversionContext,
                 encoding: str, delimiter: str = ",", quotechar: str = '"',
                 source_line_columns: tuple[str, str] = ("source_line_start", "source_line_end"),
                 batch_size: int = 1000) -> ConversionResult:
-    """Convert a headered CSV without type inference or discarded records.
-
-    Empty fields remain empty strings. Physical line ranges include quoted
-    multiline fields. Re-read the original and compare every stored value before
-    returning. The caller declares decoding and CSV dialect settings.
-    Headerless CSVs and other formats use write_conversion with explicit rows.
-    """
     if len(source_line_columns) != 2:
         raise ValueError("Specify start and end source-line column names")
     with Path(source).open("r", encoding=encoding, errors="strict", newline="") as stream:
@@ -124,8 +110,6 @@ def convert_csv(source: Path, destination: Path, *, context: ConversionContext,
                    quotechar=quotechar, source_line_columns=source_line_columns,
                    batch_size=batch_size)
     except BaseException:
-        # The output was created by this invocation; a rejected conversion must
-        # not leave a table that a caller could mistake for a verified result.
         Path(destination).unlink(missing_ok=True)
         raise
     return result
@@ -135,12 +119,6 @@ def verify_csv(source: Path, table: Path, *, encoding: str,
                delimiter: str = ",", quotechar: str = '"',
                source_line_columns: tuple[str, str] = ("source_line_start", "source_line_end"),
                batch_size: int = 1000) -> dict:
-    """Compare a CSV with Parquet, including order, duplicates and line ranges.
-
-    This checks preservation under the declared encoding/dialect, without
-    interpreting amounts or deciding whether the original itself is correct.
-    Compare in batches without loading all rows into Python.
-    """
     import duckdb
 
     if len(source_line_columns) != 2:

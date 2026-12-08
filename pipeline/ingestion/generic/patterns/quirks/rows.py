@@ -1,7 +1,3 @@
-"""Axis quirk: the items of this axis begin at the rows the rules draw (132195). No item of the axis is numbered (a name
-that begins with a digit, `３・４・１６号線…`, is a name), every line of a row is its name, and the items are all
-siblings: no level is read from where a name starts."""
-
 SCOPE = 'axis'
 OPTIONS = {'const': True}
 

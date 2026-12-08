@@ -1,4 +1,3 @@
-"""OCR observations are read outside converters, pinned by SHA and uploaded with the tables."""
 from copy import deepcopy
 import gzip
 import hashlib
@@ -25,7 +24,6 @@ def fake_result(seconds: float, path: str) -> dict:
 
 class AcquireTest(unittest.TestCase):
     def setUp(self):
-        # supplement's page checks read the PDF; the tests here hand it pages that have none
         for step in ('split_unit_stacks',):
             self.enterContext(patch.object(scan_ocr, step))
 
@@ -50,22 +48,21 @@ class AcquireTest(unittest.TestCase):
         with patch.object(scan_ocr, 'recognize_pdf', return_value=empty):
             with self.assertRaisesRegex(ValueError, 'no text for pages \\[1\\]'):
                 scan_ocr.acquire(Path('x.pdf'), {'engine': 'paddle', 'pages': [1]})
-            # allow_blank は冊の途中の白紙を許すが、全頁が空の冊（読めていない）は止める
             with self.assertRaisesRegex(ValueError, 'no text for pages \\[1\\]'):
                 scan_ocr.acquire(Path('x.pdf'), {'engine': 'paddle', 'pages': [1], 'allow_blank': True})
 
     def test_missed_ink_skips_rules_and_covered_text(self):
         dark = np.zeros((100, 200), bool)
-        dark[50, 10:190] = True            # a horizontal rule
-        dark[10:20, 20:26] = True          # text covered by an OCR box
-        dark[10:20, 100:106] = True        # a lone 0 no box covers
+        dark[50, 10:190] = True
+        dark[10:20, 20:26] = True
+        dark[10:20, 100:106] = True
         marks = scan_ocr.missed_ink(dark, 0.5, [[9, 4, 14, 11]])
         self.assertEqual(marks, [(50.0, 5.0, 53.0, 10.0)])
 
     def test_a_thin_1_is_ink_and_a_bracket_tip_is_a_speck(self):
         dark = np.zeros((100, 200), bool)
-        dark[10:19, 40] = True             # a 1, one pixel wide and 9 tall
-        dark[30:35, 80] = True             # the tip of a bracket left outside an OCR box
+        dark[10:19, 40] = True
+        dark[30:35, 80] = True
         self.assertEqual(scan_ocr.missed_ink(dark, 0.5, []), [(20.0, 5.0, 20.5, 9.5)])
 
     def test_ink_areas_join_one_line_within_a_cell(self):
@@ -73,7 +70,7 @@ class AcquireTest(unittest.TestCase):
         rules = scan_ocr.pdf_rules.PageRules(1, 200.0, 100.0, (rule,), ())
         areas = scan_ocr.ink_areas([(10, 10, 14, 16), (20, 10, 24, 16), (70, 10, 74, 16)], rules)
         self.assertEqual(len(areas), 2)
-        self.assertLessEqual(areas[0][2], 59.0)   # kept off the cell's rule
+        self.assertLessEqual(areas[0][2], 59.0)
         self.assertGreaterEqual(areas[1][0], 61.0)
 
     def test_supplement_keeps_new_readings_and_pins_vlm_answers(self):
@@ -106,8 +103,8 @@ class AcquireTest(unittest.TestCase):
     def test_vlm_line_reading_fills_only_the_one_gap_ocr_left(self):
         tokens = [('修', [347, 0, 357, 10]), ('料', [425, 0, 437, 10])]
         self.assertEqual(scan_ocr._fill('修繕料', tokens, (383, 0, 397, 10)), '繕')
-        self.assertIsNone(scan_ocr._fill('修繰料品', tokens, (383, 0, 397, 10)))   # two changes
-        self.assertIsNone(scan_ocr._fill('修繕料', tokens, (440, 0, 450, 10)))     # gap elsewhere
+        self.assertIsNone(scan_ocr._fill('修繰料品', tokens, (383, 0, 397, 10)))
+        self.assertIsNone(scan_ocr._fill('修繕料', tokens, (440, 0, 450, 10)))
         self.assertEqual(scan_ocr._fill('0', [], (10, 0, 14, 10)), '0')
 
     def test_acquisition_without_the_vlm_keeps_unread_ink_without_calling_a_model(self):
@@ -125,7 +122,7 @@ class AcquireTest(unittest.TestCase):
         x0, y0, x1, y1 = result['unread_ink'][0]
         self.assertTrue(x0 <= 10 and y0 <= 50 and x1 >= 14 and y1 >= 52)
         spaced = [('般', [385, 0, 402, 10]), ('職', [420, 0, 437, 10])]
-        self.assertEqual(scan_ocr._fill('ー般職', spaced, (355, 0, 369, 10)), '一')       # ー at the start is 一
+        self.assertEqual(scan_ocr._fill('ー般職', spaced, (355, 0, 369, 10)), '一')
         self.assertEqual(scan_ocr._fill('―般職', spaced, (355, 0, 369, 10)), '一')
         self.assertEqual(scan_ocr._fill('コーヒー', [('コ', [0, 0, 5, 10]), ('ヒー', [12, 0, 22, 10])], (5, 0, 11, 10)), 'ー')
         self.assertIsNone(scan_ocr._fill('UNREADABLE', [], (10, 0, 14, 10)))
@@ -146,7 +143,7 @@ class AcquireTest(unittest.TestCase):
                 patch.object(scan_ocr, '_read_without_rules', return_value=reread):
             result = scan_ocr.supplement(Path('x.pdf'), deepcopy(page), scan_ocr.PaddleConfig(), {})
         added = result['regions'][-1]
-        self.assertEqual([o['raw_text'] for o in added['observations']], ['1,796,817)'])  # 事 cuts through 事業
+        self.assertEqual([o['raw_text'] for o in added['observations']], ['1,796,817)'])
         self.assertEqual(added['supersedes'], ['p1:full-page:r0'])
         self.assertEqual(scan_ocr.superseded(result), {'p1:full-page:r0'})
 
@@ -157,7 +154,7 @@ class AcquireTest(unittest.TestCase):
     def test_an_area_takes_in_the_piece_ocr_read_beside_the_marks(self):
         rules = scan_ocr.pdf_rules.PageRules(1, 200.0, 100.0, (), ())
         (area,) = scan_ocr.ink_areas([(90, 1, 118, 9)], rules, [[120, 0, 126, 10], [10, 0, 30, 10]])
-        self.assertEqual((area[0], area[2]), (84, 132))   # 6pt beyond the piece and the marks
+        self.assertEqual((area[0], area[2]), (84, 132))
 
     def test_a_number_read_in_part_is_not_kept(self):
         self.assertTrue(scan_ocr._well_formed('（ 1,949,000）'))
@@ -168,7 +165,6 @@ class AcquireTest(unittest.TestCase):
 
     def test_digit_sized_marks_go_to_paddle_and_only_a_single_digit_is_kept(self):
         page = {'page_number': 1, 'regions': []}
-        # two digit-sized, a thin 1, a thin bracket, one wide
         marks = [(10, 10, 14, 16), (30, 10, 34, 16), (40, 10, 41.5, 16), (45, 10, 46.5, 16), (50, 10, 90, 16)]
         with patch.object(scan_ocr, '_whitened', return_value=np.full((400, 400), 255, np.uint8)), \
                 patch.object(scan_ocr.paddle_ocr, 'recognize_crops', return_value=['0', 'o)', '1', '(']) as read:
@@ -179,9 +175,9 @@ class AcquireTest(unittest.TestCase):
 
     def test_whitening_removes_rules_and_their_edges_but_keeps_text(self):
         image = np.full((200, 200), 255, np.uint8)
-        image[:, 100:103] = 0          # a vertical rule, longer than 14pt at 72 dpi
-        image[:, 103] = 100            # its faint edge
-        image[50:60, 50:56] = 0        # a glyph
+        image[:, 100:103] = 0
+        image[:, 103] = 100
+        image[50:60, 50:56] = 0
         scan_ocr._whitened.cache_clear()
         with patch.object(scan_ocr.pdf_rules, 'render', return_value=image):
             clean = scan_ocr._whitened(Path('x.pdf'), 1, 72)
@@ -210,7 +206,6 @@ class AcquireTest(unittest.TestCase):
 
 
 class OcrManifestTest(unittest.TestCase):
-    """Reuses the CSV workflow fixture; OCR inputs only reference their conversion's originals."""
 
     def setUp(self):
         manifest_test.ManifestWorkflowTest.setUp(self)
@@ -266,12 +261,10 @@ class OcrManifestTest(unittest.TestCase):
         cached = str(self.objects / manifest.ocr_key(self.document, 'one-pages'))
         self.assertEqual((self.root / 'saved/one.ocr').read_text(), repr([('one-pages', cached)]))
         self.assertEqual((self.root / 'saved/two.ocr').read_text(), '[]')
-        # Recording never writes R2; the thread uploads observations with `ocr --save`.
         save_ocr.assert_not_called()
         saved = json.loads(Path(result['candidate']).read_text())
         manifest.require_current(saved)
         manifest_test.ManifestWorkflowTest.store(self, saved)
-        # Re-pinning a different observation makes the conversion's stored table stale.
         with self.acquire('second'):
             run.acquire_ocr(self.path, self.files)
         with self.assertRaisesRegex(ValueError, 'Stale saved table: one'):

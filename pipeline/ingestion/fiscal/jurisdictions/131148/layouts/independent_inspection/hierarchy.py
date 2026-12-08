@@ -1,4 +1,3 @@
-"""Reconcile observed or read-back paths against independent original controls."""
 from __future__ import annotations
 
 def number(text: str) -> int:

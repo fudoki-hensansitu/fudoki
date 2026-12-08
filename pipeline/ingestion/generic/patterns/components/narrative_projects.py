@@ -1,7 +1,4 @@
-
-
 def parse_jigyo_heading(self, words, page):
-    """事業の見出し行: [番号] 名称  担当課  (予算現額)  決算額。"""
     paren = [w for w in words if self.PAREN.match(w['text']) and 399 <= w['xMin'] < 505]
     decided = [w for w in words if self.is_amount(w['text']) and 470 <= w['xMin'] and w['xMax'] <= 585]
     if len(paren) != 1 or len(decided) != 1:
@@ -35,7 +32,6 @@ def parse_jigyo_heading(self, words, page):
 
 
 def parse_jigyo_continuation(self, words):
-    """事業見出しの次行: 追加の担当課と <前年度決算額>。"""
     prev = [w for w in words if self.PREV.match(w['text'])]
     if not prev or not self.PREV_TEXT.match(self.squashed(prev)):
         return None

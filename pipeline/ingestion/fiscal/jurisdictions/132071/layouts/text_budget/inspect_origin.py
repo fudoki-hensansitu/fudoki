@@ -18,7 +18,6 @@ def identity(source, expected):
 
 
 def fresh_output(output):
-    # Never reuse a directory containing a previous passed result.
     output.mkdir(parents=True, exist_ok=False)
 
 

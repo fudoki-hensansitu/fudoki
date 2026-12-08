@@ -19,12 +19,9 @@ from pathlib import Path
 
 import duckdb
 
-# 本番の fudoki-web と preview の fudoki-web-preview（void.config.ts と同じ）。両方に同じ行を入れる
 DATABASES = {'production': '760c7476-6e46-4b44-b174-1bfdd1b4f957', 'preview': '5b2c16b3-f008-4901-8660-2c66db3c714d'}
 CATALOG = 'ducklake:https://data.queria.io/e_stat/ducklake.duckdb'
-# 入れる基準日の下限
 SINCE = '2025-01-01'
-# 1つの insert 文に載せる行の数
 ROWS_PER_STATEMENT = 500
 CF = Path(__file__).resolve().parents[2] / 'node_modules' / '.bin' / 'cf'
 
@@ -50,7 +47,6 @@ def read() -> list[tuple[str, str, int, int, int, int]]:
 
 
 def check(rows: list[tuple]) -> None:
-    """列の意味が変わった・行が欠けたまま入れないよう、形と数を確かめる。Queria は表の形を予告なく変えることがある。"""
     if not rows:
         raise ValueError('Queria から人口の行が1つも読めませんでした')
     seen = set()
@@ -62,7 +58,6 @@ def check(rows: list[tuple]) -> None:
         seen.add((code, date))
         if None in (male, female, total, households) or total < male + female or households < 0:
             raise ValueError(f'人数が合いません: {code} {date}')
-    # 途中で切れた結果を入れないよう、基準日ごとに47都道府県（コードの3〜5桁目が 000）が揃うことを確かめる
     for date in sorted({d for _, d, *_ in rows}):
         if len({c for c, d, *_ in rows if d == date and c[2:5] == '000'}) != 47:
             raise ValueError(f'{date} の都道府県が47揃っていません')
@@ -77,7 +72,6 @@ def statements(rows: list[tuple]) -> list[dict]:
 
 
 def write(database_id: str, batch: list[dict]) -> None:
-    """delete と insert を1回の batch（1つのトランザクション）で流す。途中で失敗したら前の行が残る。"""
     with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8') as file:
         json.dump(batch, file)
         file.flush()

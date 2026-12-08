@@ -1,4 +1,3 @@
-"""Black-box conversion and registry-boundary checks with supplied local originals."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -33,7 +32,6 @@ class ManifestWorkflowTest(unittest.TestCase):
         self.patch = patch.multiple(manifest, INGESTION=self.code, PIPELINE=self.pipeline,
                                     JURISDICTIONS=self.root/'jurisdictions')
         self.patch.start()
-        # The receipts list in R2, held in memory: what `store` would have stored after merge.
         self.receipts = {}
         self.enterContext(patch.object(storage, '_RECEIPTS', self.receipts))
         self.target = {'jurisdiction': '131016', 'fiscal_year': 2024, 'document_kind': 'initial'}
@@ -67,7 +65,6 @@ class ManifestWorkflowTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def store(self, document: dict) -> None:
-        """Put a document's tables in the receipts list, as `store` does after merge."""
         for table in document['tables']:
             self.receipts[storage.receipt_id(document, table['table_id'])] = deepcopy(table)
 
@@ -148,7 +145,6 @@ class ManifestWorkflowTest(unittest.TestCase):
     def test_csv_tables_are_out_of_scope_for_tree_checks(self):
         with patch('ingestion.fiscal.run.keep'), patch('ingestion.fiscal.run.cleanup'):
             saved = self.candidate(convert(self.path, self.files, self.root/'saved', remote=True, record=True))
-        # CSV tables are verified by cell retention at conversion, not by printed sums.
         results = verify_sums(saved, lambda table: self.root/'saved'/f'{table["table_id"]}.parquet')
         self.assertEqual({item['status'] for item in results}, {'対象外'})
 
@@ -421,7 +417,6 @@ class ManifestWorkflowTest(unittest.TestCase):
                 write.assert_called_once()
             save.assert_called_once()
             self.assertEqual(save.call_args.args[1]['table_id'], 'three')
-            # Only the declaration is written to Git; the new table reaches the receipts list after merge.
             self.assertEqual(manifest.read(self.path)['conversions'], plan['conversions'])
             published = self.candidate(result)
             self.assertEqual(published['tables'][:2], saved['tables'])

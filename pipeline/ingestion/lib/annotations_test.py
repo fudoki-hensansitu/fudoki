@@ -1,4 +1,3 @@
-"""Monetary remarks keep print and ownership without becoming expenditures."""
 import unittest
 
 from ingestion.lib.annotations import add_annotations, remark_prose_lines
@@ -147,7 +146,6 @@ class AnnotationTests(unittest.TestCase):
 
 
 class RemarkAmountPlacementTests(unittest.TestCase):
-    """Why an annotation amount printed in a remark was left unadopted."""
 
     def test_amount_with_a_glued_yen_is_a_cell(self):
         table = NodeTables([node('p')], [amount('p')])
@@ -175,7 +173,6 @@ class RemarkAmountPlacementTests(unittest.TestCase):
         actual = add_annotations(table, scope, raw_rows=[row])
         self.assertIn('1,039,928円', [a['amount_text'] for a in actual.amounts[1:]])
         self.assertEqual({n['parent_node_key'] for n in actual.nodes[1:]}, {'p'})
-        # No subject on the row: nothing to own it.
         orphan = {k: v for k, v in row.items() if not k.startswith('目_')}
         self.assertNotIn('1,039,928円', [a['amount_text'] for a in add_annotations(table, scope, raw_rows=[orphan]).amounts])
 
@@ -190,7 +187,6 @@ class RemarkAmountPlacementTests(unittest.TestCase):
             actual = add_annotations(table, scope, raw_rows=[remark(lines)])
             self.assertEqual(len(actual.amounts), expected)
         self.assertEqual(actual.amounts, table.amounts)
-        # A bare name and amount without 第N款 is not a destination.
         table = NodeTables([node('p', name='予備費')], [amount('p')])
         scope = {'words': [word('総務費', 72., 30., 99.), word('216,665,000円', 105., 30., 150.)]}
         self.assertEqual(add_annotations(table, scope, raw_rows=[remark('総務費 216,665,000円')]).amounts,
@@ -203,19 +199,15 @@ class RemarkAmountPlacementTests(unittest.TestCase):
 
         def at(y):
             return {'words': [word('第2款', 50., y, 70.), word('総務費', 72., y, 99.), word('500円', 110., y, 140.)]}
-        # q's remark is vertically centred: its first line sits above q's row.
         actual = add_annotations(tables, at(94.), raw_rows=[row])
         self.assertEqual(actual.nodes[-1]['parent_node_key'], 'q')
         self.assertEqual(actual.amounts[-1]['amount_text'], '500円')
-        # Another subject starting in between takes it away.
         between = NodeTables([*base, node('r', 97., code='3')],
                              [amount('p', 20.), amount('q', 100.), amount('r', 97.)])
         self.assertEqual(add_annotations(between, at(94.), raw_rows=[row]).amounts, between.amounts)
-        # Too far above the row (beyond two text heights): not q's remark.
         self.assertEqual(add_annotations(tables, at(60.), raw_rows=[row]).amounts, tables.amounts)
 
     def test_spread_remark_on_the_right_page_follows_its_printed_row(self):
-        # Subject labels print on page 1, the row's amounts and remark on page 2.
         def right(key, y):
             return {**amount(key, y), 'physical_page': 2}
 
@@ -230,7 +222,6 @@ class RemarkAmountPlacementTests(unittest.TestCase):
         self.assertEqual(actual.amounts[-1]['physical_page'], 2)
 
     def test_label_line_above_a_bare_amount_owns_a_wrapped_amount(self):
-        # The amount wraps onto the next line, which is already the next row.
         tables = NodeTables([node('p', 10.), node('q', 20., code='2')], [amount('p', 10.), amount('q', 20.)])
         scope = {'words': [word('保険医療費へ流用', 150., 10., 199.), word('△1,313,000', 210., 21., 260.)]}
         actual = add_annotations(tables, scope, raw_rows=[remark('保険医療費へ流用\n△1,313,000')])

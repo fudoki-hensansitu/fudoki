@@ -1,15 +1,3 @@
-"""評価シートを、同じ年度の予算書・決算書の目と事業の行につなぐ（風土記の判断）。
-
-dbt の `int_evaluation__sheet_subjects`・`int_evaluation__sheet_projects`（Python model）が、build のたびに全部のシートに当てる。
-
-1. 目を決める。シートの会計・款・項・目の番号が、当初予算書・決算書それぞれで1つの目に当たればその目にする。
-   番号が無ければ、会計・款・項・目の名前で同じことをする。会計は会計の種類（または名前の頭）で比べ、印字が無ければ全部の会計から探す。
-2. 目が決まったら、その目の下の事業の行だけでシートの事業名を比べ、当たった行を全部つなぐ（所管課ごとの行は全部）。
-   シートが予算科目の事業名（jigyo）を持つ様式は、その事業の子孫で事業名が当たる行、無ければ予算科目の事業の行につなぐ。
-   所管課がシートの担当課に当たる行があれば、それだけに絞る。当たった行の子孫は外す（子の額は親に含まれる）。
-3. 目が決まらないシートだけ、自治体・年度の中で事業名を比べ、1つの事業にだけ当たればつなぐ。
-名前は link_projects.normalize で比べる。事業の番号（jigyo_code）は予算書の番号と別の体系なので使わない。
-"""
 from __future__ import annotations
 
 import re
@@ -20,9 +8,7 @@ from dataclasses import dataclass
 from ingestion.project.link_projects import normalize
 
 KINDS = ('initial', 'settlement')
-# シートの会計の略記。会計の種類の語に直してから比べる
 ACCOUNT_ALIASES = {'国保': '国民健康保険'}
-# シートの担当課の欄で、複数の課を並べる区切り
 DIVISION_SEPARATOR = re.compile(r'[・、,，/／\s]+')
 
 
@@ -73,10 +59,8 @@ class Line:
     project_id: str
 
 
-# int_evaluation__sheets から読む列（Sheet の順）
 SHEET_COLUMNS = ('sheet_id, jurisdiction_code, fiscal_year, name, account_name, kan, kou, moku, jigyo, '
                  'kan_code, kou_code, moku_code, division, department')
-# int_project__lines と事業ID・所管課・会計の種類を合わせて読む列（Line の順）
 LINE_COLUMNS = ('detail_id, parent_detail_id, subject_id, jurisdiction_code, fiscal_year, account_name, account_kind, '
                 'name, department, project_id')
 
@@ -86,7 +70,6 @@ def sheets_of(rows: list[tuple]) -> list[Sheet]:
 
 
 def divisions(*texts: str | None) -> tuple[str, ...]:
-    """シートの担当課・担当部の欄を課ごとに分ける。"""
     out: list[str] = []
     for text in texts:
         for piece in DIVISION_SEPARATOR.split(unicodedata.normalize('NFKC', text or '')):
@@ -96,13 +79,11 @@ def divisions(*texts: str | None) -> tuple[str, ...]:
 
 
 def number(code: str | None) -> int | None:
-    """番号を数にする（先頭の0を無視する）。数字でなければ None。"""
     text = unicodedata.normalize('NFKC', code or '').strip()
     return int(text) if text.isdigit() else None
 
 
 def same_account(sheet_account: str | None, account_name: str, account_kind: str) -> bool:
-    """シートの会計と科目の会計が同じか。印字が無ければどの会計とも同じとみなす（番号・名前が1つに当たるときだけ採る）。"""
     if not sheet_account:
         return True
     text = unicodedata.normalize('NFKC', sheet_account).strip()
@@ -113,7 +94,6 @@ def same_account(sheet_account: str | None, account_name: str, account_kind: str
 
 
 def subject_matches(sheet: Sheet, subject: Subject) -> str | None:
-    """シートの予算科目が目に当たれば、当て方（code・subject_name）。"""
     if not same_account(sheet.account, subject.account_name, subject.account_kind):
         return None
     codes = (number(sheet.kan_code), number(sheet.kou_code), number(sheet.moku_code))
@@ -126,7 +106,6 @@ def subject_matches(sheet: Sheet, subject: Subject) -> str | None:
 
 
 def link_subjects(sheets: list[Sheet], subjects: list[Subject]) -> dict[str, dict[str, tuple[str, str]]]:
-    """シートごとに、資料（当初・決算）ごとの目（subject_id）と当て方。1つに当たったものだけ。"""
     by_year: dict[tuple, list[Subject]] = defaultdict(list)
     for s in subjects:
         by_year[s.jurisdiction_code, s.fiscal_year, s.document_kind].append(s)
@@ -141,7 +120,6 @@ def link_subjects(sheets: list[Sheet], subjects: list[Subject]) -> dict[str, dic
 
 
 def department_matches(line: Line, sheet: Sheet) -> bool:
-    """行の所管課がシートの担当課のどれかに当たるか（シートは部まで書くことがあるので末尾で比べる）。"""
     if not line.department:
         return False
     for d in divisions(line.department):
@@ -151,7 +129,6 @@ def department_matches(line: Line, sheet: Sheet) -> bool:
 
 
 def topmost(lines: list[Line], by_id: dict[str, Line]) -> list[Line]:
-    """当たった行のうち、ほかの当たった行の子孫を外す。"""
     ids = {line.detail_id for line in lines}
 
     def has_matched_ancestor(line: Line) -> bool:
@@ -172,7 +149,6 @@ def narrow_by_department(lines: list[Line], sheet: Sheet) -> list[Line]:
 
 def link_projects(sheets: list[Sheet], subjects: dict[str, dict[str, tuple[str, str]]], lines: list[Line],
                   overrides: dict[str, list[str | None]]) -> list[tuple[str, str, str]]:
-    """(sheet_id, project_id, method) の行。overrides はシートごとの人の判断（内訳の detail_id、None はつながない）。"""
     by_id = {line.detail_id: line for line in lines}
     under: dict[str, list[Line]] = defaultdict(list)
     children: dict[str, list[Line]] = defaultdict(list)

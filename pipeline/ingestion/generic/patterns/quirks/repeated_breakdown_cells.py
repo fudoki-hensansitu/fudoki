@@ -1,7 +1,3 @@
-"""Document quirk: a 款・項・目 row prints its amount again in a breakdown axis's column on its own row, where that
-axis prints no name (132284's 予備費: `01 予備費 30,000 …` with `30,000` under 節／金額 and 区分 blank). Equal, to the
-yen, to an amount the row prints in a column of its own, it is the row's amount again, not a new one. Only a row with
-no item of that axis under it; an amount that differs stays (the tree check stops). Recorded as `親の繰り返し`."""
 from collections import defaultdict
 
 SCOPE = 'document'
@@ -9,7 +5,6 @@ OPTIONS = {'const': True}
 
 
 def take(nodes: list[dict], amounts: list[dict]) -> list:
-    """Remove those amounts from `amounts` and return their glyphs."""
     from ingestion.generic.tree import Glyph, normalize
     breakdown = {n['axis_header'] for n in nodes if n['axis_header'] != '科目'}
     if not breakdown:

@@ -3,20 +3,13 @@ from collections import defaultdict
 from ingestion.generic import layout
 from ingestion.generic.observe import Page, Rule
 
-MIN_RULE = 40  # a column edge, as `layout._frames` counts one
-MIN_ROWS = 3  # row rules that end on the same x: the frame's edge, not one cell's
-OUTSIDE = 10  # how far past the outermost drawn edge the row rules must run
-MIN_ROW = 100  # a row rule of the table; the printer's marks at the corners of a trimmed page are shorter
+MIN_RULE = 40
+MIN_ROWS = 3
+OUTSIDE = 10
+MIN_ROW = 100
 
 
 def closed(page: Page) -> Page:
-    """The page with the outer edge of its frame drawn where the row rules end.
-
-    A frame that draws its row rules from an edge with no vertical rule (the right half of a spread: 130001 prints the
-    支出済額 column from the page's ruled body to the first drawn column edge, with no rule on its left) leaves the
-    figures of that column outside every band. The edge is the x where at least MIN_ROWS row rules end beyond the
-    outermost drawn column edge, drawn from the highest to the lowest of them. Only the column edges the row rules
-    reach count: the crop marks some pages print at their corners (130001 2024) are neither."""
     rows = [rule for rule in page.rules if not rule.vertical and rule.x1 - rule.x0 >= MIN_ROW]
     if not rows:
         return page

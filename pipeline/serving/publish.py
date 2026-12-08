@@ -30,49 +30,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = ROOT / 'pipeline'
 
-# marts の入力になるもの。これ以外（web・docs・CI の設定など）は見ない
 INPUTS = (
     re.compile(r'^pipeline/'),
     re.compile(r'^packages/(jurisdictions|fiscal)/'),
     re.compile(r'^(uv\.lock|pyproject\.toml|mise\.toml)$'),
 )
-# 入力の中で marts に効かないもの・build が管理 JSON から生成するもの
 IGNORED = (
     re.compile(r'\.md$'),
     re.compile(r'(^|/)[^/]*_test\.py$'),
     re.compile(r'\.test\.ts$'),
     re.compile(r'\.digit-recheck\.jsonl$'),
     re.compile(r'^pipeline/dbt/macros/fiscal_(csv|pdf)_relations\.sql$'),
-    # build と同期は Python と dbt だけで動く。pipeline の TS は出典の選定・検査・seed を生成する道具（生成した seed は CSV の変更として現れる）
     re.compile(r'^pipeline/.+\.ts$'),
 )
-# build と同期の入口。ingestion/project は様式を名前で import する（importlib）ので丸ごと入口にする
 BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
                  'serving/contract.py')
 BUILD_PACKAGES = ('dbt/models', 'ingestion/project')
-# 関数の中の import を追わない module。manifest は変換器の検査（check_code）と指紋のときだけ、storage は保存の検査
-# （prepare_save）のときだけ変換器と木の検査を import する。build（prepare.py）は check_code=False で読み、fetch・verify だけを使う。
-# 事業評価の OCR は、観測を取る（acquire、OCR の実行）ときだけ scan_ocr を import する。build は固定した観測を読むだけ
 TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py', 'ingestion/project/sheet/ocr.py')
-# import の解決先（prepare.py は dbt/scripts の fiscal_inputs を import する）
 MODULE_ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts')
-# build が import しない取り込みのコードはこの下で探す。ここに無い Python は今までどおり入力とみなす
 INGESTION = re.compile(r'^pipeline/ingestion/.+\.py$')
-# 変換器の宣言（options の schema・pattern の目録など。Python 以外）。変換にだけ効き、build は読まない
 CONVERTER_DATA = (
     re.compile(r'^pipeline/ingestion/fiscal/layouts/'),
     re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/\d{6}/layouts/'),
     re.compile(r'^pipeline/ingestion/generic/patterns/'),
-    # 宣言の schema は宣言を通すか止めるかだけで、表の中身を変えない。全自治体の宣言が新しい schema を通るかは
-    # verify-pipeline の ingestion:check（manifest.read が layout・workflow も検査する）が確かめる
     re.compile(r'^pipeline/ingestion/.+\.schema\.json$'),
 )
-# 自治体の取り込みの宣言（管理 JSON）と出典の選定。保存し直した表は管理 JSON の変更として現れる
 JURISDICTION_PATHS = (
     re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/(\d{6})/\d{4}/.+\.json$'),
     re.compile(r'^pipeline/source_selection/(\d{6})\.json$'),
 )
-# 自治体の列を持つ seed。変わった行の自治体だけを流す（seed_codes）
 SEEDS = re.compile(r'^pipeline/dbt/seeds/.+\.csv$')
 CODE = re.compile(r'[0-9]{6}')
 
@@ -87,7 +73,6 @@ def module_file(name: str) -> Path | None:
 
 
 def imported(path: Path) -> list[str]:
-    """path が import する名前。関数の中の import も数える（TOP_LEVEL_ONLY を除く）。"""
     tree = ast.parse(path.read_text(encoding='utf-8'))
     names = []
     top = str(path.relative_to(PIPELINE)) in TOP_LEVEL_ONLY
@@ -96,8 +81,8 @@ def imported(path: Path) -> list[str]:
             names += [alias.name for alias in node.names]
         elif isinstance(node, ast.ImportFrom):
             module = node.module or ''
-            if node.level:  # 相対 import は、この file の package から絶対の名前にする
-                package = path.relative_to(PIPELINE).with_suffix('').parts[:-1]  # a/b/c.py も a/b/__init__.py も a.b
+            if node.level:
+                package = path.relative_to(PIPELINE).with_suffix('').parts[:-1]
                 base = package[:len(package) - (node.level - 1)]
                 module = '.'.join([*base, *([module] if module else [])])
             if module:
@@ -106,7 +91,6 @@ def imported(path: Path) -> list[str]:
 
 
 def build_modules() -> set[str]:
-    """build と同期が import する pipeline の Python（repo からの path）。"""
     pending = [PIPELINE / e for e in BUILD_ENTRIES] + [p for d in BUILD_PACKAGES for p in (PIPELINE / d).rglob('*.py')
                                                        if not p.name.endswith('_test.py')]
     seen: set[Path] = set()
@@ -126,11 +110,6 @@ def git(*args: str) -> str:
 
 
 def seed_codes(header: str, diff: list[str]) -> set[str] | None:
-    """seed の差分（`git diff --unified=0` の行）の自治体コード。自治体の列が無い seed は None（全件）。
-
-    自治体の列は1列目の `jurisdiction_code`、または `applies_to`（cofog_rules の自治体限定の規則。`|` で複数）。
-    変わった行の自治体の列が空（全自治体に効く規則）か、列の数がヘッダと違う行が1つでもあれば None（全件）。
-    """
     columns = next(csv.reader([header]), [])
     if columns[:1] == ['jurisdiction_code']:
         index = 0
@@ -142,7 +121,7 @@ def seed_codes(header: str, diff: list[str]) -> set[str] | None:
     for line in diff:
         if line[:1] in '+-' and not line.startswith(('+++', '---')):
             row = next(csv.reader([line[1:]]), [])
-            if len(row) != len(columns):  # 複数行のセルの続きなど、1行で読めない行
+            if len(row) != len(columns):
                 return None
             values = row[index].split('|')
             if not all(CODE.fullmatch(code) for code in values):
@@ -152,10 +131,6 @@ def seed_codes(header: str, diff: list[str]) -> set[str] | None:
 
 
 def classify(paths: list[str], seed: Callable[[str], set[str] | None], build: set[str]) -> dict:
-    """変わった path から範囲を決める。自治体に絞れると分かるもの以外の入力は全件に倒す。build は build_modules()。
-
-    全件のときも、自治体に絞れた変更の自治体を jurisdictions に持つ（sync-d1 の push はそれだけを流す）。
-    """
     jurisdictions: set[str] = set()
     full = None
     for path in paths:

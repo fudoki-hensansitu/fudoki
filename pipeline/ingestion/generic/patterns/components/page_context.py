@@ -5,7 +5,6 @@ from ingestion.fiscal.manifest import validate_metadata
 
 
 def controls(self, tokens):
-    """Read the printed kan/kou totals by their three measured amount columns."""
     result, kan, account_total = {}, None, None
     for page in sorted({w.page for w in tokens}):
         for row in lines([w for w in tokens if w.page == page]):
@@ -42,7 +41,6 @@ def controls(self, tokens):
 
 
 def assemble(self, tables, bindings, control_tokens):
-    """Emit positioned cells; the common migrator alone constructs node keys."""
     subjects, account_total = self.rule('controls')(control_tokens)
     words = {w['token_id']: w for w in tables['words']}
 
@@ -51,7 +49,6 @@ def assemble(self, tables, bindings, control_tokens):
         ws = [words[ident] for ident in refs]
         if not ws:
             return None
-        # A wrapped name can span pages; retain its first printed occurrence.
         first = [w for w in ws if w['page'] == ws[0]['page']]
         boxes = [json.loads(w['bbox']) for w in first]
         return dict(zip(self.POSITION, (first[0]['page'], min(b[0] for b in boxes), min(b[1] for b in boxes),
@@ -145,8 +142,6 @@ def assemble(self, tables, bindings, control_tokens):
                 row.update({n['prefix'] + k: v for k, v in pos.items()})
         return row
 
-    # First emit names, so later amount cells keep their own page and rectangle
-    # without replacing the node's printed name position.
     rows = [event(n) for n in nodes]
     rows.extend(event(n, a) for n in nodes for a in n['amounts'])
     metadata = {'column_contexts': contexts, 'units': units, 'notes': [{'text':

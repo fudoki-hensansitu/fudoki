@@ -1,4 +1,3 @@
-"""The unit check: the 款 sum against the printed 歳出合計, on any converter's finished table."""
 import unittest
 
 from ingestion.fiscal import unit_checks
@@ -16,7 +15,6 @@ def amount(key, text, unit='円', header='支出済額'):
 
 
 def table(*kan, unit='円'):
-    """One 款 with one 項 each (the 項 repeats its 款's amount), the axis named like a legacy converter does."""
     nodes, amounts = [], []
     for index, text in enumerate(kan, 1):
         nodes += [node(f'k{index}', None, '款', f'款{index}'), node(f'k{index}-1', f'k{index}', '項', f'項{index}', depth=2)]
@@ -25,7 +23,6 @@ def table(*kan, unit='円'):
 
 
 def scope(*fragments, label=('歳', '出', '合', '計'), page=1):
-    """A coverage scope with one 歳出合計 row: the label's characters, then the number fragments `(text, x0, x1)`."""
     words = [{'page': page, 'bbox': [20.0 + 12 * index, 700.0, 30.0 + 12 * index, 710.0], 'text': char}
              for index, char in enumerate(label)]
     words += [{'page': page, 'bbox': [x0, 700.0, x1, 710.0], 'text': text} for text, x0, x1 in fragments]
@@ -74,7 +71,7 @@ class UnitCheckTest(unittest.TestCase):
                     amount('m1', '115,820,000', header='予算現額／計'), amount('m1', '115,820,000', header='不用額')]
         result = unit_checks.check_table(nodes, amounts, document_kind='settlement', account='特別会計')
         self.assertEqual(result['subject_check']['executed_moku'], 2)
-        amounts[-1] = amount('m1', '115,000,000', header='不用額')  # some of it spent: the blank is a lost amount
+        amounts[-1] = amount('m1', '115,000,000', header='不用額')
         result = unit_checks.check_table(nodes, amounts, document_kind='settlement', account='特別会計')
         self.assertEqual((result['status'], result['subject_check']['executed_moku']), ('stopped', 1))
 
@@ -121,10 +118,9 @@ class UnitCheckTest(unittest.TestCase):
         from ingestion.fiscal.subject_checks import check_subject
         nodes = [node('k', None, '款', '教育費'), node('kk', 'k', '項', '中学校費', depth=2),
                  node('m1', 'kk', '目', '教育振興費', depth=3), node('m2', 'kk', '目', '学校給食費', depth=3)]
-        amounts = [amount('m1', '100'), amount('m2', '200')]  # the 款 and 項 only in the running header
+        amounts = [amount('m1', '100'), amount('m2', '200')]
         self.assertTrue(check_subject(nodes, amounts, 'settlement', partial=True)['passed'])
         self.assertFalse(check_subject(nodes, amounts, 'settlement')['passed'])
-        # a 款 that prints a budget but no executed amount is not one of a running header
         self.assertFalse(check_subject(nodes, amounts + [amount('k', '300', header='予算現額')], 'settlement',
                                        partial=True)['passed'])
 
@@ -141,7 +137,6 @@ class UnitCheckTest(unittest.TestCase):
         self.assertTrue(check_tree(nodes, amounts)['passed'])
         amounts[-1]['amount_text'] = '99,999,999'
         self.assertFalse(check_tree(nodes, amounts)['passed'])
-        # The declaration exempts only subject presence; a comparable unit mismatch still stops.
         nodes, amounts = table('100,000,000')
         result = unit_checks.check_table(nodes, amounts, document_kind='settlement', account='下水道事業会計',
                                          statement_kind='public-enterprise', scope=scope(('1', 300.0, 360.0)))
@@ -149,14 +144,12 @@ class UnitCheckTest(unittest.TestCase):
 
     def test_kan_sum_equal_to_the_printed_total_matches(self):
         nodes, amounts = table('100,000,000', '50,000,000')
-        # The text layer cuts one number into fragments inside its column.
         result = unit_checks.check_table(nodes, amounts, document_kind='settlement', account='一般会計',
                                          scope=scope(('150,000,', 300.0, 340.0), ('000', 341.0, 360.0)))
         self.assertEqual((result['status'], result['printed_total'], result['kan_sum']), ('matched', 150_000_000, 150_000_000))
         self.assertFalse(result['stopped'])
 
     def test_one_thousand_fold_mistake_passes_the_tree_check_and_stops_here(self):
-        # A table read in 円 whose original prints 千円: every parent equals its children, only the total shows it.
         nodes, amounts = table('100,000,000', '50,000,000')
         self.assertTrue(check_tree(nodes, amounts)['passed'])
         result = unit_checks.check_table(nodes, amounts, document_kind='settlement', account='介護保険特別会計',
@@ -188,13 +181,11 @@ class UnitCheckTest(unittest.TestCase):
         nodes, amounts = table('100,000,000')
         found = unit_checks.printed_totals(scope(('1,234', 100.0, 140.0), ('100,000,000', 300.0, 360.0)), nodes, amounts)
         self.assertEqual([(item['text'], item['header'], item['unit']) for item in found], [('100,000,000', '支出済額', '円')])
-        # The converter's declared columns are not read: one box for a whole group of columns names no header.
         wide = scope(('100,000,000', 300.0, 360.0))
         wide['amount_columns'] = [{'header': 'x', 'x_range': [0.0, 1000.0]}]
         self.assertEqual(len(unit_checks.printed_totals(wide, nodes, amounts)), 1)
 
     def test_a_number_no_amount_aligns_with_is_left_out_and_never_stops_the_table(self):
-        # The number's right edge lines up with no 款 amount: nothing is placed, so nothing is compared.
         nodes, amounts = table('100,000,000')
         elsewhere = scope(('7,000,000,000', 100.0, 200.0))
         self.assertEqual(unit_checks.printed_totals(elsewhere, nodes, amounts), [])
@@ -209,15 +200,13 @@ class UnitCheckTest(unittest.TestCase):
 
     def test_the_amounts_of_a_spread_go_on_across_the_right_page_on_the_same_baseline(self):
         nodes, amounts = table('100,000,000')
-        left = scope(('50,000,000', 100.0, 160.0))        # the label and a budget number, page 1
-        right = scope(('100,000,000', 300.0, 360.0), label=('－',), page=2)   # numbers only, page 2
+        left = scope(('50,000,000', 100.0, 160.0))
+        right = scope(('100,000,000', 300.0, 360.0), label=('－',), page=2)
         both = {'words': left['words'] + right['words']}
         found = unit_checks.printed_totals(both, nodes, amounts)
         self.assertEqual([item['text'] for item in found], ['100,000,000'])
-        # A page that prints a name of its own is a row of its own, not the rest of the total.
         named = scope(('100,000,000', 300.0, 360.0), label=('議', '会', '費'), page=2)
         self.assertEqual(unit_checks.printed_totals({'words': left['words'] + named['words']}, nodes, amounts), [])
-        # The kind word of a stacked carry-over cell on the total's line (`継続` `費逓次繰越`) is no name.
         stacked = scope(('100,000,000', 300.0, 360.0), label=('継続', '費逓次繰越'), page=2)
         found = unit_checks.printed_totals({'words': left['words'] + stacked['words']}, nodes, amounts)
         self.assertEqual([item['text'] for item in found], ['100,000,000'])

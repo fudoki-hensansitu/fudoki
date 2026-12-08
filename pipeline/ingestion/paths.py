@@ -1,5 +1,3 @@
-"""パイプラインの入出力を作業ディレクトリに依存せず解決する。"""
-
 from pathlib import Path
 
 PIPELINE = Path(__file__).resolve().parents[1]

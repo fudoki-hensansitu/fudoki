@@ -1,5 +1,3 @@
-"""The scan OCR entry point defaults to Paddle (ONNX Runtime) and names engines explicitly."""
-
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -74,10 +72,10 @@ class UnitStackTest(unittest.TestCase):
     def test_a_digit_beside_a_dashed_rule_is_missed_ink_of_its_own(self):
         import numpy as np
         dark = np.zeros((300, 100), bool)
-        for y in range(20, 280, 6):  # dashes 3 px tall, gaps 3 px, in column 50
+        for y in range(20, 280, 6):
             dark[y:y + 3, 50] = True
-        dark[140:150, 44:49] = True  # a digit just left of the rule
-        dark[150:152, 10:90] = True  # a rule across both
+        dark[140:150, 44:49] = True
+        dark[150:152, 10:90] = True
         dashes = scan_ocr.dashed_rules(dark, 1.0)
         self.assertTrue(dashes[20:23, 50].all())
         self.assertFalse(dashes[140:150, 44:49].any())
@@ -103,10 +101,8 @@ class UnitStackTest(unittest.TestCase):
 
 
 class SeamPairs(unittest.TestCase):
-    """A line Paddle dropped at the strip seam comes back whole or is recorded unread, never in part."""
 
     def page(self, ink):
-        # 300 dpi: 1 px = 0.24 pt; the pair's box is [1000, 100, 1400, 140] px = [240, 24, 336, 33.6] pt
         regions = [{"id": "full-page", "observations": [
             {"id": "keep", "kind": "region", "raw_text": "予算", "bbox_pdf_pt": [10, 24, 50, 33]}]}]
         regions += [{"id": f"ink-{i}", "observations": [
@@ -128,7 +124,7 @@ class SeamPairs(unittest.TestCase):
         page = settle_seams(self.page([("負担金、補助及び", [240, 24, 290, 34])]))
         self.assertEqual(self.ids(page), ["keep"])
         self.assertEqual(page["unread_ink"], [[240.0, 24.0, 336.0, 33.6]])
-        self.assertEqual(page["unread_seams"], [[240.0, 24.0, 336.0, 33.6]])  # the converter stops on it in any column
+        self.assertEqual(page["unread_seams"], [[240.0, 24.0, 336.0, 33.6]])
 
     def test_two_pieces_that_together_cover_the_pair_are_still_not_taken(self):
         page = settle_seams(self.page([("負担金、補助及び", [240, 24, 290, 34]), ("及び交付金", [291, 24, 336, 34])]))

@@ -98,7 +98,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def _node_words(self, first, head):
-        """Number plus name-zone words forming a left-page row's node box."""
         return [first] + [w for w in head if w['xMin'] < 410]
 
     def _node_position(self, page, words):
@@ -107,7 +106,6 @@ class Reader(Reading):
                 '右端': max(b[2] for b in union), '下端': max(b[3] for b in union)}
 
     def _left_amounts(self, keys, texts, owners, page):
-        """Left-page amount texts with their own printed positions."""
         record = {}
         for key, value in zip(keys, texts):
             record[key] = value
@@ -121,17 +119,11 @@ class Reader(Reading):
         return record
 
     def split_amount_tail(self, words, page_number, y):
-        """Split trailing amount words from name words on one 備考 baseline.
-
-        Bare numbers (事業/節/細目番号) also match AMOUNT, so amounts are identified
-        by position (measured amount zone x>=400), never by text alone.
-        """
         amounts = [w for w in words if w["xMin"] >= 400 and self.AMOUNT.fullmatch(w["text"])]
         tail = [w for w in words if w["xMin"] < 400]
         if len(amounts) != 1 or not tail:
             raise ValueError(f"備考 baseline needs exactly one trailing amount at page {page_number},"
                              f" y={y}: {[w['text'] for w in words]}")
-        # Name numbers (事業/節/細目番号) also match AMOUNT; they live below x=321.
         if any(self.AMOUNT.fullmatch(w["text"]) and w["xMin"] >= 321 for w in tail):
             raise ValueError(f"Stray amount inside 備考 name at page {page_number},"
                              f" y={y}: {[w['text'] for w in words]}")
@@ -141,21 +133,12 @@ class Reader(Reading):
         return tail, amounts[0]["text"], amounts[0]
 
     def parse_left(self, page_number, words, current):
-        """Return (detail_rows, total) for one left page, extending cross-page state.
-
-        detail_rows are 款・項・目・節 dicts in printed order. Multi-line names are
-        joined with newline. The 歳出合計統制行 is returned separately, never a row.
-        `current` carries 款・項・目 context across spreads (款2 opens on p159,
-        its 項・目・節 continue on p161); callers pass one dict for the whole scope.
-        """
         text_all = "".join(w["text"] for w in words)
         for required in ("当初予算額", "補正予算額", "予備費支出", "繰越事業費", "区分", "金額"):
             if required not in text_all:
                 raise ValueError(f"Unmeasured left header at page {page_number}: missing {required}")
         rows, total = [], None
         for line in self.baselines([w for w in words if self.LEFT_BODY_TOP <= w["yMin"] < self.LEFT_BODY_BOTTOM]):
-            # Bare numbers also match AMOUNT: 款項目 numbers (x<110) and 節 numbers
-            # (measured band 410-426) are never amounts; amounts live at x>=130 outside it.
             def is_amount(w):
                 return w["xMin"] >= 130 and not 410 <= w["xMin"] < 426 and self.AMOUNT.fullmatch(w["text"])
             amounts = [w for w in line if is_amount(w)]
@@ -234,18 +217,12 @@ class Reader(Reading):
         return rows, total
 
     def parse_right(self, page_number, words):
-        """Return (exec_pairs, bnodes) for one right page.
-
-        exec_pairs are 支出済額/不用額 dicts in printed order. bnodes are 備考 flow
-        nodes: ('ryuyo', ...), ('shozoku', ...), ('node', depth, ...).
-        """
         text_all = "".join(w["text"] for w in words)
         for required in ("翌年度繰越額", "単位"):
             if required not in text_all:
                 raise ValueError(f"Unmeasured right header at page {page_number}: missing {required}")
         if "（単位：円）" not in text_all.replace(" ", ""):
             raise ValueError(f"Unmeasured right unit at page {page_number}")
-        # 備/考は大きく離して印字されるため、label baselineの構造で確認する。
         header = [ln for ln in self.baselines([w for w in words if w["yMin"] < 135.0])
                   if any(w["text"] == "支出済額" for w in ln)]
         if len(header) != 1:
@@ -293,7 +270,6 @@ class Reader(Reading):
         return pairs, bnodes
 
     def build_trees(self, bnodes):
-        """Nest node/shozoku bnodes into 事業 trees. Ryuyo nodes are excluded here."""
         businesses, stack = [], []
         for node in bnodes:
             if node["kind"] == "shozoku":
@@ -330,7 +306,6 @@ class Reader(Reading):
         return businesses
 
     def leaves_of(self, business):
-        """List root-to-leaf paths; a node with children is never a leaf."""
         paths = []
 
         def visit(node, path):
@@ -346,7 +321,6 @@ class Reader(Reading):
         return paths
 
     def check_subtree_sums(self, business):
-        """Every non-leaf amount equals the sum of its children (exact, no allocation)."""
         problems = []
 
         def visit(node):
@@ -362,8 +336,6 @@ class Reader(Reading):
         return problems
 
     def metadata_for(self):
-        # 位置列（_物理頁/_左端/_上端/_右端/_下端で終わる列）は金額そのものではないため
-        # units 対象外。金額テキスト列のみを金額として扱う。
         amount_cols = [c for c in self.COLUMNS
                        if c.rsplit("_", 1)[-1] not in (*AMOUNT_POSITION_SUFFIXES, "上端", "下端")
                        and any(k in c for k in ("当初予算額", "補正予算額", "計", "金額", "支出済額", "不用額"))]
@@ -401,14 +373,12 @@ class Reader(Reading):
                 "column_contexts": contexts}
 
     def _item_node_position(self, item):
-        """A 備考 flow node's own printed page and name-word union box."""
         union = self._boxes(item["_name_words"])
         return {"物理頁": item["page"], "左端": min(b[0] for b in union),
                 "上端": min(b[1] for b in union), "右端": max(b[2] for b in union),
                 "下端": max(b[3] for b in union)}
 
     def _exec_amount_positions(self, row, keys=("支出済額", "不用額")):
-        """Right-page execution amounts with their own printed positions."""
         record = {}
         for key in keys:
             value = row.get(key)
@@ -461,7 +431,6 @@ class Reader(Reading):
                                      f" {len(rows)} != {len(pairs)}")
                 detail_pairs, total_exec_pair = pairs, None
             else:
-                # The trailing execution pair belongs to the 歳出合計統制行.
                 if len(pairs) != len(rows) + 1:
                     raise ValueError(f"Left/right row count differs on spread {left_no}/{right_no}:"
                                      f" {len(rows)} + total != {len(pairs)}")
@@ -489,11 +458,7 @@ class Reader(Reading):
                 if row["level"] == "節":
                     if self._num(row["不用額"]) != self._num(row["金額"]) - self._num(row["支出済額"]):
                         problems.append(f"left {left_no} 節{row['番号']}: 不用 {row['不用額']} != 金額−支出済")
-            # 目・事業の対応と集約照合は loop 終了後の global phase で行う (事業が spread を跨ぐため)。
 
-        # Global B-flow phase: 備考は3右頁を1つの連続フローとしてparseする
-        # (事業98のようにspreadを跨ぐ継続がある)。事業→目は全局所順序で割当て、
-        # 流用注記は目の header zone で割当てる。対応は番号+金額照合の検証済みのみ。
         all_rows = [(left_no, r) for left_no in sorted(spread_rows) for r in spread_rows[left_no]]
         all_moku = [(left_no, r) for left_no, r in all_rows if r["level"] == "目"]
         for _, row in all_moku:
@@ -511,8 +476,6 @@ class Reader(Reading):
                 continue
             owner["_business"].append(business)
 
-        # 流用注記はB-flow上の連続run単位で割当てる (節A-baselineを跨ぐrunがあるため)。
-        # run先頭が目の header zone [目A, first節A] 内にある場合のみ採用する。
         def moku_zone(row):
             idx = next(i for i, (_, r) in enumerate(all_rows) if r is row)
             following = [r for _, r in all_rows[idx + 1:]]

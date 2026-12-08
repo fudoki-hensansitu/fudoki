@@ -45,7 +45,6 @@ def source_input(document: dict, conversion: dict, pdf: Path) -> dict:
 
 
 def amount_sources(table, source: dict, declared: list[dict], options: dict) -> dict:
-    """Bind printed amounts to an exact OCR box; ambiguous/assembled cells remain unbound."""
     boxes = {}
     for item in source['ocr']:
         observation = json.loads(gzip.decompress(Path(item['path']).read_bytes()))
@@ -61,8 +60,6 @@ def amount_sources(table, source: dict, declared: list[dict], options: dict) -> 
             continue
         matches = [b for b in boxes.get(amount['physical_page'], [])
                    if all(abs(a - v) <= .6 for a, v in zip(printed, (b.x0, b.y0, b.x1, b.y1)))]
-        # A region and its single word may describe the same ink. Prefer an already declared
-        # observation, then its word; never choose between distinct observed strings.
         if matches and len({b.text for b in matches}) == 1 and not any(
                 (b.page, (b.x0, b.y0, b.x1, b.y1)) in units for b in matches):
             matches.sort(key=lambda b: ((b.page, b.id) not in targets, ':w' not in b.id))
@@ -73,7 +70,6 @@ def amount_sources(table, source: dict, declared: list[dict], options: dict) -> 
         if matches and len({(b.x0, b.y0, b.x1, b.y1) for b in matches}) == 1:
             box = matches[0]
             sources[(f'unread:{box.page}:{box.id}', '')] = [box]
-    # Digitless OCR such as C for 0 is a reread candidate only in explicitly declared amount columns.
     for logical in table.logicals:
         for band in logical.bands:
             if columns.get('／'.join(band.header), {}).get('kind') != 'amount':
@@ -82,7 +78,7 @@ def amount_sources(table, source: dict, declared: list[dict], options: dict) -> 
                 if any(c.isdigit() for c in glyph.text) or len(glyph.text.strip()) != 1 or glyph.text == '円':
                     continue
                 if (glyph.page, glyph.original) in units:
-                    continue  # a confirmed unit row, rather than all values before a continued subject's name
+                    continue
                 matches = [b for b in boxes.get(glyph.page, []) if b.text == glyph.text
                            and all(abs(a - v) <= .6 for a, v in zip(glyph.original, (b.x0, b.y0, b.x1, b.y1)))]
                 if matches:
@@ -101,11 +97,6 @@ def problems(table, sources: dict, kind: str) -> int:
 
 
 def related_cells(result, kind: str) -> set[tuple[str, str]]:
-    """Same-column descendants of a failed comparison, including a matched child group.
-
-    A parent and its children can all miss their minus and still agree. Reading that parent
-    alone would break their existing match, so an explicit selection may read them together.
-    """
     nodes = {n['node_key']: n for n in result.tables.nodes}
     children = {}
     for n in nodes.values():
@@ -128,14 +119,11 @@ def related_cells(result, kind: str) -> set[tuple[str, str]]:
 
 
 def column_crop(box, rules) -> tuple[float, float, float, float]:
-    """The ruled column, around this printed line, including a separately aligned minus."""
     cx, cy = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
     verticals = [r for r in rules.vertical if r.covers(cy)]
     if not any(r.position < cx for r in verticals) or not any(r.position > cx for r in verticals):
         raise ValueError('A column crop requires both ruled edges')
     left, right = _cell(cx, cx, cy, rules)
-    # Vision's missed-ink crop leaves 1.5pt clear of a rule. The amount reader needs
-    # edge digits too; keep the rule's inner face and let the model see the cell.
     left -= 1.5
     right += 1.5
     above = [r for r in rules.horizontal if r.covers(cx) and r.position <= box.y0]
@@ -154,11 +142,6 @@ def column_crop(box, rules) -> tuple[float, float, float, float]:
 
 def read_amount(pdf: Path, box, model: str, *, allow_vlm: bool = True,
                 crop_box: tuple | None = None) -> tuple[str | None, str]:
-    """A declared amount column's single digitless glyph is tried by local OCR first.
-
-    Only an exact 0 is kept from this attempt; any other reading goes to the existing VLM reader.
-    The caller's source binding and rebuild checks still decide whether to declare the correction.
-    """
     if not any(c.isdigit() for c in box.text) and len(box.text.strip()) == 1:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'cell'
@@ -252,15 +235,11 @@ def recheck(document: dict, conversion: dict, pdf: Path, model: str = MODEL, lim
     kept, current = [], before
     identity = lambda r: (r['parent_node_key'], r['axis_header'], r['header_path'], r['unit_text'])
     matched = lambda t: {identity(r) for r in check_tree(t.nodes, t.amounts, kind)['results'] if r['status'] == '一致'}
-    # Keep local zeros, VLM unread glyphs and VLM numeric changes separate. A rejected
-    # numeric batch must not discard verified missing-cell reads; none can break an existing match.
     batches = [[p for p in proposals if p['id'] in local_rules],
                [p for p in proposals if p['id'] in digitless_rules - local_rules],
                [p for p in proposals if p['id'] not in digitless_rules | local_rules]]
     def retain(batch):
         nonlocal table, current
-        # Rebuild the bounded batch once. Retain it only if problems shrink and every previously
-        # matching parent/child comparison still matches. A batch that fails stays undeclared.
         declarations = [*existing, *kept, *batch]
         rebuilt = build_table(source, {**options, 'amount_corrections': declarations}, stop=False, rules=rules)
         after = problems(rebuilt, amount_sources(rebuilt, source, declarations, options), kind)
@@ -272,8 +251,6 @@ def recheck(document: dict, conversion: dict, pdf: Path, model: str = MODEL, lim
 
     for index, batch in enumerate(batches):
         if batch and not retain(batch) and index == 2 and len(batch) > 1:
-            # A mistaken numeric reread must not discard independent verified fixes. As in
-            # the statement rereader, try them individually, with the same conservation guards.
             for proposal in batch:
                 retain([proposal])
     return {'conversion': conversion['id'], 'before': before, 'after': current, 'read': reads, 'added': kept,

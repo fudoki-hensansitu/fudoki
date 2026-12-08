@@ -1,4 +1,3 @@
-"""Axis quirk: where a line starts on the page, for a line OCR boxed a few points left of its print (132021)."""
 SCOPE = 'axis'
 OPTIONS = {'type': 'array', 'minItems': 1, 'items': {
     'type': 'object', 'additionalProperties': False, 'required': ['page', 'y', 'shift', 'reason'],

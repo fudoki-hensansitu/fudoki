@@ -21,7 +21,6 @@ MOKU_FIELDS = ('moku', 'current', 'previous', 'difference', 'national', 'loan', 
 
 
 def lines(tokens, tolerance=1):
-    """Group physical baselines, including the half-point numeric font offset."""
     result = []
     for token in sorted(tokens, key=lambda t: (t.bbox.top, t.bbox.left, t.id)):
         if not result or abs(token.bbox.top - result[-1][0].bbox.top) > tolerance:
@@ -35,7 +34,6 @@ def cell_text(tokens):
 
 
 def build_document(xml, *, origin_id, pages, profile):
-    """Use independent printed columns; only the moku span crosses the spread."""
     if pages[0] % 2 or pages[1] % 2 != 1:
         raise ValueError('The measured statement starts on a left page and ends on a right page')
     tokens = tokens_from_bbox_layout(xml, origin_id=origin_id, first_page=pages[0])
@@ -157,7 +155,6 @@ def build_document(xml, *, origin_id, pages, profile):
             words = [t for t in by_page[pair[region['page_side']]] if inside(t.bbox, bounds)]
             words = [t for row in lines(words) for t in row]
             text = cell_text(words)
-            # Direction occurs once; footer may list several kan on the last spread.
             required = region['kind'] in ('header', 'unit', 'printed_page') or region['id'] in ('kan', 'kou')
             if required and not words:
                 raise ValueError(f'Missing measured header: {left_page}, {region["id"]}')
@@ -299,7 +296,6 @@ def build_document(xml, *, origin_id, pages, profile):
 
 
 def assemble_document(tables, bindings):
-    """Flatten observed parent paths and independent moku funding annotations."""
     nodes = {n['row_id']: n for n in tables['explanation']}
     parents = {n['parent_id'] for n in nodes.values()}
     funding_keys = ('national', 'loan', 'other')
@@ -389,7 +385,6 @@ def assemble_document(tables, bindings):
 
 
 def convert_document(source, destination, *, origin_sha256, profile_path, pages, table_id='expenditure', observation_ranges=()):
-    """Create a new candidate and compare every saved original word and raw row."""
     def digest():
         with source.open('rb') as stream:
             return hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -459,7 +454,6 @@ def convert_document(source, destination, *, origin_sha256, profile_path, pages,
 
 
 def convert(inputs, destination, options):
-    """Existing ingestion management converter contract; no registry or storage writes."""
     if len(inputs) != 1 or inputs[0]['format'] != 'pdf' or inputs[0]['direction'] != 'expenditure':
         raise ValueError('Measured document needs one expenditure PDF')
     source = inputs[0]

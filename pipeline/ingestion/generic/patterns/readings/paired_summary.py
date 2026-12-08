@@ -1,23 +1,3 @@
-"""An account's 款 printed beside its revenue on one page (新島村の事務報告「一般会計当初予算」).
-
-The page stacks several small tables. The one this reading reads prints the revenue on the left and the expenditure
-on the right under one title line (`（３）令和6年度一般会計当初予算（単位：千円）`): over the right half only the
-heading `歳 出`, then one row per 款 with its name spaced out character by character (no printed number), its
-amount and its 構成比, and the row `歳出合計` at the foot. The amount column prints no heading of its own. The left
-half prints the revenue the same way (`歳 入`, `歳入合計`): the profile's frame says which half is read.
-
-What the profile declares (measured on the page, in display coordinates):
-
-- the title line (read in its box, it must read the declared title and hold the printed unit);
-- the frame of the expenditure table (its x range and the y range of its heading, which must read the declared
-  heading), the body and the total row;
-- the label, amount and ratio columns. The amount is kept under the declared `heading`, the dictionary heading of
-  the phase the title names, since nothing is printed over the column.
-
-Only the words inside the frame are read and listed to the coverage check (the revenue on the left and the other
-tables of the page are not this table). Every print inside the frame must fall in a column. The 款 sum must equal
-the printed total, or the conversion stops. Ratio cells are listed to the coverage check as 数量表.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -36,7 +16,7 @@ from shared.amount import number
 
 AMOUNT = re.compile(r'△?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)')
 RATIO = re.compile(r'[0-9]+\.[0-9]+')
-ROW_GAP = 3.0  # points: the words of one printed row start within this of each other
+ROW_GAP = 3.0
 
 
 class Reader(Reading):
@@ -97,7 +77,6 @@ class Reader(Reading):
         observations.mkdir(parents=True)
         words = self.words(source['path'], page, observations)
 
-        # The title line, the unit it prints and the heading over the frame.
         title = self.read(self.within(words, profile['title']['x'], profile['title']['y']))
         if self.key(title) != self.key(profile['title']['text']):
             raise ValueError(f'Printed title differs: {title!r} ≠ {profile["title"]["text"]!r}')
@@ -154,7 +133,6 @@ class Reader(Reading):
         if not nodes:
             raise ValueError('No 款 row read')
 
-        # The total the table prints of itself.
         total_row = self.within(words, frame['x'], profile['total_row']['y'])
         total_label, total = cells(total_row, 'the total row')
         if self.key(self.read(total_label)) != self.key(profile['total_row']['label']):

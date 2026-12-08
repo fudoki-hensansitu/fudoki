@@ -1,10 +1,3 @@
-"""Emit the 132039 enterprise-statement layout from measured rule geometry.
-
-Phase A writes grids/spreads/detail books/notes/exclusion regions/metadata in
-pt (origin render geometry in 300dpi px, x0.24). Phase B (--native) verifies
-the native SHA, binds printed header cells and confirmed-blank cells to real
-observation ids, and writes the finalized layout.
-"""
 from __future__ import annotations
 
 import argparse
@@ -31,7 +24,6 @@ def rules(page):
 
 
 def bands(page, top_index, bottom_index):
-    """Data bands between consecutive horizontal rules top_index..bottom_index."""
     hs = rules(page)['horizontal_rules']
     return [pt(hs[i]['y'], hs[i + 1]['y']) for i in range(top_index, bottom_index)]
 
@@ -50,8 +42,8 @@ ZEI = '継続費逓次繰越額'
 
 
 def base_layout(native_sha=None):
-    suieki_bands = bands(6, 9, 14)   # rules 9..14 → 5 data bands (1640..2390)
-    shihon_bands = bands(8, 9, 13)   # rules 9..13 → 4 data bands (1565.5..1993.5)
+    suieki_bands = bands(6, 9, 14)
+    shihon_bands = bands(8, 9, 13)
     suieki_left = grid('suieki_shishutsu', 6, 2, [
         ('区分', 194, 615.5, 'center', ''),
         ('当初予算額', 615.5, 896.5, 'center', ''),
@@ -127,8 +119,6 @@ def base_layout(native_sha=None):
 
 
 NOTE = [
-    # (kind, page, printed, [px bbox]) — regions mutually disjoint, outside
-    # expenditure grid bounds and exclusion regions; fitted to native token extents.
     ('書名', 6, 2, [180, 280, 1200, 370]),
     ('節標題', 6, 2, [140, 330, 900, 424]),
     ('収支区分', 6, 2, [140, 480, 700, 560]),
@@ -183,8 +173,6 @@ def _correction(page, table, row, column, bbox_px, after, reason):
 
 
 def _glyph(page, table, row, column, before, after, reason):
-    """Source-confirmed glyph fix on an observed cell; finalize() binds the
-    native observation ids and the spec-derived cell bbox."""
     return {'page': page, 'table': table, 'row': row, 'column': column,
             'bbox': None, 'observation_ids': [],
             'source_sha256': SOURCE_SHA, 'native_sha256': None,
@@ -192,7 +180,6 @@ def _glyph(page, table, row, column, before, after, reason):
 
 
 def _note(page, row, before, after, reason):
-    """Source-confirmed text fix on a statement_notes row (1-based note index)."""
     return {'page': page, 'table': 'statement_notes', 'row': row, 'column': '注記',
             'bbox': None, 'observation_ids': [],
             'source_sha256': SOURCE_SHA, 'native_sha256': None,
@@ -392,8 +379,6 @@ AMOUNT_COLUMNS = {
 }
 
 
-# header cells as (columns, header_path, [(page, printed, px bbox), ...])
-# token selection happens against the actual native result in finalize().
 HEADERS = [
     ('suieki_shishutsu', ['区分'], ['区分'],
      [(6, [(194.0, 1415.5, 615.5, 1640.0)])]),
@@ -457,10 +442,6 @@ HEADERS = [
     ('shihon_shishutsu', ['備考'], ['備考'], [(9, [(1675.5, 1340.5, 2198.5, 1565.5)])]),
 ]
 def _detail_headers(table, pages, col_px, header_top, header_bottom):
-    """Detail header bindings matching column_contexts groupings.
-
-    款/項/目 each cover their name + inherited-amount columns; 節+金額 bind the
-    two leaf cells together. Parts repeat on every page the header row prints."""
     groups = [(['款', '款_金額'], ['款'], col_px[0]), (['項', '項_金額'], ['項'], col_px[1]),
               (['目', '目_金額'], ['目'], col_px[2]),
               (['節', '金額'], ['節', '金額'], None)]

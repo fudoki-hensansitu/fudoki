@@ -1,4 +1,3 @@
-"""Cleanup confirms deletion without touching current tables or other object scopes."""
 from copy import deepcopy
 import hashlib
 import json
@@ -15,7 +14,6 @@ class FetchTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(storage, 'OBJECTS', self.root))
-        # These tests fake cf; keep get off the S3 path even when a Cloudflare token is in the environment.
         self.enterContext(patch('ingestion.r2.s3_keys', return_value=None))
         self.body = b'current table'
         self.reference = {'key': 'fiscal/ingestion/131041/t.parquet', 'sha256': hashlib.sha256(self.body).hexdigest(),
@@ -83,7 +81,6 @@ class CleanupTest(unittest.TestCase):
         self.validate = self.enterContext(patch.object(manifest, 'validate'))
         self.current = self.enterContext(patch.object(manifest, 'require_current'))
         self.read = self.enterContext(patch.object(manifest, 'read', return_value=self.document))
-        # The receipts list points at the wanted table.
         self.enterContext(patch.object(storage, 'read_receipts', return_value={}))
         self.enterContext(patch.object(storage, 'attach', return_value=self.document))
         self.list = self.enterContext(patch.object(storage.subprocess, 'check_output', side_effect=self.list_objects))

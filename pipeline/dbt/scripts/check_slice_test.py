@@ -1,4 +1,3 @@
-"""Reference identity mismatches report both sides instead of raising KeyError."""
 import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
