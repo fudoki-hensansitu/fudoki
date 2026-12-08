@@ -1,5 +1,6 @@
 // 風土記について（/about）。利用者に風土記を知ってもらう LP。中身は marketingskills の copywriting の LP の型（できるようになること → やり方 → 機能 → 困りごととの比べ → 不安への答え → 呼びかけ）に沿う（2026-11-18 yuito）。
 // 同じ記録を出す2つの形、読むアプリと使う API を章に分ける（2026-12-03 yuito「api とアプリケーションを明確に分けて」）。冒頭の後に2つの入口を並べ、アプリの章（やり方・機能・比べ）と API の章（AI につなぐ・REST・使える記録）を続ける。
+// API の章は、使い手を AI エージェントとして書く。AI は登録も営業のデモも通らないので、見つけたその場で呼べることを打ち出す（2026-12-08 yuito「fudoki api 側のコンセプトにしましょう」）。
 // 組み方は fluz.app/us の構成に倣う（2026-11-19 yuito）: 緑の面に中央の大見出し、面の縁にまたがる画面の絵、色の面に画面を載せて左右に振る機能の節、暗い帯の比べの表、色の面の呼びかけ。
 // 色・文字・余白は風土記の token と Title の段のまま。色の面（paper・sakura・kincha・ai・night）は読み物の絵の面としてだけ使う（DESIGN.md）。
 // 動くのは冒頭の絵の浮き上がりと、機能の節の録画だけ（見えている間だけ流し、動きを減らす設定では止める）
@@ -119,7 +120,7 @@ function Chapter({ id, icon: Icon, tag, title, lead }: { id: string; icon: React
 /** 冒頭の後に並べる2つの入口。同じ記録を、読むアプリと使う API で出す */
 const SURFACES = [
   { id: 'app', icon: DeviceMobileIcon, tag: 'アプリ', title: '読む', who: '住んでいる人に', body: 'まちを選ぶと、決まったこと・進めている事業・議会の論点が、資料を開かずに読めます。' },
-  { id: 'api', icon: CodeIcon, tag: 'API', title: '使う', who: 'つくる人・調べる人に', body: '同じ記録を、出典つき・全国同じ形で取り出せます。いつもの AI につないだり、自分のサービスに組み込んだり。' },
+  { id: 'api', icon: CodeIcon, tag: 'API', title: '使う', who: 'AI と、AI をつくる人に', body: 'AI が見つけたその場で、登録なしに呼べます。アプリと同じ記録を、出典つき・全国同じ形で。' },
 ] as const
 
 /** API の章の札。docs.fudoki.dev に書いてあることだけを書く */
@@ -341,7 +342,7 @@ export function Landing() {
 
       {/* API の章: AI につなぐ → REST・使える記録 → 条件 */}
       <section id="api" className="mt-28 scroll-mt-8 sm:mt-40" aria-labelledby="api-h">
-        <Chapter id="api" icon={CodeIcon} tag="API" title="同じ記録を、自分の AI やサービスで使う" lead="アプリが読んでいるのと同じ記録を、MCP と REST で配っています。登録も API key も要りません。" />
+        <Chapter id="api" icon={CodeIcon} tag="API" title="AI は、会員登録しない。" lead="だから風土記は、AI が見つけたその場で使える形で配っています。MCP と REST で、登録も API key も要りません。中身はアプリが読んでいるのと同じ記録です。" />
 
         <div className="mt-20 grid gap-24 sm:mt-28 sm:gap-32">
         <Feature
