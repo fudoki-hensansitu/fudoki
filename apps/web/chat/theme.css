@@ -1,4 +1,4 @@
-/* 会話の画面と入口の島が共有する shadcn の token の対応。色の値は landing.ts の TOKENS_CSS（DESIGN.md）が正本で、ここでは名前を繋ぐだけ */
+/* 会話の画面と入口の島が共有する shadcn の token の対応。色の値は DESIGN.md が正本で、ここでは名前を繋ぐだけ */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 /* dark: は html の data-theme（サイドバーのテーマの切り替え）を優先し、無ければ端末の設定に従う */
@@ -47,7 +47,7 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-emblem: var(--emblem);
   --color-paper: var(--paper);
-  /* 読み物（/about）の絵の面と帯。データの面には使わない */
+  /* 読み物の絵の面と帯。データの面には使わない */
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-sakura: var(--sakura);
