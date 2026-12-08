@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-MAIN = re.compile(r'''^if __name__ == ['"]__main__['"]:''', re.MULTILINE)
+MAIN = re.compile(r'''^if\s+__name__\s*==\s*['"]__main__['"]\s*:''', re.MULTILINE)
 
 
 def clis() -> list[Path]:
