@@ -4,7 +4,7 @@
 // 決め台詞と3つの数字、つなぎ方3つ、呼びかけ、よくある質問、オープンソースへの誘い。短い言い切りで、エージェントを主語にする。
 // 書くのは docs.fudoki.dev と apps/api にあることだけ。件数など時点で変わる数字と、まだ無い料金の仕組みは書かない
 import * as React from 'react'
-import { ArrowRightIcon, BracketsCurlyIcon, ChatTextIcon, CheckIcon, CopyIcon, GithubLogoIcon, PlugsConnectedIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, BracketsCurlyIcon, ChatTextIcon, CheckIcon, CopyIcon, GithubLogoIcon, PlugsConnectedIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
@@ -38,28 +38,31 @@ function CopyLine({ text, prompt, wrap, className }: { text: string; prompt?: st
   }
   const label = state === 'copied' ? '写しました' : state === 'failed' ? '写せませんでした' : '写す'
   return (
-    <div className={cn('flex items-center gap-3 rounded-2xl bg-background py-2 pr-2 pl-4 text-left text-foreground shadow-(--shadow-pill)', className)}>
-      {prompt && (
-        <span className="shrink-0 font-mono text-sm text-muted-foreground" aria-hidden="true">
-          {prompt}
-        </span>
-      )}
-      {/* 文の1行は折り返して全部見せ、コマンドは1行のまま横に送る（送れるようにキーボードでも触れる） */}
-      {wrap ? (
-        <code ref={codeRef} className="min-w-0 flex-1 font-mono text-sm break-all">
-          {text}
-        </code>
-      ) : (
-        <code ref={codeRef} tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">
-          {text}
-        </code>
-      )}
-      <button type="button" onClick={copy} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-card hover:text-foreground motion-reduce:transition-none" aria-label={label}>
-        {state === 'copied' ? <CheckIcon className="size-5 text-primary" aria-hidden="true" /> : <CopyIcon className="size-5" aria-hidden="true" />}
-      </button>
-      <span role="status" className="sr-only">
+    <div className={className}>
+      <div className="flex items-center gap-3 rounded-2xl bg-background py-2 pr-2 pl-4 text-left text-foreground shadow-(--shadow-pill)">
+        {prompt && (
+          <span className="shrink-0 font-mono text-sm text-muted-foreground" aria-hidden="true">
+            {prompt}
+          </span>
+        )}
+        {/* 文の1行は折り返して全部見せ、コマンドは1行のまま横に送る（送れるようにキーボードでも触れる） */}
+        {wrap ? (
+          <code ref={codeRef} className="min-w-0 flex-1 font-mono text-sm break-all">
+            {text}
+          </code>
+        ) : (
+          <code ref={codeRef} tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">
+            {text}
+          </code>
+        )}
+        <button type="button" onClick={copy} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-card hover:text-foreground motion-reduce:transition-none" aria-label={label}>
+          {state === 'copied' ? <CheckIcon className="size-5 text-primary" aria-hidden="true" /> : state === 'failed' ? <WarningCircleIcon className="size-5" aria-hidden="true" /> : <CopyIcon className="size-5" aria-hidden="true" />}
+        </button>
+      </div>
+      {/* 失敗は目でも読めるよう行の下に出す（色は置かれた面の文字色のまま）。成功は印が変わるだけなので読み上げに回す */}
+      <p role="status" className={state === 'failed' ? 'mt-2 text-sm' : 'sr-only'}>
         {state === 'copied' ? '写しました' : state === 'failed' ? '写せませんでした。選んだ文字を手で写してください' : ''}
-      </span>
+      </p>
     </div>
   )
 }
