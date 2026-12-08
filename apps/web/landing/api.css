@@ -1,0 +1,2 @@
+/* 暗い帯（3つの言い切り）に置く薄い文字。token に透明度を後から付けないので CSS で混ぜる */
+.api-night-dim{color:color-mix(in srgb,var(--night-foreground) 70%,transparent)}

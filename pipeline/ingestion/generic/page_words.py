@@ -1,4 +1,4 @@
-"""出典 PDF の頁の語と位置。事業の資料の取り込みと、アシスタントが読む頁の文字が共通に使う（docs/prd/page-words/dd.md）。
+"""出典 PDF の頁の語と位置。事業の資料の取り込みと、アシスタントが読む頁の文字が共通に使う。
 
 語は fiscal と同じ `observe.words`（固定版の Poppler の `pdftotext -bbox`）で取り、`observe.drop_hidden_copies` で見えない複製を落とす。
 fiscal の変換器はこのモジュールを import しないので、ここを直しても fiscal の表の指紋は古くならない。

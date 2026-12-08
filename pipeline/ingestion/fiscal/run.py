@@ -233,7 +233,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     The tables of conversions not chosen are retained as the receipts list in R2 holds them (``retained``
     overrides the list). ``remote`` restores missing inputs and retained tables from R2 (read only). ``record``
     places the passing tables in the local object cache (and writes an extension's declaration); R2 and the
-    receipts list are written only by ``store`` after merge (docs/prd/ingestion-receipts/dd.md).
+    receipts list are written only by ``store`` after merge.
     A caller may read the Jev answers without extending or writing them (refresh): a read-only run
     must not change tracked files or spend API calls.
     """

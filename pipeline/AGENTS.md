@@ -55,11 +55,12 @@ script はこの package の `package.json` が持つ。使い方は各 script �
 - 保存の関門: 木の検査（`ingestion/lib/tree_checks.py`）、text PDF の印字された数字の網羅（`coverage_checks.py`。Jev の聞き直しは止める方向だけ）、単位の確かめ、決算の款の軸と支出済額
 - 合否だけを決める検査のコードは `*_checks.py` に置き、指紋から外す。検査を厳しくしたら保存済みの全表に `ingestion:verify --remote` を当てる。候補の対象範囲が要る検査（網羅・印字の合計）は `ingestion:convert` の候補に `ingestion:verify --candidate <dir>` を当てる
 - 指紋（`input_fingerprint`）は「変わったかもしれない」という合図で、古くても止めない。作り直しと比較、中身が同じ表の指紋の書き換え（受領書の一覧）は定期の `refresh-check.yml` が行い、PR の check と手元では refresh を回さない（PR の branch での refresh-check の手動実行は比べるだけ）。違う表が意図どおりなら main で `accept` を付けて手動実行する
-- build が読むもの（受領書の一覧の表・事業評価の読んだ結果と頁の文字）は、main の sync job が R2 の束（`fiscal/ingestion/bundles/`、`ingestion:bundle save`）にも置く。CI の build はこの束を `ingestion:bundle restore` で読み（Actions の cache には持たない）、足りないものだけ build が1個ずつ取る（[CI の待ちの設計](../docs/prd/ci-flow/dd.md) の2）
-- PDF の読み方は書式ごとの固定した workflow（[PDF workflow の設計](../docs/prd/pdf-workflow-patterns/dd.md)）。他の書式にも効く処理は共通コードに入れ、1つの書式のための判定は opt-in の quirk にする。結び付きの強い読み方は `readings/`、独立に選べる部品は `components/`
+- build が読むもの（受領書の一覧の表・事業評価の読んだ結果と頁の文字）は、main の sync job が R2 の束（`fiscal/ingestion/bundles/`、`ingestion:bundle save`）にも置く。CI の build はこの束を `ingestion:bundle restore` で読み（Actions の cache には持たない）、足りないものだけ build が1個ずつ取る
+- PDF の読み方は書式ごとの固定した workflow（`ingestion/generic/workflow.py`・`patterns/catalog.json`）。他の書式にも効く処理は共通コードに入れ、1つの書式のための判定は opt-in の quirk にする。結び付きの強い読み方は `readings/`、独立に選べる部品は `components/`
 - 金額の注記は段階を付けず、木の合計に足さない
 - 統計の決算・普通会計の表は取り込まない。補正予算は当面取り込まない
-- 事業評価の評価シートは、出典の選定（`evaluation_selections`）で保存した PDF を入力準備が読む。評価の結果の資料と予算案のプレス発表は取り込まない
+- 事業評価の評価シートは、出典の選定（`evaluation_selections`）で保存した PDF を入力準備が読む。評価の結果の資料と予算案のプレス発表は取り込まない。取り込むのは事務事業の粒度だけで、施策評価は取り込まない（2026-11-15 yuito）
+- 評価シートから読むのは事実の記録（事業名・金額・指標・区分・方向性・担当課）だけ。目的・取組・課題・評価の理由などの文章は読まず、列にも配布にも載せない。確かめた10自治体（2026-11-06）はどれもサイト全体を CC BY で開いておらず、荒川は引用も、青梅は営利目的も禁じている。文章を配るなら自治体ごとの許諾が要る
 
 ### dbt
 
@@ -67,8 +68,8 @@ script はこの package の `package.json` が持つ。使い方は各 script �
 - PDF のノードの表・金額の表は全自治体共通の staging で読み、CSV は書式ごとの staging で読む
 - 段の名前は共通の規則で付け、見出しから金額の段階への対応は共通の辞書に置く。会計の種類は語の辞書で付ける
 - 内訳の欄の分け方は seed `fiscal_detail_breakdown` に宣言する。見出しが「節」の欄は既定で節
-- marts は集約ごとの dir に置く（`marts/expenditure`・`evaluation`・`project`・`jurisdiction`・`source`・`queria`）。設計は [集約ごとの作り直し](../docs/prd/aggregate-api/dd.md)
-- 事業と評価シートのつなぎは風土記の判断で、build のたびに規則で計算し（`int_evaluation__sheet_projects`）、人の上書きだけを seed（`evaluation_sheet_link`）に置く。事業は内訳の分け方が「事業」の行を、全自治体で build のたびに機械的な規則でつなぐ（`int_project__line_ids`）。自治体を選ぶ入口は持たない。分野（COFOG）は表に写さず、紐付けた目・内訳から引く
+- marts は集約ごとの dir に置く（`marts/expenditure`・`evaluation`・`project`・`jurisdiction`・`source`・`queria`）
+- 事業と評価シートのつなぎは風土記の判断で、build のたびに規則で計算し（`int_evaluation__sheet_projects`）、人の上書きだけを seed（`evaluation_sheet_link`）に置く。事業は内訳の分け方が「事業」の行を、全自治体で build のたびに機械的な規則でつなぐ（`int_project__line_ids`）。自治体を選ぶ入口は持たない。分野（COFOG）は表に写さず、紐付けた目・内訳から引く。事業は当初予算書の内訳から作り、評価シートからは作らない。シートの年度に事業の内訳が無ければ、そのシートはつながず、前後の年度の事業にも付けない（事業の始めた年度より前に評価がある形になるため）
 - 自治体マスタは `packages/jurisdictions/jurisdictions.json`。人口は pipeline で扱わない
 
 ### 配信

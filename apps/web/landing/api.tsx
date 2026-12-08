@@ -1,5 +1,5 @@
 // fudoki API プラットフォームの home（/api）。読み手は AI エージェントと、エージェントをつくる人（2026-12-08 yuito「fudoki.dev/api 直下に LP も」「https://monid.ai/ みたいなhomeページが良いね」「文言とかもmonid っぽい感じにして欲しかった」）。
-// アプリ（風土記、/about）と同じ記録を、配る側の名前で別の入口として見せる。
+// アプリ（風土記）と同じ記録を、配る側の名前で別の入口として見せる。
 // 組みも文言も monid.ai の home に倣う: 稼働中の札と一行の約束、「エージェントにこれを渡すだけ」、記録の札の一覧、tool を自分で選ぶ3つの段、
 // 決め台詞と3つの数字、つなぎ方3つ、呼びかけ、よくある質問、オープンソースへの誘い。短い言い切りで、エージェントを主語にする。
 // 書くのは docs.fudoki.dev と apps/api にあることだけ。件数など時点で変わる数字と、まだ無い料金の仕組みは書かない
@@ -119,7 +119,7 @@ const FAQ: [string, React.ReactNode][] = [
   [
     '風土記のアプリとは何が違いますか？',
     <>
-      記録は同じです。人が読むのが<Link href="/about">アプリの風土記</Link>、エージェントが使うのが fudoki API プラットフォームです。
+      記録は同じです。人が読むのが<Link href="/">アプリの風土記</Link>、エージェントが使うのが fudoki API プラットフォームです。
     </>,
   ],
 ]
@@ -208,7 +208,7 @@ export function ApiHome() {
               <Title size="display" as="p">
                 {value}
               </Title>
-              <p className="about-night-dim mt-3 text-sm">{note}</p>
+              <p className="api-night-dim mt-3 text-sm">{note}</p>
             </li>
           ))}
         </ul>

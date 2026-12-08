@@ -2,7 +2,6 @@
 
 dbt の `int_project__line_ids`（Python model）が、build のたびに `int_project__lines` の全部の事業の行に当てる。
 内訳の分け方を「事業」と宣言した自治体は、どこでも事業になる（自治体を選ぶ入口は持たない）。
-手順は docs/prd/jurisdiction-page-data/project-domain-model.md の「事業を作る」の1〜3。
 
 1. 当初予算の事業の行を1つずつ、事業の1年度にする。
 2. 同じ年度の決算の行を、会計・款・項・目と名前の並びが同じ当初予算の行に結ぶ。並びが両方に同じ数だけあるときだけ、印字の順で結ぶ。

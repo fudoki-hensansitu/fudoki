@@ -7,7 +7,7 @@ import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type 
 import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
 import { DetailRow, ExpenditureTotals, getLine, listExpenditures, LocationRow, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
-// --- 入力と出力（docs/prd/aggregate-api/dd.md）。search は表の行のまま平らに返す ---
+// --- 入力と出力。search は表の行のまま平らに返す ---
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 const LOCATIONS_HELP = '結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'

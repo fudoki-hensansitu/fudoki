@@ -1,4 +1,4 @@
-// 集約の型（*/model.ts）の enum と、dbt の accepted_values（yml）が同じ値かを照合する（docs/prd/aggregate-api/dd.md）。
+// 集約の型（*/model.ts）の enum と、dbt の accepted_values（yml）が同じ値かを照合する。
 import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'

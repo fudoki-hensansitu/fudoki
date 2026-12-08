@@ -1,5 +1,5 @@
-// 比べの暗い帯の罫と薄い文字は紹介（/about）と同じ CSS を使う
-import '../landing/about.css'
+// 暗い帯の薄い文字は /api の CSS を使う
+import '../landing/api.css'
 import { ApiHome } from '../landing/api'
 
 export default function Api() {

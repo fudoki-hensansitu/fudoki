@@ -3,7 +3,7 @@
 The fingerprint of the converter code only says "something may have changed". The decision is the
 content: when every re-converted table equals its stored table (columns, types, rows and their order, and
 the metadata the converter writes to its receipt), only ``input_fingerprint`` in the receipts list in R2 is
-rewritten (docs/prd/ingestion-receipts/dd.md). The stored Parquet stays as it is. When any table differs, or the
+rewritten. The stored Parquet stays as it is. When any table differs, or the
 current save gate would refuse it, the receipts are left untouched and the difference is reported; with
 ``accept`` (a manual run on main, after reading the report) the re-converted tables are stored instead.
 

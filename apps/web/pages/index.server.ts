@@ -1,4 +1,4 @@
-// ホーム（/）。自治体の一覧を読めたかと、見本に出す自治体（事業評価か都市像のある自治体）を渡し、本文は home/home.tsx が描く。旧トップの紹介は /about
+// ホーム（/）。自治体の一覧を読めたかと、見本に出す自治体（事業評価か都市像のある自治体）を渡し、本文は home/home.tsx が描く
 import { defineHandler, defineHead } from 'void'
 import type { HomeProps } from '../home/home'
 import { VISIONS } from '../jurisdiction/visions'

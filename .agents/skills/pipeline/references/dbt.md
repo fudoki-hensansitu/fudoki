@@ -1,6 +1,6 @@
 # C. dbt
 
-`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `bun run --cwd pipeline dbt:build`。設計は [dbt モデルの設計](../../../../docs/prd/fiscal-dbt-models/dd.md) と [配信する表の設計](../../../../docs/prd/fiscal-serving-tables/dd.md)。
+`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `bun run --cwd pipeline dbt:build`。
 
 ## 入力
 
@@ -14,6 +14,14 @@
 - 段の名前は共通の規則で付ける。見出しから金額の段階への対応は共通の辞書に宣言する。会計の種類は語の辞書で付け、辞書に無い会計名は止める。
 - 足すのは同じ軸の子だけ。親と子、分け方の違う枝は足さない。
 - コード・宣言・判断は Git、DB・検査結果は再生成する `pipeline/.build/` に置く。
+
+## 補正と予算の変更を入れるとき
+
+今は補正予算を取り込まない。入れるときは次を守る。
+
+- ある時点の予算額は、当初予算に各号の補正と流用・充用・繰越の符号付きの増減を足して求める。号ごとの補正後の総額を重ねて足さない。
+- 取得していない号や変更はゼロとみなさず、未確認とする。出典に印字された予算現額は照合用の値として持ち、計算値で上書きしない。
+- 決算の実績を予算から推定しない。予算と決算の明細は自動で同じものとみなさず、対応を確かめてから比べる。
 
 ## 内訳の分け方（breakdown）
 

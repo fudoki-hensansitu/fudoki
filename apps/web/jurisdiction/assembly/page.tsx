@@ -1,5 +1,5 @@
 // 議会の頁（/tokyo/chuo/assembly）。会議録の議員の発言を AI が束ねた論点を、全体の傾向と、束（関心が集まっている・落ち着いてきた・分野）のチップで1つずつ見せる論点の札で並べ、札を押すと詳細を開く
-// （PC は右のパネル、スマホは下のドロワー）。設計は docs/prd/assembly-topics/dd.md の 6.
+// （PC は右のパネル、スマホは下のドロワー）。
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'

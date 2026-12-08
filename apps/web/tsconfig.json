@@ -8,7 +8,6 @@
   "include": [
     "nav",
     "jurisdiction",
-    "landing",
     "routes",
     "server",
     "chat",
