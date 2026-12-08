@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -242,6 +243,7 @@ def main_prefecture(pref: str) -> None:
 
 
 def main() -> None:
+    argparse.ArgumentParser(description='国土数値情報 N03 から行政区域の境界 GeoJSON を作る').parse_args()
     main_tokyo()
     for pref in OTHER_PREFECTURES:
         main_prefecture(pref)

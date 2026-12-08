@@ -1,3 +1,4 @@
+import argparse
 import gzip
 import json
 from pathlib import Path
@@ -88,4 +89,10 @@ def execute(adapter, subject, detail, headers):
 
 
 if __name__ == '__main__':
-    print(json.dumps(execute(*sys.argv[1:]), ensure_ascii=False))
+    parser = argparse.ArgumentParser(description='汎用の変換器を固定した入力で回し、読み込んだ module と指紋の依存を JSON で出す')
+    parser.add_argument('adapter', choices=('text', 'scan'))
+    parser.add_argument('subject')
+    parser.add_argument('detail')
+    parser.add_argument('headers')
+    args = parser.parse_args()
+    print(json.dumps(execute(args.adapter, args.subject, args.detail, args.headers), ensure_ascii=False))
