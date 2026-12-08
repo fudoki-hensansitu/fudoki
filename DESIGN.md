@@ -18,7 +18,9 @@ Hallmark は検出すると pick をこれに従わせる。値を変えると�
 **太さは 400〜600 にする。** 本文は 400、ラベル・ボタンは 500、見出しと要の金額は 600。
 **文字の大きさは段で選ぶ。** 本文は注記 12px（`text-xs`）・補足 14px（`text-sm`）・本文 16px（`text-base`）だけにする。読ませる文（段落・表の中身・会話の答え）は本文の 16px にし、補足・注記は一行の添え書き（単位・件数・出典・※・状態の知らせ）に限る。表は部品（`Table`）の既定が本文の大きさなので、使う側で小さくしない（lint の `design/body-text` が見る）。それより大きい文字は、見出しも金額も `Title` の段（h1 28/32・h2 24・h3 20・総額・紋章の代わりの頭文字の display 40/48）で組み、見出しでないものは `titleVariants` か `as` で要素を変える。大きさの token は足さず、段は部品（`components/ui`）に寄せる。金額の単位を小さく添えるときは em で書いてよい。
 **余白は 4px の格子にする。** padding・margin・gap は Tailwind の整数の段（1＝4px）で書き、`1.5` のような半端な段や `[22px]` の直書きはしない。位置（top・inset など）の微調整は対象外。
-**この3つと色の決まりは lint（`apps/web/lint/design.js`）で止める。** 対象は `apps/web` の TSX で、部品（`components/ui`）は対象外。ホームのレシートの機械の金額のように段の外が要る見せ場は、理由を書いて rule を外す。
+**角丸は token の段だけにする。** `rounded-sm`（4px、`--radius-sm`）・`rounded-lg`（8px、`--radius`）・`rounded-2xl`（16px、`--radius-card`）・`rounded-3xl`（24px、`--radius-sheet`）・`rounded-full`（ピル）・`rounded-none` と、その辺だけの形（`rounded-t-3xl` など）を使い、`[20px]` のような直書きはしない。
+**緑の地（`bg-brand`）は1画面に1枚、画面の文言に感嘆符（！）は使わない。** lint は緑の地をファイルで数え、感嘆符は JSX の文字と文言の属性（`aria-label`・`title`・`placeholder` など）で見る。
+**ここまでの決まりと色の決まりは lint（`apps/web/lint/design.js`）で止める。** 対象は `apps/web` の TSX で、部品（`components/ui`）は対象外。ホームのレシートの機械の金額のように段の外が要る見せ場は、理由を書いて rule を外す。
 
 ## Tokens
 

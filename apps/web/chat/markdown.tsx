@@ -27,7 +27,7 @@ function inline(tokens: Token[] | undefined): React.ReactNode[] {
       case 'del':
         return <del key={i}>{inline((t as Tokens.Del).tokens)}</del>
       case 'codespan':
-        return <code key={i} className="rounded bg-muted px-1 py-1 text-[0.9em]">{(t as Tokens.Codespan).text}</code>
+        return <code key={i} className="rounded-sm bg-muted px-1 py-1 text-[0.9em]">{(t as Tokens.Codespan).text}</code>
       case 'br':
         return <br key={i} />
       case 'link': {
@@ -72,7 +72,7 @@ function blocks(tokens: Token[]): React.ReactNode[] {
       case 'blockquote':
         return <blockquote key={i} className="border-l-2 pl-3 text-muted-foreground">{blocks((t as Tokens.Blockquote).tokens)}</blockquote>
       case 'code':
-        return <pre key={i} className="overflow-x-auto rounded bg-muted p-3 text-[0.9em]"><code>{(t as Tokens.Code).text}</code></pre>
+        return <pre key={i} className="overflow-x-auto rounded-sm bg-muted p-3 text-[0.9em]"><code>{(t as Tokens.Code).text}</code></pre>
       case 'table': {
         const table = t as Tokens.Table
         const align = (a: 'left' | 'right' | 'center' | null) => ALIGN[a ?? 'left']

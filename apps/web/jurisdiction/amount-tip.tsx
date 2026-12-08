@@ -18,7 +18,7 @@ export function TipCard({ name, yen, missing }: { name: string; yen: number; mis
   )
 }
 
-export const TIP_CARD = 'rounded-xl px-3 py-2 shadow-lg'
+export const TIP_CARD = 'rounded-lg px-3 py-2 shadow-lg'
 
 export function AmountTip({ name, yen, missing, className, children, side = 'top', render }: {
   name: string

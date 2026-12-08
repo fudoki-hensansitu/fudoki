@@ -26,7 +26,7 @@ export function AskTown({ townListLoaded, onPick }: { townListLoaded: boolean; o
     }
   }
   return (
-    <div className={'ob-rise rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7'}>
+    <div className={'ob-rise rounded-3xl bg-brand p-5 text-brand-foreground sm:p-7'}>
       {townListLoaded ? (
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

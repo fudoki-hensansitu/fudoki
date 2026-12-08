@@ -19,6 +19,9 @@
   body { touch-action: manipulation; }
 }
 @theme inline {
+  --radius-lg: var(--radius);
+  --radius-2xl: var(--radius-card);
+  --radius-3xl: var(--radius-sheet);
   --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
 }
 

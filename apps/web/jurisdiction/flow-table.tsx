@@ -111,7 +111,7 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
         return (
           <div className="flex items-center gap-1" style={{ paddingLeft: `${row.original.depth}rem` }}>
             {row.getCanExpand() ? (
-              <button type="button" onClick={(e) => { e.stopPropagation(); row.toggleExpanded() }} aria-expanded={open} aria-label={`${row.original.name}の${childLabelOf(row.original)}を${open ? '閉じる' : '開く'}`} className="-my-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
+              <button type="button" onClick={(e) => { e.stopPropagation(); row.toggleExpanded() }} aria-expanded={open} aria-label={`${row.original.name}の${childLabelOf(row.original)}を${open ? '閉じる' : '開く'}`} className="-my-1 inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
                 <CaretRightIcon aria-hidden="true" className={cn('size-4 transition-transform duration-200', open && 'rotate-90')} />
               </button>
             ) : depth > 0 ? (
@@ -137,7 +137,7 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
         const sorted = h.column.getIsSorted()
         const Icon = sorted === 'desc' ? ArrowDownIcon : sorted === 'asc' ? ArrowUpIcon : ArrowsDownUpIcon
         return (
-          <button type="button" onClick={h.column.getToggleSortingHandler()} className="-mx-1 inline-flex items-center gap-1 rounded-md px-1 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring">
+          <button type="button" onClick={h.column.getToggleSortingHandler()} className="-mx-1 inline-flex items-center gap-1 rounded-sm px-1 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring">
             金額<Icon aria-hidden="true" className="size-3.5" />
           </button>
         )
@@ -153,7 +153,7 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
       id: 'src',
       header: () => <span className="sr-only">出典</span>,
       cell: (c) => c.row.original.src ? (
-        <a href={c.row.original.src} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} aria-label={`${c.row.original.name}の出典を開く`} className="-my-1 inline-flex items-center gap-1 rounded-md px-1 py-1 text-xs whitespace-nowrap text-muted-foreground no-underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+        <a href={c.row.original.src} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} aria-label={`${c.row.original.name}の出典を開く`} className="-my-1 inline-flex items-center gap-1 rounded-sm px-1 py-1 text-xs whitespace-nowrap text-muted-foreground no-underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
           <span className="hidden sm:inline">出典</span><ArrowSquareOutIcon aria-hidden="true" className="size-4 sm:size-3.5" />
         </a>
       ) : null,
@@ -246,9 +246,9 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
   )
   if (!flows) return (
     <div role="status" aria-label="お金の流れを読み込んでいます" className="flex flex-col gap-2">
-      <Skeleton className="h-6 w-16 rounded-md" />
+      <Skeleton className="h-6 w-16 rounded-lg" />
       <Skeleton className="h-9 rounded-full" />
-      {Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-10 rounded-md" />)}
+      {Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-10 rounded-lg" />)}
     </div>
   )
   const revenueTotal = (revenue ?? []).reduce((s, d) => s + (d.kan.amountMissing ? 0 : d.kan.yen), 0)
