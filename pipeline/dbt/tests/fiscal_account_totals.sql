@@ -2,7 +2,7 @@
 -- accounts without moku nodes (132012介護・後期高齢者) kou sums equal kan sums.
 -- Printed account totals do not exist as nodes in these tables, so the kan sum is
 -- the account total. Compare one axis only; mixing axes double-counts.
--- A division table (所属, ADR 0030) may print its share of a 項 with no 目 under it
+-- A division table (所属) may print its share of a 項 with no 目 under it
 -- (281000 福祉局の2款1項 総務費): at the moku level that share counts as itself.
 -- A 款 or 項 whose children the original does not all print (132012's 主要な施策の成果報告書 skips the 項 of no
 -- major measure) is declared in the layout file (`source_inconsistencies`); what its children still lack in the

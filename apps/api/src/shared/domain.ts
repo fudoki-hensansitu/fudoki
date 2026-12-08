@@ -1,4 +1,4 @@
-// 集約をまたいで使う値の型・エラー・入力の上限（docs/adr/0055-api-layers-per-aggregate.md）。zod と型だけを置き、I/O を持たない。
+// 集約をまたいで使う値の型・エラー・入力の上限。zod と型だけを置き、I/O を持たない。
 import { z } from 'zod'
 
 export const Yen = z.int().describe('円（整数）')
@@ -40,7 +40,7 @@ export const invalid = (message: string) => new ApiError(400, 'INVALID_ARGUMENT'
 /** エラーの応答の body（REST・MCP・内部の RPC で同じ形） */
 export const errorBody = (code: string, message: string) => ({ error: { code, message } })
 
-// 構造化した問い合わせ入力の上限（ADR 0022）
+// 構造化した問い合わせ入力の上限
 export const MAX_LIST = 100 // eq / not_eq の個数
 export const MAX_TEXT = 200 // 文字列の長さ
 export const MAX_BINDS = 90 // fiscal_year（IN の年）と where の bind の総数。D1 は1文の bind が100までで、LIMIT・OFFSET に2つ使う

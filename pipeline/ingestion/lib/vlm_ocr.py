@@ -2,7 +2,7 @@
 
 A model named ``codex/<model>`` is called through ``codex exec``; any other through the
 ``pi`` coding agent on OpenCode Go, never its HTTP API directly (Go is for coding agents and
-wants their session header). Both write to the home directory, so run this outside a sandbox. Answers are pinned in the OCR observation (ADR 0019); the
+wants their session header). Both write to the home directory, so run this outside a sandbox. Answers are pinned in the OCR observation; the
 converters never call a model.
 """
 from __future__ import annotations

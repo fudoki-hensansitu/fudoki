@@ -6,7 +6,7 @@
 
 ## Summary
 
-[ADR 0053](../../adr/0053-assistant-tools-without-mcp.md) で MCP Apps の View（iframe の表とグラフ）をやめ、会話には tool を呼んだ印しか出ていない。代わりに「見せる tool」を足す。AI は見せる tool を呼んで**どの部品を、どの自治体・年度・資料で出すか**だけを決め、部品の中身（数字・並び・見た目）は server が引いたデータと web の決まった React 部品から出す。AI は部品の JSON も数字も書かない。
+「web のアシスタントは MCP を使わず、内部の口を AI SDK の tool に包んで渡す」の判断で MCP Apps の View（iframe の表とグラフ）をやめ、会話には tool を呼んだ印しか出ていない。代わりに「見せる tool」を足す。AI は見せる tool を呼んで**どの部品を、どの自治体・年度・資料で出すか**だけを決め、部品の中身（数字・並び・見た目）は server が引いたデータと web の決まった React 部品から出す。AI は部品の JSON も数字も書かない。
 
 最初に足す部品は3つ。
 
@@ -20,7 +20,7 @@
 
 - Goal: 会話の答えの横に、自治体の頁と同じ部品で図・表・出典の頁を出す。数字はすべて tool が引いたデータから出し、AI が書いた数字を部品に入れない。
 - Non-Goal: 部品の組み合わせ・レイアウトを AI に決めさせること（json-render などの、AI が UI の JSON を書く形）。比べた結果は「Considered Options」。
-- Non-Goal: 公開 MCP（`/mcp`）に同じ部品を出すこと。公開 MCP は tool だけを出す（MCP Apps の View は [ADR 0061](../../adr/0061-drop-mcp-apps-view.md) でやめた）。
+- Non-Goal: 公開 MCP（`/mcp`）に同じ部品を出すこと。公開 MCP は tool だけを出す（MCP Apps の View は「公開の MCP は tool だけを出し、MCP Apps の View をやめる」の判断でやめた）。
 - Non-Goal: 出典 PDF の頁を会話・頁の中で開くこと（`show_source_page`）。自前の R2 から読むには「api は R2 の binding を持たない」（`pipeline/verify/boundaries.ts`・`apps/AGENTS.md`）を見直す必要があり、利用条件の判断も要るので、見送った（「関連: 出典の頁」）。
 - Non-Goal: 款・項のサンキー（`Overview`）・節の「何に使う？」・年度の推移・事業のカード。最初の3つで仕組みを通してから、この4つを同じ形で足す。
 
@@ -102,9 +102,9 @@ type ViewResult =
 
 出典 PDF を会話と自治体の頁の中で開く部品（`show_source_page`）は作らない。2026-11-19 に yuito が見送った（元の PDF は配らず公式 URL から取る、という 2026-11-12 の決定を保つ）。考え直すときのために、レビューで分かった前提を残す。
 
-- 「api は R2 の binding を持たない」は検査（`pipeline/verify/boundaries.ts` の `apiHasNoR2Binding`）と `apps/AGENTS.md` の決まり。非公開の bucket（`fudoki-inputs`）には取り込みの Parquet も入り、binding は読み取りだけにも prefix にも絞れない。R2 から出すなら、公開してよい PDF だけを写した別の bucket を api に繋ぐ案と、ADR が要る。
+- 「api は R2 の binding を持たない」は検査（`pipeline/verify/boundaries.ts` の `apiHasNoR2Binding`）と `apps/AGENTS.md` の決まり。非公開の bucket（`fudoki-inputs`）には取り込みの Parquet も入り、binding は読み取りだけにも prefix にも絞れない。R2 から出すなら、公開してよい PDF だけを写した別の bucket を api に繋ぐ案と、その判断が要る。
 - `origin_id` は出典の sha256 そのもの。R2 の key（`fiscal/source-selection/<自治体>/<年度>/<資料>[-<分冊>].pdf`）は選定の JSON の受領書にあり、D1 には無い。`fiscal_origin` は `pipeline/dbt/scripts/prepare.py` の `track_origin` が組むので、key を足すならそこ。ただし `fiscal_origin` の列は公開 REST にそのまま出る。
-- 公開 MCP の View にあった PDF の viewer は全文を `arrayBuffer()` で読んでいて範囲読みではなかった。View は ADR 0061 で消したので、作るなら web で新しく作る（git の履歴に残る）。
+- 公開 MCP の View にあった PDF の viewer は全文を `arrayBuffer()` で読んでいて範囲読みではなかった。View は「公開の MCP は tool だけを出し、MCP Apps の View をやめる」の判断で消したので、作るなら web で新しく作る（git の履歴に残る）。
 - Worker が返す応答の `Cache-Control` は edge に置かれず、Void の ISR も `/api` を対象にしない。範囲読みは1つの PDF で要求が多く、web の `VIEW_RATE_LIMIT`（60回/分/IP）に当たる。
 - 評価シートは利用条件で転載が禁じられている（`apps/api/src/source-pages.ts`）。予算書・決算書の利用条件は自治体ごとに未確認。
 

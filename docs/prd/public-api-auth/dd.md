@@ -6,7 +6,7 @@
 
 ## Summary
 
-[ADR 0044](../../adr/0044-separate-web-and-public-api.md) の 4・5 を実装する。公開の REST（`/v1/*`）と MCP（`/mcp`）を、ログインした利用者だけが使えるようにし、呼び出しを利用者ごとに記録して流量を制限する。
+「web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする」の判断の 4・5 を実装する。公開の REST（`/v1/*`）と MCP（`/mcp`）を、ログインした利用者だけが使えるようにし、呼び出しを利用者ごとに記録して流量を制限する。
 
 ログインと資格情報の発行は風土記の中に作らない。風土記のデータを使う他のサービス（補助金の検索など）と共通の認証基盤にする。認証は WorkOS AuthKit に任せ、ログインは Google だけで始める。開発者がキーを発行する頁は、風土記の外の repo に置く。風土記の api は、届いた資格情報を検証して利用者の ID を取り出すだけにする。
 
@@ -15,14 +15,14 @@
 - `/v1/*` と `/mcp` は匿名で読める。`/v1/*` は CORS `*`。
 - 流量の制限は Cloudflare の WAF の IP あたり 20回/10秒だけ。呼び出し元は記録していない（api はエラーしかログに出さない）。
 - web は内部の RPC（`Web`・`SourcePages`）だけで読む（#605）。この設計の影響を受けない。
-- 出典の PDF の中継は [ADR 0062](../../adr/0062-drop-origin-pdf-relay.md) でやめ、`/v1/*` に認証の例外は無い。
+- 出典の PDF の中継は「出典の PDF の中継をやめる」の判断でやめ、`/v1/*` に認証の例外は無い。
 - ChatGPT の plugin は掲載済み、Claude の connector は審査中で、どちらも認証なしで繋いでいる（[submission](../mcp-distribution/submission.md)）。
 
 ## Goals / Non-Goals
 
 - Goal: `/v1/*` と `/mcp` は、有効な資格情報が無ければ 401 を返す。
 - Goal: MCP は OAuth だけで繋ぐ。claude.ai・ChatGPT などは利用者が Google でログインして承認すれば使える。
-- Goal: REST は API キーで呼べる（ADR 0044 の 4）。OAuth のトークンは MCP だけで受ける。
+- Goal: REST は API キーで呼べる（「web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする」の判断の 4）。OAuth のトークンは MCP だけで受ける。
 - Goal: 呼び出しを利用者ごとに記録し、利用者ごとに流量を制限する。
 - Goal: 補助金などの別のサービスも、同じログイン・同じ利用者 ID を使える。
 - Non-Goal: web の閲覧・アシスタントにログインを求めること。web は今のまま誰でも使える。

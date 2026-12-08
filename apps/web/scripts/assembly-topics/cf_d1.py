@@ -1,6 +1,6 @@
 """`cf d1 raw` で D1 を読み書きする小さな部品（議会の論点の topics.py が使う）。
 
-api の D1 の同期（pipeline/serving/sync_d1.py）と同じ流し方を、web の script 用に持ち直したもの（ADR 0059）。
+api の D1 の同期（pipeline/serving/sync_d1.py）と同じ流し方を、web の script 用に持ち直したもの。
 1回の呼び出しで複数の文を batch（1つのトランザクション）として流す。
 """
 from __future__ import annotations

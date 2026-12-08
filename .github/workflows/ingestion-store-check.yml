@@ -1,5 +1,5 @@
 name: ingestion-store-check
-# 取り込みの PR が変えた管理 JSON の宣言を、R2 にある出典・OCR 結果から main のコードで変換し、保存の関門を通す（ADR 0051）。
+# 取り込みの PR が変えた管理 JSON の宣言を、R2 にある出典・OCR 結果から main のコードで変換し、保存の関門を通す。
 # 通った表の受領書（pending-receipts.json）を R2 の受領書の一覧に重ね、表は手元の cache に置いて、
 # 管理 JSON を変えた自治体だけ dbt を build する（D1 は読まない）。宣言の欠けや読み違いで dbt の検査が落ちるのも、
 # ここで merge 前に止める。R2 は読むだけ。merge 後の sync-d1 の store が同じ変換を R2 に置く。
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     # fork の PR には secret が渡らない。同じ repo の branch を push できる人は、PR の workflow を書き換えて
-    # この secret（R2 の書き込みを持つ）を使えるので、この check を足しても渡る範囲は変わらない（ADR 0045）
+    # この secret（R2 の書き込みを持つ）を使えるので、この check を足しても渡る範囲は変わらない
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 180

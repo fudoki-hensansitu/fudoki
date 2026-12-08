@@ -1,4 +1,4 @@
-"""Scan OCR entry point: PaddleOCR (PP-OCRv6 small on ONNX Runtime), ADR 0032."""
+"""Scan OCR entry point: PaddleOCR (PP-OCRv6 small on ONNX Runtime)."""
 from __future__ import annotations
 
 from collections import deque
@@ -817,7 +817,7 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
     """Read one declared OCR request; return canonical observation bytes and a run record.
 
     The observation holds only what the request read and what OCR returned, so
-    re-reading with the same engine and renderer yields identical bytes (ADR 0019).
+    re-reading with the same engine and renderer yields identical bytes.
     Elapsed time, local paths and the environment go to the run record. Ink that the engine
     missed is read again (``supplement``); VLM answers of ``previous`` are reused.
     """

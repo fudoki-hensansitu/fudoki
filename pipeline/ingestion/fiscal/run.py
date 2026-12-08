@@ -736,7 +736,7 @@ def main() -> None:
         print(manifest.SCHEMA.read_text())
     elif args.command == 'check':
         # Structure and selection only. Stale fingerprints are listed by `refresh --plan`, and the scheduled
-        # refresh dry-run compares contents (ADR 0027).
+        # refresh dry-run compares contents.
         paths = [args.manifest] if args.manifest else manifest.paths()
         count = declared = 0
         for path in paths:

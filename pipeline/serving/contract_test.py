@@ -44,7 +44,7 @@ class ContractTest(unittest.TestCase):
 
     def test_every_d1_table_is_declared_in_dbt(self):
         """D1 の表はすべて dbt の yml（marts の model・seed の meta.d1 か、models/d1 の source）に載せる。
-        公開が既定なので、載せ忘れた表は「出さない」の宣言も無いまま出てしまう。表を足したらどちらかを選ぶ（ADR 0058）。"""
+        公開が既定なので、載せ忘れた表は「出さない」の宣言も無いまま出てしまう。表を足したらどちらかを選ぶ。"""
         con = migrated()
         names = {r[0] for r in con.execute("select name from sqlite_master where type = 'table'")
                  if not r[0].startswith(D1_INTERNAL)}

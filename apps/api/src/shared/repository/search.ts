@@ -1,4 +1,4 @@
-// 構造化した問い合わせ入力（ADR 0022）を SQL にする。列名は許可列の enum からだけ、値はすべて bind し、SQL に連結しない。
+// 構造化した問い合わせ入力を SQL にする。列名は許可列の enum からだけ、値はすべて bind し、SQL に連結しない。
 // 文字列の構文解析を持たない。列どうしは AND、eq の配列の中は OR（IN）。
 // 検索の表を構造化した入力で引き、結果の行が指す出典を同じ batch（トランザクション）で読む。
 import { invalid, MAX_GLOB_BYTES, MAX_YEARS } from '../domain'

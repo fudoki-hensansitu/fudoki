@@ -52,7 +52,7 @@ LEVEL_MIN_SHARE = 0.02
 # Transfer notes of the budget, printed in 備考 beside the items.
 TRANSFER = re.compile(r'流用|充用|充当')
 DESTINATION = re.compile(r'[款項目節]へ$')  # "2款1項9目3節へ": where a transfer went
-# Annotation kinds come from the shared vocabulary (ADR 0024), longest keyword first.
+# Annotation kinds come from the shared vocabulary, longest keyword first.
 ANNOTATIONS = sorted(((row['keyword'], row['kind']) for row in csv.DictReader(
     (Path(__file__).resolve().parents[4] / 'shared/fiscal_annotation_map.csv').open())),
     key=lambda item: len(item[0]), reverse=True)
@@ -560,7 +560,7 @@ class Builder:
 
     def note(self, target: Node, kind: str, name: str, line: Line, page: int, boxes: list[Box]) -> None:
         """A monetary annotation keeps its printed text and amount on its own 注記 node under the 目
-        (ADR 0024). One 目 can print several transfers; a node per note keeps them apart.
+       . One 目 can print several transfers; a node per note keeps them apart.
         Its header has no phase, so the tree check and the executed amount leave it out.
         """
         node = self.node(target, '注記', 1, kind, None, name, line, page, reuse=False)
@@ -912,7 +912,7 @@ def annotation_kind(name: str, block: str | None) -> str:
 
 def remark_note(builder: Builder, target: Node, name: str, line: Line, amounts: list[Box], page: int) -> bool:
     """Budget notes in 備考 are no spending items: a transfer (流用・充用・充当, or every line
-    of a ［流用］ block) or the 不用額 of the 目. They become 注記 nodes under the 目 (ADR 0024)."""
+    of a ［流用］ block) or the 不用額 of the 目. They become 注記 nodes under the 目."""
     if block := TRANSFER_BLOCK.fullmatch(name):
         builder.transfer_blocks[target.key] = block.group(1)
         return True

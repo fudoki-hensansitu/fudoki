@@ -188,7 +188,7 @@
               "description": "The note's kind in the shared annotation dictionary (充用・流用など)."
             }
           },
-          "description": "The lines under the heading, up to the next item, that print an amount at their right end are amount annotations: their text and amount (注記金額), with no phase and outside the tree (ADR 0024)."
+          "description": "The lines under the heading, up to the next item, that print an amount at their right end are amount annotations: their text and amount (注記金額), with no phase and outside the tree."
         },
         "aside_heading": {
           "type": "string",

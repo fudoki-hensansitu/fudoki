@@ -16,7 +16,7 @@ function plan(fy: { min: number; max: number }, where: Parameters<typeof buildWh
 }
 
 describe('EXPLAIN QUERY PLAN', () => {
-  // 科目は自治体・年度を持たないので（ADR 0047）、根を (fiscal_year, document_kind, jurisdiction_code) で引き、根の ID と段で科目を引く
+  // 科目は自治体・年度を持たないので、根を (fiscal_year, document_kind, jurisdiction_code) で引き、根の ID と段で科目を引く
   test('COFOG の絞り込みは、年度・資料区分で根を引いてから根の下の科目を引く', () => {
     const p = plan({ min: 2021, max: 2025 }, { cofog_code: { prefix: '10.4' }, level: { eq: ['目'] } })
     expect(p).toMatch(/SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \(fiscal_year=\? AND document_kind=\?\)/)

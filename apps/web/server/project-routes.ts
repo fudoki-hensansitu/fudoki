@@ -1,4 +1,4 @@
-// 自治体の頁の事業・評価シートをブラウザが読む口（/api/projects・/api/sheets）。サーバーが api の内部の RPC で読み（jurisdiction/app/api.ts の read*）、ブラウザは api.fudoki.dev を直接は呼ばない（ADR 0044）。
+// 自治体の頁の事業・評価シートをブラウザが読む口（/api/projects・/api/sheets）。サーバーが api の内部の RPC で読み（jurisdiction/app/api.ts の read*）、ブラウザは api.fudoki.dev を直接は呼ばない。
 // 誰でも呼べるので、IP ごとの流量と引数の形の検査で守る。細かい値の検査は api の操作の schema に任せ、その 400 をそのまま返す
 import { readListPage, readProjectFull, readProjectOfId, type Kind, type ListQuery } from '../jurisdiction/app/api'
 import type { Env, RateLimiter } from './env'

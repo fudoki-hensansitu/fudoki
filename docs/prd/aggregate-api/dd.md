@@ -2,7 +2,7 @@
 
 担当者: wwwyo / Claude
 更新日: `2026-11-10`
-状態: Done（実装済み。web が内部の RPC だけで読む形は [ADR 0044](../../adr/0044-separate-web-and-public-api.md) で改めた。予算案の集約は [ADR 0049](../../adr/0049-drop-budget-proposal-press.md) で消した）
+状態: Done（実装済み。web が内部の RPC だけで読む形は「web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする」の判断で改めた。予算案の集約は「予算案のプレス発表（施策）を取り込まない」の判断で消した）
 
 ## Summary
 
@@ -34,11 +34,11 @@
 | 予算案 | `apps/api/src/budget-proposal/model.ts` | `marts/budget_proposal/` | `budget_proposal`（根）・`budget_proposal_origin`・`budget_measure` | `apps/api/src/budget-proposal/` |
 | 事業 | `apps/api/src/project/model.ts` | `marts/project/` | `project`・`project_year` | `apps/api/src/project/` |
 
-- 型は API の interface なので api の中に置く。（[ADR 0055](../../adr/0055-api-layers-per-aggregate.md) で、集約の dir は `domain.ts`・`repository.ts`・`usecase.ts`・`routes.ts` に分けた。以下の `model.ts` の記述は当時のもの）各集約の dir の `model.ts` に、zod の schema と、そこから導く TS の型を置く。ドメインの型（集約の全体）と、API の応答の型（`ExpenditureSummary`・`EvaluationSummary` などの部分）を同じ file に並べる。共通の値（出典・年度・円・自治体コード）は `apps/api/src/shared/model.ts`。web は `@fudoki/api` の exports から型を import する（package を増やさない）。
+- 型は API の interface なので api の中に置く。（「api は集約の中に層を切り、ドメインの型を返す」の判断で、集約の dir は `domain.ts`・`repository.ts`・`usecase.ts`・`routes.ts` に分けた。以下の `model.ts` の記述は当時のもの）各集約の dir の `model.ts` に、zod の schema と、そこから導く TS の型を置く。ドメインの型（集約の全体）と、API の応答の型（`ExpenditureSummary`・`EvaluationSummary` などの部分）を同じ file に並べる。共通の値（出典・年度・円・自治体コード）は `apps/api/src/shared/model.ts`。web は `@fudoki/api` の exports から型を import する（package を増やさない）。
 - `model.ts` は副作用・I/O を持たない（zod と型だけ）。web が import しても Worker の処理を引き込まないようにする。
 - 既存の `@fudoki/fiscal`（COFOG・節のマスタ）と `@fudoki/jurisdictions`（自治体の registry）はマスタとして残し、`model.ts` から参照する。
-- 列の説明の正は dbt の `_models.yml` の1つにする（2026-12-03 から api が yml をそのまま読む。ADR 0058）。zod の schema は列の説明を yml から引いて `.describe()` に付ける。型と `_models.yml` の照合（列の集合・nullable・accepted_values）は、warehouse を使わず yml と TS を突き合わせる静的な検査にし、CI の verify で回す。
-- web が Hono RPC で公開 API を呼ぶ記述は [ADR 0044](../../adr/0044-separate-web-and-public-api.md) で置き換えた（2026-11-13）。web は api の内部の RPC を使う。
+- 列の説明の正は dbt の `_models.yml` の1つにする（2026-12-03 から api が yml をそのまま読む）。zod の schema は列の説明を yml から引いて `.describe()` に付ける。型と `_models.yml` の照合（列の集合・nullable・accepted_values）は、warehouse を使わず yml と TS を突き合わせる静的な検査にし、CI の verify で回す。
+- web が Hono RPC で公開 API を呼ぶ記述は「web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする」の判断で置き換えた（2026-11-13）。web は api の内部の RPC を使う。
 - api の各集約の dir は `model.ts`（zod の schema と型）・`routes.ts`（Hono の route）・`tools.ts`（MCP の tool）・`queries.ts`（SQL）・`assemble.ts`（D1 の行から応答の型を組み立てる）を持つ。REST は `@hono/zod-openapi` の `createRoute` と `.openapi()` を集約ごとに書き下ろし、`app.route()` でまとめて `AppType` を export する（今は操作の一覧からループで登録しているので型が外に出ない）。web は内部の RPC（entrypoint `Web`）で、MCP の tool と同じ名前・schema の操作を呼ぶ。MCP の tool は同じ zod の schema と `queries.ts` を使って登録する。1つの schema から REST・OpenAPI・MCP の tool・web の型が出る。検索の共通部品（`search.ts` の where の組み立て・上限）と、3つの出典の表を `sha256`・`origin_id` で引く照会は `apps/api/src/shared/` に置く。
 
 ## 型の名前
@@ -75,7 +75,7 @@
 | `expenditure` | `fiscal_coverage` | `expenditure_id` | 根。1行 = 自治体・年度・資料区分・補正号・会計 |
 | `fiscal_origin` | `fiscal_origin` | `origin_id` | 冊ごとに1行。会計は持たない（1冊が最大18会計にまたがる） |
 | `expenditure_origin_link` | なし | `link_id` | 根と冊を結ぶ（品川など 245冊・359根・456組） |
-| `expenditure_subject`・`expenditure_detail` | `fiscal_expenditure_*` | 今と同じ | `expenditure_id` を足す。根で決まる列・所属する款・項・目・子の有無は持たず、検索の SQL で JOIN して求める（[ADR 0047](../../adr/0047-serving-tables-hold-no-derivable-columns.md)） |
+| `expenditure_subject`・`expenditure_detail` | `fiscal_expenditure_*` | 今と同じ | `expenditure_id` を足す。根で決まる列・所属する款・項・目・子の有無は持たず、検索の SQL で JOIN して求める |
 | `expenditure_location` | `fiscal_expenditure_location` | `line_id` | `kind`（`pdf`・`csv`）を足し、CSV は行番号の列にする |
 | `evaluation` | `project_origin`（`sheets`） | `evaluation_id` | 1行 = 自治体・事業を行った年度 |
 | `evaluation_origin` | `project_origin`（`sheets`） | `origin_id` | `evaluation_id` を持つ |
@@ -87,9 +87,9 @@
 | `project_year` | なし | `project_year_id` | 同上 |
 
 - 根の ID（`expenditure_id`・`evaluation_id`・`budget_proposal_id`）と結ぶ表・事業の年度の ID（`link_id`・`project_year_id`）は、主キーの組の sha256 の16進にする。NULL（補正号の無い当初・決算）は空文字にして hash に入れる。`evaluation_id`・`budget_proposal_id` は組の先頭に集約の名前（`evaluation`・`budget_proposal`）を入れて hash し、自治体・年度だけの組が他の根の ID と重ならないようにする。`expenditure_id` は組に資料区分・会計を含むので集約の名前を入れない。
-- `project_id` は事業の最初の年度の行の、年度と資料区分を除いた鍵（自治体・会計・款・項・目・名前の並び）の sha256 の16進（64桁）。同じ鍵の別の事業は始めた年度を足して分ける（ADR 0052）。sync の読み戻しは主キーの先頭1文字で分けるので、接頭辞を付けない。
-- index（2026-11-30 から `apps/api/migrations`、ADR 0057。当時は `pipeline/serving/columns.py` の `INDEXES`）: `expenditure_subject`・`expenditure_detail` の `expenditure_id`、`expenditure_origin_link` の `expenditure_id`・`origin_id`、`evaluation_sheet` の `evaluation_id`、`budget_measure` の `budget_proposal_id`、`project_year` の `project_id`・`budget_detail_id`・`settlement_detail_id`。今ある index は新しい表名で引き継ぐ。
-- D1 の schema は sync（`pipeline/serving/sync_d1.py`）が作るので、表の migration は作らない（今と同じ。2026-11-30 に ADR 0057 で、表と索引の形は migration で持つことにした）。`columns.py` の `TABLES`・`PRIMARY_KEYS`・`MODELS` と `columns.json` を新しい表で作り直し（index は migration に書く）、旧表は `LEGACY_TABLES` に移す。
+- `project_id` は事業の最初の年度の行の、年度と資料区分を除いた鍵（自治体・会計・款・項・目・名前の並び）の sha256 の16進（64桁）。同じ鍵の別の事業は始めた年度を足して分ける。sync の読み戻しは主キーの先頭1文字で分けるので、接頭辞を付けない。
+- index（2026-11-30 から `apps/api/migrations`、「D1 の表と索引の形は migration で決め、同期は表を作り直さない」の判断。当時は `pipeline/serving/columns.py` の `INDEXES`）: `expenditure_subject`・`expenditure_detail` の `expenditure_id`、`expenditure_origin_link` の `expenditure_id`・`origin_id`、`evaluation_sheet` の `evaluation_id`、`budget_measure` の `budget_proposal_id`、`project_year` の `project_id`・`budget_detail_id`・`settlement_detail_id`。今ある index は新しい表名で引き継ぐ。
+- D1 の schema は sync（`pipeline/serving/sync_d1.py`）が作るので、表の migration は作らない（今と同じ。2026-11-30 に「D1 の表と索引の形は migration で決め、同期は表を作り直さない」の判断で、表と索引の形は migration で持つことにした）。`columns.py` の `TABLES`・`PRIMARY_KEYS`・`MODELS` と `columns.json` を新しい表で作り直し（index は migration に書く）、旧表は `LEGACY_TABLES` に移す。
 - 名前の変わらない `jurisdiction`・`population`・`population_origin` は、merge の前に sync すると古い Worker も新しい表を読む。この3表は列を変えない。
 
 ## API
@@ -111,7 +111,7 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 - `search` は今の構造化 JSON の入力（必須の条件・where・order_by・ページ）を共通の部品で受ける。応答は平らな行で、行の列は dbt の yml の契約のまま。列の説明は入力・出力の schema に `.describe()` で付け、足し方の決まり（今の `sum_rules`）はその tool の description に書く。列の説明を返すだけの操作（今の `describe_expenditure_columns`）は作らない。
 - 事業評価・予算案の `get` も歳出と同じく表の行のまま返す（`EvaluationOutput` は `evaluation`・`sheets`（ページ）・`origins`、`SheetOutput` は `sheet`・`indicators`・`indicator_values`・`origins`、`BudgetProposalOutput` は `budget_proposal`・`measures`（1,000 件まで）・`origins`）。ドメインの型（`Evaluation` など）には組み直さない。
 - kill switch・流量・入力の上限は今の仕組みを全操作に掛ける。
-- web の呼び出し（MCP と REST）は同じ PR で新しい名前に直し、jurisdiction の cache の版（`jurisdiction-vN`）を上げる。（web が公開 API を呼ぶ前提は ADR 0044 で置き換えた。2026-11-13）
+- web の呼び出し（MCP と REST）は同じ PR で新しい名前に直し、jurisdiction の cache の版（`jurisdiction-vN`）を上げる。（web が公開 API を呼ぶ前提は「web は api の内部の口だけを使い、公開の REST・MCP は認証つきにする」の判断で置き換えた。2026-11-13）
 
 ### AI Search を外すときに消すもの
 
@@ -124,7 +124,7 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 
 ## 事業を作る
 
-ドメインモデルの「事業を作る」の手順1〜3・5〜7を作る。手順1〜3は機械的な規則なので、seed に置かず dbt の build のたびに計算する（[ADR 0046](../../adr/0046-projects-linked-on-every-build.md)）。
+ドメインモデルの「事業を作る」の手順1〜3・5〜7を作る。手順1〜3は機械的な規則なので、seed に置かず dbt の build のたびに計算する。
 
 - dbt の Python model `int_project__line_ids` が、build のたびに手順1〜3（名前の並びで決まる規則、`ingestion/project/link_projects.py`）で前年度と結び、事業の行ごとに `project_id` を付ける。seed には置かない。手順4に回る事業は新しい事業として始める。
 - 事業の行と鍵（名前の並び。同じ親・同じ名前は印字の順で `#2` を付ける）は dbt の `int_project__lines` が作る。対象は内訳の分け方を「事業」と宣言した全自治体。
@@ -135,7 +135,7 @@ MCP の tool は11にする（今は8）。人口・収録の範囲・収録し�
 ## 本番の切り替え
 
 1. merge の前に、本番 D1 へ新しい表を sync する（旧表は残る）。
-2. merge で api・web が deploy される。deploy-web の発火の paths に `apps/api/src/rpc.ts`・`apps/api/src/*/model.ts` を足す（web が api の型を import するため）。（`model.ts` の記述は当時のもの。今の paths は ADR 0055 の層の置き場に合わせている）web が先に出ると新しい path で古い api を叩くので、deploy-api も動く push では deploy-web は自分では出さず、deploy-api の成功（`workflow_run`）から出す。
+2. merge で api・web が deploy される。deploy-web の発火の paths に `apps/api/src/rpc.ts`・`apps/api/src/*/model.ts` を足す（web が api の型を import するため）。（`model.ts` の記述は当時のもの。今の paths は「api は集約の中に層を切り、ドメインの型を返す」の判断の層の置き場に合わせている）web が先に出ると新しい path で古い api を叩くので、deploy-api も動く push では deploy-web は自分では出さず、deploy-api の成功（`workflow_run`）から出す。
 3. 新しい Worker の動作を確かめてから `serving:sync --drop-legacy` で旧表を消す。
 
 本番 D1 への書き込みは yuito の go を取ってから行う。

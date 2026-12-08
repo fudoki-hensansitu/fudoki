@@ -1,5 +1,5 @@
 // 議会の頁のデータ。頁の loader が論点の一覧と傾向を読み、詳細のパネルはブラウザが /api/assembly-topics/:id から読む。
-// 論点は web の D1、流れの発言は api の会議録の口から読む（server/assembly/topics.ts、ADR 0059）。ブラウザは api.fudoki.dev を呼ばない（ADR 0044）
+// 論点は web の D1、流れの発言は api の会議録の口から読む（server/assembly/topics.ts）。ブラウザは api.fudoki.dev を呼ばない
 import type { Fields, Topic, TopicDetail, Trend } from './assembly/domain'
 import { getFields, getTopic, getTrend, listTopics, TOPIC_ID } from './assembly/topics'
 import { apiCall, FudokiApiError } from './fudoki-api'

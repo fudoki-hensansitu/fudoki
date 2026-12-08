@@ -1,4 +1,4 @@
--- 議会の論点（scripts/assembly-topics/topics.py が差分で書き、server/assembly/ が読む。ADR 0059）。
+-- 議会の論点（scripts/assembly-topics/topics.py が差分で書き、server/assembly/ が読む）。
 -- 会議録そのものは api の D1 にあり、公開の口（get_assembly_meeting）から読む。ここには論点と、論点に振った議員の発言の区間だけを置く。
 -- 区間には数字を出すのに要る会議録の値（開催日・議員の名前・直後の区側の発言の番号）を写し、api の D1 と JOIN しないで済むようにする
 

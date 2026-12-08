@@ -7,7 +7,7 @@ with s as (
     join {{ ref('expenditure') }} e using (expenditure_id)
     join {{ ref('int_fiscal__subject_path') }} sp using (subject_id)
 ),
--- 末端でない科目の直下の内訳（科目の残り、ADR 0030）は比べない
+-- 末端でない科目の直下の内訳（科目の残り）は比べない
 branch as (
     select d.subject_id, d.breakdown, sum(d.amount_yen) as amount, count(*) filter (where d.amount_yen is null) as missing
     from {{ ref('expenditure_detail') }} d

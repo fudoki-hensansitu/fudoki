@@ -49,7 +49,7 @@ const ROOT_KEYS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendme
 
 /**
  * 科目・内訳の行の根（自治体・年度・資料区分・会計）を歳出の根の表に置き、その ID を返す。
- * 科目・内訳の表は根の値を持たないので（ADR 0047）、行に書いた根の値はここで根の表へ移す。
+ * 科目・内訳の表は根の値を持たないので、行に書いた根の値はここで根の表へ移す。
  */
 function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   // 根の表にある ID を指定したときだけそれを使う（非 NULL の列を既定値で埋めた行の 'x' は使わない）

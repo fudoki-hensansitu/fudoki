@@ -1,6 +1,6 @@
 -- One row per (document_kind, node_id): settlement and initial budgets share
 -- subject node_ids, so the kind stays in the key instead of forking the model.
--- Tables that print one division's (所属) share of an account (ADR 0030) add up:
+-- Tables that print one division's (所属) share of an account add up:
 -- a node they share takes the sum of their amounts, which has no single printed box.
 -- A table without a division prints the whole; where one prints the node, it stands
 -- for the node and the shares are checked against it (tests/fiscal_rows_contract.sql).

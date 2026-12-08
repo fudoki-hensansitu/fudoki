@@ -1,5 +1,5 @@
 // 事業評価の集約の read model。評価シートの検索は、指した科目（歳出の集約の expenditure_subject）の COFOG でも絞る。
-// 集約をまたいで読むのはこのファイルだけ（docs/adr/0055-api-layers-per-aggregate.md）。
+// 集約をまたいで読むのはこのファイルだけ。
 import { COFOG_CODE_COLUMNS, selectList, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { buildWhere, searchRows, withExtra, type SearchQuery } from '../shared/repository/search'

@@ -1,6 +1,6 @@
 # 青梅市の scan 決算見開き
 
-**状態（2026-10-11）**: 管理JSONに未登録の書式。入力の凍結native OCRはgitignore配下のローカルファイルで、どのcheckoutにも残っていないため、この書式からは表を再構築できない。[ADR 0019](../../../../../../../docs/adr/0019-freeze-scan-ocr-observations.md) の補助入力の保存・取得を実装した後、OCRを取り直して登録する。
+**状態（2026-10-11）**: 管理JSONに未登録の書式。入力の凍結native OCRはgitignore配下のローカルファイルで、どのcheckoutにも残っていないため、この書式からは表を再構築できない。「scan PDFのOCR観測を凍結した補助入力として変換に渡す」の判断の補助入力の保存・取得を実装した後、OCRを取り直して登録する。
 
 `convert(inputs, destination, options)` は選定済みPDFのSHAとscope、凍結したnative OCR、書式設定を照合し、未使用dirへParquetと検算用観測を生成する。年度・会計ごとにconverterを複製せず、出典ごとの頁・セル枠・説明階層はlayoutで宣言する。共通の `pdf_table`・`conversion.write_conversion` を使い、実行中のOCR・ネットワーク・正式manifest更新は行わない。
 

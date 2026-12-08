@@ -41,7 +41,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # preview の議会の論点はダミー（seeds/preview.sql）。本番の論点は topics.py が本番の D1 にだけ書く（ADR 0059）
+      # preview の議会の論点はダミー（seeds/preview.sql）。本番の論点は topics.py が本番の D1 にだけ書く
       - run: ./node_modules/.bin/cf d1 raw 5b2c16b3-f008-4901-8660-2c66db3c714d --sql "$(grep -v '^--' seeds/preview.sql)" > /dev/null
         working-directory: apps/web
         env:

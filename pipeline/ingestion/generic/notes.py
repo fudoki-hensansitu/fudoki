@@ -1,7 +1,7 @@
 """The kind of a printed note (注記), by the shared annotation dictionary.
 
 `pipeline/shared/fiscal_annotation_map.csv` says which words make a printed line a note and what kind it is
-(ADR 0024). The builder asks it twice: while reading lines (an amount printed above its label belongs to the
+. The builder asks it twice: while reading lines (an amount printed above its label belongs to the
 note below it) and when laying the 注記 axis (`convert.py`). Nothing here is declared per jurisdiction.
 """
 from __future__ import annotations

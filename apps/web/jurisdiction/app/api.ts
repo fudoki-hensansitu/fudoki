@@ -1,5 +1,5 @@
 // 自治体の頁が事業を読む口。サーバーは api の内部の RPC（server/fudoki-api.ts の ApiCall）で事業の検索・事業を読み、ブラウザは web の /api（routes/api/projects）を通して同じものを読む。
-// ブラウザは api.fudoki.dev を直接は呼ばない（ADR 0044）。一覧は頁ごとに読む（1頁目はサーバーが描き、続きは末尾が見えたときにブラウザが取る）。分野・目で絞るときは科目の ID で絞る
+// ブラウザは api.fudoki.dev を直接は呼ばない。一覧は頁ごとに読む（1頁目はサーバーが描き、続きは末尾が見えたときにブラウザが取る）。分野・目で絞るときは科目の ID で絞る
 import type { ApiCall, WebOpInput, WebOpOutput } from '../../server/fudoki-api'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'

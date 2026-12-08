@@ -1,6 +1,6 @@
--- 議会の会議録（pipeline/assembly/ingest.py）と論点（pipeline/assembly/topics.py）の表。どちらも手元の script が本番の D1 に直接書き（ADR 0054・0056）、
+-- 議会の会議録（pipeline/assembly/ingest.py）と論点（pipeline/assembly/topics.py）の表。どちらも手元の script が本番の D1 に直接書き、
 -- 本番には script が作った表がある。ここでは同じ形を if not exists で持ち、手元と試験の D1 を作る（本番に当てても何もしない）。
--- 形を変えるときは migration を足す（0008 から script は表を作らない。ADR 0060）。
+-- 形を変えるときは migration を足す（0008 から script は表を作らない）。
 create table if not exists "assembly_meeting" (
   "meeting_id" text primary key,
   "jurisdiction_code" text not null,

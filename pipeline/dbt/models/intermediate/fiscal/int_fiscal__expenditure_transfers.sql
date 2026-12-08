@@ -2,7 +2,7 @@
 -- (settlement and initial budgets, PDF trees and CSV trees). One row per
 -- (document_kind, node_id): settlement and initial budgets share subject node_ids,
 -- so the kind stays in every key instead of forking the model. Both marts join
--- this one table; the transfer-name rules live here alone (ADR 0023).
+-- this one table; the transfer-name rules live here alone.
 -- Account kinds come from the shared keyword dictionary, and interfund marks from
 -- shared name rules. Amounts are never eliminated. A mark sits only on
 -- the finest recipient-identifying breakdown, without marking its enclosing transfer twice.

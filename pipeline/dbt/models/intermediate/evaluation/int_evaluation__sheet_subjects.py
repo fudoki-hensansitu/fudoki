@@ -7,7 +7,7 @@ from ingestion.project.link_sheets import SHEET_COLUMNS, Subject, link_subjects,
 def model(dbt, session):
     dbt.config(materialized='table')
     sheets = sheets_of(dbt.ref('int_evaluation__sheets').project(SHEET_COLUMNS).fetchall())
-    # 科目の表は根の値と所属する款・項・目を持たないので（ADR 0047）、根と int_fiscal__subject_path を JOIN する
+    # 科目の表は根の値と所属する款・項・目を持たないので、根と int_fiscal__subject_path を JOIN する
     subject_rows = dbt.ref('expenditure_subject').join(dbt.ref('int_fiscal__subject_path'), 'subject_id').join(dbt.ref('expenditure'), 'expenditure_id')
     subjects = [Subject(*r) for r in subject_rows.filter(
         "level = '目' and amendment_number is null and document_kind in ('initial', 'settlement')").project(

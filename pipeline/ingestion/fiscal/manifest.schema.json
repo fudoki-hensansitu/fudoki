@@ -143,7 +143,7 @@
       ]
     },
     "ocr_input": {
-      "description": "OCR observation acquired outside the converter (ADR 0019). sha256/bytes are of the uncompressed observation JSON and are pinned by `ingestion:ocr`; the stored key derives from target/direction/id.",
+      "description": "OCR observation acquired outside the converter. sha256/bytes are of the uncompressed observation JSON and are pinned by `ingestion:ocr`; the stored key derives from target/direction/id.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -159,7 +159,7 @@
           "properties": {
             "engine": {
               "const": "paddle",
-              "description": "PP-OCRv6 small on ONNX Runtime (ADR 0032)."
+              "description": "PP-OCRv6 small on ONNX Runtime."
             },
             "pages": {
               "type": "array",
@@ -498,7 +498,7 @@
           "minLength": 1
         },
         "division": {
-          "description": "The division (所属) whose share of the account the table prints, from the conversion's options (ADR 0030).",
+          "description": "The division (所属) whose share of the account the table prints, from the conversion's options.",
           "type": "string",
           "minLength": 1
         },

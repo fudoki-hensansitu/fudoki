@@ -1,6 +1,6 @@
 """Tree check: every parent amount equals the sum of its children, per axis, header and unit.
 
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table, so it is
+A check module: it only decides pass/fail and never builds or writes a table, so it is
 left out of the converters' fingerprint and tightening it does not stale a saved table. Run
 ``ingestion:verify`` against the saved tables after making it stricter. The one exception is the generic
 builder, which picks a subject pattern from the comparison results; ``manifest.RESULT_SHAPES_TABLE`` lists

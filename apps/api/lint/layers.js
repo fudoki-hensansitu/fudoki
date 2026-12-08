@@ -1,4 +1,4 @@
-// api の層の境界を見る oxlint の JS plugin（docs/adr/0055-api-layers-per-aggregate.md）。
+// api の層の境界を見る oxlint の JS plugin。
 // src/<集約>/{domain,repository,query,usecase,routes} と src/shared/{domain,repository,usecase,http} の import を、
 // path から求めた（集約・shared・root、層）で判定する。import の書き方（./x と ../集約/x）に依らないよう、相対 path を解決してから比べる。
 // query は集約の read model（集約をまたぐ読み取り）で、repository と同じ高さ。他の集約の repository を import してよいのは query だけ。
@@ -15,7 +15,7 @@ const SHARED_LAYERS = new Set(['domain', 'repository', 'usecase', 'http'])
 /** domain が import してよい外部の module（型だけを持つ層にする） */
 const DOMAIN_PACKAGES = new Set(['zod'])
 /**
- * D1 の表（dbt の yml の meta.d1 を持つ model・seed と、models/d1 の source。ADR 0058）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る。
+ * D1 の表（dbt の yml の meta.d1 を持つ model・seed と、models/d1 の source）。列の名前（expenditure_id など）を表と取り違えないよう、実在する表だけを見る。
  * yml は shared/repository/columns.ts が import するものと同じものを読む
  */
 const COLUMNS_TS = new URL('../src/shared/repository/columns.ts', import.meta.url)

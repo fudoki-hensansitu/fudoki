@@ -1,11 +1,11 @@
 name: deploy-api
-# main に入った API の変更を api.fudoki.dev へデプロイする。D1 の migration を当ててから出す（ADR 0057）。データの投入は sync-d1
+# main に入った API の変更を api.fudoki.dev へデプロイする。D1 の migration を当ててから出す。データの投入は sync-d1
 on:
   push:
     branches: [main]
     paths:
       - apps/api/**
-      # D1 の表の契約（列の説明など）は dbt の yml から build のときに読む（ADR 0058）
+      # D1 の表の契約（列の説明など）は dbt の yml から build のときに読む
       - pipeline/dbt/models/marts/**/_models.yml
       - pipeline/dbt/models/d1/**
       - pipeline/dbt/seeds/**/_seeds.yml

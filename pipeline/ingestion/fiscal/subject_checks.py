@@ -1,6 +1,6 @@
 """Stop settlement expenditure tables missing their subject axis or printed executed amounts.
 
-This check never supplies an amount, subject or level to the table (ADR 0027).
+This check never supplies an amount, subject or level to the table.
 """
 from ingestion.generic.headers import dictionary_header
 from ingestion.lib.node_tables import amount_phase

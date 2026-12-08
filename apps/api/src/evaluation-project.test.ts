@@ -89,7 +89,7 @@ describe('事業', () => {
     insert('evaluation_sheet_project', { link_id: H('e'), sheet_id: H('0'), jurisdiction_code: '131091', fiscal_year: 2024, project_id: P, method: 'code' })
     for (const [id, parent] of [[P, null], [CHILD, P]] as const)
       insert('project', { project_id: id, jurisdiction_code: '131091', first_year: 2024, first_year_kind: 'before_coverage', last_year: null, last_year_kind: 'latest', parent_project_id: parent })
-    // 名前・款項目・金額は事業の年度が指す内訳から引く。会計・款項目は内訳の科目と根から求める（ADR 0047）
+    // 名前・款項目・金額は事業の年度が指す内訳から引く。会計・款項目は内訳の科目と根から求める
     for (const [fy, kind] of [[2024, 'initial'], [2024, 'settlement'], [2026, 'initial']] as const) {
       const root = { jurisdiction_code: '131091', fiscal_year: fy, document_kind: kind, account_name: '一般会計' }
       insertSubject(sqlite, { ...root, subject_id: `k-${kind}-${fy}`, level: '款', name: '民生費', amount_yen: 1 })

@@ -295,7 +295,7 @@ def note_breakdown(items: list['Item'], subject_starts: tuple[float, ...] = (), 
 
     `繰越事業費不用額 308,157,706 円` over `役務費 3,897,706 円` and `負担金、補助及び交付金 304,260,000 円`:
     the two lines are the note's own breakdown. They take the note's kind (a wrapped line of a note's cell
-    inherits it, ADR 0024). Two or more lines whose sum is exactly the note's amount: a single line of the
+    inherits it). Two or more lines whose sum is exactly the note's amount: a single line of the
     same amount could as well be an item that costs what the note says. A document that prints one
     part per note says so in its layout settings (`single_part_notes`: `min_parts` is 1).
     """
@@ -2651,7 +2651,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 item.role = 'annotation'
             if (item.role in ('node', 'note') and not item.group.subject and stack
                     and normalize(stack[-1].name) == '予備費' and RESERVE_DESTINATION.search(normalize(item.name))):
-                item.role = 'annotation'  # `02-01-04-03-14-01へ 1,630,000`: where the reserve was used (ADR 0024)
+                item.role = 'annotation'  # `02-01-04-03-14-01へ 1,630,000`: where the reserve was used
             if (item.role in ('node', 'note') and not item.group.subject and item.amounts
                     and (layout or {}).get(item.group.axis, {}).get('yen_notes')
                     and all(yen_marked(logical, run) for _, run in item.amounts)):

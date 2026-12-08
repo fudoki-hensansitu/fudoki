@@ -5,7 +5,7 @@
 -- CSV trees live in their own intermediate; union them here so initial-budget 目 classify too.
 with account_kinds as (
     -- One kind per (jurisdiction, account): the keyword dictionary maps an
-    -- account name to one kind no matter which year prints it (ADR 0023).
+    -- account name to one kind no matter which year prints it.
     select distinct jurisdiction_code, account_name, account_kind
     from {{ ref('int_fiscal__accounts') }}
 ), unioned as (

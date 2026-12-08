@@ -57,7 +57,7 @@
     ]
   },
   "db": {
-    "intro": "D1 の表。会議録は ingest.py、論点は topics.py が手元から直接書く（ADR 0054・0056）。",
+    "intro": "D1 の表。会議録は ingest.py、論点は topics.py が手元から直接書く。",
     "domains": [
       {
         "name": "会議録（assembly）",

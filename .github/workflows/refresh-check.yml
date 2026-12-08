@@ -1,5 +1,5 @@
 name: refresh-check
-# Compares every stored table whose fingerprint is stale with a fresh conversion (ADR 0051).
+# Compares every stored table whose fingerprint is stale with a fresh conversion.
 # A pull request no longer stops on a stale fingerprint; this run finds a table that a shared-code change altered.
 # On main a second, short job rewrites the fingerprints of unchanged tables in the receipts list in R2, so stale
 # fingerprints do not pile up (no pull request: the receipts are not in Git). It shares the store's concurrency;
@@ -7,7 +7,7 @@ name: refresh-check
 # A table that differs is reported; a manual run on main with `accept` stores it as re-converted and syncs
 # its jurisdictions to D1 (no Git change brings them to the build).
 # The daily run on main ends by starting a full sync-d1 (no jurisdictions). It publishes the shared changes
-# (common seeds, dbt models, build code) that a push to main does not sync (ADR 0040).
+# (common seeds, dbt models, build code) that a push to main does not sync.
 on:
   schedule:
     # Every day at 18:00 UTC (03:00 JST the next day), so a shared-code change that altered a table

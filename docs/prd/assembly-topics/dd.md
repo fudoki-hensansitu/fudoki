@@ -4,16 +4,16 @@
 更新日: `2026-12-03`
 状態: 実装済み。2026-12-03 に置き場を変えた（下の注）
 
-要件は [prd.md](./prd.md)。置き場は [ADR 0059](../../adr/0059-assembly-topics-in-web-d1.md)（[ADR 0056](../../adr/0056-assembly-topics-direct-to-d1.md) を置き換えた）。
+要件は [prd.md](./prd.md)。置き場は「議会の論点は web の D1 に置き、会議録は api の公開の口で配る」の判断（「議会の論点も手元の script から D1 に直接書く」の判断を置き換えた）。
 
-> **2026-12-03 の置き換え（ADR 0059）**: 論点の表（3.）は api の D1 から web の D1（`apps/web/migrations/0004_assembly_topics.sql`）に移り、api の集約 `topic` と論点の REST・MCP・RPC（5.）はやめた。論点の数字と流れは web の `server/assembly/topics.ts` が web の D1 から読み、流れの発言の本文だけを api の会議録の口（`get_assembly_meeting`）から読む。web は api の D1 と JOIN できないので、区間の行に開催日・議員の名前・直後の区側の発言の番号を写し、委員会の区側の印字を分ける本会議の役職を自治体ごとの行（`assembly_topic_minutes`）に写す。AI との会話の論点の tool は web の tool（`server/assembly/tools.ts`）。script は `apps/web/scripts/assembly-topics/topics.py` で、本番の論点は web の本番の D1 にだけ書く。preview の D1 には中央区の試しの論点（`apps/web/seeds/preview.sql`）を deploy-preview-web が入れ直す。以下の 3.〜5. の api の置き場・JOIN の書き方は当時の設計として残す。
+> **2026-12-03 の置き換え**: 論点の表（3.）は api の D1 から web の D1（`apps/web/migrations/0004_assembly_topics.sql`）に移り、api の集約 `topic` と論点の REST・MCP・RPC（5.）はやめた。論点の数字と流れは web の `server/assembly/topics.ts` が web の D1 から読み、流れの発言の本文だけを api の会議録の口（`get_assembly_meeting`）から読む。web は api の D1 と JOIN できないので、区間の行に開催日・議員の名前・直後の区側の発言の番号を写し、委員会の区側の印字を分ける本会議の役職を自治体ごとの行（`assembly_topic_minutes`）に写す。AI との会話の論点の tool は web の tool（`server/assembly/tools.ts`）。script は `apps/web/scripts/assembly-topics/topics.py` で、本番の論点は web の本番の D1 にだけ書く。preview の D1 には中央区の試しの論点（`apps/web/seeds/preview.sql`）を deploy-preview-web が入れ直す。以下の 3.〜5. の api の置き場・JOIN の書き方は当時の設計として残す。
 
 ## Summary
 
 会議録の発言を AI が論点に束ね、自治体の頁の「議会」に、論点ごとの「何が話されているか」「何人の議員が取り上げたか」「年度ごとの発言の割合」「議会での流れ（議員の発言と、その直後の区側の発言）」と、直近の傾向（関心が集まっていること・落ち着いてきたこと。論点の札の印と全体の見立て）を出す。
 
-1. 束ねる・名付ける・傾向を書く処理は手元の script `apps/web/scripts/assembly-topics/topics.py` で回し、結果を D1 に差分で書く（ADR 0056）。
-2. D1 には「論点」と「論点に振った議員の区間」の2つを置く。束ねの閾値は Git、傾向の文と議会の定数は api が同梱する JSON から読む。議員の数・割合は表に持たず SQL で求める（ADR 0047 の考え）。
+1. 束ねる・名付ける・傾向を書く処理は手元の script `apps/web/scripts/assembly-topics/topics.py` で回し、結果を D1 に差分で書く。
+2. D1 には「論点」と「論点に振った議員の区間」の2つを置く。束ねの閾値は Git、傾向の文と議会の定数は api が同梱する JSON から読む。議員の数・割合は表に持たず SQL で求める（「歳出の表には、木と根から求まる列を持たない」の判断の考え）。
 3. api に集約 `assembly`（会議録）と `topic`（論点）を足し、公開の REST・MCP と内部の RPC の両方に載せる（11-30 yuito「すぐ出て良い」）。web は頁と詳細のパネルを出し、深掘りの質問は会話のアシスタントの tool で答える。
 
 ## Goals / Non-Goals
@@ -23,7 +23,7 @@
 - Goal: 会議録を足しても論点の ID・名前・振り方が変わらない。論点は増やすだけにし、年度が替わっても書き直さない。
 - Goal: 本番 D1 の書き込みを、増えた会議の分と足した論点の分に抑える。
 - Non-Goal: 議員ごとの頁・議員ごとの集計。1人の議員の発言をまとめて並べない（著作権法40条）。流れの話し手は役職と名前を出す（6.）。
-- Non-Goal: 問いと答弁の対応。流れの区側は「議員の発言の直後の区側の発言」で、答えとは書かない（ADR 0054 の4）。
+- Non-Goal: 問いと答弁の対応。流れの区側は「議員の発言の直後の区側の発言」で、答えとは書かない（「議会の会議録は手元の script から D1 に差分で直接書く」の判断の4）。
 - Non-Goal: 中央区以外。読み方が揃った自治体から足す。
 - Non-Goal: 2次元の地図（UMAP の散布図）。試作で「見てもわからない」となった（2026-11-30 yuito）。
 
@@ -67,7 +67,7 @@
 
 ### 3. 表（D1、api の database）
 
-`topics.py` が `create table if not exists` で作る（ADR 0054 の2と同じ）。api の migration 0006 も同じ形を if not exists で持ち、手元と試験の D1 を作る（本番に当てても何もしない）。論点は増やすだけで、行を消すのは取り直した会議と、手で割った論点の区間だけ（版は持たない、11-30 yuito）。
+`topics.py` が `create table if not exists` で作る（「議会の会議録は手元の script から D1 に差分で直接書く」の判断の2と同じ）。api の migration 0006 も同じ形を if not exists で持ち、手元と試験の D1 を作る（本番に当てても何もしない）。論点は増やすだけで、行を消すのは取り直した会議と、手で割った論点の区間だけ（版は持たない、11-30 yuito）。
 
 ```sql
 -- 論点
@@ -110,7 +110,7 @@ create index assembly_topic_chunk_topic on assembly_topic_chunk (topic_id);
 
 ### 5. api（集約 `assembly`・`topic`）
 
-ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）は ADR 0054 で取り込む元の記録で、論点は風土記がそれを束ねた判断なので、作られ方も変わる頻度も違う。論点の集約の root は「自治体の議会の論点」で、その中に論点と傾向を持つ（11-30 yuito「同じ境界」）。事業評価の集約が自治体の1年度の評価の中に評価シートを持つのと同じ形で、傾向が論点を指す決まりは集約の中に閉じる。傾向は List の応答には混ぜず（AIP-132）、別の操作で返す。
+「api は集約の中に層を切り、ドメインの型を返す」の判断の層で、集約を2つに分ける。会議録（会議と発言）は「議会の会議録は手元の script から D1 に差分で直接書く」の判断で取り込む元の記録で、論点は風土記がそれを束ねた判断なので、作られ方も変わる頻度も違う。論点の集約の root は「自治体の議会の論点」で、その中に論点と傾向を持つ（11-30 yuito「同じ境界」）。事業評価の集約が自治体の1年度の評価の中に評価シートを持つのと同じ形で、傾向が論点を指す決まりは集約の中に閉じる。傾向は List の応答には混ぜず（AIP-132）、別の操作で返す。
 
 書き込みも見込んで境目を決める（11-30 yuito「ゆくゆく書き込むことも考えるべき」）。論点を割る・合わせる・名前を直す書き込みでは、傾向の項目の指す先も同じ書き込みで直さないと決まり（項目は同じ自治体の実在する論点を指す）が崩れるので、論点と傾向は1つの集約にする。今は傾向が Git の JSON で D1 と同じ書き込みにできないので、読むときに `trendOf` が指す先の無い項目を落とす。api から書くようになったら、傾向も D1 の論点の集約の表に移す。
 
@@ -119,11 +119,11 @@ ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）�
 | 会議録 | `apps/api/src/assembly/` | 会議（`Meeting`） | `assembly_meeting`・`assembly_speech`・`assembly_member` |
 | 論点 | `apps/api/src/topic/` | 自治体の議会の論点（中に論点 `Topic` と傾向 `Trend`） | `assembly_topic`・`assembly_topic_chunk`（傾向は同梱の JSON `topic/trends/<自治体コード>.json`） |
 
-- 表の持ち主は ADR 0055 の3の決まり（表の名前の頭）で決まるが、`assembly_topic*` は `assembly_` でも始まるので、長い方の頭（`assembly_topic`）の集約が持つとこの dd で決める。
+- 表の持ち主は「api は集約の中に層を切り、ドメインの型を返す」の判断の3の決まり（表の名前の頭）で決まるが、`assembly_topic*` は `assembly_` でも始まるので、長い方の頭（`assembly_topic`）の集約が持つとこの dd で決める。
 - 操作は最初から公開する（11-30 yuito）。usecase の `Tool` を MCP の並び（root の `tools.ts`）・REST（`topic/routes.ts`）・内部の RPC（`web-ops.ts` の `WEB_OPS`）の3つに載せる。REST は自治体でなく論点の集約の上に置き、`GET /v1/assembly-topics?jurisdiction_code=`・`GET /v1/assembly-topics/{topic_id}`・`GET /v1/assembly-topics/trends/{jurisdiction_code}` にする（11-30 yuito「api の操作は topic 境界に対して」。自治体の下に生やさないのは `/v1/evaluations`・`/v1/projects` と同じで、傾向の path は `/v1/evaluations/sheets/{sheet_id}` にそろえる）。ほかの公開の操作と同じく API キー・入力の上限・停止スイッチに従う。応答の話し手には議員の名前が入るが、論点ごとの流れ（5会議まで）だけで、1人の議員の発言を並べる操作は持たない（著作権法40条）。
 - 操作はすべて論点の集約（`topic/usecase.ts`）に置き、会議録の集約は操作を持たない（repository と domain だけ。会議録を読む公開の操作は今は作らない）。
 - 傾向の応答は、項目が指す論点そのもの（名前・要約・割合・議員の数）を項目の中に入れて返す（11-30 yuito）。論点は一覧と同じ読み取り（`topic/query.ts`）で引く。傾向を読んだ人や AI がもう1回 Get しなくて済む。
-- 論点の操作は会議録の表と JOIN する（割合の分母・議員の数・流れ）。これは集約をまたぐ読み取りなので `topic/query.ts` に置き、`assembly/repository.ts` を import する（ADR 0055 の3の例外）。`topic/domain.ts` には会議録の型を書かない。
+- 論点の操作は会議録の表と JOIN する（割合の分母・議員の数・流れ）。これは集約をまたぐ読み取りなので `topic/query.ts` に置き、`assembly/repository.ts` を import する（「api は集約の中に層を切り、ドメインの型を返す」の判断の3の例外）。`topic/domain.ts` には会議録の型を書かない。
 
 #### ドメインモデル
 
@@ -153,7 +153,7 @@ ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）�
 | `get_assembly_topic` | topic_id（自治体コードを含む） | 上に加えて流れ（会議・日・会議の場・出典の URL・議員の区間の位置と直後の区側の発言・全文・話し手の役職と名前） |
 | `get_assembly_trend` | 自治体コード | 傾向（同梱の JSON の lead・items。項目ごとに指している論点を `list_assembly_topics` と同じ形で中に入れる） |
 
-- 話し手は `speaker_label` を役職と名前に分けて返す（11-30 yuito）。本会議の「区長（山本泰人君）」は括弧の外が役職、括弧の中から末尾の「君」を外したものが名前。議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」「かみや副委員長」も役職を「議員」にそろえ（11-30 yuito。委員は委員会での呼び方で、同じ議員）、名前は `member_name`（フルネーム）を出す。`member_name` が NULL のときは印字から「議員」「君」・委員・副委員長などを外した残りを出す。区側は、会議録の取り込みが議会ごとに宣言した印字のルールで分けた役職と名前（会議録の口の `speaker_role`・`speaker_name`、[ADR 0060](../../adr/0060-assembly-speaker-rules.md)）を返す。
+- 話し手は `speaker_label` を役職と名前に分けて返す（11-30 yuito）。本会議の「区長（山本泰人君）」は括弧の外が役職、括弧の中から末尾の「君」を外したものが名前。議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」「かみや副委員長」も役職を「議員」にそろえ（11-30 yuito。委員は委員会での呼び方で、同じ議員）、名前は `member_name`（フルネーム）を出す。`member_name` が NULL のときは印字から「議員」「君」・委員・副委員長などを外した残りを出す。区側は、会議録の取り込みが議会ごとに宣言した印字のルールで分けた役職と名前（会議録の口の `speaker_role`・`speaker_name`）を返す。
 - 深掘りの質問は `ASSISTANT_TOOLS`（`web-ops.ts`）に `get_assembly_topic` を足して会話に渡す。会話は MCP を経由しない（今のアシスタントと同じ）。
 - web は本番の api を Service Binding で呼ぶ（preview も同じ。手元は公開の REST に読み替える）ので、**api の PR を先に merge・deploy し、web の PR はその後**に出す。
 
@@ -200,7 +200,7 @@ ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）�
 
 ## Considered Options
 
-- **束ねを dbt・marts に乗せる**: 決まりには沿うが、埋め込みと HDBSCAN を CI で毎回回すのは重い（model の取得・数十分）。会議録が手元から直接入っているので揃えた（ADR 0056）。
+- **束ねを dbt・marts に乗せる**: 決まりには沿うが、埋め込みと HDBSCAN を CI で毎回回すのは重い（model の取得・数十分）。会議録が手元から直接入っているので揃えた。
 - **区間のベクトルを置いて頁で近いものを引く**: 「似た発言」を出せるが、api は R2 を持たず、Vectorize は費用が増える。最初は論点の中の区間で足りる。
 - **一覧の数字を表に持つ**: 会議を足すたびに書き直しが要り、区間の対応とずれうる。中央区の規模なら SQL で足りる。
 - **傾向を頁を開くたびに AI で書く**: 費用が開いた回数に比例し、文が毎回変わる。
@@ -214,7 +214,7 @@ ADR 0055 の層で、集約を2つに分ける。会議録（会議と発言）�
 
 ## 進め方
 
-1. この dd・prd・ADR 0056 のレビューと yuito の合意。
+1. この dd・prd・「議会の論点も手元の script から D1 に直接書く」の判断のレビューと yuito の合意。
 2. `topics.py` を中央区で手元の D1（`--local`）に通し、試作と同じ論点が出るかを見る。実測を `docs/survey/assembly-topics.md` に書く。
 3. api の集約 `topic`（と、読み出しだけの `assembly`）の PR（merge・deploy まで）。
 4. 本番 D1 へ `topics.py` を流す（yuito の合意のあと）。

@@ -162,7 +162,7 @@ def discovery_patterns() -> dict[tuple[str, str], str]:
 # every table. The exclusion is only sound while the module stays check-only, so ``dependencies``
 # refuses a ``*_checks.py`` that writes when a converter imports it (standalone scripts that no
 # converter imports are not constrained). A stricter check no longer shows up as a stale fingerprint:
-# run ``ingestion:verify`` against the saved tables instead (ADR 0027).
+# run ``ingestion:verify`` against the saved tables instead.
 # A check module's own imports are not walked: code reachable only through it cannot shape a table,
 # because a converter may use the module for verdicts only. Anything a converter also imports
 # directly is still fingerprinted by that other path.
@@ -175,7 +175,7 @@ RESULT_SHAPES_TABLE = frozenset({('generic/build.py', 'lib/tree_checks.py'),
                                 ('generic/discovery.py', 'lib/tree_checks.py')})
 # Calls that write or remove files; a check module may read tables, never produce them. This is a
 # heuristic over representative calls, not a proof: it catches the usual ways of writing a table by
-# accident, and the contract (verdicts only) is what the ADR relies on.
+# accident, and the contract (verdicts only) is what the save gate relies on.
 CHECK_FORBIDDEN_CALLS = frozenset({
     'write_parquet', 'write_tables', 'write_conversion', 'write_text', 'write_bytes', 'write', 'writelines',
     'write_table', 'to_parquet', 'dump', 'mkdir', 'makedirs', 'touch', 'unlink', 'rmtree', 'move',

@@ -2,7 +2,7 @@
 
 担当者: wwwyo / Claude
 更新日: `2026-11-15`
-状態: 採用・段階3まで実装（2026-11-16、[ADR 0051](../../adr/0051-ingestion-receipts-in-r2.md)）。実装で設計から変えた点は末尾の「実装で変えた点」
+状態: 採用・段階3まで実装（2026-11-16）。実装で設計から変えた点は末尾の「実装で変えた点」
 
 ## Summary
 
@@ -12,7 +12,7 @@
 
 ## Background
 
-ADR 0045 では、スレッドが変換結果の受領書を管理 JSON に記録する。merge 後の store は main のコードで変換し直し、受領書と一致したときだけ R2 に置く。
+「取り込みの表は merge 後の CI だけが R2 に置く」の判断では、スレッドが変換結果の受領書を管理 JSON に記録する。merge 後の store は main のコードで変換し直し、受領書と一致したときだけ R2 に置く。
 
 PR の check は、走った時点の main とマージした状態で照合する。そのあと変換器を変える PR が main に入ると、検査済みの取り込み PR の受領書が古いまま merge され、store が止まる。2026-11-15 には次のことが起きた。
 
@@ -148,7 +148,7 @@ main の refresh-check を、比べる job と書く job に分ける。
 - **変えたい表の宣言にも触れる**: store が merge の run で置き直し、差を summary に出す
 - **触れない**: 翌朝の refresh-check が差を報告する。意図どおりなら、`refresh-check` を `accept: true` で手動実行する
   - 手動の実行で R2 に書けるのは `github.ref == 'refs/heads/main'` のときだけにする。branch のコードが本番の R2 を書かないようにするため
-  - ADR 0045 の「手動の実行は R2 に置かない」を、この例外つきで置き換える
+  - 「取り込みの表は merge 後の CI だけが R2 に置く」の判断の「手動の実行は R2 に置かない」を、この例外つきで置き換える
   - 書く job は置き直した自治体を output に出し、同じ workflow の中で sync-d1 を自治体を絞って起動する
 
 ### publish の範囲
@@ -178,7 +178,7 @@ main の refresh-check を、比べる job と書く job に分ける。
   - `docs/prd/ingestion-storage/dd.md`
   - `pipeline/AGENTS.md`（受領書・指紋・保存の節）
   - pipeline skill
-  - ADR 0045・0027 の状態行と、置き換える ADR
+  - 「取り込みの表は merge 後の CI だけが R2 に置く」・「取り込み表の指紋はコード変化の合図とし、保存し直すかは表の中身で決める。検査だけのコードは指紋から外す」の判断を置き換える
 
 ### 移行
 

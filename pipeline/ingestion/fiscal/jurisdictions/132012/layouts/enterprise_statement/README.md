@@ -1,6 +1,6 @@
 # 企業会計の決算報告書と費用明細
 
-**状態（2026-10-11）**: 管理JSONに未登録の書式。入力の凍結native OCRはgitignore配下のローカルファイルで、どのcheckoutにも残っていないため、この書式からは表を再構築できない。[ADR 0019](../../../../../../../docs/adr/0019-freeze-scan-ocr-observations.md) の補助入力の保存・取得を実装した後、OCRを取り直して登録する。
+**状態（2026-10-11）**: 管理JSONに未登録の書式。入力の凍結native OCRはgitignore配下のローカルファイルで、どのcheckoutにも残っていないため、この書式からは表を再構築できない。「scan PDFのOCR観測を凍結した補助入力として変換に渡す」の判断の補助入力の保存・取得を実装した後、OCRを取り直して登録する。
 
 `convert(inputs, destination, options)` は保存済みPDF、凍結native OCR、書式設定を受け取り、新しいローカルParquetと出典で確認したmetadataを返す。共通 `scan_ocr`、`pdf_table`、`conversion` と `fiscal/layouts/statement/text_spread` を利用する。R2、選定、正式管理JSON、dbtは変更しない。
 

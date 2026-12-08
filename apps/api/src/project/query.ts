@@ -1,6 +1,6 @@
 // 事業の集約の read model。事業・事業の年度の表は外部キーだけを持ち、名前・会計・款項目・科目・金額は
 // 歳出の集約の内訳（expenditure_detail）とその科目・根から JOIN で引く。集約をまたいで読むのはこのファイルだけ
-// （docs/adr/0055-api-layers-per-aggregate.md）。事業と年度は1つの batch（トランザクション）で読む。
+// 。事業と年度は1つの batch（トランザクション）で読む。
 // 評価シートは別の集約なので返さない（事業の ID で評価シートの検索から引く）。
 import { z } from 'zod'
 import { ApiError, MAX_BINDS } from '../shared/domain'

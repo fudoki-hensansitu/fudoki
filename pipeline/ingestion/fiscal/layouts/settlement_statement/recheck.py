@@ -1,6 +1,6 @@
 """Re-read the amount cells of a failing table with a vision LLM and declare the corrections.
 
-Runs outside the converter, like OCR acquisition (ADR 0019): the conversion only reads the
+Runs outside the converter, like OCR acquisition: the conversion only reads the
 declared ``amount_corrections``. A cell is re-read when its amount is unreadable or belongs to
 a parent/children group the tree check rejects. A re-read value is kept only when it differs
 from the OCR and the kept set reduces the table's problems; the tree check confirms it.
