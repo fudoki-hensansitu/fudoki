@@ -16,7 +16,7 @@ REST の呼び出しと MCP の tool の呼び出しは、1 つの IP アドレ�
 
 ## 上限を超えたとき
 
-REST は HTTP 429 と `Retry-After` を返します。MCP は tool の結果をエラー（`isError`）にして返します。どちらも本文は同じ形で、枠が戻る時刻と相談先が入ります。
+REST は HTTP 429 と `Retry-After` を返し、本文は下の形です。枠が戻る時刻と相談先が入ります。
 
 ```json title="上限を超えたときの本文"
 {
@@ -25,6 +25,19 @@ REST は HTTP 429 と `Retry-After` を返します。MCP は tool の結果を�
     "message": "fudoki API プラットフォームの無料枠（1つの IP から1日 200 回）を使い切りました。…",
     "free_tier": { "limit": 200, "used": 200, "window": "day", "timezone": "Asia/Tokyo", "reset_at": "2026-12-09T00:00:00+09:00", "retry_after_seconds": 3600 },
     "more": { "contact": "mailto:support@fudoki.dev", "guide": "https://docs.fudoki.dev/limits" }
+  }
+}
+```
+
+MCP は HTTP 200 の JSON-RPC 応答で、tool の結果を `isError: true` にして返します。同じ本文は `result.content[0].text` に JSON の文字列として入ります。
+
+```json title="MCP で上限を超えたときの応答"
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "isError": true,
+    "content": [{ "type": "text", "text": "{\"error\":{\"code\":\"RESOURCE_EXHAUSTED\", …}}" }]
   }
 }
 ```
