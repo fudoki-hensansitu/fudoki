@@ -19,7 +19,7 @@ from ingestion import r2
 from ingestion.paths import CACHE
 
 OBJECTS = CACHE / 'objects'
-# The receipts of the tables in R2, one list for all (docs/prd/ingestion-receipts/dd.md). Only `ingestion:store`
+# The receipts of the tables in R2, one list for all. Only `ingestion:store`
 # and `ingestion:refresh` (on main) write it; a saved manifest holds no tables.
 RECEIPTS_KEY = 'fiscal/ingestion/receipts.json'
 
@@ -255,10 +255,9 @@ def cleanup(document: dict) -> int:
     prefix = object_key(document, 'placeholder').rsplit('/', 1)[0] + '/'
     wanted = {reference['object']['key'] for table in stored['tables']
               for reference in table_references(table).values()}
-    from ingestion.fiscal.manifest import ocr_inputs, measurement_ocr_keys
+    from ingestion.fiscal.manifest import ocr_inputs
     wanted |= {ocr_key(document, item['id'], suffix) for _, item in ocr_inputs(document)
                for suffix in ('.json.gz', '.run.json')}
-    wanted |= measurement_ocr_keys()
     removed = 0
     after = None
     now = datetime.now(timezone.utc)
@@ -288,8 +287,6 @@ def cleanup(document: dict) -> int:
             if key not in wanted and (stored_table or stored_ocr) and not recent(item, now):
                 if read(manifest_path(document['target'], document['direction'])) != document:
                     raise ValueError('Saved manifest changed; cleanup stopped')
-                if key in measurement_ocr_keys():
-                    continue  # a measurement may have pinned another input while this listing ran
                 subprocess.run(['cf', 'r2', 'objects', 'delete', key, '--bucket-name', BUCKET, '--force', '--quiet'],
                                check=True, stdout=subprocess.DEVNULL)
                 # cf can abort a non-interactive delete with exit 0; confirm absence before counting it.

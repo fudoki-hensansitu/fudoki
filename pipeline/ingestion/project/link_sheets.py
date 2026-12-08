@@ -1,7 +1,6 @@
 """評価シートを、同じ年度の予算書・決算書の目と事業の行につなぐ（風土記の判断）。
 
 dbt の `int_evaluation__sheet_subjects`・`int_evaluation__sheet_projects`（Python model）が、build のたびに全部のシートに当てる。
-手順は docs/prd/evaluation-model/dd.md の「つなぎ方」。
 
 1. 目を決める。シートの会計・款・項・目の番号が、当初予算書・決算書それぞれで1つの目に当たればその目にする。
    番号が無ければ、会計・款・項・目の名前で同じことをする。会計は会計の種類（または名前の頭）で比べ、印字が無ければ全部の会計から探す。

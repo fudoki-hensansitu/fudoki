@@ -3,7 +3,7 @@
 一覧は手で書かず、ファイルにも保存しない。自治体や表を足すときは管理 JSON
 （``ingestion/fiscal/jurisdictions/<自治体>/<年度>/{settlement,initial}/{expenditure,revenue}.json``）だけを足す。
 PDF のノードの表は ``fiscal_pdf``、CSV の表は ``fiscal_csv`` に分ける。歳入は PDF の表だけを読む
-（CSV の staging は書式ごとで、歳入の書式はまだ無い。docs/prd/fiscal-revenue/dd.md）。
+（CSV の staging は書式ごとで、歳入の書式はまだ無い）。
 """
 from __future__ import annotations
 

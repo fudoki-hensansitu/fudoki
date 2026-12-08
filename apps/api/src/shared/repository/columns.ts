@@ -12,7 +12,7 @@ import d1SourcesYml from '../../../../../pipeline/dbt/models/d1/_sources.yml'
 export type ColumnType = 'string' | 'integer' | 'number' | 'boolean'
 
 // D1 の表と列の契約は dbt の yml だけが持つ。build のときに yml をそのまま読み、生成物は作らない。
-// 読み方は pipeline/serving/contract.py と同じ（試験 contract.test.ts が照合する）。表は marts と同名（docs/prd/fiscal-serving-tables/dd.md）。
+// 読み方は pipeline/serving/contract.py と同じ（試験 contract.test.ts が照合する）。表は marts と同名。
 export interface ColumnSpec {
   name: string
   type: ColumnType

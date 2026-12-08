@@ -10,7 +10,7 @@
 assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。preview の D1 には seeds/preview.sql のダミーを入れ、ここからは書かない。
 `--local` は両方とも手元の D1（miniflare）を使う。
 
-流れ（設計は docs/prd/assembly-topics/dd.md の 2. と 8.）:
+流れ:
 1. `--init` が束ね、閾値を `topics/<自治体コード>/settings.json`、論点の下書きを `topics/<自治体コード>/topics-<束ねた日>.json`
    （中心は `centroids-<束ねた日>.json`）に書き、名付けの材料（中心に近い区間）を `.cache/assembly-topics/<自治体コード>/naming-<束ねた日>.json` に出して止まる。
 2. 手元の AI が下書きの name・short・summary・domain を埋める。手続きの束（開会・採決など）は name を「手続き」にして外す。

@@ -83,7 +83,7 @@ def manifest_path(target: dict, direction: str, root: Path | None = None) -> Pat
 
 def object_key(document: dict, table_id: str, kind: str | None = None, sha256: str | None = None) -> str:
     """The R2 key of a table. With its sha256 (every table stored since the receipts moved to R2), the key holds the
-    first 16 hex digits, so a new table never overwrites one a build may still read (docs/prd/ingestion-receipts/dd.md)."""
+    first 16 hex digits, so a new table never overwrites one a build may still read."""
     target = document['target']
     return (f'fiscal/ingestion/{target["jurisdiction"]}/{target["fiscal_year"]}/'
             f'{document_slot(target)}/{document["direction"]}/{table_id}{'-' + kind if kind else ''}'
@@ -111,19 +111,6 @@ def ocr_key(document: dict, ocr_id: str, suffix: str = '.json.gz') -> str:
 def ocr_inputs(document: dict) -> list[tuple[dict, dict]]:
     return [(conversion, item) for conversion in document['conversions']
             for item in conversion.get('ocr_inputs', [])]
-
-
-def measurement_ocr_keys() -> set[str]:
-    """Pinned scan experiments are references too, until their inputs move to an adopted manifest."""
-    from ingestion.paths import REPO
-    keys = set()
-    directory = REPO / 'docs/prd/generic-node-builder/scan/plans'
-    for path in sorted(directory.glob('*.json')):
-        document = json.loads(path.read_text())
-        validate(document, check_code=False)
-        keys.update(ocr_key(document, item['id'], suffix) for _, item in ocr_inputs(document)
-                    for suffix in ('.json.gz', '.run.json'))
-    return keys
 
 
 def table_references(table: dict) -> dict[str | None, dict]:

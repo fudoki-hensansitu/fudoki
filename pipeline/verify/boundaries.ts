@@ -81,7 +81,7 @@ for (const kv of (webConfig.cloudflare?.kv_namespaces as { binding?: string }[] 
 for (const key of Object.keys(webConfig.worker ?? {}))
   if (!WEB_WORKER_KEYS.has(key))
     throw new Error(`Public web must not bind data: web (worker.${key})`)
-// api は出典（非公開 R2 の fudoki-inputs）に触れない。元の PDF は公式の URL から中継し、頁の文字は D1 から読む（docs/prd/page-words/dd.md）
+// api は出典（非公開 R2 の fudoki-inputs）に触れない。元の PDF は中継せず公式の URL を案内し、頁の文字は D1 から読む
 const apiConfig = await readFile(join(REPO, 'apps', 'api', 'cloudflare.config.ts'), 'utf8')
 if (/\bbindings\.r2\s*\(/.test(apiConfig))
   throw new Error('Public api must not bind R2 (source PDFs stay in the private bucket)')

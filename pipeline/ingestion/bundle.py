@@ -1,5 +1,4 @@
-"""What the build reads, packed into a few R2 objects so that a lost CI cache comes back in a few reads
-(docs/prd/ci-flow/dd.md, 2).
+"""What the build reads, packed into a few R2 objects so that a lost CI cache comes back in a few reads.
 
 Two bundles: the tables the receipts list points at, and the project readings and page texts of the declared
 evaluation sheets. Each is a tar.gz named by the sha of its contents; `bundles/index.json` names the current

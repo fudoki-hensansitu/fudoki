@@ -1,6 +1,6 @@
 # B. ingestion
 
-選定・保存済みの出典から取り込みの表を作り、宣言を書いて検査が通るまで（表と受領書は merge 後の CI が R2 に置く）。表の形は [dbt モデルの設計](../../../../docs/prd/fiscal-dbt-models/dd.md#取り込みの出力-ノードの表と金額の表)、保存と管理 JSON は [保存設計](../../../../docs/prd/ingestion-storage/dd.md)、型は [管理 schema](../../../../pipeline/ingestion/fiscal/manifest.schema.json) が正本。
+選定・保存済みの出典から取り込みの表を作り、宣言を書いて検査が通るまで（表と受領書は merge 後の CI が R2 に置く）。表の形は `pipeline/ingestion/lib/table_columns.py`、保存は `pipeline/AGENTS.md` の「保存」、管理 JSON の型は [管理 schema](../../../../pipeline/ingestion/fiscal/manifest.schema.json) が正本。
 
 ## 原則
 
@@ -20,7 +20,7 @@
 
 ## 読み方の宣言
 
-- PDF の読み方は管理 JSON の workflow に宣言する。書式ごとに作り（年度・会計ごとではない）、同じ書式の年度・会計に写す。自治体別の変換コードは増やさない（[PDF workflow の設計](../../../../docs/prd/pdf-workflow-patterns/dd.md)）。
+- PDF の読み方は管理 JSON の workflow に宣言する。書式ごとに作り（年度・会計ごとではない）、同じ書式の年度・会計に写す。自治体別の変換コードは増やさない（`pipeline/ingestion/generic/workflow.py`・`patterns/catalog.json`）。
 - 歳入は歳出と同じ汎用の変換・検査・保存を通す。歳入だけの変換コードや検査を作らない。
 - 他の書式・自治体にも効く処理は共通コード（`generic/`・`lib/`）に入れる。1つの書式だけの判定は opt-in の quirk にし、使う表だけが選ぶ。
 - 共通コードが、印字された語を誤って落とす・読み違えると分かったら、quirk で避けずに共通コードを直す。quirk で避けると、同じ書式の他の表では誰も気づかないまま値が抜ける。影響する表は PR の branch で refresh-check を手動で回して確かめ、変わった表を PR に書く（[CI に任せる範囲](workflow.md#手元で確かめることと-ci-に任せること)）。
