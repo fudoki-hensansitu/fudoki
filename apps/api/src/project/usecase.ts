@@ -1,4 +1,3 @@
-// 事業の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
 import { nextPageToken, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
@@ -12,7 +11,6 @@ export const ProjectOutput = z.strictObject({
 })
 export type ProjectOutput = z.infer<typeof ProjectOutput>
 
-/** 条件には事業の年度の列に加え、事業の始め・終え・親（first_year・first_year_kind・last_year・last_year_kind・parent_project_id）も使える */
 export const ProjectSearchInput = yearSearchInputFor(PROJECT_YEAR_SEARCH)
 export const ProjectSearchOutput = z.strictObject({
   project_years: z.array(ProjectYearRow),

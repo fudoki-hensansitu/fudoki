@@ -16,10 +16,8 @@ export function errorResponse(e: HttpError): Response {
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
 
-/** 利用者の IP。流量の鍵と Turnstile の検証にだけ使い、保存しない */
 export const clientIp = (request: Request) => request.headers.get('CF-Connecting-IP') ?? ''
 
-/** body を実際に読んだバイト数で数える（Content-Length は信用しない）。上限を超えたら読むのをやめる */
 export async function readJson(request: Request, maxBytes: number): Promise<unknown> {
   if (!/^application\/json\s*(;.*)?$/i.test(request.headers.get('content-type') ?? ''))
     throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
@@ -50,14 +48,12 @@ export async function readJson(request: Request, maxBytes: number): Promise<unkn
   }
 }
 
-/** binding が無いときは止める（設定漏れで上限なしに開かない） */
 export async function rateLimit(limiter: RateLimiter | undefined, key: string, period: number) {
   if (!limiter) throw new HttpError(503, 'UNAVAILABLE', '流量の制限を利用できないため止めています')
   if (!(await limiter.limit({ key: key || 'unknown' })).success)
     throw new HttpError(429, 'RESOURCE_EXHAUSTED', 'しばらく待ってから送ってください', period)
 }
 
-/** 応答を返したあとも続ける仕事。実行 context が無い環境（試験）では待たずに流す */
 export function waitUntil(c: Context, promise: Promise<unknown>) {
   try {
     c.executionCtx.waitUntil(promise)

@@ -1,4 +1,3 @@
-// 事業評価の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
 import { pageTokenOf } from '../shared/usecase'
@@ -47,7 +46,6 @@ const searchSheetsRoute = createRoute({
   responses: { ...ok(SheetSearchOutput), ...postErrors },
 })
 
-// sheets:search は {evaluation_id} より先に登録する（同じ形の path を取り合わないように）
 export const evaluationRoutes = routes()
   .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
   .openapi(searchSheetsRoute, async (c) => c.json(await t.searchSheets.run(c.get('ctx'), c.req.valid('json')), 200))

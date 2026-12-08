@@ -1,4 +1,3 @@
-// 見つからない頁（404）。middleware/01.site.ts が、頁の無い path・自治体の頁の loader が 404 にした path の HTML の要求をここへ rewrite し、状態を 404 にして返す
 import { defineHandler, defineHead } from 'void'
 
 export const loader = defineHandler((c) => {

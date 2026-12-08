@@ -1,4 +1,3 @@
-// show_local_finance: 財政タブの「借金と貯金」「事業に回ったお金」「財政の指標」を会話に描く。数字は get_local_finance と同じ web の D1 から引き、AI には要点だけを渡す
 import { dynamicTool, jsonSchema } from 'ai'
 import { FINANCE_SECTIONS } from '../../chat/views/schema'
 import { freeOf } from '../../jurisdiction/app/finance'
@@ -33,7 +32,6 @@ export function showLocalFinanceTool(env: Env) {
     }),
     execute: async (input) => {
       const { jurisdiction_code: code, sections } = input as { jurisdiction_code: string; sections?: (typeof FINANCE_SECTIONS)[number][] }
-      // D1 の決算状況調は全国の自治体を持つが、頁（と「頁で開く」）は風土記が収録した自治体だけ
       const [entry, finance] = await Promise.all([
         loadCatalogEntry(env, code).catch((e) => {
           logError(e)
@@ -47,7 +45,6 @@ export function showLocalFinanceTool(env: Env) {
       if (!at) return viewError('この自治体の決算の指標はありません')
       const { name, population } = entry
       const shown = (sections?.length ? sections : [...FINANCE_SECTIONS]).filter((s) => (s === 'debt' ? at.localBondBalance != null : s === 'free' ? freeOf(at) != null : true))
-      // 頁の FinanceSections と同じ条件で、描ける節が無ければ空の部品を出さない
       if (shown.length === 0) return viewError('選んだ節に出せる数字がありません。get_local_finance の数字から文で答えてください')
       const message = [
         SHOWN,

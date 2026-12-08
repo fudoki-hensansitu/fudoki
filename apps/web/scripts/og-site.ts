@@ -1,5 +1,3 @@
-// public/og.png（全頁共通の OG 画像）を server/og-site.ts の SVG から作る。`bun run og:site`（apps/web）。
-// 描き方は Worker の OG 画像（og-render.ts）と同じ resvg（wasm）と Google Fonts の書体
 import { readFile, writeFile } from 'node:fs/promises'
 import { initWasm, Resvg } from '@resvg/resvg-wasm'
 import { OG_FONT, ogChars } from '../server/og'

@@ -1,9 +1,7 @@
-// サンキー図の金額のツールチップ。ラベルは割合（%）だけにして、金額は hover・focus で見せる
 import * as React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatYen } from './types'
 
-/** ツールチップの中身。名前と金額（丸めた額と円単位の額） */
 export function TipCard({ name, yen, missing }: { name: string; yen: number; missing?: boolean }) {
   return (
     <span className="grid gap-1 text-left">
@@ -22,7 +20,6 @@ export function TipCard({ name, yen, missing }: { name: string; yen: number; mis
 
 export const TIP_CARD = 'rounded-xl px-3 py-2 shadow-lg'
 
-/** 金額のツールチップ。children が割合のラベル。render を渡すとその要素（SVG の g など）を trigger にする */
 export function AmountTip({ name, yen, missing, className, children, side = 'top', render }: {
   name: string
   yen: number

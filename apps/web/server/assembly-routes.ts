@@ -1,5 +1,3 @@
-// 議会の頁のデータ。頁の loader が論点の一覧と傾向を読み、詳細のパネルはブラウザが /api/assembly-topics/:id から読む。
-// 論点は web の D1、流れの発言は api の会議録の口から読む（server/assembly/topics.ts）。ブラウザは api.fudoki.dev を呼ばない
 import type { Fields, Topic, TopicDetail, Trend } from './assembly/domain'
 import { getFields, getTopic, getTrend, listTopics, TOPIC_ID } from './assembly/topics'
 import { apiCall, FudokiApiError } from './fudoki-api'
@@ -12,14 +10,12 @@ export type AssemblyTopicDetail = TopicDetail
 export type AssemblyTrend = Trend
 export type AssemblyFields = Fields
 
-/** 論点の一覧（全部）と傾向と分野の要約。会議録の無いまち・D1 の無い手元は論点が空で傾向・分野の要約は null */
 export async function loadAssembly(env: Env, code: string): Promise<{ topics: AssemblyTopic[]; trend: AssemblyTrend | null; fields: AssemblyFields | null }> {
   if (!env.DB) return { topics: [], trend: null, fields: null }
   const [topics, trend] = await Promise.all([listTopics(env.DB, code), getTrend(env.DB, code)])
   return { topics, trend, fields: topics.length ? getFields(code) : null }
 }
 
-/** GET /api/assembly-topics/:id: 論点の詳細（議会での流れ） */
 export async function assemblyTopicResponse(env: Env, request: Request, id: string): Promise<Response> {
   try {
     await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)

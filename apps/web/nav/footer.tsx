@@ -1,4 +1,3 @@
-// 頁の末尾。利用規約・プライバシーポリシーへはここから辿る
 import { ArrowSquareOutIcon } from '@phosphor-icons/react'
 import { FEEDBACK } from './feedback'
 

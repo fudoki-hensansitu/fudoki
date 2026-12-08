@@ -1,4 +1,3 @@
-// 事業評価の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { JurisdictionCode, MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
 import { countSheets, EVALUATION_SHEET_SEARCH, searchSheets } from './query'
@@ -27,7 +26,6 @@ export const SheetOutput = z.strictObject({
 })
 export type SheetOutput = z.infer<typeof SheetOutput>
 
-/** 事業で絞るときの事業の数の上限 */
 export const MAX_PROJECT_IDS = 200
 export const SheetSearchInput = yearSearchInputWith(EVALUATION_SHEET_SEARCH, {
   project_ids: z
@@ -48,7 +46,6 @@ export const SheetCountOutput = z.strictObject({
   counts: z.array(z.strictObject({ outlook: Outlook, size: z.int().min(0).describe('当たるシートの数') })).describe('方向性の区分ごとのシートの数。区分の当たらないシートは outlook が空の1行にまとめる'),
 })
 export type SheetCountOutput = z.infer<typeof SheetCountOutput>
-
 
 export const SHEET_SEARCH_EXAMPLE = {
   fiscal_year: { min: 2024, max: 2024 },
@@ -129,7 +126,6 @@ export const evaluationTools = {
     output: SheetSearchOutput,
     run: (ctx: Ctx, input: z.output<typeof SheetSearchInput>) => searchSheets(ctx, input),
   },
-  // 事業評価の A〜D の札。条件に当たるシートを方向性の区分ごとに数える（シートを全部 web へ渡さない）。説明は web の内部の RPC（web-ops.ts）のアシスタントの tool に使う
   countSheets: {
     name: 'count_evaluation_sheets',
     title: 'Count project evaluation sheets',

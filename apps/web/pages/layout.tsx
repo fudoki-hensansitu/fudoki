@@ -1,4 +1,3 @@
-// 全頁に共通する枠。上にヘッダーを置き、頁の間を移っても描き直さずに本文（.site-main）だけを差し替える
 import '../styles/app.css'
 import { useEffect } from 'react'
 import { useRouter } from '@void/react'

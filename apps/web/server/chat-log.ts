@@ -1,25 +1,18 @@
-// 風土記の AI との会話を web の D1（binding DB・fudoki-web）に保存する。表は migrations/0001_conversations.sql。あとで会話を開き直す（復元）のと、改善の分析の両方に使う。
-// 利用者を特定する情報（IP・UA・cookie）は書かない。利用者が書いたものと、AI がそれを写しうるもの（質問・頁の文脈・tool の引数・回答の文）のメールアドレス・電話番号の形は伏せる。tool の結果は風土記の公開データなので伏せない。
-// ログインしていない会話は、最後の発言から90日を過ぎたら書くたびに消す
 import type { UIMessage } from 'ai'
 import type { WebDatabase } from './env'
 import { logError } from './log'
 import { redact } from '../redact'
 
-/** ログインしていない会話を残す日数。プライバシーポリシー（apps/docs の legal）にも同じ日数を書いている */
 export const CHAT_LOG_RETENTION_DAYS = 90
-/** 回答の parts の JSON がこの文字数を超えたら、tool の結果を落とす（それでも超えたら回答の文だけにする） */
 const MAX_PARTS_CHARS = 200_000
 
 export interface ChatTurn {
   conversationId: string
-  /** 何回目の質問か（1 から） */
   turn: number
   entry: string
   questionId: string
   question: string
   context: string
-  /** 画面に送った AI の回答。応答を始める前に失敗したときは無い */
   answer?: UIMessage
   model: string
   error: string
@@ -33,11 +26,9 @@ export { redact } from '../redact'
 
 type Part = UIMessage['parts'][number]
 
-/** 回答の parts を保存する JSON にする。tool の引数と回答の文は伏せ、長すぎるときは tool の結果、次に文以外を落とす */
 export function answerParts(parts: Part[]): string {
   const hide = (p: Part): Part => {
     if (p.type === 'text') return { ...p, text: redact(p.text) }
-    // 見せる tool の部品の data（図・表の数字）は画面のためだけのもので、記録には書かない
     if (p.type === 'dynamic-tool' && p.state === 'output-available' && typeof p.output === 'object' && p.output !== null && 'view' in p.output) {
       const { view: _view, ...output } = p.output as Record<string, unknown>
       return hide({ ...p, output })
@@ -56,7 +47,6 @@ export function answerParts(parts: Part[]): string {
   return JSON.stringify(parts.filter((p) => p.type === 'text').map((p) => ({ ...p, text: redact((p as { text: string }).text).slice(0, MAX_PARTS_CHARS / 2) })))
 }
 
-/** 1往復（質問と回答の2行）を書き、ログインしていない古い会話を消す。失敗しても応答は落とさない */
 export function writeChatTurn(db: WebDatabase | undefined, t: ChatTurn, now = Date.now()): Promise<unknown> {
   if (!db) return Promise.resolve()
   const expired = now - CHAT_LOG_RETENTION_DAYS * 86_400_000
@@ -77,7 +67,6 @@ export function writeChatTurn(db: WebDatabase | undefined, t: ChatTurn, now = Da
       db.prepare('DELETE FROM conversations WHERE user_id IS NULL AND updated_at < ?').bind(expired),
     ])
     .catch((e: unknown) => {
-      // 保存の失敗で応答を落とさない
       logError(e)
     })
 }

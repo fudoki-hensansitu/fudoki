@@ -1,4 +1,3 @@
-// 事業の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, routes } from '../shared/http'
 import { PROJECT_SEARCH_EXAMPLE, ProjectId, ProjectOutput, ProjectSearchOutput, projectTools as t } from './usecase'

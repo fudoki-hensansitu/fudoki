@@ -1,4 +1,3 @@
-// まち比べの問いの頁（/compare/debt-per-person など）。大きな地図と、選んだまちの札。問いの slug が違えば 404
 import { defineHandler, defineHead } from 'void'
 import { HTTPException } from 'hono/http-exception'
 import { questionOf, type CompareMap } from '@fudoki/fiscal/compare'

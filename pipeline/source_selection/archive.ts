@@ -9,14 +9,10 @@ import { ARCHIVE_BUCKET, evaluationObjectKey, evaluationObjectSlot, originObject
 
 const digest = (body: Uint8Array) => createHash('sha256').update(body).digest('hex')
 
-/** 取得したバイト列が宣言した形式か。出典の URL が失効した跡地は、404 ではなく「見つかりませんでした」とリニューアルの案内を HTML で 200 に返すことがある（2026-10-20 の品川区）。 */
 export function matchesDeclaredFormat(body: Uint8Array, format: 'csv' | 'pdf'): boolean {
-  // UTF-8 の BOM は latin1 では "ï»¿" になるので、文字ではなくバイトで飛ばす
   const start = body[0] === 0xef && body[1] === 0xbb && body[2] === 0xbf ? 3 : 0
   const decoded = new TextDecoder('latin1').decode(body.subarray(start, start + 1024))
-  // PDF のヘッダは先頭 1024 バイト以内にあればよい（先頭に余分なバイトを持つ PDF がある）
   if (format === 'pdf') return decoded.includes('%PDF-')
-  // CSV の宣言で HTML・XML・JSON の本文を保存しない（跡地やエラーの応答）
   const head = decoded.trimStart().toLowerCase()
   return !(head.startsWith('<') || head.startsWith('{') || head.startsWith('['))
 }
@@ -30,14 +26,12 @@ async function saveSelections(path: string, data: unknown) {
 }
 
 export type ArchiveTransport = {
-  /** acquisition があるファイルは、url のレポートへ問い合わせた結果を返す（ダウンロードではない）。 */
   download(url: string, acquisition?: PowerBiAcquisition): Promise<{ body: Uint8Array; final_url: string }>
   put(key: string, body: Uint8Array, contentType: string): Promise<void>
   list(prefix: string): Promise<string[]>
   remove(key: string): Promise<void>
 }
 
-/** 保存の計画が見る選定の形。決算書の選定（scope 付き）と評価資料の選定（pages 付き）が共通で満たす。 */
 export type ArchiveFile = { download_url: string; sha256: string | null; format: 'csv' | 'pdf'; acquisition?: PowerBiAcquisition }
 export type ArchiveSelection = {
   target: SourceTarget
@@ -46,9 +40,7 @@ export type ArchiveSelection = {
   archive: ArchivedOrigin | null
 }
 
-/** 保存する資料の種類ごとの違い。選定の検査・slot と key・選定ファイルの置き場所だけで、計画と保存の手順は共通。 */
 export type ArchiveKind = {
-  /** 選定ファイルの中でこの種類の選定を持つ field。 */
   field: 'selections' | 'evaluation_selections'
   formats: ('csv' | 'pdf')[]
   parse(selections: ArchiveSelection[]): void
@@ -77,7 +69,6 @@ export const evaluationKind: ArchiveKind = {
   key: (target, format, index) => evaluationObjectKey(settlementTarget(target), format, index),
 }
 
-/** 同じ保存範囲のファイルを、確認済みバイト列ごとに共有する。 */
 export function planFiles(group: ArchiveSelection[], previous?: ArchiveSelection, nextPart?: number, kind: ArchiveKind = settlementKind): { file: ArchiveFile; key: string }[] {
   if (!group.length) throw new Error('Empty archive group')
   kind.parse(group)
@@ -108,7 +99,6 @@ export function planFiles(group: ArchiveSelection[], previous?: ArchiveSelection
     group[0]!.target, file.format, receipts.size ? ++next : files.length === 1 ? undefined : index + 1) }))
   const keys = planned.map(item => item.key)
   if (new Set(keys).size !== keys.length) throw new Error('Duplicate planned original key')
-  // Validate the future receipt before performing any transfer (including single-key/part changes).
   for (const selection of group) {
     const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)!
     kind.parse([{ ...selection, archive: { bucket: ARCHIVE_BUCKET, candidate_id: candidate.id,
@@ -174,7 +164,6 @@ export async function archiveSelected<S extends ArchiveSelection>(selection: S, 
   return (await archiveGroup([selection], transport, undefined, undefined, kind))[0]!
 }
 
-/** 全ファイルの取得内容を照合し、アップロードと不要ファイルの削除が成功してから記録する。 */
 export async function archiveGroup<S extends ArchiveSelection>(group: S[], transport: ArchiveTransport, previous?: ArchiveSelection, nextPart?: number, kind: ArchiveKind = settlementKind): Promise<S[]> {
   const groups = planArchives(group, kind)
   if (groups.length !== 1 || groups[0]!.length !== group.length) throw new Error('Expected one selected document group')
@@ -221,7 +210,6 @@ export function isTransientR2Error(stderr: string): boolean {
   return /Status code: (?:429|5\d\d)\b/.test(stderr)
 }
 
-/** R2 は続けて put すると 429 を返すので、429・5xx だけ間を空けて試し直す。 */
 async function runCf(args: string[], allowMissing = false, capture = false): Promise<string> {
   for (let attempt = 0; ; attempt++) {
     const process = Bun.spawn(['cf', 'r2', 'objects', ...args, '--bucket-name', ARCHIVE_BUCKET, '--quiet'], {
@@ -301,10 +289,8 @@ async function main(args: string[]) {
     path: join(import.meta.dir, name),
     data: jurisdictionSelectionsSchema.parse(JSON.parse(await readFile(join(import.meta.dir, name), 'utf8'))),
   })))
-  // 選定ファイルの中の、今回の種類の選定。書き戻すときは field の配列の同じ位置へ置く。
   const selectionsOf = (file: (typeof files)[number]): ArchiveSelection[] => file.data[kind.field] ?? []
   const selected = files.flatMap(file => selectionsOf(file).filter(selection => selection.selected_candidate_id !== null))
-  // 全件の宣言・保存先の衝突を検査してから、最初の取得・上書きを始める。
   let groups = planArchives(files.flatMap(selectionsOf), kind)
   for (const file of files) if (`${file.data.jurisdiction}.json` !== file.path.split('/').at(-1)) throw new Error(`Jurisdiction differs from file: ${file.path}`)
   const locations = new Map(files.flatMap(file => selectionsOf(file).map((selection, index) => [selection, { file, index }] as const)))
@@ -324,7 +310,6 @@ async function main(args: string[]) {
     for (const group of groups) {
       if (isArchived(group, previous, nextPart, kind)) { skipped++; continue }
       const touched = new Set(group.map(selection => locations.get(selection)!.file))
-      // 書き換えが完了するまで保存記録を無効にする。
       if (!previous) for (const selection of group) {
         const { file, index } = locations.get(selection)!
         selectionsOf(file)[index] = { ...selection, archive: null }

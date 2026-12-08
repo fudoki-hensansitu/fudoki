@@ -1,4 +1,3 @@
-// ページの token: base64url(JSON {o: offset, h: 問い合わせの指紋})。
 import { invalid, MAX_OFFSET } from '../domain'
 
 const b64 = (s: string) => btoa(s).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
@@ -14,7 +13,6 @@ async function encodeToken(offset: number, parts: unknown[]): Promise<string> {
   return b64(JSON.stringify({ o: offset, h: await fingerprint(parts) }))
 }
 
-/** 次の位置が上限を超えるなら token を出さない（出しても次の要求が 400 になるだけ）。 */
 export async function nextToken(offset: number, parts: unknown[]): Promise<string | null> {
   return offset > MAX_OFFSET ? null : encodeToken(offset, parts)
 }

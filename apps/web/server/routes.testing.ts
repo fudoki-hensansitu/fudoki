@@ -1,4 +1,3 @@
-// 試験から routes/ をそのまま叩くための Hono の app。Void の file routing（routes/a/[id].ts → /a/:id、export した method）と同じ形に組む
 import { Hono } from 'hono'
 import type { Env } from './env'
 
@@ -15,6 +14,5 @@ export async function routesApp() {
   return app
 }
 
-/** routes/ に要求を一つ投げる（どの route にも当たらなければ 404） */
 let app: ReturnType<typeof routesApp> | undefined
 export const fetchRoute = async (request: Request, env: Env) => (await (app ??= routesApp())).fetch(request, env)

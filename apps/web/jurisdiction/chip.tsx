@@ -1,4 +1,3 @@
-// 分野などを示す小さなバッジ。事業の頁と「気になる」の札で同じ形にする
 import type * as React from 'react'
 
 export function Chip({ children }: { children: React.ReactNode }) {

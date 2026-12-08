@@ -11,11 +11,9 @@ let db: Db
 let sqlite: Database
 const app = createApp()
 
-// subject_id・detail_id は小文字 16 進 64 文字。当初予算の款（K1I）は決算の款と node_key が同じで ID が違う
 const id = (prefix: string) => prefix.padEnd(64, '0')
 const [K1, M1, M2, S1, OLD, K1I] = [id('a1'), id('b1'), id('b2'), id('c1'), id('d1'), id('a2')]
 
-/** MCP の応答の body。2025 年代の client には SDK が SSE（`data: {...}`）で返し、2026-07-28 の要求には JSON で返す。 */
 const rpcBody = async (res: Response) => {
   const text = await res.text()
   const data = /^data: (.*)$/m.exec(text)
@@ -100,7 +98,7 @@ describe('GET /health', () => {
     const res = await app.request('/health', {}, { DB: broken })
     expect(res.status).toBe(200)
     expect(touched).toEqual([])
-    expect((await app.request('/health', {}, {})).status).toBe(200) // DB が無い
+    expect((await app.request('/health', {}, {})).status).toBe(200)
   })
 
   test('kill switch が off でも 200', async () => {
@@ -158,7 +156,7 @@ describe('search', () => {
     expect(page1.next_page_token).toBeString()
     const page2 = await (await search({ ...base, page_token: page1.next_page_token })).json()
     expect(page2.next_page_token).toBeNull()
-    expect([...ids(page1), ...ids(page2)]).toEqual([K1, M1, M2]) // 款 → 目、同じ level は subject_id 順
+    expect([...ids(page1), ...ids(page2)]).toEqual([K1, M1, M2])
   })
 
   test('page_token は page_size を変えても使え、別の問い合わせでは 400', async () => {
@@ -209,7 +207,7 @@ describe('search', () => {
   })
 
   test('bind がちょうど上限なら通る', async () => {
-    const eq = Array.from({ length: 88 }, (_, i) => `n${i}`) // 資料区分・年 1 つと合わせて 90
+    const eq = Array.from({ length: 88 }, (_, i) => `n${i}`)
     expect((await search({ where: { name: { eq } } })).status).toBe(200)
     expect((await search({ where: { name: { eq: [...eq, 'x'] } } })).status).toBe(400)
   })
@@ -405,14 +403,12 @@ describe('REST の入口の検査', () => {
   })
 
   test('body の上限は Content-Length ではなく読んだバイト数で検査する', async () => {
-    // Content-Length を小さく偽り、ストリームで大きな body を送る
     const big = new TextEncoder().encode(JSON.stringify({ x: 'a'.repeat(20000) }))
     const stream = new ReadableStream({ start(c) { c.enqueue(big.slice(0, 10000)); c.enqueue(big.slice(10000)); c.close() } })
     const res = await app.request(SEARCH, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': '10' }, body: stream, duplex: 'half' } as never, { DB: db })
     expect(res.status).toBe(413)
-    // 上限ちょうどは読める
     const ok = JSON.stringify({ ...valid, pad: '' })
-    expect((await post(SEARCH, ok)).status).toBe(400) // 未知のキーで 400（413 ではない）
+    expect((await post(SEARCH, ok)).status).toBe(400)
   })
 
   test('UTF-8 として不正な body は 400', async () => {
@@ -489,7 +485,6 @@ describe('入力の文字と位置', () => {
     const over = await search({ page_token: token(100001) })
     expect(over.status).toBe(400)
     expect((await over.json()).error.message).toContain('100000')
-    // 上限以内なら指紋の検査に進む（別の問い合わせとして 400）
     expect((await (await search({ page_token: token(100000) })).json()).error.message).toContain('別の問い合わせ')
   })
 
@@ -518,13 +513,11 @@ describe('JSON の重複キー', () => {
     const a = await post(SEARCH, dup)
     expect(a.status).toBe(200)
     expect(await a.json()).toEqual(await (await post(SEARCH, empty)).json())
-    // 解析後に残っている __proto__ は 400
     expect((await post(SEARCH, '{"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024},"where":{},"where":{"__proto__":1}}')).status).toBe(400)
   })
 })
 
 describe('MCP 2026-07-28', () => {
-  // 2026-07-28 の要求は initialize なしで、毎回 _meta の envelope と標準ヘッダを付ける
   const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} }
   const modern = (method: string, params: Record<string, unknown> = {}, extra: Record<string, string> = {}) =>
     mcp(
@@ -564,7 +557,7 @@ describe('MCP 2026-07-28', () => {
     const calls: string[] = []
     const spy: Db = { prepare: (sql) => (calls.push(sql), db.prepare(sql)), batch: (s) => db.batch(s) }
     const orig = console.error
-    console.error = () => {} // SDK が拒否を onerror 経由でログに出す
+    console.error = () => {}
     let res: Response
     try {
       res = await app.request(
@@ -603,9 +596,6 @@ describe('MCP 2026-07-28', () => {
 })
 
 describe('operation の応答は output の schema に合う', () => {
-  // marts の列（dbt の yml）と応答の schema がずれたら、実行時ではなくここで落とす。
-  // 上の fixture は列を疎にしているので、この describe では非 NULL の列を yml から全部埋めた行を使う。
-  // 決算と当初予算で ID が違う（同じ node_key の行でも別の行）
   const IDS = { settlement: { P: id('e1'), C: id('e2'), D: id('e3') }, initial: { P: id('f1'), C: id('f2'), D: id('f3') } } as const
   const filled = (table: string, row: Record<string, string | number>) => {
     const cols = TABLES[table]!.columns
@@ -656,8 +646,6 @@ describe('operation の応答は output の schema に合う', () => {
     }
   })
 
-  // client は tools/list の outputSchema（JSON Schema）で structuredContent を検証する。zod の parse は未知のキーを黙って落とすので、
-  // zod だけだと「データにあるのに schema に無い」ずれを見逃す。client が見るものを、本物の JSON Schema の validator で確かめる。
   test('tools/call の structuredContent が tools/list の outputSchema（JSON Schema）に通る', async () => {
     const list = await rpcBody(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list' }))
     const validators = new CfWorkerJsonSchemaValidator()
@@ -677,7 +665,6 @@ describe('operation の応答は output の schema に合う', () => {
       validate('search_expenditure_details', await call('search_expenditure_details', { document_kind, fiscal_year: year, page_size: 1 }))
       for (const line_id of [P, C, D]) validate('get_expenditure_line', await call('get_expenditure_line', { line_id }))
     }
-    // 検査自体が効いていること: schema に無いキー・列挙に無い値・判別子の誤りは通らない
     const schema = list.result.tools.find((t: { name: string }) => t.name === 'get_expenditure_line').outputSchema
     const line = await call('get_expenditure_line', { line_id: IDS.settlement.C })
     const validator = validators.getValidator(schema)

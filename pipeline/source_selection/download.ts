@@ -1,9 +1,5 @@
-/** 出典の取得。選定の調査（fetch.ts）と保存（archive.ts）が同じ取り方をする。 */
-
-/** 風土記からの取得と名乗る。User-Agent の無い取得（Bun の既定）を 403 で弾く自治体がある（東村山市 2026-10-23）。 */
 export const USER_AGENT = 'Mozilla/5.0 (compatible; fudoki/1.0; +https://fudoki.dev)'
 export const MAX_BYTES = 300_000_000
-// Orca のブラウザから取り出す1回の大きさ。8MB の base64 で 1 回 0.6 秒前後（48MB の PDF で確かめた）
 const BROWSER_CHUNK = 8_000_000
 
 export type Downloaded = { body: Uint8Array; final_url: string; via: 'fetch' | 'browser'; status: number; content_type: string | null }
@@ -46,10 +42,6 @@ async function evaluate(page: string, expression: string): Promise<string> {
   return result.result
 }
 
-/**
- * Orca のブラウザで頁を開き、その頁の中で取得してバイト列を取り出す。
- * 同じ origin の頁から fetch するので Cookie・Referer はブラウザのものが付く。`opener` は掲載頁（無ければ出典の origin）。
- */
 async function browserOriginal(url: string, opener: string): Promise<Downloaded> {
   const tab = await orca(['tab', 'create', '--url', opener]) as { browserPageId: string }
   const page = tab.browserPageId
@@ -78,10 +70,6 @@ async function browserOriginal(url: string, opener: string): Promise<Downloaded>
   }
 }
 
-/**
- * 404・410 は無いものとしてそのまま返し、それ以外の失敗（403・429・5xx・接続の失敗など）はブラウザで取り直す。
- * 弾くときに 403 でなく 400・406 などを返すサイトもあるので、状態を絞らない。大きさの上限を超えたときは取り直さない。
- */
 function shouldRetryInBrowser(error: unknown): boolean {
   if (!(error instanceof DownloadError)) return true
   return error.status === undefined ? false : error.status !== 404 && error.status !== 410

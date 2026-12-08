@@ -1,4 +1,3 @@
-// web が apps/api を呼ぶ口の試験。ここが壊れると自治体の頁もチャットも丸ごと止まる
 import { expect, test } from 'bun:test'
 import { apiCall, FudokiApiError, type WebRpc } from './fudoki-api'
 

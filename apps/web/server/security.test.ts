@@ -1,4 +1,3 @@
-// 公開する /api/* の守り（上限・Turnstile・会話の token・許可リスト）の試験。画面の振る舞いはここで見ない
 import { describe, expect, test } from 'bun:test'
 import { fetchRoute } from './routes.testing'
 import type { Env, RateLimiter } from './env'

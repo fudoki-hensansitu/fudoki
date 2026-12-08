@@ -20,12 +20,10 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-/** 出るまでの待ち時間は 300ms を既定にする（Base UI の既定 600ms は遅く感じる） */
 function TooltipTrigger({ delay = 300, ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" delay={delay} {...props} />
 }
 
-/** 浮かぶ面なので DESIGN.md の popover の色（明るいときは白）にする。shadcn 既定の黒い反転と矢印は使わない（枠線付きの面に矢印の継ぎ目が出るため） */
 function TooltipContent({
   className,
   side = "top",

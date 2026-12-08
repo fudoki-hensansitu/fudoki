@@ -1,4 +1,3 @@
-// 頁の見出し「私のお金はどこへ行った？」。まちの頁では押すとトップ（まちを選ぶ）へ戻る
 import { Link } from '@void/react'
 import { Mark } from './mark'
 import { Title } from './title'
@@ -16,7 +15,6 @@ export function Intro({ home = false }: { home?: boolean }) {
   return <header className="ob-rise mb-7 sm:mb-8">{home ? body : <Link href={BASE} className="no-underline">{body}</Link>}</header>
 }
 
-/** 頁の下。このサイトが風土記のデータで作られていることと、本体への入口 */
 export function Footer() {
   return (
     <footer className="mt-auto pt-16 text-sm text-muted-foreground">

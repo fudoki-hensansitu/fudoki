@@ -1,4 +1,3 @@
-// scripts/generic-questions.ts が書いた、どのまちでも作れる問いの一覧（手で直さない）
 import type { QuestionFeed } from '../types'
 
 export const GENERIC: Record<string, () => Promise<QuestionFeed>> = {

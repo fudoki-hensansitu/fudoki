@@ -1,11 +1,8 @@
-// 自治体の頁が事業を読む口。サーバーは api の内部の RPC（server/fudoki-api.ts の ApiCall）で事業の検索・事業を読み、ブラウザは web の /api（routes/api/projects）を通して同じものを読む。
-// ブラウザは api.fudoki.dev を直接は呼ばない。一覧は頁ごとに読む（1頁目はサーバーが描き、続きは末尾が見えたときにブラウザが取る）。分野・目で絞るときは科目の ID で絞る
 import type { ApiCall, WebOpInput, WebOpOutput } from '../../server/fudoki-api'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'
 
 const ACCOUNT = '一般会計'
-/** 一覧の1頁目の件数。続きは NEXT_PAGE ずつ */
 export const FIRST_PAGE = 10
 const NEXT_PAGE = 30
 
@@ -14,47 +11,34 @@ type SearchBody = WebOpInput<'search_projects'>
 type SearchResult = WebOpOutput<'search_projects'>
 type YearRow = SearchResult['project_years'][number]
 
-/** 一覧に出す事業の1年度 */
 export type ProjRow = {
   id: string
   fy: number
   name: string
   dept: string | null
   path: (string | null)[]
-  /** 金額の行が載る科目（目）。分野はこの ID から引く */
   subject: string | null
   yen: number | null
-  /** 始めた年度（前の年度の資料に無かったと確かめられたときだけ） */
   started: number | null
-  /** 終えた年度（次の年度の資料に無かったと確かめられたときだけ） */
   ended: number | null
-  /** 当初予算・決算の事業の行 */
   details: string[]
-  /** その年度の事業評価の A〜D（評価シートがつながっていれば。一覧の頁を読むときに引く） */
   grade?: Sheet['grade']
 }
 
-/** 一覧の条件。filter が ended なら前の年度に終えた事業を、前の年度の額で並べる */
 export type ListQuery = {
   code: string
   year: number
-  /** 金額を読む資料（当初予算の無い年度は決算） */
   kind: Kind
   filter: 'all' | 'new' | 'ended'
-  /** 前の年度の資料（ended のときに使う） */
   prevKind?: Kind
-  /** 分野・目で絞るときの科目の ID */
   subjects?: string[]
-  /** 科目の COFOG のコード（cofog_code）で絞る。分野で絞るときはその分野に入るコードを並べる */
   cofog?: string[]
-  /** 事業名（所管課を含む）で絞る */
   q?: string
 }
 export type ListPage = { rows: ProjRow[]; next: string | null }
 
 export const listKey = (q: ListQuery) => JSON.stringify([q.code, q.year, q.kind, q.filter, q.prevKind ?? null, q.subjects ?? null, q.cofog ?? null, q.q?.trim() || null])
 
-/** API の GLOB は前後の * と escape（* ? [ は3バイト）を含めて50バイトまで。長い検索語は収まるところまでで探す */
 const GLOB_BYTES = 50
 function fitSearch(q: string): string {
   const bytes = (t: string) => new TextEncoder().encode(`*${t.replace(/[*?[]/g, '[$&]')}*`).length
@@ -63,14 +47,12 @@ function fitSearch(q: string): string {
   return t
 }
 
-/** 出典の事業名の最後の【】（後ろに人数などが続くこともある）と、末尾の []（中央区・八王子など。[1人分] のような注記は語尾で外す）は所管課。名前からは外して別に持つ */
 const BRACKET_DEPT = /\[([^[\]0-9０-９]*(?:課|部|局|室|所|係|センター|委員会|館))\]\s*$/
 const clean = (name: string) => name.replace(/【[^】]*】/g, '').replace(BRACKET_DEPT, '').trim()
 const deptOf = (name: string) => name.match(/【([^】]+)】[^【】]*$/)?.[1] ?? name.match(BRACKET_DEPT)?.[1] ?? null
 
 type ProjectOf = SearchResult['projects'][number]
 
-/** 事業の年度の行と、その事業（始め・終えは事業の列） */
 function toRow(y: YearRow, kind: Kind, p: ProjectOf | undefined): ProjRow {
   return {
     id: y.project_id,
@@ -88,7 +70,6 @@ function toRow(y: YearRow, kind: Kind, p: ProjectOf | undefined): ProjRow {
 
 const searchYears = (call: ApiCall, json: SearchBody) => call('search_projects', json)
 
-/** 検索の応答の行を、行の事業と合わせて組む */
 const rowsOf = (r: SearchResult, kind: Kind) => {
   const projects = new Map(r.projects.map((p) => [p.project_id, p]))
   return r.project_years.map((y) => toRow(y, kind, projects.get(y.project_id)))
@@ -115,7 +96,6 @@ function bodyOf(q: ListQuery, pageSize: number, token?: string): { body: SearchB
   }
 }
 
-/** 一覧の1頁（サーバー）。分野・目の科目が無ければ空 */
 export async function readListPage(call: ApiCall, q: ListQuery, token?: string): Promise<ListPage> {
   if (q.subjects && !q.subjects.length) return { rows: [], next: null }
   const { body, kind } = bodyOf(q, token ? NEXT_PAGE : FIRST_PAGE, token)
@@ -124,7 +104,6 @@ export async function readListPage(call: ApiCall, q: ListQuery, token?: string):
   return { rows, next: r.next_page_token ?? null }
 }
 
-/** 頁の事業に、その年度の評価シートの A〜D を付ける。評価シートを読めなくても一覧は出す */
 async function withGrades(call: ApiCall, rows: ProjRow[]): Promise<ProjRow[]> {
   const fy = rows[0]?.fy
   if (fy === undefined) return rows
@@ -133,9 +112,6 @@ async function withGrades(call: ApiCall, rows: ProjRow[]): Promise<ProjRow[]> {
   for (const s of sheets) for (const id of s.projects) if (s.grade && !grade.has(id)) grade.set(id, s.grade)
   return rows.map((p) => (grade.has(p.id) ? { ...p, grade: grade.get(p.id) } : p))
 }
-
-// ---------- 評価シート ----------
-// 評価シートも一覧は頁ごとに読み、A〜D の札は api が数えた数を出す（シートを全部は手元に取らない）
 
 type SheetBody = WebOpInput<'search_evaluation_sheets'>
 type SheetResult = WebOpOutput<'search_evaluation_sheets'>
@@ -163,12 +139,9 @@ const searchSheets = async (call: ApiCall, year: number | { min: number; max: nu
   return { rows: r.sheets.map((s) => toSheet(s, r.origins)), next: r.next_page_token ?? null }
 }
 
-/** 評価シートの検索で一度に指せる年度の数（API の上限） */
 const MAX_SHEET_YEARS = 5
-/** 事業を ID で引くときの1回の数（API の project_ids の上限） */
 const PROJECT_CHUNK = 200
 
-/** 事業と中の事業につないだ評価シート（サーバー） */
 async function readSheetsOfProjects(call: ApiCall, years: { min: number; max: number }, projectIds: string[]): Promise<Sheet[]> {
   const chunks = Array.from({ length: Math.ceil(projectIds.length / PROJECT_CHUNK) }, (_, i) => projectIds.slice(i * PROJECT_CHUNK, (i + 1) * PROJECT_CHUNK))
   const pages = await Promise.all(chunks.map((c) => searchSheets(call, years, { account_name: { eq: [ACCOUNT] } }, 1000, undefined, c)))
@@ -176,55 +149,38 @@ async function readSheetsOfProjects(call: ApiCall, years: { min: number; max: nu
   return pages.flatMap((p) => p.rows).filter((s) => !seen.has(s.id) && seen.add(s.id))
 }
 
-/** 事業の詳細: 年度ごとの額と、開いた年度の中の事業 */
 export type ProjectFull = {
   id: string
-  /** 事業の自治体コード。事業の頁の canonical を、その事業の自治体の path にする */
   code: string
   name: string
   dept: string | null
   path: (string | null)[]
   started: number | null
   ended: number | null
-  /** 年度ごとの当初予算（b）と決算（s） */
   y: Record<string, { b: number | null; s: number | null }>
-  /** 開いた年度の中の事業（名前・金額）。金額の多い順 */
-  kids: { name: string; yen: number | null; /** 事業の頁（年度を指さずに読んだとき）は、内訳の事業の ID と、額の年度・資料（その事業の最新の年度） */ id?: string; fy?: number; kind?: Kind }[]
-  /** 分野を引く科目（開いた年度、無ければ最新の年度の行） */
+  kids: { name: string; yen: number | null; id?: string; fy?: number; kind?: Kind }[]
   subject: string | null
-  /** この事業と中の事業につないだ、開いた年度の評価シート（年度を指さずに読む事業の頁では空） */
   sheets: Sheet[]
-  /** 開いた年度と資料（年度を指さずに読むと事業の最新の年度） */
   year?: number
   kind?: Kind
-  /** 分野を引く科目の COFOG のコード（年度を指さずに読んだときだけ持つ。科目が無い・分類が無ければ null） */
   cofog?: string | null
-  /** 予算書の入れ子で上にある事業。目の直下の事業から1つ上の事業までの順（目の直下の事業は空）。年度を指さずに読んだときだけ持つ */
   ancestors?: { id: string; name: string }[]
-  /** 年度ごとの評価（この事業につないだ評価シートの A〜D。新しい方から5年度）。年度を指さずに読んだときだけ持つ */
   grades?: Record<string, NonNullable<Sheet['grade']>>
-  /** 年度ごとの評価のシートが載る出典の URL（PDF の頁つき）。grades と別に持つのは、deploy の前から開いている頁が grades を文字のまま描けるようにするため */
   gradeSrc?: Record<string, string>
-  /** 年度ごとの当初予算（b）・決算（s）の事業の行が印字された出典の URL（PDF は頁つき）。年度を指さずに読んだときだけ持つ */
   src?: Record<string, { b?: string; s?: string }>
 }
 
-/** 事業の詳細（サーバー） */
-/** 事業の詳細（サーバー）。at を指さなければ事業の最新の年度（決算があれば決算）で、中の事業・分野の COFOG を引く（事業の頁） */
 export async function readProjectFull(call: ApiCall, id: string, at?: { year: number; kind: Kind }): Promise<ProjectFull> {
   const p = await call('get_project', { project_id: id })
   const latest = p.years.at(-1)
   const year = at?.year ?? latest?.fiscal_year ?? new Date().getFullYear()
   const kind: Kind = at?.kind ?? (latest?.settled_yen != null ? 'settlement' : 'initial')
-  // 事業の頁（at なし）は年度をまたいで内訳の事業を引く。検索は5年度までなので、新しい方から5年度
   const first = p.years[0]?.fiscal_year ?? year
   const span = at ? { min: year, max: year } : { min: Math.max(first, year - (MAX_SHEET_YEARS - 1)), max: year }
   const kids = await searchYears(call, { fiscal_year: span, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)
-  // 評価シートは年度を指した詳細だけに出す（事業の頁には出さない）
   const sheets = at ? await readSheetsOfProjects(call, span, [id, ...kids.project_years.map((k) => k.project_id)]) : []
   const here = p.years.find((y) => y.fiscal_year === year) ?? latest
   const subject = here ? (kind === 'initial' ? here.initial_expenditure_subject_id : here.settlement_expenditure_subject_id) ?? here.initial_expenditure_subject_id ?? here.settlement_expenditure_subject_id : null
-  // 事業の頁は開いた頁の年度の科目の表を持たないので、分野は科目の COFOG を引いて決める
   const [cofog, src, ancestors, graded] = at
     ? [undefined, undefined, undefined, undefined]
     : await Promise.all([
@@ -249,7 +205,6 @@ export async function readProjectFull(call: ApiCall, id: string, at?: { year: nu
   }
 }
 
-/** 事業につないだ評価シートの、年度ごとの評価と、そのシートが載る出典の頁。読めなければ空 */
 async function gradesOf(call: ApiCall, span: { min: number; max: number }, id: string): Promise<{ grades: NonNullable<ProjectFull['grades']>; gradeSrc: NonNullable<ProjectFull['gradeSrc']> }> {
   const sheets = await readSheetsOfProjects(call, span, [id]).catch(() => [])
   const grades: NonNullable<ProjectFull['grades']> = {}
@@ -263,10 +218,8 @@ async function gradesOf(call: ApiCall, span: { min: number; max: number }, id: s
   return { grades, gradeSrc }
 }
 
-/** 入れ子の上にある事業を、親から順に get_project でたどる（目の直下の事業が先頭）。読めなかったところで止める */
 async function ancestorsOf(call: ApiCall, parentId: string | null): Promise<NonNullable<ProjectFull['ancestors']>> {
   const out: NonNullable<ProjectFull['ancestors']> = []
-  // 入れ子は予算書の印字の段なので深くない。データが輪になっていても止まるように段数を切る
   for (let id = parentId; id && out.length < 8; ) {
     const x = await call('get_project', { project_id: id }).catch(() => null)
     if (!x) break
@@ -276,7 +229,6 @@ async function ancestorsOf(call: ApiCall, parentId: string | null): Promise<NonN
   return out
 }
 
-/** 事業の年度ごとの当初予算・決算の行が印字された出典の URL（PDF は頁つき）。行ごとに get_expenditure_line で位置と出典を引く。読めない行は外す */
 async function sourcesOf(call: ApiCall, years: { fiscal_year: number; initial_expenditure_detail_id: string | null; settlement_expenditure_detail_id: string | null }[]): Promise<NonNullable<ProjectFull['src']>> {
   const lines = years.flatMap((y) => [['b', y.fiscal_year, y.initial_expenditure_detail_id], ['s', y.fiscal_year, y.settlement_expenditure_detail_id]] as const).filter((x): x is readonly ['b' | 's', number, string] => !!x[2])
   const found = await Promise.all(
@@ -296,7 +248,6 @@ async function sourcesOf(call: ApiCall, years: { fiscal_year: number; initial_ex
   return out
 }
 
-/** 内訳の事業ごとに、その事業の最新の年度の行（決算があれば決算の額）。額の多い順 */
 function latestKids(rows: SearchResult['project_years']): ProjectFull['kids'] {
   const last = new Map<string, SearchResult['project_years'][number]>()
   for (const y of rows) if ((last.get(y.project_id)?.fiscal_year ?? 0) < y.fiscal_year) last.set(y.project_id, y)
@@ -308,7 +259,6 @@ function latestKids(rows: SearchResult['project_years']): ProjectFull['kids'] {
     .sort((a, b) => (b.yen ?? -1) - (a.yen ?? -1))
 }
 
-/** 科目の COFOG のコード。科目は当初予算・決算のどちらかの資料にある */
 async function subjectCofog(call: ApiCall, subject: string, y: { initial_expenditure_subject_id: string | null; jurisdiction_code: string; fiscal_year: number }, year: number): Promise<string | null> {
   const r = await call('search_expenditure_subjects', {
     document_kind: subject === y.initial_expenditure_subject_id ? 'initial' : 'settlement',
@@ -319,13 +269,10 @@ async function subjectCofog(call: ApiCall, subject: string, y: { initial_expendi
   return r.subjects[0]?.cofog_code ?? null
 }
 
-/** 評価シートをつないだ事業の、その年度の行（サーバー） */
 export async function readProjectOfId(call: ApiCall, id: string, year: number, kind: Kind): Promise<ProjRow | null> {
   const r = await searchYears(call, { fiscal_year: { min: year, max: year }, where: { project_id: { eq: [id] } }, page_size: 1 } as SearchBody)
   return rowsOf(r, kind)[0] ?? null
 }
-
-// ブラウザから読む口。web の /api（routes/api/projects.ts・routes/api/projects/[id].ts）がサーバーで上の read* を呼ぶ
 
 async function webApi<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(path, init)
@@ -333,18 +280,12 @@ async function webApi<T>(path: string, init?: RequestInit): Promise<T> {
   return (await r.json()) as T
 }
 
-/** 一覧の1頁 */
 export const listPage = (q: ListQuery, token?: string): Promise<ListPage> =>
   webApi('/api/projects', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: q, ...(token ? { token } : {}) }) })
 
-/** 事業の頁の事業（事業の最新の年度で読む） */
 export const projectLatest = (id: string): Promise<ProjectFull> => webApi(`/api/projects/${encodeURIComponent(id)}`)
 
-/** その年度の分野ごとの末端の科目（やめた事業を分野で絞るとき、前の年度の分を読む） */
 export const fieldSubjects = (code: string, year: number, kind: Kind): Promise<Record<string, string[]>> => webApi(`/api/jurisdictions/${code}/${year}/field-subjects?kind=${kind}`)
 
-
-
-/** 事業の行（内訳の ID）から事業の ID（お金の流れの表で事業の行を出したとき、その行の分だけ読む） */
 export const projectLinks = (code: string, year: number, kind: Kind, detailIds: string[]): Promise<Record<string, string>> =>
   webApi(`/api/jurisdictions/${code}/${year}/project-links?${new URLSearchParams([['kind', kind], ...detailIds.map((id) => ['detail', id])])}`)

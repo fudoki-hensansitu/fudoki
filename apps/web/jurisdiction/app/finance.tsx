@@ -1,6 +1,3 @@
-// 財政タブの財政の状況（借金と貯金・事業に回ったお金・財政の指標）。普通会計の決算（PageData.finance）から描く。
-// 市区町村は総務省「市町村別決算状況調」、都道府県は地方財政状況調査（e-Stat の社会・人口統計体系）。社会・人口統計体系に列が無いので、都道府県の基金・実質赤字比率・連結実質赤字比率は null
-// 開いた年度までの最新の決算の年度を出し、推移はそこまでの5年。評価の言葉や色は付けず、項目の意味だけを書く
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -13,7 +10,6 @@ const r = (y: number) => `R${y - 2018}`
 const okuText = (yen: number) => yenParts(yen).join('').replace(/円$/, '')
 const pctText = (n: number) => `${n.toFixed(1)}%`
 
-/** 時点の札（年度・資料・出典） */
 export function Tag({ children }: { children: React.ReactNode }) {
   return <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full border bg-background px-3 text-xs text-muted-foreground">{children}</span>
 }
@@ -30,7 +26,6 @@ function Head({ title, term, tag }: { title: string; term?: string; tag: React.R
   )
 }
 
-/** 5年の推移。増減に色を付けず、両端に年度と値を書く。横は % で置き、置いた枠の幅に伸ばしても線と点を歪めない（full は列の幅いっぱい） */
 function Spark({ points, format, zero, full }: { points: { year: number; v: number }[]; format: (n: number) => string; zero?: boolean; full?: boolean }) {
   if (points.length < 2) return null
   const h = 44
@@ -66,7 +61,6 @@ const series = (rows: LocalFinance[], pick: (f: LocalFinance) => number | null) 
   return v == null ? [] : [{ year: f.year, v }]
 })
 
-/** 義務的経費（扶助費・人件費・公債費）の和。どれかが欠けた年度は null */
 const dutyOf = (f: LocalFinance) => (f.socialAssistance == null || f.personnel == null || f.debtService == null ? null : f.socialAssistance + f.personnel + f.debtService)
 export const freeOf = (f: LocalFinance) => {
   const duty = dutyOf(f)
@@ -100,10 +94,8 @@ function DebtSide({ label, term, yen, people, spark, children, say }: { label: s
 
 const DEBT_SAY = '地方債は、自治体が学校・道路・ごみ処理施設など長く使うものを建てるときに借りるお金です。何十年かけて返すので、その施設を使う世代みんなで負担します。地方債現在高は、年度末にまだ返していない残りの額です。'
 
-/** 借金と貯金。出典に基金の現在高が無い年度（都道府県）は借金だけを出し、貯金を出さない理由を添える */
 function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows: LocalFinance[]; people: number | null; prefecture: boolean }) {
   if (at.localBondBalance == null) return null
-  // 都道府県の値（社会・人口統計体系の D3105）は、一部事務組合が発行した地方債も含む
   const say = prefecture ? `${DEBT_SAY}この額には、都道府県が加わる一部事務組合が借りた分も含みます。` : DEBT_SAY
   const debt = (
     <DebtSide label="借金" term="地方債現在高" yen={at.localBondBalance} people={people} spark={<Spark points={series(rows, (f) => f.localBondBalance)} format={okuText} full />} say={say} />
@@ -150,10 +142,8 @@ function Tile({ label, yen, sub, on }: { label: string; yen: number; sub?: strin
   )
 }
 
-/** 毎年決まって出ていくお金の3つの塗り。分類を見分けるだけで良し悪しを表さないので、ブランドの緑を使わず灰・生成り・墨で明るさをはっきり分ける */
 const DUTY_FILLS = ['bg-muted-foreground', 'bg-paper', 'bg-foreground']
 
-/** 歳出の内訳の帯。切れの間を空けて境を見せ、名前と割合は帯の下の凡例に書く（細い切れにも書けるように） */
 function ShareBar({ total, parts }: { total: number; parts: { name: string; yen: number; fill: string }[] }) {
   const pct = (yen: number) => `${((yen / total) * 100).toFixed(1)}%`
   return (
@@ -223,7 +213,6 @@ function OtherNumbers({ at, rows, prefecture }: { at: LocalFinance; rows: LocalF
   if (at.realBalance != null)
     items.push({ key: 'balance', name: '実質収支', term: '1年の収入から支出と翌年度に回す分を引いた残り', answer: <Amt yen={at.realBalance} />,
       body: row(`入ったお金から使ったお金と翌年度に回す分を引いた残り。${at.realBalanceRatio != null ? `標準財政規模（自治体が標準的に見込める1年の収入）の ${at.realBalanceRatio.toFixed(1)}% です。` : ''}`, <Spark points={series(rows, (f) => f.realBalance)} format={okuText} zero />) })
-  // 都道府県は社会・人口統計体系に実質赤字比率・連結実質赤字比率が無いので、残りの2つだけを並べる
   const kenzen = ([
     ['実質赤字比率', at.realDeficitRatio, '一般会計などの赤字の大きさ'],
     ['連結実質赤字比率', at.consolidatedRealDeficitRatio, '国保・下水道なども合わせた赤字の大きさ'],
@@ -250,7 +239,6 @@ function OtherNumbers({ at, rows, prefecture }: { at: LocalFinance; rows: LocalF
       {items.map((x) => (
         <AccordionItem key={x.key} value={x.key} className="border-b">
           <AccordionTrigger className="items-center gap-4 rounded-none px-3 py-4 hover:bg-card hover:no-underline">
-            {/* 狭い画面は値を名前の下に置き、名前を押しつぶさない */}
             <span className="flex min-w-0 flex-1 flex-col gap-1 @xl:flex-row @xl:items-center @xl:gap-4">
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="text-base font-medium">{x.name}</span>
@@ -266,16 +254,13 @@ function OtherNumbers({ at, rows, prefecture }: { at: LocalFinance; rows: LocalF
   )
 }
 
-/** 開いた年度までの最新の決算の年度の、借金と貯金・事業に回ったお金・財政の指標。中身の無い節は出さない */
 export type FinanceSection = 'debt' | 'free' | 'indicators'
 
-/** sections を渡すとその節だけを出す（アシスタントの会話の部品）。省略は全部 */
 export function FinanceSections({ finance, year, population, prefecture, sections }: { finance: LocalFinance[] | undefined; year: number; population: Population | null; prefecture: boolean; sections?: readonly FinanceSection[] }) {
   const show = (s: FinanceSection) => !sections || sections.includes(s)
   const upTo = (finance ?? []).filter((f) => f.year <= year)
   const at = upTo.at(-1)
   if (!at) return null
-  // 1人あたりは、決算の年度の翌々年の1月1日までの人口で割る。それより新しい人口しか無い年度（都道府県の R4 など）は出さない
   const people = population && Number(population.asOf.slice(0, 4)) - at.year <= 2 ? population.people : null
   const rows = upTo.slice(-YEARS)
   const tag = <Tag>{reiwa(at.year)} 決算 · 普通会計 · 総務省</Tag>

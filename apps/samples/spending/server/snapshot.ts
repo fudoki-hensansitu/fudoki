@@ -1,8 +1,6 @@
-// spending の頁の loader が本体から読む、自治体の1年度のデータ
 import { fudokiFetch, type Env } from '../../server/fudoki'
 import type { Snapshot } from '../lib/fudoki'
 
-/** 自治体の1年度のデータ。年度が無ければ最新。収録の無い自治体・頁に無い年度は null */
 export async function loadSnapshot(env: Env, from: Headers, code: string, year?: number): Promise<Snapshot | null> {
   const r = await fudokiFetch(env, from, `/api/jurisdictions/${code}${year === undefined ? '' : `?year=${year}`}`)
   if (r.status === 404 || r.status === 400) return null
@@ -10,7 +8,6 @@ export async function loadSnapshot(env: Env, from: Headers, code: string, year?:
   return pickSnapshot((await r.json()) as Snapshot)
 }
 
-/** 本体の応答から、レシートと年度の切り替えが読む項目だけを残す（頁の props に載せる量を減らす）。開いた年度の款・項・目は、分野の行を目まで開くのに使う */
 export function pickSnapshot(d: Snapshot): Snapshot {
   const y = d.years[String(d.year)]
   const moku = (m: Snapshot['years'][string]['looseMoku'][number]) => ({ id: m.id, name: m.name, yen: m.yen, field: m.field })

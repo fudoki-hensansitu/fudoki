@@ -1,4 +1,3 @@
-// 歳出の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT } from '../shared/domain'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
@@ -6,8 +5,6 @@ import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
 import { DetailRow, ExpenditureTotals, getLine, listExpenditures, LocationRow, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
-
-// --- 入力と出力。search は表の行のまま平らに返す ---
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 const LOCATIONS_HELP = '結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'
@@ -28,7 +25,6 @@ export const DetailSearchOutput = z.strictObject({
 
 export const LineId = z.string().regex(/^[0-9a-f]{64}$/).describe('subject_id or detail_id from a search response (64 lowercase hexadecimal characters).')
 
-/** 歳出の行（科目か内訳）と、その直下。科目なら子の科目と直下（depth = 1）の内訳、内訳なら子の内訳 */
 export const Line = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('subject'), ...subjectShape }),
   z.strictObject({ kind: z.literal('detail'), ...detailShape }),
@@ -46,7 +42,6 @@ export const LineOutput = z.strictObject({
 export type LineOutput = z.infer<typeof LineOutput>
 export type SubjectSearchOutput = z.infer<typeof SubjectSearchOutput>
 export type DetailSearchOutput = z.infer<typeof DetailSearchOutput>
-
 
 export const UncoveredSource = z
   .strictObject({ title: z.string(), url: z.string(), description: z.string() })
@@ -149,7 +144,6 @@ export const expenditureTools = {
     suggests: true,
     run: (ctx: Ctx, input: z.output<typeof LineInputSchema>) => getLine(ctx, input),
   },
-  // 収録の範囲（資料×会計）と、その総額・分野の額。自治体の頁の年度・まち比べ・町の検索もこれから組む
   list: {
     name: 'list_expenditures',
     title: 'Expenditure coverage and totals',

@@ -1,4 +1,3 @@
-// 年度の分野の頁（/tokyo/shinagawa/2024/fields/fukushi）
 import { defineHandler, defineHead } from 'void'
 import { jurisdictionHead, routeProps, type JurisdictionProps } from '../../../_loader'
 

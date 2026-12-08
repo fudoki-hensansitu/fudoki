@@ -10,9 +10,6 @@ import { insertSubject, testDb } from './testing'
 
 const searchInput = searchInputFor(SUBJECT_TABLE)
 
-// 固定した種の乱数で、ランダムな JSON を schema・handler・REST に当てる。
-// 結果が「400 か正常」のどちらかになり、想定外の例外・500・長い停止が出ないことを確かめる。
-
 function rng(seed: number) {
   let s = seed >>> 0
   return () => {
@@ -43,7 +40,6 @@ function randomValue(r: () => number, depth: number): unknown {
   }
 }
 
-/** 形に近いが壊れた入力 */
 function randomQuery(r: () => number): unknown {
   const cond = () => Object.fromEntries(Array.from({ length: Math.floor(r() * 3) }, () => [pick(r, ops), randomValue(r, 3)]))
   const q: Record<string, unknown> = {
@@ -58,7 +54,6 @@ function randomQuery(r: () => number): unknown {
   return q
 }
 
-/** schema を通る入力（条件の型・個数・文字列はランダム） */
 function validQuery(r: () => number): unknown {
   const text = () => pick(r, ['', 'a', '庁*', '*', '[', '?', "' OR 1=1 --", '"', '目', '10.4']) || 'x'
   const list = <T>(f: () => T) => Array.from({ length: 1 + Math.floor(r() * 4) }, f)

@@ -1,6 +1,3 @@
-// まち比べ（apps/samples の /compare・/compare/<問い>）の地図のデータ。東京都の市区町村（島しょを含む）について、全部の問いの値を一度に組む。
-// 決算状況調（web の D1 の local_finance）と人口（population）は1回の SELECT ずつ、分野の額は api の list_expenditures に年度で絞って1回で聞く。
-// /data/compare-map.json（routes/data/compare-map.json.ts）が返し、CDN（ISR）に置くので、ここを通るのは1時間に1回ほど
 import { PREFECTURE_MAPS } from '../jurisdiction/map.generated'
 import { jurisdictionPath } from '../jurisdiction/path'
 import { FIELD_OF_QUESTION, QUESTIONS, type CompareMap, type MapTown } from '@fudoki/fiscal/compare'
@@ -10,7 +7,6 @@ import type { Env } from './env'
 import { logError } from './log'
 import { readPopulations } from './population'
 
-
 const PREFECTURE = PREFECTURE_MAPS.find((m) => m.code === '13')!
 
 const FINANCE_SQL =
@@ -18,7 +14,6 @@ const FINANCE_SQL =
   'WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)) AND fiscal_year = (SELECT max(fiscal_year) FROM local_finance WHERE jurisdiction_code IN (SELECT value FROM json_each(?1)))'
 type FinanceRow = { jurisdiction_code: string; fiscal_year: number; expenditure_total_yen: number | null; local_bond_balance_yen: number | null; fund_balance_yen: number | null; current_balance_ratio: number | null; real_balance_yen: number | null }
 
-/** 読めなければ null（D1 の無い手元は空の配列） */
 async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | null> {
   const statement = env.DB?.prepare(FINANCE_SQL).bind(JSON.stringify(codes))
   if (!statement?.all) return []
@@ -30,7 +25,6 @@ async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | nu
   }
 }
 
-/** year 年度の決算（一般会計）の分野の額。収録の無い資料は入らない。api を読めなければ failed */
 async function loadFields(env: Env, codes: string[], year: number): Promise<{ totals: Map<string, FieldTotals>; failed: boolean }> {
   try {
     const all = await loadFieldTotals(env, year)
@@ -43,7 +37,6 @@ async function loadFields(env: Env, codes: string[], year: number): Promise<{ to
 
 const per = (yen: number | null | undefined, pop: number | null) => (yen == null || !pop ? null : yen / pop)
 
-/** 分野の割合（%）。分野に分けていない（全部「その他」の）資料は割合を出せないので null */
 function share(t: FieldTotals | undefined, field: string): number | null {
   if (!t || !t.total || Object.keys(t.fields).every((id) => id === 'other')) return null
   return ((t.fields[field] ?? 0) / t.total) * 100
@@ -51,7 +44,6 @@ function share(t: FieldTotals | undefined, field: string): number | null {
 
 export async function loadCompareMap(env: Env): Promise<CompareMap> {
   const mainland = PREFECTURE.tiles.map((t) => ({ code: t.code, name: t.name, col: t.col, row: t.row }))
-  // 島しょは本土と離れすぎるので、本土の下に1段空けて西から並べる
   const islands = PREFECTURE.islands.map((t, i) => ({ code: t.code, name: t.name, col: i, row: PREFECTURE.rows + 1 }))
   const tiles = [...mainland, ...islands]
   const codes = tiles.map((t) => t.code)
@@ -61,7 +53,6 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
   const year = finance[0]?.fiscal_year ?? null
   const { totals: fields, failed } = year ? await loadFields(env, codes, year) : { totals: new Map<string, FieldTotals>(), failed: false }
   const financeOf = new Map(finance.map((r) => [r.jurisdiction_code, r]))
-  // N 年度の額には N+1 年1月1日の人口を使い、無ければいちばん新しい人口
   const asOf = year ? `${year + 1}-01-01` : ''
   const towns = tiles.map((t): MapTown => {
     const list = populations.get(t.code) ?? []
@@ -81,8 +72,6 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
   return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null || failed }
 }
 
-/** /data/compare-map.json の応答。ISR（void.config.ts の revalidate）に1時間置く。一部を読めなかった応答・読めなかった 502 は x-revalidate: 0 と no-store にして
- * CDN に残さない（直ったあとも1時間欠けたまま出続けるため。web のほかの応答と同じく x-revalidate で決め、Cache-Control も揃える） */
 export async function compareMapResponse(env: Env): Promise<Response> {
   const json = { 'Content-Type': 'application/json; charset=utf-8' }
   const uncached = { 'Cache-Control': 'no-store', 'x-revalidate': '0' }
@@ -95,5 +84,4 @@ export async function compareMapResponse(env: Env): Promise<Response> {
   }
 }
 
-/** 地図のデータを置く秒数（void.config.ts の revalidate と同じ） */
 const MAP_TTL = 3600

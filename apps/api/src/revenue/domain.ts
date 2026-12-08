@@ -1,5 +1,3 @@
-// 歳入の集約: 1つの資料（自治体・年度・資料区分・補正号）の1つの会計の歳入全体。
-// 守ること: 款の和が総額。区分は風土記の判断（seed fiscal_revenue_category）で、款の名前で引く。
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, Yen } from '../shared/domain'
 
