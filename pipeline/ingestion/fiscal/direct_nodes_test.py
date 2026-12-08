@@ -28,10 +28,9 @@ def convert(inputs, destination, options):
 '''
 
 
-class DirectNodeTest(unittest.TestCase):
+class DirectNodeTest(manifest_test.ManifestFixture):
     def setUp(self):
-        manifest_test.ManifestWorkflowTest.setUp(self)
-        self.addCleanup(manifest_test.ManifestWorkflowTest.tearDown, self)
+        super().setUp()
         code = self.code / 'fiscal/layouts/nodes/convert.py'
         code.parent.mkdir(parents=True)
         code.write_text(CONVERTER)

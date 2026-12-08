@@ -14,7 +14,7 @@ from ingestion.fiscal.run import convert
 from ingestion.fiscal.run import table_receipt, verify_sums
 
 
-class ManifestWorkflowTest(unittest.TestCase):
+class ManifestFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
@@ -76,6 +76,9 @@ class ManifestWorkflowTest(unittest.TestCase):
     def check_tables(document: dict) -> None:
         manifest.validate(document)
         manifest.validate_tables(document, document['tables'])
+
+
+class ManifestWorkflowTest(ManifestFixture):
 
     def test_statement_kind_is_a_shared_declared_form_not_a_free_gate_override(self):
         document = deepcopy(self.document)
