@@ -1,0 +1,6 @@
+{
+  "jsPlugins": ["./plugin.js"],
+  "categories": { "correctness": "off" },
+  "rules": { "comments/prose": "error" },
+  "ignorePatterns": ["**/.agents/skills/shadcn/**"]
+}
