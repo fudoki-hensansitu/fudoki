@@ -9,7 +9,7 @@ from ingestion.fiscal.layouts.settlement_statement.statement import Box, build
 from ingestion.generic.observe import Word
 from ingestion.generic.scan import _paddle_pieces, apply_name_corrections, apply_variant_chars
 from ingestion.lib.ocr_names import AmountDictionary, AmountRule
-from ingestion.lib.pdf_rules import detect
+from ingestion.lib.pdf_rules import PageRules, detect
 from ingestion.lib.ocr_ink import superseded
 
 
@@ -66,7 +66,7 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
         raise ValueError('Text PDFs are not wired to this converter yet')
     observed = {}
     notes: list[str] = []
-    rules_of: dict[int, object] = {}
+    rules_of: dict[int, PageRules] = {}
     page_rules = lambda n: rules_of.setdefault(n, detect(item['path'], n))
     for ocr in item['ocr']:
         observation = json.loads(gzip.decompress(Path(ocr['path']).read_bytes()))

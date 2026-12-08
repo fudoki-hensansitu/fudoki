@@ -20,7 +20,7 @@ def render(size: int, mark: float, mode: str = "RGB") -> Image.Image:
     for x, y, w, h, accent in PARCELS:
         d.rounded_rectangle([off + x * unit, off + y * unit, off + (x + w) * unit, off + (y + h) * unit],
                             radius=RADIUS * unit, fill=ACCENT if accent else INK)
-    return img.resize((size, size), Image.LANCZOS)
+    return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
 for name, size, mark in [("icon-192.png", 192, 0.62), ("icon-512.png", 512, 0.62), ("icon-maskable-512.png", 512, 0.5),

@@ -89,19 +89,19 @@ def detect(pdf: Path, page: int, *, dpi: int = DPI, vertical_fraction: float = 0
            horizontal_fraction: float = 0.2, dark: int = DARK, skewed: bool = False,
            skewed_columns: bool = False, spread_rows: bool = False) -> PageRules:
     image = render(pdf, page, dpi)
-    dark = image < dark
+    ink = image < dark
     if spread_rows:
         horizontal_fraction /= 3
     scale = 72 / dpi
-    height, width = dark.shape
+    height, width = ink.shape
     if skewed:
-        horizontal = _chained(_merge(_runs(dark.T, int(width * horizontal_fraction / 4)), scale),
+        horizontal = _chained(_merge(_runs(ink.T, int(width * horizontal_fraction / 4)), scale),
                               width * horizontal_fraction * scale)
     else:
-        horizontal = _merge(_runs(dark.T, int(width * horizontal_fraction)), scale)
+        horizontal = _merge(_runs(ink.T, int(width * horizontal_fraction)), scale)
     if skewed_columns:
-        vertical = _chained(_merge(_runs(dark, int(height * vertical_fraction / 4)), scale),
+        vertical = _chained(_merge(_runs(ink, int(height * vertical_fraction / 4)), scale),
                             height * vertical_fraction * scale)
     else:
-        vertical = _merge(_runs(dark, int(height * vertical_fraction)), scale)
+        vertical = _merge(_runs(ink, int(height * vertical_fraction)), scale)
     return PageRules(page, round(width * scale, 1), round(height * scale, 1), vertical, horizontal)

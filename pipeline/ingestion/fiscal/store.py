@@ -143,8 +143,8 @@ def store(since: str, *, dry_run: bool = False) -> dict:
             futures = [pool.submit(store_group, group, since, listed, dry_run) for group in groups]
             outcomes = [outcome for future in futures for outcome in future.result()]
     found = dict(outcomes)
-    reports = [found[path] for path in paths if isinstance(found[path], dict)]
-    failures = [found[path] for path in paths if isinstance(found[path], str)]
+    reports = [outcome for path in paths if isinstance(outcome := found[path], dict)]
+    failures = [outcome for path in paths if isinstance(outcome := found[path], str)]
     pending = {ident: receipt for report in reports for ident, receipt in report['receipts'].items()}
     if dry_run:
         PENDING.parent.mkdir(parents=True, exist_ok=True)
