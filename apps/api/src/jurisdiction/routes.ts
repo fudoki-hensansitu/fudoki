@@ -1,11 +1,9 @@
-// 自治体の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { JurisdictionCode } from '../shared/domain'
 import { getErrors, ok, queryPageSize, routes } from '../shared/http'
 import { DEFAULT_JURISDICTION_PAGE_SIZE, MAX_JURISDICTION_PAGE_SIZE } from './domain'
 import { filters, JurisdictionList, jurisdictionTools as t } from './usecase'
 
-/** REST の query（page_size は文字列で届くので整数にする） */
 const ListQuerySchema = z.strictObject({ ...filters, page_size: queryPageSize(MAX_JURISDICTION_PAGE_SIZE, DEFAULT_JURISDICTION_PAGE_SIZE, 'municipalities') })
 
 const listRoute = createRoute({

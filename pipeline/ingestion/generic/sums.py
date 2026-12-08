@@ -1,23 +1,3 @@
-"""Stage 5 alternative: decide the breakdown tree from sum closure.
-
-A settlement prints every parent amount as the exact sum of its children. Items
-of one breakdown axis under a subject leaf (目) are read in printed order, which
-is the pre-order of their tree, so a tree is a bracketing of that sequence in
-which every bracket's head equals the sum of its direct children and the roots
-sum to the 目's amount. This module searches those bracketings by dynamic
-programming and reports how many exist.
-
-Modes:
-  sum       – amounts only; when several bracketings close, prefer giving a
-              node children over making it a leaf.
-  code+sum  – the printed numbering narrows candidates first: siblings share
-              the numbering shape (all numbered or all unnumbered) and numbered
-              siblings increase; sums then choose among the survivors.
-  indent+sum – geometry proposes (the rule tree's depths); among the closing
-              bracketings choose the one closest to it.
-
-Only the parents of breakdown-axis nodes change; subject nodes stay.
-"""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -28,8 +8,8 @@ from ingestion.generic.headers import dictionary_header
 from ingestion.lib.node_tables import amount_phase
 from shared.amount import number
 
-CAP = 2  # counting stops here: 1 = unique, 2 = ambiguous
-BUDGET = 300_000  # memoised states per block before the search gives up
+CAP = 2
+BUDGET = 300_000
 
 
 class Budget(Exception):
@@ -50,14 +30,12 @@ def _code(node: dict) -> int | None:
 
 def bracket(values: list[int | None], codes: list[int | None], target: int | None, mode: str,
             depths: list[int] | None = None) -> tuple[list[int] | None, int]:
-    """Parents (index or -1) for a pre-order sequence, and the number of closing bracketings (capped)."""
     n = len(values)
     sys.setrecursionlimit(max(10000, 20 * n))
     value = [v if v is not None else 0 for v in values]
     shaped = mode == 'code+sum'
 
     def shape(index: int | None):
-        """What a following sibling must agree with: the numbering of the previous one."""
         if not shaped or index is None:
             return None
         return ('numbered', codes[index]) if codes[index] is not None else ('plain', None)
@@ -70,8 +48,6 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
             return False
         return kind == 'plain' or codes[current] > code
 
-    # A descendant never exceeds its ancestor (amounts are non-negative), so a
-    # subtree ends before the first later item larger than its head.
     bound = [n] * n
     stack: list[int] = []
     for i in range(n - 1, -1, -1):
@@ -83,13 +59,12 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
 
     @lru_cache(maxsize=None)
     def subtree(i: int) -> tuple[tuple[int, int], ...]:
-        """(end, ways) for the subtree rooted at i."""
         work[0] += 1
         if work[0] > BUDGET:
             raise Budget
         options: dict[int, int] = defaultdict(int)
-        options[i + 1] += 1  # a leaf
-        if i + 1 < n:  # a zero head may hold zero children (予備費 0 = 0)
+        options[i + 1] += 1
+        if i + 1 < n:
             for end, ways in siblings(i + 1, value[i], None):
                 if i + 1 < end <= bound[i]:
                     options[end] = min(CAP, options[end] + ways)
@@ -97,7 +72,6 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
 
     @lru_cache(maxsize=None)
     def siblings(k: int, remaining: int, previous) -> tuple[tuple[int, int], ...]:
-        """(end, ways) for a run of siblings starting at k that sums to remaining."""
         work[0] += 1
         if work[0] > BUDGET:
             raise Budget
@@ -111,7 +85,7 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
         return tuple(options.items())
 
     if target is None:
-        target = sum(value[i] for i in range(n))  # unknown head: accept the flattest closure
+        target = sum(value[i] for i in range(n))
     try:
         total = dict(siblings(0, target, None)).get(n, 0)
     except Budget:
@@ -119,18 +93,15 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
     if not total:
         return None, 0
 
-    # Reconstruct one bracketing by preference.
     parents = [-1] * n
 
     def geometric_end(k: int, limit: int) -> int:
-        """Where k's subtree ends if the rule tree's depths are right."""
         j = k + 1
         while j < limit and depths[j] > depths[k]:
             j += 1
         return j
 
     def place(k: int, end_limit: int, remaining: int, previous, parent: int) -> bool:
-        """Place siblings from k exactly up to end_limit summing to remaining."""
         if k == end_limit:
             return remaining == 0
         if value[k] > remaining or not fits(previous, k) or (remaining == 0 and value[k] != 0):
@@ -140,7 +111,7 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
             proposed = geometric_end(k, end_limit)
             choices.sort(key=lambda end: abs(end - proposed))
         else:
-            choices.sort(key=lambda end: -end)  # children before leaf
+            choices.sort(key=lambda end: -end)
         for end in choices:
             parents[k] = parent
             if end > k + 1 and not place(k + 1, end, value[k], None, k):
@@ -155,12 +126,10 @@ def bracket(values: list[int | None], codes: list[int | None], target: int | Non
 
 def reparent(nodes: list[dict], amounts: list[dict], mode: str, document_kind: str = 'settlement',
              axes: tuple[str, ...] = ('備考',), fallback: str = 'geometry') -> tuple[list[dict], dict]:
-    """Re-parent breakdown nodes; where no bracketing closes keep the geometry or lay the block flat."""
     by_key = {n['node_key']: n for n in nodes}
     amounts_of = defaultdict(list)
     for amount in amounts:
         amounts_of[amount['node_key']].append(amount)
-    # The subject ancestor of every breakdown node.
     def subject_of(node):
         while node is not None and node['axis_header'] != '科目':
             node = by_key.get(node['parent_node_key'])
@@ -185,7 +154,7 @@ def reparent(nodes: list[dict], amounts: list[dict], mode: str, document_kind: s
             if fallback == 'flat':
                 for node in members:
                     changed[node['node_key']] = head_key
-            continue  # otherwise keep the geometric tree where no bracketing closes
+            continue
         stats['unique' if count == 1 else 'ambiguous'] += 1
         for index, parent in enumerate(parents):
             node = members[index]
@@ -201,7 +170,6 @@ def reparent(nodes: list[dict], amounts: list[dict], mode: str, document_kind: s
 
 
 def main() -> None:
-    """Re-parent a generated table with each mode and compare with the expected tables."""
     import argparse
     import json
     from ingestion.generic.evaluate import compare, load

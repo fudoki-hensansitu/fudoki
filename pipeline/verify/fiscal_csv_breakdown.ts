@@ -2,9 +2,6 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { REPO } from '../runtime_paths'
 
-// CSV の歳出は、目の下の事業（事項・細目）を見出し「科目」として入れる（int_fiscal__csv_expenditure_nodes）。
-// その見出しの分け方（事業）は seed fiscal_detail_breakdown に宣言が要る。宣言が無いと dbt の検査で
-// 本番同期が止まるので、PR の段階で CSV の歳出の管理 JSON ごとに宣言があるかを確かめる。
 const jurisdictions = join(REPO, 'pipeline/ingestion/fiscal/jurisdictions')
 const seed = await readFile(join(REPO, 'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv'), 'utf8')
 const declared = new Set(

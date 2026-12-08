@@ -1,6 +1,3 @@
-// レシートの OG 画像（server/og-receipt.ts）の1人あたりの割り方
-
-/** 分野ごとの1人あたり（円）。和が合計（total を人口で割って丸めた額）に合うよう、大きい端数から1円ずつ足す */
 export function perHeadParts(fields: { yen: number }[], total: number, pop: number) {
   const sum = Math.round(total / pop)
   const raw = fields.map((f) => f.yen / pop)

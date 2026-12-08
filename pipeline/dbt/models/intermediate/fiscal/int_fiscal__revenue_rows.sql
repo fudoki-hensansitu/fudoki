@@ -1,7 +1,3 @@
--- 歳入の木のノードを、科目の表（款・項・目）と内訳の表（科目の下の節）に振り分ける準備。
--- 科目は科目の軸（is_subject）かつ段が款・項・目のノード。科目の直下の枝の根から子孫へ、その科目と深さを継ぐ。
--- 歳入の節は収入の種類を分ける区分で、歳出の節マスタ・COFOG・繰出の印・事業は持たない（docs/prd/fiscal-revenue/dd.md）。
--- 行の ID は資料区分・補正号・node_id から作る（歳出の int_fiscal__expenditure_rows と同じ）。
 with recursive nodes as (
     select n.*,
         o.amendment_number,

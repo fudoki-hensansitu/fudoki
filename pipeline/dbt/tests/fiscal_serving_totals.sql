@@ -1,18 +1,8 @@
--- 科目の表の足し方の規則: 同じ資料で、款の和 = is_leaf の科目の和。
--- 例外は所属の冊（ADR 0030）が目を立てずに印字した項の分（281000 福祉局の2款1項 総務費 170,000円）。
--- その分の一部（役務費 132,000円）は内訳の表に is_subject_remainder として入るが、残りは冊をまたいで
--- 足すノードが無いので内訳にも無い。ここでは旧い会計の合計の検査と同じく、取り込みの行から項の分を足す。
--- 出典が子を全部は印字しない款・項（132012 の主要な施策の成果報告書は主要な施策の無い項を載せない）は、
--- レイアウトの宣言（source_inconsistencies）の差を足す（fiscal_account_totals と同じく決算だけ）。
--- 予算書の宣言は頁をまたぐ款・項の頁の中の差（132080 の当初の民生費）で、子は次の頁に印字されているので足さない。
 with settlement_nodes as (
     select * from {{ ref('int_fiscal__expenditure_nodes') }} where document_kind = 'settlement' and is_subject
 ), child_sums as (
     select parent_node_id as node_id, sum(amount_yen) as amount from settlement_nodes group by 1
 ), declared_gaps as (
-    -- The gap absorbed is what the assembled tree still lacks under the declared parent, not the declared
-    -- difference: a declaration also covers a parent whose children continue in the next volume or page
-    -- (131211 2024, 132241 2020: `continued_rows` puts them back under the same parent), and those add up.
     select n.jurisdiction_code, n.fiscal_year, n.document_kind, n.account_name,
         sum(n.amount_yen - coalesce(c.amount, 0)) as amount
     from settlement_nodes n
@@ -41,7 +31,6 @@ with settlement_nodes as (
     where k.division is not null and k.node_kind = '項' and k.axis_header = k.subject_axis
       and not exists (select 1 from rows m where m.source_table_key = k.source_table_key
                       and m.parent_node_key = k.node_key and m.node_kind = '目')
-      -- 統合後に末端（is_leaf）になった項は leaf_sum に入っているので足さない
       and not exists (select 1 from {{ ref('expenditure_subject') }} s
                       join {{ ref('expenditure') }} e using (expenditure_id)
                       join {{ ref('int_fiscal__subject_path') }} sp using (subject_id)

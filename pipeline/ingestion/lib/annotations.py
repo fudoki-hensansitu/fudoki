@@ -1,4 +1,3 @@
-"""Keep printed monetary annotations on a separate, non-additive axis."""
 from collections import defaultdict
 from bisect import bisect_right
 import csv
@@ -11,10 +10,8 @@ import unicodedata
 from shared.amount import number
 from ingestion.lib.node_tables import NodeTables, _coverage_word, _exclusion_hit, _position, _contains, _word_key, _notation_context, _document_notation
 
-# A printed amount cell: signs, digits and separators, optionally with a glued 円.
 CELL = re.compile(r'[△▲\-0-9,()]+円?')
 
-# 第2款総務費216,665,000円: a charged 款/項/目 and its amount, nothing else.
 DESTINATION = re.compile(r'第[0-9]+[款項目][^0-9,円]+[△▲-]?[0-9][0-9,]*円')
 
 DICTIONARY = Path(__file__).resolve().parents[2] / 'shared/fiscal_annotation_map.csv'
@@ -41,21 +38,9 @@ def _text(words):
 
 
 def remark_prose_lines(lines):
-    """Leading lines of one retained remark that name no annotation kind.
-
-    lines are the cell's printed lines top to bottom, each a list of
-    (page, box, text) words. Until a dictionary keyword (流用・充用・不用額…)
-    appears, the remark is prose such as an expense breakdown; from the first
-    keyword on, following lines can inherit its kind and stay in scope, so
-    they are never returned. A converter declares the words of the returned
-    lines, minus any it adopted, as a non-adopted 経費内訳 range of text it
-    retained verbatim.
-    """
     keywords = [r['keyword'] for r in annotation_dictionary()]
     compacts = [re.sub(r'\s+', '', unicodedata.normalize('NFKC', ''.join(word[2] for word in line)))
                 for line in lines]
-    # A keyword can wrap across two printed lines (…へ流 / 用50,000,000), so
-    # search the joined text and keep only lines ending before its start.
     joined = ''.join(compacts)
     starts = [joined.find(keyword) for keyword in keywords]
     first = min((start for start in starts if start >= 0), default=len(joined) + 1)
@@ -69,11 +54,6 @@ def remark_prose_lines(lines):
 
 
 def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
-    """Extract amount cells following annotation headings, retaining their owner.
-
-    A continuation inherits a heading only in the same printed column. Existing
-    adopted prints and observation-only regions never become new annotations.
-    """
     notation_boxes, _, _ = _notation_context(scope['words'], _document_notation)
     by_key = {n['node_key']: n for n in tables.nodes}
     def subject(key):
@@ -89,15 +69,11 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
     contexts = defaultdict(list)
     reserve_destinations = []
     def reserve_kind(owner, text, references=()):
-        # Both destination forms require a measured remark owned by the exact
-        # reserve subject. The abbreviated form also needs a printed counterpart.
         if _word_key(by_key[owner]['name_text'] or '') != '予備費':
             return None
         compact = _word_key(text)
         if '事業へ支出' in compact:
             return next((r['kind'] for r in remark_dictionary if r['keyword'] == '事業へ支出'), None)
-        # A reserve's remark that lists each charged section with its amount
-        # (第2款 総務費 216,665,000円) names the destination without a keyword.
         if DESTINATION.fullmatch(compact):
             return next((r['kind'] for r in remark_dictionary if r['keyword'] == '予備費充用'), None)
         destination = re.sub(r'[△▲-]?[0-9][0-9,]*$', '', compact)
@@ -122,8 +98,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             if column.endswith('_備考'):
                 owner = row_owner(row, [column.removesuffix('備考')])
             elif column == '備考':
-                # The whole remark of a row below its subject (a 節 line); it
-                # belongs to the nearest printed subject (目, then 項, then 款).
                 owner = row_owner(row, ('目_', '項_', '款_'))
             else:
                 continue
@@ -157,8 +131,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
                         if item not in contexts[value]:
                             contexts[value].append(item)
                 pending_label = [] if found_amount else [*pending_label, line]
-    # Only explicit annotations from this original may verify a reserve's
-    # abbreviated destination note; never use the new destination notes as proof.
     explicit_contexts = {value: [item for item in items if any(
         r['kind'] == '充用' and r['keyword'] in _word_key(item[1]) for r in scope_dictionary)]
         for value, items in contexts.items()}
@@ -183,9 +155,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
     for n in tables.nodes:
         if n['level_header'] in ('款', '項', '目') and n['physical_page'] is not None:
             subject_nodes[n['level_header']].append(n)
-    # The printed row at (page, y), by its own amounts. A spread's remark
-    # sits on the right page while its subject label is on the left page, so
-    # node positions alone cannot say whose row a remark line is in.
     rows = sorted((a['physical_page'], a['y0'], a['node_key']) for a in tables.amounts
                   if a['physical_page'] is not None and a['y0'] is not None and a['node_key'] in by_key)
     row_positions = [(p, y) for p, y, _ in rows]
@@ -208,9 +177,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             return True
         if not extended:
             return False
-        # Only for a bare amount with no printed label of its own, whose owner
-        # the node positions cannot give (a spread's right page, a remark
-        # centred on its row, an amount wrapped to the next line).
         if in_row_of(key, page, y):
             return True
         node = by_key[key]
@@ -218,8 +184,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             return False
         if not 0 < node['y0'] - y <= 2 * (node['y1'] - node['y0']):
             return False
-        # A multi-line remark's first lines sit above its subject's printed row;
-        # they still belong to it when no other subject starts in between.
         return not any(n['physical_page'] == page and n['node_key'] != key and y < n['y0'] < node['y0'] - 2
                        for nodes_ in subject_nodes.values() for n in nodes_)
     excluded = defaultdict(list)
@@ -260,7 +224,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             for r in scope_dictionary)), None)
         kind = next((r['kind'] for r in scope_dictionary if r['keyword'] in
                      unicodedata.normalize('NFKC', ''.join(w[2] for w in words))), None)
-        # The complete monetary cell can consist of individual Poppler glyphs.
         parts = []
         for w in words:
             key = unicodedata.normalize('NFKC', w[2])
@@ -305,14 +268,12 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
                 names = [w for w in names if w[1][0] >= left]
             caption = unicodedata.normalize('NFKC', _text(names))
             if any(_word_key(plain) in _word_key(caption) for plain in scope.get('plain_names', ())):
-                continue  # a name the document's settings declare to be an item (`補充用備品`), not a note
+                continue
             matches = [(m.end(), len(r['keyword']), r['kind']) for r in scope_dictionary
                        for m in re.finditer(re.escape(r['keyword']), caption)]
             if matches:
                 kind = max(matches)[2]
             candidates = contexts.get(number(value), [])
-            # A label-only line right above a bare amount owns it (the remark
-            # wraps its amount onto the next line, which may be a later row).
             label_above = None
             if not names:
                 above = [h for h in label_only if h['page'] == page
@@ -363,7 +324,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
                     continue
             elif inherited and inherited['parent'] != parent:
                 continue
-            # Keep the original heading, including transfer-from/to section numbers.
             raw_label = raw_context if context is not None else _text(names)
             key = 'a-' + hashlib.sha256(json.dumps([parent, page, box, raw_label], ensure_ascii=False).encode()).hexdigest()[:24]
             label_box = _union(names) if names else box
@@ -375,8 +335,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
                             **dict(zip(('x0','y0','x1','y1'), box))})
             headings[page, box[2]] = {'words': names, 'kind': kind, 'parent': parent,
                                      'left': names[0][1][0] if names else box[0], 'y': y}
-    # Rate annotations require a typed monetary cell or an explicit
-    # parenthetical amount with 円. A generic count such as 1回 is not money.
     rate_kind = {r['keyword']: r['kind'] for r in dictionary}
     rates = []
     if '月額' in rate_kind:
@@ -414,7 +372,6 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             for match in re.finditer(r'[（(]1回([0-9][0-9,]*)円[^()（）]*[)）]', compact):
                 cash = [word for start, end, word in spans
                         if start < match.end(1) and match.start(1) < end]
-                # All amount glyphs must be independent of the count's glyph.
                 if ''.join(_word_key(w[2]) for w in cash) != match[1]:
                     continue
                 box = _union(cash)

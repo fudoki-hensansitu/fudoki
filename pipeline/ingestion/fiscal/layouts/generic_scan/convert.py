@@ -1,4 +1,3 @@
-"""Pinned scan OCR to fiscal tables through the generic node builder (no model calls)."""
 from pathlib import Path
 
 from ingestion.generic.convert import write_files
@@ -6,21 +5,11 @@ from ingestion.generic.scan import build_table
 
 
 def observation_bound_corrections(options: dict) -> list[dict]:
-    """The receipt lines of the name corrections bound to an observation.
-
-    The builder notes the corrections it applies to a node (`correct_names`); a correction bound to
-    an observation replaces the characters while the observation is read, so without this the
-    receipt would count fewer corrections than the conversion declares."""
     return [{'kind': 'name correction', 'text': f'{rule["page"]}頁 {rule["observed_name"]}→{rule["corrected_name"]}'}
             for rule in options.get('name_corrections', ()) if 'observation_id' in rule]
 
 
 def drop_rule_ink(unowned: list[dict], declared: list[dict]) -> list[dict]:
-    """The unowned records without the unread ink the conversion declares a piece of a rule (`rule_ink`).
-
-    A vertical rule cut by a tick where a row rule meets it leaves a piece shorter than a rule, and the OCR
-    acquisition keeps it as unread ink in the amount column. The declaration names the ink area (the box of the
-    observation's `unread_ink`) checked on the rendered page; one that matches no such ink stops the conversion."""
     boxes = [(rule['id'], rule['page'], box) for rule in declared for box in rule['boxes']]
     used: set[int] = set()
 

@@ -1,4 +1,4 @@
-<img src="docs/brand/cover.jpg" alt="風土記 — 諸国の使いが巻物の報告を役人に差し出す墨絵" width="640">
+<img src=".github/cover.jpg" alt="風土記 — 諸国の使いが巻物の報告を役人に差し出す墨絵" width="640">
 
 [![verify-apps](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-apps.yml) [![verify-pipeline](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml/badge.svg)](https://github.com/fudoki-hensansitu/fudoki/actions/workflows/verify-pipeline.yml)
 [![License: MIT (code)](https://img.shields.io/badge/license-MIT%20(code)-blue)](#license)
@@ -47,7 +47,7 @@ bun run lint
 bun run test
 ```
 
-いずれも終了コード 0 で終われば環境は整っている。パイプラインの工程と実行手順は [pipeline skill](.agents/skills/pipeline/SKILL.md)、構造と用語は [AGENTS.md](AGENTS.md)、設計上の決定は [docs/adr/](docs/adr/) にある。自治体を足すときは [pipeline/source_selection/](pipeline/source_selection/) から始める。
+いずれも終了コード 0 で終われば環境は整っている。パイプラインの工程と実行手順は [pipeline skill](.agents/skills/pipeline/SKILL.md)、構造と用語は [AGENTS.md](AGENTS.md) にある。自治体を足すときは [pipeline/source_selection/](pipeline/source_selection/) から始める。
 
 ## License
 

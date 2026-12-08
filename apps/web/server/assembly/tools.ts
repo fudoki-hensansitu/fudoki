@@ -1,5 +1,3 @@
-// アシスタントの議会の論点の tool。論点は風土記の api ではなく web の D1 にあるので、MCP の tool とは別に足す（ADR 0059）。
-// 名前・説明は api にあったときと同じにし、議会の頁の「AI に聞く」が渡す topic_id をそのまま引ける
 import { dynamicTool, jsonSchema } from 'ai'
 import { apiCall } from '../fudoki-api'
 import type { Env, WebDatabase } from '../env'

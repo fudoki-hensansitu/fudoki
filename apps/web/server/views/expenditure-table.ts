@@ -1,5 +1,3 @@
-// show_expenditure_table: 科目・内訳の検索（search_expenditure_subjects・search_expenditure_details）を引き直し、結果を表で会話に描く。
-// AI が行を書き写さず、同じ引数で server が引いた行をそのまま並べる。続きは AI が page_token を渡して呼び直す
 import { dynamicTool, jsonSchema } from 'ai'
 import registry from '../../../../packages/jurisdictions/jurisdictions.json'
 import type { ViewData } from '../../chat/views/schema'
@@ -13,7 +11,6 @@ import { toModelOutput, viewError, viewResult } from './result'
 
 export const SHOW_EXPENDITURE_TABLE_TOOL = 'show_expenditure_table'
 
-/** 会話の幅で読める行数。続きは page_token で */
 const MAX_ROWS = 50
 
 const NAMES = registry.jurisdictions as Record<string, { name?: string }>
@@ -40,7 +37,6 @@ function urlOf(origins: Origins, n: { origin_id: string; source_page: number | n
   return url ? (n.source_page ? `${url}#page=${n.source_page}` : url) : null
 }
 
-/** 行がまたぐ自治体・年度。1つなら表の見出しに、複数なら行ごとに書く */
 function scope(rows: (Subject | Detail)[]) {
   const places = new Set(rows.map((r) => r.jurisdiction_code))
   const years = new Set(rows.map((r) => r.fiscal_year))
@@ -61,8 +57,6 @@ function subjectRows(rows: Subject[], origins: Origins, where: (r: Subject) => s
   }))
 }
 
-/** 内訳は分け方（事業・節・その他）ごとに分ける。分け方の違う表どうしは同じ支出の別の切り口なので、同じ表に混ぜない。
- * 行は AI が選んだ並び（金額の順など）のままなので、字下げで親子を見せず、親の名前（結果に無ければ科目の名前）を添える */
 function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => string | null) {
   const names = new Map(rows.map((r) => [r.detail_id, r.name]))
   const groups = new Map<string, Row[]>()
@@ -72,7 +66,6 @@ function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => st
       name: r.name,
       level: null,
       under: (r.parent_detail_id ? names.get(r.parent_detail_id) : undefined) ?? r.moku_name ?? r.kou_name ?? r.kan_name,
-      // 名前の【】に所管課が入っているときは重ねない
       department: r.department && !r.name.includes(r.department) ? r.department : null,
       yen: r.amount_yen,
       url: urlOf(origins, r),
@@ -82,7 +75,6 @@ function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => st
   return [...groups].map(([b, list]) => ({ heading: b === 'その他' ? 'その他の内訳' : `${b}で分けた内訳`, rows: list }))
 }
 
-/** 1つの自治体・年度・資料の表から頁の予算・決算のタブへ。頁に無い年度・読めないときはリンクを出さない */
 async function pagePath(env: Env, r: Subject | Detail) {
   const entry = await loadCatalogEntry(env, r.jurisdiction_code).catch((e) => {
     logError(e)
@@ -105,7 +97,6 @@ export function showExpenditureTableTool(env: Env) {
     }),
     execute: async (input) => {
       const { tool, arguments: args } = input as { tool: Table; arguments: Record<string, unknown> }
-      // 続きの token は page_size が違っても使える（api の page_token の約束）
       const query = { ...args, page_size: Math.min(Number(args.page_size) || MAX_ROWS, MAX_ROWS) }
       try {
         const call = apiCall(env)

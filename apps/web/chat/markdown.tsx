@@ -1,11 +1,9 @@
-// AI の答えの Markdown を React の要素に描く。HTML は組み立てず、生の HTML は文字のまま出す（XSS の経路を作らない）
 import * as React from 'react'
 import { marked, type Token, type Tokens } from 'marked'
 import { Link } from '../nav/link'
 
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' } as const
 
-/** 生の URL の代わりに出す文字。PDF は「PDF 26頁」、それ以外は host 名 */
 function bareLabel(href: string): string {
   try {
     const url = new URL(href)
@@ -34,10 +32,8 @@ function inline(tokens: Token[] | undefined): React.ReactNode[] {
         return <br key={i} />
       case 'link': {
         const link = t as Tokens.Link
-        // 頁の path（作り置きの答えの事業へのリンク）は同じタブで開く（// と /\ はブラウザが別の origin に解く）。http(s) 以外（javascript: など）はリンクにしない
         if (/^\/(?![/\\])/.test(link.href)) return <Link key={i} href={link.href} className="text-primary underline underline-offset-4">{inline(link.tokens)}</Link>
         if (!/^https?:\/\//i.test(link.href)) return <React.Fragment key={i}>{inline(link.tokens)}</React.Fragment>
-        // 生の URL（文字が URL そのもの）は長い URL を見せず、資料の種類と頁だけの短い文字にする
         const label = link.text === link.href ? bareLabel(link.href) : null
         return <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{label ?? inline(link.tokens)}</a>
       }

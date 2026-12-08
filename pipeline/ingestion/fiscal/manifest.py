@@ -1,4 +1,3 @@
-"""Validate fiscal conversion plans and saved tables against their selected originals."""
 from __future__ import annotations
 
 import hashlib
@@ -38,9 +37,6 @@ def sha_file(path: Path) -> str:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-# Parsing and walking the syntax trees dominated `fingerprints` (a refresh calls it several times per manifest,
-# and every manifest walks the same shared modules). What is derived from one file's text is kept per process,
-# keyed by the file's path and the hash of its bytes, so an edited file is read again and nothing stale is served.
 _DERIVED: dict[tuple[str, str, str], object] = {}
 
 
@@ -53,9 +49,6 @@ def _derived(kind: str, path: Path, make):
 
 
 def sha_code(path: Path) -> str:
-    """The fingerprint of a code file. A Python file is hashed by its syntax tree without docstrings, so editing a
-    comment, a docstring or the layout of the code leaves the tables it built current; other files by their bytes.
-    The tree's dump belongs to the Python version, so a new Python makes every table stale once."""
     if path.suffix != '.py':
         return sha_file(path)
     return _derived('sha_code', path, lambda data: _sha_tree(data.decode()))
@@ -82,8 +75,6 @@ def manifest_path(target: dict, direction: str, root: Path | None = None) -> Pat
 
 
 def object_key(document: dict, table_id: str, kind: str | None = None, sha256: str | None = None) -> str:
-    """The R2 key of a table. With its sha256 (every table stored since the receipts moved to R2), the key holds the
-    first 16 hex digits, so a new table never overwrites one a build may still read (docs/prd/ingestion-receipts/dd.md)."""
     target = document['target']
     return (f'fiscal/ingestion/{target["jurisdiction"]}/{target["fiscal_year"]}/'
             f'{document_slot(target)}/{document["direction"]}/{table_id}{'-' + kind if kind else ''}'
@@ -91,19 +82,15 @@ def object_key(document: dict, table_id: str, kind: str | None = None, sha256: s
 
 
 def table_kinds(conversion: dict) -> tuple[str | None, ...]:
-    """The parts of a declared table: a CSV conversion writes one object, a PDF one a nodes/amounts pair."""
     return (None,) if conversion['converter'] == CSV_CONVERTER else ('nodes', 'amounts')
 
 
 def declaration(document: dict, conversion: dict) -> str:
-    """The sha256 of what a conversion declares (inputs, OCR pins, options, expected tables, converter), without
-    the code: a receipt converted under another declaration is not the table of this one."""
     material = {'target': document['target'], 'direction': document['direction'], 'conversion': conversion}
     return hashlib.sha256(canonical(material)).hexdigest()
 
 
 def ocr_key(document: dict, ocr_id: str, suffix: str = '.json.gz') -> str:
-    """Fixed key of an OCR observation (``.json.gz``) or its run record (``.run.json``)."""
     table_key = object_key(document, 'placeholder')
     return f'{table_key.rsplit("/", 1)[0]}/ocr/{ocr_id}{suffix}'
 
@@ -111,19 +98,6 @@ def ocr_key(document: dict, ocr_id: str, suffix: str = '.json.gz') -> str:
 def ocr_inputs(document: dict) -> list[tuple[dict, dict]]:
     return [(conversion, item) for conversion in document['conversions']
             for item in conversion.get('ocr_inputs', [])]
-
-
-def measurement_ocr_keys() -> set[str]:
-    """Pinned scan experiments are references too, until their inputs move to an adopted manifest."""
-    from ingestion.paths import REPO
-    keys = set()
-    directory = REPO / 'docs/prd/generic-node-builder/scan/plans'
-    for path in sorted(directory.glob('*.json')):
-        document = json.loads(path.read_text())
-        validate(document, check_code=False)
-        keys.update(ocr_key(document, item['id'], suffix) for _, item in ocr_inputs(document)
-                    for suffix in ('.json.gz', '.run.json'))
-    return keys
 
 
 def table_references(table: dict) -> dict[str | None, dict]:
@@ -142,8 +116,6 @@ def options_schema(conversion: dict) -> str:
     return str(Path(conversion['converter']).with_name('options.schema.json'))
 
 
-# manifest.py validates converter outputs and resolves paths but never shapes table bytes;
-# fingerprinting it would stale every table of a converter that imports it on each schema edit.
 FINGERPRINT_EXCLUDED = frozenset({'fiscal/manifest.py'})
 GENERIC_PDF_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py',
                                     'fiscal/layouts/generic_scan/convert.py',
@@ -157,25 +129,9 @@ def discovery_patterns() -> dict[tuple[str, str], str]:
     return {(kind, name): module for kind in DISCOVERY_PATTERN_KINDS
             for name, module in entries[kind].items()}
 
-# A module named ``*_checks.py`` only decides pass/fail (tree check, digit coverage); it never builds
-# or writes a table. It is left out of the fingerprint so that tightening a check does not stale
-# every table. The exclusion is only sound while the module stays check-only, so ``dependencies``
-# refuses a ``*_checks.py`` that writes when a converter imports it (standalone scripts that no
-# converter imports are not constrained). A stricter check no longer shows up as a stale fingerprint:
-# run ``ingestion:verify`` against the saved tables instead (ADR 0027).
-# A check module's own imports are not walked: code reachable only through it cannot shape a table,
-# because a converter may use the module for verdicts only. Anything a converter also imports
-# directly is still fingerprinted by that other path.
 CHECK_MODULE_SUFFIX = '_checks.py'
-# A check module whose result the importer uses to choose what the table holds, not only to pass or stop.
-# The generic builder keeps the subject pattern whose tree closes best, so it reads `check_tree`'s
-# comparison; for that importer the module stays in the fingerprint, otherwise a rule change there would
-# change tables without a stale mark. (importing module, check module), paths relative to `ingestion/`.
 RESULT_SHAPES_TABLE = frozenset({('generic/build.py', 'lib/tree_checks.py'),
                                 ('generic/discovery.py', 'lib/tree_checks.py')})
-# Calls that write or remove files; a check module may read tables, never produce them. This is a
-# heuristic over representative calls, not a proof: it catches the usual ways of writing a table by
-# accident, and the contract (verdicts only) is what the ADR relies on.
 CHECK_FORBIDDEN_CALLS = frozenset({
     'write_parquet', 'write_tables', 'write_conversion', 'write_text', 'write_bytes', 'write', 'writelines',
     'write_table', 'to_parquet', 'dump', 'mkdir', 'makedirs', 'touch', 'unlink', 'rmtree', 'move',
@@ -188,7 +144,6 @@ def is_check_module(relative: str) -> bool:
 
 
 def check_module_violations(path: Path, *, tree: ast.Module | None = None) -> list[str]:
-    """Reasons ``path`` is not a check-only module (empty when it is)."""
     found = []
     for node in ast.walk(tree if tree is not None else ast.parse(path.read_text())):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith('write'):
@@ -213,13 +168,10 @@ def check_module_violations(path: Path, *, tree: ast.Module | None = None) -> li
 
 
 def code_tree(path: Path) -> ast.Module:
-    """The parsed file, shared across calls. Callers must not modify the tree."""
     return _derived('tree', path, lambda data: ast.parse(data.decode()))
 
 
 def _module_references(path: Path) -> list[list[str] | str]:
-    """Per syntax node of ``path``, in walk order: the ``ingestion.`` modules it names (a list), or a string
-    constant ending in .json/.toml/.swift that may name a declaration file next to the code."""
     def make(data: bytes) -> list[list[str] | str]:
         found: list[list[str] | str] = []
         for node in ast.walk(code_tree(path)):
@@ -246,7 +198,6 @@ def _module_references(path: Path) -> list[list[str] | str]:
 
 
 def _resource_references(path: Path) -> tuple[list[str], list | None]:
-    """The CSV constants and ``shared`` modules ``path`` refers to, and its ``FINGERPRINT_RESOURCES`` values."""
     def make(data: bytes) -> tuple[list[str], list | None]:
         tree = code_tree(path)
         references = []
@@ -278,8 +229,6 @@ def dependencies(conversion: dict, *, patterns: dict | None = None) -> list[str]
             from ingestion.generic.reading import declaration_files
             declarations = declaration_files(workflow)
             pending.extend(declarations)
-            # A profile that holds a layered workflow (`annotated_spread`, `purpose_summary`) loads that workflow's
-            # patterns and quirks by name: they shape its tables as the outer selection's do.
             for relative in declarations:
                 path = code_path(relative)
                 profile = json.loads(path.read_text()) if path.suffix == '.json' and path.is_file() else None
@@ -367,7 +316,6 @@ def validator() -> jsonschema.Draft202012Validator:
 
 
 def validate_metadata(metadata: dict, columns: list[str] | None = None) -> None:
-    """Check original annotations against actual top-level Parquet columns."""
     validator().evolve(schema={'$ref': '#/$defs/table_metadata'}).validate(metadata)
     referenced = set()
     for kind in ('units', 'notes'):
@@ -439,8 +387,6 @@ def validate(document: dict, *, path: Path | None = None, check_code: bool = Tru
 
 
 def validate_tables(document: dict, tables: list[dict], *, complete: bool = True) -> None:
-    """The receipts of a document's tables: owned by their declared conversion, keyed under its target, in the
-    account scope of its inputs. ``complete`` requires every expected table (a conversion's result)."""
     conversions = {item['id']: item for item in document['conversions']}
     expected = {table['table_id']: conversion['id'] for conversion in document['conversions']
                 for table in conversion['expected_tables']}
@@ -469,7 +415,6 @@ def validate_tables(document: dict, tables: list[dict], *, complete: bool = True
 
 
 def read(path: Path, *, check_code: bool = True) -> dict:
-    """A saved manifest: the declaration only. Its tables are in the receipts list in R2 (``storage.attach``)."""
     document = json.loads(path.read_text())
     if 'tables' in document:
         raise ValueError(f'A saved manifest holds no tables; they are in the receipts list in R2: {path}')
@@ -579,7 +524,6 @@ def fingerprint(document: dict, conversion: dict) -> str:
 
 
 def stale_tables(document: dict) -> list[str]:
-    """Saved tables whose fingerprint no longer matches the current code and inputs."""
     values = fingerprints(document)
     return [table['table_id'] for table in document['tables']
             if table['input_fingerprint'] != values[table['conversion_id']]]
@@ -595,7 +539,6 @@ def require_current(document: dict) -> None:
 def write(path: Path, document: dict) -> None:
     import os
     import tempfile
-    # Only the declaration is saved; the tables of an attached document stay in the receipts list.
     document = {key: value for key, value in document.items() if key != 'tables'}
     validate(document, path=path)
     path.parent.mkdir(parents=True, exist_ok=True)

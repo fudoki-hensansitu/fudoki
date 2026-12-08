@@ -54,7 +54,7 @@ models:
     data_tests:
     - not_null
 - name: revenue_subject
-  description: 歳入の科目の表。一つの資料（自治体・年度・資料区分・会計）の款・項・目の印字と、印字の無い款・項を子の和で補った値。同じ資料で level を一つに絞るか末端（子の無い科目）の行を足すと総額。自治体・年度・会計は根 revenue に置き、この表には持たない（ADR 0047）。目より下（節）は revenue_detail、印字の位置は revenue_location。
+  description: 歳入の科目の表。一つの資料（自治体・年度・資料区分・会計）の款・項・目の印字と、印字の無い款・項を子の和で補った値。同じ資料で level を一つに絞るか末端（子の無い科目）の行を足すと総額。自治体・年度・会計は根 revenue に置き、この表には持たない。目より下（節）は revenue_detail、印字の位置は revenue_location。
   config:
     meta: {d1: {primary_key: subject_id}}
   columns:
@@ -120,7 +120,7 @@ models:
           to: ref('fiscal_origin')
           field: origin_id
 - name: revenue_detail
-  description: 歳入の内訳の表。科目の下の印字（節と、その下の印字）。同じ科目の depth = 1 の行を足すと科目の額になる（出典の金額が欠ける行を除く）。歳入の節は収入の種類を分ける区分で、歳出の節（expenditure_setsu）とは意味が違う。根の値・所属する款・項・目は持たない（ADR 0047）。
+  description: 歳入の内訳の表。科目の下の印字（節と、その下の印字）。同じ科目の depth = 1 の行を足すと科目の額になる（出典の金額が欠ける行を除く）。歳入の節は収入の種類を分ける区分で、歳出の節（expenditure_setsu）とは意味が違う。根の値・所属する款・項・目は持たない。
   config:
     meta: {d1: {primary_key: detail_id}}
   columns:

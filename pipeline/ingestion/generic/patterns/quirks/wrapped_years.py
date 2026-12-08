@@ -1,7 +1,3 @@
-"""Document quirk: a year in a name wraps in the middle of its digits (`全国自治体シンポジウム2` / `023負担金`, 132101 R5
-決算の備考). The whole of the next line's word goes on the line above, so neither part is read as an amount or a
-code. OCR may read the digits ending the line as a word of their own (`全国自治体シンポジウム` `2`). Only digits that
-make a year (19xx or 20xx) together are joined. Read by `scan.join_ordinals`."""
 import re
 
 SCOPE = 'document'

@@ -1,5 +1,3 @@
-"""Document quirk: a count in brackets under a name without an amount ends that name (`…任用職員報酬(` / `1人) 1,301`,
-`…任用職員報酬` / `(1人) 764`, 132101): no item `1`."""
 import re
 
 from ingestion.generic.layout import normalize, text

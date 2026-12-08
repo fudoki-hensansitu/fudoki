@@ -1,4 +1,3 @@
-// The code/name definitions remain owned by packages/fiscal/cofog-master.ts (ADR 0016).
 import { COFOG_NAMES } from '../../../packages/fiscal/cofog-master'
 
 const names = Object.assign({}, ...Object.values(COFOG_NAMES)) as Record<string, string>

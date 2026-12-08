@@ -9,9 +9,7 @@ const toggleVariants = cva(
       variant: {
         default: "bg-transparent",
         outline: "border border-input bg-transparent hover:bg-muted",
-        // 絞り込みのチップ（分野など）。選んだら緑の地に白字（DESIGN.md の選んだ状態）。メニューを開くチップは data-on で選んだ状態にする
         chip: "rounded-full border border-input bg-background hover:bg-card data-on:border-primary data-on:bg-primary data-on:text-primary-foreground data-on:hover:bg-primary data-on:hover:text-primary-foreground",
-        // 年度などの枠の無い切り替え。リンクのときは aria-current、メニューを開くものは data-on で選んだ状態にする
         pill: "rounded-full text-muted-foreground hover:bg-transparent aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:hover:bg-primary aria-[current=page]:hover:text-primary-foreground data-on:bg-primary data-on:text-primary-foreground data-on:hover:bg-primary data-on:hover:text-primary-foreground",
       },
       size: {

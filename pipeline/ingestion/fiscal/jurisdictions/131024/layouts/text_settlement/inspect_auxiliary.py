@@ -8,7 +8,6 @@ import subprocess
 from pathlib import Path
 from inspect_cells import segments
 
-# Source-observed table header baselines and body extents, not converter state.
 GRIDS = ((96,0,561,578,682), (107,0,341,358,372), (107,0,415,432,466),
  (110,0,351,369,526), (110,646,709,727,741), (123,646,531,549,619),
  (128,646,147,165,470), (131,0,162,181,349), (134,0,546,560,700),
@@ -18,8 +17,6 @@ GRIDS = ((96,0,561,578,682), (107,0,341,358,372), (107,0,415,432,466),
  (155,646,218,237,249), (156,0,378,398,410), (159,0,190,207,289))
 LISTS = ((96,0,360,444),(96,0,486,516),(105,0,537,568),
          (106,0,617,648),(153,0,402,433))
-# Independently confirmed prose and wrapped descriptions without a numeric
-# pattern. These positions were measured from the original, not construction.
 PROSE_LINES = ((100,0,472.58),(109,0,528.33),(111,0,200.39),
  (128,0,376.69),(129,646,353.94),(134,0,287.77),(136,0,753.53),
  (140,0,644.09),(141,0,283.64),(141,0,332.14),(141,0,429.14),
@@ -28,9 +25,6 @@ PROSE_LINES = ((100,0,472.58),(109,0,528.33),(111,0,200.39),
  (148,0,224.96),(148,0,271.47),(148,0,335.97),(148,0,400.47),
  (148,646,270.95),(148,646,306.95),(148,646,342.95),
  (155,646,486.62),(158,0,343.51))
-# Printed financial explanation owners, independently read in the original.
-# The y coordinate identifies the amount-bearing heading, not a legal section
-# at the same height on the other half of a statement page.
 GRID_OWNER_Y = (522.3639,305.4412,377.4412,326.5013,686.1263,
  505.9453,92.6953,127.2396,521.7738,199.9453,365.9453,473.9453,
  91.9866,163.6658,441.9707,603.9707,153.4113,72.6172,178.4932,
@@ -45,11 +39,6 @@ PROSE_OWNER = ((100,0,454.5831),(109,0,510.3348),(111,0,182.3949),
  (148,0,72.9527),(148,0,377.4677),(148,646,234.9527),
  (148,646,288.9527),(148,646,288.9527),(155,646,486.8466),(158,0,325.5086))
 
-# Source-observed geometry is account-specific. 'nhi' entries were
-# independently measured on the NHI settlement pages 178-187: three ruled
-# quantity grids (区分件数 p180 y218.3-343.8 and y453.4-534.8, 内訳対象者人数
-# p184 y204.5-308.0) with their financial-owner heading baselines, and the
-# reserve-transfer block on page 187 (y190-370) as the supplementary zone.
 SCOPES = {
     'general': {'grids': GRIDS, 'lists': LISTS, 'prose_lines': PROSE_LINES,
                 'grid_owner_y': GRID_OWNER_Y, 'list_owner_y': LIST_OWNER_Y,
@@ -75,7 +64,6 @@ def words_text(words):
     return ''.join(w['text'] for line in lines for w in sorted(line,key=lambda w:w['x0']))
 
 def office_scopes(original):
-    """Read standalone office/department headings across the entire original."""
     moku=[c for c in original['controls'] if c['level']=='目']
     headings=[]
     for page in original['pages']:
@@ -128,8 +116,6 @@ def observe(pdf: Path, observations: Path, output: Path, scope='general'):
             raise ValueError(f'No header cells on {n}:{header_y}')
         left_edge,right_edge=occupied[0][0],occupied[-1][1]
         xs=[x for x in xs if left_edge<=x<=right_edge]
-        # Body rows are defined by their original rules. A merged category cell
-        # can intersect several finest rows and is observed once for each row.
         ys=sorted({round(y,2) for y,lo,hi in hs if body_start-8<y<body_end+8 and lo<xs[-1] and hi>xs[0]})
         rows=[]
         for top,bottom in zip(ys,ys[1:]):
@@ -168,8 +154,6 @@ def observe(pdf: Path, observations: Path, output: Path, scope='general'):
     list_controls=[]
     reserve_page = original.get('reserve_page', 163)
     for n,p in pages.items():
-        # The reserve-transfer region is independently retained and checked in
-        # its existing separate raw table, not as main expenditure prose.
         if n==reserve_page:continue
         for pane in (0,646):
             lines=[]
@@ -206,8 +190,6 @@ def observe(pdf: Path, observations: Path, output: Path, scope='general'):
         item={'page':n,'pane':pane,'y':max(w['y1'] for w in ws),'text':words_text(ws),'words':ws}
         if old is None:notes.append(item)
         else:old.update(item)
-    # The fiscal subject is observed from the original controls, including new
-    # moku boundaries before their first printed monetary explanation.
     moku=[c for c in original['controls'] if c['level']=='目']
     for item in [*tables,*lists,*notes]:
         y=item.get('header_y',item.get('y'))
@@ -236,8 +218,6 @@ def observe(pdf: Path, observations: Path, output: Path, scope='general'):
         if owner is None:item['owner_kind']='目'
         else:
             item['financial_owner']=owner_amount(*owner)
-            # The indexed heading is on the preceding line; the amount is on
-            # the native location line inside the same printed item.
             if n==155:item['financial_owner']['number']='(6)'
     scopes=[]
     if scope=='general':

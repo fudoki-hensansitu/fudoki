@@ -1,4 +1,3 @@
-// 自治体の頁（都道府県・市区町村）の本文。収録の無い自治体は案内だけを出す
 import './jurisdiction.css'
 import * as React from 'react'
 import { useRouter } from '@void/react'
@@ -39,21 +38,17 @@ export function JurisdictionView(props: JurisdictionProps) {
     )
   return (
     <div id="j-app">
-      {/* 自治体を移ると年度・開いた款などの状態を持ち越さないよう、自治体ごとに描き直す */}
       <AppHost key={props.data.code} {...props} />
     </div>
   )
 }
 
-/** 頁のデータの置き場は自治体ごとに1つ持ち、年度・タブを移っても読んだ事業の一覧・詳細を使い回す */
 function AppHost(props: Extract<JurisdictionProps, { kind: 'page' }>) {
   const [res] = React.useState(() => new Resources())
-  // 本文のデータが届かなかった頁（API に繋がらなかった）は、形の近い skeleton を出して頁を読み直す
   if (!props.snapshot) return <Reload />
   return <AppPage res={res} data={props.data} snapshot={props.snapshot} flow={props.flow} setsu={props.setsu} sitekey={props.sitekey} initialProject={props.project} initialProjectFull={props.projectFull} initialTab={props.tab} questions={props.questions} />
 }
 
-/** 読み直す間を、回ごとに倍にする上限 */
 const RELOAD_MAX_MS = 30_000
 
 function Reload() {

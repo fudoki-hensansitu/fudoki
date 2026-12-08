@@ -1,4 +1,3 @@
--- 事業評価の出典（評価シートの資料）。PDF 1つが1行。
 select origin_id,
     sha256(to_json(['evaluation', jurisdiction_code, fiscal_year::varchar])) as evaluation_id,
     jurisdiction_code, fiscal_year, title, url, landing_url, sha256

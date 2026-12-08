@@ -6,7 +6,7 @@ user-invocable: false
 
 # cloudflare-api-ops
 
-apps の Cloudflare の運用で、コードからは読めないこと。構成は `apps/AGENTS.md`、決定の理由は `docs/adr/` にある。
+apps の Cloudflare の運用で、コードからは読めないこと。構成は `apps/AGENTS.md`、決定の理由は commit と PR にある。
 
 | やること | 読む reference |
 | --- | --- |

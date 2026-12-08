@@ -1,4 +1,3 @@
-// 公開する /api/* の守り（上限・Turnstile・会話の token・許可リスト）の試験。画面の振る舞いはここで見ない
 import { describe, expect, test } from 'bun:test'
 import { fetchRoute } from './routes.testing'
 import type { Env, RateLimiter } from './env'
@@ -144,7 +143,7 @@ test('api から tool の定義を受け取れなければ 502', async () => {
 
 describe('頁を読む tool（fetch_page）', () => {
   test('許可したドメインの https だけを読む', () => {
-    expect(checkFetchUrl('https://fudoki.dev/about')).toBeInstanceOf(URL)
+    expect(checkFetchUrl('https://fudoki.dev/tokyo/shinagawa')).toBeInstanceOf(URL)
     expect(checkFetchUrl('https://docs.fudoki.dev/')).toBeInstanceOf(URL)
     for (const url of ['https://www.city.shinagawa.tokyo.jp/', 'https://www.city.moka.lg.jp/a.html', 'https://www.town.okutama.tokyo.jp/', 'https://www.vill.ogasawara.tokyo.jp/', 'https://www.pref.ibaraki.jp/', 'https://www.metro.tokyo.lg.jp/', 'https://www.metro.tokyo.jp/'])
       expect(checkFetchUrl(url)).toBeInstanceOf(URL)
@@ -154,9 +153,9 @@ describe('頁を読む tool（fetch_page）', () => {
   test('別のドメインへの redirect はたどらない', async () => {
     const seen: string[] = []
     const fetcher = (async (url: string) => (seen.push(url), new Response(null, { status: 302, headers: { Location: 'https://evil.example/' } }))) as unknown as typeof fetch
-    const out = (await fetchPageTool({}, fetcher).execute!({ url: 'https://fudoki.dev/about' }, { toolCallId: 'x', messages: [], context: {} } as never)) as { isError?: boolean }
+    const out = (await fetchPageTool({}, fetcher).execute!({ url: 'https://fudoki.dev/tokyo/shinagawa' }, { toolCallId: 'x', messages: [], context: {} } as never)) as { isError?: boolean }
     expect(out.isError).toBe(true)
-    expect(seen).toEqual(['https://fudoki.dev/about'])
+    expect(seen).toEqual(['https://fudoki.dev/tokyo/shinagawa'])
   })
 })
 

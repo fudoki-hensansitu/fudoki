@@ -1,7 +1,3 @@
-// 全頁共通の OG 画像（public/og.png）。特定のまちを出さず、風土記そのものを紹介する。
-// ホームのレシートの OG 画像（og-receipt.ts）と同じ見た目で、左にロゴと問いかけと説明、右に差し出し口から垂れたレシートを描く。
-// レシートの金額はダミー（どのまちの数字でもない）。分野の和を合計にする（2026-11-18 yuito「数字はダミーで良い」）。
-// public/og.png は scripts/og-site.ts がこの SVG から作る（手で直さない）
 import { LOGO_G } from '../logo'
 import { OG_FONT, OG_HEIGHT, OG_WIDTH } from './og'
 
@@ -21,7 +17,6 @@ const PAD = 30
 
 const TAGLINE = ['役所の分厚い資料、', '読んでおきました。']
 const LEAD = ['まちが決めたこと、', '進めている事業を、', '出典つきでわかりやすく。']
-/** 分野（COFOG 大分類の画面の名前）と、ダミーの1人あたりの金額 */
 const ROWS: [string, number][] = [
   ['福祉・子育て', 214800],
   ['教育', 63500],
@@ -39,7 +34,6 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const ems = (s: string) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) < 0x80 ? 0.6 : 1), 0)
 
 type Anchor = 'start' | 'middle' | 'end'
-/** 1,234円。円は小さく組む（og-receipt.ts と同じ） */
 function yen(n: number, size: number, x: number, y: number, fill: string): string {
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${fill}" text-anchor="end"><tspan font-size="${size}">${n.toLocaleString('ja-JP')}</tspan><tspan font-size="${(size * 0.55).toFixed(1)}" dx="${(size * 0.06).toFixed(1)}">円</tspan></text>`
 }
@@ -50,7 +44,6 @@ function text(s: string, size: number, x: number, y: number, fill: string, ancho
 }
 
 export function siteOgSvg(): string {
-  // 風土記のロゴ（朱の札だけ朱、ほかは生成り）を大きく、その下に問いかけと説明
   const logo = `<g transform="translate(${LEFT - 4} 92) scale(2.9)" color="${ON_BRAND}">${LOGO_G.replace(/style="fill:var\(--shu, (#[0-9a-f]+)\)"/i, 'fill="$1"')}</g>`
   const left =
     logo +

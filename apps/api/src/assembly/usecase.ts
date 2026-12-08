@@ -1,5 +1,3 @@
-// 会議録の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
-// 会議録は議会が公開した記録で、印字のまま配る（ADR 0058）。問いと答弁の対応のように推定でしか決まらないものは返さない（ADR 0054）。
 import { z } from 'zod'
 import { ApiError, JurisdictionCode } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'

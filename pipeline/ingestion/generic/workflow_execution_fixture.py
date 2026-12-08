@@ -1,4 +1,3 @@
-"""Execute fixed observation fixtures in a fresh process for the dependency contract test."""
 import gzip
 import json
 from pathlib import Path
@@ -37,7 +36,6 @@ def execute(adapter, subject, detail, headers):
             built, _, _, _ = run_pages(pdf, [1], cache, workflow=workflow, layout=settings['breakdown'],
                                        columns=settings['columns'], header=settings['header'],
                                        repairs=frozenset(settings['repairs']), stop=False)
-            # A permuted inner heading must reach the selected character reader, not the dictionary fast path.
             if headers == 'characters':
                 built.amounts[0]['header_path'] = '予算現額／費予及増び流出用減'
             nodes = built.nodes

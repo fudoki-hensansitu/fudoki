@@ -1,4 +1,3 @@
-/** COFOG 1999 の大分類。**ここが唯一の定義**で、SQL に埋める値もここから作る */
 export const COFOG_DIVISIONS: Record<string, string> = {
   '01': '一般公共サービス',
   '02': '防衛',
@@ -12,10 +11,6 @@ export const COFOG_DIVISIONS: Record<string, string> = {
   '10': '社会保護',
 }
 
-/**
- * 大分類を区政を知らない人に伝わる言い方にした名前。画面（自治体ページの分野・お金の流れ）はこちらを出す。
- * 正式名（COFOG_DIVISIONS）と同じコードを持つ（apps/web/server/domains.test.ts が照合する）。言い換えは風土記の判断
- */
 export const COFOG_DIVISION_LABELS: Record<string, string> = {
   '01': '行政・議会',
   '02': '防衛',
@@ -29,17 +24,6 @@ export const COFOG_DIVISION_LABELS: Record<string, string> = {
   '10': '福祉・子育て',
 }
 
-/**
- * COFOG の中分類（`04.5`）と小分類（`04.5.1`）の名称。
- *
- * ⚠️ **規則が使うコードだけを持つ。** COFOG 1999 の全 69 中分類・109 小分類を写すと、
- * 使っていない大半が検証されないまま増える。規則が新しいコードを使ったら
- * `cofogLabel` が落ちるので、黙って名称なしで配られることはない。
- *
- * ⚠️ **小分類を足したらその親の中分類も要る。** `04.1.2` は
- * 04.1（一般経済・商業・労働関係）の下にあり、画面は division → group → class の
- * 連なりで見せるため、途中が欠けると「まだ降りていない」と区別がつかなくなる。
- */
 export const COFOG_GROUPS: Record<string, string> = {
   '01.1': '立法機関及び行政機関、財政・財務、対外関係',
   '01.3': '総合的サービス',
@@ -89,11 +73,9 @@ export const COFOG_CLASSES: Record<string, string> = {
   '04.5.2': '水運',
 }
 
-/** COFOG の深さ。`cofog_code` の段数がそのまま到達した深さになる */
 export const COFOG_DEPTHS = ['division', 'group', 'class'] as const
 export type CofogDepth = (typeof COFOG_DEPTHS)[number]
 
-/** 深さから名称表を引く。**深さの集合と対で置く** — 離すと片方だけ直る */
 export const COFOG_NAMES: Record<CofogDepth, Record<string, string>> = {
   division: COFOG_DIVISIONS,
   group: COFOG_GROUPS,

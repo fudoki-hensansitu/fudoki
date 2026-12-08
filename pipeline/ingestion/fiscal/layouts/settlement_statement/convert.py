@@ -1,8 +1,3 @@
-"""Legal-form settlement statement (歳出) to node and amount tables, for every jurisdiction.
-
-One original makes one table. Scan PDFs read the OCR observation pinned in the manifest
-(ADR 0019); the converter never runs OCR. Rules come from a render of the same pages.
-"""
 from __future__ import annotations
 
 import gzip
@@ -19,13 +14,6 @@ from ingestion.lib.ocr_ink import superseded
 
 
 def ocr_boxes(observation: dict, page: dict, cuts: tuple[float, ...] = (), corrected_ids: frozenset[str] = frozenset()) -> list[Box]:
-    """OCR lines of one page, each with its word pieces for splitting across columns.
-
-    Regions are declared not to overlap (e.g. the two halves of a landscape spread),
-    so lines from every region are used together; readings a fuller re-read replaced are left out.
-    ``cuts`` are the page's vertical rules: the number fragments of two columns are never joined across one.
-    A line a declared name correction changed (``corrected_ids``) is not cut from its children.
-    """
     boxes = []
     gone = superseded(page)
     for region in page['regions']:
@@ -40,8 +28,6 @@ def ocr_boxes(observation: dict, page: dict, cuts: tuple[float, ...] = (), corre
         def pieces(item: dict) -> tuple[Box, ...]:
             children = words.get(item['id'], [])
             if item.get('attempt_id') and children:
-                # a Paddle line's children are single characters and number fragments (`3` `,` `254`): the fragments of
-                # one amount are joined back into one word, as the scan builder does
                 joined = _paddle_pieces(item, [Word(w['raw_text'], *w['bbox_pdf_pt']) for w in children],
                                         item['id'] in corrected_ids, list(cuts))
                 if joined:
@@ -52,9 +38,6 @@ def ocr_boxes(observation: dict, page: dict, cuts: tuple[float, ...] = (), corre
 
 
 def corrected(observation: dict, name_corrections) -> tuple[dict, list[str], frozenset[str]]:
-    """The observation with Paddle's Chinese letter forms and the declared misread names replaced, as the scan
-    builder does (the raw observation stays); pages read by Vision are left as they are. Also the notes that
-    record what was replaced (the same lines as the scan builder's) and the ids of the lines a name correction changed."""
     engine = observation.get('request', {}).get('engine')
     observation, variants = apply_variant_chars({**observation, 'pages': [{**q, 'engine': engine} for q in observation['pages']]})
     rules = [r for r in name_corrections if any(r['page'] == q['page_number'] for q in observation['pages'])]

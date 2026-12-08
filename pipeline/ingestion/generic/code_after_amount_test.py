@@ -1,4 +1,3 @@
-"""節の金額と説明の番号が罫をはさんで接する頁（quirk `code_after_amount`）。読み違えると節の金額が桁ごと変わる。"""
 import unittest
 
 from ingestion.generic.patterns.quirks.code_after_amount import pieces, read_twice
@@ -10,17 +9,14 @@ def reading(id_: str, text: str, x0: float, x1: float, y0: float = 200.0, y1: fl
 
 class ReadTwiceTest(unittest.TestCase):
     def test_the_digit_past_the_rule_is_the_next_numbers_when_its_line_reads_it_too(self):
-        # 東村山市 R5 当初 p41: `11` が罫 224.8 をまたぎ、`133443一般会計繰出金` が罫から始まる。節の金額は 1
         readings = [reading('a', '11', 218.1, 228.6), reading('b', '133443一般会計繰出金', 224.6, 322.2)]
         self.assertEqual(read_twice(readings, [224.8]), {'a': ('1', [218.1, 200.0, 224.8, 210.0])})
 
     def test_grouped_amount_with_a_digit_read_on(self):
-        # p43: `25,0001` と `131346一般被保険者…`。節の金額は 25,000
         readings = [reading('a', '25,0001', 168.9, 204.7), reading('b', '131346一般被保険者国保税還付金', 199.9, 352.2)]
         self.assertEqual(read_twice(readings, [200.8])['a'][0], '25,000')
 
     def test_an_amount_whose_box_only_overruns_the_rule_stays_whole(self):
-        # 次の行が同じ数字で始まらなければ、罫の先は枠の余白（`15` と `1 市民協働事業費`）
         readings = [reading('a', '15', 190.0, 203.0), reading('b', '1 市民協働事業費', 201.0, 300.0)]
         self.assertEqual(read_twice(readings, [200.8]), {})
 

@@ -24,14 +24,10 @@ def prepare(records):
     years = {c for row in records for c in row if c.startswith('施工概要_') and '年度' in c}
     current = current_year(years) if years else None
     for row in records:
-        # 明細金額 repeats the deepest printed business amount. It has no
-        # independent printed cell and must not become a second amount.
         amount = '内表_給付額' if row.get('内表_給付額') is not None else '内表_金額'
         if row.get(amount) is not None:
             row['内表_金額'] = row[amount]
             for k in POSITION:
-                # A mapped 給付額 keeps its own printed cell position under the
-                # adopted 金額 column; an unmapped 金額 already carries it.
                 if amount != '内表_金額':
                     row['内表_金額_' + k] = row.get(amount + '_' + k)
             identity = tuple(row.get(amount + '_' + k) for k in POSITION)
@@ -43,8 +39,6 @@ def prepare(records):
             if '施工概要_計' in row:
                 row['施工概要_施工概要／計'] = row['施工概要_計']
             for k in POSITION:
-                # The row bounds stay the grain; the adopted amount columns
-                # keep their own printed cell positions.
                 row['施工概要_' + k] = row.get(k)
             if current is not None:
                 for k in POSITION:
@@ -60,8 +54,6 @@ def prepare(records):
             row['内表_名称'] = '\n'.join(labels)
             for k in POSITION:
                 row['内表_' + k] = row.get(amount + '_' + k)
-    # Units are declared separately; a dash plus a detached 円 glyph is not
-    # a compound monetary value. Keep the printed dash itself in amount_text.
     for row in records:
         for c, v in list(row.items()):
             if v == '－ 円':
@@ -82,8 +74,6 @@ def metadata(columns):
         money.extend(c for c in group if c == level + '_金額' or c in [level + '_' + f for f in FINANCIAL])
     if '内表_名称' in columns:
         group = [c for c in columns if c.startswith('内表_')]
-        # Both 金額 and 給付額 are the printed additive amounts of this table.
-        # The last printed heading is retained as the level for comparison.
         label = '給付額' if '内表_給付額' in columns else '金額'
         contexts.append({'columns': group, 'header_path': ['事業説明', label],
                          'grain_columns': ['内表_' + k for k in POSITION[:3]]})
@@ -91,8 +81,6 @@ def metadata(columns):
     if '施工概要_名称' in columns:
         group = [c for c in columns if c.startswith('施工概要_')]
         years = [c for c in group if '年度' in c and c.rsplit('_', 1)[-1] not in POSITION]
-        # The latest printed year is the current expenditure column. The raw
-        # heading is kept; check_tree compares it via the printed level heading.
         current = current_year(years)
         contexts.append({'columns': group, 'header_path': ['事業説明', current.removeprefix('施工概要_')],
                          'grain_columns': ['施工概要_' + k for k in POSITION[:3]]})

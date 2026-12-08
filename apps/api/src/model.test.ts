@@ -1,9 +1,8 @@
-// 集約の型（*/model.ts）の enum と、dbt の accepted_values（yml）が同じ値かを照合する（docs/prd/aggregate-api/dd.md）。
 import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
-import { DIRECT_TABLES, TABLES, type ColumnSpec } from './shared/repository/columns'
+import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
 import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
 import { DIRECTIONS, DirectionCode } from './evaluation/domain'
 import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
@@ -16,8 +15,6 @@ import { JurisdictionList } from './jurisdiction/usecase'
 import { RevenueCategory } from './revenue/domain'
 import { RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow } from './revenue/repository'
 
-/** 科目・内訳は表に無い列も検索の中で求めて返すので（ADR 0047）、検索の対象の列と照合する */
-// 表に無い列を JOIN で引く検索・事業は、その列の一覧と照合する
 const VIEWS: Record<string, readonly ColumnSpec[]> = {
   expenditure_subject: SUBJECT_TABLE.columns,
   expenditure_detail: DETAIL_TABLE.columns,
@@ -26,7 +23,7 @@ const VIEWS: Record<string, readonly ColumnSpec[]> = {
   project: PROJECT_COLUMNS,
   project_year: PROJECT_YEAR_COLUMNS,
 }
-const columnsOfTable = (table: string) => VIEWS[table] ?? (TABLES[table] ?? DIRECT_TABLES[table])!.columns
+const columnsOfTable = (table: string) => VIEWS[table] ?? (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 
 const values = (table: string, column: string) => {
   const spec = columnsOfTable(table).find((c) => c.name === column)
@@ -34,7 +31,6 @@ const values = (table: string, column: string) => {
   return [...spec.values].sort()
 }
 const sorted = (xs: readonly string[]) => [...xs].sort()
-/** 表の列に JOIN で引く列を足した API の行の列 */
 describe('型と表の値', () => {
   test.each([
     ['expenditure', 'document_kind', DocumentKind.options],
@@ -52,13 +48,9 @@ describe('型と表の値', () => {
   })
 })
 
-// API の行の schema（手で書いた zod）が、dbt の yml の列の集合・型・null の可否・accepted_values と合うか。
-// 表の列を yml で変えたら、ここで schema の書き直しを求める。
-
 type Shape = Record<string, z.ZodType>
 const shapeOf = (schema: z.ZodType) => (schema as unknown as { shape: Shape }).shape
 
-/** zod の列の schema を yml の型の語彙にする */
 function describeColumn(schema: z.ZodType): { type: string; nullable: boolean; values?: (string | number)[] } {
   let s = schema as z.ZodType & { def: { type: string; innerType?: z.ZodType; entries?: Record<string, string> } }
   let nullable = false
@@ -84,13 +76,10 @@ describe('API の行の schema と表の列', () => {
     ['fiscal_origin', shapeOf(OriginRow), true],
     ['evaluation', shapeOf(EvaluationRow), true],
     ['evaluation_origin', shapeOf(EvaluationOriginRow), true],
-    // シートは表の全列と、方向性の区分から組み立てた outlook
     ['evaluation_sheet', shapeOf(SheetRow), false],
     ['evaluation_indicator', shapeOf(IndicatorRow), true],
     ['evaluation_indicator_value', shapeOf(IndicatorValueRow), true],
-    // 一覧の要約は自治体マスタの全列と、組み立てた列（収録範囲・年度）
     ['jurisdiction', jurisdiction, false],
-    // 事業・事業の年度は表の列と、表に写さず JOIN で引く列
     ['project', shapeOf(ProjectRow), true],
     ['project_year', shapeOf(ProjectYearRow), true],
   ] as const)('%s', (table, shape, exact) => {
@@ -108,7 +97,6 @@ describe('API の行の schema と表の列', () => {
   })
 })
 
-// 会議録は表の列の一部を返す（取り直しの印・会議の ID・自治体コードは返さない列がある）。返す列は表と同じ型にする
 describe('会議録の行の schema と表の列', () => {
   test.each([
     ['assembly_meeting', shapeOf(PublicMeeting)],

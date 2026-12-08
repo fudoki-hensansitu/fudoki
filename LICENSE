@@ -1,11 +1,14 @@
 Scope: this MIT license covers the source code in this repository.
 It does NOT cover the fiscal data this repository produces, which carries
 the licenses of the municipalities that published it.
-See docs/adr/0006-license-per-layer.md.
+Data licenses are declared per layer: columns from a source follow that source's terms,
+and fudoki's own judgments (such as COFOG) are declared in each distribution.
+A distribution whose source terms are not yet decided declares no license.
 
 適用範囲: この MIT ライセンスはコードに対するものです。
 このリポジトリが生成する財政データには及びません（各自治体のライセンスに従います）。
-docs/adr/0006-license-per-layer.md を参照。
+データのライセンスは層ごとに宣言する。出典由来の列は出典の条件に従い、風土記の判断（COFOG など）は配布物ごとに宣言する。
+出典の利用条件が未判断の配布物にはライセンスを書かない。
 
 MIT License
 

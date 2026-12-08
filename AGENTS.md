@@ -3,10 +3,10 @@
 **まちの営みを記録する。** 自治体が何を決め、どんな事業を進め、議会で何が話されているかを、事業の単位まで記録し、同じ記録を全国同じ形で配る。予算・決算も、事業も、議会の論点も、その記録の一部。
 
 - **見せる**: 自治体ごとのページ（apps/web）。住民が「自分のまちで何が決まり、何が始まるか」を読める形にする
-- **配る**: 同じ記録を出典つきで、全国同じ形の REST・MCP・オープンデータとして配る（apps/api）。誰でも無料で使える（商用での利用は利用規約の条件に従う）
+- **配る**: 同じ記録を出典つきで、全国同じ形の REST・MCP・オープンデータとして配る（apps/api、名前は fudoki API プラットフォーム）。顧客の中心は AI エージェントで、AI がそのまま読んで使える形で配る。誰でも無料で使える（商用での利用は利用規約の条件に従う）
 - **お金の切り口**: 「私のお金はどこへ行った？」は、お金の切り口（apps/samples の spending と、1人あたりのレシートとその共有画像）だけで使う。本体のコピーはお金を主語にしない
 
-中心は予算・決算・事業評価（と、その土台の基本構想などの計画）と議会で、歳出は**事業単位（目とその下の事業階層）まで**集約した AI ready なデータにする。議会は、**まちの物事を誰が・何を気にして決めているか**として、会議録を AI が論点に束ねて載せる。**選挙**（候補者・結果など）は風土記に載せず、別のサイトで扱う。避難場所や公共施設のような生活情報は、自治体の全部を載せるとコンセプトがぼやけるため風土記には取り込まない。自治体からそうしたデータの構造化を頼まれたら、取り込まずに構造化だけを引き受ける。
+中心は予算・決算・事業評価（と、その土台の基本構想などの計画）と議会で、歳出は**事業単位（目とその下の事業階層）まで**集約した AI ready なデータにする。議会は、**まちの物事を誰が・何を気にして決めているか**として、会議録を AI が論点に束ねて載せる。**選挙**（候補者・結果など）は風土記に載せず、別のサイトで扱う。
 
 評価を書くときも、出典に書かれたことと風土記の判断を区別し、根拠を出典まで辿れる形にする。理由が資料に無ければ、わからないと書く。
 
@@ -27,8 +27,12 @@ Core actions:
 
 **風土記**:
 このプロジェクトの名称。画面・説明文・ドキュメントでは「風土記」と表記する。
-リポジトリ名・パッケージ名・URL・コード上の識別子の `fudoki` は変更しない。
-_Avoid_: fudoki、fudoki（風土記）（利用者向けの表記として）
+リポジトリ名・パッケージ名・URL・コード上の識別子の `fudoki` は変更しない。配る側の名前「fudoki API プラットフォーム」も例外とする。
+_Avoid_: fudoki、fudoki（風土記）（アプリの利用者向けの表記として）
+
+**fudoki API プラットフォーム**:
+記録を AI エージェントと開発者へ配る側（apps/api の REST・MCP）の名前。利用者向けにもこの表記で書く。アプリ（apps/web）は「風土記」と呼び分ける。
+_Avoid_: 風土記 API、fudoki Platform
 
 **金額の段階（phase）**:
 金額が予算案・承認済みの予算・補正後の予算・執行実績のどの段階を表すかの区分。資料の種類とは別で、決算資料にも複数の段階の金額が載る。
@@ -189,17 +193,11 @@ _Avoid_: 議事録（利用者向けの表記として）
 .
 ├── pipeline/         # source_selection、ingestion/fiscal、dbt（マスタと正規化macro）、assembly（議会の会議録）
 ├── packages/         # fiscal の純粋な型・名称、jurisdictions、ui
-├── apps/             # web（ホーム・紹介・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
-├── docs/
-│   ├── prd/<topic>/{prd,dd}.md   # 要件と設計書。同じ topic に併置する
-│   ├── adr/                      # 決定の記録
-│   └── survey/                   # データ源・道具の実測
+├── apps/             # web（ホーム・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
 └── .agent/           # 個人メモ・試作（gitignore）
 ```
 
-docs/ は共有文書として Git で管理し、判断の記録はコードと同じ寿命を持たせる。置き場の規約は `docs/AGENTS.md` に従う。
-
-各 dir の構造・判断・手順の詳細はその dir の AGENTS.md に置く（`pipeline/`・`apps/`・`packages/`・`docs/`）。
+設計書・調査の文書は置かない。判断の理由は PR 本文と commit message、各 dir の構造・制約・手順はその dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。
 
 ## セットアップ
 
@@ -220,6 +218,8 @@ bun run inspect:mcp                      # MCP Inspector を本番の MCP（api.
 
 CI は apps・packages の `verify-apps`（Python を使わない）と、pipeline の `verify-pipeline` に分け、どちらも型検査・lint・test だけを回す。build は deploy と web の preview に任せる。lint の rule は apps/web の oxlint（DESIGN.md から外れた色・余白・文字の大きさ・太さを見つける JS plugin だけを有効にしている）と、repo の決まりの検査（`pipeline/verify/`）だけを持つ。
 
+コードにコメント・docstring を書かない。理由は PR 本文と commit message に書く。TypeScript は `bun run --cwd pipeline lint:comments`（oxlint、`--fix` で消せる）、Python は `uv run python pipeline/verify/comments.py`（`--fix` で消せる）が止める。残せるのは shebang、`oxlint-disable` の指示、CLI の `--help` に使う module の docstring だけ。
+
 unit テストは、金額の正しさ・公開 API の安全性（認証・入力の上限・SQL の bind・停止スイッチなど）・壊すと利用者に届く契約（MCP の出力 schema など）のように、間違えると困るものに限って書く。画面や細かい振る舞いはローカルの e2e（smoke）で確かめ、CI では回さない。
 
 依存は exact ピン留めにする。公開から7日未満の版は `bunfig.toml`（`minimumReleaseAge`）と root の `pyproject.toml`（`exclude-newer`）で解決から外す。セキュリティ修正は severity に関わらず cooldown の例外として直ちに適用し、例外を解除できる日時を PR 本文に書き、公開から7日経ったら例外と補助の固定を外す。
@@ -235,19 +235,20 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 ## 技術スタック
 
 - **パイプライン**（取得・OCR・dbt 変換・検証・保存・一時検証の規則）→ `pipeline/AGENTS.md`
-- **公開面**（web・api・docs、web はホーム・紹介・自治体の頁・AI との会話）→ `apps/AGENTS.md`
+- **公開面**（web・api・docs、web はホーム・自治体の頁・AI との会話）→ `apps/AGENTS.md`
 - **言語・依存**: TypeScript は Bun workspaces（共有版は `catalog:` で集約）、Python は uv workspace。exact ピン留め・cooldown 7日
 - **保存の大原則**: Git はコード・宣言・判断・入力一覧、非公開 R2 は出典・取り込み表。`.cache/`・`.build/` は再生成可能なローカル作業領域
+- **ID は中身から導出する**: 公開 API の permalink になる ID は、自治体コード・会議日・セル全文などの中身から作り、出現順の連番にしない（連番はパーサの修正をまたぐと 6.6% しか残らなかった）。衝突したときだけ連番を足す
+- **配信の表に求まる値を写さない**: 同じ表の別の行や別の表から決まる値（親の款・項・目、葉かどうか、事業の名前・金額など）は列に持たず、API が親を辿るか JOIN で引く。例外は頁の一覧が JOIN なしで返す根の総額だけ
 - **script の置き場**: package の作業はその package.json が所有し、root は `pipeline:*`・`dev:*` などの入口と orchestration だけを持つ
 
 ## Skills
 
-構造・判断・手順の詳細は各 dir の AGENTS.md と文書へ逃がしてある。この文書には書かない。
+構造・判断・手順の詳細は各 dir の AGENTS.md と skill へ逃がしてある。この文書には書かない。
 
 - パイプラインの実装・script・技術スタックを触るとき → `pipeline/AGENTS.md`
-- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は `docs/adr/` に置く
-- データ源を調べるとき → `docs/survey/`
+- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は PR 本文と commit message に残す
+- データ源を調べるとき → `.agents/skills/pipeline/references/source-selection.md`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
-- 歳出・歳入のドメインモデルとクラス図 → `docs/prd/fiscal-records/fiscal-domain-model.md`
 - 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から）。skillctrl で取得し、取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json` にある。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す
 - PR レビュー → Pullfrog。設定の正本は `.github/pullfrog.config.sh`（変えるときはこの script を直して実行する）。初回レビューは自動、追加コミットの再レビューは無効（`review.re-review=false`）。追加レビューは必要時に `@pullfrog` で依頼する

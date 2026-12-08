@@ -1,7 +1,3 @@
-// お金の流れの表（shadcn の data table）。款 → 項 → 目 → 節を入れ子の行にし、行を押すと子を開け閉めする。データにある段まで（款だけのまちは款だけ）。
-// 歳出と歳入は別の表で、それぞれ名前で探せる（探す語は呼ぶ側が URL に持つ）。探している間は、当てはまる行とその親だけを開いて出す。
-// 金額は API が返した円をそのまま出し、割合はその歳出・歳入の総額に占める割合だけを画面で求める
-// 金額の見出しを押すと、同じ親の中で金額の多い順→少ない順→出典の順に並べ替える。金額未記載の行はいつも後ろに置く
 import * as React from 'react'
 import { ArrowDownIcon, ArrowSquareOutIcon, ArrowUpIcon, ArrowsDownUpIcon, CaretRightIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import {
@@ -28,7 +24,6 @@ import { cn } from '@/lib/utils'
 import { formatShare, formatYen, type Drill } from './types'
 
 const LEVELS = ['款', '項', '目', '節'] as const
-/** 行の頭の印。目の下の事業は、節と同じ目の額の別の切り口なので、節と足さないよう額を出さない「事業」の行の下にまとめる（事業の行には印を付けない） */
 const labelOf = (n: Node) => (n.group || n.depth > 3 ? '' : n.project ? '事業' : LEVELS[n.depth])
 const childLabelOf = (n: Node) => (n.group ? '事業' : LEVELS[n.depth + 1])
 
@@ -38,15 +33,10 @@ interface Node {
   yen: number
   missing?: true
   depth: number
-  /** 事業の行（目の下の「事業」の行の子） */
   project?: true
-  /** 目の下で事業の行をまとめる行。額は節と同じ目の額なので出さない */
   group?: true
-  /** 名前が印字された出典の URL（PDF は頁つき） */
   src?: string
-  /** 歳出の節の節マスタの ID。あれば行を押すと節の詳細を開く */
   setsuId?: string
-  /** 事業の行の内訳の ID。事業の ID は行を出したときに読む */
   detailId?: string
   subRows?: Node[]
 }
@@ -82,22 +72,17 @@ const features = tableFeatures({
 const column = createColumnHelper<typeof features, Node>()
 const cls = (meta: unknown) => (meta as { className?: string } | undefined)?.className
 
-type ProjectLink = { href: (id: string) => string; open: (id: string) => void; /** 事業の行（内訳の ID）から事業の ID を読む */ load: (detailIds: string[]) => Promise<Record<string, string>> }
+type ProjectLink = { href: (id: string) => string; open: (id: string) => void; load: (detailIds: string[]) => Promise<Record<string, string>> }
 
-function Section({ title, drills, total, query, onQuery, onSetsu, project }: { title: string; drills: Drill[]; total: number; query: string; onQuery: (q: string) => void; /** 節の行を押したとき（節の詳細を開く） */ onSetsu?: (setsuId: string) => void; /** 事業の行を押したとき（事業の頁へ移る） */ project?: ProjectLink }) {
+function Section({ title, drills, total, query, onQuery, onSetsu, project }: { title: string; drills: Drill[]; total: number; query: string; onQuery: (q: string) => void; onSetsu?: (setsuId: string) => void; project?: ProjectLink }) {
   const data = React.useMemo(() => toNodes(drills), [drills])
-  // 出典の分かる行が1つでもあれば、割合の右に出典の列を出す
   const hasSrc = React.useMemo(() => drills.some((d) => d.kan.src || d.kou.some((k) => k.src || k.moku.some((m) => m.src))), [drills])
   const depth = Math.max(0, ...drills.map((d) => (d.kou.some((k) => k.moku.some((m) => m.setsu.length > 0 || !!m.projects?.length)) ? 3 : d.kou.some((k) => k.moku.length > 0) ? 2 : d.kou.length > 0 ? 1 : 0)))
-  // 目の下に事業の行もあれば、段の名前に足す（款・項・目・節・事業）
   const hasProjects = drills.some((d) => d.kou.some((k) => k.moku.some((m) => m.projects?.length)))
   const levels = [...LEVELS.slice(0, depth + 1), ...(hasProjects ? ['事業'] : [])].join('・')
-  // 開いた行は、探していないときと探しているときで分けて持つ。探し始めると当てはまる行の親をすべて開き、探し終えると前に開いていた行に戻す
   const [expanded, setExpanded] = React.useState<ExpandedState>({})
   const [found, setFound] = React.useState<ExpandedState>(true)
-  // 打つたびに絞り直さず、打ち終えて少し待ってから絞る。URL から来た語はすぐ使う
   const [term, setTerm] = React.useState(() => query.trim())
-  // 絞ると行が減って下の要素が上がるので、絞り始める前の表の高さ（画面の高さまで）を保つ
   const wrap = React.useRef<HTMLDivElement>(null)
   const [minHeight, setMinHeight] = React.useState<number>()
   React.useEffect(() => {
@@ -112,13 +97,11 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
   }, [query, term])
   React.useEffect(() => setFound(true), [term])
   const [sorting, setSorting] = React.useState<SortingState>([])
-  // 事業の ID は、開いた・探して出た事業の行の分だけ読む。読めなかった行はリンクにしない（名前だけ出す）
   const [links, setLinks] = React.useState<Record<string, string>>({})
   const asked = React.useRef(new Set<string>())
   const projectIdOf = React.useCallback((n: Node) => (n.detailId ? links[n.detailId] : undefined), [links])
   const columns = React.useMemo(() => column.columns([
     column.accessor('name', {
-      // 段の名前（款・項・目…）は各行の頭に出るので、列の見出しは「項目」だけにする（2026-12-04 yuito「ここ「項目」で良いのでは？」）
       header: () => '項目',
       filterFn: 'includesString',
       cell: (c) => {
@@ -136,8 +119,6 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
             ) : null}
             <span className={cn('min-w-0 leading-snug [overflow-wrap:anywhere]', row.original.group && 'text-muted-foreground')}>
               {labelOf(row.original) ? <span className="mr-2 text-muted-foreground">{labelOf(row.original)}</span> : null}
-              {/* 押すと詳細を開く節は、キーボードでも開けるようボタンにする */}
-              {/* 事業は事業の頁へのリンク。新しいタブでも開けるよう href を持ち、ふつうに押したときは頁の中で移る */}
               {project && projectId ? (
                 <a href={project.href(projectId)} onClick={(e) => { e.stopPropagation(); if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); project.open(projectId) }} className="rounded-sm text-foreground underline decoration-dotted underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">{row.original.name}</a>
               ) : onSetsu && row.original.setsuId && !row.getCanExpand() ? (
@@ -171,10 +152,8 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
     ...(hasSrc ? [column.display({
       id: 'src',
       header: () => <span className="sr-only">出典</span>,
-      // 出典の頁を新しいタブで開く。行を押すと開け閉めするので、リンクを押したときは行に伝えない
       cell: (c) => c.row.original.src ? (
         <a href={c.row.original.src} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} aria-label={`${c.row.original.name}の出典を開く`} className="-my-1 inline-flex items-center gap-1 rounded-md px-1 py-1 text-xs whitespace-nowrap text-muted-foreground no-underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
-          {/* 狭い画面は名前の幅を空けるため、印だけにする */}
           <span className="hidden sm:inline">出典</span><ArrowSquareOutIcon aria-hidden="true" className="size-4 sm:size-3.5" />
         </a>
       ) : null,
@@ -200,7 +179,6 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
     for (const id of missing) asked.current.add(id)
     for (let i = 0; i < missing.length; i += 100) {
       const ids = missing.slice(i, i + 100)
-      // 読めなかった ID は読んだ印を外し、次に行を出し直したときに読み直す
       void project.load(ids).then((x) => setLinks((l) => ({ ...l, ...x })), () => { for (const id of ids) asked.current.delete(id) })
     }
   }, [missingKey])
@@ -250,18 +228,14 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
 
 export type FlowQuery = { expenditure: string; revenue: string }
 
-/** 歳出の表と、あれば一般会計の歳入の表。total は歳出の総額。探す語は歳出・歳入で別に持つ */
 export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSetsu, project }: {
   flows: Drill[] | undefined
   revenue?: Drill[]
   total: number
   query: FlowQuery
   onQuery: (key: keyof FlowQuery, q: string) => void
-  /** 読めなかったときに読み直す。あれば「読めませんでした」とボタンを出す */
   onRetry?: () => void
-  /** 歳出の節の行を押したとき（節の詳細を開く） */
   onSetsu?: (setsuId: string) => void
-  /** 歳出の事業の行の行き先（事業の頁） */
   project?: ProjectLink
 }) {
   if (!flows && onRetry) return (
@@ -270,7 +244,6 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
       <Button variant="outline" onClick={onRetry}>もう一度読み込む</Button>
     </div>
   )
-  // 読み込み中は、表と同じくらいの高さの skeleton を敷いて、読み終えたときに下の要素がずれないようにする
   if (!flows) return (
     <div role="status" aria-label="お金の流れを読み込んでいます" className="flex flex-col gap-2">
       <Skeleton className="h-6 w-16 rounded-md" />
@@ -281,8 +254,8 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
   const revenueTotal = (revenue ?? []).reduce((s, d) => s + (d.kan.amountMissing ? 0 : d.kan.yen), 0)
   return (
     <div className="flex flex-col gap-8">
-      <Section title="歳出" drills={flows} total={total} query={query.expenditure} onQuery={(q) => onQuery('expenditure', q)} onSetsu={onSetsu} project={project} />
       {revenue?.length ? <Section title="歳入" drills={revenue} total={revenueTotal} query={query.revenue} onQuery={(q) => onQuery('revenue', q)} /> : null}
+      <Section title="歳出" drills={flows} total={total} query={query.expenditure} onQuery={(q) => onQuery('expenditure', q)} onSetsu={onSetsu} project={project} />
     </div>
   )
 }

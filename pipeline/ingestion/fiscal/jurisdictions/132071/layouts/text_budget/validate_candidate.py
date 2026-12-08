@@ -21,7 +21,6 @@ def identity(source, expected):
 
 
 def fresh_output(output):
-    # Never reuse a directory containing a previous passed result.
     output.mkdir(parents=True, exist_ok=False)
 
 
@@ -143,8 +142,6 @@ def main():
                         bounds = {'code_raw':(56,72),'name_raw':(72,132),'amount_raw':(132,195)}[field]
                     elif table=='explanation':
                         bounds = (195,470) if field=='name_raw' else None
-                        # 原典の金額欄は右端で段階を区別する。8桁の印字額は
-                        # x467.5から始まり、仮の区切り470をまたぐ（頁449等）。
                         if field=='amount_raw' and (not re.fullmatch(r'(?:△|-)?\d[\d,]*',originals[ref]['text'])
                             or abs(originals[ref]['bbox'][2]-[535,526,508][record['depth']])>1):
                             problem('source_amount_alignment',row=record['row_id'],token=ref)

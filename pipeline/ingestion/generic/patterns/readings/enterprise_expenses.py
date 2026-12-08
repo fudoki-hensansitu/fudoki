@@ -43,7 +43,6 @@ class Reader(Reading):
 
 
     def text(self, tokens):
-        """Restore line order within wrapped cells without inserting inferred spaces."""
         rows = []
         for token in sorted(tokens, key=lambda t: (t.bbox.top, t.bbox.left)):
             if not rows or token.bbox.top - rows[-1][0].bbox.top > 1:
@@ -60,7 +59,6 @@ class Reader(Reading):
             subprocess.run(['pdftocairo', '-svg', '-f', str(page), '-l', str(page), str(pdf), str(svg_path)], check=True)
             svg = svg_path.read_text()
         (directory / f'p{page}.svg').write_text(svg)
-        # Glyph outlines are in <defs>; only direct page paths are table rules.
         rectangles = []
         for node in ET.fromstring(svg):
             if node.tag.rsplit('}', 1)[-1] != 'path':
@@ -100,7 +98,6 @@ class Reader(Reading):
         return {'物理頁': page, '印刷頁': footer, '原典位置_上端': band.top, '原典位置_下端': band.bottom}
 
     def printed_position(self, page, tokens):
-        """Enclose the observed print, retaining the first printed ancestor on repeats."""
         return {'物理頁': page, '左端': min(t.bbox.left for t in tokens),
                 '上端': min(t.bbox.top for t in tokens),
                 '右端': max(t.bbox.right for t in tokens),

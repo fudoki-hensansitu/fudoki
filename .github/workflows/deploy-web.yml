@@ -1,6 +1,4 @@
 name: deploy-web
-# main に入った公開 web（fudoki.dev の入口の1枚）の変更をデプロイする。
-# web は api の型（Hono RPC）で api を呼ぶので、api も変わった push では deploy-api の完了を待ってから main の先頭を出す
 on:
   push:
     branches: [main]
@@ -31,18 +29,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    # 手動実行でも main 以外の branch は出さない。deploy-api の後は、それが成功したときだけ出す
     if: >-
       (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
-      # workflow_run でも main の先頭を出す（deploy-api の後に入った web の変更も一緒に出す）
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
-      # deploy-api も動く変更（その paths に当たるファイル）が出す範囲にあれば、その deploy-api の完了から出す。
-      # push は before..HEAD、workflow_run は deploy-api を走らせた commit..main の先頭を見る
       - id: order
         if: github.event_name != 'workflow_dispatch'
         env:
@@ -58,14 +52,12 @@ jobs:
           version: 2026.8.6
       - if: steps.order.outputs.wait != 'true'
         run: bun install --frozen-lockfile
-      # web の D1（fudoki-web）の migration を deploy の前に当てる。当たっているものは飛ばす（d1_migrations に記録がある）
       - if: steps.order.outputs.wait != 'true'
         working-directory: apps/web
         run: ./node_modules/.bin/cf d1 migrations apply 760c7476-6e46-4b44-b174-1bfdd1b4f957 --dir migrations
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # アクセス解析（Cloudflare Zaraz → GA4）の設定を apps/web/analytics/zaraz.json に揃える。自動差し込みを切ってから HTML を出す
       - if: steps.order.outputs.wait != 'true'
         working-directory: apps/web
         run: bun run zaraz
@@ -76,8 +68,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # CDN（Void の ISR）の KV から、今出した版以外の key を消す。Void は deploy ごとの ID で key を分けて期限なしで書くので、消さないと溜まり続ける。
-      # token に Workers KV Storage Edit が要る。deploy の後なので、失敗しても出した版はそのまま
       - if: steps.order.outputs.wait != 'true'
         working-directory: apps/web
         run: bun scripts/prune-isr-cache.ts

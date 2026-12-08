@@ -1,19 +1,3 @@
-"""Stage 1b: repair the text layer before bands. No jurisdiction, page or coordinate is configured.
-
-1. Invisible glyphs: a text object drawn outside its clipping path leaves no
-   ink. Some PDFs draw a spread twice and clip each copy to one half
-   (131172), so Poppler reports every glyph twice. pdfium exposes each text
-   object's clip; a character is dropped when the only objects drawing it at
-   its position are clipped away. Exact repeats at the same position collapse.
-2. Position repairs: single glyphs overlapping at one position are one printed
-   character split by the font (分 as 八 + 刀); digits, commas and minus signs
-   touching on one line are one amount (`1 3 , 4 6 3` drawn glyph by glyph).
-3. Known misreadings: `pipeline/ingestion/lib/text_repairs.csv` (wrong, right,
-   optional context regex, reason). They are applied only to documents judged
-   broken by `is_broken`, whose criterion and threshold live here, so a
-   legitimate word elsewhere is not rewritten. Every hit is counted with
-   examples for review.
-"""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -31,17 +15,12 @@ from ingestion.generic.observe import OPENING, Page, Rule, Word, merge_rules, ru
 REPAIRS = Path(__file__).resolve().parents[1] / 'lib/text_repairs.csv'
 FINGERPRINT_RESOURCES = ['ingestion/lib/text_repairs.csv']
 NUMERIC = re.compile(r'^[0-9,△▲\-]+$')
-# A note's words with its amount set against them (`繰越事業費不用額55,753,516円`): the words and the amount.
 ROUND_GLUED_AMOUNT = re.compile(r'^(第[0-9０-９]+次補正)([△▲]?[0-9]{1,3}(?:,[0-9]{3})*円?)$')
 GLUED_AMOUNT = re.compile(r'^(.*[^0-9,０-９△▲\s])([△▲]?[0-9]{1,3}(?:,[0-9]{3})+円?)$')
 SIGN_INSIDE = re.compile(r'(?<=[^\s△▲(（\[「［])[△▲](?=[0-9])')
-# Health criteria (one place). A document is broken when known multi-character
-# misreadings are frequent. Pages without the common column headings are
-# recorded but do not decide: a narrative report (132012) has none, and judging
-# it broken rewrote correct words (捕獲→捕護, 関連動画→関運動画, 大栗川→大票川).
 CORE_HEADINGS = ('支出済額', '不用額', '予算現額', '当初予算額', '予算額', '決算額', '備考', '説明')
-MISREADINGS_PER_10K = 2.0      # multi-character dictionary misreadings per 10,000 characters
-REBUILD_SHARE = 0.2            # invisible share of a page's glyphs above which words are rebuilt from glyphs
+MISREADINGS_PER_10K = 2.0
+REBUILD_SHARE = 0.2
 
 
 @dataclass
@@ -60,7 +39,7 @@ class Report:
     cropped_words: int = 0
     health: dict = field(default_factory=dict)
     broken: bool = False
-    skipped_pages: list = field(default_factory=list)  # pages printed as the other direction
+    skipped_pages: list = field(default_factory=list)
     hits: Counter = field(default_factory=Counter)
     examples: dict = field(default_factory=lambda: defaultdict(list))
 
@@ -80,26 +59,11 @@ def rules() -> tuple[tuple[str, str, re.Pattern | None], ...]:
                      for row in csv.DictReader(stream))
 
 
-# --- 1. invisible glyphs -----------------------------------------------------
-
 def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, character_map: dict[str, str] | None = None,
             line_clips: bool = False, em_boxes: bool = False, white_cover: bool = False):
-    """(box, character, visible) of every drawn character, in Poppler's top-left coordinates.
-
-    Visibility belongs to the text object that draws the character: visible
-    when it has no clip or its bounds meet the clip. `form_clips` (the layout setting
-    `text_layer.form_clips`): text drawn inside a form gives its clip in the form's space, where the
-    object's own bounds are too, so either the character box or the object's bounds meeting it is visible
-    (281000 draws each page as a form scaled from 72×72).
-    `line_clips` (the repair `line_clips`): `patterns/repairs/line_clips.py`. `em_boxes` (the repair `em_boxes`): a
-    character's box is its em square, not its ink (`patterns/repairs/em_boxes.py`). `white_cover` (the repair
-    `white_cover`): a character a later white filled path covers is hidden (`patterns/repairs/white_cover.py`).
-    """
     import pypdfium2.raw as raw
     page = pdf[number - 1]
-    left, bottom, _, top = page.get_mediabox()  # Poppler's words are measured from the MediaBox, even when a CropBox is smaller
-    # A page turned a quarter (`/Rotate 90`, the spreads of 132047's 決算書) is read by Poppler as shown: its x runs up
-    # the page's y and its y along the page's x. pdfium's boxes are in the page's own space.
+    left, bottom, _, top = page.get_mediabox()
     turned = page.get_rotation() == 90
     view = (lambda l, b, r, t: (b - bottom, l - left, t - bottom, r - left)) if turned else \
         (lambda l, b, r, t: (l - left, top - t, r - left, top - b))
@@ -107,10 +71,6 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
     clips: dict[int, tuple | None] = {}
 
     def clip_of(handle):
-        """The clip rectangle of an object (page space): the intersection of its clip paths' boxes, as the PDF
-        intersects each clip it sets. () when they do not meet (nothing of the object is drawn), None when it has no
-        clip. A copy of another page's text clipped to two rectangles that do not meet draws nothing, though the box
-        around both meets it (世田谷区の予算書 2023 p54: a line of 説明 read into the 説明 heading)."""
         address = ctypes.cast(handle, ctypes.c_void_p).value
         if address not in clips:
             clip = raw.FPDFPageObj_GetClipPath(handle)
@@ -124,9 +84,6 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
                     xs.append(x.value); ys.append(y.value)
                 if xs:
                     boxes.append((min(xs), min(ys), max(xs), max(ys)))
-            # A path read as a line (under 1pt across) is no clip to meet: pdfium gives such a box for a clip under which
-            # the text still prints (`595.3 8.5 595.3 841.9` beside the frame of 中央区の予算書 2023 p2). With only such
-            # paths, the box around them stands (`line_clips`).
             areas = [b for b in boxes if b[2] - b[0] >= 1 and b[3] - b[1] >= 1]
             if areas:
                 box = (max(b[0] for b in areas), max(b[1] for b in areas), min(b[2] for b in areas), min(b[3] for b in areas))
@@ -136,13 +93,12 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
         return clips[address]
 
     def inside(box, clip) -> bool:
-        # box and clip as (left, bottom, right, top) in PDF space
         return clip is None or clip != () and (box[0] < clip[2] and box[2] > clip[0] and box[1] < clip[3] and box[3] > clip[1])
 
     paths = []
     flat_paths: set[int] = set()
     cover = load_pattern("repairs", "white_cover") if white_cover else None
-    order: dict[int, int] = {}  # the place of each top-level object in the drawing order
+    order: dict[int, int] = {}
     covers: list = []
     for index in range(raw.FPDFPage_CountObjects(page.raw)):
         handle = raw.FPDFPage_GetObject(page.raw, index)
@@ -170,11 +126,9 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
             rect = raw.FS_RECTF()
             if raw.FPDFText_GetLooseCharBox(textpage.raw, index, rect):
                 l, r = ctypes.c_double(rect.left), ctypes.c_double(rect.right)
-        if opening and chr(code) in OPENING:  # the ink of a full-width opening bracket sits right in its cell: the cell starts at the origin
+        if opening and chr(code) in OPENING:
             l = load_pattern("repairs", "opening_cell").left_edge(raw, textpage, index, l)
         handle = raw.FPDFText_GetTextObject(textpage.raw, index)
-        # The character box is in page space; compare it, not the object's bounds,
-        # with the clip (object bounds come back in another space on some PDFs).
         visible = inside((l.value, b.value, r.value, t.value), clip_of(handle)) if handle else True
         if visible and covers and handle and (at := order.get(ctypes.cast(handle, ctypes.c_void_p).value)) is not None:
             visible = not cover.hidden((l.value, b.value, r.value, t.value), at, covers)
@@ -184,7 +138,7 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
             visible = inside((ol.value, ob.value, orr.value, ot.value), clip_of(handle))
         char = (character_map or {}).get(chr(code), chr(code))
         if not char:
-            continue  # declared to drop (`character_map`)
+            continue
         found.append((view(l.value, b.value, r.value, t.value), char, visible))
         if line_clips and not visible and handle and load_pattern("repairs", "line_clips").flat(clip_of(handle)):
             flat.add(len(found) - 1)
@@ -198,11 +152,6 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
 
 
 def _drawn(rule, paths) -> bool:
-    """A rule is ink unless clipped-away strokes are almost all that cover it.
-
-    Only strokes thin across the rule count; a path whose bounds span the whole
-    grid says nothing about one line.
-    """
     length = {True: 0.0, False: 0.0}
     for (x0, y0, x1, y1), visible in paths:
         if rule.vertical:
@@ -210,29 +159,23 @@ def _drawn(rule, paths) -> bool:
                 length[visible] += max(0.0, min(y1, rule.y1) - max(y0, rule.y0))
         elif y1 - y0 < 6 and y0 - 1.5 <= rule.y0 <= y1 + 1.5:
             length[visible] += max(0.0, min(x1, rule.x1) - max(x0, rule.x0))
-    # A ghost line has no visible stroke at all; a real line merged with its
-    # shifted ghost keeps a visible share.
     return not length[False] or length[True] > .1 * (length[True] + length[False])
 
 
 def words_from_glyphs(glyphs: list[tuple[tuple[float, float, float, float], str]], report: Report,
                       rules: list | None = None, overprint: bool = False, gap: float = .8, joins=None) -> list[Word]:
-    """Glyphs into words: neighbours that overlap vertically and sit closer than `gap` line heights, never across a
-    vertical rule. `joins(left, right)`, when given, is the gap in line heights for those two characters, at most `gap`."""
     verticals = [r for r in rules or [] if r.vertical]
     unique: list[tuple[tuple[float, float, float, float], str]] = []
-    placed: dict[tuple, list] = defaultdict(list)  # the struck twin sits a hair off in y, so sorting by line does not bring it next
+    placed: dict[tuple, list] = defaultdict(list)
     for box, char in sorted(glyphs, key=lambda g: ((g[0][1] + g[0][3]) / 2, g[0][0])):
         if overprint:
             struck = load_pattern("repairs", "overprint").duplicate(box, char, placed)
         else:
             struck = any(char == other and abs(box[0] - b[0]) < 1 and abs(box[1] - b[1]) < 1 for b, other in unique[-8:])
         if struck:
-            report.duplicate_words += 1  # a glyph struck twice (bold by overprint)
+            report.duplicate_words += 1
             continue
         unique.append((box, char))
-    # Glyphs that are horizontally close and overlap vertically form one word
-    # (union of neighbours). Small marks such as commas sit low but still overlap.
     order = sorted(range(len(unique)), key=lambda i: unique[i][0][0])
     parent = list(range(len(unique)))
 
@@ -242,8 +185,6 @@ def words_from_glyphs(glyphs: list[tuple[tuple[float, float, float, float], str]
             i = parent[i]
         return i
 
-    # The scan to the right stops past the reach of the tallest glyph: a short glyph of another line in between (a
-    # comma below `14,124`'s line) has a shorter reach of its own, and stopping at it split `14,` from `124` (092037).
     tallest = max((box[3] - box[1] for box, _ in unique), default=1)
     for position, i in enumerate(order):
         a = unique[i][0]
@@ -271,7 +212,6 @@ def _word(glyphs: list) -> Word:
 
 
 def _without_hidden(words: list[Word], glyphs) -> list[Word]:
-    """Remove from Poppler's words the characters whose nearest drawing of the same character is invisible."""
     grid: dict[int, list] = defaultdict(list)
     for glyph in glyphs:
         grid[int(((glyph[0][0] + glyph[0][2]) / 2) // 20)].append(glyph)
@@ -284,8 +224,6 @@ def _without_hidden(words: list[Word], glyphs) -> list[Word]:
             near = [(abs((x0 + x1) / 2 - cx), visible) for cell in (-1, 0, 1)
                     for (x0, y0, x1, y1), value, visible in grid[int(cx // 20) + cell]
                     if value == char and abs((x0 + x1) / 2 - cx) <= max(2.0, width) and y0 - 2 <= cy <= y1 + 2]
-            # A character drawn twice at the same place, once hidden and once shown (a hidden copy of the page under
-            # its visible text, 品川区 R7 決算書 p97), is shown: of the nearest drawings, any visible one keeps it.
             flags.append(not near or any(visible for distance, visible in near if distance <= min(near)[0] + .5))
         start = None
         for index, flag in enumerate(flags + [False]):
@@ -312,8 +250,6 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
                 glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map)
             else:
                 glyphs, paths = cached.get(page.number) or read(page.number)
-            # Glyphs placed off the page are not on it at all (Poppler skips them);
-            # only invisible glyphs on the page call for a rebuild.
             glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height]
             shifted = document_quirk('shifted_hidden_copies')
             if shifted is not None:
@@ -325,7 +261,7 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
             if flat_shown:
                 glyphs = load_pattern("repairs", "line_clips").moved(glyphs, offset)
             if all(visible for _, _, visible in glyphs) and not flat_shown:
-                continue  # rules are filtered only on pages that draw invisible text
+                continue
             drawn = [rule for rule in page.rules if shifted is not None or _drawn(rule, paths)]
             if 'line_clips' in repairs:
                 drawn = load_pattern("repairs", "line_clips").without_outlines(drawn)
@@ -334,15 +270,11 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
             hidden = sum(1 for _, _, visible in glyphs if not visible)
             report.hidden_glyphs += hidden
             if hidden >= REBUILD_SHARE * len(glyphs) or flat_shown:
-                # Most of the page is drawn twice: rebuild its words from the visible
-                # glyphs, whose boxes are exact, instead of Poppler's words (`line_clips`: also a page it shows).
                 joins = (shifted.module.joins if shifted else
                          load_pattern("repairs", "spaced_codes").joins if 'spaced_codes' in repairs else None)
                 page.words = words_from_glyphs([(box, char) for box, char, visible in glyphs if visible], report, page.rules,
                                                'overprint' in repairs, joins=joins)
                 if any('─' <= char <= '╿' for _, char, visible in glyphs if visible):
-                    # Rules drawn as box-drawing characters (┃━│…, 092037) are rules here too, as `observe` reads them
-                    # from Poppler's words; the rebuilt words would otherwise carry them as text.
                     chars = [{'text': char, 'x0': box[0], 'top': box[1], 'x1': box[2], 'bottom': box[3]}
                              for box, char, visible in glyphs if visible]
                     page.words, glyph_rules = rule_glyphs(page.words, chars)
@@ -355,8 +287,6 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
         pdf.close()
 
 
-# --- 2. position repairs -----------------------------------------------------
-
 def opening_brackets(pdf_path, pages):
     return load_pattern("repairs", "opening_cell").opening_brackets(pdf_path, pages)
 
@@ -366,37 +296,29 @@ def _same_line(a: Word, b: Word) -> bool:
 
 
 def _amount_start(text: str) -> int:
-    """Where an amount starts inside a word that sets it against other characters, or 0."""
     found = SIGN_INSIDE.search(text)
     if found:
         return found.start()
-    # The round of a supplementary budget (`第３次補正`) with its amount set against it, whatever the amount's size.
     round_glued = ROUND_GLUED_AMOUNT.match(text)
     if round_glued:
         return round_glued.start(2)
     glued = GLUED_AMOUNT.match(text)
     if glued:
-        from ingestion.generic.notes import kind_of  # only the words of a note keep an amount apart from them
+        from ingestion.generic.notes import kind_of
         if kind_of(glued.group(1)) is not None:
             return glued.start(2)
     return 0
 
 
 def repair_positions(page: Page, report: Report, walls: bool = False) -> None:
-    """`walls` (the repair `split_at_rules`): two whole numbers touching across a column rule stay apart
-    (`1,740,497` in 比較 against `12,039,004` in the next column, 132209)."""
     verticals = [r for r in page.rules if r.vertical] if walls else []
 
     def walled(previous: Word, word: Word) -> bool:
         y = (word.y0 + word.y1) / 2
         return (not previous.text.endswith(',') and not word.text.startswith(',')
                 and any(previous.x1 - 1 <= r.x0 <= word.x0 + 1 and r.y0 <= y <= r.y1 for r in verticals))
-    # A minus sign starts a number, it is never inside one: `0△22,990,000` is `0` and `△22,990,000`, and
-    # `…へ流用△100,325円` is the words of a note and its amount, set without a gap.
     split: list[Word] = []
     for word in page.words:
-        # The last character of a letter-spaced line (`増　減`) comes out of the text layer with its box
-        # stretched across the spacing, into the next cell. A character is not wider than two of its heights.
         height = word.y1 - word.y0
         if len(word.text) == 1 and ord(word.text) >= 0x2E80 and height > 0 and word.x1 - word.x0 > 2 * height:
             word = Word(word.text, word.x0, word.y0, word.x0 + height, word.y1)
@@ -415,7 +337,7 @@ def repair_positions(page: Page, report: Report, walls: bool = False) -> None:
         twin = next((w for w in result[-6:] if w.text == word.text and abs(w.x0 - word.x0) < .6
                      and abs(w.y0 - word.y0) < .6), None)
         if twin is not None:
-            report.duplicate_words += 1  # the same glyph struck twice
+            report.duplicate_words += 1
             continue
         previous = result[-1] if result else None
         if previous is not None and _same_line(previous, word):
@@ -423,12 +345,10 @@ def repair_positions(page: Page, report: Report, walls: bool = False) -> None:
             narrow = min(previous.x1 - previous.x0, word.x1 - word.x0)
             if (len(previous.text) == 1 and len(word.text) == 1 and not NUMERIC.match(previous.text + word.text)
                     and overlap >= .6 * narrow):
-                # A circled number drawn as a circle over a smaller digit reads circle first (`○1`), even when the
-                # digit's centre rounds to the line above the circle's (132209).
                 first, second = (word, previous) if word.text in '〇○' and previous.text.isdigit() else (previous, word)
                 result[-1] = Word(first.text + second.text, min(previous.x0, word.x0), min(previous.y0, word.y0),
                                   max(previous.x1, word.x1), max(previous.y1, word.y1))
-                report.composite_glyphs += 1  # one printed character drawn as two glyphs
+                report.composite_glyphs += 1
                 continue
             if _continues(previous, word) and not walled(previous, word):
                 result[-1] = Word(previous.text + word.text, previous.x0, min(previous.y0, word.y0),
@@ -436,10 +356,6 @@ def repair_positions(page: Page, report: Report, walls: bool = False) -> None:
                 report.joined_numbers += 1
                 continue
         result.append(word)
-    # Numbers again, over the words of one printed line left to right. A line is the words that share the
-    # vertical extent of its first word, not the same rounded centre: a smaller digit group (`11,148,` +
-    # `119`) can centre half a point off, round to the next line, and sit before the digits it continues
-    # (132209).
     rows: list[list[Word]] = []
     for word in sorted(result, key=lambda w: ((w.y0 + w.y1) / 2, w.x0)):
         if rows and _same_line(rows[-1][0], word):
@@ -460,18 +376,12 @@ def repair_positions(page: Page, report: Report, walls: bool = False) -> None:
 
 
 def _continues(previous: Word, word: Word) -> bool:
-    """Whether `word` is the rest of the number `previous` ends: a word that starts with a comma continues the
-    number on its left even across a printed space (`2 ,181 ,817`: no number begins with a comma), a number
-    ending with a comma continues on its right (`5,` `184,344`, 132209), and touching digit groups join. A minus
-    sign never continues a number."""
     comma_gap = 1.2 * (word.y1 - word.y0) if word.text.startswith(',') or previous.text.endswith(',') else 1.0
     rest = word.text if (yen := document_quirk('yen_split_amounts')) is None else yen.module.digits(word.text)
     return bool(NUMERIC.match(previous.text) and NUMERIC.match(rest) and word.x0 > previous.x0
                 and not (word.text[:1] in '△▲' and previous.text[-1:] not in '△▲')
                 and -.5 * (word.x1 - word.x0) <= word.x0 - previous.x1 <= comma_gap)
 
-
-# --- 3. health and known misreadings --------------------------------------------
 
 def _lines(page: Page) -> list[str]:
     rows: list[list[Word]] = []
@@ -527,8 +437,6 @@ def apply_dictionary(page: Page, report: Report) -> None:
 
 
 def join_vertical(page: Page, report: Report, stacked_rows: bool = False, spaced_letters: bool = False) -> None:
-    """Single characters stacked tightly in one column with no neighbour on their line are one
-    vertically printed word (款・項 names in a narrow column); read it top to bottom."""
     singles = [w for w in page.words if len(w.text) == 1 and not NUMERIC.match(w.text) and w.text.strip()]
     others = [w for w in page.words if w not in singles]
     horizontals = [r for r in page.rules if not r.vertical]
@@ -541,10 +449,7 @@ def join_vertical(page: Page, report: Report, stacked_rows: bool = False, spaced
         return any(left.x1 - .5 <= r.x0 <= right.x0 + .5 and r.y0 <= middle <= r.y1 for r in verticals)
 
     def alone(word: Word) -> bool:
-        """No neighbour on its line, unless a vertical rule separates them (another column)."""
         reach = 1.5 * (word.x1 - word.x0)
-        # An amount further along the same line in the same cell (`国` `639,349`, `都` `507,401`) makes the
-        # lines of a stack rows of a table, not one vertically printed word.
         return not any(_same_line(word, other) and other is not word and not walled(word, other) and
                        (abs(other.x0 - word.x1) < reach or abs(word.x0 - other.x1) < reach
                         or (stacked_rows and load_pattern("repairs", "stacked_rows").row_neighbor(word, other))
@@ -573,14 +478,6 @@ def join_vertical(page: Page, report: Report, stacked_rows: bool = False, spaced
 
 
 def crop_to_box(pdf_path: Path, pages: list[Page], report: Report) -> None:
-    """Drop words and rules outside the page's CropBox.
-
-    Some PDFs cut one A3 spread into two pages by CropBox only (left half, right half),
-    each page still holding the whole spread (132080・132047). A viewer shows one half;
-    Poppler's words cover both, so every row would be read twice. The words are in the
-    displayed (rotated) page measured from its top-left; the CropBox is mapped there.
-    Applied only when the CropBox is smaller than the MediaBox and words lie outside it.
-    """
     import pypdfium2 as pdfium
     document = pdfium.PdfDocument(str(pdf_path))
     try:
@@ -597,7 +494,7 @@ def crop_to_box(pdf_path: Path, pages: list[Page], report: Report) -> None:
             inside = lambda x, y: x0 - 1 <= x <= x1 + 1 and y0 - 1 <= y <= y1 + 1
             words = [w for w in page.words if inside((w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2)]
             if len(words) == len(page.words):
-                continue  # the words already keep to the box
+                continue
             report.cropped_words += len(page.words) - len(words)
             page.words = words
             page.rules = [Rule(max(r.x0, x0), max(r.y0, y0), min(r.x1, x1), min(r.y1, y1)) for r in page.rules
@@ -608,7 +505,6 @@ def crop_to_box(pdf_path: Path, pages: list[Page], report: Report) -> None:
 
 
 def display_size(pdf_path: Path, numbers: list[int]) -> dict[int, tuple[float, float]]:
-    """Width and height of each page as displayed: the MediaBox, turned by the page's rotation."""
     import pypdfium2 as pdfium
     document = pdfium.PdfDocument(str(pdf_path))
     try:
@@ -625,13 +521,6 @@ def display_size(pdf_path: Path, numbers: list[int]) -> dict[int, tuple[float, f
 
 
 def clip_to_page(page: Page, report: Report, width: float, height: float) -> None:
-    """Keep the parts of rules inside the displayed page box (`display_size`).
-
-    A spread cut into two pages may keep the whole spread's drawing on each page, the other
-    half lying off the page (x < 0 or beyond the width, 132276). Poppler drops the words there;
-    the rules drawn there would make empty bands and break the spread's pairing. The box comes
-    from the PDF's MediaBox and rotation, not from where words happen to lie.
-    """
     kept = []
     for rule in page.rules:
         x0, x1 = max(rule.x0, 0.0), min(rule.x1, width)
@@ -658,7 +547,7 @@ def repair(pdf_path: Path | None, pages: list[Page], repairs: frozenset = frozen
                 load_pattern("repairs", "white_text").drop(pdf_path, pages, report)
             if 'opening_cell' in repairs:
                 opening_brackets(pdf_path, pages)
-        except Exception as error:  # pdfium's raw API failed: keep Poppler's words as they are
+        except Exception as error:
             report.invisible_error = f'{type(error).__name__}: {error}'
             report.hidden_glyphs = report.hidden_rules = 0
     minus = document_quirk('delta_minus')

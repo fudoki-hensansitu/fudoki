@@ -1,10 +1,3 @@
-"""Ruled tables whose 説明 column lists the specific revenue of a line with its amounts (世田谷区の予算説明書).
-
-`特財：国庫支出金 763、都支出金 382` prints each source and its amount, the next source after a `、`. Poppler sets the
-amount and the next source as one word (`763、都支出金`): the amount is no number to the tree or to the coverage
-check. The word is cut after the amount on the observed page itself (digit coverage reads the same words), then the
-tables are read as `ruled` reads them.
-"""
 import re
 
 from ingestion.generic import layout
@@ -16,7 +9,6 @@ LISTED = re.compile(r'^([△▲]?[0-9]{1,3}(?:,[0-9]{3})*)(、.+)$')
 
 
 def split_listed(words: list[Word]) -> list[Word]:
-    """An amount and the next source printed as one word (`60,852、都支出金`) are two words, cut where the `、` starts."""
     result = []
     for word in words:
         found = LISTED.match(word.text)
@@ -30,11 +22,10 @@ def split_listed(words: list[Word]) -> list[Word]:
     return result
 
 
-STEP = 4  # how far under its printed line a source is read: past `layout.lines`' tolerance, short of the next line
+STEP = 4
 
 
 def source_lines(words: list) -> list:
-    """The words of a label column with each `、` source after an amount moved to a line of its own."""
     result = []
     for line in lines(words):
         moved = 0

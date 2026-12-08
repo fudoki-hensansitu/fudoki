@@ -1,53 +1,38 @@
-// 自治体の頁（アプリ型）のデータ。server/app-data.ts が API から組んだ1年度の分を、画面の見え方に組み直す。
-// 事業・評価シートは頁ごとに API から読む（事業の1頁目はサーバーが lists に入れて渡す。評価シートは区分ごとの数だけを持つ）
 import { DOMAIN_FRAMES, OTHER_FRAME, type DomainFrame } from '../domains'
 import { listKey, type ListPage, type ListQuery, type ProjRow, type ProjectFull } from './api'
 
 export type { ProjRow as Proj } from './api'
 export type DirectionCode = 'new' | 'expand' | 'keep' | 'statutory' | 'as_planned' | 'improve' | 'resize' | 'reduce' | 'merge' | 'complete' | 'end' | 'consider_end'
-export type Sheet = { id: string; fy: number; name: string; grade: 'A' | 'B' | 'C' | 'D' | null; dir: string | null; dc: DirectionCode | null; /** 方向性の区分の言い方（API の outlook.label） */ dl: string | null; div: string | null; acct: string; b: number | null; s: number | null; /** つないだ事業（所管課ごとに複数のことがある） */ projects: string[]; url: string; /** 出典の origin_id。アシスタントが read_source_page で頁を読むのに使う */ origin: string; page: number }
-/** 款・項・目（年度の kind の資料）。上から下へ見ていく予算のタブに使う */
-export type Kan = { name: string; yen: number; kou: { name: string; yen: number; moku: { id: string; name: string; yen: number; field: string; /** COFOG のコード。分野の頁の内訳（中分類）に使う */ cofog: string | null }[] }[] }
+export type Sheet = { id: string; fy: number; name: string; grade: 'A' | 'B' | 'C' | 'D' | null; dir: string | null; dc: DirectionCode | null; dl: string | null; div: string | null; acct: string; b: number | null; s: number | null; projects: string[]; url: string; origin: string; page: number }
+export type Kan = { name: string; yen: number; kou: { name: string; yen: number; moku: { id: string; name: string; yen: number; field: string; cofog: string | null }[] }[] }
 export type YearData = {
-  /** 決算のある年度は決算（settlement）、決算より後の年度は当初予算（initial） */
   kind: 'initial' | 'settlement'
   kan: Kan[]
   total: number
   fields: Record<string, number>
-  /** 分野ごとの末端の科目（目と、目の無い項）の ID。分野で事業を絞るのに使う */
   fieldSubjects: Record<string, string[]>
-  /** 項の行が無い目（款の木に入らない）。分野の合計には入るので、分野の内訳はこれも足す */
   looseMoku: Kan['kou'][number]['moku']
   origin: string | null
   originTitle: string | null
 }
-/** 会計ごとの総額（款の和）。一般会計が先頭 */
 export type AccountTotal = { name: string; yen: number; amountMissing?: true }
-/** 1年度の頁のデータ。years は開いた年度の款項目、事業の1頁目はその年度の分（事業のタブの頁だけ） */
 export type Snapshot = {
   code: string
   name: string
   pop: number
   year: number
-  /** 頁で選べる年度ごとの資料の種類（年度の切り替えに使う） */
   kinds: Record<string, YearData['kind']>
   years: Record<string, YearData>
-  /** 前の年度（資料の種類だけ）。やめた事業の一覧を前の年度の資料で引くのに使う */
   prev?: { year: number; kind: YearData['kind'] }
-  /** 一般会計のほかにも会計を収録した年度の、会計ごとの総額 */
   accounts?: AccountTotal[]
-  /** 事業の収録がある自治体か。無ければ目を事業の代わりに並べる。まだ分からない（事業の1頁目を読んでいない）ときは undefined */
   hasProjects?: boolean
-  /** 事業の一覧の1頁目（listKey ごと） */
   lists: Record<string, ListPage>
 }
 
 export type Field = DomainFrame & { yen: number }
 
-/** 分野は金額の多い順。その他は常に最後 */
 const byYenOtherLast = (a: Field, b: Field) => Number(a.id === 'other') - Number(b.id === 'other') || b.yen - a.yen
 
-/** 一覧の条件（年度・資料は頁の年度のもの） */
 export function listQuery(d: Pick<Snapshot, 'code' | 'year' | 'years' | 'prev'>, filter: ListQuery['filter'], opt: { subjects?: string[]; cofog?: string[]; q?: string } = {}): ListQuery {
   const kind = d.years[String(d.year)]?.kind ?? 'settlement'
   const prevKind = d.prev?.kind
@@ -56,7 +41,6 @@ export function listQuery(d: Pick<Snapshot, 'code' | 'year' | 'years' | 'prev'>,
 
 export type YearView = ReturnType<typeof yearView>
 
-/** prevFieldSubjects: 前の年度の分野の末端の科目。やめた事業は前の年度の科目を持つので、分野を引くのに使う */
 export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[]>) {
   const year = d.year
   const ys = String(year)
@@ -67,13 +51,10 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
   const fieldBySubject = bySubject(y.fieldSubjects)
   const prevFieldBySubject = prevFieldSubjects ? bySubject(prevFieldSubjects) : undefined
   const page = (filter: ListQuery['filter']) => d.lists[listKey(listQuery(d, filter))]
-  // 事業の収録の無い自治体は、目を事業の代わりにする（中の事業・所管課は持たない）
   const mokuRows: ProjRow[] = y.kan
     .flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => ({ id: `moku:${m.id}`, fy: year, name: m.name, dept: null, path: [k.name, o.name, m.name], subject: m.id, yen: m.yen, started: null, ended: null, details: [] }))))
     .sort((a, b) => b.yen - a.yen)
-  // NEW はその年度に始めた事業（予算書に新しく出てきた事業）だけ
   const isNew = (p: Pick<ProjRow, 'started'>) => p.started === year
-  // やめた事業は前の年度で終えた事業（DB の事業の終えた年度）だけ
   const isEnded = (p: Pick<ProjRow, 'ended'>) => p.ended === year - 1
   return {
     year,
@@ -81,30 +62,22 @@ export function yearView(d: Snapshot, prevFieldSubjects?: Record<string, string[
     origin: y.origin,
     originTitle: y.originTitle,
     fields,
-    /** 事業の分野。科目の分からない事業はその他 */
     fieldOf: (p: Pick<ProjRow, 'subject'>) => (p.subject ? (fieldBySubject.get(p.subject) ?? prevFieldBySubject?.get(p.subject)) : undefined) ?? OTHER_FRAME.id,
-    /** 分野の末端の科目（開いた年度）。やめた事業は前の年度の資料で探すので、前の年度の科目を別に読む（prevFieldSubjects） */
     subjectsOf: (field: string) => y.fieldSubjects[field] ?? [],
     query: (filter: ListQuery['filter'], opt?: { subjects?: string[]; cofog?: string[]; q?: string }) => listQuery(d, filter, opt),
     page,
-    /** まだ分からないときは undefined */
     hasProjects: d.hasProjects,
-    /** お金のかかる事業（1頁目） */
     mokuRows,
     isNew,
     isEnded,
     kind: y.kind,
     hasPrev,
-    // 前の年度と比べられるのは、DB に事業の収録があり、前の年度もある頁だけ（事業の収録の無い自治体は NEW・やめたを出さない）
     comparable: hasPrev && !!d.hasProjects,
-    /** 頁の金額が当初予算か決算か */
     word: y.kind === 'settlement' ? '決算' : '予算',
-    /** その年度の並びに使う額の名前 */
     label: (year: number) => (d.kinds[String(year)] === 'settlement' ? '決算' : '当初予算'),
   }
 }
 
-/** 今後の方向性の区分（API の outlook.code）ごとの印。言い方は API の outlook.label */
 export const DIRECTION_ICONS: Record<DirectionCode, string> = {
   new: 'new',
   expand: 'up',
@@ -120,7 +93,6 @@ export const DIRECTION_ICONS: Record<DirectionCode, string> = {
   consider_end: 'maybe',
 }
 
-/** シートの方向性の印と言い方。区分が当たらないシートは undefined */
 export function directionOf(s: Pick<Sheet, 'dc' | 'dl'>): { code: DirectionCode; icon: string; label: string } | undefined {
   return s.dc ? { code: s.dc, icon: DIRECTION_ICONS[s.dc], label: s.dl ?? '' } : undefined
 }

@@ -1,6 +1,3 @@
--- marts の表と索引（2026-11-30 の本番 D1 と同じ形。pipeline/serving/sync_d1.py が columns.json から作っていたもの）。
--- これからは表と索引の形を migration だけで決める（sync は行を写すだけにする）。本番には既にあるので if not exists で何もしない。
--- 手元と試験の D1 は、ここから作る。
 create table if not exists "jurisdiction" (
   "jurisdiction_code" text primary key,
   "name" text,

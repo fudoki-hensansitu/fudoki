@@ -1,5 +1,3 @@
-// The code/name/period definitions remain owned by packages/fiscal/setsu-master.ts.
-// The generated CSV is what dbt reads; regenerate after changing the master.
 import { expenditureSetsuMaster } from '../../../packages/fiscal/setsu-master'
 
 const cell = (value: string) => `"${value.replaceAll('"', '""')}"`

@@ -1,4 +1,3 @@
-"""Observe monetary-table cell membership from original vector ruling lines."""
 from __future__ import annotations
 
 import json
@@ -78,10 +77,6 @@ def observe_cells(pdf: Path, observation: dict, output: Path) -> list[dict]:
                             boxes.append([left, top, right, bottom])
                             for index, word in enumerate(page['words']):
                                 if left-.5 < (word['x0']+word['x1'])/2 < right+.5 and top-.5 < (word['y0']+word['y1'])/2 < bottom+.5:
-                                    # The benefit tables print the column unit
-                                    # inside the first ruled body cell, above
-                                    # the first data baseline; it is a header
-                                    # fact rather than part of the leaf value.
                                     if header.get('amount_header') == '給付額' and word['text'] in ('円', '件'):
                                         continue
                                     collected[index] = word

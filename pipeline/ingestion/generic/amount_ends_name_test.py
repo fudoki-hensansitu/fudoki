@@ -1,4 +1,3 @@
-"""節の名前の終わり（quirk `amount_ends_name`）と、名前に含まれる数（`21世紀`）、宣言した金額の箱の下の墨。読み違えると節が隣の節と1つになる・番号が変わる。"""
 import unittest
 
 from ingestion.generic.layout import Band, Glyph
@@ -25,8 +24,6 @@ class AmountEndsNameTest(unittest.TestCase):
         return Group([band], '節', False)
 
     def test_a_cell_of_one_code_does_not_join_a_line_after_the_amount_that_ended_the_name(self):
-        # `1 収入金` prints its amount beside it in the column: the line under it (one line pitch below, short) is
-        # the next 節, even though the cell holds one code and the line starts where the name could wrap
         words = [glyph('1', 52.0, 100.0, 4.0), glyph('収入金', 60.0, 100.0), glyph('滞納分', 60.0, 110.0)]
         column = [glyph('1,000', 180.0, 100.0, 4.0)]
         settings = {'quirks': {'amount_ends_name': True}}
@@ -43,7 +40,6 @@ class ReadInkTest(unittest.TestCase):
         self.assertEqual(read_ink(self.observation([343.0, 89.0, 350.0, 100.0]), readings)['pages'][0]['unread_ink'], [])
 
     def test_ink_reaching_past_a_declared_amount_box_stays_unread(self):
-        # the ink's centre is inside the box, but it runs past the box's right end into the next column
         readings = [{'page': 9, 'boxes': [[340.0, 88.0, 414.0, 102.0]]}]
         ink = [400.0, 89.0, 425.0, 100.0]
         self.assertEqual(read_ink(self.observation(ink), readings)['pages'][0]['unread_ink'], [ink])

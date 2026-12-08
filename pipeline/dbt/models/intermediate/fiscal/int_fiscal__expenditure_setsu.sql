@@ -1,21 +1,3 @@
--- Legal setsu IDs for 節-axis nodes, shared by the settlement and initial-budget
--- marts so both cannot drift. Names resolve by one shared rule: strip separator
--- marks (、・, spaces), apply the small variant table (異体字・ひらがな), then
--- exact-match the legal label stripped the same way, keeping the definition whose
--- period covers the fiscal year (賃金 was removed in FY2020 with later numbers
--- shifted up). A legal label read with a number run into it (`9扶助費`, `2委託料`: the 節 number,
--- or what OCR kept of it) is that label. A name that matches no legal label exactly is read as a name cut
--- short at the foot of a page (`職員手当` for 職員手当等) when it is the beginning
--- of exactly one legal label of that fiscal year (`setsu_match` = 'prefix');
--- several labels, or none, stop the build instead of going NULL. Last, a name OCR
--- misread (`報價費`, `還金利子及び割引料`) resolves by its printed 節 number when the one
--- legal setsu of that number and year is within 2 characters of the stripped name
--- (`setsu_match` = 'code'): number and name must both agree, so neither a misread number
--- nor a near name alone moves a row. A 細節 printed under its 節 with an enumerator
--- (`(2)光熱水費` beside 節 10) has no legal label of its own and takes the legal setsu of
--- its printed number (`setsu_match` = 'number'). A 細節 printed under its 節 with no number and a name of
--- its own (`期末手当` under 職員手当等, 131113) takes its parent 節's legal setsu (`setsu_match` = 'parent').
--- The printed name stays as it is. Non-節 axes (備考・事業説明・CSV の科目など) are out of scope.
 with recursive setsu_nodes as (
     select node_id, parent_node_id, document_kind, fiscal_year, name, code
     from {{ ref('int_fiscal__nodes') }}
@@ -36,8 +18,6 @@ with recursive setsu_nodes as (
            and c.fiscal_year <= coalesce(m.valid_to_fiscal_year, 2147483647)) as expenditure_setsu_id
     from canonicalized c
 ), by_code as (
-    -- The legal setsu sharing the printed number in that fiscal year, with the name distance. Per document:
-    -- a settlement and an initial budget of one year can share a node_id, and must not double its count.
     select m.node_id, m.document_kind, l.expenditure_setsu_id,
         {{ fiscal_char_distance(fiscal_setsu_strip('l.label'), 'm.norm_name') }} as distance
     from matched m
@@ -72,7 +52,6 @@ with recursive setsu_nodes as (
         end as own_match
     from resolved
 ), inherited(node_id, document_kind, expenditure_setsu_id) as (
-    -- A 節 node without a legal setsu of its own, under a 節 node that has one, takes its parent's.
     select node_id, document_kind, own_id from own where own_id is not null
     union all
     select o.node_id, o.document_kind, i.expenditure_setsu_id

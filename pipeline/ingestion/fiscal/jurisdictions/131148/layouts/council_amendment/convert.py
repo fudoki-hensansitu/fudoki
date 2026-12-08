@@ -1,18 +1,3 @@
-"""Nakano's council amendment of the initial budget (修正案): the amended 事務事業 lines, as printed.
-
-The amendment prints two tables. Page 1 is the 款・項 of 第1表 with the amended amount (修正金額) and the
-proposed one (原案金額). Page 2 lists only the amended lines: 款・項・目 on one row, the 事務事業 above it
-(`1 …`) and its child below (`(1) …`), with 修正金額・原案金額・差 on the row. The amounts belong to the
-child (the deepest 事務事業), which the budget book prints with the proposed amount.
-
-The table is page 2's lines: 款・項・目 and the 事務事業 without amounts, the deepest 事務事業 with its three
-amounts. Page 1 is read only to check that, for each 款 and 項, its difference is the sum of its lines'
-differences; a page 1 total that page 2 does not explain stops the conversion. The headings are renamed by
-`options.headings` (修正金額 is the approved amount, 原案金額 the proposed one); nothing else is changed but
-the parentheses of the child's number, which the budget book prints without them.
-
-dbt applies the lines to the initial budget (seeds/fiscal/fiscal_budget_amendment.csv).
-"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +9,7 @@ from shared.amount import number
 
 AMOUNT = re.compile(r'^[▲△]?[0-9]{1,3}(?:,[0-9]{3})*$')
 CODE = re.compile(r'^\(?([0-9]+)\)?$')
-LINE = 3.0   # points: words of one printed line share a top within this
+LINE = 3.0
 
 
 def rows(items: list[Word]) -> list[list[Word]]:
@@ -38,7 +23,6 @@ def rows(items: list[Word]) -> list[list[Word]]:
 
 
 def joined(line: list[Word]) -> list[Word]:
-    """A sign printed apart from its number (`▲ 850`) joins it."""
     out: list[Word] = []
     for word in line:
         if out and out[-1].text in ('▲', '△') and AMOUNT.match(word.text):
@@ -49,7 +33,6 @@ def joined(line: list[Word]) -> list[Word]:
 
 
 def heading(line: list[Word], labels: tuple[str, ...]) -> dict[str, tuple[float, float]] | None:
-    """Spans of the headings of one header line; a heading may be printed one character per word."""
     text = ''.join(w.text for w in line)
     if not all(label in text for label in labels):
         return None
@@ -89,7 +72,6 @@ def box(items: list[Word]) -> dict:
 
 
 def subjects(line: list[Word], spans: dict[str, tuple[float, float]], levels: tuple[str, ...]) -> list[tuple[str, str, str, list[Word]]]:
-    """(level, code, name, words) of the subject cells of a row: a code word then its name, under a level heading."""
     cells, current = [], None
     starts = sorted((spans[level][0], level) for level in levels)
     for word in line:
@@ -97,7 +79,6 @@ def subjects(line: list[Word], spans: dict[str, tuple[float, float]], levels: tu
             break
         code = CODE.match(word.text)
         if code and not word.text.startswith('('):
-            # A code is printed left of its heading: it belongs to the first heading starting right of it.
             level = next((level for x, level in starts if x > word.x0), None)
             if level is None:
                 break
@@ -110,7 +91,6 @@ def subjects(line: list[Word], spans: dict[str, tuple[float, float]], levels: tu
 
 
 def totals(page: list[Word]) -> dict[tuple[str, ...], tuple[int, int]]:
-    """Page 1: the 款・項 rows of 第1表 and their (修正金額, 原案金額)."""
     lines = [joined(line) for line in rows(page)]
     index, spans = next((i, s) for i, line in enumerate(lines) if (s := heading(line, ('款', '項', '修正金額', '原案金額'))))
     result, kan = {}, None

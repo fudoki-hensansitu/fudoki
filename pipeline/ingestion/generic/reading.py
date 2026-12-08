@@ -18,7 +18,6 @@ def declaration_path(value: str) -> Path:
 
 
 def declaration_files(workflow: dict) -> list[str]:
-    """Selected profile, its referenced JSON declarations, and the reading's option schema."""
     reading = workflow['reading']
     module = entry('reading', reading['pattern']).removeprefix('ingestion.').replace('.', '/')
     found = {module + '.schema.json', module + '.profile.schema.json'}
@@ -65,7 +64,6 @@ def validate(workflow: dict, options: dict | None = None) -> dict:
 
 
 class Reading:
-    """Conversion-local state and the selected component callbacks."""
     REQUIRED_RULES = ()
 
     def __init__(self, profile: dict, workflow: dict):

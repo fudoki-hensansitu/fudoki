@@ -44,12 +44,8 @@ class Reader(Reading):
                           [{'header': key, 'x_range': list(edges)}
                            for key, edges in zip(self.SUM_COLUMNS, self.SUM_EDGES)])
         self.SUM_BODY_TOP = profile['sum_body_top']
-        # The unnumbered closing row: 歳出合計 in expenditure books, 歳入合計 in revenue books.
         self.TOTAL = profile.get('total_label', '歳出合計')
-        # Revenue books print the 節 of a 目 by name only (現年課税分), without a statutory number.
         self.SECTION_NUMBERS = profile.get('section_numbers', True)
-        # Remarks that only annotate the row (還付未済額 of a revenue 節) and hold no column amount:
-        # {kind, reason} from the shared exclusion vocabulary, kept out of the digit coverage.
         self.EXCLUDED_NOTES = profile.get('excluded_notes')
         self.SPAN = re.compile(r'<span[^>]*trm="([^"]*)"[^>]*>(.*?)</span>', re.S)
         self.GLYPH = re.compile(r'<g unicode="([^"]*)"[^>]*x="(-?[\d.]+)" y="(-?[\d.]+)"[^>]*adv="(-?[\d.]+)"')
@@ -68,11 +64,6 @@ class Reader(Reading):
 
 
     def ocr_words(self, source, options):
-        """Words of the pages the conversion reads from pinned OCR (pages printed as outlines, no text layer).
-
-        Paddle's lines become words; a line's top varies by a point or two across one printed row, so the
-        lines of a row (middles within 3pt) are brought to one top. Amounts lose the
-        spaces Paddle puts between digit groups and its ∆/Δ for △; names get the shared variant table."""
         from ingestion.generic.scan import apply_name_corrections, apply_variant_chars
         pages, notes = {}, []
         for ocr in source.get('ocr', []):
@@ -105,12 +96,9 @@ class Reader(Reading):
                         if re.fullmatch(r'[△∆Δ\-0-9,]+', compact) and re.search(r'[0-9]', compact):
                             text = compact.replace('∆', '△').replace('Δ', '△')
                         elif re.fullmatch(r'[0-9]+\s+\D.*', text):
-                            text = re.sub(r'^([0-9]+)\s+', r'\1', text)   # `1 特別区民税` as the text layer prints `1特別区民税`
+                            text = re.sub(r'^([0-9]+)\s+', r'\1', text)
                         x0, y0, x1, y1 = item['bbox_pdf_pt']
-                        # Paddle's box pads the ink by about a point on each side.
                         x0, x1 = x0 + 1, max(x0 + 1, x1 - 1)
-                        # A right-aligned amount that touches the remarks text beside it is read as one line
-                        # (`128,660,943還付未済額`); split it where the digits end, a digit being half a letter wide.
                         joined = re.fullmatch(r'([△∆Δ]?[0-9][0-9,\s]*[0-9])([^0-9,\s].*)', text)
                         if joined:
                             amount = re.sub(r'\s+', '', joined[1]).replace('∆', '△').replace('Δ', '△')
@@ -164,12 +152,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def cell_amounts(self, row, edges):
-        """One printed amount per declared column band; None where unprinted.
-
-        Amounts may be fragmented into several words; fragments are rejoined in x
-        order. Fragments must tile the cell contiguously to count as one value.
-        Returns (text, word boxes) per band so the amount keeps its printed place.
-        """
         values = []
         for left, right in edges:
             pieces = [w for w in row if left <= w['xMin'] and w['xMax'] <= right]
@@ -189,7 +171,6 @@ class Reader(Reading):
         return values
 
     def amount_cells(self, row, page, keys, edges):
-        """Amount texts with their own printed positions, keyed per amount column."""
         record = {}
         for key, (value, word_boxes) in zip(keys, self.cell_amounts(row, edges)):
             record[key] = value
@@ -198,9 +179,6 @@ class Reader(Reading):
         return record
 
     def ruling_edges(self, pdf, page, workdir, filled=False):
-        """Horizontal rules spanning the remarks region of one physical page.
-
-        `filled`: a page printed as outlines (read by OCR) draws its rules as thin filled boxes, not strokes."""
         svg = Path(workdir) / f'rules-{page}'
         subprocess.run(['pdftocairo', '-f', str(page), '-l', str(page), '-svg',
                         str(pdf), str(svg)], check=True)
@@ -244,14 +222,6 @@ class Reader(Reading):
                 '右端': max(w['xMax'] for w in words), '下端': max(w['yMax'] for w in words)}
 
     def assign_notes(self, edges, words, anchors, account):
-        """Attach each ruled remarks cell's text to its topmost covered row.
-
-        Returns (assigned_cells, orphan_words): words in the remarks region of a
-        page without any printed row (e.g. the next account's cover marker that
-        shares the physical page) have no owner and are reported, not adopted.
-        """
-        # Amount words inside an execution column band are column values, not
-        # remarks text, even when the ruled cell is merged across the boundary.
         note_words = [w for w in words if w['xMin'] >= self.NOTE_LEFT - 30 and w['text'] != account
                       and not (self.AMOUNT.fullmatch(w['text'])
                                and any(lo <= w['xMin'] and w['xMax'] <= hi for lo, hi in self.EXEC_EDGES))]
@@ -306,8 +276,6 @@ class Reader(Reading):
         return record
 
     def unnumbered_section_record(self, words, row, page, y, name_high, name_low):
-        # The name may wrap above and below the amount baseline; it is bounded by
-        # the neighbouring events, not by a number on the baseline.
         name_words = self.select(words, self.SETSU_LEFT, self.SETSU_RIGHT + 5, name_low, name_high)
         if not name_words:
             raise ValueError(f'Section amounts without a printed name at page {page}, y={y}')
@@ -320,9 +288,6 @@ class Reader(Reading):
                 **self.location(page, min(y, *(w['yMin'] for w in name_words)), name_words)}
 
     def section_record(self, words, row, page, y, name_high):
-        # The statutory-setsu number prints at the left edge of the 区分 column and
-        # may be fragmented ('1' + '3使用料及び賃借料' prints 13使用料及び賃借料);
-        # rejoin contiguous pieces on the marker baseline before splitting digits.
         pieces = sorted([w for w in row if self.SETSU_LEFT <= w['xMin'] < self.SETSU_LEFT + 16],
                         key=lambda w: w['xMin'])
         if not pieces:
@@ -356,7 +321,6 @@ class Reader(Reading):
                 **self.location(page, y, taken + name_words)}
 
     def lineage(self, context):
-        """款・項・目 printed records repeated onto a leaf row as prefixed columns."""
         leaf = {}
         for level in ('款', '項', '目'):
             if level in context:
@@ -365,14 +329,9 @@ class Reader(Reading):
         return leaf
 
     def detail(self, pages, edges, account):
-        """Leaf rows only: statutory setsu rows, or a 目 row when it has no setsu.
-
-        Printed 款・項・目・合計 rows are lineage columns and the local parents.json
-        observation, not rows in the raw table.
-        """
         current = {}
         leaves, parents, note_cells, orphans = [], [], [], []
-        moku_leaf = None                # (record, context) for a 目 awaiting its first 節; a page break does not close it
+        moku_leaf = None
         for page, words in pages:
             body = [w for w in words if self.BODY_TOP <= w['yMin'] < self.BODY_BOTTOM]
             events = []
@@ -391,10 +350,7 @@ class Reader(Reading):
             if len(events) != len({event[0] for event in events}):
                 raise ValueError(f'Shared parent/section baseline at page {page}')
             anchors, pending = [], []
-            # A 目 becomes a leaf only when the next event is another parent; queue
-            # it and emit after assign_notes so a merged remarks cell on the same
-            # page is already attached to its record.
-            delayed_moku = []           # (record, context) closed by a new parent
+            delayed_moku = []
             for index, (y, kind, row) in enumerate(events):
                 name_high = events[index + 1][0] - 7.5 if index + 1 < len(events) else self.BODY_BOTTOM
                 if kind == 'parent':
@@ -421,7 +377,7 @@ class Reader(Reading):
                 else:
                     if set(current) != {'款', '項', '目'}:
                         raise ValueError(f'Missing printed path at page {page}, y={y}')
-                    moku_leaf = None      # the open 目 has a setsu row: not a leaf
+                    moku_leaf = None
                     if self.SECTION_NUMBERS:
                         record = self.section_record(body, row, page, y, name_high)
                     else:
@@ -471,8 +427,6 @@ class Reader(Reading):
                 marker = min(labels, key=lambda w: w['xMin']) if labels else None
                 match = re.match(r'([0-9]+)(.*)', marker['text']) if marker else None
                 joined = ''.join(w['text'] for w in labels).replace(' ', '')
-                # A wrapped name prints its first line(s) above and its last line
-                # below the numbered baseline; those lines hold labels only.
                 if labels and not any(value is not None for value, _ in amounts) and not match and joined != self.TOTAL:
                     fragments.append({'yMin': row[0]['yMin'],
                                       'yMax': max(w['yMax'] for w in labels),

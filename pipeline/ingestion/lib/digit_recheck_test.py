@@ -1,4 +1,3 @@
-"""Jev recheck only adds stops; it never clears one and never guesses without an answer."""
 import json
 import tempfile
 import unittest
@@ -27,7 +26,6 @@ def word(text, x, y, right):
 
 
 class Spy:
-    """Stub ask: answers by the sentence of the target, records what was asked."""
 
     def __init__(self, by_text=None, default=0.0):
         self.by_text, self.default, self.asked = by_text or {}, default, []
@@ -38,12 +36,11 @@ class Spy:
 
 
 def fixture():
-    """One adopted amount row (band x100-140) plus the prints a recheck may or may not touch."""
     tables = NodeTables([node()], [amount()])
     words = [word('総務費', 0., 10., 40.), word('100,000', 100., 10., 140.),
-             word('１０款', 200., 30., 230.),      # weak rule: code glued to characters
-             word('7,777', 300., 50., 340.),        # outside every band: reported
-             word('888,888', 105., 70., 135.)]      # inside the band: blocked
+             word('１０款', 200., 30., 230.),
+             word('7,777', 300., 50., 340.),
+             word('888,888', 105., 70., 135.)]
     return tables, words
 
 
@@ -78,7 +75,6 @@ class StoreTests(unittest.TestCase):
         existing = [{'t': 'a', 'fp': 'old', 'p': 0.1}, {'t': 'b', 'fp': 'keep', 'p': 0.2}]
         rows = digit_recheck.merged_rows(existing, {'a': {'new': 0.69999}})
         self.assertEqual(rows, [{'t': 'a', 'fp': 'new', 'p': 0.69999}, {'t': 'b', 'fp': 'keep', 'p': 0.2}])
-        # One fingerprint has one answer: another table's row follows a re-asked value.
         again = digit_recheck.merged_rows(rows, {'c': {'keep': 0.9}})
         self.assertEqual({r['p'] for r in again if r['fp'] == 'keep'}, {0.9})
         with tempfile.TemporaryDirectory() as directory:
@@ -155,8 +151,8 @@ class StopOnlyTests(unittest.TestCase):
         blocked = [u for u in result['uncovered'] if u['text'] == '888,888']
         self.assertEqual(len(blocked), 1)
         self.assertFalse(result['passed'])
-        self.assertNotIn('rule', blocked[0])      # stopped by the band, not by Jev
-        self.assertEqual(blocked[0]['jev'], 0.0)  # the answer is only a hint
+        self.assertNotIn('rule', blocked[0])
+        self.assertEqual(blocked[0]['jev'], 0.0)
 
     def test_blocked_digit_without_key_keeps_its_own_reason(self):
         tables, words = fixture()
@@ -166,14 +162,14 @@ class StopOnlyTests(unittest.TestCase):
     def test_only_weak_and_out_of_band_digits_are_asked(self):
         nodes = [node('n1', 10.), node('n2', 30., code='2', name='民生費')]
         amounts = [amount('n1', 10.), amount('n2', 30., '200,000')]
-        words = [word('総務費', 0., 10., 40.), word('100,000', 100., 10., 140.),   # label, amount
+        words = [word('総務費', 0., 10., 40.), word('100,000', 100., 10., 140.),
                  word('2', 0., 30., 6.), word('民生費', 8., 30., 40.), word('200,000', 100., 30., 140.),
-                 word('歳出合計', 0., 50., 40.), word('300,000', 100., 50., 140.),  # control total
+                 word('歳出合計', 0., 50., 40.), word('300,000', 100., 50., 140.),
                  word('１０款', 200., 70., 230.), word('7,777', 300., 90., 340.)]
         spy = Spy()
         check_digit_coverage(words, NodeTables(nodes, amounts), recheck=Recheck(ask=spy),
                              exclusions=[{'kind': '本文', 'reason': 't', 'page': 1, 'bbox': [290., 85., 350., 105.]}])
-        self.assertEqual(sorted(spy.asked), ['１０款'])   # 7,777 sits in a declared exclusion
+        self.assertEqual(sorted(spy.asked), ['１０款'])
 
     def test_subject_code_printed_with_its_level_mark_is_a_label_and_never_asked(self):
         subject = dict(node('k1', code='1', name='償還金'), level_header='項')
@@ -181,7 +177,6 @@ class StopOnlyTests(unittest.TestCase):
         words = [word('1項', 0., 10., 18.), word('償還金', 20., 10., 40.), word('100,000', 100., 10., 140.),
                  word('（項）1', 0., 30., 18.)]
         spy = Spy(default=0.99)
-        # （項）1 is not inside the node's box, so only 1項 is explained by the node.
         result = check_digit_coverage(words, tables, recheck=Recheck(ask=spy))
         self.assertEqual(result['counts'].get('label'), 1)
         self.assertEqual([u['text'] for u in result['uncovered']], ['（項）1'])
@@ -202,7 +197,7 @@ class StopOnlyTests(unittest.TestCase):
         spy = Spy(default=0.99)
         result = check_digit_coverage(words, tables, recheck=Recheck(ask=spy))
         self.assertEqual(spy.asked, ['7,777'])
-        self.assertTrue(result['passed'] is False)  # 7,777 is stopped by its Jev answer; the number is not
+        self.assertTrue(result['passed'] is False)
         self.assertEqual([u['text'] for u in result['uncovered']], ['7,777'])
 
     def test_a_split_decision_number_fragment_is_not_asked(self):

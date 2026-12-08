@@ -1,8 +1,3 @@
-"""Document quirk: OCR reads the one-digit amounts of lines printed one under another as one number (国分寺市 R5 当初予算の
-説明 `3` `4` `1` `1` as `3411`, the stacked 本年度・(前年度)・(比較) `2` `2` `0` as `220`). A reading of digits only
-whose box stands upright and is as tall as one line per digit is read again as one digit per line, the box cut into
-equal heights; the new readings are `<id>:s<n>`, top first. A reading a fuller re-read superseded stays as it is.
-Read by `scan.read_pages`."""
 import re
 
 from ingestion.lib.ocr_ink import superseded
@@ -10,7 +5,7 @@ from ingestion.lib.ocr_ink import superseded
 SCOPE = 'document'
 OPTIONS = {'const': True}
 
-LINE = (9.0, 12.5)  # pt: the height of one printed line per digit (10–11.5 at 132144)
+LINE = (9.0, 12.5)
 
 
 def split(observation: dict) -> dict:

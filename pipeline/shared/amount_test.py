@@ -1,4 +1,3 @@
-"""Tests for the shared printed-amount reading (ingestion and dbt staging agree)."""
 import re
 import unittest
 from pathlib import Path

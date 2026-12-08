@@ -1,12 +1,12 @@
-"""warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す（ADR 0022・ADR 0040）。
+"""warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す。
 
     bun run --cwd pipeline serving:sync -- --database-id <uuid> [--dry-run]
     bun run --cwd pipeline serving:sync -- --local [--persist-to <dir>] [--dry-run]
     ... --jurisdiction 131202 [--jurisdiction ...]   # その自治体の行だけを差分で書く（他の自治体の行には触れない）
     ... --table source_page_text [--table ...]       # その表だけを同期する（ほかの表には触れない）
 
-行の差分だけを書く（ADR 0040）。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
-表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない（ADR 0057）。
+行の差分だけを書く。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
+表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない。
 1. 表ごとに D1 の列（名前・型・主キー）を dbt の yml（serving/contract.py）と比べる。表が無い・列が違う表があれば、何も書かずに止める
    （migration を当てて、無ければ足して当ててから流し直す）。索引は比べない。
 2. 主キーの範囲（warehouse の主キー順に RANGE_ROWS 行ずつ）ごとに D1 の行を読み、warehouse の同じ範囲と
@@ -63,32 +63,22 @@ WAREHOUSE = contract.PIPELINE / '.build/warehouse.duckdb'
 LOCAL_PERSIST_TO = contract.PIPELINE.parent / 'apps/api/.cloudflare/state'
 LOCAL_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
 
-# D1 の1文 100KB の内側。1回の cf 呼び出しの大きさ
 MAX_STATEMENT_BYTES = 60_000
 MAX_ROWS_PER_STATEMENT = 100
 MAX_BATCH_BYTES = 250_000
-# 本番の D1 は1本の SQLite で、同期の書き込みと API の読み出しが同じ D1 の時間を取り合う。1MB の batch を続けて流すと
-# D1 が「overloaded」（10秒の窓の上限）になり、API が読めずに止まった（2026-11-17）。batch を小さくし、呼び出しの
-# 間を空けて、同期中も API の読み出しが通るようにする
 REMOTE_PAUSE_SECONDS = 1.0
 FETCH_ROWS = 500
 MEMORY_LIMIT = '1GB'
 READ_ROWS_PER_CALL = 4000
-# 突き合わせの1範囲の行数。1回の cf 呼び出しで READ_ROWS_PER_CALL // RANGE_ROWS 範囲を読む
 RANGE_ROWS = 1000
-# 1行が大きい表の、1回の cf 呼び出しで読み戻す行数（1範囲もこの行数にする）。頁の文字は1行が最大約 36KB
 READ_ROWS_BY_TABLE = {'source_page_text': 200}
-# delete の1文に入れる主キーの数
 DELETE_KEYS_PER_STATEMENT = 500
 
-# 写しが D1 と同じかを確かめる印を置く表（D1 の中だけに置き、yml の source に運用の表として宣言する）
 SYNC_STATE = 'sync_state'
 SNAPSHOT_KEY = 'snapshot'
-# 写しを attach する名前
 SNAPSHOT_CATALOG = 'snap'
 SNAPSHOT_META = '_snapshot'
 
-# 参照される表（自治体マスタ・根・出典）を先に、参照する表を後に
 TABLE_ORDER = ['jurisdiction',
                'fiscal_origin', 'expenditure', 'expenditure_origin_link', 'expenditure_subject', 'expenditure_detail',
                'expenditure_location',
@@ -96,20 +86,16 @@ TABLE_ORDER = ['jurisdiction',
                'evaluation', 'evaluation_origin', 'evaluation_sheet', 'evaluation_indicator', 'evaluation_indicator_value',
                'project', 'project_year',
                'evaluation_sheet_project', 'source_page_text']
-# 集約ごとの作り直し（docs/prd/aggregate-api/dd.md）より前の表。新しい Worker の deploy を確かめてから --drop-legacy で消す
 LEGACY_TABLES = ['fiscal_expenditure_subject', 'fiscal_expenditure_detail', 'fiscal_expenditure_location',
                  'fiscal_coverage', 'project_origin', 'project_evaluation_sheet', 'project_evaluation_indicator',
                  'project_evaluation_indicator_value', 'project_evaluation_result', 'project_budget_initiative',
                  'jurisdiction_master', 'origin', 'settlement_expenditure_node', 'initial_expenditure_node',
                  'expenditure_coverage', 'jurisdiction_population',
-                 # 人口は web の D1 へ移した（ADR 0042）
                  'population_origin', 'population',
-                 # 予算案のプレス発表は消した（ADR 0049）
                  'budget_proposal', 'budget_proposal_origin', 'budget_measure',
-                 # 歳出・歳入で共有する fiscal_origin へ改名した（docs/prd/fiscal-revenue/dd.md）
                  'expenditure_origin']
 
-Table = dict  # contract.load() の1表
+Table = dict
 
 
 def literal(value: Any) -> str:
@@ -122,7 +108,7 @@ def literal(value: Any) -> str:
     if isinstance(value, float):
         if value != value or value in (float('inf'), float('-inf')):
             raise ValueError(f'NaN・無限大は同期できない: {value!r}')
-        return repr(value)  # 往復で値が変わらない最短表現（1e-05 のような指数表記を含む）
+        return repr(value)
     if isinstance(value, str):
         if '\x00' in value:
             raise ValueError('NUL を含む文字列は同期できない')
@@ -131,14 +117,13 @@ def literal(value: Any) -> str:
 
 
 def insert_statements(table: str, names: list[str], rows: Iterator[tuple]) -> Iterator[str]:
-    """1文が MAX_STATEMENT_BYTES か MAX_ROWS_PER_STATEMENT に達するごとに区切る。"""
     head = f'insert or replace into "{table}" ({", ".join(chr(34) + n + chr(34) for n in names)}) values '
     parts: list[str] = []
     size = len(head.encode())
     for row in rows:
         values = '(' + ','.join(literal(v) for v in row) + ')'
-        width = len(values.encode()) + 1  # D1 の上限は UTF-8 のバイト数
-        if len(head.encode()) + width > MAX_STATEMENT_BYTES:  # 位置に関係なく、1行だけで上限を超える行は止める
+        width = len(values.encode()) + 1
+        if len(head.encode()) + width > MAX_STATEMENT_BYTES:
             raise ValueError(f'1行だけで1文の上限 {MAX_STATEMENT_BYTES} バイトを超える: {values[:80]}...')
         if parts and (size + width > MAX_STATEMENT_BYTES or len(parts) >= MAX_ROWS_PER_STATEMENT):
             yield head + ','.join(parts)
@@ -163,15 +148,11 @@ def pack(statements: Iterator[str]) -> Iterator[list[dict]]:
         yield batch
 
 
-# warehouse
-
 def open_warehouse(path: Path) -> duckdb.DuckDBPyConnection:
     return duckdb.connect(str(path), read_only=True, config={'memory_limit': MEMORY_LIMIT, 'threads': 2})
 
 
-# 自治体コードの列を持たない表を、どの列でどの親の表の自治体に絞るか。親の表はその列を主キーか自治体で絞れる列に持つ
 PARENT_SCOPE = {
-    # 科目・内訳は自治体を持たず、根の自治体で絞る（ADR 0047）
     'expenditure_subject': ('expenditure_id', 'expenditure'),
     'expenditure_detail': ('expenditure_id', 'expenditure'),
     'expenditure_origin_link': ('origin_id', 'fiscal_origin'),
@@ -186,9 +167,6 @@ PARENT_SCOPE = {
 }
 
 
-# 自治体コードを持たない表を D1 で絞るときの、表の列と、その列の値を持つ元の表・列。値の集合は元の表の自治体の行から作る。
-# D1 には副問い合わせ（`in (select ...)`）を投げず、手元で作った値の集合を列の索引で読む。科目・内訳の位置は出典の
-# origin_id に索引が無いので、行の ID（科目・内訳の主キー）で読む。
 SCOPE_KEYS: dict[str, tuple[str, list[tuple[str, str]]]] = {
     **{table: (column, [(parent, column)]) for table, (column, parent) in PARENT_SCOPE.items()},
     'expenditure_location': ('line_id', [('expenditure_subject', 'subject_id'), ('expenditure_detail', 'detail_id')]),
@@ -196,13 +174,10 @@ SCOPE_KEYS: dict[str, tuple[str, list[tuple[str, str]]]] = {
 }
 
 
-# 自治体に属さない表（判断の辞書）。自治体で絞った同期でも全行を warehouse に合わせる
 UNSCOPED = {'fiscal_revenue_category'}
 
 
 def scope_condition(table: str, names: list[str], jurisdictions: Sequence[str], prefix: str = '') -> str:
-    """その自治体の行を選ぶ条件。DuckDB と SQLite のどちらでも同じ行を選ぶ（親の表は同じ側の表を読む）。
-    prefix は親の表の前に付ける名前（DuckDB で写しや別の DB の表を読むとき。例: `snap.main.`）。"""
     if table in UNSCOPED:
         return 'true'
     if table in PARENT_SCOPE:
@@ -221,12 +196,10 @@ def table_rows(con: duckdb.DuckDBPyConnection, table: str, names: list[str], ord
 
 
 def d1_value(value: Any) -> Any:
-    """D1 に入れた形（boolean は 0/1）にそろえる。"""
     return int(value) if isinstance(value, bool) else value
 
 
 def and_where(where: str, condition: str) -> str:
-    """` where ...` に条件を足す。where が空なら ` where <条件>`。"""
     return f'{where} and {condition}' if where else f' where {condition}'
 
 
@@ -235,7 +208,6 @@ def range_rows_of(table: str) -> int:
 
 
 def key_ranges(con: duckdb.DuckDBPyConnection, table: str, key: str, where: str = '') -> list[tuple[str | None, str | None]]:
-    """warehouse の主キー順に、表の範囲の行数（range_rows_of）ずつの範囲 [lo, hi)。両端は開いていて、D1 にだけある行もどれかの範囲に入る。"""
     bounds = [r[0] for r in con.execute(
         f'select "{key}" from (select "{key}", row_number() over (order by "{key}") - 1 as i from main."{table}"{where}) '
         f'where i > 0 and i % {range_rows_of(table)} = 0 order by 1').fetchall()]
@@ -244,7 +216,6 @@ def key_ranges(con: duckdb.DuckDBPyConnection, table: str, key: str, where: str 
 
 
 def range_condition(key: str, lo: str | None, hi: str | None) -> str:
-    """DuckDB と SQLite のどちらでも同じ範囲を選ぶ式。"""
     parts = ([f'"{key}" >= {literal(lo)}'] if lo is not None else []) + ([f'"{key}" < {literal(hi)}'] if hi is not None else [])
     return ' and '.join(parts) or '1 = 1'
 
@@ -257,7 +228,6 @@ def range_rows(con: duckdb.DuckDBPyConnection, table: str, names: list[str], key
 
 
 def diff_rows(names: list[str], key: str, got: list[list], want: list[list]) -> tuple[list[str], list[str]]:
-    """D1 の行（got）を warehouse の行（want）にするために、消す主キーと書く主キー（新しい行・全列のどれかが違う行）。"""
     k = names.index(key)
     got_by = {row[k]: row for row in got}
     want_by = {row[k]: row for row in want}
@@ -267,7 +237,6 @@ def diff_rows(names: list[str], key: str, got: list[list], want: list[list]) -> 
 
 
 def compare_rows(names: list[str], key: str, got: list[list], want: list[list], limit: int = 5) -> list[str]:
-    """主キーで突き合わせ、全列を比べる。違い・欠け・余りを最初の数件だけ返す。"""
     k = names.index(key)
     got_by = {row[k]: row for row in got}
     want_by = {row[k]: row for row in want}
@@ -287,10 +256,7 @@ def compare_rows(names: list[str], key: str, got: list[list], want: list[list], 
     return problems[:limit]
 
 
-# D1
-
 def kill_group(process: subprocess.Popen) -> None:
-    """応答と同時にプロセスが終わっていると killpg が拒まれる（macOS の実測）。終わっているなら何もしない。"""
     try:
         os.killpg(process.pid, signal.SIGKILL)
     except (ProcessLookupError, PermissionError):
@@ -298,11 +264,6 @@ def kill_group(process: subprocess.Popen) -> None:
 
 
 def run_until_json(command: list[str], timeout: float = 300) -> tuple[int | None, str, str]:
-    """標準出力が JSON として閉じたら終了とみなす。
-
-    `cf d1 raw --local` は応答を出したあともローカルの runtime が残り、数分プロセスが終わらない（cf 1.0.0-beta.6 の実測）。
-    応答は書き込みの完了後に出るので、JSON が閉じた時点で止めてよい。
-    """
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
     errors: list[bytes] = []
     watchdog = threading.Timer(timeout, lambda: kill_group(process))
@@ -326,7 +287,6 @@ def run_until_json(command: list[str], timeout: float = 300) -> tuple[int | None
 
 
 class D1:
-    """`cf d1 raw`。1回の呼び出しで複数の文を batch として流す（batch は1つのトランザクション）。"""
 
     def __init__(self, database_id: str, local: bool, persist_to: Path):
         self.command = ['cf', 'd1', 'raw', database_id]
@@ -349,7 +309,7 @@ class D1:
                 print(f'  cf 失敗 {attempt + 1} 回目: {stdout[-200:]}{stderr[-200:]}'.replace(chr(10), ' '), flush=True)
                 if attempt == retries - 1:
                     raise RuntimeError(f'cf d1 raw が失敗した: {stdout[:2000]}{stderr[:2000]}')
-                time.sleep(10 * (attempt + 1))  # overloaded は10秒の窓なので、窓をまたいで待つ
+                time.sleep(10 * (attempt + 1))
         results = json.loads(stdout)
         if len(results) != len(statements) or not all(r.get('success') for r in results):
             raise RuntimeError(f'cf d1 raw の結果が不正: {stdout[:2000]}')
@@ -363,25 +323,21 @@ def delete_statements(table: str, key: str, keys: Sequence[str]) -> Iterator[str
 
 
 def schema_statements(names: Sequence[str]) -> list[dict]:
-    """表ごとの列と、全 index の名前を読む文。"""
     return ([{'sql': f"select name, type, pk from pragma_table_info({literal(name)})"} for name in names]
             + [{'sql': "select tbl_name, name from sqlite_master where type = 'index' and name not like 'sqlite_%'"}])
 
 
 def schema_matches(spec: Table, columns: list[list]) -> bool:
-    """D1 の表の列（名前・型・主キー）が yml と同じか。表が無ければ columns は空。索引は migration が決めるので比べない。"""
     want = [[c['name'], contract.SQL_TYPES[c['type']], 1 if c['name'] == spec['primary_key'] else 0] for c in spec['columns']]
     got = [[n, (t or '').lower(), 1 if pk else 0] for n, t, pk in columns]
     return got == want
 
 
 def ordered(tables: dict[str, Table]) -> list[str]:
-    """同期する表を TABLE_ORDER の順に（--table で絞ったときはその表だけ）。"""
     return [name for name in TABLE_ORDER if name in tables]
 
 
 def read_schemas(d1: D1, tables: dict[str, Table]) -> tuple[list[str], dict[str, int]]:
-    """列が yml と違う（表が無い）表と、表ごとの索引の数（書き込み行数の見積もりに使う）。"""
     results = d1.batch(schema_statements(ordered(tables)))
     indexes: dict[str, int] = {}
     for tbl, _ in results[-1]['results']['rows']:
@@ -391,7 +347,6 @@ def read_schemas(d1: D1, tables: dict[str, Table]) -> tuple[list[str], dict[str,
 
 
 def check_schemas(d1: D1, tables: dict[str, Table], log: Callable[[str], None]) -> dict[str, int] | None:
-    """D1 の列が yml と同じなら表ごとの索引の数を、違えば理由を出して None を返す。"""
     wrong, indexes = read_schemas(d1, tables)
     for name in wrong:
         log(f'{name}: D1 の列が dbt の yml と違う（表が無い・列・型・主キー）。当たっていない migration があれば `cf d1 migrations apply <db> --dir apps/api/migrations`（手元は --local）で当て、yml の列の変更なら apps/api/migrations に migration を足して当ててから流し直す')
@@ -399,7 +354,6 @@ def check_schemas(d1: D1, tables: dict[str, Table], log: Callable[[str], None]) 
 
 
 class TableDiff:
-    """1表の warehouse と D1 の差。書いたあとは deletes・writes の主キーだけを読み戻す。"""
 
     def __init__(self) -> None:
         self.deletes: list[str] = []
@@ -411,7 +365,6 @@ class TableDiff:
         return len(self.deletes) + len(self.writes)
 
     def add(self, name: str, names: list[str], key: str, got: list[list], want: list[list]) -> None:
-        """同じ範囲の D1 の行（got）と warehouse の行（want）の差を足す。"""
         deletes, writes = diff_rows(names, key, got, want)
         if deletes or writes:
             self.deletes += deletes
@@ -420,18 +373,10 @@ class TableDiff:
 
 
 def diff_table(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, d1_table: str, scope: str = '') -> TableDiff:
-    """主キーの範囲ごとに D1 の d1_table を読み、warehouse の name と全列で突き合わせる。
-
-    1回の cf 呼び出しは READ_ROWS_PER_CALL 行（1行が大きい表は READ_ROWS_BY_TABLE の行数）ほどにまとめる。メモリにあるのはその分と、差のある主キーだけ。
-    scope（自治体コードの条件）は D1 と warehouse の両方に掛ける。範囲の外の D1 の行は読まず、消す行にも出ない。
-    自治体コードを持たない表を絞るときは diff_by_keys を使う。
-    """
     names = [c['name'] for c in spec['columns']]
     key = spec['primary_key']
     cols = ', '.join(f'"{n}"' for n in names)
     where = and_where('', scope) if scope else ''
-    # D1 では自治体の条件に + を付けて自治体の索引を使わせず、主キーの範囲で読む。索引を使うと文ごとに範囲の外も含めて
-    # その自治体の行を全部読み（63自治体で project の1文が約41万行）、D1 が溢れて本番の頁が 502 になった（11-30）
     d1_scope = f' and +{scope}' if scope else ''
     ranges = key_ranges(con, name, key, where)
     per_call = max(1, READ_ROWS_BY_TABLE.get(name, READ_ROWS_PER_CALL) // range_rows_of(name))
@@ -450,8 +395,6 @@ def in_list(column: str, values: Sequence[str]) -> str:
 
 
 def key_chunks(values: Sequence[str], counts: dict[str, int], rows: int) -> list[tuple[list[str], int]]:
-    """値を、warehouse でその値を持つ行の数がおよそ rows になるように分ける（1文は DELETE_KEYS_PER_STATEMENT 個まで）。
-    warehouse に無い値（D1 にだけある行）は1行と数える。"""
     chunks: list[tuple[list[str], int]] = []
     chunk: list[str] = []
     total = 0
@@ -468,7 +411,6 @@ def key_chunks(values: Sequence[str], counts: dict[str, int], rows: int) -> list
 
 def read_by_keys(d1: D1, chunks: list[tuple[list[str], int]], sql: Callable[[list[str]], str], per_call: int
                  ) -> Iterator[tuple[list[str], list[list]]]:
-    """値の塊ごとに1文で D1 を読む。1回の cf 呼び出しは見込みの行数がおよそ per_call になるようにまとめる。"""
     i = 0
     while i < len(chunks):
         group = [chunks[i]]
@@ -484,10 +426,6 @@ def read_by_keys(d1: D1, chunks: list[tuple[list[str], int]], sql: Callable[[lis
 
 
 class ScopeKeys:
-    """自治体で絞った同期で、自治体コードを持たない表を絞る値の集合（SCOPE_KEYS）。warehouse と D1 の両方の自治体の行から作る。
-
-    D1 は自治体コードの索引か、親の値の集合で列の索引を読む。同じ表・列は一度だけ読む。
-    """
 
     def __init__(self, d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table], jurisdictions: Sequence[str]):
         self.d1, self.con, self.tables, self.jurisdictions = d1, con, tables, jurisdictions
@@ -497,7 +435,6 @@ class ScopeKeys:
         return dict(self.con.execute(f'select "{column}", count(*) from main."{table}" group by 1').fetchall())
 
     def d1_values(self, table: str, column: str) -> set[str]:
-        """D1 の table の自治体の行の column の値（親の表は書く前の D1 の行で決める）。"""
         if (table, column) in self.cache:
             return self.cache[table, column]
         values: set[str] = set()
@@ -515,7 +452,6 @@ class ScopeKeys:
         return values
 
     def keys(self, table: str) -> set[str]:
-        """table を絞る列（SCOPE_KEYS）の値の集合。"""
         _, sources = SCOPE_KEYS[table]
         values: set[str] = set()
         for source, column in sources:
@@ -527,7 +463,6 @@ class ScopeKeys:
         return values
 
     def row_counts(self, table: str) -> tuple[int, int]:
-        """D1 と warehouse の table の、絞る列の値が集合にある行の数。D1 には副問い合わせを投げない。"""
         by, _ = SCOPE_KEYS[table]
         keys = sorted(self.keys(table))
         counts = self.counts(table, by)
@@ -538,11 +473,6 @@ class ScopeKeys:
 
 
 def diff_by_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, scope_keys: ScopeKeys) -> TableDiff:
-    """自治体コードを持たない表を、絞る列（SCOPE_KEYS）の値の塊ごとに D1 と warehouse の両方で読んで突き合わせる。
-
-    D1 には値を並べた `in (...)` だけを投げ、列の索引で読む。副問い合わせで親の表を絞ると、D1 の SQLite が文ごとに
-    範囲の全体を読み直し、63自治体の同期で project_year の読みが CPU の上限（7429）を超えた。
-    """
     names = [c['name'] for c in spec['columns']]
     key = spec['primary_key']
     cols = ', '.join(f'"{n}"' for n in names)
@@ -558,7 +488,6 @@ def diff_by_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table,
 
 
 def snapshot_diff(con: duckdb.DuckDBPyConnection, name: str, spec: Table, jurisdictions: Sequence[str] | None = None) -> TableDiff:
-    """写し（前回の同期で D1 に入れた行）と warehouse を手元で比べる。D1 は読まない。"""
     names = [c['name'] for c in spec['columns']]
     key = spec['primary_key']
     cols = ', '.join(f'"{n}"' for n in names)
@@ -584,8 +513,6 @@ def warehouse_count(con: duckdb.DuckDBPyConnection, table: str, where: str = '')
 
 def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, keys: Sequence[str], scope: str = '',
                 counts: Callable[[], tuple[int, int]] | None = None) -> list[str]:
-    """書いた・消した主キーの行だけを D1 から読み戻して warehouse と比べ、行数は（scope の）全体で比べる。
-    counts は自治体コードを持たない表の D1 と warehouse の行数を、同じ値の集合で数える関数（副問い合わせを D1 に投げない）。"""
     problems = []
     where = and_where('', scope) if scope else ''
     total, want = counts() if counts else (count_rows(d1, name, scope), warehouse_count(con, name, where))
@@ -600,9 +527,6 @@ def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, 
     group_size = max(1, per_call // per_statement)
     for i in range(0, len(chunks), group_size):
         group = chunks[i:i + group_size]
-        # Read by primary key only: the keys already come from the scope. With the scope's subquery as well, D1's SQLite
-        # drove the read by the parent's index (expenditure_detail's expenditure_id) and walked every row of the scope
-        # for each statement, which exceeded D1's CPU limit on a 55-jurisdiction sync.
         results = d1.batch([{'sql': f'select {cols} from "{name}" where "{key}" in ({", ".join(literal(k) for k in chunk)})'
                                     f' order by "{key}"'} for chunk in group])
         for chunk, result in zip(group, results):
@@ -615,25 +539,18 @@ def verify_keys(d1: D1, con: duckdb.DuckDBPyConnection, name: str, spec: Table, 
 
 
 def rows_written(rows: int, indexes: int) -> int:
-    """D1 が数える書き込み行数の目安。1行は表と主キーの index と各 index に1回ずつ書く。"""
     return rows * (2 + indexes)
 
 
 def rss_mb() -> float:
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024  # macOS は bytes
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024
 
-
-# 写し（前回の同期で D1 に入れた表）
 
 def spec_json(spec: Table) -> str:
     return json.dumps(spec, sort_keys=True, ensure_ascii=False)
 
 
 class Snapshot:
-    """写しの file と、それが D1 の今の中身と同じか（D1 の印と写しの印が一致するか）。
-
-    all_tables は yml で D1 に写すと宣言した全表。写しは全表がそろい、表の定義が yml と同じときだけ、次の同期の写しの元にできる。
-    """
 
     def __init__(self, path: Path, all_tables: dict[str, Table], verify_all: bool = False):
         self.path = path
@@ -659,22 +576,17 @@ class Snapshot:
         self.token = rows[0][2] if rows else None
 
     def valid(self) -> bool:
-        """写しが D1 の今の中身と同じか。"""
         return self.attached and self.token is not None and self.token == self.d1_token
 
     def usable(self, name: str, spec: Table) -> bool:
-        """この表の差分を写しで決めてよいか。"""
         return not self.verify_all and self.valid() and self.specs.get(name) == spec_json(spec)
 
     def complete_after(self, synced: Sequence[str], scoped: bool) -> bool:
-        """同期が成功したら、全表がそろった写しを作れるか。全表を全自治体で同期すれば warehouse から作れる。
-        一部の表・自治体だけの同期は、ほかの行を今の写しから写すので、今の写しが D1 と同じで全表の定義が合っていること。"""
         if not scoped and set(synced) == set(self.all_tables):
             return True
         return self.valid() and all(self.specs.get(n) == spec_json(s) for n, s in self.all_tables.items())
 
     def save(self, warehouse: Path, synced: Sequence[str], jurisdictions: Sequence[str] | None) -> None:
-        """同期が成功した後の D1 の中身の写しを書く（今の写しを読むので、別の file に書いてから置き換える）。"""
         assert self.new_token
         self.path.parent.mkdir(parents=True, exist_ok=True)
         new = self.path.with_name(self.path.name + '.new')
@@ -692,8 +604,6 @@ class Snapshot:
                 if name in synced and not jurisdictions:
                     query = f'select {cols} from w.main."{name}"'
                 elif name in synced:
-                    # 範囲の外の行を写しから残す。主キーが範囲をまたいだ行（同じ PDF の頁が別の自治体に付き直したなど）は、
-                    # D1 では範囲の中の行で置き換わっているので、写しからも主キーで除く
                     key = self.all_tables[name]['primary_key']
                     inside = scope_condition(name, names, jurisdictions, 'w.main.')
                     query = (f'select {cols} from s.main."{name}" '
@@ -712,8 +622,6 @@ class Snapshot:
 
 
 def begin(d1: D1, snapshot: Snapshot | None) -> None:
-    """写しの印を読む。印は書き始める直前（`invalidate`）まで消さない。書く前に落ちた同期は D1 を変えていないので、
-    次の同期も写しを使える（2026-11-30、差分を出す途中で D1 の CPU 上限に当たって落ちた回が印を消し、次の全件が D1 を全部読んだ）。"""
     statements = [
         {'sql': f'create table if not exists "{SYNC_STATE}" ("key" text primary key, "value" text not null)'},
         {'sql': f'select "value" from "{SYNC_STATE}" where "key" = {literal(SNAPSHOT_KEY)}'},
@@ -726,14 +634,10 @@ def begin(d1: D1, snapshot: Snapshot | None) -> None:
 
 
 def invalidate(d1: D1) -> None:
-    """書き始める前に印を消す（この同期が終わるまで、D1 は写しと同じとは言えない）。"""
     d1.batch([{'sql': f'delete from "{SYNC_STATE}" where "key" = {literal(SNAPSHOT_KEY)}'}])
 
 
 def finish(d1: D1, snapshot: Snapshot | None, synced: Sequence[str], scoped: bool) -> None:
-    """成功した同期の印を D1 に置く。写しはこの後に同じ印で書く（書けなければ印が合わず、次の同期は D1 を読む）。
-    最後に表の統計（sqlite_stat1）を作り直す。SQLite は自分からは統計を作らず、無いと索引を当て推量で選ぶ
-    （事業の年度を年度の索引で全自治体分読み、1回で約40万行を読んで D1 が詰まった。2026-11-19）。"""
     d1.batch([{'sql': 'PRAGMA optimize'}])
     if snapshot and snapshot.complete_after(synced, scoped):
         snapshot.new_token = uuid.uuid4().hex
@@ -782,7 +686,6 @@ def run(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, Table],
     if not dry_run:
         begin(d1, snapshot)
 
-    # 1. 差分を決める（D1 を読むか、写しと比べる）
     diffs: dict[str, TableDiff] = {}
     for name in ordered(tables):
         spec = tables[name]
@@ -797,7 +700,6 @@ def run(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, Table],
         log('dry-run: D1 には書いていない')
         return 0
 
-    # 2. 書いて読み戻す
     invalidate(d1)
     if problems := write_diffs(d1, con, tables, diffs):
         for p in problems:
@@ -812,11 +714,6 @@ def run(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, Table],
 
 def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table], diffs: dict[str, TableDiff],
                 scopes: dict[str, str] | None = None, scope_keys: ScopeKeys | None = None) -> list[str]:
-    """差分の表に書いて、書いた・消した主キーを読み戻す。
-
-    消す行は参照する表から（TABLE_ORDER の逆順）、書く行は参照される表から流す。途中で止まっても、親より先に
-    子が消えるので、親の消えた子の行（自治体で絞った同期では親の自治体で選ぶので、次の差分に出ない）が残らない。
-    """
     problems: list[str] = []
     changed = [name for name in TABLE_ORDER if name in diffs and diffs[name].changes]
     for name in reversed(changed):
@@ -843,7 +740,6 @@ def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table]
 
 def run_scoped(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, Table], dry_run: bool,
                jurisdictions: Sequence[str], log: Callable[[str], None], snapshot: Snapshot | None = None) -> int:
-    """その自治体の行だけを差分で書く。他の自治体の行を消さない。"""
     log(f'自治体を絞って同期する: {", ".join(jurisdictions)}（その自治体の行だけを書き、他の自治体の行には触れない）')
     started = time.time()
     scopes = {name: scope_condition(name, [c['name'] for c in tables[name]['columns']], jurisdictions) for name in ordered(tables)}
@@ -857,7 +753,6 @@ def run_scoped(d1: D1 | None, con: duckdb.DuckDBPyConnection, tables: dict[str, 
     if not dry_run:
         begin(d1, snapshot)
     diffs: dict[str, TableDiff] = {}
-    # 自治体コードを持たない表を絞る値の集合は、書く前の D1 から作る（書いたあとの数え直しも同じ集合で数える）
     scope_keys = ScopeKeys(d1, con, tables, jurisdictions)
     for name in ordered(tables):
         spec = tables[name]

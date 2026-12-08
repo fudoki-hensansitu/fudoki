@@ -1,4 +1,3 @@
-// 都道府県自体の頁（/tokyo）。都道府県の slug でなければ 404
 import { defineHandler, defineHead } from 'void'
 import { jurisdictionHead, routeProps, type JurisdictionProps } from './_loader'
 

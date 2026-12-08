@@ -11,7 +11,6 @@ from ingestion.generic.reading import Reading
 
 
 def assign_slots(cells: list, slots: list) -> dict | None:
-    """Each amount cell (right edge first) to the nearest slot; None when two cells fall in one slot."""
     taken = {}
     for cell in cells:
         slot = min(range(len(slots)), key=lambda n: abs(slots[n] - cell[0]))
@@ -22,8 +21,6 @@ def assign_slots(cells: list, slots: list) -> dict | None:
 
 
 def label_edges(line: list, keys: list) -> list | None:
-    """The right edge of each label of the 款集計's label line (`決算額 市債 一般会計繰入金 その他 執行率`, printed
-    letter-spaced), or None when the line does not read as the labels in order."""
     words = sorted(line, key=lambda w: w['xMin'])
     if ''.join(w['text'] for w in words).replace(' ', '') != ''.join(keys):
         return None
@@ -92,12 +89,10 @@ class Reader(Reading):
 
 
     def table_like(self, words):
-        """内表に属する行か: 計数値セルかヘッダ語を含む。"""
         return (sum(1 for w in words if self.NUMERIC_CELL.match(w['text'])) >= 1
                 or sum(1 for w in words if self.HEADER_TOKEN.match(w['text'])) >= 2)
 
     def table_start(self, words):
-        """annex 送り行のうち、内表領域を開く行か（表題・ヘッダ・数値行）。"""
         if not words:
             return False
         if len(self.squashed(words)) <= 40 and self.TABLE_TITLE_TAIL.search(self.squashed(words)):
@@ -109,12 +104,10 @@ class Reader(Reading):
                 or column in kan_funds)
 
     def with_amount_positions(self, columns, kan_funds):
-        """Append per-amount print positions for every adopted amount column."""
         return list(columns) + [f'{c}_{s}' for c in columns
                                 if self.is_detail_amount(c, kan_funds) for s in AMOUNT_POSITION_SUFFIXES]
 
     def detail_columns(self, funds):
-        """明細表の列。funds は款見出しの資金分解（1〜5名）。既定は一般会計と同一の並び。"""
         fund_cols = ['款_' + n for n in funds]
         if fund_cols == ['款_国庫支出金', '款_都支出金', '款_市債', '款_その他', '款_一般財源']:
             return [c for c in self.DETAIL_COLUMNS]
@@ -139,12 +132,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def amount_cells(self, keys, texts, owners, page):
-        """Amount texts with their own printed positions, keyed per amount column.
-
-        Every key is emitted so rows stay homogeneous; absent amounts keep NULL
-        positions and create no amount row. A printed amount without its words
-        is a converter bug, never a silent NULL.
-        """
         record = {}
         for key in keys:
             value = texts.get(key)
@@ -159,12 +146,6 @@ class Reader(Reading):
         return record
 
     def node_x(self, words):
-        """Name-zone horizontal extent for a heading's node box.
-
-        The shared position() keeps the full printed line for the vertical band;
-        the horizontal extent stays with the number/name words so amount columns
-        never fall inside a node's box in the coverage check.
-        """
         words = list(words)
         return {'左端': min(w['xMin'] for w in words), '右端': max(w['xMax'] for w in words)}
 
@@ -186,8 +167,6 @@ class Reader(Reading):
         return pages
 
     def with_image_readings(self, pages, readings):
-        """A block printed only as an image has no text layer (八王子 R6 の総務費・教育費の款集計). The words read
-        from the page's drawing are declared with their printed boxes and join the page's words."""
         declared = {}
         for reading in readings:
             if not reading.get('reason') or not reading.get('words'):
@@ -200,7 +179,6 @@ class Reader(Reading):
         return [(page, words + declared.get(page, [])) for page, words in pages]
 
     def unglue(self, words):
-        """「（N）M」や「M（N）」のように括弧金額と数値が結合した語を分ける。"""
         out = []
         for w in words:
             m = self.GLUED_PAREN.match(w['text'])
@@ -233,13 +211,11 @@ class Reader(Reading):
         return value or None
 
     def amount_right(self, words):
-        """Right edge of the line's left-column amount, or None."""
         edges = [w['xMax'] for w in words if self.AMOUNT_FULL.match(w['text'])
                  and self.AMOUNT_BAND[0] <= w['xMax'] <= self.AMOUNT_BAND[1] + 8]
         return max(edges) if edges else None
 
     def kan_name_side(self, item, page, y):
-        """款見出しの番号の行のすぐ上・下に、款名の欄（左端115pt未満）だけ印字された名称の断片。"""
         if item is None or item[0] != page:
             return ''
         words = item[1]
@@ -276,7 +252,6 @@ class Reader(Reading):
         return count
 
     def kan_values(self, words):
-        """款集計・歳出合計の金額行: 印字順の7セルを固定順序へ割り当てる。"""
         cells = [w['text'] for w in words]
         if len(cells) != 7:
             raise ValueError(f'款集計/歳出合計の金額行が7セルでない: {cells}')
@@ -292,23 +267,22 @@ class Reader(Reading):
             self.subject_rows = []
             self.kan_amount_cells = []
             self.kan = self.kou = self.moku = self.jigyo = None
-            self.item = None          # open （n）内訳項目
-            self.pending_sub = None   # 金額行待ちの細目
-            self.last_sub = None      # 直前に出した細目と行。一段左の金額の行はその細々目
+            self.item = None
+            self.pending_sub = None
+            self.last_sub = None
             self.pending_funding = None
-            self.pending_moku = None  # 金額行待ちの項・目見出し
-            self.pending_kan = None   # 款見出しの保留行（番号+名称・続き行に本文が折り返す会計）
-            self.kan_rejected = set()   # 款見出しとして成立しなかった保留行（再捕捉しない）
+            self.pending_moku = None
+            self.pending_kan = None
+            self.kan_rejected = set()
             self.after_total = False
-            self.detail_cols = None   # 明細表の列（funds 解決後に設定）
-            self.in_table = False     # 内表（実績・収支・区分表）領域内か
-            self.in_named_table = False  # 表題付き内表の領域内か。marker行を annex へ送る
-            self.declared_stats = False  # options stat_titles ありのときのみ表題機構を使う
-            self.pending_leaf = None  # 「名称行+金額行」wrap型leafの名称行待ち
-            self.right_extra = []  # marker/sub行の中段付随fundラベル。次right_lineへ渡す
+            self.detail_cols = None
+            self.in_table = False
+            self.in_named_table = False
+            self.declared_stats = False
+            self.pending_leaf = None
+            self.right_extra = []
 
         def capture_subject(self):
-            """Keep every printed heading even when no selected project follows it."""
             row = {k: None for k in self.detail_cols if k.startswith(('款_', '項_', '目_'))}
             for level, subject in (('款', self.kan), ('項', self.kou), ('目', self.moku)):
                 if subject:
@@ -320,7 +294,6 @@ class Reader(Reading):
             out = {}
             if self.kan:
                 out['款_番号'] = self.kan['番号']
-            # 款直轄事業 (_kodirect) の配下では項を継承しない。
             kodirect = self.jigyo is not None and self.jigyo.get('_kodirect')
             if self.kou and not kodirect:
                 out['項_番号'] = self.kou['番号']
@@ -343,7 +316,6 @@ class Reader(Reading):
                 else:
                     self.last_sub = None
             if parent is not None and not parent['children']:
-                # 細々目を持つ細目は葉でなくなる。出した細目行を細々目の行に置き換える
                 self.detail.remove(parent['row'])
                 parent['children'] = True
             row = {k: None for k in (self.detail_cols or self.reader.DETAIL_COLUMNS)}
@@ -383,7 +355,6 @@ class Reader(Reading):
                 self.pending_sub = None
                 children = sub.pop('_children', [])
                 if len(children) == 1:
-                    # 金額のない番号行の次の字下げ1行は、その番号行の名称の続きか数量と金額
                     child = children[0]
                     if child.get('数量') is None:
                         sub['名称'] = (sub['名称'] or '') + '\n' + (child['名称'] or '')
@@ -396,7 +367,6 @@ class Reader(Reading):
                         or self.reader.FUNDING_ECHO.match(name.replace(' ', ''))):
                     self.emit_annex(sub['物理頁'], sub['words'])
                 elif len(children) > 1:
-                    # 金額のない番号行の下に字下げした金額行が並ぶ: 番号行が細目、各行が細々目
                     for child in children:
                         self.emit_leaf(child, under=sub)
                     self.last_sub = None
@@ -404,7 +374,6 @@ class Reader(Reading):
                     self.emit_leaf(sub)
 
         def absorb_into_sub(self, leaf, left):
-            """Hold an indented amount line under an open 番号行 that printed no amount."""
             sub = self.pending_sub
             if (sub is None or sub['金額'] is not None or leaf.get('金額') is None
                     or left <= sub['words'][0]['xMin'] + 5):
@@ -415,7 +384,7 @@ class Reader(Reading):
         def close_item(self):
             self.flush_sub()
             if self.item and not self.item.get('_leaf'):
-                self.emit_leaf()            # 内訳項目自身が葉
+                self.emit_leaf()
             self.item = None
             self.last_sub = None
 
@@ -428,7 +397,7 @@ class Reader(Reading):
             self.in_table = False
             self.in_named_table = False
             if self.jigyo and not self.jigyo.get('_leaf'):
-                self.emit_leaf()            # 内訳なし事業自身が葉
+                self.emit_leaf()
             self.jigyo = None
 
         def flush_funding(self):
@@ -458,9 +427,6 @@ class Reader(Reading):
             self.funding.append(row)
 
         def table_viable(self, words):
-            """表領域内の行を通常経路へ通すか。keep対象から外す判定用。
-            (n)/アイウで始まる行は marker 側の判断へ委ね、pending を完成させる
-            金額行も通す。それ以外（かな断片・グリッド行）は表内に保つ。"""
             first = words[0]['text']
             if self.reader._MARKER_LEAD.match(first):
                 return True
@@ -471,9 +437,6 @@ class Reader(Reading):
             return False
 
         def split_trailing(self, body):
-            """marker/sub行末尾の付随トークンを分離する。(PREV・fundラベル・in-band金額)
-            末尾が PREV または fundラベル1語で、その直前が in-band 金額のときだけ分離する。
-            それ以外は旧経路と同一（末尾が in-band 金額なら金額、そうでなければ付随なし）。"""
             rest = list(body)
             if len(rest) == 1 and self.reader.PREV_TEXT.match(rest[-1]['text']):
                 return [], None, rest[0], []
@@ -498,11 +461,9 @@ class Reader(Reading):
             return extra
 
         def left_line(self, words, page):
-            """左欄(x<405)の1行を振り分ける。行を消費したら True。"""
             if not words:
                 return False
             first = words[0]
-            # wrap型leafの金額行待ち: 直前の名称行と金額行を結合する
             if self.pending_leaf is not None:
                 if (len(words) == 1 and self.reader.AMOUNT_FULL.match(first['text'])
                         and self.reader.AMOUNT_BAND[0] <= first['xMax'] <= self.reader.AMOUNT_BAND[1] + 8
@@ -522,9 +483,6 @@ class Reader(Reading):
                     and not re.search(r'^・|[、。]$', first['text'][marker.end():]):
                 body = words[1:]
                 body, amount, prev, funds = self.split_trailing(body)
-                # 表題付き内表内の金額なし (n) 行は統計表の断片として annex へ送り、表状態を保つ。
-                # 金額あり行は従来どおり内訳として消費する (一般会計の正規 (n) と区別するため)。
-                # 未宣言（一般会計）では named が立たないため出力不変。
                 if amount is None and self.in_named_table and self.declared_stats:
                     return False
                 self.in_table = False
@@ -534,7 +492,6 @@ class Reader(Reading):
                         and not last['children'] and not last['node'].get('_marker')
                         and last['node'].get('_right') is not None
                         and right <= last['node']['_right'] - self.reader.DEPTH_STEP):
-                    # 番号なしの見出し金額の下に一段左の（n）が並ぶ: 見出しが内訳、（n）が細目
                     heading = last['node']
                     self.detail.remove(last['row'])
                     self.last_sub = None
@@ -594,14 +551,8 @@ class Reader(Reading):
                 if amount is not None:
                     self.flush_sub()
                 return True
-            # 内表領域内は全行を構造対象から外す。領域はひらがなを含む散文行
-            # （文節・助詞を持つ文）または40字超の非表行で終了し、
-            # 短い行（縦書きラベル・区分名・節タイトルの折り返し等）は領域内とみなす
             if self.in_table:
                 txt = self.reader.squashed(words)
-                # 宣言統計表の領域内では、構造化の可能性がない短行だけ表内に保つ
-                # （かな断片での早期終了を防ぐ）。wrap候補・金額行・番号なし候補は
-                # 通常経路へ通す。未宣言（一般会計）は従来どおりで出力不変。
                 if (self.in_named_table and self.declared_stats and len(txt) <= 40
                         and not self.table_viable(words)):
                     return False
@@ -610,7 +561,6 @@ class Reader(Reading):
                     return False
                 self.in_table = False
                 self.in_named_table = False
-            # 金額だけの行: 継続中の細目または内訳項目の金額を閉じる
             if (len(words) == 1 and self.reader.AMOUNT_FULL.match(first['text'])
                     and self.reader.AMOUNT_BAND[0] <= first['xMax'] <= self.reader.AMOUNT_BAND[1] + 8):
                 if self.pending_sub and self.pending_sub['金額'] is None:
@@ -623,10 +573,6 @@ class Reader(Reading):
                     self.item['金額'] = first['text']
                     self.item['下端'] = max(self.item['下端'], first['yMax'])
                     return True
-            # 番号なし内訳行: 「名称 … 金額」2片行と「名称 … 数量 金額」3片行。
-            # 統計・内部収支表（区分…件数/人数/回数の実績列）の混入を防ぐため、
-            # 金額はカンマ桁区切りで10,000以上、数量語は単位・括弧を伴う形に限定し、
-            # 名称側に数値トークンを含まず、金額は親の印字額以下に限る。
             if self.jigyo is not None and len(words) >= 2:
                 segs = self.reader.segments(words)
                 last = self.reader.num_or_none(words[-1]['text']) if self.reader.AMOUNT_FULL.match(words[-1]['text']) else None
@@ -654,8 +600,6 @@ class Reader(Reading):
                             self.flush_sub()
                             self.emit_leaf(leaf)
                         return True
-            # wrap型leafの名称行候補（金額が次行に折り返す形）。
-            # 文末記号・ひらがな終わり（散文折り返し）は候補から外す
             if (self.jigyo is not None and len(words) == 1
                     and not self.reader.is_amount(first['text'])
                     and 2 <= len(first['text']) <= 40
@@ -678,12 +622,6 @@ class Reader(Reading):
             return parent is None or amount <= parent
 
         def right_line(self, words, page):
-            """右欄(x>=405)の財源内訳行。未所属は annex へ。
-
-            財源の金額は右端(xMax≈560-568)へ右寄せ。右欄に入り込んだ内表の
-            断片（右端が揃わない金額・財源名でないラベル）は annex へ送る。
-            折り返しラベルの結合は60pt以内の近接行に限る。
-            """
             if not words:
                 return
             if self.jigyo is None:
@@ -743,7 +681,6 @@ class Reader(Reading):
             raise ValueError('This measured layout is Hachioji text settlement expenditure only')
         account = options.get('account', '一般会計')
         funds = options.get('fund_columns') or [n for n in self.DEFAULT_FUNDS]
-        # 款集計の財源の升は会計ごとに印字が違い、1〜5つ（母子・父子福祉資金は3、駐車場事業は1）。
         if not 1 <= len(funds) <= 5 or any(not isinstance(n, str) or not n for n in funds):
             raise ValueError('fund_columns must be 1 to 5 printed fund names')
         stat_titles = options.get('stat_titles') or []
@@ -768,7 +705,6 @@ class Reader(Reading):
         observations.mkdir(parents=True, exist_ok=True)
         pages = []
         for first, last in runs:
-            # 連続1区間では従来と同一の観測path・同一出力にする。非連続ではgap頁をskipする。
             name = 'pages-bbox.html' if len(runs) == 1 else f'pages-bbox-{first}-{last}.html'
             pages.extend(self.observe(source['path'], first, last, observations / name))
         pages = self.with_image_readings(pages, options.get('image_readings') or [])
@@ -781,11 +717,9 @@ class Reader(Reading):
             unadopted_words.extend((page, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text'])
                                    for w in line)
 
-        label_state = None          # None | 'kan'（款見出し済み・集計行待ち）| 'total'
+        label_state = None
         for page, words in pages:
             b.flush_funding()
-            # 行は1行ずつ処理する。款見出しの保留を解除するとき、保留行を元の順序で
-            # Stream の先頭へ戻して通常経路を通し直す（不発時の出力は従来と同一）。
             stream = deque((page, line) for line in self.lines(words))
             last = None
             while stream:
@@ -796,16 +730,9 @@ class Reader(Reading):
                 if y > self.FOOTER_TOP:
                     b.emit_annex(page, line)
                     continue
-                # 宣言された統計表の表題: wrap候補に吸われても表状態を立てる。
-                # 一般会計のoptionsには宣言がないため既存出力に影響しない。
                 if b.jigyo is not None and any(t in flat for t in stat_titles):
                     b.in_table = True
                     b.in_named_table = True
-                # 款見出しが複数行に折り返す会計（款名が長く番号+名称と本文が別行になる場合）。
-                # 先頭行を保留し、本文（事務報告書）・名称断片を経て款見出しとして確定する。
-                # 款見出しとして確定できないと判明した行は、保留行もまとめて元の順序の
-                # まま通常経路へ戻すため、不発時の出力は従来と完全に同一になる。款名の
-                # 印字結合結果だけをrawへ載せ、観測列は増やさない。
                 if b.pending_kan is not None:
                     pk = b.pending_kan
                     if self.KAN_TITLE_MARK.search(flat):
@@ -821,8 +748,6 @@ class Reader(Reading):
                         pk['held'].append((page, line))
                         continue
                     if pk['title'] and len(pk['held']) > 1:
-                        # 名称断片が終わり、款見出しとして確定する。確定後はこの行を
-                        # 通常経路へ通す（款集計のラベル行・金額行は既存の状態機械が扱う）。
                         b.close_jigyo()
                         for held_page, held_line in pk['held']:
                             b.emit_annex(held_page, held_line)
@@ -835,8 +760,6 @@ class Reader(Reading):
                         label_state = 'kan'
                         b.pending_kan = None
                     else:
-                        # 款見出しとして成立しなかった。保留行とこの行を元の順序で
-                        # 通常経路へ戻す。戻した保留行は再捕捉しない。
                         items = pk['held'] + [(page, line)]
                         b.pending_kan = None
                         for held_page, held_line in pk['held']:
@@ -848,8 +771,6 @@ class Reader(Reading):
                         and (page, line[0]['yMin'], line[0]['xMin']) not in b.kan_rejected:
                     b.pending_kan = fragment
                     continue
-                # 款の見出しブロック（頁上部の書名行 → 7分割ラベル行 → 金額行）。
-                # 頁途中に款が開く会計もあるためy位置では限定しない（一般会計の頁途中該当は0件）。
                 if '事務報告書' in flat and line[0]['xMin'] < 70:
                     b.close_jigyo()
                     head = [w for w in line if w['xMin'] < 115]
@@ -859,7 +780,6 @@ class Reader(Reading):
                             if w['text'] == '主':
                                 break
                             name += w['text']
-                        # 款名が番号の行の上下に割れる会計（`土地開発 / 1 / 事業費`、`母子・父子 / 1 福祉資金貸付 / 事業費`）。
                         name = (self.kan_name_side(before, page, y) + (name or self.text_of(head[1:]) or '')
                                 + self.kan_name_side(stream[0] if stream else None, page, y))
                         b.kan = {'番号': head[0]['text'], '名称': name,
@@ -877,19 +797,14 @@ class Reader(Reading):
                     continue
                 if label_state == 'kan_amounts' and b.kan_amount_cells and not all(
                         self.is_amount(w['text']) or w['text'].endswith(('%', '％')) for w in line):
-                    # 金額の無い升は何も印字しない（2023年度の介護・後期高齢者の款集計は保険料・都支出金が空）。集計行が
-                    # 終わっていれば、決算額の右端から執行率の右端までを升の数で等分した升へ、右端が最も近い升に割り当てる。
                     cells = sorted(b.kan_amount_cells, key=lambda c: c[0])
                     width = len(kan_keys)
-                    # The rate's percent sign may not reach the text layer (`79.1`, 2023年度 労働費 p343).
                     rate = lambda text: text.endswith(('%', '％')) or re.fullmatch(r'[0-9]{1,3}\.[0-9]', text)
                     if len(cells) < width and rate(cells[-1][1]) and not rate(cells[0][1]):
                         left, right = cells[0][0], cells[-1][0]
                         slots = [left + (right - left) * n / (width - 1) for n in range(width)]
                         taken = assign_slots(cells, slots)
                         if taken is None and getattr(b, 'kan_label_edges', None):
-                            # The columns are not evenly spaced (母子・父子福祉資金: 市債 empty between 決算額 and
-                            # 一般会計繰入金): an amount is right-aligned under the right edge of its label.
                             slots = b.kan_label_edges
                             taken = assign_slots(cells, slots)
                         if taken is None:
@@ -910,9 +825,6 @@ class Reader(Reading):
                     b.kan_amount_cells = []
                     label_state = None
                 if label_state == 'kan_amounts':
-                    # 款集計の金額行: 7セルを右端 (xMax) 順に固定順序へ割り当てる。
-                    # 頁途中の款見出しではy jitterで行が割れるためxMax順で復元する。
-                    # 単一行では従来の印字順と同一になる。
                     b.kan_amount_cells.extend((w['xMax'], w['text'], page, w) for w in line)
                     if len(b.kan_amount_cells) > len(kan_keys):
                         raise ValueError(f'款集計の金額セルが{len(kan_keys)}超（{page}頁）: {[t for _, t, _, _ in b.kan_amount_cells]}')
@@ -920,7 +832,6 @@ class Reader(Reading):
                         ordered = sorted(b.kan_amount_cells, key=lambda c: c[0])
                         vals = dict(zip(kan_keys, [t for _, t, _, _ in ordered]))
                         owners = {k: [w] for k, (_, _, _, w) in zip(kan_keys, ordered)}
-                        # 執行率は金額ではないため印字テキストのみ保持し、位置は付けない。
                         amount_keys = [k for k in kan_keys if k != '執行率']
                         b.kan.update(self.amount_cells(amount_keys,
                                                   {k: vals[k] for k in amount_keys},
@@ -940,9 +851,6 @@ class Reader(Reading):
                     label_state = 'total_labels'
                     b.emit_annex(page, line)
                     continue
-                # 給与費決算明細書の開始: 開いている事業を閉じる。以降の行は通常経路で
-                # 処理する (歳出合計後の給与域と同一の見出しなし状態になるため annex へ送られる)。
-                # 状態リセットのみで行自体は消費しないため、一般会計の出力は変わらない。
                 if '給与費決算明細書' in flat and y < 140:
                     b.close_jigyo()
                     b.kan = b.kou = b.moku = None
@@ -979,8 +887,6 @@ class Reader(Reading):
                                            '前年度決算額': pm['前年度決算額']})
                         b.capture_subject()
                         continue
-                    # Not a heading after all (`37 団体 471 人` of a statistics table, 八王子 R6 p321): read but not
-                    # adopted, like the body around it.
                     b.emit_annex(b.pending_moku['物理頁'], b.pending_moku['words'])
                     observe_unadopted(b.pending_moku['物理頁'], b.pending_moku['words'])
                     b.pending_moku = None
@@ -1025,8 +931,6 @@ class Reader(Reading):
                 if jigyo:
                     observe_unadopted(page, line)
                     b.close_jigyo()
-                    # 款直轄事業: 事業決算が現項決算を上回り (containment違反)、
-                    # かつ款決算と一致するときのみ項を継承しない。決算どうしで比べる。
                     if (b.kou is not None and b.kan is not None and b.kan.get('決算額') is not None
                             and (nd := self.num_or_none(jigyo['当年度決算額'])) is not None
                             and (td := self.num_or_none(b.kou.get('当年度決算額'))) is not None
@@ -1080,15 +984,12 @@ class Reader(Reading):
 
         outputs = {}
         context = lambda tid: ConversionContext(source['sha256'], tid, __file__)
-        # 単表emitのopt-in分離 (131156先例と同型)。省略時は全3表で従来どおり。
         emit = options.get('emit') or ('detail', 'funding', 'annex')
         if any(k not in ('detail', 'funding', 'annex') for k in emit):
             raise ValueError(f'Unknown emit kinds: {emit}')
         if 'detail' in emit:
             if not options.get('detail_table_id'):
                 raise ValueError('emit detail requires detail_table_id')
-            # The report lists selected projects; only its complete printed subjects
-            # form an additive tree. Repeated ancestors keep their printed positions.
             subject_columns = [c for c in b.detail_cols if c.startswith(('款_', '項_', '目_'))]
             subject_rows = [{c: row.get(c) for c in subject_columns} for row in b.subject_rows]
             detail_path = destination / (options['detail_table_id'] + '.parquet')
@@ -1135,9 +1036,6 @@ class Reader(Reading):
         return outputs
 
     def detail_metadata(self, columns, funds, scope_label=None, stat_titles=None):
-        # 款の資金分解5列は会計別に名称が異なる（fund_columns）。既定5名は一般会計と
-        # 同一で、それ以外（kaigo の保険料、kokuho の保険税など）も units 対象にする。
-        # 款_執行率（％）だけは units 対象外。款_決算額は金額なので対象に含める。
         kan_funds = {'款_' + n for n in (list(funds) + self.DEFAULT_FUNDS)}
         amounts = [c for c in columns
                    if c.endswith(('決算額', '予算現額', '前年度決算額', '金額')) or c in kan_funds]

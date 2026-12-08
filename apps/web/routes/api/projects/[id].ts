@@ -1,4 +1,3 @@
-// GET /api/projects/:id?year=&kind=: 自治体の頁の事業の詳細（server/project-routes.ts）
 import { defineHandler } from 'void'
 import { projectResponse } from '../../../server/project-routes'
 import type { Env } from '../../../server/env'

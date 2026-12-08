@@ -1,4 +1,3 @@
-"""Whole-label corrections preserve original text and avoid unrelated names."""
 from pathlib import Path
 import json
 import tempfile

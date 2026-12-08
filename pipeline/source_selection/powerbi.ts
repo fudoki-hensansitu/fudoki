@@ -4,13 +4,6 @@ import { dirname, resolve } from 'node:path'
 import { USER_AGENT } from './download'
 import type { PowerBiAcquisition } from './schema'
 
-/**
- * Power BI の「Web に公開」レポートから、表示の元になる表を CSV にして取る。
- * 市のファイルではなく、レポートが自分で使う公開 API（modelsAndExploration・conceptualschema・querydata）への問い合わせの結果。
- * 同じデータからは同じバイト列になる（行は order_by の列で並べ、列は宣言の順）。
- */
-
-/** 1回の問い合わせで受ける行数の上限（Power BI の Window.Count の最大）。超えて途中で終わった結果は受けない。 */
 const WINDOW_COUNT = 30_000
 const ATTEMPTS = 3
 
@@ -20,7 +13,6 @@ export type PowerBiCsv = { body: Uint8Array; rows: number }
 
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
-/** `https://app.powerbi.com/view?r=<base64 の {"k":resource key,"t":tenant}>` を分ける。 */
 export function parseReportUrl(url: string): ReportKey {
   const parsed = new URL(url)
   const encoded = parsed.searchParams.get('r')
@@ -30,10 +22,6 @@ export function parseReportUrl(url: string): ReportKey {
   return { k: key.k, t: key.t }
 }
 
-/**
- * レポートの頁が割り当てる cluster の API の origin。頁の HTML に埋め込まれた FixedClusterUri（`wabi-…-redirect`）から、
- * 頁の script（getAPIMUrl）と同じ規則で `-redirect` と `global-` を外して `-api` を足す。cluster は固定せず、取るたびに頁から決める。
- */
 export function apiOriginFromCluster(clusterUri: string): string {
   const url = new URL(clusterUri)
   const labels = url.hostname.split('.')
@@ -41,7 +29,6 @@ export function apiOriginFromCluster(clusterUri: string): string {
   return `${url.protocol}//${labels.join('.')}`
 }
 
-/** 一時的な失敗（接続・429・5xx）だけ試し直す。それ以外の HTTP の失敗はすぐ返す。 */
 async function request(url: string, init: RequestInit): Promise<Response> {
   let last: unknown
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
@@ -92,7 +79,6 @@ async function loadModel(reportUrl: string) {
   return { context, model, tables }
 }
 
-/** レポートのデータモデルの表と、その列・measure。取得の宣言を決めるための調査用。 */
 export async function listTables(reportUrl: string): Promise<PowerBiTable[]> {
   return (await loadModel(reportUrl)).tables
 }
@@ -102,7 +88,6 @@ type Row = { S?: Schema[]; C?: unknown[]; R?: number | string; 'Ø'?: number | s
 export type DataShape = { IC?: boolean; ValueDicts?: Record<string, string[]>; PH?: { DM0?: Row[] }[] }
 export type Cell = string | number | boolean | null
 
-/** DSR（圧縮した結果）を行に戻す。R は直前の行と同じ列、Ø は null の列の bitmask（列の数が 32 を超えるので BigInt）、C は残りの列の値を順に並べたもの。 */
 export function decodeDataShape(shape: DataShape): Cell[][] {
   if (shape.IC !== true) throw new Error('Power BI returned an incomplete result')
   const rows = shape.PH?.[0]?.DM0 ?? []
@@ -127,7 +112,6 @@ export function decodeDataShape(shape: DataShape): Cell[][] {
         return text
       }
       if (raw === null || typeof raw === 'boolean') return raw
-      // 数は number、64bit 整数・小数は `123L`・`1.5M` のような文字で来ることがある。日時（T=7）は epoch ms
       if (typeof raw === 'number') return column.T === 7 ? new Date(raw).toISOString() : raw
       const text = String(raw)
       const numeric = column.T !== 1 ? text.match(/^(-?\d+(?:\.\d+)?)[LMD]$/) : null
@@ -152,7 +136,6 @@ function compareCells(a: Cell, b: Cell): number {
 
 const needsQuote = /[",\r\n]/
 
-/** RFC 4180。UTF-8・LF・ヘッダ行あり・末尾も LF。null は空、値の中の改行は LF にそろえる。 */
 export function toCsv(columns: string[], rows: Cell[][]): string {
   const field = (cell: Cell) => {
     const text = cell === null ? '' : String(cell).replace(/\r\n?/g, '\n')
@@ -183,10 +166,6 @@ export function buildQuery(model: { id: number; dbName: string }, table: string,
   }
 }
 
-/**
- * 宣言した表・列を問い合わせて CSV にする。列が表に無い（年度で列名が変わった、measure だった）ときと、
- * 並びの列が行を一意に決めない（同じ値の行が1行にまとめられて返る）ときは止める。
- */
 export async function fetchPowerBiCsv(reportUrl: string, acquisition: PowerBiAcquisition): Promise<PowerBiCsv> {
   const { context, model, tables } = await loadModel(reportUrl)
   const table = tables.find(candidate => candidate.name === acquisition.table)

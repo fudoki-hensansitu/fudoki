@@ -1,4 +1,3 @@
-"""Compare saved enterprise raw to independent XML observations and printed totals."""
 import argparse, collections, hashlib, json, re
 from pathlib import Path
 import duckdb
@@ -15,7 +14,6 @@ def read(path):
     return rows
 
 def detail_rows(table, candidate):
-    """Read the saved pair and project its explicit links for the XML comparison."""
     saved = {}
     for kind in ('nodes', 'amounts'):
         receipt = table[kind]
@@ -108,7 +106,6 @@ def validate(origin, manifest, candidate, out, pdf):
             for row,section in zip(rows,[s for s in sections for _ in (s['remarks'] or [None])],strict=False):
                 y=section['y']/1.5
                 if not row['原典位置_上端']-2<=y<=row['原典位置_下端']+2:issues.append({'kind':'原典位置','table':ident,'page':section['page'],'source_y':y})
-            # Read raw anew by each complete original path. Repeated parents must agree before a single value can be used.
             def group(columns,value):
                 grouped=collections.defaultdict(list)
                 for row in rows:grouped[tuple(row[k] for k in columns)].append(row)
@@ -149,7 +146,6 @@ def validate(origin, manifest, candidate, out, pdf):
                 repeated={row['区分_款_'+column] for row in rows}
                 if len(repeated)!=1:issues.append({'kind':'反復款不一致','table':ident,'column':column})
                 equal('項→款('+column+')',[parent['区分']],amount(value),sum(amount(row[column]) for row in rows),parent['page'])
-            # Each row's printed budget subtotal and remainder are independent checks.
             saved_parent={'区分':rows[0]['区分_款'],'page':parent['page'],**{k:rows[0]['区分_款_'+k] for k in parent if k not in ('区分','page','y')}}
             saved_children=[{**r,'区分':r['区分_項'],'page':r['物理頁']} for r in rows]
             for row in [saved_parent,*saved_children]:

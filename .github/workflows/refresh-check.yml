@@ -1,17 +1,6 @@
 name: refresh-check
-# Compares every stored table whose fingerprint is stale with a fresh conversion (ADR 0051).
-# A pull request no longer stops on a stale fingerprint; this run finds a table that a shared-code change altered.
-# On main a second, short job rewrites the fingerprints of unchanged tables in the receipts list in R2, so stale
-# fingerprints do not pile up (no pull request: the receipts are not in Git). It shares the store's concurrency;
-# the long comparison does not. On another branch the run only compares.
-# A table that differs is reported; a manual run on main with `accept` stores it as re-converted and syncs
-# its jurisdictions to D1 (no Git change brings them to the build).
-# The daily run on main ends by starting a full sync-d1 (no jurisdictions). It publishes the shared changes
-# (common seeds, dbt models, build code) that a push to main does not sync (ADR 0040).
 on:
   schedule:
-    # Every day at 18:00 UTC (03:00 JST the next day), so a shared-code change that altered a table
-    # shows up the next morning. Daily runs also keep the observation cache (evicted after 7 days without access).
     - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:
@@ -51,16 +40,10 @@ jobs:
             sleep "$wait"
           done
           exit 1
-      # Some scan tables read clipped words with mutool (generic/patterns/components/clipped_words.py).
       - run: mise install conda:mupdf@1.28.6
-      # The stored tables to compare with, from the bundle main's sync job keeps in R2 (one read instead of one
-      # per table). Whatever it lacks is fetched one by one.
       - run: bun run --cwd pipeline ingestion:bundle restore tables
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # Page words read from the PDFs: the slow part of a cold run. A new key each run keeps the cache fresh.
-      # The words depend on the Poppler pinned in mise.toml but are cached without its version
-      # (ingestion/lib/poppler.py), so the key carries mise.toml and a Poppler change starts empty.
       - uses: actions/cache/restore@v6
         with:
           path: pipeline/.cache/generic-observation
@@ -71,8 +54,6 @@ jobs:
       - id: refresh
         run: bun run --cwd pipeline ingestion:refresh --remote ${{ github.ref != 'refs/heads/main' && '--dry-run' || '--defer-write' }} ${{ inputs.all && '--all' || '' }} ${{ inputs.accept && '--accept' || '' }} --output "$RUNNER_TEMP/refresh/report.json"
         env:
-          # Reads R2; an accepted table is uploaded at its content-sha key (no stored table is overwritten).
-          # The receipts are written by the write job below.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - if: always()
         uses: actions/cache/save@v6
@@ -116,7 +97,6 @@ jobs:
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # The receipts list is written by one job at a time (sync-d1's store shares this group).
     concurrency:
       group: ingestion-store
       cancel-in-progress: false
@@ -151,8 +131,6 @@ jobs:
           echo "jurisdictions=$(echo "$result" | jq -r '.accepted_jurisdictions | join(" ")')" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # 毎日の定期は全件を同期する（push では流さない共通の変更を出す。置き直した自治体もこれに含まれる）。
-      # 手動の実行は置き直した自治体だけを同期する
       - if: ${{ !cancelled() && (github.event_name == 'schedule' || steps.apply.outputs.jurisdictions != '') }}
         name: D1 へ同期する
         env:

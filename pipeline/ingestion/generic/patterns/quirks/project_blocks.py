@@ -1,27 +1,3 @@
-"""Document quirk: under each 目 the statement prints its 事業 again as blocks (`project_blocks`, 133035 当初予算).
-
-The 目 row carries the 目's amounts, its 節 (区分・金額) and, in the 説明, the list of its 事業 with their amounts
-(`(1)文書管理費 18,938`). Below it, each 事業 opens with a heading row in the 目 column (`(1)文書管理費`, ruled across the
-frame), then a row with the 事業's amounts and its 節 again, the names of the 財源 printed over the amount columns
-(`(諸)複写代`), and the 説明 of the 事業 item by item (`1 消耗品費 7,700`). The block runs on over pages until the next 目,
-事業 or 項 total (`合計`).
-
-The words are rearranged before the tree is built (`arrange`), so that the 説明 holds each 事業 with its own items:
-
-- the 目 column is read as one band: the rule its body draws a little right of its left edge (the 事業 headings stand
-  right of it, the 目 rows cross it) is taken out before the columns are read (`join_subject`), so a 目's code does not
-  stand alone in a band of its own (it would be read as an amount the page before carries over);
-- the 事業 list of the 目 row's 説明 is left out where blocks follow (総括): each block's heading is that 事業;
-- a block's heading moves into the 説明, its 本年度 amount (the first figure of the row under it) with it; the rest of
-  that row and the block's 節 are left out (経費内訳: the 目 row holds the 目's amounts and 節, the block's are those
-  of one 事業), and so are the names of the 財源 over the amount columns (財源内訳);
-- the block's 説明 items stay where they are printed, under the heading moved left of them;
-- the row closing each 項 (`合計`) is left out (総括): it adds up the 項's 目 again, and as a row named 合計 it would be
-  taken for the account's 歳出合計.
-
-Every word left out is returned with its kind and reason, and its digits become excluded regions of the coverage check.
-The heading keeps the place where it is printed; the amount is read on the heading's line at the right end of the 説明 and
-keeps the place where it is printed for the coverage check. A 目 with no block keeps its 説明 as printed."""
 import re
 
 SCOPE = 'document'
@@ -50,7 +26,6 @@ def _role(band) -> str | None:
 
 
 def join_subject(pages: list) -> list:
-    """The pages without the rules a 目 column draws inside it below its header cell (`目(事業)`)."""
     from dataclasses import replace
     result = []
     for page in pages:
@@ -102,12 +77,11 @@ FUNDS = ('財源内訳', '事業ごとの欄の金額の上に印字した財源
 
 
 def arrange(logicals: list) -> tuple[list, list[tuple]]:
-    """The logical pages rearranged, and the glyphs left out as (glyph, kind, reason)."""
     from ingestion.generic.layout import normalize, text
     from ingestion.generic.patterns.layout.running_titles import Carried
     left_out: dict[int, tuple] = {}
     moved: list[tuple] = []
-    summary: list = []  # the 説明 words of the open 目's row, left out once a block follows
+    summary: list = []
     in_block = pending = False
     heading = None
 
@@ -129,7 +103,6 @@ def arrange(logicals: list) -> tuple[list, list[tuple]]:
                 if not in_block:
                     leave(summary, SUMMARY)
                 summary, in_block, pending = [], True, True
-                # A heading longer than the 目 column runs on over the rule into the next column (`(1)一般管理` `費`).
                 heading = sorted(roles['subject'] + others, key=lambda g: g.x0)
                 leave(heading, ('', ''))
                 continue
@@ -149,8 +122,6 @@ def arrange(logicals: list) -> tuple[list, list[tuple]]:
             if pending and explain is not None and amounts:
                 top, bottom = min(g.y0 for g in heading), max(g.y1 for g in heading)
                 first = amounts[0]
-                # Read at the right end of the 説明, where its amounts stand: a heading that runs on over the amount
-                # columns (`(1)コミュ` `ニティセンタ` `ー運営費`) would otherwise take it into its name.
                 width = first.x1 - first.x0
                 carried = Carried(first.text, explain.x1 - width - 1, top, explain.x1 - 1, bottom, first.page, first.offset,
                                   printed=first.original)
