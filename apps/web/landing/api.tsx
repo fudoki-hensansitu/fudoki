@@ -19,15 +19,24 @@ const HANDOFF = `${MCP_URL} を MCP サーバーとして追加して`
 const fillButton = 'inline-flex items-center gap-2 rounded-full bg-brand-fill px-6 py-3 text-base font-medium text-brand-fill-foreground transition-colors duration-150 hover:bg-brand-fill-hover motion-reduce:transition-none'
 const textLink = 'inline-flex items-center gap-1 text-base font-medium text-primary underline-offset-4 hover:underline'
 
-/** 写せる1行。押すと中身をクリップボードに写し、少しの間だけ印を変える */
+/** 写せる1行。押すと中身をクリップボードに写し、少しの間だけ印を変える。写せない環境では中身を選んだ状態にして、手で写すよう伝える */
 function CopyLine({ text, prompt, wrap, className }: { text: string; prompt?: string; wrap?: boolean; className?: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle')
+  const codeRef = React.useRef<HTMLElement>(null)
   const copy = () => {
-    void navigator.clipboard?.writeText(text).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    }, () => {})
+    const done = () => {
+      setState('copied')
+      setTimeout(() => setState('idle'), 1500)
+    }
+    const fail = () => {
+      const code = codeRef.current
+      if (code) window.getSelection()?.selectAllChildren(code)
+      setState('failed')
+    }
+    if (!navigator.clipboard) return fail()
+    navigator.clipboard.writeText(text).then(done, fail)
   }
+  const label = state === 'copied' ? '写しました' : state === 'failed' ? '写せませんでした' : '写す'
   return (
     <div className={cn('flex items-center gap-3 rounded-2xl bg-background py-2 pr-2 pl-4 text-left text-foreground shadow-(--shadow-pill)', className)}>
       {prompt && (
@@ -36,10 +45,21 @@ function CopyLine({ text, prompt, wrap, className }: { text: string; prompt?: st
         </span>
       )}
       {/* 文の1行は折り返して全部見せ、コマンドは1行のまま横に送る（送れるようにキーボードでも触れる） */}
-      {wrap ? <code className="min-w-0 flex-1 font-mono text-sm break-all">{text}</code> : <code tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{text}</code>}
-      <button type="button" onClick={copy} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-card hover:text-foreground motion-reduce:transition-none" aria-label={copied ? '写しました' : '写す'}>
-        {copied ? <CheckIcon className="size-5 text-primary" aria-hidden="true" /> : <CopyIcon className="size-5" aria-hidden="true" />}
+      {wrap ? (
+        <code ref={codeRef} className="min-w-0 flex-1 font-mono text-sm break-all">
+          {text}
+        </code>
+      ) : (
+        <code ref={codeRef} tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">
+          {text}
+        </code>
+      )}
+      <button type="button" onClick={copy} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-card hover:text-foreground motion-reduce:transition-none" aria-label={label}>
+        {state === 'copied' ? <CheckIcon className="size-5 text-primary" aria-hidden="true" /> : <CopyIcon className="size-5" aria-hidden="true" />}
       </button>
+      <span role="status" className="sr-only">
+        {state === 'copied' ? '写しました' : state === 'failed' ? '写せませんでした。選んだ文字を手で写してください' : ''}
+      </span>
     </div>
   )
 }
@@ -53,12 +73,12 @@ const RECORDS = [
   { name: '事業評価', note: '評価シート・指標' },
   { name: '会議録', note: '本会議・委員会' },
   { name: '議員', note: '会議録から' },
-  { name: '自治体', note: 'コード・収録範囲' },
+  { name: '自治体', note: '名前・コード' },
 ] as const
 
 /** tool を選んで答えるまでの3つの段。tool の名前は apps/api の MCP の tool のまま */
 const STEPS = [
-  { title: '探す', tool: 'list_jurisdictions()', value: '6桁のコード', note: '名前から、収録の範囲まで' },
+  { title: '探す', tool: 'list_jurisdictions()', value: '6桁のコード', note: 'まちの名前を、どの tool も使うコードに' },
   { title: '引く', tool: 'search_expenditure_subjects()', value: '金額の大きい順', note: 'どのまちも同じ問い合わせ' },
   { title: '添える', tool: 'get_expenditure_line()', value: '資料の頁', note: '金額が印字された頁まで' },
 ] as const
