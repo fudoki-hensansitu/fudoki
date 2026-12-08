@@ -1,4 +1,4 @@
-// 出典の1頁の文字を、D1 の表 source_page_text（pipeline の marts、docs/prd/page-words/dd.md）から読む。
+// 出典の1頁の文字を、D1 の表 source_page_text（pipeline の marts）から読む。
 // HTTP の route・MCP には載せず、web のアシスタントが内部の RPC（source-pages-entrypoint.ts）から呼ぶだけ。
 // 出典の利用条件が無断の転載を禁じるため、本文は公開の REST・MCP には返さない。この表を読むモジュールはここだけにする（source-pages.test.ts）。
 import { z } from 'zod'

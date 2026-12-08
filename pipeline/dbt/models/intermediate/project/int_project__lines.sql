@@ -1,6 +1,6 @@
 -- 事業の行（内訳の breakdown が「事業」の行）と、それを資料をまたいで引く鍵。
 -- 鍵は自治体・年度・資料区分・会計・款・項・目と、枝の根からの名前の並び（path）。事業ID はこの鍵から作る
--- （int_project__line_ids、docs/prd/jurisdiction-page-data/project-domain-model.md の「事業を作る」）。
+-- （int_project__line_ids、ingestion/project/link_projects.py）。
 -- 同じ親の下に同じ名前が複数あるときは、印字の順（出典・頁・上端・行）で2つ目から `#2` のように番号を付ける。
 -- print_order は資料の中の印字の順（同じ年度の当初予算と決算の行を、名前の並びが同じときに印字の順で結ぶのに使う）。
 -- 内訳の分け方を「事業」と宣言した自治体はすべて対象にする。

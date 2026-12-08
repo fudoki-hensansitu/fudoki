@@ -1,4 +1,4 @@
-// 事業の集約（docs/prd/jurisdiction-page-data/project-domain-model.md）: 予算書の事業の行を1つずつ事業にし、年度をまたいでつないだ木。
+// 事業の集約: 予算書の事業の行を1つずつ事業にし、年度をまたいでつないだ木。
 // 守ること: 1つの年度に事業の金額は1つ。1つの内訳は高々1つの事業の年度に入る。金額は事業の木で足さず、資料ごとに末端の内訳を足す。
 import { z } from 'zod'
 import { FiscalYear, JurisdictionCode } from '../shared/domain'

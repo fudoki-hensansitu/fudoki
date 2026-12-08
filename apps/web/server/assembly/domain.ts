@@ -1,5 +1,5 @@
 // 議会の論点: 1つの自治体の議会の論点（ベクトルの近い議員の区間の束）と、それを読んだ傾向。
-// 論点は scripts/assembly-topics/topics.py と手元の AI が書き、傾向は同梱の JSON（trends/）。設計は docs/prd/assembly-topics/dd.md。
+// 論点は scripts/assembly-topics/topics.py と手元の AI が書き、傾向は同梱の JSON（trends/）。
 
 export type YearShare = {
   fiscal_year: number

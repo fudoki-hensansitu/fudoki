@@ -142,7 +142,7 @@ def document_key(spec: dict) -> tuple:
 def load_document(documents: dict, spec: dict, candidate: Path | None, *, receipts: dict[str, dict],
                   skipped: list[str] | None = None, left_tables: set | None = None) -> dict:
     """The manifest of the spec with its tables: a candidate's own, or the receipts list's
-    (docs/prd/ingestion-receipts/dd.md). A declared table the list lacks was never stored (a new table whose
+    in R2. A declared table the list lacks was never stored (a new table whose
     store failed or has not run): it is left out, and D1 holds no rows of it, so the sync deletes nothing. A table
     stored under another declaration (its new declaration merged, its store failed) stops the build: leaving it
     out would delete its rows from D1, and reading it would label it with the new declaration's originals."""

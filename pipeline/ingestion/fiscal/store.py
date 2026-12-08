@@ -1,5 +1,4 @@
-"""Convert the manifests changed since a commit with main's code and store the tables that pass the save gate
-(docs/prd/ingestion-receipts/dd.md, stage 3).
+"""Convert the manifests changed since a commit with main's code and store the tables that pass the save gate.
 
 A saved manifest declares its conversions; the tables are in R2 and the receipts list (`fiscal/ingestion/
 receipts.json`) points at them. After merge, the conversions of a changed manifest whose tables the list lacks

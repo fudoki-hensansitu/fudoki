@@ -96,7 +96,7 @@ TABLE_ORDER = ['jurisdiction',
                'evaluation', 'evaluation_origin', 'evaluation_sheet', 'evaluation_indicator', 'evaluation_indicator_value',
                'project', 'project_year',
                'evaluation_sheet_project', 'source_page_text']
-# 集約ごとの作り直し（docs/prd/aggregate-api/dd.md）より前の表。新しい Worker の deploy を確かめてから --drop-legacy で消す
+# 集約ごとの作り直しより前の表。新しい Worker の deploy を確かめてから --drop-legacy で消す
 LEGACY_TABLES = ['fiscal_expenditure_subject', 'fiscal_expenditure_detail', 'fiscal_expenditure_location',
                  'fiscal_coverage', 'project_origin', 'project_evaluation_sheet', 'project_evaluation_indicator',
                  'project_evaluation_indicator_value', 'project_evaluation_result', 'project_budget_initiative',
@@ -106,7 +106,7 @@ LEGACY_TABLES = ['fiscal_expenditure_subject', 'fiscal_expenditure_detail', 'fis
                  'population_origin', 'population',
                  # 予算案のプレス発表は消した
                  'budget_proposal', 'budget_proposal_origin', 'budget_measure',
-                 # 歳出・歳入で共有する fiscal_origin へ改名した（docs/prd/fiscal-revenue/dd.md）
+                 # 歳出・歳入で共有する fiscal_origin へ改名した
                  'expenditure_origin']
 
 Table = dict  # contract.load() の1表
