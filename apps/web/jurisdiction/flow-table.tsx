@@ -1,5 +1,5 @@
 // お金の流れの表（shadcn の data table）。款 → 項 → 目 → 節を入れ子の行にし、行を押すと子を開け閉めする。データにある段まで（款だけのまちは款だけ）。
-// 歳出と歳入は別の表で、それぞれ名前で探せる（探す語は呼ぶ側が URL に持つ）。探している間は、当てはまる行とその親だけを開いて出す。
+// 歳入と歳出は別の表で（歳入→歳出の順）、それぞれ名前で探せる（探す語は呼ぶ側が URL に持つ）。探している間は、当てはまる行とその親だけを開いて出す。
 // 金額は API が返した円をそのまま出し、割合はその歳出・歳入の総額に占める割合だけを画面で求める
 // 金額の見出しを押すと、同じ親の中で金額の多い順→少ない順→出典の順に並べ替える。金額未記載の行はいつも後ろに置く
 import * as React from 'react'
@@ -250,7 +250,7 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
 
 export type FlowQuery = { expenditure: string; revenue: string }
 
-/** 歳出の表と、あれば一般会計の歳入の表。total は歳出の総額。探す語は歳出・歳入で別に持つ */
+/** あれば一般会計の歳入の表と、歳出の表（入る→使うの順）。total は歳出の総額。探す語は歳出・歳入で別に持つ */
 export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSetsu, project }: {
   flows: Drill[] | undefined
   revenue?: Drill[]
@@ -281,8 +281,8 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
   const revenueTotal = (revenue ?? []).reduce((s, d) => s + (d.kan.amountMissing ? 0 : d.kan.yen), 0)
   return (
     <div className="flex flex-col gap-8">
-      <Section title="歳出" drills={flows} total={total} query={query.expenditure} onQuery={(q) => onQuery('expenditure', q)} onSetsu={onSetsu} project={project} />
       {revenue?.length ? <Section title="歳入" drills={revenue} total={revenueTotal} query={query.revenue} onQuery={(q) => onQuery('revenue', q)} /> : null}
+      <Section title="歳出" drills={flows} total={total} query={query.expenditure} onQuery={(q) => onQuery('expenditure', q)} onSetsu={onSetsu} project={project} />
     </div>
   )
 }
