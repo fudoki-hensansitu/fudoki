@@ -1,4 +1,3 @@
-// GET /manifest.webmanifest: ホーム画面に追加するときの名前・色・アイコン（pwa.ts）
 import { defineHandler } from 'void'
 import { MANIFEST } from '../pwa'
 

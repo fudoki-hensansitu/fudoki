@@ -1,19 +1,13 @@
-"""Document quirk: the 款・項・目 print in one column of nested boxes, each level's box drawn a few points right of its
-parent's (小笠原村 R5 当初予算). OCR boxes a line up to 2pt off its print, while the names start only 2pt apart: where
-a line starts tells no level. The box tells it: a word of the frame's first column starts where the innermost box
-around it starts, so a 項 starts at its box's rule and a 目 at its own, 5–6pt apart."""
 from dataclasses import replace
 
 SCOPE = 'document'
 OPTIONS = {'const': True}
-PAD = 1.5  # pt right of the box's rule
-COLUMN = .8  # a column's rule runs from the frame's top at least this share of the longest rule
+PAD = 1.5
+COLUMN = .8
 
 
 def snap(words: list, verticals) -> list:
     longest = max((v.end - v.start for v in verticals), default=0)
-    # A box opened on the page before runs down the whole page as well: a column's rule starts at the frame's top,
-    # a box's below the heading of its level.
     long = [v for v in verticals if v.end - v.start >= COLUMN * longest]
     top = min((v.start for v in long), default=0)
     columns = sorted((v for v in long if v.start <= top + 3), key=lambda v: v.position)

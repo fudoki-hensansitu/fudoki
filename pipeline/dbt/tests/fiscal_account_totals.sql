@@ -1,22 +1,8 @@
--- Per account, the subject-level sums must agree: moku sums equal kan sums, and for
--- accounts without moku nodes (132012介護・後期高齢者) kou sums equal kan sums.
--- Printed account totals do not exist as nodes in these tables, so the kan sum is
--- the account total. Compare one axis only; mixing axes double-counts.
--- A division table (所属, ADR 0030) may print its share of a 項 with no 目 under it
--- (281000 福祉局の2款1項 総務費): at the moku level that share counts as itself.
--- A 款 or 項 whose children the original does not all print (132012's 主要な施策の成果報告書 skips the 項 of no
--- major measure) is declared in the layout file (`source_inconsistencies`); what its children still lack in the
--- assembled tree is taken off the level above the missing children. Only a printed value larger than its children
--- (a gap of printed - children > 0) is absorbed here; `fiscal_serving_totals` reads the same
--- declarations with the same conditions (sign and axis), so both tests pass or fail on the same declaration.
 with settlement_nodes as (
     select * from {{ ref('int_fiscal__expenditure_nodes') }} where document_kind = 'settlement' and is_subject
 ), child_sums as (
     select parent_node_id as node_id, sum(amount_yen) as amount from settlement_nodes group by 1
 ), declared_gaps as (
-    -- The gap absorbed is what the assembled tree still lacks under the declared parent, not the declared
-    -- difference: a declaration also covers a parent whose children continue in the next volume or page
-    -- (131211 2024, 132241 2020: `continued_rows` puts them back under the same parent), and those add up.
     select n.jurisdiction_code, n.fiscal_year, n.account_name,
         sum(n.amount_yen - coalesce(c.amount, 0)) filter (where n.node_kind = '款') as kan_gap,
         sum(n.amount_yen - coalesce(c.amount, 0)) as moku_gap

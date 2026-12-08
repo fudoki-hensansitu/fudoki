@@ -40,7 +40,6 @@ for (const root of ['apps', 'packages'])
         target = name.startsWith('.')
           ? relative(REPO, resolve(dirname(path), name))
           : name
-      // 例外は dbt の yml だけ。D1 の表の契約は yml だけが持ち、api が build のときに読む（ADR 0058）
       if (
         root === 'apps' &&
         target.startsWith('pipeline/') &&
@@ -60,9 +59,6 @@ for (const root of ['apps', 'packages'])
         )
     }
   }
-// web はホーム・紹介と AI との会話、自治体のページを配る。データ（D1・R2・KV など）の binding は持たせず、データは apps/api に Service Binding で聞く。
-// 許すのは Workers AI・Service Binding・流量・利用状況の記録と、binding でない Worker の設定だけ。文字列の var は worker.vars、secret は Worker 側に置く
-// 例外として、web 自身のデータ（AI との会話の保存と、外部サービスから引く参照データ。認証を足したら利用者も）の D1（binding DB・本番は fudoki-web、preview は fudoki-web-preview）を持てる。風土記のデータの D1 ではなく、それ以外の binding 名は許さない。KV は ISR の写し（ISR_CACHE）だけ
 const WEB_BINDING_KEYS = ['ai', 'services', 'ratelimits', 'analytics_engine_datasets']
 const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'd1_databases', 'kv_namespaces', ...WEB_BINDING_KEYS])
 const WEB_WORKER_KEYS = new Set(['compatibility_date', 'vars'])
@@ -75,17 +71,14 @@ for (const key of Object.keys(webConfig.cloudflare ?? {}))
 for (const d1 of (webConfig.cloudflare?.d1_databases as { binding?: string; database_name?: string }[] | undefined) ?? [])
   if (d1.binding !== 'DB' || !['fudoki-web', 'fudoki-web-preview'].includes(d1.database_name ?? ''))
     throw new Error(`Public web must not bind data: web (cloudflare.d1_databases.${d1.binding})`)
-// KV は ISR の写しを置く ISR_CACHE だけを許す（Void が描いた応答だけが入り、風土記のデータは入れない）
 for (const kv of (webConfig.cloudflare?.kv_namespaces as { binding?: string }[] | undefined) ?? [])
   if (kv.binding !== 'ISR_CACHE') throw new Error(`Public web must not bind data: web (cloudflare.kv_namespaces.${kv.binding})`)
 for (const key of Object.keys(webConfig.worker ?? {}))
   if (!WEB_WORKER_KEYS.has(key))
     throw new Error(`Public web must not bind data: web (worker.${key})`)
-// api は出典（非公開 R2 の fudoki-inputs）に触れない。元の PDF は公式の URL から中継し、頁の文字は D1 から読む（docs/prd/page-words/dd.md）
 const apiConfig = await readFile(join(REPO, 'apps', 'api', 'cloudflare.config.ts'), 'utf8')
 if (/\bbindings\.r2\s*\(/.test(apiConfig))
   throw new Error('Public api must not bind R2 (source PDFs stay in the private bucket)')
-// docs は静的ファイルだけを配る。Worker のコードも binding（D1 などのデータ）も持たせない
 const docsConfig = await readFile(
   join(REPO, 'apps', 'docs', 'cloudflare.config.ts'),
   'utf8'

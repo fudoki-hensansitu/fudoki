@@ -1,11 +1,3 @@
-"""Printed-digit coverage: every printed digit in scope is an amount row or a known non-amount.
-
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table, so it is
-left out of the converters' fingerprint and tightening it does not stale a saved table. Run
-``ingestion:verify`` against the saved tables after making it stricter. The helpers that
-annotations and the table builders share (word access, notation patterns, exclusion matching) stay in
-``node_tables``; this module reads them from there.
-"""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -24,51 +16,30 @@ def _word_digits(text):
     return re.sub(r'[^0-9]', '', unicodedata.normalize('NFKC', str(text)))
 
 
-# Printed control totals. Every settlement prints its aggregate total row; the
-# adopted tables keep it as an observation, not as amount rows, and every
-# converter asserts its shape. Digits sharing the total row's baseline are
-# classified as control totals, counted visibly, never silently passed.
-# A table reads one direction's pages (`run_pages`), so a revenue table's scope prints only 歳入合計.
 TOTAL_LABELS = frozenset({'歳出合計', '歳出総計', '歳入合計', '歳入総計'})
 
 
-# A glued percent sign is never an adopted amount: converters keep rates as
-# text or drop them, and parse_amount rejects suffixed values. Bare 円 glue is
-# excluded: 円-suffixed prints are adopted amounts and must join their row.
 PERCENT_WORD = re.compile(r'[△▲\-－―—]?[0-9][0-9,\.]*[％%]|[(（][0-9][0-9,\.]*[％%][)）]')
 
 
-# A digit-leading word glued to non-amount characters (codes and counters:
-# １０款, １管, 11役, 1報, 1項). 円 glue is excluded (adopted amounts join
-# their row); dots and brackets are excluded (versions, decimals, annotations).
 CODE_WORD = re.compile(r'[0-9０-９]+[^0-9０-９,△▲\-－―—\.\(\)（）<>＜＞％%円]+')
 
 
-# A price per unit (`12,300円×延 8人`, the count set apart as its own word) is no amount, whatever Jev reads in a
-# word Poppler cut from it (`12,30`): it is explained outright, like a document number.
 UNIT_PRICE_WORDS = re.compile(r'[0-9][0-9,]*円×延?')
 QUANTITY_PHRASE = re.compile(
     r'(?:[^0-9円]|[0-9][0-9,]*(?:人|名|件|食|回|日|個|台|戸|世帯|本|床|箇所|校|番|丁目|歳|か月|カ月|ヶ月|ヵ月|号|基|m2|㎡|km|m|ｍ|年|月|路線|園|冊|区画|泊))+'
-    # an era-year range (`平成12～令和5年度`) and a unit price counted in people (`10,000円延113,835人`,
-    # `12,300円×延 8人`)
     r'|(?:令和|平成|昭和|大正|明治)[0-9]+[～〜~](?:令和|平成|昭和)?[0-9]+年度?[^0-9円]*'
     r'|[0-9][0-9,]*円(?:×?延|×)?[0-9][0-9,]*(?:人|名|件|回|日|個|台|戸|世帯|本|冊|校|園)'
     r'|' + UNIT_PRICE_WORDS.pattern)
 
 
-# A date in an era's short form (`10. 5. 5から流用`: 令和 left out) opening a transfer remark. The words come without
-# their dots (`10` `5` `5から流用`), so the date is the digits that lead into `から流用`.
 ABBREVIATED_DATE = re.compile(r'[0-9]{2,6}(?:から|より)(?:流用|充用)[^0-9円]*')
-# A date with the era's initial (`(R7.3.31)`: 令和7年3月31日, the day a count in a remark is taken).
 ERA_INITIAL_DATE = re.compile(r'[(（]?[RHS][0-9]{1,2}[.．](?:0?[1-9]|1[0-2])[.．](?:0?[1-9]|[12][0-9]|3[01])[)）]?')
 
 
-# A resolution number dated by the fiscal year and set off from its body by a middle dot
-# (`令和4年度議案第66号・区議会議決`, 131181) reads like DOCUMENT_NUMBER.
 FISCAL_YEAR_DOCUMENT_NUMBER = re.compile(
     DOCUMENT_NUMBER.pattern.replace('[0-9]+年)', '[0-9]+年度?)')
     .replace('(?:議案)?(?:(?:市|区|町|村)?議会議決', '[・．.、,]?(?:議案)?(?:(?:市|区|町|村)?議会議決'))
-# The derivation above silently does nothing if DOCUMENT_NUMBER is reworded; fail at import instead.
 assert FISCAL_YEAR_DOCUMENT_NUMBER.pattern != DOCUMENT_NUMBER.pattern and '年度?)' in FISCAL_YEAR_DOCUMENT_NUMBER.pattern \
     and "[・．.、,]?(?:議案)?(?:(?:市|区|町|村)?議会議決" in FISCAL_YEAR_DOCUMENT_NUMBER.pattern
 
@@ -76,10 +47,6 @@ assert FISCAL_YEAR_DOCUMENT_NUMBER.pattern != DOCUMENT_NUMBER.pattern and '年�
 ORDINAL_PHRASE = re.compile(r'(?:[^0-9,円]|第[0-9]+(?:款|項|目|節|条|土曜日|ブロック|期|農園?)|[0-9]+ブロック|同[款項目節][0-9]+)+')
 
 
-# Bare folios live in the footer strip. All processed PDFs are ~842pt tall
-# with body bottoms at or below 800 (converters read body bands only, and no
-# adopted amount prints with top > 795); a bare integer below the strip is an
-# amount or a code, never a folio. Revisit if a taller page scope arrives.
 FOOTER_TOP = 795.0
 
 
@@ -87,37 +54,25 @@ LEVEL_MARKS = ('款', '項', '目', '節')
 
 
 def _level_marks(code, level):
-    """A subject's own code printed with its level mark: 1項, 第1項, （目）2."""
     if not code or level not in LEVEL_MARKS:
         return ()
     return (f'{code}{level}', f'第{code}{level}', f'({level}){code}')
 
 
-# An amount-shaped token is never a label, even inside a node box and even
-# when it substrings the name: grouping separators, 円 glue and leading
-# signs mark prints, while bare codes stay label-eligible.
 def _amount_shaped(key):
     return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|[△▲\-－―—][0-9]', key))
 
 
 def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_baselines):
-    """Confirm unlabeled totals using direct siblings in one adopted tree.
-
-    An unlabeled row requires two independent nonzero columns, after all
-    their siblings. An explicit total label still requires the exact
-    sum, including zero. Match each column's complete print; a lone zero cannot establish a total.
-    """
     baselines = defaultdict(list)
     total_labels = defaultdict(list)
-    originals = {}  # (page, the amount's part of a word) → the whole word's box
+    originals = {}
     for raw in words:
         page, box, text = _coverage_word(raw)
         if _word_key(text) in ('計', '合計', '小計') or _word_key(text) in TOTAL_LABELS:
             total_labels[page, round(box[1])].append(box)
         glued = re.fullmatch(r'([0-9,△▲\-－―—]+)(明許|事故|逓次)', _word_key(text))
         if glued and (page, round(box[1])) in candidate_baselines:
-            # A carried-over kind word printed against the amount before it (`4,402,4` `83,956明許`, 132250 R5 決算書):
-            # the amount's part of the word, a half-width character half a full-width one's width (`layout._width`).
             width = lambda chars: sum(.5 if ord(c) < 128 else 1.0 for c in chars)
             share = width(text[:text.rfind(glued[2])]) / width(text)
             part = (box[0], box[1], box[0] + (box[2] - box[0]) * share, box[3])
@@ -127,9 +82,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
             baselines[page, round(box[1])].append((box, text))
 
     def labels_on(page, y):
-        # A 計 printed in a larger face starts a little above its amount (`計` 366.5, `1,968,268,271` 368.9).
-        # It starts at most 4pt above the amount's top and no lower, and reaches down past that top: the label
-        # of the row above ends above it.
         return [box for offset in range(-4, 3) for box in total_labels.get((page, y + offset), ())
                 if box[3] > y + 4]
 
@@ -149,9 +101,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
             siblings[identity].append(amount)
             amount_lookup[amount['node_key'], amount['header_path'], amount['unit_text']].append(amount)
             parent_amounts[amount['node_key'], amount['unit_text']].append(amount)
-        # Missing zero leaf cells have no amount rows. As in check_tree,
-        # their contribution is zero, but only an explicit 計 row may verify
-        # the zero and the header must exist on this same axis/level.
         node_groups = defaultdict(list)
         headers = defaultdict(set)
         for node in table.nodes:
@@ -181,8 +130,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
             if len(pages) > 1:
                 groups.extend(((*identity[:-2], 'page', page, *identity[-2:]), values)
                               for page, values in pages.items())
-        # Multiple printed subtables can share one parent. Their explicit
-        # 計 rows delimit the sibling segments; keep each header independent.
         for identity, amounts in siblings.items():
             for page in {a['physical_page'] for a in amounts}:
                 values = [a for a in amounts if a['physical_page'] == page]
@@ -246,8 +193,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
                     if not runs or part[0][0] - runs[-1][-1][0][2] > 12:
                         runs.append([])
                     runs[-1].append(part)
-                # A complete money word can touch an adjacent column's span.
-                # Match complete contiguous words, never a digit substring.
                 exact = [run[start:end] for run in runs
                          for start in range(len(run)) for end in range(start + 1, len(run) + 1)
                          if number(''.join(text for _, text in run[start:end])) == expected]
@@ -256,9 +201,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
                 if parts and any(_word_key(identity[-2].split('／')[-1]) == text and box[2] <= parts[0][0][0]
                                  for box, text in named_lines[page, y]):
                     labeled = True
-                # In a multi-column page an explicit 計 can precede some
-                # siblings vertically while following them in reading order.
-                # Require the same balanced adopted parent to prove the sum.
                 if not after and not leading and not (labeled and parent_balance):
                     continue
                 if leading:
@@ -266,8 +208,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
                     known = amount_lookup[identity[0], identity[-2], identity[-1]]
                     if parent is None or len(known) != 1 or number(known[0]['amount_text']) != expected:
                         continue
-                    # Only a continuation total of the same balanced parent
-                    # directly above its first child can repeat before leaves.
                     labeled = True
                 if (parts and (sibling_count >= 2 or labeled)
                         and number(''.join(text for _, text in parts)) == expected):
@@ -289,8 +229,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
                     height = max(box[3] - box[1] for _, _, parts in group for box, _ in parts)
                     established[page, identity].append((y, height))
             matched_rows.append((page, y, matches))
-        # A wrapped total cell can print one row below the established total.
-        # Its nonzero value must match the same sibling group's sum exactly.
         for page, y, matches in matched_rows:
             for identity, group in matches.items():
                 if any(0 < y - top <= 3 * height for top, height in established[page, identity]):
@@ -300,7 +238,6 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
 
 
 def _continued_subject_boxes(words, control_tables, tolerance):
-    """Confirm repeated 款/項/目 codes against an adopted ancestor chain."""
     by_page = defaultdict(list)
     for raw in words:
         page, box, text = _coverage_word(raw)
@@ -313,7 +250,6 @@ def _continued_subject_boxes(words, control_tables, tolerance):
         if {'款', '項', '目'} <= set(''.join(text.strip('()（）') for _, text in headers)):
             page_headers[page] = headers
             numeric = defaultdict(list)
-            # A code can be split into touching glyphs (10 -> 1, 0).
             digits = sorted(((box, text) for box, text in printed if re.fullmatch(r'[0-9]+', text)), key=lambda item: (round(item[0][1]), item[0][0]))
             for start, (box, text) in enumerate(digits):
                 numeric[text].append((box, [box]))
@@ -327,8 +263,6 @@ def _continued_subject_boxes(words, control_tables, tolerance):
                     numeric[joined].append((union, list(parts)))
             fragments = {tuple(part) for values in numeric.values() for _, parts in values
                          if len(parts) > 1 for part in parts}
-            # A word of two or more digits is a whole code, not a glyph of one: codes a scan reads as one run
-            # (`103510`) and a ruled column splits touch at the rule, yet each stays a code of its own.
             whole = {tuple(box) for box, text in digits if len(text) > 1}
             page_codes[page] = {text:[(box, parts) for box, parts in values
                                      if len(parts) > 1 or tuple(box) not in fragments or tuple(box) in whole]
@@ -367,25 +301,15 @@ def _continued_subject_boxes(words, control_tables, tolerance):
                         if len(hits) != 1:
                             break
                         row.extend(hits[0][1])
-                    # A printed hierarchy header can carry a prefix (款/項)
-                    # while 目 starts on its own line. Match only observed
-                    # ancestor codes in their adopted column positions.
                     matched.update((page, tuple(box)) for box in row)
     return matched
 
 
-# A rate with its percent sign in one word, in brackets or not (`<24.5%増>`).
 RATE = re.compile(r'[<＜(（]?[△▲]?[0-9][0-9,.]*[%％](?:増|減)?[>＞)）]?')
-# Digits a weak rule passed or that no band owns: the only ones Jev is asked.
 RECHECKED = ('non_amount', 'reported')
 
 
 def _apply_recheck(normalized, words, amount_columns, recheck):
-    """Stop weakly passed and out-of-band digits Jev reads as amounts to ingest.
-
-    Mutates covered to 'jev_blocked' (never the other way) and attaches the
-    probability as 'jev'. Returns the persistable answers and a short summary.
-    """
     index = recheck.context_index((_coverage_word(w) for w in words), amount_columns)
 
     def context(w):
@@ -396,7 +320,6 @@ def _apply_recheck(normalized, words, amount_columns, recheck):
     try:
         probabilities = recheck.answers(contexts)
     except recheck.unavailable:
-        # A table with a band stop fails anyway, and the stop is the clearer reason.
         if not blocked:
             raise
         asked, contexts, probabilities = [], [], []
@@ -417,37 +340,6 @@ def _apply_recheck(normalized, words, amount_columns, recheck):
 
 def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_columns=(), control_tables=(),
                          recheck=None):
-    """Every printed digit in scope is an amount row or a known non-amount.
-
-    words are the printed words of the pages and regions the converter
-    processed. tables are migrated node tables whose amount rows carry their
-    own printed positions. Amount-column bands are built commonly from the
-    converter's amount-column geometry, with row spans as a visible fallback.
-    A digit word is covered when (a) it sits inside an amount's own box as
-    part of that print, (b) it sits inside its node's box and reads as the
-    node's code or name, (c) it fullmatches a jurisdiction-common non-amount
-    pattern (folio, era/year/date, glued percent, code glued to characters,
-    footer folio, percent pair), (d) it shares a control-total baseline, or
-    (e) a merged word split into adopted amounts rejoins exactly, or (f) its
-    value is a verified sibling total. control_tables retain independent
-    trees for total arithmetic when tables contains pooled coverage prints.
-    Leftovers split by band: inside an amount band they are BLOCKED prints
-    (a dropped amount in amount territory stops the save); outside bands
-    they are REPORTED prose (counted with examples, never blocking).
-    Excluded regions (declared non-ingested tables with a kind and a reason)
-    are skipped with visible counts but never block. Amount bands come from
-    the converter's amount-column heading positions when supplied, else fall
-    back to clustering adopted amount rows. Returns
-    the elapsed seconds alongside the verdict for per-table timing reports.
-    Overhanging fragments require exact digit reconstruction; nearby unmatched prints stay uncovered.
-    recheck (digit_recheck.Recheck) asks Jev about exactly two kinds of digit:
-    those a weak rule passed (non_amount) and those reported outside every
-    band. An answer at or above its threshold stops the save ('jev_blocked',
-    listed with the rule that passed it); a lower one clears nothing. Digits
-    explained by adopted amounts, labels, totals or declared exclusions are
-    never asked, and a digit already blocked in a band stays blocked whatever
-    Jev says (its probability is only attached as a hint).
-    """
     started = time.perf_counter()
     if tolerance < 0 or not math.isfinite(tolerance):
         raise ValueError('Coverage tolerance must be a nonnegative finite number')
@@ -471,10 +363,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
     positioned_by_page = defaultdict(list)
     for a in positioned:
         positioned_by_page[a['physical_page']].append(a)
-    # Amount-column bands from heading positions when the converter supplies
-    # them, else from adopted rows. Per-header spans never merge across
-    # headers; adopted rows cluster by overlap. Unlabeled fallback stays
-    # visible so converters without fixed columns are listed, not hidden.
     bands, bands_from = [], 'rows'
     if amount_columns:
         bands_from = 'columns'
@@ -490,17 +378,12 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                     merged.append([left, right])
             bands.extend(merged)
     else:
-        # A dash (`－`, an empty cell) holds no digit to drop: a column that only prints dashes is no amount territory.
-        # Pooled across the pages of one original, its glyph box would otherwise make a band over a digit of another
-        # page (a rate on page 339 under the dash column of page 562).
         for left, right in sorted((a['x0'], a['x1']) for a in positioned if re.search(r'\d', a['amount_text'] or '')):
             if bands and left <= bands[-1][1] + 10:
                 bands[-1][1] = max(bands[-1][1], right)
             else:
                 bands.append([left, right])
 
-    # A spread printed on two physical pages has its amount columns on one of them: a column is looked for on the
-    # word's own page when the converter says which page each column is on.
     paged = defaultdict(list)
     if amount_columns and all('page' in entry for entry in amount_columns):
         for entry in amount_columns:
@@ -510,7 +393,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
         center = (word['bbox'][0] + word['bbox'][2]) / 2
         middle = (word['bbox'][1] + word['bbox'][3]) / 2
         if paged:
-            # A column of stacked blocks (`y_ranges`) is a column at the heights of its blocks only.
             return any(left - tolerance <= center <= right + tolerance
                        and (heights is None or any(top <= middle <= bottom for top, bottom in heights))
                        for left, right, heights in paged.get(word['page'], ()))
@@ -525,13 +407,8 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
             (w for w in words_by_page.get(amount['physical_page'], [])
              if w['covered'] is None and _contains(box, w['bbox'], tolerance)),
             key=lambda w: (w['bbox'][1], w['bbox'][0]))
-        # Words inside an amount's own box are part of that print. The tree
-        # check owns value correctness; coverage owns the print's presence.
         for w in inside:
             w['covered'] = 'amount'
-    # Poppler glyph boxes can overhang a converter's cell boundary. Cover
-    # those fragments only when the complete overlapping print rejoins the
-    # adopted amount's digits exactly. A nearby extra digit fails this match.
     for amount in positioned:
         box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
         parts = sorted((w for w in words_by_page.get(amount['physical_page'], ())
@@ -543,9 +420,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
             for word in parts:
                 if word['covered'] is None:
                     word['covered'] = 'amount_fragments'
-    # A word merged across two printed cells is covered when the amounts it
-    # was split into sit inside its box and rejoin its digits exactly. Both
-    # split amounts must exist as adopted rows; coincidence cannot cover.
     for word in normalized:
         if word['covered'] is not None:
             continue
@@ -567,19 +441,12 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                 continue
             code = _word_key(str(node.get('code_text') or ''))
             printed = code + _word_key(str(node.get('name_text') or ''))
-            # A sub-item number's bracket may be dropped from the word (`10(1)消耗品費` read `1消耗品費`).
-            # A count printed in the name (`療養給付費負担金179,856件`) is the name's, though it reads like an amount.
-            # Brackets are compared away on both sides: the word may keep the name's page reference in them
-            # (`2総合行政情報誌 (P295)`) while the number's bracket is gone (`(2)`, 131199).
-            # The leader dots a name is printed with (`15工事請負費…`) are not its characters.
             key = word['key'].rstrip('.') or word['key']
             if key and (key.removesuffix('件') + '件' in printed or not _amount_shaped(key) and (
                     key in printed or re.sub(r'[()（）]', '', key) in re.sub(r'[()（）]', '', printed)
                     or key in _level_marks(code, node.get('level_header')))):
                 word['covered'] = 'label'
                 break
-    # Adopted prints take precedence over an auxiliary block. An exclusion
-    # may span the same baseline, but must never hide adopted amounts/labels.
     for word in normalized:
         if word['covered'] is None:
             candidates = exclusions_by_page.get(word['page'], ())
@@ -601,10 +468,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
         if word['covered'] is None and re.fullmatch(r'[0-9０-９]+', _word_key(word['text'])) \
                 and isinstance(word['page'], int) and word['bbox'][3] > FOOTER_TOP:
             word['covered'] = 'non_amount'
-    # Printed document numbers and dates can be split by Poppler. Match an
-    # exact, spatially adjacent sequence; never exempt all digits on its row.
-    # A resolution/decision number (令和7年第7号・第54号) cannot read as an
-    # amount, so it is explained outright instead of being left for recheck.
     document_boxes = set()
     non_amount_boxes, lines, merged_lines = _notation_context(
         words, lambda text: (_document_notation(text) or FISCAL_YEAR_DOCUMENT_NUMBER.fullmatch(text)
@@ -612,14 +475,12 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
         strong=lambda text: bool(FISCAL_YEAR_DOCUMENT_NUMBER.fullmatch(text) or UNIT_PRICE_WORDS.fullmatch(text)),
         strong_boxes=document_boxes)
     for word in normalized:
-        # A fragment (7号) may already read as a glued code; the number still explains it.
         if word['covered'] in (None, 'non_amount') and (word['page'], tuple(word['bbox'])) in document_boxes:
             word['covered'], word['form'] = 'non_amount', 'document_number'
     for word in normalized:
         if word['covered'] is None and (word['page'], tuple(word['bbox'])) in non_amount_boxes:
             word['covered'] = 'non_amount'
     for word in normalized:
-        # A middle-dot list of days or counts (23・24日) is never an amount.
         if word['covered'] is not None or not re.fullmatch(r'[0-9][0-9,]*(?:[・･][0-9][0-9,]*)*', word['key']):
             continue
         adjacent = [part for offset in range(-2, 3)
@@ -629,14 +490,9 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                 if re.match(r'(?:人|名|件|食|回|日|個|台|戸|世帯|本|床|箇所|校|番|丁目|歳|か月|号|基|㎡|km|路線)', _word_key(text)):
                     word['covered'] = 'non_amount'
                     break
-    # A rate printed with its percent sign in one word, in brackets
-    # (`<24.5%増>` under 本年度・前年度・比較, 八王子市), is never an amount.
     for word in normalized:
         if word['covered'] is None and RATE.fullmatch(word['key']):
             word['covered'] = 'non_amount'
-    # A bare number immediately followed by a percent word on its baseline is
-    # an execution rate, never an adopted amount. Percent signs carry no
-    # digits, so marks come from every scope word, not only digit words.
     percent_marks = defaultdict(list)
     percent_units = defaultdict(list)
     for word in words:
@@ -656,8 +512,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
             if 0 <= mark_x - word['bbox'][2] <= 5:
                 word['covered'] = 'non_amount'
                 break
-    # A standalone percent unit just above the numeric cell is also an
-    # execution rate. The unit and value share the printed right alignment.
     for word in normalized:
         if word['covered'] is not None or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', word['key']):
             continue
@@ -666,11 +520,6 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                     and box[0] - 5 <= word['bbox'][2] <= box[2] + tolerance):
                 word['covered'] = 'non_amount'
                 break
-    # Control-total baselines: group every scope word by printed page and
-    # baseline, and cover digits sharing a baseline with a total-dictionary
-    # label. Labels may split across words, so match against the joined
-    # baseline text. The label itself carries no digits, so grouping must see
-    # all words, not only digit words.
     by_baseline = defaultdict(list)
     for word in words:
         try:

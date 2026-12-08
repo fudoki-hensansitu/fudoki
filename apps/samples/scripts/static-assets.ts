@@ -1,6 +1,3 @@
-// build の出力の worker.config.json で、Vite の /samples/assets を Worker を通さず Cloudflare が直に配るようにする（vite build の後に走る）。
-// void 1.10 は全要求を Worker に通し（run_worker_first: /**）、頁の loader の 404 を「意図した 404」として assets を探しに行かないので、
-// サンプルの頁に当たる資産が 404 になりうる（apps/web/scripts/static-assets.ts と同じ理由）。favicon・OG 画像は middleware が本体へ中継する
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 

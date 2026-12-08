@@ -1,4 +1,3 @@
-"""Converters may hand over the printed tree directly; the tree check still gates it."""
 import json
 from pathlib import Path
 import unittest
@@ -82,7 +81,6 @@ class DirectNodeTest(unittest.TestCase):
         self.assertIsNone(check.call_args.kwargs['recheck'])
         self.assertEqual(outcome['one']['status'], run.MISMATCH)
         self.assertEqual(outcome['one']['counts']['blocked'], 1)
-        # The same entry point still requires frozen Jev answers for text inputs.
         for file in self.selection['candidates'][0]['files']:
             file['pdf_type'] = 'text'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
@@ -91,7 +89,6 @@ class DirectNodeTest(unittest.TestCase):
         self.assertIs(check.call_args.kwargs['recheck'], recheck)
 
     def test_a_wrong_unit_stops_a_tree_that_is_consistent(self):
-        # A budget in 千円 printed with too few digits: the tree sums, the unit check does not pass.
         self.document['conversions'][0]['options'] = {'table_id': 'one', 'header': '当初予算額', 'parent': '1,000', 'child': '1,000'}
         manifest.write(self.path, self.document)
         before = self.path.read_bytes()

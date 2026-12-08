@@ -1,4 +1,3 @@
-// 武蔵村山市の「気になる」の問い。scripts/generic-questions.ts が本番の数字から型どおりに書いた（手で直さない）
 import type { QuestionFeed } from '../types'
 
 export const feed: QuestionFeed = {

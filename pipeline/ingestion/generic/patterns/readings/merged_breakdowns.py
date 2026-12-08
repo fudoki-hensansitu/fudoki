@@ -84,11 +84,6 @@ class Reader(Reading):
         return pages
 
     def ruling_edges(self, pdf, page, workdir):
-        """Return (horizontal, vertical) printed rules of the page grid.
-
-        Horizontal full-width rules define row bands; vertical rules delimit the
-        label / five budget / 節 columns (data bands and headers alike).
-        """
         svg = Path(workdir) / f'rules-{page}'
         subprocess.run(['pdftocairo', '-f', str(page), '-l', str(page), '-svg',
                         str(pdf), str(svg)], check=True)
@@ -142,8 +137,6 @@ class Reader(Reading):
         return '\n'.join(p for p in parts if p) or None
 
     def defrag_digits(self, text):
-        """Rejoin digit runs that pdftotext split across spaced words
-        (e.g. "5 ,000,000" -> "5,000,000"). Applied to note text only."""
         return re.sub(r'(?<=[0-9,△.-]) (?=[0-9,△.-])', '', text)
 
     def location(self, page, words):
@@ -155,8 +148,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def budget_amounts(self, words, unconfirmed, columns=_DEFAULT):
-        """Assign amount fragments to the five printed budget columns by the
-        measured vertical rules; fragments of one amount share its column."""
         if columns is _DEFAULT:
             columns = self.BUDGET_RULES
         values = {}
@@ -181,8 +172,6 @@ class Reader(Reading):
                   and self.AMOUNT_PART.fullmatch(w['text'])]
         carry_amount = [w for w in carry_zone if self.AMOUNT_PART.fullmatch(w['text'])]
         carry_label = self.join_text(self.lines([w for w in carry_zone if not self.AMOUNT_PART.fullmatch(w['text'])]))
-        # One printed amount can be split into several words; a second baseline
-        # group in the same band would mean two distinct amounts.
         def join_single(zone_words):
             groups = {}
             for w in zone_words:
@@ -206,12 +195,6 @@ class Reader(Reading):
         return result, {'支出済額': paid_words, '翌年度繰越額': carry_words, '不用額': unused_words}
 
     def amount_positions(self, keys, texts, owners, page):
-        """Amount texts with their own printed positions, keyed per amount column.
-
-        Every key is emitted so rows stay homogeneous; absent amounts keep NULL
-        positions and create no amount row. A printed amount without its words
-        is a converter bug, never a silent NULL.
-        """
         record = {}
         for key in keys:
             value = texts.get(key)
@@ -226,8 +209,6 @@ class Reader(Reading):
         return record
 
     def subject_amount_cells(self, amount_words, right_words, page, unconfirmed, vcols):
-        """Budget texts from the left page and executed texts from the right page,
-        each with its own printed positions."""
         budget_texts, budget_owners = self.budget_amounts(amount_words, unconfirmed, vcols)
         exec_texts, exec_owners = self.executed_amounts(right_words)
         record = self.amount_positions(self.BUDGET, budget_texts, budget_owners, page)
@@ -237,19 +218,10 @@ class Reader(Reading):
         return record
 
     def subject_record(self, left_words, right_words, page, top, bottom, unconfirmed, vcols=_DEFAULT):
-        """Parse one band's 款/項/目 cells and budget columns; None if absent.
-
-        Ancestor numbers are reprinted as bare digits in the 款 (x<30) and 項
-        (x<40) columns when a row opens after a page or level boundary. The row's
-        own marker is the deepest digit-leading word on the amount baseline; the
-        目 column starts near x=40.
-        """
         if vcols is _DEFAULT:
             vcols = self.BUDGET_RULES
         amount_words = [w for w in left_words
                         if vcols[0][0] <= w['xMin'] < vcols[-1][1] and self.AMOUNT_PART.fullmatch(w['text'])]
-        # The head of an amount the text layer cut off (`2` `6,886,995,` `000`, 132021 競輪事業 2025年度決算) may end
-        # inside the label edge; a digit word abutting the rest of an amount is the amount's, not a subject number.
         label_words = [w for w in left_words if w['xMax'] <= self.LABEL_RIGHT
                        and not (w in amount_words and any(abs(w['xMax'] - o['xMin']) < 0.5 and abs(w['yMin'] - o['yMin']) < 1
                                                           for o in amount_words if o is not w))]
@@ -275,12 +247,8 @@ class Reader(Reading):
         nums = [w for w in on_base if re.match(r'^[0-9]+', w['text'])]
         if not nums:
             if not re.search(r'[0-9]', compact_label):
-                return None  # repeated column header band (款項 / 目 / 予算現額)
+                return None
             raise ValueError(f'Unnumbered subject marker at page {page}, y={top}')
-        # Number cells are right-aligned and may split into several words.
-        # Bucket each digit-leading word by where its digits end:
-        # 款 column <31, 項 column <39.5, 目 column deeper. The deepest populated
-        # bucket is the row's own marker; shallower buckets reprint ancestors.
         buckets = {}
         remainders = []
         for w in sorted(nums, key=lambda w: w['xMin']):
@@ -307,8 +275,6 @@ class Reader(Reading):
         zone = [w for w in left_words if w['xMin'] >= self.SETSU_NUM_LEFT]
         amount_words = [w for w in zone if w['xMin'] >= self.SETSU_AMOUNT_LEFT
                         and self.AMOUNT_PART.fullmatch(w['text'])]
-        # A long amount starts left of the amount column, its head cut off as its own word that abuts the rest
-        # (`29,` `686,506,00` `0`, 132021 競輪事業 2025年度決算 22節): the abutting head belongs to the amount.
         while amount_words:
             first = min(amount_words, key=lambda w: w['xMin'])
             head = [w for w in zone if w not in amount_words and self.AMOUNT_PART.fullmatch(w['text'])
@@ -347,24 +313,13 @@ class Reader(Reading):
                 **self.location(page, [w for w in zone if w['xMax'] < self.SETSU_AMOUNT_LEFT])}
 
     def split_amount(self, row):
-        """Collect the trailing run of amount fragments in the amount column.
-
-        pdftotext splits printed amounts at arbitrary positions, e.g. the amount
-        "147,680,774" arrives as the words "147,6" + "80,774".
-        """
         row = list(row)
         frags = []
         if row and self.AMOUNT_PART.fullmatch(row[-1]['text']) and row[-1]['xMin'] > 400:
             frags = [row.pop()]
-            # Fragments of one amount are x-adjacent; keep extending left while
-            # the next word is a contiguous numeric fragment.
             while row and self.AMOUNT_PART.fullmatch(row[-1]['text']) \
                     and frags[0]['xMin'] - row[-1]['xMax'] <= 2:
                 frags.insert(0, row.pop())
-        # The head of an amount can merge into the name's last word
-        # ("…人事課】112,408,0" + "43"). Split off a comma-bearing digit tail.
-        # The tail keeps its source word's box: it occupies the word's right
-        # part, so the union still covers the printed amount exactly.
         if row:
             m = re.search(r'([0-9][0-9,]{3,})$', row[-1]['text'])
             if m and ',' in m.group(1):
@@ -382,13 +337,6 @@ class Reader(Reading):
         return row, ''.join(w['text'] for w in frags), frags
 
     def parse_cell(self, words, setsu_names, unconfirmed, items):
-        """Classify the merged cell's printed lines into notes and description
-        items: 事業(説明1) → 節見出し(説明2) → 細目(説明3) → 内訳行(説明4).
-
-        ``items`` is the accumulated item list for the whole 目 cell: ``pending``
-        survives across band chunks so a wrapped continuation line can still reach
-        the heading/leaf it belongs to, and ``owner`` lets a 細々目 reach its 細目.
-        """
         notes = []
         pending = len(items) - 1 if items else None
         owner = next((index for index in range(len(items) - 1, -1, -1) if items[index]['kind'] != 'inner'), None)
@@ -398,8 +346,6 @@ class Reader(Reading):
             first = row[0]
             text_row = ' '.join(w['text'] for w in row)
             compact = re.sub(r'\s', '', text_row)
-            # Leading number may be split across words ("1" + "4" + "工事請負費"),
-            # and may be merged with the first name character ("12委託料").
             num_text = ''
             consumed = 0
             remainder_word = None
@@ -452,7 +398,6 @@ class Reader(Reading):
                 pending = owner = None
                 continue
             if all(self.AMOUNT_PART.fullmatch(w['text']) and w['xMin'] > 400 for w in row):
-                # An amount wrapped onto its own line: append to the pending item.
                 fragment = ''.join(w['text'] for w in row)
                 if pending is not None:
                     items[pending]['金額'] = (items[pending]['金額'] or '') + fragment
@@ -467,9 +412,6 @@ class Reader(Reading):
                               '金額': amount, 'row': row, '_amount_words': frags})
                 pending = None
                 continue
-            # Wrapped continuation of an open heading (a 事業 line whose 【所管】
-            # suffix and/or amount wrapped to the next printed line). The wrapped
-            # line can re-enter the note indentation column (x<282).
             if pending is not None and items[pending]['kind'] in ('jigyou', 'desc_setsu') \
                     and not compact.startswith('第') \
                     and ('【' in text_row
@@ -491,9 +433,6 @@ class Reader(Reading):
                                   '_amount_words': frags})
                     pending = None
                     continue
-                # A name-only line can continue a pending leaf's wrapped name, as
-                # can the name-tail of a wrapped leaf line carrying the amount
-                # (e.g. "…管理運営委託料" + "（第１ブロック） 281,033,770").
                 if pending is not None and items[pending]['金額'] is None:
                     items[pending]['名称'] = (items[pending]['名称'] or '') + '\n' + name
                     if amount:
@@ -519,16 +458,10 @@ class Reader(Reading):
         return notes
 
     def assemble_items(self, items, unconfirmed):
-        """Emit leaf rows (説明3 or 説明4) with their 説明1/2 lineage.
-
-        A printed heading that has no leaf/inner descendants is itself emitted as
-        the leaf row (e.g. 事業行 with a printed amount but no detail lines, or a
-        節見出し行 whose only content is its own amount).
-        """
         rows = []
         context = {}
         pending_leaf = None
-        open_heading = None  # (level, row) of the deepest heading awaiting children
+        open_heading = None
 
         def flush_leaf():
             nonlocal pending_leaf
@@ -537,19 +470,13 @@ class Reader(Reading):
                 pending_leaf = None
 
         def flush_heading(closes_level):
-            """A sibling-or-higher heading arrived: emit the deepest unclosed
-            heading if it never received children."""
             nonlocal open_heading
             if open_heading is not None and open_heading[0] >= closes_level:
                 rows.append(open_heading[1])
                 open_heading = None
 
         for item in items:
-            # Node boxes span the printed line; the label conjunction in the
-            # coverage check keeps digits honest (amount words match amounts
-            # first, and only name/code text may cover the rest).
             pos = self.location(item['page'], item['row'])
-            # An item whose name runs onto the next spread prints its amount there (132021 国保 2025年度決算 p495→497).
             amount_words = item.get('_amount_words', [])
             amount_pos = self.amount_positions(['金額'], {'金額': item['金額']}, {'金額': amount_words},
                                                amount_words[0].get('_page', item['page']) if amount_words else item['page'])
@@ -593,20 +520,18 @@ class Reader(Reading):
         return {f'{prefix}_{key}': (record or {}).get(key) for key in keys}
 
     def detail(self, pages_words, pairs, edges):
-        """Walk spreads; collect subjects, section rows, cell words per 目."""
-        contexts = {}            # (款num,) / (款,項) / (款,項,目) -> {'款':..,..}
-        current = {}             # {'款':..,'項':..,'目':..}
-        current_key = None       # 目 key (page, top) of the active 目
-        moku_seq = []            # ordered 目 keys
-        moku_context = {}        # key -> {'款':..,'項':..,'目':..}
+        contexts = {}
+        current = {}
+        current_key = None
+        moku_seq = []
+        moku_context = {}
         moku_setsu_rows = defaultdict(list)
-        moku_cell = defaultdict(list)     # key -> [{'page':.., 'words':[...]}]
+        moku_cell = defaultdict(list)
         totals = []
         unconfirmed = []
         reprints = []
 
         def resolve(level, num, ancestors):
-            """Build the current lineage for a new subject row."""
             ctx = {}
             for lvl in ('款', '項'):
                 if level == lvl:
@@ -614,7 +539,6 @@ class Reader(Reading):
                 want = ancestors.get(lvl) or (current.get(lvl) or {}).get('番号')
                 if want is None:
                     continue
-                # contexts keyed by (level, *numbers): 款->('款',n), 項->('款',n,'項',m)
                 if lvl == '款':
                     found = contexts.get(('款', want))
                 elif '款' in ctx:
@@ -632,12 +556,11 @@ class Reader(Reading):
             return ctx
 
         for left_page, right_page in pairs:
-            carried = current_key  # the 目 whose notes may run on from the spread before
+            carried = current_key
             rules, vedges = edges.get(left_page, ([], []))
             if not rules or len(rules) < 3:
                 raise ValueError(f'No row rules on left page {left_page}')
             bands = list(zip(rules, rules[1:]))
-            # 5 budget columns between the label edge (~95.6) and the 節 edge (~420.4)
             try:
                 i0 = min(range(len(vedges)), key=lambda i: abs(vedges[i] - 95.6))
                 if abs(vedges[i0] - 95.6) > 3:
@@ -695,8 +618,6 @@ class Reader(Reading):
                     else:
                         key = ('款', ctx.get('款', {}).get('番号'), '項', ctx.get('項', {}).get('番号'), '目', num)
                         if key in contexts:
-                            # Reprinted 目 row (numbers and amounts re-shown on a
-                            # continuation spread): re-assert context only.
                             current = contexts[key]
                             current_key = current['目'].get('_key')
                         else:
@@ -721,9 +642,6 @@ class Reader(Reading):
             owner = current_key
             for top, bottom in bands:
                 if top < first_data:
-                    # Above the spread's first row the right page may still print the notes of the 目 the spread
-                    # before left open (132021 国保 2025年度決算 p497: the 返還金 of 償還金及び還付金 above the
-                    # reprinted `5 1 1`). The column heads (備考) print no digits.
                     rw = [w for w in right_words if top <= w['yMin'] < bottom and w['xMin'] > self.NOTE_LEFT]
                     if carried is not None and rw and any(re.search(r'[0-9]', w['text']) for w in rw):
                         moku_cell[carried].append({'page': right_page, 'words': rw})
@@ -754,8 +672,8 @@ class Reader(Reading):
         moku_seq, moku_context, moku_setsu_rows, moku_cell, totals, unconfirmed, reprints = \
             self.detail(pages_words, pairs, edges)
 
-        detail_records = []   # grid leaf rows (節行, or the 目 itself when it has none)
-        notes_records = []    # merged-cell explanation leaf rows
+        detail_records = []
+        notes_records = []
         for key in moku_seq:
             ctx = moku_context[key]
             setsu_names = {s['番号'] for s, _ in moku_setsu_rows.get(key, [])}
@@ -788,7 +706,6 @@ class Reader(Reading):
                     row.update(self.expand(entry.get(prefix), prefix, cols))
                 notes_records.append(row)
             if not moku_setsu_rows.get(key):
-                # The 目 grid row is itself the leaf (no 節 breakdown printed).
                 row = {}
                 for lvl in ('款', '項', '目'):
                     row.update(self.expand(ctx.get(lvl), lvl, self.SUBJECT_COLS))
@@ -904,7 +821,7 @@ class Reader(Reading):
         control_rows = []
         totals = 0
         exclude_total = options.get('exclude_total_row', False)
-        cur_kan = (None, None)  # current 款 heading for 項 lineage
+        cur_kan = (None, None)
         for index in range(0, len(pages), 2):
             left_page, right_page = pages[index], pages[index + 1]
             left_rows = defaultdict(list)
@@ -952,8 +869,6 @@ class Reader(Reading):
                                            'xMin': marker['xMin'] + 4.5 * len(m.group(1))})
                     record['項_名称'] = self.join_text(self.lines(name_words))
                 else:
-                    # Printed lines below the ruled table (差引残額・基金繰入額):
-                    # observations only, not table rows.
                     footers.append({'物理頁': left_page,
                                     'text': self.join_text(self.lines(sorted(near, key=lambda w: (w['yMin'], w['xMin']))))})
                     continue
@@ -965,7 +880,6 @@ class Reader(Reading):
                         if len(hits) == 1:
                             record[hits[0]] = ((record[hits[0]] or '') + w['text'])
                 if is_total and exclude_total:
-                    # Printed expenditure control row: keep as an observation, not a raw row.
                     control_rows.append(record)
                     continue
                 records.append(record)
@@ -1015,7 +929,6 @@ class Reader(Reading):
         if len(ranges) != 1:
             raise ValueError(f'Expected one scope entry for {account}')
         pages = sorted(p for first, last in ranges[0]['pages'] for p in range(first, last + 1))
-        # First pages range is the 款項表 (summary), the rest are the 明細書 (detail).
         first = ranges[0]['pages'][0]
         first_start, first_end = (first['start'], first['end']) if isinstance(first, dict) else (first[0], first[1])
         summary_pages = set(range(first_start, first_end + 1))

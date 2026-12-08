@@ -1,5 +1,3 @@
-// D1 のうち使う部分だけの型と、要求ごとの依存（Ctx）。実際の D1Database はこれを満たし、テストは bun:sqlite で満たす。
-
 export interface Statement {
   bind(...values: unknown[]): Statement
   all<T = Record<string, unknown>>(): Promise<{ results: T[] }>
@@ -11,7 +9,8 @@ export interface Db {
   batch<T = Record<string, unknown>>(statements: Statement[]): Promise<{ results: T[] }[]>
 }
 
-/** 要求ごとの依存。usecase の処理と repository の問い合わせに渡す */
 export interface Ctx {
   db: Db
 }
+
+export const D1_MAX_BINDS_PER_STATEMENT = 100

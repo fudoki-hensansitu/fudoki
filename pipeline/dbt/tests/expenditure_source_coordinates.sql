@@ -1,8 +1,3 @@
--- Printed boxes are well-formed, and a box needs its page (CSV has no box at all).
--- A stored node box may lack x (only y0/y1 kept), so completeness is not asserted for
--- nodes; an amount box is one print and is all-or-nothing. A node's y0 can exceed y1
--- (3 rows in 131156: the name seems to continue on the next page), so only x and the
--- amount y are ordered.
 {% for m in ['expenditure_location'] %}
 select line_id, '{{ m }}' as model from {{ ref(m) }}
 where ((amount_source_x0 is null)::int + (amount_source_y0 is null)::int

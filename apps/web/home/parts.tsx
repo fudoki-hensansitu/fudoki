@@ -1,4 +1,3 @@
-// ホームと比べる頁の小さな部品。自治体の頁（jurisdiction/app/app-page.tsx）と同じ分野の icon と金額の書き方
 import { BankIcon, BasketballIcon, DotsThreeCircleIcon, FirstAidKitIcon, HandHeartIcon, HouseLineIcon, LeafIcon, ShieldCheckIcon, StorefrontIcon, StudentIcon, type Icon } from '@phosphor-icons/react'
 
 const FIELD_ICON: Record<string, Icon> = {

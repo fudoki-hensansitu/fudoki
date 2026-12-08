@@ -1,22 +1,3 @@
-"""A budget statement printed as spreads, with labelled budget rows and a summary of 款・項 (目黒区の予算書).
-
-The account opens with a summary (`款 | 項 | 金額`): each 款 and 項 with its 本年度 amount, and the 歳出合計 at the
-end. Then each spread prints, on its left page, the 款 and 項 on one title line above the frame
-(`１款 議会費  １項 議会費`) and a frame of four columns: the 目 (its code and name), the 予算額 cell whose lines are
-labelled (`本年度 580,802` / `前年度 555,718` / `比較 25,084` / `増減率(%) 4.5`), the 本年度の財源内訳 and the 節
-(区分・金額). The right page is one 説明 column: for each 目, its items numbered `1`・`(1)` with their amount at the
-right end. The rules across the left frame that close a 目 are drawn at the same heights across the right frame, so
-an explanation line belongs to the 目 whose cell it stands in; a cell with no 目 continues the 目 of the page before.
-The 項 prints its total in a `計` cell after its last 目.
-
-The reading builds the printed tree directly: the 款・項 of the summary (the detail's titles must name them), the 目
-under the 項 of their title, the 節 and the 説明 items under the 目. The 項 takes its amounts from its `計` cell; the
-summary's amount of the 項 is the same and is described as a coverage exclusion (総括), as are the 財源内訳, the
-増減率 lines, the titles and the numbers of the explanation's text and quantity lines.
-
-Some volumes draw a frame's top edge and right edge as one stroked path (a curve with straight segments), which the
-shared observation does not take as rules: the axis-parallel segments of such paths are read here as rules too.
-"""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -35,9 +16,9 @@ from ingestion.lib.parquet import write_parquet
 AMOUNT = re.compile(r'^[△▲]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)$')
 CODE = re.compile(r'^([0-9]+)(.*)$')
 TITLE = re.compile(r'^([0-9]+)款(.+?)([0-9]+)項(.+)$')
-LINE = 2.5    # points: words of one printed line
-JOIN = 3.0    # points: fragments of one printed number abut
-EDGE = 3.0    # points: rules at the same place
+LINE = 2.5
+JOIN = 3.0
+EDGE = 3.0
 UNITS = ('千円', '円')
 
 
@@ -69,7 +50,6 @@ def middle_in(word, x_range):
 
 
 def numbers(words):
-    """Runs of abutting amount fragments in a line (`562,` `750` → `562,750`), each with its words."""
     runs = []
     for previous, word in zip([None, *words], words):
         if previous is not None and previous.text in ('△', '▲') and re.match(r'[0-9]', word.text) \
@@ -91,7 +71,6 @@ def node_key(page, x0, y0, axis):
 
 
 def path_rules(pdf: Path, number: int) -> list[Rule]:
-    """The axis-parallel segments of the stroked paths of a page (a frame's top and right edges drawn as one path)."""
     import pdfplumber
     found = []
     with pdfplumber.open(pdf) as document:
@@ -127,9 +106,7 @@ class Reader(Reading):
         self.GRAND_TOTAL = profile['grand_total_label']
         self.FLAGS = profile.get('explanation_flags', [])
 
-    # ---- page geometry -------------------------------------------------------------------------------------------
     def geometry(self, page):
-        """The frame of a page: its full-height column rules, its top and bottom, and the rules across it."""
         horizontals = [r for r in page.rules if not r.vertical and r.x1 - r.x0 > 150]
         if not horizontals:
             return None
@@ -151,7 +128,6 @@ class Reader(Reading):
                 'horizontals': horizontals}
 
     def heading_bottom(self, page, geo, first_heading):
-        """The rule closing the column headings: the first rule across the frame below the heading words."""
         heading = [w for w in page.words if geo['top'] < w.y0 and compact(w.text) == first_heading
                    and geo['x0'] <= w.x0 <= geo['x1']]
         if not heading:
@@ -164,7 +140,6 @@ class Reader(Reading):
         n = len(geo['columns'])
         words = [w for w in page.words if geo['top'] < (w.y0 + w.y1) / 2 and geo['x0'] <= w.x0 <= geo['x1']]
         head = compact(''.join(w.text for w in words if w.y0 < geo['top'] + 60))
-        # The flag headings read left to right on their line, whatever order the text layer keeps.
         flag_head = compact(''.join(w.text for w in sorted((w for w in words if w.y0 < geo['top'] + 60),
                                                            key=lambda w: (round(w.y0), w.x0))))
         if n == 6 and head.startswith(self.HEADERS['subject']) and self.HEADERS['budget'] in head:
@@ -175,7 +150,6 @@ class Reader(Reading):
             return 'summary'
         raise ValueError(f'Page {page.number}: no known page ({n} column rules, headings {head[:30]!r})')
 
-    # ---- conversion ----------------------------------------------------------------------------------------------
     def convert(self, inputs, destination, options):
         if len(inputs) != 1:
             raise ValueError('One original makes one table')
@@ -212,11 +186,11 @@ class Reader(Reading):
     def build(self, pages, table_id):
         nodes, amounts, words, excluded = [], [], [], []
         report = defaultdict(int)
-        column_ranges = defaultdict(list)   # amount heading → x ranges of the pages
+        column_ranges = defaultdict(list)
         state = {'kan': None, 'kou': None, 'moku': None, 'setsu': None, 'stack': [], 'stack_moku': None,
                  'waiting': None, 'cells': None}
-        summary = {}       # (款 code, 款 name) → {'node', '項': {(code, name): (node, value, run, page)}}
-        totals = {}        # 項 node key → (value, run, page) of the 本年度 in its 計 cell
+        summary = {}
+        totals = {}
         unit = None
 
         def add_node(axis, depth, level, code, name, page, glyphs, parent):
@@ -268,8 +242,6 @@ class Reader(Reading):
                 self.right_page(page, geo, in_frame, state, add_node, extend, add_amount, exclude, page_unit, report,
                                 column_ranges, words)
 
-        # The 款 take the summary's amount; a 項 its 計 cell's, the summary's being the same (or the summary's when
-        # the 項 prints no 計).
         for entry in summary.values():
             value, run, page, unit_text = entry['amount']
             add_amount(entry['node'], self.SUMMARY_AMOUNT, value, run, page, unit_text)
@@ -305,7 +277,6 @@ class Reader(Reading):
         return {'nodes': nodes, 'amounts': amounts, 'words': words, 'excluded': excluded,
                 'amount_columns': amount_columns, 'notes': notes, 'report': report}
 
-    # ---- summary -------------------------------------------------------------------------------------------------
     def summary_page(self, page, geo, in_frame, summary, add_node, extend, report, column_ranges, unit, words, pending):
         c = geo['columns']
         kan_range, kou_range, amount_range = (c[0], c[1]), (c[1], c[2]), (c[2], c[3])
@@ -343,7 +314,6 @@ class Reader(Reading):
                 else:
                     raise ValueError(f'Page {page.number}: summary line across the columns: {text!r}')
             elif not money and not found and last is not None and text:
-                # A name that wraps under its line.
                 extend(last, label)
                 report['wrapped summary names'] += 1
             else:
@@ -351,14 +321,11 @@ class Reader(Reading):
         pending['summary_last'] = last
         return unit
 
-    # ---- left page -----------------------------------------------------------------------------------------------
     def title(self, page, top):
-        """`１款 議会費  １項 議会費` above the frame: the 款 and 項 codes and names, with their words."""
         for line in lines([w for w in page.words if w.y1 <= top + 1]):
             found = TITLE.match(text_of(line))
             unnumbered = re.fullmatch(r'\(([^()]+)\)\(([^()]+)\)', text_of(line))
             if unnumbered:
-                # A 款・項 of the year before with no budget this year, printed with no code in parentheses.
                 return (None, unnumbered.group(1), None, unnumbered.group(2)), line
             if not found:
                 continue
@@ -374,7 +341,6 @@ class Reader(Reading):
             raise ValueError(f'Page {page.number}: no headings above the 目 column')
         (kan_code, kan_name, kou_code, kou_name), title_line = self.title(page, geo['top'])
         if kan_code is None:
-            # Not in the summary: the 款・項 are the title's, and the 項 takes every amount of its 計 cell.
             unlisted = state.setdefault('unlisted', {})
             if (kan_name, kou_name) not in unlisted:
                 kan_words = [w for w in title_line if w.x0 < title_line[0].x0 + (title_line[-1].x1 - title_line[0].x0) / 2]
@@ -407,7 +373,6 @@ class Reader(Reading):
         body = [w for w in body if compact(w.text) not in UNITS]
         column_ranges['予算額'].append(budget)
         column_ranges[self.SETSU_AMOUNT].append(setsu_amount)
-        # The cells of the 目 column: rules across it below the headings.
         mid = (subject[0] + subject[1]) / 2
         rules = sorted({round(r.y0, 1) for r in geo['horizontals'] if r.x0 - 1 <= mid <= r.x1 + 1
                         and body_top - 1 <= r.y0 <= geo['bottom'] + 1})
@@ -415,7 +380,7 @@ class Reader(Reading):
         for y in rules:
             if not merged or y - merged[-1] > 2:
                 merged.append(y)
-        cells = []   # (top, bottom, owner node or None for a 計 cell, is_total)
+        cells = []
         for upper, lower in zip(merged, merged[1:]):
             inside = lambda w: upper < (w.y0 + w.y1) / 2 < lower
             subject_lines = lines([w for w in body if inside(w) and middle_in(w, subject)])
@@ -436,7 +401,6 @@ class Reader(Reading):
             elif not subject_lines or (state['moku'] is not None and ''.join(texts).startswith('(')
                                        and ''.join(texts).endswith(')')
                                        and ''.join(texts)[1:-1] == state['moku']['name_text']):
-                # A cell that continues the 目 of the page before (its name printed again in parentheses).
                 if subject_lines:
                     exclude('反復見出し', '続きの頁に括弧で再び印字した目の名前。', page.number, [w for l in subject_lines for w in l])
                     report['repeated 目 names'] += 1
@@ -445,8 +409,6 @@ class Reader(Reading):
                 owner, total = state['moku'], False
                 report['cells continuing a 目'] += 1
             elif ''.join(texts).startswith('(') and ''.join(texts).endswith(')'):
-                # A 目 printed with no code, its name in parentheses (`（退職被保険者等療養給付費）`): a 目 of the year
-                # before with no budget this year.
                 owner = add_node('科目', 3, '目', None, ''.join(texts), page.number, subject_lines[0], kou)
                 for more in subject_lines[1:]:
                     extend(owner, more)
@@ -457,7 +419,6 @@ class Reader(Reading):
             else:
                 raise ValueError(f'Page {page.number}: unread 目 cell {texts}')
             cells.append((upper, lower, owner, total))
-            # 予算額: labelled lines.
             for line in budget_lines:
                 money = numbers(line)
                 label = text_of([w for w in line if not money or w not in money[-1][1]])
@@ -475,7 +436,6 @@ class Reader(Reading):
                     totals[owner['node_key']] = (value, run, page.number)
                 add_amount(owner, header, value, run, page.number, unit)
         state['cells'] = (page.number, cells)
-        # 本年度の財源内訳: read, not taken in.
         funding_words = [w for w in body if middle_in(w, funding)]
         exclude('財源内訳', '目の行と計の行に印字する本年度の財源内訳（特定財源・一般財源と財源の種類ごとの額）は取り込まない。'
                 '目の本年度予算額を財源で分けた別の切り口のため。', page.number, funding_words)
@@ -487,7 +447,6 @@ class Reader(Reading):
                     return owner, total
             raise ValueError(f'Page {page.number}: a line at {y:.1f} outside every cell')
 
-        # 節: a code line opens one, the lines below without a code continue its name.
         starts = []
         for line in lines([w for w in body if middle_in(w, setsu)]):
             text = text_of(line)
@@ -510,7 +469,6 @@ class Reader(Reading):
                 add_amount(found[-1], self.SETSU_AMOUNT, value, run, page.number, setsu_unit)
         return unit
 
-    # ---- right page ----------------------------------------------------------------------------------------------
     def right_page(self, page, geo, in_frame, state, add_node, extend, add_amount, exclude, page_unit, report,
                    column_ranges, words):
         if state['cells'] is None or state['cells'][0] != page.number - 1:
@@ -519,7 +477,6 @@ class Reader(Reading):
         body_top = self.heading_bottom(page, geo, self.HEADERS['explanation'][0])
         if body_top is None:
             raise ValueError(f'Page {page.number}: no 説明 heading')
-        # The rules across the explanation close the same cells as the left page's.
         lefts = {round(c[0]) for c in cells} | {round(c[1]) for c in cells}
         for y in geo['across']:
             if body_top + 1 < y < geo['bottom'] - 1 and not any(abs(y - l) <= EDGE for l in lefts):
@@ -529,7 +486,6 @@ class Reader(Reading):
         unit = page_unit(body, (geo['x0'], geo['x1']), page.number) or state.get('explanation_unit')
         state['explanation_unit'] = unit
         body = [w for w in body if compact(w.text) not in UNITS]
-        # Flag columns right of 説明 (レベルアップ・新規・臨時) repeat the part of an item's amount the flag marks.
         right_edge = geo['columns'][1] if self.FLAGS else geo['x1']
         flags = [(geo['columns'][1 + i], geo['columns'][2 + i]) for i in range(len(self.FLAGS))]
         column_ranges[self.EXPLANATION_AMOUNT].append((right_edge - self.ITEM_AMOUNT_REACH, right_edge))
@@ -570,7 +526,6 @@ class Reader(Reading):
                 item = add_node('説明', depth, None, compact(line[0].text), text_of(name_words), page.number,
                                 [line[0], *name_words] if name_words else [line[0]], parent)
                 stack.append(item)
-                # A flag is printed on the item's first line, its amount on the last line of a wrapped name.
                 add_flags(flagged)
                 if tail:
                     add_amount(item, self.EXPLANATION_AMOUNT, tail[0], tail[1], page.number, unit)
@@ -582,7 +537,6 @@ class Reader(Reading):
                 continue
             waiting = state['waiting']
             if waiting is not None:
-                # The name of an item that wraps: the amount is on its last line.
                 extend(waiting, [w for w in line if not tail or w not in tail[1]])
                 report['wrapped item names'] += 1
                 add_flags(flagged)
@@ -608,6 +562,5 @@ class Reader(Reading):
 
 
 class _Box:
-    """A node's box as a word, to extend it with the words of a wrapped name."""
     def __init__(self, x0, y0, x1, y1):
         self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1

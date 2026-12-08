@@ -2,14 +2,11 @@ import unittest
 
 from serving import contract, sync_d1
 
-# D1 が自分で持つ表（migration の記録・Cloudflare の内部の表）
 D1_INTERNAL = ('d1_migrations', 'sqlite_', '_cf_')
-# migration ではなく、書く script が自分で作る表
 CREATED_BY_SCRIPT = {'sync_state'}
 
 
 def migrated():
-    """apps/api/migrations を名前の順に当てた SQLite（D1 と同じ）。"""
     import sqlite3
 
     con = sqlite3.connect(':memory:')
@@ -23,8 +20,6 @@ MIGRATIONS = contract.PIPELINE.parent / 'apps/api/migrations'
 
 class ContractTest(unittest.TestCase):
     def test_ymls_list_every_yml_that_declares_d1(self):
-        """YMLS は手で並べた一覧なので、meta.d1 を持つ yml を足して一覧に載せ忘れると、その表は契約から漏れる。
-        dbt の yml を全部見て、meta.d1 を持つものが YMLS と同じであり、api の columns.ts の import とも同じことを確かめる。"""
         import re
 
         import yaml
@@ -43,8 +38,6 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(sorted(map(str, imported)), sorted(str(p.resolve()) for p in contract.YMLS), 'api の columns.ts の import と YMLS がずれている')
 
     def test_every_d1_table_is_declared_in_dbt(self):
-        """D1 の表はすべて dbt の yml（marts の model・seed の meta.d1 か、models/d1 の source）に載せる。
-        公開が既定なので、載せ忘れた表は「出さない」の宣言も無いまま出てしまう。表を足したらどちらかを選ぶ（ADR 0058）。"""
         con = migrated()
         names = {r[0] for r in con.execute("select name from sqlite_master where type = 'table'")
                  if not r[0].startswith(D1_INTERNAL)}
@@ -54,7 +47,6 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(sorted(declared.keys() - names), sorted(CREATED_BY_SCRIPT), 'dbt の yml にあって migration に無い表')
 
     def test_migrations_match_declared_columns(self):
-        """migration を当てた表の列（並び・型・主キー）が yml と同じ（同期が止まらない・api の型と合う）。"""
         con = migrated()
         for name, table in contract.tables().items():
             if name in CREATED_BY_SCRIPT:
@@ -90,7 +82,6 @@ class ContractTest(unittest.TestCase):
         for name, reason in private.items():
             self.assertIsInstance(reason, str, name)
             self.assertTrue(reason.strip(), name)
-        # 同期の表の定義（写しの印）には入れない
         self.assertNotIn('private', contract.load()['source_page_text'])
 
     def test_unknown_data_type_stops(self):

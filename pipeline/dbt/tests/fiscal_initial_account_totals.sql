@@ -1,6 +1,3 @@
--- Per account, the subject-level sums must agree: moku sums equal kan sums.
--- Compare one axis only; mixing axes double-counts. CSV parents hold subtree
--- sums by construction, PDF parents hold printed amounts; both must close.
 with account_sums as (
     select jurisdiction_code, fiscal_year, account_name,
         sum(amount_yen) filter (where node_kind = '款') as kan_sum,

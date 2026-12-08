@@ -1,4 +1,3 @@
-// 入る→使うの数字（頁と show_money_flow が同じ incomeFlowOf を使う）
 import { expect, test } from 'bun:test'
 import { incomeFlowOf } from '../../jurisdiction/app/income-flow-data'
 import type { Drill, RevenueDoc } from '../../jurisdiction/types'

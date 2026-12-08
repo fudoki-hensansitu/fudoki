@@ -1,5 +1,4 @@
-"""What the build reads, packed into a few R2 objects so that a lost CI cache comes back in a few reads
-(docs/prd/ci-flow/dd.md, 2).
+"""What the build reads, packed into a few R2 objects so that a lost CI cache comes back in a few reads.
 
 Two bundles: the tables the receipts list points at, and the project readings and page texts of the declared
 evaluation sheets. Each is a tar.gz named by the sha of its contents; `bundles/index.json` names the current
@@ -29,18 +28,15 @@ from ingestion.paths import CACHE
 
 PREFIX = 'fiscal/ingestion/bundles/'
 INDEX_KEY = PREFIX + 'index.json'
-# cf goes through the REST API, which takes at most 300MB an object.
 LIMIT = 300_000_000
 
 
 def table_files(receipts: dict[str, dict]) -> list[Path]:
-    """The Parquet files of the receipts list, each checked against its receipt (fetched when not cached)."""
     return sorted({storage.fetch(reference.get('object', reference), remote=True)
                    for receipt in receipts.values() for reference in table_references(receipt).values()})
 
 
 def project_files() -> list[Path]:
-    """The cached readings and page texts of the declared evaluation sheets (those not cached are left out)."""
     from ingestion.project import run as project
 
     paths = set()
@@ -52,7 +48,6 @@ def project_files() -> list[Path]:
 
 
 def pack(paths: list[Path]) -> tuple[bytes, str]:
-    """A reproducible tar.gz of the files (paths relative to the cache) and the sha of its member list."""
     digest = hashlib.sha256()
     stream = io.BytesIO()
     with gzip.GzipFile(fileobj=stream, mode='wb', compresslevel=6, mtime=0) as zipped, tarfile.open(fileobj=zipped, mode='w') as tar:
@@ -88,7 +83,6 @@ def put(key: str, data: bytes) -> None:
 
 
 def save() -> dict:
-    """Pack the current tables and readings and point the index at them; unchanged bundles are not uploaded."""
     receipts = storage.read_receipts() or {}
     before = read_index() or {}
     after = {}
@@ -107,21 +101,18 @@ def save() -> dict:
 
 
 def sweep(current: set[str]) -> list[str]:
-    """Remove the bundles the index no longer names (also those of a run that failed before its index)."""
     listed = json.loads(r2.objects('list', '--bucket-name', BUCKET, '--prefix', PREFIX, '--per-page', '1000').stdout)
     if not isinstance(listed, list):
         raise ValueError('Unrecognized R2 listing response; no bundle removed')
     removed = []
     for key in sorted(item['key'] for item in listed):
         if key.endswith('.tar.gz') and key not in current:
-            # cf can abort a non-interactive delete with exit 0 unless forced.
             r2.objects('delete', key, '--bucket-name', BUCKET, '--force', '--quiet', stdout=subprocess.DEVNULL)
             removed.append(key)
     return removed
 
 
 def extract(data: bytes) -> int:
-    """Write the members that are not in the cache yet; returns how many were written."""
     written = 0
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
         for member in tar:
@@ -141,11 +132,9 @@ def extract(data: bytes) -> int:
 
 
 def restore(names: list[str] | None = None) -> dict:
-    """Fill the cache from the current bundles (or only the named ones). Any failure is reported, not raised: the
-    build fetches what is missing one object at a time."""
     try:
         index = read_index()
-    except Exception as error:  # noqa: BLE001 — any failure leaves the build to fetch one by one
+    except Exception as error:
         return {'restored': {}, 'error': f'{type(error).__name__}: {error}'[:300]}
     if not isinstance(index, dict) or not index:
         return {'restored': {}, 'error': 'no index'}
@@ -156,7 +145,7 @@ def restore(names: list[str] | None = None) -> dict:
         try:
             shown = r2.objects('get', entry['key'], '--bucket-name', BUCKET, '--quiet', quiet=True)
             restored[name] = extract(shown.stdout)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             restored[name] = f'failed: {type(error).__name__}'
     return {'restored': restored}
 

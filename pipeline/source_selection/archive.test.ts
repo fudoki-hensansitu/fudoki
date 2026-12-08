@@ -157,7 +157,6 @@ test('additive replacement retains three exact keys and bytes and puts only the 
 })
 
 test('a replacement that adds parts to a document saved as one file keeps its unnumbered key', async () => {
-  // 栃木県の決算 R3: 一般会計の1冊だけを保存したあとで、OCR で読む特別会計の冊を足す
   const previous = sourceSelectionsSchema.parse([{ ...withFiles([pdf]), archive: { bucket: 'fudoki-inputs', candidate_id: 'one',
     archived_at: '2026-11-15T00:00:00Z', files: [{ key: 'fiscal/source-selection/132047/2024/initial.pdf', sha256: pdf.sha256!, final_url: pdf.download_url }] } }])[0]!
   const replacement = withFiles([pdf, second])
@@ -208,7 +207,6 @@ test('replacement next-part skips an unregistered fourth object and still refuse
   expect(() => planFiles([replacement], undefined, 5)).toThrow('next-part')
 })
 
-// 評価資料: 決算書と同じ自治体・年度で、別の slot（evaluation-settlement）に保存する。
 const settlementTarget = { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'settlement' as const }
 const evaluationFile = (data: Uint8Array, name: string) => ({ download_url: `https://example.com/${name}.pdf`, sha256: hash(data), format: 'pdf' as const, pdf_type: 'text' as const, pages: null })
 const evaluation = (files: ReturnType<typeof evaluationFile>[]): EvaluationSelection => ({ target: settlementTarget,
@@ -216,7 +214,6 @@ const evaluation = (files: ReturnType<typeof evaluationFile>[]): EvaluationSelec
   selected_candidate_id: 'results', archive: null, reason: '決算と同じ頁に掲載。' })
 const settlementSelection: SourceSelection = { ...selection, target: settlementTarget, candidates: [{ ...selection.candidates[0]!, files: [{ ...pdf, sha256: hash(body) }] }] }
 
-/** prefix を実際に絞って返す、key の集合を持つ偽物。 */
 function store(initial: string[], bodies: Record<string, Uint8Array> = {}) {
   const keys = new Set(initial)
   const listed: string[] = []

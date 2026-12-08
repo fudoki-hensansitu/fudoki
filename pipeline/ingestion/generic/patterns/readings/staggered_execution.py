@@ -65,7 +65,6 @@ class Reader(Reading):
         return [[w["xMin"], w["yMin"], w["xMax"], w["yMax"]] for w in words]
 
     def _amount_position(self, column, page, words):
-        """One amount column's own printed place; words are its exact word boxes."""
         if not words:
             return {f"{column}_{suffix}": None for suffix in AMOUNT_POSITION_SUFFIXES}
         return amount_position_fields(column, page, self._boxes(words))
@@ -127,7 +126,6 @@ class Reader(Reading):
         return -value if negative else value
 
     def _left_rows(self, words):
-        """Split a left page into heading starts, budget sub-lines and setsu rows."""
         rows = []
         for line in self._lines(words, self.LEFT_BOTTOM):
             y = line[0]["yMin"]
@@ -150,8 +148,6 @@ class Reader(Reading):
                              and not re.fullmatch(r"[0-9]+", w["text"])]
                 if budget_left or (Cont_left and any(
                         self._is_amount(w["text"]) for w in left)):
-                    # Shared y: left band is the heading budget sub-line,
-                    # right band is the setsu row. Split, never swallow.
                     rows.append({"kind": "sub", "y": y, "words": left})
                 if len(setsu_num) > 1 or len(setsu_amt) > 1:
                     raise ValueError(f"Ambiguous setsu line at y={y:.1f}")
@@ -163,16 +159,12 @@ class Reader(Reading):
                 rows.append({"kind": "sub", "y": y, "words": line})
             elif self._is_amount(line[-1]["text"]) and line[-1]["xMin"] >= 200 and \
                     not any(w["xMin"] < 75 and re.fullmatch(r"[0-9]+", w["text"]) for w in line):
-                # 歳出合計統制行 (spaced words, no hierarchy number).
                 rows.append({"kind": "total", "y": y, "words": line})
             else:
                 raise ValueError(f"Unclassified left line at y={y:.1f}: {self._join(line)}")
         return rows
 
     def _heading_level(self, number_x, last_level):
-        # Bands measured on the 2025 kouki scope: kan 42.5/47.8, kou 47.8/52.1/57.0,
-        # moku 57.0/61.8/66.6. A kan after setsu rows shares the kou x band, so the
-        # [45.5, 50) band falls back to order (a kou directly repeats its kan).
         if number_x < 45.5:
             return "kan"
         if number_x < 50.0:
@@ -256,7 +248,6 @@ class Reader(Reading):
         return headings, setsu_rows, totals
 
     def _check_tree(self, headings, setsu_rows):
-        """Return a list of hierarchy/arithmetic errors for the given levels."""
         errors = []
         order = {id(h): i for i, h in enumerate(headings)}
         if not headings or headings[0]["level"] != "kan":
@@ -347,12 +338,6 @@ class Reader(Reading):
         return attached
 
     def _validate_tree(self, headings, setsu_rows):
-        """Check hierarchy sums, flipping a provisional kou to kan when sums prove it.
-
-        A new kan after setsu rows can share the x band of kou numbers, so the
-        provisional level may mark it kou. A flip is accepted only when the full
-        tree validates afterwards; otherwise the mismatch is raised loudly.
-        """
         errors = self._check_tree(headings, setsu_rows)
         if not errors:
             self._validate_tree_flip = None
@@ -371,14 +356,6 @@ class Reader(Reading):
         raise ValueError("Hierarchy validation failed: " + "; ".join(errors))
 
     def _split_notes(self, notes):
-        """Route right-side words to a row brief or to the moku block.
-
-        A data line can share its y with a block line (the 見出し, an 内訳 item
-        first line, or the 合計 footer). Block lines are detected by: the 合計
-        pair anywhere on the line, a leading item number, or a heading made only
-        of single characters. Genuine briefs always contain a multi-character
-        word and never start with a bare number in this scope.
-        """
         rest = list(notes)
         texts = [w["text"] for w in rest]
         footer = "合" in texts and "計" in texts

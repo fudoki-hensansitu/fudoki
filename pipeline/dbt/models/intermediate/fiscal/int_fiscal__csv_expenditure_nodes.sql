@@ -1,11 +1,3 @@
--- Raw CSV rows are already leaf-grain: every row carries its full path. Two column layouts
--- have their own staging: the numbered one (会計/款/項/目/事項/節/細々節, a numeric prefix on
--- each cell) and the named one (会計名称, 款・項・目・細目・節 with separate number and name
--- columns, no 細々節). Group by path prefixes to rebuild the tree in the PDF node shape,
--- using the same subject node_id derivation so both feed one marts table. The level between
--- 目 and 節 keeps the layout's own name (事項 or 細目), and a path without 細々節 ends at 節.
--- Leaf amounts carry the unit the CSV conversion declares (amount_unit); parents
--- hold the subtree sum, which is derived rather than printed.
 with numbered as (
     select s.*, t.jurisdiction_code, t.fiscal_year, t.document_kind, t.origin_id, t.amount_unit
     from {{ ref('stg_fiscal__csv_expenditure') }} s
@@ -147,5 +139,5 @@ select case node_kind
     null::double as amount_source_x0, null::double as amount_source_y0,
     null::double as amount_source_x1, null::double as amount_source_y1,
     kan_name, kou_name,
-    null::bigint as amendment_yen  -- a council amendment applies to PDF budget books only
+    null::bigint as amendment_yen
 from linked

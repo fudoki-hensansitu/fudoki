@@ -1,5 +1,3 @@
--- 印字の位置: 歳入の科目の表・内訳の表の1行が印字された出典の頁と枠（pt、頁の左上が原点）。歳入は PDF だけを読む。
--- 複数の印字を足した金額（ADR 0030）の金額の位置は NULL。
 select r.row_id as line_id,
     r.origin_id,
     r.source_page,

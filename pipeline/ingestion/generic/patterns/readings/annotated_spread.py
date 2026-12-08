@@ -1,19 +1,3 @@
-"""A budget statement read by the layered builder whose explanation marks its reckonings with a unit and wraps its
-counts (渋谷区の予算説明書).
-
-The spread prints 款・項・目 on the left page and the 節 and the 説明 on the right; the layered workflow of the profile
-(`workflow`: layout, headers, hierarchy, the same settings a `generic_text` conversion holds) reads it. Two things of
-the 説明 it cannot read as declared settings, and this reading does them around the shared builder:
-
-- A reckoning prints its unit after the amount (`区商連補助 7,000 千円`, `ｱ 就学後70歳未満148,284 千円`). The unit
-  word left after an amount on its line (`unit_words`) is taken off the observed words before the layout is read, as
-  the builder takes off a `円`; the amount stays the line's last run. The unit carries no digit, so the coverage of the
-  printed digits is not changed by it.
-- A count wraps to a line of its own (`議会運営委員会（閉会中）` / `22 回`). The builder reads `22 回` as an item
-  numbered 22 with no amount. A leaf of the 説明 with no amount whose number is the count and whose name is a counter
-  of the profile (`quantity.counters`) is no item: it is taken out of the node table, and its digits are a coverage
-  exclusion of kind 数量表 at the place it was printed.
-"""
 from __future__ import annotations
 
 import re
@@ -32,16 +16,13 @@ from ingestion.generic.runtime import page_titles
 from ingestion.generic.units import check as check_units
 from ingestion.generic.workflow import build_reading, effective_settings, read_layout
 
-LINE = 2.5    # points: words of one printed line
-REACH = 12.0  # points: how far after an amount its unit word may stand
-JOIN = 1.0    # points: words of one unit abut
+LINE = 2.5
+REACH = 12.0
+JOIN = 1.0
 ENDS_IN_DIGIT = re.compile(r'[0-9０-９]$')
 
 
 def without_units(page: Page, units: frozenset[str]) -> tuple[Page, int]:
-    """The page without the unit words printed after an amount on their line, and how many were taken off.
-
-    The text layer may cut the unit into abutting words (`千` `円`): the words that spell it together go."""
     gone: set[int] = set()
     dropped = 0
     for index, word in enumerate(page.words):
@@ -93,7 +74,6 @@ class Reader(Reading):
         return result
 
     def build_table(self, source: dict, options: dict) -> tuple[Table, int]:
-        """`ingestion.generic.convert.build_table` for a text PDF, with the unit words taken off the observed pages."""
         account = options['account']
         pages = scope_pages(source, account)
         if mixed.numbers(source, pages):
@@ -131,7 +111,6 @@ class Reader(Reading):
                      built, report, observed, logicals, headings, plain, []), dropped
 
     def take_out_counts(self, table: Table) -> int:
-        """Take the count lines out of the node table; their digits become 数量表 exclusions where they are printed."""
         with_amount = {a['node_key'] for a in table.amounts}
         parents = {n['parent_node_key'] for n in table.nodes}
         counts = [n for n in table.nodes

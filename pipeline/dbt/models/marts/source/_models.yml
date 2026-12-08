@@ -6,7 +6,6 @@ models:
     meta:
       d1:
         primary_key: page_id
-        # 出さない表。api の D1 には置くが、公開の口・一括の配布には出さない（ADR 0058）
         private: 出典の文章そのもので、自治体から転載の許諾を得ていない。web のアシスタントだけが内部の口（SourcePages）で読む
   columns:
   - name: page_id

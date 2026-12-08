@@ -67,14 +67,9 @@ test('事業評価の出典は、Wayback Machine の写しでなく自治体の�
   }
 })
 
-// 出さない表（dbt の yml の meta.d1.private、ADR 0058）は、公開の REST・MCP から読めないようにする。
-// 表を読むモジュールを限って守る。出さない表を足したら、読んでよいモジュールをここに書く
 const PRIVATE_READERS: Record<string, string[]> = {
-  // 頁の文字は資料の文章そのもの。web のアシスタントだけが内部の RPC で読む
   source_page_text: ['source-pages.ts'],
-  // 公開を止めるスイッチ（運用の設定）
   control: ['shared/repository/serving.ts'],
-  // 同期の印。api は読まない
   sync_state: [],
 }
 
@@ -87,6 +82,6 @@ test('出さない表を読むのは決めたモジュールだけで、表の�
     const readers = files.filter((f) => new RegExp(`\\b${table}\\b`).test(readFileSync(new URL(f, src), 'utf8')))
     expect(readers.sort(), table).toEqual(allowed)
   }
-  const scans = files.filter((f) => /Object\.(keys|entries|values)\(\s*TABLES\s*\)|\bin TABLES\b/.test(readFileSync(new URL(f, src), 'utf8')))
+  const scans = files.filter((f) => /Object\.(keys|entries|values)\(\s*SYNCED_TABLES\s*\)|\bin SYNCED_TABLES\b/.test(readFileSync(new URL(f, src), 'utf8')))
   expect(scans).toEqual([])
 })

@@ -1,6 +1,3 @@
-{# Raw CSV rows 1:1 for the named layout (会計名称, 款・款名称, 項・項名称, 目・目名称, 細目・細目名称,
-   節・節名称; 多摩市の当初予算). Numbers and names are already separate columns. The tree shape is
-   built in intermediate with the numbered layout. #}
 {% set relations = fiscal_csv_layout_relations('named') %}
 {% for item in relations %}{% set relation = item['relation'] %}
 select t.source_table_key,

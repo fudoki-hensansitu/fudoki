@@ -1,33 +1,3 @@
-"""Tables of 款・項・目 whose 目 are explained in text printed after the table (神戸市の局別の予算説明書).
-
-Each 項 opens a ruled table under its titles (`第４款 民生費` / `第３項 こども家庭費`): `款 項 目 | 本年度 | 前年度 |
-比較 | 本年度の財源内訳`, a row per 款・項 and 目, as `running_titles` reads it. The table draws no 説明 column. After it,
-on the rest of the page and the pages that follow, each 目 is explained in unruled text: a heading naming the 目 by
-its code (`1 こども総務費`, `（1目） 調査費 15,960千円`), a sentence on what the 目 is for, and the 目's items, each
-with its amount (`(1) こべっこウェルカム定期便 442,100 千円`).
-
-Here each 目's explanation is read as the 目's 説明: the table is laid out again with a 説明 column right of the
-page, and each 目 row is stretched down to hold the lines of its explanation in that column, at their own
-indentation. The words of the table stay at their printed x (the amount columns are where they are printed); the
-words below a stretched row move down, and each moved word, and each line of the explanation, keeps the place
-where it is printed (`Carried`, on its own page) for the location and the coverage check.
-
-- A heading is a line the declared `heading` pattern matches: its `code` group names the 目 among the 目 rows of
-  the tables printed before it (the latest first), and its `name` group, when it has one, the 目's name (a heading
-  with no `code` names the 目 by its name only: 港湾局 `①職員費`, a running number). The heading
-  is no item: its digits are an excluded region (本文). With no `heading` declared, each table is a card of one 目
-  (選挙管理委員会: `款 項 目 | 本年度 …` over each 目), and the lines under it explain its last 目.
-- The lines of an explanation before its first item (the declared `item` pattern) say what the 目 is for, and may
-  print the 目's amount again (`こども家庭局所属職員の給料、職員手当等の経費 15,023,070 千円`): no item; their
-  digits are an excluded region (本文). A 目 whose explanation holds no item keeps no 説明.
-- A line the declared `skip` pattern matches is a note in an explanation, no item (`（別途 令和８年２月補正予算
-  1,297,400千円）`, an amount of another budget; `（項） ２ 環境保全費 1,761,529 千円`, the 項's amount again): its
-  digits are an excluded region (本文).
-- The titles over a table (`第４款`, `第１項`, `（単位：千円）`, `(3) 歳出予算の説明`) and a page's number are no
-  explanation.
-- A lone Latin letter in the subject cells of a table is a glyph the page does not show (行政委員会: an `I` 14.3pt
-  tall left of each 目's number, under the 項's rule), not a letter of the 目's name: it is left off.
-"""
 import math
 import re
 import unicodedata
@@ -39,24 +9,24 @@ from ingestion.generic.observe import Page, Rule, Word
 from ingestion.generic.patterns.layout import running_titles as rt
 
 LINE = 2.5
-LONG = 60.0  # points: a frame's side is at least this long (a glyph's stroke read as a rule is not; a table of a 款, a 項 and one 目 is 92 long, 経済観光局)
+LONG = 60.0
 REACH = 3.0
 PITCH = 15.0
 GAP = 4.0
 STROKE = 8.0
-COLUMN_GAP = 20.0  # points: the gap before the second column of items
-SIGN_GAP = 12.0  # points: a minus sign stands this close before its amount
-COLUMN_RULE = 45.0  # points: over the 40 a vertical rule needs to be a column's edge (`layout._frames`)
-HEAD = 80.0  # points: a table's header stands this far under its top
-OVER = 45.0  # points: the titles of a table stand this close over its top
+COLUMN_GAP = 20.0
+SIGN_GAP = 12.0
+COLUMN_RULE = 45.0
+HEAD = 80.0
+OVER = 45.0
 MARGIN = 20.0
-TITLE = re.compile(r'^(第[0-9]+[款項]|[（(][0-9]+[款項][)）]|[（(]?単位|.{0,5}歳[入出]予算の説明(?:[（(][^）)]*[）)])?$)')  # 健康局 R7: `(3) 歳出予算の説明（ は新規事業を示す。）`
-END = re.compile(r'^[（(]?[0-9０-９]*[)）.．]?\s*債務負担行為')  # the section after the 歳出 (`４ 債務負担行為`), not a line that names one
+TITLE = re.compile(r'^(第[0-9]+[款項]|[（(][0-9]+[款項][)）]|[（(]?単位|.{0,5}歳[入出]予算の説明(?:[（(][^）)]*[）)])?$)')
+END = re.compile(r'^[（(]?[0-9０-９]*[)）.．]?\s*債務負担行為')
 AMOUNT = re.compile(r'[0-9],[0-9]{3}|[0-9]千円')
-SUBJECT_HEAD = re.compile(r'(?:款|科目)(.*?)(?:本年度|(?:令和)?[0-9０-９]+年度)')  # the subject cells, then the first amount column's
-STRAY = re.compile(r'[A-Za-z]')  # a lone Latin letter in the subject cells (no 款・項・目 name is one)
-SPACED = re.compile(r'[△▲]?[0-9][0-9,]*,')  # the head of an amount set apart after its comma (`1,` `940,` `223千円`)
-NONE = {'-', '－', '―', '—', '‐', '0'}  # the 本年度 of a 目 with no budget this year
+SUBJECT_HEAD = re.compile(r'(?:款|科目)(.*?)(?:本年度|(?:令和)?[0-9０-９]+年度)')
+STRAY = re.compile(r'[A-Za-z]')
+SPACED = re.compile(r'[△▲]?[0-9][0-9,]*,')
+NONE = {'-', '－', '―', '—', '‐', '0'}
 FOLIO = re.compile(r'^-?[0-9]+-?$')
 HEADING_REASON = '局別の予算説明書で目の説明の見出し（目の番号と名前、目の金額）。目の行で読み取り済み。'
 SKIP_REASON = '局別の予算説明書で説明の中の注記（「（別途 令和８年２月補正予算 1,297,400千円）」、款・項の金額の再掲など、項目でない金額）。'
@@ -92,16 +62,15 @@ class Frame:
     right: float
     top: float
     bottom: float
-    rows: list[float]  # full horizontal rules
-    inner: float  # the left edge of the 目 level's column
-    amounts: float  # the left edge of the first amount column
-    drawn: float  # how long the 目 level's column rule is drawn
-    subjects: list = field(default_factory=list)  # (code, name, bottom rule of its row)
-    idle: set = field(default_factory=set)  # the bottom rules of the 目 rows with no budget this year
+    rows: list[float]
+    inner: float
+    amounts: float
+    drawn: float
+    subjects: list = field(default_factory=list)
+    idle: set = field(default_factory=set)
 
 
 def joined(rules: list[Rule]) -> list[Rule]:
-    """Vertical rules with the pieces of one rule (drawn apart at a row, `合計`) joined."""
     result: list[Rule] = []
     for rule in sorted(rules, key=lambda r: (round(r.x0), r.y0)):
         last = result[-1] if result else None
@@ -113,7 +82,6 @@ def joined(rules: list[Rule]) -> list[Rule]:
 
 
 def frames(page: Page, others: list | None = None) -> list[Frame]:
-    """The ruled tables of the 款・項・目 on the page, top to bottom; the other tables go to `others`."""
     sides = sorted((r for r in page.rules if r.vertical and r.y1 - r.y0 >= LONG), key=lambda r: (r.y0, r.x0))
     found: list[Frame] = []
     for rule in sides:
@@ -123,8 +91,6 @@ def frames(page: Page, others: list | None = None) -> list[Frame]:
         left, right = min(r.x0 for r in group), max(r.x0 for r in group)
         top = min(r.y0 for r in group)
         bottom = max(r.y1 for r in group)
-        # A frame whose outer edges are drawn as rectangles too wide to be read as rules (教育委員会: 2pt) ends where
-        # its row rules end: the edges are drawn again on the laid-out page (`edges`).
         across = [r for r in page.rules if not r.vertical and top - REACH <= r.y0 <= bottom + REACH and r.x1 - r.x0 >= LONG]
         left = min([left, *(r.x0 for r in across)])
         right = max([right, *(r.x1 for r in across)])
@@ -141,7 +107,6 @@ def frames(page: Page, others: list | None = None) -> list[Frame]:
                                                      if top <= (w.y0 + w.y1) / 2 <= top + HEAD and left <= w.x0 <= right]))
         frame = Frame(page.number, left, right, top, bottom, rows, inner, amounts, drawn)
         columns = SUBJECT_HEAD.search(head)
-        # (a 歳入 table names 節 before the year, `款 項 目 節`; a table of the 債務負担行為, `事項名 期間 限度額`, no 款)
         if columns and '節' not in columns.group(1):
             found.append(frame)
         elif others is not None:
@@ -150,9 +115,6 @@ def frames(page: Page, others: list | None = None) -> list[Frame]:
 
 
 def edges(frame: Frame, rules: list[Rule], top: float, bottom: float, end: float) -> list[Rule]:
-    """The frame's outer rules the page does not draw as rules: its left side, its top and bottom (the right side is
-    the 説明 column's left). A top or bottom the page draws only in part (人事委員会 R6 draws none over 財源内訳) is drawn
-    whole."""
     near = lambda r, vertical, at: r.vertical == vertical and abs((r.x0 if vertical else r.y0) - at) <= REACH \
         and ((r.y1 - r.y0) if vertical else (r.x1 - r.x0)) >= LONG
     added = []
@@ -174,16 +136,11 @@ def inside(frame: Frame, word: Word) -> bool:
 
 
 def subject_rows(frame: Frame, words: list[Word]) -> None:
-    """The 目 rows of the frame: a line whose first word starts in the 目 level's column with a code; with the
-    row's name (its words left of the amounts between the rules above and below it, the code taken off). A row whose
-    本年度 is a dash has no budget this year and is no 目 an explanation can explain (`idle`)."""
     body = [w for w in words if inside(frame, w) and frame.left - REACH <= w.x0 < frame.amounts]
     for line in lines(body):
         first = line[0]
         found = re.match(r'[0-9]+', norm(first.text))
         if not found or first.x0 < frame.inner - REACH:
-            # (a 項's code may stand right in its cell, over the 目 column's edge: such a row is a candidate too, and
-            # the explanation names the row it explains)
             continue
         middle = (first.y0 + first.y1) / 2
         amounts = sorted((w for w in words if inside(frame, w) and w.x0 >= frame.amounts
@@ -195,7 +152,6 @@ def subject_rows(frame: Frame, words: list[Word]) -> None:
                        for row in lines(cell) for w in row)
         frame.subjects.append((int(found.group()), name, below))
         if amounts and norm(amounts[0].text) in NONE:
-            # no budget this year (`1 職員費 － 6,999`, a 目 another 項 of the page also numbers 1): nothing to explain
             frame.idle.add(below)
 
 
@@ -203,21 +159,18 @@ def subject_rows(frame: Frame, words: list[Word]) -> None:
 class Block:
     heading: list[Word]
     page: int
-    code: int | None  # None: the heading names the 目 by its name only (港湾局 `①職員費`, a running number)
-    name: str | None  # the 目's name the heading prints (None: the heading names it by its code only)
-    frame: 'Frame | None' = None  # no heading declared: the table the explanation follows, whose last 目 it explains
-    lines: list[tuple[int, list[Word]]] = field(default_factory=list)  # (page, words)
+    code: int | None
+    name: str | None
+    frame: 'Frame | None' = None
+    lines: list[tuple[int, list[Word]]] = field(default_factory=list)
 
 
 def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.Pattern | None,
                  skip: re.Pattern | None = None, others: dict[int, list[Frame]] | None = None) -> tuple[list, list, list, list]:
-    """The explanation lines of the pages in reading order, cut into blocks at each heading: blocks, the lines
-    before the first heading (an error unless none), the lines `skip` matches, and the lines under a table no
-    heading follows (orphans)."""
     blocks: list[Block] = []
     loose, skipped, orphans = [], [], []
     ended = False
-    latest = None  # the last table read before the line
+    latest = None
     for page in pages:
         ended = ended and not found.get(page.number)
         tables = [*found.get(page.number, ()), *(others or {}).get(page.number, ())]
@@ -225,20 +178,19 @@ def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.P
         for line in lines(free):
             value = text(line)
             if any(f.top > line[0].y1 for f in found.get(page.number, ())):
-                ended = False  # a table further down the page opens a 項 again
+                ended = False
             if END.search(value):
                 ended = True
             if ended or TITLE.match(value) or (FOLIO.match(value) and line[0].y0 > page.height - 80):
                 continue
             if any(0 <= f.top - line[0].y1 < OVER for f in tables) and not AMOUNT.search(value):
-                continue  # a table's title (`小 学 校 費`, `（単位 千円）`); an item's line prints its amount
+                continue
             if skip is not None and skip.match(value):
                 skipped.append((page.number, line))
                 continue
             above = [f for f in found.get(page.number, ()) if f.bottom < line[0].y0]
             latest = above[-1] if above else latest
             if heading is None:
-                # each table is a card of its last 目, explained by the lines under it (選挙管理委員会)
                 if latest is not None and latest.subjects and (not blocks or blocks[-1].frame is not latest):
                     code, name, _ = latest.subjects[-1]
                     blocks.append(Block([], page.number, code, name, latest))
@@ -250,8 +202,6 @@ def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.P
             matched = heading.match(value)
             opened = (blocks[-1].page, blocks[-1].heading[0].y0) if blocks else (0, 0.0)
             if not matched and latest is not None and (latest.page, latest.top) > opened:
-                # under a table no heading of whose 目 follows (行財政局 `議会費の説明` / `○ 議員の報酬、… 1,210,831
-                # 千円`, a line per 目): the 目's amounts again, no item
                 orphans.append((page.number, line))
                 continue
             if matched:
@@ -259,8 +209,6 @@ def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.P
                 words = line
                 if name == '' and blocks and blocks[-1].lines and blocks[-1].lines[-1][0] == page.number \
                         and not re.search(r'[0-9]', text(blocks[-1].lines[-1][1])):
-                    # a 目's name wrapped around the line of its code (`特別支援学校` / `4 本目は、…` / `建 設 費`):
-                    # the line above is the heading's
                     words = blocks[-1].lines.pop()[1] + line
                 code = matched.groupdict().get('code')
                 blocks.append(Block(words, page.number, int(code) if code else None, norm(name) if name else None))
@@ -268,7 +216,6 @@ def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.P
                 blocks[-1].lines.append((page.number, line))
             else:
                 loose.append((page.number, value))
-        # the last table of the page is before every line of the next (a table that runs to the foot of its page)
         latest = (found.get(page.number) or [latest])[-1]
     return blocks, loose, skipped, orphans
 
@@ -277,7 +224,7 @@ def explanations(pages: list[Page], found: dict[int, list[Frame]], heading: re.P
 class Placed:
     words: list[Word] = field(default_factory=list)
     rules: list[Rule] = field(default_factory=list)
-    shifts: list = field(default_factory=list)  # (synthetic box, dx, printed box, printed page)
+    shifts: list = field(default_factory=list)
 
     def put(self, word: Word, page: int, x0: float, y0: float) -> None:
         moved = Word(word.text, x0, y0, x0 + (word.x1 - word.x0), y0 + (word.y1 - word.y0))
@@ -287,9 +234,6 @@ class Placed:
 
 
 def side_by_side(rows: list[tuple[int, list[Word]]], item: re.Pattern) -> list[tuple[int, list[tuple[Word, float]]]]:
-    """The lines of an explanation, each word with its x from the left edge of its column. Items printed in two
-    columns (`１ 投票所経費 17,884 千円 ６ 不在者・期日前投票経費 14,449 千円`, 選挙管理委員会) are read down the left
-    column, then down the right one: the right column starts at an item that follows an amount on its line."""
     starts = []
     for _, line in rows:
         for before, word in zip(line, line[1:]):
@@ -307,8 +251,6 @@ def side_by_side(rows: list[tuple[int, list[Word]]], item: re.Pattern) -> list[t
 
 
 def wrapped_around(rows: list, item: re.Pattern) -> list:
-    """An item whose name wraps around the line of its number and amount (`明るい選挙推進協議会` / `５ 730 千円` /
-    `運営等経費`): the lines above and below are its name, laid out on its line between the number and the amount."""
     result = list(rows)
     index = 1
     while index < len(result) - 1:
@@ -333,9 +275,6 @@ def wrapped_around(rows: list, item: re.Pattern) -> list:
 
 
 def signed(words: list[Word]) -> list[Word]:
-    """`△ 2,499` (教育委員会): a minus sign set apart from its amount is one word with it; so is the rest of an amount
-    set apart after its comma (`1, 940, 223千円`, 文化スポーツ局 R6). The tree would join them
-    after the words are laid out, and the joined word would lose the place where it is printed."""
     result: list[Word] = []
     for word in sorted(words, key=lambda w: (round((w.y0 + w.y1) / 2), w.x0)):
         last = result[-1] if result else None
@@ -373,7 +312,6 @@ def read(pages, *, header: dict | None = None, **options):
         raise ValueError('header.explanations.heading names its 目 by a code or a name group')
     skip = re.compile(spec['skip']) if spec.get('skip') else None
     for page in pages:
-        # On the observed page itself: digit coverage reads the same words (`runtime.run_pages`).
         page.words = signed(rt.join_full_width(page.words))
     others = {page.number: [] for page in pages}
     found = {page.number: frames(page, others[page.number]) for page in pages}
@@ -396,11 +334,11 @@ def read(pages, *, header: dict | None = None, **options):
         if re.search(r'[0-9]', text(line)):
             excluded.setdefault(page, []).append(region(page, line, SKIP_REASON))
     for page, line in orphans:
-        if item.match(text(line)):  # an item under a heading the pattern missed would be dropped with no trace
+        if item.match(text(line)):
             raise ValueError(f'An item under no heading: p{page} {text(line)!r}')
         if re.search(r'[0-9]', text(line)):
             excluded.setdefault(page, []).append(region(page, line, ORPHAN_REASON))
-    inserts: dict[int, list] = {}  # table page → (bottom rule of the 目 row, lines)
+    inserts: dict[int, list] = {}
     for block in blocks:
         if block.heading:
             excluded.setdefault(block.page, []).append(region(block.page, block.heading, HEADING_REASON))
@@ -426,15 +364,12 @@ def read(pages, *, header: dict | None = None, **options):
         if not found[page.number]:
             continue
         placed = Placed()
-        # A table under another on the page prints its 款 (and 項) row again, amounts and all (市場事業費: `1 事業費
-        # 9,298,327 …` over each 項). The layout reads the tables of a page as one frame, so the row would print one
-        # node's amounts twice: it is left off, and its digits are an excluded region.
         printed, repeated = set(), set()
         for frame in found[page.number]:
             rows = [line for line in lines([w for w in page.words if inside(frame, w)])
                     if line[0].x1 < frame.inner - REACH and re.match(r'[0-9]', text(line)) and AMOUNT.search(text(line))]
             for line in rows:
-                if text(line) in printed:  # (in a table above: a 項 row of a table may print what its 款 row does)
+                if text(line) in printed:
                     repeated.update(id(w) for w in line)
                     excluded.setdefault(page.number, []).append(region(page.number, line, REPEAT_REASON))
             printed.update(text(line) for line in rows)
@@ -442,8 +377,6 @@ def read(pages, *, header: dict | None = None, **options):
                   if number == page.number for w in line}
         moves = [(bottom, PITCH * len(rows) + 2 * GAP) for _, bottom, rows in inserts.get(page.number, ())]
         for frame in found[page.number]:
-            # The layout takes a column rule drawn shorter than `layout.COLUMN_RULE` for none: a 目 column of one
-            # row with no explanation (`14 教育施設整備費` / `1 教育施設整備費`) is drawn as long as that.
             grown = frame.drawn + sum(d for at, d in moves if frame.top < at <= frame.bottom + REACH)
             if frame.subjects and 0 < grown < COLUMN_RULE:
                 moves.append((frame.subjects[-1][2], COLUMN_RULE - grown))
@@ -456,12 +389,9 @@ def read(pages, *, header: dict | None = None, **options):
                      for _, _, rows in inserts.get(page.number, ())), default=60.0)
         start = page.width + MARGIN
         end = start + width + MARGIN
-        # the titles over a frame (the lines between it and the explanation or the frame above it); a title the
-        # explanation prints again under the frame (`第２款 総務費` over `第１目 職員費`) is none
         titles = set()
         for line in lines([w for w in page.words if not any(inside(f, w) for f in found[page.number])]):
             under = [f for f in found[page.number] if f.top > line[0].y1]
-            # (the layout reads tables stacked on a page as one frame: a title between two is none, or it reads as a row)
             over = any(f.bottom < line[0].y0 for f in found[page.number])
             if under and not over and not any(id(w) in listed for w in line) and min(f.top for f in under) - line[0].y1 < OVER:
                 titles.update(id(w) for w in line)
@@ -470,14 +400,13 @@ def read(pages, *, header: dict | None = None, **options):
             if id(word) in titles or (id(word) not in repeated and any(inside(f, word) for f in found[page.number])):
                 if norm(word.text) == '科' and any(inside(f, word) and word.x1 < f.amounts and middle < f.top + HEAD
                                                     for f in found[page.number]):
-                    # the header cell `科 目` over the code columns (会計室) names 款・項・目, as `款 項 目` does
                     word = Word('款項', word.x0, word.y0, word.x1, word.y1)
                 placed.put(word, page.number, word.x0, word.y0 + down(middle) - middle)
         for rule in page.rules:
             framed = next((f for f in found[page.number] if f.top - REACH <= rule.y0 <= f.bottom + REACH
                            and f.left - REACH <= rule.x0 <= f.right + REACH), None)
             if framed is None or max(rule.x1 - rule.x0, rule.y1 - rule.y0) < STROKE:
-                continue  # (a glyph's stroke read as a rule: `ー` in a name)
+                continue
             if rule.vertical:
                 placed.rules.append(Rule(rule.x0, down(rule.y0, True), rule.x1, down(rule.y1, True)))
             else:
@@ -494,7 +423,7 @@ def read(pages, *, header: dict | None = None, **options):
             y = down(bottom, True) - PITCH * len(rows) - GAP
             for printed, pairs in rows:
                 tall = max(w.y1 - w.y0 for w, _ in pairs)
-                for word, dx in pairs:  # on one baseline (a name wrapped around its line is laid out on it)
+                for word, dx in pairs:
                     placed.put(word, printed, start + dx, y + tall - (word.y1 - word.y0))
                 y += PITCH
         synthetic.append(Page(page.number, end + MARGIN, max(page.height, max((r.y1 for r in placed.rules), default=0) + 40),
@@ -503,7 +432,6 @@ def read(pages, *, header: dict | None = None, **options):
     logicals = layout.logical_pages(synthetic, header=header, **options)
     for logical in logicals:
         for band in logical.bands:
-            # `442,100 千円`: the unit after each amount of the explanation, as `running_titles` reads it
             words = rt.rejoin_total_tails(rt.join_split_yen(rt.split_glued_yen(rt.drop_units(band.words))))
             band.words = [carry(g, shifts_by_page.get(band.page, ())) for g in words]
         logical.outside = [carry(g, shifts_by_page.get(g.page, ())) for g in logical.outside]

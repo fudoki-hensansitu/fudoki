@@ -1,6 +1,3 @@
-// 年度の切り替え。直近の年度はボタン、それより前はメニュー。自治体の頁と試作の頁で使う
-// 横には古い順に左から並べ、時間が右へ進むようにする（今年度が右端。2026-12-04 yuito「今年度を一番右にした方が直感的では？」）。それより前のメニューは左端
-// hrefOf を渡すと直近の年度をリンクにする（検索エンジンが年度の頁を辿れるように）。押したときは頁を読み直さず onChange で切り替える
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { Hint } from '@/components/hint'
 import { Toggle, toggleVariants } from '@/components/ui/toggle'
@@ -11,7 +8,6 @@ import { reiwa, yearName } from './types'
 
 const RECENT_YEARS = 3
 
-/** 新しいタブで開く操作（修飾キー・中ボタン）はリンクのまま通し、ふつうのクリックだけ頁の中で切り替える */
 const inPageClick = (e: React.MouseEvent, run: () => void) => {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   e.preventDefault()
@@ -22,7 +18,6 @@ export function YearPicker({ years, current, onChange, hrefOf }: { years: number
   const recent = years.slice(0, RECENT_YEARS)
   const older = years.slice(RECENT_YEARS)
   const olderPicked = older.includes(current)
-  // cva は class を重ねるだけなので、base の rounded-lg を variant の rounded-full で上書きするため cn に通す
   const pill = cn(toggleVariants({ variant: 'pill', size: 'pill' }))
   const label = (y: number) => (
     <>

@@ -1,25 +1,3 @@
-"""Unit check of a finished PDF node table: the 款 sum against the printed 歳出合計 (歳入合計), and the digits of the unit.
-
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table. Tree
-sums cannot see a unit mistake (every parent and child is wrong by the same 1,000), so this is the
-check that stops a 千円 table read as 円. The rule is the generic builder's own
-(`ingestion.generic.units.check`), applied to any converter's table:
-
-- 款 are the roots whose level is 款, whatever the converter calls the axis (科目, 款項, 款項目);
-- the printed total comes from the converter's digit-coverage scope (the printed words of the pages it
-  read): the 歳出合計 row, its numbers cut into the amount columns. A table with no scope (a scan PDF, a
-  saved table) or no such row has none, and only the digits of the unit are checked, as the generic
-  builder does when a page prints no total;
-- one volume of an account printed in several (`partial`) has its unit mismatch reported.
-
-Ordinary settlement expenditure statements also pass the independent subject-presence check, even without
-a printed total or for a partial volume. A declared public-enterprise form keeps the existing
-tree, coverage and unit checks but is outside that ordinary executed-subject check.
-
-``status`` tells what was established: ``matched`` (款 sum = printed total), ``digits`` (the digits of a
-general account's total fit the unit), ``partial`` (a volume: reported only), ``unchecked`` (a special
-account or enterprise form with no comparable printed total) and ``stopped``.
-"""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -38,24 +16,15 @@ from shared.amount import number
 
 DIRECTION_WORD = {'expenditure': '歳出', 'revenue': '歳入'}
 AMOUNT_RUN = re.compile(r'[△▲\-－―—]?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})+|[0-9]+)')
-JOIN_GAP = 1.0   # points: fragments of one printed number abut; two columns are further apart (3 points in 131172)
-BASELINE = 2.0   # points: words of one printed line
-SPREAD_BASELINE = 4.0  # points: the same row on the other page of a spread, printed a little off
-ALIGN = 2.0      # points: right edges of two numbers printed in one column
-BRACKET_GAP = 5.0  # points: a closing bracket printed after its figure (`2,183,218 )`, 国立市 R7)
+JOIN_GAP = 1.0
+BASELINE = 2.0
+SPREAD_BASELINE = 4.0
+ALIGN = 2.0
+BRACKET_GAP = 5.0
 NUMERIC = re.compile(r'[0-9,.△▲\-－―—]*')
 
 
 def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], direction: str = 'expenditure') -> list[dict]:
-    """The numbers of every 歳出合計 row in a coverage scope, as `total amount` notes.
-
-    A number joins the word fragments it was cut into (a text layer may split `4,753,793,797` into
-    `4`, `,753,793,7`, `97`). Its column is found from the table itself, not from the converter's
-    declared column geometry (which may be one box for a whole group of columns): the 款 amounts
-    printed on the same page with the same right edge (on every page's, when its own page prints no 款).
-    A number that no 款 amount aligns with (a total printed on the other page of a spread, a column of no
-    款) has no heading and is left out, so the check compares only what it can place.
-    """
     roots = {node['node_key'] for node in nodes if node['parent_node_key'] is None and node.get('level_header') == '款'}
     cells: dict[int, list[tuple[float, str, str | None]]] = defaultdict(list)
     for amount in amounts:
@@ -64,8 +33,6 @@ def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], directio
             cells[amount['physical_page']].append((amount['x1'], amount['header_path'], amount.get('unit_text')))
     if not cells:
         return []
-    # (a total printed on a page that prints no 款, the scan of that page set off from the others, 東京都 R6 当初予算
-    # 用地会計 p149: the columns of the page's own amounts, of any item)
     columns: dict[int, list[tuple[float, str, str | None]]] = defaultdict(list)
     for amount in amounts:
         if amount.get('physical_page') is not None and amount.get('x1') is not None \
@@ -82,18 +49,13 @@ def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], directio
         line.sort(key=lambda item: item[0][0])
     found = []
     for (page, top), line in lines.items():
-        # The total of the table's own direction (`歳出合計` or `歳入合計`): a page printing both reads only its own.
-        # OCR may read 歳 in its traditional form 歲 (小笠原村 R5 当初予算: `歲出合計`): the same word.
         label = next((label for label in TOTAL_LABELS if label.startswith(DIRECTION_WORD[direction])
                       and label in ''.join(text for _, text in line).replace('歲', '歳')), None)
         if label is None:
             continue
-        # On a spread the label is printed on the left page and the amounts go on across the right page,
-        # on the same baseline, with nothing but numbers there (and the kind word a stacked carry-over cell
-        # prints above its amount: `37,218,383,186 継続費逓次繰越 1,352,313,814`).
         rows = [(page, line)]
         for (other, other_top), other_line in lines.items():
-            words = ''.join(text for _, text in other_line if not NUMERIC.fullmatch(text))  # `継続` `費逓次繰越`
+            words = ''.join(text for _, text in other_line if not NUMERIC.fullmatch(text))
             if other == page + 1 and abs(other_top - top) <= SPREAD_BASELINE \
                     and any(NUMERIC.fullmatch(text) for _, text in other_line) \
                     and (not words or STACKED_KIND.fullmatch(words)):
@@ -103,7 +65,7 @@ def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], directio
             closed = True
             for part in row:
                 if not NUMERIC.fullmatch(part[1]):
-                    closed = True  # a name or a heading between numbers ends the number before it
+                    closed = True
                 elif not closed and part[0][0] - runs[-1][-1][0][2] <= JOIN_GAP:
                     runs[-1].append(part)
                 else:
@@ -114,13 +76,8 @@ def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], directio
                 right = max(box[2] for box, _ in run)
                 if not AMOUNT_RUN.fullmatch(text) or number(text) is None:
                     continue
-                # A number closed by a bracket is a line of a stacked cell (`(2,237,371)`, the 前年度 under the total,
-                # 国立市 R8): the total of the phase is the line printed bare.
                 if any(word.startswith((')', '）')) and 0 <= box[0] - right <= BRACKET_GAP for box, word in row):
                     continue
-                # The columns of the number's own page first; when that page prints no 款, those of its other
-                # amounts; when none lines up (a total on a page of its own), every page's columns. The
-                # number is placed only when they agree on one heading.
                 placed = set()
                 for candidates in (cells.get(row_page, ()), () if row_page in cells else columns.get(row_page, ()),
                                    [cell for each in cells.values() for cell in each]):
@@ -139,13 +96,9 @@ def printed_totals(scope: dict, nodes: list[dict], amounts: list[dict], directio
 def check_table(nodes: list[dict], amounts: list[dict], *, document_kind: str, account: str | None,
                 partial: bool = False, scope: dict | None = None, statement_kind: str = 'ordinary',
                 direction: str = 'expenditure', rounded=None) -> dict:
-    """The generic builder's unit check on a finished table, plus a ``status`` and where the total came from."""
-    # The subject axis is named by the converter (科目, 款項, 款項目); the check reads the 款 roots.
     shaped = [{**node, 'axis_header': '科目'} if node['parent_node_key'] is None and node.get('level_header') == '款'
               else node for node in nodes]
     notes = printed_totals(scope, shaped, amounts, direction) if scope else []
-    # Two different totals of the phase the document reports (a second table with its own 歳出合計 row on the
-    # pages read): which one is the account's is not decided here, so none is compared.
     phase = _phase(document_kind)
     ofphase = [note for note in notes if amount_phase(dictionary_header(note['header'], document_kind),
                                                        document_kind, '科目', '款') == phase]
@@ -173,7 +126,6 @@ def check_table(nodes: list[dict], amounts: list[dict], *, document_kind: str, a
 
 
 def describe(result: dict) -> str:
-    """One line for a stop: what was compared and what disagreed."""
     parts = [f'款の和 {result["kan_sum"]:,}']
     if result.get('printed_total') is not None:
         parts.append(f'印字の{result.get("total_label") or "合計"} {result["printed_total"]:,}')
@@ -198,7 +150,6 @@ def read_scope(sidecar: Path) -> dict | None:
 
 
 def find_scope(directory: Path | None, table_id: str, suffix: str = '.coverage.json') -> dict | None:
-    """The coverage scope of one table under a candidate directory; two of one name would be ambiguous."""
     found = sorted(directory.rglob(table_id + suffix)) if directory else []
     if len(found) > 1:
         raise ValueError(f'Several coverage scopes for {table_id}: {[str(path) for path in found]}')

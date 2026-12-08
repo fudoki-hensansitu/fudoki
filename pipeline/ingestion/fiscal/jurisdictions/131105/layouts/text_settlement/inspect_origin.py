@@ -41,18 +41,14 @@ def observe(pdf: Path, destination: Path, summary_pages=(8, 10), detail_pages=(4
                 level = {5:0,7:1,9:2}.get(len(m[1]),3) if kind=='detail' else (0 if len(m[1])<30 else 1)
                 if level==3 and len(m[1])<80: raise ValueError(('Unexpected indentation',page,line))
                 fields=DETAIL_FIELDS if kind=='detail' and level<3 else LEAF_FIELDS if kind=='detail' else SUMMARY_FIELDS
-                # The source's only touching numeric cells are the prior zero and signed reserve transfer.
                 values=[x.group() for x in amounts[:width]]
                 name=m[3][:amounts[0].start()].strip()
                 node=dict(kind=kind,page=page,line=line_number,level=level,number=m[2],name=name,amounts=dict(zip(fields,values)),name_parts=[(line_number,name)] if name else [])
                 nodes.append(node); current.append(node)
-            # Folded labels sit above or below the amount baseline; assign by closest baseline within their original column.
             for line_number,line in enumerate(lines):
                 if kind=='detail' and '円' in line[:97] and line[97:113].strip() and '円' not in line[97:113]:
                     line=' '*99+line[97:113].strip()
                 segment=re.split(r'\s{2,}',line.strip())[0]
-                # Printed financial baselines start with an ASCII number. Names
-                # such as 第１号被保険 contain digits but are folded label text.
                 if not segment or re.match(r'△?[0-9]',segment) or '円' in segment or '－' in segment: continue
                 indent=len(line)-len(line.lstrip())
                 if kind=='detail' and 95<=indent<=103:

@@ -10,7 +10,7 @@ dependencies = [
     "certifi==2026.11.20",
     "dbt-core==1.12.7",
     "dbt-duckdb==1.11.1",
-    "duckdb==2.0.0",
+    "duckdb==2.0.1",
     "jsonschema==4.26.0",
     "numpy==2.3.5",
     "pdfplumber==0.11.10",
@@ -32,13 +32,13 @@ topics = [
     "torch==2.15.0",
     "umap-learn==0.6.0",
 ]
-# runtime="paddle" だけが要る。既定の onnxruntime には不要（ADR 0032）
+# runtime="paddle" だけが要る。既定の onnxruntime には不要
 paddle-native = [
     "paddlepaddle==3.3.1",
 ]
 
 [build-system]
-requires = ["uv_build==0.13.9"]
+requires = ["uv_build==0.13.10"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

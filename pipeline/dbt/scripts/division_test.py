@@ -1,4 +1,3 @@
-"""Exercise the real node model and rows contract with tables printing divisions' shares (ADR 0030)."""
 import unittest
 from pathlib import Path
 
@@ -36,12 +35,10 @@ class DivisionTest(unittest.TestCase):
             where source_table_key in ({})'''.format(', '.join(f"'{t}'" for t in tables)))
         con.execute('create table stg_fiscal__nodes as select source_table_key, null::varchar as axis_header from fiscal_metadata_tables where false')
         con.execute('create table nodes as ' + render('models/intermediate/fiscal/int_fiscal__nodes.sql'))
-        # The node-count line of the contract reads the fixture's own row counts; only the identity checks matter here.
         failures = con.execute(f"select * from ({render('tests/fiscal_rows_contract.sql')}) where failure <> 'missing_or_duplicated_row'").fetchall()
         return con, failures
 
     def shares(self, kan_a=100, kan_b=50):
-        # Two divisions print their share of 款1・目1 and the same 節 under it; 乙局 alone prints 節2.
         return [
             ('a', 'k', None, '甲局', 'K', None, '科目', '款', '1', '総務費', '1', None, None, kan_a, 'o1', 3),
             ('a', 'm', 'k', '甲局', 'M', 'K', '科目', '目', '1', '総務管理費', '1', '1', '1', kan_a, 'o1', 3),

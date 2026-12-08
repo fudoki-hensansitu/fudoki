@@ -1,7 +1,3 @@
--- 歳入の科目の表: 一つの資料の款・項・目。金額は必ず入る（not_null）。
--- 金額は印字の値。出典で空欄の末端（その年度に廃した款・項の 0 の行など）は 0、款・項の金額を印字しない資料の款・項は子の和。
--- 同じ資料の中で末端の行（目と、目の無い項）を足すと総額になり、款の和も総額になる。
--- 自治体・年度・会計は根 revenue に置き、この表には持たない（ADR 0047）。
 with rows as (select * from {{ ref('int_fiscal__revenue_rows') }}),
 subjects as (select * from rows where is_subject_row),
 leafs as (

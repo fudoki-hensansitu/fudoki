@@ -1,5 +1,3 @@
--- 歳入の根: 一つの資料（自治体・年度・資料区分・補正号）の一つの会計。科目の表か内訳の表に行があるものだけ。
--- 総額は款の行の和（歳出の根の total_yen と同じく、頁の一覧で全根の総額を JOIN なしで返すために持つ。ADR 0047 の例外）。
 with roots as (
     select distinct {{ revenue_id('r.') }} as revenue_id, r.jurisdiction_code, r.fiscal_year, r.document_kind,
         r.amendment_number, r.account_name, a.account_kind

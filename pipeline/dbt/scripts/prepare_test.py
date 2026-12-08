@@ -1,4 +1,3 @@
-"""Input-contract failures must stop loading and preserve the previous warehouse."""
 import copy
 import hashlib
 import json
@@ -62,7 +61,6 @@ class PrepareTest(unittest.TestCase):
             return result
 
     def test_project_documents_follow_the_jurisdiction_filter(self):
-        """事業評価は、絞らなければ全部、絞ればその自治体のものだけを読む。"""
         self.load()
         self.assertIsNone(self.project_load.call_args.kwargs['jurisdictions'])
         self.load({'131041'})
@@ -102,7 +100,6 @@ class PrepareTest(unittest.TestCase):
             path = prepare.input_path(other, self.table, 'nodes', self.candidate)
             self.assertEqual(path, self.root / 'saved')
             fetch.assert_called_once_with(self.table['nodes']['object'], remote=False)
-        # A provided target must not quietly substitute saved data for a missing candidate pair.
         (nested / 'general-expenditure-detail-nodes.parquet').unlink()
         with self.assertRaises(FileNotFoundError):
             self.load()
@@ -158,12 +155,10 @@ class PrepareTest(unittest.TestCase):
         with duckdb.connect(str(self.warehouse)) as con:
             self.assertEqual(con.execute('select title,sha256 from ingestion.origin').fetchone(), ('original', 'a' * 64))
             self.assertEqual(con.execute('select account_name from ingestion.tables').fetchone(), ('一般会計',))
-            # 自治体マスタは収録の有無に関わらず全自治体を読む
             registry = json.loads(prepare.JURISDICTIONS.read_text())['jurisdictions']
             self.assertEqual(result['jurisdictions'], len(registry))
             self.assertEqual(con.execute("select name, ocd_id from ingestion.jurisdiction where jurisdiction_code = '132039'").fetchone(),
                              ('武蔵野市', 'ocd-division/country:jp/prefecture:13/city:132039'))
-            # 公式サイトは出典の選定の official_url から引く
             self.assertEqual(con.execute("select official_url from ingestion.jurisdiction where jurisdiction_code = '131091'").fetchone(),
                              ('https://www.city.shinagawa.tokyo.jp/',))
 
@@ -173,7 +168,6 @@ if __name__ == '__main__':
 
 
 class ReceiptsFallbackTest(unittest.TestCase):
-    """A merged manifest whose tables R2 does not hold yet is read with the tables R2 holds (receipts dd, stage 2)."""
 
     def setUp(self):
         self.spec = {'jurisdiction': '131041', 'fiscal_year': 2025, 'document_kind': 'settlement',
@@ -194,7 +188,7 @@ class ReceiptsFallbackTest(unittest.TestCase):
 
     def fetch(self, reference, remote=False):
         if reference['sha256'] != 'old':
-            raise subprocess.CalledProcessError(1, ['cf'])  # not in R2 yet
+            raise subprocess.CalledProcessError(1, ['cf'])
         return Path('/dev/null')
 
     def test_unstored_tables_are_read_from_the_receipts(self):
@@ -217,7 +211,6 @@ class ReceiptsFallbackTest(unittest.TestCase):
                              [self.stored])
 
     def test_a_table_never_stored_is_left_out_and_the_stored_ones_kept(self):
-        # #775 stored the special accounts, #776 added the general account and its store failed.
         added = {**self.recorded, 'table_id': 'u'}
         self.document['tables'] = [self.recorded, added]
         skipped, left = [], set()

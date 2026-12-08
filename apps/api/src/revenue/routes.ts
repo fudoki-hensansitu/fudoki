@@ -1,4 +1,3 @@
-// 歳入の集約の REST。route は書き下ろし、型を AppType に載せる。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, routes } from '../shared/http'
 import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueOutput, RevenueQuery, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'

@@ -1,5 +1,3 @@
-// 予算・決算のタブの頭の「入る→使う」。一般会計の歳入（款）と歳出（使い道の分野）の総額・1人あたりと、両者を一般会計でつなぐ流れの図。
-// 図の寸法・割合の置き方・帯の濃さはお金の流れ（sankey.tsx）に揃え、入るは金茶、使うは緑で分ける。入るは款で分ける
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { AmountTip } from '../amount-tip'
@@ -19,10 +17,9 @@ const OUT_SLOT = 26
 export type { Node, Tone }
 
 const BAR_FILL: Record<Tone, string> = { in: 'fill-(--kincha)', out: 'fill-primary', rest: 'fill-muted-foreground' }
-// oxlint-disable-next-line design/color-opacity -- お金の流れ（sankey.tsx）の帯と同じ濃さに揃える。あちらの例外を決めるときに一緒に直す
+// oxlint-disable-next-line design/color-opacity
 const RIBBON_FILL: Record<Tone, string> = { in: 'fill-(--kincha)/20', out: 'fill-primary/20', rest: 'fill-muted-foreground/15' }
 const SHARE_FILL: Record<Tone, string> = { in: 'fill-(--kincha-ink)', out: 'fill-primary', rest: 'fill-muted-foreground' }
-
 
 const ribbon = (xa: number, ya: number, xb: number, yb: number, h: number) => {
   const mid = (xa + xb) / 2
@@ -42,20 +39,17 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
   return width
 }
 
-/** 入る（左）→ 一般会計（中）→ 使う（右）の流れ。割合は棒の真上、名前は棒の横、金額は hover・focus のツールチップ */
-export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[]; outgoing: Node[]; heads: [string, string, string]; /** 読み上げの名前。無ければ「入るお金から使うお金への流れ」の形 */ name?: string }) {
+export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[]; outgoing: Node[]; heads: [string, string, string]; name?: string }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const { seen, still } = useFlowSeen(ref, `${heads.join()}:${incoming.reduce((t, n) => t + n.yen, 0)}:${outgoing.reduce((t, n) => t + n.yen, 0)}`)
   const width = useWidth(ref)
   const narrow = width < 560
   const inSize = narrow ? 10.5 : 13
   const outSize = narrow ? 10.5 : 12
-  // 名前の欄は一番長い名前の幅だけ取り、残りを帯に回す（名前は全角なので文字数×文字の大きさで足りる）。狭い画面では6文字で折って帯に幅を回す
   const nameWidth = (ns: Node[], size: number) => Math.max(0, ...ns.map((n) => Math.min(Array.from(n.label).length, narrow ? 6 : 99))) * size + GAP + 4
   const x0 = Math.min(nameWidth(incoming, inSize), width * 0.3)
   const x2 = Math.max(width - Math.min(nameWidth(outgoing, outSize), width * 0.32) - BAR, x0 + 2 * BAR + 80)
   const x1 = (x0 + x2) / 2
-  // 名前は切らずに、欄の幅で折る。幅を測る前は1行として高さを取る
   const inLines = incoming.map((n) => (width ? wrapName(n.label, Math.floor((x0 - GAP - 4) / inSize)) : [n.label]))
   const outLines = outgoing.map((n) => (width ? wrapName(n.label, Math.floor((width - x2 - BAR - GAP - 4) / outSize)) : [n.label]))
   const inSlots = slotsFor(inLines, IN_SLOT, inSize)
@@ -69,7 +63,6 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
   const outs = layout(outgoing.map((n) => n.yen), scale, outSlots, outGap)
   const end = (xs: { top: number; size: number }[]) => (xs.length ? xs[xs.length - 1]!.top + xs[xs.length - 1]!.size : 0)
   const total = Math.max(end(ins), end(outs), 40)
-  // 一般会計の棒は入る総額の高さで、図の中ほどに置く
   const midHeight = incoming.reduce((s, n) => s + n.yen, 0) * scale
   const midY = (total - midHeight) / 2 + LEAD / 2
   let inOffset = 0
@@ -139,7 +132,6 @@ function Stat({ tone, word, sub, yen, per }: { tone: 'in' | 'out'; word: string;
   return (
     <div className="min-w-0 rounded-2xl bg-card px-4 py-4 sm:px-5 sm:py-4">
       <p className="text-sm text-muted-foreground">{word}</p>
-      {/* 総額と1人あたりは同じ大きさ・同じ見出しの付け方で並べる。札の幅に収まらなければ折り返して上下にする（会話の欄のように画面より狭い所でも札からはみ出さない） */}
       <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-1">
         <span className="flex flex-col">
           <span className="text-xs text-muted-foreground">{sub}</span>
@@ -156,7 +148,6 @@ function Stat({ tone, word, sub, yen, per }: { tone: 'in' | 'out'; word: string;
   )
 }
 
-/** 総額と1人あたりの札と、入る→使うの図。頁（IncomeFlow）と会話の部品が同じものを描く */
 export function IncomeFlowBody({ data }: { data: IncomeFlowData }) {
   return (
     <>
@@ -164,7 +155,6 @@ export function IncomeFlowBody({ data }: { data: IncomeFlowData }) {
         <Stat tone="in" word={data.words[0]} sub="歳入" yen={data.revenue} per={data.perIn} />
         <Stat tone="out" word={data.words[1]} sub="歳出" yen={data.expenditure} per={data.perOut} />
       </div>
-      {/* スマホは頁の左右の余白まで使って画面いっぱいに描く */}
       <div className="-mx-2 sm:mx-0">
         <MoneyFlow incoming={data.incoming} outgoing={data.outgoing} heads={[data.words[0], '一般会計', data.words[1]]} />
       </div>
@@ -172,10 +162,8 @@ export function IncomeFlowBody({ data }: { data: IncomeFlowData }) {
   )
 }
 
-/** 歳入の無い年度・資料は出さない（呼ぶ側が doc を探す）。fields は歳出の分野（金額の多い順、その他は最後） */
 export function IncomeFlow({ doc, revenue, phase, expTotal, fields, pop, openField }: {
   doc: RevenueDoc
-  /** 歳入の款・項・目・節（お金の流れと同じ）。1人あたりの住民税に使う */
   revenue?: Drill[]
   phase: 'initial' | 'settlement'
   expTotal: number

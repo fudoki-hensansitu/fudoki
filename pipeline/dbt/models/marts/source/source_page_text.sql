@@ -1,5 +1,3 @@
--- アシスタントが読む出典の頁の文字（事業評価）。頁1つが1行。
--- 文字が1字も無い出典（スキャン）は行が無い。本文は api が返す上限（12,000字）で切る。
 with origin as (
     select sha256, min(jurisdiction_code) as jurisdiction_code
     from {{ ref('evaluation_origin') }}

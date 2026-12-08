@@ -1,4 +1,3 @@
-"""Read and validate the optional layout hints beside a direction's declaration."""
 import json
 from functools import lru_cache
 from pathlib import Path

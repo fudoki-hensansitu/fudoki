@@ -5,8 +5,6 @@ from ingestion.generic.observe import OPENING, Page, Word
 
 
 def opening_brackets(pdf_path: Path, pages: list[Page]) -> None:
-    """Poppler boxes a full-width opening bracket by its ink, which sits in the right of its cell (`（仮称）` starts
-    7pt right of the name it is lined up with): a word that begins with one starts where its character's cell does."""
     from ingestion.generic.repair import _glyphs
     import pypdfium2 as pdfium
     pdf = pdfium.PdfDocument(str(pdf_path))

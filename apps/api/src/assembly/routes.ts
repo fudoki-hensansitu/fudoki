@@ -1,4 +1,3 @@
-// 会議録の集約の REST。会議録の集約の上に置く（論点と同じく、自治体の下に生やさない）。
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, queryPageSize, routes } from '../shared/http'
 import { JurisdictionCode } from '../shared/domain'

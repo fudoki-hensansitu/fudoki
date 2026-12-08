@@ -1,11 +1,3 @@
-"""Tree check: every parent amount equals the sum of its children, per axis, header and unit.
-
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table, so it is
-left out of the converters' fingerprint and tightening it does not stale a saved table. Run
-``ingestion:verify`` against the saved tables after making it stricter. The one exception is the generic
-builder, which picks a subject pattern from the comparison results; ``manifest.RESULT_SHAPES_TABLE`` lists
-that import so the builder's tables still go stale when this module changes.
-"""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -15,32 +7,11 @@ from shared.amount import number
 from ingestion.lib.node_tables import amount_phase
 
 
-# A parent's 予算現額 (and the 不用額 that follows from it) carries the 継続費・繰越事業費 of the account, which the
-# rows below it (節) do not distribute: the child sum falls short by exactly that printed amount (羽村).
 UNDISTRIBUTED_PHASES = frozenset({'adjusted', '不用額'})
 
 
 def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'settlement',
                declared: list[dict] | None = None) -> dict:
-    """Check every direct-child group separately by axis, printed header and unit.
-
-    Same-axis groups compare normalized phases; independent breakdowns compare
-    phases resolved in that breakdown and shared exact headers. Unprinted nodes take
-    same-axis child sums, and unprinted leaves take zero. Validate links/cycles.
-
-    A group whose children (and their same-axis descendants) print no amount at all has
-    nothing to compare and is skipped: a lone 細節 that leaves its amount out because it equals
-    the 節's (羽村). Zero is not what the document says there. A group where at least one
-    child or descendant prints still compares in full, the unprinted ones counting zero.
-
-    A parent whose 予算現額 (or 不用額) is short of the child sum by exactly its own printed 継続費及び繰越事業費
-    (繰越額) is `繰越事業費の未配当`, a match: the account's carry-over is not spread over its 節.
-
-    `declared` are the document's declared source inconsistencies (`source_inconsistencies` of its layout
-    file): a printed parent that differs from its children by an amount the document declares, with the same
-    printed value, sum and difference, is `宣言済みのずれ`. The printed values are never rewritten. A value
-    that differs by one yen, or a declaration that matches nothing, stops the table.
-    """
     by_key = {n['node_key']: n for n in nodes}
     issues, results = [], []
     if len(by_key) != len(nodes):
@@ -59,10 +30,6 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
                     issues.append(f'親の循環: {cursor}'); break
                 chain.add(cursor); cursor = by_key[cursor]['parent_node_key']
     for node in nodes:
-        # A printed item of a breakdown always has a name. A number left without one is an amount or a count that
-        # the reading took for an item number (two `1`s printed on two lines, read as one `11`): the amounts of the
-        # items it stands beside then go unread, and the group they belong to would compare nothing. (A 款・項・目
-        # may print its number alone, its name coming from the 款 identity: 132098.)
         if (node['axis_header'] != '注記' and node.get('level_header') is None
                 and not (node.get('name_text') or '').strip()):
             issues.append(f'名前の無いノード: p{node.get("physical_page")} {node.get("code_text")!r}')
@@ -98,7 +65,7 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
             return printed[label, unit]
         identity = (key, axis, label, unit, exact)
         if identity in evaluating:
-            return 0  # Structural cycle validation already makes the tree fail.
+            return 0
         evaluating.add(identity)
         total = sum(value(child, axis, label, unit, exact) for child in groups[key, axis])
         evaluating.remove(identity)
@@ -139,8 +106,6 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
                 if carried and expected - total == carried:
                     status = '繰越事業費の未配当'
             if status == '不一致' and label == '不用額':
-                # The 節 rows print no carry-over column, so their 不用額 is 予算現額 less 支出済額, the part that goes on
-                # to the next year included: the child sum is over by exactly the parent's printed 翌年度繰越額 (清瀬).
                 carried = sum(v for (header, u), v in values[parent].items() if u == unit and '翌年度繰越額' in header)
                 if carried and total - expected == carried:
                     status = '繰越額を含む不用額'

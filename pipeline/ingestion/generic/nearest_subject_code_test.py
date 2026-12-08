@@ -1,4 +1,3 @@
-"""1つの科目の升に項と目の番号が罫なしで並ぶ頁（quirk `nearest_subject_code`）。名前だけの行を付け違えると科目の木が変わる。"""
 import unittest
 
 from ingestion.generic.layout import Glyph
@@ -14,7 +13,6 @@ def centre(glyphs: list[Glyph]) -> float:
 
 
 class OwnerTest(unittest.TestCase):
-    # 東村山市 R5 当初 国民健康保険: 項 `4` と目の名前 `趣旨普及費` が1行、その下に目 `1 一般被保険` / `者移送費`
     tokens = [(1, piece('4', 100.0, 60.0)), (2, piece('1', 120.0))]
 
     def test_a_name_on_a_row_of_several_codes_goes_to_the_deepest(self):

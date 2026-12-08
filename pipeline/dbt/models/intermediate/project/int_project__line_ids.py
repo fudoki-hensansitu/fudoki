@@ -1,5 +1,3 @@
-"""事業の行（int_project__lines）ごとの事業ID。つなぎ方は風土記の判断で、規則は ingestion/project/link_projects.py。
-内訳の分け方を「事業」と宣言した自治体はすべて対象にし、build のたびに計算し直す（seed には置かない）。"""
 import pyarrow as pa
 
 from ingestion.project.link_projects import KEY, link

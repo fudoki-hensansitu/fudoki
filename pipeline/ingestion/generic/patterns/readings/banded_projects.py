@@ -90,12 +90,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def positioned_amounts(self, keys, texts, owners, page):
-        """Amount texts with their own printed positions, keyed per amount column.
-
-        Every key is emitted so rows stay homogeneous; absent amounts keep NULL
-        positions and create no amount row. A printed amount without its words
-        is a converter bug, never a silent NULL.
-        """
         record = {}
         for key in keys:
             value = texts.get(key)
@@ -110,7 +104,6 @@ class Reader(Reading):
         return record
 
     def node_x(self, words):
-        """Name-zone horizontal extent for a node box (amount columns excluded)."""
         words = list(words)
         return {'左端': min(w['xMin'] for w in words), '右端': max(w['xMax'] for w in words)}
 
@@ -123,7 +116,6 @@ class Reader(Reading):
         return [sorted(row, key=lambda w: w['xMin']) for row in rows]
 
     def join_text(self, words):
-        """Join one line's words: no separator for touching glyphs, blank for gaps."""
         parts, previous = [], None
         for word in words:
             if previous is not None and word['xMin'] - previous['xMax'] > self.NAME_GAP:
@@ -152,12 +144,6 @@ class Reader(Reading):
         return ''.join(w['text'] for w in ordered), ordered
 
     def path_tokens(self, row):
-        """Subject tokens of one band keyed by level.
-
-        A digit-leading word with xMin < 45 opens the 款/項/目 group its x
-        indicates; spaced name glyphs drifting into a neighboring x zone stay
-        with the open group. Amount fragments (x >= 135) end the path zone.
-        """
         tokens, current, seen = {}, None, set()
         for word in sorted([w for w in row if w['xMin'] < self.PATH_RIGHT], key=lambda w: w['xMin']):
             if word['xMin'] >= 135 and self.FRAG.fullmatch(word['text']):
@@ -225,7 +211,6 @@ class Reader(Reading):
                 **self.node_x(tokens[level])}
 
     def setsu_row(self, row, page, y):
-        """A 法定節 row, or None when the band carries no 節 marker."""
         markers = sorted([w for w in row if self.SETSU_LEFT <= w['xMin'] < self.SETSU_MARK_RIGHT
                           and re.match(r'[0-9]', w['text'] or '')],
                          key=lambda w: w['xMin'])
@@ -246,12 +231,6 @@ class Reader(Reading):
                 '上端': y, '下端': max(w['yMax'] for w in row if w['xMin'] < self.SETSU_RIGHT)}
 
     def note_parts(self, row, page, y):
-        """Split a band's 備考 zone into (non-amount words, joined amount).
-
-        The amount is the rightmost cluster of amount-charset words (split
-        parens like `( 836,078)` rejoin here); `(N)` subgroup markers stay
-        left of any name and never form the rightmost cluster.
-        """
         words = sorted([w for w in row if w['xMin'] >= self.NOTE_LEFT], key=lambda w: w['xMin'])
         charset = [w for w in words if self.AMOUNT_CHAR.fullmatch(w['text'])]
         clusters, current = [], []
@@ -279,7 +258,6 @@ class Reader(Reading):
         return rest, amount, amount_words
 
     def parse_note_band(self, row, page, y, state, setsu_names):
-        """Classify one band's 備考 zone; mutate the 目 state; return events."""
         rest, amount, amount_words = self.note_parts(row, page, y)
         if not rest and amount is None:
             return []

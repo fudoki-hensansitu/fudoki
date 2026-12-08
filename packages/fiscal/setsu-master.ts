@@ -1,18 +1,3 @@
-/**
- * 歳出の節マスタ。法定の区分を**適用期間つきの定義**として持つ。
- *
- * 出所は地方自治法施行規則（昭和22年内務省令第29号）第15条第2項の
- * 別記「歳出予算に係る節の区分」。
- * ⚠️ **コードは法律の条文ではなく別記の番号。** 自治体が出典に印字する節コードは
- * 自治体独自の振り直しがありうる（多摩市は予備費を29と印字する）ので、
- * 出典との対応のキーは節の名称とし、自治体ごとの対応表は作らず
- * 区切りの記号と異体字を除く共通の規則で引く（dbt の `int_fiscal__expenditure_setsu`）。
- *
- * 法改正で意味が変わるときは新しい ID を足し、公開済みの ID の意味は変えない。
- * 賃金は平成31年総務省令第37号（令和2年4月1日施行）で削除され、
- * 以降の節番号が繰り上がった。コードも期間も違うため別の定義として持つ。
- */
-
 export const EXPENDITURE_SETSU_LEGAL_BASIS =
   'https://laws.e-gov.go.jp/law/322M40000008029'
 
@@ -25,7 +10,6 @@ export interface ExpenditureSetsu {
   legal_basis: string
 }
 
-/** 令和2年度以降の別記の区分（賃金を除き番号を繰り上げた現行体系）。 */
 const CURRENT: [string, string][] = [
   ['01', '報酬'],
   ['02', '給料'],
@@ -57,7 +41,6 @@ const CURRENT: [string, string][] = [
   ['28', '予備費'],
 ]
 
-/** 平成31年総務省令第37号による改正前の区分（賃金を第7節として持つ旧体系）。 */
 const LEGACY: [string, string][] = [
   ['01', '報酬'],
   ['02', '給料'],
@@ -93,7 +76,6 @@ const LEGACY: [string, string][] = [
 const LEGACY_TO = 2019
 const CURRENT_FROM = 2020
 
-/** 全体系で共通する定義。現行・旧のどちらでも同じコードと名称なら1行で表す。 */
 const SHARED_CODES = new Set(
   CURRENT.filter(([code, label]) =>
     LEGACY.some(([c, l]) => c === code && l === label)
@@ -113,7 +95,6 @@ export function expenditureSetsuMaster(): ExpenditureSetsu[] {
     })
   }
   for (const [code, label] of LEGACY) {
-    // 現行体系と同じ定義（コード・名称一致）は現行側の行が全期間を覆う
     if (SHARED_CODES.has(code)) continue
     rows.push({
       expenditure_setsu_id: `setsu-${code}-2019`,

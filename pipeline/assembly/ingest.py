@@ -10,9 +10,9 @@
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
-  表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations` が作る（ADR 0057・0058・0060）。この script は表を作らず、D1 の列が yml と違えば書く前に止まる。
-- 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる（ADR 0054）。
-- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる（ADR 0060）。
+  表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations` が作る。この script は表を作らず、D1 の列が yml と違えば書く前に止まる。
+- 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる。
+- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。
 - DiscussNet（ssp.kaigiroku.net）は robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入るので取らない（新宿・墨田・渋谷・北・荒川・練馬・立川・青梅・昭島・小平・東大和・清瀬・武蔵村山・瑞穂・小笠原、2026-11-25 確認）。
@@ -48,18 +48,13 @@ COLUMNS = {MEETING: Meeting.COLUMNS, SPEECH: Speech.COLUMNS, MEMBER: MEMBER_COLU
 
 SOURCES = {s.code: s for s in [Chuo(), *KENSAKU, *VOICES, *ISLANDS]}
 
-Parsed = tuple[str, Meeting, list[Speech], bool]  # (会議の ID, 会議, 発言, 入れ替えか)
+Parsed = tuple[str, Meeting, list[Speech], bool]
 
 
-# ---- D1 ----
-
-# 役職と名前の列（migration 0008）。当たる前の D1 でも --reparse --dry-run で分け方を確かめられるようにする
 SPEAKER_COLUMNS = ('speaker_role', 'speaker_name')
 
 
 def check_tables(d1: D1, dry_run: bool) -> bool:
-    """D1 の列が yml（dbt の models/d1/_sources.yml）と、この script が書く列と同じか。違えば書く前に止める。
-    --dry-run で、違いが役職と名前の列が無いことだけなら偽を返して続ける（読むときにその列を NULL とみなす）。"""
     specs = contract.tables()
     results = d1.batch([{'sql': f'select "name" from pragma_table_info({literal(t)})'} for t in COLUMNS])
     ready = True
@@ -80,12 +75,10 @@ def check_tables(d1: D1, dry_run: bool) -> bool:
 
 
 def meeting_range(code: str) -> str:
-    """その自治体の会議（meeting_id が「131024:」で始まる）。主キーの索引で引けるよう、like でなく範囲で書く。"""
     return f'"meeting_id" >= {literal(code + ":")} and "meeting_id" < {literal(code + ";")}'
 
 
 def read_state(d1: D1, code: str, speakers: bool = True) -> State:
-    """speakers が偽なら役職と名前の列がまだ無いので、入れ済みの役職を読まない。"""
     roles = (f'select distinct "speaker_role" from "{SPEECH}" where {meeting_range(code)}'
              " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null") if speakers else 'select 1 where 0'
     results = d1.batch([
@@ -104,7 +97,6 @@ def read_state(d1: D1, code: str, speakers: bool = True) -> State:
 
 
 def read_speakers(d1: D1, meeting_ids: list[str], speakers: bool = True) -> dict[str, list[tuple]]:
-    """入れ済みの会議ごとの (印字, 区分, 役職, 名前) を発言の順に。speakers が偽なら役職と名前は NULL。"""
     columns = '"speaker_role", "speaker_name"' if speakers else 'NULL, NULL'
     out: dict[str, list[tuple]] = {}
     for i in range(0, len(meeting_ids), READ_MEETINGS_PER_STATEMENT):
@@ -124,8 +116,6 @@ def row(table: str, values: object, verb: str = 'insert') -> str:
 
 
 def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) -> Iterator[str]:
-    """会議の行は発言の後に書く。batch をまたいで途中で止まっても、会議の行が無ければ次の回にその会議を取り直し、
-    先頭の delete が書きかけの発言を消す（消す行が無ければ書き込みにならない）。"""
     if replace:
         yield f'delete from "{MEETING}" where "meeting_id" = {literal(meeting.meeting_id)}'
     yield f'delete from "{SPEECH}" where "meeting_id" = {literal(meeting.meeting_id)}'
@@ -137,11 +127,8 @@ def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) 
 def write(d1: D1, statements: list[str]) -> None:
     for batch in pack(iter(statements)):
         d1.batch(batch)
-        # 続けて書くと D1 が overloaded（429）を返し、同じ D1 を読む API まで止まる。batch の間を空ける
         time.sleep(BATCH_INTERVAL_SECONDS)
 
-
-# ---- 読む ----
 
 def fetch(source, local_id: str, force: bool) -> str:
     file = CACHE / source.code / 'raw' / f'{local_id}.html'
@@ -168,7 +155,6 @@ def parse_all(source, pages: list[tuple[str, str, bool]], members: dict[str, Mem
 
 
 def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
-    """区側の発言を宣言したルールで分ける。当たらない印字があれば並べて偽を返す（呼び手は何も書かない）。"""
     unmatched = assign(source.speakers, [(m.kind, m.head_roles, sp) for _, m, sp, _ in parsed], known)
     official = [s for _, _, sp, _ in parsed for s in sp if s.speaker_kind == 'official']
     named = sum(1 for s in official if s.speaker_name)
@@ -189,7 +175,6 @@ def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
 
 
 def show_roles(parsed: list[Parsed]) -> None:
-    """分けた役職と、その例。目で確かめる用。"""
     roles: Counter[str] = Counter()
     example: dict[str, str] = {}
     for _, _, speeches, _ in parsed:
@@ -201,11 +186,7 @@ def show_roles(parsed: list[Parsed]) -> None:
         print(f'  {role}  {n} 件  例: {example[role]}')
 
 
-# ---- main ----
-
 def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) -> int:
-    """入れ済みの会議を手元の写しから読み直し、区側の役職と名前だけを書く。印字・区分・発言の数が D1 と違う会議は
-    書かずに出す（読み方が変わった会議は --refetch で入れ替える）。"""
     pages = [(i, fetch(source, i, False), False) for i in sorted(state.meetings)]
     members = dict(state.members)
     for _, page, _ in pages:
@@ -259,7 +240,7 @@ def main() -> int:
 
     ready = check_tables(d1, args.dry_run)
     state = read_state(d1, source.code, ready)
-    listed = source.list_ids(args.from_reiwa)  # 取りに行くシステムは一覧で会議録の題・token を覚えるので、読み直しでも引く
+    listed = source.list_ids(args.from_reiwa)
     if args.reparse:
         return reparse(d1, source, state, args.dry_run, ready)
     for local_id in args.refetch:
@@ -282,7 +263,6 @@ def main() -> int:
 
     pages = [(i, fetch(source, i, False), False) for i in added] + [(i, fetch(source, i, True), True) for i in refetch]
 
-    # 名簿は D1 に入れ済みの議員に、今回取った本会議の出席議員を足したもの
     members = dict(state.members)
     new_members: dict[str, Member] = {}
     for _, page, _ in pages:
@@ -291,7 +271,6 @@ def main() -> int:
                 members[name] = new_members[name] = member
 
     parsed, skipped = parse_all(source, pages, members)
-    # 頁が同じでも、読み方が変わって印字か区分が D1 と違う会議は入れ替える（--reparse が書かずに出す会議）
     same_page = {m.meeting_id for i, m, _, replace in parsed if replace and state.meetings.get(i) == m.content_hash}
     current = read_speakers(d1, sorted(same_page))
     changed = [p for p in parsed if p[1].meeting_id not in same_page

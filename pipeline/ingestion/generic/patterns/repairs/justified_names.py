@@ -4,7 +4,6 @@ from ingestion.generic.observe import Word
 
 CODE = re.compile(r'^[0-9０-９]{1,4}$')
 HAS_DIGIT = re.compile(r'[0-9０-９,，.．]')
-# The total row prints no number: its name is one of these.
 TOTALS = ('歳出合計', '歳入合計', '合計', '総計')
 
 
@@ -14,14 +13,6 @@ def _same_line(a: Word, b: Word) -> bool:
 
 
 def join(page) -> int:
-    """A name printed one character at a time across the line, justified over a column wider than the name
-    (`1 報　　　　酬`: its last character stands under the amount columns), is one word.
-
-    On a line that opens with item numbers, the single characters between the number and the first amount are
-    the name; the total row (`歳 出 合 計`) opens with no number. The word starts where the name starts, so it belongs to the column the name begins in; it keeps the
-    extent the name is printed over. Only declared documents read their lines so: a name of words with gaps in
-    another document is not a justified one.
-    """
     lines: list[list[Word]] = []
     for word in sorted(page.words, key=lambda w: ((w.y0 + w.y1) / 2, w.x0)):
         if lines and _same_line(lines[-1][0], word):

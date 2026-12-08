@@ -1,4 +1,3 @@
-// 自治体の集約。自治体コード・名前・都道府県を決める。
 import { z } from 'zod'
 import { JurisdictionCode } from '../shared/domain'
 
@@ -11,7 +10,6 @@ export const Jurisdiction = z.strictObject({
   official_url: z.url().nullable().describe('公式サイト'),
 })
 export type Jurisdiction = z.infer<typeof Jurisdiction>
-
 
 export const MAX_JURISDICTION_PAGE_SIZE = 100
 export const DEFAULT_JURISDICTION_PAGE_SIZE = 20

@@ -1,40 +1,15 @@
-"""A staircase of narrow 款・項・目 code columns beside one name column, under running 款・項 heads (荒川区の予算説明書).
-
-The header cell `款 項 目` spans three narrow columns, one per level, and the name column after them. Each code is
-set right in its level's column: the 款 `10` starts a digit before the 款 `2`, and read by where it starts it is a
-level of its own. Here a code printed in a narrow code column starts at the column's left edge, so the column is
-its level (its box only grows to the left, over the column's padding: the printed digits stay inside it).
-
-A name too long for the name column wraps to a second line (`財政安定化基金` / `拠出金`), or a third, with nothing
-else on them. Each such line is read as the end of the line above, so it is no item of its own with no code.
-
-Each spread prints the 款・項・目 rows on its left page and the 節 and 説明 of each 目 on its right page, in rows
-of its own height (a 目 row on the left is three ruled rows on the right), so `layout.same_rows` does not see one
-spread. A page with no 款・項・目 column after a page with one is joined to it here as its right half.
-
-The 説明 of a 目 may open with figures of the work in its sentence (`登録人口 ２１９，２６８人`, `２４校`), letter
-spaced. They are counts, not amounts: each such line is an excluded box (本文) of the coverage check.
-
-Above the frame each page prints the 款 and 項 it continues (`(款) 2 総務費` / `(項) 1 総務管理費`), while the
-table itself prints the 款・項 rows where they open. The heads repeat the rows, so they are not read as titles.
-
-The scan reads the 説明 header cell as `說明` on some pages, and joins the first line of the column to it on others
-(`説明／後期高齢者医療事務に従事する…`). A column whose header begins with either is the 説明 column.
-"""
 import re
 from dataclasses import replace
 
 from ingestion.generic import layout
 from ingestion.generic.layout import Glyph, is_amount, lines, normalize, runs, text
 
-NARROW = 20  # wider than a code column, narrower than the name column
+NARROW = 20
 EXPLANATION = ('説明', '說明')
 HEAD = re.compile(r'^[(（](款|項)[)）][0-9]+')
 
 
 def wrapped_names(logical: layout.Logical, band: layout.Band) -> None:
-    """The second and later lines of a wrapped name join the line above them (see the module doc): each is set right
-    after the line above, where that line was set."""
     others = [g for b in logical.bands if b is not band for g in b.words]
     moved: dict[int, Glyph] = {}
     for page in sorted({w.page for w in band.words}):
@@ -46,8 +21,6 @@ def wrapped_names(logical: layout.Logical, band: layout.Band) -> None:
                     or abs(line[0].x0 - above[0].x0) > 3
                     or any(g.page == page and abs((g.y0 + g.y1) / 2 - middle) <= height / 2 for g in others)):
                 continue
-            # (a name over three lines, `介護予防・生活` / `支援サービス事` / `業費`: the third line follows the second where
-            # the second was set)
             last = max((moved.get(id(g), g) for g in above), key=lambda g: g.x1)
             start = last.x1
             for glyph in line:
@@ -62,7 +35,6 @@ REASON = '説明の文の中の事業の数字（登録人口・戸籍数・学�
 
 
 def counts(band: layout.Band) -> list[layout.Band]:
-    """An excluded box for each line of figures in the 説明 (see the module doc)."""
     found = []
     for page in sorted({w.page for w in band.words}):
         for line in lines([w for w in band.words if w.page == page]):
@@ -82,7 +54,6 @@ def subject(logical: layout.Logical) -> bool:
 
 
 def spreads(logicals: list[layout.Logical]) -> list[layout.Logical]:
-    """A right page joined to its left page (see the module doc), as `layout.logical_pages` joins a spread."""
     result: list[layout.Logical] = []
     for logical in logicals:
         previous = result[-1] if result else None

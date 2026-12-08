@@ -1,5 +1,3 @@
-/* 全頁の CSS。layout（pages/layout.tsx）が読む。Tailwind（preflight 込み）と shadcn の token の対応、色・字の token、
-   すりガラスの帯、お金の流れの全体図の動きを置く。頁ごとの見た目は各頁の CSS（landing/landing.css・jurisdiction/jurisdiction.css）に置く */
 @import "tailwindcss" source(none);
 @import "./tokens.css";
 @import "../chat/theme.css";
@@ -7,7 +5,6 @@
 @source "../nav";
 @source "../jurisdiction";
 @source "../home";
-@source "../landing";
 @source "../pages";
 
 @layer base {
@@ -16,29 +13,22 @@
   body { margin: 0; background: var(--background); color: var(--foreground); font: 400 15px/1.7 var(--font-sans); -webkit-font-smoothing: antialiased; }
   button:not(:disabled) { cursor: pointer; }
   a { color: inherit; }
-  /* 日本語は文節の切れ目で折り返す（lang="ja" の Chrome が対応。未対応の端末は今まで通り文字ごと）。節の見出しは行の長さをそろえ、段落は最後の行に1語だけ残さない。
-     行の見出し（h3・h4）は後ろにリンクを続けるので balance にしない（そろえると名前が早く折れ、リンクだけの行ができる） */
   body { word-break: auto-phrase; }
   :is(h1, h2) { text-wrap: balance; }
   p { text-wrap: pretty; }
-  /* ホーム画面から開いたとき、ダブルタップの拡大待ちと横向きの切り欠きへの食い込みを避ける */
   body { touch-action: manipulation; }
 }
 @theme inline {
   --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
 }
 
-/* お金の流れの全体図（jurisdiction/sankey.tsx）。図が見えたら、帯が左（大分類・款）から右（中分類・項）へ伸びて流れ込み、右の棒とラベルがあとから出る */
 @media (prefers-reduced-motion: no-preference) {
   .flow-ribbon { animation: 1.2s cubic-bezier(0.45, 0, 0.2, 1) both fudoki-flow-in; }
   .flow-node { animation: 0.5s ease-out both fudoki-flow-node; }
   .flow-svg:not([data-seen]) :is(.flow-ribbon, .flow-node) { animation-play-state: paused; }
-  /* タブへ移った直後に作り直した図（少し前に同じ図を描いた）は動かさない（sankey.tsx の useFlowSeen） */
   .flow-svg[data-still] :is(.flow-ribbon, .flow-node) { animation: none; }
-  /* 左右を逆にした全体図（歳入）は、帯が右（款）から左（項）へ伸びる */
   .flow-svg[data-mirror] .flow-ribbon { animation-name: fudoki-flow-in-rev; }
   .flow-svg[data-mirror] .flow-node { animation-name: fudoki-flow-node-rev; }
-  /* 歳入の款の面（flow.tsx の KouSection の mirror）も、帯は右から左へ伸びる */
   .flow-ribbon.flow-rev { animation-name: fudoki-flow-in-rev; }
 }
 @keyframes fudoki-flow-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -46,13 +36,10 @@
 @keyframes fudoki-flow-in-rev { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fudoki-flow-node-rev { from { opacity: 0; transform: translateX(6px); } }
 
-/* 一覧の末尾の「続きを読む」印（components/more-dots.tsx）。点が順に跳ねる */
 @keyframes app-dot { 0%, 100% { opacity: .3; transform: translateY(0) } 50% { opacity: 1; transform: translateY(-3px) } }
 .app-dot { animation: app-dot 1s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .app-dot { animation: none } }
 
-/* すりガラスの帯（2026-11-25 yuito「すりガラスの帯めっちゃ良いね。全体的にそうしておいて」）。上に貼り付く帯（ヘッダー・頁の帯・絞り込みの帯）に使い、下の本文を透かす。
-   透けを減らす設定の人には地を塗りつぶす */
 .glass {
   background: color-mix(in oklab, var(--background) 72%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -61,13 +48,10 @@
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* コントラストを上げる設定の人には、透かさず塗りつぶし、下の線をはっきりさせる */
 @media (prefers-contrast: more) {
   .glass { background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 -1px 0 var(--foreground); }
 }
 
-/* 入口の聞く欄から会話の画面（/s/:id）へ移るときの view transition（chat/start-form.tsx だけが使う）。切り替わったより、入口の続きに見せる（2026-12-04 yuito「切り替わったというよりも延長って感じで」）。
-   ヘッダーは動かさず、入口はふっと薄れ、会話は少し下から浮かんで現れ、入力欄（ask-composer）は会話の画面の位置へ滑る */
 .site-header { view-transition-name: site-header; }
 ::view-transition-group(site-header) { animation: none; }
 ::view-transition-old(root) { animation: 180ms ease-out both fudoki-vt-out; }

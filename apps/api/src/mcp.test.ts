@@ -30,7 +30,7 @@ beforeEach(() => {
 })
 
 describe('公開の MCP の tool', () => {
-  test('どの tool も _meta を持たず、resource を出さない（MCP Apps の View はやめた、ADR 0061）', async () => {
+  test('どの tool も _meta を持たず、resource を出さない（MCP Apps の View はやめた）', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; _meta?: Record<string, unknown> }[]
     expect(tools.filter((t) => t._meta).map((t) => t.name)).toEqual([])
     const init = (await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result
@@ -65,7 +65,6 @@ describe('公開の MCP の tool', () => {
   })
 
   test('data-tool text preserves figures and sources', async () => {
-    // No UI capability is advertised. Ignoring _meta and structuredContent must still leave usable data.
     const init = (await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'text-only', version: '1' } })).result
     expect(init.instructions).not.toContain('Answer with')
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
@@ -99,7 +98,6 @@ describe('公開の MCP の tool', () => {
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
     insertSubject(sqlite, { subject_id: 'n1', name: '総務費', level: '款', amount_yen: 100 })
     insertSubject(sqlite, { subject_id: 'n2', name: '民生費', level: '款', amount_yen: 900 })
-    // 子を持つ款（末端でない）だけが内訳の候補になる
     insertSubject(sqlite, { subject_id: 'n1m', parent_subject_id: 'n1', name: '庁舎管理費', level: '目', amount_yen: 100 })
     insertSubject(sqlite, { subject_id: 'n2m', parent_subject_id: 'n2', name: '社会福祉費', level: '目', amount_yen: 900 })
     const args = { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { level: { eq: ['款'] } } }

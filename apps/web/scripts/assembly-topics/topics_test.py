@@ -1,4 +1,3 @@
-"""議会の論点の規則（区間の切り方・振り方・割合・流れの会議の選び方）の検査。画面の数字を決め、間違えても気づきにくい。"""
 import unittest
 from datetime import date
 
@@ -12,12 +11,10 @@ class ChunksTest(unittest.TestCase):
         s = 'あ' * 199 + '。'
         body = s * 3 + 'い' * 30 + '。'
         out = chunks_of(body)
-        # 200字＋200字で300字を超えたところで1つ目、残りの200字＋31字が2つ目
         self.assertEqual([(a, b) for a, b, _ in out], [(0, 400), (400, 631)])
         self.assertEqual(chunks_of('い' * 30 + '。'), [])
 
     def test_utf16_positions_with_astral_chars(self):
-        # 𠮷（サロゲートペア）は UTF-16 で2つに数える。JS の文字列の位置と同じにする
         body = '𠮷' * 100 + '。' + 'あ' * 59 + '。'
         [(a, b, text)] = chunks_of(body)
         self.assertEqual((a, b), (0, 200 + 1 + 60))
@@ -41,12 +38,12 @@ class AssignTest(unittest.TestCase):
         vectors = np.stack([unit(1, 0.1), unit(1, 1), unit(-1, 0.1)])
         out = assign(vectors, [g], min_score=0.5, min_margin=0.1)
         self.assertEqual(out[0][0], 't1')
-        self.assertIsNone(out[1])  # 2つの中心と同じ近さ（margin が足りない）
-        self.assertIsNone(out[2])  # どれにも遠い
+        self.assertIsNone(out[1])
+        self.assertIsNone(out[2])
 
     def test_later_generation_never_takes_assigned_chunks(self):
         first = Generation(['t1'], np.stack([unit(1, 0)]))
-        added = Generation(['t2'], np.stack([unit(1, 0.05)]))  # t1 より近いが、後から足した論点
+        added = Generation(['t2'], np.stack([unit(1, 0.05)]))
         vectors = np.stack([unit(1, 0.05), unit(0, 1)])
         before = assign(vectors, [first], 0.9, 0.01)
         after = assign(vectors, [first, added], 0.9, 0.01)
@@ -58,7 +55,7 @@ class AssignTest(unittest.TestCase):
 class DiffTest(unittest.TestCase):
     def test_changed_and_shifted_rows(self):
         old = {('m', 1, 0): (300, 't1', 0.9), ('m', 2, 0): (300, 't1', 0.9)}
-        new = {('m', 1, 0): (300, 't1', 0.9), ('m', 3, 0): (300, 't1', 0.9)}  # 2番が3番にずれた
+        new = {('m', 1, 0): (300, 't1', 0.9), ('m', 3, 0): (300, 't1', 0.9)}
         deletes, upserts = diff_rows(old, new)
         self.assertEqual(deletes, [('m', 2, 0)])
         self.assertEqual(upserts, [('m', 3, 0, 300, 't1', 0.9)])
@@ -76,23 +73,20 @@ class NumbersTest(unittest.TestCase):
         self.assertAlmostEqual(s['a'][2024], 2 / 3)
         self.assertAlmostEqual(s['b'][2024], 1 / 3)
         self.assertEqual(s['a'][2025], 1.0)
-        self.assertNotIn(2023, s['a'])        # どの論点にも区間の無い年度は割合を持たない
-        self.assertNotIn(2022, s['b'])        # 窓の外は数えない
+        self.assertNotIn(2023, s['a'])
+        self.assertNotIn(2022, s['b'])
         self.assertAlmostEqual(growth_of(s['a'], [2023, 2024, 2025]), 1 / 3)
 
     def test_flow_keeps_top_70_percent_then_newest(self):
         best = {f'm{i}': (i / 10, f'2025-0{i}-01') for i in range(1, 10)}
-        # 類似度の低い m1〜m3 を外し、残りから新しい5会議
         self.assertEqual(flow_meetings(best), ['m9', 'm8', 'm7', 'm6', 'm5'])
         best = {'old': (0.99, '2024-01-01'), 'new': (0.1, '2025-01-01'), 'mid': (0.5, '2024-06-01')}
         self.assertEqual(flow_meetings(best), ['mid', 'old'])
-        # 同点の会議は同じ順位。一番高い会議どうしが同点でも残す
         self.assertEqual(flow_meetings({'a': (0.9, '2025-01-01'), 'b': (0.9, '2025-02-01')}), ['b', 'a'])
 
 
 
 class WebRowsTest(unittest.TestCase):
-    """web の D1 の行に写す値。web は api の D1 と JOIN できないので、ここで写し間違えると数字と流れがずれる"""
 
     meetings = {
         'm1': MeetingInfo('m1', '2026-06-10', '本会議', 'plenary'),
@@ -112,7 +106,6 @@ class WebRowsTest(unittest.TestCase):
     def test_chunk_rows_copy_held_on_member_and_answer(self):
         rows = chunk_rows(self.meetings, self.speeches, [('m1', 1, 0, 300, 'x:t001', 0.912345), ('m1', 4, 0, 300, 'x:t002', 0.9)])
         self.assertEqual(rows[('m1', 1, 0)], (300, 'x:t001', 0.9123, '2026-06-10', '青木一郎', 3))
-        # 区側が答える前に議員が話したら直後の区側の発言は無し
         self.assertEqual(rows[('m1', 4, 0)], (300, 'x:t002', 0.9, '2026-06-10', '馬場二郎', None))
 
     def test_minutes_row_starts_at_first_meeting(self):

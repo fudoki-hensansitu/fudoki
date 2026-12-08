@@ -3,7 +3,6 @@ import { join } from 'node:path'
 import { jurisdictionSelectionsSchema } from './schema'
 import { evaluationKind, isArchived, planArchives, planFiles } from './archive'
 
-/** 手で選定結果を更新した後にも使える、自治体別ファイルの構造・参照検査。 */
 export async function checkSelections(directory = import.meta.dir) {
   const files = (await readdir(directory)).filter(name => /^\d{6}\.json$/.test(name)).sort()
   if (!files.length) throw new Error('No jurisdiction selection files')
@@ -16,7 +15,6 @@ export async function checkSelections(directory = import.meta.dir) {
     for (const group of archives) {
       if (group[0]!.archive !== null && !isArchived(group)) throw new Error(`Archive key differs from selected file plan: ${file}`)
     }
-    // 評価資料は決算書とは別の slot に保存する。保存記録があれば、現在の選定から求めた key と一致することを確かめる。
     for (const group of planArchives(ledger.evaluation_selections ?? [], evaluationKind)) {
       if (group[0]!.archive !== null && !isArchived(group, undefined, undefined, evaluationKind)) throw new Error(`Evaluation archive key differs from selected file plan: ${file}`)
     }

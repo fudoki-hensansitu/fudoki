@@ -1,6 +1,6 @@
 # PaddleOCR の取り込み用入口
 
-`paddle_ocr` はPP-OCRv6 smallの検出・認識をCPUで実行する。実行環境は`PaddleConfig.runtime`で選び、既定は`onnxruntime`（ONNX Runtime、`cpu_threads`は既定4。2〜6で同等、8以上は遅い）、`paddle`はPaddle本体（`--extra paddle-native`が要る）。同じ重みなら両者の出力は一致した（933観測、枠差0px、[ADR 0032](../../../docs/adr/0032-paddle-onnx-for-new-scan-acquisitions.md)）。既定は`page_strips=2`（重なり`strip_overlap_px=60`）・`detection_limit_side_len=1920`（分割片ごと）で、重なりの帯の二重の観測は除く（`attempts[].duplicate_observation_ids`）。通常は検出だけ長辺1280pxへ縮小し、認識には元画像から切り出した画素を渡す。出典の文字・符号を後処理で変更しない。scan PDFの共通入口（[scan_ocr.md](scan_ocr.md)）が使うエンジンである。
+`paddle_ocr` はPP-OCRv6 smallの検出・認識をCPUで実行する。実行環境は`PaddleConfig.runtime`で選び、既定は`onnxruntime`（ONNX Runtime、`cpu_threads`は既定4。2〜6で同等、8以上は遅い）、`paddle`はPaddle本体（`--extra paddle-native`が要る）。同じ重みなら両者の出力は一致した（933観測、枠差0px）。既定は`page_strips=2`（重なり`strip_overlap_px=60`）・`detection_limit_side_len=1920`（分割片ごと）で、重なりの帯の二重の観測は除く（`attempts[].duplicate_observation_ids`）。通常は検出だけ長辺1280pxへ縮小し、認識には元画像から切り出した画素を渡す。出典の文字・符号を後処理で変更しない。scan PDFの共通入口（[scan_ocr.md](scan_ocr.md)）が使うエンジンである。
 
 optional依存を含めて実行する。
 
@@ -46,4 +46,4 @@ CoreGraphicsのhelperは初回にSwift compiler（`xcrun`で解決、`-Onone`）
 
 採用判断の約17.3秒は、同じ見開きの1280px検出と見出しband＋1セル再読を**別の実験callの時間から合算した値**だった。統合後の入口を親agentが同じ実PDFで独立検査した初回実測は、coldの全所要時間42.06秒・推論18.69秒、金額124/124一致・全確認項目171/174一致だった。3項目の不一致は既存のsmall通常読みと同じで、出典確認を要する。Swiftのコンパイル導入前の再実行は全所要時間20.90秒・推論15.56秒で、初回とnative文字・座標・confidenceが完全一致した。一般の資料の精度・速度を保証する値ではない。取り込み時は出典照合・欠落確認・階層別合計検査を継続する。
 
-分割片の長辺が`detection_limit_side_len`を超えると検出は縮小される（A4横の見開きを300dpiで2分割した帯は幅1814・高さ2481で、高さが縮む）。小さい印字の冊は依頼の`config`で上限を帯の長辺以上にする。詳細は[scan_ocr.md](scan_ocr.md)と[ADR 0032](../../../docs/adr/0032-paddle-onnx-for-new-scan-acquisitions.md)。
+分割片の長辺が`detection_limit_side_len`を超えると検出は縮小される（A4横の見開きを300dpiで2分割した帯は幅1814・高さ2481で、高さが縮む）。小さい印字の冊は依頼の`config`で上限を帯の長辺以上にする。詳細は[scan_ocr.md](scan_ocr.md)。

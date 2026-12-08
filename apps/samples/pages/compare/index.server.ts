@@ -1,4 +1,3 @@
-// まち比べの一覧（/compare）。東京都のまちを、問いごとの小さな地図で塗り分けて並べる。カードを押すと問いの頁（/compare/<問い>）へ
 import { defineHandler, defineHead } from 'void'
 import type { CompareMap } from '@fudoki/fiscal/compare'
 import { BASE, FUDOKI_ORIGIN } from '../../compare/lib/site'

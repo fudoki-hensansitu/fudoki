@@ -1,6 +1,3 @@
-// 額を兆・億・万の単位で区切る。レシートの OG 画像（server/og-receipt.ts）で使う
-
-/** 額を兆・億・万の単位で区切った文字（9,606億8,000万円 の「円」の前まで）。0 の区切りは出さない。端数は丸めない */
 export function withUnits(yen: number): string {
   const units = ['', '万', '億', '兆']
   let n = Math.max(0, Math.floor(yen))

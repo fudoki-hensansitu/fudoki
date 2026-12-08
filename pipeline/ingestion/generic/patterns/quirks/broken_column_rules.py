@@ -1,21 +1,10 @@
-"""Document quirk: the column rules of a scan break at the header's bottom rule (133035 当初予算).
-
-- The first body row of a page runs across the columns with no column rule in it (a 事業 heading `(1)車両費` ruled
-  above and below), so the rules of the header's lower cells (`国都支出金`・`地方債`, `区分`・`金額`) are read only below
-  that row and the header's cells run together. A column rule that starts on the rule closing that first row, with
-  no rule at its x in the header, is drawn up to the lowest rule of the header that crosses it.
-- The body's rows print the names of the 財源 across the amount columns (`(都)子供・子育て支援交付金` over 本年度 and
-  前年度), so on such a page a column rule shows only in the header and in pieces too short to be read. A column rule
-  that ends at the header's bottom, with no rule at its x below it, runs down to the frame's bottom."""
-
 SCOPE = 'document'
 OPTIONS = {'const': True}
 
-ROW = 20  # the most a first body row stands between the header's bottom and the rule under it, in points
+ROW = 20
 
 
 def repaired(page, spread: dict | None, header: dict | None):
-    """The page with its broken column rules drawn on, frame by frame."""
     from dataclasses import replace
     from ingestion.generic.layout import _frames, _header_bottom, _joined
     from ingestion.generic.patterns import document_quirk

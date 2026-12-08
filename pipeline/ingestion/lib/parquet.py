@@ -1,5 +1,3 @@
-"""Write explicitly typed raw rows, preserving strings, nulls and duplicates."""
-
 from __future__ import annotations
 
 import os
@@ -43,18 +41,12 @@ def _quote(name: str) -> str:
 
 def write_parquet(path: Path, rows: Iterable[Mapping[str, object]], *,
                   columns: Sequence[ParquetColumn], batch_size: int = 1000) -> int:
-    """Create a new Parquet file atomically; never overwrite an existing input.
-
-    Every record must specify every column, including explicit NULLs. Input
-    order and duplicate rows are retained. Failure leaves no partial output.
-    """
     import duckdb
     import pyarrow
 
     names = tuple(column.name for column in columns)
     name_set = set(names)
     folded_names = {name.lower() for name in names}
-    # DuckDB identifiers are case-insensitive, even when quoted.
     if not names or len(folded_names) != len(names):
         raise ValueError("Parquet columns must be nonempty and distinct")
     if type(batch_size) is not int or batch_size < 1:
@@ -67,8 +59,6 @@ def write_parquet(path: Path, rows: Iterable[Mapping[str, object]], *,
     while order_column.lower() in folded_names:
         order_column += "_"
     declarations = [f"{_quote(c.name)} {c.type}" + ("" if c.nullable else " NOT NULL") for c in columns]
-    # Rows reach DuckDB as one Arrow table per batch, typed as declared: binding them row by row
-    # (`executemany`) took most of a refresh.
     schema = pyarrow.schema([("order", pyarrow.int64()),
                              *[(f"c{index}", getattr(pyarrow, _ARROW_TYPES[column.type])())
                                for index, column in enumerate(columns)]])
@@ -100,7 +90,6 @@ def write_parquet(path: Path, rows: Iterable[Mapping[str, object]], *,
             connection.execute(
                 f"COPY (SELECT {selection} FROM data ORDER BY {_quote(order_column)}) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)",
                 [str(temporary)])
-        # link is an atomic create-if-absent; replace would clobber a concurrent writer.
         os.link(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)

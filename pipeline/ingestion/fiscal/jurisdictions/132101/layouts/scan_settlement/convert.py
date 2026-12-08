@@ -43,10 +43,7 @@ DETAIL_COLUMNS = (
        '原典頁', '原典終頁', '印字頁', '印字終頁')
 )
 NAMES = DETAIL_COLUMNS
-# Printed setsu subtotals wrap the amount in （ ）; OCR keeps the closing mark on
-# the amount token while the opening mark may split off or drop. Leaf/project
-# amounts never carry the closing mark.
-HEADER_ZONE_BOTTOM = 130.0  # build_layout.py と同じ見出し帯の下端
+HEADER_ZONE_BOTTOM = 130.0
 MONEY_TOKEN = re.compile(r'[+\-△▲]?\s*\d[\d,\s]*\s*[）)]?\Z')
 KNOWN_CLASSIFICATIONS = (
     'bound-source-cell',
@@ -115,8 +112,6 @@ class Reader:
             region_ids = ref['regions']
             unit = 'pt' if ref['kind'] == 'pdf' else 'px'
             raw_tokens = tokens_from_ocr(result, kind='region', region_ids=region_ids, unit=unit)
-            # Every observation level is retained with parent/role so that no
-            # observation is silently dropped from the partition (F04).
             for kind in ('region', 'word', 'number'):
                 if kind == 'region':
                     continue
@@ -150,22 +145,17 @@ class Reader:
                           'confidence': token.confidence}
                 self.observations.append(record)
                 if ref.get('page_scope', 'full') == 'crop':
-                    # Crop observations are candidate re-reads; they never join the
-                    # body pool on their own, only a declared binding adopts one.
                     self.crop_by_alias[alias] = mapped
                     self.crop_ref_ids.add(ref['id'])
                 else:
                     self.all_tokens.append(mapped)
             if ref.get('page_scope', 'full') == 'crop':
-                # Superseded owner-strip observations stay in the immutable native
-                # attempts; keep them in the partition instead of dropping them.
                 self.observations.extend(self._crop_attempt_records(result, ref))
             self.native_inventory.append({'id': ref['id'], 'path': str(path), 'sha256': ref['sha256'],
                                           'region_count': len(region_ids),
                                           'page_scope': ref.get('page_scope', 'full'),
                                           'observation_levels': 'region/word/number; parent ids retained in immutable native'})
         self.body_tokens = list(self.all_tokens)
-        # Every observation level gets a ref record so the partition can cite it.
         for record in self.observations:
             if record['alias'] not in self.refs:
                 self.refs[record['alias']] = {
@@ -383,7 +373,6 @@ def strip_parens(text):
 
 
 def build_null_reasons(row, reader):
-    """Per-column NULL reason (F06): printed-page absence and unread money stay distinct."""
     reasons = {}
     for column, value in row.items():
         if value is not None:
@@ -585,10 +574,7 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
              'affiliation': None, 'hierarchy_path': [],
              'cell_keys': ['total:name'] + ['total:' + f for f in MONEY]}
 
-    # The declared header cells are the per-piece cells (role + meaning); the
-    # broad cluster cells are intentionally not bound, to avoid double claims.
     headers = []
-    # continuation restatement cells: per level, per page
     continuations = []
     for spec in layout['continuation_cells']:
         value = reader.cell(spec['id'], spec['page'], spec['bbox_pdf_pt'], 'label')
@@ -619,7 +605,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
         footer = reader.cell(spec['id'], spec['page'], spec['bbox_pdf_pt'], 'header')
         if (footer or '').replace(' ', '') != layout['running_label']:
             raise ValueError('Running footer differs from declared 款 label')
-    # header pieces: role/meaning for every printed header, unit and marginalia piece
     header_pieces = []
     for spec in layout.get('header_pieces', []):
         observed = reader.cell(spec['id'], spec['page'], spec['bbox_pdf_pt'], 'header')
@@ -649,7 +634,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
             dictionary_checks.append({'role': role, 'name': name, 'path': path,
                                       'sha256': digest(path), 'applied': False})
 
-    # ---- Full native partition: every observation, every level (F04).
     cell_of_alias = {}
     for key, cell in reader.bindings.items():
         for alias in cell['aliases']:
@@ -734,7 +718,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
     for row in classification_rows:
         observation_counts[row['classification']] = observation_counts.get(row['classification'], 0) + 1
 
-    # ---- width-only source-reason declarations (F09)
     width_only = []
     for row in rows:
         for column, value in row.items():

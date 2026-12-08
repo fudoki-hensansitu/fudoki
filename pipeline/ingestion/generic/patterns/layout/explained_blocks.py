@@ -1,25 +1,3 @@
-"""Tables whose rows are explained in blocks printed under them, across the subject and amount columns (中央区の
-決算事項別明細書及び予算執行説明書の歳入).
-
-Each spread is one ruled table: `科目 | 当初予算額 | 補正予算額 | 繰越財源充当額 | 予算現額計 | 節（区分・金額）| 調定額 |
-収入済額 | …`. Under the rows of a 目 (and of the 款・項 above it), the table leaves the columns from 科目 to 予算現額計 open
-and prints the 目's explanation there: what the 目 took in (`1 現年課税分 40,990,965,946 円`), the department, and
-boxed tables of its 調定額・収入済額・件数. The 節 column and the columns right of it go on ruled beside the block, and
-hold the 目's 節 rows. Read as columns, the block's words would fall into the subject and amount columns of the 目.
-
-The rule left of the first amount column (`当初予算額`) is drawn only beside the rows of the table: where it stops, a
-block runs from the frame's left edge to the next rule drawn the frame's whole height (the 節 column's left rule).
-Each block's words and rules are cut out of the page before the columns are read, and its rectangle is an excluded
-region of the coverage check (本文), so the digits of the explanation are accounted for and none of them is read as
-an amount. A page that prints no `当初予算額` heading inside its frame is explanation only (a 目's explanation that
-runs on over a whole page): its frame is cut out whole. The coverage check reads the printed words, and the regions
-say which of them are explanation; the one change to the printed words is an amount glued to the next column's sign
-(`split_signs`), which the coverage check reads cut too.
-
-The subject column prints each row's level as a mark glued to its code (`（款）1`), and every level's name starts at
-one place: `leveled` sets the code where its level's codes start, and raises a code printed on the middle line of a
-wrapped name (and a 節区分 cell's number) to the first line. Moved words keep their printed box (`Carried`).
-"""
 from __future__ import annotations
 
 import re
@@ -36,14 +14,14 @@ MARKER = '当初予算額'
 KIND = '本文'
 REASON = ('科目の行の下に、科目から予算現額計までの欄にまたがって印字された説明（予算執行説明書の文と、調定額・収入済額・'
           '件数などの表）。科目の金額でも節の内訳でもないので、取り込まない。')
-GAP = 2.0  # pt: a break this long in the rule left of the first amount column is a block
-MIN_ROWS = 3  # row rules that start on the same x: a frame's edge, not one cell's
-EDGE = 2.0  # pt: a rule within this of the frame's top and bottom is drawn the frame's whole height
-LEVEL_MARK = re.compile(r'^[(（]([款項目])[)）]\s*([0-9]+)$')  # `（款）1`: the level's mark and the code, one word
+GAP = 2.0
+MIN_ROWS = 3
+EDGE = 2.0
+LEVEL_MARK = re.compile(r'^[(（]([款項目])[)）]\s*([0-9]+)$')
 LEVELS = '款項目'
-STEP = 6.0  # pt between where the codes of two levels are set
+STEP = 6.0
 CODE = re.compile(r'^[0-9]+$')
-GLUED_SIGN = re.compile(r'^([0-9][0-9,]*)([△▲])$')  # `0△`: an amount and the next column's sign, one word
+GLUED_SIGN = re.compile(r'^([0-9][0-9,]*)([△▲])$')
 
 
 def _verticals(page: Page) -> list[Rule]:
@@ -56,7 +34,6 @@ def _marker(page: Page) -> Word | None:
 
 
 def _frame(page: Page) -> tuple[float, float, float, float] | None:
-    """The table's frame: its leftmost and rightmost rule drawn as tall as the tallest one."""
     verticals = _verticals(page)
     if not verticals:
         return None
@@ -66,7 +43,6 @@ def _frame(page: Page) -> tuple[float, float, float, float] | None:
 
 
 def _subject_edge(page: Page, marker: Word, left: float) -> float:
-    """The rule left of the first amount column: the right edge of the subject column."""
     middle = (marker.y0 + marker.y1) / 2
     beside = [r for r in _verticals(page) if r.y0 <= middle <= r.y1]
     before = [r.x0 for r in beside if left + EDGE < r.x0 < marker.x0]
@@ -76,9 +52,6 @@ def _subject_edge(page: Page, marker: Word, left: float) -> float:
 
 
 def _setsu_edge(page: Page, marker: Word, frame) -> tuple[float, float]:
-    """The 節 column's left rule, the first drawn from the header to the foot of the columns right of the marker,
-    and that foot: the frame's bottom, or higher where the table ends above it (the last 目 of a 款 going on
-    overleaf, with the rest of the page blank)."""
     left, top, right, bottom = frame
     inner = [r for r in _verticals(page) if r.x0 > marker.x1 and r.x0 < right - EDGE]
     if not inner:
@@ -91,7 +64,6 @@ def _setsu_edge(page: Page, marker: Word, frame) -> tuple[float, float]:
 
 
 def blocks_of(page: Page) -> tuple[list[tuple[float, float, float, float]], bool]:
-    """The rectangles of a page's blocks (left, top, right, bottom), and whether the page is explanation only."""
     frame = _frame(page)
     if frame is None:
         return [], False
@@ -115,7 +87,6 @@ def _nfkc(text: str) -> str:
 
 
 def _cells(page: Page, x0: float, x1: float) -> list[tuple[float, float]]:
-    """The rows between the rules that run from x0 to x1."""
     ys = sorted({round(r.y0, 1) for r in page.rules
                  if not r.vertical and r.x0 <= x0 + EDGE and r.x1 >= x1 - EDGE})
     return list(zip(ys, ys[1:]))
@@ -126,15 +97,6 @@ def _held(words: list[Word], x0: float, x1: float, y0: float, y1: float) -> list
 
 
 def leveled(page: Page, printed: Page) -> tuple[Page, list[tuple[tuple, tuple]]]:
-    """The page with each subject row's code set where its level's codes start, on the row's first line.
-
-    The subject column prints the level's mark and the code as one word (`（款）1`, `（項）1`, `（目）1`), and every
-    level's name starts at one place: the mark is all that tells the levels apart. The code is set where the codes
-    of its level start (STEP apart), so that the levels are read by where their codes start. A name over two or
-    three lines prints its code (and the mark) on the middle line, and the code is set on the row's first line, so
-    the name is read whole after its code; a 節区分 cell does the same with its number. Each moved word is returned
-    with its printed box (placed box, printed box). The columns are found on the `printed` page, before its blocks
-    were cut out (`cut` draws the column rules on through them)."""
     frame, marker = _frame(printed), _marker(printed)
     if frame is None or marker is None:
         return page, []
@@ -167,7 +129,6 @@ def leveled(page: Page, printed: Page) -> tuple[Page, list[tuple[tuple, tuple]]]
 
 
 def carry(glyph: Glyph, shifts) -> Glyph:
-    """The glyph with the box it is printed in, when it was moved (`leveled`)."""
     x0, y0, x1, y1 = glyph.original
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     for (a, b, c, d), printed in shifts:
@@ -177,8 +138,6 @@ def carry(glyph: Glyph, shifts) -> Glyph:
 
 
 def split_signs(page: Page) -> list[Word]:
-    """The page's words with an amount and the sign of the amount right of it (`0△` over `0 | △ 38,099,391`) cut
-    at the column rule between them."""
     result = []
     for word in page.words:
         glued = GLUED_SIGN.match(word.text)
@@ -193,9 +152,6 @@ def split_signs(page: Page) -> list[Word]:
 
 
 def without_percent(page: Page) -> Page:
-    """The page without the `%` under `執行率`. Some pages draw no rule between `比較増減額` and `執行率` in the row of
-    units under the headings, and `円` and `%` are read as one cell under both, a heading of their own; `円` alone is
-    read as the unit, as under the other headings. The rates are not taken in."""
     marker = _marker(page)
     if marker is None:
         return page
@@ -208,7 +164,6 @@ def _inside(box, x: float, y: float) -> bool:
 
 
 def cut(page: Page, blocks) -> Page:
-    """The page without the words and rules of its blocks."""
     words = [w for w in page.words if not any(_inside(b, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2) for b in blocks)]
     rules = []
     for rule in page.rules:
@@ -217,9 +172,6 @@ def cut(page: Page, blocks) -> Page:
                      and not (rule.vertical and abs(rule.x0 - b[0]) < 1) for b in blocks)
         if within:
             continue
-        # A column rule that stops where a block starts goes on through it: a page whose subject and amount columns
-        # are a block from the header down (a 目's 節 going on overleaf) still has its columns, and reads as the
-        # table going on, not as a page of other columns.
         below = [b for b in blocks if rule.vertical and b[0] + 1 < rule.x0 < b[2] - 1 and abs(rule.y1 - b[1]) <= EDGE]
         if below:
             rule = Rule(rule.x0, rule.y0, rule.x1, max(b[3] for b in below))
@@ -228,11 +180,6 @@ def cut(page: Page, blocks) -> Page:
 
 
 def opened(page: Page) -> Page:
-    """The page with the open edge of a frame drawn where its row rules start.
-
-    The right page of the spread draws no rule on the left of its first column (`調定額`): the row rules start there
-    with no vertical rule under them, and the column's figures would lie outside every frame. Where at least MIN_ROWS
-    row rules start on the same x with no vertical rule there, an edge is drawn from the highest to the lowest."""
     starts = defaultdict(list)
     for rule in page.rules:
         if not rule.vertical:
@@ -245,7 +192,6 @@ def opened(page: Page) -> Page:
 def read(pages, **options):
     kept, excluded, shifts = [], {}, {}
     for page in pages:
-        # On the observed page itself: the digit coverage reads the same words.
         page.words = split_signs(page)
         blocks, whole = blocks_of(page)
         excluded[page.number] = [{'kind': KIND, 'reason': REASON, 'page': page.number, 'bbox': list(b)} for b in blocks]

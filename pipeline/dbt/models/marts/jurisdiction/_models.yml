@@ -1,7 +1,7 @@
 version: 2
 models:
 - name: jurisdiction
-  description: 自治体マスタ（ADR 0015）。packages/jurisdictions/jurisdictions.json の全自治体を、収録の有無に関わらず持つ。改称・合併の履歴は持たない。
+  description: 自治体マスタ。packages/jurisdictions/jurisdictions.json の全自治体を、収録の有無に関わらず持つ。改称・合併の履歴は持たない。
   config:
     meta: {d1: {primary_key: jurisdiction_code}}
   columns:

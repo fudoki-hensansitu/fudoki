@@ -19,10 +19,6 @@ const yearOf = (n: Node) => `${n.fiscal_year}年度${KIND_LABEL[n.document_kind]
 const short = (name: string) => (name.length > LABEL_NAME_CHARS ? `${name.slice(0, LABEL_NAME_CHARS)}…` : name)
 const biggest = (nodes: Node[]) => nodes.reduce<Node | undefined>((top, n) => (n.amount_yen !== null && n.amount_yen > (top?.amount_yen ?? -1) ? n : top), undefined)
 
-/**
- * 結果から決定的に作る次の質問の候補。AI には作らせない。
- * 内訳は金額が最大の「子を持つ」行、比較は注目するノード（詳細ならそのノード、検索なら金額が最大のもの）について出す。
- */
 export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Record<string, string>): Suggestion[] {
   let focus: Node | undefined
   let drill: Node | undefined
@@ -43,11 +39,9 @@ export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Re
   if (drill) out3.push({ label: `「${short(drill.name)}」の内訳を見る`, prompt: `${scope(drill)}の「${drill.name}」の内訳を見せて` })
   out3.push({ label: `「${short(focus.name)}」を他の年度と比べる`, prompt: `${scope(focus)}の「${focus.name}」を他の年度と比べて` })
   out3.push({ label: `「${short(focus.name)}」を他の自治体と比べる`, prompt: `${scope(focus)}の「${focus.name}」を他の自治体と比べて` })
-  // 名前が長くて上限を超えた候補は、読み手に黙って捨てられる前にここで外す
   return validSuggestions(out3)
 }
 
-/** 結果に出てくる自治体コードの名前。次の質問の候補と、MCP の View が自治体コードの代わりに出す名前（_meta）に使う */
 export async function jurisdictionNames(ctx: Ctx, out: unknown): Promise<Record<string, string>> {
   type Coded = { jurisdiction_code: string }
   const o = out as { subjects?: Coded[]; details?: Coded[] | Record<string, Coded[]>; line?: Coded; child_subjects?: Coded[] }

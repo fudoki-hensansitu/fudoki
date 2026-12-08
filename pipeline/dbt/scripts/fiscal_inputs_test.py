@@ -1,4 +1,3 @@
-"""Every manifest table is loaded or excluded with a reason."""
 import unittest
 
 import fiscal_inputs

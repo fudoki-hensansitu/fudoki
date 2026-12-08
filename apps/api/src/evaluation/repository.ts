@@ -1,4 +1,3 @@
-// 事業評価の集約の問い合わせ。根・シート・出典は1つの batch（トランザクション）で読み、同期の入れ替えをまたいで食い違わないようにする。
 import { z } from 'zod'
 import { ApiError, DEFAULT_PAGE_SIZE } from '../shared/domain'
 import { columnsOf, described, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
@@ -7,17 +6,12 @@ import { decodeToken, nextToken } from '../shared/repository/paging'
 import type { Condition } from '../shared/repository/search'
 import { DirectionCode, Outlook, outlookOf } from './domain'
 
-// --- 事業評価の集約の表。ほかの集約はこの表を読まない（query.ts を除く） ---
-/** 事業評価の根（自治体 × 評価した事業を行った年度）と予算案の根（自治体 × 予算の年度） */
 export const EVALUATION_TABLE = 'evaluation'
 export const EVALUATION_ORIGIN_TABLE = 'evaluation_origin'
 export const EVALUATION_INDICATOR_TABLE = 'evaluation_indicator'
 export const EVALUATION_INDICATOR_VALUE_TABLE = 'evaluation_indicator_value'
-/** 評価シート。1枚 = 小事業の1年度 */
 export const EVALUATION_SHEET_TABLE = fiscalTable('evaluation_sheets', 'evaluation_sheet')
 export const EVALUATION_SHEET_PROJECT_TABLE = 'evaluation_sheet_project'
-
-// 表の行。列は表（dbt の yml）のまま。列の集合・型・null の可否・accepted_values は model.test.ts が照合する。
 
 export const EvaluationRow = z
   .strictObject(
@@ -72,9 +66,7 @@ export const SheetRow = z
       initial_expenditure_subject_id: z.string().nullable(),
       settlement_expenditure_subject_id: z.string().nullable(),
     }),
-    // 表の列ではなく、direction_code から組み立てる
     outlook: Outlook,
-    // 表の列ではなく、evaluation_sheet_project から引く
     project_ids: z
       .array(z.string())
       .describe('Projects this sheet is linked to (project_id of get_project; Fudoki\'s judgment). One sheet can link to several projects (one per department line), and several sheets to one project. Empty when not linked.'),
@@ -123,8 +115,7 @@ export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, selectList: selectListOf
 export const S = EVALUATION_SHEET_TABLE
 const rows = (table: string, results: Record<string, unknown>[]) => results.map((r) => toRow(columnsOf(table), r))
 const L = EVALUATION_SHEET_PROJECT_TABLE
-/** シートの行に、方向性の区分から組み立てた outlook と、つないだ事業を足す */
-export const withDerived =
+export const withOutlookAndProjects =
   (projects: Map<string, string[]>) =>
   <T extends Record<string, unknown>>(row: T) => ({
     ...row,
@@ -132,7 +123,6 @@ export const withDerived =
     project_ids: projects.get(row.sheet_id as string) ?? [],
   })
 
-/** シートの ID の並び（JSON 1つを bind する。bind の数の上限に掛からない）からつないだ事業を引く文 */
 const LINKS_OF_SHEETS = `SELECT "sheet_id", "project_id" FROM ${L} WHERE "sheet_id" IN (SELECT value FROM json_each(?)) ORDER BY "sheet_id", "project_id"`
 const projectsOf = (results: Record<string, unknown>[]) => {
   const out = new Map<string, string[]>()
@@ -142,11 +132,9 @@ const projectsOf = (results: Record<string, unknown>[]) => {
 export const readProjects = async (ctx: Ctx, sheetIds: string[]) =>
   sheetIds.length ? projectsOf((await ctx.db.prepare(LINKS_OF_SHEETS).bind(JSON.stringify(sheetIds)).all()).results) : new Map<string, string[]>()
 
-/** project_ids の入力を、つないだ事業で絞る条件にする */
 export const byProjects = (projectIds: string[] | undefined): Condition | undefined =>
   projectIds ? { sql: `"sheet_id" IN (SELECT "sheet_id" FROM ${L} WHERE "project_id" IN (SELECT value FROM json_each(?)))`, params: [JSON.stringify(projectIds)] } : undefined
 
-/** 自治体の事業評価の年度（自治体コード・年度の順） */
 export async function listEvaluations(ctx: Ctx, input: { jurisdiction_code?: string; page_size: number; page_token?: string }): Promise<{ evaluations: EvaluationRow[]; next_page_token: string | null }> {
   const code = input.jurisdiction_code
   const fp = ['evaluations', code ?? null]
@@ -168,7 +156,6 @@ export interface EvaluationInput {
   page_token?: string
 }
 
-/** 事業評価の根と、その年度の出典・評価シート（ページ） */
 export async function getEvaluation(ctx: Ctx, input: EvaluationInput): Promise<EvaluationResult> {
   const { db } = ctx
   const id = input.evaluation_id
@@ -187,13 +174,12 @@ export async function getEvaluation(ctx: Ctx, input: EvaluationInput): Promise<E
   const more = sheets!.results.length > limit
   return {
     evaluation: toRow(columnsOf(EVALUATION_TABLE), r),
-    sheets: rows(S.table, sheets!.results.slice(0, limit)).map(withDerived(projectsOf(links!.results))),
+    sheets: rows(S.table, sheets!.results.slice(0, limit)).map(withOutlookAndProjects(projectsOf(links!.results))),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     origins: rows(ORIGIN.table, origins!.results),
   } as unknown as EvaluationResult
 }
 
-/** 評価シート1枚と、その指標・年度ごとの値・出典 */
 export async function getSheet(ctx: Ctx, input: { sheet_id: string }): Promise<SheetResult> {
   const { db } = ctx
   const id = input.sheet_id
@@ -212,7 +198,7 @@ export async function getSheet(ctx: Ctx, input: { sheet_id: string }): Promise<S
   const r = sheet!.results[0]
   if (!r) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: ${id}`)
   return {
-    sheet: withDerived(projectsOf(links!.results))(toRow(S.columns, r)),
+    sheet: withOutlookAndProjects(projectsOf(links!.results))(toRow(S.columns, r)),
     indicators: rows(I, indicators!.results),
     indicator_values: rows(V, values!.results),
     origins: rows(ORIGIN.table, origins!.results),

@@ -1,7 +1,3 @@
-"""Document quirk: a skewed scan reads a column's heading with its cells cut elsewhere (`本年度の` / `財源内訳` for
-`本年度の財源内訳`), only in part, or with its characters out of order (`国都支出金` under `本年度の財源内訳／特定財源`,
-`度)較)`; 132144). The declared column whose heading reads the same characters, or else the declared columns whose
-heading holds every character read when they all declare the same, is the column's setting."""
 from collections import Counter
 
 SCOPE = 'document'

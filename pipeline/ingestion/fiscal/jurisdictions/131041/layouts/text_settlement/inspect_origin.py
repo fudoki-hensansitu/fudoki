@@ -1,4 +1,3 @@
-"""Observe printed Shinjuku settlement cells through PDFKit, independently of conversion."""
 from __future__ import annotations
 import argparse, hashlib, json, re, subprocess, unicodedata
 from pathlib import Path
@@ -8,10 +7,6 @@ AMOUNTS=['initial','amendment','prior','transfer','total','executed','carry','un
 def compact(s): return re.sub(r'\s+', '', s)
 def numeric(s): return bool(re.fullmatch(r'[△▲−-]?[0-9][0-9,]*',compact(s)))
 def unify_rows(pages):
-    """PDFKit can report one printed line with split tops or split bottoms across
-    column selections (e.g. summary rows whose remarks wrap to a second line).
-    Merge cells that share a top or a bottom edge and re-anchor every member to
-    the tightest observed top so each printed row has one y coordinate."""
     for page in pages:
         cells=[s for col in page['columns'].values() for s in col]
         parent={}
@@ -48,7 +43,6 @@ def observe(pages, *, summary_page=3, kan_boundary=30, kou_boundary=48):
         if n==summary_page:
             anchors=sorted({s['y'] for s in cols['initial'] if s['y']>225 and numeric(s['text'])})
             for i,y in enumerate(anchors):
-                # Summary names can be centred over two lines, starting above numeric baseline.
                 low=(anchors[i-1]+y)/2 if i else y-15
                 high=(y+anchors[i+1])/2 if i+1<len(anchors) else y+15
                 label=name(cols['hierarchy'],low,high)
@@ -72,7 +66,6 @@ def observe(pages, *, summary_page=3, kan_boundary=30, kou_boundary=48):
             m=re.fullmatch(r'(\d+)(.+)',label)
             if not m:raise ValueError(f'Bad parent p{n}: {label!r}')
             note_end=min([v for v in ranchors if v>=y-2 and re.match(r'^\d{3}',line(cols['remarks'],v))]+[end])
-            # Numbered wrapped remarks can begin above the amount baseline.
             note_end=min([v['y'] for v in cols['remarks'] if y-2<=v['y']<end and re.match(r'^\d{3}(?:\s|$)',v['text'].strip())]+[note_end])
             note_text=name(cols['remarks']+cols['remarks_amount'],y,note_end) or None
             carry_label=compact(''.join(v['text'] for v in cols['carry'] if y-15<v['y']<y+2 and not numeric(v['text']))) or None
@@ -95,9 +88,6 @@ def observe(pages, *, summary_page=3, kan_boundary=30, kou_boundary=48):
         for y in ranchors:
             if y in covered:continue
             label=line(cols['remarks'],y)
-            # Wrapped annotation text continues above the amount line; extend the
-            # name over contiguous lines, stopping at another numbered remark,
-            # another amount line, or a separate citation entry (…議決).
             block=[s for s in cols['remarks'] if abs(s['y']-y)<2]
             for s in sorted((s for s in cols['remarks'] if 150<s['y']<y-2),key=lambda s:-s['y']):
                 if min(c['y'] for c in block)-s['y']>15: break

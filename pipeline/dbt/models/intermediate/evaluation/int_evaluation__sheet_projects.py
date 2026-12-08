@@ -1,5 +1,3 @@
-"""評価シートと事業のつながり（多対多、風土記の判断）。規則は ingestion/project/link_sheets.py の手順2・3。
-人の判断（seed の evaluation_sheet_link）があるシートは、機械のつなぎ方を使わずその行にする。"""
 import pyarrow as pa
 
 from ingestion.project.link_sheets import LINE_COLUMNS, SHEET_COLUMNS, Line, link_projects, sheets_of

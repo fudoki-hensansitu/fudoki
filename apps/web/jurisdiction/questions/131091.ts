@@ -1,5 +1,3 @@
-// 品川区の「気になる」の問いと作り置きの答え。数字は風土記の本番のデータ（予算・決算・事業・財政の指標）から Claude が書き、yuito が試作で確かめた（2026-11-19）。
-// 他の自治体は pipeline で作る予定（LLM の費用が出るので作る前に確かめる）
 import type { QuestionFeed } from './types'
 
 export const feed: QuestionFeed = {

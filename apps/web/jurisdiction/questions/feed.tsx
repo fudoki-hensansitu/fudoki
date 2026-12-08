@@ -1,5 +1,3 @@
-// 「気になる」のタブ。問いの札を1列に流し、押すとその問いと作り置きの答えから AI との会話が始まる。
-// 札は答えの冒頭だけを出し、下を薄くして続きがあると見せる（全文は会話で読む）。分野のチップで分野ごとのフィードに切り替える（?field=）。チップはスクロールしても上に残す
 import * as React from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
@@ -14,14 +12,11 @@ import { DOMAIN_FRAMES, OTHER_FRAME } from '../domains'
 import { feedOf } from '.'
 import type { Question, QuestionFeed } from './types'
 
-/** 分野をまたぐ問いは、分野の分け方と同じ「その他」に入れる */
 const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
 const FIELD_NAME = new Map(FRAMES.map((f) => [f.id, f.name]))
 
-/** 分野の絞り込みの「すべて」の値 */
 const ALL = 'all'
 
-/** 分野のバッジ。事業の頁の分野と同じ形 */
 function Category({ field }: { field?: string }) {
   return (
     <span className="flex">
@@ -34,7 +29,6 @@ function Category({ field }: { field?: string }) {
 }
 
 function QuestionCard({ q, onOpen }: { q: Question; onOpen: (q: Question) => void }) {
-  // 答えが枠に収まらないときだけ下を薄くする（短い答えの最後の行まで薄くしない）
   const body = React.useRef<HTMLDivElement>(null)
   const [clipped, setClipped] = React.useState(true)
   React.useEffect(() => {
@@ -46,7 +40,6 @@ function QuestionCard({ q, onOpen }: { q: Question; onOpen: (q: Question) => voi
   }, [])
   return (
     <article className="group/q relative flex flex-col gap-3 border-b py-6 transition-transform first:pt-2 active:scale-[0.99] motion-reduce:transition-none">
-      {/* 札の全体を押せるようにする。答えの冒頭のリンクは会話の中で押す */}
       <button type="button" onClick={() => onOpen(q)} className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="sr-only">{q.q}</span>
       </button>
@@ -65,8 +58,7 @@ function QuestionCard({ q, onOpen }: { q: Question; onOpen: (q: Question) => voi
   )
 }
 
-export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed | undefined; onOpen: (q: Question) => void; /** フィードに無いことを聞く欄を開く */ onAsk: () => void }) {
-  // 分野は ?field= に持つ
+export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed | undefined; onOpen: (q: Question) => void; onAsk: () => void }) {
   const [field, setField] = React.useState<string | null>(null)
   React.useEffect(() => {
     const f = new URLSearchParams(location.search).get('field')
@@ -91,11 +83,9 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
       </CardContent>
     </Card>
   )
-  // 問いをまだ作っていないまちは、見出しも分野も出さず質問の入口だけを置く
   if (!feed.questions.length) return <div className="mx-auto max-w-[640px]">{ask}</div>
   return (
     <section aria-labelledby="q-feed-title" className="mx-auto flex max-w-[640px] flex-col gap-4">
-      {/* 何が並んでいるかを先に言う（数字の大きい札がいきなり並ぶと驚く） */}
       <div className="flex flex-col gap-2">
         <Title size="h1" as="h2" id="q-feed-title">気になること</Title>
         <p className="text-base leading-relaxed text-muted-foreground">住民が気になりそうな問いに、予算書・決算書の数字で答えています。押すと、その答えから AI に続けて聞けます。</p>
@@ -112,7 +102,6 @@ export function QuestionFeedView({ feed, onOpen, onAsk }: { feed: QuestionFeed |
       <div className="flex flex-col">
         {items.map((q) => <QuestionCard key={q.id} q={q} onOpen={onOpen} />)}
       </div>
-      {/* フィードを読み終えた人に、並んでいない問いを自分で聞く入口を出す */}
       {ask}
     </section>
   )

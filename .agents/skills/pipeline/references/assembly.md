@@ -1,6 +1,6 @@
 # 議会の会議録
 
-議会の会議録を会議と発言の単位に切り、D1 の `assembly_*` に差分で書く。入口は `assembly:ingest`。決定は [ADR 0054](../../../../docs/adr/0054-assembly-minutes-direct-to-d1.md)。
+議会の会議録を会議と発言の単位に切り、D1 の `assembly_*` に差分で書く。入口は `assembly:ingest`。
 
 ## 持つもの
 
@@ -38,8 +38,11 @@
 
 ## 論点に束ねる（`bun run --cwd apps/web assembly:topics`）
 
-- 論点は web の D1 に置く（ADR 0059）。script は `apps/web/scripts/assembly-topics/topics.py` で、会議録は api の D1 から読むだけ。本番では api の本番の D1 を読み、web の本番の D1 にだけ書く。preview の D1 はダミー（`apps/web/seeds/preview.sql`）で、deploy-preview-web が入れ直す。
+- 論点は web の D1 に置く。script は `apps/web/scripts/assembly-topics/topics.py` で、会議録は api の D1 から読むだけ。本番では api の本番の D1 を読み、web の本番の D1 にだけ書く。preview の D1 はダミー（`apps/web/seeds/preview.sql`）で、deploy-preview-web が入れ直す。
 - 会議録を足したら `ingest.py` の後に `--assign` を流す（web の D1 との差分だけを書く）。`ingest.py` と同時に流さない。会議録を取り直した（`--refetch`）ときも流す。区間に写した開催日・議員の名前・直後の区側の発言が古くなるため。
 - 名付けと傾向の文は API を使わず、流している手元の AI が書く。`--init`・`--grow` は下書きと材料を書き出して止まり、AI が `apps/web/scripts/assembly-topics/topics/<自治体コード>/topics-<日>.json` を埋める。傾向は `--trend` の材料から `apps/web/server/assembly/trends/<自治体コード>.json` に書き、`server/assembly/topics.ts` に import を足す。傾向の無い自治体の論点は D1 に書かない。
 - `--init` のやり直しは論点の ID が振り直されるので、yuito の合意を取ってから（`--redo`）。埋め込みに torch を使うので root の `--extra topics` で入れる（Linux は CPU 版。`assembly:topics` の script が付ける）。
-- 本番に流す前に `--assign --dry-run` で書く行数を見る。手順と規則は docs/prd/assembly-topics/dd.md の 2. と 8.
+- 本番に流す前に `--assign --dry-run` で書く行数を見る。
+- 振れなかった議員の区間が、最後に論点を足した後の新しい区間の半分を超えたら `--grow` を流す。1つの論点が議員の区間の1割を超えたら手で割り、元の ID は一番大きい束に残し、その論点を指す傾向の項目も同じ PR で直すか外す。
+- 本番への `--init` は、D1 の書き込み（中央区で約1.2万行）が課金になるので yuito の合意を取ってから流す。傾向の JSON の書き直しは月に1回まで。
+- 傾向の項目の向きは、途中でない年度の増減の符号とそろえる。途中の年度（今年度と、取り込みが年度の途中から始まる年度）だけの山や谷を根拠にした項目は書かない。

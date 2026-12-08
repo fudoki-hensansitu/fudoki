@@ -51,7 +51,6 @@ def validate(origin:Path,candidate:Path,out:Path,pdf:Path,remarks_origin:Path|No
         collect('detail',leaf,row,'',LEAF,row['物理頁'])
         for prefix in [x+'_' for x in LABELS]+['']:
             remarks.append(dict(path=list(leaf) if not prefix else list(path[:LABELS.index(prefix[:-1])+1]),page=row[prefix+'物理頁'] if prefix else row['物理頁'],text=row[prefix+'備考']))
-    # Only the finest original records are official raw; summary and grand totals remain origin controls.
     expected={key:node for key,node in expected.items() if key[0]=='detail'}
     for ident in sorted(set(expected)|set(actual)):
         e,a=expected.get(ident),actual.get(ident)
@@ -69,7 +68,6 @@ def validate(origin:Path,candidate:Path,out:Path,pdf:Path,remarks_origin:Path|No
             if field not in children[0]['amounts']:continue
             value=sum(number(a['amounts'][field]) for a in children)
             checks.append(dict(kind='detail',hierarchy=f'{len(ident[1])+1}→{len(ident[1])}',path=list(ident[1]),page=e['page'],column=field,unit='円',parent=wanted,children=value,difference=value-number(wanted),status='一致' if value==number(wanted) else '不一致'))
-    # Compare original printed totals directly to unique read-back kan paths, never SUM(DISTINCT amount).
     total=next(t for t in source['totals'] if t['kind']=='detail')
     kan=[a for key,a in actual.items() if len(key[1])==1]
     for field,wanted in total['amounts'].items():

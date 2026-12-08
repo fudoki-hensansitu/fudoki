@@ -1,4 +1,4 @@
-"""事業の資料の取り込み結果を、別の commit の読み方の結果と全件で突き合わせる（docs/prd/page-words/dd.md の手順 6〜8）。
+"""事業の資料の取り込み結果を、別の commit の読み方の結果と全件で突き合わせる（読み方を変える PR で、公開の ID が変わらないことを確かめる）。
 
 評価シート・指標・指標の値・施策の全行を、公開の ID の元になる列（`origin_id`・`page`・`position`）ごと比べる。
 基準は `--base` の commit のコードで読んだ結果で、その commit を `.cache/worktrees/` に取り出して読む。
@@ -18,7 +18,6 @@ from pathlib import Path
 
 from ingestion.paths import CACHE, REPO
 
-# 表ごとの行を区別する列（表の先頭からの列の数）。公開の ID はこの列から作る
 KEYS = {
     'project_origin': 1,
     'project_evaluation_sheet': 3,
@@ -28,7 +27,6 @@ KEYS = {
 
 
 def dump(out: Path, jurisdictions: set[str] | None, remote: bool) -> None:
-    """この作業ツリーのコードで読んだ表を、表ごとに1行1 JSON の配列で書く（行は並べ替える）。"""
     from ingestion.project import run
 
     tables = run.load(remote=remote, jurisdictions=jurisdictions, page_texts=False)
@@ -39,7 +37,6 @@ def dump(out: Path, jurisdictions: set[str] | None, remote: bool) -> None:
 
 
 def worktree(ref: str) -> Path:
-    """ref の commit を取り出した作業ツリー。キャッシュの置き場は今の作業ツリーのものに繋ぐ。"""
     sha = subprocess.run(['git', 'rev-parse', ref], cwd=REPO, check=True, capture_output=True, text=True).stdout.strip()
     path = CACHE / 'worktrees' / sha
     if not path.exists():
@@ -53,7 +50,6 @@ def read(directory: Path, name: str) -> list[list]:
 
 
 def compare(base: Path, head: Path, samples: int) -> int:
-    """表ごとに、基準にだけある行・今にだけある行を数え、自治体ごとの数と例を出す。差の行の数の合計を返す。"""
     origins = {row[0]: row[1] for directory in (base, head) for row in read(directory, 'project_origin')}
     total = 0
     for name, width in KEYS.items():
@@ -82,7 +78,7 @@ def main() -> None:
     parser.add_argument('--jurisdiction', action='append', help='この自治体の資料だけを読む（複数可）')
     parser.add_argument('--remote', action='store_true', help='キャッシュに無い PDF を R2 から取る')
     parser.add_argument('--samples', type=int, default=5, help='表ごとに出す差の例の数')
-    parser.add_argument('--dump', type=Path, help=argparse.SUPPRESS)  # 基準の作業ツリーの中で呼ぶ入口
+    parser.add_argument('--dump', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     jurisdictions = set(args.jurisdiction) if args.jurisdiction else None
     if args.dump:

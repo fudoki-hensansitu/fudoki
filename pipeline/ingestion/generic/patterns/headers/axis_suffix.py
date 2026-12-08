@@ -1,5 +1,3 @@
-# A column's kind (`当初予算額`) printed under the header cell of the item axis that spans every column
-# (`節／区分`), so the printed path ends with the axis words, not the kind.
 AXIS_WORDS = ('区分', '節')
 
 

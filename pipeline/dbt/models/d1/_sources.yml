@@ -1,14 +1,10 @@
 version: 2
-# dbt を通らず、D1（fudoki-api）に直接書く表。表は warehouse に無いので、dbt はここの検査を流さない（dbt_project.yml の data_tests）。
-# D1 の表はすべて、marts の model・seed（config.meta.d1）か、ここの source に載せる。載っていない表があると
-# pipeline/serving/contract_test.py が落ちる。公開が既定で、出さない表は meta.d1.private に理由を書く（ADR 0058）。
-# 表の形は apps/api/migrations が決める。列の並び・型・主キーはそれと同じにする。
 sources:
 - name: d1
   description: dbt を通らず D1 に直接書く表。
   tables:
   - name: control
-    description: 配信の停止スイッチ（ADR 0022）。key が serving の行の value が off のとき、api は REST・MCP の応答を止める。
+    description: 配信の停止スイッチ。key が serving の行の value が off のとき、api は REST・MCP の応答を止める。
     config:
       meta:
         d1:
@@ -40,7 +36,7 @@ sources:
       description: 印の値。
       data_tests: [not_null]
   - name: assembly_meeting
-    description: 議会の会議（本会議・委員会の1回）。pipeline/assembly/ingest.py が会議録のサイトから取って書く（ADR 0054）。
+    description: 議会の会議（本会議・委員会の1回）。pipeline/assembly/ingest.py が会議録のサイトから取って書く。
     config:
       meta:
         d1: {primary_key: meeting_id}
@@ -86,7 +82,7 @@ sources:
       description: 取った会議録の sha256 の先頭16桁。取り直したときに変わったかを見る。
       data_tests: [not_null]
   - name: assembly_speech
-    description: 会議の発言。会議録の「○」で区切った1つが1行（ADR 0054）。問いと答弁の対応のように推定でしか決まらないものは持たない。
+    description: 会議の発言。会議録の「○」で区切った1つが1行。問いと答弁の対応のように推定でしか決まらないものは持たない。
     config:
       meta:
         d1: {primary_key: [meeting_id, seq]}
@@ -125,7 +121,7 @@ sources:
       data_type: varchar
       description: 区側の話し手の名前（印字のまま。姓だけのことがある）。印字に名前が無い（「（財政課長）」）か区側でなければ NULL。
   - name: assembly_member
-    description: 議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人だけを持つ（ADR 0054）。
+    description: 議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人だけを持つ。
     config:
       meta:
         d1: {primary_key: [jurisdiction_code, name]}

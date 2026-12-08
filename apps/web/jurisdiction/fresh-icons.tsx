@@ -1,14 +1,10 @@
-// 新しく始めたこと・やめたことの印。やめた事業は八角形（止まれの形）に「中止」。
-// 新しく始めたことの印。新規はギザギザのシールに「新規」、拡大（今ある事業の中での取り組みも）は上向きの矢印に「拡大」。形で見分けられるようにする。
-// 文字は Noto Sans JP Bold（SIL OFL）の字形をパスにしたもの。SVG の text はページの書体で幅が変わり、枠からはみ出したため。色は currentColor と primary-foreground
 import * as React from 'react'
 
-/** 印の地のグラデーション。左上は primary を白に寄せて淡く、右下は primary。ベタ塗りより主張を抑える */
 function Fill({ id }: { id: string }) {
   return (
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-        {/* oxlint-disable-next-line design/color-literal -- 既存のずれ。直すか例外にするか決めるまで */}
+        {/* oxlint-disable-next-line design/color-literal */}
         <stop offset="0" style={{ stopColor: 'color-mix(in oklab, currentColor 55%, white)' }} />
         <stop offset="1" style={{ stopColor: 'currentColor' }} />
       </linearGradient>
@@ -49,9 +45,6 @@ export function StopIcon({ className }: { className?: string }) {
   )
 }
 
-// 評価の方向性の印。中止と同じく、形と漢字2文字（Noto Sans JP Bold をパス化）で見分ける
-
-/** 今のまま続ける。横長の丸 */
 export function KeepIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -63,7 +56,6 @@ export function KeepIcon({ className }: { className?: string }) {
   )
 }
 
-/** 法令で決まっている。屋根の形 */
 export function LawIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -75,7 +67,6 @@ export function LawIcon({ className }: { className?: string }) {
   )
 }
 
-/** 計画どおり続ける。角の丸い四角 */
 export function PlanIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -87,7 +78,6 @@ export function PlanIcon({ className }: { className?: string }) {
   )
 }
 
-/** やり方を見直す。六角形 */
 export function FixIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -99,7 +89,6 @@ export function FixIcon({ className }: { className?: string }) {
   )
 }
 
-/** 対象・規模を見直す。左右の矢印に「規模」 */
 export function SizeIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -111,7 +100,6 @@ export function SizeIcon({ className }: { className?: string }) {
   )
 }
 
-/** 一部をやめる。中止の八角形の角が欠けた形に「一部」 */
 export function CutIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -123,7 +111,6 @@ export function CutIcon({ className }: { className?: string }) {
   )
 }
 
-/** 完了。円に内側の輪 */
 export function DoneIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -136,7 +123,6 @@ export function DoneIcon({ className }: { className?: string }) {
   )
 }
 
-/** ほかの事業へ統合。右向きの矢印に「統合」 */
 export function JoinIcon({ className }: { className?: string }) {
   const id = `fresh${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
@@ -148,7 +134,6 @@ export function JoinIcon({ className }: { className?: string }) {
   )
 }
 
-/** やめるか検討中。中止の八角形を塗らずに線だけにする */
 export function MaybeStopIcon({ className }: { className?: string }) {
   return (
   <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>

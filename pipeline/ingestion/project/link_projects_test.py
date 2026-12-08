@@ -5,7 +5,6 @@ from ingestion.project.link_projects import link
 
 
 def row(detail_id, year, names, parent=None, kind='initial', order=0):
-    """(detail_id, parent_detail_id, *KEY, name, print_order)。会計・款・項・目は全部同じ"""
     return (detail_id, parent, '131091', year, kind, '一般会計', '民生費', '児童福祉費', '保育園費',
             json.dumps(names, ensure_ascii=False), names[-1], order)
 
@@ -76,7 +75,6 @@ class BuildYearsTest(unittest.TestCase):
         self.assertEqual(ids['a1'], ids['s1'])
 
     def test_数を除いて結ぶ子は同じ親の中だけで結ぶ(self):
-        # 親は名前どおりに結ばれる（決算は逆の順に印字）。子は数を除くと同じ名前になるが、親が違う子どうしは結ばない
         ids = {d: p for d, p, _ in link([
             row('a', 2025, ['施設10人']), row('a1', 2025, ['施設10人', '委託費100円'], 'a'),
             row('b', 2025, ['施設20人']), row('b1', 2025, ['施設20人', '委託費200円'], 'b'),
