@@ -1,8 +1,8 @@
 # 自治体と収録範囲の参照の設計
 
-> 2026-11-30 改訂（#1131）: 収録の範囲は `list_jurisdictions` から外した。歳出の収録は `list_expenditures`、事業評価の年度は `list_evaluations` で引く。自治体の集約が歳出・評価の表を読まないようにするため（ADR 0055）。以下は当時の記述。
+> 2026-11-30 改訂（#1131）: 収録の範囲は `list_jurisdictions` から外した。歳出の収録は `list_expenditures`、事業評価の年度は `list_evaluations` で引く。自治体の集約が歳出・評価の表を読まないようにするため。以下は当時の記述。
 
-要件は [PRD](prd.md) に置く。配信の構成（marts を D1 に写し、Worker が REST と MCP に出す）は [ADR 0022](../../adr/0022-serve-marts-via-worker-d1-rest-and-mcp.md)、自治体マスタは [ADR 0015](../../adr/0015-jurisdiction-master.md) に従う。
+要件は [PRD](prd.md) に置く。配信の構成（marts を D1 に写し、Worker が REST と MCP に出す）は「提供用データは Worker と D1 から、一つの操作定義で REST と MCP に出す」の判断、自治体マスタは「自治体マスタを財政の記録から独立させる」の判断に従う。
 
 ## データ
 
@@ -49,4 +49,4 @@ flowchart LR
 ## 次の質問の候補
 
 - `search_expenditure_subjects`・`search_expenditure_details`・`get_expenditure_line` の結果の `_meta["fudoki.dev/suggestions"]` に、次の質問の候補 `[{ label, prompt }]`（最大3つ）を入れる。結果から決定的に作り、`structuredContent` と text には載せない。風土記の web チャットが回答の下にチップで出す。
-- MCP Apps の View（表とグラフ）はここで入れたが、[ADR 0061](../../adr/0061-drop-mcp-apps-view.md) でやめた。
+- MCP Apps の View（表とグラフ）はここで入れたが、「公開の MCP は tool だけを出し、MCP Apps の View をやめる」の判断でやめた。

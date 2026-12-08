@@ -1,6 +1,6 @@
 """Printed-digit coverage: every printed digit in scope is an amount row or a known non-amount.
 
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table, so it is
+A check module: it only decides pass/fail and never builds or writes a table, so it is
 left out of the converters' fingerprint and tightening it does not stale a saved table. Run
 ``ingestion:verify`` against the saved tables after making it stricter. The helpers that
 annotations and the table builders share (word access, notation patterns, exclusion matching) stay in

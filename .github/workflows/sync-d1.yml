@@ -1,6 +1,6 @@
 name: sync-d1
-# main に入った取り込み・dbt の変更を、marts に build して本番 D1（fudoki-api）へ差分で写す（ADR 0040）。
-# publish の前に、取り込みの PR が変えた宣言を main のコードで変換し、保存の関門を通った表と受領書を R2 に置く（ingestion:store、ADR 0051）。
+# main に入った取り込み・dbt の変更を、marts に build して本番 D1（fudoki-api）へ差分で写す。
+# publish の前に、取り込みの PR が変えた宣言を main のコードで変換し、保存の関門を通った表と受領書を R2 に置く（ingestion:store）。
 # 範囲は serving/publish.py の判定（scope）で決める。push は、取り込みの宣言・選定・自治体の列を持つ seed が変わった自治体だけを流す。
 # 全自治体に効く変更（共通の seed・dbt のモデル・build のコード）は push では流さず、毎日の refresh-check の後の全件（refresh-check が自治体を空にして起動する）か手動の実行で出す。
 # 事業と評価シートのつなぎは build のたびに計算する。

@@ -1,4 +1,4 @@
-"""D1（fudoki-api）の表の契約を、dbt の yml から読む（ADR 0058）。
+"""D1（fudoki-api）の表の契約を、dbt の yml から読む。
 
 D1 の表はすべて dbt の yml に載せる。
 - marts の model と seed のうち `config.meta.d1` を持つものは、同期（sync_d1.py）が warehouse から同名・同列で写す表。

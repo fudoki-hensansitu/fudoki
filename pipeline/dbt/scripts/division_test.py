@@ -1,4 +1,4 @@
-"""Exercise the real node model and rows contract with tables printing divisions' shares (ADR 0030)."""
+"""Exercise the real node model and rows contract with tables printing divisions' shares."""
 import unittest
 from pathlib import Path
 

@@ -2,7 +2,7 @@
 
 2026-10-11に、同じPDF・同じ頁・同じ設定でPaddleOCRを同じMacで繰り返し実行し、native出力が一致するかを測った。native JSONのファイルはどの実行でもバイト単位では一致しなかった。差はすべて所要時間とキャッシュ状態の欄で、文字・座標・confidence・観測ID・観測の順序・描画画素はすべての実行で一致した。
 
-本書は実測値と条件を保存する。OCR結果を取り込みの入力としてどう扱うかの決定は [ADR 0019](../adr/0019-freeze-scan-ocr-observations.md)、OCRエンジンの選定は [ADR 0018](../adr/0018-paddle-small-for-scan-pdf.md) を参照する。
+本書は実測値と条件を保存する。OCR結果を取り込みの入力としてどう扱うかの決定は「scan PDFのOCR観測を凍結した補助入力として変換に渡す」の判断、OCRエンジンの選定は「scan PDFにはPaddle smallの縮小検出と原解像度の再読を使う」の判断を参照する。
 
 ## 実行条件
 
@@ -76,7 +76,7 @@ native JSON（現行の `indent=2` 出力）の大きさは、132039の10頁で1
 
 ## 検証範囲と実験ファイル
 
-同じMac・同じpackage版・同じモデルでの一致であり、別のMac・別のCPU・Linux・Poppler描画・別のpackage版での一致は測っていない。ADR 0018のとおりPopplerはCoreGraphicsと画素が異なり得る。原解像度の再読（`retry_regions`）とcropの領域指定による読み取り、Apple Vision、複数のOCRプロセスの同時実行も、今回の比較対象に含めていない。
+同じMac・同じpackage版・同じモデルでの一致であり、別のMac・別のCPU・Linux・Poppler描画・別のpackage版での一致は測っていない。「scan PDFにはPaddle smallの縮小検出と原解像度の再読を使う」の判断のとおりPopplerはCoreGraphicsと画素が異なり得る。原解像度の再読（`retry_regions`）とcropの領域指定による読み取り、Apple Vision、複数のOCRプロセスの同時実行も、今回の比較対象に含めていない。
 
 以下はGit管理外のローカル実験ファイル（`pipeline/ingestion/fiscal/observations/ocr-determinism-2026-10-11/`）である。
 

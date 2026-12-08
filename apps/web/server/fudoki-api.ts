@@ -1,4 +1,4 @@
-// web が apps/api を呼ぶ口。本番は api の内部の RPC（Service Binding・entrypoint Web）だけを使い、公開の REST・MCP は使わない（ADR 0044）。
+// web が apps/api を呼ぶ口。本番は api の内部の RPC（Service Binding・entrypoint Web）だけを使い、公開の REST・MCP は使わない。
 // binding の無い手元の開発と試験だけ、同じ操作を公開の REST に、アシスタントの tool を公開の MCP に読み替えて呼ぶ（restRpc）
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
 import { readSuggestions } from '../../../packages/fiscal/suggestions'

@@ -1,4 +1,4 @@
-"""議会の会議録の議員の発言を論点に束ね、論点と論点に振った区間を web の D1 に差分で書く（手元で人が流す。ADR 0059）。
+"""議会の会議録の議員の発言を論点に束ね、論点と論点に振った区間を web の D1 に差分で書く（手元で人が流す）。
 
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --init     # 全期間で束ね、名付けの材料と論点の下書きを書き出す
     bun run --cwd apps/web assembly:topics -- --local --jurisdiction 131024 --trend    # 傾向の材料を書き出す
@@ -405,7 +405,7 @@ def member_chunks(speeches: list[Speech]) -> list[Chunk]:
 
 
 def minutes_row(meetings: dict[str, MeetingInfo]) -> tuple[str]:
-    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日,)。区側の役職と名前は会議録の取り込みが発言ごとに持つ（ADR 0060）。"""
+    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日,)。区側の役職と名前は会議録の取り込みが発言ごとに持つ。"""
     return (min(m.held_on for m in meetings.values()),)
 
 

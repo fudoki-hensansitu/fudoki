@@ -192,12 +192,11 @@ _Avoid_: 議事録（利用者向けの表記として）
 ├── apps/             # web（ホーム・紹介・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
 ├── docs/
 │   ├── prd/<topic>/{prd,dd}.md   # 要件と設計書。同じ topic に併置する
-│   ├── adr/                      # 決定の記録
 │   └── survey/                   # データ源・道具の実測
 └── .agent/           # 個人メモ・試作（gitignore）
 ```
 
-docs/ は共有文書として Git で管理し、判断の記録はコードと同じ寿命を持たせる。置き場の規約は `docs/AGENTS.md` に従う。
+docs/ は共有文書として Git で管理する。判断の理由は PR 本文と commit message に残す。置き場の規約は `docs/AGENTS.md` に従う。
 
 各 dir の構造・判断・手順の詳細はその dir の AGENTS.md に置く（`pipeline/`・`apps/`・`packages/`・`docs/`）。
 
@@ -238,6 +237,8 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 - **公開面**（web・api・docs、web はホーム・紹介・自治体の頁・AI との会話）→ `apps/AGENTS.md`
 - **言語・依存**: TypeScript は Bun workspaces（共有版は `catalog:` で集約）、Python は uv workspace。exact ピン留め・cooldown 7日
 - **保存の大原則**: Git はコード・宣言・判断・入力一覧、非公開 R2 は出典・取り込み表。`.cache/`・`.build/` は再生成可能なローカル作業領域
+- **ID は中身から導出する**: 公開 API の permalink になる ID は、自治体コード・会議日・セル全文などの中身から作り、出現順の連番にしない（連番はパーサの修正をまたぐと 6.6% しか残らなかった）。衝突したときだけ連番を足す
+- **配信の表に求まる値を写さない**: 同じ表の別の行や別の表から決まる値（親の款・項・目、葉かどうか、事業の名前・金額など）は列に持たず、API が親を辿るか JOIN で引く。例外は頁の一覧が JOIN なしで返す根の総額だけ
 - **script の置き場**: package の作業はその package.json が所有し、root は `pipeline:*`・`dev:*` などの入口と orchestration だけを持つ
 
 ## Skills
@@ -245,7 +246,7 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 構造・判断・手順の詳細は各 dir の AGENTS.md と文書へ逃がしてある。この文書には書かない。
 
 - パイプラインの実装・script・技術スタックを触るとき → `pipeline/AGENTS.md`
-- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は `docs/adr/` に置く
+- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は PR 本文と commit message に残す
 - データ源を調べるとき → `docs/survey/`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
 - 歳出・歳入のドメインモデルとクラス図 → `docs/prd/fiscal-records/fiscal-domain-model.md`

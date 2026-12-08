@@ -37,7 +37,7 @@ where node_kind is null or name is null or name = '' or axis_header is null or a
 union all
 -- node_id joins the key so numberless 目 (parent-based identity) never lump with their 項.
 -- Tables printing the whole account agree on the amount; the shares of division tables
--- (所属, ADR 0030) are summed, and where a whole prints the node they add up to it.
+-- (所属) are summed, and where a whole prints the node they add up to it.
 -- A council amendment's lines (seed fiscal_budget_amendment) print the budget book's nodes again on purpose;
 -- they are applied in the nodes model and checked in fiscal_budget_amendment_applied.
 select min(source_table_key), 'cross_table_subject_disagreement' from rows

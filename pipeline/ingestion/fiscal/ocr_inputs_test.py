@@ -1,4 +1,4 @@
-"""OCR observations are read outside converters, pinned by SHA and uploaded with the tables (ADR 0019)."""
+"""OCR observations are read outside converters, pinned by SHA and uploaded with the tables."""
 from copy import deepcopy
 import gzip
 import hashlib

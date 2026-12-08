@@ -1,6 +1,6 @@
 """Unit check of a finished PDF node table: the 款 sum against the printed 歳出合計 (歳入合計), and the digits of the unit.
 
-A check module (ADR 0027): it only decides pass/fail and never builds or writes a table. Tree
+A check module: it only decides pass/fail and never builds or writes a table. Tree
 sums cannot see a unit mistake (every parent and child is wrong by the same 1,000), so this is the
 check that stops a 千円 table read as 円. The rule is the generic builder's own
 (`ingestion.generic.units.check`), applied to any converter's table:

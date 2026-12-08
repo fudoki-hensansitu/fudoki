@@ -11,7 +11,7 @@
 ## モデル
 
 - staging は取り込みの行と1対1を保ち、文字列と金額は共通の macro（`trim_cell`・`staging_amount`）を通す。PDF のノードの表は全自治体で同じ SQL、CSV は書式ごとに作り、ノードの形への変換は intermediate で行う。
-- 段の名前は共通の規則で付ける（[ADR 0025](../../../../docs/adr/0025-level-names-by-shared-rule.md)）。見出しから金額の段階への対応は共通の辞書に宣言する（[ADR 0021](../../../../docs/adr/0021-level-and-phase-map-in-dbt-seed.md)）。会計の種類は語の辞書で付け、辞書に無い会計名は止める（[ADR 0023](../../../../docs/adr/0023-account-kind-and-no-consolidation.md)）。
+- 段の名前は共通の規則で付ける。見出しから金額の段階への対応は共通の辞書に宣言する。会計の種類は語の辞書で付け、辞書に無い会計名は止める。
 - 足すのは同じ軸の子だけ。親と子、分け方の違う枝は足さない。
 - コード・宣言・判断は Git、DB・検査結果は再生成する `pipeline/.build/` に置く。
 

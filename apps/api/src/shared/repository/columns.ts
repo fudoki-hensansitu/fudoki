@@ -11,7 +11,7 @@ import d1SourcesYml from '../../../../../pipeline/dbt/models/d1/_sources.yml'
 
 export type ColumnType = 'string' | 'integer' | 'number' | 'boolean'
 
-// D1 の表と列の契約は dbt の yml だけが持つ（ADR 0058）。build のときに yml をそのまま読み、生成物は作らない。
+// D1 の表と列の契約は dbt の yml だけが持つ。build のときに yml をそのまま読み、生成物は作らない。
 // 読み方は pipeline/serving/contract.py と同じ（試験 contract.test.ts が照合する）。表は marts と同名（docs/prd/fiscal-serving-tables/dd.md）。
 export interface ColumnSpec {
   name: string
@@ -70,7 +70,7 @@ export const TABLES: Record<string, TableSpec> = Object.fromEntries(d1Nodes('syn
 /** dbt を通らず D1 に直接書く表（会議録など。models/d1/_sources.yml）。主キーは複数の列のことがある */
 export const DIRECT_TABLES: Record<string, { primary_key: string | string[]; columns: ColumnSpec[] }> = Object.fromEntries(d1Nodes('direct').map((n) => [n.name, specOf(n)]))
 
-/** 公開の口・一括の配布に出さない D1 の表と、その理由（meta.d1.private）。公開が既定（ADR 0058） */
+/** 公開の口・一括の配布に出さない D1 の表と、その理由（meta.d1.private）。公開が既定 */
 export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
   [...d1Nodes('synced'), ...d1Nodes('direct')].flatMap((n) => (n.config!.meta!.d1!.private ? [[n.name, n.config!.meta!.d1!.private]] : []))
 )
@@ -106,7 +106,7 @@ export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTab
   }
 }
 
-// --- 科目・内訳の検索の部品（ADR 0047）。表の名前と SQL は持ち主の集約の repository・query に置く ---
+// --- 科目・内訳の検索の部品。表の名前と SQL は持ち主の集約の repository・query に置く ---
 // 科目・内訳の表は、根の値（自治体・年度・資料区分・会計）・所属する款・項・目・子の有無を持たない。
 // 検索・取得の応答はこれらの列を含む平たい行のままにし、SQL の中で根・親・子を JOIN して求める。
 

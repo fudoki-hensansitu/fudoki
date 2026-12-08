@@ -40,7 +40,7 @@ for (const root of ['apps', 'packages'])
         target = name.startsWith('.')
           ? relative(REPO, resolve(dirname(path), name))
           : name
-      // 例外は dbt の yml だけ。D1 の表の契約は yml だけが持ち、api が build のときに読む（ADR 0058）
+      // 例外は dbt の yml だけ。D1 の表の契約は yml だけが持ち、api が build のときに読む
       if (
         root === 'apps' &&
         target.startsWith('pipeline/') &&

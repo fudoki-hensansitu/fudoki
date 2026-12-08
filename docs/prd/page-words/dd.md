@@ -2,7 +2,7 @@
 
 担当者: wwwyo / Claude
 更新日: `2026-11-12`
-状態: Done（手順 1〜8 を実装済み）。プレス発表の出典は ADR 0049 で消した
+状態: Done（手順 1〜8 を実装済み）。プレス発表の出典は「予算案のプレス発表（施策）を取り込まない」の判断で消した
 
 ## Summary
 
@@ -32,7 +32,7 @@
 - Goal: 頁の文字は marts の表にし、`serving:sync` で D1 に写す。api は公開の REST・MCP には出さず、fudoki の web だけが呼べる内部の口から返す。公開か内部かは api のインターフェースが決め、データの側には持たせない。
 - Goal: api から R2 の binding を外す。api が元の PDF に触れる口を無くす。
 - Non-Goal: fiscal の取り込みを bbox へ移すこと。fiscal は今の `observe.py` のまま使う。
-- Non-Goal: 予算書・決算書の頁の文字（#560 で外した）。元の PDF を配ること（出典は公式 URL を案内する。中継は [ADR 0062](../../adr/0062-drop-origin-pdf-relay.md) でやめた）。
+- Non-Goal: 予算書・決算書の頁の文字（#560 で外した）。元の PDF を配ること（出典は公式 URL を案内する。中継は「出典の PDF の中継をやめる」の判断でやめた）。
 - Non-Goal: 事業の出典に OCR をかけること。スキャンの評価資料・プレスの OCR の観測をどこに宣言し保存するかは、 bbox ができたあとに決める（fiscal の `scan.read_pages` は管理 JSON の `ocr_inputs` を前提にしている）。
 
 ## Design
@@ -90,12 +90,12 @@ flowchart LR
   index は `(sha256, page)`。`page_id` に unique の検査を付ける。タイトルと公式の URL は今と同じく `evaluation_origin`・`budget_proposal_origin` から引く。
 - 対象は D1 の `evaluation_origin`・`budget_proposal_origin` にある出典だけにする（marts で出典の表と結ぶ）。取り込みの宣言（`origins.json`）のある自治体の分だけになり、今の `source-text:save` の対象（選定の全件）より狭くなる。api の照合は今も D1 の出典の記録を要るので、アシスタントが読める範囲は変わらない。同じ sha256 が評価とプレスの両方にあるときは、sha256 ごとに1つにまとめる。
 - 1行は最大 12,000字×3バイトで約 36KB になり、`sync_d1.py` の1文の上限 `MAX_STATEMENT_BYTES`（60,000バイト。D1 の上限 100KB の内側）に収まる。
-- D1 に写すために手で直すもの: marts の `_models.yml` の `config.meta.d1`（主キーと、出さない理由の `private`）と列の `data_type`（ADR 0058）、`serving/sync_d1.py` の `TABLE_ORDER`、表と索引の migration（`apps/api/migrations`、ADR 0057）。そのうえで `serving:sync` がほかの表と同じく差分で D1 に写す。
+- D1 に写すために手で直すもの: marts の `_models.yml` の `config.meta.d1`（主キーと、出さない理由の `private`）と列の `data_type`、`serving/sync_d1.py` の `TABLE_ORDER`、表と索引の migration（`apps/api/migrations`）。そのうえで `serving:sync` がほかの表と同じく差分で D1 に写す。
 - 差分の同期は D1 の行を全列読み戻して比べ、1回の呼び出しで `READ_ROWS_PER_CALL`（4,000行）を読む。頁の文字では1回が百MB を超えうるので、`sync_d1.py` で表ごとに読み戻す行数を変えられるようにし、`source_page_text` は1回が数MB に収まる行数にする。
 
 ### api の公開と内部の区別
 
-api の D1 は公開が既定で、`source_page_text` は dbt の yml（`meta.d1.private`）で出さない表と宣言する（ADR 0058。2026-12-03 までは区別を D1 に持たせなかった）。
+api の D1 は公開が既定で、`source_page_text` は dbt の yml（`meta.d1.private`）で出さない表と宣言する（2026-12-03 までは区別を D1 に持たせなかった）。
 
 - 公開の REST・MCP は、route・tool ごとに読む表を名前で指している（`columns.ts`）。`source_page_text` を読むのは内部の RPC（`source-pages.ts`）だけにする。表名の定数は `columns.ts` に置かず、`source-pages.ts` に書く。
 - 区別は apps/api の試験で守る。`src` の本番の `.ts`（`*.test.ts`・`testing.ts`・`gen/` を除く）のうち、出さない表の名前を含むのが決めたモジュール（`source_page_text` は `source-pages.ts`）だけであることと、表の全部をなめるコードが本番に無いことを確かめる。

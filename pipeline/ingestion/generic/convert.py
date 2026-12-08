@@ -10,7 +10,7 @@ The builder already produces node and amount tables, so the result is handed to 
 `{'nodes': path, 'amounts': path}` descriptor (no wide table, no migration). Beside it the converter writes
 the digit-coverage scope (`<table_id>.coverage.json`, `node_tables.coverage_sidecar`).
 
-Money printed as a note (流用・充用・不用額・繰越明許費…) is laid on the 注記 axis the way ADR 0024 keeps it:
+Money printed as a note (流用・充用・不用額・繰越明許費…) is laid on the 注記 axis, apart from the phases and the totals:
 a node of kind (the shared dictionary's value) under the account it annotates, the note's own words as its
 name, and an amount under the heading 注記金額. The builder keeps such amounts off the account itself, so a
 note never adds to a sum. A note whose words give no kind stays unadopted, and its digits stop the coverage
@@ -110,7 +110,7 @@ def lay_notes(built) -> tuple[list[dict], list[dict], list[dict], set, list]:
     A note is a remark on an account's own line, or an amount kind printed inside an item whose label is a
     word of the shared annotation dictionary. A column whose printed heading ends in such a word
     (歳出総括／翌年度繰越額／繰越明許費) is a column of the table and never reaches here.
-    Both leave the node's own amounts: a note is not part of any sum (ADR 0024).
+    Both leave the node's own amounts: a note is not part of any sum.
     """
     nodes, amounts, unresolved, dropped = [], [], [], set()
     codes = []  # words of a note's label that print a joined account code

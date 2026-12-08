@@ -723,7 +723,7 @@ def continue_rows(built, pages: list[Page], continued: list[dict], levels: dict[
 
 def notes(built, moved: list[Moved], unit: str = '円') -> list[str]:
     """The notes of the rows (axis 注記, heading 注記金額), amounts the page prints for a row that are part of no
-    sum (ADR 0024): the 不用額 under a row (kind 不用額, no label printed beside it), the part carried to the next
+    sum: the 不用額 under a row (kind 不用額, no label printed beside it), the part carried to the next
     year printed above it (kind 繰越額, no label), and the carried-over part of its budget from the year before (kind
     繰越額, `令和5年度繰越明許費分`). The problems found (a note whose row is not found) are returned."""
     groups: dict[tuple[str, int, tuple[int, float]], list[Moved]] = {}

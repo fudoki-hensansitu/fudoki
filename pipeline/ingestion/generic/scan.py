@@ -1,7 +1,7 @@
 """Observation stage for scan PDFs: pinned OCR observations and image rules as generic pages.
 
 The generic builder reads Poppler words and drawn rules. A scan PDF has neither, so this
-module turns one pinned OCR observation (ADR 0019) into the same ``Page`` values: rules come
+module turns one pinned OCR observation into the same ``Page`` values: rules come
 from the page image (``pdf_rules``) and words from the OCR lines. Vision cuts a line into
 pieces at wide gaps, including the gap a scanned thousands separator leaves ("15,936" "120"),
 so the pieces of one line are cut at the vertical rules first and rejoined within a cell when

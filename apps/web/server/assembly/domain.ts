@@ -1,5 +1,5 @@
 // 議会の論点: 1つの自治体の議会の論点（ベクトルの近い議員の区間の束）と、それを読んだ傾向。
-// 論点は scripts/assembly-topics/topics.py と手元の AI が書き、傾向は同梱の JSON（trends/）。設計は docs/prd/assembly-topics/dd.md、置き場は ADR 0059。
+// 論点は scripts/assembly-topics/topics.py と手元の AI が書き、傾向は同梱の JSON（trends/）。設計は docs/prd/assembly-topics/dd.md。
 
 export type YearShare = {
   fiscal_year: number
@@ -180,7 +180,7 @@ export type SpeakerKind = 'member' | 'chair' | 'official' | 'other'
 /**
  * 話し手を役職と名前で見せる。
  * - 議員は本会議の「六番（白須夏議員）」も委員会の「小栗委員」も役職を「議員」にそろえ、名前はフルネーム（無ければ印字から呼び方を外したもの）。
- * - 区側は会議録の取り込みが議会ごとに宣言した印字のルールで分けた役職と名前（speaker_role・speaker_name、ADR 0060）。
+ * - 区側は会議録の取り込みが議会ごとに宣言した印字のルールで分けた役職と名前（speaker_role・speaker_name）。
  * - それ以外（進行など）は印字のまま役職に入れる。
  */
 export function speakerOf(s: {

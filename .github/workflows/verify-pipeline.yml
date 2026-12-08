@@ -9,7 +9,6 @@ on:
       - apps/api/migrations/**
       # 議会の論点の script は web にあるが、Python なのでここで検査する
       - apps/web/scripts/assembly-topics/**
-      - docs/adr/**
       - package.json
       - bun.lock
       - bunfig.toml

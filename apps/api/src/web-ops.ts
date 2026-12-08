@@ -1,4 +1,4 @@
-// web（風土記のサイト）だけが内部の RPC（entrypoint: Web、web-entrypoint.ts）で呼ぶ操作。公開の REST・MCP と同じ操作（各集約の usecase.ts）を呼び、入口だけを分ける（ADR 0044）。
+// web（風土記のサイト）だけが内部の RPC（entrypoint: Web、web-entrypoint.ts）で呼ぶ操作。公開の REST・MCP と同じ操作（各集約の usecase.ts）を呼び、入口だけを分ける。
 // bun の試験は cloudflare:workers を読めないので、処理はここに置く。型（WebOps）は web が @fudoki/api/rpc から import する
 import { z } from 'zod'
 import type { Env } from './env'

@@ -1,4 +1,4 @@
-// 議会の論点を web の D1（assembly_topic・assembly_topic_chunk・assembly_topic_minutes）から読み、割合・議員の数・議会での流れを求める（ADR 0059）。
+// 議会の論点を web の D1（assembly_topic・assembly_topic_chunk・assembly_topic_minutes）から読み、割合・議員の数・議会での流れを求める。
 // 区間には開催日・議員の名前・直後の区側の発言の番号を写してあるので、数字は web の D1 だけで出る。流れの発言の本文は api の会議録の口（get_assembly_meeting）から読む。
 import type { ApiCall } from '../fudoki-api'
 import { FudokiApiError } from '../fudoki-api'

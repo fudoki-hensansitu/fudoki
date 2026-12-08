@@ -16,7 +16,7 @@ import { JurisdictionList } from './jurisdiction/usecase'
 import { RevenueCategory } from './revenue/domain'
 import { RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow } from './revenue/repository'
 
-/** 科目・内訳は表に無い列も検索の中で求めて返すので（ADR 0047）、検索の対象の列と照合する */
+/** 科目・内訳は表に無い列も検索の中で求めて返すので、検索の対象の列と照合する */
 // 表に無い列を JOIN で引く検索・事業は、その列の一覧と照合する
 const VIEWS: Record<string, readonly ColumnSpec[]> = {
   expenditure_subject: SUBJECT_TABLE.columns,

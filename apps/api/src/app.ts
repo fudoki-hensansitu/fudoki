@@ -101,7 +101,7 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
   const toolResult = async (op: Tool, args: Record<string, unknown>) => {
     try {
       const out = await op.run(ctx, args)
-      // structuredContent が正本。text は structuredContent を読めない client のための同じ内容の写し（MCP の SHOULD、ADR 0022）
+      // structuredContent が正本。text は structuredContent を読めない client のための同じ内容の写し（MCP の SHOULD）
       let meta: Record<string, unknown> = { apiOrigin }
       // 次の質問の候補を出す tool は、候補の文に使う自治体名も _meta に載せる
       if (op.suggests) {

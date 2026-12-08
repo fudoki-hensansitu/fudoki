@@ -2,7 +2,7 @@
 
 宣言の `ocr` に依頼（`request`、既定は全頁を Paddle で読み VLM に聞かない）を書くと、その冊は `page_words` の代わりに
 OCR の観測の行（Paddle の検出の箱）を語として読む。観測は一度だけ取り、内容の SHA を宣言の `observations` に固定し、
-非公開 R2 の `project/ocr/<出典の sha256>.json.gz` に置く（ADR 0019 と同じ考え方）。
+非公開 R2 の `project/ocr/<出典の sha256>.json.gz` に置く（「scan PDFのOCR観測を凍結した補助入力として変換に渡す」の判断と同じ考え方）。
 
     python -m ingestion.project.sheet.ocr 131059          # 未固定の冊を読み、手元に置いて宣言に固定する
     python -m ingestion.project.sheet.ocr 131059 --save   # 固定した観測を R2 に置く

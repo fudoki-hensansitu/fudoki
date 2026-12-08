@@ -1,7 +1,7 @@
 """A text PDF with a few pages OCR reads: those pages take the pinned OCR's words, the others keep the text layer.
 
 Some printed documents have pages whose text layer is empty (a page scanned into an otherwise text volume). The
-conversion declares them as an OCR input of its own (`ocr_inputs`, pages in the request, ADR 0019), and the
+conversion declares them as an OCR input of its own (`ocr_inputs`, pages in the request), and the
 observation is read the way a scan's is (`scan.read_pages`, with the declared rereads of the options): the words of
 those pages come from the OCR, their rules from the rendered page.
 

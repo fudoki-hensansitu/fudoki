@@ -1,4 +1,4 @@
-// 会議録の集約の表と読み取り。表は pipeline/assembly/ingest.py が書く（ADR 0054）。列の契約は dbt の models/d1/_sources.yml（ADR 0058）。
+// 会議録の集約の表と読み取り。表は pipeline/assembly/ingest.py が書く。列の契約は dbt の models/d1/_sources.yml。
 import { z } from 'zod'
 import { described } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'

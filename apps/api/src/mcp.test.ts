@@ -30,7 +30,7 @@ beforeEach(() => {
 })
 
 describe('公開の MCP の tool', () => {
-  test('どの tool も _meta を持たず、resource を出さない（MCP Apps の View はやめた、ADR 0061）', async () => {
+  test('どの tool も _meta を持たず、resource を出さない（MCP Apps の View はやめた）', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; _meta?: Record<string, unknown> }[]
     expect(tools.filter((t) => t._meta).map((t) => t.name)).toEqual([])
     const init = (await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result

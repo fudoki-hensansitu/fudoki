@@ -1,7 +1,7 @@
 """Legal-form settlement statement (歳出) to node and amount tables, for every jurisdiction.
 
 One original makes one table. Scan PDFs read the OCR observation pinned in the manifest
-(ADR 0019); the converter never runs OCR. Rules come from a render of the same pages.
+; the converter never runs OCR. Rules come from a render of the same pages.
 """
 from __future__ import annotations
 

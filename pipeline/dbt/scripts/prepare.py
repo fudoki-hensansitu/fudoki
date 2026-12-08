@@ -185,7 +185,7 @@ def original_for(document: dict, table: dict) -> dict:
 
 
 def load_jurisdictions(path: Path, selections: Path = SELECTIONS) -> list[tuple[str, str, str, str | None]]:
-    """自治体マスタ（ADR 0015）の自治体コード・名称・OCD ID と、出典の選定にある公式サイトの URL。自治体コードの検査は dbt の marts が持つ。
+    """自治体マスタの自治体コード・名称・OCD ID と、出典の選定にある公式サイトの URL。自治体コードの検査は dbt の marts が持つ。
 
     API は入力の自治体名だけを NFKC で揃えて部分一致で引くので、マスタの名称が NFKC で変わる字を含むと当たらない。そのときは止める。
     """

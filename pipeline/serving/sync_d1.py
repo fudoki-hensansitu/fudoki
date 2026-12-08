@@ -1,12 +1,12 @@
-"""warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す（ADR 0022・ADR 0040）。
+"""warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す。
 
     bun run --cwd pipeline serving:sync -- --database-id <uuid> [--dry-run]
     bun run --cwd pipeline serving:sync -- --local [--persist-to <dir>] [--dry-run]
     ... --jurisdiction 131202 [--jurisdiction ...]   # その自治体の行だけを差分で書く（他の自治体の行には触れない）
     ... --table source_page_text [--table ...]       # その表だけを同期する（ほかの表には触れない）
 
-行の差分だけを書く（ADR 0040）。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
-表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない（ADR 0057）。
+行の差分だけを書く。D1 の書き込みは行数で課金されるので、変わった行だけを書く。
+表と索引の形は `apps/api/migrations` が決め、この script は表を作らない・作り直さない。
 1. 表ごとに D1 の列（名前・型・主キー）を dbt の yml（serving/contract.py）と比べる。表が無い・列が違う表があれば、何も書かずに止める
    （migration を当てて、無ければ足して当ててから流し直す）。索引は比べない。
 2. 主キーの範囲（warehouse の主キー順に RANGE_ROWS 行ずつ）ごとに D1 の行を読み、warehouse の同じ範囲と
@@ -102,9 +102,9 @@ LEGACY_TABLES = ['fiscal_expenditure_subject', 'fiscal_expenditure_detail', 'fis
                  'project_evaluation_indicator_value', 'project_evaluation_result', 'project_budget_initiative',
                  'jurisdiction_master', 'origin', 'settlement_expenditure_node', 'initial_expenditure_node',
                  'expenditure_coverage', 'jurisdiction_population',
-                 # 人口は web の D1 へ移した（ADR 0042）
+                 # 人口は web の D1 へ移した
                  'population_origin', 'population',
-                 # 予算案のプレス発表は消した（ADR 0049）
+                 # 予算案のプレス発表は消した
                  'budget_proposal', 'budget_proposal_origin', 'budget_measure',
                  # 歳出・歳入で共有する fiscal_origin へ改名した（docs/prd/fiscal-revenue/dd.md）
                  'expenditure_origin']
@@ -171,7 +171,7 @@ def open_warehouse(path: Path) -> duckdb.DuckDBPyConnection:
 
 # 自治体コードの列を持たない表を、どの列でどの親の表の自治体に絞るか。親の表はその列を主キーか自治体で絞れる列に持つ
 PARENT_SCOPE = {
-    # 科目・内訳は自治体を持たず、根の自治体で絞る（ADR 0047）
+    # 科目・内訳は自治体を持たず、根の自治体で絞る
     'expenditure_subject': ('expenditure_id', 'expenditure'),
     'expenditure_detail': ('expenditure_id', 'expenditure'),
     'expenditure_origin_link': ('origin_id', 'fiscal_origin'),

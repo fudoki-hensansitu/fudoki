@@ -18,7 +18,7 @@ A settlement report (131083 2023) draws the same spread with other columns: the 
 (事業別予算現額) whose amount, level with an item's line, is the item's. The profile leaves out the left page's
 funding and 節 columns and declares the facing page's columns. The 予備費's explanation is a note of where it went
 (`1議決予算額…のうち下記のとおり充当した` over `第2款総務費 151,000,000`): the lines under the declared heading are
-amount annotations (ADR 0024).
+amount annotations.
 
 A budget statement's 歳入 (131083) draws the same spread: the left page prints each 款・項・目 row's amounts and the
 節 of each 目, with no 財源内訳, and the facing page the 説明 of the 目 (its 節 told again in prose and small tables).
@@ -602,7 +602,7 @@ class Reader(Reading):
                 continue
             if self.NOTE and self.NOTE[0].fullmatch(text):
                 # A note under the 目 (`1議決予算額３００，０００千円のうち下記のとおり充当した`, the 予備費): the lines
-                # under it up to the next item name where its amount went, an amount annotation (ADR 0024).
+                # under it up to the next item name where its amount went, an amount annotation.
                 explained['note'] = self.NOTE[1]
                 explained['pending'] = None
                 exclude('予備費の充用', '充用の注記の見出しの文中の数（議決予算額など）は金額として取り込まない。見出しの下の行の金額を'

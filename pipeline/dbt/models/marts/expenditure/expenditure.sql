@@ -2,7 +2,7 @@
 -- 出典の選定結果は使わない（選定しても表に行が無ければ検索で返らない）。
 -- 総額は款の行の和（印字された会計の合計の行は無いので、款の和を会計の合計とする。tests/fiscal_account_totals.sql と同じ）。
 -- COFOG の大分類ごとの額は末端の科目（is_leaf: 目と、目の無い項）の和で、分類の無いものは総額から分類した額を引いた残り
--- （目を立てずに印字された項の内訳など、末端の和に入らない額も残りに入る。ADR 0030）。自治体をまたいで比べる（まち比べ）のに使う。
+-- （目を立てずに印字された項の内訳など、末端の和に入らない額も残りに入る）。自治体をまたいで比べる（まち比べ）のに使う。
 -- 科目の表に行の無い根（内訳の表だけ）は NULL。
 with roots as (
     select distinct {{ expenditure_id('r.') }} as expenditure_id, r.jurisdiction_code, r.fiscal_year, r.document_kind, r.amendment_number, r.account_name, r.account_kind

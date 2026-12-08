@@ -2,7 +2,7 @@
 -- printed amount (e.g. funding-source breakdowns excluded from totals) carry
 -- nothing to reconcile, so they never fail the sum check; a parent holding an
 -- amount while its same-axis subtree prints none is reported separately below.
--- A division's table (所属, ADR 0030) prints its share only, so its tree is checked
+-- A division's table (所属) prints its share only, so its tree is checked
 -- within the table (scope = the table); the summed tree is checked where a table
 -- printing the whole stands for the node (scope '').
 with recursive rows as (

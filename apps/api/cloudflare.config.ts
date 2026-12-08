@@ -10,13 +10,13 @@ export default defineConfig({
     previewUrls: false,
     limits: { cpuMs: 200 },
     exports: {
-      // 出典の PDF の中継の保持（ADR 0062）。class を消したので namespace を退役させる
+      // 出典の PDF の中継の保持。class を消したので namespace を退役させる
       OriginPdfRelay: exports.durableObject({ state: 'deleted' }),
       // 事業評価の検索（AI Search）の回数を数えていた。class を消したので namespace を退役させる
       EvaluationSearchQuota: exports.durableObject({ state: 'deleted' }),
       // web のアシスタントだけが Service Binding で呼ぶ内部の RPC（src/source-pages-entrypoint.ts）
       SourcePages: exports.worker(),
-      // web の Worker だけが Service Binding で呼ぶ内部の RPC（src/web-entrypoint.ts）。web が api を読む口（ADR 0044）
+      // web の Worker だけが Service Binding で呼ぶ内部の RPC（src/web-entrypoint.ts）。web が api を読む口
       Web: exports.worker(),
     },
     // Workers Logs は月2,000万件を超えると課金。件数の大半は web の頁ごとの RPC（1頁で十数回）とその span なので、

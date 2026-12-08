@@ -2,7 +2,7 @@
 -- 金額は印字の値。出典で空欄の末端（決算で支出の無い予備費、その年度に廃した目の括弧書き `(図書館費)` など）は 0。
 -- 款・項の金額を印字しない資料（予算書の事項別明細書が款・項を頁の見出しだけに書くもの）と当初予算 CSV の親は子の和。
 -- 同じ資料の中で末端の行（目と、目の無い項）を足すと総額になり、款の和も総額になる。
--- 自治体・年度・会計は根 expenditure に、所属する款・項・目と子の有無は int_fiscal__subject_path に置き、この表には持たない（ADR 0047）。
+-- 自治体・年度・会計は根 expenditure に、所属する款・項・目と子の有無は int_fiscal__subject_path に置き、この表には持たない。
 with rows as (select * from {{ ref('int_fiscal__expenditure_rows') }}),
 subjects as (
     select * from rows r
