@@ -1,4 +1,3 @@
-// GET /.well-known/mcp/server-card.json: 風土記の MCP の MCP Server Card（server/agent-discovery.ts）
 import { defineHandler } from 'void'
 import { MCP_SERVER_CARD } from '../../../server/agent-discovery'
 

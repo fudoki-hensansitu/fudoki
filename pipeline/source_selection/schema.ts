@@ -4,7 +4,6 @@ import { ARCHIVE_BUCKET, evaluationObjectKey, evaluationObjectSlot, originObject
 const nonEmptyString = z.string().min(1).refine(value => value.trim().length > 0, { message: 'Blank text is not allowed' })
 const sha256Schema = z.string().regex(/^[a-f0-9]{64}$/)
 
-/** 出典の会計名。自治体固有の表記も保持する。 */
 export const accountSchema = z.enum([
   '一般会計',
   '国民健康保険特別会計',
@@ -13,7 +12,6 @@ export const accountSchema = z.enum([
 ]).or(z.string().trim().min(1).refine(value => !/未確認|各会計/.test(value)))
 export type Account = z.infer<typeof accountSchema>
 
-/** 取り込み範囲を文字として読めるならtext。画像として読む必要があればscan。 */
 export const pdfTypeSchema = z.enum(['text', 'scan'])
 export type PdfType = z.infer<typeof pdfTypeSchema>
 
@@ -24,7 +22,6 @@ const targetFields = {
 
 const settlementTargetSchema = z.object({ ...targetFields, document_kind: z.literal('settlement') }).strict()
 
-/** 資料区分は金額の段階（phase）とは別。補正だけに出典の号数を持つ。 */
 export const sourceTargetSchema = z.discriminatedUnion('document_kind', [
   z.object({ ...targetFields, document_kind: z.literal('initial') }).strict(),
   z.object({ ...targetFields, document_kind: z.literal('supplementary'), amendment_number: z.number().int().positive() }).strict(),
@@ -33,15 +30,12 @@ export const sourceTargetSchema = z.discriminatedUnion('document_kind', [
 export type SourceTarget = z.infer<typeof sourceTargetSchema>
 
 const candidateFields = {
-  /** 同じ対象の候補一覧内で一意な参照用ID。 */
   id: nonEmptyString,
   title: nonEmptyString,
   landing_url: z.httpUrl(),
-  /** 選定用の情報を確認した日時。本文の全量確認とは別。 */
   inspected_at: z.iso.datetime({ offset: true }),
 }
 
-/** 1始まりの物理PDF頁。startとendの両方を含む。印字された頁番号とは別。 */
 export const pageRangeSchema = z.object({
   start: z.number().int().positive(),
   end: z.number().int().positive(),
@@ -60,11 +54,9 @@ const contentFields = {
 const uniqueContents = (items: { account: string; direction: string }[]) =>
   new Set(items.map(item => JSON.stringify([item.account, item.direction]))).size === items.length
 
-/** CSVに含まれる会計・お金の向き。会計名は出典の表記。 */
 export const csvScopeSchema = z.array(z.object(contentFields).strict()).min(1)
   .refine(uniqueContents, { message: 'Duplicate file content' })
 
-/** PDFの会計・お金の向きごとの物理頁範囲。 */
 export const pdfContentsSchema = z.array(z.object({
   ...contentFields,
   pages: pdfScopeSchema,
@@ -81,7 +73,6 @@ export const sourceFileSchema = z.discriminatedUnion('format', [
 ])
 export type SourceFile = z.infer<typeof sourceFileSchema>
 
-/** 同じ候補に同じURL・同じバイト列のファイルを重ねない。 */
 function rejectDuplicateFiles(candidate: { files: { download_url: string; sha256: string | null }[] }, ctx: z.RefinementCtx) {
   const urls = new Set<string>()
   const hashes = new Set<string>()
@@ -100,7 +91,6 @@ export const sourceCandidateSchema = z.object({
 }).strict().superRefine(rejectDuplicateFiles)
 export type SourceCandidate = z.infer<typeof sourceCandidateSchema>
 
-/** 出典対象の情報が不足している候補。対象を確定してから選定一覧へ移す。 */
 export const unresolvedCandidatesSchema = z.array(z.object({
   candidate: sourceCandidateSchema,
   missing: z.array(z.enum(['fiscal_year', 'document_kind', 'amendment_number'])).min(1)
@@ -116,7 +106,6 @@ export const unresolvedCandidatesSchema = z.array(z.object({
 })
 export type UnresolvedCandidate = z.infer<typeof unresolvedCandidatesSchema>[number]
 
-/** R2へのアップロードが成功した出典。取得は本文の検査日時を変更しない。 */
 export const archivedOriginSchema = z.object({
   bucket: z.literal(ARCHIVE_BUCKET),
   candidate_id: nonEmptyString,
@@ -132,11 +121,9 @@ export type ArchivedOrigin = z.infer<typeof archivedOriginSchema>
 const selectionFields = {
   target: sourceTargetSchema,
   candidates: z.array(sourceCandidateSchema),
-  /** 選定理由または未確定理由。判断に必要な情報と不足を残す。 */
   reason: nonEmptyString,
 }
 
-/** 保存記録が選定したファイルと1対1に対応し、key が slot の単独または番号付きの形であることを検査する。 */
 function checkArchive(
   ctx: z.RefinementCtx,
   path: (string | number)[],
@@ -155,7 +142,6 @@ function checkArchive(
     const numberedPrefix = slot + '-'
     const suffix = saved.key.startsWith(numberedPrefix) ? saved.key.slice(numberedPrefix.length) : ''
     const numbered = /^[1-9]\d*\.(csv|pdf)$/.test(suffix) && suffix.endsWith(`.${file.format}`)
-    // The unnumbered key also stays when a replacement adds parts to a document first saved as one file
     const single = saved.key === singleKey(file.format)
     if ((!single && !numbered) || saved.sha256 !== file.sha256 || keys.has(saved.key)) {
       ctx.addIssue({ code: 'custom', path: [...path, 'files', fileIndex], message: 'Archive differs from the selected target or file' })
@@ -197,7 +183,6 @@ export const sourceSelectionsSchema = z.array(sourceSelectionSchema).superRefine
   }
 })
 
-/** 事業の評価の資料（主要施策の成果説明書・事務事業評価）のPDF。会計・お金の向きを持たず、頁範囲が無ければ全頁。 */
 const evaluationPdfSchema = z.object({
   ...fileFields,
   format: z.literal('pdf'),
@@ -205,10 +190,6 @@ const evaluationPdfSchema = z.object({
   pages: pdfScopeSchema.nullable(),
 }).strict()
 
-/**
- * Power BI の公開レポートの表を取る宣言。表・列は、レポートのデータモデル（conceptualschema）の名前のまま。
- * 列は measure を除いた列を取る順で列挙し、order_by の列は行を一意に決める。
- */
 export const powerBiAcquisitionSchema = z.object({
   type: z.literal('powerbi'),
   table: nonEmptyString,
@@ -224,10 +205,6 @@ export const powerBiAcquisitionSchema = z.object({
 })
 export type PowerBiAcquisition = z.infer<typeof powerBiAcquisitionSchema>
 
-/**
- * 公開レポートの API から取った表の CSV。市が公開したファイルではなく、風土記が問い合わせた結果。
- * download_url はレポートの URL で、sha256 は acquisition で取った CSV のバイト列のもの。
- */
 const evaluationPowerBiCsvSchema = z.object({
   ...fileFields,
   format: z.literal('csv'),
@@ -243,7 +220,6 @@ export const evaluationCandidateSchema = z.object({
 }).strict().superRefine(rejectDuplicateFiles)
 export type EvaluationCandidate = z.infer<typeof evaluationCandidateSchema>
 
-/** 事業の評価の資料の選定。targetは評価する実績の決算。保存先は決算書とは別のslot（`evaluation-settlement`）。 */
 export const evaluationSelectionSchema = z.object({
   target: settlementTargetSchema,
   candidates: z.array(evaluationCandidateSchema),
@@ -253,7 +229,6 @@ export const evaluationSelectionSchema = z.object({
 }).strict()
 export type EvaluationSelection = z.infer<typeof evaluationSelectionSchema>
 
-/** 評価資料・プレス発表の選定に共通の検査。選んだら候補は1つだけ残し、ファイルは確認済みのバイト列を持つ。 */
 function refineDocumentSelections<T extends SourceTarget>(slot: (target: T) => string, key: (target: T, format: 'csv' | 'pdf') => string) {
   return (selections: { target: T; candidates: { id: string; files: { sha256: string | null; download_url: string; format: 'csv' | 'pdf' }[] }[]; selected_candidate_id: string | null; archive: ArchivedOrigin | null }[], ctx: z.RefinementCtx) => {
     const targets = new Set<string>()
@@ -287,7 +262,6 @@ function refineDocumentSelections<T extends SourceTarget>(slot: (target: T) => s
 
 export const evaluationSelectionsSchema = z.array(evaluationSelectionSchema).superRefine(refineDocumentSelections(evaluationObjectSlot, evaluationObjectKey))
 
-/** ファイルや列挙順によらない出典対象の識別。 */
 export function targetKey(target: SourceTarget): string {
   return JSON.stringify([
     target.jurisdiction, target.fiscal_year, target.document_kind,
@@ -295,14 +269,12 @@ export function targetKey(target: SourceTarget): string {
   ])
 }
 
-/** 1自治体の選定と対象未確定の候補をまとめる。 */
 export const jurisdictionSelectionsSchema = z.object({
   jurisdiction: z.string().regex(/^\d{6}$/),
   name: nonEmptyString,
   official_url: z.httpUrl(),
   selections: sourceSelectionsSchema,
   unresolved_candidates: unresolvedCandidatesSchema,
-  /** 金額の出典とは別の、事業の評価の出典。取り込み・dbtは読まない。 */
   evaluation_selections: evaluationSelectionsSchema.optional(),
 }).strict().superRefine((file, ctx) => {
   for (const [field, selections] of [['selections', file.selections], ['evaluation_selections', file.evaluation_selections ?? []]] as const) {

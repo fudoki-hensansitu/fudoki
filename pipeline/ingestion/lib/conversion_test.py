@@ -1,5 +1,3 @@
-"""Conversion API preserves original records and returns storage-independent results."""
-
 import csv
 import hashlib
 import json

@@ -1,6 +1,3 @@
-// はじめて開いたときの流れ（marketingskills の onboarding skill に沿う）。
-// 住んでいるまちを選ぶ（名前／現在地）だけの1歩。選んだ時点でそのまちに決め、そのまちの頁へ移る。要点を見せてから決めさせる2歩目・使い方のツアー・何歩目かの表示・はじめにやることのチェックリストは置かない（直感的でない・何のためにあるか伝わらないため外した、2026-11-17 yuito）。
-// まちを選ぶ前は、住んでいるまちを選ぶ欄（AskTown）と、ほかのまちを見る欄（OtherTowns）を出す。「ホーム」「見るまち」のような通じない言葉は使わない（2026-11-11 yuito）。まちを選ぶ札の文言は何が起きるかをそのまま書き、キャッチーにしない（見出しと紹介の一文は別）
 import * as React from 'react'
 import { ChatsCircleIcon, MagnifyingGlassIcon, NavigationArrowIcon, SparkleIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
@@ -16,14 +13,12 @@ import { Title } from '@/components/ui/title'
 
 type Locate = { busy?: boolean; error?: string; denied?: boolean; hit?: MapEntry }
 
-/** 住んでいるまちを聞く札。見出し「住んでいるまちを選ぶ」は札の上に置く（home.tsx。2026-12-04 yuito「住んでいるまちを選ぶを見出しに引き上げれば良いか」）。名前の入力欄をはじめから出し、「現在地から選ぶ」をスマホでは下、PC では右隣に置く。ホームの「リセット」のあともここに戻る */
-export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEntry) => void }) {
+export function AskTown({ townListLoaded, onPick }: { townListLoaded: boolean; onPick: (e: MapEntry) => void }) {
   const [loc, setLoc] = React.useState<Locate | null>(null)
   const locate = async () => {
     setLoc({ busy: true })
     try {
       const muni = await locateMunicipality()
-      // 自治体コードは検査数字を足した6桁なので、先頭5桁に検査数字を足して引く
       const hit = await townOf(withCheckDigit(muni))
       setLoc(hit ? { hit } : hit === undefined ? { error: '現在地のまちは、まだ収録していません' } : { error: '現在地のまちを調べられませんでした' })
     } catch (e) {
@@ -32,10 +27,8 @@ export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEn
   }
   return (
     <div className={'ob-rise rounded-[24px] bg-brand p-5 text-brand-foreground sm:p-7'}>
-      {/* 一覧を読めなかったときに「未収録」と誤って伝えないよう、検索と現在地を出さない */}
-      {listed ? (
+      {townListLoaded ? (
         <>
-          {/* PC は名前の欄と「現在地から選ぶ」を1行に並べ、スマホは縦に積む */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <TownPicker onPick={onPick} placeholder="住んでいるまちの名前（例：品川区）" />
@@ -64,10 +57,8 @@ export function AskTown({ listed, onPick }: { listed: boolean; onPick: (e: MapEn
   )
 }
 
-/** 現在地から選ぶときに添える一言。押す前と調べている間の両方に出す */
 const LOCATION_NOTE = '位置情報は保存されません'
 
-/** 現在地の結果。当たったら「このまちを選ぶ」で確かめてから決める（勝手に決めない）。緑の面の中なので、札は名前の欄と同じ --brand-fill の地にする（DESIGN.md の面の地） */
 function LocateResult({ loc, onPick, onRetry, onClose }: { loc: Locate; onPick: (e: MapEntry) => void; onRetry: () => void; onClose: () => void }) {
   if (loc.busy)
     return (
@@ -92,7 +83,6 @@ function LocateResult({ loc, onPick, onRetry, onClose }: { loc: Locate; onPick: 
         </button>
       </div>
     )
-  // 失敗は帯の上に1行で控えめに出す。ブロックされているときはサイトから聞き直せないので、ブラウザでの許可か名前で探すことを案内する。「もう一度」は許可を直したあとに押せるよう残す
   return (
     <div role="status" className="flex items-start gap-2 text-sm leading-relaxed">
       <WarningCircleIcon className="mt-1 size-4 shrink-0 opacity-80" />
@@ -110,7 +100,6 @@ function LocateResult({ loc, onPick, onRetry, onClose }: { loc: Locate; onPick: 
   )
 }
 
-/** ほかのまちを見る検索。まちを選ぶ前のホームに出し、選んだまちの頁へ移るだけ（住んでいるまちは変えない） */
 export function OtherTowns({ className }: { className?: string }) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -128,18 +117,12 @@ export function OtherTowns({ className }: { className?: string }) {
   )
 }
 
-/** まちを選ぶと分かること。自治体の頁で読めることだけを書く。本体のコピーはお金を主語にしないので、お金は最後に置く */
 const KNOWS = [
   { icon: ChatsCircleIcon, text: '議会で何が話されているか' },
   { icon: SparkleIcon, text: '今年なにを始めるか' },
   { icon: WalletIcon, text: '何にいくら使うか' },
 ] as const
 
-/**
- * 頁の見出しと、風土記の短い紹介。サーバーの HTML にも載せるため、まちの有無に関わらず描く。
- * 見出しのすぐ下がまちを選ぶ札だと、何のサイトで何が分かるのか掴めないため、間に一文と分かることを置く（2026-12-04 yuito「いきなり…まちを選ぶは流石にわかりづらすぎる」）。一文はコンセプト（まちの営みを記録する、アプリは自分のまちで何が決まり動いているかが分かる。home の wiki/product/fudoki.md）に寄せ、ユーモアは見出しに任せる（同日 yuito「もっとfudokiのコンセプトに寄せた説明が良い」）。
- * 主役はまちを選ぶ札なので、紹介は控えめにする。読み込み中は読み上げだけに残す
- */
 export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
   const title = '役所の分厚い資料、読んでおきました。'
   const shown = mode !== 'hidden'

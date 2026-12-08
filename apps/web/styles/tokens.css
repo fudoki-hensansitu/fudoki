@@ -1,5 +1,3 @@
-/* 色・字・角の token（DESIGN.md が正本）。--background は tokens.ts の BACKGROUND_LIGHT・BACKGROUND_DARK と揃える（試験が照合する）。
-   全頁が styles/app.css 経由で読む */
 :root{
 --background:light-dark(#ffffff,#1b1916);--foreground:light-dark(#2b2723,#ece6da);--card:light-dark(#f8f5ee,#24211d);--card-foreground:light-dark(#2b2723,#ece6da);
 --secondary:light-dark(#ece6da,#302c26);--secondary-foreground:light-dark(#2b2723,#ece6da);--muted:light-dark(#ece6da,#302c26);--muted-foreground:light-dark(#6b655c,#a8a094);
@@ -24,10 +22,8 @@
 --grain:.32;--halftone:7px;--rays:28;
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* ライト・ダークは color-scheme で切り替え、色の token は light-dark() で両方を持つ。テーマ（nav/theme.ts、既定はライト）は html に data-theme を付け、「端末に合わせる」のときは付けずに端末の設定に従う */
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark;--grain:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--grain:.5}}
-/* 広い画面では本文の左右の余白を広げる */
 @media (min-width: 961px) { :root { --gut: max(56px, env(safe-area-inset-left), env(safe-area-inset-right), calc((100% - 1200px) / 2)); } }

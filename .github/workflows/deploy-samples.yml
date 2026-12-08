@@ -1,6 +1,4 @@
 name: deploy-samples
-# main に入った samples（fudoki.dev/spending など、apps/samples）の変更をデプロイする。
-# データは本体の Worker（fudoki）を Service Binding で読むだけなので、web の deploy を待たない
 on:
   push:
     branches: [main]

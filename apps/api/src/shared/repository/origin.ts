@@ -1,8 +1,6 @@
-// 歳出・歳入の出典の表（fiscal_origin）の行。歳出と歳入の検索・行の取得が同じ行を返す。
 import { z } from 'zod'
 import { described } from './columns'
 
-// meta の id を付けると、JSON Schema では $defs に一度だけ出て $ref で参照される（tools/list と OpenAPI が小さくなる）。
 export const OriginRow = z
   .strictObject(
     described('fiscal_origin', {

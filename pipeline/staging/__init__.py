@@ -1,5 +1,3 @@
-"""Shared dbt staging normalization."""
-
 import unicodedata
 
 from dbt.adapters.duckdb.plugins import BasePlugin

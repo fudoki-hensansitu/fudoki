@@ -1,4 +1,3 @@
-// 見出しと、見出しの大きさで見せる金額。大きさは段だけにする（fudoki の DESIGN.md の Typography と同じ4段）
 import type * as React from 'react'
 import { cn } from '../lib/cn'
 

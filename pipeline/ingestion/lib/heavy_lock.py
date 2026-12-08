@@ -1,34 +1,3 @@
-"""Machine-wide admission for the runs that occupy the machine (OCR, conversion, refresh).
-
-Agent sessions start these from different worktrees on the same machine, so the locks cannot live
-in a worktree's `.build/`. The earlier convention was a marker file under `/tmp`: it was broken
-twice in one session (a run that never took the lock deleted another run's marker, and `rm -rf` of
-the marker directory released nothing because the check was the file's existence). `flock` is
-released by the kernel when the process exits, and these files live under the user's state
-directory, so cleaning temporary directories cannot unlock them.
-
-Measured: OCR uses all 8 cores for 80+ minutes. `convert` is heavy too, and `refresh` re-converts
-every stale table through the same code, so the two are one class here. So the kinds are treated
-differently instead of serialising everything:
-
-- `ocr` is exclusive: it needs `<path>` itself (one OCR at a time) and no convert/refresh running.
-- `convert` / `refresh` take one of `MAX_CONCURRENT` slot files. They may start while OCR runs, but
-  only while the kernel's memory pressure is at most `MAX_PRESSURE_LEVEL`. Alone on the machine
-  they always start.
-- Every run also locks each manifest it writes (`targets`). Two runs on the same manifest would
-  overwrite each other's saved tables and fingerprints, so the second is refused whatever its kind.
-
-Memory pressure is the kernel's own level (`kern.memorystatus_vm_pressure_level`: 1 normal,
-2 warning, 4 critical), read at the start. It is chosen over a swap threshold because swap stays
-used after the pressure has eased, and over macOS "free" memory, which is not what the kernel acts
-on. Linux (the cloud containers) has no such sysctl, so its pressure stall information
-(`/proc/pressure/memory`) is mapped onto the same levels. If the level cannot be read (the agent
-sandbox blocks sysctl and PSI) while another run is active, the start is refused rather than guessed.
-
-Nothing waits. A refused run exits immediately with the holders' PID and command and the reason
-(memory pressure / concurrency limit / same target / OCR exclusion), so a caller can decide between waiting for the
-report and stopping.
-"""
 from __future__ import annotations
 
 import ctypes
@@ -42,18 +11,16 @@ from typing import Callable, Iterable
 
 HEAVY = frozenset({'convert', 'refresh', 'ocr'})
 ENV = 'FUDOKI_HEAVY_LOCK'
-MAX_CONCURRENT = 2  # convert and refresh share these slots
-MAX_PRESSURE_LEVEL = 1  # kern.memorystatus_vm_pressure_level: 1 normal, 2 warning, 4 critical
+MAX_CONCURRENT = 2
+MAX_PRESSURE_LEVEL = 1
 
 
 def default_path() -> Path:
-    """The state directory as the environment reads it now, not as it read at import."""
     base = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local' / 'state')
     return base / 'fudoki' / 'heavy.lock'
 
 
 def memory_pressure_level() -> int | None:
-    """The kernel's memory pressure level, or None when it cannot be read."""
     try:
         value, size = ctypes.c_int(), ctypes.c_size_t(ctypes.sizeof(ctypes.c_int))
         libc = ctypes.CDLL(None, use_errno=True)
@@ -66,11 +33,6 @@ def memory_pressure_level() -> int | None:
 
 
 def linux_pressure_level(path: Path = Path('/proc/pressure/memory')) -> int | None:
-    """Linux has no sysctl level; map the kernel's pressure stall information onto the same scale.
-
-    `some avg10` is the share of the last 10 s in which a task stalled on memory: under 10% is
-    normal (1), under 40% warning (2), otherwise critical (4). None when PSI cannot be read.
-    """
     try:
         for line in path.read_text().splitlines():
             if line.startswith('some '):
@@ -82,7 +44,6 @@ def linux_pressure_level(path: Path = Path('/proc/pressure/memory')) -> int | No
 
 
 class Holder:
-    """The acquired lock. Closing releases it; the kernel also releases it when the process dies."""
 
     def __init__(self, stream, path: Path, extra=()):
         self.stream, self.path, self.extra = stream, path, list(extra)
@@ -116,11 +77,6 @@ def _target(path: Path, manifest: Path) -> Path:
 
 
 def _try_lock(target: Path):
-    """An exclusive lock on the file, or None when another process holds it.
-
-    A holder writes its record right after locking, so a held file that is still empty may only be
-    another run's momentary probe (`_holder_of`); look again briefly before refusing.
-    """
     for attempt in range(3):
         stream = target.open('a+', encoding='utf-8')
         try:
@@ -135,7 +91,6 @@ def _try_lock(target: Path):
 
 
 def _holder_of(target: Path) -> str | None:
-    """What the file's holder wrote, or None when nobody holds it (probe and release at once)."""
     if not target.exists():
         return None
     stream = _try_lock(target)
@@ -185,10 +140,6 @@ def _lock_targets(base: Path, command: str, targets: Iterable[Path]) -> list:
 def acquire(command: str, path: Path | None = None,
             pressure: Callable[[], int | None] = memory_pressure_level,
             targets: Iterable[Path] = ()) -> Holder | None:
-    """Admit a heavy command or exit at once; None for commands that do not occupy the machine.
-
-    `targets` are the manifests the run writes; two runs never share one.
-    """
     if command not in HEAVY:
         return None
     base = Path(path or os.environ.get(ENV) or default_path())

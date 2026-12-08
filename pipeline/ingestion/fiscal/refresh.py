@@ -1,17 +1,3 @@
-"""Refresh stale input fingerprints by comparing re-converted tables with the stored ones by content.
-
-The fingerprint of the converter code only says "something may have changed". The decision is the
-content: when every re-converted table equals its stored table (columns, types, rows and their order, and
-the metadata the converter writes to its receipt), only ``input_fingerprint`` in the receipts list in R2 is
-rewritten. The stored Parquet stays as it is. When any table differs, or the
-current save gate would refuse it, the receipts are left untouched and the difference is reported; with
-``accept`` (a manual run on main, after reading the report) the re-converted tables are stored instead.
-
-The Jev answer store is read, never written and never extended: a refresh that asked a new question
-would spend money and change a tracked file from what looks like a comparison (a dry-run rewrote the
-``*.digit-recheck.jsonl`` of six manifests before this was enforced). A table whose digits have no
-stored answer is reported as blocked; recording answers is the job of ``convert``.
-"""
 from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -55,12 +41,6 @@ def differs(left: object, right: object) -> bool:
 
 
 def compare_parquet(saved: Path, candidate: Path, *, examples: int = EXAMPLES) -> dict:
-    """Compare two Parquet files by content, never by bytes.
-
-    ``removed``/``added`` are rows only in the saved/candidate file (multiset difference);
-    ``changed`` counts positions present in both files whose rows differ, so a pure reorder shows up
-    as ``changed`` with nothing added or removed.
-    """
     if manifest.sha_file(saved) == manifest.sha_file(candidate):
         return {'same': True, 'identical_bytes': True}
     with duckdb.connect() as con:
@@ -109,8 +89,6 @@ def compare_parquet(saved: Path, candidate: Path, *, examples: int = EXAMPLES) -
 
 
 def receipt_shape(table: dict) -> dict:
-    """The converter-written part of a table receipt. Fingerprint, declaration and the Parquet bytes (with the
-    key, which holds their sha; a fixed-key receipt predates it) are not content."""
     shape = deepcopy(table)
     shape.pop('input_fingerprint', None)
     shape.pop('declaration', None)
@@ -147,7 +125,6 @@ def receipt_differences(saved: dict, candidate: dict) -> list[dict]:
 
 
 def compare_table(saved: dict, candidate: dict, saved_paths: dict, candidate_paths: dict | Path) -> dict:
-    """Receipt and content comparison of one table. ``paths`` are keyed by reference kind (None for CSV)."""
     kinds = set(manifest.table_references(saved))
     if kinds != set(manifest.table_references(candidate)):
         return {'status': DIFFERENT, 'diff': {'structure': {'saved': sorted(map(str, kinds)),
@@ -168,7 +145,6 @@ def compare_table(saved: dict, candidate: dict, saved_paths: dict, candidate_pat
 
 
 def refreshed_receipts(document: dict, current: dict[str, str], stale: list[str]) -> dict[str, dict]:
-    """The receipts of the stale conversions with the current fingerprint and declaration; the objects stay."""
     conversions = {conversion['id']: conversion for conversion in document['conversions']}
     updated = {}
     for table in document['tables']:
@@ -180,8 +156,6 @@ def refreshed_receipts(document: dict, current: dict[str, str], stale: list[str]
 
 
 def write_receipts(results: list[dict]) -> dict:
-    """Apply the refreshed receipts to the list, read again now. A receipt that changed since it was compared
-    (a store in between) is not overwritten."""
     listed = storage.read_receipts() or {}
     written, skipped = 0, []
     for item in results:
@@ -198,8 +172,6 @@ def write_receipts(results: list[dict]) -> dict:
 
 
 def apply_report(path: Path) -> dict:
-    """Write the receipts a ``defer_write`` report kept. The jurisdictions whose tables were accepted (stored at
-    new content) are returned for a sync, since no Git change brings them to the build."""
     report = json.loads(path.read_text())
     if report.get('dry_run'):
         raise ValueError('A dry-run report keeps no receipts to write')
@@ -214,7 +186,6 @@ def slug(document: dict) -> str:
 
 
 def plan(paths: list[Path]) -> dict:
-    """List stale conversions without reading originals or executing converters."""
     affected = []
     for path in paths:
         document = storage.attach(manifest.read(path))
@@ -246,7 +217,6 @@ def refresh_manifest(path: Path, *, remote: bool, dry_run: bool, work: Path, eve
     if not document['tables']:
         return finish(NO_TABLES)
     current = manifest.fingerprints(document)
-    # `everything` re-reads current conversions too: a change outside the code (the Poppler version) moves no fingerprint.
     stale = sorted({table['conversion_id'] for table in document['tables']
                     if everything or table['input_fingerprint'] != current[table['conversion_id']]})
     if not stale:
@@ -257,7 +227,6 @@ def refresh_manifest(path: Path, *, remote: bool, dry_run: bool, work: Path, eve
                                            for kind, reference in manifest.table_references(table).items()}
                        for table in document['tables']}
         originals = run.original_files(document, remote=remote, conversion_ids=set(stale))
-        # The conversion below reads pinned OCR observations from the cache only.
         for conversion in document['conversions']:
             if conversion['id'] in stale:
                 for item in conversion.get('ocr_inputs', []):
@@ -273,7 +242,6 @@ def refresh_manifest(path: Path, *, remote: bool, dry_run: bool, work: Path, eve
         result['units'] = converted.get('units', {}).get('counts', {})
         candidate = json.loads((output / 'manifest.json').read_text())
     except Exception as error:
-        # The converter or a save gate (tree check, digit coverage) refuses the table today.
         return finish(BLOCKED, stage='convert', reason=f'{type(error).__name__}: {error}', candidate=str(output))
     by_id = {table['table_id']: table for table in candidate['tables']}
     locate = run.candidate_locator(output)
@@ -304,7 +272,6 @@ def refresh_manifest(path: Path, *, remote: bool, dry_run: bool, work: Path, eve
         return finish(DIFFERENT, candidate=str(output))
     receipts = refreshed_receipts(document, current, stale)
     if counts[DIFFERENT]:
-        # Accepted: the differing tables are stored as re-converted, at new keys (their content sha).
         for entry in tables:
             if entry['status'] != DIFFERENT:
                 continue
@@ -322,16 +289,11 @@ def refresh_manifest(path: Path, *, remote: bool, dry_run: bool, work: Path, eve
     return finish(ACCEPTED if counts[DIFFERENT] and not dry_run else status)
 
 
-# Manifests are refreshed in parallel processes. How many is decided from the machine at the start, so the
-# same command fits a laptop, a cloud container and a busy machine alike (`--jobs` overrides it).
 MAX_JOBS = 4
-# Peak RSS measured on 2026-11-12: 650 MB for 130001 2025 settlement (the largest), 200 MB for a typical
-# manifest. The budget leaves room for scan tables and the parent.
 WORKER_MEMORY = 1536 * 2 ** 20
 
 
 def available_cpus() -> int:
-    """CPUs this process may use: the affinity mask, narrowed by a cgroup CPU quota (containers)."""
     count = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else (os.cpu_count() or 1)
     try:
         quota, period = Path('/sys/fs/cgroup/cpu.max').read_text().split()
@@ -343,7 +305,6 @@ def available_cpus() -> int:
 
 
 def available_memory() -> int | None:
-    """Bytes that can be used without swapping, or None when the platform does not say."""
     try:
         text = Path('/proc/meminfo').read_text()
     except OSError:
@@ -360,7 +321,7 @@ def available_memory() -> int | None:
         except (OSError, ValueError):
             pass
         return max(0, value)
-    try:  # macOS: pages the kernel can hand out without paging (free, inactive, speculative, purgeable)
+    try:
         text = subprocess.run(['vm_stat'], capture_output=True, text=True, check=True, timeout=5).stdout
     except (OSError, subprocess.SubprocessError):
         return None
@@ -373,8 +334,6 @@ def available_memory() -> int | None:
 
 
 def auto_jobs(*, cpus=available_cpus, memory=available_memory, pressure=heavy_lock.memory_pressure_level) -> int:
-    """One CPU stays free for the machine, each process gets `WORKER_MEMORY`, never more than `MAX_JOBS`.
-    Memory pressure above normal, or memory that cannot be read, falls back to one process."""
     level = pressure()
     if level is not None and level > heavy_lock.MAX_PRESSURE_LEVEL:
         return 1
@@ -395,8 +354,6 @@ def origin_shas(path: Path) -> set[str]:
 
 
 def groups_of(paths: list[Path]) -> list[list[Path]]:
-    """Manifests that read the same original run in one process, one after another: the observation cache
-    of an original is written without a lock, so two processes must not build it at once."""
     owner: dict[str, int] = {}
     groups: list[list[Path]] = []
     for path in paths:
@@ -431,7 +388,6 @@ def refresh_group(paths: list[Path], **options) -> list[tuple[Path, dict]]:
 
 
 def run_manifests(paths: list[Path], jobs: int, **options) -> list[dict]:
-    """Results in the order of ``paths``; progress lines as each manifest finishes."""
     def report(item: dict) -> None:
         print(f'{item["manifest"]}: {item["status"]}', file=sys.stderr, flush=True)
 
@@ -442,7 +398,6 @@ def run_manifests(paths: list[Path], jobs: int, **options) -> list[dict]:
             results[path] = refresh_one(path, **options)
             report(results[path])
         return [results[path] for path in paths]
-    # spawn, not fork: DuckDB and the converters hold threads and file handles a forked child must not share.
     with ProcessPoolExecutor(max_workers=min(jobs, len(groups)), mp_context=multiprocessing.get_context('spawn')) as pool:
         futures = {pool.submit(refresh_group, group, **options): group for group in groups}
         for future in as_completed(futures):
@@ -459,19 +414,14 @@ def run_manifests(paths: list[Path], jobs: int, **options) -> list[dict]:
 
 def refresh_all(paths: list[Path], *, remote: bool, dry_run: bool, output: Path, everything: bool = False,
                 jobs: int | None = None, accept: bool = False, defer_write: bool = False) -> dict:
-    """``defer_write`` keeps the receipts in the report for `apply_report` (CI writes them in a short job that
-    shares the store's concurrency, so the long comparison never holds it)."""
     started = time.monotonic()
     output.parent.mkdir(parents=True, exist_ok=True)
-    # A caller waits for this file to appear to know the run finished. Drop a previous run's report
-    # first, so an old file is never mistaken for this run's output.
     output.unlink(missing_ok=True)
     work = output.parent / 'candidates'
     jobs = auto_jobs() if jobs is None else jobs
     print(f'refresh: {len(paths)} manifests, {jobs} process(es)', file=sys.stderr, flush=True)
     manifests = run_manifests(list(paths), jobs, remote=remote, dry_run=dry_run, work=work, everything=everything,
                               accept=accept)
-    # Only this (parent) process writes the receipts list, once.
     written = None if dry_run or defer_write else write_receipts(manifests)
     if not defer_write:
         for item in manifests:
@@ -486,7 +436,6 @@ def refresh_all(paths: list[Path], *, remote: bool, dry_run: bool, output: Path,
     ok = not {DIFFERENT, BLOCKED, ERROR} & set(statuses)
     report = {'ok': ok, 'dry_run': dry_run, 'jobs': jobs, 'elapsed_seconds': round(time.monotonic() - started, 1),
               'receipts': written, 'manifests': manifests}
-    # Report first, atomically, so a reader never sees a half-written file.
     with tempfile.NamedTemporaryFile('w', dir=output.parent, delete=False, suffix='.tmp') as stream:
         temporary = Path(stream.name)
         json.dump(report, stream, ensure_ascii=False, indent=1, default=str)

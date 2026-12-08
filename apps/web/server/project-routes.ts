@@ -1,19 +1,15 @@
-// 自治体の頁の事業・評価シートをブラウザが読む口（/api/projects・/api/sheets）。サーバーが api の内部の RPC で読み（jurisdiction/app/api.ts の read*）、ブラウザは api.fudoki.dev を直接は呼ばない。
-// 誰でも呼べるので、IP ごとの流量と引数の形の検査で守る。細かい値の検査は api の操作の schema に任せ、その 400 をそのまま返す
 import { readListPage, readProjectFull, readProjectOfId, type Kind, type ListQuery } from '../jurisdiction/app/api'
 import type { Env, RateLimiter } from './env'
 import { apiCall, FudokiApiError } from './fudoki-api'
 import { clientIp, errorResponse, HttpError, json, rateLimit, readJson } from './http'
 import { VIEW_RATE_LIMIT } from './limits'
 
-/** 一覧の条件の body の上限（科目の ID が100個並んでも収まる） */
 const MAX_BODY_BYTES = 16 * 1024
 const MAX_TEXT = 512
 const ID = /^[0-9a-f]{64}$/
 const KINDS: readonly Kind[] = ['initial', 'settlement']
 const FILTERS: readonly ListQuery['filter'][] = ['all', 'new', 'ended']
 
-/** 科目の COFOG のコード（01、10.4、04.5.1） */
 const COFOG = /^\d{2}(\.\d+){0,2}$/
 const isCofogList = (v: unknown) => Array.isArray(v) && v.length <= 100 && v.every((c) => typeof c === 'string' && COFOG.test(c))
 
@@ -29,7 +25,6 @@ const kindOf = (v: unknown) => {
   return v
 }
 
-/** body の一覧の条件。形だけを確かめ、知らない鍵は落とす */
 function listQueryOf(v: unknown): ListQuery {
   const q = (v ?? {}) as Record<string, unknown>
   if (typeof q !== 'object' || typeof q.code !== 'string' || !/^\d{6}$/.test(q.code)) throw invalid('自治体コードの形が違います')
@@ -61,7 +56,6 @@ async function respond(env: Env, request: Request, run: () => Promise<unknown>):
   }
 }
 
-/** POST /api/projects: 事業の一覧の1頁（body は { query, token? }） */
 export function projectListResponse(env: Env, request: Request): Promise<Response> {
   return respond(env, request, async () => {
     const body = (await readJson(request, MAX_BODY_BYTES)) as Record<string, unknown> | null
@@ -71,7 +65,6 @@ export function projectListResponse(env: Env, request: Request): Promise<Respons
   })
 }
 
-/** GET /api/projects?project=&year=&kind=: 評価シートをつないだ事業のその年度の行 */
 export function projectOfIdResponse(env: Env, request: Request): Promise<Response> {
   return respond(env, request, async () => {
     const p = new URL(request.url).searchParams
@@ -81,7 +74,6 @@ export function projectOfIdResponse(env: Env, request: Request): Promise<Respons
   })
 }
 
-/** GET /api/projects/:id?year=&kind=: 事業の詳細。year・kind が無ければ事業の最新の年度（決算があれば決算） */
 export function projectResponse(env: Env, request: Request, id: string): Promise<Response> {
   return respond(env, request, async () => {
     if (!ID.test(id)) throw invalid('事業の ID の形が違います')

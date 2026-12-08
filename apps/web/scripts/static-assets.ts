@@ -1,7 +1,3 @@
-// build の出力の worker.config.json で、静的資産を Worker を通さず Cloudflare が直に配るようにする（vite build の後に走る）。
-// void 1.10 は全要求を Worker に通し（run_worker_first: /**）、頁の loader の 404 を「意図した 404」として assets を探しに行かない。
-// `/:prefecture`・`/:prefecture/:name` の頁に当たる `/favicon.svg`・`/assets/*.css` が 404 になるので、Vite の /assets・public/ の file と dir・
-// 紋章の SVG を否定の rule で外す。void.config の cloudflare.assets は出力に移らず、vite の plugin で書いても void が build の最後に上書きするため、ここで書く
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 

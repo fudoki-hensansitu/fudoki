@@ -1,4 +1,3 @@
-"""A failed node migration may refresh only byte-identical saved wide tables."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -48,7 +47,6 @@ def convert(inputs, destination, options):
                  patch.object(manifest, 'write') as register, \
                  patch.object(run, 'fetch', return_value=stored), patch.object(run, 'keep') as save, \
                  patch.object(run, 'cleanup') as cleanup:
-                # No declared hierarchy, and a hierarchy that fails the tree gate.
                 for index, migration in enumerate((ValueError('unsupported hierarchy'), node_tables.NodeTables([], []))):
                     with patch.object(node_tables, 'migrate_rows', side_effect=(migration if isinstance(migration, Exception)
                                       else lambda *args: migration)):
@@ -82,7 +80,6 @@ def convert(inputs, destination, options):
             self.assertIsNot(receipt['metadata'], old['metadata'])
             fetch.assert_called_once_with(old['object'], remote=True)
 
-            # A new conversion output or corrupted saved object must stop registration.
             changed = Path(folder) / 'changed.parquet'
             changed.write_bytes(b'changed wide table')
             with patch.object(run, 'fetch', return_value=file) as fetch:

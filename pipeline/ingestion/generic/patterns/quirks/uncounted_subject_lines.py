@@ -1,9 +1,3 @@
-"""Document quirk: lines of the subject column that print amounts but are no 款・項・目 (宇都宮市 092011 の歳入): a group
-of 款 printed over them with their sum (`自主財源` / `依存財源`, 予算の大綱), or a part of the 款 above printed again
-under it (`うち臨時財政対策債` under `24 市債`, 決算の計数資料). Read as a subject they would be a level over the 款, or
-a 款 of their own that the sum counts twice. Each declared name (the whole printed name, spaces taken out) is read as
-a total: its amounts are no item's, it makes no level, and its printed digits are a coverage exclusion of the declared
-kind and reason."""
 import dataclasses
 
 from ingestion.generic.layout import normalize
@@ -20,14 +14,10 @@ def _key(name: str) -> str:
 
 
 def declared(value: list[dict], name: str | None) -> dict | None:
-    """The declaration of a printed name, if any."""
     return next((line for line in value if _key(line['name']) == _key(name or '')), None)
 
 
 def split(value: list[dict], items: list) -> list:
-    """The subject's items with a declared line taken off the coded item it was read into: with no rule between them
-    (R2 決算の計数資料: `24 市債` / `う ち` / `臨時財政対策債` in one cell), the lines under the code read as the
-    wrapped tail of its name (`市債うち臨時財政対策債`)."""
     result = []
     for item in items:
         result.append(item)

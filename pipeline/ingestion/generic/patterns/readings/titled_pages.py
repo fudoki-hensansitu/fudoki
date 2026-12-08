@@ -1,21 +1,3 @@
-"""A budget statement whose 款・項 are each page's title (墨田区の予算説明書).
-
-Each page prints `款 1 議会費  項 1 議会費  （単位 千円）` above one frame. The frame holds the 目 (its code, name and
-本年度・前年度・比較), the 節 (区分・金額) and, at the right, the 計上説明: for each 目, first a ruled block of its 財源内訳
-(the source names over their amounts), then the explanation, whose items are numbered `1`・`⑴`・`ア`… with their
-amount at the right end and the unit printed under it (`440,861` / `千円`). The 項 prints its total on a `計` row at
-the foot of its last page; the 款 prints none. Only the first page of a spread prints the column headings; the facing
-page draws the same columns with none, and a 目 that runs on prints its name again in parentheses (`（議会費）`).
-
-The reading builds the printed tree directly (科目・節・説明 and the 債務負担行為 notes of the explanation) and hands
-the node and amount tables with the digit-coverage scope to the shared checks. What it reads but does not take in
-(the 財源内訳 blocks, the quantity tables and the prose of the explanation, the titles a page repeats) is described as
-coverage exclusions from where it found them. Column edges, the item markers and the words of a note are the profile's.
-
-The revenue prints the same frame (墨田区の歳入: 目・本年度・前年度・比較, 節, 計上説明). Its 計上説明 is the basis of each 節
-(rates, counts, the 調定見込額), no breakdown of it: a profile with `explanation_excluded` reads the 款・項・目・節 and
-excludes every figure of the column with the profile's kind and reason.
-"""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -34,10 +16,10 @@ from ingestion.lib.parquet import write_parquet
 AMOUNT = re.compile(r'^[△▲]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)$')
 CODE = re.compile(r'^([0-9]+)(.*)$')
 FULL_WIDTH_DIGITS = str.maketrans('０１２３４５６７８９', '0123456789')
-LINE = 2.5   # points: words of one printed line
-SUBJECT_LINE = 5.0   # points: words of one line of the 目 and 節 columns, whose wrapped names print off the baseline
-JOIN = 3.0   # points: fragments of one printed number (`562,` `750`) abut
-EDGE = 2.0   # points: a rule of the page at a column edge of the profile
+LINE = 2.5
+SUBJECT_LINE = 5.0
+JOIN = 3.0
+EDGE = 2.0
 
 
 def compact(value: str) -> str:
@@ -45,12 +27,10 @@ def compact(value: str) -> str:
 
 
 def name_of(text: str) -> str:
-    """A wrapped 目・節 name without the `…` its lines end with."""
     return text.replace('...', '')
 
 
 def lines(words, tolerance=LINE, apart=False):
-    """Words of one line, by y. With `apart`, a word that mostly lies over the words of the line in x opens the next line."""
     result = []
     for word in sorted(words, key=lambda w: (w.y0, w.x0)):
         if result and abs(word.y0 - result[-1][0].y0) <= tolerance \
@@ -63,8 +43,6 @@ def lines(words, tolerance=LINE, apart=False):
 
 
 def centered_codes(found):
-    """A name in two or three lines prints its code on the second (`使用料及び` / `13` / `賃借料`, `高額介護予防…` /
-    `4 サービス費相当…` / `事業費`): the code's line takes the line just above it as the start of its name."""
     result = []
     for line in found:
         text = compact(''.join(w.text for w in line))
@@ -82,17 +60,11 @@ def centered_codes(found):
 
 
 def repeats(text, name):
-    """A line of the name of a 目 printed again on the page it runs on to: in parentheses, cut with `…`, or wrapped."""
     bare = text.strip('()').replace('...', '')
     return bool(bare) and (bare in name)
 
 
 def split_tabs(word):
-    """A word the text layer runs across columns through tabs (`金）\t\t\t\t17事`: the end of a 目 name repeated in
-    parentheses, then a 節 code and the head of its name, 墨田区の歳入): its first piece starts where the word does and its
-    last piece ends where the word does; the pieces between are dropped (they are the explanation's prose). A word
-    with tabs on one side only (`\t\t\t\t11後期高齢者…`) stands at the other. A word with tabs is taller than its
-    characters (18pt over 13.4pt glyphs): a full-width character is .7 of its height."""
     pieces = [piece for piece in re.split(r'\t+', word.text.strip()) if piece]
     if '\t' not in word.text or not pieces:
         return [trimmed(word)] if word.text.strip() else []
@@ -100,14 +72,12 @@ def split_tabs(word):
     first, last = pieces[0], pieces[-1]
     head = Word(first, word.x0, word.y0, min(word.x1, word.x0 + width(first)), word.y1)
     tail = Word(last, max(word.x0, word.x1 - width(last)), word.y0, word.x1, word.y1)
-    if len(pieces) == 1:  # tabs on one side only: the characters stand at the other
+    if len(pieces) == 1:
         return [tail if word.text.startswith('\t') else head]
     return [head, tail]
 
 
 def trimmed(word):
-    """A word the text layer opens with tabs (`\\t\\t\\t\\t13使用料及び` from the 目 column to the 節 column):
-    its box starts where its printed characters do, estimated from the line height (full-width) and half for ASCII."""
     text = word.text.strip()
     if text == word.text:
         return word
@@ -127,8 +97,6 @@ AFTER_LEADER = re.compile(r'[^…]+…*')
 
 
 def split_word(word, texts, cut=None):
-    """The word as one word per text, by the characters' widths (full-width one box high, ASCII half); a word of two
-    texts is cut at `cut` when it is given."""
     if cut is not None:
         return [Word(texts[0], word.x0, word.y0, cut, word.y1), Word(texts[1], cut, word.y0, word.x1, word.y1)]
     widths = [[.5 if ord(c) < 128 else 1.0 for c in text] for text in texts]
@@ -142,9 +110,6 @@ def split_word(word, texts, cut=None):
 
 
 def unglue(words, edge):
-    """Words that run two printed things together are split. A comparison amount that runs into the 節 number printed
-    right of it (`△9…11需` over the edge of the two columns); an amount's leader dots that run into the next amount
-    (`464…12,`) or into a code (`…16…`)."""
     result = []
     for word in words:
         found = GLUED_AT_EDGE.match(word.text) if word.x0 < edge < word.x1 else None
@@ -154,7 +119,7 @@ def unglue(words, edge):
         lead = re.match(r'…+', word.text)
         rest = word.text[lead.end():] if lead else word.text
         parts = AFTER_LEADER.findall(rest) if '…' in word.text.rstrip('…') else []
-        if lead and rest:   # the leader dots of the column on the left run into a 節 code (`…16…`, 2023年度の歳入)
+        if lead and rest:
             parts = [lead.group(0), *parts]
         if len(parts) > 1 and ''.join(parts) == word.text:
             result += split_word(word, parts)
@@ -169,7 +134,6 @@ def inside(word, x_range):
 
 
 def numbers(words):
-    """Runs of abutting amount fragments in a line (`562,` `750` → `562,750`), each with its words."""
     runs = []
     for previous, word in zip([None, *words], words):
         if previous is not None and previous.text in ('△', '▲') and re.match(r'[0-9]', word.text) \
@@ -178,7 +142,7 @@ def numbers(words):
         if runs and runs[-1] is not None and word.x0 - runs[-1][-1].x1 <= JOIN and re.fullmatch(r'[0-9,]+[)）]?…*', word.text) \
                 and runs[-1][-1].text.endswith(','):
             runs[-1].append(word)
-        elif re.fullmatch(r'[△▲]?[0-9,]+[)）]?…*', word.text):   # `622,` `516…`: leader dots follow the amount
+        elif re.fullmatch(r'[△▲]?[0-9,]+[)）]?…*', word.text):
             runs.append([word])
         else:
             runs.append(None)
@@ -186,7 +150,7 @@ def numbers(words):
     for run in runs:
         if run is None:
             continue
-        value = ''.join(w.text for w in run).rstrip('…').rstrip(')）')   # `611）` closes a 目 printed in parentheses
+        value = ''.join(w.text for w in run).rstrip('…').rstrip(')）')
         if AMOUNT.fullmatch(value):
             result.append((value, run))
     return result
@@ -219,7 +183,6 @@ class Reader(Reading):
         self.FRAME = (self.SUBJECT[0], self.EXPLANATION[1])
         self.EXPLANATION_EXCLUDED = profile.get('explanation_excluded')
 
-    # The frame of a page: its rules across the whole width, the first and the last.
     def frame(self, page):
         full = sorted(r.y0 for r in page.rules if not r.vertical
                       and r.x0 <= self.FRAME[0] + EDGE and r.x1 >= self.FRAME[1] - EDGE)
@@ -232,17 +195,15 @@ class Reader(Reading):
         missing = [x for x in edges if not any(abs(x - v) <= EDGE for v in verticals)]
         if missing:
             raise ValueError(f'Page {page.number}: the frame draws no column rule at {missing}')
-        # The headings: a second rule across the frame close below its top, with the 目 heading between.
         below = [y for y in full[1:] if y - top < 80]
         heading = below and any(compact(w.text) == '目' and inside(w, self.SUBJECT) and top < w.y0 < below[0]
                                 for w in page.words)
         return top, (below[0] if heading else top), bottom
 
     def title(self, page, top):
-        """`款 1 議会費 項 1 議会費 （単位 千円）`: the 款 and 項 with their words, and the unit."""
         words = sorted([w for w in page.words if w.y1 <= top + 1], key=lambda w: w.x0)
         result, current = {'款': None, '項': None, 'unit': None, 'folio': []}, None
-        closed = False   # a 款・項 of the year before that this year budgets 0: in parentheses, with no code
+        closed = False
         for word in words:
             text = compact(word.text)
             if text.startswith('(') and text[1:] in ('款', '項'):
@@ -258,7 +219,7 @@ class Reader(Reading):
                 found = re.search(r'(百万円|千円|円)', text)
                 result['unit'] = found.group(1) if found else None
             elif result['unit'] is not None and re.fullmatch(r'[0-9]+', text):
-                result['folio'].append(word)   # the page number printed at the right end of the title
+                result['folio'].append(word)
             elif current is not None:
                 current['words'].append(word)
                 if current['code'] is None and re.fullmatch(r'[0-9]+', text):
@@ -273,7 +234,6 @@ class Reader(Reading):
         return result
 
     def funding_bands(self, page, top, bottom):
-        """The ruled bands of the 財源内訳: two rules across the 計上説明 with a rule of its columns between them."""
         across = sorted({r.y0 for r in page.rules if not r.vertical and r.x0 <= self.EXPLANATION[0] + EDGE
                          and r.x1 >= self.EXPLANATION[1] - EDGE and top - 1 <= r.y0 <= bottom + 1})
         columns = [r for r in page.rules if r.vertical and self.FUNDING_RULE[0] <= r.x0 <= self.FUNDING_RULE[1]]
@@ -319,9 +279,9 @@ class Reader(Reading):
         nodes, amounts, words, excluded = [], [], [], []
         report = defaultdict(int)
         kan = kou = moku = setsu = None
-        stack: list[dict] = []   # the open explanation items of the 目, by depth
-        last_item = None         # the item of the previous explanation line (a name that wraps)
-        stack_moku = None        # the 目 the open items belong to
+        stack: list[dict] = []
+        last_item = None
+        stack_moku = None
         seen_titles = set()
         unit = None
         mismatched = []
@@ -348,7 +308,6 @@ class Reader(Reading):
             if frame is None:
                 text = compact(''.join(w.text for w in page.words if w.y0 < page.height * .9))
                 if re.search(r'[0-9]', text):
-                    # A divider page (`3 歳出`) prints digits but no table; any other page without a frame stops.
                     if not re.fullmatch(self.profile['divider_text'], text):
                         raise ValueError(f'Page {page.number}: digits on a page without a frame: {text[:40]!r}')
                     report['divider pages'] += 1
@@ -360,10 +319,8 @@ class Reader(Reading):
             unit = title['unit']
             in_frame = unglue([w for w in page.words if self.FRAME[0] - 1 <= (w.x0 + w.x1) / 2 <= self.FRAME[1] + 1
                                and top < (w.y0 + w.y1) / 2 < bottom], self.SETSU[0])
-            # The title is read for its 款・項 and unit; the page number at its right end is not read.
             title_words = [w for w in page.words if w.y1 <= top + 1 and w not in title['folio']]
             words.extend((page.number, box([w]), w.text) for w in [*title_words, *in_frame])
-            # The 款・項 of the title: a new one opens a node, the same again is the title the page repeats.
             key = (title['款']['code'], title['款']['name'], title['項']['code'], title['項']['name'])
             repeated = '見開きの各頁に印字する款・項の題の再掲。最初の頁の題を款・項の項目にした。'
             if kan is None or (kan['code_text'], kan['name_text']) != key[:2]:
@@ -381,34 +338,29 @@ class Reader(Reading):
             else:
                 exclude('反復見出し', repeated, page.number, title['項']['code_words'])
             body = [w for w in in_frame if (w.y0 + w.y1) / 2 > body_top]
-            # 目 column.
-            # A name wrapped over three lines prints its words up to half a line off the baseline (`センター` / `費…`).
             subject_lines = centered_codes(lines([w for w in body if inside(w, self.SUBJECT)], SUBJECT_LINE, apart=True))
-            continuing = moku   # the 目 that runs on from the page before
-            starts = []   # (y, 目 node) of the 目 that open on this page
+            continuing = moku
+            starts = []
             total_y = None
             amount_rows = [run[0].y0 for _, x_range in self.SUBJECT_AMOUNTS
                            for line in lines([w for w in body if inside(w, x_range)], SUBJECT_LINE) for _, run in numbers(line)]
-            last_line = None   # the y of the last line of the 目 that opened last on this page
+            last_line = None
             for line in subject_lines:
                 text = compact(''.join(w.text for w in line))
                 found = CODE.match(text)
                 y = line[0].y0
                 follows = starts and last_line is not None and y - last_line <= 10
-                if text.strip('()').rstrip('.…') == self.TOTAL:   # the 計 row may print leader dots (`計…`)
+                if text.strip('()').rstrip('.…') == self.TOTAL:
                     total_y = y
                 elif not text.strip('.…'):
-                    continue   # the leader dots of a 目 that runs on (2023年度の歳入: `（民生費負担金）…` / `…`)
+                    continue
                 elif not starts and continuing is not None and not found and repeats(text, continuing['name_text']):
-                    # The name of the 目 that runs on, printed again (`（議会費）`, `住民基本台帳…` / `事務費`).
                     report['repeated 目 names'] += 1
                 elif found and found.group(2):
                     moku = add_node('科目', 3, '目', found.group(1), name_of(found.group(2)), page.number, line, kou)
                     starts.append((y, moku))
                     last_line = y
                 elif not found and not follows and any(abs(r - y) <= 6 for r in amount_rows):
-                    # A 目 of the year before that this year budgets 0: printed with no code, in parentheses
-                    # (`（母子生活ホーム費  0  29,611  △29,611）`).
                     moku = add_node('科目', 3, '目', None, name_of(text).strip('()'), page.number, line, kou)
                     starts.append((y, moku))
                     last_line = y
@@ -438,15 +390,13 @@ class Reader(Reading):
                         if target is None:
                             raise ValueError(f'Page {page.number}: {header} {value} above every 目 of the page')
                         add_amount(target, header, value, run, page.number, unit)
-            # 節 column.
             setsu_starts = []
-            # (A word of leader dots alone is the column on the left running on: `…` before `16…`.)
             setsu_lines = centered_codes(lines([w for w in body if inside(w, self.SETSU) and w.text.strip('…')],
                                                SUBJECT_LINE, apart=True))
             for line in setsu_lines:
                 text = compact(''.join(w.text for w in line))
                 if not text.strip('.…'):
-                    continue   # the leader dots the 計 row prints in the 節 columns
+                    continue
                 found = CODE.match(text)
                 y = line[0].y0
                 parent = owner_at(y)
@@ -471,7 +421,6 @@ class Reader(Reading):
                     if not found:
                         raise ValueError(f'Page {page.number}: 節 amount {value} above every 節 of the page')
                     add_amount(found[-1], header, value, run, page.number, unit)
-            # 計上説明: the 財源内訳 bands, then the explanation lines.
             right = [w for w in body if inside(w, self.EXPLANATION)]
             if self.EXPLANATION_EXCLUDED:
                 exclude(self.EXPLANATION_EXCLUDED['kind'], self.EXPLANATION_EXCLUDED['reason'], page.number, right)
@@ -507,9 +456,6 @@ class Reader(Reading):
                 is_item = marker is not None and line[0].x0 <= self.EXPLANATION[0] + self.MARKER_REACH
                 if tail is not None:
                     right = tail[1][-1].x1 >= self.ITEM_AMOUNT_LEFT
-                    # An item's amount ends its line with the unit under it (its right edge moves with the depth); on
-                    # another line a number at the right end with its unit is the amount of an item whose name wrapped,
-                    # and a number further in is the prose's (`限度額 200千円`).
                     wrapped = last_item is not None and tail[2] is not None \
                         and tail[1][-1].x1 >= self.ITEM_AMOUNT_LEFT - self.WRAP_REACH
                     if not (right or (is_item and tail[2] is not None) or (not is_item and wrapped)):
@@ -517,7 +463,6 @@ class Reader(Reading):
                 if is_item:
                     depth = self.depth_at(line[0].x0)
                     if depth != marker + 1:
-                        # The marker is printed where another depth's are (`２` at the place of `⑵`): the place decides.
                         report['markers of another depth\'s shape'] += 1
                         mismatched.append(f'{page.number}頁 {compact(line[0].text)}')
                     if depth > len(stack) + 1:
@@ -550,7 +495,6 @@ class Reader(Reading):
                     report[f'notes {note}'] += 1
                     continue
                 if tail and last_item is not None:
-                    # The amount of an item whose name wrapped onto this line.
                     last_item['name_text'] += compact(''.join(w.text for w in line if w not in tail[1]))
                     self.item_amount(add_amount, last_item, tail, page.number)
                     last_item = None
@@ -595,7 +539,6 @@ class Reader(Reading):
         raise ValueError(f'An item marker at x {x0:.1f} is right of every depth')
 
     def marker(self, word):
-        # Full-width digits are digits (`１`); the other characters as printed (NFKC makes `⑴` into `(1)`).
         text = word.text.strip().translate(FULL_WIDTH_DIGITS)
         for depth, pattern in enumerate(self.MARKERS):
             if pattern.fullmatch(text):
@@ -617,6 +560,5 @@ class Reader(Reading):
 
 
 class _Box:
-    """A node's box as a word, to extend it with the words of a wrapped name."""
     def __init__(self, x0, y0, x1, y1):
         self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1

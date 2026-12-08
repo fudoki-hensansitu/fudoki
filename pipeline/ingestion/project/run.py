@@ -1,12 +1,3 @@
-"""事業評価の評価シートを、出典の PDF から読んで入力準備の表にする。
-
-各行は資料の粒度のまま（評価シート1枚）にし、予算書・決算書の事業への紐付けは dbt で足す。
-
-評価シートは出典の選定の `evaluation_selections` で保存済みの PDF を読む。
-どの様式で読むかは `origins.json` の宣言で決める。工程ごとのパターンの組み合わせ（`workflow`、`sheet/`）か、型に収まらない自治体だけ `layout` で読む
-（年度ごとに様式が違うことがあるので `years` で年度を絞れる）。読んだ結果は PDF の指紋と読み方のコードの指紋ごとにキャッシュし、
-同じ PDF を毎回読み直さない。
-"""
 from __future__ import annotations
 
 import dataclasses
@@ -25,7 +16,6 @@ ORIGINS = HERE / 'origins.json'
 SELECTIONS = HERE.parents[1] / 'source_selection'
 READINGS = CACHE / 'project'
 PAGE_TEXTS = CACHE / 'source-page-text'
-# bbox のコード。取り込みと頁の文字のどちらも、直したらキャッシュを読み直す
 BBOX_CODE = [PIPELINE / 'ingestion/generic/page_words.py', PIPELINE / 'ingestion/generic/observe.py']
 PAGE_TEXT_CODE = [*BBOX_CODE, PIPELINE / 'source_text/layout.py']
 
@@ -35,7 +25,6 @@ def origins() -> dict:
 
 
 def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[dict]:
-    """評価シートの出典。出典の選定で保存済み（`archive` がある）の評価資料だけを、宣言の様式で読む。分冊は1冊ずつ別の出典にする。"""
     out = []
     for entry in declared:
         selection = json.loads((selections / f'{entry["jurisdiction"]}.json').read_text(encoding='utf-8'))
@@ -51,7 +40,6 @@ def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[d
                 out.append({'jurisdiction': entry['jurisdiction'], 'fiscal_year': year,
                             **({'layout': entry['layout']} if 'layout' in entry else {}),
                             **({'workflow': entry['workflow']} if 'workflow' in entry else {}),
-                            # OCR で読む冊は固定した観測（未固定なら None、読むときに止める）
                             **({'ocr': entry['ocr'].get('observations', {}).get(stored['sha256'])} if 'ocr' in entry else {}),
                             'directions': entry.get('directions', {}),
                             'title': candidate['title'], 'landing_url': candidate['landing_url'], 'url': url,
@@ -64,14 +52,12 @@ def layout(name: str):
 
 
 def code_fingerprint(origin: dict) -> str:
-    """読み方の指紋（様式のモジュールか sheet/ のパターン、宣言の workflow）。読み方を直したらキャッシュを読み直す。"""
     workflow = origin.get('workflow')
     files = sheet.modules() if workflow else [Path(layout(origin['layout']).__file__)]
     from importlib.metadata import version
 
     from ingestion.lib import poppler
 
-    # bbox（page_words・observe）と固定した Poppler・pdfplumber の版は、読む経路を問わず効く
     digest = hashlib.sha256(f'{poppler.pinned()} pdfplumber {version("pdfplumber")}'.encode())
     for path in [*files, *BBOX_CODE]:
         digest.update(path.read_bytes())
@@ -87,16 +73,13 @@ def reading_cache(origin: dict) -> Path:
 
 
 def read_cached(path: Path, origin: dict, *, remote: bool = False) -> object:
-    """PDF を宣言の様式（またはパターンの組み合わせ）で読む。結果は dataclass を dict にしたもの。"""
     if 'ocr' in origin and origin['ocr'] is None:
-        # 古い読み（空の一覧）のキャッシュで黙って飛ばさないよう、キャッシュを見る前に止める
         raise ValueError(f'{origin["jurisdiction"]} {origin["fiscal_year"]} {origin["sha256"][:12]}: OCR の観測が宣言に固定されていない'
                          '（python -m ingestion.project.sheet.ocr で読む）')
     cache = reading_cache(origin)
     if cache.exists():
         return json.loads(cache.read_text(encoding='utf-8'))
     if 'ocr' in origin:
-        # 文字の層の無い・字形の壊れた冊は、固定した OCR の観測の行を語にして読む
         from ingestion.project.sheet import ocr
 
         result = sheet.read(path, origin['workflow'], ocr.pages(ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)))
@@ -111,7 +94,6 @@ def read_cached(path: Path, origin: dict, *, remote: bool = False) -> object:
 
 
 def page_text_fingerprint() -> str:
-    """頁の文字の指紋（bbox と並べ方のコード、固定した Poppler の版）。"""
     from ingestion.lib import poppler
 
     digest = hashlib.sha256(poppler.pinned().encode())
@@ -125,7 +107,6 @@ def page_text_cache(sha256: str) -> Path:
 
 
 def page_texts_cached(path: Path, sha256: str) -> list[str]:
-    """アシスタントが読む頁の文字（物理頁の順、文字の無い頁は空文字）。出典の sha256 と指紋ごとにキャッシュする。"""
     cache = page_text_cache(sha256)
     if cache.exists():
         return json.loads(cache.read_text(encoding='utf-8'))
@@ -140,7 +121,6 @@ def page_texts_cached(path: Path, sha256: str) -> list[str]:
 
 
 def page_text_rows(paths: dict[str, Path]) -> list[tuple]:
-    """出典ごとの頁の文字の行。文字が1字も無い出典（スキャン）と、頁の無い出典（CSV）は行を作らない。キャッシュに無い出典は CPU の数だけ並べて読む。"""
     from concurrent.futures import ProcessPoolExecutor
 
     items = sorted((sha256, path) for sha256, path in paths.items() if path.suffix.lower() == '.pdf')
@@ -162,7 +142,6 @@ def origin_id(origin: dict) -> str:
 
 
 def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_texts: bool = True) -> dict[str, list[tuple]]:
-    """入力準備の表の行。表名 → 行の list。jurisdictions を渡せば、その自治体の資料だけを読む。page_texts が偽なら頁の文字の表は空にする。"""
     declared = origins()
     if jurisdictions:
         declared = {kind: [o for o in entries if o['jurisdiction'] in jurisdictions] for kind, entries in declared.items()}
@@ -171,14 +150,12 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
         'project_source_page_text')}
     paths: dict[str, Path] = {}
     for origin in sheet_sources(declared['sheets']):
-        # 読んだ結果がキャッシュにあれば PDF は取らない。頁の文字は、シートのある PDF でキャッシュが無いときだけ PDF から読む
         path = object_path(origin['reference'])
         sheets = read_cached(path if reading_cache(origin).exists() else fetch(origin['reference'], remote=remote),
                              origin, remote=remote)
         if sheets and page_texts and path.suffix.lower() == '.pdf' and not page_text_cache(origin['sha256']).exists():
             fetch(origin['reference'], remote=remote)
         if not sheets:
-            # 施策の冊などシートの無い冊は出典にしない
             continue
         paths[origin['sha256']] = path
         tables['project_origin'].append((origin_id(origin), origin['jurisdiction'], origin['fiscal_year'],
@@ -186,7 +163,6 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
         for item in sheets:
             if 'fiscal_year' in item and item['fiscal_year'] != origin['fiscal_year']:
                 raise ValueError(f'評価シートの実施年度が選定と違う: p{item["page"]} {item["fiscal_year"]}')
-            # 座標で読む様式（品川）は千円、宣言で読む様式は円で返す
             budget = item['budget_yen'] if 'budget_yen' in item else thousand(item['budget_thousand'])
             settled = item['settled_yen'] if 'settled_yen' in item else thousand(item['settled_thousand'])
             tables['project_evaluation_sheet'].append((
@@ -195,7 +171,6 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
                 item.get('kan_code'), item.get('kou_code'), item.get('moku_code'), item.get('jigyo_code'),
                 item['department'], item['division'], budget, settled,
                 item['grade_label'], item['direction'],
-                # 方向性の欄が無い様式は、評価の区分の印字（多くは今後の方向性）から当てる
                 sheet.direction_code(item['direction'] or item['grade_label'], origin['directions'])))
             for indicator in item['indicators']:
                 tables['project_evaluation_indicator'].append((

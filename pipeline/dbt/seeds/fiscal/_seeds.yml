@@ -3,7 +3,6 @@ version: 2
 seeds:
   - name: cofog_rules
     meta:
-      # **判断そのもの。** これを適用した下流は fudoki の言い分を含む。
       role: judgment-rule
     description: |
       COFOG の割り当て規則。**fudoki の判断そのもの**なのでデータとして持つ。
@@ -14,8 +13,6 @@ seeds:
       何の款かとその出所を basis に書く。
       `tentative` が true の規則が当たった目は、コードを付けたまま `cofog_status` を `tentative` にする。人が確かめたら印を外せば `assigned` に戻る。
     config:
-      # 自治体コードは数値ではなく識別子。推論に任せると先頭ゼロが落ち、
-      # match_* も値によって型が揺れる。
       column_types:
         priority: integer
         rule_id: varchar
@@ -53,7 +50,6 @@ seeds:
 
   - name: account_kind_map
     meta:
-      # **判断そのもの。** 出典の会計名と自治体共通の種類の対応。
       role: judgment-rule
     description: |
       会計名に含まれる語と自治体共通の会計の種類（一般会計・国民健康保険・介護保険・
@@ -78,7 +74,6 @@ seeds:
 
   - name: setsu_name_variants
     meta:
-      # **判断そのもの。** 出典と法定の表記差の寄せ方は自治体が言っていないこと。
       role: judgment-rule
     description: |
       出典の節の名称と法定の節の名称の表記差の対応。区切りの記号を除いた形で引く。
@@ -119,7 +114,6 @@ seeds:
         data_tests: [not_null]
   - name: fiscal_kan_name_identity
     meta:
-      # **判断そのもの。** 款を番号でなく名前で同定する会計・年度の宣言。
       role: judgment-rule
     description: |
       款を番号でなく名前で同定する自治体・年度・会計。**fudoki の判断。** 款の id（node_id）は款の番号から作るが、
@@ -138,7 +132,6 @@ seeds:
         data_tests: [not_null]
   - name: fiscal_subject_name_fill
     meta:
-      # **判断そのもの。** 出典が番号だけを印字した款・項の名前。
       role: judgment-rule
     description: |
       出典が番号だけを印字し名前を印字しない款・項に付ける名前。**fudoki の判断。** 自治体・年度・資料区分・会計・段・款の番号
@@ -168,7 +161,6 @@ seeds:
         data_tests: [not_null]
   - name: fiscal_kan_code_fill
     meta:
-      # **判断そのもの。** 出典が番号を印字しない款の番号。
       role: judgment-rule
     description: |
       出典が款の名前だけを印字し番号を印字しない表の款に付ける番号。**fudoki の判断。** 自治体・年度・資料区分・会計・お金の向き・款の名前ごとに1行で、
@@ -193,7 +185,6 @@ seeds:
         data_tests: [not_null]
   - name: fiscal_detail_breakdown
     meta:
-      # **判断そのもの。** 内訳の枝の分け方の宣言。
       role: judgment-rule
     description: |
       内訳の枝の根（科目の直下）の見出しに付ける分け方。**fudoki の判断。** 出典（自治体・年度・資料区分）×見出しごとに1行で、
@@ -233,7 +224,6 @@ seeds:
       区分は表に写さず、使う所で JOIN する。辞書に無い款の名前は tests/fiscal_revenue_category_coverage.sql が止める。
     config:
       meta:
-        # **判断そのもの。** 歳入の款の名前と、自治体をまたいで比べる区分の対応。
         role: judgment-rule
         d1: {primary_key: kan_name}
       column_types:

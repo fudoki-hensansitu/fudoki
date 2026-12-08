@@ -1,4 +1,3 @@
-// 段ごとの所要時間のログは、名前と数だけを出す（会話の本文・tool の入出力を持ち出さない）
 import { expect, test } from 'bun:test'
 import { stepLog, type StepLogInput } from './log'
 

@@ -2,7 +2,6 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 import { defineConfig, type Plugin } from 'vite'
 import { parse } from 'yaml'
 
-/** dbt の yml（D1 の表の契約）を build のときに読む。bun（試験）は yml を自分で import できるので、Worker の build だけに要る */
 const yml = (): Plugin => ({
   name: 'fudoki-yml',
   transform(code, id) {

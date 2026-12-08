@@ -25,7 +25,6 @@ from ingestion.fiscal.storage import OBJECTS
 from ingestion.generic import page_words
 from ingestion.lib.ocr_ink import superseded
 
-# 冊を全頁読むので白紙の頁を空の頁として残す
 REQUEST = {'engine': 'paddle', 'vlm_fallback': False, 'allow_blank': True}
 
 
@@ -62,13 +61,11 @@ def fetch(source_sha256: str, pin: dict, *, remote: bool = False) -> bytes:
 
 
 def pages(data: bytes) -> list[page_words.Page]:
-    """観測の行の箱（kind region、座標は表示の pt）を語にした頁。見落とした墨の読み直しの領域も含める。"""
     observation = json.loads(data)
     out = []
     for page in observation['pages']:
         width, height = page['displayed_pdf_size_pt']
-        # OCR は和文の中黒（・）を欧文の中点（·）で返すので、和文の中黒にそろえる
-        gone = superseded(page)  # 読み直しで置き換えた箱は使わない
+        gone = superseded(page)
         words = [page_words.Word(item['raw_text'].replace('·', '・'), *item['bbox_pdf_pt'])
                  for region in page['regions'] for item in region['observations']
                  if item['kind'] == 'region' and item.get('bbox_pdf_pt') and item['raw_text'].strip() and item['id'] not in gone]
@@ -77,7 +74,6 @@ def pages(data: bytes) -> list[page_words.Page]:
 
 
 def distinct(words: list) -> list:
-    """OCR が行の一部を重ねて読んだ箱（大きい箱にほぼ収まる小さい箱）を外す。"""
     def area(word) -> float:
         return max(word.x1 - word.x0, 0) * max(word.y1 - word.y0, 0)
 
@@ -128,7 +124,6 @@ def main() -> None:
                 print(f'{origin["fiscal_year"]} {sha[:12]}: R2 に置いた', file=sys.stderr)
                 continue
             if sha in observations:
-                # 固定した観測は読み直さない（OCR は同じ出力にならないので、固定を書き換えてしまう）。手元に無ければ R2 から取る
                 fetch(sha, observations[sha], remote=True)
                 continue
             data, record = acquire(run.fetch(origin['reference'], remote=True), entry['ocr'].get('request', {}))
@@ -138,7 +133,6 @@ def main() -> None:
             path.with_name(f'{sha}.run.json').write_text(json.dumps(record, ensure_ascii=False, indent=1) + '\n')
             observations[sha] = pin = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
             print(f'{origin["fiscal_year"]} {sha[:12]}: {len(json.loads(data)["pages"])} 頁を読んだ', file=sys.stderr)
-            # 1冊ごとに宣言へ書き、途中で止まっても読んだ分を残す。ほかの自治体を並べて読むので、読み直してから足す
             pin_declaration(origins_path, entry, sha, pin)
 
 
@@ -151,7 +145,6 @@ def pin_declaration(origins_path: Path, entry: dict, sha: str, pin: dict) -> Non
         target = next(e for e in declared['sheets'] if e['jurisdiction'] == entry['jurisdiction']
                       and e.get('years') == entry.get('years') and 'ocr' in e)
         target['ocr'].setdefault('observations', {})[sha] = pin
-        # 途中で落ちても宣言が壊れないよう、一時ファイルに書いて置き換える
         temporary = origins_path.with_name(f'.{origins_path.name}.tmp')
         temporary.write_text(json.dumps(declared, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         os.replace(temporary, origins_path)

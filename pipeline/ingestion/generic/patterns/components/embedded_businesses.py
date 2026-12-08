@@ -41,8 +41,6 @@ def annual_row(self, row, headers, page):
 
 
 def money(self, row):
-    # The rightmost currency is the actual business amount. Earlier currencies
-    # can be per-person rates printed inside the business name.
     for idx, w in reversed(list(enumerate(row))):
         if w['text'].endswith('円') and self.AMOUNT.fullmatch(w['text'][:-1]):
             return {'value': w['text'], 'name_words': row[:idx], 'circle': w, 'number': w}
@@ -163,8 +161,6 @@ def grid_table(self, words, header, headers, lines, page, *, column_bounds=None,
                                               '原典xMax': column_bounds[-1][1],
                                               '原典yMin': top, '原典yMax': bottom}})
         return result, end
-    # This profile prints shared units above the first data glyphs inside the
-    # first ruled body cell. They describe columns, not that first leaf alone.
     if headers[-1]['name'] == '給付額':
         words = [w for w in words if w['text'] not in ('件', '円')]
     horizontal, vertical = lines
@@ -195,7 +191,6 @@ def grid_table(self, words, header, headers, lines, page, *, column_bounds=None,
         upper = min(x for x in xs if x > item['x'])
         column_bounds.append((lower, upper))
     left, right = column_bounds[0][0], column_bounds[-1][1]
-    # Follow the outside rule through adjacent stroke segments to the table end.
     outer = sorted((top, bottom) for x, top, bottom in vertical if abs(x - right) < .2)
     end = header_y
     for top, bottom in outer:
@@ -213,8 +208,6 @@ def grid_table(self, words, header, headers, lines, page, *, column_bounds=None,
         ys = sorted(set(y for x1, x2, y in horizontal if x1 - .2 <= center <= x2 + .2))
         top = max(y for y in ys if y < ycenter)
         bottom = min(y for y in ys if y > ycenter)
-        # A printed monetary cell can span finer quantity/phase rows. Preserve
-        # those rows, repeating the original monetary glyph and its bbox.
         quantity_center = sum(column_bounds[-2]) / 2
         cuts = sorted({top, bottom, *(y for x1, x2, y in horizontal
                        if x1 - .2 <= quantity_center <= x2 + .2 and top + .3 < y < bottom - .3)})
@@ -299,8 +292,6 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
         return tuple(moku['parents'].get(level + '_番号') for level in ('款', '項', '目'))
 
     def measured_owner(page, pane, y):
-        # The fiscal subject is the original moku in force at the measured
-        # position, never the nearest preceding amount under another moku.
         wanted = governing_moku(page, pane, y)
         candidates = [node for node in ordered
                       if tuple(node['context'].get(level + '_番号')
@@ -309,9 +300,6 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
         if before:
             return before[-1], None
         if candidates:
-            # The line precedes every business of its moku, like an office or
-            # department heading: it belongs to the moku's own context, not
-            # to the coming first business.
             return None, wanted
         raise ValueError(f'Measured prose has no business under its fiscal subject: page={page}, y={y}')
 
@@ -374,13 +362,9 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
         owner['annual_rows'].extend(records)
         owner['has_children'] = True
         regions.append((page, pane, header_y - 1, end, xs[0], xs[-1]))
-        # Data rows only: the heading strip can share its baseline with an
-        # adopted business amount just above the ruled body.
         excluded.append({**self.QUANTITY_EXCLUSION, 'page': page,
                          'bbox': [xs[0], data_y - 7, xs[-1], end]})
 
-    # These are original prose rows within the current printed monetary heading,
-    # not allocation or a join to the independent legal section column.
     for page, words in pages.items():
         statement = any('当初予算額' in word['text'] for word in words)
         for pane in range(1 if statement else 2):
@@ -402,10 +386,6 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
                         continue
                 location = self.coordinates(line, page)
                 if office:
-                    # An office/department heading is a native moku-level
-                    # scalar whose scope runs in reading order to the next
-                    # office or moku heading: assembly repeats it on the finest
-                    # rows inside that scope by origin position.
                     office_headings.append({'moku_path': governing_moku(page, pane, location['原典yMin']),
                                             'pos': (page, pane, location['原典yMin']),
                                             'text': value, 'location': location})
@@ -417,8 +397,6 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
                 if measured:
                     owner, moku_path = measured_owner(page, pane, location['原典yMin'])
                     if owner is None:
-                        # A measured line preceding every business of its moku
-                        # is handled by the same office-heading mechanism.
                         office_headings.append({'moku_path': moku_path,
                                                 'pos': (page, pane, location['原典yMin']),
                                                 'text': value, 'location': location})
@@ -427,9 +405,6 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
                     owner = owner_at(page, pane, location['原典yMin'])
                 if '給与費' in self.compact(owner['name']) and re.fullmatch(r'.+\s*[0-9]+\s*人\s*(（[^）]*）)?', value):
                     continue
-                # A prose line is annotation, not a decomposition of the
-                # printed amount: the monetary parent row stays a leaf and
-                # is preserved once while the line repeats its context.
                 owner['annual_rows'].append({**self.rule('node_context')(owner), '補足_本文': value, **location})
     return controls, observations, office_headings, excluded
 
@@ -462,8 +437,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
 
     for page in range(first, last + 1):
         words = pages[page]
-        # A financial statement spread has section/budget columns on the right;
-        # a continuation spread instead uses both halves for business details.
         has_statement = any('当初予算額' in self.compact(self.text(row)) for row in self.rows(words))
         halves = [([w for w in words if w['x'] < 650], 0)]
         if has_statement:
@@ -509,16 +482,9 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                 if any(table[0] == page and table[1] == int(offset != 0) and table[5] == '施工概要'
                        and table[2] - 20 <= min(w['y'] for w in row) < table[4]
                        for table in measured['auxiliary_tables']):
-                    # A 施工概要 whose rows are measured by hand (`auxiliary_tables`, title 施工概要): its unit
-                    # row sits closer to the first row than the row tolerance, so the native reading
-                    # would join them. The measured table reads it; the business gains no rows here.
                     pending = []
                     continue
                 if parents['款']['番号'] == reserve_kan:
-                    # Reserve appropriations are a distinct explanation, not
-                    # executed business detail under the zero-expense reserve.
-                    # The main prose pass must not borrow these lines either;
-                    # they are already retained in the reserve transfer table.
                     handled.append((page, int(offset != 0),
                                     min(w['y'] for w in row), max(w['ye'] for w in row)))
                     reserve_page, reserve_box = self.rowbox(row, page)
@@ -563,17 +529,11 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     handled_top = min(word['y'] for word in row)
                     title_rows = []
                     if is_lending:
-                        # The ［備考］ caption is retained in the lending status
-                        # table itself, not in the preceding business detail.
                         captions = [min(w['y'] for w in r) for r in pending
                                     if '［備考］' in self.compact(self.text(r))]
                         if captions:
                             handled_top = min(handled_top, *captions)
                     else:
-                        # A measured original caption line directly above a
-                        # monetary inner table is that table's title or
-                        # eligibility note: hold it as scalar on the table's
-                        # own rows, never as normal-benefit prose.
                         title_rows = [r for r in pending
                                       if any(p == page and pn == int(offset != 0)
                                              and abs(min(w['y'] for w in r) - y) < 2.5
@@ -606,8 +566,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                                     excluded.append({**self.QUANTITY_EXCLUSION, 'page': page,
                                         'bbox': [location[k] for k in self.coordinates_keys()[1:]]})
                         if title:
-                            # The caption's own measured position travels with
-                            # the inner table's finest rows as a native title.
                             record['内表_表題'] = title
                             record.update({'内表_表題_' + k: v
                                            for k, v in title_location.items()})
@@ -733,8 +691,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     totals.append({'parents': self.context(parents), 'value': payment['value'], **self.coordinates(row, page)})
                     pending = []
                     continue
-                # Names can precede a standalone monetary line or wrap below a
-                # numbered heading. Do not borrow unrelated staffing/count rows.
                 pending_marker = [r for r in pending if re.match(r'^\([0-9]+\)\s+', self.text(r))]
                 if pending_marker and self.compact(name_text).startswith(('所在地', '完了', '完成')):
                     names = pending_marker[-1]
@@ -767,10 +723,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     if name_x is not None and current:
                         deepest = current[max(current)]
                         dn = deepest.get('name_x')
-                        # Indent is relative: a row printed deeper than the open
-                        # detail is its child, and a row at the same indent is a
-                        # sibling at that same level regardless of the absolute
-                        # amount column thresholds above.
                         if dn is not None:
                             if name_x > dn + 6:
                                 rank = max(rank, deepest['rank'] + 1)
@@ -790,9 +742,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         'location': self.coordinates([*row, *names], page), 'parent': parent_node,
                         'context': self.context(parents), 'has_children': False, 'annual_rows': []}
                 if pending_department and rank == 0:
-                    # A department mark can print one line above the business
-                    # row it belongs to (same ruled band); it is not a section
-                    # department and never crosses a page or a subject heading.
                     near = [d for d in pending_department
                             if d['page'] == page and node['location']['原典yMin'] - 25 < d['y'] < node['location']['原典yMax'] + 10]
                     if near:
@@ -811,8 +760,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
         records.extend(node['annual_rows'])
         if not node['has_children']:
             records.append({**self.rule('node_context')(node), '明細金額': node['amount'], **node['location']})
-    # No business expenditure is printed for the reserve; retain its finest
-    # available printed moku row, including the actual zero and all budget cells.
     represented_moku = {(n['context']['目_原典物理頁'], n['context']['目_原典yMin']) for n in nodes}
     for index, parent in enumerate(all_parents):
         if parent['level'] == '目' and (parent['原典物理頁'], parent['原典yMin']) not in represented_moku:
@@ -823,11 +770,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     records.extend(sections)
                     continue
             records.append({**parent['parents'], **{k: parent[k] for k in self.coordinates_keys()}})
-    # An office/department heading is handed to its rows at construction time:
-    # every finest row inside its reading-order scope — from the heading to the
-    # next office or moku heading within the same moku — carries the scalar and
-    # the heading's own origin position, so no downstream pass has to re-derive
-    # the correspondence and repeated business names cannot misplace it.
     for record in records:
         path = tuple(record.get(level + '_番号') for level in ('款', '項', '目'))
         pos = (record.get('原典物理頁'), int((record.get('原典xMin') or 0) >= 650),
@@ -840,11 +782,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                            **{'目_機関部署見出し_' + k: v
                               for k, v in heading['location'].items()}})
     if remark_column:
-        # The printed remark column (備考, x>1024) is an independent scalar of
-        # the fiscal row whose ruled band contains the line: row boundaries are
-        # the horizontal rules spanning the whole fiscal table, while inner
-        # quantity tables rule only their own fragments and never reach both
-        # edges. Each remark line must resolve to exactly one printed row.
         remarks = {}
         entities = [(p['level'], p, p) for p in all_parents]
         entities += [(self.LEVELS[n['rank']], n['location'], n) for n in nodes]
@@ -871,8 +808,6 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     upper = min((y for y in edges if y > middle), default=790)
                     if lower < center < upper:
                         hits.append((level, loc, entity))
-                # A remark cell merged down a band of rows belongs to every
-                # row of the band; the document declares that it prints one.
                 if not hits or len(hits) > 1 and not remark_merged_cells:
                     raise ValueError(f'Remark line has {len(hits)} owning rows: page={page}, {self.text(line)}')
                 for level, loc, _ in hits:

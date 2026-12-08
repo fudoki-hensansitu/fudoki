@@ -93,8 +93,6 @@ class BuildModulesTest(unittest.TestCase):
                      'pipeline/ingestion/generic/layout_settings.py', 'pipeline/ingestion/project/link_projects.py'):
             with self.subTest(path=path):
                 self.assertIn(path, build)
-        # manifest・storage が検査と指紋のときだけ import する変換器は入れない
-        # 表を書く node_tables と、その検査・OCR の実行（変換にだけ効く library）も入れない
         for path in ('pipeline/ingestion/generic/tree.py', 'pipeline/ingestion/generic/convert.py',
                      'pipeline/ingestion/fiscal/layouts/generic_scan/convert.py', 'pipeline/ingestion/fiscal/store.py',
                      'pipeline/ingestion/lib/node_tables.py', 'pipeline/ingestion/lib/coverage_checks.py',

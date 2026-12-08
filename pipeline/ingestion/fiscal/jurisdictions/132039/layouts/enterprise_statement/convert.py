@@ -1,8 +1,3 @@
-"""Measured enterprise statement grids, spreads and ruled expense hierarchies.
-
-Reads immutable native OCR observations; all source-specific geometry and
-corrections are supplied separately. No selection, storage or dbt mutation.
-"""
 from __future__ import annotations
 
 import argparse
@@ -34,10 +29,6 @@ def read_native(spec, source_sha):
 
 
 def cell_text(cell, separator):
-    """Join cell tokens in print order: lines top-to-bottom, tokens left-to-right.
-
-    Tokens whose center-y is within 4pt are the same printed line; `separator`
-    joins lines, never same-line fragments."""
     if not cell.tokens:
         return None
     lines = []
@@ -52,8 +43,6 @@ def cell_text(cell, separator):
 
 
 def note_text(tokens):
-    """Join note tokens like cell_text: one line per 4pt y-group, no separator
-    inside a line, newline between lines."""
     if not tokens:
         return ''
     lines = []
@@ -300,7 +289,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
         raise ValueError('Native page coverage differs')
     tables, observations = build(native, tokens, layout, native_bindings)
     observations['native_bindings'] = native_bindings
-    # The formal runner shares one candidate dir across conversions; write into our own unused subdir.
     destination = Path(destination) / ('enterprise-statement-' + options['layout_sha256'][:12])
     destination.mkdir(parents=True, exist_ok=False)
     (destination / 'observations.json').write_text(json.dumps(observations, ensure_ascii=False, indent=2) + '\n')

@@ -1,4 +1,3 @@
-// 分野の icon と自治体の紋章。分野の icon は fudoki の自治体の頁と同じ
 import * as React from 'react'
 import { BankIcon, BasketballIcon, DotsThreeCircleIcon, FirstAidKitIcon, HandHeartIcon, HouseLineIcon, LeafIcon, ShieldCheckIcon, StorefrontIcon, StudentIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from '../lib/cn'
@@ -13,7 +12,6 @@ export function FieldIcon({ id, className }: { id: string; className?: string })
   return <I className={className} aria-hidden="true" />
 }
 
-/** 自治体の紋章。fudoki.dev の静的ファイルを同じ path で中継する（middleware/01.fudoki.ts）。読めなければ頭文字 */
 export function Emblem({ code, name, className = 'size-10' }: { code: string; name: string; className?: string }) {
   const [failed, setFailed] = React.useState(false)
   return (

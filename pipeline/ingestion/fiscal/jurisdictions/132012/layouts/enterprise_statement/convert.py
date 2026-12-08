@@ -1,8 +1,3 @@
-"""Measured enterprise statement grids, spreads and ruled expense hierarchies.
-
-Reads immutable native OCR observations; all source-specific geometry and
-corrections are supplied separately. No selection, storage or dbt mutation.
-"""
 from __future__ import annotations
 
 import argparse

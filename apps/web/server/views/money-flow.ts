@@ -1,4 +1,3 @@
-// show_money_flow: 予算・決算のタブの頭の「入る→使う」を会話に描く。頁の loader と同じ関数（款項目・歳入・人口）から incomeFlowOf で組み、頁と会話で数字をずらさない
 import { dynamicTool, jsonSchema } from 'ai'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../../jurisdiction/domains'
 import { incomeFlowOf } from '../../jurisdiction/app/income-flow-data'
@@ -19,7 +18,6 @@ const DESCRIPTION =
 
 const yenText = (yen: number) => (yen >= 1e8 ? `${Math.round(yen / 1e8).toLocaleString('ja-JP')}億円` : `${Math.round(yen).toLocaleString('ja-JP')}円`)
 
-/** 住民税（個人）を引くために、〇民税の項の目に節を足す（頁も節を読んでから 1人あたりを出す） */
 async function withResidentSetsu(env: Env, code: string, year: number, kind: 'initial' | 'settlement', revenue: Drill[]): Promise<Drill[]> {
   const kou = revenue.flatMap((k) => k.kou).find((o) => /(区|市町村|市|町|村)民税$/.test(o.name))
   if (!kou || kou.moku.some((m) => m.name.includes('個人'))) return revenue
@@ -49,7 +47,6 @@ export function showMoneyFlowTool(env: Env) {
         if (!(kind === 'initial' ? entry.initialYears : entry.settlementYears).includes(year)) return viewError(`${reiwa(year)}の${label}は収録していません`)
         const [subjects, docs, revenue] = await Promise.all([subjectsOf(env, code, year, kind), loadRevenue(env, code), loadRevenueFlow(env, code, year, kind)])
         const doc = docs.find((d) => d.year === year && d.kind === kind && d.total > 0)
-        // 使うだけの図にはしない（頁も歳入の無い資料では入る→使うを出さない）
         if (!doc) return viewError(`${reiwa(year)}の${label}の歳入を収録していないので、入る→使うは描けません。使い道だけなら search_expenditure_subjects などで答えてください`)
         const tree = subjectTree(subjects.rows)
         const expTotal = tree.kan.reduce((s, k) => s + k.yen, 0)
@@ -63,7 +60,6 @@ export function showMoneyFlowTool(env: Env) {
           `${entry.name}の${reiwa(year)}${label}（一般会計）: ${flow.words[0]}お金 ${yenText(flow.revenue)}、${flow.words[1]}お金 ${yenText(flow.expenditure)}。`,
           `${flow.words[0]}お金の多い順: ${flow.incoming.slice(0, 3).map((n) => `${n.label} ${yenText(n.yen)}`).join('、')}。`,
           `${flow.words[1]}お金の多い分野: ${flow.outgoing.filter((n) => n.tone === 'out').slice(0, 3).map((n) => `${n.label} ${yenText(n.yen)}`).join('、')}。`,
-          // 答えにもこの形で書くよう、資料名のリンクで渡す（URL を生で書かせない）
           doc.origin ? `出典: [${doc.origin.title}](${doc.origin.url})` : '',
         ].filter(Boolean).join('\n')
         return viewResult(message, {

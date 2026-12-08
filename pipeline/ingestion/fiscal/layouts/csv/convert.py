@@ -1,4 +1,3 @@
-"""Convert one supplied headered CSV without inferring fiscal semantics."""
 from pathlib import Path
 import json
 from ingestion.lib.conversion import ConversionContext, convert_csv

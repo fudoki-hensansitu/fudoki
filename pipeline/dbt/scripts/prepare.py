@@ -28,8 +28,6 @@ JURISDICTIONS = PIPELINE.parent / 'packages/jurisdictions/jurisdictions.json'
 SELECTIONS = PIPELINE / 'source_selection'
 
 
-# `ingestion:store --dry-run` (a pull request's check) writes the receipts of the tables it converted here; they
-# are in the local object cache. The build overlays them on the list.
 PENDING_ENV = 'INGESTION_PENDING_RECEIPTS'
 
 
@@ -61,19 +59,16 @@ def input_path(document: dict, table: dict, kind: str, candidate: Path | None,
     return path
 
 
-# The yen of one printed unit, as the rows model reads `unit_text` (int_fiscal__rows).
 UNIT_YEN = {'円': 1, '千円': 1000}
 
 
 def declared_factor(con, nodes: str, key: tuple) -> int:
-    """The yen of one unit the declared parent prints in: a declaration (`source_inconsistencies`) gives the
-    printed values as the original prints them (`728,067` in a 千円 column), the test compares them in yen."""
     amounts = nodes.removesuffix('_nodes') + '_amounts'
     *_, axis, page, code, name = key
     query = (f'select distinct a.unit_text from ingestion.{identifier(nodes)} n join ingestion.{identifier(amounts)} a'
              ' using (node_key) where n.axis_header = ?')
     units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [axis, page, name]).fetchall()}
-    if not units:  # the parent's printed name or page reads otherwise: the unit the axis prints in
+    if not units:
         units = {row[0] for row in con.execute(query, [axis]).fetchall()}
     if len(units) != 1 or next(iter(units)) not in UNIT_YEN:
         raise ValueError(f'Declared inconsistency has no single printed unit: {nodes} p{page} {name} {sorted(map(str, units))}')
@@ -110,7 +105,6 @@ def track_origin(origins: dict, target: dict, direction: str, original: dict, do
 
 
 def write_relations(declarations: list[dict]) -> None:
-    # Generate before dbt parsing so source dependencies remain visible in its DAG.
     pdf = [s for s in declarations if s['name'] == 'fiscal_pdf']
     if len(pdf) != 1:
         raise ValueError('Expected exactly one fiscal_pdf source declaration')
@@ -120,7 +114,6 @@ def write_relations(declarations: list[dict]) -> None:
     csv = [s for s in declarations if s['name'] == 'fiscal_csv']
     if len(csv) > 1:
         raise ValueError('Expected at most one fiscal_csv source declaration')
-    # Each CSV relation carries the amount column its conversion declares.
     write_macro('fiscal_csv_relations',
                 sorted(({'relation': t['name'], 'amount_column': t['meta']['amount_column']}
                         for t in csv[0]['tables']), key=lambda r: r['relation']) if csv else [])
@@ -141,11 +134,6 @@ def document_key(spec: dict) -> tuple:
 
 def load_document(documents: dict, spec: dict, candidate: Path | None, *, receipts: dict[str, dict],
                   skipped: list[str] | None = None, left_tables: set | None = None) -> dict:
-    """The manifest of the spec with its tables: a candidate's own, or the receipts list's
-    in R2. A declared table the list lacks was never stored (a new table whose
-    store failed or has not run): it is left out, and D1 holds no rows of it, so the sync deletes nothing. A table
-    stored under another declaration (its new declaration merged, its store failed) stops the build: leaving it
-    out would delete its rows from D1, and reading it would label it with the new declaration's originals."""
     target = {k: spec[k] for k in ('jurisdiction', 'fiscal_year', 'document_kind')}
     key = document_key(spec)
     if key not in documents:
@@ -185,10 +173,6 @@ def original_for(document: dict, table: dict) -> dict:
 
 
 def load_jurisdictions(path: Path, selections: Path = SELECTIONS) -> list[tuple[str, str, str, str | None]]:
-    """自治体マスタの自治体コード・名称・OCD ID と、出典の選定にある公式サイトの URL。自治体コードの検査は dbt の marts が持つ。
-
-    API は入力の自治体名だけを NFKC で揃えて部分一致で引くので、マスタの名称が NFKC で変わる字を含むと当たらない。そのときは止める。
-    """
     registry = json.loads(path.read_text(encoding='utf-8'))['jurisdictions']
     changed = [code for code, entry in registry.items() if unicodedata.normalize('NFKC', entry['name']) != entry['name']]
     if changed:
@@ -200,7 +184,6 @@ def load_jurisdictions(path: Path, selections: Path = SELECTIONS) -> list[tuple[
 
 
 def only_jurisdictions(declarations: list[dict], jurisdictions: set[str]) -> list[dict]:
-    """取り込みの表を、その自治体のものだけに絞る（その自治体だけを build して serving:sync --jurisdiction で流す）。"""
     for source in declarations:
         if source['name'] in ('fiscal_pdf', 'fiscal_csv'):
             source['tables'] = [t for t in source['tables'] if t['meta']['jurisdiction'] in jurisdictions]
@@ -213,7 +196,6 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
     if jurisdictions:
         declarations = only_jurisdictions(declarations, jurisdictions)
     write_relations(declarations)
-    # The tables are those the receipts list in R2 points at, with a pull request's converted tables over them.
     receipts = {**(storage.read_receipts() or {}), **pending_receipts()}
     skipped: list[str] = []
     left_out: set[str] = set()
@@ -226,7 +208,6 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
     sources = pdf_sources[0]
     documents, origins, tables, csv_tables, inconsistencies = {}, {}, [], [], []
     warehouse.parent.mkdir(parents=True, exist_ok=True)
-    # One transaction: a failed input never leaves a partially replaced ingestion schema.
     with duckdb.connect(str(warehouse)) as con:
         con.begin()
         con.execute('create schema if not exists ingestion')
@@ -279,7 +260,6 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                 path = input_path(document, table, 'csv', candidate, remote=remote)
                 inspect(con, path, table, 'csv', spec['amount_column'])
                 con.execute(f'create or replace table ingestion.{identifier(declared["name"])} as select * from read_parquet(?)', [str(path)])
-                # The account column of each CSV layout (numbered 01会計, named 会計名称); see fiscal_csv_layouts.sql.
                 columns = {row[0] for row in con.execute(f'describe ingestion.{identifier(declared["name"])}').fetchall()}
                 account_column = next((c for c in ('01会計', '会計名称') if c in columns), None)
                 if account_column is None:
@@ -311,7 +291,6 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         registry = load_jurisdictions(JURISDICTIONS)
         con.execute('create or replace table ingestion.jurisdiction (jurisdiction_code varchar, name varchar, ocd_id varchar, official_url varchar)')
         con.executemany('insert into ingestion.jurisdiction values (?,?,?,?)', registry)
-        # 事業評価は自治体で絞るとき、その自治体のものだけ読む
         project_tables = project.load(remote=remote, jurisdictions=jurisdictions or None)
         project.write(con, project_tables)
         used = {root / 'manifest.json' for document in documents.values()
@@ -320,7 +299,6 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             raise ValueError(f'Unused candidate manifests: {sorted(str(p) for p in provided - used)}')
         con.commit()
     if left_out:
-        # dbt reads the relations a left-out manifest would have provided; drop them from the macros too.
         write_relations([{**source, 'tables': [t for t in source['tables'] if t['name'] not in left_out]}
                          if source['name'] in ('fiscal_pdf', 'fiscal_csv') else source for source in declarations])
     return {'warehouse': str(warehouse), 'tables': len(tables), 'csv_tables': len(csv_tables),
@@ -340,17 +318,14 @@ def main() -> None:
     parser.add_argument('--jurisdiction', action='append', metavar='CODE',
                         help='Load only these jurisdictions\' fiscal tables (repeatable), for serving:sync --jurisdiction')
     args = parser.parse_args()
-    # Resolve the same profile path as dbt (relative to its project directory).
     profile = yaml.safe_load((DBT / 'profiles.yml').read_text())['fudoki']['outputs']['dev']
     warehouse = (DBT / profile['path']).resolve()
     candidate = args.candidate_dir.resolve() if args.candidate_dir else None
     result = prepare(warehouse, candidate, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
     if args.build:
-        # --full-refresh: a seed that gains a column would otherwise fail against the table of an earlier build.
         subprocess.run(['dbt', 'build', '--full-refresh', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
                         '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
                         'cofog_master', '+marts.evaluation', '+marts.project', '+marts.source',
-                        # 自治体で絞ったとき、他の自治体を宣言した seed の検査をその自治体に絞る
                         *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
                        cwd=DBT, stdout=sys.stderr, check=True)
         result['dbt_build'] = 'passed'

@@ -1,4 +1,3 @@
-// 自治体の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
 import { JurisdictionCode } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
@@ -49,7 +48,6 @@ export const jurisdictionTools = {
     output: JurisdictionList,
     run: (ctx: Ctx, input: z.output<typeof ListInputSchema>) => listJurisdictions(ctx, input),
   },
-  // REST だけ（get_jurisdiction）と web の内部の RPC が使う。MCP の tool には載せない
   get: {
     name: 'get_jurisdiction',
     title: 'Get municipality',

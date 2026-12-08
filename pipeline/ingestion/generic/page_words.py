@@ -1,9 +1,3 @@
-"""出典 PDF の頁の語と位置。事業の資料の取り込みと、アシスタントが読む頁の文字が共通に使う。
-
-語は fiscal と同じ `observe.words`（固定版の Poppler の `pdftotext -bbox`）で取り、`observe.drop_hidden_copies` で見えない複製を落とす。
-fiscal の変換器はこのモジュールを import しないので、ここを直しても fiscal の表の指紋は古くならない。
-文字の層の無い頁は語が空のまま（OCR はかけない）。
-"""
 from __future__ import annotations
 
 import re
@@ -16,7 +10,6 @@ from statistics import median
 from ingestion.generic import observe
 from ingestion.lib import poppler
 
-# 同じ行とみなす縦の中心のずれ、空白を挟まずに続ける全角の語の隙間（どちらも字の高さに対する割合）
 SAME_LINE = 0.5
 JOIN_GAP = 0.3
 
@@ -32,7 +25,7 @@ class Word:
 
 @dataclass(frozen=True)
 class Page:
-    number: int  # 物理頁（1始まり）
+    number: int
     width: float
     height: float
     words: list[Word]
@@ -47,8 +40,7 @@ def page_count(pdf: Path) -> int:
 
 
 def pages(pdf: Path) -> list[Page]:
-    """全頁の語。頁の順は物理頁の順。"""
-    poppler.require()  # 語は Poppler の版で変わる
+    poppler.require()
     count = page_count(pdf)
     if count == 0:
         return []
@@ -66,8 +58,6 @@ def wide(c: str) -> bool:
 
 
 def rows(words: list[Word]) -> tuple[float, list[list[Word]]]:
-    """語を行にまとめる。字の高さ（語の高さの中央値）と、上からの行（行の中は左から）を返す。
-    縦の中心が行の最初の語の中心から字の高さの SAME_LINE 倍以内なら同じ行にする。"""
     if not words:
         return 0.0, []
     height = median(w.y1 - w.y0 for w in words)
@@ -82,14 +72,11 @@ def rows(words: list[Word]) -> tuple[float, list[list[Word]]]:
 
 
 def joins(previous: Word, word: Word, height: float) -> bool:
-    """空白を挟まずに続けるか。重なる語と、すき間の狭い語のうち片方が全角のもの（日本語の語の切れ目・字の間を空けた見出し・
-    「1,221万」）だけを続け、半角の語（数・英字）どうしの間には空白を残す。"""
     gap = word.x0 - previous.x1
     return gap <= 0 or (gap < height * JOIN_GAP and (wide(previous.text[-1]) or wide(word.text[0])))
 
 
 def lines(page: Page) -> list[str]:
-    """頁の語を行に組む（`rows`）。行の中は左から、`joins` なら詰め、そうでなければ空白を1つ入れる。"""
     height, grouped = rows(page.words)
     out = []
     for row in grouped:

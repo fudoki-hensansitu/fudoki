@@ -1,10 +1,3 @@
-"""Read one cropped area of a PDF page with a vision LLM, as the fallback of Vision OCR.
-
-A model named ``codex/<model>`` is called through ``codex exec``; any other through the
-``pi`` coding agent on OpenCode Go, never its HTTP API directly (Go is for coding agents and
-wants their session header). Both write to the home directory, so run this outside a sandbox. Answers are pinned in the OCR observation; the
-converters never call a model.
-"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,8 +5,6 @@ import subprocess
 import tempfile
 import time
 
-# gpt-6-luna reads best. Through Codex while the OpenCode Go quota is spent; back to
-# 'opencode-go/gpt-6-luna' once it resets.
 MODEL = 'codex/gpt-6-luna'
 UNREADABLE = 'UNREADABLE'
 ATTEMPTS = 5
@@ -25,7 +16,6 @@ TEXT_PROMPT = ('画像は日本の決算書の表の一部を切り出したも�
 
 def read(pdf: Path, page: int, box: tuple[float, float, float, float], prompt: str = TEXT_PROMPT, *,
          model: str = MODEL, margin: float = 4.0, dpi: int = 300) -> str:
-    """The model's answer for ``box`` (displayed-page points) widened by ``margin`` points."""
     x0, y0, x1, y1 = box
     scale = dpi / 72
     with tempfile.TemporaryDirectory() as tmp:
@@ -37,14 +27,11 @@ def read(pdf: Path, page: int, box: tuple[float, float, float, float], prompt: s
         image = root.with_suffix('.png')
         if model.startswith('codex/'):
             answer_file = Path(tmp) / 'answer.txt'
-            # Run from the empty temporary directory so no AGENTS.md is sent with the image.
             command = ['codex', 'exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config',
                        '-s', 'read-only', '-m', model.removeprefix('codex/'), '-c', 'model_reasoning_effort=low',
                        '-i', str(image), '-o', str(answer_file), prompt]
         else:
             answer_file = None
-            # Without these flags pi sends its coding-agent prompt and AGENTS.md files: ~7,700 tokens
-            # and about 15 times the cost of the reading itself.
             command = ['pi', '-p', '--no-session', '--no-tools', '--no-extensions', '--no-skills',
                        '--no-context-files', '--no-prompt-templates', '--system-prompt', SYSTEM,
                        '--model', model, '@' + str(image), prompt]
@@ -59,7 +46,6 @@ def read(pdf: Path, page: int, box: tuple[float, float, float, float], prompt: s
                 if not run.returncode:
                     return (answer_file.read_text() if answer_file else run.stdout).strip()
                 error = run.stderr[-300:]
-                # Busy models answer 429 or "unavailable"; other errors do not pass.
                 if not any(word in error for word in ('429', 'navailable', 'rate')):
                     break
             time.sleep(10 * 2 ** attempt)

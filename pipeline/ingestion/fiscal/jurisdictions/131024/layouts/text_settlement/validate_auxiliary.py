@@ -105,7 +105,6 @@ def validate(raw: Path, observations: Path, output: Path):
         for column,cell in enumerate(control['cells']):
             if integer(cell['text']) is None:
                 continue
-            # Parallel facility columns share one printed total on their right.
             terms=[];complete=True
             for r in table_rows:
                 if control['page']==110 and control['pane']==0:
@@ -168,9 +167,6 @@ def validate(raw: Path, observations: Path, output: Path):
                     if normalized(row.get('数量表_現在日') or '')!=normalized(date[0]):
                         issues.append({'kind':'quantity original list date','page':page,'y':y,
                                        'origin':date[0],'raw':row.get('数量表_現在日')})
-    # Native scalar text can already be retained in an ordinary original name.
-    # Find matching source positions rather than borrowing the same string from
-    # an unrelated page or parent.
     notes_checked=0
     for note in origin['notes']:
         found=False
@@ -237,9 +233,6 @@ def validate(raw: Path, observations: Path, output: Path):
                      or ('text' in zone and zone['text'] in normalized(row['補足_本文'])))
                 for zone in zones):
             issues.append({'kind':'separately retained supplementary table mixed into main','row':i})
-    # Offices are original additional dimensions. The same moku may contain
-    # several offices with repeated business numbers; source reading order,
-    # rather than a moku-wide name join, determines their membership.
     office_counts=collections.Counter()
     offices=origin.get('office_scopes',[])
     office_fields=sorted({f for row in rows for f,v in row.items()

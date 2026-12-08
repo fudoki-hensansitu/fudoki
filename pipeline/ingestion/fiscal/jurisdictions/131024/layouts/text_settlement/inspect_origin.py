@@ -34,8 +34,6 @@ def observe(pdf: Path, sha: str, output: Path, pages_range=(96, 163), reserve_pa
     start, end = pages_range
     subprocess.run(['pdftotext', '-f', str(start), '-l', str(end), '-bbox-layout', str(pdf), str(xml)], check=True)
     original = xml.read_bytes()
-    # InDesign embeds backspace / substitute control characters. Retain the
-    # original byte observation; strip XML-illegal controls only for parsing.
     clean = re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', original)
     root = ET.fromstring(clean)
     pages, controls, sections, anomalies = [], [], [], []
@@ -47,8 +45,6 @@ def observe(pdf: Path, sha: str, output: Path, pages_range=(96, 163), reserve_pa
         words.sort(key=lambda w: (w['y0'], w['x0']))
         lines = []
         for word in words:
-            # Poppler's separate flows split visual table rows. Group their
-            # baseline positions independently of its paragraph segmentation.
             match = next((line for line in reversed(lines) if abs(line['y'] - word['y0']) < 2), None)
             if match is None:
                 match = {'y': word['y0'], 'words': []}
@@ -56,8 +52,6 @@ def observe(pdf: Path, sha: str, output: Path, pages_range=(96, 163), reserve_pa
             match['words'].append(word)
         for line in lines:
             row = sorted(line['words'], key=lambda w: w['x0'])
-            # A single Poppler word straddles two ruled cells on page 127.
-            # The source prints reserve transfer 0, then a negative flow amount.
             if index == 127:
                 split = []
                 for word in row:
@@ -84,11 +78,6 @@ def observe(pdf: Path, sha: str, output: Path, pages_range=(96, 163), reserve_pa
                     tokens = [w['text'] for w in row if lo <= w['x0'] and w['x1'] <= hi + .8]
                     values[field] = ''.join(tokens)
                 if not all(values.values()):
-                    # Page 180's 款2 cell prints its label and its amounts on
-                    # separate baselines inside one ruled row (91.9-127.2).
-                    # Merge following baselines only while they stay inside the
-                    # same ruled row and carry no row label, marker, or legal
-                    # section code of their own.
                     from inspect_cells import segments
                     svg = output / f'controls-{index}.svg'
                     subprocess.run(['pdftocairo', '-f', str(index), '-l', str(index),
@@ -125,8 +114,6 @@ def observe(pdf: Path, sha: str, output: Path, pages_range=(96, 163), reserve_pa
                                if 55 <= w['x0'] < 130 and abs(w['y0'] - line['y']) < 16)
                 controls.append({'page': index, 'y': line['y'], 'level': level, 'code': code,
                                  'name': name, 'path': dict(context), 'values': values})
-            # Right-side legal section rows have their printed number in a
-            # dedicated column, unlike the left explanatory numbering.
             codes = [w for w in row if 665 < w['x0'] < 682 and re.fullmatch(r'\d+', w['text'])]
             if codes and 70 < line['y'] < 770:
                 values = {}

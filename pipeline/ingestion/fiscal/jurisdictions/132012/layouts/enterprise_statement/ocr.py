@@ -1,4 +1,3 @@
-"""Explicit, lease-controlled OCR capture; never overwrite native observations."""
 from pathlib import Path
 import argparse
 import hashlib

@@ -1,4 +1,3 @@
-"""Independent XML-text observation; no construction modules are imported."""
 import argparse, hashlib, json, re, subprocess, xml.etree.ElementTree as ET
 from pathlib import Path
 SHA='7d2b4b818e99e43e95c02ef7c33c0022b93e1bab83335004924bd30894bcb280'
@@ -54,7 +53,6 @@ def observe(pdf,out):
         for a in anchors:
             near=[t for t in entries if t['x']<390 and abs(t['y']-a['y'])<=12]
             numbered=[t for t in near if re.match(r'^\s*[１２３４５６７]',t['text'])]
-            # Continued moku on p25/p27 shares the first section row, with no moku amount.
             continuation=p in (25,27) and a==anchors[0]
             if numbered and not continuation:
                 first=min(numbered,key=lambda t:t['x']); x=first['x']
@@ -76,7 +74,6 @@ def observe(pdf,out):
             if not name:raise ValueError(('Unassigned amount',p,a))
             section={'page':p,'y':a['y'],'name':name,'amount':a['text'],'path':dict(context),'remarks':[],'budget':None}
             sections.append(section); observations.append(section)
-        # Remark amount/name pairs are independently observed from the right-hand text blocks.
         remarks=[]
         for a in [t for t in entries if t['x']>700 and re.fullmatch(r'[0-9,]+',t['text'])]:
             labels=[t for t in entries if 510<t['x']<700 and abs(t['y']-a['y'])<=3]

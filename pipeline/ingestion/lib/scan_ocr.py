@@ -1,4 +1,3 @@
-"""Scan OCR entry point: PaddleOCR (PP-OCRv6 small on ONNX Runtime)."""
 from __future__ import annotations
 
 from collections import deque
@@ -19,18 +18,16 @@ import numpy as np
 from . import paddle_ocr, pdf_rules, vlm_ocr
 from .pdf_rules import PageRules
 from .paddle_ocr import OcrRegion, PaddleConfig, PaddleOcr
-from .ocr_ink import RULE_RUN_PT, _strip_runs, missed_ink, superseded  # noqa: F401 (re-exported)
+from .ocr_ink import RULE_RUN_PT, _strip_runs, missed_ink, superseded
 
 
 def recognize_pdf(path: Path, *, pages: Sequence[int], config: PaddleConfig | None = None,
                   regions: Sequence[OcrRegion] | None = None,
                   retry_regions: Mapping[int, Sequence[OcrRegion]] | None = None) -> dict:
-    """Read explicit physical pages. Retries are ordered, caller-declared crops of the original page."""
     return paddle_ocr.recognize_pdf(path, pages=pages, config=config or PaddleConfig(),
                                     regions=regions, retry_regions=retry_regions)
 
 
-# Run-dependent fields go to the run record so the observation SHA tracks content only.
 RUN_FIELDS = frozenset({"inference_seconds"})
 
 
@@ -52,22 +49,18 @@ def _timings(pages: list[dict]) -> list[dict]:
 
 
 def _slim(page: dict) -> dict:
-    """A Paddle page without its native output: each attempt's observations are already in ``regions``."""
     page["attempts"] = [{k: v for k, v in attempt.items() if k not in ("native", "observations")}
                         for attempt in page.get("attempts", ())]
     return page
 
 
-AREA_PAD_PT = 6.0    # OCR drops the leading 1 of an amount cut 3pt from it (measured: 21 → 39 of 45)
+AREA_PAD_PT = 6.0
 
 
-DASHED_PT = (5.0, 6.0, 6)  # a dashed rule: dashes at most this tall, gaps at most this tall, at least this many in a row
+DASHED_PT = (5.0, 6.0, 6)
 
 
 def dashed_rules(dark: np.ndarray, scale: float) -> np.ndarray:
-    """The pixels of vertical dashed rules: short runs of one column, one under the other with short gaps (調布市 draws
-    the levels of its 款・項・目 codes apart with them). Each dash is shorter than ``RULE_RUN_PT``, so the rule is no
-    rule to ``_strip_runs``: its dashes join the digit beside them into one tall mark that OCR never reads."""
     dash, gap, count = int(DASHED_PT[0] / scale), int(DASHED_PT[1] / scale), DASHED_PT[2]
     out = np.zeros_like(dark)
     padded = np.zeros((dark.shape[0] + 2, dark.shape[1]), np.int8)
@@ -87,12 +80,10 @@ def dashed_rules(dark: np.ndarray, scale: float) -> np.ndarray:
     return out
 
 
-DASH_PT = (2.0, 7.0, 2.0)  # a dash: at least / at most this wide, at most this tall (pt)
+DASH_PT = (2.0, 7.0, 2.0)
 
 
 def _without_dashes(marks: Sequence[Sequence[float]], page: dict) -> list[tuple[float, ...]]:
-    """The marks that are not a dash set in an amount column: a short thin stroke that ends where an amount, a
-    unit mark or another dash of the page ends (they are set flush right). A dash there says the cell has no amount."""
     amounts = [o["bbox_pdf_pt"] for region in page["regions"] for o in region["observations"]
                if o["kind"] == "region" and o.get("bbox_pdf_pt")
                and ("".join(o["raw_text"].split()) == "円" or UNIT_BELOW.fullmatch("".join(o["raw_text"].split())))]
@@ -101,12 +92,10 @@ def _without_dashes(marks: Sequence[Sequence[float]], page: dict) -> list[tuple[
                                      and any(abs(a[2] - m[2]) <= 4.0 for a in amounts))]
 
 
-RULE_STEP_PT = (7.0, 2.5, 1.5)  # a step of a rule: at most this tall (along a horizontal rule) / this wide (along a vertical one), touching it within this
+RULE_STEP_PT = (7.0, 2.5, 1.5)
 
 
 def _without_rule_steps(marks: Sequence[Sequence[float]], rules: PageRules) -> list[Sequence[float]]:
-    """The marks that are not a step of a rule. On a skewed low-resolution scan a rule breaks into stair steps shorter
-    than ``RULE_RUN_PT``: a step lies along a detected rule and is thinner than a digit, while a figure sits between rules."""
     tall, wide, near = RULE_STEP_PT
     def step(mark: Sequence[float]) -> bool:
         width, height, x, y = mark[2] - mark[0], mark[3] - mark[1], (mark[0] + mark[2]) / 2, (mark[1] + mark[3]) / 2
@@ -119,9 +108,6 @@ def _without_rule_steps(marks: Sequence[Sequence[float]], rules: PageRules) -> l
 
 def ink_areas(marks: Sequence[Sequence[float]], rules: PageRules,
               boxes: Sequence[Sequence[float]] = ()) -> list[tuple[float, float, float, float]]:
-    """Marks on one text line and in one cell become one tight area: OCR drops a lone 0 in a
-    wide one. A reading of ``boxes`` that touches the marks on their line joins the area, so a
-    number OCR read only in part (its last digit) is read whole."""
     groups: list[list[float]] = []
     for mark in sorted(marks, key=lambda m: (round((m[1] + m[3]) / 8), m[0])):
         middle = (mark[1] + mark[3]) / 2
@@ -141,14 +127,12 @@ def ink_areas(marks: Sequence[Sequence[float]], rules: PageRules,
                 x0, x1 = min(x0, box[0]), max(x1, box[2])
         area = (max(0.0, left, x0 - AREA_PAD_PT), max(0.0, middle - half), min(rules.width, right, x1 + AREA_PAD_PT),
                 min(rules.height, middle + half))
-        # (a mark at the page's edge, outside every cell, leaves no area inside the page to read)
         if area[0] < area[2] and area[1] < area[3]:
             areas.append(area)
     return areas
 
 
 def _png(image: np.ndarray, path: Path) -> None:
-    """An 8-bit grayscale PNG, written directly so no imaging library is needed."""
     height, width = image.shape
     raw = b"".join(b"\x00" + image[row].tobytes() for row in range(height))
     chunk = lambda kind, data: (struct.pack(">I", len(data)) + kind + data
@@ -158,12 +142,10 @@ def _png(image: np.ndarray, path: Path) -> None:
 
 
 def _paddle(config: PaddleConfig) -> PaddleOcr:
-    """The engine shared with the page reads: one per configuration, never one per page."""
     return paddle_ocr.shared_engine(config)
 
 
 def _renumber(page: dict, number: int) -> None:
-    """Paddle read an image of one page: its ids say ``p1``. Name the page they belong to."""
     swap = lambda value: f"p{number}:{value[3:]}" if isinstance(value, str) and value.startswith("p1:") else value
     for region in page["regions"]:
         region.pop("attempt_ids", None)
@@ -175,9 +157,6 @@ def _renumber(page: dict, number: int) -> None:
 
 def _read_without_rules(path: Path, number: int, config: PaddleConfig, regions: Sequence[OcrRegion],
                         width_pt: float, dashed: bool = False) -> dict:
-    """The engine on the page with its rules whitened: next to a scanned rule OCR reads the rule's
-    edge as 1, l or 一 however far the area keeps off the rule's nominal position. Paddle reads each
-    area as a tight crop of the whitened page (no white padding, upscaled to 64 px)."""
     clean = _whitened(path, number, config.dpi, dashed)
     with tempfile.TemporaryDirectory() as tmp:
         png = Path(tmp) / "page.png"
@@ -195,14 +174,13 @@ def _read_without_rules(path: Path, number: int, config: PaddleConfig, regions: 
 
 @lru_cache(maxsize=2)
 def _whitened(path: Path, number: int, dpi: int, dashed: bool = False) -> np.ndarray:
-    """The page rendered at ``dpi`` with its rules (and its dashed rules, where asked) and their faint edges whitened."""
     image = pdf_rules.render(path, number, dpi)
     dark = image < pdf_rules.DARK
     clean = image.copy()
     rule = dark & ~_strip_runs(dark, int(RULE_RUN_PT * dpi / 72))
     if dashed:
         rule |= dashed_rules(dark, 72 / dpi)
-    edge = rule.copy()  # the faint edge left beside a whitened rule reads as ）
+    edge = rule.copy()
     for shift in (1, 2):
         edge[shift:] |= rule[:-shift]
         edge[:-shift] |= rule[shift:]
@@ -214,7 +192,6 @@ def _whitened(path: Path, number: int, dpi: int, dashed: bool = False) -> np.nda
 
 
 def _cell(x0: float, x1: float, middle: float, rules: PageRules) -> tuple[float, float]:
-    """The inside of the cell around ``x0``..``x1`` at height ``middle``, off its rules' edges."""
     margin = lambda rule: rule.thickness / 2 + 1.5
     left = max([r.position + margin(r) for r in rules.vertical if r.position <= x0 and r.covers(middle)], default=0.0)
     right = min([r.position - margin(r) for r in rules.vertical if r.position >= x1 and r.covers(middle)],
@@ -223,7 +200,6 @@ def _cell(x0: float, x1: float, middle: float, rules: PageRules) -> tuple[float,
 
 
 def _covers_mark(box: Sequence[float], marks: Sequence[Sequence[float]]) -> bool:
-    """A re-read counts only where it lies over missed ink, not over a sliver of a line already read."""
     return any(max(0.0, min(box[2], m[2]) - max(box[0], m[0])) * max(0.0, min(box[3], m[3]) - max(box[1], m[1]))
                >= 0.5 * (m[2] - m[0]) * (m[3] - m[1]) for m in marks)
 
@@ -254,12 +230,6 @@ UNIT_STACK = re.compile(r"円\s*([△▲]?[0-9][0-9,，.]*)")
 
 
 def split_unit_stacks(path: Path, page: dict, config: PaddleConfig) -> None:
-    """A cell prints 円 small above its amount; Paddle's detector can box both lines as one tall
-    box and read it as one line (`円0`, a lone 0 under 円). Split such a box at the bottom of the 円
-    (its word box) and read the lower part alone with the recognition model. The upper part stays
-    as the unit mark `円`. The merged reading is superseded, its words with it (region ``unit-<n>``).
-    The amount counts only when it is a well-formed amount; otherwise the merged reading stays.
-    """
     number = page["page_number"]
     found = []
     for region in page["regions"]:
@@ -298,18 +268,12 @@ def split_unit_stacks(path: Path, page: dict, config: PaddleConfig) -> None:
              "bbox_pdf_pt": [round(v, 1) for v in (x0, y0, x1, cut)], "bbox_status": "available"}]})
 
 
-UNIT_MARK_PT = 7.5  # the 円 printed over an amount is at most this wide and tall
+UNIT_MARK_PT = 7.5
 DASH_MARKS = ("一", "-", "－", "ー", "—", "―")
 UNIT_BELOW = re.compile(r"[△▲]?[0-9][0-9,，.]*|[-－ー一]")
 
 
 def reread_unit_marks(path: Path, page: dict, config: PaddleConfig) -> None:
-    """The small 円 printed at the top right of a cell, over its amount, read in the page as something
-    else (`川` `间` `1` `I`, Paddle at 5pt). A one-glyph reading no larger than a unit mark, with an amount
-    right below it that ends at the same edge, is read again on its own crop by the recogniser alone, as
-    ``_read_zeros`` does. Only a 円 replaces the reading (region ``unit-mark-<n>``, superseding it): a
-    digit or a kanji that reading gives is left as it is. A lone 1 that reads as a dash on its own crop is that
-    dash."""
     number = page["page_number"]
     observations = [o for region in page["regions"] for o in region["observations"]
                     if o["kind"] == "region" and o.get("bbox_pdf_pt") and o["id"] not in superseded(page)]
@@ -320,11 +284,9 @@ def reread_unit_marks(path: Path, page: dict, config: PaddleConfig) -> None:
         text = "".join(o["raw_text"].split())
         if (len(text) == 1 and text != "円" and x1 - x0 <= UNIT_MARK_PT and y1 - y0 <= UNIT_MARK_PT
                 and (any(-1.0 <= a[1] - y1 <= 6.0 and abs(a[2] - x1) <= 3.0 for a in amounts) or text == "1")):
-            # (a lone 1 is also read again: a dash set small in an amount cell comes out as 1)
             found.append(o)
         elif (len(text) == 2 and UNIT_BELOW.fullmatch(text[1:]) and not text[0].isdigit() and x1 - x0 <= UNIT_MARK_PT + 1
                 and 1.6 * (x1 - x0) <= y1 - y0 <= 2 * UNIT_MARK_PT + 1):
-            # the unit over a one-glyph amount or a dash, boxed as one tall box and read as two glyphs
             stacks.append(o)
     if not found and not stacks:
         return
@@ -347,7 +309,7 @@ def reread_unit_marks(path: Path, page: dict, config: PaddleConfig) -> None:
              "bbox_pdf_pt": [round(v, 1) for v in box], "bbox_status": "available"}]}
     for index, o in enumerate(found):
         if texts[index] == "円" or (texts[index] in DASH_MARKS and "".join(o["raw_text"].split()) == "1"):
-            page["regions"].append(region(index, o, o["bbox_pdf_pt"], "円" if texts[index] == "円" else "一"))  # (a dash is read as 一)
+            page["regions"].append(region(index, o, o["bbox_pdf_pt"], "円" if texts[index] == "円" else "一"))
     for k, o in enumerate(stacks):
         upper, lower = texts[len(found) + 2 * k], texts[len(found) + 2 * k + 1]
         if upper == "円" and UNIT_BELOW.fullmatch(lower):
@@ -359,16 +321,15 @@ def reread_unit_marks(path: Path, page: dict, config: PaddleConfig) -> None:
             page["regions"] += [first, second]
 
 
-MERGED_LINES = 1.7  # a name box this many times the page's usual line height holds more than one printed line
-LINE_GAP_PX = 1  # blank pixel rows that part two lines of one box
-LINE_VALLEY = .2  # a row with at most this share of the box's inked rows' count is blank
+MERGED_LINES = 1.7
+LINE_GAP_PX = 1
+LINE_VALLEY = .2
 
 
-SPECK_PX = 6  # a component of at most this many pixels at 300dpi is dust, not a stroke
+SPECK_PX = 6
 
 
 def _without_specks(crop: np.ndarray, level: int = 190) -> np.ndarray:
-    """``crop`` (gray) with its tiny dark components (the tails of the glyphs of the next line, a rule's fringe) whitened."""
     dark = crop < level
     seen = np.zeros_like(dark)
     clean = crop.copy()
@@ -394,12 +355,6 @@ def _without_specks(crop: np.ndarray, level: int = 190) -> np.ndarray:
 
 
 def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
-    """A name set on two lines in a narrow cell, the lines almost touching, comes out of Paddle's detector as
-    one tall box and is read as one jumbled line (`使用 料及科` for `使用料及` over `賃借料`). A name box much
-    taller than the page's usual line, and at least three lines wide (a narrow box is characters stacked in a column,
-    not lines), is cut at the blank pixel rows between its lines, each line is read
-    alone by the recogniser, and the box is superseded (regions ``lines-<n>``). A box whose lines do not all
-    read, or that has no blank row between its lines, is left as it is."""
     number = page["page_number"]
     gone = superseded(page)
     boxes = [(o, o["bbox_pdf_pt"]) for region in page["regions"] for o in region["observations"]
@@ -422,12 +377,10 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
         window = clean[top:bottom, left:right].copy()
         for other, (ox0, oy0, ox1, oy1) in boxes:
             if other is not o and ox0 < x1 and ox1 > x0 and oy0 < y1 and oy1 > y0:
-                # what another reading covers (the cell's number set beside the name) is not this name's ink
                 window[max(0, int(oy0 * scale) - top):max(0, int(oy1 * scale) + 1 - top),
                        max(0, int(ox0 * scale) - left):max(0, int(ox1 * scale) + 1 - left)] = 255
         ink = window < 190
         counts = ink.sum(axis=1)
-        # a row is blank between lines when only the tails of the glyphs reach it
         rows = counts > LINE_VALLEY * np.percentile(counts, 90)
         cuts, start = [], None
         for index, row in enumerate(rows):
@@ -438,7 +391,6 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
                 start = None
         if start is not None:
             cuts.append((start, len(rows)))
-        # blank rows narrower than LINE_GAP_PX do not part lines; a line must be about a usual line high
         lines = []
         for first, last in cuts:
             if lines and first - lines[-1][1] < LINE_GAP_PX:
@@ -464,7 +416,6 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
                 origin = tops[index]
                 crop = window[max(0, a - origin[0] - 2):b - origin[0] + 2, max(0, c - origin[1] - 2):d - origin[1] + 2]
                 _png(np.ascontiguousarray(_without_specks(crop)), files[-1])
-        # (the edge of the number set beside the name can leave a dot before the first character: no name starts so)
         texts = ["".join(t.split()).lstrip("。、°.,・") for t in paddle_ocr.recognize_crops(files, config)]
     cursor = 0
     for index, (o, parts, _) in enumerate(plans):
@@ -478,17 +429,10 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
             for k, (text, (a, b, c, d)) in enumerate(zip(read, parts))]})
 
 
-SEAM_COVER_PT = 2.0  # a re-read covers a dropped seam pair when it reaches its box within this
+SEAM_COVER_PT = 2.0
 
 
 def settle_seams(page: dict) -> dict:
-    """A seam pair Paddle dropped (one line read in two cut pieces, ``seam_dropped_boxes_px``) is given back
-    whole by the re-read or not at all.
-
-    The re-read must be one reading that covers the pair's whole box (its left and right ends within
-    ``SEAM_COVER_PT``). If none does, a piece of it must not stand for the line (a name cut short passes
-    every check): the pieces the re-read took inside that box are removed and the box is recorded in
-    ``unread_ink``. Readings of the full-page pass are not touched."""
     boxes_px = [box for attempt in page.get("attempts", ()) for box in attempt.get("seam_dropped_boxes_px", ())]
     if not boxes_px:
         return page
@@ -515,16 +459,11 @@ def settle_seams(page: dict) -> dict:
     if unread:
         page["unread_ink"] = unread
     if seams:
-        page["unread_seams"] = seams  # read by the converter, which stops on them in any column
+        page["unread_seams"] = seams
     return page
 
 
 def _join_overlapping_rereads(page: dict) -> None:
-    """Join two re-read areas of one letterspaced line that read across each other (``letterspaced_names``).
-
-    The missed first and last characters of a line are two areas, and each re-read takes the rest of the line with
-    it (`電子複写機賃借` and `子複写機賃借料`): kept side by side, the line reads twice. Where the left reading ends
-    with what the right one begins with (two characters at least), they are one reading of the whole line."""
     rereads = [(region, region["observations"][0]) for region in page["regions"] if region["id"].startswith("ink-")
                and len([o for o in region["observations"] if o["kind"] == "region"]) == 1
                and region["observations"][0]["kind"] == "region" and region["observations"][0].get("bbox_pdf_pt")]
@@ -551,12 +490,6 @@ def _join_overlapping_rereads(page: dict) -> None:
 
 def _read_lines(path: Path, number: int, config: PaddleConfig, page: dict, rest: Sequence[Sequence[float]],
                 rules: PageRules, dashed: bool) -> None:
-    """Read each missed mark's whole line in its cell with the engine, as the VLM would (``letterspaced_names``).
-
-    A letterspaced name (`電 子 複 写 機 賃 借 料`) loses its first and last characters to the page's detector,
-    and alone each is too small a crop for the recogniser; read with the rest of its line it is read. The line's
-    reading is trusted only where it differs from what OCR read by exactly one insertion at the mark (``_fill``);
-    the inserted characters become regions ``line-<n>`` and anything else stays missed ink."""
     lines = [_line(area, rules) for area in rest]
     regions = [OcrRegion(f"line-{i}", (b[0] / rules.width, b[1] / rules.height, b[2] / rules.width, b[3] / rules.height))
                for i, b in enumerate(lines)]
@@ -578,7 +511,6 @@ def supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[s
                vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
                letterspaced_names: bool = False) -> dict:
-    """``_supplement``, then the seam pairs it left (``settle_seams``)."""
     return settle_seams(_supplement(path, page, config, previous, vlm_fallback=vlm_fallback, ink_dark=ink_dark,
                                     unit_marks=unit_marks, merged_lines=merged_lines, rule_steps=rule_steps,
                                     dashed=dashed, letterspaced_names=letterspaced_names))
@@ -588,16 +520,6 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
                 vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                 merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
                 letterspaced_names: bool = False) -> dict:
-    """Read the ink OCR missed on one page: the engine on those areas, then the VLM on what remains.
-
-    The engine reads each tight area (``ink_areas``) as a new region ``ink-<n>``. A reading that
-    lies over missed ink is kept and replaces the readings it contains (``supersedes``, e.g.
-    the last digit OCR read alone); one that cuts through a reading it does not contain is dropped. For marks still uncovered, the VLM reads their whole line in
-    the cell and the characters OCR lacked become regions ``vlm-<n>`` (``_fill``); what it
-    cannot place is kept in ``unread_ink``. Answers are pinned by area, so re-acquiring
-    reuses ``previous`` instead of asking again. ``ink_dark`` is the gray level below which a pixel counts
-    as ink (a scan whose small print is pale declares a level above the default, or its lines never show as missed).
-    """
     number = page["page_number"]
     split_unit_stacks(path, page, config)
     if unit_marks:
@@ -607,10 +529,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
     rules = pdf_rules.detect(path, number)
     image = pdf_rules.render(path, number)
     dark, scale = image < ink_dark, rules.width / image.shape[1]
-    # The dashes of a dashed rule are no missed ink, and joined to a digit they hide it.
     dashes = dashed_rules(dark, scale) if dashed else None
-    # (a dash set in an amount column is no missed ink: only where the request lowers the ink level, which is what
-    # makes a dash's pixels count; the default level never saw them)
     missed = (lambda: _without_dashes(missed_ink(dark, scale, _boxes(page), dashes), page)) if ink_dark != pdf_rules.DARK \
         else (lambda: missed_ink(dark, scale, _boxes(page), dashes))
     if rule_steps:
@@ -634,10 +553,10 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
                 continue
             inside = {key for key, other in existing if _inside(other, box)}
             if any(_overlaps(other, box) or _overlaps(box, other) for key, other in existing if key not in inside):
-                continue  # it cuts through a reading it does not contain: not trusted
+                continue
             o["raw_text"] = _balanced(o["raw_text"], _tokens(page, _line(box, rules)))
             if not _well_formed(o["raw_text"]):
-                continue  # a number read in part ("，949,000"): left to the VLM's line reading
+                continue
             kept.add(o["id"])
             replaced |= inside
         region["observations"] = [o for o in region["observations"] if o["id"] in kept or o.get("parent_id") in kept]
@@ -663,7 +582,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
         try:
             return vlm_ocr.read(path, number, lines[key], margin=2.0)
         except RuntimeError:
-            return None  # the model did not answer; asked again on the next acquisition
+            return None
     with ThreadPoolExecutor(4) as pool:
         answers = dict(zip(asked, pool.map(ask, asked)))
     unread, failed, added = [], [], []
@@ -694,13 +613,10 @@ AMOUNT = re.compile(r"[（(]?\s*[△▲]?[0-9]{1,3}(?:[,，][0-9]{3})*\s*[)）]?
 
 
 def _well_formed(text: str) -> bool:
-    """Text of digits and separators only must be one whole amount; other text passes."""
     return not NUMERIC.fullmatch(text) or AMOUNT.fullmatch(text.strip()) is not None
 
 
 def _balanced(text: str, tokens: Sequence[tuple[str, Sequence[float]]]) -> str:
-    """Drop a closing bracket no opening one on the line explains: the edge of a whitened rule
-    beside a 0 reads as ）."""
     line = text + "".join(t for t, _ in tokens)
     if text.rstrip()[-1:] in ")）" and not any(c in line for c in "(（"):
         return text.rstrip()[:-1].rstrip()
@@ -708,14 +624,10 @@ def _balanced(text: str, tokens: Sequence[tuple[str, Sequence[float]]]) -> str:
 
 
 def _zero_shaped(mark: Sequence[float]) -> bool:
-    """One mark of a digit's size: almost always a lone 0 or a code's 1 OCR dropped (a 1 is
-    1.0-1.5pt wide; a bracket as thin is read as a bracket and left to the VLM)."""
     return 1.0 <= mark[2] - mark[0] <= 6.5 and 3.5 <= mark[3] - mark[1] <= 9.0
 
 
 def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks: Sequence[Sequence[float]]) -> None:
-    """Digit-sized marks still uncovered go to Paddle's recogniser alone: it read all 345 such
-    marks of a trial as codex did, in about 130 ms each. A single digit becomes region ``digit-<n>``."""
     shaped = [m for m in marks if _zero_shaped(m)]
     if not shaped:
         return
@@ -738,13 +650,11 @@ def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks
 
 
 def _line(area: Sequence[float], rules: PageRules) -> tuple[float, float, float, float]:
-    """The text line of ``area`` across its cell: the VLM reads it with its context."""
     left, right = _cell(area[0], area[2], (area[1] + area[3]) / 2, rules)
     return (left, area[1], right, area[3])
 
 
 def _tokens(page: dict, line: Sequence[float]) -> list[tuple[str, list[float]]]:
-    """OCR lines whose centre lies in ``line``, left to right, as (text without spaces, box)."""
     found, gone = [], superseded(page)
     for region in page["regions"]:
         for o in region["observations"]:
@@ -756,11 +666,6 @@ def _tokens(page: dict, line: Sequence[float]) -> list[tuple[str, list[float]]]:
 
 
 def _fill(answer: str, tokens: Sequence[tuple[str, Sequence[float]]], area: Sequence[float]) -> str | None:
-    """The characters the VLM read in ``area``: its reading of the whole line minus what OCR read.
-
-    The two must differ by exactly one insertion, placed between the OCR characters left and
-    right of ``area``; anything else is not trusted (a single crop alone confused 繕 with 繰).
-    """
     reading = "".join(answer.split())
     if not reading or reading == vlm_ocr.UNREADABLE:
         return None
@@ -778,8 +683,6 @@ def _fill(answer: str, tokens: Sequence[tuple[str, Sequence[float]]], area: Sequ
     if at < len(owners) and (owners[at][0] + owners[at][2]) / 2 < centre:
         return None
     inserted = reading[start:end]
-    # Models give the bare stroke of 一 as a dash or a long-vowel mark. A long-vowel mark follows
-    # kana; at a word's start or after a kanji the stroke is the kanji 一.
     if inserted[:1] in DASHES and (at == 0 or not _kana(observed[at - 1])):
         inserted = "一" + inserted[1:]
     return inserted
@@ -793,13 +696,11 @@ def _kana(char: str) -> bool:
 
 
 def _vlm_identity() -> dict:
-    # ``read`` names how an answer becomes text; changing it invalidates pinned answers.
     return {"model": vlm_ocr.MODEL, "prompt_sha256": hashlib.sha256(vlm_ocr.TEXT_PROMPT.encode()).hexdigest(),
             "read": "cell-line-minus-ocr-v7", "digits": "PP-OCRv6_small_rec"}
 
 
 def _pinned_answers(observation: Mapping | None) -> dict[str, str]:
-    """VLM answers of a pinned observation, only when the same model and prompt gave them."""
     answers = {}
     if not observation or observation.get("vlm") != _vlm_identity():
         return answers
@@ -814,13 +715,6 @@ def _pinned_answers(observation: Mapping | None) -> dict[str, str]:
 
 
 def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tuple[bytes, dict]:
-    """Read one declared OCR request; return canonical observation bytes and a run record.
-
-    The observation holds only what the request read and what OCR returned, so
-    re-reading with the same engine and renderer yields identical bytes.
-    Elapsed time, local paths and the environment go to the run record. Ink that the engine
-    missed is read again (``supplement``); VLM answers of ``previous`` are reused.
-    """
     if request.get("engine") != "paddle":
         raise ValueError("OCR inputs are acquired with Paddle")
     config = PaddleConfig(**request.get("config", {}))
@@ -830,8 +724,6 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
     result = recognize_pdf(path, pages=request["pages"], config=config, regions=regions)
     empty = [page["page_number"] for page in result["pages"]
              if not any(region["observations"] for region in page["regions"])]
-    # A whole volume read page by page (project sheets) holds blank pages; ``allow_blank`` keeps them as empty pages,
-    # but a volume with no text on any page is a failed read, not a blank one.
     if empty and (not request.get("allow_blank") or len(empty) == len(result["pages"])):
         raise ValueError(f"OCR returned no text for pages {empty}")
     result["pages"] = [_slim(page) for page in result["pages"]]
@@ -844,7 +736,6 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
     observation = {"schema_version": 1, "request": dict(request), "vlm": _vlm_identity(),
                    "origin": {k: result["origin"][k] for k in ("sha256", "bytes")},
                    "pages": _content(result["pages"])}
-    # The renderer and the dpi decide the pixels the engine reads; defaults are recorded, not left implicit.
     observation["render"] = {"pdf_renderer": config.pdf_renderer, "dpi": config.dpi}
     data = json.dumps(observation, ensure_ascii=False, sort_keys=True,
                       separators=(",", ":"), allow_nan=False).encode()
@@ -857,6 +748,5 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
 def recognize_image(path: Path, *, config: PaddleConfig | None = None,
                     regions: Sequence[OcrRegion] | None = None,
                     retry_regions: Sequence[OcrRegion] = ()) -> dict:
-    """Read an upright image; coordinates refer to original image pixels."""
     return paddle_ocr.recognize_image(path, config=config or PaddleConfig(),
                                       regions=regions, retry_regions=retry_regions)

@@ -3,10 +3,6 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { REPO } from '../runtime_paths'
 
-// uv の workspace は requires-python を全 member の積で決める。root が 3.13 を宣言して
-// いる状態で member 側だけを緩めても workspace の範囲は変わらず、`uv lock --check` も
-// 通ってしまう（黙って効かなくなる）。Dependabot は root の値を読むので、root と全 member
-// の値を同じに保つことをここで検査する。対象は [tool.uv.workspace].members から取る。
 type Table = Record<string, unknown>
 
 const asTable = (value: unknown): Table | undefined =>

@@ -1,9 +1,8 @@
 import { Database } from 'bun:sqlite'
 import { readdirSync, readFileSync } from 'node:fs'
-import { TABLES } from './shared/repository/columns'
+import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 
-// テスト用: bun:sqlite を D1 の prepare / bind / all / first / batch に被せる。
 class SqliteStatement implements Statement {
   constructor(
     private readonly db: Database,
@@ -21,10 +20,8 @@ class SqliteStatement implements Statement {
   }
 }
 
-/** apps/api/migrations を当てた D1 と同じ形の SQLite。 */
 export function testDb(): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
-  // 表と索引は D1 と同じく migration から作る
   const migrations = new URL('../migrations/', import.meta.url)
   for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'))
   const db: Db = {
@@ -37,9 +34,8 @@ export function testDb(): { db: Db; sqlite: Database } {
 }
 
 function insertRow(sqlite: Database, table: string, defaults: Record<string, unknown>, row: Record<string, unknown>) {
-  // 非 NULL の列は、指定が無ければ型ごとの既定値で埋める（MCP の outputSchema の検査に通る行にする）。表に無い列は捨てる
-  const names = new Set(TABLES[table]!.columns.map((c) => c.name))
-  const required = Object.fromEntries(TABLES[table]!.columns.filter((c) => c.nullable === false).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
+  const names = new Set(SYNCED_TABLES[table]!.columns.map((c) => c.name))
+  const required = Object.fromEntries(SYNCED_TABLES[table]!.columns.filter((c) => c.nullable === false).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
   const full = Object.fromEntries(Object.entries({ ...required, ...defaults, ...row }).filter(([k]) => names.has(k)))
   const keys = Object.keys(full)
   sqlite.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`).run(...(Object.values(full) as never[]))
@@ -47,16 +43,10 @@ function insertRow(sqlite: Database, table: string, defaults: Record<string, unk
 
 const ROOT_KEYS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
 
-/**
- * 科目・内訳の行の根（自治体・年度・資料区分・会計）を歳出の根の表に置き、その ID を返す。
- * 科目・内訳の表は根の値を持たないので、行に書いた根の値はここで根の表へ移す。
- */
 function rootOf(sqlite: Database, row: Record<string, unknown>): string {
-  // 根の表にある ID を指定したときだけそれを使う（非 NULL の列を既定値で埋めた行の 'x' は使わない）
   if (typeof row.expenditure_id === 'string' && sqlite.query('SELECT 1 FROM expenditure WHERE expenditure_id = ?').get(row.expenditure_id)) return row.expenditure_id
   const root = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', amendment_number: null, account_name: '一般会計', ...Object.fromEntries(ROOT_KEYS.filter((k) => k in row).map((k) => [k, row[k]])) }
   const full = { account_kind: root.account_name, ...root }
-  // insertCoverage と同じ ID（補正号は試験では使わない）
   const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')})`)
@@ -64,40 +54,34 @@ function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   return id
 }
 
-/** marts と同じく、科目・内訳の1行ごとに印字の位置の行を置く（出典はここから引く）。 */
 function insertOwnLocation(sqlite: Database, rowId: unknown, originId: unknown) {
   if (originId !== undefined && originId !== null) insertLocation(sqlite, { line_id: rowId as string, origin_id: originId as string })
 }
 
-/** 科目の表の1行。subject_id を省くと node_key と同じにする。origin_id があれば印字の位置の行も置く。根の値は根の表へ置く */
 export function insertSubject(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.subject_id ?? row.node_key ?? crypto.randomUUID()
   insertRow(sqlite, 'expenditure_subject', { subject_id: id, node_key: id, level: '目', code: '1' }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 
-/** 内訳の表の1行。origin_id があれば印字の位置の行も置く。根の値は根の表へ置く */
 export function insertDetail(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.detail_id ?? row.node_key ?? crypto.randomUUID()
   insertRow(sqlite, 'expenditure_detail', { detail_id: id, node_key: id, breakdown: '事業', source_heading: '備考', node_kind: '内訳1', depth: 1 }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 
-/** 印字の位置の1行。 */
 export function insertLocation(sqlite: Database, row: Record<string, string | number | null>) {
   insertRow(sqlite, 'expenditure_location', { kind: 'pdf' }, row)
 }
 
-/** origin の列は dbt の yml にあるものだけ入れる。 */
 export function insertOrigin(sqlite: Database, row: Record<string, string | number | null>) {
-  const names = new Set(TABLES.fiscal_origin!.columns.map((c) => c.name))
+  const names = new Set(SYNCED_TABLES.fiscal_origin!.columns.map((c) => c.name))
   const full = Object.entries({ jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', format: 'pdf', ...row }).filter(([k]) => names.has(k))
   sqlite
     .query(`INSERT INTO fiscal_origin (${full.map(([k]) => k).join(',')}) VALUES (${full.map(() => '?').join(',')})`)
     .run(...(full.map(([, v]) => v) as never[]))
 }
 
-/** 自治体マスタの1行。 */
 export function insertJurisdiction(sqlite: Database, row: { jurisdiction_code: string; name: string; prefecture_name?: string; official_url?: string }) {
   const prefecture_code = row.jurisdiction_code.slice(0, 2)
   sqlite
@@ -105,7 +89,6 @@ export function insertJurisdiction(sqlite: Database, row: { jurisdiction_code: s
     .run(row.jurisdiction_code, row.name, prefecture_code, row.prefecture_name ?? '東京都', `ocd-division/country:jp/prefecture:${prefecture_code}/city:${row.jurisdiction_code}`, row.official_url ?? null)
 }
 
-/** 歳出の根の1行と、出典との組。ID は行の中身から作る（一意であればよい）。 */
 export function insertCoverage(
   sqlite: Database,
   row: { jurisdiction_code: string; fiscal_year: number; document_kind: string; account_name: string; account_kind?: string; origin_id: string; amounts?: Record<string, number> }

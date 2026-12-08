@@ -1,5 +1,3 @@
-"""Document quirk: the account a transfer came from, printed by its code on the line above the words and amount
-(`０１項０２土木技術支援・人材育成センター費` / `から流用 13,281,000円`, 130001): one note, not an item numbered 01."""
 import re
 
 from ingestion.generic.layout import normalize

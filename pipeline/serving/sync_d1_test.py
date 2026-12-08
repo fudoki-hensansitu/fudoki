@@ -8,7 +8,6 @@ from serving.contract_test import migrated
 
 class LiteralTest(unittest.TestCase):
     def test_roundtrip_through_sqlite(self):
-        """escape が sqlite で元の値に戻る。引用符・改行・日本語・boolean。"""
         values = ["a'b", "''", 'x"y', 'line\nbreak', '款\\項;--', '', None, True, False, -5, 2**62]
         con = sqlite3.connect(':memory:')
         con.execute('create table t (v)')
@@ -74,7 +73,7 @@ class ByteLimitTest(unittest.TestCase):
             list(sync_d1.insert_statements('t', ['s'], iter([('x',), ('あ' * 40000,)])))
 
     def test_pack_counts_bytes(self):
-        batches = list(sync_d1.pack(iter(['あ' * 200_000] * 3)))  # 1文 600KB
+        batches = list(sync_d1.pack(iter(['あ' * 200_000] * 3)))
         self.assertEqual([len(b) for b in batches], [1, 1, 1])
 
 
@@ -106,7 +105,7 @@ class CompareTest(unittest.TestCase):
         want = [['a', 'x1', 10, 1], ['b', None, 20, 0]]
         got = [['b', '', 20, 0], ['c', 'x', 1, 1]]
         problems = sync_d1.compare_rows(self.names, 'pk', got, want)
-        self.assertEqual(len(problems), 3)  # a 欠け・b.sha（NULL と空文字）・c 余り
+        self.assertEqual(len(problems), 3)
         self.assertEqual(len(sync_d1.compare_rows(self.names, 'pk', got, want, limit=2)), 2)
 
     def test_bool_normalized(self):
@@ -115,7 +114,6 @@ class CompareTest(unittest.TestCase):
 
 class ScopeTest(unittest.TestCase):
     def test_condition_selects_same_rows_in_duckdb_and_sqlite(self):
-        """自治体コードの列を持つ表はその列で、持たない表は親の表の自治体で絞る。両者で同じ行を選ぶ。"""
         import duckdb
 
         origins = [('o1', '131202'), ('o2', '131091'), ("o'3", "13'x")]
@@ -135,12 +133,10 @@ class ScopeTest(unittest.TestCase):
         self.assertEqual(sorted(d.execute(sql).fetchall()), [('l1',), ('l4',)])
 
     def test_every_table_can_be_scoped(self):
-        """新しい表が自治体コードの列も親の表も持たなければ、ここで気づく。"""
         for name, spec in contract.load().items():
             sync_d1.scope_condition(name, [c['name'] for c in spec['columns']], ['131202'])
 
     def test_ranges_cover_all_keys_in_duckdb_and_sqlite(self):
-        """範囲は両端が開いていて、warehouse に無い主キーもどれかの範囲に入る。範囲の式は両者で同じ行を選ぶ。"""
         import duckdb
         from unittest import mock
 
@@ -190,12 +186,11 @@ class DiffRowsTest(unittest.TestCase):
 
 
 class FakeD1:
-    """sqlite3 を D1 の代わりにする。文の記録を残す。"""
 
     local = True
 
     def __init__(self):
-        self.con = migrated()  # 本番と同じく、表と索引は migration が作る
+        self.con = migrated()
         self.calls = 0
         self.log: list[str] = []
 
@@ -212,16 +207,13 @@ class FakeD1:
         return [list(r) for r in self.con.execute(f'select * from "{table}" order by "{key}"')]
 
     def writes(self):
-        """表への書き込み（写しの印の sync_state を除く）。"""
         return [s for s in self.log if s.startswith(('insert', 'delete', 'create', 'drop', 'alter')) and '"sync_state"' not in s]
 
     def ddl(self):
-        """表・索引の形を変える文。同期は書かない。"""
         return [s for s in self.log if s.startswith(('create', 'drop', 'alter')) and '"sync_state"' not in s]
 
 
 class SyncTest(unittest.TestCase):
-    """warehouse（DuckDB）から FakeD1 へ同期し、差分の同期が変わった行だけを書くことを確かめる。"""
 
     DUCK = {'string': 'varchar', 'integer': 'bigint', 'boolean': 'boolean', 'number': 'double'}
 
@@ -254,7 +246,6 @@ class SyncTest(unittest.TestCase):
             self.duck.execute(f'insert into main."{name}" values ({", ".join("?" for _ in names)})', [row[n] for n in names])
 
     def line(self, key, origin_id, code):
-        """科目の行（その位置の line_id は科目の subject_id）と、根の歳出・位置を warehouse に足す。"""
         expenditure = f'e{code}'
         if not self.duck.execute('select 1 from main."expenditure" where "expenditure_id" = ?', [expenditure]).fetchall():
             self.duck.execute('insert into main."expenditure" ("expenditure_id", "jurisdiction_code") values (?, ?)', [expenditure, code])
@@ -291,12 +282,11 @@ class SyncTest(unittest.TestCase):
         self.sync()
         self.assert_same()
         writes = self.d1.writes()
-        self.assertEqual(len(writes), 2, writes)  # delete 1文と insert 1文
+        self.assertEqual(len(writes), 2, writes)
         self.assertTrue(writes[0].startswith('delete from "project_year"'))
         self.assertEqual(writes[1].count('),(') + 1, 3)
 
     def test_rows_missing_in_d1_are_refilled(self):
-        """途中で止まった同期の続きも、D1 の今の中身と比べて埋まる。"""
         self.sync()
         self.d1.con.execute('delete from project_year where rowid % 3 = 0')
         self.d1.con.execute("insert into jurisdiction (jurisdiction_code) values ('zzz')")
@@ -304,7 +294,6 @@ class SyncTest(unittest.TestCase):
         self.assert_same()
 
     def test_column_difference_stops_before_writing(self):
-        """D1 の列が dbt の yml と違えば（migration を当てていない）、何も書かずに止める。"""
         self.sync()
         self.add('project_year', [f'{1:064x}'])
         self.d1.con.execute('alter table project_year add column extra text')
@@ -316,7 +305,6 @@ class SyncTest(unittest.TestCase):
             self.assertEqual(self.d1.writes(), [])
 
     def test_index_difference_does_not_stop(self):
-        """索引は migration が決めるので、yml と比べない。"""
         self.sync()
         self.d1.con.execute('drop index "project_year_project_id_fiscal_year"')
         self.add('project_year', [f'{1:064x}'])
@@ -333,7 +321,6 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.d1.ddl(), [])
 
     def test_jurisdiction_writes_only_that_jurisdiction(self):
-        """その自治体だけの warehouse から流しても、他の自治体の行（親で絞る表も）は消えない。"""
         def origin(key, code, title):
             self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code", "title") values (?, ?, ?)',
                               [key, code, title])
@@ -344,7 +331,6 @@ class SyncTest(unittest.TestCase):
         self.line('lb', 'b1', '000002')
         self.sync()
         before = {name: self.d1.rows(name, spec['primary_key']) for name, spec in self.tables.items()}
-        # 000002 だけを build し直した warehouse: 000001 の行は無く、000002 は1行変わり1行増え、位置が1行消える
         for name in self.tables:
             self.duck.execute(f'delete from main."{name}"')
         self.add('jurisdiction', ['000002'], value='changed')
@@ -353,14 +339,13 @@ class SyncTest(unittest.TestCase):
         self.line('lb2', 'b2', '000002')
         messages = self.sync(jurisdictions=['000002'])
         self.assertFalse([s for s in self.d1.writes() if s.startswith(('drop table "', 'alter table', 'create table'))], messages)
-        self.assertEqual(self.d1.rows('fiscal_origin', 'origin_id')[0], before['fiscal_origin'][0])  # a1
+        self.assertEqual(self.d1.rows('fiscal_origin', 'origin_id')[0], before['fiscal_origin'][0])
         self.assertEqual([r[0] for r in self.d1.rows('fiscal_origin', 'origin_id')], ['a1', 'b1', 'b2'])
         self.assertEqual([r[0] for r in self.d1.rows('expenditure_location', 'line_id')], ['la', 'lb2'])
         self.assertEqual([r[0] for r in self.d1.rows('jurisdiction', 'jurisdiction_code')], ['000000', '000001', '000002'])
         self.assertEqual(self.d1.rows('project_year', 'project_year_id'), before['project_year'])
 
     def test_only_listed_tables_are_synced(self):
-        """--table で絞った同期は、その表だけを書き、ほかの表の D1 の行には触れない。"""
         self.sync()
         before = {name: self.d1.rows(name, spec['primary_key']) for name, spec in self.tables.items()}
         self.add('jurisdiction', ['000009'], value='new')
@@ -376,7 +361,6 @@ class SyncTest(unittest.TestCase):
                 self.assertEqual(self.d1.rows(name, self.tables[name]['primary_key']), before[name], name)
 
     def test_jurisdiction_sends_no_subquery_to_d1(self):
-        """自治体で絞った同期は、親の表で絞る表も D1 には値を並べて読み、副問い合わせを投げない（63自治体で CPU の上限を超えた）。"""
         self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code") values (\'o1\', \'000001\'), (\'o2\', \'000002\')')
         self.line('l1', 'o1', '000001')
         self.line('l2', 'o2', '000002')
@@ -388,7 +372,6 @@ class SyncTest(unittest.TestCase):
         self.duck.execute('update main."expenditure_location" set "kind" = \'csv\' where "line_id" = \'l2\'')
         messages = self.sync(jurisdictions=['000001'])
         self.assertFalse([s for s in self.d1.log if 'select' in s.split('from', 1)[-1]], messages)
-        # 000001 の位置は消え、000002 の位置（同期の外）は書き換わらない。事業の年度は 000001 の事業に移った行だけ書く
         self.assertEqual([r[0] for r in self.d1.rows('expenditure_location', 'line_id')], ['l2'])
         self.assertEqual(self.d1.rows('expenditure_location', 'line_id')[0][2], 'pdf')
         moved = self.duck.execute('select count(*) from main."project_year" where "project_id" = \'p1\'').fetchone()[0]
@@ -402,7 +385,6 @@ class SyncTest(unittest.TestCase):
         self.assertTrue(any(m.startswith('evaluation:') for m in messages), messages)
 
     def test_deletes_children_before_parents(self):
-        """親の行を消す前に子の行を消す。途中で止まっても、親の消えた子の行が残らない。"""
         self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code") values (\'o1\', \'000001\')')
         self.line('l1', 'o1', '000001')
         self.sync()
@@ -418,7 +400,6 @@ class SyncTest(unittest.TestCase):
 
 
 class SnapshotSyncTest(SyncTest):
-    """写しと比べる同期。写しの印が D1 と合うときだけ写しを使い、D1 を全行は読まない。"""
 
     def setUp(self):
         import duckdb
@@ -452,7 +433,6 @@ class SnapshotSyncTest(SyncTest):
         return messages
 
     def range_reads(self, table):
-        """D1 の表を主キーの範囲で読んだ文（写しを使わずに比べた印）。"""
         return [s for s in self.d1.log if s.startswith('select') and f'from "{table}" where' in s and ' in (' not in s]
 
     def assert_snapshot_matches_d1(self):
@@ -483,7 +463,6 @@ class SnapshotSyncTest(SyncTest):
         self.assertEqual(self.range_reads('project_year'), [])
 
     def test_sync_without_snapshot_invalidates_it(self):
-        """写しを持たない同期の後は印が合わないので、D1 を読んで比べ、D1 だけの変更も埋める。"""
         self.sync_snapshot()
         self.d1.con.execute('delete from project_year where rowid % 3 = 0')
         self.sync()
@@ -507,7 +486,6 @@ class SnapshotSyncTest(SyncTest):
         self.assert_same()
 
     def test_sync_failing_before_writes_keeps_token(self):
-        """差分を出す途中で落ちた同期（D1 に書いていない）は印を消さず、次の同期も写しを使う。"""
         self.sync_snapshot()
         self.add('project_year', [f'{1:064x}'])
         from unittest import mock
@@ -515,7 +493,7 @@ class SnapshotSyncTest(SyncTest):
         with mock.patch.object(sync_d1, 'snapshot_diff', side_effect=RuntimeError('D1 CPU')):
             with self.assertRaises(RuntimeError):
                 self.sync_snapshot()
-        self.duck.close()  # 落ちた回は写しを attach したまま
+        self.duck.close()
         self.duck = duckdb.connect(str(self.warehouse))
         self.assertEqual(self.d1.con.execute('select count(*) from sync_state').fetchone()[0], 1)
         messages = self.sync_snapshot()
@@ -523,7 +501,6 @@ class SnapshotSyncTest(SyncTest):
         self.assert_same()
 
     def test_jurisdiction_sync_keeps_snapshot_complete(self):
-        """自治体を絞った同期の後も、写しは他の自治体の行を持ったまま D1 と同じになり、次の同期で使える。"""
         self.duck.execute('insert into main."fiscal_origin" ("origin_id", "jurisdiction_code", "title") values (\'a1\', \'000001\', \'x\'), (\'b1\', \'000002\', \'x\')')
         self.duck.execute('insert into main."expenditure_location" ("line_id", "origin_id", "kind") values (\'la\', \'a1\', \'pdf\'), (\'lb\', \'b1\', \'pdf\')')
         self.sync_snapshot()
@@ -538,7 +515,6 @@ class SnapshotSyncTest(SyncTest):
         self.assert_snapshot_matches_d1()
 
     def test_row_moving_into_scope_replaces_snapshot_row(self):
-        """主キーが自治体をまたいで付き直した行（同じ PDF の頁など）は、写しにも1行だけ残り、次の全件の同期で戻る。"""
         def page(code):
             self.duck.execute('delete from main."source_page_text" where "page_id" = \'p1\'')
             self.duck.execute('insert into main."source_page_text" ("page_id", "jurisdiction_code") values (\'p1\', ?)', [code])
@@ -553,7 +529,7 @@ class SnapshotSyncTest(SyncTest):
 
     def test_verify_all_reads_d1(self):
         self.sync_snapshot()
-        self.d1.con.execute('delete from project_year where rowid % 4 = 0')  # 印を残したまま D1 だけが変わった
+        self.d1.con.execute('delete from project_year where rowid % 4 = 0')
         messages = self.sync_snapshot(verify_all=True)
         self.assertFalse([m for m in messages if '写しと比べた' in m], messages)
         self.assert_same()
@@ -562,7 +538,6 @@ class SnapshotSyncTest(SyncTest):
 
 class MainTest(unittest.TestCase):
     def test_arguments_parse(self):
-        # 引数の既定値が消えた名前を指すと、本番の同期が build の後に落ちる（#1153 で contract.WAREHOUSE を失った）
         with self.assertRaises(SystemExit) as raised, unittest.mock.patch('sys.argv', ['sync_d1', '--help']), \
                 unittest.mock.patch('sys.stdout'):
             sync_d1.main()

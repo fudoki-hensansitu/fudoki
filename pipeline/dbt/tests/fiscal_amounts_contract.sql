@@ -1,5 +1,3 @@
--- Check every printed amount, including columns excluded from execution totals.
--- The dictionary lookup follows the row's own document kind, mirroring intermediate.
 select a.source_table_key, a.node_key, a.header_path, a.unit_text
 from {{ ref('stg_fiscal__amounts') }} a
 join {{ ref('stg_fiscal__nodes') }} n using (source_table_key, node_key)
@@ -18,7 +16,5 @@ where a.unit_text is null or a.unit_text not in ('円', '千円')
                where coalesce(m.document_kind, '') in ('', t.document_kind)
                  and {{ trim_cell('m.header') }} = n.axis_header
            ))
-       -- A trailing Japanese-era year/period word names no current-year phase
-       -- (shared/fiscal_year_notation macro, kept after inheritance).
        or {{ fiscal_year_notation("split_part(a.header_path, '/', -1)") }}
    )

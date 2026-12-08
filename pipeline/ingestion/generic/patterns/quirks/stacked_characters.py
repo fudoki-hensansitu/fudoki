@@ -1,16 +1,10 @@
-"""Document quirk: OCR reads the letter-spaced characters of lines printed one under another, at the same place in each
-line, as one upright reading (足立区 R5 当初予算の節 `7 報 償 費` `8 旅 費` `10 需 用 費` …, the last characters
-`費` `費` `費` `費` `料` read top to bottom as `費費費費料`). A reading of two or more words of one character each,
-whose words stand one under another in one column and whose box is taller than twice its width, is read again as one
-reading per word, at the word's own box; the new readings are `<id>:c<n>`, top first. A reading a fuller re-read
-superseded stays as it is. Read by `scan.read_pages`."""
 from ingestion.lib.ocr_ink import superseded
 
 SCOPE = 'document'
 OPTIONS = {'const': True}
 
-OVERLAP = 0.6  # the share of the narrower word's width two words of one column overlap at least
-REACH = 0.3    # the share of the shorter word's height a word may reach into the one above it
+OVERLAP = 0.6
+REACH = 0.3
 
 
 def _column(words: list[dict]) -> bool:

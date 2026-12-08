@@ -5,7 +5,6 @@ import { insertOrigin, testDb } from './testing'
 import { RevenueOutput } from './revenue/usecase'
 import { callWebOp } from './web-ops'
 
-// 歳入の根・款・区分（get_revenue）。款の和が総額で、区分は款の名前で辞書を引く
 let db: Db
 let sqlite: Database
 const call = async (input: Record<string, unknown>) => {
@@ -83,7 +82,6 @@ describe('歳入（get_revenue）', () => {
   })
 })
 
-// 歳入の科目・内訳の検索と行の取得（search_revenue_subjects・search_revenue_details・get_revenue_line）。歳出の科目・内訳と同じ形
 describe('歳入の科目・内訳（search_revenue_subjects・search_revenue_details・get_revenue_line）', () => {
   const op = async (name: string, input: Record<string, unknown>) => (await callWebOp({ DB: db } as never, name, input)) as { ok: boolean; value?: any; status?: number }
   const KAN = 'a'.repeat(64)

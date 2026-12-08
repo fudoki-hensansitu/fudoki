@@ -1,19 +1,3 @@
-"""One ruled table among others on the same pages, found by the title printed over it (小笠原村の決算資料「表15 歳出款別決算額」).
-
-The pages print several tables one under another (`表14 村税徴収実績の推移`, then `表15 歳出款別決算額`) and the table
-goes on over the next page, over a frame of its own, with the next table under it. `header.section` names the table:
-
-- `title`: the title the table prints (`表15`). On a page that prints it, the section runs from the title down to
-  the first line below the table that no vertical rule crosses (or to the foot of the page);
-- `continued`: the pages that go on with the table and print no title. Their section runs from the top of the page
-  to the same first line below the first ruled table.
-- `table`: which ruled table of the `continued` pages (they print no title) is the one (1 by default). A facing page that goes on
-  with a lower table (歳入 over 歳出 in the 款別一覧表) names `table: 2`; its section runs from the end of the
-  table before to the first line below the table.
-
-The rest of the page is no part of the table (its words and rules stay out of the frame). A page of the scope that is
-neither named in `continued` nor prints the title is an error: the declaration must name every page.
-"""
 from ingestion.generic import layout
 from ingestion.generic.layout import lines, normalize, text
 from ingestion.generic.observe import Page
@@ -56,8 +40,6 @@ def read(pages, *, header=None, **options):
     cut = [section(page, declared['title'], declared.get('continued', []), declared.get('table', 1))
            for page in pages]
     pages = layout.logical_pages(cut, header=header, **options)
-    # The table's pages print no open heading again: a 款 at the top of a page is a new one, even when its name is a
-    # character from the one before (民生費 / 衛生費).
     for logical in pages:
         logical.reprints = False
     return pages

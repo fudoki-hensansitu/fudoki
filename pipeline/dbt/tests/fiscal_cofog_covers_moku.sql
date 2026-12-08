@@ -1,4 +1,3 @@
--- 決算と当初予算の目を見る（int_fiscal__nodes は両方の PDF の木を持つ）。
 {{ config(severity='error') }}
 select n.node_id from {{ ref('int_fiscal__nodes') }} n
 left join {{ ref('int_fiscal__settlement_expenditure_cofog') }} c using (node_id, document_kind)

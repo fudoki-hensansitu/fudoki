@@ -18,7 +18,7 @@ NOTE_COLS = ['款_備考', '項_備考', '目_備考', '備考']
 AMOUNT_LEFT = [('当初予算額', 'initial'), ('補正予算額', 'amendment'), ('継続費及び繰越事業費繰越額', 'prior'), ('予備費支出及び流用増減', 'transfer'), ('計', 'total')]
 AMOUNT_RIGHT = [('支出済額', 'executed'), ('継続費逓次繰越', 'carry_continuing'), ('繰越明許費', 'carry_authorized'), ('事故繰越し', 'carry_accident'), ('不用額', 'unused')]
 LEAF_AMOUNT = [('金額', 'total')] + AMOUNT_RIGHT
-TOL = 1.0  # left/right page baselines differ by <=0.48pt
+TOL = 1.0
 
 
 def norm(s: str) -> str:
@@ -53,7 +53,6 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
     def issue(kind, detail):
         issues.append(dict(kind=kind, **detail))
 
-    # --- structural ---
     if len(rows) != 531:
         issue('row-count', dict(actual=len(rows), expected=531))
     leaf_seen = {}
@@ -72,7 +71,6 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
     leaf_nodes = {tuple(n['path']): n for n in o['nodes'] if n['level'] == 3}
     actual = {}
 
-    # --- parent repetition must be identical on every leaf under the same parent ---
     for level in range(3):
         groups = {}
         for r in rows:
@@ -81,7 +79,6 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
             if len({json.dumps(s, ensure_ascii=False, sort_keys=True) for s in sets}) != 1:
                 issue('inconsistent-parent-repetition', dict(level=level, path=list(key)))
 
-    # --- leaf value read-back vs observed nodes ---
     for n in o['nodes']:
         if n['level'] != 3:
             continue
@@ -115,7 +112,6 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
         if p not in leaf_nodes:
             issue('extra-leaf-path', dict(path=list(p)))
 
-    # --- parent values read-back vs observed nodes ---
     for level in range(3):
         name = LEVELS[level]
         for n in o['nodes']:
@@ -151,14 +147,10 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
         if r['款_番号'] is None or (r['款_名称'] and '歳出合計' in norm(r['款_名称'])):
             issue('grand-total-in-raw', dict(row=i))
 
-    # --- control sums ---
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from hierarchy import reconcile, number  # noqa: E402
+    from hierarchy import reconcile, number
     checks += reconcile(o, actual)
 
-    # The printed 歳出合計 control row is not a raw leaf by design. Its absence is
-    # not a pending verification: every printed amount of that row is checked via
-    # the 款 sum (款-to-grand) and the independently printed summary row.
     grand_fields_matched = {c['field'] for c in checks if c['kind'] == '款-to-grand' and c['status'] == 'match'}
     for c in checks:
         if c['status'] == 'pending' and c['path'] == []:
@@ -169,15 +161,6 @@ def validate(origin: Path, notes: Path, parquet: Path, out: Path):
             elif c['kind'] == 'summary-to-detail':
                 c.update(status='pending', reason='Control field not covered by 款-to-grand')
 
-    # --- remark cells ---
-    # A ruled cell's owner is the shallowest node path it vertically spans; the cell
-    # is one remark scoped to that node's block. Home cell of a node path = the cell
-    # whose span covers it (cells partition each right page). A printed line of cell C
-    # placed in a column whose owner node lives in a different cell is attributed to
-    # the home cell of that owner node, so identical text printed in two cells does
-    # not cross-charge. For cell C a line is wrong when it lands in a column deeper
-    # than C's owner level (fabricated affiliation), under a different owner subtree,
-    # or never reaches C's owner column.
     home = {}
     for cell in note_cells:
         for p in cell['paths']:

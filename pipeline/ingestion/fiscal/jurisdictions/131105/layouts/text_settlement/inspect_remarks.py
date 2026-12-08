@@ -29,7 +29,6 @@ def observe(pdf,origin,out):
         nodes=[n for n in source['nodes'] if n['kind']=='detail' and n['page']==page]
         nodes += [dict(t,path=[]) for t in source['totals'] if t['kind']=='detail' and t['page']==page]
         if len(finance)!=len(nodes) or any(text!=n['amounts']['executed'] for (_,text),n in zip(finance,nodes)):raise ValueError(('Independent finance anchors differ',page,finance,len(nodes)))
-        # Full-width black strokes in the empty parts of the remarks column are printed cell borders.
         pgm=subprocess.check_output(['pdftoppm','-gray','-r','144','-f',str(page),'-l',str(page),'-singlefile',str(pdf)])
         m=re.match(rb'P5\s+(\d+)\s+(\d+)\s+255\s',pgm);width,height=map(int,m.groups());pixels=pgm[m.end():]
         hits=[]
@@ -51,7 +50,6 @@ def observe(pdf,origin,out):
             selected=[w for w in note_words if edges[cell]<float(w.attrib['yMin'])<edges[cell+1]]
             lines=grouped(selected)
             if lines:
-                # In the last reserve cell the note spans beside the printed grand total. The cell starts at the reserve's own row.
                 remarks.append(dict(page=page,path=owners[0]['path'],text='\n'.join(text for _,text in lines),cell=[edges[cell],edges[cell+1]],financial_rows=len(owners)))
     result=dict(sha256=source['sha256'],engine='pdftoppm 144 dpi grayscale printed borders + independent source-path order + pdftotext remarks words',remarks=remarks,borders=borders)
     (out/'remarks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'remarks':len(remarks),'pages':len(borders),'multi_row_cells':[r for r in remarks if r['financial_rows']>1]},ensure_ascii=False))

@@ -1,5 +1,3 @@
-"""ダウンロード失敗が次のロゴ生成を妨げないことを確認する。"""
-
 import hashlib
 import io
 import json

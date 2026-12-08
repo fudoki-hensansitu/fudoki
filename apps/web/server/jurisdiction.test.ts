@@ -32,7 +32,6 @@ const CHILDREN: Record<string, Record<string, Row[]>> = {
   [id(11)]: { 節: [node({ node_id: id(30), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '扶助費', amount_yen: 250, fiscal_year: 2025 }), node({ node_id: id(31), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '委託料', amount_yen: 50, fiscal_year: 2025 })] },
 }
 
-/** 試験の行（旧来の木の形）を、科目の表・内訳の表の行にする。内訳の親は科目（depth 1）、備考の欄は事業として返す */
 const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, subject_id: node_id, parent_subject_id: parent_node_id, level: node_kind })
 const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? '事業' : axis, depth: 1 })
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
@@ -50,7 +49,6 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
       { jurisdiction_code: '130001', name: '東京都', prefecture_name: '東京都', official_url: null },
     ]
     const expenditures = [2024, 2025].map((fiscal_year) => ({ jurisdiction_code: code, fiscal_year, document_kind: 'settlement', account_name: '一般会計' }))
-    // 公開 REST と同じ絞り込み（コード・都道府県・自治体）と頁送り（token は次の位置）だけを真似る
     const q = url.searchParams
     const page = <T,>(key: string, hits: T[]) => {
       const size = Number(q.get('page_size') ?? 100)
@@ -88,7 +86,6 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
   } }
 }
 const API = fixtureApi()
-/** 試験の api（公開の REST と同じ形の偽物）を、内部の RPC の代わりの口（restRpc）で繋ぐ */
 const web = (f: { fetch(req: Request): Promise<Response> }): Pick<Env, 'WEB'> => ({ WEB: restRpc((req) => f.fetch(req)) })
 const env: Env = { ...web(API), VIEW_RATE_LIMIT: { limit: async () => ({ success: true }) } }
 const get = (path: string, e: Env = env) => fetchRoute(new Request(`https://fudoki.dev${path}`), e)
@@ -142,19 +139,15 @@ describe('お金の流れ', () => {
       node({ node_id: id(32), parent_node_id: id(20), node_kind: '目', name: '保育費', amount_yen: 70, fiscal_year: 2025, kan_name: '子ども教育費', kou_name: '子ども費', cofog_code: '10' }),
     ] })) }
     const flows = await loadCofogFlow(cofog, '132012', 2025, 'moku')
-    // 予算・決算のタブは款 → 項 → 目の流れと、木に入らない目（試験の表の親の無い目）から画面で組み直す。サーバーで組んだものと同じになる
     const shape = (fs: typeof flows) => fs.map((f) => [f.kan, f.kou.map((k) => [k.name, k.yen, k.moku.map((m) => m.name)])])
     const parts = await loadFlowParts(cofog, '132012', 2025, 'moku')
     expect(parts.loose.length).toBeGreaterThan(0)
     expect(shape(cofogFlowOfDrills(parts.drills, parts.loose))).toEqual(shape(flows))
-    // 款（子ども教育費）は使わず、COFOG の名前で分ける
     const social = flows.find((f) => f.kan.id === 'cofog-10')!
     expect(social.kan).toMatchObject({ name: '福祉・子育て', yen: 70, amountMissing: true })
-    // 未分類は金額が大きくても最後
     expect(social.kou.map((k) => k.name)).toEqual(['家族及び児童', '未分類'])
     expect(social.kou[0]).toMatchObject({ yen: 0, amountMissing: true })
     expect(flows.find((f) => f.kan.id === 'cofog-09')!.kou[0]).toMatchObject({ name: '就学前教育及び初等教育', yen: 50, moku: [{ name: '学校費' }] })
-    // COFOG の付かない目は「その他」に入り、最後に置く
     expect(flows.at(-1)!.kan.id).toBe('cofog-none')
     expect(flows.at(-1)!.kan.amountMissing).toBeUndefined()
   })
@@ -166,18 +159,14 @@ describe('自治体の検索（/api/jurisdictions）', () => {
     expect(hits.entries.map((h) => [h.name, h.path])).toEqual([['中野区', '/tokyo/nakano']])
     expect(hits.next).toBeNull()
     expect(await (await get('/api/jurisdictions?name=存在しない')).json()).toEqual({ entries: [], next: null })
-    // 続きの印は読んだ件数（決算の収録のある自治体は1件だけなので、1件目より後には無い）
     expect(await (await get('/api/jurisdictions?name=&cursor=1')).json()).toEqual({ entries: [], next: null })
-    // 続きの印は数だけを通す
     expect((await get('/api/jurisdictions?name=中野&cursor=a%2Fb')).status).toBe(400)
     expect((await get('/api/jurisdictions?name=中野&cursor=p1')).status).toBe(400)
     expect((await get(`/api/jurisdictions?name=中野&cursor=${'a'.repeat(513)}`)).status).toBe(400)
-    // うちのまちの名前はコードで引く。決算の収録の無い自治体は返さない
     expect(((await (await get('/api/jurisdictions?code=131148')).json()) as { name: string }[]).map((h) => h.name)).toEqual(['中野区'])
     expect(await (await get('/api/jurisdictions?code=131016')).json()).toEqual([])
     expect((await get('/api/jurisdictions?code=nakano')).status).toBe(400)
     expect((await get(`/api/jurisdictions?name=${'あ'.repeat(51)}`)).status).toBe(400)
-    // 前の応答（配列）を返していた ?q= は受けない（ブラウザに残った前の応答と URL を分ける）
     expect((await get('/api/jurisdictions?q=中野')).status).toBe(400)
     expect((await get('/api/jurisdictions?name=中野', web(API))).status).toBe(503)
   })

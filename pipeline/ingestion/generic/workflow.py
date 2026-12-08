@@ -24,7 +24,6 @@ def selections(workflow: dict) -> dict[tuple[str, str], str]:
 
 
 def quirk_names(workflow: dict) -> list[str]:
-    """The quirks a layered workflow selects, for the document and for each breakdown axis."""
     names = list(workflow.get('quirks', {}))
     for value in workflow['hierarchy']['breakdown'].values():
         names.extend(value.get('quirks', {}))
@@ -32,8 +31,6 @@ def quirk_names(workflow: dict) -> list[str]:
 
 
 def validate_quirks(workflow: dict) -> None:
-    """Each selected quirk is used where its module says it applies (`SCOPE`: the document or an axis) with a value
-    its module's `OPTIONS` schema accepts."""
     scoped = [('document', name, value) for name, value in workflow.get('quirks', {}).items()]
     scoped += [('axis', name, value) for axis in workflow['hierarchy']['breakdown'].values()
                for name, value in axis.get('quirks', {}).items()]
@@ -111,10 +108,6 @@ def build_reading(logicals, document_kind='settlement', judge=None, layout=None,
 
 
 def fourth_level_axis(nodes: list[dict], axis: str) -> None:
-    """The workflow's `hierarchy.subject.fourth_level_axis`: the subject column prints a level below 目 in its
-    staircase (133086's 事業 `(01)一般管理費` under the 目 `01 一般管理費`). The subject axis holds 款・項・目
-    only, so the items one level below 目 are a breakdown of the 目 on an axis of their own, at its depth 1.
-    They keep their parent, their key and their amounts; their own items keep theirs."""
     subject = {n['axis_header'] for n in nodes if n['level_header'] == '款'}
     for node in nodes:
         if node['axis_header'] in subject and node['depth'] == 4:

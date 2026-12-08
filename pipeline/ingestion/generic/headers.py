@@ -1,30 +1,3 @@
-"""Amount headings as the shared dictionary knows them.
-
-The builder keeps the heading path as it is printed (`予算現額／節／金額`, `支出済額(B)`, a column whose
-stacked kinds the text layer joined: `翌年度繰越額継続費逓次繰越繰越明許費事故繰越し`). The amount contract
-(`dbt/tests/fiscal_amounts_contract.sql`) wants the path, or its last segment, to be a heading of
-`shared/fiscal_amount_map.csv`. A path that fails it is brought to the heading it prints, by rules that
-read the printed words only:
-
-1. the symbols a heading carries (`(A)`, the unit of its column `(千円)`, `(B)-(C)`, `(逓)`, the minus mark of `流用増△減`, the rate it carries `(執行率%)`) are not part of the heading;
-2. the longest suffix of two or more segments the dictionary knows (`予算現額／節／金額` → `節／金額`), or,
-   for a bare `金額` column, the axis of the item it belongs to (`節／金額`);
-3. the headings a cell prints joined together (`継続費逓次繰越繰越明許費事故繰越し`) are one column of those
-   kinds: the heading of the group above it when there is one, the first of them otherwise;
-4. `…との比較` is `比較`; a column whose last segment the dictionary knows is that segment; a path whose
-   last segment is none but whose first segments are a heading is that heading.
-
-5. a column heading printed in a narrow cell, one character or two to a line, comes out of the text layer
-   with its characters in the order of the cells (`不額／用`, `翌年度越額／繰／越／繰明／許／費`): when the
-   characters of the whole path, taken together, are exactly the characters of one known heading or of two,
-   the path is that heading (`不用額`, `翌年度繰越額／繰越明許費`). The match is on the characters as a set
-   with their counts; it is tried last, and only for a path that none of the rules above reads. Where the
-   layout setting `header.kind_by_characters` is set, before a path falls back to its first segments
-   (rule 4), its last segment alone is matched so: a stacked kind whose two lines were read across
-   (`翌年度繰越額／継逓繰続費次越`) is that kind, not its group.
-
-A path that the dictionary already knows (or whose last segment it knows) is never touched.
-"""
 from __future__ import annotations
 
 from ingestion.generic.patterns import load as load_pattern
@@ -41,7 +14,6 @@ def clean(segment: str) -> str:
 
 
 def parse(text: str, known: set[str]) -> list[str] | None:
-    """The known headings a text is made of, joined (`繰越明許費事故繰越し`), or None."""
     if not text:
         return []
     for end in range(len(text), 0, -1):
@@ -59,8 +31,6 @@ def _letters(heading: str) -> tuple:
 
 @lru_cache(maxsize=256)
 def by_characters(path: str, known: frozenset[str]) -> str | None:
-    """The known heading (or two joined) whose characters, counted, are the path's. The path's own
-    separators fall away. One whole heading precedes pairs; an ambiguous decomposition is unreadable."""
     wanted = _letters(path)
     if sum(count for _, count in wanted) < 2:
         return None
@@ -81,7 +51,6 @@ def by_characters(path: str, known: frozenset[str]) -> str | None:
                 pairs.add(tuple(sorted((first, second), key=lambda h: (-len(h), h))))
     if len(pairs) != 1:
         return None
-    # The group heading is the one whose characters start the path.
     first, second = next(iter(pairs))
     text = path.replace(SEPARATOR, '')
     where = lambda h: min(text.find(c) for c in set(h) if c in text)
@@ -103,8 +72,6 @@ def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: 
         suffix = SEPARATOR.join(segments[start:])
         if suffix in known:
             return suffix
-    # A heading whose first line is read as a group over the whole heading (小平市 R5 決算 p20:
-    # `予算現額／継続費及び繰越／継続費及び繰越事業費繰越財源充当額`): the group is that line, not a level.
     for start in range(1, len(segments) - 1):
         merged = SEPARATOR.join([*segments[:start], segments[-1]])
         if segments[-1].startswith(segments[start]) and merged in known:
@@ -122,9 +89,6 @@ def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: 
             return SEPARATOR.join([*segments[:index], parts[0]])
     if segments[-1].endswith('比較') and '比較' in known:
         return '比較'
-    # A stacked kind under its group, its two printed lines read across (`翌年度繰越額／継逓繰続費次越`, 281000):
-    # the last segment's characters are one known heading, which a fall back to the group would lose.
-    # Only where the layout setting `header.kind_by_characters` says the document prints its kinds so.
     found = load_pattern("headers", pattern or ("characters" if kind_by_characters else "standard")).kind(segments, known)
     if found is not None:
         return found
@@ -137,10 +101,6 @@ def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: 
 
 
 def dictionary_header(header: str, document_kind: str) -> str:
-    """The longest suffix of a printed header path that the shared dictionary knows.
-
-    Only for checking: the stored `header_path` keeps every printed level.
-    """
     from ingestion.lib.node_tables import phase_dictionary
     parts = header.split('／')
     known = {label for kind, label in phase_dictionary() if kind in ('', document_kind)}

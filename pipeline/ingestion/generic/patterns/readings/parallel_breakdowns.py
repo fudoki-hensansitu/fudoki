@@ -116,8 +116,6 @@ class Reader(Reading):
         return '\n'.join(result) or None
 
     def row_words(self, words, y):
-        """Words of one printed row; shifted glyphs (△/0) sit up to ~4.2pt off the line
-        (a printed 0 can reach the text layer as an 'o' raised above the baseline)."""
         return [w for w in words
                 if y - (4.6 if w['text'] in self.SHIFTED_GLYPHS else 2.2) <= w['yMin'] < y + 3.2]
 
@@ -125,12 +123,6 @@ class Reader(Reading):
         return [[w['xMin'], w['yMin'], w['xMax'], w['yMax']] for w in words]
 
     def positioned_amounts(self, keys, texts, owners, page):
-        """Amount texts with their own printed positions, keyed per amount column.
-
-        Every key is emitted so rows stay homogeneous; absent amounts keep NULL
-        positions and create no amount row. A printed amount without its words
-        is a converter bug, never a silent NULL.
-        """
         record = {}
         for key, value in zip(keys, texts):
             record[key] = value
@@ -144,11 +136,6 @@ class Reader(Reading):
         return record
 
     def band_amounts(self, row, bands, anomalies=None):
-        """Assign each amount token to its band by the token's center x, then
-        join the band's tokens left to right. Tokens split one glyph per word.
-        A △ sign (text layer '•') sits a few points left of its digits and can
-        drift into the previous band: it takes the band of the next token.
-        Returns (texts, owners) per band; owners keep the printed word boxes."""
         ordered = sorted(row, key=lambda w: w['xMin'])
         values = [[] for _ in bands]
         for index, w in enumerate(ordered):
@@ -170,8 +157,6 @@ class Reader(Reading):
                 continue
             value = ''.join(self.rule('normalize')(self.DIGIT_FIX.get(w['text'], w['text'])) for w in tokens)
             if not self.AMOUNT.fullmatch(value):
-                # A printed literal instead of an amount (e.g. 繰越明許費 in the
-                # 翌年度繰越額 column): keep it verbatim and flag it.
                 if anomalies is not None:
                     anomalies.append({'issue': 'literal value in amount column',
                                       'value': value})
@@ -194,9 +179,6 @@ class Reader(Reading):
         owners = dict(zip(self.EXECUTED, band_owners))
         result = dict(zip(self.EXECUTED, texts))
         result['翌年度繰越額_区分'] = None
-        # 繰越明許費 rows print the label on the row and the carried amount on a
-        # sub-line ~12pt below it, inside the same column band. The printed literal
-        # is preserved as the carryover kind, not folded into the amount.
         carryover = result['翌年度繰越額']
         if carryover is not None and not self.AMOUNT.fullmatch(carryover):
             result['翌年度繰越額_区分'] = carryover
@@ -204,7 +186,6 @@ class Reader(Reading):
             owners['翌年度繰越額'] = []
             sub = [w for w in words if self.EXEC_BANDS[1][0] <= w['xMin'] < self.EXEC_BANDS[1][1] + 4
                    and y + 6 <= w['yMin'] < y + 22]
-            # The sub-line must not itself carry another carryover label.
             if not any('繰越' in w['text'] for w in words
                        if y + 6 <= w['yMin'] < y + 22):
                 value = self.amount_text(sub)
@@ -219,8 +200,6 @@ class Reader(Reading):
         labels = [w for w in row if w['xMin'] < self.SUBJ_BANDS[0][0]]
         joined = ''.join(w['text'] for w in labels)
         if joined.startswith('歳出') and '計' in joined:
-            # The 合 glyph splits into misencoded strokes in the text layer.
-            # Keep the observed total's known printed caption in coverage too.
             for index, word in enumerate(labels):
                 word['coverage_text'] = '歳出合計' if index == 0 else ''
             near = self.row_words(words, y)
@@ -230,9 +209,6 @@ class Reader(Reading):
                              **self.positioned_amounts(self.EXECUTED, [exec_texts[k] for k in self.EXECUTED],
                                                   exec_owners, page),
                              '翌年度繰越額_区分': exec_texts['翌年度繰越額_区分']}
-        # The marker is the leftmost label word that reads as a number. A parent's
-        # wrapped name tail can sit further left on the same baseline (and a
-        # printed '1' can reach the text layer as 'l'/'I').
         digits = [w for w in labels
                   if self.NUMBER.match(self.DIGIT_FIX.get(w['text'], w['text']))]
         if not digits:
@@ -242,8 +218,6 @@ class Reader(Reading):
         level = '款' if marker['xMin'] < 60 else '項' if marker['xMin'] < 140 else '目'
         name_words = [w for w in words if marker['xMin'] + .2 <= w['xMin'] and w['xMax'] <= 217
                       and y - 7.5 <= w['yMin'] < name_high and w is not marker]
-        # A name tail sharing the next row's baseline stays left of that row's
-        # own marker; recover it into this record's name.
         if next_row is not None:
             next_labels = [w for w in next_row if w['xMin'] < self.SUBJ_BANDS[0][0]]
             next_marker = next((w for w in sorted(next_labels, key=lambda w: w['xMin'])
@@ -287,13 +261,9 @@ class Reader(Reading):
         return value if self.AMOUNT.fullmatch(value) else None
 
     def split_row(self, row):
-        """The printed amount is the contiguous run of digit-like tokens at the
-        row's right edge; names may carry digits mid-row (号・条 numbers)."""
         amounts = []
         next_x = None
         for w in reversed(row):
-            # Stray digits can sit far left of an amount (e.g. a misprinted '1'
-            # 40pt ahead of '22,612,264'); amount digits pack within ~5pt.
             if (w['text'] and all(ch in self.AMOUNT_CHARS for ch in w['text'])
                     and (next_x is None or next_x - w['xMax'] <= 8)):
                 amounts.insert(0, w)
@@ -305,9 +275,6 @@ class Reader(Reading):
         return row[:len(row) - len(amounts)], amounts
 
     def is_breakdown(self, cell):
-        """A ruled cell is a breakdown when it holds numbered/heading items or
-        repeated name+amount rows; remark cells carry free text only. Lines that
-        read as dates/resolution references never count as items."""
         headings = numbered = pairs = 0
         for index, (page, row) in enumerate(cell['rows']):
             names, amounts = self.split_row(row)
@@ -324,10 +291,6 @@ class Reader(Reading):
         return headings > 0 or numbered > 0 or pairs >= 2
 
     def retained_remark_words(self, page_rows, adopted_words):
-        """Printed words of a remark cell kept only as 備考 text.
-
-        The leading lines that name no annotation kind, minus the words an
-        item adopted as its name or amount (or merged into one)."""
         lines = [[(page, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text']) for w in row]
                  for page, row in page_rows]
         adopted = [(w['xMin'] - .5, w['yMin'] - .5, w['xMax'] + .5, w['yMax'] + .5) for w in adopted_words]
@@ -336,14 +299,12 @@ class Reader(Reading):
                            for b in adopted)]
 
     def parse_breakdown(self, cell, anomalies):
-        """Parse one breakdown stream into the item tree; returns (items, remarks).
-        cell['rows'] are (page, words) pairs so items keep their own print page."""
         stack = []
         items = []
         remarks = []
-        open_item = None    # deepest item still waiting for its amount
+        open_item = None
         saw_item = False
-        carry = None        # lone glyph ending a name row (a misencoded 】 read as 1); never an amount digit
+        carry = None
         annotation_zone = False
 
         def close_deeper(level):
@@ -363,13 +324,10 @@ class Reader(Reading):
                     carry = None
                     amounts = []
                 elif re.search(r'[（(][^()（）]*$', raw_name):
-                    # A wrapped parenthesized identifier owns its trailing digit.
-                    # It is not a lone money cell (e.g. （１５ followed by １）).
                     names = [*names, carry]
                     carry = None
                     amounts = []
                 else:
-                    # A single printed 0/1 can be a real monetary cell.
                     carry = None
             elif carry is not None:
                 anomalies.append({'page': cell['page'], 'y': row[0]['yMin'],
@@ -390,8 +348,6 @@ class Reader(Reading):
                         open_item['_amount_page'] = page
                         open_item['下端'] = row[0]['yMax']
                 continue
-            # Multi-digit item numbers arrive as separate tokens ('1'+'7' for 17);
-            # merge all leading digit tokens inside the number column.
             names = list(names)
             while (len(names) > 1 and names[0]['xMin'] >= 985
                    and self.NUMBER.fullmatch(names[0]['text'])
@@ -419,9 +375,6 @@ class Reader(Reading):
                     head_name = first_text[1:] + ''.join(w['text'] for w in names[1:])
                     anomalies.append({'page': page, 'y': row[0]['yMin'],
                                       'issue': 'merged heading glyph'})
-            # A printed ○ marker can reach the text layer twice: a stray '0'
-            # token plus a '〇…' word (e.g. 0 + 〇介護認定調査【介護保険課】).
-            # Names never legitimately start with a marker glyph, so strip one.
             if is_heading and head_name[:1] in '0〇○Oo●':
                 head_name = head_name[1:]
                 anomalies.append({'page': page, 'y': row[0]['yMin'],
@@ -429,8 +382,6 @@ class Reader(Reading):
             number_token = leading['text'].replace('l', '1').replace('I', '1')
             is_numbered = (not is_heading and self.NUMBER.fullmatch(number_token)
                            and leading['xMin'] < 1006 and len(names) > 1)
-            # A lone marker digit (e.g. a stray '0' in the heading column) is not
-            # an item: keep it as remark text rather than a name-less leaf.
             if is_heading and not head_name.strip() and value is None:
                 remarks.append(''.join(w['text'] for w in row))
                 anomalies.append({'page': page, 'y': row[0]['yMin'],
@@ -464,10 +415,6 @@ class Reader(Reading):
                 open_item = item
                 saw_item = True
                 continue
-            # An affiliation line 【課名】 (optionally carrying the biz total)
-            # completes the open 事業 name and amount; it is not an item. The biz
-            # name tail can precede the bracket on the same line
-            # (国民審査【選挙管理委員会事務局】 completing 衆議院議員選挙及び…).
             probe = self.rule('repair_brackets')(name_full)
             if '【' in probe and (probe.startswith('【')
                                  or (open_item is not None and open_item['level'] == 0
@@ -489,9 +436,6 @@ class Reader(Reading):
                     anomalies.append({'page': page, 'y': row[0]['yMin'],
                                       'issue': 'affiliation total line'})
                     continue
-            # Explanation notes (流用・充当・繰越分不用額・議決・説明) are not
-            # expenditure items; they stay remarks and open an annotation zone
-            # until the next heading/numbered line.
             if self.ANNOTATION.search(name_full):
                 annotation_zone = True
                 remarks.append(''.join(w['text'] for w in row))
@@ -501,9 +445,6 @@ class Reader(Reading):
             if annotation_zone and not is_numbered:
                 remarks.append(''.join(w['text'] for w in row))
                 continue
-            # Wrapped name of an item still awaiting its amount: continuations
-            # align with the item's name column, except name tails that wrap all
-            # the way back to the left margin — those keep their own amount too.
             if (open_item is not None and open_item['金額'] is None
                     and (abs(leading['xMin'] - open_item['名称_x']) <= 9
                          or value is not None)):
@@ -515,12 +456,8 @@ class Reader(Reading):
                     open_item['_amount_words'] = amounts
                     open_item['_amount_page'] = page
                 continue
-            # A new unnumbered item: name+amount on one line, or a name line
-            # followed by an amount-only line.
             nxt = rows[index + 1] if index + 1 < len(rows) else None
             n_names, n_amounts = self.split_row(nxt[1]) if nxt is not None else ([], [])
-            # An unmarked name in the heading column followed by a 【課名】 line is
-            # a 事業 heading whose ○ marker never reached the text layer.
             if (value is None and leading['xMin'] < 998 and nxt is not None
                     and n_names and self.rule('repair_brackets')(
                         ''.join(w['text'] for w in n_names)).startswith('【')):
@@ -539,8 +476,6 @@ class Reader(Reading):
             is_pair_item = value is not None or (nxt is not None and not n_names and n_amounts
                                                  and len(name_full) > 2)
             if is_pair_item:
-                # An unmarked name starting in the heading column is a 事業 whose
-                # ○ marker was lost to the text layer (e.g. merged into digits).
                 level = 0 if leading['xMin'] < 998 else (min(stack[-1]['level'] + 1, 2) if stack else 1)
                 if level != 0 and stack and len(stack) <= 2 and leading['xMin'] < stack[-1]['名称_x'] - 4:
                     level = 1
@@ -559,8 +494,6 @@ class Reader(Reading):
                 anomalies.append({'page': page, 'y': row[0]['yMin'],
                                   'issue': 'unnumbered item'})
                 continue
-            # A wrapped name tail after the amount was already assigned: very short
-            # fragments aligned to the item's name column continue the name.
             if (open_item is not None and value is None and len(name_full) <= 6
                     and abs(leading['xMin'] - open_item['名称_x']) <= 9):
                 open_item['名称'] += name_full
@@ -576,8 +509,6 @@ class Reader(Reading):
         return items, remarks
 
     def build(self, pages, note_left=_DEFAULT):
-        """Assemble leaf rows; remarks-column lines attach to the subject whose
-        printed row region contains them (breakdowns go to that subject's stream)."""
         if note_left is _DEFAULT:
             note_left = self.NOTE_LEFT
         current = {}
@@ -585,13 +516,13 @@ class Reader(Reading):
         total_rows = []
         anomalies = []
         cells_seen = []
-        anchors = []          # (page, y, kind, path, record, context), document order
+        anchors = []
         setsu_rows = []
         breakdown_rows = []
-        subject_anchors = []  # subject anchors only, document order
-        streams = {}          # subject record id -> {record, context, rows, page}
+        subject_anchors = []
+        streams = {}
         stream_order = []
-        retained = []         # remark words kept only as 備考 text (declared non-adopted)
+        retained = []
 
         for page, words in pages:
             body = [w for w in words if self.BODY_TOP <= w['yMin'] < self.BODY_BOTTOM]
@@ -609,9 +540,6 @@ class Reader(Reading):
             if len(events) != len({round(e[0], 1) for e in events}):
                 raise ValueError(f'Shared subject/section baseline at page {page}')
             page_anchors = []
-            # Wrapped names run to the next printed line of the SAME kind: a 目
-            # name may span lines carrying unrelated 節 rows, and a 節 name may
-            # span lines carrying subject rows on the left printed page.
             subject_ys = [e[0] for e in events if e[1] == 'subject']
             setsu_ys = [e[0] for e in events if e[1] == 'setsu']
             subject_rows = [e[2] for e in events if e[1] == 'subject']
@@ -649,17 +577,7 @@ class Reader(Reading):
                 if a[2] != 'setsu':
                     continue
                 path, _, record, context = a[3], a[2], a[4], a[5]
-                # Materialize the leaf after remark streams run, so 目_備考
-                # additions from breakdown parsing are visible on the lineage.
                 setsu_rows.append((page, record['上端'], record, context))
-            # Remarks-column lines route to the latest subject anchor's stream.
-            # Ownership follows document order: the last subject anchor before
-            # this line, comparing (page, y) so later anchors never claim earlier
-            # lines and page-top continuations keep the previous subject.
-            # Amount cells sit right of the note column's rule (x=975); a token
-            # straddling x=982 is split so a merged ○ marker is recovered, but the
-            # amount-side fragments (x<982) must not leak into the remark stream —
-            # e.g. the last digit of 1,101,960 in 不用額 fakes a '0' marker/item.
             note_rows = self.lines([w for w in body if w['xMin'] >= note_left
                                and not (w.get('frag') and w['xMin'] < self.BOUNDARY_X)])
             for row in note_rows:
@@ -728,7 +646,6 @@ class Reader(Reading):
                 retained.extend(self.retained_remark_words(stream['rows'], []))
                 cells_seen.append({'kind': 'remark', 'page': stream['page'], 'owner': record['番号']})
                 if remarks:
-                    # A remark confined to one 節 band belongs to that 節.
                     setsu = [a for a in anchors if a[2] == 'setsu'
                            and stream['rows'] and a[4] is not record
                            and a[5].get('目') is context.get('目')]
@@ -744,7 +661,6 @@ class Reader(Reading):
                         anomalies.append({'issue': 'setsu-scoped remark', 'page': stream['page'],
                                           'setsu': band[0][3]})
 
-        # 目 with neither 節 rows nor breakdown items is its own leaf row.
         with_setsu = {id(a[5]['目']) for a in anchors if a[2] == 'setsu'}
         with_detail = {key for key in stream_order
                        if self.is_breakdown({'rows': streams[key]['rows'], 'page': 0})}

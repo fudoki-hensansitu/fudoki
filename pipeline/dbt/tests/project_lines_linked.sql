@@ -1,5 +1,3 @@
--- 事業の行（int_project__lines）はどれもちょうど1つの事業ID（int_project__line_ids）を持つ。
--- 行が落ちると int_project__years の結合で事業の年度から黙って消えるので、ここで止める。
 with lines as (select detail_id from {{ ref('int_project__lines') }}),
 ids as (select detail_id, count(*) as n from {{ ref('int_project__line_ids') }} group by detail_id)
 select 'ID の無い事業の行' as problem, l.detail_id from lines l left join ids i using (detail_id) where i.detail_id is null

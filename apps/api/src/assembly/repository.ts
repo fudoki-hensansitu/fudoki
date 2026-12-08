@@ -1,4 +1,3 @@
-// 会議録の集約の表と読み取り。表は pipeline/assembly/ingest.py が書く。列の契約は dbt の models/d1/_sources.yml。
 import { z } from 'zod'
 import { described } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
@@ -8,8 +7,6 @@ import { MEETING_KINDS, SPEAKER_KINDS } from './domain'
 export const MEETING_TABLE = 'assembly_meeting'
 export const SPEECH_TABLE = 'assembly_speech'
 export const MEMBER_TABLE = 'assembly_member'
-
-// --- 公開の行（会議録をそのまま配る）。content_hash は取り直しの印なので返さない ---
 
 export const PublicMeeting = z
   .strictObject(
@@ -58,7 +55,6 @@ export interface MeetingFilter {
   page_token?: string
 }
 
-/** 会議の一覧。新しい開催日から */
 export async function listMeetingRows(ctx: Ctx, f: MeetingFilter): Promise<{ meetings: PublicMeetingRow[]; next_page_token: string | null }> {
   const parts = [f.jurisdiction_code, f.held_on_from ?? null, f.held_on_to ?? null, f.kind ?? null]
   const offset = await decodeToken(f.page_token, parts)
@@ -67,7 +63,6 @@ export async function listMeetingRows(ctx: Ctx, f: MeetingFilter): Promise<{ mee
   if (f.held_on_from) conds.push('"held_on" >= ?'), params.push(f.held_on_from)
   if (f.held_on_to) conds.push('"held_on" <= ?'), params.push(f.held_on_to)
   if (f.kind) conds.push('"kind" = ?'), params.push(f.kind)
-  // 1件多く読み、次のページがあるかを見る
   const r = await ctx.db
     .prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE ${conds.join(' AND ')} ORDER BY "held_on" DESC, "meeting_id" LIMIT ? OFFSET ?`)
     .bind(...params, f.page_size + 1, offset)
@@ -80,7 +75,6 @@ export async function getMeetingRow(ctx: Ctx, meetingId: string): Promise<Public
   return ctx.db.prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE "meeting_id" = ?`).bind(meetingId).first<PublicMeetingRow>()
 }
 
-/** 会議の発言を seq の順に、from_seq から limit 件 */
 export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: number, limit: number): Promise<PublicSpeech[]> {
   const r = await ctx.db
     .prepare(`SELECT ${SPEECH_SELECT_LIST} FROM ${SPEECH_TABLE} WHERE "meeting_id" = ? AND "seq" >= ? ORDER BY "seq" LIMIT ?`)
@@ -89,7 +83,6 @@ export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: numbe
   return r.results
 }
 
-/** 自治体の議員。名前の順 */
 export async function listMemberRows(ctx: Ctx, jurisdictionCode: string, pageSize: number, pageToken?: string): Promise<{ members: MemberRow[]; next_page_token: string | null }> {
   const parts = [jurisdictionCode]
   const offset = await decodeToken(pageToken, parts)

@@ -33,7 +33,6 @@ def inspect_table(path: Path, metadata: dict | None = None) -> int:
 
 
 def original_files(document: dict, *, remote: bool = False, conversion_ids: set[str] | None = None) -> dict[str, str]:
-    """Original SHA-256 to its verified local path, restoring missing objects from R2 when ``remote``."""
     selection = manifest.selection_for(document)
     files = {}
     for conversion in document['conversions']:
@@ -55,7 +54,6 @@ def originals(path: Path, output: Path, *, remote: bool = False) -> dict:
 
 
 def pinned_observation(document: dict, item: dict) -> dict | None:
-    """The cached pinned observation, whose VLM answers a re-acquisition reuses."""
     try:
         return json.loads(gzip.decompress(fetch_ocr(document, item).read_bytes()))
     except (ValueError, FileNotFoundError):
@@ -64,11 +62,6 @@ def pinned_observation(document: dict, item: dict) -> dict | None:
 
 def acquire_ocr(path: Path, local_files: dict[str, str], *, verify_only: bool = False,
                 ids: list[str] | None = None) -> dict:
-    """Read declared OCR requests outside the converters and pin their observation SHA.
-
-    ``verify_only`` re-reads and compares with the pinned SHA without writing anything.
-    Pinning a different SHA makes the conversion's saved tables stale on purpose.
-    """
     from ingestion.lib.scan_ocr import acquire
     document = manifest.read(path)
     declared = manifest.ocr_inputs(document)
@@ -134,11 +127,6 @@ def pdf_account(document: dict, conversion: dict, nodes: list[dict]) -> str:
 
 def unit_gate(document: dict, conversion: dict, table_id: str, tables: node_tables.NodeTables,
               scope: dict | None = None) -> dict:
-    """The unit check of one node table (款 sum against the printed 歳出合計, digits of the unit); stops on failure.
-
-    ``scope`` is the converter's digit-coverage scope (its printed words), which is where the printed total
-    comes from; a table without one (a scan PDF) is checked on the digits of the unit only.
-    """
     result = unit_checks.check_table(
         tables.nodes, tables.amounts, document_kind=document['target']['document_kind'],
         account=pdf_account(document, conversion, tables.nodes),
@@ -151,11 +139,6 @@ def unit_gate(document: dict, conversion: dict, table_id: str, tables: node_tabl
 
 
 def complete_subject_rows(rows: list[dict], siblings: list[list[dict]]) -> list[dict]:
-    """Include printed subjects with no explanation using the same account's detail table.
-
-    No branch or amount is invented: copy only already-extracted 款・項・目 cells.
-    The declared grains deduplicate repeated ancestor cells during migration.
-    """
     columns = list(rows[0]) if rows else []
     additions = [{c: row.get(c) if c.startswith(('款_', '項_', '目_')) else None for c in columns}
                  for sibling in siblings for row in sibling]
@@ -168,7 +151,6 @@ def node_receipt(document: dict, conversion: dict, table_id: str, tables: node_t
     account = pdf_account(document, conversion, tables.nodes)
     paths = node_tables.write_tables(output, table_id, tables, document['target']['document_kind'],
                                      source_inconsistencies.declared_for(document, table_id))
-    # A direct converter never counted anything while migrating a wide table: no migration note.
     receipt = {'table_id': table_id, 'conversion_id': conversion['id'],
                'input_fingerprint': input_fingerprint or manifest.fingerprint(document, conversion),
                'declaration': manifest.declaration(document, conversion),
@@ -186,7 +168,6 @@ def node_receipt(document: dict, conversion: dict, table_id: str, tables: node_t
 
 def unchanged_legacy_receipt(document: dict, conversion: dict, table_id: str, file: Path,
                              fingerprint: str, *, remote: bool) -> dict:
-    """Retain a failed migration only when its wide bytes match the stored table (none is stored today)."""
     previous = next((t for t in document.get('tables', []) if t['table_id'] == table_id), None)
     if previous is None or 'nodes' in previous or previous['conversion_id'] != conversion['id']:
         raise ValueError(f'Failed node migration has no saved legacy table: {table_id}')
@@ -197,17 +178,11 @@ def unchanged_legacy_receipt(document: dict, conversion: dict, table_id: str, fi
     return receipt
 
 def recheck_store_path(document: dict) -> Path:
-    """Jev answers live beside the manifest. The suffix keeps manifest.paths() (`*.json`) from reading them."""
     path = manifest.manifest_path(document['target'], document['direction'])
     return path.with_name(path.stem + digit_recheck.STORE_SUFFIX)
 
 
 def coverage_peers(document: dict, converted: dict) -> dict:
-    """Match all adopted tables from the same original, across conversions.
-
-    Every PDF table currently comes from one original. Physical page numbers
-    are meaningful only within that original, never across different PDFs.
-    """
     groups, origins = {}, {}
     for conversion in document['conversions']:
         identifiers = [item['table_id'] for item in conversion['expected_tables']
@@ -228,15 +203,6 @@ def coverage_peers(document: dict, converted: dict) -> dict:
 def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bool = False, record: bool = False,
             conversion_ids: list[str] | None = None, extend_plan: Path | None = None,
             persist_answers: bool = True, ask_answers: bool = True, retained: list[dict] | None = None) -> dict:
-    """Convert and check tables.
-
-    The tables of conversions not chosen are retained as the receipts list in R2 holds them (``retained``
-    overrides the list). ``remote`` restores missing inputs and retained tables from R2 (read only). ``record``
-    places the passing tables in the local object cache (and writes an extension's declaration); R2 and the
-    receipts list are written only by ``store`` after merge.
-    A caller may read the Jev answers without extending or writing them (refresh): a read-only run
-    must not change tracked files or spend API calls.
-    """
     declared = manifest.read(path)
     document = {**declared, 'tables': []}
     original_bytes = None
@@ -270,7 +236,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     before = manifest.fingerprints(document)
 
     def stored_document() -> dict:
-        # The stored tables a failed node migration may keep (read only when one fails).
         return {**declared, 'tables': retained} if retained is not None else attach(declared)
     output.mkdir(parents=True, exist_ok=False)
     outputs = {}
@@ -326,21 +291,17 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         spec.loader.exec_module(module)
         destination = output
         if {item['format'] for item in inputs} == {'pdf'}:
-            # Several account conversions may use the same observation filenames.
             destination = output / conversion['id']
             destination.mkdir()
         generated = module.convert(inputs, destination, conversion['options'])
         expected = {item['table_id'] for item in conversion['expected_tables']}
         if not isinstance(generated, dict) or not expected <= set(generated):
             raise ValueError('Converter did not produce all its declared tables')
-        # expected_tables is the registry's allowlist; auxiliary outputs are not adopted.
         generated = {ident: generated[ident] for ident in generated if ident in expected}
         prepared = {}
-        # Not `direct`: that one collects the generic converter's tables across conversions.
         descriptors = {ident: value for ident, value in generated.items()
                        if isinstance(value, dict) and 'node_tables' in value}
         for ident, value in descriptors.items():
-            # New converters hand over the printed tree itself; write_tables runs the tree check.
             if set(value) - {'node_tables', 'notes'} or not isinstance(value['node_tables'], node_tables.NodeTables):
                 raise ValueError('Node converter descriptor requires node_tables and optional notes only')
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
@@ -353,8 +314,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         for ident, file in generated.items():
             metadata = None
             if isinstance(file, dict) and {'nodes', 'amounts'} <= set(file) <= {'nodes', 'amounts', 'notes'}:
-                # A converter that builds node/amount tables itself: no wide table to migrate. The scope
-                # sidecar is named after the table (`<table_id>.coverage.json`) in the same directory.
                 pair = {kind: Path(file[kind]) for kind in ('nodes', 'amounts')}
                 direct_notes[ident] = [str(note) for note in file.get('notes', [])]
                 for item in pair.values():
@@ -385,7 +344,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
                     continue
                 inspect_table(file, metadata)
                 rows = node_tables.read_rows(file)
-                # Conversions may separate details and notes for the same account.
                 try:
                     initial = node_tables.migrate_rows(rows, metadata or {})
                 except ValueError:
@@ -427,7 +385,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         adopted[ident] = migrated
         checked_pdf.append((conversion, ident, migrated, metadata, file))
     for conversion, ident, built, file in pending_direct:
-        # No saved legacy table to fall back to: a table that fails its tree check is a failure.
         checked = tree_checks.check_tree(built.nodes, built.amounts, document['target']['document_kind'],
                                          source_inconsistencies.declared_for(document, ident))
         if not built.nodes or not built.amounts or not checked['passed']:
@@ -450,10 +407,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     jev_answers = {}
 
     def write_answers():
-        # Answers are a judgment kept in Git, so they follow every run,
-        # candidate or saved, failed or passing. Re-run tables keep only the
-        # answers they used. A read-only caller (refresh) reads the store and
-        # writes nothing, so its dry-run cannot change a tracked file.
         if not persist_answers:
             return
         if jev_answers:
@@ -472,12 +425,10 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             jev_answers[ident] = recheck.take_used()
         except ValueError as error:
             coverage_failures.append(f'{ident}: {error}')
-            # Asked answers survive a failed run, so fixing a rule never asks twice.
             if used := recheck.take_used():
                 jev_answers[ident] = used
             continue
         except BaseException:
-            # An API failure aborts the run; the answers already paid for stay.
             if used := recheck.take_used():
                 jev_answers[ident] = used
             write_answers()
@@ -514,7 +465,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     if before != manifest.fingerprints(result):
         raise ValueError('Input conditions changed during conversion')
     candidate = output / 'manifest.json'
-    # Candidate is not a saved manifest; it stays outside the Git registry.
     candidate.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     if record:
         if original_bytes is not None and path.read_bytes() != original_bytes:
@@ -527,7 +477,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         if original_bytes is not None:
             if path.read_bytes() != original_bytes:
                 raise ValueError('Saved manifest changed before extension registration')
-            # The extension's declaration is the only thing written to Git; the tables go to R2 after merge.
             manifest.write(path, result)
     files = {}
     for table in tables:
@@ -543,12 +492,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
 
 
 def verify_sums(document: dict, locate, directory: Path | None = None) -> list[dict]:
-    """Tree and unit checks of every PDF table; ``locate(table)`` gives its verified Parquet.
-
-    The unit check compares the 款 sum with the printed 歳出合計 when the candidate directory holds the
-    table's coverage scope (where the printed words are); a saved table keeps none, so only the digits
-    of the unit are checked there.
-    """
     selection = manifest.selection_for(document)
     conversions = {conversion['id']: conversion for conversion in document['conversions']}
     formats = {conversion['id']: {item['format'] for item in manifest.resolved_inputs(document, conversion, selection)}
@@ -583,7 +526,6 @@ def verify_sums(document: dict, locate, directory: Path | None = None) -> list[d
 
 
 def candidate_locator(directory: Path):
-    """Find candidate Parquet files by the SHA-256 recorded in the candidate manifest."""
     by_sha = {manifest.sha_file(path): path for path in directory.rglob('*.parquet') if not path.is_symlink()}
 
     def locate(table: dict):
@@ -597,13 +539,6 @@ def candidate_locator(directory: Path):
 
 
 def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
-    """Digit coverage of candidate tables carrying a converter scope sidecar.
-
-    Saved tables keep no word scope (local-only sidecars are never uploaded),
-    so coverage is enforced at convert time and re-run here on candidates.
-    Uncovered tables are returned as MISMATCH rather than raised; the
-    candidate verify command exits with code 1 for those mismatches.
-    """
     outcome = {}
     adopted = {}
     for table in document['tables']:
@@ -615,8 +550,6 @@ def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
             except Exception as error:
                 outcome[table['table_id']] = {'status': MISMATCH, 'reason': str(error) or type(error).__name__}
     peers = coverage_peers(document, adopted)
-    # Read-only: answers come from the manifest's store only (convert asks and
-    # writes them). A missing answer stops the table.
     if recheck is None:
         recheck = digit_recheck.Recheck.from_store(recheck_store_path(document), ask_missing=False)
     conversions = {c['id']: c for c in document['conversions']}
@@ -709,9 +642,7 @@ def main() -> None:
     clean = sub.add_parser('cleanup')
     clean.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
-    # The heavy commands take one machine-wide lock (ingestion/lib/heavy_lock.py): a second run exits
-    # with the holder instead of sharing the machine and the R2 objects. Released on exit.
-    manifest_arg = getattr(args, 'manifest', None)  # schema・store は --manifest を持たない
+    manifest_arg = getattr(args, 'manifest', None)
     manifests = [manifest_arg] if isinstance(manifest_arg, Path) else manifest_arg
     if args.command == 'refresh' and not manifests:
         manifests = manifest.paths()
@@ -728,15 +659,13 @@ def main() -> None:
     if args.command == 'refresh' and args.jobs is not None and args.jobs < 1:
         parser.error('--jobs must be at least 1')
     if args.command in ('convert', 'refresh', 'store'):
-        poppler.require()  # the words of a text PDF depend on the Poppler version (ingestion/lib/poppler.py)
+        poppler.require()
     holder = heavy_lock.acquire(args.command, targets=manifests or ())
     if holder is not None:
         atexit.register(holder.close)
     if args.command == 'schema':
         print(manifest.SCHEMA.read_text())
     elif args.command == 'check':
-        # Structure and selection only. Stale fingerprints are listed by `refresh --plan`, and the scheduled
-        # refresh dry-run compares contents.
         paths = [args.manifest] if args.manifest else manifest.paths()
         count = declared = 0
         for path in paths:
@@ -799,8 +728,6 @@ def main() -> None:
             for item in results:
                 summary[item['status']] = summary.get(item['status'], 0) + 1
                 failed |= item['status'] == MISMATCH
-                # Candidate coverage reruns stop here too; saved tables keep
-                # no word scope, so their reports carry no coverage status.
                 failed |= item.get('coverage', {}).get('status') == MISMATCH
         print(json.dumps({'manifests': len(runs), 'tables': summary}, ensure_ascii=False))
         raise SystemExit(1 if failed else 0)

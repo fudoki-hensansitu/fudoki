@@ -1,4 +1,3 @@
-"""Exercise the real transfer model with printed recipient splits and ambiguous names."""
 import unittest
 from pathlib import Path
 

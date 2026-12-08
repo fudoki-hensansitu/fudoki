@@ -1,5 +1,3 @@
-"""採用書体の固定バージョンからロゴ用の輪郭を取得する。"""
-
 import hashlib
 import json
 import tempfile
@@ -13,12 +11,10 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 NAME = "風土記"
-# Noto Sans JP は以前の検証画面の依存（@fontsource-variable/noto-sans-jp 5.3.0）から読んでいた。
 NOTO_DIR = ROOT / ".cache/logo-fonts/noto-sans-jp/files"
 
 
 def font_paths(key: str) -> list[Path]:
-    """固定ハッシュを検証して書体を用意する。"""
     if key == "noto":
         paths = sorted(NOTO_DIR.glob("*-wght-normal.woff2"))
         if not paths:
@@ -44,7 +40,6 @@ def font_paths(key: str) -> list[Path]:
 
 
 def load_glyphs(key: str, weight: int, chars: str = NAME) -> dict[str, dict]:
-    """各文字の輪郭・字面・advance・emサイズを指定ウェイトで取り出す。"""
     found = {}
     for path in font_paths(key):
         with TTFont(path) as font:

@@ -1,4 +1,3 @@
-"""Private current-table storage; only completed target/direction sets are published."""
 from __future__ import annotations
 
 import json
@@ -19,8 +18,6 @@ from ingestion import r2
 from ingestion.paths import CACHE
 
 OBJECTS = CACHE / 'objects'
-# The receipts of the tables in R2, one list for all. Only `ingestion:store`
-# and `ingestion:refresh` (on main) write it; a saved manifest holds no tables.
 RECEIPTS_KEY = 'fiscal/ingestion/receipts.json'
 
 
@@ -30,7 +27,6 @@ def verify(path: Path, reference: dict) -> None:
 
 
 def verify_ocr(path: Path, reference: dict) -> bytes:
-    """OCR observations are stored gzipped; their SHA and size are of the JSON bytes."""
     data = gzip.decompress(path.read_bytes())
     if len(data) != reference['bytes'] or hashlib.sha256(data).hexdigest() != reference['sha256']:
         raise ValueError('OCR observation hash/size differs')
@@ -38,10 +34,8 @@ def verify_ocr(path: Path, reference: dict) -> bytes:
 
 
 def write_ocr(document: dict, item: dict, data: bytes, run: dict) -> Path:
-    """Cache a freshly acquired observation at its fixed key; `ingestion:ocr --save` uploads it."""
     path = OBJECTS / safe_relative(ocr_key(document, item['id']))
     path.parent.mkdir(parents=True, exist_ok=True)
-    # mtime=0 keeps the gzip bytes stable for identical observations.
     path.write_bytes(gzip.compress(data, mtime=0))
     path.with_name(item['id'] + '.run.json').write_text(json.dumps(run, ensure_ascii=False, indent=1) + '\n')
     return path
@@ -68,7 +62,6 @@ def fetch_ocr(document: dict, item: dict, *, remote: bool = False) -> Path:
 
 
 def save_ocr(document: dict, item: dict) -> None:
-    """Upload a pinned observation (and its run record when cached) to its fixed key."""
     path = fetch_ocr(document, item)
     if path.stat().st_size > 300_000_000:
         raise ValueError('cf REST upload limit exceeded; configure a file-based S3 multipart transport')
@@ -88,7 +81,6 @@ def safe_relative(value: str) -> str:
 
 
 def object_path(reference: dict) -> Path:
-    """Where `fetch` keeps the object in the cache (it may not be there)."""
     if reference.get('bucket', BUCKET) != BUCKET:
         raise ValueError('Only the private input bucket is supported')
     return OBJECTS / safe_relative(reference['key'])
@@ -103,7 +95,6 @@ def fetch(reference: dict, *, remote: bool = False) -> Path:
             verify(path, reference)
             return path
         except ValueError:
-            # Keys are fixed per target, so a re-save overwrites the object a local cache still holds.
             if not remote:
                 raise ValueError(f'Cached object differs from its reference (re-saved?); fetch with --remote: {reference["key"]}')
     elif not remote:
@@ -127,15 +118,6 @@ def fetch(reference: dict, *, remote: bool = False) -> Path:
 
 def prepare_save(document: dict, table: dict, path: Path | dict[str, Path], *,
                  scope: dict | None = None) -> list[tuple[str, Path]]:
-    """The gate every table passes before upload: tree check, unit check, keys, hash/size and upload limit.
-
-    The unit check compares the 款 sum with the printed 歳出合計 when ``scope`` (the converter's digit-coverage
-    scope, which holds the printed words) is given; a saved table keeps none, so without it only the digits
-    of the unit are checked.
-
-    ``ingestion:refresh`` applies the same gate before it rewrites a fingerprint, so a table the
-    current checks would refuse to save never gets a fresh fingerprint.
-    """
     if 'nodes' in table:
         from ingestion.lib.node_tables import read_rows
         from ingestion.lib.tree_checks import check_tree
@@ -167,14 +149,11 @@ def prepare_save(document: dict, table: dict, path: Path | dict[str, Path], *,
 
 
 def keep(document: dict, table: dict, path: Path | dict[str, Path], *, scope: dict | None = None) -> None:
-    """Pass the save gate and place the table in the local object cache at its key. R2 is not written:
-    `ingestion:store` converts and uploads after merge."""
     for key, file in prepare_save(document, table, path, scope=scope):
         cache(key, file)
 
 
 def cache(key: str, file: Path) -> None:
-    """Place a verified object at its key in the local object cache, where `fetch` finds it."""
     cached = OBJECTS / safe_relative(key)
     cached.parent.mkdir(parents=True, exist_ok=True)
     if cached.resolve() != file.resolve():
@@ -182,7 +161,6 @@ def cache(key: str, file: Path) -> None:
 
 
 def upload(key: str, file: Path, reference: dict) -> None:
-    """Put one verified object at its key. Only `ingestion:store` (CI) calls this."""
     verify(file, reference)
     if file.stat().st_size > 300_000_000:
         raise ValueError('cf REST upload limit exceeded; configure a file-based S3 multipart transport')
@@ -195,7 +173,6 @@ def receipt_id(document: dict, table_id: str) -> str:
 
 
 def read_receipts() -> dict[str, dict] | None:
-    """The receipts list in R2, or None when it is not there yet. Always read from R2, never from the cache."""
     try:
         shown = r2.objects('get', RECEIPTS_KEY, '--bucket-name', BUCKET, '--quiet', quiet=True)
     except subprocess.CalledProcessError as error:
@@ -209,7 +186,6 @@ _RECEIPTS: dict[str, dict] | None = None
 
 
 def receipts() -> dict[str, dict]:
-    """The receipts list, read from R2 once per process (an absent list is empty)."""
     global _RECEIPTS
     if _RECEIPTS is None:
         _RECEIPTS = read_receipts() or {}
@@ -217,8 +193,6 @@ def receipts() -> dict[str, dict]:
 
 
 def attach(document: dict, listed: dict[str, dict] | None = None) -> dict:
-    """The document with ``tables``: the receipts of its declared tables, in declaration order. A table the list
-    lacks (never stored) or holds for another owning conversion is absent."""
     listed = receipts() if listed is None else listed
     tables = [deepcopy(listed[ident]) for conversion in document['conversions'] for table in conversion['expected_tables']
               if (ident := receipt_id(document, table['table_id'])) in listed
@@ -237,7 +211,6 @@ def write_receipts(receipts: dict[str, dict]) -> None:
         temporary.unlink(missing_ok=True)
 
 
-# An object newer than this may be one a store or refresh has put but whose receipt is not in the list yet.
 CLEANUP_GRACE = timedelta(hours=24)
 
 
@@ -249,7 +222,6 @@ def recent(item: dict, now: datetime) -> bool:
 def cleanup(document: dict) -> int:
     from ingestion.fiscal.manifest import validate, require_current, read, manifest_path
     validate(document)
-    # A table the list does not point at is removed (only after the list stopped pointing at it).
     stored = attach(document, read_receipts() or {})
     require_current(stored)
     prefix = object_key(document, 'placeholder').rsplit('/', 1)[0] + '/'
@@ -268,7 +240,6 @@ def cleanup(document: dict) -> int:
         if after:
             command += ['--start-after', after]
         response = json.loads(subprocess.check_output(command))
-        # cf returns an object array, without the API cursor. start-after retains pagination.
         if not isinstance(response, list):
             raise ValueError('Unrecognized R2 listing response; no objects deleted')
         if not response:
@@ -289,7 +260,6 @@ def cleanup(document: dict) -> int:
                     raise ValueError('Saved manifest changed; cleanup stopped')
                 subprocess.run(['cf', 'r2', 'objects', 'delete', key, '--bucket-name', BUCKET, '--force', '--quiet'],
                                check=True, stdout=subprocess.DEVNULL)
-                # cf can abort a non-interactive delete with exit 0; confirm absence before counting it.
                 remaining = json.loads(subprocess.check_output(
                     ['cf', 'r2', 'objects', 'list', '--bucket-name', BUCKET, '--prefix', key, '--per-page', '1000']))
                 if not isinstance(remaining, list):

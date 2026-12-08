@@ -1,13 +1,3 @@
-"""Blocks printed under a subject row across the amount columns (the quirk `inner_tables`).
-
-131199 prints, under each 目 of its 決算 detail, a block that runs from the 目 column to the right frame: a
-事業説明 in prose and a boxed table `事務事業 | 予算現額 | 決算額`, whose rows are the 目's 事業 and, indented
-below each, the 課 that spent it. The amount columns' rules stop over the block, so read as columns its words
-would fall into the 目's amount columns. The block is cut out of the page before the columns are read
-(`cut`), and the boxed table is read on its own (`rows`) and laid under the subject above it as a breakdown on
-the axis of its first column's header (`attach`). A block runs on over a page break; its table prints its header
-again on the next page, and its rows keep their levels across the break.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
@@ -60,10 +50,7 @@ OPTIONS = {
 
 CODE = re.compile(r'^([0-9]+|[(（][0-9]+[)）])\s*')
 YEN_AMOUNT = re.compile(r'△?[0-9]{1,3}(,[0-9]{3})*')
-# One step of indentation is a character (about 9pt); words of one level start within this.
 SAME_LEVEL = 3.0
-# A wrapped name's second line starts up to a character and a half right of the name above it (`(P106)` 9pt in);
-# a row one level deeper starts two and a half characters in (the 課 under a 事業, 26pt).
 WRAP_SLACK = 14.0
 
 
@@ -86,7 +73,7 @@ class Row:
     box: tuple[float, float, float, float]
     amounts: list[tuple[str, str, tuple[float, float, float, float]]]
     indent: float
-    start: float  # where the name starts, after its number
+    start: float
 
 
 def _vertical(rule: Rule) -> bool:
@@ -99,7 +86,6 @@ def _word(page: Page, text: str) -> Word | None:
 
 
 def blocks_of(page: Page, setting: dict) -> list[Block]:
-    """The blocks of a page that prints the marker header: where the rule left of the marker stops."""
     marker, left = _word(page, setting['marker']), _word(page, setting['left'])
     if marker is None or left is None:
         return []
@@ -128,7 +114,6 @@ def blocks_of(page: Page, setting: dict) -> list[Block]:
 
 
 def cut(pages: list[Page], setting: dict) -> tuple[list[Page], list[Block]]:
-    """The pages without their blocks' words and rules, and the blocks."""
     kept, blocks = [], []
     for page in pages:
         found = blocks_of(page, setting)
@@ -156,8 +141,6 @@ def cut(pages: list[Page], setting: dict) -> tuple[list[Page], list[Block]]:
                     continue
             rules.append(rule)
         for block in found:
-            # The unit marks of the amount columns (`円`) head the body of a page that a block runs on to: the
-            # columns' own, though the block's rows leave them no rule.
             boxes = tables(block)
             units = [w for w in block.words if normalize(w.text) == '円'
                      and not any(top - 1 <= (w.y0 + w.y1) / 2 <= bottom + 1 for _, top, bottom in boxes)]
@@ -184,7 +167,6 @@ def _box(words: list[Word]) -> tuple[float, float, float, float]:
 
 
 def tables(block: Block) -> list[tuple[list[float], float, float]]:
-    """The boxed tables of a block: the x of their column rules and their top and bottom."""
     found: list[tuple[list[float], float, float]] = []
     for rule in sorted((r for r in block.rules if _vertical(r)), key=lambda r: (r.y0, r.x0)):
         same = next((t for t in found if abs(t[1] - rule.y0) <= 2 and abs(t[2] - rule.y1) <= 2), None)
@@ -196,7 +178,6 @@ def tables(block: Block) -> list[tuple[list[float], float, float]]:
 
 
 def _start(name: list[Word], code: str | None) -> float:
-    """Where a row's name starts: the word after its number, or its number's share of a word that holds both."""
     first = name[0]
     if code is None:
         return first.x0
@@ -207,9 +188,6 @@ def _start(name: list[Word], code: str | None) -> float:
 
 
 def rows(block: Block, heading: str) -> tuple[list[Row], list[Word], list[str], list[Word]]:
-    """The rows of the block's boxed table headed `heading`, the words outside any such table, the headers
-    of its amount columns, and the words of the tables ruled inside its first column (the 件数・費用額 of a
-    事業, 131199's 療養給付経費): figures of the 事業, no rows of the table."""
     outside = list(block.words)
     found, headers, figures = [], [], []
     for xs, top, bottom in tables(block):
@@ -245,16 +223,13 @@ def rows(block: Block, heading: str) -> tuple[list[Row], list[Word], list[str], 
                 amounts.append((header, shown, _box(cell)))
             if not name:
                 if found and found[-1].page == block.page and not found[-1].amounts and amounts:
-                    found[-1].amounts = amounts  # a wrapped name's amounts on its last line
+                    found[-1].amounts = amounts
                     continue
                 raise ValueError(f'An inner table row has amounts but no name: {block.page}頁 {amounts}')
             joined = ''.join(w.text for w in name)
             code = CODE.match(normalize(joined))
             if (not amounts and code is None and found and found[-1].page == block.page
                     and name[0].x0 <= found[-1].start + WRAP_SLACK):
-                # The second line of a wrapped name starts under the name (`(P106)`); a numbered line, or one set
-                # further right, is a row of its own that prints no amount (the 課 under a 事業 that prints its
-                # amounts alone).
                 found[-1].name += normalize(joined)
                 found[-1].box = _box([*name, Word('', *found[-1].box)])
                 continue
@@ -265,8 +240,6 @@ def rows(block: Block, heading: str) -> tuple[list[Row], list[Word], list[str], 
 
 
 def in_prose(blocks: list[Block], page: int, box, whole: bool = False) -> bool:
-    """A box that lies in a block's prose, outside its boxed tables: no amount column's. `whole`: the blocks are left
-    out whole (the option `excluded`), their tables too."""
     x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     return any(b.page == page and b.top < y < b.bottom and b.left + 1 < x < b.right - 1
                and not (not whole and any(xs[0] - 1 <= x <= xs[-1] + 1 and top - 1 <= y <= bottom + 1 for xs, top, bottom in tables(b)))
@@ -278,10 +251,7 @@ def node_key(page: int, box: tuple[float, float, float, float], axis: str) -> st
 
 
 def attach(built, blocks: list[Block], setting: dict, unit: str = '円') -> tuple[list[tuple[int, Word]], list[tuple[int, Word]]]:
-    """Lay the boxed tables' rows under the subject above each block, as a breakdown on the axis `heading`.
-    The words of the blocks outside the tables (the prose) and the words of the figures ruled inside a table's
-    first column are returned for the coverage check."""
-    if 'excluded' in setting:  # the blocks are left out whole (their words are excluded from coverage by the caller)
+    if 'excluded' in setting:
         return [(block.page, w) for block in blocks for w in block.words], []
     axis = setting['heading']
     subjects = sorted((n for n in built.nodes if n.get('level_header')), key=lambda n: (n['physical_page'], n['y0']))
