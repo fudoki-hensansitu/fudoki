@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, MAX_TEXT_LENGTH } from '../shared/domain'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
@@ -55,7 +55,7 @@ export const ExpenditureListInput = z.strictObject({
   jurisdiction_code: JurisdictionCode.optional(),
   fiscal_year: FiscalYear.optional(),
   document_kind: DocumentKind.optional(),
-  account_name: z.string().min(1).max(MAX_TEXT).regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません').optional().describe('会計の名前（例: 一般会計）。完全一致。'),
+  account_name: z.string().min(1).max(MAX_TEXT_LENGTH).regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません').optional().describe('会計の名前（例: 一般会計）。完全一致。'),
   page_size: pageSize(MAX_EXPENDITURE_PAGE_SIZE, DEFAULT_EXPENDITURE_PAGE_SIZE, 'expenditures'),
   page_token: pageTokenOf('jurisdiction_code, fiscal_year, document_kind and account_name'),
 })

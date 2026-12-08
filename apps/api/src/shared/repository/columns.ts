@@ -59,7 +59,7 @@ const d1Nodes = (kind: 'synced' | 'direct') =>
 
 const specOf = (n: YmlNode) => ({ primary_key: n.config!.meta!.d1!.primary_key, columns: (n.columns ?? []).map((c) => columnSpec(n.name, c)) })
 
-export const TABLES: Record<string, TableSpec> = Object.fromEntries(d1Nodes('synced').map((n) => [n.name, specOf(n) as TableSpec]))
+export const SYNCED_TABLES: Record<string, TableSpec> = Object.fromEntries(d1Nodes('synced').map((n) => [n.name, specOf(n) as TableSpec]))
 
 export const DIRECT_TABLES: Record<string, { primary_key: string | string[]; columns: ColumnSpec[] }> = Object.fromEntries(d1Nodes('direct').map((n) => [n.name, specOf(n)]))
 
@@ -82,7 +82,7 @@ export interface FiscalTable {
 }
 
 export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTable => {
-  const t = TABLES[table]!
+  const t = SYNCED_TABLES[table]!
   return {
     kind,
     table,
@@ -112,18 +112,18 @@ const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
 )
 export const DETAIL_LEAF: ColumnSpec = { name: 'is_leaf', type: 'boolean', nullable: false, description: '内訳の子を持たないか。' }
 
-export const pathExprs = (s: string, p = 'p', g = 'g') => ({
-  kan_code: `CASE WHEN ${s}."level" = '款' THEN ${s}."code" WHEN ${p}."level" = '款' THEN ${p}."code" ELSE ${g}."code" END`,
-  kan_name: `CASE WHEN ${s}."level" = '款' THEN ${s}."name" WHEN ${p}."level" = '款' THEN ${p}."name" ELSE ${g}."name" END`,
-  kou_code: `CASE WHEN ${s}."level" = '項' THEN ${s}."code" WHEN ${p}."level" = '項' THEN ${p}."code" END`,
-  kou_name: `CASE WHEN ${s}."level" = '項' THEN ${s}."name" WHEN ${p}."level" = '項' THEN ${p}."name" END`,
-  moku_code: `CASE WHEN ${s}."level" = '目' THEN ${s}."code" END`,
-  moku_name: `CASE WHEN ${s}."level" = '目' THEN ${s}."name" END`,
+export const pathExprs = (subject: string, parent = 'p', grandparent = 'g') => ({
+  kan_code: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."code" WHEN ${parent}."level" = '款' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
+  kan_name: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."name" WHEN ${parent}."level" = '款' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
+  kou_code: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."code" WHEN ${parent}."level" = '項' THEN ${parent}."code" END`,
+  kou_name: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."name" WHEN ${parent}."level" = '項' THEN ${parent}."name" END`,
+  moku_code: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."code" END`,
+  moku_name: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."name" END`,
 })
 
 export function searchView(kind: FiscalTable['kind'], table: string, order: readonly string[], exprs: Record<string, string>, from: string, extra: Record<string, ColumnSpec>, rootTable: string): FiscalTable {
-  const own = TABLES[table]!
-  const root = TABLES[rootTable]!.columns
+  const own = SYNCED_TABLES[table]!
+  const root = SYNCED_TABLES[rootTable]!.columns
   const specOf = (name: string): ColumnSpec =>
     extra[name] ?? DERIVED_COLUMNS[name] ?? own.columns.find((c) => c.name === name) ?? root.find((c) => c.name === name) ?? (() => { throw new Error(`${table}.${name} の列の定義が無い`) })()
   const columns = order.map(specOf)
@@ -143,7 +143,7 @@ export function searchView(kind: FiscalTable['kind'], table: string, order: read
 export const AMOUNT_PHASE = `CASE e."document_kind" WHEN 'settlement' THEN 'executed' ELSE 'approved' END`
 
 export const ORIGIN_TABLE = 'fiscal_origin'
-export const ORIGIN_SELECT_LIST = selectList(TABLES[ORIGIN_TABLE]!.columns)
+export const ORIGIN_SELECT_LIST = selectList(SYNCED_TABLES[ORIGIN_TABLE]!.columns)
 
 export type Row = Record<string, string | number | boolean | null>
 
@@ -161,9 +161,9 @@ export const zodOf = (type: ColumnType) =>
 
 export const nullableIf = (schema: z.ZodType, c: ColumnSpec) => (c.nullable === false ? schema : schema.nullable())
 
-export const selectListOf = (table: string) => selectList(TABLES[table]!.columns)
-export const columnsOf = (table: string) => (TABLES[table] ?? DIRECT_TABLES[table])!.columns
-export const primaryKeyOf = (table: string) => TABLES[table]!.primary_key
+export const selectListOf = (table: string) => selectList(SYNCED_TABLES[table]!.columns)
+export const columnsOf = (table: string) => (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
+export const primaryKeyOf = (table: string) => SYNCED_TABLES[table]!.primary_key
 
 const cofogCode = (kind: 'initial' | 'settlement'): ColumnSpec => ({
   name: `${kind}_cofog_code`,
@@ -184,7 +184,7 @@ export const viewOf = (kind: FiscalTable['kind'], table: string, primaryKey: str
 })
 
 export function described<T extends z.ZodRawShape>(table: string | readonly ColumnSpec[], shape: T): T {
-  const columns = typeof table === 'string' ? (TABLES[table] ?? DIRECT_TABLES[table])!.columns : table
+  const columns = typeof table === 'string' ? (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns : table
   return Object.fromEntries(
     Object.entries(shape).map(([name, schema]) => [name, (schema as z.ZodType).describe(columns.find((c) => c.name === name)?.description ?? '')])
   ) as unknown as T

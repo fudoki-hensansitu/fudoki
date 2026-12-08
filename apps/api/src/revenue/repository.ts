@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { ApiError } from '../shared/domain'
-import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
+import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, SYNCED_TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow as FiscalOriginRow } from '../shared/repository/origin'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
@@ -13,12 +13,15 @@ const REVENUE_LEAF: ColumnSpec = {
   description: '科目の子を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の行の和が歳入の総額。',
 }
 const REVENUE_CATEGORY: ColumnSpec = {
-  ...TABLES['fiscal_revenue_category']!.columns.find((c) => c.name === 'category')!,
+  ...SYNCED_TABLES['fiscal_revenue_category']!.columns.find((c) => c.name === 'category')!,
   nullable: true,
   description:
     '所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。まちの税・国・都道府県から配られるお金・国・都道府県の支出金・借入れ・その他。辞書に無い款（一般会計以外・都道府県など）は NULL。',
 }
 const revenuePath = pathExprs('x')
+
+const isMunicipalGeneralAccount = (root: 'e' | 'r') =>
+  `${root}."account_kind" = '一般会計' AND substr(${root}."jurisdiction_code", 3, 3) <> '000'`
 
 export const REVENUE_SUBJECT_TABLE = searchView(
   'revenue_subjects',
@@ -30,7 +33,7 @@ export const REVENUE_SUBJECT_TABLE = searchView(
     amount_phase: AMOUNT_PHASE,
     is_leaf: `NOT EXISTS (SELECT 1 FROM revenue_subject c WHERE c."parent_subject_id" = x."subject_id")`,
     category: `(SELECT k."category" FROM fiscal_revenue_category k WHERE k."kan_name" = ${revenuePath.kan_name} ` +
-      `AND e."account_kind" = '一般会計' AND substr(e."jurisdiction_code", 3, 3) <> '000')`,
+      `AND ${isMunicipalGeneralAccount('e')})`,
   },
   `revenue_subject x JOIN revenue e ON e."revenue_id" = x."revenue_id" ` +
     `LEFT JOIN revenue_subject p ON p."subject_id" = x."parent_subject_id" LEFT JOIN revenue_subject g ON g."subject_id" = p."parent_subject_id"`,
@@ -174,7 +177,7 @@ export async function getRevenue(ctx: Ctx, input: RevenueFilter): Promise<{ reve
     db.prepare(
       `SELECT s."revenue_id", s."subject_id", s."code", s."name", s."amount_yen", c."category", l."source_page" AS "page", l."origin_id" ` +
         `FROM revenue_subject s JOIN revenue r ON r."revenue_id" = s."revenue_id" ` +
-        `LEFT JOIN fiscal_revenue_category c ON c."kan_name" = s."name" AND r."account_kind" = '一般会計' AND substr(r."jurisdiction_code", 3, 3) <> '000' ` +
+        `LEFT JOIN fiscal_revenue_category c ON c."kan_name" = s."name" AND ${isMunicipalGeneralAccount('r')} ` +
         `LEFT JOIN revenue_location l ON l."line_id" = s."subject_id" ` +
         `WHERE s."level" = '款' AND ${where} ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
     ).bind(...params),

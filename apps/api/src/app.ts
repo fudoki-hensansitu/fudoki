@@ -7,7 +7,7 @@ import { apiRoutes } from './rpc'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid } from './shared/domain'
 import { MAX_BODY_BYTES, validationHook, type AppEnv } from './shared/http'
-import { serving } from './shared/repository/serving'
+import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
 import { jurisdictionNames, suggestionsFor } from './suggestions'
@@ -46,7 +46,7 @@ async function readLimitedText(req: Request): Promise<string> {
   }
 }
 
-export function parseJsonBody(text: string): unknown {
+export function parseJsonRejectingProto(text: string): unknown {
   try {
     return JSON.parse(text, (key, value) => {
       if (key === '__proto__') throw invalid('__proto__ のキーは使えません')
@@ -154,7 +154,7 @@ export function createApp() {
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
-    const on = await serving(c.env.DB)
+    const on = await isServing(c.env.DB)
     if (!on) {
       return c.json(errorBody('UNAVAILABLE', '提供を停止しています'), 503, { 'Cache-Control': 'no-store' })
     }
@@ -169,7 +169,7 @@ export function createApp() {
       if (!JSON_CONTENT_TYPE.test(c.req.header('content-type') ?? ''))
         throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
       const text = await readLimitedText(c.req.raw)
-      c.set('json', parseJsonBody(text))
+      c.set('json', parseJsonRejectingProto(text))
       ;(c.req.bodyCache as Record<string, unknown>).text = Promise.resolve(text)
     } catch (e) {
       if (!(e instanceof ApiError)) throw e

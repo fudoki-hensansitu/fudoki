@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ApiError, MAX_BINDS } from '../shared/domain'
+import { ApiError, MAX_SEARCH_BINDS } from '../shared/domain'
 import { COFOG_CODE_COLUMNS, columnsOf, described, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
@@ -57,10 +57,13 @@ LEFT JOIN expenditure_subject ${a}g ON ${a}g."subject_id" = ${a}p."parent_subjec
 }
 const lines = () => ({ i: lineOf('i', 'y."initial_expenditure_detail_id"'), s: lineOf('s', 'y."settlement_expenditure_detail_id"') })
 
+const withoutIndex = (column: string) => `+${column}`
+
 type ProjectYearJoin = 'project-first' | 'year-first'
 const projectYearSelect = (extra = '', join: ProjectYearJoin = 'project-first') => {
   const { i, s } = lines()
-  return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${join === 'year-first' ? '+' : ''}y."fiscal_year" AS "fiscal_year",
+  const fiscalYear = join === 'year-first' ? withoutIndex('y."fiscal_year"') : 'y."fiscal_year"'
+  return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${fiscalYear} AS "fiscal_year",
   COALESCE(${i.name}, ${s.name}) AS "name", COALESCE(${i.account_name}, ${s.account_name}) AS "account_name",
   COALESCE(${i.kan_name}, ${s.kan_name}) AS "kan_name", COALESCE(${i.kou_name}, ${s.kou_name}) AS "kou_name", COALESCE(${i.moku_name}, ${s.moku_name}) AS "moku_name",
   y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
@@ -169,7 +172,7 @@ export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ pr
   const byId = new Map(yearRows.map((r) => [r.project_year_id as string, r]))
   const years = yearIds.flatMap((id) => (byId.has(id) ? [Object.fromEntries(Y.columns.map((c) => [c.name, (byId.get(id) as Record<string, unknown>)[c.name] ?? null]))] : []))
   const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
-  const chunks = Array.from({ length: Math.ceil(ids.length / MAX_BINDS) }, (_, i) => ids.slice(i * MAX_BINDS, (i + 1) * MAX_BINDS))
+  const chunks = Array.from({ length: Math.ceil(ids.length / MAX_SEARCH_BINDS) }, (_, i) => ids.slice(i * MAX_SEARCH_BINDS, (i + 1) * MAX_SEARCH_BINDS))
   const found = chunks.length
     ? await db.batch(chunks.map((c) => db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" IN (${c.map(() => '?').join(', ')}) ORDER BY "project_id"`).bind(...c)))
     : []

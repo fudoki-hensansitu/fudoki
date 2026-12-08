@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DEFAULT_PAGE_SIZE, MAX_BINDS, MAX_LIST, MAX_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT, MAX_YEARS } from './domain'
+import { DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
 import { DOCUMENT_KINDS, type ColumnSpec, type FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
@@ -16,7 +16,7 @@ export interface Tool {
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
 }
 
-export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
+export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_PAGE_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
 
 export const nextPageToken = z.string().nullable().describe(NEXT_PAGE_TOKEN_HELP)
 
@@ -36,10 +36,10 @@ const oneOrMore = (o: object) => Object.values(o).some((v) => v !== undefined)
 const KEYS_MESSAGE = '条件のキーが1つ以上必要です'
 
 const NO_CONTROL = /^[^\u0000-\u001f\u007f]*$/
-const text = z.string().max(MAX_TEXT).regex(NO_CONTROL, '制御文字は使えません')
-const strings = z.array(text).min(1).max(MAX_LIST)
+const text = z.string().max(MAX_TEXT_LENGTH).regex(NO_CONTROL, '制御文字は使えません')
+const strings = z.array(text).min(1).max(MAX_EQ_VALUES)
 const part = text.min(1)
-const ints = z.array(z.int()).min(1).max(MAX_LIST)
+const ints = z.array(z.int()).min(1).max(MAX_EQ_VALUES)
 
 const stringCondition = z
   .strictObject({
@@ -126,8 +126,8 @@ function checkSearch(v: ShapeValue, ctx: z.RefinementCtx) {
   else if (v.fiscal_year.max - v.fiscal_year.min + 1 > MAX_YEARS)
     ctx.addIssue({ code: 'custom', path: ['fiscal_year'], message: `fiscal_year は ${MAX_YEARS} 年以内にしてください` })
   const binds = countBinds(v.fiscal_year, v.where as Record<string, Record<string, unknown> | undefined> | undefined)
-  if (binds > MAX_BINDS)
-    ctx.addIssue({ code: 'custom', path: ['where'], message: `資料区分・年と条件の値の合計は ${MAX_BINDS} 個までです（今 ${binds} 個）` })
+  if (binds > MAX_SEARCH_BINDS)
+    ctx.addIssue({ code: 'custom', path: ['where'], message: `資料区分・年と条件の値の合計は ${MAX_SEARCH_BINDS} 個までです（今 ${binds} 個）` })
   const seen = new Set<string>()
   for (const k of v.order_by ?? []) {
     if (seen.has(k.column)) ctx.addIssue({ code: 'custom', path: ['order_by'], message: `order_by に同じ列が複数あります: ${k.column}` })
@@ -151,5 +151,5 @@ export type SearchInput = z.output<ReturnType<typeof yearSearchInputFor>> & { do
 
 export const INPUT_HELP =
   `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_LIST} values, eq is OR), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
-  `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_BINDS} in total. Column meanings are in the output schema descriptions.`
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
+  `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_SEARCH_BINDS} in total. Column meanings are in the output schema descriptions.`

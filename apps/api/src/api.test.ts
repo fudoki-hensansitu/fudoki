@@ -4,7 +4,7 @@ import { createApp } from './app'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
-import { TABLES } from './shared/repository/columns'
+import { SYNCED_TABLES } from './shared/repository/columns'
 import { insertDetail, insertOrigin, insertSubject, testDb } from './testing'
 
 let db: Db
@@ -598,7 +598,7 @@ describe('MCP 2026-07-28', () => {
 describe('operation の応答は output の schema に合う', () => {
   const IDS = { settlement: { P: id('e1'), C: id('e2'), D: id('e3') }, initial: { P: id('f1'), C: id('f2'), D: id('f3') } } as const
   const filled = (table: string, row: Record<string, string | number>) => {
-    const cols = TABLES[table]!.columns
+    const cols = SYNCED_TABLES[table]!.columns
     const dflt = (type: string) => (type === 'string' ? 'x' : 1)
     return { ...Object.fromEntries(cols.filter((c) => !c.nullable).map((c) => [c.name, dflt(c.type)])), ...row }
   }

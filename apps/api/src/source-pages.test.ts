@@ -82,6 +82,6 @@ test('出さない表を読むのは決めたモジュールだけで、表の�
     const readers = files.filter((f) => new RegExp(`\\b${table}\\b`).test(readFileSync(new URL(f, src), 'utf8')))
     expect(readers.sort(), table).toEqual(allowed)
   }
-  const scans = files.filter((f) => /Object\.(keys|entries|values)\(\s*TABLES\s*\)|\bin TABLES\b/.test(readFileSync(new URL(f, src), 'utf8')))
+  const scans = files.filter((f) => /Object\.(keys|entries|values)\(\s*SYNCED_TABLES\s*\)|\bin SYNCED_TABLES\b/.test(readFileSync(new URL(f, src), 'utf8')))
   expect(scans).toEqual([])
 })

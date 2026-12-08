@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { ApiError } from '../shared/domain'
 import { columnsOf, described, selectListOf, toRow } from '../shared/repository/columns'
-import type { Ctx } from '../shared/repository/db'
+import { D1_MAX_BINDS_PER_STATEMENT, type Ctx } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
 
@@ -44,7 +44,8 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
     params.push(name, name)
   }
   if (code !== undefined) {
-    conds.push(code.length === 5 ? 'substr("jurisdiction_code", 1, 5) = ?' : '"jurisdiction_code" = ?')
+    const isCodeWithoutCheckDigit = code.length === 5
+    conds.push(isCodeWithoutCheckDigit ? 'substr("jurisdiction_code", 1, 5) = ?' : '"jurisdiction_code" = ?')
     params.push(code)
   }
   if (prefecture !== undefined) {
@@ -74,7 +75,7 @@ export async function getJurisdiction(ctx: Ctx, code: string): Promise<Jurisdict
 
 export async function namesOf(ctx: Ctx, codes: string[]): Promise<Record<string, string>> {
   if (!codes.length) return {}
-  const chunks = Array.from({ length: Math.ceil(codes.length / 100) }, (_, i) => codes.slice(i * 100, i * 100 + 100))
+  const chunks = Array.from({ length: Math.ceil(codes.length / D1_MAX_BINDS_PER_STATEMENT) }, (_, i) => codes.slice(i * D1_MAX_BINDS_PER_STATEMENT, (i + 1) * D1_MAX_BINDS_PER_STATEMENT))
   const pages = await ctx.db.batch<{ jurisdiction_code: string; name: string }>(
     chunks.map((c) =>
       ctx.db.prepare(`SELECT "jurisdiction_code", "name" FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" IN (${c.map(() => '?').join(', ')})`).bind(...c)

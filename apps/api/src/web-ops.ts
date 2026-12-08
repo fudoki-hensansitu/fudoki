@@ -7,7 +7,7 @@ import { jurisdictionTools } from './jurisdiction/usecase'
 import { projectTools } from './project/usecase'
 import { revenueTools } from './revenue/usecase'
 import { ApiError } from './shared/domain'
-import { serving } from './shared/repository/serving'
+import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
 import { jurisdictionNames, suggestionsFor } from './suggestions'
 import { tools } from './tools'
@@ -66,7 +66,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
   const target = Object.hasOwn(WEB_OPS, name) ? WEB_OPS[name as WebOpName] : undefined
   if (!target) return fail(404, 'NOT_FOUND', `存在しない操作です: ${name}`)
-  if (!(await serving(env.DB))) return fail(503, 'UNAVAILABLE', '提供を停止しています')
+  if (!(await isServing(env.DB))) return fail(503, 'UNAVAILABLE', '提供を停止しています')
   const parsed = target.input.safeParse(input)
   if (!parsed.success) return fail(400, 'INVALID_ARGUMENT', parsed.error.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; '))
   try {

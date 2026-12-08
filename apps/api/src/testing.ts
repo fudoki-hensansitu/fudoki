@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { readdirSync, readFileSync } from 'node:fs'
-import { TABLES } from './shared/repository/columns'
+import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 
 class SqliteStatement implements Statement {
@@ -34,8 +34,8 @@ export function testDb(): { db: Db; sqlite: Database } {
 }
 
 function insertRow(sqlite: Database, table: string, defaults: Record<string, unknown>, row: Record<string, unknown>) {
-  const names = new Set(TABLES[table]!.columns.map((c) => c.name))
-  const required = Object.fromEntries(TABLES[table]!.columns.filter((c) => c.nullable === false).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
+  const names = new Set(SYNCED_TABLES[table]!.columns.map((c) => c.name))
+  const required = Object.fromEntries(SYNCED_TABLES[table]!.columns.filter((c) => c.nullable === false).map((c) => [c.name, c.type === 'string' ? 'x' : 1]))
   const full = Object.fromEntries(Object.entries({ ...required, ...defaults, ...row }).filter(([k]) => names.has(k)))
   const keys = Object.keys(full)
   sqlite.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`).run(...(Object.values(full) as never[]))
@@ -75,7 +75,7 @@ export function insertLocation(sqlite: Database, row: Record<string, string | nu
 }
 
 export function insertOrigin(sqlite: Database, row: Record<string, string | number | null>) {
-  const names = new Set(TABLES.fiscal_origin!.columns.map((c) => c.name))
+  const names = new Set(SYNCED_TABLES.fiscal_origin!.columns.map((c) => c.name))
   const full = Object.entries({ jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', format: 'pdf', ...row }).filter(([k]) => names.has(k))
   sqlite
     .query(`INSERT INTO fiscal_origin (${full.map(([k]) => k).join(',')}) VALUES (${full.map(() => '?').join(',')})`)

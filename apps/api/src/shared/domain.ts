@@ -34,11 +34,11 @@ export const invalid = (message: string) => new ApiError(400, 'INVALID_ARGUMENT'
 
 export const errorBody = (code: string, message: string) => ({ error: { code, message } })
 
-export const MAX_LIST = 100
-export const MAX_TEXT = 200
-export const MAX_BINDS = 90
+export const MAX_EQ_VALUES = 100
+export const MAX_TEXT_LENGTH = 200
+export const MAX_SEARCH_BINDS = 90
 export const MAX_GLOB_BYTES = 50
-export const MAX_OFFSET = 100_000
+export const MAX_PAGE_OFFSET = 100_000
 export const MAX_YEARS = 5
 export const MAX_ORDER_KEYS = 5
 export const DEFAULT_PAGE_SIZE = 100

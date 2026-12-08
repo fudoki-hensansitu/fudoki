@@ -222,16 +222,16 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   const offset = await decodeToken(input.page_token, fp)
   const s = SUBJECT_TABLE
   const d = DETAIL_TABLE
-  const kidsWhere = `("parent_detail_id" = ? OR ("subject_id" = ? AND "depth" = 1))`
-  const kidIds = `SELECT "detail_id" FROM ${d.table} WHERE ${kidsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`
-  const childIds = `SELECT "subject_id" FROM ${s.table} WHERE "parent_subject_id" = ? ORDER BY "code", "subject_id" LIMIT ?`
-  const ids = `SELECT ? UNION ALL SELECT * FROM (${childIds}) UNION ALL SELECT * FROM (${kidIds})`
+  const childDetailsWhere = `("parent_detail_id" = ? OR ("subject_id" = ? AND "depth" = 1))`
+  const childDetailIds = `SELECT "detail_id" FROM ${d.table} WHERE ${childDetailsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`
+  const childSubjectIds = `SELECT "subject_id" FROM ${s.table} WHERE "parent_subject_id" = ? ORDER BY "code", "subject_id" LIMIT ?`
+  const ids = `SELECT ? UNION ALL SELECT * FROM (${childSubjectIds}) UNION ALL SELECT * FROM (${childDetailIds})`
   const idParams = [id, id, MAX_CHILD_SUBJECTS, id, id, limit, offset]
-  const [subject, detail, children, kids, locations, origins] = await db.batch([
+  const [subject, detail, childSubjects, childDetails, locations, origins] = await db.batch([
     db.prepare(`SELECT ${s.selectList} FROM ${s.table} WHERE "subject_id" = ?`).bind(id),
     db.prepare(`SELECT ${d.selectList} FROM ${d.table} WHERE "detail_id" = ?`).bind(id),
     db.prepare(`SELECT ${s.selectList} FROM ${s.table} WHERE "parent_subject_id" = ? ORDER BY "code", "subject_id" LIMIT ?`).bind(id, MAX_CHILD_SUBJECTS),
-    db.prepare(`SELECT ${d.selectList} FROM ${d.table} WHERE ${kidsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`).bind(id, id, limit + 1, offset),
+    db.prepare(`SELECT ${d.selectList} FROM ${d.table} WHERE ${childDetailsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`).bind(id, id, limit + 1, offset),
     locationsOf(ctx, ids).bind(...idParams),
     originsOf(ctx, ids).bind(...idParams),
   ])
@@ -239,11 +239,11 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   const detailRow = detail!.results[0]
   if (!subjectRow && !detailRow) throw new ApiError(404, 'NOT_FOUND', `歳出の行が見つかりません: ${id}`)
   const line = subjectRow ? { kind: 'subject' as const, ...toRow(s.columns, subjectRow) } : { kind: 'detail' as const, ...toRow(d.columns, detailRow!) }
-  const more = kids!.results.length > limit
+  const more = childDetails!.results.length > limit
   return {
     line,
-    child_subjects: children!.results.map((r) => toRow(s.columns, r)),
-    details: groupByBreakdown(kids!.results.slice(0, limit).map((r) => toRow(d.columns, r))),
+    child_subjects: childSubjects!.results.map((r) => toRow(s.columns, r)),
+    details: groupByBreakdown(childDetails!.results.slice(0, limit).map((r) => toRow(d.columns, r))),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     locations: locations!.results,
     origins: origins!.results,

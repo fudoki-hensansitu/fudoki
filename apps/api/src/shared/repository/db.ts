@@ -12,3 +12,5 @@ export interface Db {
 export interface Ctx {
   db: Db
 }
+
+export const D1_MAX_BINDS_PER_STATEMENT = 100

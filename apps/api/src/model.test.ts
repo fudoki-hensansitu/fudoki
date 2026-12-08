@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
-import { DIRECT_TABLES, TABLES, type ColumnSpec } from './shared/repository/columns'
+import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
 import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
 import { DIRECTIONS, DirectionCode } from './evaluation/domain'
 import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
@@ -23,7 +23,7 @@ const VIEWS: Record<string, readonly ColumnSpec[]> = {
   project: PROJECT_COLUMNS,
   project_year: PROJECT_YEAR_COLUMNS,
 }
-const columnsOfTable = (table: string) => VIEWS[table] ?? (TABLES[table] ?? DIRECT_TABLES[table])!.columns
+const columnsOfTable = (table: string) => VIEWS[table] ?? (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 
 const values = (table: string, column: string) => {
   const spec = columnsOfTable(table).find((c) => c.name === column)

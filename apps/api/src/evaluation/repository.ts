@@ -115,7 +115,7 @@ export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, selectList: selectListOf
 export const S = EVALUATION_SHEET_TABLE
 const rows = (table: string, results: Record<string, unknown>[]) => results.map((r) => toRow(columnsOf(table), r))
 const L = EVALUATION_SHEET_PROJECT_TABLE
-export const withDerived =
+export const withOutlookAndProjects =
   (projects: Map<string, string[]>) =>
   <T extends Record<string, unknown>>(row: T) => ({
     ...row,
@@ -174,7 +174,7 @@ export async function getEvaluation(ctx: Ctx, input: EvaluationInput): Promise<E
   const more = sheets!.results.length > limit
   return {
     evaluation: toRow(columnsOf(EVALUATION_TABLE), r),
-    sheets: rows(S.table, sheets!.results.slice(0, limit)).map(withDerived(projectsOf(links!.results))),
+    sheets: rows(S.table, sheets!.results.slice(0, limit)).map(withOutlookAndProjects(projectsOf(links!.results))),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     origins: rows(ORIGIN.table, origins!.results),
   } as unknown as EvaluationResult
@@ -198,7 +198,7 @@ export async function getSheet(ctx: Ctx, input: { sheet_id: string }): Promise<S
   const r = sheet!.results[0]
   if (!r) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: ${id}`)
   return {
-    sheet: withDerived(projectsOf(links!.results))(toRow(S.columns, r)),
+    sheet: withOutlookAndProjects(projectsOf(links!.results))(toRow(S.columns, r)),
     indicators: rows(I, indicators!.results),
     indicator_values: rows(V, values!.results),
     origins: rows(ORIGIN.table, origins!.results),

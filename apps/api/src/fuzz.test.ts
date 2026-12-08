@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { createApp } from './app'
-import { ApiError, MAX_BINDS } from './shared/domain'
+import { ApiError, MAX_SEARCH_BINDS } from './shared/domain'
 import { tools as operations } from './app'
 import { decodeToken } from './shared/repository/paging'
 import { SUBJECT_TABLE } from './expenditure/repository'
@@ -88,7 +88,7 @@ describe('schema の fuzz', () => {
       const result = searchInput.safeParse(input)
       if (result.success) {
         ok++
-        expect(countBinds(result.data.fiscal_year, result.data.where as never)).toBeLessThanOrEqual(MAX_BINDS)
+        expect(countBinds(result.data.fiscal_year, result.data.where as never)).toBeLessThanOrEqual(MAX_SEARCH_BINDS)
         expect(result.data.fiscal_year.max - result.data.fiscal_year.min).toBeLessThan(5)
       }
     }
