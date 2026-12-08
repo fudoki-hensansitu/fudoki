@@ -4,8 +4,6 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
 import { Title } from "./title"
 
-// 押せるカード（頁へ移る・問いを送る・会計を選ぶ）は interactive にし、render で Link や button を渡す。
-// 白地に縁、hover と選んだときは縁を緑・地を生成りにし、押すと少し縮む（DESIGN.md の Tokens の選んだ状態）
 const interactiveClass =
   "bg-background text-left no-underline ring-border transition-[background-color,box-shadow,scale] duration-150 ease-out hover:bg-accent hover:ring-primary active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-selected:bg-accent data-selected:ring-primary aria-busy:ring-primary disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
 
@@ -17,7 +15,6 @@ function Card({
   ...props
 }: useRender.ComponentProps<"div"> & {
   size?: "default" | "sm"
-  /** 押せるカードにする。要素は render で渡す（<Link href=… />・<button type="button" … />） */
   interactive?: boolean
 }) {
   return useRender({
@@ -33,7 +30,6 @@ function Card({
       },
       props
     ),
-    // state は data-slot・data-size になる
     state: { slot: "card", size },
   })
 }
@@ -51,7 +47,6 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// 既定は h3。小さな札（扉など）は size="headline"、見出しでない札の名前は as="span" にする
 function CardTitle({ size = "h3", ...props }: React.ComponentProps<typeof Title>) {
   return <Title size={size} data-slot="card-title" {...props} />
 }

@@ -3,7 +3,6 @@ import { createApp, tools } from './app'
 import { insertJurisdiction, testDb } from './testing'
 import { assistantTools, callAssistantTool, callWebOp, WEB_OPS } from './web-ops'
 
-/** MCP の応答の body（SSE か JSON） */
 const rpcBody = async (res: Response) => {
   const text = await res.text()
   const data = /^data: (.*)$/m.exec(text)

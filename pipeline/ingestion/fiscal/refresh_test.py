@@ -1,4 +1,3 @@
-"""Stale fingerprints are settled by table content, never by bytes; only unchanged receipts are rewritten."""
 from collections import Counter
 from copy import deepcopy
 import json
@@ -28,7 +27,6 @@ PROBABILITY = 0.2
 
 
 class FakeJev:
-    """A Jev client that answers every question the same way; nothing leaves the machine."""
 
     def __init__(self, key=None, *, model=None):
         self.usage, self.requests = Counter(), 0
@@ -39,7 +37,6 @@ class FakeJev:
         return [PROBABILITY] * len(contexts)
 
 
-# A text PDF table with one printed digit outside its amount band: the only digit Jev is asked about.
 PDF_CONVERTER = '''
 from ingestion.lib.node_tables import NodeTables, write_coverage_words, write_tables
 
@@ -114,7 +111,6 @@ class CompareParquetTest(unittest.TestCase):
 
 
 class RefreshFixture:
-    """A saved manifest plus a stand-in R2 (objects and receipts list); subclasses decide which conversion produced it."""
 
     def setUp(self):
         manifest_test.ManifestWorkflowTest.setUp(self)
@@ -131,10 +127,9 @@ class RefreshFixture:
         self.save_and_stage()
 
     def prepare(self):
-        """Declare the conversion and the gate stubs before the first conversion."""
+        pass
 
     def save_and_stage(self):
-        """Convert once and store the tables as `store` would after merge, so the stand-in R2 holds what refresh restores."""
         result = run.convert(self.path, self.files, self.root / 'saved', remote=True, record=True)
         manifest_test.ManifestWorkflowTest.store(self, json.loads(Path(result['candidate']).read_text()))
         self.saved = storage.attach(manifest.read(self.path))
@@ -204,7 +199,6 @@ class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
         self.assertEqual(self.receipts, before)
 
     def test_refresh_never_asks_or_writes_jev_answers(self):
-        # A refresh (dry-run included) compares tables; it must not extend or rewrite the tracked answer store.
         with (self.code / 'lib/parquet.py').open('a') as stream:
             stream.write('\n_EDITED = "a comment"\n')
         seen = []
@@ -276,7 +270,6 @@ class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
             stream.write('\n_EDITED = "comment"\n')
         result = self.refresh()
         self.assertEqual(result['status'], refresh.REFRESHED)
-        # A store after merge replaced one table while this refresh compared it.
         ident = next(iter(self.receipts))
         self.receipts[ident] = {**self.receipts[ident], 'row_count': 99}
         written = refresh.write_receipts([result])
@@ -324,7 +317,6 @@ class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
         real = refresh.refresh_manifest
 
         def spy(*args, **kwargs):
-            # A caller waits for this file to appear; an old report must not be visible while the run is going.
             seen.append(output.exists())
             return real(*args, **kwargs)
 
@@ -335,7 +327,6 @@ class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
 
 
 class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
-    """A refresh reads stored Jev answers; the contract is that the tracked store keeps its bytes."""
 
     def prepare(self):
         self.use_text_pdf_table()
@@ -366,7 +357,6 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
         return run.recheck_store_path(manifest.read(self.path))
 
     def make_stale(self):
-        """Mark every stored table stale the way a changed converter would: only the stored fingerprint moves."""
         for receipt in self.receipts.values():
             receipt['input_fingerprint'] = '0' * 64
 
@@ -374,7 +364,6 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
         store = self.store()
         used = digit_recheck.read_store(store)
         self.assertEqual(len(used), 1)
-        # A row this refresh does not replay: rewriting the store would drop it, as it did once for 273 rows.
         extra = {'t': 'one', 'fp': '1' * 32, 'p': 0.1}
         digit_recheck.write_store(store, [*used, extra])
         tracked = store.read_bytes()
@@ -433,16 +422,13 @@ class SaveGateTest(unittest.TestCase):
             with patch('ingestion.lib.node_tables.read_rows', side_effect=lambda path: rows[path.name]):
                 return storage.prepare_save(document, table, paths, scope=scope)
 
-        # 千円 printed, read as 円: the tree is consistent, the digits of a general account's total are not.
         nodes, amounts = fixtures.table('100,000', '50,000')
         with self.assertRaisesRegex(ValueError, 'unit check'):
             gate(nodes, amounts)
-        # A special account has no digits rule; the printed total is what shows the mistake.
         special = {**table, 'account': '国民健康保険特別会計'}
         printed = fixtures.scope(('150', 300.0, 360.0))
         with self.assertRaisesRegex(ValueError, 'unit check'):
             gate(nodes, amounts, special, printed)
-        # The same table passes the unit check when the total agrees (the key check stops it next).
         with self.assertRaisesRegex(ValueError, 'Wrong current-table key'):
             gate(nodes, amounts, special, fixtures.scope(('150,000', 300.0, 360.0)))
 

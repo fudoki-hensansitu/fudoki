@@ -1,4 +1,3 @@
-// GET /.well-known/api-catalog: 風土記の API の在処（RFC 9727。server/agent-discovery.ts）
 import { defineHandler } from 'void'
 import { API_CATALOG, API_CATALOG_LINK, API_CATALOG_TYPE } from '../../server/agent-discovery'
 

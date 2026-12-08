@@ -21,7 +21,6 @@ def sibling(sha: str, **options) -> dict:
     return table(sha, ident='u', conversion='s', **options)
 
 
-# Two conversions: `c` makes table t, `s` makes table u.
 DOCUMENT = {'target': {}, 'direction': 'expenditure',
             'conversions': [{'id': 'c', 'expected_tables': [{'table_id': 't'}]},
                             {'id': 's', 'expected_tables': [{'table_id': 'u'}]}]}
@@ -73,7 +72,6 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(upload.call_args.args[2]['sha256'], 'a' * 64)
 
     def test_stale_fingerprints_alone_are_left_to_refresh_check(self):
-        # A change that touches every manifest without changing a declaration (the schema bump) converts nothing.
         report, convert, upload = self.run_store([table('a' * 64, fingerprint='old'), sibling('9' * 64, fingerprint='old')],
                                                  [table('a' * 64)])
         self.assertEqual(report['tables'], [])

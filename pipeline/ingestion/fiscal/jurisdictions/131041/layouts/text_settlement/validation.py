@@ -1,4 +1,3 @@
-"""Compare independent PDFKit facts with read-back raw cells and printed sums."""
 from __future__ import annotations
 import argparse, collections, json, re
 from pathlib import Path
@@ -98,13 +97,9 @@ def validate(facts,source,controls=None,*,table_id="general-expenditure-detail",
             record('annotation_name',key,s['page'],note+'名称','|'.join(names),actual,status='一致' if norm(actual) in {norm(v) for v in names} else '不一致')
             record('annotation_amount',key,s['page'],note+'金額',s['amount'],r.get(prefix+'_'+note+'金額'))
         else:
-            # Notes without a 流用 title (e.g. 予備費充用額 or a destination …へ)
-            # stay literal in the parent 備考; the dedicated columns are for
-            # 流用-titled notes only and must remain NULL rather than backfilled.
             reason='流用title以外の注記は親_備考に原典保持し専用列対象外'
             record('annotation_name',key,s['page'],note+'名称',None,r.get(prefix+'_'+note+'名称'),reason=reason)
             record('annotation_amount',key,s['page'],note+'金額',None,r.get(prefix+'_'+note+'金額'),reason=reason)
-    # Raw-to-original hierarchy sums, each printed parent counted exactly once.
     for key,p in parents.items():
         kids=[k for k in parents if len(k)==len(key)+1 and k[:-1]==key]
         if len(key)<3:
@@ -112,7 +107,6 @@ def validate(facts,source,controls=None,*,table_id="general-expenditure-detail",
                 value=sum(amount(rparents[k]['fields'][col]) for k in kids) if kids and all(k in rparents for k in kids) else None
                 record('目→項' if len(key)==2 else '項→款',key,p['page'],FIELDS[col],p['amounts'][col],str(value) if value is not None else None,status=None if value is not None else '保留',reason=None if value is not None else 'Incomplete raw child coverage')
         else:
-            # Legal setsu is an independent origin control, never a formal output leaf.
             independent=[s for s in facts['setsu'] if tuple(s['path'])==key]
             for col,origin_col in [('setsu_total','total'),('executed','executed'),('carry','carry'),('unused','unused')]:
                 if not independent:
@@ -157,7 +151,6 @@ def validate(facts,source,controls=None,*,table_id="general-expenditure-detail",
                 record('local_control_name',path,s['page'],namecol,s['name'],r[namecol])
                 if kind=='setsu':record('local_control_path',path,s['page'],'所属','/'.join(s['path']),'/'.join(r[p+'_番号'] for p in PREFIX))
                 for k,col in columns.items():record('local_control_cell',path,s['page'],col,s['amounts'][k],r[col])
-    # Missing leaves keep all leaf fields NULL, never fabricated zero or names.
     for r in tables[table_id]:
         if r['備考_番号'] is None:
             key=[r[p+'_番号'] for p in PREFIX]

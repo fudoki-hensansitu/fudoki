@@ -32,9 +32,9 @@ describe('GLOB のパターンは生成後 50 バイトまで', () => {
     expect(() => buildWhere(t, 'settlement', fy, { name: { contains: pattern(49) } })).toThrow()
   })
   test('escape で増える分と UTF-8 のバイト数を数える', () => {
-    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '*'.repeat(16) } })).not.toThrow() // 16×3 + 1 = 49
-    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '*'.repeat(17) } })).toThrow() // 17×3 + 1 = 52
-    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '目'.repeat(16) } })).not.toThrow() // 16×3 + 1 = 49
+    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '*'.repeat(16) } })).not.toThrow()
+    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '*'.repeat(17) } })).toThrow()
+    expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '目'.repeat(16) } })).not.toThrow()
     expect(() => buildWhere(t, 'settlement', fy, { name: { prefix: '目'.repeat(17) } })).toThrow()
   })
   test('eq は GLOB でないので長くてよい', () => {

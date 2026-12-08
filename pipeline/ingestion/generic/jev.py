@@ -1,15 +1,3 @@
-"""Variant B: Jev (TypeSafe System One) chooses the role of codeless remark lines.
-
-The rule tree decides codeless lines by geometry (wrap when the amount sits in
-the column of the amountless item above, amount kinds by vocabulary, notes by
-vocabulary). This variant asks one Choice per codeless line instead, with the
-lines of the same block as state: text, indentation and amount column in
-characters. Codes, cells, subject rows and amounts stay rule-decided.
-
-The model is pinned for reproducibility. Answers are cached on disk by request
-hash so reruns cost nothing. The key comes from `TYPESAFE_API_KEY` (age-encrypted in
-the repo's fnox.toml; run through `fnox exec --if-missing error --`); it is never written anywhere.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -81,7 +69,6 @@ class Client:
 
 
 def line_roles(client: Client, lines: list[dict]) -> dict[str, tuple[str, float]]:
-    """Role of each codeless line of one block. `lines` carry id, text, indent, amount, amount_inset, code."""
     asked = [line['id'] for line in lines if line['code'] is None]
     if not asked:
         return {}

@@ -1,5 +1,3 @@
-// 歳出の集約: 1つの資料（自治体・年度・資料区分・補正号）の1つの会計の歳出全体。
-// 中に歳出の行（科目＝款・項・目、科目の下の内訳）と印字の位置を持つ。守ること: 末端の科目の和が総額。内訳は科目と足さない。
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, Yen } from '../shared/domain'
 
@@ -8,7 +6,6 @@ export const CofogUnclassified = z.enum(['unclassifiable', 'out-of-scope'])
 export const Breakdown = z.enum(['事業', '節', 'その他']).describe('内訳の分け方（風土記の判断）')
 export const LocationKind = z.enum(['pdf', 'csv'])
 
-/** 会計。種類は対応表 account_kind_map が正（風土記の判断）で、自治体をまたぐ比較に使う */
 export const Account = z.strictObject({
   name: z.string().describe('出典の会計名'),
   kind: z.string().describe('自治体共通の会計の種類（account_kind_map の値）'),
@@ -16,10 +13,8 @@ export const Account = z.strictObject({
 
 export const ExpenditureOrigin = Origin.extend({ format: OriginFormat })
 
-/** 頁の左上を原点にした pt */
 export const Box = z.strictObject({ x0: z.number().nullable(), y0: z.number().nullable(), x1: z.number().nullable(), y1: z.number().nullable() })
 
-/** 印字の位置。出典の形式で形が違う */
 export const Location = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('pdf'),
@@ -38,7 +33,6 @@ export const Location = z.discriminatedUnion('kind', [
 ])
 export type Location = z.infer<typeof Location>
 
-/** 分野。目だけに付く（風土記の判断） */
 export const Field = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('classified'), certainty: CofogCertainty, cofog_code: z.string() }),
   z.strictObject({ kind: z.literal('unclassified'), reason: CofogUnclassified }),
@@ -55,7 +49,6 @@ const detailCommon = {
   location: Location,
 }
 
-/** 内訳。分け方で形が違う。内訳の内訳を持つ（深さは資料しだい） */
 export type Detail =
   | { kind: 'project'; department: string | null; children: Detail[] } & DetailCommon
   | { kind: 'other'; breakdown: '節' | 'その他'; children: Detail[] } & DetailCommon
@@ -87,7 +80,6 @@ export const Kou = z.strictObject({
 })
 export const Kan = z.strictObject({ ...subjectCommon, kou: z.array(Kou) })
 
-/** 歳出の根 */
 export const Expenditure = z.strictObject({
   expenditure_id: z.string(),
   jurisdiction_code: JurisdictionCode,
@@ -100,13 +92,8 @@ export const Expenditure = z.strictObject({
 })
 export type Expenditure = z.infer<typeof Expenditure>
 
-/** COFOG の大分類 */
 export const COFOG_DIVISIONS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'] as const
 
-/**
- * 収録の無い自治体・年度・資料区分で、利用者を案内する統計の出典。数字は風土記に取り込まない。
- * 自治体が決算書を公開していない年度も、総務省の地方財政状況調査が普通会計の決算を款・項まで公開している。
- */
 export const UNCOVERED_SOURCES = [
   {
     title: '市町村決算カード（総務省）',

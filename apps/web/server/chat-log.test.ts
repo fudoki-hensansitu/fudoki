@@ -1,4 +1,3 @@
-// 会話の保存に利用者の連絡先を残さないこと・ログインしていない古い会話を消すこと・保存の失敗で応答を落とさないことを確かめる
 import { describe, expect, test } from 'bun:test'
 import type { UIMessage } from 'ai'
 import { CHAT_LOG_RETENTION_DAYS, redact, writeChatTurn, type ChatTurn } from './chat-log'

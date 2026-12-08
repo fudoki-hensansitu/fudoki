@@ -10,7 +10,7 @@
 assembly_topic*。表は migrations/0004_assembly_topics.sql）だけ。preview の D1 には seeds/preview.sql のダミーを入れ、ここからは書かない。
 `--local` は両方とも手元の D1（miniflare）を使う。
 
-流れ（設計は docs/prd/assembly-topics/dd.md の 2. と 8.）:
+流れ:
 1. `--init` が束ね、閾値を `topics/<自治体コード>/settings.json`、論点の下書きを `topics/<自治体コード>/topics-<束ねた日>.json`
    （中心は `centroids-<束ねた日>.json`）に書き、名付けの材料（中心に近い区間）を `.cache/assembly-topics/<自治体コード>/naming-<束ねた日>.json` に出して止まる。
 2. 手元の AI が下書きの name・short・summary・domain を埋める。手続きの束（開会・採決など）は name を「手続き」にして外す。
@@ -54,7 +54,6 @@ TRENDS_DIR = WEB / 'server/assembly/trends'
 FIELDS_DIR = WEB / 'server/assembly/fields'
 TRENDS_TS = WEB / 'server/assembly/topics.ts'
 DOMAINS_TS = REPO / 'packages/fiscal/domains.ts'
-# 会議録を読む api の D1（fudoki-api）と、論点を書く web の本番の D1（void.config.ts と同じ）。preview の D1 はダミー（seeds/preview.sql）
 API_DATABASE_ID = 'b9b6f209-083e-45b3-a896-1014a17a15f9'
 WEB_DATABASE_ID = '760c7476-6e46-4b44-b174-1bfdd1b4f957'
 API_PERSIST_TO = REPO / 'apps/api/.cloudflare/state'
@@ -64,26 +63,23 @@ BATCH_INTERVAL_SECONDS = 2.0
 TOPIC = 'assembly_topic'
 CHUNK = 'assembly_topic_chunk'
 MINUTES = 'assembly_topic_minutes'
-# 区間の行の値（鍵 (会議, 順, 始め) のほか）。表は migrations/0004_assembly_topics.sql
 CHUNK_VALUES = ('char_end', 'topic_id', 'score', 'held_on', 'member_name', 'answer_seq')
 
-CHUNK_CHARS = 300      # 「。」で切った文をこの字数に届くまで足す
-MIN_CHUNK_CHARS = 60   # これより短い残りは捨てる
-PROCEDURE = '手続き'   # 名付けでこの名前にした束は論点にしない
-MAX_TREND_ITEMS = 4    # 傾向の項目は向きごとにこの数まで
+CHUNK_CHARS = 300
+MIN_CHUNK_CHARS = 60
+PROCEDURE = '手続き'
+MAX_TREND_ITEMS = 4
 FLOW_MEETINGS = 5
-FLOW_DROP = 0.3        # 流れは区間の類似度の下の3割の会議を外す（server/assembly/topics.ts の percent_rank と同じ）
+FLOW_DROP = 0.3
 
-
-# ---- 区間 ----
 
 @dataclass(frozen=True)
 class Chunk:
     meeting_id: str
     seq: int
-    start: int   # UTF-16 の位置
+    start: int
     end: int
-    text: str    # 埋め込む文（注記〔 〕と改行を外したもの）
+    text: str
 
 
 def utf16_len(text: str) -> int:
@@ -91,11 +87,9 @@ def utf16_len(text: str) -> int:
 
 
 def chunks_of(body: str) -> list[tuple[int, int, str]]:
-    """発言の本文を区間に切る。「。」で切った文を約300字まで足し、60字未満の残りは捨てる。
-    位置は本文の UTF-16 の位置（JS の文字列の位置と同じ）。字数は注記と改行を外した文で数える。"""
     out: list[tuple[int, int, str]] = []
     sentences = [s for s in re.split(r'(?<=。)', body) if s]
-    start = 0          # Python の位置
+    start = 0
     buf_start = 0
     buf = ''
     for s in sentences:
@@ -115,18 +109,13 @@ def clean(text: str) -> str:
     return re.sub(r'〔[^〕]*〕', '', text).replace('\n', '').strip()
 
 
-# ---- 振る ----
-
 @dataclass
 class Generation:
-    """1回に足した論点（中心は正規化したもの）。"""
     topic_ids: list[str]
-    centroids: np.ndarray  # (論点の数, 次元)
+    centroids: np.ndarray
 
 
 def assign(vectors: np.ndarray, generations: Sequence[Generation], min_score: float, min_margin: float) -> list[tuple[str, float] | None]:
-    """区間を論点に振る。足した回の順に、その回の論点の中で類似度の1位が min_score 以上かつ2位との差が min_margin 以上なら振る。
-    振れなかった区間だけを次の回に回す。論点が1つだけの回は2位を0とみなす。"""
     result: list[tuple[str, float] | None] = [None] * len(vectors)
     left = np.arange(len(vectors))
     for g in generations:
@@ -144,13 +133,10 @@ def assign(vectors: np.ndarray, generations: Sequence[Generation], min_score: fl
 
 
 def diff_rows(old: dict[tuple, tuple], new: dict[tuple, tuple]) -> tuple[list[tuple], list[tuple]]:
-    """D1 の行と求めた行を (会議, 順, 始め) で比べ、消す鍵と書く行（鍵＋値）を返す。値は (終わり, 論点, 類似度)。"""
     deletes = [k for k in old if k not in new]
     upserts = [(*k, *v) for k, v in new.items() if old.get(k) != v]
     return deletes, upserts
 
-
-# ---- 年度と流れ ----
 
 def fiscal_year_of(held_on: str) -> int:
     y, m = int(held_on[:4]), int(held_on[5:7])
@@ -158,14 +144,11 @@ def fiscal_year_of(held_on: str) -> int:
 
 
 def window_of(today: date) -> tuple[list[int], int]:
-    """終わった直近3年度と今年度。"""
     current = fiscal_year_of(today.isoformat())
     return [current - 3, current - 2, current - 1], current
 
 
 def shares_of(rows: Iterable[tuple[str, int]], window: tuple[list[int], int]) -> dict[str, dict[int, float]]:
-    """(論点, 年度) の区間から、年度ごとの割合（論点の区間 ÷ その年度に論点へ振った区間）を求める。
-    どの論点にも区間の無い年度は割合を持たない（増減にも使わない。server/assembly/domain.ts の statsOf と同じ）。"""
     years = [*window[0], window[1]]
     count: dict[str, dict[int, int]] = {}
     total = {y: 0 for y in years}
@@ -184,19 +167,14 @@ def growth_of(shares: dict[int, float], done: list[int]) -> float | None:
 
 
 def flow_meetings(best: dict[str, tuple[float, str]], n: int = FLOW_MEETINGS, drop: float = FLOW_DROP) -> list[str]:
-    """会議ごとの一番高い類似度 (score, held_on) から、下の drop を外した会議を開催日の新しい順に n まで（percent_rank と同じ切り方）。"""
     scores = sorted(v[0] for v in best.values())
     m, top = len(scores), scores[-1] if scores else 0.0
-    # percent_rank: 自分より低い会議の数 ÷ (会議の数 − 1)。同点は同じ順位。一番高い会議は同点でも残す
     rank = lambda score: sum(1 for x in scores if x < score) / (m - 1) if m > 1 else 0.0
     kept = [mid for mid, (score, _) in best.items() if score == top or rank(score) >= drop]
     return sorted(kept, key=lambda mid: (best[mid][1], mid), reverse=True)[:n]
 
 
-# ---- ベクトル ----
-
 class Vectors:
-    """区間の hash ごとのベクトルの置き場（sqlite）。同じ区間は埋め込み直さない。"""
 
     def __init__(self, model: str):
         self.model_name = model
@@ -226,7 +204,6 @@ class Vectors:
                 self.model = SentenceTransformer(self.model_name, device='cpu')
             for i in range(0, len(missing), 512):
                 part = missing[i:i + 512]
-                # ruri-v3 は用途の前置きを付ける。束ねるのは「トピック: 」
                 vecs = self.model.encode(['トピック: ' + t for _, t in part], batch_size=32, normalize_embeddings=True, convert_to_numpy=True)
                 self.db.executemany('insert or replace into v values (?, ?)', [(k, v.astype(np.float32).tobytes()) for (k, _), v in zip(part, vecs)])
                 self.db.commit()
@@ -248,10 +225,7 @@ def normalize(m: np.ndarray) -> np.ndarray:
     return m / np.linalg.norm(m, axis=-1, keepdims=True)
 
 
-# ---- 束ねる ----
-
 def cluster(vectors: np.ndarray, settings: dict) -> np.ndarray:
-    """UMAP 5次元＋HDBSCAN。返すのは束の番号（-1 は束に入らない）。"""
     import umap
     from sklearn.cluster import HDBSCAN
     c = settings['cluster']
@@ -262,7 +236,6 @@ def cluster(vectors: np.ndarray, settings: dict) -> np.ndarray:
 
 
 def centroids_of(vectors: np.ndarray, labels: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
-    """束ごとの中心と、その束の区間の番号。大きい束から。"""
     out = []
     for k in range(int(labels.max()) + 1 if len(labels) else 0):
         idx = np.where(labels == k)[0]
@@ -270,8 +243,6 @@ def centroids_of(vectors: np.ndarray, labels: np.ndarray) -> list[tuple[np.ndarr
             out.append((normalize(vectors[idx].mean(0)), idx))
     return sorted(out, key=lambda c: -len(c[1]))
 
-
-# ---- 置き場（Git） ----
 
 def settings_path(code: str) -> Path:
     return TOPICS_DIR / code / 'settings.json'
@@ -287,7 +258,6 @@ def write_json(path: Path, value: object) -> None:
 
 
 def generation_files(code: str) -> list[tuple[Path, Path]]:
-    """論点を足した回ごとの (名付けの JSON, 中心の JSON)。束ねた日の順。"""
     files = sorted((TOPICS_DIR / code).glob('topics-*.json'))
     return [(f, f.with_name(f.name.replace('topics-', 'centroids-'))) for f in files]
 
@@ -301,8 +271,6 @@ class Invalid(Exception):
 
 
 def load_topics(code: str, require_names: bool) -> tuple[list[dict], list[Generation]]:
-    """名付けの JSON を読み、論点（手続きを除く）と、足した回ごとの中心を返す。手続きの束も振り分けには使い、振れた区間は捨てる
-    （外さないと、手続きの区間が近い論点に紛れる）。"""
     domains = domain_ids()
     topics: list[dict] = []
     generations: list[Generation] = []
@@ -329,14 +297,12 @@ def load_topics(code: str, require_names: bool) -> tuple[list[dict], list[Genera
                     raise Invalid(f'{names_file.name}: {tid} の分野 {t["domain"]} が DOMAIN_FRAMES に無い（{sorted(domains)}）')
             topics.append({**t, 'centroid': centroids[tid]})
         if extra := set(centroids) - set(ids):
-            # 名付けの JSON から論点を消すと、その区間が他の論点に振り直される。外すときは name を「手続き」にする
             raise Invalid(f'{names_file.name}: 中心にある {sorted(extra)} が名付けに無い。外すなら name を「{PROCEDURE}」にする')
         generations.append(Generation(ids, normalize(np.stack([decode_vector(centroids[i]) for i in ids]))))
     return topics, generations
 
 
 def check_trend(code: str, topic_ids: set[str]) -> dict:
-    """傾向の JSON を検査する。傾向の無い自治体の論点は D1 に書かない（11-30 yuito「傾向は絶対持つ」）。"""
     path = TRENDS_DIR / f'{code}.json'
     if not path.exists():
         raise Invalid(f'{path.relative_to(REPO)} が無い。--trend で材料を出し、手元の AI が傾向を書いてから流す')
@@ -355,7 +321,6 @@ def check_trend(code: str, topic_ids: set[str]) -> dict:
             raise Invalid(f'{path.name}: direction は rising か settling: {item}')
         if item.get('topic_id') not in topic_ids:
             raise Invalid(f'{path.name}: 論点に無い topic_id を指している: {item.get("topic_id")}')
-        # 項目の見立ての文は論点のパネルに出すので、1つの論点を指す項目は1つまで
         if item['topic_id'] in seen:
             raise Invalid(f'{path.name}: 同じ論点を2つ以上の項目が指している: {item["topic_id"]}')
         seen.add(item['topic_id'])
@@ -366,8 +331,6 @@ def check_trend(code: str, topic_ids: set[str]) -> dict:
         raise Invalid(f'{path.name}: 項目は向きごとに {MAX_TREND_ITEMS} つまで（{per}）')
     return trend
 
-
-# ---- D1 ----
 
 @dataclass
 class Speech:
@@ -388,12 +351,11 @@ class MeetingInfo:
 
 
 def read_minutes(d1: D1, code: str) -> tuple[dict[str, MeetingInfo], list[Speech]]:
-    """会議録を api の D1 から読む（読むだけ）。"""
     rows = d1.batch([{'sql': f'select "meeting_id", "held_on", "body_name", "kind" from "assembly_meeting" where "jurisdiction_code" = {literal(code)} order by "meeting_id"'}])
     meetings = {r[0]: MeetingInfo(*r) for r in rows[0]['results']['rows']}
     speeches: list[Speech] = []
     ids = list(meetings)
-    for i in range(0, len(ids), 40):  # cf d1 raw の出力を大きくしすぎないよう、会議40ずつ読む
+    for i in range(0, len(ids), 40):
         part = ', '.join(literal(m) for m in ids[i:i + 40])
         r = d1.batch([{'sql': f'select "meeting_id", "seq", "speaker_kind", "member_name", "speaker_label", "body" from "assembly_speech" where "meeting_id" in ({part}) order by "meeting_id", "seq"'}])
         speeches += [Speech(*row) for row in r[0]['results']['rows']]
@@ -405,12 +367,10 @@ def member_chunks(speeches: list[Speech]) -> list[Chunk]:
 
 
 def minutes_row(meetings: dict[str, MeetingInfo]) -> tuple[str]:
-    """議会の会議録の範囲の行の値 (取り込んだ最初の会議の日,)。区側の役職と名前は会議録の取り込みが発言ごとに持つ。"""
     return (min(m.held_on for m in meetings.values()),)
 
 
 def chunk_rows(meetings: dict[str, MeetingInfo], speeches: list[Speech], assigned: Iterable[tuple[str, int, int, int, str, float]]) -> dict[tuple, tuple]:
-    """論点に振った区間 (会議, 順, 始め, 終わり, 論点, 類似度) に、開催日・議員の名前・直後の区側の発言の番号を写した行。鍵は (会議, 順, 始め)。"""
     by_key = {(s.meeting_id, s.seq): s for s in speeches}
     out = {}
     for meeting_id, seq, start, end, topic_id, score in assigned:
@@ -423,7 +383,6 @@ def chunk_rows(meetings: dict[str, MeetingInfo], speeches: list[Speech], assigne
 
 
 def read_rows(d1: D1, code: str) -> tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]:
-    """web の D1 にある論点・区間・会議録の範囲の行。"""
     r = d1.batch([
         {'sql': f'select "topic_id", "name", "short", "summary", "domain", "centroid" from "{TOPIC}" where "jurisdiction_code" = {literal(code)}'},
         {'sql': f'select "meeting_id", "seq", "char_start", {", ".join(chr(34) + c + chr(34) for c in CHUNK_VALUES)} from "{CHUNK}" where "topic_id" like {literal(code + ":%")}'},
@@ -441,8 +400,6 @@ def write(d1: D1, statements: list[str]) -> None:
         if not d1.local:
             time.sleep(BATCH_INTERVAL_SECONDS)
 
-
-# ---- 段 ----
 
 def assigned_chunks(d1: D1, code: str, require_names: bool) -> tuple[dict[str, MeetingInfo], list[Speech], list[Chunk], list[tuple[str, float] | None], list[dict]]:
     settings = read_json(settings_path(code))
@@ -470,16 +427,13 @@ def init(d1: D1, code: str, redo: bool) -> None:
     chunks = member_chunks(speeches)
     print(f'議員の区間 {len(chunks)}', flush=True)
     vectors = Vectors(settings['model']).of([c.text for c in chunks])
-    # 束の最小の大きさは区間の数に合わせる（大きな議会で細かい束が数百に割れないように）。試作の中央区（約1.5万区間）で25、小さな村議会（数百区間）は10
     settings['cluster']['min_cluster_size'] = max(10, round(len(chunks) / 600))
     labels = cluster(vectors, settings)
     if labels.max() >= 0 and np.bincount(labels[labels >= 0]).max() > 0.3 * len(chunks):
-        # 一つの議題の多い小さな議会では、大きな束一つに呑まれる。葉の束で切り直す（神津島村で束3→30前後）
         settings['cluster']['selection'] = 'leaf'
         labels = cluster(vectors, settings)
     found = centroids_of(vectors, labels)
     best = np.max(vectors @ np.stack([c for c, _ in found]).T, axis=1)
-    # 類似度の下限は、全部の議員の区間の1位の類似度の下から4割の値（上位6割を振る、試作の値）
     settings['min_score'] = round(float(np.quantile(best, settings['score_quantile'])), 4)
     for old in (TOPICS_DIR / code).glob('*-*.json') if redo else []:
         old.unlink()
@@ -490,7 +444,6 @@ def init(d1: D1, code: str, redo: bool) -> None:
 
 def emit_generation(code: str, chunks: list[Chunk], vectors: np.ndarray, found: list[tuple[np.ndarray, np.ndarray]], start: int) -> None:
     day = date.today().isoformat()
-    # 同じ日に2回足すと前の回を上書きし、その回の論点の区間が消える。書く前に今日の回の置き場が空いているかを見る
     taken = [f.name for f in (TOPICS_DIR / code / f'topics-{day}.json', TOPICS_DIR / code / f'centroids-{day}.json') if f.exists()]
     if taken:
         raise Invalid(f'{code}: 今日の回（{"・".join(taken)}）がもうある。足すのは翌日にする')
@@ -519,7 +472,6 @@ def grow(d1: D1, code: str) -> None:
     settings = read_json(settings_path(code))
     _, speeches = read_minutes(d1, code)
     chunks = member_chunks(speeches)
-    # 手続きの束に振れた区間は束ねに入れない（束ねても手続きの束に戻るだけ）
     raw = assign(Vectors(settings['model']).of([c.text for c in chunks]), generations, settings['min_score'], settings['min_margin'])
     left = [i for i, r in enumerate(raw) if r is None]
     print(f'論点なしの区間 {len(left)} / {len(chunks)}', flush=True)
@@ -536,12 +488,10 @@ def grow(d1: D1, code: str) -> None:
 
 FIELD_ORDER = ('bosai', 'fukushi', 'kyoiku', 'iryo', 'kurashi', 'sangyo', 'kankyo', 'bunka', 'gyosei', 'boei', 'other')
 MAX_FIELD_TREND = 90
-FIELD_FLOWS = 2        # 分野ごとに、割合の増減の上位・下位からこの数ずつ流れを付ける
+FIELD_FLOWS = 2
 
 
 def check_fields(code: str, topics: list[dict]) -> dict:
-    """分野ごとの傾向の JSON を検査する。見立てを書けた分野だけを、頁の並び（packages/fiscal/domains.ts）で1つずつ持つ
-    （12-04 yuito「category ごとに」「事実が知りたいんじゃなくてトレンド」）。"""
     path = FIELDS_DIR / f'{code}.json'
     if not path.exists():
         raise Invalid(f'{path.relative_to(REPO)} が無い。--fields で材料を出し、手元の AI が分野ごとの傾向を書いてから流す')
@@ -564,12 +514,10 @@ def check_fields(code: str, topics: list[dict]) -> dict:
 
 
 def topic_stats(d1: D1, code: str) -> tuple[dict, list[dict], dict[str, list[dict]]]:
-    """論点ごとの年度の割合と、終わった年度の増減（傾向と分野ごとの傾向の材料）。"""
     meetings, speeches, chunks, result, topics = assigned_chunks(d1, code, require_names=True)
     done, current = window_of(date.today())
     rows = [(r[0], fiscal_year_of(meetings[c.meeting_id].held_on)) for c, r in zip(chunks, result) if r]
     shares = shares_of(rows, (done, current))
-    # 取り込みが年度の途中から始まる年度は途中の年度として増減に使わない（server/assembly/domain.ts の途中の年度と同じ）
     started = min((m.held_on for m in meetings.values()), default=None)
     done = [y for y in done if not started or started <= f'{y}-04-30']
     by_topic = {t['topic_id']: t for t in topics}
@@ -620,7 +568,6 @@ def trend_material(d1: D1, code: str) -> None:
 
 
 def flows_of(meetings: dict[str, MeetingInfo], speeches: list[Speech], chunks: list[Chunk], result: list) -> dict[str, list[dict]]:
-    """論点ごとの議会での流れ（server/assembly/topics.ts の流れと同じ選び方）。"""
     by_key = {(s.meeting_id, s.seq): s for s in speeches}
     best: dict[str, dict[str, tuple[float, Chunk]]] = {}
     for c, r in zip(chunks, result):
@@ -643,7 +590,6 @@ def flows_of(meetings: dict[str, MeetingInfo], speeches: list[Speech], chunks: l
 
 
 def next_official(by_key: dict[tuple, Speech], meeting_id: str, seq: int) -> Speech | None:
-    """議員の発言の直後の区側の発言。進行は飛ばし、先に議員が話したら無し。"""
     n = seq + 1
     while (s := by_key.get((meeting_id, n))):
         if s.kind == 'official':
@@ -656,7 +602,6 @@ def next_official(by_key: dict[tuple, Speech], meeting_id: str, seq: int) -> Spe
 
 def statements_for(code: str, topics: list[dict], chunks: dict[tuple, tuple], minutes: tuple[str] | None,
                    old: tuple[dict[str, tuple], dict[tuple, tuple], tuple | None]) -> tuple[list[str], int, int, int]:
-    """web の D1 の今の行との差分を書く文。(文, 論点の文の数, 消す区間, 書く区間)"""
     old_topics, old_chunks, old_minutes = old
     statements: list[str] = []
     for t in topics:

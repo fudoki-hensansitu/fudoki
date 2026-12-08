@@ -1,5 +1,3 @@
-"""Document quirk: a word boxed less than half as tall as the page's usual word, and no dash or sign, is a speck of the
-scan OCR read as a character (132144: `4` 1pt tall left of `300`, `电` over an amount)."""
 from dataclasses import replace
 
 SCOPE = 'document'

@@ -1,9 +1,3 @@
-"""Derive frozen scan_settlement layout for 132101 settlement-3 from frozen native.
-
-Reads ONLY the frozen source PDF (SHA check) and frozen native-full-001.json.
-Writes layout.json + corrections.json ( whitespace-in-amount only ).
-Fails closed when expected structure counts differ. No OCR is started.
-"""
 from __future__ import annotations
 
 import argparse
@@ -20,8 +14,6 @@ NATIVE_SHA = '1a5b1394060d54a15fbf5a336f09c166a6c8201294a7be4e30c0c45f010ac68e'
 SOURCE_PDF = Path('pipeline/.cache/objects/fiscal/source-selection/132101/2025/settlement-3.pdf')
 NATIVE_PATH = CASE / 'native-full-001.json'
 
-# Display-pt column boundaries, converted from design px (x_pt=px*842/3509) and
-# confirmed against native token extents (each column holds its header/amounts).
 LEFT_COLS = [11.0, 20.4, 30.0, 78.2, 127.7, 177.1, 221.7, 261.6, 311.0, 355.2, 404.6]
 RIGHT_COLS = [446.6, 496.1, 535.9, 576.0, 615.8, 665.2, 832.7]
 BIKOU_X = 665.2
@@ -30,11 +22,8 @@ AMOUNT_X = 788.0
 BUDGET = ('当初予算額', '補正予算額', '継続費及び繰越事業費繰越額', '予備費支出及び流用増減', '計')
 RIGHT = ('支出済額', '継続費逓次繰越', '繰越明許費', '事故繰越し', '不用額')
 
-# Header/unit/marginalia zone: everything printed above the first body row band.
 HEADER_ZONE_BOTTOM = 130.0
-# Continuation body band on p2-p4 (below the 款/項/目 restatement row, above footer).
 CONTINUATION_BODY = (142.0, 525.0)
-# The 13 columns that carry no printed content on continuation pages.
 CONTINUATION_BLANK_COLUMNS = (
     ('目名', (30.0, 78.2)),
     ('当初予算額', (78.2, 127.7)),
@@ -84,7 +73,6 @@ def regions(page):
 
 
 def header_meaning(raw, x, y):
-    """Declare the role of every printed header/unit/marginalia piece."""
     if raw == '円':
         for name, (x0, x1) in CONTINUATION_BLANK_COLUMNS[1:]:
             if x0 <= x < x1:
@@ -177,12 +165,10 @@ def main():
                 return after
         return raw
 
-    # ---- left table: controls + statutory sections (page 1), total (page 4)
     p1 = [o for o in regions(pages[0])
           if o['bbox_pdf_pt'][0] < 404.6 and o['bbox_pdf_pt'][1] > 125]
     kei_bands = cluster([o for o in p1
                          if LEFT_COLS[7] <= o['bbox_pdf_pt'][0] < LEFT_COLS[10]], 8)
-    # merge wrapped statutory names (band without 計 amount attaches backward)
     rows = []
     for _, band in kei_bands:
         has_amount = any((LEFT_COLS[7] <= t['bbox_pdf_pt'][0] < LEFT_COLS[8]
@@ -259,7 +245,6 @@ def main():
             'number': sec_numbers[i],
         })
 
-    # ---- bikou explanation nodes across pages 1-4
     nodes = []
     current_project, current_setsu = None, None
     order = 0
@@ -268,7 +253,6 @@ def main():
         toks = [o for o in regions(page) if o['bbox_pdf_pt'][0] >= BIKOU_X
                 and o['bbox_pdf_pt'][1] > 130 and o['bbox_pdf_pt'][3] < 548]
         bands = cluster(toks, 5)
-        # forward-join amountless bands (wrapped names) into the next band
         joined = []
         pending = []
         for _, band in bands:
@@ -293,9 +277,6 @@ def main():
             name_text = ''.join(t['raw_text'] for t in name_toks).replace(' ', '')
             is_project = any(d in name_text for d in PROJECT_DEPTS)
             m = SETSU_HEAD.match(name_text)
-            # Printed setsu subtotals wrap the amount in （ ）; OCR often drops
-            # the opening mark (or reads it as C), but the closing mark on the
-            # amount token survives. Leaf/project amounts never carry it.
             has_paren_amount = (amount_tok['raw_text'].rstrip().endswith(')')
                                 or '(' in ''.join(t['raw_text'] for t in band
                                                  if t['bbox_pdf_pt'][0] >= 760)
@@ -336,7 +317,6 @@ def main():
     if (len(projects), len(setsus), len(leaves)) != (5, 30, 75):
         raise ValueError(f'explanation counts differ: {len(projects)}/{len(setsus)}/{len(leaves)}')
 
-    # ---- total control row (page 4)
     p4left = [o for o in regions(pages[3]) if o['bbox_pdf_pt'][0] < 404.6
               and o['bbox_pdf_pt'][1] > 500]
     total_label = [o for o in p4left if o['bbox_pdf_pt'][0] < LEFT_COLS[3]]
@@ -347,7 +327,6 @@ def main():
     total_top = min(t['bbox_pdf_pt'][1] for t in total_band) - 2
     total_bottom = max(t['bbox_pdf_pt'][3] for t in total_band) + 2
 
-    # ---- continuation restatement cells (款/項/目 on p2-p4) + confirmed blanks
     control_band = parent_controls[0]['row_band']
     continuation_cells = []
     blank_cells = []
@@ -367,7 +346,6 @@ def main():
                 'bbox_pdf_pt': box,
                 'native_observation_ids': [o['id'] for o in detected],
                 'native_detected': bool(detected)})
-        # every one of the 13 amount/節 columns is blank on a continuation page
         for name, (x0, x1) in CONTINUATION_BLANK_COLUMNS:
             box = [x0, CONTINUATION_BODY[0], x1, CONTINUATION_BODY[1]]
             inside = [o for o in page_regions
@@ -378,7 +356,6 @@ def main():
                                  + '|'.join(o['raw_text'] for o in inside[:5]))
             blank_cells.append({'id': f'blank-p{page_no}-{name}', 'page': page_no,
                                 'column': name, 'bbox_pdf_pt': box})
-    # broad rectangles are non-authoritative capture zones, kept only for audit
     broad_zones = []
     for pi in (1, 2, 3):
         page_no = pi + 1
@@ -390,14 +367,12 @@ def main():
     if len(blank_cells) != 39:
         raise ValueError(f'expected 39 declared blank source cells, got {len(blank_cells)}')
 
-    # ---- headers (14): group + column headers from native header tokens
     headers = []
     hdr = [o for o in regions(pages[0]) if o['bbox_pdf_pt'][3] <= 125]
     groups = cluster(hdr, 12)
     for i, (_, band) in enumerate(groups):
         headers.append({'id': f'header-{i:02d}', 'page': 1, 'bbox_pdf_pt': band_box(band)})
 
-    # ---- footer running label (all pages)
     footers = []
     for pi, page in enumerate(pages):
         page_no = pi + 1
@@ -408,7 +383,6 @@ def main():
         footers.append({'id': f'footer-p{page_no}', 'page': page_no,
                         'bbox_pdf_pt': band_box(toks)})
 
-    # ---- every printed header/unit/marginalia piece, all pages (F04)
     header_pieces = []
     for pi, page in enumerate(pages):
         page_no = pi + 1

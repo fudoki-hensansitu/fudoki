@@ -1,8 +1,3 @@
-"""Axis quirk: an item whose name does not fit its cell is printed in two half-height lines straddling its code's row,
-the first riding half a line over the code and the rest under it (国立市の決算書, the 節 `戸籍住民基本台帳費委託` /
-`3.` / `金`, the amounts on the code's row). The line above, without a number and without an amount, starting where
-the item's name starts and reaching into the code's row, is the head of that name: not a note nor the tail of the item
-above."""
 SCOPE = 'axis'
 OPTIONS = {'const': True}
 

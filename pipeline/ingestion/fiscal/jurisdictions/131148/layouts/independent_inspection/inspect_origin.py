@@ -76,11 +76,9 @@ def observe(pdf, out):
             node=dict(page=p,right_page=p+1,y=y,level=level,number=n['number'],name='\n'.join(t for _,t in n['parts']),path=node_path,amounts=amount)
             nodes.append(node);local.append(node)
         if len(local)!=len(labels):raise ValueError(('Unmatched source labels',p,len(local),len(labels)))
-        # Keep every nonfinancial note token, including printed years and amounts.
         note_lines=[dict(y=y,text=''.join(w['text'] for w in row)) for y,row in lines([w for w in rw if w['xMin']>=440 and w['text']!='一般会計' and 118<w['yMin']<800])]
         notes.append(dict(page=p+1,lines=note_lines))
         page_inventory.append(dict(left=p,right=p+1,rows=len(local),levels=dict(Counter(n['level'] for n in local)),notes=len(note_lines)))
-    # Summary is an independently printed decomposition of the same 13款.
     left_rows=[(y,row) for y,row in lines(pages[104]) if y>118 and any(NUM.fullmatch(w['text']) and abs(w['xMax']-225.02)<.4 for w in row)]
     right_rows=[(y,row) for y,row in lines(pages[105]) if y>118 and any(NUM.fullmatch(w['text']) and abs(w['xMax']-143.4)<.4 for w in row)]
     if len(left_rows)!=14 or len(right_rows)!=14: raise ValueError(('Summary anchors',len(left_rows),len(right_rows)))

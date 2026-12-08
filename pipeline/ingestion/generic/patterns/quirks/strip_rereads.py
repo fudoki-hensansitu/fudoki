@@ -1,16 +1,9 @@
-"""Document quirk: OCR read the page in vertical strips that overlap widely (`strip_overlap_px: 400`, 132233 R5 当初),
-and a line in the band two strips share is read by both. The OCR drops the second reading only when the two read
-the same text or one is cut inside the other; a reading cut by its strip's edge reads other characters there
-(`職員採用案内作成委計` for `…委託料`), and a variant character (`涉外経費` / `渉外経費`) differs too. Both stay, and
-the builder joins them into one line read twice (`66 渉外経費渉外経費`). Of two readings of adjacent strips whose
-boxes overlap by half the smaller one and that share most of the shorter one's characters, the one farther from its own strip's edge is the line; the other goes, with
-its words."""
 import re
 
 SCOPE = 'document'
 OPTIONS = {'const': True}
 SHARED = .5
-ALIKE = .5  # share of the shorter reading's characters the longer one holds
+ALIKE = .5
 STRIP = re.compile(r':result(\d+):')
 
 
@@ -22,7 +15,6 @@ def _overlap(a, b) -> float:
 
 
 def _alike(a: str, b: str) -> bool:
-    """Two readings of one line share most of the shorter one's characters (a cut or a variant reads a few others)."""
     short, long = sorted((''.join(a.split()), ''.join(b.split())), key=len)
     return bool(short) and sum(1 for c in short if c in long) >= ALIKE * len(short)
 

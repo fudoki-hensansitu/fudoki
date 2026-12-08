@@ -1,6 +1,5 @@
-// 事業の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
+import { MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS, RowId } from '../shared/domain'
 import { nextPageToken, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { getProject, PROJECT_YEAR_SEARCH, ProjectRow, ProjectYearRow, searchProjects } from './query'
 
@@ -12,7 +11,6 @@ export const ProjectOutput = z.strictObject({
 })
 export type ProjectOutput = z.infer<typeof ProjectOutput>
 
-/** 条件には事業の年度の列に加え、事業の始め・終え・親（first_year・first_year_kind・last_year・last_year_kind・parent_project_id）も使える */
 export const ProjectSearchInput = yearSearchInputFor(PROJECT_YEAR_SEARCH)
 export const ProjectSearchOutput = z.strictObject({
   project_years: z.array(ProjectYearRow),
@@ -37,7 +35,7 @@ const searchDescription =
   'Search project years (one row per project and fiscal year). Each row carries the expenditure subject ids of its lines (initial_expenditure_subject_id, settlement_expenditure_subject_id); the projects of the page come in projects. where can also filter by the project\'s first_year, last_year (first_year_kind / last_year_kind confirmed means the project started / ended that year) and parent_project_id, and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). ' +
   PROJECTS +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_LIST} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_BINDS}.`
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}.`
 
 const getDescription =
   'Return one project by project_id and its years. Child projects are not included: find them with search_projects (where parent_project_id eq [this project_id]). ' +

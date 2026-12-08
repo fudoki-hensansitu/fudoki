@@ -44,7 +44,6 @@ def models(path: Path = MODELS) -> list[dict]:
 
 
 def queria_name(model: str) -> tuple[str, str]:
-    """queria_<スキーマ>__<テーブル> を (スキーマ, テーブル) にする。"""
     schema, _, table = model.removeprefix('queria_').partition('__')
     if not model.startswith('queria_') or not table:
         raise SystemExit(f'{model}: モデル名は queria_<スキーマ>__<テーブル> にする')
@@ -56,24 +55,22 @@ def queria_meta(node: dict) -> dict:
 
 
 def select_sql(model: str, columns: list[str], codes: list[str]) -> tuple[str, list]:
-    """表を写す select。codes を渡すとその自治体の行だけにする（試しに載せるとき）。"""
     sql = f'select * from w.main.{model}'
     if not codes:
         return sql, []
     marks = ', '.join('?' for _ in codes)
     if CODE in columns:
         return f'{sql} where {CODE} in ({marks})', codes
-    if 'expenditure_id' in columns:  # 根と出典の組は自治体の列を持たないので、根から絞る
+    if 'expenditure_id' in columns:
         return (f'{sql} where expenditure_id in (select expenditure_id from w.main.queria_expenditure__expenditure '
                 f'where {CODE} in ({marks}))'), codes
     raise SystemExit(f'{model}: 自治体で絞る列が無い')
 
 
 def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: Path = WAREHOUSE) -> dict:
-    """作業用カタログに表を書き、表ごとの行数と、収録の自治体・年度を返す。"""
     import duckdb
 
-    def literal(path: Path) -> str:  # SQL の文字列リテラルの中に置くので ' を二重にする
+    def literal(path: Path) -> str:
         return str(path).replace("'", "''")
 
     con = duckdb.connect()
@@ -81,7 +78,6 @@ def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: 
     con.execute(f"attach '{literal(warehouse)}' as w (read_only)")
     con.execute(f"attach 'ducklake:{literal(working)}' as q (data_path '{literal(working)}.data/', "
                 "override_data_path true, meta_type 'sqlite', data_inlining_row_limit 0)")
-    # 作業用カタログを書き換える前に全部の表を確かめ、止まるときは checkout した版を残す
     rows, selects = {}, {}
     for spec in specs:
         model = spec['name']
@@ -95,10 +91,9 @@ def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: 
             raise SystemExit(f'{model}: warehouse の列と _models.yml の列が食い違う\n  {columns}\n  {declared}')
         sql, params = selects[model] = select_sql(model, columns, codes)
         rows[model] = con.execute(f'select count(*) from ({sql})', params).fetchone()[0]
-        if rows[model] == 0 and model != 'queria_expenditure__detail':  # 内訳を印字しない資料もある
+        if rows[model] == 0 and model != 'queria_expenditure__detail':
             raise SystemExit(f'{model}: 行が無い（自治体コードを確かめる）')
     wanted = {queria_name(spec['name']) for spec in specs}
-    # checkout した前の版に、宣言から消した・改名した表が残らないようにする
     for schema, table in con.execute(
             "select schema_name, table_name from duckdb_tables() where database_name = 'q'").fetchall():
         if (schema, table) not in wanted:
@@ -115,7 +110,6 @@ def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: 
 
 
 def table_yaml(specs: list[dict]) -> list[dict]:
-    """表ごとの宣言。1表1ファイル（*.table.yml）にする。fdl は `tables:` で複数表をまとめた形を読まない。"""
     tables = []
     for spec in specs:
         schema, table = queria_name(spec['name'])
@@ -163,7 +157,7 @@ def write_declarations(workdir: Path, specs: list[dict], written: dict) -> None:
     (workdir / 'tables').mkdir(parents=True, exist_ok=True)
 
     class Dumper(yaml.SafeDumper):
-        def ignore_aliases(self, data):  # 同じ semantic を &id で参照させない
+        def ignore_aliases(self, data):
             return True
 
     def dump(data):

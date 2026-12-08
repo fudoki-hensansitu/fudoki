@@ -1,5 +1,3 @@
-"""Document quirk: a list cut by the end of a line (`使用料（1・2・3` / `月）`, 132101): a one- or two-digit number
-right after a `・` at the end of the line is the last of the list, not an amount."""
 import re
 
 from ingestion.generic.layout import normalize, text

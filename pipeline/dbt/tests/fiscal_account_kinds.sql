@@ -1,9 +1,3 @@
--- Every account carries a kind from the shared dictionary (account_kind_map is
--- the source of truth; the vocabulary lives there, not here), and every
--- identified transfer recipient does too. Unidentified recipients (他会計繰出金)
--- keep the mark with a NULL recipient instead of a guessed kind.
--- Marks sit only on transfer-named nodes, without marking two axes of one 目.
--- Eligibility mirrors the marts rule; nesting and axis checks are invariants.
 with recursive transfer_names as (
     select *, regexp_replace(name, '【[^【】]+】$', '') as transfer_name
     from (select * from {{ ref('int_fiscal__expenditure_nodes') }} where document_kind = 'settlement')

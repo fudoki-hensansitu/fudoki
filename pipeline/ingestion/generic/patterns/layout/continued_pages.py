@@ -1,19 +1,3 @@
-"""Tables under running 款・項 titles whose pages run on with no header (狛江市の予算事項別明細書).
-
-Each 項 opens a ruled table under its titles (`（款） 2．総務費 3,559,521 千円` / `（項） 1．総務管理費 …`) and its header
-(`目 | 本年度予算額 | … | 節 区分 金額 | 説明`), as `running_titles` reads them. The table runs on over the next pages in
-the same columns but without the header: a page either holds rows only (its frame opens with a row, its titles are
-printed at its foot), or holds the end of the open 項 (its rows and its `計`) and then the next 項's titles and header
-in a second table below.
-
-`running_titles` reads a frame at the top of a page that prints no header (`headless_top`) only when its first line
-prints a figure (日の出町). Here the first line is often a line of the 説明 (`会議録検索システムデータ`), so the frame
-is taken as header-less when it prints no subject heading (`目`, `款` on the summary page). A page whose only frame
-prints no header is no page of its own layout: read alone, its first rows are taken for its header, and as a page without a subject column it is joined to
-the page before as the right half of a spread. Its frame is read in the columns of the last page read before it that
-prints the header, at the place they are printed on the page, as a logical page of its own: the tree goes on with the
-open 目 and its 節・説明 there.
-"""
 import re
 
 from dataclasses import replace
@@ -22,19 +6,15 @@ from ingestion.generic import layout
 from ingestion.generic.layout import Band, Glyph, Logical, is_amount, normalize
 from ingestion.generic.patterns.layout import running_titles, stacked_titles
 
-HEADINGS = layout.SUBJECT_LEVELS  # the heading of a subject column: a frame whose header holds one prints its header
+HEADINGS = layout.SUBJECT_LEVELS
 
 
 def heads(page, top: float, bottom: float, right: float | None = None) -> bool:
-    """Whether the stretch from `top` to `bottom` of the page prints a subject column's heading (left of `right`)."""
     return any(normalize(w.text) in HEADINGS and top < (w.y0 + w.y1) / 2 < bottom and (right is None or w.x1 <= right)
                for w in page.words)
 
 
 def headless_top(page) -> tuple[float, float] | None:
-    """(top, gap) of a frame at the top of the page that prints no header, the next table opening below a stretch no
-    column rule crosses: `running_titles.headless_top` with a frame taken as header-less when it prints no subject
-    heading."""
     full = running_titles.full_rules(page)
     if len(full) < 3:
         return None
@@ -50,17 +30,12 @@ def headless_top(page) -> tuple[float, float] | None:
 
 
 def headless(page, spread: dict | None) -> bool:
-    """The page's frames print no header: none holds a subject heading above its body. The subject column opens the
-    frame, so a heading word is looked for in the frame's left quarter: a frame with no header rule is header all
-    through, and a `目` of the 説明 (`岩戸北三・四丁目`, 狛江 R5 p229) is no heading."""
     frames = layout._frames(page, spread)
     return bool(frames) and not any(heads(page, frame[2] - 1, layout._header_bottom(page, frame) + 1,
                                           frame[0] + (frame[1] - frame[0]) / 4) for frame in frames)
 
 
 def continued(page, template: Logical) -> Logical:
-    """The header-less page read in the columns of the template's first page (the last page before it that prints
-    the header): each band of its frames takes the heading, kind and settings of the template's band it stands in."""
     first = template.pages[0]
     columns = [b for b in template.bands if b.page == first]
     verticals = [r for r in page.rules if r.vertical]
@@ -81,7 +56,7 @@ def continued(page, template: Logical) -> Logical:
             for index, word in enumerate(page.words):
                 start, middle_y = word.x0 + min(2, (word.x1 - word.x0) / 2), (word.y0 + word.y1) / 2
                 if re.match(r'^[△▲]|.*,[0-9]{3}', word.text) and is_amount(word.text):
-                    start = (word.x0 + word.x1) / 2  # a grouped amount belongs to the column that holds most of it
+                    start = (word.x0 + word.x1) / 2
                 if left < start < right and top < middle_y < bottom:
                     band.words.append(Glyph(word.text, word.x0, word.y0, word.x1, word.y1, page.number, 0))
                     used.add(index)
@@ -95,9 +70,6 @@ CODE = re.compile(r'^[0-9０-９]*[.．]?$')
 
 
 def carry_amounts(logicals) -> None:
-    """`running_titles.carry_amounts`, except in a column of item numbers: the 節 column prints its numbers in a
-    narrow column of their own (`10.` / `11.`), and a number cut into words at the top of a page (`1` `1` `.`) is
-    the next item's, not an amount of the last line of the page before."""
     for before, after in zip(logicals, logicals[1:]):
         kept = {id(band): band.words for band in after.bands if band.words and all(CODE.match(normalize(w.text)) for w in band.words)}
         for band in after.bands:
@@ -110,10 +82,6 @@ def carry_amounts(logicals) -> None:
 
 
 def carried_names(logical: Logical) -> list[Glyph]:
-    """The first lines of each page's subject column when they only repeat the open 目 in brackets (`（文書広報費）`,
-    日の出町), as `running_titles.carried_names` reads them, with two differences: the row is priced only by the subject's
-    own amount columns (the page carries on the 目 on the row of its first 節, `18 負担金補助及 70`), and a long name
-    wraps over as many lines as it takes to close its bracket (`（ユートピアホ` / `ール管理運営` / `費）`)."""
     breakdown = min((band.x0 for band in logical.bands if band.kind == 'label' and not layout._subject(band)),
                     default=float('inf'))
     found = []
@@ -168,13 +136,12 @@ def read(pages, **options):
     for logical in logicals:
         moved = running_titles.between_tables(logical, verticals, full)
         gone = {id(w) for _, w in moved}
-        if (options.get('header') or {}).get('carried_names'):  # `（議会費）` over the rows a page carries on (日の出町)
+        if (options.get('header') or {}).get('carried_names'):
             gone |= {id(w) for w in carried_names(logical)}
         for band in logical.bands:
             band.words = running_titles.rejoin_total_tails(running_titles.join_split_yen(running_titles.split_glued_yen(
                 running_titles.drop_units([w for w in band.words if id(w) not in gone]))))
         logical.outside.extend(Glyph(w.text, *w.original, w.page, 0) for _, w in moved)
-        # A title prints its amount with the unit after it (`2．総務費 3,559,521 千円`): the unit is no part of the name.
         logical.outside = running_titles.drop_units(logical.outside)
         logical.level_titles = running_titles.titles(logical, heading)
     carry_amounts(logicals)

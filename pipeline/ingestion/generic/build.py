@@ -1,10 +1,3 @@
-"""Generic node builder: one PDF page range to a node table and an amount table.
-
-Usage: uv run python -m ingestion.generic.build <pdf> <first>-<last>[,<first>-<last>] <out-dir> [--kind settlement]
-
-The only per-table input is the page range, which the source selection already
-declares. No coordinates, column names or level names are configured.
-"""
 from __future__ import annotations
 
 import argparse
@@ -33,7 +26,6 @@ def run(pdf: Path, pages: list[int], cache: Path | None = None, judge=None) -> B
 
 def run_with_repairs(pdf: Path, pages: list[int], cache: Path | None = None, judge=None,
                      document_kind: str = 'settlement', account: str | None = None):
-    """Build one table; stop when the unit check fails (款 sum ≠ printed total, or a general account's digits)."""
     built, report, _, _ = run_pages(pdf, pages, cache, judge, document_kind, account)
     return built, report
 

@@ -1,4 +1,3 @@
-// spending の頁に共通する枠。サイドバーは置かず、1列の本文だけ
 import '../../spending/styles/app.css'
 
 export default function Layout({ children }: { children: React.ReactNode }) {

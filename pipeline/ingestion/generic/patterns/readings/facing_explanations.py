@@ -1,35 +1,3 @@
-"""A budget statement printed on spreads: the subjects and 節 on the left page, the explanation on the facing page.
-
-The left page draws one frame. Its subject column is a staircase of 款・項・目: each level's code starts in its own
-narrow column (`1議会費` in the 款 column, then in the 項 column, then in the 目 column), and every 款・項・目 prints
-its own row with its amounts (本年度・前年度・比較). The 財源内訳 column prints, beside each row, the source names over
-their amounts; the 節 区分・金額 columns print the 節 of each 目. The facing page draws a frame of one column, the
-説明, whose rows stand level with the rows of the left page: for each 目, a line of what it pays for, then the
-explanation items, each kind at its own indent (a 4-digit policy code with its name, a numbered 事業 with its amount
-at the right, a `・` item with its amount a little further left), and between them lines of prose and quantities.
-
-A 目 that runs on to the next spread prints its name again at the top of the next left page, without its code, wrapped
-over as many lines as it needs (`社会福祉` / `総務費`). Some originals draw every word twice, the copy a fixed
-distance to the side and leaving no ink (the shared observation drops such copies only on pages with many words);
-the reading drops the copy that shows no ink on the rendered page and reports each dropped word.
-
-A settlement report (131083 2023) draws the same spread with other columns: the left page prints each 款・項・目 row's
-決算額・予算現額・翌年度繰越額・不用額 and no 財源内訳 or 節, and the facing frame adds a column right of the 説明
-(事業別予算現額) whose amount, level with an item's line, is the item's. The profile leaves out the left page's
-funding and 節 columns and declares the facing page's columns. The 予備費's explanation is a note of where it went
-(`1議決予算額…のうち下記のとおり充当した` over `第2款総務費 151,000,000`): the lines under the declared heading are
-amount annotations.
-
-A budget statement's 歳入 (131083) draws the same spread: the left page prints each 款・項・目 row's amounts and the
-節 of each 目, with no 財源内訳, and the facing page the 説明 of the 目 (its 節 told again in prose and small tables).
-The profile declares `explanation_excluded`: the reading then takes the 歳入 scope, reads the left page alone, and
-reports every word of the facing page as excluded under the profile's kind and reason.
-
-The reading builds the printed tree directly (科目・節・説明) and hands the node and amount tables with the
-digit-coverage scope to the shared checks. What it reads but does not take in (the 財源内訳, the quantities and prose
-of the explanation) is described as coverage exclusions from where it found them. The column edges, relative to the
-frame's left rule, and the indents of the explanation items are the profile's.
-"""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -50,10 +18,10 @@ from ingestion.lib.parquet import write_parquet
 AMOUNT = re.compile(r'^[△▲]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)$')
 CODE = re.compile(r'^([0-9]+)(.*)$')
 DIGIT = re.compile(r'[0-9０-９]')
-LINE = 2.5    # points: words of one printed line
-JOIN = 1.5    # points: fragments of one printed number abut
-EDGE = 2.0    # points: a rule at a column edge of the profile
-ROW = 3.0     # points: a line of the facing page level with a row of the left page
+LINE = 2.5
+JOIN = 1.5
+EDGE = 2.0
+ROW = 3.0
 
 
 def compact(value: str) -> str:
@@ -61,7 +29,6 @@ def compact(value: str) -> str:
 
 
 def mid(word):
-    """The middle of a word's height: a line's words share it (a `・` drawn small sits low in its box)."""
     return (word.y0 + word.y1) / 2
 
 
@@ -88,18 +55,6 @@ def node_key(page, x0, y0, axis):
 
 
 def hidden_copies(pdf: Path, page: Page, report: dict) -> Page:
-    """Drop the copies of characters a page draws twice, the copy a fixed distance to the side and leaving no ink.
-
-    The copies are found among the drawn characters, not Poppler's words: a copy that falls beside a printed word
-    is read into it (`2,352` beside `1報酬` reads `,31報酬`). A character drawn outside its text object's clip is
-    dropped first (some originals clip the copy away). Of the rest, pairs are the same character on one baseline at the page's
-    most common distance. On a page where at least a third of the characters have such a twin, the page is rendered;
-    the side (first or second copy) whose characters show more ink on most of the pairs that differ keeps its
-    characters, and the other side's character of every pair is dropped (a spread is drawn once on both of its
-    pages, each page showing its own half: the left page keeps the first copies, the facing page the second). A copy
-    often falls on the next printed character, so the ink of one pair alone does not tell the sides apart. When a
-    character was dropped, the page's words are built again from the characters left, never across a vertical rule.
-    """
     import pypdfium2 as pdfium
     from ingestion.generic.repair import _glyphs
     document = pdfium.PdfDocument(str(pdf))
@@ -108,7 +63,6 @@ def hidden_copies(pdf: Path, page: Page, report: dict) -> Page:
     finally:
         document.close()
     glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height]
-    # A copy drawn outside its text object's clip is invisible by the PDF's own account (2024's originals).
     clipped_away = sum(1 for g in glyphs if not g[2])
     glyphs = [(b, c) for b, c, visible in glyphs if visible]
     by_line: dict[tuple, list[int]] = defaultdict(list)
@@ -157,17 +111,12 @@ def hidden_copies(pdf: Path, page: Page, report: dict) -> Page:
 
 
 def chained_pairs(glyphs, pairs):
-    """The pairs of a copy, without the ones that only link two copies: a character of a printed word is the twin of
-    one pair and the same character the copy's distance from another one (the `2` of a label's copy, and the `2` of
-    `32,094,667` printed 46.6pt after it, 131083 2023). The pair between two pairs, each of which holds one of its
-    characters, is no copy."""
     firsts = {a for a, _ in pairs}
     seconds = {b for _, b in pairs}
     return [(a, b) for a, b in pairs if not (a in seconds and b in firsts)]
 
 
 def rebuilt(page, glyphs, dropped, shift, votes, clipped_away, report):
-    """The page's words built again from the characters left, never across a vertical rule."""
     from ingestion.generic.repair import Report, words_from_glyphs
     kept = [g for i, g in enumerate(glyphs) if i not in dropped]
     words = [w for w in words_from_glyphs(kept, Report(), page.rules) if w.text.strip()]
@@ -180,8 +129,6 @@ def rebuilt(page, glyphs, dropped, shift, votes, clipped_away, report):
 
 
 def clipped(cell, right, report):
-    """A cell's words without a separator the text layer places across the column's right rule after a whole amount
-    (`40,663,133` `,`): the page clips it at the rule and prints no ink there."""
     if len(cell) > 1 and cell[-1].text in (',', '，') and cell[-1].x1 > right and AMOUNT.fullmatch(''.join(w.text for w in cell[:-1])):
         report['separators clipped at a column rule'] += 1
         return cell[:-1]
@@ -189,7 +136,6 @@ def clipped(cell, right, report):
 
 
 def number_at_end(line, left):
-    """The amount printed at the right end of a line: its abutting fragments (`96,` `000`) joined, right of `left`."""
     run = []
     for word in reversed(line):
         if re.fullmatch(r'[△▲]?[0-9,]+', word.text) and (not run or run[0].x0 - word.x1 <= JOIN):
@@ -216,7 +162,6 @@ class Reader(Reading):
         self.LEVELS = [(name, tuple(x)) for name, x in left['levels']]
         self.SUBJECT = (self.LEVELS[0][1][0], self.LEVELS[-1][1][1])
         self.SUBJECT_AMOUNTS = [(c['header'], tuple(c['x'])) for c in left['subject_amounts']]
-        # A settlement report's left page prints no 財源内訳 and no 節 (131083 2023).
         self.FUNDING = tuple(left['funding']) if 'funding' in left else None
         self.SETSU = tuple(left['setsu']) if 'setsu' in left else None
         self.SETSU_AMOUNT = (left['setsu_amount']['header'], tuple(left['setsu_amount']['x'])) \
@@ -235,13 +180,9 @@ class Reader(Reading):
         self.UNITS = profile['units']
         self.ABOLISHED = profile['abolished_mark']
         self.DIVIDER = profile['divider_text']
-        # A 歳入 statement's facing page is not taken in (131083): its words are coverage exclusions.
         self.EXPLANATION_EXCLUDED = profile.get('explanation_excluded')
 
-    # --- frames -----------------------------------------------------------------------------------------------
-
     def frame(self, page):
-        """('left' | 'right', left x, top, heading bottom, bottom) of the page's frame, or None."""
         long = sorted({round(r.x0, 1) for r in page.rules if r.vertical and r.y1 - r.y0 > page.height * .4})
         for kind, width in (('left', self.WIDTH), ('right', self.RIGHT_WIDTH)):
             for x0 in long:
@@ -266,11 +207,8 @@ class Reader(Reading):
         return None
 
     def right_rules(self, inner, x0):
-        """Whether the long vertical rules inside a facing frame are those of its declared amount columns."""
         edges = [x[0] for _, x in self.RIGHT_COLUMNS]
         return len(inner) == len(edges) and all(any(abs(x - x0 - e) <= EDGE for x in inner) for e in edges)
-
-    # --- conversion -------------------------------------------------------------------------------------------
 
     def convert(self, inputs, destination, options):
         if len(inputs) != 1:
@@ -310,7 +248,7 @@ class Reader(Reading):
         open_ = {'款': None, '項': None, '目': None}
         explained = {'moku': None, 'stack': [], 'pending': None, 'aside': None}
         amount_columns = {}
-        spread = None   # (left page, frame, 目 starts on it, the 目 open before it)
+        spread = None
 
         def add_node(axis, depth, level, code, name, page, glyphs, parent):
             x0, y0, x1, y1 = box(glyphs)
@@ -337,14 +275,11 @@ class Reader(Reading):
         def column(page_words, x0, x_range):
             return [w for w in page_words if x0 + x_range[0] <= (w.x0 + w.x1) / 2 < x0 + x_range[1]]
 
-        pending_left = []   # amounts of a left page wait for the unit its facing page prints
-        printed = {}        # node key -> header -> amount of the subjects read
-        last_right = None   # the frame of the last explanation page
+        pending_left = []
+        printed = {}
+        last_right = None
         for page in pages:
             frame = self.frame(page)
-            # An explanation page whose frame is drawn in white (131083 2023: the page prints its lines under the words and
-            # shows none) has the frame of the explanation pages before it, when it faces a left page and draws no long
-            # vertical rule of its own.
             if (frame is None and last_right is not None and spread is not None and spread['page'] == page.number - 1
                     and not any(r.vertical and r.y1 - r.y0 > page.height * .4 for r in page.rules)):
                 frame = last_right
@@ -354,7 +289,6 @@ class Reader(Reading):
             if frame is None:
                 text = compact(''.join(w.text for w in page.words if page.height * .1 < w.y0 < page.height * .9))
                 if DIGIT.search(text):
-                    # A divider page (`(3) 歳出`) prints digits but no table; any other page without a frame stops.
                     if not re.fullmatch(self.DIVIDER, text):
                         raise ValueError(f'Page {page.number}: digits on a page without a frame: {text[:40]!r}')
                     report['divider pages'] += 1
@@ -430,8 +364,8 @@ class Reader(Reading):
 
     def left_page(self, page, x0, body, open_, add_node, grow, exclude, column, report, pending):
         continuing = open_['目']
-        starts = []          # (y, node) of the subjects that open on this page
-        repeat_text = ''     # the name of the open 目 printed again at the top of the page
+        starts = []
+        repeat_text = ''
         repeat_lines = []
         subject_lines = lines(column(body, x0, self.SUBJECT))
         amounts_by_line = []
@@ -476,13 +410,12 @@ class Reader(Reading):
             if row_amounts:
                 raise ValueError(f'Page {page.number}: amounts beside a line with no code {text!r}')
             if not starts:
-                # The name of the 目 that runs on, printed again over one or more lines.
                 if continuing is None:
                     raise ValueError(f'Page {page.number}: {text!r} at the top with no open 目')
                 repeat_text += text
                 repeat_lines.append(line)
                 continue
-            grow(starts[-1][1], line, text)   # a name that wraps
+            grow(starts[-1][1], line, text)
         if repeat_text:
             if repeat_text != continuing['name_text']:
                 raise ValueError(f'Page {page.number}: {repeat_text!r} at the top is not the name of the open 目 '
@@ -496,14 +429,12 @@ class Reader(Reading):
             found = [n for top_y, n in moku_starts if top_y <= y + ROW]
             if found:
                 return found[-1]
-            # Above every 目 that opens here: the 目 that runs on, unless a 款・項 opened above the line.
             if any(top_y <= y + ROW for top_y, n in starts):
                 return None
             return continuing
 
         if self.FUNDING is None and self.SETSU is None:
             return {'page': page.number, 'owner_at': owner_at}
-        # 財源内訳
         funding = column(body, x0, self.FUNDING) if self.FUNDING else []
         exclude('財源内訳', '科目の行ごとに印字する財源内訳（財源の名前と金額）は取り込まない。財源の種類ごとの額で、'
                 '本年度の金額の内訳の別の切り口のため。', page.number, funding)
@@ -511,7 +442,6 @@ class Reader(Reading):
             report['funding words'] += len(funding)
         if self.SETSU is None:
             return {'page': page.number, 'owner_at': owner_at}
-        # 節
         setsu = None
         setsu_starts = []
         for line in lines(column(body, x0, self.SETSU)):
@@ -542,7 +472,7 @@ class Reader(Reading):
 
     def right_page(self, page, x0, body, spread, explained, add_node, grow, add_amount, exclude, unit, report, printed):
         owner_at = spread['owner_at']
-        cells = []   # (header, words) of the amounts in the columns right of the 説明
+        cells = []
         for header, x_range in self.RIGHT_COLUMNS:
             for cell in lines([w for w in body if x0 + x_range[0] <= (w.x0 + w.x1) / 2 < x0 + x_range[1]]):
                 cell = clipped(cell, x0 + x_range[1], report)
@@ -554,7 +484,6 @@ class Reader(Reading):
             body = [w for w in body if (w.x0 + w.x1) / 2 < x0 + self.EXPLANATION_RIGHT]
 
         def take_cells(line, node):
-            """The column amounts printed level with an item's line are the item's."""
             for found in [c for c in cells if abs(mid(c[2][0]) - mid(line[0])) <= LINE]:
                 add_amount(node, found[0], found[1], found[2], page.number, unit)
                 cells.remove(found)
@@ -573,7 +502,6 @@ class Reader(Reading):
             tail = number_at_end(line, x0 + self.AMOUNT_LEFT)
             if item is not None:
                 rank = self.ITEMS.index(item)
-                # The depth is the item's rank among the kinds open above it (a 事業 with no policy over it is at 1).
                 while stack and stack[-1]['rank'] >= rank:
                     stack.pop()
                 depth = len(stack) + 1
@@ -581,7 +509,7 @@ class Reader(Reading):
                 name_words = [w for w in line if not tail or w not in tail[1]]
                 name = text_of(name_words)
                 if item['bullet']:
-                    code = None   # the mark stays in the name, as printed (`・報酬`)
+                    code = None
                 else:
                     found = item['code'].match(name)
                     if found is None:
@@ -601,8 +529,6 @@ class Reader(Reading):
                     explained['pending'] = node
                 continue
             if self.NOTE and self.NOTE[0].fullmatch(text):
-                # A note under the 目 (`1議決予算額３００，０００千円のうち下記のとおり充当した`, the 予備費): the lines
-                # under it up to the next item name where its amount went, an amount annotation.
                 explained['note'] = self.NOTE[1]
                 explained['pending'] = None
                 exclude('予備費の充用', '充用の注記の見出しの文中の数（議決予算額など）は金額として取り込まない。見出しの下の行の金額を'
@@ -621,13 +547,11 @@ class Reader(Reading):
                 report['aside breakdowns'] += 1
                 continue
             if explained.get('aside'):
-                # Under `（選挙執行内訳）`: the item above cut another way (its amount again, by election), not taken in.
                 exclude('経費内訳', '項目の下に括弧の見出し（選挙執行内訳など）を付けて印字する、同じ金額の別の切り口の内訳は取り込まない。'
                         '上の項目の金額と重ねて足さないため。', page.number, line)
                 report['aside lines'] += 1
                 continue
             if tail and explained['pending'] is not None:
-                # The amount of an item whose name wrapped onto this line.
                 node = explained['pending']
                 grow(node, [w for w in line if w not in tail[1]], text_of([w for w in line if w not in tail[1]]))
                 add_amount(node, '説明', tail[0], tail[1], page.number, unit)
@@ -643,8 +567,6 @@ class Reader(Reading):
                         '金額の内訳は番号の付いた事業と「・」の項目の右端の金額だけ。', page.number, line)
                 report[f'excluded lines {kind}'] += 1
         for found in list(cells):
-            # A column amount level with no line of the 説明, the 目's own amount of the same heading printed again
-            # beside the top of its explanation (the 予備費, whose explanation is a note and no item).
             owner = owner_at(mid(found[2][0]))
             if owner is not None and printed.get(owner['node_key'], {}).get(found[0]) == found[1] \
                     and not any(abs(mid(w) - mid(found[2][0])) <= LINE for w in body):

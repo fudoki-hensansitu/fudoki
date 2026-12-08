@@ -1,8 +1,3 @@
-"""品川区の事務事業評価シート（1小事業1頁、横置き2段組み）を読む。
-
-bbox（`page_words`）の語を座標で拾う。左の段は基本情報・目的・指標・取組、右の段は予算・決算・財務情報・評価。
-金額は千円の印字のまま返し、円への換算は呼び出し側が行う。様式の欄が見つからない頁は止める。
-"""
 from __future__ import annotations
 
 import re
@@ -15,10 +10,8 @@ from ingestion.generic import page_words
 TITLE = re.compile(r'令和\s*(\d+)年度事務事業評価シート')
 ERA = 2018
 GRADE = re.compile(r'^◆([ＡＢＣＤABCD])$')
-# 指標の表の段の見出し（「目標」「実績」）が置かれる x の帯
 INDICATOR_LABEL_X = (165, 195)
 HEADER_TOKEN = re.compile(r'令和|(?:\d+|元)年度|目標')
-# 右の段の始まり（A3 横の座標）
 RIGHT = 600
 WIDTH = 1191
 
@@ -29,7 +22,6 @@ class Indicator:
     name: str
     unit: str | None
     definition: str | None
-    # 年度（西暦）→ 印字の文字列。'target' は「目標（達成年度）」の欄
     targets: dict[str, str] = field(default_factory=dict)
     actuals: dict[str, str] = field(default_factory=dict)
     target_year_text: str | None = None
@@ -90,8 +82,6 @@ def _after(row: list[dict], label: str, until: tuple[str, ...] = ()) -> str | No
 
 
 def read_page(page, number: int) -> Sheet | None:
-    """1頁を読む。評価シートの頁でなければ None（目次など）。"""
-    # 座標は A3 横（幅 1191pt）に揃える。年度によって A4 横で出ている
     scale = WIDTH / page.width
     words = [{'text': w.text, 'x0': w.x0 * scale, 'x1': w.x1 * scale, 'top': w.y0 * scale} for w in page.words]
     rows = _lines(words)
@@ -134,7 +124,6 @@ def read_page(page, number: int) -> Sheet | None:
         raise ValueError(f'p{number}: 欄「(2)最終評価」が無い')
     grade_row = grade_label = direction = None
     for row in right[final + 1:final + 4]:
-        # ◆A〜◆D の印字は最終評価の行の目印にだけ使い、保存しない
         if row and GRADE.match(_norm(row[0]['text'])):
             grade_row = row
             rest = [w['text'] for w in row[1:]]
@@ -157,9 +146,7 @@ def _indicators(words: list[dict], number: int) -> list[Indicator]:
     end = next((w['top'] for w in left if _norm(w['text']) == '取組内容・実績' and w['top'] > header['top']), None)
     if end is None:
         raise ValueError(f'p{number}: 指標の表の終わりが無い')
-    # 年度の見出し（「令和 4年度」…と「目標」）。語が「令和」「4年度」に割れる
     year_words = [w for w in left if header['top'] - 12 <= w['top'] < header['top'] - 2]
-    # 語が「4年度令和」のようにつながることがあるので、語の中の位置を字数で割り振る
     tokens = []
     for w in year_words:
         text = _norm(w['text'])
@@ -177,7 +164,7 @@ def _indicators(words: list[dict], number: int) -> list[Indicator]:
     definition_x = next((w['x0'] for w in left if _norm(w['text']) == '指標の定義'), None)
     if len(columns) != 5 or definition_x is None:
         raise ValueError(f'p{number}: 指標の表の見出しが読めない {columns}')
-    limit = definition_x - 56  # 指標の定義の欄の左端（見出しは欄の中ほどにある）
+    limit = definition_x - 56
 
     body = [w for w in left if header['top'] + 10 < w['top'] < end - 2]
     labels = sorted((w for w in body if INDICATOR_LABEL_X[0] <= w['x0'] <= INDICATOR_LABEL_X[1]

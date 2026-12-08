@@ -4,7 +4,6 @@ import { PROJECT_YEAR_SEARCH } from './project/query'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
-// 年を IN に展開すると、複合 index の後続の列（document_kind・jurisdiction_code）が使われる。
 const t = SUBJECT_TABLE
 const { sqlite } = testDb()
 
@@ -16,7 +15,6 @@ function plan(fy: { min: number; max: number }, where: Parameters<typeof buildWh
 }
 
 describe('EXPLAIN QUERY PLAN', () => {
-  // 科目は自治体・年度を持たないので、根を (fiscal_year, document_kind, jurisdiction_code) で引き、根の ID と段で科目を引く
   test('COFOG の絞り込みは、年度・資料区分で根を引いてから根の下の科目を引く', () => {
     const p = plan({ min: 2021, max: 2025 }, { cofog_code: { prefix: '10.4' }, level: { eq: ['目'] } })
     expect(p).toMatch(/SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \(fiscal_year=\? AND document_kind=\?\)/)
@@ -47,7 +45,6 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/_subject_id_breakdown_depth \(subject_id=\?/)
   })
 
-  // 統計の無い SQLite（D1）は IS NULL を等号と同じに見積もる。自治体の索引だけだと親の索引を選び、全国の親の無い事業を読んでいた（2026-11-30）
   test('事業の一覧（自治体の eq と親の is_null）は (jurisdiction_code, parent_project_id) の索引で引く', () => {
     const t = PROJECT_YEAR_SEARCH
     const w = buildWhere(t, undefined, { min: 2025, max: 2025 }, { jurisdiction_code: { eq: ['132195'] }, parent_project_id: { is_null: true } })
@@ -55,7 +52,6 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH p USING INDEX project_jurisdiction_code_parent_project_id \(jurisdiction_code=\? AND parent_project_id=\?\)/)
   })
 
-  // 複合索引の前の列（jurisdiction_code）を持たない検索は、親の索引が唯一の手掛かりになる。IS NULL に + を付けると使えなくなり、project を全部なめる
   test('自治体で絞らない親の is_null は、親の索引で引く（project を全部なめない）', () => {
     const t = PROJECT_YEAR_SEARCH
     const w = buildWhere(t, undefined, { min: 2025, max: 2025 }, { parent_project_id: { is_null: true } })

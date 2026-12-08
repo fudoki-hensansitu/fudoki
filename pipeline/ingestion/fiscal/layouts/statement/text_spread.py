@@ -42,7 +42,6 @@ def inside(box, bounds):
 
 
 def original_words(xml, pages):
-    """Read the XML independently of the table-building adapter."""
     nodes = ET.fromstring(xml).findall('.//{*}page')
     if len(nodes) != len(pages):
         raise ValueError('The requested spread is incomplete')
@@ -63,7 +62,6 @@ class Spread:
 
 
 def build_spread(xml: bytes, *, origin_id: str, pages: tuple[int, int], profile: dict) -> Spread:
-    """Build headers, context, moku, funding, statutory setsu and explanation."""
     if len(pages) != 2 or pages[1] != pages[0] + 1:
         raise ValueError('Choose two consecutive physical pages')
     tokens = tokens_from_bbox_layout(xml, origin_id=origin_id, first_page=pages[0])
@@ -220,7 +218,6 @@ def build_spread(xml: bytes, *, origin_id: str, pages: tuple[int, int], profile:
 
 
 def verify_spread(tables: dict[str, list[dict]], *, xml: bytes, spread: Spread) -> dict:
-    """Check raw values, original word ownership and semantic separation."""
     if set(tables) != set(spread.tables):
         raise ValueError('Raw table set differs')
     for name, rows in tables.items():
@@ -316,7 +313,6 @@ def verify_spread(tables: dict[str, list[dict]], *, xml: bytes, spread: Spread) 
 
 
 def project_raw_tables(tables):
-    """Keep printed headings; represent components under a shared heading as structs."""
     result = {}
     for name, fields in FIELD_KEYS.items():
         rows = []
@@ -350,7 +346,6 @@ def verify_raw_tables(raw_tables, *, tables, xml, spread):
 
 
 def explanation_paths(tables):
-    """Restore observed parent paths; match the confirmed section level in this layout."""
     sections = {}
     for section in tables['setsu']:
         if section['name_raw'] in sections:
@@ -384,7 +379,6 @@ def explanation_paths(tables):
 
 
 def raw_component_columns(tables):
-    """Name scalar components without assigning new semantic names to source levels."""
     def heading(table, field):
         return json.loads(tables[table][0]['header_bindings'])[field]['header_texts'][-1]
 
@@ -400,11 +394,6 @@ def raw_component_columns(tables):
 
 
 def assemble_raw_expenditure(tables):
-    """One flat raw row per confirmed terminal explanation item.
-
-    Parent values repeat at their original scope. Funding annotations occupy
-    separate scalar columns, so they neither multiply detail rows nor allocate money.
-    """
     raw = project_raw_tables(tables)
     if len(raw['moku']) != 1:
         raise ValueError('Choose the measured one-moku scope')
@@ -431,12 +420,10 @@ def assemble_raw_expenditure(tables):
 
 
 def raw_expenditure_schema(rows):
-    """All raw components are original strings or NULL, never nested values."""
     return tuple(ParquetColumn(name) for name in rows[0])
 
 
 def raw_expenditure_metadata(tables):
-    """Describe source headers, units and the scope of each flattened component."""
     columns = raw_component_columns(tables)
     grain = ['款', '項', '目']
     units, contexts = [], []
@@ -481,7 +468,6 @@ def verify_raw_expenditure(rows, *, tables, xml, spread, metadata=None):
 
 
 def reconcile(tables):
-    """Compare independent printed amounts without changing stored raw strings."""
     def number(text):
         if not isinstance(text,str) or not re.fullmatch(r'-?[0-9][0-9,]*',text):
             raise ValueError('Unsupported printed amount for reconciliation')
@@ -527,7 +513,6 @@ def read_tables(destination, names):
 
 def convert_spread(source: Path, destination: Path, *, origin_sha256: str,
                    profile_path: Path, pages: tuple[int,int]) -> dict:
-    """Convert a supplied spread and verify all saved raw tables."""
     def digest():
         with source.open('rb') as f:
             return hashlib.file_digest(f,'sha256').hexdigest()

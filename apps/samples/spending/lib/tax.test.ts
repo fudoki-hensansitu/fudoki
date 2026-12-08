@@ -3,7 +3,6 @@ import { STANDARD, employmentDeduction, residentTax } from './tax'
 
 describe('residentTax', () => {
   test('月給30万・標準（年収360万）は、区市町村 90,400 円・都道府県 59,200 円', () => {
-    // 給与所得 244万 − 社会保険料 527,580 − 基礎 43万 = 課税所得 148.2万。所得割 6% 88,920 − 調整控除 1,500 → 87,400 + 均等割 3,000
     expect(residentTax(300_000)).toEqual({ salary: 3_600_000, city: 90_400, pref: 59_200 })
   })
 

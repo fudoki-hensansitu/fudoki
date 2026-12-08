@@ -1,7 +1,3 @@
-// まち比べ。東京都のまちを、風土記が用意した問いの答えでタイル地図に塗る。一覧（/compare）は問いごとの小さな地図のカード、
-// カードを押すと問いの頁（/compare/<問い>）で大きな地図と、選んだまちの札（その問いの値・本体のまちの頁へのボタン）を出す。
-// 色は緑一色の濃淡で、値の並びを5つに分けて塗る（値の偏りが大きく、等間隔だと島しょだけが濃くなるため）。良し悪しの言葉は付けない。
-// 問いと値の形は packages/fiscal/compare.ts を web と共有し、値は本体が組む（compare/server/map.ts）。頁の path（/compare/<問い>）と重ならないよう、compare/ の直下には module を置かない（vite dev で頁に取られる）
 import * as React from 'react'
 import { Link } from '@void/react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
@@ -9,19 +5,16 @@ import { QUESTIONS, questionOf, type CompareMap, type MapTown, type Question } f
 import { BASE, FUDOKI_ORIGIN, cn, reiwa, titleClass } from '../lib/site'
 
 const STEPS = 5
-// 濃淡の段ごとの地（DESIGN.md の --shade-1〜5）と、その上の文字の色。未収録は斜線（--shade-none）にして 0 と分ける
 const fillOf = (step: number) => (step < 0 ? 'var(--shade-none)' : `var(--shade-${step + 1})`)
 const inkOf = (step: number) => (step >= 3 ? 'var(--primary-foreground)' : undefined)
 
 type Scale = { step: (v: number | null) => number; pos: (v: number) => number; min: number; max: number; median: number }
-/** 問いの値の並びを5つに分ける */
 function scaleOf(towns: MapTown[], slug: string): Scale | null {
   const vals = towns.map((t) => t.values[slug]).filter((v): v is number => v != null).sort((a, b) => a - b)
   if (!vals.length) return null
   const cuts = Array.from({ length: STEPS - 1 }, (_, i) => vals[Math.floor(((i + 1) * vals.length) / STEPS)]!)
   const step = (v: number | null) => (v == null ? -1 : cuts.filter((c) => v >= c).length)
   const edges = [vals[0]!, ...cuts, vals.at(-1)!]
-  // 帯の上での位置（0〜1）。入っている段の中で、その段の下端と上端のあいだのどこかを足す
   const pos = (v: number) => {
     const i = step(v)
     const lo = edges[i]!
@@ -31,7 +24,6 @@ function scaleOf(towns: MapTown[], slug: string): Scale | null {
   return { step, pos, min: vals[0]!, max: vals.at(-1)!, median: vals.length % 2 ? vals[(vals.length - 1) / 2]! : (vals[vals.length / 2 - 1]! + vals[vals.length / 2]!) / 2 }
 }
 
-/** 値を数字と単位に分ける。円は1万円からは万円、100万円からは小数を落とす */
 function parts(v: number, q: Question): [string, string] {
   if (q.unit === 'percent') return [v.toFixed(1), '%']
   if (Math.abs(v) >= 1e4) return [(v / 1e4).toLocaleString('ja-JP', { maximumFractionDigits: Math.abs(v) >= 1e6 ? 0 : 1 }), '万円']
@@ -51,7 +43,6 @@ const plain = (v: number | null, q: Question) => (v == null ? '未収録' : part
 const shortName = (name: string) => name.replace(/(区|市|町|村)$/, '')
 const popText = (n: number | null) => (!n ? '' : n >= 1e4 ? `人口 ${(n / 1e4).toFixed(1)}万人` : `人口 ${n.toLocaleString('ja-JP')}人`)
 
-/** タイル地図。large は名前を書いて押せる地図、そうでなければ一覧のカードの小さな地図（押せない） */
 function TileMap({ map, q, scale, selected, onPick, large }: { map: CompareMap; q: Question; scale: Scale | null; selected?: string | null; onPick?: (code: string) => void; large?: boolean }) {
   return (
     <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${map.cols}, minmax(0, 1fr))` }}>
@@ -63,7 +54,6 @@ function TileMap({ map, q, scale, selected, onPick, large }: { map: CompareMap; 
           gridRow: t.row + 1,
           background: fillOf(step),
           color: inkOf(step),
-          // 問いを替えたとき、色が西から東へ波のように移る
           transitionDelay: `${t.col * 18}ms`,
         }
         const tile = cn(
@@ -74,8 +64,6 @@ function TileMap({ map, q, scale, selected, onPick, large }: { map: CompareMap; 
         if (!large) return <span key={t.code} className={tile} style={style} />
         return (
           <button key={t.code} type="button" onClick={() => onPick?.(t.code)} aria-label={`${t.name} ${plain(v, q)}`} aria-pressed={selected === t.code} className={cn(tile, 'cursor-pointer outline-offset-1 hover:outline-1 hover:outline-muted-foreground active:scale-95')} style={style}>
-            {/* 狭い幅ではタイルが小さく名前が読めないので塗りだけにし、名前は札で出す */}
-            {/* 長い名前は2行に折り返し、それでも入らなければ … で切る */}
             <span className="hidden max-w-full px-1 text-center text-xs leading-tight font-medium sm:line-clamp-2">{shortName(t.name)}</span>
           </button>
         )
@@ -84,15 +72,12 @@ function TileMap({ map, q, scale, selected, onPick, large }: { map: CompareMap; 
   )
 }
 
-/** 凡例。濃淡の帯の両端に最小・最多のまちを置き（押すとそのまちを選ぶ）、選んでいるまちが帯のどこにいるかを縦の線で示す。
- * 帯はスライダーで、押したまま左右に動かすと線が指に付いてきて、いちばん近い値のまちを選ぶ。離すと線はそのまちの位置に収まる */
 function Legend({ map, q, scale, selected, onPick }: { map: CompareMap; q: Question; scale: Scale | null; selected?: string | null; onPick?: (code: string) => void }) {
   const { top, bottom } = extremes(map.towns, q.slug)
   const sel = map.towns.find((t) => t.code === selected)
   const v = sel?.values[q.slug]
   const [drag, setDrag] = React.useState<number | null>(null)
   const band = React.useRef<HTMLSpanElement>(null)
-  // 値のあるまちを小さい順に、帯の上の位置と並べる
   const ranked = React.useMemo(
     () => (scale ? map.towns.filter((t) => t.values[q.slug] != null).map((t) => ({ t, at: scale.pos(t.values[q.slug]!) })).sort((x, y) => x.at - y.at) : []),
     [map, q.slug, scale],
@@ -169,7 +154,6 @@ function Legend({ map, q, scale, selected, onPick }: { map: CompareMap; q: Quest
 
 const failedText = <p className="text-sm text-muted-foreground">今は読み込めません。少し時間をおいてやり直してください。</p>
 
-/** 図の下に置く出典。何年度の決算の値かもここに書く（頁の値はすべて同じ年度）。q が無い一覧では両方の出典を並べる */
 function SourceNote({ year, q }: { year: number | null; q?: Question }) {
   if (year == null) return null
   const y = reiwa(year)
@@ -179,7 +163,6 @@ function SourceNote({ year, q }: { year: number | null; q?: Question }) {
   return <p className="mt-4 text-xs text-muted-foreground">出典：{text}</p>
 }
 
-/** いちばん大きいまちと小さいまち */
 function extremes(towns: MapTown[], slug: string) {
   const has = towns.filter((t) => t.values[slug] != null).sort((a, b) => b.values[slug]! - a.values[slug]!)
   return { top: has[0], bottom: has.at(-1) }
@@ -223,8 +206,6 @@ export function CompareList({ map, failed }: { map: CompareMap; failed: boolean 
   )
 }
 
-/** 選んでいるまち。URL の ?town があればそのまち、無ければその問いでいちばん大きいまち。選び直すと URL の ?town も書き換える。
- * picked は自分で選んだまち（ほかの問いへ移っても選んだまちを持ち越す） */
 function useSelected(map: CompareMap, slug: string) {
   const [picked, setPicked] = React.useState<string | null>(null)
   React.useEffect(() => {
@@ -300,7 +281,6 @@ export function CompareQuestion({ slug, map, failed }: { slug: string; map: Comp
   )
 }
 
-/** 頁の下。このサンプルが風土記のデータで作られていることと、本体への入口 */
 export function Footer() {
   return (
     <footer className="mx-auto mt-auto w-full max-w-6xl px-4 pb-10 text-sm text-muted-foreground sm:px-8">

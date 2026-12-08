@@ -1,6 +1,3 @@
-// ホーム画面に追加できるようにするための manifest・service worker・オフライン時の頁（routes/ の manifest.webmanifest・sw.js・offline が返す）。
-// head の manifest の link と service worker の登録は void.config.ts の head。
-// service worker は「繋がらないときの案内」だけを持つ。会話・データは常に通信で取るので、頁も API もキャッシュしない
 import { BACKGROUND_DARK, BACKGROUND_LIGHT } from './tokens'
 export const MANIFEST = JSON.stringify({
   name: '風土記（fudoki）— 役所の分厚い資料、読んでおきました。',
@@ -19,7 +16,6 @@ export const MANIFEST = JSON.stringify({
   ],
 })
 
-/** head に inline で置く service worker の登録。CSP（server/csp.ts）はこの文字列の hash で許す */
 export const SW_REGISTER = "if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))"
 
 const OFFLINE_PATH = '/offline'

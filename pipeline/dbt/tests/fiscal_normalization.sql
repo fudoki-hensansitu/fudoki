@@ -1,4 +1,3 @@
--- Preserve English word spaces; remove Japanese letter spacing and wrapped lines.
 -- depends_on: {{ ref('stg_fiscal__nodes') }}
 select 'name_normalization' as failure
 where {{ fiscal_name("'議 会 費'") }} <> '議会費'

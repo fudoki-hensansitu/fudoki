@@ -1,5 +1,3 @@
-// 予算・決算のタブの詳細の引き出し。入る→使うの分野、または「何に使う？」の節の区分を押すと開き、その中身（目・節）を額の多い順に出す。
-// 広い画面は右から、狭い画面は下から出す
 import * as React from 'react'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Button } from '@/components/ui/button'
@@ -11,12 +9,10 @@ import { setsuGroupOf, setsuLabelOf, unknownOf, UNKNOWN_SETSU, type SetsuGroup }
 import type { Moku } from '../types'
 import { Amt } from './amount'
 
-/** field は入る→使うの分野、setsu は何に使う？の節の区分、setsuItem は表・サンキーで押した節（節マスタの ID） */
 export type MoneyDetailKey = { kind: 'field'; id: string } | { kind: 'setsu'; id: string } | { kind: 'setsuItem'; id: string }
 
 type Row = { key: string; name: string; sub?: string; yen: number }
 
-/** 出す目の数。残りは件数と額にまとめる */
 const LIMIT = 12
 
 const pathOf = (m: Moku) => (m.path ?? []).filter((x): x is string => !!x).join('・')
@@ -26,7 +22,6 @@ function fieldRows(moku: Moku[], id: string): Row[] {
   return moku.filter((m) => inField(m) && m.yen > 0).sort((a, b) => b.yen - a.yen).map((m) => ({ key: m.id, name: m.name, sub: pathOf(m), yen: m.yen }))
 }
 
-/** 区分の中の節ごとの額と、その区分にお金を多く出している目 */
 function setsuRows(moku: Moku[], id: string): { setsu: Row[]; moku: Row[] } {
   const bySetsu = new Map<string, number>()
   const byMoku: Row[] = []
@@ -46,12 +41,10 @@ function setsuRows(moku: Moku[], id: string): { setsu: Row[]; moku: Row[] } {
   }
 }
 
-/** 節の分からない分を持つ目（目の無い項も含む） */
 function unknownRows(units: Moku[]): Row[] {
   return units.map((m) => ({ key: m.id, name: m.name, sub: pathOf(m), yen: unknownOf(m) })).filter((r) => r.yen > 0).sort((a, b) => b.yen - a.yen)
 }
 
-/** 一つの節（R1 以前の同じ名前の節も含む）にお金を出している目 */
 function setsuItemRows(moku: Moku[], setsuId: string): Row[] {
   const label = setsuLabelOf(setsuId)
   const rows: Row[] = []
@@ -93,23 +86,15 @@ function Rows({ title, rows, total }: { title: string; rows: Row[]; total: numbe
 }
 
 export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, onProjects }: {
-  /** 開いている詳細。閉じているときも閉じる動きのあいだは前の中身を出す */
   open: MoneyDetailKey | undefined
   onClose: () => void
-  /** 広い画面か（右から出す）。狭い画面は下から */
   wide: boolean
-  /** 開いている会計の目（節つき） */
   moku: Moku[]
-  /** 目に、目の無い項・款を目の代わりに足したもの（節の分からない分に使う） */
   units: Moku[]
-  /** 入る→使うの分野（金額の多い順） */
   fields: { id: string; name: string; yen: number }[]
-  /** 何に使う？の節の区分 */
   groups: SetsuGroup[]
-  /** 分野で絞った事業のタブへ移る */
   onProjects: (field: string) => void
 }) {
-  // 閉じる動きのあいだも中身を残す
   const [last, setLast] = React.useState(open)
   React.useEffect(() => {
     if (open) setLast(open)
@@ -125,7 +110,6 @@ export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, 
     if (key.id === UNKNOWN_SETSU) return { kind: 'unknown' as const, rows: unknownRows(units) }
     return { kind: 'setsu' as const, ...setsuRows(moku, key.id) }
   }, [key, moku, units])
-  // 押した節は、その会計の同じ節の和を見出しにする
   const item = key?.kind === 'setsuItem' && body?.kind === 'setsuItem' ? { name: setsuLabelOf(key.id) ?? '節', yen: body.rows.reduce((a, r) => a + r.yen, 0) } : undefined
   const head = field ?? group ?? item
   const desc = key?.kind === 'field'
@@ -137,12 +121,10 @@ export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, 
       <DrawerContent className="data-[swipe-axis=x]:sm:[--drawer-content-width:28rem]">
         <DrawerHeader className="flex flex-row items-start justify-between gap-3 border-b border-border px-5 pt-5 pb-4 text-left! md:text-left">
           <div className="min-w-0">
-            {/* 名前と金額は横に並べ、入らなければ金額を次の行へ送る */}
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <DrawerTitle className={titleVariants({ size: 'h3' })}>{head?.name}</DrawerTitle>
               {head ? <Amt yen={head.yen} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} /> : null}
             </div>
-            {/* 見て分かること（何を並べているか）は書かず、見ても分からないことだけを添える */}
             {desc ? <DrawerDescription className="mt-2 text-sm text-muted-foreground">{desc}</DrawerDescription> : null}
           </div>
           <Button variant="ghost" size="icon" aria-label="閉じる" onClick={onClose} className="-mt-1 -mr-2 shrink-0 rounded-full">

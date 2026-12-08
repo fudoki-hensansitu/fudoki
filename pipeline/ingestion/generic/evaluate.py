@@ -1,13 +1,3 @@
-"""Compare generated node/amount tables with the measured converters' tables.
-
-Usage: uv run python -m ingestion.generic.evaluate <generated prefix> <expected prefix> [<expected prefix> ...]
-
-A node is identified by its path of (axis, code, name) from the root, so a
-match means the number, the name and every ancestor agree. Names compare after
-NFKC and whitespace removal. Amounts compare by (node path, phase, value); the
-phase comes from the shared dictionary, and headers it does not know compare by
-their printed path. Remarks annotations (注記) compare as one class.
-"""
 from __future__ import annotations
 
 import argparse
@@ -23,7 +13,6 @@ from shared.amount import number
 
 
 def code_and_name(node: dict) -> tuple[str, str]:
-    """Code and name, normalized; a converter that kept the code inside the name (１事業費) is split."""
     code, name = normalize(node['code_text'] or ''), normalize(node['name_text'] or '')
     if not code:
         found = re.match(r'^([0-9]{1,4})(?=[^0-9,])', name)
@@ -33,8 +22,6 @@ def code_and_name(node: dict) -> tuple[str, str]:
 
 
 def paths(nodes: list[dict], signatures: dict[str, object] | None = None) -> dict[str, tuple]:
-    """Root-to-node identities. With `signatures`, a node that has one is named by it
-    instead of its printed name (misread names are tolerated; code, amount and parents must agree)."""
     by_key = {n['node_key']: n for n in nodes}
     result: dict[str, tuple] = {}
 
@@ -45,7 +32,6 @@ def paths(nodes: list[dict], signatures: dict[str, object] | None = None) -> dic
         code, name = code_and_name(node)
         if signatures is not None and signatures.get(key) is not None:
             name = signatures[key]
-        # Converters name the subject axis 科目, 款項 or 款項目; its levels are what matter.
         axis = '科目' if node['level_header'] in ('款', '項', '目') else node['axis_header']
         own = (axis, code, name)
         parent = node['parent_node_key']
@@ -69,7 +55,6 @@ def amount_class(amount: dict, node: dict, document_kind: str) -> str:
 def load(prefixes: list[str], exclude_headers: tuple[str, ...] = ()) -> tuple[list[dict], list[dict]]:
     nodes, amounts = [], []
     for index, prefix in enumerate(prefixes):
-        # Tables of one account repeat the same 款・項・目 nodes; keys are local to a table.
         table_nodes = read_rows(Path(prefix + '-nodes.parquet'))
         table_amounts = read_rows(Path(prefix + '-amounts.parquet'))
         rename = {n['node_key']: f'{index}:{n["node_key"]}' for n in table_nodes}
@@ -84,7 +69,6 @@ def load(prefixes: list[str], exclude_headers: tuple[str, ...] = ()) -> tuple[li
 
 
 def signatures(nodes: list[dict], amounts: list[dict], document_kind: str) -> dict[str, object]:
-    """A node's executed amount (or its first readable amount): what tolerant matching names it by."""
     by_key = {n['node_key']: n for n in nodes}
     found: dict[str, object] = {}
     for amount in amounts:
@@ -100,7 +84,7 @@ def signatures(nodes: list[dict], amounts: list[dict], document_kind: str) -> di
 def identities(nodes: list[dict], amounts: list[dict], document_kind: str, lenient: bool = False):
     node_paths = paths(nodes, signatures(nodes, amounts, document_kind) if lenient else None)
     by_key = {n['node_key']: n for n in nodes}
-    node_ids = Counter(set(node_paths.values()))  # tables of one account share subject nodes
+    node_ids = Counter(set(node_paths.values()))
     amount_ids = Counter()
     for amount in amounts:
         node = by_key[amount['node_key']]
@@ -111,13 +95,6 @@ def identities(nodes: list[dict], amounts: list[dict], document_kind: str, lenie
 
 
 def tolerant(generated, expected, document_kind: str, kept) -> dict:
-    """Matching that tolerates misread names.
-
-    Nodes are grouped by their chain of (axis, code) from the root, so the
-    printed numbers of the node and of every ancestor must agree. Within a
-    group a generated node matches an expected one when the names agree or
-    they share any printed amount.
-    """
     def entries(nodes, amounts):
         by_key = {n['node_key']: n for n in nodes}
         values = defaultdict(set)
@@ -157,7 +134,6 @@ def tolerant(generated, expected, document_kind: str, kept) -> dict:
         result[bucket]['matched'] += matched
         result[bucket]['expected'] += len(want.get(chain, []))
         result[bucket]['generated'] += len(got.get(chain, []))
-    # 目 amounts by value: header names differ between converters (款項／款 vs 金額).
     values = {}
     for side, groups in (('got', got), ('want', want)):
         values[side] = Counter((chain, value) for chain, members in groups.items()
@@ -185,8 +161,6 @@ def compare(generated: tuple[list[dict], list[dict]], expected: tuple[list[dict]
 
     subject = lambda path: all(axis == '科目' for axis, _, _ in path)
     node_of = lambda key: key[0]
-    # Breakdown axes the expected table does not carry (e.g. a setsu list the old
-    # converter only kept as an observation) are counted apart, not as errors.
     expected_axes = {p[-1][0] for p in want_nodes if not subject(p)}
     kept = lambda path: subject(path) or path[-1][0] in expected_axes
     moku = lambda path: subject(path) and len(path) == 3

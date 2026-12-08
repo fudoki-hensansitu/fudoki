@@ -1,24 +1,12 @@
-"""A list of 目, 事業 and 節 under one header whose column rules show only in the header (町田市の事業別支出科目一覧).
-
-The header `款 項 目 | 事業名 | 所属名 | 金額（千円）` draws the edges of its columns, and the body draws no vertical rule
-but a few short pieces: each 目 row is ruled across the frame, each 事業 row across the columns right of the 目.
-Read by the body's own rules, the 款・項・目 codes of a 目 row fall in one band (`2` `1` `14` → `2114`) and the
-所属名 and 金額 in the 事業名 band. Here each vertical rule that starts at the frame's top runs down to its bottom,
-so every row is read in the header's columns.
-
-A row rule boxes a 目, or a 事業 with its 節 under it, so a ruled row holds many lines, each an item with its own
-amount. A rule is drawn between each two lines of the body, across the frame: each line is a row.
-"""
 from dataclasses import replace
 
 from ingestion.generic import layout
 from ingestion.generic.observe import Rule
 
-REACH = 2.0  # how far from the frame's edges a rule still meets them
+REACH = 2.0
 
 
 def columns_down(page):
-    """The page with each column rule of the header run down to the frame's bottom rule."""
     horizontals = [r for r in page.rules if not r.vertical]
     if not horizontals:
         return page

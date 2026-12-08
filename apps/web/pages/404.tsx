@@ -5,7 +5,6 @@ import { Link } from '../nav/link'
 import { OtherTowns } from '../home/onboarding'
 import { titleVariants } from '@/components/ui/title'
 
-/** 見つからない頁。ホームとまちの検索へ戻す */
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-xl items-center px-4 py-10">

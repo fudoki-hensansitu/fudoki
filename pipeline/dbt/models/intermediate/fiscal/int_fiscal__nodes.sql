@@ -1,15 +1,3 @@
--- One row per (document_kind, node_id): settlement and initial budgets share
--- subject node_ids, so the kind stays in the key instead of forking the model.
--- Tables that print one division's (所属) share of an account add up:
--- a node they share takes the sum of their amounts, which has no single printed box.
--- A table without a division prints the whole; where one prints the node, it stands
--- for the node and the shares are checked against it (tests/fiscal_rows_contract.sql).
--- A volume that continues a row of the volume before (131211's general account, cut anywhere) prints it again
--- with no amount (`continued_rows`): the row that prints the amount stands for the node.
--- A council amendment (seed fiscal_budget_amendment) prints the amended lines of the budget book in a table of its
--- own: its nodes are not added, and each line's 修正金額−原案金額 moves the approved amount of the same node and
--- of every ancestor up to its 款 (`amendment_yen`). A branch the amendment does not print (the 節) keeps the
--- proposed amount; fiscal_tree_balances allows exactly that difference.
 with recursive ranked as (
     select r.*,
         count(*) filter (where r.division is null) over node as whole_rows,
@@ -33,7 +21,6 @@ with recursive ranked as (
     qualify row_number() over (partition by document_kind, node_id
         order by division is not null, amount_yen is null, origin_id, physical_page, y0, x0, source_table_key, node_key) = 1
 ), amended_lines as (
-    -- The lines of the amendment that print both amounts: the deepest 事務事業 (修正金額 and 原案金額).
     select document_kind, node_id, amount_yen - proposed_yen as amendment_yen
     from {{ ref('int_fiscal__rows') }}
     where is_amendment and amount_yen is not null and proposed_yen is not null
@@ -46,7 +33,6 @@ with recursive ranked as (
 ), amendments as (
     select document_kind, node_id, sum(amendment_yen)::bigint as amendment_yen from amended_path group by all
 ), applied as (
-    -- An amended amount is printed nowhere as one box (the budget book prints the proposed one): no amount box.
     select m.* replace (
         m.amount_yen + coalesce(a.amendment_yen, 0) as amount_yen,
         case when a.node_id is null then m.amount_source_page end as amount_source_page,

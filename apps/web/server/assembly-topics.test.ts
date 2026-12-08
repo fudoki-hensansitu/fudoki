@@ -1,5 +1,3 @@
-// 議会の論点の読み方。割合の分母（論点に振った区間の合計）・年度の切り方・議員の数・流れの選び方を、web の D1 の migration を当てた SQLite と
-// 会議録の口の偽物で確かめる（server/assembly/topics.ts）。間違えても画面では気づきにくい数字なので試験を置く
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Database } from 'bun:sqlite'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -30,7 +28,6 @@ type Meeting = { meeting_id: string; held_on: string; body_name: string; source_
 let minutes: Map<string, Meeting>
 const calls: unknown[] = []
 
-/** api の get_assembly_meeting の偽物。from_seq から page_size 本 */
 const call = (async (name: string, input: { meeting_id: string; from_seq?: number; page_size?: number }) => {
   calls.push(input)
   if (name !== 'get_assembly_meeting') throw new Error(name)
@@ -49,12 +46,10 @@ const insert = (table: string, row: Record<string, string | number | null>) => {
 function meeting(id: string, heldOn: string, bodyName = '本会議') {
   minutes.set(`${C}:${id}`, { meeting_id: `${C}:${id}`, held_on: heldOn, body_name: bodyName, source_url: `https://example.test/${id}`, speeches: [] })
 }
-/** official の member は会議録の取り込みが分けた [役職, 名前] */
 function speech(id: string, seq: number, kind: Speech['speaker_kind'], label: string, member: string | null | [string, string | null], body = 'あ'.repeat(400)) {
   const [role, name] = Array.isArray(member) ? member : [null, null]
   minutes.get(`${C}:${id}`)!.speeches.push({ seq, speaker_label: label, speaker_kind: kind, speaker_role: role, speaker_name: name, member_name: Array.isArray(member) ? null : member, body })
 }
-/** 区間。開催日・議員の名前・直後の区側の発言は topics.py が会議録から写すもの */
 function chunk(id: string, seq: number, start: number, topic: string, score: number, answer: number | null = null) {
   const m = minutes.get(`${C}:${id}`)!
   const member = m.speeches.find((s) => s.seq === seq)!.member_name
@@ -80,7 +75,6 @@ beforeEach(() => {
   for (const [t, name, domain] of [['t001', '保育', 'fukushi'], ['t002', '防災', 'bosai'], ['t003', '昔の論点', 'gyosei']] as const)
     insert('assembly_topic', { jurisdiction_code: C, topic_id: `${C}:${t}`, name, short: name, summary: `${name}の要約`, domain, centroid: '' })
   insert('assembly_topic_minutes', { jurisdiction_code: C, started_on: `${y1 - 2}-05-01` })
-  // 終わった最初の年度: 保育3・防災1（議員 A・B）。3月の会議はその年度に入る
   meeting('a', `${y1 + 1}-03-10`)
   speech('a', 1, 'member', '六番（青木一郎議員）', '青木一郎')
   speech('a', 2, 'chair', '議長', null)
@@ -90,23 +84,21 @@ beforeEach(() => {
   chunk('a', 1, 300, 't001', 0.91, 3)
   chunk('a', 4, 0, 't001', 0.9)
   chunk('a', 4, 300, 't002', 0.92)
-  // 終わった最後の年度: 保育1・防災3（議員 B）。委員会の区側の印字は本会議の役職で分ける
   meeting('b', `${y3}-10-01`, '決算特別委員会')
   speech('b', 1, 'member', '馬場委員', '馬場二郎')
   speech('b', 2, 'official', '平川地域振興課長', ['地域振興課長', '平川'], '課長の発言')
   chunk('b', 1, 0, 't001', 0.93, 2)
   for (const s of [300, 600, 900]) chunk('b', 1, s, 't002', 0.9, 2)
-  // 窓の外の論点は一覧に出さない
   meeting('old', `${y1 - 2}-05-01`)
   speech('old', 1, 'member', '一番（青木一郎議員）', '青木一郎')
   chunk('old', 1, 0, 't003', 0.9)
-  chunk('old', 1, 300, 't001', 0.8) // 流れは類似度の下の3割の会議を外す
+  chunk('old', 1, 300, 't001', 0.8)
 })
 
 describe('議会の論点', () => {
   test('割合の分母は、その年度にどれかの論点に振った区間の合計', async () => {
     const topics = await listTopics(db, C)
-    expect(topics.map((t) => t.topic_id)).toEqual([`${C}:t001`, `${C}:t002`]) // 議員の数の多い順。t003 は窓の外
+    expect(topics.map((t) => t.topic_id)).toEqual([`${C}:t001`, `${C}:t002`])
     const [care, safety] = topics as [Topic, Topic]
     expect(care.shares.map((s) => s.share)).toEqual([3 / 4, 0, 1 / 4, 0])
     expect(safety.shares.map((s) => s.share)).toEqual([1 / 4, 0, 3 / 4, 0])
@@ -124,7 +116,6 @@ describe('議会の論点', () => {
     expect(a!.member).toMatchObject({ seq: 1, role: '議員', name: '青木一郎', span: [0, 300] })
     expect(a!.official).toMatchObject({ seq: 3, role: '区長', name: '山本泰人' })
     expect(b!.official).toMatchObject({ role: '地域振興課長', name: '平川' })
-    // 直後の区側の発言までを1回で読む
     expect(calls).toContainEqual({ meeting_id: `${C}:a`, from_seq: 1, page_size: 3 })
     expect(await getTopic({ db, call }, `${C}:t999`)).toBeNull()
   })

@@ -1,5 +1,3 @@
-// まちを選ぶ札（トップ）。名前で探す欄と「現在地から選ぶ」。選んだらそのまちのレシートの頁へ移る。
-// 風土記のホームのオンボーディングにあったもの（fudoki の apps/web/home/onboarding.tsx の AskTown）と同じ形と文言
 import * as React from 'react'
 import { NavigationArrowIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { useRouter } from '@void/react'
@@ -11,14 +9,12 @@ import { TownSearch } from './town-search'
 
 type Locate = { busy?: boolean; error?: string; denied?: boolean; hit?: TownEntry }
 
-/** 自治体コードの自治体。収録が無ければ undefined、読めなければ null */
 const townOf = (code: string): Promise<TownEntry | undefined | null> =>
   fetch(`/api/jurisdictions?${new URLSearchParams({ code })}`)
     .then((r) => (r.ok ? (r.json() as Promise<TownEntry[]>) : null))
     .then((xs) => (xs ? xs[0] : null))
     .catch(() => null)
 
-/** 現在地から選ぶときに添える一言。押す前と調べている間の両方に出す */
 const LOCATION_NOTE = '位置情報は保存されません'
 
 export function AskTown() {
@@ -27,7 +23,6 @@ export function AskTown() {
   const locate = async () => {
     setLoc({ busy: true })
     try {
-      // 自治体コードは検査数字を足した6桁なので、先頭5桁に検査数字を足して引く
       const hit = await townOf(withCheckDigit(await locateMunicipality()))
       setLoc(hit ? { hit } : hit === undefined ? { error: '現在地のまちは、まだ収録していません' } : { error: '現在地のまちを調べられませんでした' })
     } catch (e) {
@@ -59,7 +54,6 @@ export function AskTown() {
   )
 }
 
-/** 現在地の結果。当たったら「このまちを選ぶ」で確かめてから移る（勝手に移らない） */
 function LocateResult({ loc, onPick, onRetry, onClose }: { loc: Locate; onPick: (e: TownEntry) => void; onRetry: () => void; onClose: () => void }) {
   if (loc.busy)
     return (

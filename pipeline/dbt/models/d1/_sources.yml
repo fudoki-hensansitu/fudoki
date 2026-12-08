@@ -1,8 +1,4 @@
 version: 2
-# dbt を通らず、D1（fudoki-api）に直接書く表。表は warehouse に無いので、dbt はここの検査を流さない（dbt_project.yml の data_tests）。
-# D1 の表はすべて、marts の model・seed（config.meta.d1）か、ここの source に載せる。載っていない表があると
-# pipeline/serving/contract_test.py が落ちる。公開が既定で、出さない表は meta.d1.private に理由を書く。
-# 表の形は apps/api/migrations が決める。列の並び・型・主キーはそれと同じにする。
 sources:
 - name: d1
   description: dbt を通らず D1 に直接書く表。

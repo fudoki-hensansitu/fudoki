@@ -1,27 +1,3 @@
-"""A one-page summary of an account's 款 drawn turned on its page (大島町の決算資料「一般会計目的別歳出」).
-
-The page is upright A4 but its table is printed turned 90° counterclockwise: the text layer's words run up the
-page, so the layered builder (`generic_text`) reads no rows. This reading turns each word box into the table's
-own upright frame to find rows and columns, and keeps every position it writes in the display page's frame
-(the word boxes as Poppler gives them).
-
-What the profile declares (measured on the page, in the upright frame):
-
-- the header rows and the column x ranges, each column's printed heading path with the span of every
-  spanning heading above it. The printed characters found in those spans must read the declared heading,
-  or the conversion stops;
-- which columns are amounts, which are ratios (構成比・対前年度増減率) and which are breakdowns of another column
-  that are read and checked but not taken in (`breakdown`, with the coverage exclusion's kind and reason).
-  Ratio cells are listed to the digit-coverage check as 数量表;
-- the heading an amount column is kept under when the shared dictionary must know it (`heading`, for the
-  executed total of the year);
-- the sums the table prints of itself: the 計 row of every amount column (款 sum = printed 計) and the row
-  identities (総額 = 左の内訳の和). A row with a blank part is not compared; every other mismatch stops.
-
-Each 款 row is one node (axis 区分, level 款). Only what is printed is kept: a blank cell has no amount row.
-A row numbered in brackets under a 款 (`(1) 普通交付税` under `12. 地方交付税`, 大島町の当初予算資料「一般会計歳入」)
-is a 項 of that 款; the tree check sums them into it.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -42,7 +18,7 @@ AMOUNT = re.compile(r'△?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)')
 CODE = re.compile(r'^([0-9０-９]+)[．.]')
 SUB = re.compile(r'^[(（]([0-9０-９]+)[)）]')
 DASH = re.compile(r'[-－−‐]')
-ROW_GAP = 3.0  # points: the words of one printed row start within this of each other (upright y)
+ROW_GAP = 3.0
 
 
 class Reader(Reading):
@@ -52,9 +28,6 @@ class Reader(Reading):
         super().__init__(profile, workflow)
         self.profile = profile
 
-    # The upright frame of a table turned 90° counterclockwise on a page of height H: x' = H - y, y' = x.
-    # A profile with `turned: false` measures a page whose text layer already runs upright (the page is
-    # rotated in the PDF, so Poppler gives the table's own frame): the frame is the display frame.
     def upright(self, word, height):
         x0, y0, x1, y1 = word['box']
         if not self.profile.get('turned', True):
@@ -83,7 +56,6 @@ class Reader(Reading):
 
     @staticmethod
     def read(words):
-        """Printed text in the upright reading order: line by line (y'), left to right (x') within a line."""
         lines: list[list] = []
         for w in sorted(words, key=lambda w: (w['up'][1], w['up'][0])):
             if lines and abs(lines[-1][0]['up'][1] - w['up'][1]) <= ROW_GAP:
@@ -108,7 +80,6 @@ class Reader(Reading):
                 max(w['box'][2] for w in words), max(w['box'][3] for w in words))
 
     def display_box(self, x, y, height):
-        """An upright rectangle (x' range, y' range) as a display-page box."""
         if not self.profile.get('turned', True):
             return [x[0], y[0], x[1], y[1]]
         return [y[0], height - x[1], y[1], height - x[0]]
@@ -132,7 +103,6 @@ class Reader(Reading):
         observations.mkdir(parents=True)
         words, height = self.words(source['path'], page, observations)
 
-        # The unit, the title and the headings, as printed.
         unit_words = [w for w in words if self.key(w['text']) == self.key(profile['unit']['printed'])]
         if len(unit_words) != 1:
             raise ValueError(f'Printed unit not found once: {profile["unit"]["printed"]}')
@@ -149,7 +119,6 @@ class Reader(Reading):
                 span = segment.get('x', column['x'])
                 self.check_heading(words, span, header_rows[level], segment['text'], f'{column["x"]} level {level}')
 
-        # The rows of the body and the 計 row.
         body = [w for w in words if profile['body'][0] <= w['cy'] <= profile['body'][1]]
         rows: list[list] = []
         for w in sorted(body, key=lambda w: w['up'][1]):
@@ -166,7 +135,6 @@ class Reader(Reading):
                 taken.update(id(w) for w in inside)
                 if column['kind'] == 'ratio':
                     continue
-                # A dash alone in an amount cell is the printed nil of a 款 the year does not have: a blank.
                 inside = [w for w in inside if not DASH.fullmatch(w['text'])]
                 if len(inside) > 1:
                     raise ValueError(f'More than one print in an amount cell: {where} {[w["text"] for w in inside]}')
@@ -208,8 +176,6 @@ class Reader(Reading):
             found = CODE.match(self.key(printed)) or DASH.match(self.key(printed))
             if not found:
                 raise ValueError(f'A 款 row without its printed number: {printed!r}')
-            # A dash in place of the number (`- 土石流災害対策費`): a 款 of the year before only. The dash printed in the
-            # number's place is kept as its code (a 款 of the subject axis always carries the code it prints).
             number_printed = re.match(r'[0-9０-９]+|[-－−‐]', printed.strip())
             code = number_printed.group(0)
             name = self.key(printed)[found.end():]
@@ -232,7 +198,6 @@ class Reader(Reading):
         if not nodes:
             raise ValueError('No 款 row read')
 
-        # The sums the table prints of itself.
         total_label, totals = cells(total_row, 'the 計 row')
         if self.key(self.read(total_label)) != self.key(profile['total_row']['label']):
             raise ValueError(f'The 計 row label differs: {self.read(total_label)!r}')
@@ -272,13 +237,12 @@ class Reader(Reading):
                         'bbox': self.display_box(table_x, profile['total_row']['y'], height)})
         scope = []
         for w in words:
-            # A number glued to the first character of the name (`１．議`): the number is the node's code.
             glued = re.match(r'^([0-9０-９]+)(.+)$', w['text'])
             if glued and id(w) in label_ids:
                 x0, y0, x1, y1 = w['box']
                 share = len(glued.group(1)) / len(w['text'])
                 if profile.get('turned', True):
-                    cut = y1 - (y1 - y0) * share  # the text runs up the page
+                    cut = y1 - (y1 - y0) * share
                     scope.append((page, (x0, cut, x1, y1), glued.group(1)))
                     scope.append((page, (x0, y0, x1, cut), glued.group(2)))
                 else:

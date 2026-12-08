@@ -1,5 +1,3 @@
-"""Axis quirk: OCR boxes the ink of a line, and a full-width opening bracket (`（一社）…`, `「さくら」…`) is drawn in the
-right half of its character: a line that starts with one starts half a character left of its box."""
 SCOPE = 'axis'
 OPTIONS = {'const': True}
 

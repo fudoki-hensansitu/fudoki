@@ -1,4 +1,3 @@
-"""会議録の取り込みで、議会のシステムをまたいで使う型と道具。"""
 from __future__ import annotations
 
 import hashlib
@@ -15,15 +14,14 @@ from datetime import date
 
 import certifi
 
-FETCH_INTERVAL_SECONDS = 3.0  # 議会のサイトに負荷をかけないよう、1本ずつ3秒空けて取る
+FETCH_INTERVAL_SECONDS = 3.0
 USER_AGENT = 'fudoki-assembly-ingest'
 RETRIES = 4
-# macOS の /etc/ssl/cert.pem には GlobalSign Root R46（gijiroku.com の証明書の根）が無いので、certifi の根を使う
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 
 
 class Unreadable(Exception):
-    """会議録の本文が文字として取れない（画像だけの PDF など）。その会議は飛ばし、ほかの会議は書く。"""
+    pass
 
 
 @dataclass
@@ -43,7 +41,6 @@ class Meeting:
     source_url: str
     agenda: str
     content_hash: str
-    # 冒頭の出席説明員の欄で、役職と名前が空白で分かれていた役職（列ではない。speakers.head_roles）
     head_roles: set[str] = field(default_factory=set, compare=False)
 
     COLUMNS = ('meeting_id', 'jurisdiction_code', 'title', 'kind', 'body_name', 'held_on', 'source_url', 'agenda', 'content_hash')
@@ -57,8 +54,8 @@ class Speech:
     speaker_kind: str
     member_name: str | None
     body: str
-    printed: str = ''                # 印字を空白を詰める前のまま（列ではない。世田谷の「山戸　保健福祉政策部長」）
-    speaker_role: str | None = None  # 区側の話し手の役職と名前。議会ごとに宣言したルールで分ける（speakers.py）
+    printed: str = ''
+    speaker_role: str | None = None
     speaker_name: str | None = None
 
     COLUMNS = ('meeting_id', 'seq', 'speaker_label', 'speaker_kind', 'member_name', 'body', 'speaker_role', 'speaker_name')
@@ -66,9 +63,9 @@ class Speech:
 
 @dataclass
 class State:
-    meetings: dict[str, str] = field(default_factory=dict)  # local id -> content_hash
+    meetings: dict[str, str] = field(default_factory=dict)
     members: dict[str, Member] = field(default_factory=dict)
-    roles: set[str] = field(default_factory=set)  # D1 に入れ済みの区側の役職（speakers.assign の役職の一覧の元）
+    roles: set[str] = field(default_factory=set)
 
 
 def sha(text: str) -> str:
@@ -76,13 +73,10 @@ def sha(text: str) -> str:
 
 
 def http(url: str, data: dict | None = None, encoding: str = 'utf-8') -> str:
-    """data があれば POST。値が list なら同じ名前で繰り返す。送る値も受け取る本文も encoding で扱う。"""
-    # 文字コードを取り違えたら化けた本文を D1 に入れず、ここで止める
     return http_bytes(url, data, encoding).decode(encoding)
 
 
 def http_bytes(url: str, data: dict | None = None, encoding: str = 'utf-8') -> bytes:
-    """http と同じ取り方で、本文を bytes のまま返す（PDF の会議録）。"""
     body = urllib.parse.urlencode(data, doseq=True, encoding=encoding).encode('ascii') if data else None
     request = urllib.request.Request(url, data=body, headers={'User-Agent': USER_AGENT})
     for attempt in range(1, RETRIES + 1):
@@ -91,13 +85,11 @@ def http_bytes(url: str, data: dict | None = None, encoding: str = 'utf-8') -> b
                 raw = response.read()
             break
         except urllib.error.HTTPError as error:
-            # 4xx は取り直しても変わらない（tenant や Code の取り違え）。すぐ止める
             if error.code < 500 or attempt == RETRIES:
                 raise
             print(f'  取得に失敗（{attempt} 回目、{error}）。{attempt * 10} 秒後に取り直す', flush=True)
             time.sleep(attempt * 10)
         except (urllib.error.URLError, IncompleteRead, ConnectionError, TimeoutError) as error:
-            # 議会のサイトは時々接続を切る。間を空けて取り直し、続けて落ちたら止める
             if attempt == RETRIES:
                 raise
             print(f'  取得に失敗（{attempt} 回目、{error}）。{attempt * 10} 秒後に取り直す', flush=True)
@@ -107,7 +99,6 @@ def http_bytes(url: str, data: dict | None = None, encoding: str = 'utf-8') -> b
 
 
 def strip_tags(t: str) -> list[str]:
-    """HTML を本文の行にする。入れ子の崩れた印も残さないよう、タグが無くなるまで外す。ここで作るのは表示用の HTML ではなく本文の文字。"""
     t = re.sub(r'<br\s*/?>', '\n', t, flags=re.I)
     t = re.sub(r'</(p|div|li|h\d|tr)>', '\n', t, flags=re.I)
     prev = None
@@ -126,7 +117,6 @@ def current_reiwa() -> int:
 
 
 def reiwa_date(text: str) -> str:
-    """「令和 8年 2月24日」「令和８年２月２４日」「令和元年」を ISO の日付にする。"""
     z = to_ascii_digits(text).replace('元年', '1年')
     y = re.search(r'令和\s*(\d+)年', z)
     md = re.search(r'(\d+)月\s*(\d+)日', z)
@@ -136,7 +126,6 @@ def reiwa_date(text: str) -> str:
 
 
 def kind_of_body(body_name: str) -> str:
-    """会議体の名前から会議の種類を決める。plenary・budget・settlement・committee・special・steering。"""
     if body_name == '本会議':
         return 'plenary'
     if body_name.startswith('予算'):

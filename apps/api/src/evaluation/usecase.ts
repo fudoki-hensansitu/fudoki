@@ -1,6 +1,5 @@
-// 事業評価の集約の操作。MCP の tool・REST の route（routes.ts）・web の内部の RPC が同じ説明・schema・処理を使う。
 import { z } from 'zod'
-import { JurisdictionCode, MAX_BINDS, MAX_LIST, MAX_YEARS, RowId } from '../shared/domain'
+import { JurisdictionCode, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS, RowId } from '../shared/domain'
 import { countSheets, EVALUATION_SHEET_SEARCH, searchSheets } from './query'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
 import { Outlook } from './domain'
@@ -27,7 +26,6 @@ export const SheetOutput = z.strictObject({
 })
 export type SheetOutput = z.infer<typeof SheetOutput>
 
-/** 事業で絞るときの事業の数の上限 */
 export const MAX_PROJECT_IDS = 200
 export const SheetSearchInput = yearSearchInputWith(EVALUATION_SHEET_SEARCH, {
   project_ids: z
@@ -49,7 +47,6 @@ export const SheetCountOutput = z.strictObject({
 })
 export type SheetCountOutput = z.infer<typeof SheetCountOutput>
 
-
 export const SHEET_SEARCH_EXAMPLE = {
   fiscal_year: { min: 2024, max: 2024 },
   where: { jurisdiction_code: { eq: ['131091'] }, name: { contains: '子ども' } },
@@ -65,7 +62,7 @@ const searchSheetsDescription =
   'Search project evaluation sheets (事務事業評価). ' +
   GRADES +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_LIST} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_BINDS}. ` +
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}. ` +
   'Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to, and the project_ids input returns the sheets linked to any of the given projects (Fudoki\'s judgment); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet\'s printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet\'s own amounts and are never added to expenditure lines. ' +
   'Use get_evaluation_sheet for indicators.'
 
@@ -129,7 +126,6 @@ export const evaluationTools = {
     output: SheetSearchOutput,
     run: (ctx: Ctx, input: z.output<typeof SheetSearchInput>) => searchSheets(ctx, input),
   },
-  // 事業評価の A〜D の札。条件に当たるシートを方向性の区分ごとに数える（シートを全部 web へ渡さない）。説明は web の内部の RPC（web-ops.ts）のアシスタントの tool に使う
   countSheets: {
     name: 'count_evaluation_sheets',
     title: 'Count project evaluation sheets',

@@ -1,4 +1,3 @@
-"""区側の話し手の印字を役職と名前に分けるルール。印字は9議会の会議録で見た形（2026-12-04）。"""
 import unittest
 
 from assembly.common import Speech
@@ -16,7 +15,6 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(split('副区長（渡辺）', '', rules, frozenset()), ('role_paren_name', '副区長', '渡辺'))
         self.assertEqual(split('福祉課長（保育園園長兼務）（田島孝二君）', '', rules, frozenset()),
                          ('role_paren_name', '福祉課長（保育園園長兼務）', '田島孝二'))
-        # 括弧の中が役職の続き（参事）なら名前ではない
         self.assertIsNone(split('都市計画課長（参事）', '', rules, frozenset()))
 
     def test_name_space_role(self):
@@ -29,12 +27,9 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(split('荒牧広志副区長', '', rules, roles), ('name_role', '副区長', '荒牧広志'))
         self.assertEqual(split('青木財政課長', '', rules, roles), ('name_role', '財政課長', '青木'))
         self.assertEqual(split('川島都市計画課長（参事）', '', rules, roles), ('name_role', '都市計画課長（参事）', '川島'))
-        # 括弧つきの役職だけが一覧にあっても、短い「課長」で切らずに括弧つきの役職を当てる
         self.assertEqual(split('川島都市計画課長（参事）', '', rules, frozenset({'課長', '都市計画課長（参事）'})),
                          ('name_role', '都市計画課長（参事）', '川島'))
-        # 葛飾は印字の全体を括弧で囲む
         self.assertEqual(split('（青木克德区長）', '', rules, roles), ('name_role', '区長', '青木克德'))
-        # 一覧に無い役職は分けない（止める）
         self.assertIsNone(split('斎藤企画経営部長', '', rules, roles))
 
     def test_role_only(self):
@@ -57,7 +52,6 @@ class HeadRolesTest(unittest.TestCase):
 
 class AssignTest(unittest.TestCase):
     def test_vocabulary_from_bounded_rules_of_other_meetings(self):
-        # 葛飾: 委員会の「（区長）」「（財政課長）」から、本会議の「（青木克德区長）」を分ける
         speakers = Speakers(plenary=('name_role',), committee=('role_only',))
         plenary = [official('（青木克德区長）')]
         committee = [official('（区長）'), official('（財政課長）')]
@@ -67,7 +61,6 @@ class AssignTest(unittest.TestCase):
         self.assertEqual((committee[1].speaker_role, committee[1].speaker_name), ('財政課長', None))
 
     def test_head_and_known_roles(self):
-        # 中央区: 本会議の出席説明員の欄と、D1 に入れ済みの役職から、委員会の「田中副区長」「平川地域振興課長」を分ける
         speakers = Speakers(plenary=('role_paren_name',), committee=('name_role',))
         committee = [official('田中副区長'), official('平川地域振興課長')]
         unmatched = assign(speakers, [('plenary', {'副区長'}, []), ('committee', set(), committee)], ['地域振興課長'])

@@ -1,9 +1,3 @@
-"""Document quirk: the narrow 款・項・目 code columns are parted by dotted rules (132080 R5 決算). The page's rule detector
-keeps long strokes only, so the columns read as one and a code read into its neighbour's column (or a 項's code a row
-leaves unread) gives the row the wrong level. A pixel column of the frame's first column (the codes and names of the
-subjects) that is inked in short dashes, each gap no longer than `GAP` pixel rows and at least `REACH` of the frame's
-height long, is a column rule (`scan.pages`). The 節's code columns are dotted too, but the breakdown reads its numbers
-and names as one column."""
 from dataclasses import replace
 
 import numpy as np
@@ -13,9 +7,9 @@ from ingestion.lib import pdf_rules
 SCOPE = 'document'
 OPTIONS = {'const': True}
 
-GAP = 6  # pixel rows of white between two dashes
-REACH = .5  # of the frame's height
-INKED = (.2, .85)  # the share of the column's rows a dotted rule inks (a solid rule inks all)
+GAP = 6
+REACH = .5
+INKED = (.2, .85)
 
 
 def added(pdf, detected: pdf_rules.PageRules, dark: int) -> pdf_rules.PageRules:
@@ -37,7 +31,6 @@ def added(pdf, detected: pdf_rules.PageRules, dark: int) -> pdf_rules.PageRules:
         starts, ends = edges[::2], edges[1::2]
         if len(starts) < 2:
             continue
-        # The stretches of dashes: dashes no more than GAP rows apart.
         breaks = np.flatnonzero(starts[1:] - ends[:-1] > GAP)
         for first, last in zip(np.concatenate(([0], breaks + 1)), np.concatenate((breaks, [len(starts) - 1]))):
             if last - first < 2 or (ends[last] - starts[first]) < REACH * (y1 - y0):

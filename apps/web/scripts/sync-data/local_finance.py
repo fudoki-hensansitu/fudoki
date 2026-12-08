@@ -24,14 +24,10 @@ from population import DATABASES, write
 
 CATALOG = 'ducklake:https://data.queria.io/soumu/ducklake.duckdb'
 E_STAT = 'ducklake:https://data.queria.io/e_stat/ducklake.duckdb'
-# 入れる決算年度の下限と、少なくとも入っているはずの最新の年度（R6 決算は2026年春に公表）
 SINCE = 2020
 REQUIRED_THROUGH = 2024
-# 都道府県（社会・人口統計体系）で少なくとも入っているはずの最新の年度
 PREFECTURE_REQUIRED_THROUGH = 2022
 
-# 列ごとに、決算状況調の表（section）と項目（item、見出しを親から「/」でつないだ名前）と読み方。
-# 金額は千円で載るので円にする（yen_na は「-」を0ではなく該当なしと読む）。比率は %、財政力指数は指数のまま
 COLUMNS: dict[str, tuple[str, str, str]] = {
     'expenditure_total_yen': ('概況', '歳出総額', 'yen'),
     'standard_fiscal_scale_yen': ('概況', '標準財政規模', 'yen_na'),
@@ -53,7 +49,6 @@ COLUMNS: dict[str, tuple[str, str, str]] = {
     'specified_purpose_fund_yen': ('地方債現在高等', '積立金現在高/その他特定目的基金', 'yen'),
 }
 NAMES = list(COLUMNS)
-# 都道府県の列ごとの、社会・人口統計体系の項目（cat01）と読み方。金額は千円
 PREFECTURE_COLUMNS: dict[str, tuple[str, str]] = {
     'expenditure_total_yen': ('D3103', 'yen'),
     'real_balance_ratio': ('D2102', 'ratio'),
@@ -67,7 +62,6 @@ PREFECTURE_COLUMNS: dict[str, tuple[str, str]] = {
     'local_bond_balance_yen': ('D3105', 'yen'),
 }
 PREFECTURE_UNITS = {'yen': '千円', 'ratio': ('％', '‐')}
-# 1つの insert 文に載せる行の数。20列あるので、D1 の1文の上限（100KB）に余裕を持たせる
 ROWS_PER_STATEMENT = 200
 
 QUERY = f"""
@@ -78,7 +72,6 @@ where fiscal_year >= {SINCE}
   and (section, item) in ({', '.join(f"('{s}', '{i}')" for s, i, _ in COLUMNS.values())})
 """
 
-# 都道府県。area は5桁の地域コードなので、実質収支の表の6桁の団体コードに引き当てる
 PREFECTURE_QUERY = f"""
 select b.lg_code, s.area, s.year, s.cat01, s.unit, s.value
 from e_stat.ssds.d_pref_administration s
@@ -95,7 +88,6 @@ where entity_kind = 'prefecture' and fiscal_year >= {SINCE}
 
 
 def value(number: float | None, text: str | None, unit: str | None, kind: str) -> float | int | None:
-    """「-」は、金額なら0（減債基金が無いなど）、比率と標準財政規模なら該当なし（赤字が無い、特別区など）で null にする"""
     if kind in ('yen', 'yen_na') and unit != '千円':
         raise ValueError(f'金額の単位が千円ではありません: {unit}')
     if number is None:
@@ -104,7 +96,6 @@ def value(number: float | None, text: str | None, unit: str | None, kind: str) -
         if text.strip() in ('-', '－', '―'):
             return 0 if kind == 'yen' else None
         raise ValueError(f'数でない値です: {text}')
-    # 比率は Excel の浮動小数（78.099999…）を出典の桁に丸める
     return round(number * 1000) if kind in ('yen', 'yen_na') else round(number, 3)
 
 
@@ -152,7 +143,6 @@ def read_prefectures() -> list[tuple]:
             raise ValueError(f'{year} {code}: {name} の単位が違います: {unit}')
         row = merged.setdefault((code, year), {})
         v = None if number is None else round(number * 1000) if kind == 'yen' else round(number, 3)
-        # 社会・人口統計体系は同じ項目・地域・年度の行が重なることがある。値が同じなら1つとして読む
         if name in row and row[name] != v:
             raise ValueError(f'{year} {code}: {name} が2つあり値が違います')
         row[name] = v
@@ -161,7 +151,6 @@ def read_prefectures() -> list[tuple]:
         if missing := [n for n in PREFECTURE_COLUMNS if n not in row]:
             raise ValueError(f'{year} {code}: {missing} がありません')
         real, total = balances[(code, year)]
-        # 2つの表は同じ地方財政状況調査から作られているので、歳出総額が合わなければ年度か団体の引き当てがずれている
         if total is None or round(total * 1000) != row['expenditure_total_yen']:
             raise ValueError(f'{year} {code}: 歳出総額が実質収支の表と合いません')
         row['real_balance_yen'] = None if real is None else round(real * 1000)
@@ -170,7 +159,6 @@ def read_prefectures() -> list[tuple]:
 
 
 def check_prefectures(rows: list[tuple]) -> None:
-    """47の都道府県が、SINCE から PREFECTURE_REQUIRED_THROUGH まで揃うこと"""
     if not rows:
         raise ValueError('Queria から都道府県の決算の指標の行が1つも読めませんでした')
     years = set(range(SINCE, max(PREFECTURE_REQUIRED_THROUGH, *(r[1] for r in rows)) + 1))
@@ -186,16 +174,13 @@ def check_prefectures(rows: list[tuple]) -> None:
 
 
 def check(rows: list[tuple]) -> None:
-    """列がずれた・団体が欠けたまま入れないよう、形と数を確かめる"""
     if not rows:
         raise ValueError('Queria から決算の指標の行が1つも読めませんでした')
-    # 入れる年度は、SINCE から公表済みの年度（REQUIRED_THROUGH）までが全部揃うこと。Queria に新しい年度が入ればそれも足す
     years = set(range(SINCE, max(REQUIRED_THROUGH, *(r[1] for r in rows)) + 1))
     if missing := sorted(years - {r[1] for r in rows}):
         raise ValueError(f'{missing} 年度の行がありません')
     for year in sorted(years):
         got = [r for r in rows if r[1] == year]
-        # 市区町村は約1,740。大きく減っていたら読み違い
         if len(got) < 1700:
             raise ValueError(f'{year} の団体が {len(got)} しかありません')
         for r in got:

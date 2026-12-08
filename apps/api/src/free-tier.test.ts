@@ -5,7 +5,6 @@ import { callerKey, FreeTierCounter, jstDay, type CounterNamespace } from './fre
 import type { Db } from './shared/repository/db'
 import { testDb } from './testing'
 
-/** Durable Object の storage と alarm の代わり */
 function fakeState() {
   const map = new Map<string, unknown>()
   const alarms: number[] = []
@@ -34,8 +33,8 @@ const take = (counter: FreeTierCounter, limit: number) =>
 
 describe('数える単位と日', () => {
   test('日は日本時間の0時で替わる', () => {
-    const before = Date.UTC(2026, 11, 8, 14, 59, 59) // JST 12/8 23:59:59
-    const after = Date.UTC(2026, 11, 8, 15, 0, 0) // JST 12/9 0:00
+    const before = Date.UTC(2026, 11, 8, 14, 59, 59)
+    const after = Date.UTC(2026, 11, 8, 15, 0, 0)
     expect(jstDay(after).day).toBe(jstDay(before).day + 1)
     expect(jstDay(before).resetAt).toBe(after)
   })
@@ -74,7 +73,7 @@ describe('FreeTierCounter', () => {
     const counter = new FreeTierCounter(s.state, undefined, () => now)
     await take(counter, 5)
     await take(counter, 5)
-    expect(s.alarms).toEqual([jstDay(now).resetAt]) // その日の最初の1回だけ置く
+    expect(s.alarms).toEqual([jstDay(now).resetAt])
     await counter.alarm()
     expect(s.map.size).toBe(0)
   })
@@ -90,7 +89,6 @@ describe('API の無料枠', () => {
     return { idFromName: (name) => (names.push(name), name), get: () => ({ fetch: (r) => counter.fetch(r) }) }
   }
   const limit = (n: number) => {
-    // 上限に達した状態を作る（FREE_TIER_PER_DAY 回呼ばずに済ませる）
     state.map.set('count', { day: jstDay(Date.now()).day, count: n })
   }
   const IP = { 'CF-Connecting-IP': '203.0.113.7' }
@@ -128,7 +126,7 @@ describe('API の無料枠', () => {
     limit(1000)
     const list = await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }, { DB: db, FREE_TIER: namespace() })
     expect(list.status).toBe(200)
-    expect(names).toEqual([]) // tools/list は数えない
+    expect(names).toEqual([])
     const call = await mcp({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'list_jurisdictions', arguments: {} } }, { DB: db, FREE_TIER: namespace() })
     expect(call.status).toBe(200)
     const body = (await call.json()) as { id: number; result: { isError: boolean; content: { text: string }[] } }

@@ -1,18 +1,14 @@
-// 自治体の頁の入口に置く、AI に聞く面。消したアシスタントの頁（/assistant）の形（問い・打っては消す入力・例のカード）を、行政の使い方を確かめる問いに寄せて戻したもの。
-// 送ると会話の画面（/s/:id）へ移って答え、答えの中に表や図（show_ の tool）を描く
 import * as React from 'react'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { BankIcon, CoinsIcon, ScalesIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { StartForm } from '../chat/start-form'
 import { Title } from '@/components/ui/title'
 
-/** 入力欄に打っては消して見せる問いの例。まちは頁の文脈で AI に渡すので、問いには書かない */
 const TYPED = ['新しく始めた事業で一番大きいのは？', 'やめた事業は？', '予算より多く使った事業は？']
 const TYPE_MS = 90
 const ERASE_MS = 35
 const HOLD_MS = 1800
 
-/** 例を1字ずつ打ち、少し止めてから1字ずつ消し、次の例へ移る。動きを減らす設定では最初の例を出したままにする */
 function useTypedPlaceholder(examples: string[]) {
   const [text, setText] = React.useState(examples[0] ?? '')
   React.useEffect(() => {
@@ -47,10 +43,8 @@ function useTypedPlaceholder(examples: string[]) {
 
 export function AssistantPanel({ sitekey, context }: {
   sitekey: string
-  /** 送るときに読む、見ている頁の説明（AskDock と同じもの） */
   context: () => string | undefined
 }) {
-  // 札の見出しは問いそのもの、中身は答えの見本（このまちの数字ではなく、どう答えるかの例）。下を薄くして、押すと続きが読めると見せる
   const examples = [
     { icon: <CoinsIcon />, question: '予算を使い切れなかった事業は？', sample: '決算書の予算額と支出済額を事業ごとに突き合わせて、使い残しの大きい順に並べます。差が出た理由は、事業評価シートに書いてあればそのまま引き、書いていなければ「資料からはわからない」と答えます。' },
     { icon: <TrendUpIcon />, question: 'ここ数年で急に増えた事業は？', sample: '同じ事業を年度をまたいで追いかけ、増えた額と増えた率の両方で並べます。新しく始まった事業と、前からある事業が膨らんだものは分けて見せます。' },

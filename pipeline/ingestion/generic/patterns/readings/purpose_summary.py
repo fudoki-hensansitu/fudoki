@@ -1,17 +1,7 @@
-"""A settlement summary page printing the 歳入, 目的別 and 性質別 tables of one account stacked (三宅村, 133817).
-
-The page's first title is `◎ 歳 入`, so the generic builder takes the whole page for the revenue direction and skips
-it (`runtime.page_titles`). The 目的別 table under it is the expenditure of the account by 款. The profile's layered
-workflow reads it: its layout pattern `purpose_section` keeps only that table. The page carries both directions, so
-no page is skipped for the title it prints first; the rest is the generic builder's, unchanged. For the revenue
-direction the layout pattern `revenue_section` keeps the 歳入 table instead.
-"""
 from ingestion.generic.convert import convert as generic_convert
 from ingestion.generic.reading import Reading
 from ingestion.generic.workflow import selections, validate as validate_layered
 
-# The pattern modules the profile's layered workflow may select. The reading is written for the 目的別 table that
-# `purpose_section` keeps and the 歳入 table `revenue_section` keeps, so a profile that selects any other is refused.
 LAYERED_MODULES = (
     'ingestion.generic.patterns.layout.purpose_section',
     'ingestion.generic.patterns.layout.revenue_section',

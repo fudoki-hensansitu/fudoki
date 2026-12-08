@@ -190,7 +190,6 @@ def metadata(layout):
 
 
 def confirm_source_cells(reader, declarations):
-    """Fail closed on image-confirmed header/continuation transcription scopes."""
     confirmed = []
     for declaration in declarations:
         key = declaration['cell_key']
@@ -226,7 +225,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
     if digest(corrections_path) != options['corrections_sha256']:
         raise ValueError('Corrections SHA differs')
     reader = Reader(source['path'], options['native_refs'], json.loads(corrections_path.read_text()), layout)
-    # Reconstruct independent print cells, then inherit their source-confirmed context.
     controls = []
     for spec in layout['parent_controls']:
         name = reader.cell(spec['id'] + ':label', spec['left_page'], spec['label_bbox'], 'name')
@@ -348,8 +346,6 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
     if digest(confirmation_path) != options['confirmations_sha256']:
         raise ValueError('Source confirmations SHA differs')
     confirmations = confirm_source_cells(reader, json.loads(confirmation_path.read_text()))
-    # Apply shared dictionaries only to observed, numbered source headings; no rules
-    # currently match this file. Unknown source-only names remain local source names.
     dictionary_checks = []
     for role, path in layout['name_dictionaries'].items():
         dictionary = load_name_dictionary(Path(path))

@@ -1,4 +1,3 @@
-"""Migrate declared PDF columns to printed nodes and amounts; reject ambiguous layouts."""
 from __future__ import annotations
 
 FINGERPRINT_RESOURCES = ['shared/fiscal_amount_map.csv', 'shared/amount.py']
@@ -18,7 +17,7 @@ import duckdb
 
 from shared.amount import is_fiscal_year_notation, number, parse_amount
 from ingestion.lib.parquet import write_parquet
-from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS  # noqa: F401 (re-exported to the converters)
+from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS
 
 MIGRATION_NOTE = ('旧変換器は未読・所属未確認を数えていない。件数は移行時に検出できた原文の未読と親の未解決を数え、'
                   '0の根拠は段階を解決できる印字金額の親子について全段の子の和の一致である。原典の未抽出箇所が無いことの証明ではない。')
@@ -53,7 +52,6 @@ def _position(row, prefix):
 
 
 def _amount_position(row, column, context):
-    """Use only coordinates owned by the amount column, never its node's label."""
     position = _position(row, column + '_')
     if position['physical_page'] is None and 'amount_position_prefix' in context:
         position = _position(row, context['amount_position_prefix'])
@@ -66,16 +64,6 @@ AMOUNT_POSITION_SUFFIXES = ('物理頁', '左端', '上端', '右端', '下端')
 
 
 def amount_position_fields(column, page, boxes):
-    """Printed page and word union box for one wide-table amount column.
-
-    Converters call this with the physical page and the character-layer word
-    boxes that form the amount's text. Migration reads `<column>_物理頁/_左端/
-    _上端/_右端/_下端` as the amount's own position and never inherits the
-    node's label position, so every amount row keeps its printed place.
-    boxes are (left, top, right, bottom) display-page tuples; page mapping
-    (spread shifts, left/right facing pages) stays with the caller. Absent
-    amounts need no fields: without text no amount row is created.
-    """
     if not isinstance(column, str) or not column:
         raise ValueError('Amount column must be a nonempty name')
     if type(page) is not int or page < 1:
@@ -94,20 +82,12 @@ def amount_position_fields(column, page, boxes):
 
 
 def null_position_fields(column):
-    """Absent-amount placeholder: keys keep wide rows homogeneous, NULLs create no row.
-
-    Migration skips NULL amount cells before reading positions, so an absent
-    amount never becomes a positionless amount row. Use only when the printed
-    cell itself is absent; a printed amount always uses amount_position_fields.
-    """
     if not isinstance(column, str) or not column:
         raise ValueError('Amount column must be a nonempty name')
     return {column + '_' + suffix: None for suffix in AMOUNT_POSITION_SUFFIXES}
 
 
 def _coverage_word(word):
-    """Accept (page, bbox, text) tuples, shared {page, bbox, text} mappings
-    or Poppler-style word dicts."""
     if isinstance(word, (tuple, list)):
         page, box, text = word
         return page, tuple(box), text
@@ -126,9 +106,6 @@ def _word_key(text):
     return re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(text)))
 
 
-# Jurisdiction-common non-amount prints: a printed folio, or an era/year/date
-# word. Bare years and bare counts never match: without 年/月/日/年度 they are
-# indistinguishable from amounts and stay uncovered for the converter to fix.
 NON_AMOUNT_WORD = re.compile(
     r'(?:[－―—–-][0-9０-９, ]+[－―—–-]'
     r'|(?:令和|平成|昭和|大正|明治|[RHS])?[0-9０-９]+(?:年度|年(?:[0-9０-９]+月(?:[0-9０-９]+日)?)?|月|日)'
@@ -141,11 +118,6 @@ NON_AMOUNT_WORD = re.compile(
 COVERAGE_SIDECAR_SUFFIX = '.coverage.json'
 
 
-# Out-of-scope table kinds, one shared vocabulary. Exclusion declarations
-# transcribe an existing "table excluded" decision with a kind from here
-# plus a free-text reason; an unknown kind or a missing reason stops the
-# save. Kinds are never invented per table: proposing a new table to exclude
-# goes through ask first.
 EXCLUSION_KINDS = frozenset({
     '総括', '財源内訳', '節の一覧', '経費内訳', '数量表', '法定節の観測', '本文',
     '予備費の充用', '職員', '貸付金', '反復見出し', '親の繰り返し', '別の表', '歳入の説明',
@@ -153,12 +125,6 @@ EXCLUSION_KINDS = frozenset({
 
 
 def validate_exclusions(exclusions):
-    """Every exclusion carries a known kind and a nonempty reason.
-
-    Two shapes: a zone ({pages, x_range}) for column-separated tables, or a
-    precise box ({page, bbox}) for blocks the converter identified row by row.
-    A straddling word stays in scope either way.
-    """
     items = list(exclusions or [])
     for entry in items:
         if entry.get('kind') not in EXCLUSION_KINDS:
@@ -188,37 +154,16 @@ def validate_exclusions(exclusions):
 
 
 def coverage_regions(words, *, kind, reason):
-    """Describe read-but-unadopted words with their measured boxes.
-
-    Callers supply words from their existing observation-only parser routes;
-    neither page numbers nor rectangle edges are editorial declarations.
-    """
     return [{'kind': kind, 'reason': reason, 'page': page, 'bbox': list(box)}
             for page, box, _ in map(_coverage_word, words)]
 
 
 def coverage_sidecar(wide_path):
-    """Scope sidecar next to a converter's wide table."""
     path = Path(wide_path)
     return path.with_name(path.stem + COVERAGE_SIDECAR_SUFFIX)
 
 
 def write_coverage_words(wide_path, words, *, amount_columns=(), excluded_regions=(), plain_names=()):
-    """Write the processed word scope beside a wide table for the pre-save check.
-
-    words are (physical page, display-page box, printed text) tuples in the
-    converter's native order. amount_columns are the converter's existing
-    amount-column geometries as {header, x_range} entries in display-page x
-    (spread converters unshift right-page edges back, like their amount
-    boxes); bands are built from them when present, else fall back to
-    clustering adopted amount rows (reported per table). Converters without
-    fixed amount columns (free-positioned business or note amounts) omit them.
-    excluded_regions are read-but-not-adopted blocks the converter identified
-    itself, each with a shared-vocabulary kind and a reason ({kind, reason}
-    plus {pages, x_range} or {page, bbox}); hand-written entries stay in code
-    next to the layout decision that skips them. Kind/reason validation
-    stops the save when missing.
-    """
     normalized = []
     for word in words:
         page, box, text = _coverage_word(word)
@@ -244,7 +189,7 @@ def write_coverage_words(wide_path, words, *, amount_columns=(), excluded_region
         regions.append(record)
     sidecar = coverage_sidecar(wide_path)
     content = {'words': normalized, 'amount_columns': columns, 'excluded_regions': regions}
-    if plain_names:  # names the document's settings declare to be items although they hold a note word
+    if plain_names:
         content['plain_names'] = sorted(set(plain_names))
     sidecar.write_text(json.dumps(content, ensure_ascii=False) + '\n')
     return {'sidecar': str(sidecar), 'words': len(normalized),
@@ -252,11 +197,6 @@ def write_coverage_words(wide_path, words, *, amount_columns=(), excluded_region
 
 
 def combine_coverage_tables(tables):
-    """Collect adopted prints from one original, retaining each print once.
-
-    Coverage uses positions only; node keys from separate trees are unrelated.
-    Duplicate ancestors must not duplicate amounts during split-word matching.
-    """
     nodes, amounts = {}, {}
     for table in tables:
         for node in table.nodes:
@@ -270,16 +210,6 @@ def combine_coverage_tables(tables):
 
 
 def check_table_coverage(wide_path, tables, *, require=True, control_tables=(), recheck=None):
-    """Pre-save digit coverage next to the tree check.
-
-    Reads the converter's scope sidecar beside its wide table and requires
-    every printed digit in scope to be an amount row or a known non-amount.
-    Uncovered prints fail loudly with counts and page/box/text examples.
-    require=False (scan PDFs, out of this change's scope) reports without
-    tables instead of failing on a missing scope. recheck (a
-    digit_recheck.Recheck) adds Jev stops for weakly passed and out-of-band
-    digits; it never clears a stop.
-    """
     sidecar = coverage_sidecar(wide_path)
     if not sidecar.is_file():
         if require:
@@ -287,7 +217,6 @@ def check_table_coverage(wide_path, tables, *, require=True, control_tables=(), 
         return {'passed': True, 'counts': {}, 'digit_words': 0, 'uncovered': [],
                 'status': '対象外', 'reason': '文字層の処理対象外'}
     scope = json.loads(sidecar.read_text())
-    # Imported here: the check module reads the shared helpers of this one.
     from ingestion.lib.coverage_checks import check_digit_coverage
     result = check_digit_coverage(scope['words'], tables, control_tables=control_tables,
                                   exclusions=scope.get('excluded_regions', ()),
@@ -325,18 +254,11 @@ DOCUMENT_NUMBER = re.compile(
     r'[・．.、,]?(?:(?:令和|平成|昭和|大正|明治)[0-9]+年)?(?:議案)?第[0-9]+号'
     r'(?:[・．.、,](?:(?:令和|平成|昭和|大正|明治)[0-9]+年)?(?:議案)?第?[0-9]+号)*'
     r'(?:議案)?(?:(?:市|区|町|村)?議会議決|区議会|[市区町村])?'
-    # A list that goes on in the next line ends in its separator (`令和６年第６号・`), or within its next number
-    # (`第53号、令和7年議案第9` / `号区議会議決`, 131199).
     r'(?:[・．.、,](?:(?:令和|平成|昭和|大正|明治)[0-9]+年)?(?:議案)?(?:第[0-9]*)?)?'
     r'|[0-9]+[^0-9,円△▲\-]+第[0-9]+号(?:市|区|町|村)長決定')
 
 
 def _notation_context(words, matches, strong=None, strong_boxes=None):
-    """Locate whole, spatially adjacent notation fragments without exempting a row.
-
-    strong (optional) is a stricter predicate; the boxes of its matches are
-    also added to strong_boxes.
-    """
     lines = defaultdict(list)
     for raw in words:
         page, box, text = _coverage_word(raw)
@@ -371,13 +293,6 @@ def _document_notation(text):
 
 
 def _exclusion_hit(word, exclusions, tolerance):
-    """Match a word against declared non-ingested table regions.
-
-    Zone form: the word's page sits in the entry's page ranges and its box
-    lies fully inside the x_range. Box form: same page and full containment
-    in the entry's box. A straddling word stays in scope either way.
-    Returns the entry index for hit counting.
-    """
     for index, entry in enumerate(exclusions):
         if not isinstance(word['page'], int):
             continue
@@ -415,7 +330,6 @@ def _exclusion_hit(word, exclusions, tolerance):
 
 
 def quantity_regions(rows, metadata):
-    """Use existing typed quantity cells and their own measured positions."""
     monetary = {c for item in metadata.get('units', [])
                 if item['text'] in ('円', '千円') and item['scope']['kind'] == 'columns'
                 for c in item['scope']['columns']}
@@ -436,19 +350,12 @@ def quantity_regions(rows, metadata):
 
 
 def with_annotations(wide_path, tables, *, raw_rows=(), adopted=None):
-    """Add non-additive annotation rows only when text-PDF scope is available."""
     from ingestion.lib.annotations import add_annotations
     sidecar = coverage_sidecar(wide_path)
     return add_annotations(tables, json.loads(sidecar.read_text()), raw_rows=raw_rows, adopted=adopted) if sidecar.exists() else tables
 
 
 def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
-    """Deduplicate repeated ancestors by declared grain and parent, never by name.
-
-    Unsupported column groups fail explicitly instead of silently dropping print.
-    A grouped context is split by column prefixes. Without per-level positions,
-    consecutive equal level values under one parent identify a repeated ancestor.
-    """
     contexts = metadata.get('column_contexts', [])
     if not contexts:
         raise ValueError('段の column_contexts がない')
@@ -473,7 +380,6 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
                 own['columns'] = [c for c in context['columns'] if c.startswith(prefix)]
                 level = prefix[:-1]
                 own['header_path'] = path[:path.index(level) + 1] if level in path else [*path, level]
-                # Shared row coordinates describe the leaf, not its ancestors.
                 own['grain_columns'] = [c for c in context['grain_columns'] if c.startswith(prefix)]
                 positions = [c for c in own['columns'] if c.endswith(('物理頁', '上端', '原典yMin', 'yMin'))]
                 if positions:
@@ -502,7 +408,6 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
                 continue
             path = context['header_path']
             axis = path[0]
-            # A header inside a leaf's amount breakdown is an amount, not another node.
             breakdown = context.get('amount_breakdown')
             if breakdown and name in breakdown['headers']:
                 parent = active.get(breakdown['parent_prefix'])
@@ -518,8 +423,6 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
             if axis == principal_axis:
                 parent = subject
             elif parent is None:
-                # Statutory setsu are an independent breakdown; other successive
-                # explanation axes continue the previously printed explanation.
                 parent = subject if axis == '節' or context.get('semantic_role') == 'setsu' else branch or subject
             own_grain = [row.get(c) for c in context['grain_columns']]
             if context.get('_contiguous'):
@@ -535,12 +438,11 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
             key = 'n-' + hashlib.sha256(json.dumps(identity, ensure_ascii=False, default=str).encode()).hexdigest()[:24]
             pos = _position(row, prefix)
             if pos['physical_page'] is None and len(context['grain_columns']) and prefix not in ('款_', '項_', '目_'):
-                # Legacy leaves often expose only one unprefixed position.
                 pos = _position(row, '')
             depth = 1 if parent is None or seen[parent]['axis_header'] != axis else seen[parent]['depth'] + 1
             level = path[-1] if len(path) > 1 else None
             if path[-1].isdigit():
-                level = None  # The old context uses a generated depth, not a printed heading.
+                level = None
             node = {'node_key': key, 'parent_node_key': parent, 'axis_header': axis,
                     'depth': depth, 'level_header': level, 'code_text': code, 'name_text': name, **pos}
             if key in seen:
@@ -566,8 +468,6 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
                 if suffix == '金額':
                     header = '／'.join(p for p in path if not p.isdigit()) if axis != '節' else '節／金額'
                 elif suffix.startswith('備考_') and suffix.endswith('金額'):
-                    # The declared owner path distinguishes annotations from the
-                    # executed breakdown. No annotation text or table ID is needed.
                     header = '／'.join([*context['header_path'], *suffix.split('_')])
                 elif suffix == '計':
                     header = '予算現額／計'
@@ -630,13 +530,8 @@ def amount_phase(header: str, document_kind: str, axis: str, level: str | None) 
     for kind, label in ((document_kind, header), (document_kind, last), ('', header), ('', last)):
         if (kind, label) in dictionary:
             return dictionary[kind, label] or None
-    # An amount labelled with its own declared level inherits the axis's
-    # dictionary meaning (e.g. current year inside a project breakdown).
     if header.startswith(axis + '／') and last == level:
         return dictionary.get((document_kind, axis), dictionary.get(('', axis))) or None
-    # A trailing Japanese-era year/period word (e.g. past-year breakdown columns)
-    # names no current-year phase. Keep after inheritance so the current year keeps
-    # the axis meaning; keep the same rule in dbt SQL (see FISCAL_YEAR_PATTERN).
     if is_fiscal_year_notation(last):
         return None
     return None
@@ -646,10 +541,9 @@ def amount_phase(header: str, document_kind: str, axis: str, level: str | None) 
 
 def write_tables(directory: Path, table_id: str, tables: NodeTables, document_kind: str = 'settlement',
                 declared: list[dict] | None = None) -> dict[str, Path]:
-    """Write a verified candidate pair; failed tables never become saved candidates."""
     if not tables.nodes or not tables.amounts:
         raise ValueError('Empty node/amount output is not supported')
-    from ingestion.lib.tree_checks import check_tree  # imported here: the check module reads amount_phase of this one
+    from ingestion.lib.tree_checks import check_tree
     check = check_tree(tables.nodes, tables.amounts, document_kind, declared)
     if tables.issues or tables.unread_amount_count or tables.unresolved_parent_count or not check['passed']:
         raise ValueError(f'Table failed node migration/tree check: {tables.issues}; '

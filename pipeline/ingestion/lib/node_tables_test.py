@@ -1,4 +1,3 @@
-"""Printed identity, independent axes, amount headers and pre-save validation."""
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -231,7 +230,6 @@ class NodeTablesTests(unittest.TestCase):
         self.assertEqual(result.amounts[-1]['node_key'],result.nodes[-1]['node_key'])
         self.assertIsNone(result.amounts[-1]['physical_page'])
         self.assertIsNone(result.amounts[-1]['y0'])
-        # The same printed name is a node unless the converter declares otherwise.
         del contexts[-1]['amount_breakdown']
         self.assertEqual(len(migrate_rows([row],metadata).nodes),3)
 
@@ -300,8 +298,6 @@ class NodeTablesTests(unittest.TestCase):
                {'page': 1, 'bbox': [1., 10., 8., 18.], 'text': '12'},
                {'page': 1, 'bbox': [0., 0., 50., 5.], 'text': '－12－'},
                {'page': 1, 'bbox': [0., 90., 50., 95.], 'text': '令和7年度'},
-               # In-band miss (amount territory, no amount row) blocks;
-               # out-of-band prose only reports.
                {'page': 1, 'bbox': [70., 30., 110., 38.], 'text': '267,141,613'},
                {'page': 1, 'bbox': [200., 30., 230., 38.], 'text': '99'}]
         result = check_digit_coverage(words, NodeTables(nodes, amounts))
@@ -364,7 +360,6 @@ class NodeTablesTests(unittest.TestCase):
                {'page': 2, 'bbox': [300., 50., 350., 54.], 'text': '2,000'}]
         result = check_digit_coverage(words, tables)
         self.assertTrue(result['passed'])
-        # The digitless label only marks the baseline; only digits are counted.
         self.assertEqual(result['counts'], {'total': 1, 'reported': 1})
 
     def test_exclusions_need_known_kind_and_reason_and_report_counts(self):
@@ -668,10 +663,8 @@ class ParseAmountTest(unittest.TestCase):
 
 
 class UnprintedChildrenTests(unittest.TestCase):
-    """A parent whose children print nothing is not compared; every other group is checked as before."""
 
     def test_a_lone_child_that_prints_nothing_is_not_a_mismatch(self):
-        # 細節が1つのとき金額を印字しない作り（節の金額と同じなので省く）。
         nodes = [node('p'), node('setsu', 'p', '節'), node('only', 'setsu', '節')]
         amounts = [amount('p', '10'), amount('setsu', '10', '節/金額')]
         checked = check_tree(nodes, amounts)
@@ -709,7 +702,6 @@ class UnprintedChildrenTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 class DeclaredInconsistencyTests(unittest.TestCase):
-    """A printed parent that differs from its children passes only as declared, to the yen."""
 
     def tree(self):
         parent = {**node('p', axis='備考'), 'code_text': '1', 'name_text': '事業', 'physical_page': 3}
@@ -742,7 +734,7 @@ class DeclaredInconsistencyTests(unittest.TestCase):
 
     def test_a_declaration_that_matches_nothing_stops(self):
         nodes, amounts = self.tree()
-        amounts[2] = amount('b', '40')  # the children now add up
+        amounts[2] = amount('b', '40')
         result = check_tree(nodes, amounts, 'settlement', [self.entry()])
         self.assertFalse(result['passed'])
         self.assertTrue(any('宣言したずれが現れない' in issue for issue in result['issues']))

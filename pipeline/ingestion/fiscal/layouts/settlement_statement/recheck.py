@@ -30,8 +30,8 @@ from shared.amount import number
 MODEL = vlm_ocr.MODEL
 PROMPT = ('画像は日本の決算書の表の一部です。印字されている金額を、桁区切りのカンマを含めて原文のまま1つだけ答えて'
           'ください。数字以外は書かないでください。読めない場合は UNREADABLE と答えてください。')
-LIMIT = 60  # reads per table; a table needing more has errors of structure, not of digits
-MARGIN = 4.0  # points around the cell, so its edge digits are not cut
+LIMIT = 60
+MARGIN = 4.0
 
 
 def problems(result) -> int:
@@ -42,8 +42,6 @@ def problems(result) -> int:
 
 
 def failing_cells(result) -> list[tuple[str, str]]:
-    """(node, header) of unreadable amounts, then of every amount in a rejected group, smallest
-    groups first: a small group's misread is found with few reads."""
     tables = result.tables
     printed = {(a['node_key'], a['header_path']) for a in tables.amounts}
     cells = [key for key in result.sources if key not in printed]
@@ -54,7 +52,6 @@ def failing_cells(result) -> list[tuple[str, str]]:
     rejected = [item for item in check_tree(tables.nodes, tables.amounts)['results'] if item['status'] == '不一致']
     for item in sorted(rejected, key=lambda i: len(children[(i['parent_node_key'], i['axis_header'])])):
         group = {item['parent_node_key'], *children[(item['parent_node_key'], item['axis_header'])]}
-        # Only the amounts the failing comparison adds up: its phase, or its exact header.
         cells.extend(key for key in result.sources if key[0] in group and key in printed and (
             key[1] == item['header_path'] or amount_phase(key[1], 'settlement', nodes[key[0]]['axis_header'],
                                                           nodes[key[0]]['level_header']) == item['header_path']))
@@ -86,11 +83,10 @@ def recheck(document: dict, conversion: dict, pdf: Path, model: str = MODEL, lim
     base = built(existing)
     score = problems(base)
     proposals, reads = [], []
-    # An amount assembled from several OCR pieces has no single observation to bind.
-    declared = {(r.page, r.observation_id) for r in existing}  # already corrected: not read again
+    declared = {(r.page, r.observation_id) for r in existing}
     boxes = [base.sources[key][0] for key in (failing_cells(base) if score else [])
              if len(base.sources[key]) == 1 and (base.sources[key][0].page, base.sources[key][0].id) not in declared]
-    boxes = list({(b.page, b.id): b for b in boxes}.values())[:limit]  # one box may print two amounts
+    boxes = list({(b.page, b.id): b for b in boxes}.values())[:limit]
     with ThreadPoolExecutor(4) as pool:
         answers = list(pool.map(lambda box: read_cell(pdf, box, model), boxes))
     for box, answer in zip(boxes, answers):
@@ -99,7 +95,6 @@ def recheck(document: dict, conversion: dict, pdf: Path, model: str = MODEL, lim
             proposals.append(rule(box, answer, model))
     kept = list(existing)
     if proposals:
-        # All re-reads together first; else add them one by one while the problems shrink.
         trial = built([*kept, *proposals])
         if problems(trial) < score and problems(trial) == 0:
             kept, score = [*kept, *proposals], 0
@@ -130,7 +125,7 @@ def main() -> None:
         report = recheck(document, conversion, Path(local[conversion['inputs'][0]['sha256']]), args.model, args.limit)
         if args.write and report['added']:
             conversion['options'].setdefault('amount_corrections', []).extend(report['added'])
-            manifest.write(args.manifest, document)  # per table, so a later failure keeps these
+            manifest.write(args.manifest, document)
         print(json.dumps(report, ensure_ascii=False), flush=True)
 
 

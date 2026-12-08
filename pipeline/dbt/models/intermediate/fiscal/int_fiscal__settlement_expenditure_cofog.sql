@@ -1,11 +1,4 @@
--- MVP classifies subject moku nodes of every document kind; setsu-dependent rules await a finer grain.
--- COFOG is classified per document: settlement and initial budgets share subject
--- node_ids, so the key is (node_id, document_kind) and each document's own names
--- are used; names are never mixed across documents.
--- CSV trees live in their own intermediate; union them here so initial-budget 目 classify too.
 with account_kinds as (
-    -- One kind per (jurisdiction, account): the keyword dictionary maps an
-    -- account name to one kind no matter which year prints it.
     select distinct jurisdiction_code, account_name, account_kind
     from {{ ref('int_fiscal__accounts') }}
 ), unioned as (
@@ -29,9 +22,6 @@ with account_kinds as (
     from {{ ref('int_fiscal__csv_expenditure_nodes') }}
     where is_subject and node_kind = '目'
 ), mokus as (
-    -- Upstream models already emit one row per (document_kind, node_id); this
-    -- deduplication only guards the union, keeping the alphabetically first name
-    -- when one document carries conflicting names for the same node_id.
     select u.*, k.account_kind
     from unioned u
     left join account_kinds k
@@ -47,8 +37,6 @@ with account_kinds as (
     {% endfor %}
     from {{ ref('cofog_rules') }}
 ), rule_lists as (
-    -- Split each rule's `|` options once, so the join below compares lists instead of running a subquery per
-    -- (目, rule) pair (68k 目 × 558 rules).
     select *,
     {% for col in ['applies_to', 'match_fund', 'match_account_kind', 'match_kan', 'match_kou', 'match_kan_code', 'match_moku', 'match_setsu'] %}
         string_split({{ col }}, '|') as {{ col }}_options{% if not loop.last %},{% endif %}
@@ -66,5 +54,4 @@ from mokus m join rule_lists r on
     (r.match_moku = '' or case when r.moku_mode = 'contains'
         then list_bool_or(list_transform(r.match_moku_options, lambda option: contains(m.moku_name, option)))
         else list_contains(r.match_moku_options, m.moku_name) end)
--- Specific rules precede the shared dictionary, regardless of numeric priority.
 qualify row_number() over (partition by m.node_id, m.document_kind order by (r.applies_to = ''), r.priority) = 1

@@ -1,4 +1,3 @@
-// 事業評価・事業の操作（REST と MCP）。応答が出力の schema に合うか、404・ページ・bind を確かめる。
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
@@ -75,7 +74,6 @@ describe('事業評価の数（web だけの count_evaluation_sheets）', () => 
     const all = await callWebOp({ DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { jurisdiction_code: { eq: ['131091'] } } })
     const counts = all.ok ? (all.value as SheetCountOutput).counts.map((c) => [c.outlook?.code ?? null, c.outlook?.grade ?? null, c.size]) : null
     expect(counts).toEqual([[null, null, 1], ['expand', 'A', 1], ['improve', 'C', 1], ['keep', 'B', 1]])
-    // 検索と同じ条件で絞る
     const some = await callWebOp({ DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { name: { contains: '子ども' }, direction_code: { eq: ['expand', 'keep'] } } })
     expect(some.ok && (some.value as SheetCountOutput).counts.map((c) => c.size)).toEqual([1, 1])
     expect(await callWebOp({ DB: db }, 'count_evaluation_sheets', { where: {} })).toMatchObject({ ok: false, status: 400 })
@@ -89,7 +87,6 @@ describe('事業', () => {
     insert('evaluation_sheet_project', { link_id: H('e'), sheet_id: H('0'), jurisdiction_code: '131091', fiscal_year: 2024, project_id: P, method: 'code' })
     for (const [id, parent] of [[P, null], [CHILD, P]] as const)
       insert('project', { project_id: id, jurisdiction_code: '131091', first_year: 2024, first_year_kind: 'before_coverage', last_year: null, last_year_kind: 'latest', parent_project_id: parent })
-    // 名前・款項目・金額は事業の年度が指す内訳から引く。会計・款項目は内訳の科目と根から求める
     for (const [fy, kind] of [[2024, 'initial'], [2024, 'settlement'], [2026, 'initial']] as const) {
       const root = { jurisdiction_code: '131091', fiscal_year: fy, document_kind: kind, account_name: '一般会計' }
       insertSubject(sqlite, { ...root, subject_id: `k-${kind}-${fy}`, level: '款', name: '民生費', amount_yen: 1 })
@@ -105,7 +102,6 @@ describe('事業', () => {
   test('事業は年度を返し、直下の事業は親で検索し、評価シートはつなぎの表で引く', async () => {
     const body = ProjectOutput.parse(await (await get(`/v1/projects/${P}`)).json())
     expect(body.years.map((y) => y.fiscal_year)).toEqual([2024, 2026])
-    // 金額・科目は当初予算と決算の内訳から、名前は当初予算の内訳から引き、事業の名前は最新の年度のもの
     expect(body.years.map((y) => [y.name, y.budget_yen, y.settled_yen, y.initial_expenditure_subject_id, y.settlement_expenditure_subject_id])).toEqual([
       ['子育て支援費', 1000, 900, 's-initial-2024', 's-settlement-2024'],
       ['子育て支援事業費', 1100, null, 's-initial-2026', null],
@@ -126,7 +122,6 @@ describe('事業', () => {
     const years = async (where: object) => ProjectSearchOutput.parse(await (await post('/v1/projects:search', { fiscal_year: { min: 2026, max: 2026 }, where })).json())
     const hit = await years({ initial_cofog_code: { eq: ['09', '10.4'] } })
     expect(hit.project_years.map((y) => y.project_year_id).sort()).toEqual([H('6'), H('7')])
-    // 絞り込みの列は行に返さない
     expect(Object.keys(hit.project_years[0]!)).not.toContain('initial_cofog_code')
     expect((await years({ initial_cofog_code: { eq: ['10'] } })).project_years).toEqual([])
     const sheets = SheetSearchOutput.parse(await (await post('/v1/evaluations/sheets:search', { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })).json())
@@ -144,7 +139,6 @@ describe('事業', () => {
     const hit = ProjectSearchOutput.parse(await (await post('/v1/projects:search', { fiscal_year: { min: 2024, max: 2026 }, where: { name: { contains: '子育て' } } })).json())
     expect(hit.project_years.map((y) => y.fiscal_year).sort()).toEqual([2024, 2026])
     expect(hit.projects.map((p) => [p.project_id, p.first_year_kind, p.last_year_kind])).toEqual([[P, 'before_coverage', 'latest']])
-    // 事業の列（親・終えた年度）は project にだけあり、検索の中で JOIN して絞る
     const top = ProjectSearchOutput.parse(await (await post('/v1/projects:search', { fiscal_year: { min: 2024, max: 2026 }, where: { parent_project_id: { is_null: true }, last_year_kind: { eq: ['latest'] } } })).json())
     expect(top.project_years.map((y) => y.project_id)).toEqual([P, P])
     const ended = ProjectSearchOutput.parse(await (await post('/v1/projects:search', { fiscal_year: { min: 2024, max: 2026 }, where: { last_year_kind: { eq: ['confirmed'] } } })).json())

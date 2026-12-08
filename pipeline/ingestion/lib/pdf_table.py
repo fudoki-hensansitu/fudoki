@@ -1,9 +1,3 @@
-"""Build tables from words and OCR observations using caller-declared geometry.
-
-Coordinates on a canvas are separate from the original page boxes. No fiscal
-roles, missing values or heading identities are inferred here.
-"""
-
 from __future__ import annotations
 
 import math
@@ -61,7 +55,6 @@ class Token:
 
 @dataclass(frozen=True)
 class Placement:
-    """Map one upright, top-left page into a shared canvas (including spreads)."""
 
     canvas_id: str
     input_unit: str = "pt"
@@ -94,7 +87,6 @@ class PlacedToken:
 
 def place_tokens(tokens: Sequence[Token],
                  placements: Mapping[tuple[str, int], Placement]) -> tuple[PlacedToken, ...]:
-    """Keep original boxes while restoring scale and explicitly aligning pages."""
     result = []
     for token in tokens:
         placement = placements[(token.origin_id, token.page)]
@@ -108,7 +100,6 @@ def place_tokens(tokens: Sequence[Token],
 
 def tokens_from_bbox_layout(xml: str | bytes, *, origin_id: str,
                             first_page: int = 1) -> tuple[Token, ...]:
-    """Read Poppler bbox-layout XML without splitting words or dropping duplicates."""
     if type(first_page) is not int or first_page < 1:
         raise ValueError("first_page must be a positive physical page")
     pages = ET.fromstring(xml).findall(".//{*}page")
@@ -126,7 +117,6 @@ def tokens_from_bbox_layout(xml: str | bytes, *, origin_id: str,
 
 def tokens_from_ocr(result: dict, *, kind: str, region_ids: Sequence[str],
                     unit: str = "pt") -> tuple[Token, ...]:
-    """Select exactly one observation level to avoid parent/child double counting."""
     if kind not in ("region", "word", "number") or unit not in ("pt", "px"):
         raise ValueError("Choose one OCR kind and pt/px coordinates")
     selected = set(region_ids)
@@ -226,11 +216,6 @@ class TableResult:
 
 
 def assemble_table(tokens: Sequence[PlacedToken], layout: TableLayout) -> TableResult:
-    """Group a single canvas; leave uncertain column/row assignments explicit.
-
-    Dynamic rows use bounded y spread, rather than a transitive proximity chain.
-    Declared row bands also retain completely unobserved rows.
-    """
     if len({(t.canvas_id, t.unit) for t in tokens}) > 1:
         raise ValueError("Assemble one canvas in one coordinate unit at a time")
     ids = [(t.token.origin_id, t.token.id) for t in tokens]
@@ -275,7 +260,6 @@ def assemble_table(tokens: Sequence[PlacedToken], layout: TableLayout) -> TableR
 
 def join_wrapped_rows(rows: Sequence[TableRow], *, columns: Sequence[str],
                       separator: str = "") -> TableRow:
-    """Join caller-confirmed continuations; reject merging other populated cells."""
     if not rows:
         raise ValueError("Choose at least one row")
     names = tuple(c.column for c in rows[0].cells)
@@ -304,7 +288,6 @@ class Heading:
 
 
 class HierarchyContext:
-    """Inherit explicitly identified headings; reset at table/account boundaries."""
 
     def __init__(self, levels: Sequence[str]):
         if not levels or any(not isinstance(level, str) or not level for level in levels) or len(set(levels)) != len(levels):

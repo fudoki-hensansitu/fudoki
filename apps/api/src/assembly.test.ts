@@ -1,4 +1,3 @@
-// 会議録の公開の操作（REST）。並び・絞り込み・ページ・返さない列を小さな固定の行で確かめる。
 import { beforeEach, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
@@ -42,7 +41,6 @@ test('会議の一覧はページで辿れる', async () => {
   const second = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}&page_size=2&page_token=${first.next_page_token}`)).json())
   expect(second.meetings.map((m) => m.meeting_id)).toEqual([`${C}:a`])
   expect(second.next_page_token).toBeNull()
-  // 条件を変えた token は受けない
   expect((await get(`/v1/assembly-meetings?jurisdiction_code=${C}&kind=plenary&page_size=2&page_token=${first.next_page_token}`)).status).toBe(400)
 })
 

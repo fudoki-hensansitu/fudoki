@@ -1,4 +1,3 @@
--- Queria に配る科目の表（款・項・目）。1行で根・款・項・目まで読める平たい形を、ここで JOIN して作る
 select s.subject_id, s.node_key, s.parent_subject_id, s.expenditure_id, e.jurisdiction_code as local_government_code, e.fiscal_year,
     e.document_kind, e.amendment_number, case e.document_kind when 'settlement' then 'executed' else 'approved' end as amount_phase,
     e.account_name, e.account_kind, s.level, s.code, s.name,

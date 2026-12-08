@@ -1,5 +1,3 @@
-"""Axis quirk: a scan sets each page a few points aside (国分寺市, up to 7pt), so a line's start (its indentation, where
-its number stands) is read from its column's left rule: the item moves by how far its column stands from the usual edge."""
 SCOPE = 'axis'
 OPTIONS = {'const': True}
 

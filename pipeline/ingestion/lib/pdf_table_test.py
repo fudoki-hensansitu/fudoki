@@ -1,5 +1,3 @@
-"""Public table assembly and Parquet boundaries, including unresolved data."""
-
 import math
 import tempfile
 import unittest

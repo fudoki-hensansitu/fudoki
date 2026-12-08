@@ -1,7 +1,4 @@
-
-
 def parse_kou_heading(self, words, page):
-    """項-only見出し行: N項 名称 (予算現額) 決算額 [<前年決算額>]。目を持たない会計用。"""
     if not words:
         return None
     m = self.KOU_HEADING.match(words[0]['text'])
@@ -35,7 +32,6 @@ def parse_kou_heading(self, words, page):
 
 
 def parse_moku_heading(self, words, page):
-    """項・目の見出し行: N 項名  N 目名  (予算現額)  決算額  [<前年決算額>]。"""
     if not words or not self.is_amount(words[0]['text']) or words[0]['xMin'] > 80:
         return None
     try:
@@ -74,7 +70,6 @@ def parse_moku_heading(self, words, page):
 
 
 def parse_moku_pending(self, words, page):
-    """金額行のない項・目見出し行（範囲目含む）。金額は次行で補う。"""
     if not words or not self.is_amount(words[0]['text']) or words[0]['xMin'] > 80:
         return None
     split = next((i for i in range(1, len(words)) if self.is_amount(words[i]['text'])), None)
@@ -105,7 +100,6 @@ def parse_moku_pending(self, words, page):
 
 
 def parse_moku_amounts(self, words):
-    """項・目見出しの次行: (予算現額) 決算額 [<前年決算額>] のみの行。"""
     if not words or not self.PAREN.match(words[0]['text']):
         return None
     rest = words[1:]
@@ -120,14 +114,6 @@ def parse_moku_amounts(self, words):
 
 
 def parse_kan_heading_fragment(self, words, page):
-    """款見出しの先頭行: 番号+名称（款名が長く次の行へ折り返す会計用）。
-
-    左欄の先頭語が款番号（1-2桁の数字）で、行内に金額がなく、残語に項見出し・
-    marker・括弧金額・前年度額・本文（事務報告書）を含まない行だけを保留する。
-    事業見出し（(予算現額)を含む）・項/目見出し（先頭が「N項」）・款集計の
-    金額行（桁区切り金額を持つ）はこの形にならない。款番号+名称+本文が1行で
-    揃う款見出しは従来の単行分支岐が扱うため対象外。
-    """
     head = [w for w in words if w['xMin'] < self.RIGHT_X]
     if not head or not self.KAN_NUMBER.match(head[0]['text']) or head[0]['xMin'] > 110:
         return None
@@ -148,10 +134,6 @@ def parse_kan_heading_fragment(self, words, page):
 
 
 def kan_name_fragment(self, words):
-    """款見出しの名称断片。左欄の款名列（xMax 250 以下）に印字され、
-    金額・括弧金額・前年度額・marker・項見出し・本文を含まない行だけを断片とする。
-    款集計のラベル行（決算額・資金分解・執行率）は左欄全域に広がるため対象外。
-    """
     head = [w for w in words if w['xMin'] < self.RIGHT_X]
     if not head or any(w['xMax'] > 250 for w in head):
         return None

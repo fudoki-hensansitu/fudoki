@@ -1,5 +1,3 @@
--- 自治体マスタ。名称・OCD ID は packages/jurisdictions/jurisdictions.json が正本で、
--- 都道府県はマスタに無いので自治体コードの先頭2桁から引く。
 select j.jurisdiction_code,
     j.name,
     p.prefecture_code,

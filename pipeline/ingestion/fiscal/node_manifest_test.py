@@ -1,4 +1,3 @@
-"""Backward compatibility and paired PDF receipt constraints."""
 from copy import deepcopy
 import unittest
 from unittest.mock import patch

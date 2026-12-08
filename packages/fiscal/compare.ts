@@ -1,24 +1,15 @@
-// まち比べの問いと、地図のデータの形。どの問いも、まちごとに1つの値を持ち、地図の濃淡で塗る。並びと言葉は風土記の判断（yuito と決めた順）。
-// slug は URL（/compare/<slug>）とコードで使う英語の名前。値は web（apps/web/server/compare-map.ts）が問いの slug ごとに組んで /data/compare-map.json で返し、
-// 画面は apps/samples の compare が描く。web の sitemap もこの問いを載せるので、両方がここを読む
 import { DOMAIN_FRAMES } from './domains'
 
-/** 値の単位。yen は円、percent は割合（%） */
 export type Unit = 'yen' | 'percent'
-/** 値の出どころ。finance は総務省「市町村別決算状況調」、fiscal は風土記の決算（一般会計） */
 export type Source = 'finance' | 'fiscal'
 
 export type Question = {
   slug: string
-  /** 見出しにする問い */
   title: string
-  /** チップ・札の行に出す短い名前 */
   short: string
   unit: Unit
   source: Source
-  /** 詳細の見出しの下に出す、何を数えたかの説明 */
   note: string
-  /** 一覧のカードの末尾に「※」で出す、見出しだけだと誤解しそうな点 */
   caveat: string
 }
 
@@ -70,7 +61,6 @@ const FINANCE: Question[] = [
   },
 ]
 
-/** 分野（COFOG の大分類）ごとの slug。防衛は自治体が受け持たないので問いにしない */
 const FIELD_SLUGS: Record<string, string> = {
   bosai: 'safety',
   fukushi: 'welfare',
@@ -93,7 +83,6 @@ const FIELDS: Question[] = DOMAIN_FRAMES.filter((f) => FIELD_SLUGS[f.id]).map((f
   caveat: f.id === 'fukushi' ? '一般会計の歳出に占める割合です。国民健康保険などの特別会計は含みません' : '一般会計の歳出に占める割合です。特別会計は含みません',
 }))
 
-/** 分野の問いの slug から、分野（DOMAIN_FRAMES の id）を引く */
 export const FIELD_OF_QUESTION: Record<string, string> = Object.fromEntries(Object.entries(FIELD_SLUGS).map(([id, slug]) => [`${slug}-share`, id]))
 
 export const QUESTIONS: Question[] = [...FINANCE, ...FIELDS]
@@ -103,14 +92,10 @@ export const questionOf = (slug: string | undefined) => QUESTIONS.find((q) => q.
 export type MapTown = {
   code: string
   name: string
-  /** 風土記の本体でのまちの頁の path（/tokyo/nakano） */
   path: string
-  /** タイルの列・行。島しょは本土の下の段に並べる */
   col: number
   row: number
   pop: number | null
-  /** 問いの slug ごとの値。無いもの（未収録）は null */
   values: Record<string, number | null>
 }
-/** まち比べの地図（/data/compare-map.json の応答）。year は値の決算の年度。partial は一部を読めなかった（D1 の決算・人口、api の失敗）印 */
 export type CompareMap = { prefecture: string; cols: number; rows: number; year: number | null; towns: MapTown[]; partial: boolean }

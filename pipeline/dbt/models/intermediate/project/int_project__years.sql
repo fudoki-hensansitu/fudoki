@@ -1,6 +1,3 @@
--- 事業の1年度。当初予算と決算の事業の行を、int_project__line_ids の事業ID で1行にまとめる。
--- marts の project（始めた年度・終えた年度・親）と project_year（年度ごとの行）の元にする。
--- 事業の行は資料ごとに1つ。金額は出典の金額で、事業の木では足さない（子の事業の額は親の額に含まれる）。
 with lines as (
     select i.project_id, l.*
     from {{ ref('int_project__line_ids') }} i

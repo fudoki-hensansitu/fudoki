@@ -1,9 +1,3 @@
--- Keep source rows until cross-table identity and value checks have passed.
--- One tree model for both directions (歳出・歳入): the level names, amount phases, volume sums and
--- council amendments do not depend on the direction (docs/prd/fiscal-revenue/dd.md).
--- Level names follow one shared rule: the axis carrying 款 is the subject axis
--- and its depths 1/2/3 are 款・項・目; any other axis uses its printed level_header,
--- or 内訳{depth} when nothing is printed.
 with recursive subject_axes as (
     select source_table_key, min(axis_header) as subject_axis
     from {{ ref('stg_fiscal__nodes') }}
@@ -11,7 +5,6 @@ with recursive subject_axes as (
     group by source_table_key
 ) , mapped_nodes as (
     select n.*, t.jurisdiction_code, t.fiscal_year, t.document_kind, t.direction, t.account_name, t.division, t.origin_id,
-        -- A council amendment's table (seed fiscal_budget_amendment) is applied in the nodes model, not added to the tree.
         am.table_id is not null as is_amendment,
         case when s.subject_axis is null
              then error('No subject axis (no 款 nodes): ' || n.source_table_key)
@@ -45,8 +38,6 @@ with recursive subject_axes as (
         case when m.header is not null then m.phase
              when starts_with(a.header_path, n.axis_header || '/')
                   and split_part(a.header_path, '/', -1) = n.level_header then axis_map.phase
-             -- A trailing Japanese-era year/period word names no current-year phase
-             -- (shared/fiscal_year_notation macro; null like the else).
              when {{ fiscal_year_notation("split_part(a.header_path, '/', -1)") }}
              then null
              else null end as amount_role,
@@ -64,18 +55,14 @@ with recursive subject_axes as (
     ) m on true
     left join {{ ref('fiscal_amount_map') }} axis_map
       on axis_map.document_kind = n.document_kind and {{ trim_cell('axis_map.header') }} = n.axis_header
-), -- Settlement keeps the executed phase, the initial budget the approved one;
--- document_kind flows as a column so both share one tree model.
+),
 selected_amounts as (
     select source_table_key, node_key,
         sum(amount_yen) filter (where amount_role = target_phase)::bigint as amount_yen,
-        -- The proposed amount (原案金額) is read only from a council amendment's lines.
         sum(amount_yen) filter (where amount_role = 'proposed')::bigint as proposed_yen,
         case when count(*) filter (where amount_role = target_phase)
                   = count(physical_page) filter (where amount_role = target_phase)
              then min(physical_page) filter (where amount_role = target_phase) end as amount_source_page,
-        -- The box is given only when one print is the whole amount; a sum of prints has no single box,
-        -- and a partly stored box is dropped whole so the four stay all-or-nothing.
         case when count(*) filter (where amount_role = target_phase) = 1
               and count(x0) filter (where amount_role = target_phase and physical_page is not null)
                 + count(y0) filter (where amount_role = target_phase and physical_page is not null)
@@ -102,8 +89,6 @@ selected_amounts as (
              then min(y1) filter (where amount_role = target_phase and physical_page is not null) end as amount_source_y1
     from mapped_amounts group by source_table_key, node_key, document_kind
 ), amounts_checked as (
-    -- A 款・項 printed with its number only takes the name declared in fiscal_subject_name_fill.
-    -- A 款 printed with its name only takes the number declared in fiscal_kan_code_fill.
     select n.* replace (case when coalesce(n.name, '') = '' then coalesce(f.name, n.name) else n.name end as name,
                         case when n.node_kind = '款' and coalesce(n.code_text, '') = '' then coalesce(c.kan_code, n.code_text)
                              else n.code_text end as code_text),
@@ -136,12 +121,6 @@ selected_amounts as (
       on n.source_table_key = h.source_table_key and n.parent_node_key = h.node_key
     where not list_contains(h.visited, n.node_key)
 ), siblings as (
-    -- Items printed with an amount right under a numbered 款・項・目 count as siblings across the tables of one
-    -- document and division: an account printed in volumes (132080) can print two same-named projects of one 目,
-    -- one in each volume, and they are two nodes. A copy printed without its amount on the first page of its table
-    -- (`continued_rows`) stays within its table, so it still joins the row that prints the amount. An item printed
-    -- without its amount further on is an item of its own (132195 R7 決算 p219 `プール指導員配置`, beside the one
-    -- on p211), so it counts among the siblings of the 目 like the items that print one.
     select * exclude (visited, under_subject, sibling_scope),
         row_number() over sibling as sibling_ordinal, count(*) over sibling_group as sibling_count
     from (
@@ -155,10 +134,6 @@ selected_amounts as (
     window sibling_group as (partition by sibling_scope, axis_header, node_kind, code_text, name),
         sibling as (sibling_group order by origin_id, physical_page, y0, x0, node_key)
 ), keyed as (
-    -- A 款 identifies by its number, or by its name in an account-year declared in fiscal_kan_name_identity
-    -- (no printed numbers, or numbers renumbered within the year), for every document of that account-year.
-    -- A 款 printed without its number (a 款 the year drops, printed with no budget beside last year's: `(共同事業拠出金)`)
-    -- identifies by its name too.
     select n.*, case when k.jurisdiction_code is not null or n.kan_code is null then 'name:' || n.kan_name
                      else n.kan_code end as kan_key
     from siblings n
@@ -171,9 +146,6 @@ selected_amounts as (
         null::varchar as parent_node_id
     from keyed n where parent_node_key is null
     union all
-    -- Subject nodes identify by kan/kou/moku numbers; a subject 目 without a printed
-    -- number (e.g. zero-budget election 目) falls back to the parent-based identity
-    -- like non-subject nodes, keeping every printed row.
     select n.* exclude (kan_key),
         case when n.axis_header = n.subject_axis and n.node_kind = '款'
              then sha256(to_json({{ fiscal_subject_key('n.') }}))

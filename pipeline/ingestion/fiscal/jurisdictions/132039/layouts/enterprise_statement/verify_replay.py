@@ -1,4 +1,3 @@
-"""Compare every saved Parquet value and reference; no origin acceptance verdict."""
 import argparse
 import hashlib
 import json

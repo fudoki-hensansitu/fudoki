@@ -1,5 +1,3 @@
--- 印字の位置: 科目の表・内訳の表の1行が印字された出典の位置。出典の形式で形が違う（kind）。
--- pdf は頁と枠（pt、頁の左上が原点）、csv は行番号。複数の印字を足した金額の金額の位置は NULL。
 with r as (
     select r.*, o.format
     from {{ ref('int_fiscal__expenditure_rows') }} r

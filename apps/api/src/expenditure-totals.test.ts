@@ -4,7 +4,6 @@ import type { Db } from './shared/repository/db'
 import { insertCoverage, insertJurisdiction, insertOrigin, testDb } from './testing'
 import { callWebOp } from './web-ops'
 
-// 歳出の根の額（web のまち比べの list_expenditures）
 const AMOUNT_KEYS = ['total_yen', ...['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'].map((d) => `cofog_${d}_yen`), 'cofog_unclassified_yen']
 const amounts = (total: number, c10: number, c09: number, rest: number) => ({ ...Object.fromEntries(AMOUNT_KEYS.map((k) => [k, 0])), total_yen: total, cofog_10_yen: c10, cofog_09_yen: c09, cofog_unclassified_yen: rest })
 const NO_AMOUNTS = Object.fromEntries(AMOUNT_KEYS.map((k) => [k, null]))
@@ -26,7 +25,6 @@ beforeEach(() => {
   insertJurisdiction(sqlite, { jurisdiction_code: '130001', name: '東京都' })
   insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a' })
   insertOrigin(sqlite, { origin_id: 'o3', title: '予算書', url: 'https://example.test/o3.pdf', document_kind: 'initial', sha256: 'c' })
-  // 武蔵野市は 10 が 4/7・09 が 2/7・分類なしが 1/7。千代田区は同じ割合で額が10倍、広島の府中市は 09 だけ。府中市（東京）は額が無い
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '国民健康保険事業会計', account_kind: '国民健康保険', origin_id: 'o1' })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000, 40_000, 20_000, 10_000) })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'initial', account_name: '一般会計', origin_id: 'o3' })

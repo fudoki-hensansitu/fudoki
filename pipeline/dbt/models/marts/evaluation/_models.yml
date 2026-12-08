@@ -154,7 +154,7 @@ models:
           to: ref('expenditure_subject')
           field: subject_id
 - name: evaluation_sheet_project
-  description: 評価シートと事業のつながり。シート×事業が1行。1枚が所管課ごとの複数の事業につながることも、複数の枚（小事業）が1つの事業につながることもある。シートの金額は事業の金額と足さない。つなぎ方は風土記の判断（ingestion/project/link_sheets.py、docs/prd/evaluation-model/dd.md）。
+  description: 評価シートと事業のつながり。シート×事業が1行。1枚が所管課ごとの複数の事業につながることも、複数の枚（小事業）が1つの事業につながることもある。シートの金額は事業の金額と足さない。つなぎ方は風土記の判断（ingestion/project/link_sheets.py）。
   config:
     meta: {d1: {primary_key: link_id}}
   columns:

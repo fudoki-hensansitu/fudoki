@@ -1,4 +1,3 @@
-// 会話の履歴は毎回まるごと送り直すので、tool の結果が大きくても body の上限を超えないことを守る
 import { expect, test } from 'bun:test'
 import type { UIMessage } from 'ai'
 import { forServer } from '../chat/history'

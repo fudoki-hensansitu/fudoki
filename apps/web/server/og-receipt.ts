@@ -1,6 +1,3 @@
-// ホームのレシートをシェアしたときの OG 画像（GET /jurisdictions/<code>/receipt.png?year=）。
-// ホームの札と同じく、緑の札に予算と1人あたりを書き、札の差し出し口から垂れたレシートに分野ごとの1人あたりと合計を書く。
-// 金額はホームと同じ perHeadParts で割り、分野の和が合計に合う。描き方（書体・PNG にする）は自治体の OG 画像（og.ts・og-render.ts）と同じ
 import { reiwa } from '../jurisdiction/types'
 import { withUnits } from '../home/units'
 import { LOGO_G } from '../logo'
@@ -13,7 +10,6 @@ const TEXT = '#2b2723'
 const MUTED = '#6b655c'
 const RULE = '#ddd6c8'
 const LEFT = 72
-// レシート（右）。差し出し口の溝から紙が下へ垂れ、画像の下端で切れる
 const SLOT_X = 640
 const SLOT_W = 492
 const SLOT_Y = 44
@@ -22,7 +18,6 @@ const PAPER_W = 460
 const PAD = 30
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-/** 字送りの見積もり（em）。半角は 0.6、ほかは 1 */
 const ems = (s: string) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) < 0x80 ? 0.6 : 1), 0)
 
 type Anchor = 'start' | 'middle' | 'end'
@@ -30,12 +25,10 @@ function text(s: string, size: number, x: number, y: number, fill: string, ancho
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" fill="${fill}"${opacity < 1 ? ` fill-opacity="${opacity}"` : ''} text-anchor="${anchor}" letter-spacing="${(size * tracking).toFixed(2)}">${escape(s)}</text>`
 }
 
-/** 1,234円。円は小さく組む */
 function yen(n: number, size: number, x: number, y: number, fill: string, anchor: Anchor = 'start'): string {
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${fill}" text-anchor="${anchor}"><tspan font-size="${size}">${n.toLocaleString('ja-JP')}</tspan><tspan font-size="${(size * 0.55).toFixed(1)}" dx="${(size * 0.06).toFixed(1)}">円</tspan></text>`
 }
 
-/** 9,606億8,000万円。札と同じく兆・億・万を挟み、単位と円は小さく組む */
 function yenUnits(n: number, size: number, x: number, y: number, fill: string): string {
   const small = (size * 0.55).toFixed(1)
   const spans = withUnits(n)
@@ -46,19 +39,14 @@ function yenUnits(n: number, size: number, x: number, y: number, fill: string): 
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${fill}">${spans}<tspan font-size="${small}" dx="${(size * 0.06).toFixed(1)}">円</tspan></text>`
 }
 
-/** 金額の幅の見積もり（数字とカンマは 0.6em、円は 0.55em） */
 const yenWidth = (n: number, size: number) => ems(n.toLocaleString('ja-JP')) * size + size * 0.61
 
 export interface ReceiptOgInput {
   name: string
   year: number
-  /** 決算か当初予算か */
   settled: boolean
-  /** 一般会計の総額 */
   total: number
-  /** 総額を人口で割って丸めた1人あたり（分野の和と同じ） */
   perHead: number
-  /** 分野ごとの1人あたり。大きい順で「その他」が最後 */
   rows: { name: string; yen: number }[]
 }
 
@@ -72,11 +60,9 @@ export function receiptOgSvg(o: ReceiptOgInput): string {
     `<rect x="${LEFT}" y="330" width="480" height="1" fill="${ON_BRAND}" fill-opacity="0.18"/>` +
     text('1人あたりに直すと', 26, LEFT + 2, 386, ON_BRAND, 'start', 0.02, 0.8) +
     yenUnits(o.perHead, 60, LEFT, 458, ON_BRAND) +
-    // 風土記のロゴ（画面のロゴと同じ形。朱の札だけ朱、ほかは生成り）と、その右に問いかけ
     `<g transform="translate(${LEFT - 2} 536) scale(1.3)" color="${ON_BRAND}">${LOGO_G.replace(/style="fill:var\(--shu, (#[0-9a-f]+)\)"/i, 'fill="$1"')}</g>` +
     text('私のお金はどこへ行った？', 22, LEFT + 206, 568, ON_BRAND, 'start', 0.06, 0.7)
 
-  // 紙の中身。行の高さは分野の数で決め、合計が画像の下端より上に収まるようにする
   const x0 = PAPER_X + PAD
   const x1 = PAPER_X + PAPER_W - PAD
   const mid = PAPER_X + PAPER_W / 2

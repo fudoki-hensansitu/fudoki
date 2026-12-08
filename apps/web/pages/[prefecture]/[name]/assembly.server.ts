@@ -1,4 +1,3 @@
-// 議会の頁（/tokyo/chuo/assembly）。会議録から束ねた論点と直近の傾向。会議録の無いまちは取り込みを頼む導線だけ（docs/prd/assembly-topics/dd.md の 6.）
 import { HTTPException } from 'hono/http-exception'
 import { defineHandler, defineHead } from 'void'
 import { assemblyHead } from '../../../jurisdiction/html'

@@ -1,14 +1,3 @@
-"""Document quirk: the words of a page drawn twice are built again from the glyphs `mutool trace` lists, not from
-pdfium's (目黒区の決算書 R5).
-
-pdfium measures a glyph by the font it draws it with. A font the PDF does not embed (`HiraKakuPro-W6,Bold` for the
-支出済額 column of 目黒区) is replaced by a system font, so the boxes change with the machine, and a machine with no
-Japanese font drops the glyphs: the column heading is lost and the table cannot be read. MuPDF draws such a font with
-its own built-in fonts, so the trace is the same on every machine.
-
-A glyph prints when its box meets every clip it is drawn under (the intersection: the copy of each line, shifted
-14.3 pt, is drawn under the half-page clip and its own cell, which do not meet) and no white box drawn after it
-covers its centre (p61・p62: `271050400` under a white box, `271,050,400` printed on it)."""
 SCOPE = 'document'
 OPTIONS = {'const': True}
 
@@ -19,8 +8,8 @@ import subprocess
 
 TAG = re.compile(r'<(/?)(\w+)((?:\s+[\w-]+="[^"]*")*)\s*(/?)>?')
 ATTRIBUTE = re.compile(r'([\w-]+)="([^"]*)"')
-WHITE = 250 / 255  # each component of a fill at least this: paper, not ink
-ASCENT, DESCENT = .88, -.12  # the em box of a glyph, in em
+WHITE = 250 / 255
+ASCENT, DESCENT = .88, -.12
 CLIPS = ('clip_path', 'clip_stroke_path', 'clip_text', 'clip_stroke_text', 'clip_image_mask')
 NOTHING = (float('inf'), float('inf'), float('-inf'), float('-inf'))
 SKIPPED = {' ', '　', '\n', '\r', '�'}
@@ -53,14 +42,12 @@ def trace(pdf_path: Path, number: int) -> str:
 
 
 def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, list]:
-    """(box, character, visible) of every glyph a trace fills, and (box, visible) of every path it draws, in the
-    page's top-left coordinates."""
     clips: list[tuple | None] = []
-    glyphs: list[tuple[int, tuple, str, tuple]] = []  # (order, box, character, clip)
+    glyphs: list[tuple[int, tuple, str, tuple]] = []
     patches: list[tuple[int, tuple]] = []
-    strokes: list[tuple[tuple, bool]] = []  # (box, visible) of every path drawn, for the rules
+    strokes: list[tuple[tuple, bool]] = []
     path: dict | None = None
-    drawing: tuple | None = None  # the transform of the text being filled, None inside text that is not drawn
+    drawing: tuple | None = None
     span: tuple = (1, 0, 0, 1)
     order = 0
     for closing, name, attributes, empty in TAG.findall(text):
@@ -126,7 +113,6 @@ def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, 
 
 
 def _current(clips: list[tuple | None]) -> tuple | None:
-    """The intersection of the clips in force (None: no clip limits the glyph)."""
     current = None
     for clip in clips:
         if clip is not None:

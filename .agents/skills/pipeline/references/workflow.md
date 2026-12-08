@@ -11,6 +11,7 @@
 
 - 取り込みの完了条件は形式で違う。CSV は全セルの一致、PDF は木の検査と単位の確かめ、text PDF はさらに数字の網羅を通ること。
 - `ingestion:check` は管理情報・選定の検査で、財政の値の正しさは認定しない。
+- 収録の件数や「未収録」を言うときは、repo の宣言と本番の API の両方を見る。merge から本番への反映は遅れることがある。
 - 出典は source_selection、表と保存先は管理 JSON に置く。独立した provenance ファイルは作らない。
 - dbt は管理 JSON と保存済みの表だけを読み、取り込みの検査をやり直さない。取り込みの成功と dbt の構築の成功は分けて扱う。
 - 本番への反映は main への merge で自動に行う（`.github/workflows/sync-d1.yml` が宣言の変わった表を main のコードで変換して R2 に置き（`ingestion:store`）、変わった範囲だけを marts に build し、本番 D1 へ差分で写す。入口は `publish`）。取り込みの PR では R2 にも本番にも手で書かない。

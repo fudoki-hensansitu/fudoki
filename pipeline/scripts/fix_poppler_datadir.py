@@ -1,12 +1,3 @@
-"""Make mise's conda-forge Poppler find its CJK data. Run by mise after it installs `conda:poppler` (mise.toml).
-
-The words of a text PDF come from `pdftotext -bbox`, so Poppler's version and CJK data decide the tables
-(ingestion/lib/poppler.py). libpoppler keeps its data directory in a fixed-length string. mise's conda backend
-writes the install path there and fills the rest with NULs, which also cuts the `/cMap`-style suffixes, so
-Japanese CID fonts report "Missing language pack" and their words are lost. The NULs are replaced here with
-`/`, which names the same directory. Running it again changes nothing. On macOS the edited library is
-signed again (ad hoc, as conda-forge ships it): arm64 kills a process that loads a library whose signature broke.
-"""
 import os
 import subprocess
 import sys
@@ -26,7 +17,7 @@ for library in libraries:
     end = start + len(datadir)
     while data[end] == 0:
         end += 1
-    width = end - start - 1  # the last NUL ends the string
+    width = end - start - 1
     data[start:start + width] = datadir + b'/' * (width - len(datadir))
     library.write_bytes(bytes(data))
     if sys.platform == 'darwin':

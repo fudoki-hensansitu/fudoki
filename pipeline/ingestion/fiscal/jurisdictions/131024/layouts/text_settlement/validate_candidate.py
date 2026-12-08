@@ -95,8 +95,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
         if total is not None:
             count, date = printed['value'], re.search(r'（[^）]+）',total['value'])[0]
         else:
-            # Some accounts print count and current date inside a single row
-            # (e.g. 事務職員 12人（8．3．31）) with no 計 sibling.
             count = re.sub(r'（[^）]+）$','',printed['value'])
             date = re.search(r'（[^）]+）',printed['value'])[0]
         for field,expected in [('区分',printed['name']),('人数',count),('現在日',date)]:
@@ -171,7 +169,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
         lo_x, lo_y, hi_x, hi_y = (row.get(prefix + '_原典' + key) for key in ('xMin', 'yMin', 'xMax', 'yMax'))
         if None in (lo_x, lo_y, hi_x, hi_y):
             return []
-        # Glyph ascenders (negative triangle) may extend above text baseline.
         return [w for w in pages[page]['words'] if w['x0'] >= lo_x - 1.5 and w['x1'] <= hi_x + 1.5
                 and w['y1'] >= lo_y - 1.5 and w['y0'] <= hi_y + 1.5]
 
@@ -206,9 +203,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
             if name is None:
                 continue
             words = source_words(row, tier)
-            # A single visual line may carry slightly different encoded
-            # baselines (p181 name-wrap runs differ by ~0.08pt). Cluster into
-            # baselines first so the reading order is not scrambled.
             text_lines = []
             for word in sorted(words, key=lambda w: w['y0']):
                 if not text_lines or word['y0'] - text_lines[-1][0]['y0'] > 2:
@@ -227,9 +221,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
                 issues.append({'kind': 'detail name not in source region', 'row': row_index, 'tier': tier,
                                'name': name, 'page': row.get(tier + '_原典物理頁'), 'source': compact})
             department = row.get(tier + '_所属')
-            # Office marks may stack on baselines above and below the name
-            # (p184 dual-office 特定健康診査等 prints ［保険年金課］ above the
-            # heading baseline), so the window must extend upward too.
             department_words = [w for w in pages[row[tier+'_原典物理頁']]['words']
                                 if row[tier+'_原典xMax']-140 < w['x0'] < row[tier+'_原典xMax']+1
                                 and row[tier+'_原典yMin']-15 < w['y0'] < row[tier+'_原典yMax']+15]
@@ -271,8 +262,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
             if row.get('明細金額') is not None:
                 issues.append({'kind':'invented auxiliary spending allocation','row':row_index})
             elif not chain:
-                # A moku-level original heading is not a monetary leaf. Its
-                # propagation to finest facts is checked by the context audit.
                 pass
             elif hierarchy_nodes[chain[-1]]['amount'] is None:
                 issues.append({'kind':'auxiliary parent without printed amount','row':row_index})
@@ -313,7 +302,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
         elif row.get('節_番号') is not None:
             leaf_total[path][('section',row['節_番号'],row['節_原典物理頁'],row['節_原典yMin'])]=number(row['節_支出済額'])
         elif not chain:
-            # Printed items with no explanatory rows remain at the item grain.
             leaf_total[path][('item', path)] = number(row['目_支出済額'])
         else:
             issues.append({'kind': 'leaf without amount', 'row': row_index, 'path': path})
@@ -339,7 +327,6 @@ def validate(raw: Path, observation_path: Path, output: Path) -> dict:
 
     dashes = ('－', '—', '-')
     def annual_value(value):
-        # A printed dash remains a dash in raw; it contributes no numeric term.
         return None if normalized(value).removesuffix('円') in dashes else number(value)
 
     for printed in observation.get('annual_rows', []):

@@ -1,6 +1,3 @@
-// 自治体の頁の帯の左（戻る矢印と頁の名前）。予算・決算・事業・財政の帯（app/app-page.tsx）と議会の帯（assembly/page.tsx）が使う。
-// 矢印と名前を1つのリンクにし、文字を押してもまちの頁へ戻れるようにする（2026-12-04 yuito「戻るリンクは文字含めて全体をクリック要素にするべき。iconと文字離れすぎ」）。
-// 矢印の絵の端をヘッダーのロゴと同じ縦の線に置くため、押せる枠は左へ -ml-2 だけはみ出させる
 import { CaretLeftIcon } from '@phosphor-icons/react'
 import { Title } from '@/components/ui/title'
 import { Link } from '../nav/link'
