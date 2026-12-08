@@ -107,8 +107,8 @@ describe('API の無料枠', () => {
   test('枠の中では通し、残りの回数を header で返す', async () => {
     const res = await rest({ DB: db, FREE_TIER: namespace() })
     expect(res.status).toBe(200)
-    expect(res.headers.get('RateLimit-Policy')).toBe('"free";q=1000;w=86400')
-    expect(res.headers.get('RateLimit')).toStartWith('"free";r=999;')
+    expect(res.headers.get('RateLimit-Policy')).toBe('"free";q=200;w=86400')
+    expect(res.headers.get('RateLimit')).toStartWith('"free";r=199;')
     expect(names).toEqual(['203.0.113.7'])
   })
 

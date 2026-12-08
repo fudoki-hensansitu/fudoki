@@ -2,8 +2,8 @@
 // 瞬間的な連打は WAF（ゾーン fudoki.dev の Rate limiting rule）が DoS 対策として止める。こちらは「1日に何回まで」の枠。
 // 数えるのは呼び出し元ごとの Durable Object（FreeTierCounter）。binding が無い・数えるのに失敗したときは通す（枠の不具合で API を止めない）。
 
-/** 1つの呼び出し元が1日に使える回数。仮置き（12/1〜12/7 の最多の呼び出し元でも1日約270回） */
-export const FREE_TIER_PER_DAY = 1000
+/** 1つの呼び出し元が1日に使える回数。全国を一括で引く使い方だけが当たる高さ（12/1〜12/8 は MCP Portal の1日240回が最多で、数えない要求も含む） */
+export const FREE_TIER_PER_DAY = 200
 /** 無料枠と、枠を広げる相談の案内（apps/docs の limits） */
 export const FREE_TIER_GUIDE = 'https://docs.fudoki.dev/limits'
 export const FREE_TIER_CONTACT = 'support@fudoki.dev'

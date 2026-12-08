@@ -1,12 +1,12 @@
 ---
 title: 回数の上限
-description: 1 つの IP から 1 日 1,000 回まで無料。超えたら待つか相談する。
+description: 1 つの IP から 1 日 200 回まで無料。超えたら待つか相談する。
 slug: limits
 sidebar:
   icon: /icons/gauge.svg
 ---
 
-REST の呼び出しと MCP の tool の呼び出しは、1 つの IP アドレス（IPv6 は /64）から 1 日 1,000 回まで無料です。日は日本時間の 0 時で替わります。
+REST の呼び出しと MCP の tool の呼び出しは、1 つの IP アドレス（IPv6 は /64）から 1 日 200 回まで無料です。日は日本時間の 0 時で替わります。
 
 | 項目 | 値 |
 | --- | --- |
@@ -22,8 +22,8 @@ REST は HTTP 429 と `Retry-After` を返します。MCP は tool の結果を�
 {
   "error": {
     "code": "RESOURCE_EXHAUSTED",
-    "message": "fudoki API プラットフォームの無料枠（1つの IP から1日 1,000 回）を使い切りました。…",
-    "free_tier": { "limit": 1000, "used": 1000, "window": "day", "timezone": "Asia/Tokyo", "reset_at": "2026-12-09T00:00:00+09:00", "retry_after_seconds": 3600 },
+    "message": "fudoki API プラットフォームの無料枠（1つの IP から1日 200 回）を使い切りました。…",
+    "free_tier": { "limit": 200, "used": 200, "window": "day", "timezone": "Asia/Tokyo", "reset_at": "2026-12-09T00:00:00+09:00", "retry_after_seconds": 3600 },
     "more": { "contact": "mailto:support@fudoki.dev", "guide": "https://docs.fudoki.dev/limits" }
   }
 }
