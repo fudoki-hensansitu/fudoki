@@ -5,10 +5,10 @@ import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import prefectures from '../../packages/jurisdictions/prefectures.json'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
-const devWithoutCloudflare = process.argv.includes('dev') && !process.env.CLOUDFLARE_API_TOKEN && !(process.stdin.isTTY && process.stdout.isTTY)
+const devWithoutAi = process.argv.includes('dev') && process.env.DEV_WORKERS_AI !== 'true'
 
 const shared = {
-  ...(devWithoutCloudflare ? {} : { ai: { binding: 'AI' } }),
+  ...(devWithoutAi ? {} : { ai: { binding: 'AI' } }),
   services: [
     { binding: 'WEB', service: 'fudoki-api', entrypoint: 'Web' },
     { binding: 'SOURCES', service: 'fudoki-api', entrypoint: 'SourcePages' },
