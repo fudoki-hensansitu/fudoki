@@ -164,11 +164,6 @@ try:
         "mise", "x", "imagemagick@7.1.2_27", "--", "magick", "-density", "192",
         str(HERE / ".og-render.svg"), "-resize", f"{OW}x{OH}", "-strip", f"PNG24:{PUBLIC / 'og.png'}",
     ], check=True)
-    # ホームのデモ動画のサムネは、入口の通信量を抑えるため WebP にして public/ から配る。
-    subprocess.run([
-        "mise", "x", "imagemagick@7.1.2_27", "--", "magick", str(PUBLIC / "og.png"),
-        "-quality", "80", "-define", "webp:method=6", str(HERE.parent / "public/home/demo-poster.webp"),
-    ], check=True)
 finally:
     (HERE / ".og-render.svg").unlink(missing_ok=True)
 print("mark / wordmark / logo / favicon・logo.ts を同期、og.png を生成")

@@ -193,7 +193,7 @@ _Avoid_: 議事録（利用者向けの表記として）
 .
 ├── pipeline/         # source_selection、ingestion/fiscal、dbt（マスタと正規化macro）、assembly（議会の会議録）
 ├── packages/         # fiscal の純粋な型・名称、jurisdictions、ui
-├── apps/             # web（ホーム・紹介・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
+├── apps/             # web（ホーム・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
 └── .agent/           # 個人メモ・試作（gitignore）
 ```
 
@@ -233,7 +233,7 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 ## 技術スタック
 
 - **パイプライン**（取得・OCR・dbt 変換・検証・保存・一時検証の規則）→ `pipeline/AGENTS.md`
-- **公開面**（web・api・docs、web はホーム・紹介・自治体の頁・AI との会話）→ `apps/AGENTS.md`
+- **公開面**（web・api・docs、web はホーム・自治体の頁・AI との会話）→ `apps/AGENTS.md`
 - **言語・依存**: TypeScript は Bun workspaces（共有版は `catalog:` で集約）、Python は uv workspace。exact ピン留め・cooldown 7日
 - **保存の大原則**: Git はコード・宣言・判断・入力一覧、非公開 R2 は出典・取り込み表。`.cache/`・`.build/` は再生成可能なローカル作業領域
 - **ID は中身から導出する**: 公開 API の permalink になる ID は、自治体コード・会議日・セル全文などの中身から作り、出現順の連番にしない（連番はパーサの修正をまたぐと 6.6% しか残らなかった）。衝突したときだけ連番を足す

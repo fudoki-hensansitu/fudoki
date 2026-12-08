@@ -2,10 +2,9 @@
 // 住んでいるまちを選ぶ（名前／現在地）だけの1歩。選んだ時点でそのまちに決め、そのまちの頁へ移る。要点を見せてから決めさせる2歩目・使い方のツアー・何歩目かの表示・はじめにやることのチェックリストは置かない（直感的でない・何のためにあるか伝わらないため外した、2026-11-17 yuito）。
 // まちを選ぶ前は、住んでいるまちを選ぶ欄（AskTown）と、ほかのまちを見る欄（OtherTowns）を出す。「ホーム」「見るまち」のような通じない言葉は使わない（2026-11-11 yuito）。まちを選ぶ札の文言は何が起きるかをそのまま書き、キャッチーにしない（見出しと紹介の一文は別）
 import * as React from 'react'
-import { ArrowRightIcon, ChatsCircleIcon, MagnifyingGlassIcon, NavigationArrowIcon, SparkleIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { ChatsCircleIcon, MagnifyingGlassIcon, NavigationArrowIcon, SparkleIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import { Mark } from '../nav/brand'
-import { Link } from '../nav/link'
 import { Picker as TownPicker } from './town-picker'
 import { TownPalette } from '../nav/town-palette'
 import { LocateError, locateMunicipality } from './locate'
@@ -129,7 +128,7 @@ export function OtherTowns({ className }: { className?: string }) {
   )
 }
 
-/** まちを選ぶと分かること。自治体の頁で読めることだけを書く（紹介の頁の「アプリ」の章と同じ言い方）。本体のコピーはお金を主語にしないので、お金は最後に置く */
+/** まちを選ぶと分かること。自治体の頁で読めることだけを書く。本体のコピーはお金を主語にしないので、お金は最後に置く */
 const KNOWS = [
   { icon: ChatsCircleIcon, text: '議会で何が話されているか' },
   { icon: SparkleIcon, text: '今年なにを始めるか' },
@@ -139,7 +138,7 @@ const KNOWS = [
 /**
  * 頁の見出しと、風土記の短い紹介。サーバーの HTML にも載せるため、まちの有無に関わらず描く。
  * 見出しのすぐ下がまちを選ぶ札だと、何のサイトで何が分かるのか掴めないため、間に一文と分かることを置く（2026-12-04 yuito「いきなり…まちを選ぶは流石にわかりづらすぎる」）。一文はコンセプト（まちの営みを記録する、アプリは自分のまちで何が決まり動いているかが分かる。home の wiki/product/fudoki.md）に寄せ、ユーモアは見出しに任せる（同日 yuito「もっとfudokiのコンセプトに寄せた説明が良い」）。
- * 主役はまちを選ぶ札なので、紹介は控えめにし、詳しくは紹介の頁（/about）へ渡す。読み込み中は読み上げだけに残す
+ * 主役はまちを選ぶ札なので、紹介は控えめにする。読み込み中は読み上げだけに残す
  */
 export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
   const title = '役所の分厚い資料、読んでおきました。'
@@ -161,12 +160,6 @@ export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm">
-        <Link href="/about" className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline">
-          風土記について
-          <ArrowRightIcon className="size-4" aria-hidden="true" />
-        </Link>
-      </p>
     </header>
   )
 }
