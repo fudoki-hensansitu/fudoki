@@ -247,7 +247,7 @@ for (const code of codes) {
   if (!feed) continue
   writeFileSync(
     join(OUT, `${code}.ts`),
-    `// ${NAMES[code]!.name}の「気になる」の問い。scripts/generic-questions.ts が本番の数字から型どおりに書いた（手で直さない）\nimport type { QuestionFeed } from '../types'\n\nexport const feed: QuestionFeed = ${JSON.stringify(feed, null, 2)}\n`,
+    `import type { QuestionFeed } from '../types'\n\nexport const feed: QuestionFeed = ${JSON.stringify(feed, null, 2)}\n`,
   )
   made.push(code)
   await Bun.sleep(1500)
@@ -255,5 +255,5 @@ for (const code of codes) {
 }
 writeFileSync(
   join(OUT, 'index.ts'),
-  `// scripts/generic-questions.ts が書いた、どのまちでも作れる問いの一覧（手で直さない）\nimport type { QuestionFeed } from '../types'\n\nexport const GENERIC: Record<string, () => Promise<QuestionFeed>> = {\n${made.map((c) => `  '${c}': () => import('./${c}').then((m) => m.feed),`).join('\n')}\n}\n`,
+  `import type { QuestionFeed } from '../types'\n\nexport const GENERIC: Record<string, () => Promise<QuestionFeed>> = {\n${made.map((c) => `  '${c}': () => import('./${c}').then((m) => m.feed),`).join('\n')}\n}\n`,
 )

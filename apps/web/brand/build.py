@@ -92,7 +92,6 @@ FAVICON = svg(32, 32, mark(accent="var(--logo-accent)"), INK, themed=True)
 
 LOGO_G = f'<g fill="currentColor">{mark(MARK_SCALE, MARK_X, MARK_Y, f"var(--shu, {ACCENT})")}{wordmark(TEXT_SIZE, TEXT_X, TEXT_CENTER_Y)}</g>'
 (HERE.parent / "logo.ts").write_text(
-    "// build:brand が生成する（手で直さない）。正本は brand/config.json。色を画面の token に従わせるため、画面へ inline にする\n"
     f"export const LOGO_WIDTH = {LOGO_WIDTH:.4f}\n"
     f"export const LOGO_G = `{LOGO_G}`\n"
 )

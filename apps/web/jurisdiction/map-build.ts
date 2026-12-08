@@ -98,8 +98,7 @@ function build(file: string) {
 }
 
 const maps = PREFECTURES.map((p) => ({ code: p.code, name: p.name, ...build(p.file) }))
-const out = `// 生成物（jurisdiction/map-build.ts）。手で直さない
-export const PREFECTURE_MAPS = ${JSON.stringify(maps)} as const
+const out = `export const PREFECTURE_MAPS = ${JSON.stringify(maps)} as const
 `
 await Bun.write(new URL('./map.generated.ts', import.meta.url), out)
 console.log(`jurisdiction/map.generated.ts ${Math.round(out.length / 1024)} KiB, ${maps.map((m) => `${m.name} ${m.cols}×${m.rows} ${m.tiles.length}+${m.islands.length}`).join(', ')}`)
