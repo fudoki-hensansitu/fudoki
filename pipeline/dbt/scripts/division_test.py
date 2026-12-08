@@ -26,13 +26,14 @@ class DivisionTest(unittest.TestCase):
             'expenditure' as direction, '一般会計' as account_name, '科目' as subject_axis, null::double as x0, null::double as y0,
             null::double as x1, null::double as y1, physical_page::integer as amount_source_page,
             1.0 as amount_source_x0, 2.0 as amount_source_y0, 3.0 as amount_source_x1, 4.0 as amount_source_y1,
-            null::varchar as kan_name, null::varchar as kou_name
+            null::varchar as kan_name, null::varchar as kou_name, false as is_amendment, null::bigint as proposed_yen
             from (values {', '.join(['(' + ', '.join(['?'] * len(COLUMNS)) + ')'] * len(rows))})
             t({', '.join(COLUMNS)})''', [v for row in rows for v in row])
         con.execute('''create table fiscal_metadata_tables as select *, 'fixture' as jurisdiction_code,
             2025 as fiscal_year, 'settlement' as document_kind, 'expenditure' as direction, '一般会計' as account_name,
             1 as nodes_row_count from (values ('a', '甲局'), ('b', '乙局'), ('w', null)) t(source_table_key, division)
             where source_table_key in ({})'''.format(', '.join(f"'{t}'" for t in tables)))
+        con.execute('create table fiscal_kan_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
         con.execute('create table stg_fiscal__nodes as select source_table_key, null::varchar as axis_header from fiscal_metadata_tables where false')
         con.execute('create table nodes as ' + render('models/intermediate/fiscal/int_fiscal__nodes.sql'))
         failures = con.execute(f"select * from ({render('tests/fiscal_rows_contract.sql')}) where failure <> 'missing_or_duplicated_row'").fetchall()
