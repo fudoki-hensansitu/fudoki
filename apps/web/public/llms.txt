@@ -14,5 +14,4 @@
 ## Pages
 
 - [ホーム](https://fudoki.dev/): まちを選んで、そのまちで何が決まり、何が始まるかを見る
-- [風土記について](https://fudoki.dev/about)
 - [sitemap](https://fudoki.dev/sitemap.xml)
