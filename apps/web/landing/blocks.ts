@@ -42,7 +42,31 @@ const TURNS: Shape[] = SHAPES.flatMap((shape) => {
 })
 
 export type Piece = { cells: [number, number][]; o: number; start: number; dur: number; spin: number; slide: number }
-export type Pile = { x0: number; cols: number; rows: number; height: number; pieces: Piece[]; done: number[]; table: [number, number, number][] }
+export type Pile = { x0: number; cols: number; rows: number; height: number; pieces: Piece[]; done: number[]; table: [number, number, number][]; mark: number[][] }
+
+const MARK = [
+  [2, 2, 15, 17, 1],
+  [19, 2, 11, 10, 1],
+  [19, 14, 11, 5, 2],
+  [2, 21, 9, 9, 1],
+  [13, 21, 17, 9, 1],
+] as const
+
+function mosaic(cols: number, rows: number, x0: number, width: number) {
+  const size = Math.max(8, Math.min(18, rows - 4, Math.floor(width / PITCH) - 2))
+  const c0 = Math.round((width / 2 - x0) / PITCH - size / 2)
+  const r0 = Math.round(rows / 2 - size / 2)
+  return Array.from({ length: rows }, (_, r) =>
+    Array.from({ length: cols }, (_, c) => {
+      const i = c - c0
+      const j = size - 1 - (r - r0)
+      if (i < 0 || j < 0 || i >= size || j >= size) return 0
+      const u = 2 + ((i + 0.5) / size) * 28
+      const v = 2 + ((j + 0.5) / size) * 28
+      return MARK.find(([x, y, w, h]) => u >= x && u <= x + w && v >= y && v <= y + h)?.[4] ?? 0
+    }),
+  )
+}
 
 export function pile(width: number, height: number): Pile {
   const r = rand(20261209)
@@ -91,7 +115,7 @@ export function pile(width: number, height: number): Pile {
     table.push([c, Math.min(cols, c + span), i % TABLE.length === 0 ? 0.9 : 0.5])
     c += span
   }
-  return { x0, cols, rows, height, pieces, done, table }
+  return { x0, cols, rows, height, pieces, done, table, mark: mosaic(cols, rows, x0, width) }
 }
 
 export const WALL: readonly (readonly number[])[] = [

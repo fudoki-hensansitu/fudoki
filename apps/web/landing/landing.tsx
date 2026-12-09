@@ -36,6 +36,7 @@ function FittingBlocks() {
     let still = reduce.matches
     let start = performance.now()
     let color = ''
+    let accent = ''
     let built = pile(1, 1)
     let raf = 0
     const gap = PITCH - CELL
@@ -80,11 +81,20 @@ function FittingBlocks() {
         const k = Math.min(1, (t - done) / 0.5)
         if (k < 1) moving = true
         for (const [c0, c1, o] of built.table) {
-          ctx.globalAlpha = o * k
+          ctx.globalAlpha = o * k * 0.4
           ctx.beginPath()
           ctx.roundRect(left(c0), top(r), left(c1 - 1) + CELL - left(c0), CELL, 4)
           ctx.fill()
         }
+        built.mark[r]!.forEach((m, c) => {
+          if (!m) return
+          ctx.globalAlpha = k
+          ctx.fillStyle = m === 2 ? accent : color
+          ctx.beginPath()
+          ctx.roundRect(left(c), top(r), CELL, CELL, 3)
+          ctx.fill()
+          ctx.fillStyle = color
+        })
       })
       raf = moving ? requestAnimationFrame(draw) : 0
     }
@@ -93,6 +103,7 @@ function FittingBlocks() {
       canvas.width = Math.round(width * devicePixelRatio)
       canvas.height = Math.round(height * devicePixelRatio)
       color = getComputedStyle(canvas).color
+      accent = getComputedStyle(canvas).getPropertyValue('--shu')
       if (Math.abs(width - (built.cols - 1) * PITCH) > PITCH || height > built.height + 120) {
         built = pile(width, height)
         start = performance.now()
