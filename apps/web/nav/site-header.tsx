@@ -173,7 +173,7 @@ export function SiteHeader() {
   const [theme, pickTheme] = useTheme()
   const { town } = useMyTown()
   const { path } = useRouter()
-  const home = path === '/'
+  const home = path === '/api'
   return (
     <header
       data-hidden={hidden || undefined}
@@ -181,7 +181,7 @@ export function SiteHeader() {
       className="site-header glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
     >
       <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-4">
-        <Link href={!home && town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
+        <Link href={town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
           <Logo className="block h-7 w-auto text-primary" />
         </Link>
         <div className="-me-2 flex min-w-0 flex-1 items-center justify-end gap-1">

@@ -32,7 +32,7 @@ export function JurisdictionView(props: JurisdictionProps) {
           <RequestTown />
         </p>
         <p>
-          <Link href="/towns">ほかのまちを探す</Link>
+          <Link href="/">ホームでほかのまちを探す</Link>
         </p>
       </main>
     )

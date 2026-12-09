@@ -4,7 +4,7 @@ export const MANIFEST = JSON.stringify({
   short_name: '風土記',
   description: '風土記は、まちが決めたこと、進めている事業、議会で話されていることを記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
   lang: 'ja',
-  start_url: '/towns',
+  start_url: '/',
   scope: '/',
   display: 'standalone',
   background_color: BACKGROUND_LIGHT,

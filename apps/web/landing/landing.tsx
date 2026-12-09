@@ -377,7 +377,7 @@ function CoverageMap({ towns }: LandingProps) {
           whole(code)
             ? [
                 <li key={code}>
-                  <Link href="/towns" className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
+                  <Link href="/" className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
                     {p.name}
                     <span className="text-xs text-muted-foreground">全 {p.towns.length} 市区町村</span>
                   </Link>
@@ -459,8 +459,8 @@ function Connect() {
 
 function Apps() {
   const apps = [
-    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/towns' },
-    { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/towns' },
+    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/' },
+    { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/' },
     { name: '風土記 選挙', sub: '候補者と公約を、同じ項目で比べる。' },
   ]
   return (

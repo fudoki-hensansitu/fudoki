@@ -4,7 +4,7 @@
 
 ## web（`@fudoki/web`）
 
-- 頁: トップ（`/`。fudoki API プラットフォームの入口と、風土記のアプリへの導線。`/?town=` は `/towns` へ 301）、まちを選ぶ頁（`/towns`。住んでいるまちのダッシュボードと、ほかのまちの検索。うちのまちを選んだ人はここから自分のまちへ移る）、会話（`/s/:id`・`/api/*`。会話は自治体の頁の入力から始める）、自治体の頁（`/tokyo/nakano`）、`/favicon.svg`・`/robots.txt`、samples のまち比べが読む地図のデータ（`/data/compare-map.json`）。`/spending`・`/compare` などサンプルの path は samples へ渡す（下の samples）。他は 404 で、HTML を望む要求には見つからない頁（`pages/404.tsx`、`middleware/01.site.ts` が rewrite する）を返す
+- 頁: ホーム（`/`。住んでいるまちのダッシュボードと、ほかのまちの検索）、fudoki API プラットフォームの入口（`/api`。MCP と REST の繋ぎ方と、風土記のアプリへの導線）、会話（`/s/:id`・`/api/*`。会話は自治体の頁の入力から始める）、自治体の頁（`/tokyo/nakano`）、`/favicon.svg`・`/robots.txt`、samples のまち比べが読む地図のデータ（`/data/compare-map.json`）。`/spending`・`/compare` などサンプルの path は samples へ渡す（下の samples）。他は 404 で、HTML を望む要求には見つからない頁（`pages/404.tsx`、`middleware/01.site.ts` が rewrite する）を返す
 - [Void](https://void.cloud/)（Vite）で build する。設定は `void.config.ts`。頁は `pages/`（layout のヘッダーを残して SPA で移る）、API・sitemap・PWA は `routes/`、ファイル（icon・録画・出典の切り抜き）は `public/`（Workers static assets）
 - データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない
 - web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データと、議会の論点）だけ
