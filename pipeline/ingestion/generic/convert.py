@@ -9,7 +9,9 @@ import re
 
 from ingestion.generic import mixed, observe as observe_module, scan as scan_module
 from ingestion.generic.patterns import building, document_quirk
+from ingestion.generic.repair import Report
 from ingestion.generic.runtime import run_pages
+from ingestion.generic.tree import Built
 from ingestion.generic.workflow import effective_settings
 from ingestion.generic.headers import canonical
 from ingestion.generic.layout import Glyph, is_amount, lines, normalize
@@ -366,8 +368,8 @@ class Table:
     amounts: list[dict]
     unresolved: list[dict]
     excluded: list[dict]
-    built: object
-    report: object
+    built: Built
+    report: Report
     observed: list
     logicals: list
     headings: dict = field(default_factory=dict)

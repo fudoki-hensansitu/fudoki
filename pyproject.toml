@@ -33,3 +33,17 @@ exclude-newer = "7 days"
 # name と version は PEP 621 で必須。root には build-system が無く setuptools の flat-layout
 # 発見が複数の top-level package を見つけるため、`uv build` も失敗する（uv 0.12.5 で実測）。
 package = false
+
+[tool.pyright]
+include = ["pipeline", "apps"]
+venvPath = "."
+venv = ".venv"
+executionEnvironments = [
+    { root = "pipeline/dbt/scripts" },
+    { root = "pipeline/ingestion/fiscal/jurisdictions/131024/layouts/text_settlement" },
+    { root = "pipeline/ingestion/fiscal/jurisdictions/131148/layouts/independent_inspection" },
+    { root = "." },
+]
+typeCheckingMode = "off"
+reportAttributeAccessIssue = "error"
+reportFunctionMemberAccess = "error"

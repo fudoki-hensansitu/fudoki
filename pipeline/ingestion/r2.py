@@ -31,7 +31,7 @@ def objects(*args: str, stdout: IO[bytes] | int | None = None, quiet: bool = Fal
             raise subprocess.CalledProcessError(done.returncode, command, done.stdout, done.stderr)
         print(f'cf r2 rate limited; retrying in {wait}s: {" ".join(args[:2])}', file=sys.stderr, flush=True)
         time.sleep(wait)
-        if hasattr(stdout, 'truncate'):
+        if stdout is not None and not isinstance(stdout, int):
             stdout.seek(0)
             stdout.truncate()
     raise AssertionError('unreachable')
@@ -79,13 +79,13 @@ def s3_get(command: list[str], keys: tuple[str, str], key: str, bucket: str, std
                     received += len(chunk)
                     if stdout is None:
                         body += chunk
-                    elif stdout != subprocess.DEVNULL:
+                    elif not isinstance(stdout, int):
                         stdout.write(chunk)
                 if length is not None and received != int(length):
                     raise http.client.IncompleteRead(b'', int(length) - received)
             if stdout is None:
                 return subprocess.CompletedProcess(command, 0, bytes(body), b'')
-            if stdout != subprocess.DEVNULL:
+            if not isinstance(stdout, int):
                 stdout.flush()
             return subprocess.CompletedProcess(command, 0, None, b'')
         except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError) as error:
@@ -100,7 +100,7 @@ def s3_get(command: list[str], keys: tuple[str, str], key: str, bucket: str, std
                 raise subprocess.CalledProcessError(1, command, None, stderr) from error
             print(f'R2 S3 GET failed ({status or error!r}); retrying in {wait}s: {key}', file=sys.stderr, flush=True)
             time.sleep(wait)
-            if hasattr(stdout, 'truncate'):
+            if stdout is not None and not isinstance(stdout, int):
                 stdout.seek(0)
                 stdout.truncate()
     raise AssertionError('unreachable')

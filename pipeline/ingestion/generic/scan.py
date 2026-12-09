@@ -858,9 +858,9 @@ def join_ordinals(observed: list[Page]) -> list[Page]:
             before = line[-1]
             text = before.text if len(line) < 2 or before.x0 - line[-2].x1 > ORDINAL_GAP else line[-2].text + before.text
             if normalize(text) == 'の' and len(line) == 1:
-                above = [w for w in words if w is not None and 6 < middle(word) - middle(w) < 14
+                upper = [w for w in words if w is not None and 6 < middle(word) - middle(w) < 14
                          and w.x0 < word.x0 + 120 and w.x1 > before.x0]
-                text = max(above, key=lambda w: w.x1).text + text if above else text
+                text = max(upper, key=lambda w: w.x1).text + text if upper else text
             if not normalize(text).endswith(('その', '第', '(')):
                 continue
             joined = Word(before.text + word.text, before.x0, min(before.y0, word.y0), word.x1, max(before.y1, word.y1))

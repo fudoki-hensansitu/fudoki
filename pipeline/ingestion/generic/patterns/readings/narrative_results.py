@@ -160,8 +160,8 @@ class Reader(Reading):
             if abs(float(page.get('width')) - self.PAGE_WIDTH) > .5 or abs(float(page.get('height')) - self.PAGE_HEIGHT) > .5:
                 raise ValueError(f'Unmeasured page dimensions at {number}')
             words = [dict(text=w.text or '', **{k: float(v) for k, v in w.attrib.items()})
-                     for w in page.findall('.//{*}word')]
-            pages.append((number, [w for w in words if w['text'].strip()]))
+                     for w in page.findall('.//{*}word') if (w.text or '').strip()]
+            pages.append((number, words))
         if len(pages) != last - first + 1:
             raise ValueError('Incomplete Poppler page range')
         return pages
@@ -266,7 +266,10 @@ class Reader(Reading):
             self.obs_kan, self.obs_kou, self.obs_moku, self.obs_jigyo, self.obs_total = [], [], [], [], []
             self.subject_rows = []
             self.kan_amount_cells = []
-            self.kan = self.kou = self.moku = self.jigyo = None
+            self.kan_label_edges: list | None = None
+            self.kan: dict | None = None
+            self.kou: dict | None = None
+            self.moku = self.jigyo = None
             self.item = None
             self.pending_sub = None
             self.last_sub = None
@@ -275,7 +278,7 @@ class Reader(Reading):
             self.pending_kan = None
             self.kan_rejected = set()
             self.after_total = False
-            self.detail_cols = None
+            self.detail_cols: list | None = None
             self.in_table = False
             self.in_named_table = False
             self.declared_stats = False
@@ -804,7 +807,7 @@ class Reader(Reading):
                         left, right = cells[0][0], cells[-1][0]
                         slots = [left + (right - left) * n / (width - 1) for n in range(width)]
                         taken = assign_slots(cells, slots)
-                        if taken is None and getattr(b, 'kan_label_edges', None):
+                        if taken is None and b.kan_label_edges:
                             slots = b.kan_label_edges
                             taken = assign_slots(cells, slots)
                         if taken is None:

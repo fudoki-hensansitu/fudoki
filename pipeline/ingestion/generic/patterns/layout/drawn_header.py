@@ -391,9 +391,9 @@ def drawn(page: Page) -> Page:
         alone = not [o for o in body if o is not w and abs(o.y0 - w.y0) < LINE / 2 and xs[9] < o.x0 < xs[-1]]
         if above and alone:
             name = max(above, key=lambda t: t[0])[1]
-            joined = Word(name.text + w.text, name.x0, name.y0, name.x1, name.y1)
-            last_line[id(joined)] = (w.x0, w.y0, w.x1)
-            body = [joined if o is name else o for o in body if o is not w]
+            merged = Word(name.text + w.text, name.x0, name.y0, name.x1, name.y1)
+            last_line[id(merged)] = (w.x0, w.y0, w.x1)
+            body = [merged if o is name else o for o in body if o is not w]
     for w in [w for w in body if xs[9] < w.x0 < xs[9] + 2 * LINE and w.text.isdigit() and w.y1 - w.y0 < LINE + NEAR]:
         right = [o for o in body if 0 <= o.x0 - w.x1 <= LINE + NEAR and abs(o.y0 - w.y0) < LINE / 2 and not o.text[:1].isdigit()]
         beside = [o for o in body if w.x1 - 1 <= o.x0 <= w.x1 + 16 and w.y0 < (o.y0 + o.y1) / 2 < w.y1]

@@ -8,7 +8,7 @@ import hashlib
 import re
 import unicodedata
 
-from ingestion.generic.patterns import document_quirk, load as load_pattern, quirk
+from ingestion.generic.patterns import Quirk, document_quirk, load as load_pattern, quirk
 from ingestion.generic.notes import kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
@@ -65,8 +65,8 @@ class Group:
     subject: bool
     mode: str = 'bands'
     levels: int | None = None
-    kana: object = field(default=None, compare=False, repr=False)
-    numbers_right: object = field(default=None, compare=False, repr=False)
+    kana: Quirk | None = field(default=None, compare=False, repr=False)
+    numbers_right: Quirk | None = field(default=None, compare=False, repr=False)
 
     @property
     def x0(self) -> float:
@@ -1846,7 +1846,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     item.role = 'annotation'
             found[id(group)] = group_items
         subject = next((g for g in ordered if g.subject), None)
-        if subject is not None and (untitled(subject) or getattr(logical, 'opening', False)) and logical.level_titles is not None:
+        if subject is not None and (untitled(subject) or logical.opening) and logical.level_titles is not None:
             before, one_line = None, document_quirk('titles_on_one_line')
             for level_name, code, name, line, amount in logical.level_titles:
                 title = Item(subject, line[0].page, [line], code, name, line[0].x0, level=-1, level_name=level_name,
