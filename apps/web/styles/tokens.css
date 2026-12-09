@@ -11,6 +11,7 @@
 --font-display:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;
 --font-sans:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
 --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--text-h2:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);--text-display:clamp(2.5rem,1.4rem + 4.4vw,5.5rem);--line-height-heading:1.4;--line-height-display:1.18;
 --radius:8px;--radius-sm:4px;--radius-card:16px;--radius-sheet:24px;
 --gut:max(24px,env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - 1200px) / 2));
 --hair:color-mix(in srgb,var(--foreground) 10%,transparent);

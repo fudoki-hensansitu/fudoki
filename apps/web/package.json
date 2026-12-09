@@ -15,7 +15,7 @@
     "sync-data:local-finance": "uv run python scripts/sync-data/local_finance.py",
     "assembly:topics": "uv run --extra topics python scripts/assembly-topics/topics.py",
     "test:topics": "cd scripts/assembly-topics && uv run python -m unittest topics_test",
-    "build:map": "bun jurisdiction/map-build.ts",
+    "build:map": "bun jurisdiction/map-build.ts && bun landing/map-build.ts",
     "test": "bun test server",
     "lint": "oxlint",
     "typecheck": "void prepare && tsc --noEmit"
