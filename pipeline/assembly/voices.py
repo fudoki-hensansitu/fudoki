@@ -4,7 +4,7 @@ import re
 import urllib.parse
 from dataclasses import dataclass, field
 
-from assembly.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
+from assembly.common import Meeting, Unreadable, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
 from assembly.kensaku import classify
 from assembly.speakers import Speakers, head_roles
 
@@ -62,7 +62,7 @@ class Voices:
 
     def download(self, local_id: str) -> str:
         if local_id not in self._titles:
-            raise RuntimeError(f'{local_id}: 一覧に無い会議録（--from が会議の年を含むこと）')
+            raise Unreadable(f'{local_id}: 一覧に無い会議録（--from が会議の年を含むこと）')
         query = {'ACT': '203', 'KENSAKU': '0', 'SORT': '0', 'KTYP': '0,1,2,3',
                  'TITL_SUBT': self._titles[local_id], 'FINO': local_id, 'HATSUGENMODE': '1', 'HYOUJIMODE': '0', 'STYLE': '0'}
         return http(f'{self.cgi}?{urllib.parse.urlencode(query, safe=",", encoding=ENCODING)}', encoding=ENCODING)
