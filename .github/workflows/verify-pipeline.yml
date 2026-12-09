@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - pipeline/**
+      - '**.py'
       - packages/**
       - apps/api/migrations/**
       - apps/web/scripts/assembly-topics/**

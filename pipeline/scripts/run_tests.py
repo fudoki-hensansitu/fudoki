@@ -1,10 +1,11 @@
+import argparse
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 
 PIPELINE = Path(__file__).resolve().parents[1]
-ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts')
+ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts', PIPELINE / 'scripts')
 PATTERN = '*_test.py'
 
 
@@ -25,6 +26,7 @@ def modules(suite: unittest.TestSuite) -> set[str]:
 
 
 def main() -> int:
+    argparse.ArgumentParser(description='pipeline の Python の test を全部走らせる').parse_args()
     loader = unittest.TestLoader()
     suites = [loader.discover(str(root), pattern=PATTERN, top_level_dir=str(root)) for root in ROOTS]
     if loader.errors:
