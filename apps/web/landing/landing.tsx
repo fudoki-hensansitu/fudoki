@@ -32,7 +32,8 @@ function FallingBlocks() {
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    let still = reduce.matches
     const color = getComputedStyle(canvas).color
     const start = performance.now()
     let drops = pile(1, 1)
@@ -81,7 +82,14 @@ function FallingBlocks() {
     size()
     const observer = new ResizeObserver(size)
     observer.observe(canvas)
+    const onReduce = () => {
+      still = reduce.matches
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(draw)
+    }
+    reduce.addEventListener('change', onReduce)
     return () => {
+      reduce.removeEventListener('change', onReduce)
       observer.disconnect()
       cancelAnimationFrame(raf)
     }
@@ -252,7 +260,7 @@ function BeforeAfter() {
         label="議会"
         before={
           <Pdf file="世田谷区議会 会議録検索システム" pages="10月20日-05号">
-            <div className="max-h-64 space-y-2 overflow-hidden px-4 py-4 text-xs leading-relaxed text-muted-foreground">
+            <div className="max-h-64 space-y-2 overflow-hidden px-4 py-4 text-base leading-relaxed text-muted-foreground">
               <p>令和 ８年 ９月 定例会 10月20日-05号</p>
               {COUNCIL.map(([who, said], i) => (
                 <p key={i}>
