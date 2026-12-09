@@ -139,7 +139,7 @@ function FittingBlocks() {
 
 function Creature() {
   const u = [
-    ['fill-shu', 49, 0, 14, 7],
+    ['fill-(--shu)', 49, 0, 14, 7],
     ['fill-primary', 49, 7, 14, 14],
     ['fill-primary', 14, 21, 84, 56],
     ['fill-primary', 0, 49, 14, 14],
@@ -604,7 +604,7 @@ function Wall() {
       {WALL.map(([x, y, w, h, o], i) => (
         <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={o} />
       ))}
-      <rect x={lx} y={ly} width={lw} height={lh} rx={3} className="fill-shu" />
+      <rect x={lx} y={ly} width={lw} height={lh} rx={3} className="fill-(--shu)" />
     </svg>
   )
 }
