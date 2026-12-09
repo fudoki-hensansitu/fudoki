@@ -35,7 +35,8 @@ const moneyFlow = z.object({
 const isFinanceRow = (v: unknown) =>
   typeof v === 'object' && v !== null && typeof (v as { year?: unknown }).year === 'number' && Object.values(v).every((x) => x === null || typeof x === 'number')
 
-export const FINANCE_SECTIONS = ['debt', 'free', 'indicators'] as const
+export const FINANCE_SECTIONS = ['debt', 'free'] as const
+const isFinanceSection = (s: string): s is (typeof FINANCE_SECTIONS)[number] => (FINANCE_SECTIONS as readonly string[]).includes(s)
 
 const localFinance = z.object({
   kind: z.literal('local_finance'),
@@ -45,7 +46,7 @@ const localFinance = z.object({
     finance: z.array(z.custom<LocalFinance>((v) => isFinanceRow(v))).min(1),
     population: z.object({ people: z.number(), asOf: z.string() }).nullable(),
     prefecture: z.boolean(),
-    sections: z.array(z.enum(FINANCE_SECTIONS)).min(1),
+    sections: z.array(z.enum([...FINANCE_SECTIONS, 'indicators'])).transform((s) => s.filter(isFinanceSection)).pipe(z.array(z.enum(FINANCE_SECTIONS)).min(1)),
     path: z.string(),
   }),
 })

@@ -180,7 +180,7 @@ export const emptyHead = (e: CatalogEntry): Head =>
 
 export function financeHead(d: PageData): Head {
   const source = d.code.slice(2, 5) === '000' ? '地方財政状況調査' : '市町村別決算状況調'
-  return head(`${d.name}の財政（借金・貯金・財政の指標）｜風土記`, `${d.name}の借金と貯金、事業に回ったお金、実質収支などの財政の指標を、総務省の${source}から年度を並べて見られます。`, `${ORIGIN}${jurisdictionPath(d.code)}/${FINANCE_SLUG}`)
+  return head(`${d.name}の財政（借金・貯金）｜風土記`, `${d.name}の借金と貯金、事業に回ったお金を、総務省の${source}から年度を並べて見られます。`, `${ORIGIN}${jurisdictionPath(d.code)}/${FINANCE_SLUG}`)
 }
 
 export const assemblyHead = (name: string, code: string): Head =>

@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { reiwa, type LocalFinance, type Population } from '../types'
 import { Amt, yenParts } from './amount'
 import { Title, titleVariants } from '@/components/ui/title'
@@ -8,7 +7,6 @@ import { Title, titleVariants } from '@/components/ui/title'
 const YEARS = 5
 const r = (y: number) => `R${y - 2018}`
 const okuText = (yen: number) => yenParts(yen).join('').replace(/円$/, '')
-const pctText = (n: number) => `${n.toFixed(1)}%`
 
 export function Tag({ children }: { children: React.ReactNode }) {
   return <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full border bg-background px-3 text-xs text-muted-foreground">{children}</span>
@@ -26,19 +24,19 @@ function Head({ title, term, tag }: { title: string; term?: string; tag: React.R
   )
 }
 
-function Spark({ points, format, zero, full }: { points: { year: number; v: number }[]; format: (n: number) => string; zero?: boolean; full?: boolean }) {
+function Spark({ points, format }: { points: { year: number; v: number }[]; format: (n: number) => string }) {
   if (points.length < 2) return null
   const h = 44
   const pad = 6
   const vs = points.map((p) => p.v)
-  const lo = zero ? Math.min(0, ...vs) : Math.min(...vs)
+  const lo = Math.min(...vs)
   const hi = Math.max(...vs)
   const x = (i: number) => `${((i * 100) / (points.length - 1)).toFixed(2)}%`
   const y = (n: number) => (hi === lo ? h / 2 : h - pad - ((n - lo) / (hi - lo)) * (h - pad * 2))
   const first = points[0]!
   const last = points.at(-1)!
   return (
-    <figure className={`m-0 flex flex-col gap-1 ${full ? 'w-full' : 'w-[168px] self-start'}`}>
+    <figure className="m-0 flex w-full flex-col gap-1">
       <svg width="100%" height={h} aria-hidden="true" className="block overflow-visible">
         {points.slice(1).map((p, i) => (
           <line key={p.year} x1={x(i)} y1={y(points[i]!.v)} x2={x(i + 1)} y2={y(p.v)} stroke="var(--primary)" strokeWidth={1.75} strokeLinecap="round" />
@@ -98,7 +96,7 @@ function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows
   if (at.localBondBalance == null) return null
   const say = prefecture ? `${DEBT_SAY}この額には、都道府県が加わる一部事務組合が借りた分も含みます。` : DEBT_SAY
   const debt = (
-    <DebtSide label="借金" term="地方債現在高" yen={at.localBondBalance} people={people} spark={<Spark points={series(rows, (f) => f.localBondBalance)} format={okuText} full />} say={say} />
+    <DebtSide label="借金" term="地方債現在高" yen={at.localBondBalance} people={people} spark={<Spark points={series(rows, (f) => f.localBondBalance)} format={okuText} />} say={say} />
   )
   if (at.fundBalance == null)
     return (
@@ -116,7 +114,7 @@ function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows
     <div className="grid gap-5 @xl:grid-cols-2 @xl:gap-0">
       <div className="@xl:pr-6">{debt}</div>
       <div className="border-t pt-5 @xl:border-t-0 @xl:border-l @xl:pt-0 @xl:pl-6">
-        <DebtSide label="貯金" term="基金" yen={at.fundBalance} people={people} spark={<Spark points={series(rows, (f) => f.fundBalance)} format={okuText} full />}
+        <DebtSide label="貯金" term="基金" yen={at.fundBalance} people={people} spark={<Spark points={series(rows, (f) => f.fundBalance)} format={okuText} />}
           say="基金は、自治体が目的を決めて積み立てているお金です。使い道を決めていない財政調整基金は、災害や税収が減った年に取り崩します。ほかに、借金の返済や施設の建て替えなどに充てる基金があります。">
           <ul className="mt-2 max-w-[360px] border-t">
             {kinds.map(([name, yen]) => (
@@ -188,73 +186,7 @@ function FreeMoney({ at, rows, people }: { at: LocalFinance; rows: LocalFinance[
   )
 }
 
-const ratio = (n: number | null) => (n == null ? '－' : pctText(n))
-
-function OtherNumbers({ at, rows, prefecture }: { at: LocalFinance; rows: LocalFinance[]; prefecture: boolean }) {
-  const items: { key: string; name: string; term: string; answer: React.ReactNode; body: React.ReactNode }[] = []
-  const row = (body: string, spark: React.ReactNode) => (
-    <div className="grid items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_auto] @3xl:gap-10">
-      <p>{body}</p>
-      {spark}
-    </div>
-  )
-  const n = (text: string, unit?: string) => (
-    <span className="tabular-nums">
-      {text}
-      {unit ? <small className="ml-px text-[0.6em]">{unit}</small> : null}
-    </span>
-  )
-  if (at.currentBalanceRatio != null)
-    items.push({ key: 'current', name: '経常収支比率', term: '毎年入るお金のうち、毎年決まって出ていくお金に回った割合', answer: n(at.currentBalanceRatio.toFixed(1), '%'),
-      body: row('税金など毎年入るお金のうち、人件費・扶助費・公債費など毎年出ていくお金に回った割合。残りが、新しい事業や建設に回せる分です。', <Spark points={series(rows, (f) => f.currentBalanceRatio)} format={pctText} />) })
-  if (at.fiscalCapabilityIndex != null)
-    items.push({ key: 'capability', name: '財政力指数', term: '仕事に要るお金を、自分の税収などでどれだけ賄えるか', answer: n(at.fiscalCapabilityIndex.toFixed(2)),
-      body: row('1 なら、標準的な仕事を自治体の税収などだけで賄えます。1 に足りない分は国の地方交付税で埋めます（直近3年の平均）。', <Spark points={series(rows, (f) => f.fiscalCapabilityIndex)} format={(v) => v.toFixed(2)} />) })
-  if (at.realBalance != null)
-    items.push({ key: 'balance', name: '実質収支', term: '1年の収入から支出と翌年度に回す分を引いた残り', answer: <Amt yen={at.realBalance} />,
-      body: row(`入ったお金から使ったお金と翌年度に回す分を引いた残り。${at.realBalanceRatio != null ? `標準財政規模（自治体が標準的に見込める1年の収入）の ${at.realBalanceRatio.toFixed(1)}% です。` : ''}`, <Spark points={series(rows, (f) => f.realBalance)} format={okuText} zero />) })
-  const kenzen = ([
-    ['実質赤字比率', at.realDeficitRatio, '一般会計などの赤字の大きさ'],
-    ['連結実質赤字比率', at.consolidatedRealDeficitRatio, '国保・下水道なども合わせた赤字の大きさ'],
-    ['実質公債費比率', at.realDebtServiceRatio, '毎年の借金の返済の重さ'],
-    ['将来負担比率', at.futureBurdenRatio, '将来払うお金の重さ'],
-  ] as const).slice(prefecture ? 2 : 0)
-  items.push({ key: 'kenzen', name: '健全化判断比率', term: prefecture ? '法律で毎年公表する、赤字や借金の重さの比率のうち借金の2つ' : '法律で毎年公表する、赤字や借金の重さの4つの比率', answer: at.realDebtServiceRatio != null ? <>実質公債費比率 {n(at.realDebtServiceRatio.toFixed(1), '%')}</> : null,
-    body: (
-      <>
-        <div className={cn('grid grid-cols-2 gap-2', !prefecture && '@3xl:grid-cols-4')}>
-          {kenzen.map(([name, v, means]) => (
-            <div key={name} className="flex flex-col gap-1 rounded-2xl border bg-background p-3">
-              <span className={cn(titleVariants({ size: 'h3' }), 'font-normal tabular-nums text-foreground')}>{ratio(v)}</span>
-              <span className="text-sm font-medium text-foreground">{name}</span>
-              <span className="text-xs leading-normal">{means}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3">「－」は、その比率が計算上ゼロ以下で数字が出ないこと（赤字が無い、将来払うお金よりそのための備えが多い）。法律（財政健全化法）で毎年公表する{prefecture ? '数字のうち、借金に関わる2つです' : '4つの数字です'}。</p>
-      </>
-    ) })
-  return (
-    <Accordion multiple className="border-t">
-      {items.map((x) => (
-        <AccordionItem key={x.key} value={x.key} className="border-b">
-          <AccordionTrigger className="items-center gap-4 rounded-none px-3 py-4 hover:bg-card hover:no-underline">
-            <span className="flex min-w-0 flex-1 flex-col gap-1 @xl:flex-row @xl:items-center @xl:gap-4">
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="text-base font-medium">{x.name}</span>
-                <span className="text-xs font-normal text-muted-foreground">{x.term}</span>
-              </span>
-              {x.answer ? <span className={cn(titleVariants({ size: 'h3' }), 'shrink-0 font-normal text-primary @xl:text-right')}>{x.answer}</span> : null}
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="px-3 pb-5 text-base leading-[1.7] text-muted-foreground">{x.body}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  )
-}
-
-export type FinanceSection = 'debt' | 'free' | 'indicators'
+export type FinanceSection = 'debt' | 'free'
 
 export function FinanceSections({ finance, year, population, prefecture, sections }: { finance: LocalFinance[] | undefined; year: number; population: Population | null; prefecture: boolean; sections?: readonly FinanceSection[] }) {
   const show = (s: FinanceSection) => !sections || sections.includes(s)
@@ -264,7 +196,7 @@ export function FinanceSections({ finance, year, population, prefecture, section
   const people = population && Number(population.asOf.slice(0, 4)) - at.year <= 2 ? population.people : null
   const rows = upTo.slice(-YEARS)
   const tag = <Tag>{reiwa(at.year)} 決算 · 普通会計 · 総務省</Tag>
-  const card = 'rounded-2xl bg-card p-5'
+  const card = 'rounded-2xl border bg-background p-5'
   return (
     <>
       {show('debt') && at.localBondBalance != null ? (
@@ -277,12 +209,6 @@ export function FinanceSections({ finance, year, population, prefecture, section
         <section>
           <Head title="事業に回ったお金" tag={tag} />
           <div className={card}><FreeMoney at={at} rows={rows} people={people} /></div>
-        </section>
-      ) : null}
-      {show('indicators') ? (
-        <section>
-          <Head title="財政の指標" tag={tag} />
-          <OtherNumbers at={at} rows={rows} prefecture={prefecture} />
         </section>
       ) : null}
     </>

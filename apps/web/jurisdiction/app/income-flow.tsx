@@ -130,7 +130,7 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
 function Stat({ tone, word, sub, yen, per }: { tone: 'in' | 'out'; word: string; sub: string; yen: number; per: { label: string; yen: number } | null }) {
   const big = cn(titleVariants({ size: 'h1' }), 'block leading-tight', tone === 'in' ? 'text-(--kincha-ink)' : 'text-primary')
   return (
-    <div className="min-w-0 rounded-2xl bg-card px-4 py-4 sm:px-5 sm:py-4">
+    <div className="min-w-0 rounded-2xl border bg-background px-4 py-4 sm:px-5 sm:py-4">
       <p className="text-sm text-muted-foreground">{word}</p>
       <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-1">
         <span className="flex flex-col">

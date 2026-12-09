@@ -12,9 +12,9 @@ import { SHOWN, toModelOutput, viewError, viewResult } from './result'
 export const SHOW_LOCAL_FINANCE_TOOL = 'show_local_finance'
 
 const DESCRIPTION =
-  '自治体の財政の状況（借金と貯金・事業に回ったお金・財政の指標の5年の推移）を、自治体の頁の「財政」タブと同じ図で利用者の画面に描く。' +
-  '借金・貯金・財政の健全さを聞かれ、図で見せる方が文より分かりやすいときに使う。数字を確かめたいだけなら get_local_finance を使う。' +
-  'sections で描く節を絞れる（debt: 借金と貯金、free: 事業に回ったお金、indicators: 財政の指標）。省くと全部。'
+  '自治体の財政の状況（借金と貯金の5年の推移・事業に回ったお金）を、自治体の頁の「財政」タブと同じ図で利用者の画面に描く。' +
+  '借金・貯金・事業に回ったお金を聞かれ、図で見せる方が文より分かりやすいときに使う。数字を確かめたいだけや、経常収支比率・財政力指数などの財政の指標は get_local_finance の数字から文で答える。' +
+  'sections で描く節を絞れる（debt: 借金と貯金、free: 事業に回ったお金）。省くと全部。'
 
 const oku = (yen: number | null) => (yen == null ? '不明' : `${Math.round(yen / 1e8).toLocaleString('ja-JP')}億円`)
 
@@ -44,12 +44,11 @@ export function showLocalFinanceTool(env: Env) {
       const at = finance.at(-1)
       if (!at) return viewError('この自治体の決算の指標はありません')
       const { name, population } = entry
-      const shown = (sections?.length ? sections : [...FINANCE_SECTIONS]).filter((s) => (s === 'debt' ? at.localBondBalance != null : s === 'free' ? freeOf(at) != null : true))
+      const shown = (sections?.length ? sections : [...FINANCE_SECTIONS]).filter((s) => (s === 'debt' ? at.localBondBalance != null : freeOf(at) != null))
       if (shown.length === 0) return viewError('選んだ節に出せる数字がありません。get_local_finance の数字から文で答えてください')
       const message = [
         SHOWN,
-        `${name}の財政の状況（${reiwa(at.year)}決算・普通会計・総務省）: 地方債現在高（まちの借金）${oku(at.localBondBalance)}、積立金現在高（まちの貯金）${oku(at.fundBalance)}、` +
-          `経常収支比率 ${at.currentBalanceRatio ?? '不明'}%、財政力指数 ${at.fiscalCapabilityIndex ?? '不明'}、実質公債費比率 ${at.realDebtServiceRatio ?? '不明'}%。`,
+        `${name}の財政の状況（${reiwa(at.year)}決算・普通会計・総務省）: 地方債現在高（まちの借金）${oku(at.localBondBalance)}、積立金現在高（まちの貯金）${oku(at.fundBalance)}。`,
       ].join('\n')
       return viewResult(message, {
         kind: 'local_finance',
