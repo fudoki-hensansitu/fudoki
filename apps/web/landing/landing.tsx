@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CalendarXIcon, CaretRightIcon, ChatsCircleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, EnvelopeSimpleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
@@ -248,11 +248,11 @@ function Hero() {
   )
 }
 
-function Sec({ id, title, sub, card, small, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; small?: boolean; children?: React.ReactNode }) {
+function Sec({ id, title, sub, card, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; children?: React.ReactNode }) {
   return (
     <section id={id} className={card ? 'border-t border-border bg-accent' : 'border-t border-border'}>
       <div className={`${WRAP} flex flex-col items-center gap-6 py-16 text-center md:py-24`}>
-        <Title size={small ? 'h1' : 'section'} as="h2">{title}</Title>
+        <Title size="section" as="h2">{title}</Title>
         {sub ? <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
         {children}
       </div>
@@ -260,19 +260,36 @@ function Sec({ id, title, sub, card, small, children }: { id?: string; title: Re
   )
 }
 
-function Pdf({ children }: { children: React.ReactNode }) {
-  return <div className="overflow-hidden rounded-lg border border-border bg-background">{children}</div>
+function Pdf({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div data-pdf className={cn('h-full overflow-hidden rounded-lg border border-border bg-background', className)}>{children}</div>
 }
 
-function Scan({ src, width, height, alt }: { src: string; width: number; height: number; alt: string }) {
-  return <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+type Box = readonly [number, number, number, number]
+
+const HIT = 'rounded-sm outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-300 data-on:outline-primary'
+
+function Scan({ src, width, height, alt, spots }: { src: string; width: number; height: number; alt: string; spots: readonly Box[] }) {
+  return (
+    <div className="relative">
+      <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+      {spots.map(([x, y, w, h], i) => (
+        <span
+          key={i}
+          data-l={i}
+          aria-hidden="true"
+          className="absolute rounded-sm border-2 border-primary opacity-0 transition-opacity duration-300 data-on:opacity-100"
+          style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
+        />
+      ))}
+    </div>
+  )
 }
 
 function Data({ source, href, children }: { source: string; href?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border bg-background px-4 py-4 text-base">
-      {children}
-      <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
+    <div className="flex h-full flex-col rounded-2xl border border-border bg-background px-4 py-4 text-base">
+      <div className="mb-3">{children}</div>
+      <p className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
         出典 →{' '}
         {href ? (
           <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
@@ -286,11 +303,102 @@ function Data({ source, href, children }: { source: string; href?: string; child
   )
 }
 
-const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 text-primary md:rotate-0" />
+const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 self-center text-primary md:rotate-0 motion-safe:md:invisible" />
+
+function useLinks() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = ref.current
+    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const pairs = [...root.querySelectorAll<HTMLElement>('[data-pair]')]
+    const seen = new Map<Element, number>()
+    let pair: HTMLElement | null = null
+    let step = -1
+    let timer = 0
+    const draw = () => {
+      const path = pair?.querySelector('path')
+      if (!pair || !path) return
+      const a = pair.querySelector(`[data-l="${step}"]`)
+      const b = pair.querySelector(`[data-r="${step}"]`)
+      const card = a?.closest('[data-pdf]')
+      if (!a || !b || !card) return path.setAttribute('d', '')
+      const box = pair.getBoundingClientRect()
+      const p = a.getBoundingClientRect()
+      const c = card.getBoundingClientRect()
+      const q = b.getBoundingClientRect()
+      if (q.left < c.right) return path.setAttribute('d', '')
+      const x1 = c.right - box.left
+      const y1 = p.top + p.height / 2 - box.top
+      const x2 = q.left - box.left - 6
+      const y2 = q.top + q.height / 2 - box.top
+      const mid = (x1 + x2) / 2
+      path.setAttribute('d', `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`)
+    }
+    const show = (next: number) => {
+      if (!pair) return
+      const path = pair.querySelector('path')
+      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      step = next
+      pair.querySelectorAll(`[data-l="${step}"],[data-r="${step}"]`).forEach((el) => el.setAttribute('data-on', ''))
+      draw()
+      if (!path?.getAttribute('d')) return
+      const len = path.getTotalLength()
+      path.style.transition = 'none'
+      path.style.strokeDasharray = `${len}`
+      path.style.strokeDashoffset = `${len}`
+      path.getBoundingClientRect()
+      path.style.transition = 'stroke-dashoffset 500ms cubic-bezier(0.23, 1, 0.32, 1) 150ms'
+      path.style.strokeDashoffset = '0'
+    }
+    const pick = () => {
+      let best: HTMLElement | null = null
+      let most = 0.35
+      for (const el of pairs) {
+        const r = seen.get(el) ?? 0
+        if (r > most) {
+          best = el
+          most = r
+        }
+      }
+      if (best === pair) return
+      clearInterval(timer)
+      pair?.querySelector('path')?.setAttribute('d', '')
+      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      pair = best
+      step = -1
+      if (!pair) return
+      const count = pair.querySelectorAll('[data-l]').length
+      show(0)
+      timer = window.setInterval(() => show((step + 1) % count), 2400)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) seen.set(e.target, e.intersectionRatio)
+        pick()
+      },
+      { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] },
+    )
+    const ro = new ResizeObserver(() => {
+      const path = pair?.querySelector('path')
+      if (!path) return
+      path.style.transition = 'none'
+      path.style.strokeDasharray = 'none'
+      draw()
+    })
+    pairs.forEach((el) => io.observe(el))
+    ro.observe(root)
+    return () => {
+      clearInterval(timer)
+      io.disconnect()
+      ro.disconnect()
+    }
+  }, [])
+  return ref
+}
 
 function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; before: React.ReactNode; after: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
+    <div data-pair className="relative grid grid-cols-[minmax(0,1fr)] gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
       <Title size="h3" as="h3" className="flex items-center gap-2 md:col-span-3">
         {icons.map((Mark, i) => <Mark key={i} aria-hidden="true" className="size-6 text-muted-foreground" />)}
         {label}
@@ -298,13 +406,16 @@ function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; b
       {before}
       <Arrow />
       {after}
+      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden size-full overflow-visible md:block">
+        <path fill="none" strokeWidth={2} strokeLinecap="round" className="stroke-primary" />
+      </svg>
     </div>
   )
 }
 
-function Row({ k, v, wide }: { k: string; v: React.ReactNode; wide?: boolean }) {
+function Row({ k, v, wide, i }: { k: string; v: React.ReactNode; wide?: boolean; i?: number }) {
   return (
-    <div className="flex items-baseline gap-3 py-1">
+    <div data-r={i} className={cn('flex items-baseline gap-3 py-1', i === undefined ? '' : HIT)}>
       <span className="w-12 shrink-0 text-xs text-muted-foreground">{k}</span>
       <span className={wide ? 'min-w-0 flex-1' : 'min-w-0'}>{v}</span>
     </div>
@@ -327,21 +438,22 @@ const COUNCIL = [
 ] as const
 
 function BeforeAfter() {
+  const ref = useLinks()
   return (
     <Sec
       title={<>PDF ではなく<br />AI に最適化したデータ</>}
       sub="人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。"
     >
-      <div className="w-full text-left">
+      <div ref={ref} className="w-full text-left">
       <Pair
         icons={[ChatsCircleIcon]}
         label="議会"
         before={
-          <Pdf>
-            <div className="max-h-64 space-y-2 overflow-hidden px-4 py-4 text-base leading-relaxed text-muted-foreground">
-              <p>令和 ８年 ９月 定例会 10月20日-05号</p>
+          <Pdf className="max-h-64 md:h-0 md:max-h-none md:min-h-full">
+            <div className="space-y-2 px-4 py-4 text-base leading-relaxed text-muted-foreground">
+              <p data-l={0} className={HIT}>令和 ８年 ９月 定例会 10月20日-05号</p>
               {COUNCIL.map(([who, said], i) => (
-                <p key={i}>
+                <p key={i} data-l={i < 3 ? i + 1 : undefined} className={i < 3 ? HIT : undefined}>
                   {who}　{said}
                 </p>
               ))}
@@ -350,12 +462,14 @@ function BeforeAfter() {
         }
         after={
           <Data source="世田谷区議会 会議録 10月20日-05号">
-            <Row k="議会" v="世田谷区議会" />
-            <Row k="会議" v="本会議" />
-            <Row k="日付" v="2026-10-20" />
+            <div data-r={0} className={HIT}>
+              <Row k="議会" v="世田谷区議会" />
+              <Row k="会議" v="本会議" />
+              <Row k="日付" v="2026-10-20" />
+            </div>
             <ol className="mt-3 space-y-1 border-t border-border pt-3">
               {COUNCIL.slice(0, 3).map(([who, said], i) => (
-                <li key={i} className="flex gap-3">
+                <li key={i} data-r={i + 1} className={cn('flex gap-3', HIT)}>
                   <span className="text-xs text-muted-foreground">#{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block text-xs text-muted-foreground">{who}</span>
@@ -372,7 +486,7 @@ function BeforeAfter() {
         label="予算・決算"
         before={
           <Pdf>
-            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" />
+            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[[30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
           </Pdf>
         }
         after={
@@ -385,8 +499,8 @@ function BeforeAfter() {
             <Row k="款" v="民生費" />
             <Row k="項" v="児童福祉費" />
             <Row k="目" v="子育て応援費" />
-            <Row k="事業" v={<><span className="block">子どもすこやか医療費助成事業</span><span className="block font-semibold">22億3,500万円</span></>} />
-            <Row k="所管" v="子育て応援課" />
+            <Row k="事業" v={<><span data-r={0} className={cn('block w-fit', HIT)}>子どもすこやか医療費助成事業</span><span data-r={1} className={cn('mt-1 block w-fit font-semibold', HIT)}>22億3,500万円</span></>} />
+            <Row i={2} k="所管" v="子育て応援課" />
           </Data>
         }
       />
@@ -395,18 +509,21 @@ function BeforeAfter() {
         label="事業評価"
         before={
           <Pdf>
-            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" />
+            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
           </Pdf>
         }
         after={
           <Data source="品川区 事務事業評価シート PDF 278頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/173/20240222105532_36.pdf#page=278">
             <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-medium">居宅介護福祉用具費</span>
+              <span data-r={0} className={cn('font-medium', HIT)}>居宅介護福祉用具費</span>
               <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
             </p>
-            <Row wide k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
-            <Row wide k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
-            <p className="mt-2 text-xs text-muted-foreground">執行率 89%　所管 高齢者福祉課</p>
+            <Row wide i={1} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
+            <Row wide i={2} k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
+            <p className="mt-2 flex gap-3 text-xs text-muted-foreground">
+              <span data-r={3} className={HIT}>執行率 89%</span>
+              <span data-r={4} className={HIT}>所管 高齢者福祉課</span>
+            </p>
           </Data>
         }
       />
@@ -535,17 +652,20 @@ function Connect() {
     <Sec id="connect" title="繋ぎ方は、2つ">
       <div ref={ref} className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
         {ways.map(([name, sub, href], i) => (
-          <a key={name} href={href} style={item(i).style} className={`${item(i).className} group flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-border bg-card px-6 py-6 hover:border-primary`}>
-            <span className="min-w-0">
-              <Title size="h3" as="h3">{name}</Title>
-              <span className="mt-2 block text-base text-muted-foreground">{sub}</span>
-            </span>
-            <CaretRightIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground group-hover:text-primary" />
-          </a>
+          <div key={name} style={item(i).style} className={item(i).className}>
+            <Card interactive render={<a href={href} />} className="h-full flex-row items-start justify-between gap-4 px-6 py-6">
+              <span className="min-w-0">
+                <CardTitle>{name}</CardTitle>
+                <span className="mt-2 block text-base text-muted-foreground">{sub}</span>
+              </span>
+              <ArrowRightIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+            </Card>
+          </div>
         ))}
       </div>
       <p className="text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
       <Button variant="outline" nativeButton={false} render={<a href="mailto:support@fudoki.dev" />} className={PILL}>
+        <EnvelopeSimpleIcon aria-hidden="true" />
         相談する
       </Button>
     </Sec>
@@ -581,10 +701,10 @@ function SankeyCover() {
       <rect x={24} y={top} width={8} height={tall} rx={2} className="fill-primary" />
       {rows.map((row) => (
         <g key={row.name}>
-          <path d={`M32 ${row.y0}C130 ${row.y0},130 ${row.y1},228 ${row.y1}L228 ${row.y1 + row.r}C130 ${row.y1 + row.r},130 ${row.y0 + row.h},32 ${row.y0 + row.h}Z`} className="fill-(--shade-2)" />
-          <rect x={228} y={row.y1} width={8} height={row.r} rx={2} className="fill-primary" />
-          <text x={244} y={row.y1 + row.r / 2 + 4} className="fill-foreground" fontSize={11}>{row.name}</text>
-          <text x={296} y={row.y1 + row.r / 2 + 4} className="fill-primary font-semibold tabular-nums" fontSize={10}>{Math.round(row.share * 100)}%</text>
+          <path d={`M32 ${row.y0}C116 ${row.y0},116 ${row.y1},200 ${row.y1}L200 ${row.y1 + row.r}C116 ${row.y1 + row.r},116 ${row.y0 + row.h},32 ${row.y0 + row.h}Z`} className="fill-(--shade-2)" />
+          <rect x={200} y={row.y1} width={8} height={row.r} rx={2} className="fill-primary" />
+          <text x={216} y={row.y1 + row.r / 2 + 4} className="fill-foreground" fontSize={11}>{row.name}</text>
+          <text x={296} y={row.y1 + row.r / 2 + 4} textAnchor="end" className="fill-primary font-semibold tabular-nums" fontSize={10}>{Math.round(row.share * 100)}%</text>
         </g>
       ))}
     </svg>
@@ -615,7 +735,7 @@ function Apps() {
     { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/', cover: <TopicCover /> },
   ]
   return (
-    <Sec id="apps" card small title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
+    <Sec id="apps" card title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
       <ul className="mx-auto grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
         {apps.map((a) => (
           <li key={a.name}>
