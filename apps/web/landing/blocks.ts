@@ -5,62 +5,93 @@ const rand = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
 
-const COLUMNS = [184, 88, 104, 80, 112]
-const PITCH = 40
-const BAR = 22
-const GAP = 10
-const SPAN = 4
+export const CELL = 28
+export const PITCH = 32
 
-export type Cell = { x: number; w: number; o: number }
-export type Sheet = { sx: number; sy: number; sr: number; sw: number; sh: number; tx: number; ty: number; tw: number; cells: Cell[]; lines: number[]; at: number; dur: number; arc: number }
+const TABLE = [6, 3, 4, 3, 5, 3]
 
-export const SHEET_BAR = BAR
+const SHAPES = [
+  [[0, 0], [0, 1], [0, 2], [0, 3]],
+  [[0, 0], [0, 1], [1, 0], [1, 1]],
+  [[0, 0], [0, 1], [0, 2], [1, 1]],
+  [[0, 0], [0, 1], [1, 1], [1, 2]],
+  [[0, 1], [0, 2], [1, 0], [1, 1]],
+  [[0, 0], [0, 1], [0, 2], [1, 0]],
+  [[0, 0], [0, 1], [0, 2], [1, 2]],
+  [[0, 0], [0, 1], [0, 2]],
+  [[0, 0], [0, 1], [1, 0]],
+]
 
-export function sheets(width: number, height: number): Sheet[] {
+type Shape = [number, number][]
+
+const turn = (shape: Shape): Shape => shape.map(([r, c]) => [c, -r])
+const norm = (shape: Shape): Shape => {
+  const r0 = Math.min(...shape.map(([r]) => r))
+  const c0 = Math.min(...shape.map(([, c]) => c))
+  return shape.map(([r, c]) => [r - r0, c - c0] as [number, number]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+}
+const TURNS: Shape[] = SHAPES.flatMap((shape) => {
+  const out: Shape[] = []
+  let s = shape as Shape
+  for (let i = 0; i < 4; i++) {
+    const n = norm(s)
+    if (!out.some((o) => JSON.stringify(o) === JSON.stringify(n))) out.push(n)
+    s = turn(s)
+  }
+  return out
+})
+
+export type Piece = { cells: [number, number][]; o: number; start: number; dur: number; spin: number; slide: number }
+export type Pile = { x0: number; cols: number; rows: number; height: number; pieces: Piece[]; done: number[]; table: [number, number, number][] }
+
+export function pile(width: number, height: number): Pile {
   const r = rand(20261209)
   const between = (a: number, b: number) => a + (b - a) * r()
-  const rows: Cell[][][] = []
-  const left = -Math.round(between(20, 80))
-  for (let y = 18; y + BAR <= height; y += PITCH) {
-    const row: Cell[][] = []
-    for (let x = left, c = 0; x < width; c++) {
-      const w = COLUMNS[c % COLUMNS.length]! - GAP
-      const name = c % COLUMNS.length === 0
-      const fill = name ? w * between(0.55, 1) : w * between(0.35, 1)
-      if (c % SPAN === 0) row.push([])
-      if (x + w > 0) row.at(-1)!.push({ x: name ? x : x + w - fill, w: fill, o: name ? 1 : 0.55 })
-      x += w + GAP
+  const cols = Math.ceil(width / PITCH) + 1
+  const rows = Math.ceil(height / PITCH)
+  const x0 = Math.round((width - cols * PITCH) / 2)
+  const owner = Array.from({ length: rows }, () => new Array<number>(cols).fill(-1))
+  const placed: [number, number][][] = []
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      if (owner[row]![col]! >= 0) continue
+      const options = [...TURNS].sort(() => r() - 0.5)
+      options.push([[0, 0], [0, 1]], [[0, 0], [1, 0]], [[0, 0]])
+      for (const shape of options) {
+        const [ar, ac] = shape[0]!
+        const cells = shape.map(([sr, sc]) => [row + sr - ar, col + sc - ac] as [number, number])
+        const own = (cr: number, cc: number) => cells.some(([pr, pc]) => pr === cr && pc === cc)
+        const fits = cells.every(([cr, cc]) => cr >= 0 && cr < rows && cc >= 0 && cc < cols && owner[cr]![cc]! < 0)
+        if (!fits || !cells.every(([cr, cc]) => cr === 0 || owner[cr - 1]![cc]! >= 0 || own(cr - 1, cc))) continue
+        for (const [cr, cc] of cells) owner[cr]![cc] = placed.length
+        placed.push(cells)
+        break
+      }
     }
-    rows.push(row.filter((g) => g.length))
   }
-  const slots = rows.flatMap((row, i) => row.map((cells) => ({ y: 18 + i * PITCH, cells, key: i + between(0, 2.5) })))
-  slots.sort((a, b) => a.key - b.key)
-  const across = Math.max(2, Math.round(width / 150))
-  const down = Math.max(2, Math.ceil(slots.length / across))
-  const spots = Array.from({ length: across * down }, (_, i) => i).sort(() => r() - 0.5)
-  let at = 0.5
-  return slots.map((slot, n) => {
-    const sw = between(56, 80)
-    const spot = spots[n]!
-    const tx = Math.min(...slot.cells.map((c) => c.x))
-    const sheet: Sheet = {
-      sx: ((spot % across) + between(0.1, 0.9)) * (width / across) - sw / 2,
-      sy: (Math.floor(spot / across) + between(0.1, 0.9)) * (height / down) - sw * 0.7,
-      sr: between(-0.45, 0.45),
-      sw,
-      sh: sw * 1.38,
-      tx,
-      ty: slot.y,
-      tw: Math.max(...slot.cells.map((c) => c.x + c.w)) - tx,
-      cells: slot.cells,
-      lines: [between(0.5, 0.8), between(0.6, 0.85), between(0.6, 0.85), between(0.3, 0.7)],
-      at,
-      dur: between(0.9, 1.3),
-      arc: between(-70, 70),
-    }
-    at += Math.max(0.11, 0.45 * 0.93 ** n) * between(0.5, 1.5)
-    return sheet
+  const keys = placed.map((cells, i) => ({ i, key: Math.min(...cells.map(([cr]) => cr)) + between(0, 2) })).sort((a, b) => a.key - b.key)
+  const slot = new Array<number>(placed.length)
+  let t = 0.4
+  keys.forEach(({ i }, n) => {
+    slot[i] = t
+    t += Math.max(0.1, 0.25 * 0.97 ** n) * between(0.5, 1.5)
   })
+  const land = new Array<number>(placed.length)
+  const pieces = placed.map((cells, i) => {
+    const top = Math.max(...cells.map(([cr]) => cr))
+    const dur = 0.5 + (height - top * PITCH + CELL * 3) / 900
+    const below = cells.flatMap(([cr, cc]) => (cr > 0 ? [owner[cr - 1]![cc]!] : [])).filter((j) => j !== i)
+    land[i] = Math.max(slot[i]! + dur, ...below.map((j) => land[j]! + 0.12))
+    return { cells, o: r() < 0.5 ? 1 : 0.6, start: land[i]! - dur, dur, spin: [-1, 1, 0, 2][Math.floor(r() * 4)]! * (Math.PI / 2), slide: Math.round(between(-3, 3)) * PITCH }
+  })
+  const done = Array.from({ length: rows }, (_, row) => Math.max(...owner[row]!.map((j) => land[j]!)))
+  const table: [number, number, number][] = []
+  for (let c = 0, i = 0; c < cols; i++) {
+    const span = TABLE[i % TABLE.length]!
+    table.push([c, Math.min(cols, c + span), i % TABLE.length === 0 ? 0.9 : 0.5])
+    c += span
+  }
+  return { x0, cols, rows, height, pieces, done, table }
 }
 
 export const WALL: readonly (readonly number[])[] = [

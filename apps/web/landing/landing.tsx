@@ -7,7 +7,8 @@ import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
 import { useEffect, useRef } from 'react'
-import { LAST_PIECE, SHEET_BAR, WALL, sheets, type Sheet } from './blocks'
+import { CELL, LAST_PIECE, PITCH, WALL, pile } from './blocks'
+import { AI_MARKS } from './ai-marks'
 import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
 
 export interface LandingProps {
@@ -18,7 +19,6 @@ const GITHUB = 'https://github.com/fudoki-hensansitu'
 const WRAP = 'mx-auto w-full max-w-[1120px] px-6'
 const PILL = 'h-11 rounded-full px-6 text-base'
 
-const AIS = ['Claude', 'ChatGPT', 'Gemini', 'Grok']
 const NODES = [
   ['議会', '会議録・発言'],
   ['予算', '当初・補正'],
@@ -26,7 +26,7 @@ const NODES = [
   ['事業評価', '指標・方向性'],
 ] as const
 
-function SortingSheets() {
+function FittingBlocks() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current
@@ -34,70 +34,68 @@ function SortingSheets() {
     if (!canvas || !ctx) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let still = reduce.matches
-    const start = performance.now()
-    let all = sheets(1, 1)
-    let built = { width: 0, height: 0 }
+    let start = performance.now()
+    let color = ''
+    let built = pile(1, 1)
     let raf = 0
-    const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2)
-    const paint = (d: Sheet, e: number) => {
-      const k = Math.max(0, (e - 0.7) / 0.3)
-      for (const c of d.cells) {
-        if (!k) break
-        ctx.globalAlpha = c.o * k
-        ctx.beginPath()
-        ctx.roundRect(c.x, d.ty, c.w, SHEET_BAR, 4)
-        ctx.fill()
-      }
-      if (e >= 1) return
-      const ax = d.sx + d.sw / 2
-      const ay = d.sy + d.sh / 2
-      const dx = d.tx + d.tw / 2 - ax
-      const dy = d.ty + SHEET_BAR / 2 - ay
-      const len = Math.hypot(dx, dy) || 1
-      const lift = Math.sin(Math.PI * e)
-      const grow = 1 + 0.1 * lift
-      const w = (d.sw + (d.tw - d.sw) * e) * grow
-      const h = (d.sh + (SHEET_BAR - d.sh) * e) * grow
-      ctx.save()
-      ctx.translate(ax + dx * e - (dy / len) * d.arc * lift, ay + dy * e + (dx / len) * d.arc * lift)
-      ctx.rotate(d.sr * (1 - e))
-      ctx.globalAlpha = 0.4 * (1 - k)
-      ctx.beginPath()
-      ctx.roundRect(-w / 2, -h / 2, w, h, 2)
-      ctx.fill()
-      ctx.globalAlpha = 1 - e
-      ctx.stroke()
-      ctx.globalAlpha = Math.max(0, 1 - e * 2)
-      d.lines.forEach((l, i) => ctx.fillRect(-w / 2 + 8, -h / 2 + 10 + i * 9, (w - 16) * l, 3))
-      ctx.restore()
-    }
+    const gap = PITCH - CELL
+    const left = (c: number) => built.x0 + c * PITCH + gap / 2
+    const top = (r: number) => built.height - (r + 1) * PITCH + gap / 2
     const draw = (now: number) => {
       const t = still ? Infinity : (now - start) / 1000
       const { width, height } = canvas.getBoundingClientRect()
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
       ctx.clearRect(0, 0, width, height)
-      const color = getComputedStyle(canvas).color
+      ctx.translate(0, height - built.height)
       ctx.fillStyle = color
-      ctx.strokeStyle = color
-      const waiting: Sheet[] = []
-      const moving: [Sheet, number][] = []
-      for (const d of all) {
-        const p = (t - d.at) / d.dur
-        if (p <= 0) waiting.push(d)
-        else if (p < 1) moving.push([d, ease(p)])
-        else paint(d, 1)
+      let moving = false
+      for (const d of built.pieces) {
+        if (t < d.start) {
+          moving = true
+          continue
+        }
+        const p = Math.min(1, (t - d.start) / d.dur)
+        if (t - d.start < d.dur + 0.16) moving = true
+        const rows = d.cells.map(([r]) => r)
+        const cols = d.cells.map(([, c]) => c)
+        const mx = (left(Math.min(...cols)) + left(Math.max(...cols)) + CELL) / 2
+        const my = (top(Math.max(...rows)) + top(Math.min(...rows)) + CELL) / 2
+        const turn = 1 - (1 - Math.min(1, p / 0.6)) ** 3
+        ctx.save()
+        const settle = t - d.start - d.dur
+        ctx.translate(mx + d.slide * (1 - turn), my - (my + CELL * 3) * (1 - p * p) + (settle > 0 && settle < 0.16 ? 2 * Math.sin((Math.PI * settle) / 0.16) : 0))
+        ctx.rotate(d.spin * (1 - turn))
+        for (const [r, c] of d.cells) {
+          const fade = p < 1 ? 0 : Math.min(1, Math.max(0, (t - built.done[r]!) / 0.5))
+          if (fade >= 1) continue
+          const right = d.cells.some(([r2, c2]) => r2 === r && c2 === c + 1)
+          const up = d.cells.some(([r2, c2]) => r2 === r + 1 && c2 === c)
+          ctx.globalAlpha = d.o * (1 - fade)
+          ctx.fillRect(left(c) - mx, top(r) - my - (up ? gap : 0), CELL + (right ? gap : 0), CELL + (up ? gap : 0))
+        }
+        ctx.restore()
       }
-      for (const d of waiting) paint(d, 0)
-      for (const [d, e] of moving) paint(d, e)
-      raf = waiting.length || moving.length ? requestAnimationFrame(draw) : 0
+      built.done.forEach((done, r) => {
+        if (t < done) return
+        const k = Math.min(1, (t - done) / 0.5)
+        if (k < 1) moving = true
+        for (const [c0, c1, o] of built.table) {
+          ctx.globalAlpha = o * k
+          ctx.beginPath()
+          ctx.roundRect(left(c0), top(r), left(c1 - 1) + CELL - left(c0), CELL, 4)
+          ctx.fill()
+        }
+      })
+      raf = moving ? requestAnimationFrame(draw) : 0
     }
     const size = () => {
       const { width, height } = canvas.getBoundingClientRect()
       canvas.width = Math.round(width * devicePixelRatio)
       canvas.height = Math.round(height * devicePixelRatio)
-      if (width !== built.width || height > built.height + 120) {
-        all = sheets(width, height)
-        built = { width, height }
+      color = getComputedStyle(canvas).color
+      if (Math.abs(width - (built.cols - 1) * PITCH) > PITCH || height > built.height + 120) {
+        built = pile(width, height)
+        start = performance.now()
       }
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(draw)
@@ -111,7 +109,10 @@ function SortingSheets() {
       raf = requestAnimationFrame(draw)
     }
     reduce.addEventListener('change', onReduce)
+    const scheme = matchMedia('(prefers-color-scheme: dark)')
+    scheme.addEventListener('change', size)
     return () => {
+      scheme.removeEventListener('change', size)
       reduce.removeEventListener('change', onReduce)
       observer.disconnect()
       cancelAnimationFrame(raf)
@@ -161,11 +162,16 @@ function Branch({ up }: { up?: boolean }) {
 
 function Flow() {
   return (
-    <div className="flex flex-col items-center" role="img" aria-label="AI から風土記を通して、議会・予算・決算・事業評価のデータに繋がる">
+    <div className="flex flex-col items-center" role="img" aria-label="Claude・ChatGPT・Gemini・Grok から風土記を通して、議会・予算・決算・事業評価のデータに繋がる">
       <ul className="grid w-full grid-cols-4 gap-3">
-        {AIS.map((a) => (
-          <li key={a} className="flex justify-center">
-            <span className="rounded-full border border-border bg-background px-2 py-1 text-sm text-muted-foreground sm:px-3">{a}</span>
+        {AI_MARKS.map((a) => (
+          <li key={a.name} className="flex justify-center">
+            <span className="grid size-12 place-items-center rounded-full border border-border bg-background text-foreground">
+              <svg viewBox="0 0 24 24" fillRule="evenodd" className="size-6 fill-current">
+                <title>{a.name}</title>
+                <path d={a.d} />
+              </svg>
+            </span>
           </li>
         ))}
       </ul>
@@ -191,7 +197,7 @@ function Flow() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <SortingSheets />
+      <FittingBlocks />
       <div className={`${WRAP} relative flex flex-col items-center gap-8 pt-16 pb-20 text-center md:pt-24 md:pb-28`}>
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
