@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CalendarXIcon, GaugeIcon, GiftIcon, TrendUpIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, GiftIcon, KeyIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Title } from '@/components/ui/title'
@@ -461,11 +461,11 @@ function CoverageMap({ towns }: LandingProps) {
 function Price() {
   const points = [
     [CalendarXIcon, 'サブスクなし', '月額の契約はいりません'],
-    [GaugeIcon, '使った分だけ', '使った量に応じてお支払い'],
+    [KeyIcon, '登録なし', 'アカウントを作らずに使えます'],
     [GiftIcon, 'ベータ版は無料', 'いまはすべて無料で使えます'],
   ] as const
   return (
-    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金</>}>
+    <Sec id="price" card title={<>サブスク不要<br />登録も料金も不要</>}>
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
@@ -577,23 +577,21 @@ function Apps() {
   const apps = [
     { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/', cover: <SankeyCover /> },
     { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/', cover: <TopicCover /> },
-    { name: '風土記 選挙', sub: '候補者と公約を、同じ項目で比べる。', cover: <Logo className="h-6 w-auto text-primary" /> },
   ]
   return (
     <Sec id="apps" card small title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
-      <ul className="grid w-full gap-4 text-left md:grid-cols-3">
+      <ul className="mx-auto grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
         {apps.map((a) => (
           <li key={a.name}>
-            <Card interactive={!!a.href} render={a.href ? <Link href={a.href} /> : undefined} className="h-full px-4">
+            <Card interactive render={<Link href={a.href} />} className="h-full px-4">
               <span className="flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted">
                 {a.cover}
               </span>
               <CardTitle className="flex items-center gap-2">
                 {a.name}
-                {a.href ? null : <span className="rounded-full border border-border px-2 py-1 text-xs font-normal text-muted-foreground">準備中</span>}
               </CardTitle>
               <p className="text-base text-muted-foreground">{a.sub}</p>
-              {a.href ? <span className="inline-flex items-center gap-1 text-sm text-primary">開く<ArrowRightIcon aria-hidden="true" className="size-4" /></span> : null}
+              <span className="inline-flex items-center gap-1 text-sm text-primary">開く<ArrowRightIcon aria-hidden="true" className="size-4" /></span>
             </Card>
           </li>
         ))}
