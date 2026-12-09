@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, CaretRightIcon, ChatsCircleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
@@ -504,18 +504,20 @@ function Coverage({ towns }: LandingProps) {
 
 function Connect() {
   const ways = [
-    ['MCP', 'Claude や ChatGPT に、MCP サーバーとして足す。', 'https://api.fudoki.dev/mcp'],
-    ['REST', '自分のコードから、同じ記録を JSON で。', 'GET https://api.fudoki.dev/v1/jurisdictions'],
+    ['MCP', 'Claude や ChatGPT に、MCP サーバーとして足す', `${DOCS}/mcp`],
+    ['REST', '自分のコードから、JSON で呼ぶ', `${DOCS}/rest`],
   ] as const
   return (
     <Sec id="connect" title="繋ぎ方は、2つ">
       <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
-        {ways.map(([name, sub, code]) => (
-          <div key={name} className="min-w-0 rounded-2xl border border-border bg-card px-6 py-6">
-            <Title size="h3" as="h3">{name}</Title>
-            <p className="mt-2 text-base text-muted-foreground">{sub}</p>
-            <code className="mt-4 block overflow-x-auto whitespace-nowrap rounded-lg bg-background px-3 py-2 font-mono text-sm">{code}</code>
-          </div>
+        {ways.map(([name, sub, href]) => (
+          <a key={name} href={href} className="group flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-border bg-card px-6 py-6 hover:border-primary">
+            <span className="min-w-0">
+              <Title size="h3" as="h3">{name}</Title>
+              <span className="mt-2 block text-base text-muted-foreground">{sub}</span>
+            </span>
+            <CaretRightIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground group-hover:text-primary" />
+          </a>
         ))}
       </div>
       <p className="text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
