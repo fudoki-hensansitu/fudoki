@@ -5,14 +5,19 @@ import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import prefectures from '../../packages/jurisdictions/prefectures.json'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
+const dev = process.argv.includes('dev')
 
 const shared = {
-  ai: { binding: 'AI' },
-  services: [
-    { binding: 'WEB', service: 'fudoki-api', entrypoint: 'Web' },
-    { binding: 'SOURCES', service: 'fudoki-api', entrypoint: 'SourcePages' },
-    { binding: 'SAMPLES', service: 'fudoki-samples' },
-  ],
+  ...(dev && process.env.DEV_WORKERS_AI !== 'true' ? {} : { ai: { binding: 'AI' } }),
+  ...(dev && process.env.DEV_LOCAL_SERVICES !== 'true'
+    ? {}
+    : {
+        services: [
+          { binding: 'WEB', service: 'fudoki-api', entrypoint: 'Web' },
+          { binding: 'SOURCES', service: 'fudoki-api', entrypoint: 'SourcePages' },
+          { binding: 'SAMPLES', service: 'fudoki-samples' },
+        ],
+      }),
   ratelimits: [
     { name: 'CHAT_RATE_LIMIT', namespace_id: '1002', simple: { limit: 10, period: 60 } },
     { name: 'VIEW_RATE_LIMIT', namespace_id: '1003', simple: { limit: 60, period: 60 } },
