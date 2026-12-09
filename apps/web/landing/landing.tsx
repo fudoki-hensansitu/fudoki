@@ -144,15 +144,15 @@ function Creature() {
 
 const LINE = 'bg-primary'
 
-function Branch({ up }: { up?: boolean }) {
+function Branch() {
   return (
-    <div aria-hidden="true" className={`flex w-full items-center ${up ? 'flex-col-reverse' : 'flex-col'}`}>
+    <div aria-hidden="true" className="flex w-full flex-col items-center">
       <span className={`h-5 w-0.5 ${LINE}`} />
       <div className="grid w-full grid-cols-4 gap-3">
         {NODES.map((_, i) => (
           <span key={i} className="relative h-5">
             <span className={`absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 ${LINE}`} />
-            <span className={`absolute h-0.5 ${LINE} ${up ? 'bottom-0' : 'top-0'} ${i === 0 ? 'left-1/2' : '-left-1.5'} ${i === NODES.length - 1 ? 'right-1/2' : '-right-1.5'}`} />
+            <span className={`absolute h-0.5 ${LINE} top-0 ${i === 0 ? 'left-1/2' : '-left-1.5'} ${i === NODES.length - 1 ? 'right-1/2' : '-right-1.5'}`} />
           </span>
         ))}
       </div>
@@ -163,9 +163,9 @@ function Branch({ up }: { up?: boolean }) {
 function Flow() {
   return (
     <div className="flex flex-col items-center" role="img" aria-label="Claude・ChatGPT・Gemini・Grok から風土記を通して、議会・予算・決算・事業評価のデータに繋がる">
-      <ul className="grid w-full grid-cols-4 gap-3">
+      <ul className="mb-3 flex justify-center gap-2">
         {AI_MARKS.map((a) => (
-          <li key={a.name} className="flex justify-center">
+          <li key={a.name}>
             <span className="grid size-12 place-items-center rounded-full border border-border bg-background text-foreground">
               <svg viewBox="0 0 24 24" fillRule="evenodd" className="size-6 fill-current">
                 <title>{a.name}</title>
@@ -175,7 +175,6 @@ function Flow() {
           </li>
         ))}
       </ul>
-      <Branch up />
       <Creature />
       <span className={`h-6 w-0.5 ${LINE}`} />
       <span className="rounded-full border-2 border-primary bg-background px-5 py-2">
