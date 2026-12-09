@@ -6,6 +6,7 @@ import { formatShare, type Drill, type RevenueDoc } from '../types'
 import { incomeFlowOf, type IncomeFlowData, type Node, type Tone } from './income-flow-data'
 import { Amt } from './amount'
 import { titleVariants } from '@/components/ui/title'
+import { Card, CardContent } from '@/components/ui/card'
 
 const BAR = 8
 const LEAD = 13
@@ -130,21 +131,23 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
 function Stat({ tone, word, sub, yen, per }: { tone: 'in' | 'out'; word: string; sub: string; yen: number; per: { label: string; yen: number } | null }) {
   const big = cn(titleVariants({ size: 'h1' }), 'block leading-tight', tone === 'in' ? 'text-(--kincha-ink)' : 'text-primary')
   return (
-    <div className="min-w-0 rounded-2xl border bg-background px-4 py-4 sm:px-5 sm:py-4">
-      <p className="text-sm text-muted-foreground">{word}</p>
-      <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-1">
-        <span className="flex flex-col">
-          <span className="text-xs text-muted-foreground">{sub}</span>
-          <Amt yen={yen} className={big} />
-        </span>
-        {per ? (
+    <Card className="min-w-0">
+      <CardContent className="sm:px-5">
+        <p className="text-sm text-muted-foreground">{word}</p>
+        <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-1">
           <span className="flex flex-col">
-            <span className="text-xs text-muted-foreground">{per.label}</span>
-            <Amt yen={per.yen} className={big} />
+            <span className="text-xs text-muted-foreground">{sub}</span>
+            <Amt yen={yen} className={big} />
           </span>
-        ) : null}
-      </div>
-    </div>
+          {per ? (
+            <span className="flex flex-col">
+              <span className="text-xs text-muted-foreground">{per.label}</span>
+              <Amt yen={per.yen} className={big} />
+            </span>
+          ) : null}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

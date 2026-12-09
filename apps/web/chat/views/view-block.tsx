@@ -2,6 +2,7 @@ import * as React from 'react'
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Title } from '@/components/ui/title'
+import { Card, CardContent } from '@/components/ui/card'
 import { Link } from '../../nav/link'
 import { FinanceSections } from '../../jurisdiction/app/finance'
 import { IncomeFlowBody } from '../../jurisdiction/app/income-flow'
@@ -105,8 +106,10 @@ export default function ViewBlock({ output, onShown }: { output: unknown; onShow
   }, [view, onShown])
   if (!view) return null
   return (
-    <div className="flex w-full flex-col gap-3 rounded-2xl border bg-background p-4">
-      {view.kind === 'money_flow' ? <MoneyFlowView data={view.data} /> : view.kind === 'local_finance' ? <LocalFinanceView data={view.data} /> : <ExpenditureTableView data={view.data} />}
-    </div>
+    <Card className="w-full">
+      <CardContent className="flex flex-col gap-3">
+        {view.kind === 'money_flow' ? <MoneyFlowView data={view.data} /> : view.kind === 'local_finance' ? <LocalFinanceView data={view.data} /> : <ExpenditureTableView data={view.data} />}
+      </CardContent>
+    </Card>
   )
 }

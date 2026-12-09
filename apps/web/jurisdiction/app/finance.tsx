@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { reiwa, type LocalFinance, type Population } from '../types'
 import { Amt, yenParts } from './amount'
 import { Title, titleVariants } from '@/components/ui/title'
+import { Card, CardContent } from '@/components/ui/card'
 
 const YEARS = 5
 const r = (y: number) => `R${y - 2018}`
@@ -132,11 +133,13 @@ function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows
 
 function Tile({ label, yen, sub, on }: { label: string; yen: number; sub?: string; on?: boolean }) {
   return (
-    <div data-on={on || undefined} className="flex flex-col gap-1 rounded-2xl border bg-background px-3 py-3 data-on:border-primary data-on:bg-accent">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <Amt yen={yen} className={on ? cn(titleVariants({ size: 'h1' }), 'text-primary') : titleVariants({ size: 'h3' })} />
-      {sub ? <span className="text-xs text-muted-foreground">{sub}</span> : null}
-    </div>
+    <Card size="sm" data-on={on || undefined} className="data-on:border-primary data-on:bg-accent">
+      <CardContent className="flex flex-col gap-1">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        <Amt yen={yen} className={on ? cn(titleVariants({ size: 'h1' }), 'text-primary') : titleVariants({ size: 'h3' })} />
+        {sub ? <span className="text-xs text-muted-foreground">{sub}</span> : null}
+      </CardContent>
+    </Card>
   )
 }
 
@@ -196,19 +199,18 @@ export function FinanceSections({ finance, year, population, prefecture, section
   const people = population && Number(population.asOf.slice(0, 4)) - at.year <= 2 ? population.people : null
   const rows = upTo.slice(-YEARS)
   const tag = <Tag>{reiwa(at.year)} 決算 · 普通会計 · 総務省</Tag>
-  const card = 'rounded-2xl border bg-background p-5'
   return (
     <>
       {show('debt') && at.localBondBalance != null ? (
         <section>
           <Head title={at.fundBalance != null ? '借金と貯金' : '借金'} tag={tag} />
-          <div className={card}><DebtAndFunds at={at} rows={rows} people={people} prefecture={prefecture} /></div>
+          <Card className="p-5"><DebtAndFunds at={at} rows={rows} people={people} prefecture={prefecture} /></Card>
         </section>
       ) : null}
       {show('free') && freeOf(at) != null ? (
         <section>
           <Head title="事業に回ったお金" tag={tag} />
-          <div className={card}><FreeMoney at={at} rows={rows} people={people} /></div>
+          <Card className="p-5"><FreeMoney at={at} rows={rows} people={people} /></Card>
         </section>
       ) : null}
     </>
