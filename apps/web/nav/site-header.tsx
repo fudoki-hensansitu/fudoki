@@ -176,7 +176,7 @@ export function SiteHeader() {
   const home = path === '/api'
   return (
     <header
-      data-hidden={hidden || undefined}
+      data-hidden={(!home && hidden) || undefined}
       onFocus={() => setHidden(false)}
       className="site-header glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
     >
