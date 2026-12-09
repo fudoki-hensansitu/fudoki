@@ -139,7 +139,7 @@ function FittingBlocks() {
 
 function Creature() {
   const u = [
-    ['fill-kincha', 49, 0, 14, 7],
+    ['fill-shu', 49, 0, 14, 7],
     ['fill-primary', 49, 7, 14, 14],
     ['fill-primary', 14, 21, 84, 56],
     ['fill-primary', 0, 49, 14, 14],
