@@ -362,9 +362,9 @@ function useBuild() {
       pair.appendChild(ghost)
       ghosts.push(ghost)
       ghost.getBoundingClientRect()
-      ghost.style.transition = `transform 600ms ${SNAP}`
+      ghost.style.transition = `transform 500ms ${SNAP}`
       ghost.style.transform = 'none'
-      wait(600, () => {
+      wait(500, () => {
         ghost.remove()
         target.style.transition = 'none'
         target.style.opacity = '1'
@@ -381,12 +381,12 @@ function useBuild() {
         if (!target) continue
         if (!source) {
           wait(at, () => drop(target))
-          at += 450
+          at += 350
           continue
         }
         wait(at, () => source.setAttribute('data-on', ''))
-        wait(at + 300, () => fly(pair, source, target))
-        at += 1150
+        wait(at + 250, () => fly(pair, source, target))
+        at += 900
       }
       wait(at + 100, () => pair.querySelectorAll<HTMLElement>('[data-tail]').forEach(drop))
     }
@@ -466,10 +466,12 @@ function BeforeAfter() {
         before={
           <Pdf className="max-h-64 md:h-0 md:max-h-none md:min-h-full">
             <div className="space-y-2 px-4 py-4 text-base leading-relaxed text-muted-foreground">
-              <p data-l={0} className={HIT}>令和 ８年 ９月 定例会 10月20日-05号</p>
+              <p>
+                <span data-l={0} className={HIT}>世田谷区議会</span>　<span data-l={1} className={HIT}>令和 ８年 ９月 定例会</span>　<span data-l={2} className={HIT}>10月20日</span>-05号
+              </p>
               {COUNCIL.map(([who, said], i) => (
-                <p key={i} data-l={i < 3 ? i + 1 : undefined} className={i < 3 ? HIT : undefined}>
-                  {who}　{said}
+                <p key={i}>
+                  <span data-l={i < 3 ? 4 + i * 3 : undefined} className={i < 3 ? HIT : undefined}>{who}</span>　<span data-l={i < 3 ? 5 + i * 3 : undefined} className={i < 3 ? HIT : undefined}>{said}</span>
                 </p>
               ))}
             </div>
@@ -477,18 +479,16 @@ function BeforeAfter() {
         }
         after={
           <Data source="世田谷区議会 会議録 10月20日-05号">
-            <div data-r={0} className={HIT}>
-              <Row k="議会" v="世田谷区議会" />
-              <Row k="会議" v="本会議" />
-              <Row k="日付" v="2026-10-20" />
-            </div>
+            <Row i={0} k="議会" v="世田谷区議会" />
+            <Row i={1} k="会議" v="9月定例会" />
+            <Row i={2} k="日付" v="2026-10-20" />
             <ol className="mt-3 space-y-1">
               {COUNCIL.slice(0, 3).map(([who, said], i) => (
-                <li key={i} data-r={i + 1} className={cn('flex gap-3', i === 0 && 'border-t border-border pt-3', HIT)}>
+                <li key={i} data-r={3 + i * 3} className={cn('flex gap-3', i === 0 && 'border-t border-border pt-3')}>
                   <span className="text-xs text-muted-foreground">#{i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block text-xs text-muted-foreground">{who}</span>
-                    {said}
+                    <span data-r={4 + i * 3} className={cn('block w-fit text-xs text-muted-foreground', HIT)}>{who}</span>
+                    <span data-r={5 + i * 3} className={cn('block', HIT)}>{said}</span>
                   </span>
                 </li>
               ))}
@@ -501,7 +501,7 @@ function BeforeAfter() {
         label="予算・決算"
         before={
           <Pdf>
-            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
+            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
           </Pdf>
         }
         after={
@@ -511,13 +511,11 @@ function BeforeAfter() {
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">補正後</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">決算</span>
             </p>
-            <div data-r={1}>
-              <Row k="款" v="民生費" />
-              <Row k="項" v="児童福祉費" />
-              <Row k="目" v="子育て応援費" />
-            </div>
-            <Row i={2} k="事業" v={<><span className="block w-fit">子どもすこやか医療費助成事業</span><span data-r={3} className={cn('mt-1 block w-fit font-semibold', HIT)}>22億3,500万円</span></>} />
-            <Row i={4} k="所管" v="子育て応援課" />
+            <Row i={1} k="款" v="民生費" />
+            <Row i={2} k="項" v="児童福祉費" />
+            <Row i={3} k="目" v="子育て応援費" />
+            <Row i={4} k="事業" v={<><span className="block w-fit">子どもすこやか医療費助成事業</span><span data-r={5} className={cn('mt-1 block w-fit font-semibold', HIT)}>22億3,500万円</span></>} />
+            <Row i={6} k="所管" v="子育て応援課" />
           </Data>
         }
       />
@@ -526,20 +524,20 @@ function BeforeAfter() {
         label="事業評価"
         before={
           <Pdf>
-            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
+            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], null, [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
           </Pdf>
         }
         after={
           <Data source="品川区 事務事業評価シート PDF 278頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/173/20240222105532_36.pdf#page=278">
-            <p data-r={0} className={cn('mb-3 flex flex-wrap items-baseline justify-between gap-2', HIT)}>
-              <span className="font-medium">居宅介護福祉用具費</span>
-              <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
+            <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <span data-r={0} className={cn('font-medium', HIT)}>居宅介護福祉用具費</span>
+              <span data-r={1} className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
             </p>
-            <Row wide i={1} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
-            <Row wide i={2} k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
+            <Row wide i={2} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
+            <Row wide i={3} k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
             <p className="mt-2 flex gap-3 text-xs text-muted-foreground">
-              <span data-r={3} className={HIT}>執行率 89%</span>
-              <span data-r={4} className={HIT}>所管 高齢者福祉課</span>
+              <span data-r={4} className={HIT}>執行率 89%</span>
+              <span data-r={5} className={HIT}>所管 高齢者福祉課</span>
             </p>
           </Data>
         }
