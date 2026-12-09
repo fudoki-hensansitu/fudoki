@@ -5,6 +5,7 @@
 @source "../nav";
 @source "../jurisdiction";
 @source "../home";
+@source "../landing";
 @source "../pages";
 
 @layer base {
@@ -65,3 +66,8 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fv-fall { animation: 1.1s cubic-bezier(0.45, 0, 0.75, 1) both fudoki-fall; }
+}
+@keyframes fudoki-fall { from { transform: translateY(-900px); } }

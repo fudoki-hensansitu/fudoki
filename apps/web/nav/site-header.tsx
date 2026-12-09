@@ -12,7 +12,7 @@ import { TownPalette } from './town-palette'
 import { onPageScroll, pageScroller, pageScrollY } from './page-scroll'
 import { useMyTown } from '../home/towns'
 
-const DOCS = 'https://docs.fudoki.dev'
+import { DOCS, START } from './links'
 const MCP = `${DOCS}/mcp`
 const GITHUB = 'https://github.com/fudoki-hensansitu/fudoki'
 const X = 'https://x.com/fudokijp'
@@ -98,14 +98,18 @@ function TownSearch() {
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 
-function WideActions({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) {
+function WideActions({ theme, onPick, home }: { theme: Theme; onPick: (t: Theme) => void; home: boolean }) {
   return (
     <div className="hidden items-center gap-1 md:flex">
-      <Separator orientation="vertical" className="mx-2 data-vertical:h-5 data-vertical:self-center" />
-      <Button variant="ghost" size="lg" nativeButton={false} render={<a href={MCP} {...EXTERNAL} />} className="text-muted-foreground">
-        <PlugIcon aria-hidden="true" />
-        MCP
-      </Button>
+      {home ? null : (
+        <>
+          <Separator orientation="vertical" className="mx-2 data-vertical:h-5 data-vertical:self-center" />
+          <Button variant="ghost" size="lg" nativeButton={false} render={<a href={MCP} {...EXTERNAL} />} className="text-muted-foreground">
+            <PlugIcon aria-hidden="true" />
+            MCP
+          </Button>
+        </>
+      )}
       <Button variant="ghost" size="lg" nativeButton={false} render={<a href={FEEDBACK} {...EXTERNAL} />} className="text-muted-foreground">
         <ChatIcon aria-hidden="true" />
         フィードバック
@@ -133,9 +137,9 @@ function WideActions({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => vo
   )
 }
 
-function NarrowMenu({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) {
+function NarrowMenu({ theme, onPick, home }: { theme: Theme; onPick: (t: Theme) => void; home: boolean }) {
   const links = [
-    { href: MCP, label: 'MCP', icon: <PlugIcon /> },
+    ...(home ? [] : [{ href: MCP, label: 'MCP', icon: <PlugIcon /> }]),
     { href: FEEDBACK, label: 'フィードバック', icon: <ChatIcon /> },
     ...(X ? [{ href: X, label: 'X', icon: <XLogoIcon /> }] : []),
     { href: GITHUB, label: 'GitHub', icon: <GithubLogoIcon /> },
@@ -168,6 +172,8 @@ export function SiteHeader() {
   const { hidden, setHidden } = useHideOnScroll()
   const [theme, pickTheme] = useTheme()
   const { town } = useMyTown()
+  const { path } = useRouter()
+  const home = path === '/'
   return (
     <header
       data-hidden={hidden || undefined}
@@ -175,13 +181,18 @@ export function SiteHeader() {
       className="site-header glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
     >
       <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-4">
-        <Link href={town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
+        <Link href={!home && town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
           <Logo className="block h-7 w-auto text-primary" />
         </Link>
         <div className="-me-2 flex min-w-0 flex-1 items-center justify-end gap-1">
-          <TownSearch />
-          <WideActions theme={theme} onPick={pickTheme} />
-          <NarrowMenu theme={theme} onPick={pickTheme} />
+          {home ? null : <TownSearch />}
+          <WideActions theme={theme} onPick={pickTheme} home={home} />
+          {home ? (
+            <Button size="lg" nativeButton={false} render={<a href={START} />} className="ms-2 rounded-full px-4">
+              はじめる
+            </Button>
+          ) : null}
+          <NarrowMenu theme={theme} onPick={pickTheme} home={home} />
         </div>
       </div>
       <Separator />

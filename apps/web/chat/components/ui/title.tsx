@@ -10,12 +10,14 @@ const titleVariants = cva("font-semibold", {
       h3: "text-xl leading-snug",
       headline: "text-base",
       display: "text-[40px] leading-none sm:text-5xl",
+      hero: "text-(length:--text-display) leading-(--line-height-display) tracking-[0.02em]",
+      section: "text-(length:--text-h2) leading-(--line-height-heading) tracking-[0.02em]",
     },
   },
   defaultVariants: { size: "h2" },
 })
 
-const TAG = { h1: "h1", h2: "h2", h3: "h3", headline: "h4", display: "p" } as const
+const TAG = { h1: "h1", h2: "h2", h3: "h3", headline: "h4", display: "p", hero: "h1", section: "h2" } as const
 
 type TitleProps = React.ComponentProps<"h2"> &
   VariantProps<typeof titleVariants> & {

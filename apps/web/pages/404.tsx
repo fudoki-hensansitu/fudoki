@@ -22,7 +22,7 @@ export default function NotFound() {
         <EmptyContent className="max-w-sm gap-3">
           <Button size="lg" className="px-4" nativeButton={false} render={<Link href="/" />}>
             <HouseIcon data-icon="inline-start" aria-hidden="true" />
-            ホームへ
+            トップへ
           </Button>
           <OtherTowns className="w-full" />
         </EmptyContent>

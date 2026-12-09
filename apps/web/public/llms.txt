@@ -13,5 +13,6 @@
 
 ## Pages
 
-- [ホーム](https://fudoki.dev/): まちを選んで、そのまちで何が決まり、何が始まるかを見る
+- [トップ](https://fudoki.dev/): 自治体のデータを AI に繋ぐ入口。MCP と REST の繋ぎ方と、風土記のアプリ
+- [まちを選ぶ](https://fudoki.dev/towns): まちを選んで、そのまちで何が決まり、何が始まるかを見る
 - [sitemap](https://fudoki.dev/sitemap.xml)

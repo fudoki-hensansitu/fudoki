@@ -35,6 +35,7 @@ export default defineConfig({
   routing: {
     revalidate: {
       '/': 3600,
+      '/towns': 3600,
       ...Object.fromEntries(Object.values(prefectures.slugs).flatMap((slug) => [[`/${slug}`, 3600], [`/${slug}/*`, 3600]])),
       '/data/compare-map.json': 3600,
       '/sitemap.xml': 3600,
@@ -45,7 +46,8 @@ export default defineConfig({
     },
     revalidateQueryAllowlist: {
       ...Object.fromEntries(Object.values(prefectures.slugs).map((slug) => [`/${slug}/*`, ['account']])),
-      '/': ['town', 'year'],
+      '/': ['town'],
+      '/towns': ['town', 'year'],
       '/jurisdictions/*/receipt.png': ['year'],
     },
   },
