@@ -262,10 +262,6 @@ function Sec({ id, title, sub, card, children }: { id?: string; title: React.Rea
   )
 }
 
-function Pdf({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div data-pdf className={cn('h-full overflow-hidden rounded-2xl border border-border bg-background', className)}>{children}</div>
-}
-
 type Box = readonly [number, number, number, number]
 
 const HIT = 'rounded-sm outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-300 data-on:outline-primary'
@@ -340,11 +336,6 @@ function useBuild() {
       const box = pair.getBoundingClientRect()
       const from = source.getBoundingClientRect()
       const to = target.getBoundingClientRect()
-      const frame = source.closest('[data-pdf]')?.getBoundingClientRect()
-      if (frame && (from.top < frame.top || from.bottom > frame.bottom)) {
-        source.removeAttribute('data-on')
-        return drop(target)
-      }
       const ghost = target.cloneNode(true) as HTMLElement
       for (const el of [ghost, ...ghost.querySelectorAll('[data-r],[data-on]')]) {
         el.removeAttribute('data-r')
@@ -454,7 +445,6 @@ const COUNCIL = [
   ['石川ナオミ議長', 'ただいまから本日の会議を開きます。'],
   ['石川ナオミ議長', '直ちに日程に入ります。'],
   ['石川ナオミ議長', '本五件に関し、決算特別委員長の報告を求めます。'],
-  ['決算特別委員長（坂口賢一議員）', 'ただいま上程になりました認定第一号から認定第五号に至る五件につきまして、決算特別委員会での七日間にわたる審査の経過とその結果について御報告いたします。最初に、総括質疑について申し上げます。ここではまず、訪日外国人の民泊利用に伴う住民トラブルの増加を受け、都内自治体が一斉に規制強化に踏み出す中、事業者の実態調査も不十分なまま、拙速に住居専用地域での営業日数を百八十日まで緩和する条例素案を公表した区の姿勢に疑念が示されました。'],
 ] as const
 
 function BeforeAfter() {
@@ -469,18 +459,9 @@ function BeforeAfter() {
         icons={[ChatsCircleIcon]}
         label="議会"
         before={
-          <Pdf className="max-h-64 md:h-0 md:max-h-none md:min-h-full">
-            <div className="space-y-2 px-4 py-4 text-base leading-relaxed text-muted-foreground">
-              <p>
-                <span data-l={0} className={HIT}>世田谷区議会</span>　<span data-l={1} className={HIT}>令和 ８年 ９月 定例会</span>　<span data-l={2} className={HIT}>10月20日</span>-05号
-              </p>
-              {COUNCIL.map(([who, said], i) => (
-                <p key={i}>
-                  <span data-l={i < 3 ? 4 + i * 3 : undefined} className={i < 3 ? HIT : undefined}>{who}</span>　<span data-l={i < 3 ? 5 + i * 3 : undefined} className={i < 3 ? HIT : undefined}>{said}</span>
-                </p>
-              ))}
-            </div>
-          </Pdf>
+          <div className="flex items-center">
+            <Scan className="w-full" src="/landing/council.webp" width={672} height={496} alt="世田谷区議会 令和8年9月定例会 10月20日の会議録の頁。見出しのあとに、石川ナオミ議長の発言が3つ並ぶ" spots={[[0.7, 13.1, 16.1, 4.4], [0.7, 2.2, 33.5, 4.4], [0.7, 18.5, 12.9, 4.6], null, [0.7, 38.3, 23.4, 4.4], [26.2, 38.3, 41.8, 4.4], null, [0.7, 52.4, 23.4, 4.4], [26.0, 52.4, 26.8, 4.4], null, [0.7, 89.5, 23.4, 4.4], [26.0, 89.5, 57.1, 4.4]]} />
+          </div>
         }
         after={
           <Data source="世田谷区議会 会議録 10月20日-05号">
@@ -489,7 +470,7 @@ function BeforeAfter() {
             <Row i={2} k="日付" v="2026-10-20" />
             <Separator className="my-3" />
             <ol className="space-y-1">
-              {COUNCIL.slice(0, 3).map(([who, said], i) => (
+              {COUNCIL.map(([who, said], i) => (
                 <li key={i} data-r={3 + i * 3} className="flex gap-3">
                   <span className="text-xs text-muted-foreground">#{i + 1}</span>
                   <span className="min-w-0">
@@ -506,8 +487,8 @@ function BeforeAfter() {
         icons={[WalletIcon, ReceiptIcon]}
         label="予算・決算"
         before={
-          <div className="flex items-center justify-center">
-            <Scan className="w-full max-w-sm" src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
+          <div className="flex items-center">
+            <Scan className="w-full" src="/landing/budget.webp" width={992} height={632} alt="品川区 令和7年度予算 事項別明細書の見開き268・269頁。左に3款 民生費・2項 児童福祉費・3目 子育て応援費の予算額、右の説明に子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[[7.9, 8.4, 4.9, 2.4], [2.8, 1.6, 6.5, 2.5], [4.2, 3.8, 8.2, 2.5], [3.0, 14.1, 4.4, 4.9], [68.8, 49.4, 12.0, 2.5], [94.1, 49.4, 4.0, 2.5], [80.9, 49.4, 5.7, 2.5]]} />
           </div>
         }
         after={
