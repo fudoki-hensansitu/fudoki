@@ -797,7 +797,7 @@ function Apps() {
       <ul className="mx-auto grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
         {apps.map((a) => (
           <li key={a.name}>
-            <Card interactive render={<Link href={a.href} />} className="h-full px-4">
+            <Card interactive render={<Link href={a.href} />} className="h-full px-4 hover:border-border hover:bg-background">
               <span className="flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted">
                 {a.cover}
               </span>
