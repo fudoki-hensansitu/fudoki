@@ -9,7 +9,9 @@ RULES = ('role_paren_name', 'name_space_role', 'name_role', 'role_only')
 
 ROLE_NOTE = re.compile(r'(参事|兼務|心得|事務取扱|取扱|代理|担当|事務代理)$')
 ROLE_TAIL = re.compile(r'(長|参事|監|官|理事|主幹|幹事|書記|委員)$')
+ROLE_END = re.compile(r'(長|参事|主事|監|官|理事|主幹|幹事|書記|委員|管理者|代理者|参考人|公述人|担当課)$')
 HONORIFIC = re.compile(r'(君|さん|議員)$')
+NOT_NAME = re.compile(r'議会|委員|監査|事務|福祉|総務|教育')
 MAX_NAME = 10
 
 
@@ -18,6 +20,7 @@ class Speakers:
     plenary: tuple[str, ...]
     committee: tuple[str, ...]
     roles: tuple[str, ...] = ()
+    head: bool = True
 
     def __post_init__(self) -> None:
         for rule in (*self.plenary, *self.committee):
@@ -37,6 +40,8 @@ def squeeze(text: str) -> str:
 
 
 def unwrap(label: str) -> str:
+    if m := re.fullmatch(r'（([^（）]+)）(（[^（）]+）)', label):
+        return m.group(1) + m.group(2)
     m = re.fullmatch(r'（([^（）]+)）', label)
     return m.group(1) if m else label
 
@@ -62,17 +67,19 @@ def name_role(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str
     text = unwrap(label)
     m = re.fullmatch(r'(.+?)((?:（[^（）]+）)*)', text)
     head, note = (m.group(1), m.group(2)) if m else (text, '')
-    if note and not all(ROLE_NOTE.search(n) for n in re.findall(r'（([^（）]+)）', note)):
-        return None
+    noted = all(ROLE_NOTE.search(n) for n in re.findall(r'（([^（）]+)）', note))
     for n in range(1, min(MAX_NAME, len(head) - 2) + 1):
         role = head[n:]
-        if note and role + note in roles or role in roles:
-            return role + note, head[:n]
+        if note and role + note in roles or noted and role in roles:
+            return None if NOT_NAME.search(head[:n]) else (role + note, head[:n])
     return None
 
 
 def role_only(label: str, printed: str, roles: frozenset[str]) -> tuple[str, str | None] | None:
-    return unwrap(label), None
+    role = unwrap(label)
+    if m := re.fullmatch(r'(.+)副区長', role):
+        return '副区長', m.group(1)
+    return (role, None) if ROLE_END.search(re.sub(r'(（[^（）]*）|［[^［］]*］)+$', '', role)) else None
 
 
 SPLITTERS: dict[str, Callable[[str, str, frozenset[str]], tuple[str, str | None] | None]] = {
@@ -111,19 +118,22 @@ def assign(speakers: Speakers, meetings: list[tuple[str, set[str], list]], known
     bounded: set[str] = set()
     head: set[str] = set()
     for kind, roles, speeches in meetings:
-        head |= roles
+        head |= roles if speakers.head else set()
         rules = list(itertools.takewhile(lambda r: r in BOUNDED, speakers.rules_for(kind)))
         for s in speeches:
             if s.speaker_kind == 'official' and (found := split(s.speaker_label, s.printed, rules, frozenset())):
                 bounded.add(found[1])
     vocabulary = role_vocabulary(speakers.roles, known, bounded, head)
+    certain = {*speakers.roles, *known, *bounded}
     unmatched = []
     for kind, _, speeches in meetings:
         for s in speeches:
             s.speaker_role = s.speaker_name = None
             if s.speaker_kind != 'official':
                 continue
-            if found := split(s.speaker_label, s.printed, speakers.rules_for(kind), vocabulary):
+            if 'name_role' in speakers.rules_for(kind) and unwrap(s.speaker_label) in certain:
+                s.speaker_role = unwrap(s.speaker_label)
+            elif found := split(s.speaker_label, s.printed, speakers.rules_for(kind), vocabulary):
                 s.speaker_role, s.speaker_name = found[1], found[2]
             else:
                 unmatched.append(s)
