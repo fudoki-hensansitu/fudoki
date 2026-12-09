@@ -144,7 +144,7 @@ function TickMenu({ items, current, onPick, side, label, className, children }: 
   return (
     <Tooltip>
       <TooltipTrigger render={<div role="group" aria-label={label} className={className} />}>{children}</TooltipTrigger>
-      <TooltipContent side={side} sideOffset={6} className="block max-h-[min(60vh,420px)] w-60 overflow-y-auto rounded-xl p-2 shadow-lg">
+      <TooltipContent side={side} sideOffset={6} className="block max-h-[min(60vh,420px)] w-60 overflow-y-auto rounded-lg p-2 shadow-lg">
         <ul className="grid gap-px">
           {items.map((item, i) => (
             <li key={item.key}>
@@ -409,7 +409,7 @@ export function Flow({ flows: given, revenue: revenueGiven, total: year, classNa
   const sum = flows.reduce((s, f) => s + Math.max(0, f.kan.yen), 0) + revenueTotal || 1
   return (
     <SetsuClick.Provider value={onSetsu}>
-    <div ref={root} className={cn('flex min-w-0 scroll-mt-[122px] flex-col rounded-[20px] border bg-background @4xl:scroll-mt-[77px]', !natural && 'h-[calc(100svh-61px-53px-1.5rem)] min-h-[480px] @4xl:h-[calc(100svh-61px-2rem)]', bare && 'rounded-none border-0', className)}>
+    <div ref={root} className={cn('flex min-w-0 scroll-mt-[122px] flex-col rounded-2xl border bg-background @4xl:scroll-mt-[77px]', !natural && 'h-[calc(100svh-61px-53px-1.5rem)] min-h-[480px] @4xl:h-[calc(100svh-61px-2rem)]', bare && 'rounded-none border-0', className)}>
       <div className={cn('shrink-0', bare ? 'pt-1' : 'px-5 pt-5 sm:px-6')}>
         <div className="flex min-h-9 items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-x-3" aria-live="polite">
@@ -496,7 +496,7 @@ export function Flow({ flows: given, revenue: revenueGiven, total: year, classNa
           onScroll={onScroll}
           onKeyDown={onKey}
           style={natural ? { height: trackHeight } : undefined}
-          className={cn('flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth rounded-b-[20px] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-scrollbar]:hidden', natural ? 'items-start transition-[height] duration-300' : 'h-full')}
+          className={cn('flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth rounded-b-2xl [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-scrollbar]:hidden', natural ? 'items-start transition-[height] duration-300' : 'h-full')}
         >
           {revenueOrder.map((f, i) => drawsPanel(i)
             ? <KanPanel key={`in-${f.kan.id}`} drill={f} loading={false} levels={levels} natural={natural} shown={pos === i} pos={i} style={INCOMING} noSetsu={!hasSetsu(f)} mirror />

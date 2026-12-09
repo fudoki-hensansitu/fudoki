@@ -134,7 +134,7 @@ function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows
 
 function Tile({ label, yen, sub, on }: { label: string; yen: number; sub?: string; on?: boolean }) {
   return (
-    <div data-on={on || undefined} className="flex flex-col gap-1 rounded-xl border bg-background px-3 py-3 data-on:border-primary data-on:bg-accent">
+    <div data-on={on || undefined} className="flex flex-col gap-1 rounded-2xl border bg-background px-3 py-3 data-on:border-primary data-on:bg-accent">
       <span className="text-sm text-muted-foreground">{label}</span>
       <Amt yen={yen} className={on ? cn(titleVariants({ size: 'h1' }), 'text-primary') : titleVariants({ size: 'h3' })} />
       {sub ? <span className="text-xs text-muted-foreground">{sub}</span> : null}
@@ -224,7 +224,7 @@ function OtherNumbers({ at, rows, prefecture }: { at: LocalFinance; rows: LocalF
       <>
         <div className={cn('grid grid-cols-2 gap-2', !prefecture && '@3xl:grid-cols-4')}>
           {kenzen.map(([name, v, means]) => (
-            <div key={name} className="flex flex-col gap-1 rounded-xl border bg-background p-3">
+            <div key={name} className="flex flex-col gap-1 rounded-2xl border bg-background p-3">
               <span className={cn(titleVariants({ size: 'h3' }), 'font-normal tabular-nums text-foreground')}>{ratio(v)}</span>
               <span className="text-sm font-medium text-foreground">{name}</span>
               <span className="text-xs leading-normal">{means}</span>

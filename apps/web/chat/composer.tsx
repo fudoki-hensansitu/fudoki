@@ -53,8 +53,8 @@ export function Composer({
         <InputGroup
           data-disabled={disabled || undefined}
           className={cn(
-            'min-h-14 rounded-[28px] bg-background shadow-[var(--shadow-pill)] has-disabled:bg-background has-disabled:opacity-100 data-disabled:opacity-50 dark:bg-card dark:has-disabled:bg-card',
-            compact ? undefined : 'sm:min-h-18 sm:rounded-[36px]',
+            'min-h-14 rounded-3xl bg-background shadow-[var(--shadow-pill)] has-disabled:bg-background has-disabled:opacity-100 data-disabled:opacity-50 dark:bg-card dark:has-disabled:bg-card',
+            compact ? undefined : 'sm:min-h-18',
           )}
         >
           <InputGroupTextarea

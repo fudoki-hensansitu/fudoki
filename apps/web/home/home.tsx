@@ -25,7 +25,7 @@ export interface HomeProps {
 }
 
 function Loading() {
-  return <Skeleton className="h-52 rounded-[24px]" aria-busy="true" />
+  return <Skeleton className="h-52 rounded-3xl" aria-busy="true" />
 }
 
 function FeaturedTowns({ featured, townListLoaded }: { featured: Featured[]; townListLoaded: boolean }) {

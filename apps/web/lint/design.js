@@ -5,6 +5,10 @@ const EDGE_L = String.raw`(?<![\w-])`
 const EDGE_R = String.raw`(?![\w-])`
 const SPACE = String.raw`-?(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy])`
 
+const SIDE = '(?:-(?:[trblse]|tl|tr|bl|br|ss|se|es|ee))?'
+const RADIUS = new RegExp(`${EDGE_L}!?rounded(?:-[a-z0-9]+)*(?:-\\[[^\\]\\s]*\\]|-\\([^)\\s]*\\))?!?(?=[\\s'"\`]|$)`, 'g')
+const RADIUS_TOKEN = new RegExp(`^!?rounded${SIDE}-(?:none|sm|lg|2xl|3xl|full)!?$`)
+
 const PATTERNS = {
   'color-literal': {
     pattern: /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(/,
@@ -26,17 +30,21 @@ const PATTERNS = {
     pattern: new RegExp(`${EDGE_L}text-(?:\\[(?![\\d.]+em\\]|max\\([\\d.]+em,[\\d.]+px\\)\\])[^\\]\\s]+\\]|lg|[2-9]?xl)${EDGE_R}`),
     message: '文字の大きさが DESIGN.md の段から外れている。本文は text-xs・text-sm・text-base、それより大きい文字（見出し・金額）は Title か titleVariants にする（単位を小さく添える em は可）',
   },
+  radius: {
+    find: (text) => [...text.matchAll(RADIUS)].map((m) => m[0]).find((c) => !RADIUS_TOKEN.test(c)),
+    message: '角丸が DESIGN.md の token から外れている。rounded-sm（4px）・rounded-lg（8px）・rounded-2xl（16px、札）・rounded-3xl（24px、シート）・rounded-full（ピル）・rounded-none のどれかにする',
+  },
   'font-weight': {
     pattern: new RegExp(`${EDGE_L}font-(?:bold|extrabold|black)${EDGE_R}`),
     message: '太さが 600 を超えている。データの面は 400〜600（DESIGN.md）',
   },
 }
 
-const rule = ({ pattern, message }) => ({
+const rule = ({ pattern, find = (text) => pattern.exec(text)?.[0], message }) => ({
   create(context) {
     const check = (node, text) => {
-      const match = typeof text === 'string' ? pattern.exec(text) : null
-      if (match) context.report({ node, message: `${message}: ${match[0]}` })
+      const match = typeof text === 'string' ? find(text) : undefined
+      if (match) context.report({ node, message: `${message}: ${match}` })
     }
     return {
       Literal: (node) => check(node, node.value),
@@ -77,7 +85,43 @@ const bodyText = {
   },
 }
 
+const BRAND = new RegExp(`${EDGE_L}bg-brand${EDGE_R}`)
+const brandSurface = {
+  create(context) {
+    let seen = 0
+    return {
+      JSXOpeningElement(node) {
+        const attr = node.attributes.find((a) => a.type === 'JSXAttribute' && a.name.name === 'className')
+        const text = attr ? classText(attr) : null
+        if (text && BRAND.test(text) && ++seen > 1) context.report({ node: attr, message: '緑の地（bg-brand）は主張したい面にだけ敷き、1画面に1枚にする（lint はファイルで数える）。中の押せるものは bg-brand-fill、ほかの面は生成り（DESIGN.md）' })
+      },
+    }
+  },
+}
+
+const BANG = /[!！]/
+const TEXT_ATTRS = new Set(['aria-label', 'aria-description', 'title', 'placeholder', 'alt', 'label'])
+const exclamation = {
+  create(context) {
+    const check = (node, text) => {
+      const match = BANG.exec(text)
+      if (match) context.report({ node, message: `画面の文言に感嘆符を使わない。静かな帳面の声で書き、強さは中身で出す（DESIGN.md）: ${match[0]}` })
+    }
+    return {
+      JSXText: (node) => check(node, node.value),
+      JSXAttribute(node) {
+        if (!TEXT_ATTRS.has(node.name.name) || !node.value) return
+        for (const text of strings(node.value)) check(node.value, text)
+      },
+      JSXExpressionContainer(node) {
+        if (node.parent.type === 'JSXAttribute') return
+        for (const text of strings(node.expression)) check(node, text)
+      },
+    }
+  },
+}
+
 export default {
   meta: { name: 'design' },
-  rules: { ...Object.fromEntries(Object.entries(PATTERNS).map(([name, spec]) => [name, rule(spec)])), 'body-text': bodyText },
+  rules: { ...Object.fromEntries(Object.entries(PATTERNS).map(([name, spec]) => [name, rule(spec)])), 'body-text': bodyText, 'brand-surface': brandSurface, exclamation },
 }
