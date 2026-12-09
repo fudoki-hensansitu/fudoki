@@ -3,23 +3,57 @@ on:
   pull_request:
     paths:
       - pipeline/ingestion/fiscal/jurisdictions/**/*.json
+  pull_request_target:
+    types: [labeled]
+    branches: [main]
+    paths:
+      - pipeline/ingestion/fiscal/jurisdictions/**/*.json
 permissions:
   contents: read
-concurrency:
-  group: ingestion-store-check-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 jobs:
   check:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository &&
+      github.event.label.name == 'ingestion-check')
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    concurrency:
+      group: ingestion-store-check-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - if: github.event_name == 'pull_request_target'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "refs/pull/$PR/head"
+          head=$(git rev-parse FETCH_HEAD)
+          if [ "$head" != "$HEAD_SHA" ]; then
+            echo "::error::ラベルを付けた後に push があった。見直してからラベルを付け直す"
+            exit 1
+          fi
+          base=$(git merge-base HEAD "$head")
+          git diff --raw --no-renames "$base" "$head" > "$RUNNER_TEMP/changes"
+          allowed='^pipeline/ingestion/fiscal/jurisdictions/[0-9]{6}/(([0-9]{4}|layouts)/[a-z0-9_./-]+\.jsonl?|README\.md)$'
+          refused=$(while IFS=$'\t' read -r meta path; do
+            mode=$(echo "$meta" | cut -d' ' -f2)
+            if [[ ! "$mode" =~ ^(100644|000000)$ || ! "$path" =~ $allowed ]]; then echo "$path"; fi
+          done < "$RUNNER_TEMP/changes")
+          if [ -n "$refused" ]; then
+            echo "::error::fork の PR で回せるのは、自治体の管理 JSON と読み方の宣言（JSON）だけを変える PR。次のファイルを含む PR はこちらの branch で回す:"
+            echo "$refused"
+            exit 1
+          fi
+          git diff --binary --no-renames "$base" "$head" | git apply --index
+          git -c user.name=ci -c user.email=ci@invalid commit -q -m "PR #$PR の宣言"
       - uses: jdx/mise-action@v5
         with:
           version: 2026.8.6
+          cache_save: ${{ github.event_name == 'pull_request' }}
       - run: bun install --frozen-lockfile
       - uses: actions/cache/restore@v6
         with:
@@ -51,7 +85,7 @@ jobs:
       - id: observation-after
         if: ${{ !cancelled() }}
         run: echo "files=$(find pipeline/.cache/generic-observation -type f -printf '%P %s\n' 2>/dev/null | sort | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
-      - if: ${{ !cancelled() && steps.observation-after.outputs.files != steps.observation-before.outputs.files }}
+      - if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.observation-after.outputs.files != steps.observation-before.outputs.files }}
         uses: actions/cache/save@v6
         with:
           path: pipeline/.cache/generic-observation

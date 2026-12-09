@@ -28,7 +28,7 @@ script はこの package の `package.json` が持つ。使い方は各 script �
 - schema・宣言は最小の形から始める。フィールドは原則 nullable にし、必須化・union 型・汎用の枠は実例が出てから足す
 - commit した生成物には生成手段を残す。置き場は生成物と consumer の近く
 - 観測は commit しない（`ingestion/fiscal/observations/`）。主張に使うときは実測日を添える
-- ネットワークを叩く script は sandbox を外して回し、CI では回さない
+- ネットワークを叩く script は sandbox を外して回し、CI では回さない。例外は main に入った選定の出典の保存（`archive-origins.yml`）
 - Python は 3.13 に固定する
 - `.agent/` へ runtime・依存物・出典群・全量の warehouse を検証ごとに複製しない
 
