@@ -455,7 +455,7 @@ function Price() {
     [GiftIcon, 'ベータ版は無料', 'いまはすべて無料で使えます'],
   ] as const
   return (
-    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金。</>}>
+    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金</>}>
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
@@ -473,7 +473,7 @@ function Price() {
 
 function Coverage({ towns }: LandingProps) {
   return (
-    <Sec id="coverage" title="東京都を中心に拡大中。" sub="リクエストをいただければ迅速に対応します。">
+    <Sec id="coverage" title="東京都を中心に拡大中" sub="リクエストをいただければ迅速に対応します。">
       {towns.length ? <CoverageMap towns={towns} /> : null}
       <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
         地域をリクエストする
@@ -488,7 +488,7 @@ function Connect() {
     ['REST', '自分のコードから、同じ記録を JSON で。', 'GET https://api.fudoki.dev/v1/jurisdictions'],
   ] as const
   return (
-    <Sec id="connect" title="繋ぎ方は、2つ。">
+    <Sec id="connect" title="繋ぎ方は、2つ">
       <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
         {ways.map(([name, sub, code]) => (
           <div key={name} className="min-w-0 rounded-2xl border border-border bg-card px-6 py-6">
