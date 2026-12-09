@@ -482,7 +482,7 @@ function Price() {
     [GiftIcon, 'ベータ版は無料', 'いまはすべて無料で使えます'],
   ] as const
   return (
-    <Sec id="price" card title={<>サブスク不要<br />いまは無料で使えます</>}>
+    <Sec id="price" card title={<>サブスク不要<br />使った量に応じて課金</>}>
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
