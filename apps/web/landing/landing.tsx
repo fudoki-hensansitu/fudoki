@@ -1,4 +1,5 @@
-import { ArrowRightIcon, CalendarXIcon, GiftIcon, KeyIcon, TrendUpIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
+import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Title } from '@/components/ui/title'
@@ -21,10 +22,10 @@ const WRAP = 'mx-auto w-full max-w-[1120px] px-6'
 const PILL = 'h-11 rounded-full px-6 text-base'
 
 const NODES = [
-  ['議会', '会議録・発言'],
-  ['予算', '当初・補正'],
-  ['決算', '支出済額'],
-  ['事業評価', '指標・方向性'],
+  [ChatsCircleIcon, '議会', '会議録・発言'],
+  [WalletIcon, '予算', '当初・補正'],
+  [ReceiptIcon, '決算', '支出済額'],
+  [ListBulletsIcon, '事業評価', '指標・方向性'],
 ] as const
 
 function FittingBlocks() {
@@ -57,17 +58,26 @@ function FittingBlocks() {
           moving = true
           continue
         }
-        const p = Math.min(1, (t - d.start) / d.dur)
-        if (t - d.start < d.dur + 0.16) moving = true
+        const e = t - d.start
+        const p = Math.min(1, Math.max(0, (e - d.hover) / d.drop))
+        if (e < d.hover + d.drop + 0.16) moving = true
         const rows = d.cells.map(([r]) => r)
         const cols = d.cells.map(([, c]) => c)
         const mx = (left(Math.min(...cols)) + left(Math.max(...cols)) + CELL) / 2
         const my = (top(Math.max(...rows)) + top(Math.min(...rows)) + CELL) / 2
-        const turn = 1 - (1 - Math.min(1, p / 0.6)) ** 3
+        let turned = 0
+        let moved = 0
+        for (const [at, kind] of d.steps) {
+          const k = Math.min(1, Math.max(0, (e - at) / (kind ? 0.05 : 0.08)))
+          const done = 1 - (1 - k) ** 2
+          if (kind) moved += done
+          else turned += done
+        }
+        const lift = Math.max(0, d.rise - Math.floor(Math.min(e, d.hover) / d.fall) * PITCH)
+        const settle = e - d.hover - d.drop
         ctx.save()
-        const settle = t - d.start - d.dur
-        ctx.translate(mx + d.slide * (1 - turn), my - (my + CELL * 3) * (1 - p * p) + (settle > 0 && settle < 0.16 ? 2 * Math.sin((Math.PI * settle) / 0.16) : 0))
-        ctx.rotate(d.spin * (1 - turn))
+        ctx.translate(mx + Math.sign(d.slide) * (Math.abs(d.slide) - moved) * PITCH, my - lift * (1 - p * p) + (settle > 0 && settle < 0.16 ? 2 * Math.sin((Math.PI * settle) / 0.16) : 0))
+        ctx.rotate(Math.sign(d.spin) * (Math.abs(d.spin) - turned) * (Math.PI / 2))
         for (const [r, c] of d.cells) {
           const fade = p < 1 ? 0 : Math.min(1, Math.max(0, (t - built.done[r]!) / 0.5))
           if (fade >= 1) continue
@@ -203,8 +213,9 @@ function Flow() {
       </span>
       <Branch />
       <div className="grid w-full grid-cols-4 gap-3">
-        {NODES.map(([name, sub]) => (
+        {NODES.map(([Mark, name, sub]) => (
           <div key={name} className="rounded-2xl border border-border bg-background px-1 py-3 text-center sm:px-3">
+            <Mark aria-hidden="true" className="mx-auto mb-1 size-5 text-muted-foreground" />
             <span className="block text-sm font-medium sm:text-base">{name}</span>
             <span className="block text-xs text-muted-foreground">{sub}</span>
           </div>
@@ -284,10 +295,13 @@ function Data({ source, href, children }: { source: string; href?: string; child
 
 const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 text-primary md:rotate-0" />
 
-function Pair({ label, before, after }: { label: string; before: React.ReactNode; after: React.ReactNode }) {
+function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; before: React.ReactNode; after: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
-      <Title size="h3" as="h3" className="md:col-span-3">{label}</Title>
+      <Title size="h3" as="h3" className="flex items-center gap-2 md:col-span-3">
+        {icons.map((Mark, i) => <Mark key={i} aria-hidden="true" className="size-6 text-muted-foreground" />)}
+        {label}
+      </Title>
       {before}
       <Arrow />
       {after}
@@ -327,6 +341,7 @@ function BeforeAfter() {
     >
       <div className="w-full text-left">
       <Pair
+        icons={[ChatsCircleIcon]}
         label="議会"
         before={
           <Pdf file="世田谷区議会 会議録検索システム" pages="10月20日-05号">
@@ -360,6 +375,7 @@ function BeforeAfter() {
         }
       />
       <Pair
+        icons={[WalletIcon, ReceiptIcon]}
         label="予算・決算"
         before={
           <Pdf file="2025tousyoyosan_5.pdf" pages="47 / 77">
@@ -382,6 +398,7 @@ function BeforeAfter() {
         }
       />
       <Pair
+        icons={[ListBulletsIcon]}
         label="事業評価"
         before={
           <Pdf file="20240222105532_36.pdf" pages="278 / 653">

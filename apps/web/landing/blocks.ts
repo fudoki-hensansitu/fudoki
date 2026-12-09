@@ -41,7 +41,7 @@ const TURNS: Shape[] = SHAPES.flatMap((shape) => {
   return out
 })
 
-export type Piece = { cells: [number, number][]; o: number; start: number; dur: number; spin: number; slide: number }
+export type Piece = { cells: [number, number][]; o: number; start: number; hover: number; drop: number; rise: number; fall: number; spin: number; slide: number; steps: [number, 0 | 1][] }
 export type Pile = { x0: number; cols: number; rows: number; height: number; pieces: Piece[]; done: number[]; table: [number, number, number][]; mark: number[][] }
 
 const MARK = [
@@ -101,12 +101,25 @@ export function pile(width: number, height: number): Pile {
     t += Math.max(0.1, 0.25 * 0.97 ** n) * between(0.5, 1.5)
   })
   const land = new Array<number>(placed.length)
+  const drops = new Array<number>(placed.length)
   const pieces = placed.map((cells, i) => {
     const top = Math.max(...cells.map(([cr]) => cr))
-    const dur = 0.5 + (height - top * PITCH + CELL * 3) / 900
+    const rise = Math.max(0, height - (top + 1) * PITCH + (PITCH - CELL) / 2 + PITCH / 2)
+    const hover = between(0.45, 1.1)
+    const fall = between(0.22, 0.4)
+    const left = Math.max(0, rise - Math.floor(hover / fall) * PITCH)
+    const drop = 0.06 + left / 3200
+    let spin = [-1, 1, 2, 0][Math.floor(r() * 4)]!
+    const lo = Math.ceil(-x0 / PITCH) + 1 - Math.min(...cells.map(([, cc]) => cc))
+    const hi = Math.floor((width - CELL - x0) / PITCH) - 1 - Math.max(...cells.map(([, cc]) => cc))
+    const slide = Math.min(hi, Math.max(lo, Math.round(between(-3, 3))))
+    if (!spin && !slide) spin = 1
+    const kinds = [...Array<0>(Math.abs(spin)).fill(0), ...Array<1>(Math.abs(slide)).fill(1)].sort(() => r() - 0.5)
+    const times = kinds.map(() => between(0.08, hover - 0.1)).sort((a, b) => a - b)
     const below = cells.flatMap(([cr, cc]) => (cr > 0 ? [owner[cr - 1]![cc]!] : [])).filter((j) => j !== i)
-    land[i] = Math.max(slot[i]! + dur, ...below.map((j) => land[j]! + 0.12))
-    return { cells, o: r() < 0.5 ? 1 : 0.6, start: land[i]! - dur, dur, spin: [-1, 1, 0, 2][Math.floor(r() * 4)]! * (Math.PI / 2), slide: Math.round(between(-3, 3)) * PITCH }
+    drops[i] = drop
+    land[i] = Math.max(slot[i]! + hover + drop, ...below.map((j) => Math.max(land[j]! + 0.12, land[j]! - drops[j]! + hover + drop)))
+    return { cells, o: r() < 0.5 ? 1 : 0.6, start: land[i]! - hover - drop, hover, drop, rise, fall, spin, slide, steps: kinds.map((k, n) => [times[n]!, k] as [number, 0 | 1]) }
   })
   const done = Array.from({ length: rows }, (_, row) => Math.max(...owner[row]!.map((j) => land[j]!)))
   const table: [number, number, number][] = []
