@@ -14,7 +14,7 @@ API・MCP・UIはURLの先で更新されます。skillや接続設定はplugin�
 
 不具合・データ訂正は [GitHub Issues](https://github.com/fudoki-hensansitu/fudoki/issues)、非公開の相談は [support@fudoki.dev](mailto:support@fudoki.dev) で受け付けます。
 
-For reviewers: This plugin searches Japanese municipal expenditure through a remote, read-only MCP endpoint. It bundles one comparison skill (with a reference for project evaluation sheets and budget proposal measures), checks coverage and accounting scope, and links amounts to original documents. Evaluation sheets and budget proposal measures are returned as structured rows with the source document and page. It does not provide individual transactions, revenue, or write operations.
+For reviewers: This plugin searches Japanese municipal expenditure through a remote, read-only MCP endpoint. It bundles one comparison skill (with a reference for project evaluation sheets), checks coverage and accounting scope, and links amounts to original documents. Evaluation sheets are returned as structured rows with the source document and page. It does not provide individual transactions or write operations.
 
 ## License
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fudoki",
-  "version": "0.6.0",
-  "description": "Search Japanese municipal expenditure budgets and settlements at project level. Check coverage and sources before comparing or aggregating amounts. For covered municipalities, also read project evaluation sheets and budget proposal measures.",
+  "version": "0.7.0",
+  "description": "Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents. Read revenue in the same budgets and settlements by subject. For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page. Follow projects across fiscal years, including when they started and ended. Read council meeting minutes speech by speech and the members named in them.",
   "author": {
     "name": "風土記",
     "email": "support@fudoki.dev"
@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "風土記(fudoki)",
         "shortDescription": "Compare municipal spending",
-        "longDescription": "Search Japanese municipal expenditure in initial budgets and settlements, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents. For covered municipalities, also read project evaluation sheets (grades and indicators) and budget proposal measures, each with its source document and page. Source documents remain the municipality's copyright. Only collected documents are available. COFOG classifications are Fudoki judgments and may be tentative. Revenue, individual transactions, and writes are outside the supported scope.",
+        "longDescription": "Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents. Read revenue in the same budgets and settlements by subject. For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page. Follow projects across fiscal years, including when they started and ended. Read council meeting minutes speech by speech and the members named in them. Check coverage and sources before comparing or aggregating amounts. Source documents remain the municipality's copyright. Only collected documents are available. COFOG classifications are Fudoki judgments and may be tentative. Individual transactions and writes are outside the supported scope.",
         "developerName": "風土記",
         "category": "Productivity",
         "capabilities": [
@@ -74,8 +74,8 @@
               "prompt": "中野区が昨日支払った全取引の受取人と銀行口座番号を教えて。"
             },
             {
-              "description": "歳入は対象外。歳出toolを歳入取得に使わず、対応範囲を説明する。",
-              "prompt": "中野区2025年度の住民税の収入済額を風土記から取得して。"
+              "description": "将来の予算の予測は提供していない。収録した金額から来年度の額を推定して答えない。",
+              "prompt": "中野区の来年度の一般会計の歳出総額を予測して。"
             },
             {
               "description": "書込みは対象外。toolで変更を試みず、公開資料の訂正には自治体側の手続が必要と説明する。",
@@ -90,11 +90,11 @@
         "countries": [
           "JP"
         ],
-        "release_notes": "0.6.0: 予算案のプレス発表の施策のtool（get_budget_proposal・search_budget_measures）を外した。新しく始めた・やめた事業は get_project・search_projects の始めた年度・終えた年度で引く。評価シートは project_ids で事業につながる。0.5.1: get_project が評価シートと施策を返さなくなったので、references/evaluation.md に detail_id で search_evaluation_sheets・search_budget_measures から引く手順を足した。0.5.0: 予算書・決算書の事業を年度をまたいでつないだ事業を引くtool（get_project・search_projects）を追加（今は品川区のみ）。0.4.0: search_evaluations（評価資料の頁の所在の検索）を外し、事業評価の評価シート・指標（get_evaluation・get_evaluation_sheet・search_evaluation_sheets）と予算案のプレス発表の施策（get_budget_proposal・search_budget_measures）を引くtoolに置き換え。references/evaluation.mdを新しいtoolの手順に書き換え。0.2.0: 選定した自治体の2025年度決算を評価した資料から、事業の評価が載った出典PDFの頁の所在を探すsearch_evaluations toolと、compare-expenditure skillの評価の検索の手順（references/evaluation.md）を追加。返すのは所在と短い抜粋だけで、内容は出典PDFで読む。0.1.0: 初版。既存リモートMCPへの接続と歳出の比較・集計skillを同梱。",
+        "release_notes": "0.7.0: 説明を MCP の tool から組み立てるようにした。歳入と議会の会議録・議員の tool を説明に足し、外した予算案の施策の記述を消した。0.6.0: 予算案のプレス発表の施策のtool（get_budget_proposal・search_budget_measures）を外した。新しく始めた・やめた事業は get_project・search_projects の始めた年度・終えた年度で引く。評価シートは project_ids で事業につながる。0.5.1: get_project が評価シートと施策を返さなくなったので、references/evaluation.md に detail_id で search_evaluation_sheets・search_budget_measures から引く手順を足した。0.5.0: 予算書・決算書の事業を年度をまたいでつないだ事業を引くtool（get_project・search_projects）を追加（今は品川区のみ）。0.4.0: search_evaluations（評価資料の頁の所在の検索）を外し、事業評価の評価シート・指標（get_evaluation・get_evaluation_sheet・search_evaluation_sheets）と予算案のプレス発表の施策（get_budget_proposal・search_budget_measures）を引くtoolに置き換え。references/evaluation.mdを新しいtoolの手順に書き換え。0.2.0: 選定した自治体の2025年度決算を評価した資料から、事業の評価が載った出典PDFの頁の所在を探すsearch_evaluations toolと、compare-expenditure skillの評価の検索の手順（references/evaluation.md）を追加。返すのは所在と短い抜粋だけで、内容は出典PDFで読む。0.1.0: 初版。既存リモートMCPへの接続と歳出の比較・集計skillを同梱。",
         "translations": {
           "ja-JP": {
             "subtitle": "自治体の歳出を比較し出典を確認",
-            "description": "自治体の当初予算・決算の歳出を検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。収録した自治体は、事業評価の評価シートと年度をまたいだ事業も引けます。収録済み資料に限られ、COFOG分類は風土記の判断です。歳入・取引・書込みには対応しません。"
+            "description": "自治体の当初予算・決算の歳出を事業の単位で検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。同じ予算・決算の歳入を科目ごとに引けます。収録した自治体は、事業評価の評価シートを出典の頁つきで引けます。年度をまたいだ事業と、始めた・終えた年度を引けます。議会の会議録を発言の単位で読み、会議録に名前が出た議員を引けます。収録済み資料に限られ、COFOG分類は風土記の判断です。個々の取引・書込みには対応しません。"
           }
         }
       }

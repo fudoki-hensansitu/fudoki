@@ -13,7 +13,8 @@
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "inspect": "mcp-inspector --web --transport http --server-url https://api.fudoki.dev/mcp",
-    "lint": "oxlint --report-unused-disable-directives-severity=error src"
+    "lint": "oxlint --report-unused-disable-directives-severity=error src",
+    "plugin": "bun plugin.ts"
   },
   "devDependencies": {
     "cf": "catalog:",
