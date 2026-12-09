@@ -326,10 +326,10 @@ function useBuild() {
       el.style.transition = 'none'
       el.style.translate = '0 -10px'
       el.getBoundingClientRect()
-      el.style.transition = `opacity 180ms ease-out, translate 260ms ${SNAP}`
+      el.style.transition = `opacity 300ms ease-out, translate 400ms ${SNAP}`
       el.style.opacity = '1'
       el.style.translate = '0 0'
-      wait(300, () => show(el))
+      wait(450, () => show(el))
     }
     const fly = (pair: HTMLElement, source: Element, target: HTMLElement) => {
       const box = pair.getBoundingClientRect()
@@ -362,9 +362,9 @@ function useBuild() {
       pair.appendChild(ghost)
       ghosts.push(ghost)
       ghost.getBoundingClientRect()
-      ghost.style.transition = `transform 380ms ${SNAP}`
+      ghost.style.transition = `transform 600ms ${SNAP}`
       ghost.style.transform = 'none'
-      wait(380, () => {
+      wait(600, () => {
         ghost.remove()
         target.style.transition = 'none'
         target.style.opacity = '1'
@@ -379,12 +379,14 @@ function useBuild() {
         const target = pair.querySelector<HTMLElement>(`[data-r="${i}"]`)
         const source = pair.querySelector(`[data-l="${i}"]`)
         if (!target) continue
-        wait(at, () => {
-          if (!source) return drop(target)
-          source.setAttribute('data-on', '')
-          fly(pair, source, target)
-        })
-        at += source ? 280 : 140
+        if (!source) {
+          wait(at, () => drop(target))
+          at += 450
+          continue
+        }
+        wait(at, () => source.setAttribute('data-on', ''))
+        wait(at + 300, () => fly(pair, source, target))
+        at += 1150
       }
       wait(at + 100, () => pair.querySelectorAll<HTMLElement>('[data-tail]').forEach(drop))
     }
