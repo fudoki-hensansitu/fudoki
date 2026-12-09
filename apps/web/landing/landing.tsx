@@ -275,7 +275,7 @@ function Scan({ src, width, height, alt, spots, className }: { src: string; widt
           key={i}
           data-l={i}
           aria-hidden="true"
-          className="absolute rounded-sm border-2 border-primary transition-opacity duration-300 data-off:opacity-0"
+          className="absolute rounded-sm border-2 border-primary opacity-40 transition-opacity duration-300 data-on:opacity-100 data-off:opacity-0"
           style={{ left: `${spot[0]}%`, top: `${spot[1]}%`, width: `${spot[2]}%`, height: `${spot[3]}%` }}
         />
       ))}
@@ -364,6 +364,7 @@ function useBuild() {
         ghost.remove()
         target.style.transition = 'none'
         target.style.opacity = '1'
+        source.removeAttribute('data-on')
         wait(20, () => show(target))
       })
     }
@@ -379,7 +380,10 @@ function useBuild() {
           at += 350
           continue
         }
-        wait(at, () => source.removeAttribute('data-off'))
+        wait(at, () => {
+          source.removeAttribute('data-off')
+          source.setAttribute('data-on', '')
+        })
         wait(at + 250, () => fly(pair, source, target))
         at += 900
       }
@@ -405,7 +409,10 @@ function useBuild() {
       io.disconnect()
       timers.forEach(clearTimeout)
       ghosts.forEach((g) => g.remove())
-      root.querySelectorAll('[data-off]').forEach((el) => el.removeAttribute('data-off'))
+      root.querySelectorAll('[data-off],[data-on]').forEach((el) => {
+        el.removeAttribute('data-off')
+        el.removeAttribute('data-on')
+      })
       pairs.forEach((el) => parts(el).forEach(show))
     }
   }, [])
