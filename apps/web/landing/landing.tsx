@@ -2,6 +2,7 @@ import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, EnvelopeSimpleIcon, Gif
 import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
 import { Title, titleVariants } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { Link } from '../nav/link'
@@ -250,7 +251,8 @@ function Hero() {
 
 function Sec({ id, title, sub, card, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; children?: React.ReactNode }) {
   return (
-    <section id={id} data-reveal className={card ? 'border-t border-border bg-accent' : 'border-t border-border'}>
+    <section id={id} data-reveal className={card ? 'bg-accent' : undefined}>
+      <Separator />
       <div className={`${WRAP} flex flex-col items-center gap-6 py-16 text-center md:py-24`}>
         <Title data-item size="section" as="h2">{title}</Title>
         {sub ? <p data-item className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
@@ -289,7 +291,9 @@ function Data({ source, href, children }: { source: string; href?: string; child
   return (
     <div className="flex h-full flex-col rounded-2xl border border-border bg-background px-4 py-4 text-base">
       <div className="mb-3">{children}</div>
-      <p data-tail className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
+      <div data-tail className="mt-auto">
+      <Separator />
+      <p className="pt-3 text-xs text-muted-foreground">
         出典 →{' '}
         {href ? (
           <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
@@ -299,6 +303,7 @@ function Data({ source, href, children }: { source: string; href?: string; child
           source
         )}
       </p>
+      </div>
     </div>
   )
 }
@@ -482,9 +487,10 @@ function BeforeAfter() {
             <Row i={0} k="議会" v="世田谷区議会" />
             <Row i={1} k="会議" v="9月定例会" />
             <Row i={2} k="日付" v="2026-10-20" />
-            <ol className="mt-3 space-y-1">
+            <Separator className="my-3" />
+            <ol className="space-y-1">
               {COUNCIL.slice(0, 3).map(([who, said], i) => (
-                <li key={i} data-r={3 + i * 3} className={cn('flex gap-3', i === 0 && 'border-t border-border pt-3')}>
+                <li key={i} data-r={3 + i * 3} className="flex gap-3">
                   <span className="text-xs text-muted-foreground">#{i + 1}</span>
                   <span className="min-w-0">
                     <span data-r={4 + i * 3} className={cn('block w-fit text-xs text-muted-foreground', HIT)}>{who}</span>
@@ -804,7 +810,8 @@ function Wall() {
 
 function Cta() {
   return (
-    <section id="start" data-reveal className="relative overflow-hidden border-t border-border">
+    <section id="start" data-reveal className="relative overflow-hidden">
+      <Separator className="relative" />
       <Wall />
       <div className={`${WRAP} relative flex flex-col items-center pt-28 pb-80 text-center`}>
         <Title data-item size="section">AI とデータを繋ぎましょう</Title>
@@ -828,7 +835,8 @@ function LandingFooter() {
     ['お問い合わせ', 'mailto:support@fudoki.dev'],
   ] as const
   return (
-    <footer className="border-t border-border">
+    <footer>
+      <Separator />
       <div className={`${WRAP} flex flex-wrap items-center justify-between gap-6 py-10 text-sm text-muted-foreground`}>
         <span className="flex items-center gap-4">
           <Logo className="h-7.5 w-auto text-primary" />
