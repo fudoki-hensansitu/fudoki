@@ -1,0 +1,61 @@
+name: archive-origins
+on:
+  push:
+    branches: [main]
+    paths:
+      - pipeline/source_selection/*.json
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: archive-origins
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: jdx/mise-action@v5
+        with:
+          version: 2026.8.6
+      - run: bun install --frozen-lockfile
+      - id: archive
+        continue-on-error: true
+        run: |
+          status=0
+          for file in pipeline/source_selection/[0-9]*.json; do
+            code=$(basename "$file" .json)
+            bun pipeline/source_selection/archive.ts --write --jurisdiction "$code" > /dev/null || status=1
+            bun pipeline/source_selection/archive.ts --write --evaluation --jurisdiction "$code" > /dev/null || status=1
+          done
+          exit "$status"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: archive-origins/${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --porcelain -- pipeline/source_selection)" ]; then
+            echo 'no new originals'
+            exit 0
+          fi
+          bun pipeline/source_selection/check.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add pipeline/source_selection
+          git commit -m 'chore(source-selection): 選定した出典を R2 に保存し、保存先を台帳に書き戻す'
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title 'chore(source-selection): 選定した出典の保存先を台帳に書き戻す' \
+            --body "main に入った選定の出典を archive-origins（run ${{ github.run_id }}）が R2 に保存した。保存先を書き戻した台帳だけを入れる。"
+          gh pr merge "$BRANCH" --squash --delete-branch
+      - if: steps.archive.outcome == 'failure'
+        run: |
+          echo '::error::保存できなかった出典がある。上の archive の log を見る'
+          exit 1
