@@ -3,13 +3,15 @@ import { SW_REGISTER } from './pwa'
 import { THEME_SCRIPT } from './nav/theme'
 import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import prefectures from '../../packages/jurisdictions/prefectures.json'
+import { API_RELAY_PATH } from './server/api-origin'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
 const dev = process.argv.includes('dev')
+const localServices = process.env.DEV_LOCAL_SERVICES === 'true'
 
 const shared = {
   ...(dev && process.env.DEV_WORKERS_AI !== 'true' ? {} : { ai: { binding: 'AI' } }),
-  ...(dev && process.env.DEV_LOCAL_SERVICES !== 'true'
+  ...(dev && !localServices
     ? {}
     : {
         services: [
@@ -26,6 +28,7 @@ const shared = {
 const vars = {
   CHAT_MODEL: '@cf/deepseek-ai/deepseek-v4.1-flash-1017',
   CHAT_REASONING_EFFORT: 'low',
+  ...(dev && !localServices ? { API_RELAY: `http://127.0.0.1:5173${API_RELAY_PATH}` } : {}),
 }
 
 export default defineConfig({

@@ -1,10 +1,11 @@
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
 import { readSuggestions } from '../../../packages/fiscal/suggestions'
+import { API_ORIGIN } from './api-origin'
 import type { Env } from './env'
 
 export type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc }
 
-export const API_ORIGIN = 'https://api.fudoki.dev'
+export { API_ORIGIN }
 export const MCP_URL = `${API_ORIGIN}/mcp`
 
 export class FudokiApiError extends Error {
@@ -20,16 +21,21 @@ export class FudokiApiError extends Error {
 export type ApiCall = <N extends WebOpName>(name: N, input: WebOpInput<N>) => Promise<WebOpOutput<N>>
 
 let warned = false
-export const fudokiApi = (env: Pick<Env, 'WEB'>): WebRpc => {
+export const fudokiApi = (env: Pick<Env, 'WEB' | 'API_RELAY'>): WebRpc => {
   if (env.WEB) return env.WEB
   if (!warned) {
     warned = true
     console.warn('WEB binding が無いので、公開の api（api.fudoki.dev）に読み替えます。手元の開発・試験のほかでは起きてはいけません')
   }
-  return restRpc((r) => fetch(r))
+  const relay = env.API_RELAY
+  if (!relay) return restRpc((r) => fetch(r))
+  return restRpc((r) => {
+    const url = new URL(r.url)
+    return fetch(new Request(`${relay}${url.pathname}${url.search}`, r))
+  })
 }
 
-export function apiCall(env: Pick<Env, 'WEB'>): ApiCall {
+export function apiCall(env: Pick<Env, 'WEB' | 'API_RELAY'>): ApiCall {
   const rpc = fudokiApi(env)
   return async (name, input) => {
     const r = await rpc.call(name, input)
