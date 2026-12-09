@@ -275,7 +275,7 @@ function Scan({ src, width, height, alt, spots, className }: { src: string; widt
           key={i}
           data-l={i}
           aria-hidden="true"
-          className="absolute rounded-sm border-2 border-primary opacity-0 transition-opacity duration-300 data-on:opacity-100"
+          className="absolute rounded-sm border-2 border-primary transition-opacity duration-300 data-off:opacity-0"
           style={{ left: `${spot[0]}%`, top: `${spot[1]}%`, width: `${spot[2]}%`, height: `${spot[3]}%` }}
         />
       ))}
@@ -364,7 +364,6 @@ function useBuild() {
         ghost.remove()
         target.style.transition = 'none'
         target.style.opacity = '1'
-        source.removeAttribute('data-on')
         wait(20, () => show(target))
       })
     }
@@ -380,14 +379,17 @@ function useBuild() {
           at += 350
           continue
         }
-        wait(at, () => source.setAttribute('data-on', ''))
+        wait(at, () => source.removeAttribute('data-off'))
         wait(at + 250, () => fly(pair, source, target))
         at += 900
       }
       wait(at + 100, () => pair.querySelectorAll<HTMLElement>('[data-tail]').forEach(drop))
     }
     const later = pairs.filter((pair) => pair.getBoundingClientRect().top >= innerHeight)
-    later.forEach((pair) => parts(pair).forEach((el) => (el.style.opacity = '0')))
+    later.forEach((pair) => {
+      parts(pair).forEach((el) => (el.style.opacity = '0'))
+      pair.querySelectorAll('[data-l]').forEach((el) => el.setAttribute('data-off', ''))
+    })
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -403,7 +405,7 @@ function useBuild() {
       io.disconnect()
       timers.forEach(clearTimeout)
       ghosts.forEach((g) => g.remove())
-      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      root.querySelectorAll('[data-off]').forEach((el) => el.removeAttribute('data-off'))
       pairs.forEach((el) => parts(el).forEach(show))
     }
   }, [])
