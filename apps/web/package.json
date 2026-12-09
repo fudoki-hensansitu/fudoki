@@ -9,7 +9,7 @@
     "deploy": "bun run build && cf deploy --prebuilt",
     "zaraz": "bun scripts/zaraz.ts",
     "preview": "CLOUDFLARE_PREVIEW_BUILD=true bun run build && cf previews deploy --prebuilt",
-    "dev": "vite dev",
+    "dev": "NODE_USE_ENV_PROXY=1 vite dev",
     "fetch:boundaries": "uv run python map/build.py",
     "sync-data:population": "uv run python scripts/sync-data/population.py",
     "sync-data:local-finance": "uv run python scripts/sync-data/local_finance.py",

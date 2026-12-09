@@ -29,4 +29,5 @@ export interface Env {
   CHAT_REASONING_EFFORT?: string
   TURNSTILE_SITE_KEY?: string
   TURNSTILE_SECRET_KEY?: string
+  API_RELAY?: string
 }
