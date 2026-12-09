@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CalendarXIcon, GaugeIcon, GiftIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, GaugeIcon, GiftIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Title } from '@/components/ui/title'
@@ -7,7 +7,7 @@ import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
 import { useEffect, useRef } from 'react'
-import { BLOCK_H, LAST_PIECE, WALL, WALL_KINCHA, pile } from './blocks'
+import { LAST_PIECE, SHEET_BAR, WALL, sheets, type Sheet } from './blocks'
 import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
 
 export interface LandingProps {
@@ -26,7 +26,7 @@ const NODES = [
   ['事業評価', '指標・方向性'],
 ] as const
 
-function FallingBlocks() {
+function SortingSheets() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current
@@ -34,46 +34,69 @@ function FallingBlocks() {
     if (!canvas || !ctx) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let still = reduce.matches
-    const color = getComputedStyle(canvas).color
     const start = performance.now()
-    let drops = pile(1, 1)
+    let all = sheets(1, 1)
     let built = { width: 0, height: 0 }
     let raf = 0
+    const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2)
+    const paint = (d: Sheet, e: number) => {
+      const k = Math.max(0, (e - 0.7) / 0.3)
+      for (const c of d.cells) {
+        if (!k) break
+        ctx.globalAlpha = c.o * k
+        ctx.beginPath()
+        ctx.roundRect(c.x, d.ty, c.w, SHEET_BAR, 4)
+        ctx.fill()
+      }
+      if (e >= 1) return
+      const ax = d.sx + d.sw / 2
+      const ay = d.sy + d.sh / 2
+      const dx = d.tx + d.tw / 2 - ax
+      const dy = d.ty + SHEET_BAR / 2 - ay
+      const len = Math.hypot(dx, dy) || 1
+      const lift = Math.sin(Math.PI * e)
+      const grow = 1 + 0.1 * lift
+      const w = (d.sw + (d.tw - d.sw) * e) * grow
+      const h = (d.sh + (SHEET_BAR - d.sh) * e) * grow
+      ctx.save()
+      ctx.translate(ax + dx * e - (dy / len) * d.arc * lift, ay + dy * e + (dx / len) * d.arc * lift)
+      ctx.rotate(d.sr * (1 - e))
+      ctx.globalAlpha = 0.4 * (1 - k)
+      ctx.beginPath()
+      ctx.roundRect(-w / 2, -h / 2, w, h, 2)
+      ctx.fill()
+      ctx.globalAlpha = 1 - e
+      ctx.stroke()
+      ctx.globalAlpha = Math.max(0, 1 - e * 2)
+      d.lines.forEach((l, i) => ctx.fillRect(-w / 2 + 8, -h / 2 + 10 + i * 9, (w - 16) * l, 3))
+      ctx.restore()
+    }
     const draw = (now: number) => {
       const t = still ? Infinity : (now - start) / 1000
       const { width, height } = canvas.getBoundingClientRect()
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
       ctx.clearRect(0, 0, width, height)
-      ctx.translate(0, height - built.height)
+      const color = getComputedStyle(canvas).color
       ctx.fillStyle = color
-      let moving = false
-      for (const d of drops) {
-        if (t < d.delay) {
-          moving = true
-          continue
-        }
-        const p = Math.min(1, (t - d.delay) / d.dur)
-        if (p < 1) moving = true
-        const left = 1 - p
-        const swing = Math.sin(p * Math.PI * 3 + d.phase) * left
-        const fall = (d.y + BLOCK_H + 40) * left ** 1.15
-        ctx.save()
-        ctx.globalAlpha = d.o
-        ctx.translate(d.x + d.w / 2 + d.sway * swing, d.y + BLOCK_H / 2 - fall)
-        ctx.rotate(d.tilt * swing)
-        ctx.beginPath()
-        ctx.roundRect(-d.w / 2, -BLOCK_H / 2, d.w, BLOCK_H, 4)
-        ctx.fill()
-        ctx.restore()
+      ctx.strokeStyle = color
+      const waiting: Sheet[] = []
+      const moving: [Sheet, number][] = []
+      for (const d of all) {
+        const p = (t - d.at) / d.dur
+        if (p <= 0) waiting.push(d)
+        else if (p < 1) moving.push([d, ease(p)])
+        else paint(d, 1)
       }
-      raf = moving ? requestAnimationFrame(draw) : 0
+      for (const d of waiting) paint(d, 0)
+      for (const [d, e] of moving) paint(d, e)
+      raf = waiting.length || moving.length ? requestAnimationFrame(draw) : 0
     }
     const size = () => {
       const { width, height } = canvas.getBoundingClientRect()
       canvas.width = Math.round(width * devicePixelRatio)
       canvas.height = Math.round(height * devicePixelRatio)
       if (width !== built.width || height > built.height + 120) {
-        drops = pile(width, height)
+        all = sheets(width, height)
         built = { width, height }
       }
       cancelAnimationFrame(raf)
@@ -94,7 +117,7 @@ function FallingBlocks() {
       cancelAnimationFrame(raf)
     }
   }, [])
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-primary opacity-8" />
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-primary opacity-10" />
 }
 
 function Creature() {
@@ -118,24 +141,45 @@ function Creature() {
   )
 }
 
+const LINE = 'bg-primary'
+
+function Branch({ up }: { up?: boolean }) {
+  return (
+    <div aria-hidden="true" className={`flex w-full items-center ${up ? 'flex-col-reverse' : 'flex-col'}`}>
+      <span className={`h-5 w-0.5 ${LINE}`} />
+      <div className="grid w-full grid-cols-4 gap-3">
+        {NODES.map((_, i) => (
+          <span key={i} className="relative h-5">
+            <span className={`absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 ${LINE}`} />
+            <span className={`absolute h-0.5 ${LINE} ${up ? 'bottom-0' : 'top-0'} ${i === 0 ? 'left-1/2' : '-left-1.5'} ${i === NODES.length - 1 ? 'right-1/2' : '-right-1.5'}`} />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Flow() {
   return (
     <div className="flex flex-col items-center" role="img" aria-label="AI から風土記を通して、議会・予算・決算・事業評価のデータに繋がる">
-      <ul className="mb-4 flex flex-wrap justify-center gap-2">
+      <ul className="grid w-full grid-cols-4 gap-3">
         {AIS.map((a) => (
-          <li key={a} className="rounded-full border border-border bg-background px-3 py-1 text-sm text-muted-foreground">{a}</li>
+          <li key={a} className="flex justify-center">
+            <span className="rounded-full border border-border bg-background px-2 py-1 text-sm text-muted-foreground sm:px-3">{a}</span>
+          </li>
         ))}
       </ul>
+      <Branch up />
       <Creature />
-      <span className="h-8 w-px bg-border" />
+      <span className={`h-6 w-0.5 ${LINE}`} />
       <span className="rounded-full border-2 border-primary bg-background px-5 py-2">
         <Logo className="block h-7 w-auto text-primary" />
       </span>
-      <span className="h-8 w-px bg-border" />
-      <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
+      <Branch />
+      <div className="grid w-full grid-cols-4 gap-3">
         {NODES.map(([name, sub]) => (
-          <div key={name} className="rounded-2xl border border-border bg-background px-3 py-3 text-center">
-            <span className="block text-base font-medium">{name}</span>
+          <div key={name} className="rounded-2xl border border-border bg-background px-1 py-3 text-center sm:px-3">
+            <span className="block text-sm font-medium sm:text-base">{name}</span>
             <span className="block text-xs text-muted-foreground">{sub}</span>
           </div>
         ))}
@@ -147,7 +191,7 @@ function Flow() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <FallingBlocks />
+      <SortingSheets />
       <div className={`${WRAP} relative flex flex-col items-center gap-8 pt-16 pb-20 text-center md:pt-24 md:pb-28`}>
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
@@ -348,11 +392,10 @@ function CoverageMap({ towns }: LandingProps) {
   }
   const tokyo = [...TOKYO_MAP.municipalities, ...TOKYO_MAP.islands]
   const whole = (code: string) => code === '13' && tokyo.every((m) => byCode.has(m.code))
-  const islands = TOKYO_MAP.islands.filter((i) => byCode.has(i.code))
   const [ix, iy, iw, ih] = JAPAN_MAP.inset
   const [fx, fy, fw, fh] = JAPAN_MAP.focus
   const [zx, zy, zw, zh] = JAPAN_MAP.zoom
-  const summary = [...prefs.entries()].map(([code, p]) => `${p.name} ${whole(code) ? 'すべての市区町村' : p.towns.map((t) => t.name).join('・')}`).join('、')
+  const summary = [...prefs.entries()].map(([code, p]) => `${p.name} ${whole(code) ? 'すべての市区町村' : `${p.towns.length} 市区町村`}`).join('、')
   return (
     <figure className="mt-6 flex w-full flex-col items-center gap-6">
       <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="w-full max-w-2xl">
@@ -380,28 +423,10 @@ function CoverageMap({ towns }: LandingProps) {
           一部の市区町村
         </span>
       </div>
-      <ul className="flex flex-wrap justify-center gap-2">
-        {[...prefs.entries()].flatMap(([code, p]) =>
-          whole(code)
-            ? [
-                <li key={code}>
-                  <Link href="/" className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
-                    {p.name}
-                    <span className="text-xs text-muted-foreground">全 {p.towns.length} 市区町村</span>
-                  </Link>
-                </li>,
-              ]
-            : p.towns.map((t) => (
-                <li key={t.code}>
-                  <Link href={t.path} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
-                    <span className="text-xs text-muted-foreground">{p.name}</span>
-                    {t.name}
-                  </Link>
-                </li>
-              )),
-        )}
-      </ul>
-      {islands.length ? <p className="text-xs text-muted-foreground">東京都の島しょ部　{islands.map((i) => i.name).join('・')}</p> : null}
+      <Link href="/" className="inline-flex items-center gap-1 text-base text-primary underline-offset-4 hover:underline">
+        収録している {towns.filter((t) => !isPrefecture(t.code)).length} 市区町村を見る
+        <ArrowRightIcon aria-hidden="true" className="size-4" />
+      </Link>
       <figcaption className="text-xs text-muted-foreground">地図は国土数値情報（行政区域）と地球地図日本（国土地理院）を加工して作成</figcaption>
     </figure>
   )
@@ -465,11 +490,68 @@ function Connect() {
   )
 }
 
+const SPEND = [
+  ['民生費', 0.38],
+  ['総務費', 0.15],
+  ['教育費', 0.13],
+  ['土木費', 0.1],
+  ['その他', 0.24],
+] as const
+
+function SankeyCover() {
+  const top = 24
+  const tall = 124
+  const gap = 6
+  const right = tall - gap * (SPEND.length - 1)
+  let from = top
+  let to = top
+  const rows = SPEND.map(([name, share]) => {
+    const h = share * tall
+    const r = share * right
+    const row = { name, share, y0: from, y1: to, h, r }
+    from += h
+    to += r + gap
+    return row
+  })
+  return (
+    <svg aria-hidden="true" viewBox="0 0 320 180" className="size-full font-sans">
+      <text x={24} y={16} className="fill-muted-foreground" fontSize={11}>歳出</text>
+      <rect x={24} y={top} width={8} height={tall} rx={2} className="fill-primary" />
+      {rows.map((row) => (
+        <g key={row.name}>
+          <path d={`M32 ${row.y0}C130 ${row.y0},130 ${row.y1},228 ${row.y1}L228 ${row.y1 + row.r}C130 ${row.y1 + row.r},130 ${row.y0 + row.h},32 ${row.y0 + row.h}Z`} className="fill-(--shade-2)" />
+          <rect x={228} y={row.y1} width={8} height={row.r} rx={2} className="fill-primary" />
+          <text x={244} y={row.y1 + row.r / 2 + 4} className="fill-foreground" fontSize={11}>{row.name}</text>
+          <text x={296} y={row.y1 + row.r / 2 + 4} className="fill-primary font-semibold tabular-nums" fontSize={10}>{Math.round(row.share * 100)}%</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function TopicCover() {
+  return (
+    <span className="flex size-full items-center justify-center p-4">
+      <span className="flex w-full flex-col gap-1 rounded-lg border border-border bg-background px-4 py-3">
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-primary"><TrendUpIcon className="size-3" aria-hidden="true" />急上昇</span>
+        <span className="text-sm font-medium">放課後の子どもの居場所</span>
+        <span className="line-clamp-1 text-xs text-muted-foreground">学童クラブの待機と、居場所の広げ方</span>
+        <span className="mt-1 flex items-end gap-2" aria-hidden="true">
+          {[8, 14, 24].map((h, i) => <span key={i} className="w-5 rounded-t-sm bg-primary" style={{ height: h }} />)}
+          <span className="ml-auto grid grid-cols-8 gap-1">
+            {Array.from({ length: 16 }, (_, i) => <span key={i} className={i < 9 ? 'size-1.5 rounded-full bg-primary' : 'size-1.5 rounded-full bg-muted'} />)}
+          </span>
+        </span>
+      </span>
+    </span>
+  )
+}
+
 function Apps() {
   const apps = [
-    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/' },
-    { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/' },
-    { name: '風土記 選挙', sub: '候補者と公約を、同じ項目で比べる。' },
+    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/', cover: <SankeyCover /> },
+    { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/', cover: <TopicCover /> },
+    { name: '風土記 選挙', sub: '候補者と公約を、同じ項目で比べる。', cover: <Logo className="h-6 w-auto text-primary" /> },
   ]
   return (
     <Sec id="apps" card small title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
@@ -477,8 +559,8 @@ function Apps() {
         {apps.map((a) => (
           <li key={a.name}>
             <Card interactive={!!a.href} render={a.href ? <Link href={a.href} /> : undefined} className="h-full px-4">
-              <span className="flex aspect-video items-center justify-center rounded-lg bg-muted">
-                <Logo className="h-6 w-auto text-primary" />
+              <span className="flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted">
+                {a.cover}
               </span>
               <CardTitle className="flex items-center gap-2">
                 {a.name}
@@ -499,9 +581,9 @@ function Wall() {
   return (
     <svg aria-hidden="true" viewBox="-640 0 2560 282" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full fill-primary">
       {WALL.map(([x, y, w, h, o], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={WALL_KINCHA.has(i) ? Math.min(1, o! * 3) : o} className={WALL_KINCHA.has(i) ? 'fill-kincha' : undefined} />
+        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={o} />
       ))}
-      <rect x={lx} y={ly} width={lw} height={lh} rx={3} opacity={0.3} />
+      <rect x={lx} y={ly} width={lw} height={lh} rx={3} className="fill-kincha" />
     </svg>
   )
 }

@@ -5,46 +5,63 @@ const rand = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
 
-export const BLOCK_H = 24
-const ROW = 30
-const GAP = 4
-const WIDTHS = [40, 56, 72, 88, 112]
+const COLUMNS = [184, 88, 104, 80, 112]
+const PITCH = 40
+const BAR = 22
+const GAP = 10
+const SPAN = 4
 
-export type Drop = { x: number; y: number; w: number; o: number; delay: number; dur: number; sway: number; tilt: number; phase: number }
+export type Cell = { x: number; w: number; o: number }
+export type Sheet = { sx: number; sy: number; sr: number; sw: number; sh: number; tx: number; ty: number; tw: number; cells: Cell[]; lines: number[]; at: number; dur: number; arc: number }
 
-export function pile(width: number, height: number): Drop[] {
+export const SHEET_BAR = BAR
+
+export function sheets(width: number, height: number): Sheet[] {
   const r = rand(20261209)
   const between = (a: number, b: number) => a + (b - a) * r()
-  const rows: Drop[][] = []
-  for (let row = 0; row * ROW < height; row++) {
-    const y = height - (row + 1) * ROW + (ROW - BLOCK_H)
-    const below = rows[row - 1]
-    const line: Drop[] = []
-    for (let x = -Math.round(between(0, 80)); x < width; ) {
-      const w = WIDTHS[Math.floor(r() * WIDTHS.length)]!
-      const rests = below?.filter((b) => b.x < x + w && b.x + b.w > x)
-      const dur = 2.2 + (y + BLOCK_H) / 520
-      const o = [1, 0.8, 0.6][Math.floor(r() * 3)]!
-      const sway = between(10, 26) * (r() < 0.5 ? -1 : 1)
-      const tilt = between(0.06, 0.16) * (r() < 0.5 ? -1 : 1)
-      const phase = between(0, Math.PI)
-      if (!rests || rests.length) {
-        const land = rests ? Math.max(...rests.map((b) => b.delay + b.dur)) + between(0.15, 1.1) : dur + between(0, 2.4)
-        line.push({ x, y, w, o, delay: land - dur, dur, sway, tilt, phase })
-      }
+  const rows: Cell[][][] = []
+  const left = -Math.round(between(20, 80))
+  for (let y = 18; y + BAR <= height; y += PITCH) {
+    const row: Cell[][] = []
+    for (let x = left, c = 0; x < width; c++) {
+      const w = COLUMNS[c % COLUMNS.length]! - GAP
+      const name = c % COLUMNS.length === 0
+      const fill = name ? w * between(0.55, 1) : w * between(0.35, 1)
+      if (c % SPAN === 0) row.push([])
+      if (x + w > 0) row.at(-1)!.push({ x: name ? x : x + w - fill, w: fill, o: name ? 1 : 0.55 })
       x += w + GAP
     }
-    rows.push(line)
+    rows.push(row.filter((g) => g.length))
   }
-  return rows.flat()
+  const slots = rows.flatMap((row, i) => row.map((cells) => ({ y: 18 + i * PITCH, cells, key: i + between(0, 2.5) })))
+  slots.sort((a, b) => a.key - b.key)
+  const across = Math.max(2, Math.round(width / 150))
+  const down = Math.max(2, Math.ceil(slots.length / across))
+  const spots = Array.from({ length: across * down }, (_, i) => i).sort(() => r() - 0.5)
+  let at = 0.5
+  return slots.map((slot, n) => {
+    const sw = between(56, 80)
+    const spot = spots[n]!
+    const tx = Math.min(...slot.cells.map((c) => c.x))
+    const sheet: Sheet = {
+      sx: ((spot % across) + between(0.1, 0.9)) * (width / across) - sw / 2,
+      sy: (Math.floor(spot / across) + between(0.1, 0.9)) * (height / down) - sw * 0.7,
+      sr: between(-0.45, 0.45),
+      sw,
+      sh: sw * 1.38,
+      tx,
+      ty: slot.y,
+      tw: Math.max(...slot.cells.map((c) => c.x + c.w)) - tx,
+      cells: slot.cells,
+      lines: [between(0.5, 0.8), between(0.6, 0.85), between(0.6, 0.85), between(0.3, 0.7)],
+      at,
+      dur: between(0.9, 1.3),
+      arc: between(-70, 70),
+    }
+    at += Math.max(0.11, 0.45 * 0.93 ** n) * between(0.5, 1.5)
+    return sheet
+  })
 }
-
-export const WALL_KINCHA: ReadonlySet<number> = (() => {
-  const r = rand(4649)
-  const picked = new Set<number>()
-  for (let i = 0; i < 400; i++) if (r() < 0.12) picked.add(i)
-  return picked
-})()
 
 export const WALL: readonly (readonly number[])[] = [
   [-652, 255, 69, 24, 0.16],
