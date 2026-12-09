@@ -261,24 +261,24 @@ function Sec({ id, title, sub, card, children }: { id?: string; title: React.Rea
 }
 
 function Pdf({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div data-pdf className={cn('h-full overflow-hidden rounded-lg border border-border bg-background', className)}>{children}</div>
+  return <div data-pdf className={cn('h-full overflow-hidden rounded-2xl border border-border bg-background', className)}>{children}</div>
 }
 
 type Box = readonly [number, number, number, number]
 
 const HIT = 'rounded-sm outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-300 data-on:outline-primary'
 
-function Scan({ src, width, height, alt, spots }: { src: string; width: number; height: number; alt: string; spots: readonly Box[] }) {
+function Scan({ src, width, height, alt, spots }: { src: string; width: number; height: number; alt: string; spots: readonly (Box | null)[] }) {
   return (
     <div className="relative">
       <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
-      {spots.map(([x, y, w, h], i) => (
+      {spots.map((spot, i) => spot && (
         <span
           key={i}
           data-l={i}
           aria-hidden="true"
           className="absolute rounded-sm border-2 border-primary opacity-0 transition-opacity duration-300 data-on:opacity-100"
-          style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
+          style={{ left: `${spot[0]}%`, top: `${spot[1]}%`, width: `${spot[2]}%`, height: `${spot[3]}%` }}
         />
       ))}
     </div>
@@ -289,7 +289,7 @@ function Data({ source, href, children }: { source: string; href?: string; child
   return (
     <div className="flex h-full flex-col rounded-2xl border border-border bg-background px-4 py-4 text-base">
       <div className="mb-3">{children}</div>
-      <p className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
+      <p data-tail className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
         出典 →{' '}
         {href ? (
           <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
@@ -315,8 +315,29 @@ function useLinks() {
     let pair: HTMLElement | null = null
     let step = -1
     let timer = 0
+    const link = () => pair?.querySelector<SVGPathElement>('[data-link]') ?? null
+    const parts = (el: HTMLElement) => [...el.querySelectorAll<HTMLElement>('[data-r],[data-tail]')]
+    const hide = (el: HTMLElement) => {
+      el.style.transition = 'none'
+      el.style.opacity = '0'
+      el.style.translate = '-12px 0'
+    }
+    const reveal = (el: HTMLElement) => {
+      el.style.transition = 'opacity 300ms ease-out, translate 300ms cubic-bezier(0.23, 1, 0.32, 1), outline-color 300ms'
+      el.style.opacity = '1'
+      el.style.translate = '0 0'
+    }
+    const restore = (el: HTMLElement) => {
+      el.style.transition = ''
+      el.style.opacity = ''
+      el.style.translate = ''
+    }
+    const clear = () => {
+      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      link()?.setAttribute('d', '')
+    }
     const draw = () => {
-      const path = pair?.querySelector<SVGPathElement>('[data-link]')
+      const path = link()
       if (!pair || !path) return
       const a = pair.querySelector(`[data-l="${step}"]`)
       const b = pair.querySelector(`[data-r="${step}"]`)
@@ -329,26 +350,62 @@ function useLinks() {
       if (q.left < c.right) return path.setAttribute('d', '')
       const x1 = c.right - box.left
       const y1 = p.top + p.height / 2 - box.top
-      const x2 = q.left - box.left - 6
+      const x2 = q.left - box.left + 6
       const y2 = q.top + q.height / 2 - box.top
       const mid = (x1 + x2) / 2
       path.setAttribute('d', `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`)
     }
-    const show = (next: number) => {
+    const fade = (el: HTMLElement, then: () => void) => {
+      parts(el).forEach((part) => {
+        part.style.transition = 'opacity 300ms ease-out'
+        part.style.opacity = '0'
+      })
+      timer = window.setTimeout(() => {
+        parts(el).forEach(hide)
+        el.getBoundingClientRect()
+        then()
+      }, 400)
+    }
+    const run = () => {
       if (!pair) return
-      const path = pair.querySelector<SVGPathElement>('[data-link]')
-      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
-      step = next
-      pair.querySelectorAll(`[data-l="${step}"],[data-r="${step}"]`).forEach((el) => el.setAttribute('data-on', ''))
+      const el = pair
+      const count = el.querySelectorAll('[data-r]').length
+      step += 1
+      clear()
+      if (step >= count) {
+        el.querySelectorAll<HTMLElement>('[data-tail]').forEach(reveal)
+        timer = window.setTimeout(() => {
+          fade(el, () => {
+            step = -1
+            run()
+          })
+        }, 3000)
+        return
+      }
+      const target = el.querySelector<HTMLElement>(`[data-r="${step}"]`)
+      const source = el.querySelector(`[data-l="${step}"]`)
+      if (!source) {
+        if (target) reveal(target)
+        timer = window.setTimeout(run, 400)
+        return
+      }
+      source.setAttribute('data-on', '')
       draw()
-      if (!path?.getAttribute('d')) return
-      const len = path.getTotalLength()
-      path.style.transition = 'none'
-      path.style.strokeDasharray = `${len}`
-      path.style.strokeDashoffset = `${len}`
-      path.getBoundingClientRect()
-      path.style.transition = 'stroke-dashoffset 500ms cubic-bezier(0.23, 1, 0.32, 1) 150ms'
-      path.style.strokeDashoffset = '0'
+      const path = link()
+      if (path?.getAttribute('d')) {
+        const len = path.getTotalLength()
+        path.style.transition = 'none'
+        path.style.strokeDasharray = `${len}`
+        path.style.strokeDashoffset = `${len}`
+        path.getBoundingClientRect()
+        path.style.transition = 'stroke-dashoffset 500ms cubic-bezier(0.23, 1, 0.32, 1)'
+        path.style.strokeDashoffset = '0'
+      }
+      timer = window.setTimeout(() => {
+        target?.setAttribute('data-on', '')
+        if (target) reveal(target)
+        timer = window.setTimeout(run, 1000)
+      }, 450)
     }
     const pick = () => {
       let best: HTMLElement | null = null
@@ -361,15 +418,13 @@ function useLinks() {
         }
       }
       if (best === pair) return
-      clearInterval(timer)
-      pair?.querySelector('[data-link]')?.setAttribute('d', '')
-      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      clearTimeout(timer)
+      clear()
+      if (pair) parts(pair).forEach(reveal)
       pair = best
       step = -1
       if (!pair) return
-      const count = pair.querySelectorAll('[data-l]').length
-      show(0)
-      timer = window.setInterval(() => show((step + 1) % count), 2400)
+      fade(pair, run)
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -379,8 +434,8 @@ function useLinks() {
       { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] },
     )
     const ro = new ResizeObserver(() => {
-      const path = pair?.querySelector<SVGPathElement>('[data-link]')
-      if (!path) return
+      const path = link()
+      if (!path?.getAttribute('d')) return
       path.style.transition = 'none'
       path.style.strokeDasharray = 'none'
       draw()
@@ -388,7 +443,9 @@ function useLinks() {
     pairs.forEach((el) => io.observe(el))
     ro.observe(root)
     return () => {
-      clearInterval(timer)
+      clearTimeout(timer)
+      clear()
+      pairs.forEach((el) => parts(el).forEach(restore))
       io.disconnect()
       ro.disconnect()
     }
@@ -467,9 +524,9 @@ function BeforeAfter() {
               <Row k="会議" v="本会議" />
               <Row k="日付" v="2026-10-20" />
             </div>
-            <ol className="mt-3 space-y-1 border-t border-border pt-3">
+            <ol className="mt-3 space-y-1">
               {COUNCIL.slice(0, 3).map(([who, said], i) => (
-                <li key={i} data-r={i + 1} className={cn('flex gap-3', HIT)}>
+                <li key={i} data-r={i + 1} className={cn('flex gap-3', i === 0 && 'border-t border-border pt-3', HIT)}>
                   <span className="text-xs text-muted-foreground">#{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block text-xs text-muted-foreground">{who}</span>
@@ -486,21 +543,23 @@ function BeforeAfter() {
         label="予算・決算"
         before={
           <Pdf>
-            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[[30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
+            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
           </Pdf>
         }
         after={
           <Data source="品川区 令和7年度予算 事項別明細書 PDF 47頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/655/2025tousyoyosan_5.pdf#page=47">
-            <p className="mb-2 flex gap-2 text-xs">
+            <p data-r={0} className="mb-2 flex gap-2 text-xs">
               <span className="rounded-full bg-primary px-2 py-1 text-primary-foreground">当初予算</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">補正後</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">決算</span>
             </p>
-            <Row k="款" v="民生費" />
-            <Row k="項" v="児童福祉費" />
-            <Row k="目" v="子育て応援費" />
-            <Row k="事業" v={<><span data-r={0} className={cn('block w-fit', HIT)}>子どもすこやか医療費助成事業</span><span data-r={1} className={cn('mt-1 block w-fit font-semibold', HIT)}>22億3,500万円</span></>} />
-            <Row i={2} k="所管" v="子育て応援課" />
+            <div data-r={1}>
+              <Row k="款" v="民生費" />
+              <Row k="項" v="児童福祉費" />
+              <Row k="目" v="子育て応援費" />
+            </div>
+            <Row i={2} k="事業" v={<><span className="block w-fit">子どもすこやか医療費助成事業</span><span data-r={3} className={cn('mt-1 block w-fit font-semibold', HIT)}>22億3,500万円</span></>} />
+            <Row i={4} k="所管" v="子育て応援課" />
           </Data>
         }
       />
@@ -514,8 +573,8 @@ function BeforeAfter() {
         }
         after={
           <Data source="品川区 事務事業評価シート PDF 278頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/173/20240222105532_36.pdf#page=278">
-            <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <span data-r={0} className={cn('font-medium', HIT)}>居宅介護福祉用具費</span>
+            <p data-r={0} className={cn('mb-3 flex flex-wrap items-baseline justify-between gap-2', HIT)}>
+              <span className="font-medium">居宅介護福祉用具費</span>
               <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
             </p>
             <Row wide i={1} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
@@ -596,10 +655,10 @@ function Price() {
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
-            <span className="grid size-20 place-items-center rounded-2xl bg-background text-primary" aria-hidden="true">
-              <Icon className="size-10" weight="regular" />
+            <span className="grid size-16 place-items-center rounded-2xl bg-background text-primary" aria-hidden="true">
+              <Icon className="size-8" weight="regular" />
             </span>
-            <Title size="h3" as="h3">{head}</Title>
+            <Title size="h2" as="h3">{head}</Title>
             <p className="text-base text-muted-foreground">{body}</p>
           </li>
         ))}
@@ -621,23 +680,22 @@ function Coverage({ towns }: LandingProps) {
 
 function useStagger<T extends HTMLElement>() {
   const ref = useRef<T>(null)
-  const [hidden, setHidden] = useState(false)
+  const [hidden, setHidden] = useState(true)
   useEffect(() => {
     const el = ref.current
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (el.getBoundingClientRect().top < innerHeight) return
-    setHidden(true)
+    if (!el) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setHidden(false)
     const io = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return
       setHidden(false)
       io.disconnect()
-    }, { rootMargin: '0px 0px -15% 0px' })
+    }, { rootMargin: '0px 0px -20% 0px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
   const item = (i: number) => ({
-    className: `transition-[opacity,translate] duration-500 ease-out ${hidden ? 'translate-y-4 opacity-0' : ''}`,
-    style: { transitionDelay: `${i * 90}ms` },
+    className: cn('motion-safe:transition-[opacity,translate] motion-safe:duration-700 motion-safe:ease-out', hidden && 'motion-safe:translate-y-8 motion-safe:opacity-0'),
+    style: { transitionDelay: `${i * 150}ms` },
   })
   return { ref, item }
 }
