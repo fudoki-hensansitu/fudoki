@@ -233,7 +233,7 @@ function Hero() {
 
 function Sec({ id, title, sub, card, small, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; small?: boolean; children?: React.ReactNode }) {
   return (
-    <section id={id} className={card ? 'border-t border-border bg-card' : 'border-t border-border'}>
+    <section id={id} className={card ? 'border-t border-border bg-accent' : 'border-t border-border'}>
       <div className={`${WRAP} flex flex-col items-center gap-6 py-16 text-center md:py-24`}>
         <Title size={small ? 'h1' : 'section'} as="h2">{title}</Title>
         {sub ? <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
