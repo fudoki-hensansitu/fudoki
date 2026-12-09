@@ -106,12 +106,14 @@ function Hero() {
   )
 }
 
-function Sec({ id, title, sub, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
+function Sec({ id, title, sub, card, small, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; small?: boolean; children?: React.ReactNode }) {
   return (
-    <section id={id} className={`${WRAP} py-20 md:py-28`}>
-      <Title size="section">{title}</Title>
-      {sub ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
-      {children}
+    <section id={id} className={card ? 'border-t border-border bg-card' : 'border-t border-border'}>
+      <div className={`${WRAP} flex flex-col items-center gap-6 py-16 text-center md:py-24`}>
+        <Title size={small ? 'h1' : 'section'} as="h2">{title}</Title>
+        {sub ? <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
+        {children}
+      </div>
     </section>
   )
 }
@@ -131,7 +133,7 @@ function Pdf({ file, pages, children }: { file: string; pages: string; children:
 
 function Data({ source, children }: { source: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border bg-card px-4 py-4 text-base">
+    <div className="rounded-2xl border border-border bg-background px-4 py-4 text-base">
       <p className="mb-2 text-xs text-muted-foreground md:hidden">After　構造化されたデータ</p>
       {children}
       <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">出典 → {source}</p>
@@ -143,8 +145,8 @@ const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6
 
 function Pair({ label, before, after }: { label: string; before: React.ReactNode; after: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 border-t border-border py-8 md:grid-cols-[7rem_minmax(0,1fr)_2rem_minmax(0,1fr)]">
-      <span className="text-base font-medium">{label}</span>
+    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
+      <Title size="h3" as="h3" className="md:col-span-3">{label}</Title>
       {before}
       <Arrow />
       {after}
@@ -175,12 +177,12 @@ function BeforeAfter() {
       title={<>AI に PDF ではなく<br />整理されたデータを渡してください</>}
       sub="人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。"
     >
-      <div className="mt-12 hidden gap-4 pb-3 text-xs text-muted-foreground md:grid md:grid-cols-[7rem_minmax(0,1fr)_2rem_minmax(0,1fr)]">
-        <span />
+      <div className="mt-6 hidden w-full gap-4 text-xs text-muted-foreground md:grid md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
         <span>Before　自治体の資料</span>
         <span />
         <span>After　構造化されたデータ</span>
       </div>
+      <div className="w-full text-left">
       <Pair
         label="議会"
         before={
@@ -258,25 +260,25 @@ function BeforeAfter() {
           </Data>
         }
       />
+      </div>
     </Sec>
   )
 }
 
-function Price() {
-  return <Sec id="price" title={<>サブスク不要<br />使った分だけ課金。</>} sub="※ 現在のベータ版期間中は、すべて無料です。" />
-}
-
-function Coverage({ towns }: LandingProps) {
+function PriceAndCoverage({ towns }: LandingProps) {
   return (
-    <Sec id="coverage" title="東京都を中心に拡大中。" sub="リクエストをいただければ迅速に対応します。">
-      <Button variant="outline" nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={`mt-8 ${PILL}`}>
+    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金。</>} sub="※ 現在のベータ版期間中は、すべて無料です。">
+      <span className="my-6 w-16 border-t border-border" aria-hidden="true" />
+      <Title size="h1" as="h2" id="coverage">東京都を中心に拡大中。</Title>
+      <p className="text-base leading-relaxed text-muted-foreground">リクエストをいただければ迅速に対応します。</p>
+      <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
         地域をリクエストする
       </Button>
       {towns.length ? (
-        <ul className="mt-10 flex flex-wrap gap-2">
+        <ul className="mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
           {towns.map((t) => (
             <li key={t.code}>
-              <Link href={t.path} className="inline-flex items-baseline gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground no-underline transition-colors hover:bg-card">
+              <Link href={t.path} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground no-underline transition-colors hover:border-primary">
                 {t.name}
                 <span className="text-xs text-muted-foreground">{t.prefecture}</span>
               </Link>
@@ -295,7 +297,7 @@ function Connect() {
   ] as const
   return (
     <Sec id="connect" title="繋ぎ方は、2つ。">
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
         {ways.map(([name, sub, code]) => (
           <div key={name} className="min-w-0 rounded-2xl border border-border bg-card px-6 py-6">
             <Title size="h3" as="h3">{name}</Title>
@@ -304,8 +306,8 @@ function Connect() {
           </div>
         ))}
       </div>
-      <p className="mt-8 text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
-      <Button variant="outline" nativeButton={false} render={<a href="mailto:support@fudoki.dev" />} className={`mt-4 ${PILL}`}>
+      <p className="text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
+      <Button variant="outline" nativeButton={false} render={<a href="mailto:support@fudoki.dev" />} className={PILL}>
         相談する
       </Button>
     </Sec>
@@ -319,8 +321,8 @@ function Apps() {
     { name: '風土記 選挙', sub: '候補者と公約を、同じ項目で比べる。' },
   ]
   return (
-    <Sec id="apps" title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
-      <ul className="mt-10 grid gap-4 md:grid-cols-3">
+    <Sec id="apps" card small title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
+      <ul className="grid w-full gap-4 text-left md:grid-cols-3">
         {apps.map((a) => (
           <li key={a.name}>
             <Card interactive={!!a.href} render={a.href ? <Link href={a.href} /> : undefined} className="h-full px-4">
@@ -355,7 +357,7 @@ function Wall() {
 
 function Cta() {
   return (
-    <section id="start" className="relative overflow-hidden">
+    <section id="start" className="relative overflow-hidden border-t border-border">
       <Wall />
       <div className={`${WRAP} relative flex flex-col items-center pt-28 pb-80 text-center`}>
         <Title size="section">AI とデータを繋ぎましょう</Title>
@@ -399,8 +401,7 @@ export function Landing({ towns }: LandingProps) {
       <main>
         <Hero />
         <BeforeAfter />
-        <Price />
-        <Coverage towns={towns} />
+        <PriceAndCoverage towns={towns} />
         <Connect />
         <Apps />
         <Cta />
