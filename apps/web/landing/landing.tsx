@@ -6,7 +6,8 @@ import { Link } from '../nav/link'
 import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
-import { FALLING, LAST_PIECE, SCATTERED, WALL } from './blocks'
+import { BLOCK_H, LAST_PIECE, PILE, PILE_H, PILE_W, WALL } from './blocks'
+import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
 
 export interface LandingProps {
   towns: { code: string; name: string; prefecture: string; path: string }[]
@@ -26,14 +27,17 @@ const NODES = [
 
 function FallingBlocks() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 size-full fill-primary opacity-8">
-      {FALLING.map(([x, y, w, h, d], i) => (
-        <rect key={i} className="fv-fall" x={x} y={y} width={w} height={h} rx={3} style={{ animationDelay: `${d}ms` }} />
-      ))}
-      {SCATTERED.map(([x, y, w, h, r], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} rx={3} transform={`rotate(${r} ${x! + w! / 2} ${y! + h! / 2})`} />
-      ))}
-    </svg>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-8">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ width: PILE_W, height: PILE_H }}>
+        {PILE.map((d, i) => (
+          <span
+            key={i}
+            className="fv-drop absolute rounded-sm bg-primary"
+            style={{ left: d.x, top: d.y, width: d.w, height: BLOCK_H, opacity: d.o, animationDelay: `${d.delay}s`, animationDuration: `${d.dur}s`, '--fall': `${-(d.y + 80)}px`, '--sway': `${d.sway}px`, '--tilt': `${d.tilt}deg` } as React.CSSProperties}
+          />
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -121,20 +125,22 @@ function Sec({ id, title, sub, card, small, children }: { id?: string; title: Re
 function Pdf({ file, pages, children }: { file: string; pages: string; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-background">
-      <p className="px-3 pt-2 text-xs text-muted-foreground md:hidden">Before　自治体の資料</p>
       <div className="flex justify-between gap-2 border-b border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
         <span className="truncate">{file}</span>
         <span className="shrink-0">{pages}</span>
       </div>
-      <div className="space-y-2 px-4 py-4 text-xs leading-relaxed text-muted-foreground">{children}</div>
+      {children}
     </div>
   )
+}
+
+function Scan({ src, width, height, alt }: { src: string; width: number; height: number; alt: string }) {
+  return <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
 }
 
 function Data({ source, children }: { source: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-background px-4 py-4 text-base">
-      <p className="mb-2 text-xs text-muted-foreground md:hidden">After　構造化されたデータ</p>
       {children}
       <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">出典 → {source}</p>
     </div>
@@ -171,43 +177,47 @@ function Bar({ value }: { value: number }) {
   )
 }
 
+const COUNCIL = [
+  ['石川ナオミ議長', 'ただいまから本日の会議を開きます。'],
+  ['石川ナオミ議長', '直ちに日程に入ります。'],
+  ['石川ナオミ議長', '本五件に関し、決算特別委員長の報告を求めます。'],
+  ['決算特別委員長（坂口賢一議員）', 'ただいま上程になりました認定第一号から認定第五号に至る五件につきまして、決算特別委員会での七日間にわたる審査の経過とその結果について御報告いたします。最初に、総括質疑について申し上げます。ここではまず、訪日外国人の民泊利用に伴う住民トラブルの増加を受け、都内自治体が一斉に規制強化に踏み出す中、事業者の実態調査も不十分なまま、拙速に住居専用地域での営業日数を百八十日まで緩和する条例素案を公表した区の姿勢に疑念が示されました。'],
+] as const
+
 function BeforeAfter() {
   return (
     <Sec
       title={<>AI に PDF ではなく<br />整理されたデータを渡してください</>}
       sub="人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。"
     >
-      <div className="mt-6 hidden w-full gap-4 text-xs text-muted-foreground md:grid md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
-        <span>Before　自治体の資料</span>
-        <span />
-        <span>After　構造化されたデータ</span>
-      </div>
       <div className="w-full text-left">
       <Pair
         label="議会"
         before={
-          <Pdf file="会議録_令和8年第3回定例会_10月20日.pdf" pages="5 / 38">
-            <p>世田谷区議会 令和8年9月定例会 本会議</p>
-            <p>○議長　以上で決算特別委員長の報告は終わりました。</p>
-            <p>○議長　これより意見に入ります。意見の申出がありますので、発言を許します。なお、意見についての発言時間は、議事の都合により十分以内といたします。</p>
-            <p>（発言が数百件、改行なしで続く）</p>
+          <Pdf file="世田谷区議会 会議録検索システム" pages="10月20日-05号">
+            <div className="max-h-64 space-y-2 overflow-hidden px-4 py-4 text-xs leading-relaxed text-muted-foreground">
+              <p>令和 ８年 ９月 定例会 10月20日-05号</p>
+              {COUNCIL.map(([who, said], i) => (
+                <p key={i}>
+                  {who}　{said}
+                </p>
+              ))}
+            </div>
           </Pdf>
         }
         after={
-          <Data source="会議録 10月20日-05号">
+          <Data source="世田谷区議会 会議録 10月20日-05号">
             <Row k="議会" v="世田谷区議会" />
             <Row k="会議" v="本会議" />
             <Row k="日付" v="2026-10-20" />
             <ol className="mt-3 space-y-1 border-t border-border pt-3">
-              {[
-                ['#1', '議長', '以上で決算特別委員長の報告は終わりました。'],
-                ['#2', '議長', 'これより意見に入ります。'],
-                ['#3', '議員', '発言ごとに1件、発言者つき'],
-              ].map(([n, who, said]) => (
-                <li key={n} className="flex gap-3">
-                  <span className="text-xs text-muted-foreground">{n}</span>
-                  <span className="shrink-0 text-muted-foreground">{who}</span>
-                  <span className="min-w-0">{said}</span>
+              {COUNCIL.slice(0, 3).map(([who, said], i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="text-xs text-muted-foreground">#{i + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-muted-foreground">{who}</span>
+                    {said}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -217,15 +227,12 @@ function BeforeAfter() {
       <Pair
         label="予算・決算"
         before={
-          <Pdf file="令和7年度_予算事項別明細書.pdf" pages="47 / 312">
-            <p>品川区 令和7年度予算 事項別明細書 p.47</p>
-            <p className="flex justify-between gap-2"><span>3 民生費 2 児童福祉費 3 子育て応援費</span><span>（千円）</span></p>
-            <p className="flex justify-between gap-2"><span>子どもすこやか医療費助成事業【子育て応援課】</span><span>2,235,004</span></p>
-            <p className="flex justify-between gap-2"><span>細かい行と注記が続く</span><span>…</span></p>
+          <Pdf file="2025tousyoyosan_5.pdf" pages="47 / 77">
+            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書 269頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" />
           </Pdf>
         }
         after={
-          <Data source="令和7年度予算 事項別明細書 p.47">
+          <Data source="品川区 令和7年度予算 事項別明細書 269頁">
             <p className="mb-2 flex gap-2 text-xs">
               <span className="rounded-full bg-primary px-2 py-1 text-primary-foreground">当初予算</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">補正後</span>
@@ -242,14 +249,12 @@ function BeforeAfter() {
       <Pair
         label="事業評価"
         before={
-          <Pdf file="令和7年度_事務事業評価シート.pdf" pages="278 / 964">
-            <p>品川区 事務事業評価シート p.278</p>
-            <p className="grid grid-cols-2 gap-x-2"><span>事業名</span><span>居宅介護福祉用具費</span><span>予算</span><span>27,138</span><span>決算</span><span>24,060</span><span>方向性</span><span>継続する事業</span></p>
-            <p>（枠と小さな字の表が 1,000 頁近く続く）</p>
+          <Pdf file="20240222105532_36.pdf" pages="278 / 653">
+            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シート 277頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" />
           </Pdf>
         }
         after={
-          <Data source="事務事業評価シート p.278">
+          <Data source="品川区 事務事業評価シート 277頁">
             <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-medium">居宅介護福祉用具費</span>
               <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
@@ -265,6 +270,68 @@ function BeforeAfter() {
   )
 }
 
+const isPrefecture = (code: string) => code.slice(2, 5) === '000'
+
+function CoverageMap({ towns }: LandingProps) {
+  const byCode = new Map(towns.map((t) => [t.code, t]))
+  const prefs = new Map<string, { name: string; towns: LandingProps['towns'] }>()
+  for (const t of towns) {
+    if (isPrefecture(t.code)) continue
+    const p = prefs.get(t.code.slice(0, 2)) ?? { name: t.prefecture, towns: [] }
+    p.towns.push(t)
+    prefs.set(t.code.slice(0, 2), p)
+  }
+  const islands = TOKYO_MAP.islands.filter((i) => byCode.has(i.code))
+  const [ix, iy, iw, ih] = JAPAN_MAP.inset
+  const summary = [...prefs.values()].map((p) => `${p.name} ${p.towns.length}`).join('、')
+  return (
+    <figure className="mt-8 flex w-full max-w-4xl flex-col items-center gap-6">
+      <div className="grid w-full items-center gap-8 md:grid-cols-[2fr_3fr]">
+        <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="mx-auto w-full max-w-80">
+          {JAPAN_MAP.prefectures.map((p) => {
+            const hit = prefs.get(p.code)
+            return (
+              <path key={p.code} d={p.d} className={hit ? 'fill-primary stroke-card' : 'fill-muted stroke-card'} strokeWidth={0.8}>
+                <title>{hit ? `${p.name}：${hit.towns.map((t) => t.name).join('・')}` : p.name}</title>
+              </path>
+            )
+          })}
+          <rect x={ix} y={iy} width={iw} height={ih} rx={4} className="fill-none stroke-border" />
+        </svg>
+        <div className="flex flex-col gap-2">
+          <svg role="img" aria-label="東京都の市区町村の地図" viewBox={`0 0 ${TOKYO_MAP.width} ${TOKYO_MAP.height}`} className="w-full">
+            {TOKYO_MAP.municipalities.map((m) => {
+              const t = byCode.get(m.code)
+              const shape = (
+                <path d={m.d} className={t ? 'fill-primary stroke-card transition-opacity hover:opacity-70' : 'fill-muted stroke-card'} strokeWidth={0.6}>
+                  <title>{m.name}</title>
+                </path>
+              )
+              return t ? (
+                <a key={m.code} href={t.path} aria-label={m.name}>
+                  {shape}
+                </a>
+              ) : (
+                <g key={m.code}>{shape}</g>
+              )
+            })}
+          </svg>
+          {islands.length ? <p className="text-xs text-muted-foreground">島しょ部　{islands.map((i) => i.name).join('・')}</p> : null}
+        </div>
+      </div>
+      <ul className="flex flex-wrap justify-center gap-2">
+        {[...prefs.values()].map((p) => (
+          <li key={p.name} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm">
+            {p.name}
+            <span className="text-xs text-muted-foreground">{p.towns.length} 市区町村</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="text-xs text-muted-foreground">地図は国土数値情報（行政区域）と地球地図日本（国土地理院）を加工して作成</figcaption>
+    </figure>
+  )
+}
+
 function PriceAndCoverage({ towns }: LandingProps) {
   return (
     <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金。</>} sub="※ 現在のベータ版期間中は、すべて無料です。">
@@ -274,18 +341,7 @@ function PriceAndCoverage({ towns }: LandingProps) {
       <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
         地域をリクエストする
       </Button>
-      {towns.length ? (
-        <ul className="mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
-          {towns.map((t) => (
-            <li key={t.code}>
-              <Link href={t.path} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground no-underline transition-colors hover:border-primary">
-                {t.name}
-                <span className="text-xs text-muted-foreground">{t.prefecture}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {towns.length ? <CoverageMap towns={towns} /> : null}
     </Sec>
   )
 }
@@ -348,7 +404,7 @@ function Wall() {
   return (
     <svg aria-hidden="true" viewBox="-640 0 2560 282" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full fill-primary">
       {WALL.map(([x, y, w, h, o], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={o} />
+        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={o} className={i % 7 === 3 ? 'fill-kincha' : undefined} />
       ))}
       <rect x={lx} y={ly} width={lw} height={lh} rx={3} opacity={0.3} />
     </svg>
