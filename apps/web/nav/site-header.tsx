@@ -85,7 +85,7 @@ function TownSearch() {
         aria-label="まちを探す"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
-        className="flex h-11 w-full max-w-56 min-w-0 cursor-pointer items-center gap-2 rounded-full bg-muted px-4 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:h-9"
+        className="flex h-11 w-full max-w-56 min-w-0 cursor-pointer items-center gap-2 rounded-lg bg-muted px-4 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:h-9"
       >
         <MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate text-left">まちを検索</span>
