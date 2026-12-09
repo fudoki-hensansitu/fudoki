@@ -506,9 +506,9 @@ function BeforeAfter() {
         icons={[WalletIcon, ReceiptIcon]}
         label="予算・決算"
         before={
-          <Pdf className="flex items-center justify-center px-6 py-6">
+          <div className="flex items-center justify-center">
             <Scan className="w-full max-w-sm" src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
-          </Pdf>
+          </div>
         }
         after={
           <Data source="品川区 令和7年度予算 事項別明細書 PDF 47頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/655/2025tousyoyosan_5.pdf#page=47">
@@ -529,9 +529,9 @@ function BeforeAfter() {
         icons={[ListBulletsIcon]}
         label="事業評価"
         before={
-          <Pdf>
-            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], null, [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
-          </Pdf>
+          <div className="flex items-center">
+            <Scan className="w-full" src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], null, [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
+          </div>
         }
         after={
           <Data source="品川区 事務事業評価シート PDF 278頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/173/20240222105532_36.pdf#page=278">
