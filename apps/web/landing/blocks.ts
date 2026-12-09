@@ -5,29 +5,33 @@ const rand = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
 
-export const PILE_W = 1600
-export const PILE_H = 900
 export const BLOCK_H = 24
 const ROW = 30
 const GAP = 4
 const WIDTHS = [40, 56, 72, 88, 112]
 
-export type Drop = { x: number; y: number; w: number; o: number; delay: number; dur: number; sway: number; tilt: number }
+export type Drop = { x: number; y: number; w: number; o: number; delay: number; dur: number; sway: number; tilt: number; phase: number }
 
-function pile(): Drop[] {
+export function pile(width: number, height: number): Drop[] {
   const r = rand(20261209)
   const between = (a: number, b: number) => a + (b - a) * r()
   const rows: Drop[][] = []
-  for (let row = 0; (row + 1) * ROW <= PILE_H + ROW; row++) {
-    const y = PILE_H - (row + 1) * ROW + (ROW - BLOCK_H)
+  for (let row = 0; row * ROW < height; row++) {
+    const y = height - (row + 1) * ROW + (ROW - BLOCK_H)
     const below = rows[row - 1]
     const line: Drop[] = []
-    for (let x = -Math.round(between(0, 80)); x < PILE_W; ) {
+    for (let x = -Math.round(between(0, 80)); x < width; ) {
       const w = WIDTHS[Math.floor(r() * WIDTHS.length)]!
-      const dur = 1.6 + (y + 80) / 640
-      const rests = below?.filter((b) => b.x < x + w && b.x + b.w > x) ?? []
-      const land = rests.length ? Math.max(...rests.map((b) => b.delay + b.dur)) + between(0.15, 1.1) : dur + between(0, 2.4)
-      line.push({ x, y, w, o: [1, 0.8, 0.6][Math.floor(r() * 3)]!, delay: +(land - dur).toFixed(2), dur: +dur.toFixed(2), sway: Math.round(between(10, 28)) * (r() < 0.5 ? -1 : 1), tilt: Math.round(between(3, 9)) * (r() < 0.5 ? -1 : 1) })
+      const rests = below?.filter((b) => b.x < x + w && b.x + b.w > x)
+      const dur = 2.2 + (y + BLOCK_H) / 520
+      const o = [1, 0.8, 0.6][Math.floor(r() * 3)]!
+      const sway = between(10, 26) * (r() < 0.5 ? -1 : 1)
+      const tilt = between(0.06, 0.16) * (r() < 0.5 ? -1 : 1)
+      const phase = between(0, Math.PI)
+      if (!rests || rests.length) {
+        const land = rests ? Math.max(...rests.map((b) => b.delay + b.dur)) + between(0.15, 1.1) : dur + between(0, 2.4)
+        line.push({ x, y, w, o, delay: land - dur, dur, sway, tilt, phase })
+      }
       x += w + GAP
     }
     rows.push(line)
@@ -35,7 +39,12 @@ function pile(): Drop[] {
   return rows.flat()
 }
 
-export const PILE = pile()
+export const WALL_KINCHA: ReadonlySet<number> = (() => {
+  const r = rand(4649)
+  const picked = new Set<number>()
+  for (let i = 0; i < 400; i++) if (r() < 0.12) picked.add(i)
+  return picked
+})()
 
 export const WALL: readonly (readonly number[])[] = [
   [-652, 255, 69, 24, 0.16],

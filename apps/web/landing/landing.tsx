@@ -6,7 +6,8 @@ import { Link } from '../nav/link'
 import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
-import { BLOCK_H, LAST_PIECE, PILE, PILE_H, PILE_W, WALL } from './blocks'
+import { useEffect, useRef } from 'react'
+import { BLOCK_H, LAST_PIECE, WALL, WALL_KINCHA, pile } from './blocks'
 import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
 
 export interface LandingProps {
@@ -26,19 +27,66 @@ const NODES = [
 ] as const
 
 function FallingBlocks() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-8">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ width: PILE_W, height: PILE_H }}>
-        {PILE.map((d, i) => (
-          <span
-            key={i}
-            className="fv-drop absolute rounded-sm bg-primary"
-            style={{ left: d.x, top: d.y, width: d.w, height: BLOCK_H, opacity: d.o, animationDelay: `${d.delay}s`, animationDuration: `${d.dur}s`, '--fall': `${-(d.y + 80)}px`, '--sway': `${d.sway}px`, '--tilt': `${d.tilt}deg` } as React.CSSProperties}
-          />
-        ))}
-      </div>
-    </div>
-  )
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const color = getComputedStyle(canvas).color
+    const start = performance.now()
+    let drops = pile(1, 1)
+    let built = { width: 0, height: 0 }
+    let raf = 0
+    const draw = (now: number) => {
+      const t = still ? Infinity : (now - start) / 1000
+      const { width, height } = canvas.getBoundingClientRect()
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
+      ctx.clearRect(0, 0, width, height)
+      ctx.translate(0, height - built.height)
+      ctx.fillStyle = color
+      let moving = false
+      for (const d of drops) {
+        if (t < d.delay) {
+          moving = true
+          continue
+        }
+        const p = Math.min(1, (t - d.delay) / d.dur)
+        if (p < 1) moving = true
+        const left = 1 - p
+        const swing = Math.sin(p * Math.PI * 3 + d.phase) * left
+        const fall = (d.y + BLOCK_H + 40) * left ** 1.15
+        ctx.save()
+        ctx.globalAlpha = d.o
+        ctx.translate(d.x + d.w / 2 + d.sway * swing, d.y + BLOCK_H / 2 - fall)
+        ctx.rotate(d.tilt * swing)
+        ctx.beginPath()
+        ctx.roundRect(-d.w / 2, -BLOCK_H / 2, d.w, BLOCK_H, 4)
+        ctx.fill()
+        ctx.restore()
+      }
+      raf = moving ? requestAnimationFrame(draw) : 0
+    }
+    const size = () => {
+      const { width, height } = canvas.getBoundingClientRect()
+      canvas.width = Math.round(width * devicePixelRatio)
+      canvas.height = Math.round(height * devicePixelRatio)
+      if (width !== built.width || height > built.height + 120) {
+        drops = pile(width, height)
+        built = { width, height }
+      }
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(draw)
+    }
+    size()
+    const observer = new ResizeObserver(size)
+    observer.observe(canvas)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-primary opacity-8" />
 }
 
 function Creature() {
@@ -228,11 +276,11 @@ function BeforeAfter() {
         label="予算・決算"
         before={
           <Pdf file="2025tousyoyosan_5.pdf" pages="47 / 77">
-            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書 269頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" />
+            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" />
           </Pdf>
         }
         after={
-          <Data source="品川区 令和7年度予算 事項別明細書 269頁">
+          <Data source="品川区 令和7年度予算 事項別明細書 PDF 47頁">
             <p className="mb-2 flex gap-2 text-xs">
               <span className="rounded-full bg-primary px-2 py-1 text-primary-foreground">当初予算</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">補正後</span>
@@ -250,11 +298,11 @@ function BeforeAfter() {
         label="事業評価"
         before={
           <Pdf file="20240222105532_36.pdf" pages="278 / 653">
-            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シート 277頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" />
+            <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" />
           </Pdf>
         }
         after={
-          <Data source="品川区 事務事業評価シート 277頁">
+          <Data source="品川区 事務事業評価シート PDF 278頁">
             <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-medium">居宅介護福祉用具費</span>
               <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
@@ -281,52 +329,60 @@ function CoverageMap({ towns }: LandingProps) {
     p.towns.push(t)
     prefs.set(t.code.slice(0, 2), p)
   }
+  const tokyo = [...TOKYO_MAP.municipalities, ...TOKYO_MAP.islands]
+  const whole = (code: string) => code === '13' && tokyo.every((m) => byCode.has(m.code))
   const islands = TOKYO_MAP.islands.filter((i) => byCode.has(i.code))
   const [ix, iy, iw, ih] = JAPAN_MAP.inset
   const [fx, fy, fw, fh] = JAPAN_MAP.focus
   const [zx, zy, zw, zh] = JAPAN_MAP.zoom
-  const summary = [...prefs.values()].map((p) => `${p.name} ${p.towns.length}`).join('、')
+  const summary = [...prefs.entries()].map(([code, p]) => `${p.name} ${whole(code) ? 'すべての市区町村' : p.towns.map((t) => t.name).join('・')}`).join('、')
   return (
     <figure className="mt-6 flex w-full flex-col items-center gap-6">
       <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="w-full max-w-2xl">
         {JAPAN_MAP.prefectures.map((p) => {
           const hit = prefs.get(p.code)
-          return (
-            <path key={p.code} d={p.d} className={hit ? 'fill-primary stroke-background' : 'fill-muted stroke-background'} strokeWidth={0.8}>
-              <title>{hit ? `${p.name}：${hit.towns.map((t) => t.name).join('・')}` : p.name}</title>
-            </path>
-          )
+          return <path key={p.code} d={p.d} className={hit ? 'fill-primary stroke-background' : 'fill-muted stroke-background'} opacity={hit && !whole(p.code) ? 0.4 : 1} strokeWidth={0.8} />
         })}
         <rect x={ix} y={iy} width={iw} height={ih} rx={4} className="fill-none stroke-border" />
         <rect x={fx - 3} y={fy - 3} width={fw + 6} height={fh + 6} rx={3} className="fill-none stroke-foreground" strokeWidth={0.8} />
         <path d={`M${fx + fw + 3} ${fy + fh + 3}L${zx} ${zy}`} className="fill-none stroke-foreground" strokeWidth={0.8} />
         <rect x={zx} y={zy} width={zw} height={zh} rx={6} className="fill-background stroke-foreground" strokeWidth={0.8} />
         <svg x={zx + 6} y={zy + 6} width={zw - 12} height={zh - 12} viewBox={`0 0 ${TOKYO_MAP.width} ${TOKYO_MAP.height}`}>
-          {TOKYO_MAP.municipalities.map((m) => {
-            const t = byCode.get(m.code)
-            const shape = (
-              <path d={m.d} vectorEffect="non-scaling-stroke" className={t ? 'fill-primary stroke-background transition-opacity hover:opacity-70' : 'fill-muted stroke-background'} strokeWidth={0.6}>
-                <title>{m.name}</title>
-              </path>
-            )
-            return t ? (
-              <a key={m.code} href={t.path} aria-label={m.name}>
-                {shape}
-              </a>
-            ) : (
-              <g key={m.code}>{shape}</g>
-            )
-          })}
+          {TOKYO_MAP.municipalities.map((m) => (
+            <path key={m.code} d={m.d} vectorEffect="non-scaling-stroke" className={byCode.has(m.code) ? 'fill-primary stroke-background' : 'fill-muted stroke-background'} strokeWidth={0.6} />
+          ))}
         </svg>
       </svg>
+      <div className="flex items-center gap-6 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-2">
+          <span className="size-3 rounded-sm bg-primary" aria-hidden="true" />
+          すべての市区町村
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span className="size-3 rounded-sm bg-primary opacity-40" aria-hidden="true" />
+          一部の市区町村
+        </span>
+      </div>
       <ul className="flex flex-wrap justify-center gap-2">
-        {[...prefs.values()].map((p) => (
-          <li key={p.name} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm">
-            <span className="size-2 self-center rounded-full bg-primary" aria-hidden="true" />
-            {p.name}
-            <span className="text-xs text-muted-foreground">{p.towns.length} 市区町村</span>
-          </li>
-        ))}
+        {[...prefs.entries()].flatMap(([code, p]) =>
+          whole(code)
+            ? [
+                <li key={code}>
+                  <Link href="/towns" className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
+                    {p.name}
+                    <span className="text-xs text-muted-foreground">全 {p.towns.length} 市区町村</span>
+                  </Link>
+                </li>,
+              ]
+            : p.towns.map((t) => (
+                <li key={t.code}>
+                  <Link href={t.path} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-muted">
+                    <span className="text-xs text-muted-foreground">{p.name}</span>
+                    {t.name}
+                  </Link>
+                </li>
+              )),
+        )}
       </ul>
       {islands.length ? <p className="text-xs text-muted-foreground">東京都の島しょ部　{islands.map((i) => i.name).join('・')}</p> : null}
       <figcaption className="text-xs text-muted-foreground">地図は国土数値情報（行政区域）と地球地図日本（国土地理院）を加工して作成</figcaption>
@@ -346,7 +402,7 @@ function Price() {
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
             <span className="grid size-20 place-items-center rounded-full bg-background text-primary" aria-hidden="true">
-              <Icon className="size-10" weight="duotone" />
+              <Icon className="size-10" weight="regular" />
             </span>
             <Title size="h3" as="h3">{head}</Title>
             <p className="text-base text-muted-foreground">{body}</p>
@@ -426,7 +482,7 @@ function Wall() {
   return (
     <svg aria-hidden="true" viewBox="-640 0 2560 282" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full fill-primary">
       {WALL.map(([x, y, w, h, o], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={o} className={i % 7 === 3 ? 'fill-kincha' : undefined} />
+        <rect key={i} x={x} y={y} width={w} height={h} rx={3} opacity={WALL_KINCHA.has(i) ? Math.min(1, o! * 3) : o} className={WALL_KINCHA.has(i) ? 'fill-kincha' : undefined} />
       ))}
       <rect x={lx} y={ly} width={lw} height={lh} rx={3} opacity={0.3} />
     </svg>
