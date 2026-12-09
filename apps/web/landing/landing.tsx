@@ -310,7 +310,7 @@ function Data({ source, href, children }: { source: string; href?: string; child
 
 const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 self-center text-primary md:rotate-0" />
 
-const SNAP = 'cubic-bezier(0.34, 1.36, 0.64, 1)'
+const SNAP = 'cubic-bezier(0.23, 1, 0.32, 1)'
 
 function useBuild() {
   const ref = useRef<HTMLDivElement>(null)
