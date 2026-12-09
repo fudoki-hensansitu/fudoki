@@ -479,7 +479,7 @@ function Price() {
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
-            <span className="grid size-20 place-items-center rounded-full bg-background text-primary" aria-hidden="true">
+            <span className="grid size-20 place-items-center rounded-2xl bg-background text-primary" aria-hidden="true">
               <Icon className="size-10" weight="regular" />
             </span>
             <Title size="h3" as="h3">{head}</Title>
