@@ -259,16 +259,8 @@ function Sec({ id, title, sub, card, small, children }: { id?: string; title: Re
   )
 }
 
-function Pdf({ file, pages, children }: { file: string; pages: string; children: React.ReactNode }) {
-  return (
-    <div className="overflow-hidden rounded-lg border border-border bg-background">
-      <div className="flex justify-between gap-2 border-b border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
-        <span className="truncate">{file}</span>
-        <span className="shrink-0">{pages}</span>
-      </div>
-      {children}
-    </div>
-  )
+function Pdf({ children }: { children: React.ReactNode }) {
+  return <div className="overflow-hidden rounded-lg border border-border bg-background">{children}</div>
 }
 
 function Scan({ src, width, height, alt }: { src: string; width: number; height: number; alt: string }) {
@@ -344,7 +336,7 @@ function BeforeAfter() {
         icons={[ChatsCircleIcon]}
         label="議会"
         before={
-          <Pdf file="世田谷区議会 会議録検索システム" pages="10月20日-05号">
+          <Pdf>
             <div className="max-h-64 space-y-2 overflow-hidden px-4 py-4 text-base leading-relaxed text-muted-foreground">
               <p>令和 ８年 ９月 定例会 10月20日-05号</p>
               {COUNCIL.map(([who, said], i) => (
@@ -378,7 +370,7 @@ function BeforeAfter() {
         icons={[WalletIcon, ReceiptIcon]}
         label="予算・決算"
         before={
-          <Pdf file="2025tousyoyosan_5.pdf" pages="47 / 77">
+          <Pdf>
             <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" />
           </Pdf>
         }
@@ -401,7 +393,7 @@ function BeforeAfter() {
         icons={[ListBulletsIcon]}
         label="事業評価"
         before={
-          <Pdf file="20240222105532_36.pdf" pages="278 / 653">
+          <Pdf>
             <Scan src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" />
           </Pdf>
         }
