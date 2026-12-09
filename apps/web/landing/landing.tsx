@@ -76,6 +76,7 @@ function FittingBlocks() {
         }
         ctx.restore()
       }
+      const shu = Math.min(1, Math.max(0, (t - Math.max(...built.done) - 0.4) / 0.8))
       built.done.forEach((done, r) => {
         if (t < done) return
         const k = Math.min(1, (t - done) / 0.5)
@@ -89,13 +90,17 @@ function FittingBlocks() {
         built.mark[r]!.forEach((m, c) => {
           if (!m) return
           ctx.globalAlpha = k
-          ctx.fillStyle = m === 2 ? accent : color
           ctx.beginPath()
           ctx.roundRect(left(c), top(r), CELL, CELL, 3)
+          ctx.fill()
+          if (m !== 2 || shu <= 0) return
+          ctx.globalAlpha = shu
+          ctx.fillStyle = accent
           ctx.fill()
           ctx.fillStyle = color
         })
       })
+      if (shu < 1) moving = true
       raf = moving ? requestAnimationFrame(draw) : 0
     }
     const size = () => {
