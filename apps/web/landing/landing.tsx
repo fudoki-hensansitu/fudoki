@@ -478,11 +478,11 @@ function CoverageMap({ towns }: LandingProps) {
 function Price() {
   const points = [
     [CalendarXIcon, 'サブスクなし', '月額の契約はいりません'],
-    [KeyIcon, '登録なし', 'アカウントを作らずに使えます'],
+    [KeyIcon, 'キーひとつ', '登録して発行したキーで呼べます'],
     [GiftIcon, 'ベータ版は無料', 'いまはすべて無料で使えます'],
   ] as const
   return (
-    <Sec id="price" card title={<>サブスク不要<br />登録も料金も不要</>}>
+    <Sec id="price" card title={<>サブスク不要<br />いまは無料で使えます</>}>
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
           <li key={head} className="flex flex-col items-center gap-3">
