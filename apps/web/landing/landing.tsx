@@ -336,7 +336,7 @@ const COUNCIL = [
 function BeforeAfter() {
   return (
     <Sec
-      title={<>AI に PDF ではなく<br />整理されたデータを渡してください</>}
+      title={<>読みづらい PDF ではなく、<br />AI のために整理されたデータを渡す</>}
       sub="人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。"
     >
       <div className="w-full text-left">
