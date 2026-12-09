@@ -9,7 +9,7 @@ import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
 import { THEME_EVENT } from '../nav/theme'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { CELL, LAST_PIECE, PITCH, WALL, pile } from './blocks'
 import { AI_MARKS } from './ai-marks'
 import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
@@ -250,10 +250,10 @@ function Hero() {
 
 function Sec({ id, title, sub, card, children }: { id?: string; title: React.ReactNode; sub?: React.ReactNode; card?: boolean; children?: React.ReactNode }) {
   return (
-    <section id={id} className={card ? 'border-t border-border bg-accent' : 'border-t border-border'}>
+    <section id={id} data-reveal className={card ? 'border-t border-border bg-accent' : 'border-t border-border'}>
       <div className={`${WRAP} flex flex-col items-center gap-6 py-16 text-center md:py-24`}>
-        <Title size="section" as="h2">{title}</Title>
-        {sub ? <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
+        <Title data-item size="section" as="h2">{title}</Title>
+        {sub ? <p data-item className="max-w-2xl text-base leading-relaxed text-muted-foreground">{sub}</p> : null}
         {children}
       </div>
     </section>
@@ -303,151 +303,110 @@ function Data({ source, href, children }: { source: string; href?: string; child
   )
 }
 
-const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 self-center text-primary md:rotate-0 motion-safe:md:invisible" />
+const Arrow = () => <ArrowRightIcon aria-hidden="true" className="mx-auto size-6 rotate-90 self-center text-primary md:rotate-0" />
 
-function useLinks() {
+const SNAP = 'cubic-bezier(0.34, 1.36, 0.64, 1)'
+
+function useBuild() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const root = ref.current
     if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const pairs = [...root.querySelectorAll<HTMLElement>('[data-pair]')]
-    const seen = new Map<Element, number>()
-    let pair: HTMLElement | null = null
-    let step = -1
-    let timer = 0
-    const link = () => pair?.querySelector<SVGPathElement>('[data-link]') ?? null
+    const timers: number[] = []
+    const ghosts: HTMLElement[] = []
+    const wait = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms))
     const parts = (el: HTMLElement) => [...el.querySelectorAll<HTMLElement>('[data-r],[data-tail]')]
-    const hide = (el: HTMLElement) => {
-      el.style.transition = 'none'
-      el.style.opacity = '0'
-      el.style.translate = '-12px 0'
-    }
-    const reveal = (el: HTMLElement) => {
-      el.style.transition = 'opacity 300ms ease-out, translate 300ms cubic-bezier(0.23, 1, 0.32, 1), outline-color 300ms'
-      el.style.opacity = '1'
-      el.style.translate = '0 0'
-    }
-    const restore = (el: HTMLElement) => {
+    const show = (el: HTMLElement) => {
       el.style.transition = ''
       el.style.opacity = ''
       el.style.translate = ''
     }
-    const clear = () => {
-      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
-      link()?.setAttribute('d', '')
+    const drop = (el: HTMLElement) => {
+      el.style.transition = 'none'
+      el.style.translate = '0 -10px'
+      el.getBoundingClientRect()
+      el.style.transition = `opacity 180ms ease-out, translate 260ms ${SNAP}`
+      el.style.opacity = '1'
+      el.style.translate = '0 0'
+      wait(300, () => show(el))
     }
-    const draw = () => {
-      const path = link()
-      if (!pair || !path) return
-      const a = pair.querySelector(`[data-l="${step}"]`)
-      const b = pair.querySelector(`[data-r="${step}"]`)
-      const card = a?.closest('[data-pdf]')
-      if (!a || !b || !card) return path.setAttribute('d', '')
+    const fly = (pair: HTMLElement, source: Element, target: HTMLElement) => {
       const box = pair.getBoundingClientRect()
-      const p = a.getBoundingClientRect()
-      const c = card.getBoundingClientRect()
-      const q = b.getBoundingClientRect()
-      if (q.left < c.right) return path.setAttribute('d', '')
-      const x1 = c.right - box.left
-      const y1 = p.top + p.height / 2 - box.top
-      const x2 = q.left - box.left + 6
-      const y2 = q.top + q.height / 2 - box.top
-      const mid = (x1 + x2) / 2
-      path.setAttribute('d', `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`)
-    }
-    const fade = (el: HTMLElement, then: () => void) => {
-      parts(el).forEach((part) => {
-        part.style.transition = 'opacity 300ms ease-out'
-        part.style.opacity = '0'
+      const from = source.getBoundingClientRect()
+      const to = target.getBoundingClientRect()
+      const frame = source.closest('[data-pdf]')?.getBoundingClientRect()
+      if (frame && (from.top < frame.top || from.bottom > frame.bottom)) {
+        source.removeAttribute('data-on')
+        return drop(target)
+      }
+      const ghost = target.cloneNode(true) as HTMLElement
+      for (const el of [ghost, ...ghost.querySelectorAll('[data-r],[data-on]')]) {
+        el.removeAttribute('data-r')
+        el.removeAttribute('data-on')
+      }
+      ghost.setAttribute('aria-hidden', 'true')
+      ghost.classList.add('pointer-events-none', 'absolute', 'z-10', 'rounded-sm', 'bg-background', 'shadow-(--shadow-pill)')
+      const scale = Math.min(1, Math.max(0.5, from.width / to.width))
+      Object.assign(ghost.style, {
+        left: `${to.left - box.left}px`,
+        top: `${to.top - box.top}px`,
+        width: `${to.width}px`,
+        margin: '0',
+        opacity: '1',
+        translate: '',
+        transformOrigin: '0 0',
+        transition: 'none',
+        transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale})`,
       })
-      timer = window.setTimeout(() => {
-        parts(el).forEach(hide)
-        el.getBoundingClientRect()
-        then()
-      }, 400)
+      pair.appendChild(ghost)
+      ghosts.push(ghost)
+      ghost.getBoundingClientRect()
+      ghost.style.transition = `transform 380ms ${SNAP}`
+      ghost.style.transform = 'none'
+      wait(380, () => {
+        ghost.remove()
+        target.style.transition = 'none'
+        target.style.opacity = '1'
+        source.removeAttribute('data-on')
+        wait(20, () => show(target))
+      })
     }
-    const run = () => {
-      if (!pair) return
-      const el = pair
-      const count = el.querySelectorAll('[data-r]').length
-      step += 1
-      clear()
-      if (step >= count) {
-        el.querySelectorAll<HTMLElement>('[data-tail]').forEach(reveal)
-        timer = window.setTimeout(() => {
-          fade(el, () => {
-            step = -1
-            run()
-          })
-        }, 3000)
-        return
+    const build = (pair: HTMLElement) => {
+      const count = pair.querySelectorAll('[data-r]').length
+      let at = 0
+      for (let i = 0; i < count; i += 1) {
+        const target = pair.querySelector<HTMLElement>(`[data-r="${i}"]`)
+        const source = pair.querySelector(`[data-l="${i}"]`)
+        if (!target) continue
+        wait(at, () => {
+          if (!source) return drop(target)
+          source.setAttribute('data-on', '')
+          fly(pair, source, target)
+        })
+        at += source ? 280 : 140
       }
-      const target = el.querySelector<HTMLElement>(`[data-r="${step}"]`)
-      const source = el.querySelector(`[data-l="${step}"]`)
-      if (!source) {
-        if (target) reveal(target)
-        timer = window.setTimeout(run, 400)
-        return
-      }
-      source.setAttribute('data-on', '')
-      draw()
-      const path = link()
-      if (path?.getAttribute('d')) {
-        const len = path.getTotalLength()
-        path.style.transition = 'none'
-        path.style.strokeDasharray = `${len}`
-        path.style.strokeDashoffset = `${len}`
-        path.getBoundingClientRect()
-        path.style.transition = 'stroke-dashoffset 500ms cubic-bezier(0.23, 1, 0.32, 1)'
-        path.style.strokeDashoffset = '0'
-      }
-      timer = window.setTimeout(() => {
-        target?.setAttribute('data-on', '')
-        if (target) reveal(target)
-        timer = window.setTimeout(run, 1000)
-      }, 450)
+      wait(at + 100, () => pair.querySelectorAll<HTMLElement>('[data-tail]').forEach(drop))
     }
-    const pick = () => {
-      let best: HTMLElement | null = null
-      let most = 0.35
-      for (const el of pairs) {
-        const r = seen.get(el) ?? 0
-        if (r > most) {
-          best = el
-          most = r
-        }
-      }
-      if (best === pair) return
-      clearTimeout(timer)
-      clear()
-      if (pair) parts(pair).forEach(reveal)
-      pair = best
-      step = -1
-      if (!pair) return
-      fade(pair, run)
-    }
+    const later = pairs.filter((pair) => pair.getBoundingClientRect().top >= innerHeight)
+    later.forEach((pair) => parts(pair).forEach((el) => (el.style.opacity = '0')))
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) seen.set(e.target, e.intersectionRatio)
-        pick()
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          wait(100, () => build(e.target as HTMLElement))
+        }
       },
-      { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] },
+      { rootMargin: '0px 0px -30% 0px' },
     )
-    const ro = new ResizeObserver(() => {
-      const path = link()
-      if (!path?.getAttribute('d')) return
-      path.style.transition = 'none'
-      path.style.strokeDasharray = 'none'
-      draw()
-    })
-    pairs.forEach((el) => io.observe(el))
-    ro.observe(root)
+    later.forEach((el) => io.observe(el))
     return () => {
-      clearTimeout(timer)
-      clear()
-      pairs.forEach((el) => parts(el).forEach(restore))
       io.disconnect()
-      ro.disconnect()
+      timers.forEach(clearTimeout)
+      ghosts.forEach((g) => g.remove())
+      root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
+      pairs.forEach((el) => parts(el).forEach(show))
     }
   }, [])
   return ref
@@ -455,7 +414,7 @@ function useLinks() {
 
 function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; before: React.ReactNode; after: React.ReactNode }) {
   return (
-    <div data-pair className="relative grid grid-cols-[minmax(0,1fr)] gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
+    <div data-pair data-item className="relative grid grid-cols-[minmax(0,1fr)] gap-4 py-6 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]">
       <Title size="h3" as="h3" className="flex items-center gap-2 md:col-span-3">
         {icons.map((Mark, i) => <Mark key={i} aria-hidden="true" className="size-6 text-muted-foreground" />)}
         {label}
@@ -463,9 +422,6 @@ function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; b
       {before}
       <Arrow />
       {after}
-      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden size-full overflow-visible md:block">
-        <path data-link fill="none" strokeWidth={2} strokeLinecap="round" className="stroke-primary" />
-      </svg>
     </div>
   )
 }
@@ -495,7 +451,7 @@ const COUNCIL = [
 ] as const
 
 function BeforeAfter() {
-  const ref = useLinks()
+  const ref = useBuild()
   return (
     <Sec
       title={<>PDF ではなく<br />AI に最適化したデータ</>}
@@ -609,7 +565,7 @@ function CoverageMap({ towns }: LandingProps) {
   const [zx, zy, zw, zh] = JAPAN_MAP.zoom
   const summary = [...prefs.entries()].map(([code, p]) => `${p.name} ${whole(code) ? 'すべての市区町村' : `${p.towns.length} 市区町村`}`).join('、')
   return (
-    <figure className="mt-6 flex w-full flex-col items-center gap-6">
+    <figure data-item className="mt-6 flex w-full flex-col items-center gap-6">
       <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="w-full max-w-2xl">
         {JAPAN_MAP.prefectures.map((p) => {
           const hit = prefs.get(p.code)
@@ -654,7 +610,7 @@ function Price() {
     <Sec id="price" card title={<>サブスク不要<br />使った量に応じて課金</>}>
       <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
         {points.map(([Icon, head, body]) => (
-          <li key={head} className="flex flex-col items-center gap-3">
+          <li key={head} data-item className="flex flex-col items-center gap-3">
             <span className="grid size-16 place-items-center rounded-2xl bg-background text-primary" aria-hidden="true">
               <Icon className="size-8" weight="regular" />
             </span>
@@ -671,33 +627,52 @@ function Coverage({ towns }: LandingProps) {
   return (
     <Sec id="coverage" title={towns.length ? `${towns.length} の自治体を収録` : '自治体を収録'} sub="東京都を中心に拡大中。リクエストをいただければ迅速に対応します。">
       {towns.length ? <CoverageMap towns={towns} /> : null}
-      <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
-        地域をリクエストする
-      </Button>
+      <div data-item>
+        <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
+          地域をリクエストする
+        </Button>
+      </div>
     </Sec>
   )
 }
 
-function useStagger<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const [hidden, setHidden] = useState(true)
+function useReveal() {
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setHidden(false)
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return
-      setHidden(false)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timers: number[] = []
+    const items = [...document.querySelectorAll<HTMLElement>('[data-reveal] [data-item]')].filter(
+      (el) => el.getBoundingClientRect().top >= innerHeight,
+    )
+    const io = new IntersectionObserver(
+      (entries) => {
+        const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement)
+        shown.sort((a, b) => items.indexOf(a) - items.indexOf(b))
+        shown.forEach((el, i) => {
+          io.unobserve(el)
+          const delay = i * 80
+          el.style.transition = `opacity 450ms ease-out ${delay}ms, translate 450ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms`
+          el.style.opacity = ''
+          el.style.translate = ''
+          timers.push(window.setTimeout(() => (el.style.transition = ''), delay + 500))
+        })
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    for (const el of items) {
+      el.style.opacity = '0'
+      el.style.translate = '0 16px'
+      io.observe(el)
+    }
+    return () => {
       io.disconnect()
-    }, { rootMargin: '0px 0px -20% 0px' })
-    io.observe(el)
-    return () => io.disconnect()
+      timers.forEach(clearTimeout)
+      for (const el of items) {
+        el.style.transition = ''
+        el.style.opacity = ''
+        el.style.translate = ''
+      }
+    }
   }, [])
-  const item = (i: number) => ({
-    className: cn('motion-safe:transition-[opacity,translate] motion-safe:duration-700 motion-safe:ease-out', hidden && 'motion-safe:translate-y-8 motion-safe:opacity-0'),
-    style: { transitionDelay: `${i * 150}ms` },
-  })
-  return { ref, item }
 }
 
 function Connect() {
@@ -705,12 +680,11 @@ function Connect() {
     ['MCP', 'Claude や ChatGPT に、MCP サーバーとして足す', `${DOCS}/mcp`],
     ['REST', '自分のコードから、JSON で呼ぶ', `${DOCS}/rest`],
   ] as const
-  const { ref, item } = useStagger<HTMLDivElement>()
   return (
     <Sec id="connect" title="繋ぎ方は、2つ">
-      <div ref={ref} className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
-        {ways.map(([name, sub, href], i) => (
-          <div key={name} style={item(i).style} className={item(i).className}>
+      <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
+        {ways.map(([name, sub, href]) => (
+          <div key={name} data-item>
             <Card interactive render={<a href={href} />} className="h-full flex-row items-start justify-between gap-4 px-6 py-6">
               <span className="min-w-0">
                 <CardTitle>{name}</CardTitle>
@@ -721,11 +695,13 @@ function Connect() {
           </div>
         ))}
       </div>
-      <p className="text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
-      <Button variant="outline" nativeButton={false} render={<a href="mailto:support@fudoki.dev" />} className={PILL}>
-        <EnvelopeSimpleIcon aria-hidden="true" />
-        相談する
-      </Button>
+      <p data-item className="text-base text-muted-foreground">うまく繋がらないときは、無料でお手伝いします。</p>
+      <div data-item>
+        <Button variant="outline" nativeButton={false} render={<a href="mailto:support@fudoki.dev" />} className={PILL}>
+          <EnvelopeSimpleIcon aria-hidden="true" />
+          相談する
+        </Button>
+      </div>
     </Sec>
   )
 }
@@ -796,7 +772,7 @@ function Apps() {
     <Sec id="apps" card title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
       <ul className="mx-auto grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
         {apps.map((a) => (
-          <li key={a.name}>
+          <li key={a.name} data-item>
             <Card interactive render={<Link href={a.href} />} className="h-full px-4 hover:border-border hover:bg-background">
               <span className="flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted">
                 {a.cover}
@@ -828,14 +804,16 @@ function Wall() {
 
 function Cta() {
   return (
-    <section id="start" className="relative overflow-hidden border-t border-border">
+    <section id="start" data-reveal className="relative overflow-hidden border-t border-border">
       <Wall />
       <div className={`${WRAP} relative flex flex-col items-center pt-28 pb-80 text-center`}>
-        <Title size="section">AI とデータを繋ぎましょう</Title>
-        <Button nativeButton={false} render={<a href={START} />} className={cn(titleVariants({ size: 'h3' }), "mt-10 h-16 gap-3 rounded-full px-12 [&_svg:not([class*='size-'])]:size-6")}>
-          はじめる
-          <ArrowRightIcon aria-hidden="true" />
-        </Button>
+        <Title data-item size="section">AI とデータを繋ぎましょう</Title>
+        <div data-item className="mt-10">
+          <Button nativeButton={false} render={<a href={START} />} className={cn(titleVariants({ size: 'h3' }), "h-16 gap-3 rounded-full px-12 [&_svg:not([class*='size-'])]:size-6")}>
+            はじめる
+            <ArrowRightIcon aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </section>
   )
@@ -867,6 +845,7 @@ function LandingFooter() {
 }
 
 export function Landing({ towns }: LandingProps) {
+  useReveal()
   return (
     <>
       <main>
