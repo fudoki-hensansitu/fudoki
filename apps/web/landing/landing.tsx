@@ -186,11 +186,20 @@ function Scan({ src, width, height, alt }: { src: string; width: number; height:
   return <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
 }
 
-function Data({ source, children }: { source: string; children: React.ReactNode }) {
+function Data({ source, href, children }: { source: string; href?: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-background px-4 py-4 text-base">
       {children}
-      <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">出典 → {source}</p>
+      <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
+        出典 →{' '}
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+            {source}
+          </a>
+        ) : (
+          source
+        )}
+      </p>
     </div>
   )
 }
@@ -280,7 +289,7 @@ function BeforeAfter() {
           </Pdf>
         }
         after={
-          <Data source="品川区 令和7年度予算 事項別明細書 PDF 47頁">
+          <Data source="品川区 令和7年度予算 事項別明細書 PDF 47頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/655/2025tousyoyosan_5.pdf#page=47">
             <p className="mb-2 flex gap-2 text-xs">
               <span className="rounded-full bg-primary px-2 py-1 text-primary-foreground">当初予算</span>
               <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">補正後</span>
@@ -302,7 +311,7 @@ function BeforeAfter() {
           </Pdf>
         }
         after={
-          <Data source="品川区 事務事業評価シート PDF 278頁">
+          <Data source="品川区 事務事業評価シート PDF 278頁" href="https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/173/20240222105532_36.pdf#page=278">
             <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-medium">居宅介護福祉用具費</span>
               <span className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
