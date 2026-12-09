@@ -316,7 +316,7 @@ function useLinks() {
     let step = -1
     let timer = 0
     const draw = () => {
-      const path = pair?.querySelector('path')
+      const path = pair?.querySelector<SVGPathElement>('[data-link]')
       if (!pair || !path) return
       const a = pair.querySelector(`[data-l="${step}"]`)
       const b = pair.querySelector(`[data-r="${step}"]`)
@@ -336,7 +336,7 @@ function useLinks() {
     }
     const show = (next: number) => {
       if (!pair) return
-      const path = pair.querySelector('path')
+      const path = pair.querySelector<SVGPathElement>('[data-link]')
       root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
       step = next
       pair.querySelectorAll(`[data-l="${step}"],[data-r="${step}"]`).forEach((el) => el.setAttribute('data-on', ''))
@@ -362,7 +362,7 @@ function useLinks() {
       }
       if (best === pair) return
       clearInterval(timer)
-      pair?.querySelector('path')?.setAttribute('d', '')
+      pair?.querySelector('[data-link]')?.setAttribute('d', '')
       root.querySelectorAll('[data-on]').forEach((el) => el.removeAttribute('data-on'))
       pair = best
       step = -1
@@ -379,7 +379,7 @@ function useLinks() {
       { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] },
     )
     const ro = new ResizeObserver(() => {
-      const path = pair?.querySelector('path')
+      const path = pair?.querySelector<SVGPathElement>('[data-link]')
       if (!path) return
       path.style.transition = 'none'
       path.style.strokeDasharray = 'none'
@@ -407,7 +407,7 @@ function Pair({ icons, label, before, after }: { icons: Icon[]; label: string; b
       <Arrow />
       {after}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden size-full overflow-visible md:block">
-        <path fill="none" strokeWidth={2} strokeLinecap="round" className="stroke-primary" />
+        <path data-link fill="none" strokeWidth={2} strokeLinecap="round" className="stroke-primary" />
       </svg>
     </div>
   )
