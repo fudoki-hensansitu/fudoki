@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, GaugeIcon, GiftIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Title } from '@/components/ui/title'
@@ -283,65 +283,87 @@ function CoverageMap({ towns }: LandingProps) {
   }
   const islands = TOKYO_MAP.islands.filter((i) => byCode.has(i.code))
   const [ix, iy, iw, ih] = JAPAN_MAP.inset
+  const [fx, fy, fw, fh] = JAPAN_MAP.focus
+  const [zx, zy, zw, zh] = JAPAN_MAP.zoom
   const summary = [...prefs.values()].map((p) => `${p.name} ${p.towns.length}`).join('、')
   return (
-    <figure className="mt-8 flex w-full max-w-4xl flex-col items-center gap-6">
-      <div className="grid w-full items-center gap-8 md:grid-cols-[2fr_3fr]">
-        <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="mx-auto w-full max-w-80">
-          {JAPAN_MAP.prefectures.map((p) => {
-            const hit = prefs.get(p.code)
-            return (
-              <path key={p.code} d={p.d} className={hit ? 'fill-primary stroke-card' : 'fill-muted stroke-card'} strokeWidth={0.8}>
-                <title>{hit ? `${p.name}：${hit.towns.map((t) => t.name).join('・')}` : p.name}</title>
+    <figure className="mt-6 flex w-full flex-col items-center gap-6">
+      <svg role="img" aria-label={`収録している自治体の地図。${summary}`} viewBox={`0 0 ${JAPAN_MAP.width} ${JAPAN_MAP.height}`} className="w-full max-w-2xl">
+        {JAPAN_MAP.prefectures.map((p) => {
+          const hit = prefs.get(p.code)
+          return (
+            <path key={p.code} d={p.d} className={hit ? 'fill-primary stroke-background' : 'fill-muted stroke-background'} strokeWidth={0.8}>
+              <title>{hit ? `${p.name}：${hit.towns.map((t) => t.name).join('・')}` : p.name}</title>
+            </path>
+          )
+        })}
+        <rect x={ix} y={iy} width={iw} height={ih} rx={4} className="fill-none stroke-border" />
+        <rect x={fx - 3} y={fy - 3} width={fw + 6} height={fh + 6} rx={3} className="fill-none stroke-foreground" strokeWidth={0.8} />
+        <path d={`M${fx + fw + 3} ${fy + fh + 3}L${zx} ${zy}`} className="fill-none stroke-foreground" strokeWidth={0.8} />
+        <rect x={zx} y={zy} width={zw} height={zh} rx={6} className="fill-background stroke-foreground" strokeWidth={0.8} />
+        <svg x={zx + 6} y={zy + 6} width={zw - 12} height={zh - 12} viewBox={`0 0 ${TOKYO_MAP.width} ${TOKYO_MAP.height}`}>
+          {TOKYO_MAP.municipalities.map((m) => {
+            const t = byCode.get(m.code)
+            const shape = (
+              <path d={m.d} vectorEffect="non-scaling-stroke" className={t ? 'fill-primary stroke-background transition-opacity hover:opacity-70' : 'fill-muted stroke-background'} strokeWidth={0.6}>
+                <title>{m.name}</title>
               </path>
             )
+            return t ? (
+              <a key={m.code} href={t.path} aria-label={m.name}>
+                {shape}
+              </a>
+            ) : (
+              <g key={m.code}>{shape}</g>
+            )
           })}
-          <rect x={ix} y={iy} width={iw} height={ih} rx={4} className="fill-none stroke-border" />
         </svg>
-        <div className="flex flex-col gap-2">
-          <svg role="img" aria-label="東京都の市区町村の地図" viewBox={`0 0 ${TOKYO_MAP.width} ${TOKYO_MAP.height}`} className="w-full">
-            {TOKYO_MAP.municipalities.map((m) => {
-              const t = byCode.get(m.code)
-              const shape = (
-                <path d={m.d} className={t ? 'fill-primary stroke-card transition-opacity hover:opacity-70' : 'fill-muted stroke-card'} strokeWidth={0.6}>
-                  <title>{m.name}</title>
-                </path>
-              )
-              return t ? (
-                <a key={m.code} href={t.path} aria-label={m.name}>
-                  {shape}
-                </a>
-              ) : (
-                <g key={m.code}>{shape}</g>
-              )
-            })}
-          </svg>
-          {islands.length ? <p className="text-xs text-muted-foreground">島しょ部　{islands.map((i) => i.name).join('・')}</p> : null}
-        </div>
-      </div>
+      </svg>
       <ul className="flex flex-wrap justify-center gap-2">
         {[...prefs.values()].map((p) => (
           <li key={p.name} className="inline-flex items-baseline gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm">
+            <span className="size-2 self-center rounded-full bg-primary" aria-hidden="true" />
             {p.name}
             <span className="text-xs text-muted-foreground">{p.towns.length} 市区町村</span>
           </li>
         ))}
       </ul>
+      {islands.length ? <p className="text-xs text-muted-foreground">東京都の島しょ部　{islands.map((i) => i.name).join('・')}</p> : null}
       <figcaption className="text-xs text-muted-foreground">地図は国土数値情報（行政区域）と地球地図日本（国土地理院）を加工して作成</figcaption>
     </figure>
   )
 }
 
-function PriceAndCoverage({ towns }: LandingProps) {
+function Price() {
+  const points = [
+    [CalendarXIcon, 'サブスクなし', '月額の契約はいりません'],
+    [GaugeIcon, '使った分だけ', '使った量に応じてお支払い'],
+    [GiftIcon, 'ベータ版は無料', 'いまはすべて無料で使えます'],
+  ] as const
   return (
-    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金。</>} sub="※ 現在のベータ版期間中は、すべて無料です。">
-      <span className="my-6 w-16 border-t border-border" aria-hidden="true" />
-      <Title size="h1" as="h2" id="coverage">東京都を中心に拡大中。</Title>
-      <p className="text-base leading-relaxed text-muted-foreground">リクエストをいただければ迅速に対応します。</p>
+    <Sec id="price" card title={<>サブスク不要<br />使った分だけ課金。</>}>
+      <ul className="mt-6 grid w-full max-w-3xl gap-10 sm:grid-cols-3">
+        {points.map(([Icon, head, body]) => (
+          <li key={head} className="flex flex-col items-center gap-3">
+            <span className="grid size-20 place-items-center rounded-full bg-background text-primary" aria-hidden="true">
+              <Icon className="size-10" weight="duotone" />
+            </span>
+            <Title size="h3" as="h3">{head}</Title>
+            <p className="text-base text-muted-foreground">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </Sec>
+  )
+}
+
+function Coverage({ towns }: LandingProps) {
+  return (
+    <Sec id="coverage" title="東京都を中心に拡大中。" sub="リクエストをいただければ迅速に対応します。">
+      {towns.length ? <CoverageMap towns={towns} /> : null}
       <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
         地域をリクエストする
       </Button>
-      {towns.length ? <CoverageMap towns={towns} /> : null}
     </Sec>
   )
 }
@@ -457,7 +479,8 @@ export function Landing({ towns }: LandingProps) {
       <main>
         <Hero />
         <BeforeAfter />
-        <PriceAndCoverage towns={towns} />
+        <Price />
+        <Coverage towns={towns} />
         <Connect />
         <Apps />
         <Cta />

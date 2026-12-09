@@ -7,7 +7,9 @@ const JAPAN_URL = 'https://raw.githubusercontent.com/dataofjapan/land/master/jap
 const JAPAN_SHA256 = 'eca320674e2a5aa6bffe641bb4cd67a18f6a816b340a7e0aec29a784b6386753'
 
 const OKINAWA = '47'
-const OKINAWA_SHIFT: Pt = [13.2, 5]
+const OKINAWA_SHIFT: Pt = [11.5, 5]
+const ZOOM_W = 190
+const ZOOM_GAP: Pt = [46, 36]
 const JAPAN_SCALE = 34
 const JAPAN_TOLERANCE = 0.03
 const JAPAN_MIN_AREA = 0.004
@@ -70,7 +72,7 @@ type Topo = {
   objects: { japan: { geometries: { type: 'Polygon' | 'MultiPolygon'; arcs: number[][] | number[][][]; properties: { id: number; nam_ja: string } }[] } }
 }
 
-async function japan() {
+async function japan(tokyoBounds: ReturnType<typeof bounds>, tokyoAspect: number) {
   const res = await fetch(JAPAN_URL)
   if (!res.ok) throw new Error(`${JAPAN_URL} ${res.status}`)
   const buf = new Uint8Array(await res.arrayBuffer())
@@ -103,9 +105,14 @@ async function japan() {
   const okinawa = bounds(prefs.find((p) => p.code === OKINAWA)!.rings)
   const [ox, oy] = proj([okinawa.minLon - 0.3, okinawa.maxLat + 0.3])
   const [ox2, oy2] = proj([okinawa.maxLon + 0.3, okinawa.minLat - 0.3])
+  const [fx, fy] = proj([tokyoBounds.minLon, tokyoBounds.maxLat])
+  const [fx2, fy2] = proj([tokyoBounds.maxLon, tokyoBounds.minLat])
+  const zoom = [Math.round(fx2 + ZOOM_GAP[0]), Math.round(fy2 + ZOOM_GAP[1]), ZOOM_W, Math.round(ZOOM_W * tokyoAspect)]
   return {
-    width: Math.ceil(w),
-    height: Math.ceil(h),
+    width: Math.ceil(Math.max(w, zoom[0]! + zoom[2]! + 2)),
+    height: Math.ceil(Math.max(h, zoom[1]! + zoom[3]! + 2)),
+    focus: [+fx.toFixed(1), +fy.toFixed(1), +(fx2 - fx).toFixed(1), +(fy2 - fy).toFixed(1)],
+    zoom,
     inset: [Math.round(ox), Math.round(oy), Math.round(ox2 - ox), Math.round(oy2 - oy)],
     prefectures: prefs.map((p) => ({ code: p.code, name: p.name, d: toPath(p.rings, proj) })),
   }
@@ -125,6 +132,7 @@ function tokyo() {
   const proj = project(35.7, TOKYO_SCALE, b.minLon, b.maxLat)
   const [w, h] = proj([b.maxLon, b.minLat])
   return {
+    bounds: b,
     width: Math.ceil(w),
     height: Math.ceil(h),
     municipalities: munis.map((m) => ({ code: m.code, name: m.name, d: toPath(m.rings, proj) })),
@@ -132,8 +140,10 @@ function tokyo() {
   }
 }
 
-const out = `export const JAPAN_MAP = ${JSON.stringify(await japan())} as const
-export const TOKYO_MAP = ${JSON.stringify(tokyo())} as const
+const { bounds: tokyoBounds, ...tokyoMap } = tokyo()
+const japanMap = await japan(tokyoBounds, tokyoMap.height / tokyoMap.width)
+const out = `export const JAPAN_MAP = ${JSON.stringify(japanMap)} as const
+export const TOKYO_MAP = ${JSON.stringify(tokyoMap)} as const
 `
 await Bun.write(new URL('./map.generated.ts', import.meta.url), out)
 console.log(`landing/map.generated.ts ${Math.round(out.length / 1024)} KiB`)
