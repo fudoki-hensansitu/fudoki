@@ -187,7 +187,14 @@ def show_roles(parsed: list[Parsed]) -> None:
 
 
 def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) -> int:
-    pages = [(i, fetch(source, i, False), False) for i in sorted(state.meetings)]
+    pages: list[tuple[str, str, bool]] = []
+    gone: list[str] = []
+    for i in sorted(state.meetings):
+        try:
+            pages.append((i, fetch(source, i, False), False))
+        except Unreadable as error:
+            gone.append(i)
+            print(f'  飛ばす: {error}。手元に写しも無い。D1 の会議は残す', flush=True)
     members = dict(state.members)
     for _, page, _ in pages:
         for name, member in source.roster(page).items():
@@ -208,7 +215,8 @@ def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) 
                 statements.append(f'update "{SPEECH}" set "speaker_role" = {literal(s.speaker_role)},'
                                   f' "speaker_name" = {literal(s.speaker_name)}'
                                   f' where "meeting_id" = {literal(s.meeting_id)} and "seq" = {s.seq}')
-    print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}）。役職と名前を書き換える発言 {len(statements)}。'
+    print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}、サイトの一覧に無く写しも無い会議 {len(gone)}）。'
+          f'役職と名前を書き換える発言 {len(statements)}。'
           f'印字・区分・発言の数が D1 と違うので書かない会議 {len(differ)}', flush=True)
     for local_id in differ[:20]:
         print(f'  ≠ {local_id}（--refetch {local_id} で入れ替える）')
@@ -230,7 +238,7 @@ def main() -> int:
     parser.add_argument('--from', dest='from_reiwa', type=int, default=6, help='令和の何年から見るか')
     parser.add_argument('--refetch', action='append', default=[], help='入れ済みの会議を取り直す（例 r08_yosan20260305）')
     parser.add_argument('--reparse', action='store_true',
-                        help='入れ済みの会議を手元の写しから読み直し、区側の役職と名前だけを書く（写しが無い会議は取りに行く）')
+                        help='入れ済みの会議を手元の写しから読み直し、区側の役職と名前だけを書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
     parser.add_argument('--dry-run', action='store_true', help='書き込みはせず、差分だけ出す（--reparse が無ければ会議録の取得もしない）')
     args = parser.parse_args()
 

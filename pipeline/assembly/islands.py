@@ -96,6 +96,12 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
     return meeting, speeches
 
 
+def listed[T](urls: dict[str, T], local_id: str) -> T:
+    if local_id not in urls:
+        raise Unreadable(f'{local_id}: 議会のサイトの一覧に無い（--from が会議の年を含むこと）')
+    return urls[local_id]
+
+
 def classify(label: str, members: dict[str, Member]) -> tuple[str, str | None]:
     m = re.match(r'^(.*)（([^）]+?)(?:君|議員)）$', label)
     if not m:
@@ -170,7 +176,7 @@ class ToshimaMura:
         self._paths: dict[str, str] = {}
 
     def url(self, local_id: str) -> str:
-        return self._paths[local_id]
+        return listed(self._paths, local_id)
 
     def download(self, local_id: str) -> str:
         return pdf_text(http_bytes(self.url(local_id)))
@@ -211,7 +217,7 @@ class Hachijo:
         return sorted(self._pdfs)
 
     def url(self, local_id: str) -> str:
-        return self._pdfs[local_id][0]
+        return listed(self._pdfs, local_id)[0]
 
     def download(self, local_id: str) -> str:
         return pdf_text(http_bytes(self.url(local_id)))
