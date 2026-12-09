@@ -9,7 +9,7 @@ import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
 import { THEME_EVENT } from '../nav/theme'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CELL, LAST_PIECE, PITCH, WALL, pile } from './blocks'
 import { AI_MARKS } from './ai-marks'
 import { JAPAN_MAP, TOKYO_MAP } from './map.generated'
@@ -502,16 +502,40 @@ function Coverage({ towns }: LandingProps) {
   )
 }
 
+function useStagger<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < innerHeight) return
+    setHidden(true)
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return
+      setHidden(false)
+      io.disconnect()
+    }, { rootMargin: '0px 0px -15% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const item = (i: number) => ({
+    className: `transition-[opacity,translate] duration-500 ease-out ${hidden ? 'translate-y-4 opacity-0' : ''}`,
+    style: { transitionDelay: `${i * 90}ms` },
+  })
+  return { ref, item }
+}
+
 function Connect() {
   const ways = [
     ['MCP', 'Claude や ChatGPT に、MCP サーバーとして足す', `${DOCS}/mcp`],
     ['REST', '自分のコードから、JSON で呼ぶ', `${DOCS}/rest`],
   ] as const
+  const { ref, item } = useStagger<HTMLDivElement>()
   return (
     <Sec id="connect" title="繋ぎ方は、2つ">
-      <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
-        {ways.map(([name, sub, href]) => (
-          <a key={name} href={href} className="group flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-border bg-card px-6 py-6 hover:border-primary">
+      <div ref={ref} className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
+        {ways.map(([name, sub, href], i) => (
+          <a key={name} href={href} style={item(i).style} className={`${item(i).className} group flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-border bg-card px-6 py-6 hover:border-primary`}>
             <span className="min-w-0">
               <Title size="h3" as="h3">{name}</Title>
               <span className="mt-2 block text-base text-muted-foreground">{sub}</span>
