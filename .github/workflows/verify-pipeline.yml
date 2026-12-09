@@ -43,6 +43,7 @@ jobs:
           done
           exit 1
       - run: bun run typecheck
+      - run: bun run --cwd pipeline typecheck
       - run: bun run --cwd pipeline lint
       - run: bun run --cwd pipeline test
       - run: bun run --cwd apps/web test:topics

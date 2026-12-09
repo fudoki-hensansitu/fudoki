@@ -136,7 +136,7 @@ def prepare_save(document: dict, table: dict, path: Path | dict[str, Path], *,
             raise ValueError(f'Node table failed the mandatory pre-save unit check: {unit_checks.describe(unit)}')
     prepared = []
     for kind, receipt in table_references(table).items():
-        file = path[kind] if kind is not None else path
+        file = path[kind] if isinstance(path, dict) else path
         reference = receipt['object']
         key = object_key(document, table['table_id'], kind, reference['sha256'])
         if reference['key'] != key:

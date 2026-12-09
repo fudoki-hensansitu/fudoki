@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import duckdb
+import duckdb.sqltypes
 
 DETAIL={'initial':'当初予算額','amendment':'補正予算額','prior':'継続費及び繰越事業費繰越額','transfer':'予備費支出及び流用増減','total':'計','executed':'支出済額','carry_continuing':'継続費逓次繰越','carry_authorized':'繰越明許費','carry_accident':'事故繰越し','unused':'不用額'}
 SUMMARY={'total':'予算現額','executed':'支出済額','carry':'翌年度繰越額','unused':'不用額','comparison':'予算現額と支出済額との比較'}

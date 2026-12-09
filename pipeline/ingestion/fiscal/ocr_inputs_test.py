@@ -205,11 +205,10 @@ class AcquireTest(unittest.TestCase):
         self.assertIn(.3, [t.get('inference_seconds') for t in run['timings']])
 
 
-class OcrManifestTest(unittest.TestCase):
+class OcrManifestTest(manifest_test.ManifestFixture):
 
     def setUp(self):
-        manifest_test.ManifestWorkflowTest.setUp(self)
-        self.addCleanup(manifest_test.ManifestWorkflowTest.tearDown, self)
+        super().setUp()
         self.objects = self.root / 'objects'
         self.enterContext(patch.object(storage, 'OBJECTS', self.objects))
         self.origin = self.document['conversions'][0]['inputs'][0]['sha256']
@@ -264,7 +263,7 @@ class OcrManifestTest(unittest.TestCase):
         save_ocr.assert_not_called()
         saved = json.loads(Path(result['candidate']).read_text())
         manifest.require_current(saved)
-        manifest_test.ManifestWorkflowTest.store(self, saved)
+        self.store(saved)
         with self.acquire('second'):
             run.acquire_ocr(self.path, self.files)
         with self.assertRaisesRegex(ValueError, 'Stale saved table: one'):

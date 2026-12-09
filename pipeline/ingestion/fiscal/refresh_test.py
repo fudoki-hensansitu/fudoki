@@ -110,10 +110,10 @@ class CompareParquetTest(unittest.TestCase):
         self.assertEqual(found['schema']['added'], ['事業名'])
 
 
-class RefreshFixture:
+class RefreshFixture(manifest_test.ManifestFixture):
 
     def setUp(self):
-        manifest_test.ManifestWorkflowTest.setUp(self)
+        super().setUp()
         self.objects = self.root / 'objects'
         self.enterContext(patch.object(storage, 'OBJECTS', self.objects))
         self.enterContext(patch.object(storage, 'read_receipts', side_effect=lambda: deepcopy(self.receipts)))
@@ -131,16 +131,13 @@ class RefreshFixture:
 
     def save_and_stage(self):
         result = run.convert(self.path, self.files, self.root / 'saved', remote=True, record=True)
-        manifest_test.ManifestWorkflowTest.store(self, json.loads(Path(result['candidate']).read_text()))
+        self.store(json.loads(Path(result['candidate']).read_text()))
         self.saved = storage.attach(manifest.read(self.path))
         for receipt in self.selection['archive']['files']:
             target = self.objects / receipt['key']
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.files[receipt['sha256']], target)
         self.work = self.root / 'work'
-
-    def tearDown(self):
-        manifest_test.ManifestWorkflowTest.tearDown(self)
 
     def refresh(self, **options):
         return refresh.refresh_manifest(self.path, remote=False, dry_run=options.pop('dry_run', False), work=self.work,
@@ -161,7 +158,7 @@ class RefreshFixture:
         code.write_text(code.read_text().replace(old, new))
 
 
-class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
+class RefreshWorkflowTest(RefreshFixture):
     def test_current_manifest_is_skipped_without_converting(self):
         with patch.object(run, 'convert') as convert:
             result = self.refresh()
@@ -326,7 +323,7 @@ class RefreshWorkflowTest(RefreshFixture, unittest.TestCase):
         self.assertNotIn('stale', output.read_text())
 
 
-class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
+class RefreshJevAnswersTest(RefreshFixture):
 
     def prepare(self):
         self.use_text_pdf_table()
@@ -353,7 +350,7 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
                                              expected_tables=[{'table_id': 'one'}])]
         manifest.write(self.path, self.document)
 
-    def store(self) -> Path:
+    def answers(self) -> Path:
         return run.recheck_store_path(manifest.read(self.path))
 
     def make_stale(self):
@@ -361,7 +358,7 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
             receipt['input_fingerprint'] = '0' * 64
 
     def test_answers_used_by_the_refresh_leave_the_store_untouched(self):
-        store = self.store()
+        store = self.answers()
         used = digit_recheck.read_store(store)
         self.assertEqual(len(used), 1)
         extra = {'t': 'one', 'fp': '1' * 32, 'p': 0.1}
@@ -377,7 +374,7 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), manifest_before)
 
     def test_a_digit_without_a_stored_answer_blocks_instead_of_asking(self):
-        self.store().unlink()
+        self.answers().unlink()
         self.make_stale()
         manifest_before = self.path.read_bytes()
         with patch.object(digit_recheck, 'HttpAsk') as ask:
@@ -385,7 +382,7 @@ class RefreshJevAnswersTest(RefreshFixture, unittest.TestCase):
         self.assertEqual(result['status'], refresh.BLOCKED)
         self.assertIn('Jev answers missing', result['reason'])
         ask.assert_not_called()
-        self.assertFalse(self.store().exists())
+        self.assertFalse(self.answers().exists())
         self.assertEqual(self.path.read_bytes(), manifest_before)
 
 

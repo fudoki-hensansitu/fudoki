@@ -91,6 +91,7 @@ class Logical:
     level_titles: list | None = None
     reprints: bool = True
     excluded: list = field(default_factory=list)
+    opening: bool = field(default=False, compare=False, repr=False)
 
     def unit_of(self, header: str) -> str | None:
         mark = max((k for k in self.column_units if header == k or header.startswith(k + '／')), key=len, default=None)
