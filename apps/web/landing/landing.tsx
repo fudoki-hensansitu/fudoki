@@ -6,6 +6,7 @@ import { Link } from '../nav/link'
 import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
 import { DOCS, START } from '../nav/links'
+import { THEME_EVENT } from '../nav/theme'
 import { useEffect, useRef } from 'react'
 import { CELL, LAST_PIECE, PITCH, WALL, pile } from './blocks'
 import { AI_MARKS } from './ai-marks'
@@ -39,6 +40,7 @@ function FittingBlocks() {
     let accent = ''
     let built = pile(1, 1)
     let raf = 0
+    let finished = false
     const gap = PITCH - CELL
     const left = (c: number) => built.x0 + c * PITCH + gap / 2
     const top = (r: number) => built.height - (r + 1) * PITCH + gap / 2
@@ -101,6 +103,7 @@ function FittingBlocks() {
         })
       })
       if (shu < 1) moving = true
+      finished = !moving
       raf = moving ? requestAnimationFrame(draw) : 0
     }
     const size = () => {
@@ -111,7 +114,7 @@ function FittingBlocks() {
       accent = getComputedStyle(canvas).getPropertyValue('--shu')
       if (Math.abs(width - (built.cols - 1) * PITCH) > PITCH || height > built.height + 120) {
         built = pile(width, height)
-        start = performance.now()
+        start = finished ? -Infinity : performance.now()
       }
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(draw)
@@ -127,8 +130,10 @@ function FittingBlocks() {
     reduce.addEventListener('change', onReduce)
     const scheme = matchMedia('(prefers-color-scheme: dark)')
     scheme.addEventListener('change', size)
+    window.addEventListener(THEME_EVENT, size)
     return () => {
       scheme.removeEventListener('change', size)
+      window.removeEventListener(THEME_EVENT, size)
       reduce.removeEventListener('change', onReduce)
       observer.disconnect()
       cancelAnimationFrame(raf)
