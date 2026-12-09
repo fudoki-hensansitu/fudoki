@@ -2,6 +2,301 @@
   "note": "全国地方公共団体コードをキーにした自治体の同一性。**層に依存しない。**予算・調達はこのキーで束ねる。tokyoCatalogDatasets は東京都カタログでの公開データセット数（母集団の目安）で、都外の自治体は持たない。都道府県（コードの3〜5桁目が000）の ocdId は city を持たない。slug は個別ページの URL に使うローマ字（ヘボン式・長音記号なし・小文字）。都道府県の行は prefectures.json と同じ slug、市区町村は「区」「市」などの種別を付けない（shinagawa）。同じ都道府県の中で読みが重なるときだけ、後から加わった側に種別を付けて一意にする（豊島区は toshima、利島村は toshima-mura）。",
   "generatedAt": "2026-08-10",
   "jurisdictions": {
+    "072010": {
+      "name": "福島市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072010",
+      "slug": "fukushima"
+    },
+    "072028": {
+      "name": "会津若松市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072028",
+      "slug": "aizuwakamatsu"
+    },
+    "072036": {
+      "name": "郡山市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072036",
+      "slug": "koriyama"
+    },
+    "072044": {
+      "name": "いわき市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072044",
+      "slug": "iwaki"
+    },
+    "072052": {
+      "name": "白河市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072052",
+      "slug": "shirakawa"
+    },
+    "072079": {
+      "name": "須賀川市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072079",
+      "slug": "sukagawa"
+    },
+    "072087": {
+      "name": "喜多方市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072087",
+      "slug": "kitakata"
+    },
+    "072095": {
+      "name": "相馬市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072095",
+      "slug": "soma"
+    },
+    "072109": {
+      "name": "二本松市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072109",
+      "slug": "nihonmatsu"
+    },
+    "072117": {
+      "name": "田村市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072117",
+      "slug": "tamura"
+    },
+    "072125": {
+      "name": "南相馬市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072125",
+      "slug": "minamisoma"
+    },
+    "072133": {
+      "name": "伊達市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072133",
+      "slug": "date"
+    },
+    "072141": {
+      "name": "本宮市",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:072141",
+      "slug": "motomiya"
+    },
+    "073016": {
+      "name": "桑折町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073016",
+      "slug": "koori"
+    },
+    "073032": {
+      "name": "国見町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073032",
+      "slug": "kunimi"
+    },
+    "073083": {
+      "name": "川俣町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073083",
+      "slug": "kawamata"
+    },
+    "073229": {
+      "name": "大玉村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073229",
+      "slug": "otama"
+    },
+    "073423": {
+      "name": "鏡石町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073423",
+      "slug": "kagamiishi"
+    },
+    "073440": {
+      "name": "天栄村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073440",
+      "slug": "tenei"
+    },
+    "073628": {
+      "name": "下郷町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073628",
+      "slug": "shimogo"
+    },
+    "073644": {
+      "name": "檜枝岐村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073644",
+      "slug": "hinoemata"
+    },
+    "073679": {
+      "name": "只見町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073679",
+      "slug": "tadami"
+    },
+    "073687": {
+      "name": "南会津町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:073687",
+      "slug": "minamiaizu"
+    },
+    "074021": {
+      "name": "北塩原村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074021",
+      "slug": "kitashiobara"
+    },
+    "074055": {
+      "name": "西会津町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074055",
+      "slug": "nishiaizu"
+    },
+    "074071": {
+      "name": "磐梯町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074071",
+      "slug": "bandai"
+    },
+    "074080": {
+      "name": "猪苗代町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074080",
+      "slug": "inawashiro"
+    },
+    "074217": {
+      "name": "会津坂下町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074217",
+      "slug": "aizubange"
+    },
+    "074225": {
+      "name": "湯川村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074225",
+      "slug": "yugawa"
+    },
+    "074233": {
+      "name": "柳津町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074233",
+      "slug": "yanaizu"
+    },
+    "074446": {
+      "name": "三島町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074446",
+      "slug": "mishima"
+    },
+    "074454": {
+      "name": "金山町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074454",
+      "slug": "kaneyama"
+    },
+    "074462": {
+      "name": "昭和村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074462",
+      "slug": "showa"
+    },
+    "074471": {
+      "name": "会津美里町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074471",
+      "slug": "aizumisato"
+    },
+    "074616": {
+      "name": "西郷村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074616",
+      "slug": "nishigo"
+    },
+    "074641": {
+      "name": "泉崎村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074641",
+      "slug": "izumizaki"
+    },
+    "074659": {
+      "name": "中島村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074659",
+      "slug": "nakajima"
+    },
+    "074667": {
+      "name": "矢吹町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074667",
+      "slug": "yabuki"
+    },
+    "074811": {
+      "name": "棚倉町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074811",
+      "slug": "tanagura"
+    },
+    "074829": {
+      "name": "矢祭町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074829",
+      "slug": "yamatsuri"
+    },
+    "074837": {
+      "name": "塙町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074837",
+      "slug": "hanawa"
+    },
+    "074845": {
+      "name": "鮫川村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:074845",
+      "slug": "samegawa"
+    },
+    "075019": {
+      "name": "石川町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075019",
+      "slug": "ishikawa"
+    },
+    "075027": {
+      "name": "玉川村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075027",
+      "slug": "tamakawa"
+    },
+    "075035": {
+      "name": "平田村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075035",
+      "slug": "hirata"
+    },
+    "075043": {
+      "name": "浅川町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075043",
+      "slug": "asakawa"
+    },
+    "075051": {
+      "name": "古殿町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075051",
+      "slug": "furudono"
+    },
+    "075213": {
+      "name": "三春町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075213",
+      "slug": "miharu"
+    },
+    "075221": {
+      "name": "小野町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075221",
+      "slug": "ono"
+    },
+    "075418": {
+      "name": "広野町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075418",
+      "slug": "hirono"
+    },
+    "075426": {
+      "name": "楢葉町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075426",
+      "slug": "naraha"
+    },
+    "075434": {
+      "name": "富岡町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075434",
+      "slug": "tomioka"
+    },
+    "075442": {
+      "name": "川内村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075442",
+      "slug": "kawauchi"
+    },
+    "075451": {
+      "name": "大熊町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075451",
+      "slug": "okuma"
+    },
+    "075469": {
+      "name": "双葉町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075469",
+      "slug": "futaba"
+    },
+    "075477": {
+      "name": "浪江町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075477",
+      "slug": "namie"
+    },
+    "075485": {
+      "name": "葛尾村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075485",
+      "slug": "katsurao"
+    },
+    "075612": {
+      "name": "新地町",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075612",
+      "slug": "shinchi"
+    },
+    "075647": {
+      "name": "飯舘村",
+      "ocdId": "ocd-division/country:jp/prefecture:07/city:075647",
+      "slug": "iitate"
+    },
     "090000": {
       "name": "栃木県",
       "ocdId": "ocd-division/country:jp/prefecture:09",
