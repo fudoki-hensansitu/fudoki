@@ -68,6 +68,8 @@ function mosaic(cols: number, rows: number, x0: number, width: number) {
   )
 }
 
+const SPAN = 13.6
+
 export function pile(width: number, height: number): Pile {
   const r = rand(20261209)
   const between = (a: number, b: number) => a + (b - a) * r()
@@ -96,11 +98,14 @@ export function pile(width: number, height: number): Pile {
   const keys = placed.map((cells, i) => ({ i, key: Math.min(...cells.map(([cr]) => cr)) + between(0, 2) })).sort((a, b) => a.key - b.key)
   const slot = new Array<number>(placed.length)
   const pace = new Array<number>(placed.length)
-  let t = 0.4
   keys.forEach(({ i }, n) => {
     pace[i] = 0.1 + 0.9 * (1 - n / keys.length) ** 3
+  })
+  const sum = pace.reduce((a, b) => a + b, 0)
+  let t = 0.4
+  keys.forEach(({ i }) => {
     slot[i] = t
-    t += 0.28 * pace[i]! * between(0.6, 1.4)
+    t += (SPAN * pace[i]! * between(0.6, 1.4)) / sum
   })
   const land = new Array<number>(placed.length)
   const drops = new Array<number>(placed.length)
