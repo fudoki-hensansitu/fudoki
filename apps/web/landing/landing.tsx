@@ -493,7 +493,7 @@ function Price() {
 
 function Coverage({ towns }: LandingProps) {
   return (
-    <Sec id="coverage" title="東京都を中心に拡大中" sub="リクエストをいただければ迅速に対応します。">
+    <Sec id="coverage" title={towns.length ? `${towns.length} の自治体を収録` : '自治体を収録'} sub="東京都を中心に拡大中。リクエストをいただければ迅速に対応します。">
       {towns.length ? <CoverageMap towns={towns} /> : null}
       <Button nativeButton={false} render={<a href={FEEDBACK} target="_blank" rel="noopener noreferrer" />} className={PILL}>
         地域をリクエストする
