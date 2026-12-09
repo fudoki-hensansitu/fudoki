@@ -2,7 +2,8 @@ import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, GiftIcon, KeyIcon, List
 import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
-import { Title } from '@/components/ui/title'
+import { Title, titleVariants } from '@/components/ui/title'
+import { cn } from '@/lib/utils'
 import { Link } from '../nav/link'
 import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
@@ -627,7 +628,7 @@ function Cta() {
       <Wall />
       <div className={`${WRAP} relative flex flex-col items-center pt-28 pb-80 text-center`}>
         <Title size="section">AI とデータを繋ぎましょう</Title>
-        <Button nativeButton={false} render={<a href={START} />} className={`mt-8 ${PILL}`}>
+        <Button nativeButton={false} render={<a href={START} />} className={cn(titleVariants({ size: 'h3' }), "mt-10 h-16 gap-3 rounded-full px-12 [&_svg:not([class*='size-'])]:size-6")}>
           はじめる
           <ArrowRightIcon aria-hidden="true" />
         </Button>
