@@ -511,7 +511,7 @@ function BeforeAfter() {
         label="事業評価"
         before={
           <div className="flex items-center">
-            <Scan className="w-full" src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目と、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], null, [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2], [40.4, 20.2, 25.6, 4.4]]} />
+            <Scan className="w-full" src="/landing/evaluation.webp" width={1200} height={664} alt="品川区 令和7年度 事務事業評価シートの1頁。居宅介護福祉用具費の予算科目（介護保険特別会計・保険給付費・居宅介護サービス等諸費・居宅介護福祉用具費）と担当課（高齢者福祉課）、予算現額27,138千円・決算額24,060千円・執行率88.7%の表" spots={[[14.6, 6, 18.5, 5.2], null, [21.5, 12.9, 11.7, 3.6], [49.2, 12.9, 8.3, 3.6], [77.3, 12.9, 17.3, 3.6], [32.1, 16.5, 14, 3.6], [40.4, 20.2, 25.6, 4.4], [22.6, 88.4, 15.6, 4.2], [37.8, 88.4, 15.6, 4.2], [83.6, 88.4, 15.8, 4.2]]} />
           </div>
         }
         after={
@@ -520,11 +520,16 @@ function BeforeAfter() {
               <span data-r={0} className={cn('font-medium', HIT)}>居宅介護福祉用具費</span>
               <span data-r={1} className="rounded-full bg-accent px-2 py-1 text-xs text-accent-foreground">継続する事業</span>
             </p>
-            <Row wide i={2} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
-            <Row wide i={3} k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
+            <Row i={2} k="会計" v="介護保険特別会計" />
+            <Row i={3} k="款" v="保険給付費" />
+            <Row i={4} k="項" v="居宅介護サービス等諸費" />
+            <Row i={5} k="目" v="居宅介護福祉用具費" />
+            <Row i={6} k="担当課" v="高齢者福祉課" />
+            <Separator className="my-3" />
+            <Row wide i={7} k="予算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={100} /><span className="shrink-0">2,714万円</span></span>} />
+            <Row wide i={8} k="決算" v={<span className="flex w-full max-w-56 items-center gap-3"><Bar value={89} /><span className="shrink-0">2,406万円</span></span>} />
             <p className="mt-2 flex gap-3 text-xs text-muted-foreground">
-              <span data-r={4} className={HIT}>執行率 89%</span>
-              <span data-r={5} className={HIT}>所管 高齢者福祉課</span>
+              <span data-r={9} className={HIT}>執行率 89%</span>
             </p>
           </Data>
         }
