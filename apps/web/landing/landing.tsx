@@ -268,9 +268,9 @@ type Box = readonly [number, number, number, number]
 
 const HIT = 'rounded-sm outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-300 data-on:outline-primary'
 
-function Scan({ src, width, height, alt, spots }: { src: string; width: number; height: number; alt: string; spots: readonly (Box | null)[] }) {
+function Scan({ src, width, height, alt, spots, className }: { src: string; width: number; height: number; alt: string; spots: readonly (Box | null)[]; className?: string }) {
   return (
-    <div className="relative">
+    <div className={cn('relative', className)}>
       <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
       {spots.map((spot, i) => spot && (
         <span
@@ -500,8 +500,8 @@ function BeforeAfter() {
         icons={[WalletIcon, ReceiptIcon]}
         label="予算・決算"
         before={
-          <Pdf>
-            <Scan src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
+          <Pdf className="flex items-center justify-center px-6 py-6">
+            <Scan className="w-full max-w-sm" src="/landing/budget.webp" width={1092} height={904} alt="品川区 令和7年度予算 事項別明細書の1頁。節と説明の表に、子どもすこやか医療費助成事業【子育て応援課】2,235,004千円が並ぶ" spots={[null, null, null, null, [30.6, 76.8, 26.4, 4.2], [85.6, 76.8, 14, 4.2], [57, 76.8, 15.6, 4.2]]} />
           </Pdf>
         }
         after={
