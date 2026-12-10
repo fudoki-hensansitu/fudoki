@@ -71,7 +71,7 @@ const jsonRpcError = (code: number, message: string) => ({ jsonrpc: '2.0', error
 
 export const OPENAPI_CONFIG = {
   openapi: '3.1.0',
-  info: { title: 'fudoki API プラットフォーム', version: '1.0.0', description: '自治体の歳出の予算・決算を、事業の単位まで収録範囲と出典つきで検索する。' },
+  info: { title: '風土記', version: '1.0.0', description: '自治体の歳出の予算・決算を、事業の単位まで収録範囲と出典つきで検索する。' },
   servers: [{ url: 'https://api.fudoki.dev' }],
 }
 
@@ -182,7 +182,7 @@ export function createApp() {
   app.get('/', (c) => {
     const origin = new URL(c.req.url).origin
     return c.json({
-      name: 'fudoki API プラットフォーム',
+      name: '風土記',
       rest: `${origin}/v1/expenditures/subjects:search`,
       jurisdictions: `${origin}/v1/jurisdictions`,
       openapi: `${origin}/openapi.json`,
