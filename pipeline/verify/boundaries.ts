@@ -60,7 +60,7 @@ for (const root of ['apps', 'packages'])
     }
   }
 const WEB_BINDING_KEYS = ['ai', 'services', 'ratelimits', 'analytics_engine_datasets']
-const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'cache', 'd1_databases', 'kv_namespaces', ...WEB_BINDING_KEYS])
+const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'cache', 'd1_databases', ...WEB_BINDING_KEYS])
 const WEB_WORKER_KEYS = new Set(['compatibility_date', 'vars'])
 const { default: webConfig } = (await import(join(REPO, 'apps', 'web', 'void.config.ts'))) as {
   default: { cloudflare?: Record<string, unknown>; worker?: Record<string, unknown> }
@@ -71,8 +71,6 @@ for (const key of Object.keys(webConfig.cloudflare ?? {}))
 for (const d1 of (webConfig.cloudflare?.d1_databases as { binding?: string; database_name?: string }[] | undefined) ?? [])
   if (d1.binding !== 'DB' || !['fudoki-web', 'fudoki-web-preview'].includes(d1.database_name ?? ''))
     throw new Error(`Public web must not bind data: web (cloudflare.d1_databases.${d1.binding})`)
-for (const kv of (webConfig.cloudflare?.kv_namespaces as { binding?: string }[] | undefined) ?? [])
-  if (kv.binding !== 'ISR_CACHE') throw new Error(`Public web must not bind data: web (cloudflare.kv_namespaces.${kv.binding})`)
 for (const key of Object.keys(webConfig.worker ?? {}))
   if (!WEB_WORKER_KEYS.has(key))
     throw new Error(`Public web must not bind data: web (worker.${key})`)

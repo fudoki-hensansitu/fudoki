@@ -79,7 +79,6 @@ export default defineConfig({
         ? { binding: 'DB', database_name: 'fudoki-web-preview', database_id: '5b2c16b3-f008-4901-8660-2c66db3c714d', migrations_dir: 'migrations' }
         : { binding: 'DB', database_name: 'fudoki-web', database_id: '760c7476-6e46-4b44-b174-1bfdd1b4f957', migrations_dir: 'migrations' },
     ],
-    kv_namespaces: [{ binding: 'ISR_CACHE', id: preview ? '37ad90e0b46d4d6a996f1aa4e794fa58' : '381b42a1f4334609b917b794d9feb9b7' }],
     ...(preview
       ? {}
       : {
