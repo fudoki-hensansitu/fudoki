@@ -21,6 +21,7 @@
 import argparse
 import ast
 import csv
+import importlib.util
 import json
 import re
 import subprocess
@@ -167,6 +168,14 @@ def scope(base: str, head: str) -> dict:
     return classify(git('diff', '--name-only', base, head).splitlines(), seed, build_modules())
 
 
+def declared_fiscal(codes: list[str]) -> list[str]:
+    spec = importlib.util.spec_from_file_location('fiscal_inputs', PIPELINE / 'dbt/scripts/fiscal_inputs.py')
+    assert spec is not None and spec.loader is not None
+    fiscal_inputs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fiscal_inputs)
+    return sorted({e['meta']['jurisdiction'] for e in fiscal_inputs.collect()} & set(codes))
+
+
 RELATIONS = ('pipeline/dbt/macros/fiscal_csv_relations.sql', 'pipeline/dbt/macros/fiscal_pdf_relations.sql')
 
 
@@ -202,6 +211,9 @@ def main() -> None:
         base = args.since or git('merge-base', 'origin/main', 'HEAD').strip()
         found = scope(base, 'HEAD')
     print(json.dumps(found, ensure_ascii=False), flush=True)
+    if found['mode'] == 'jurisdictions' and not declared_fiscal(found['jurisdictions']):
+        print('財政の表を宣言した自治体が無いので build と同期を飛ばす', flush=True)
+        return
     if found['mode'] == 'none':
         return
     scoped = [a for code in found['jurisdictions'] for a in ('--jurisdiction', code)] if found['mode'] == 'jurisdictions' else []
