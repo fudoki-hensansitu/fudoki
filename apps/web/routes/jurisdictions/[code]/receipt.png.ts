@@ -14,5 +14,5 @@ export const GET = defineHandler(async (c) => {
   const input = await receiptOgInput(env, code, year === undefined ? undefined : Number(year))
   if (!input) return c.redirect('/og.png', 302)
   const png = await renderPng(receiptOgSvg(input))
-  return new Response(png, { headers: { 'Content-Type': 'image/png', 'Cache-Control': `public, max-age=${MAX_AGE}`, 'x-revalidate': String(MAX_AGE) } })
+  return new Response(png, { headers: { 'Content-Type': 'image/png', 'Cache-Control': `public, max-age=${MAX_AGE}` } })
 })

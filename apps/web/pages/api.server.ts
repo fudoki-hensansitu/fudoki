@@ -12,7 +12,7 @@ const DESCRIPTION = '風土記は、自治体の予算・決算・事業評価�
 export const loader = defineHandler<Props>(async (c) => {
   c.header('Cache-Control', 'public, max-age=300')
   const towns = await homeEntries(c.env as unknown as Env).catch(() => {
-    c.header('x-revalidate', '0')
+    c.header('Cache-Control', 'no-store')
     return []
   })
   return { towns: towns.map((t) => ({ code: t.code, name: t.name, prefecture: t.prefecture, path: t.path })) }

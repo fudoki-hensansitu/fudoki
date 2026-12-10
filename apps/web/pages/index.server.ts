@@ -20,7 +20,7 @@ export const loader = defineHandler<Props>(async (c) => {
   let failed = false
   const fail = () => ((failed = true), [])
   const [entries, jurisdictions] = await Promise.all([homeEntries(env).catch(fail), catalog(env).catch(fail)])
-  if (failed) c.header('x-revalidate', '0')
+  if (failed) c.header('Cache-Control', 'no-store')
   const featured = jurisdictions
     .filter((j) => j.evaluationYears.length > 0 || VISIONS[j.code])
     .sort((a, b) => Number(b.evaluationYears.length > 0) - Number(a.evaluationYears.length > 0))

@@ -28,9 +28,9 @@ export default defineMiddleware(async (c, next) => {
       const headers = new Headers(c.res.headers)
       headers.set('Content-Type', 'text/markdown; charset=utf-8')
       headers.delete('Content-Length')
-      headers.set('x-revalidate', '0')
       headers.set('Cache-Control', 'no-store')
       headers.append('Vary', 'Accept')
+      c.res = undefined
       c.res = new Response(markdown, { status: 200, headers })
       return
     }

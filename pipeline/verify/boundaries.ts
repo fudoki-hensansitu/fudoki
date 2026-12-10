@@ -60,7 +60,7 @@ for (const root of ['apps', 'packages'])
     }
   }
 const WEB_BINDING_KEYS = ['ai', 'services', 'ratelimits', 'analytics_engine_datasets']
-const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'd1_databases', 'kv_namespaces', ...WEB_BINDING_KEYS])
+const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'cache', 'd1_databases', 'kv_namespaces', ...WEB_BINDING_KEYS])
 const WEB_WORKER_KEYS = new Set(['compatibility_date', 'vars'])
 const { default: webConfig } = (await import(join(REPO, 'apps', 'web', 'void.config.ts'))) as {
   default: { cloudflare?: Record<string, unknown>; worker?: Record<string, unknown> }

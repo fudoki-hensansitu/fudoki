@@ -2,7 +2,6 @@ import { defineConfig } from 'void/config'
 import { SW_REGISTER } from './pwa'
 import { THEME_SCRIPT } from './nav/theme'
 import { HOME_REDIRECT_SCRIPT } from './home/redirect'
-import prefectures from '../../packages/jurisdictions/prefectures.json'
 import { API_RELAY_PATH } from './server/api-origin'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
@@ -32,24 +31,7 @@ const vars = {
 }
 
 export default defineConfig({
-  routing: {
-    revalidate: {
-      '/': 3600,
-      '/api': 3600,
-      ...Object.fromEntries(Object.values(prefectures.slugs).flatMap((slug) => [[`/${slug}`, 3600], [`/${slug}/*`, 3600]])),
-      '/data/compare-map.json': 3600,
-      '/sitemap.xml': 3600,
-      '/sitemap-projects.xml': 86400,
-      '/jurisdictions/*/sitemap.xml': 86400,
-      '/jurisdictions/*/og.png': 86400,
-      '/jurisdictions/*/receipt.png': 86400,
-    },
-    revalidateQueryAllowlist: {
-      ...Object.fromEntries(Object.values(prefectures.slugs).map((slug) => [`/${slug}/*`, ['account']])),
-      '/': ['town', 'year'],
-      '/jurisdictions/*/receipt.png': ['year'],
-    },
-  },
+  routing: { isr: false },
   head: {
     htmlAttrs: { lang: 'ja' },
     meta: [
@@ -89,6 +71,7 @@ export default defineConfig({
     name: 'fudoki',
     routes: [{ pattern: 'fudoki.dev', custom_domain: true }],
     workers_dev: false,
+    cache: { enabled: true },
     observability: { enabled: true, head_sampling_rate: 1, traces: { enabled: true, head_sampling_rate: 0.01 } },
     ...shared,
     d1_databases: [

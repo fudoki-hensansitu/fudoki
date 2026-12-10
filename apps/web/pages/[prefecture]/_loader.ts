@@ -114,7 +114,6 @@ export async function projectProps(c: Context, path: string, segment: string): P
   if (projectFull && props.kind === 'page' && projectFull.code !== props.data.code)
     throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${jurisdictionPath(projectFull.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(project)}` } }) })
   if (!projectFull) {
-    c.header('x-revalidate', '0')
     c.header('Cache-Control', 'no-store')
   }
   return { ...props, tab: 'projects', project, ...(projectFull ? { projectFull } : {}) }
@@ -185,7 +184,6 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
       }
     : undefined
   if (!snapshot || (phase && !flow)) {
-    c.header('x-revalidate', '0')
     c.header('Cache-Control', 'no-store')
   }
   const mokuIdsOf = (drills: PageFlow['drills']) => drills.flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => m.id)))
