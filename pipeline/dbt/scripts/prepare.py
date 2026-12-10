@@ -128,6 +128,11 @@ def write_macro(macro_name: str, relations: list[str]) -> None:
                      '{% endmacro %}\n')
 
 
+def insert(con, table: str, rows: list[tuple]) -> None:
+    if rows:
+        con.executemany(f'insert into ingestion.{table} values ({",".join("?" * len(rows[0]))})', rows)
+
+
 def document_key(spec: dict) -> tuple:
     return spec['jurisdiction'], spec['fiscal_year'], spec['document_kind'], spec['direction']
 
@@ -276,21 +281,19 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                                    table['table_id'], origin_id, table['row_count'],
                                    spec['amount_column'], spec['amount_unit']))
         con.execute('create or replace table ingestion.tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, account_name varchar, division varchar, origin_id varchar, notes varchar, nodes_row_count bigint, amounts_row_count bigint)')
-        con.executemany('insert into ingestion.tables values (?,?,?,?,?,?,?,?,?,?,?,?,?)', tables)
+        insert(con, 'tables', tables)
         con.execute('create or replace table ingestion.csv_tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, origin_id varchar, row_count bigint, amount_column varchar, amount_unit varchar)')
-        if csv_tables:
-            con.executemany('insert into ingestion.csv_tables values (?,?,?,?,?,?,?,?,?,?,?)', csv_tables)
+        insert(con, 'csv_tables', csv_tables)
         con.execute('create or replace table ingestion.source_inconsistencies (jurisdiction_code varchar, fiscal_year integer, document_kind varchar, account_name varchar, axis varchar, page integer, parent_code varchar, parent_name varchar, printed_yen bigint, children_sum_yen bigint)')
-        if inconsistencies:
-            con.executemany('insert into ingestion.source_inconsistencies values (?,?,?,?,?,?,?,?,?,?)',
-                            [(*key, printed * factor, children * factor) for key, printed, children, factor in
-                             ((key, printed, children, declared_factor(con, nodes, key))
-                              for nodes, key, printed, children in inconsistencies)])
+        insert(con, 'source_inconsistencies',
+               [(*key, printed * factor, children * factor) for key, printed, children, factor in
+                ((key, printed, children, declared_factor(con, nodes, key))
+                 for nodes, key, printed, children in inconsistencies)])
         con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, format varchar, sha256 varchar)')
-        con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?)', list(origins.values()))
+        insert(con, 'origin', list(origins.values()))
         registry = load_jurisdictions(JURISDICTIONS)
         con.execute('create or replace table ingestion.jurisdiction (jurisdiction_code varchar, name varchar, ocd_id varchar, official_url varchar)')
-        con.executemany('insert into ingestion.jurisdiction values (?,?,?,?)', registry)
+        insert(con, 'jurisdiction', registry)
         project_tables = project.load(remote=remote, jurisdictions=jurisdictions or None)
         project.write(con, project_tables)
         used = {root / 'manifest.json' for document in documents.values()
