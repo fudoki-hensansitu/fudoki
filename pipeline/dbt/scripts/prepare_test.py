@@ -65,6 +65,16 @@ class PrepareTest(unittest.TestCase):
         self.load({'131041'})
         self.assertEqual(self.project_load.call_args.kwargs['jurisdictions'], {'131041'})
 
+    def test_jurisdiction_without_tables_loads_empty_metadata(self):
+        self.candidate = None
+        result = self.load({'072010'})
+        self.assertEqual((result['tables'], result['origins']), (0, 0))
+        self.assertIn('return([])', (self.dbt / 'macros/fiscal_pdf_relations.sql').read_text())
+        with duckdb.connect(str(self.warehouse)) as con:
+            self.assertEqual(con.execute('select count(*) from ingestion.tables').fetchone(), (0,))
+            self.assertEqual(con.execute("select name from ingestion.jurisdiction where jurisdiction_code = '072010'").fetchone(),
+                             ('福島市',))
+
     def test_missing_conversion_identifies_table(self):
         self.table['conversion_id'] = 'missing'
         with self.assertRaisesRegex(ValueError, 'missing.*general-expenditure-detail'):
