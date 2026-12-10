@@ -74,10 +74,10 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
 
 export async function compareMapResponse(env: Env): Promise<Response> {
   const json = { 'Content-Type': 'application/json; charset=utf-8' }
-  const uncached = { 'Cache-Control': 'no-store', 'x-revalidate': '0' }
+  const uncached = { 'Cache-Control': 'no-store' }
   try {
     const map = await loadCompareMap(env)
-    return new Response(JSON.stringify(map), { headers: { ...json, ...(map.partial ? uncached : { 'Cache-Control': `public, max-age=${MAP_TTL}`, 'x-revalidate': String(MAP_TTL) }) } })
+    return new Response(JSON.stringify(map), { headers: { ...json, ...(map.partial ? uncached : { 'Cache-Control': `public, max-age=${MAP_TTL}` }) } })
   } catch (e) {
     logError(e)
     return new Response(JSON.stringify({ error: { code: 'UNAVAILABLE', message: 'まち比べのデータを組めませんでした' } }), { status: 502, headers: { ...json, ...uncached } })
