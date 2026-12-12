@@ -4,5 +4,9 @@ Allow: /
 Disallow: /s/
 Disallow: /api/
 Disallow: /data/
+
+User-agent: SemrushBot
+Disallow: /
+
 Sitemap: https://fudoki.dev/sitemap.xml
 Sitemap: https://fudoki.dev/sitemap-projects.xml
