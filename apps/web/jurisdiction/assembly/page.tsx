@@ -190,7 +190,7 @@ function TopicPanel({ topic, trend, maxShare, onClose, onAsk }: { topic: Assembl
     const saved = body.overflow
     const apply = () => {
       setWide(media.matches)
-      setSidePanel(media.matches ? PANEL_WIDTH : 0)
+      setSidePanel('topic', media.matches ? PANEL_WIDTH : 0)
       body.overflow = media.matches ? saved : 'hidden'
     }
     apply()
@@ -201,7 +201,7 @@ function TopicPanel({ topic, trend, maxShare, onClose, onAsk }: { topic: Assembl
       media.removeEventListener('change', apply)
       window.removeEventListener('keydown', esc)
       body.overflow = saved
-      setSidePanel(0)
+      setSidePanel('topic', 0)
     }
   }, [onClose])
   React.useLayoutEffect(() => {
