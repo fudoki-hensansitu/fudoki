@@ -15,7 +15,7 @@ import { Amt } from '../app/amount'
 import { FieldIcon, Infinite, LoadFailed, Mark, ProjectLink, RowsSkeleton, projectHref, r, yenText } from '../app/parts'
 import { ClientSuspense, FAILED, resourcesOf, type Loaded, type Resources } from '../app/resource'
 import { TAB_SLUGS } from '../types'
-import { backToList, stepInto } from './trail'
+import { backToList, listHref, stepInto } from './trail'
 import '../jurisdiction.css'
 import '../app/app.css'
 
@@ -32,7 +32,7 @@ export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
     stepInto(href)
     void router.visit(href)
   }
-  const close = () => backToList(() => void router.visit(`${town.path}/${TAB_SLUGS.projects}`))
+  const close = () => backToList(() => void router.visit(listHref(`${town.path}/${TAB_SLUGS.projects}`)))
   const ready = !!res.peek(projectLatestKey(id))
   return (
     <div id="j-app" className="@container">
