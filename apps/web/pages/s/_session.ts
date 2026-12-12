@@ -1,6 +1,6 @@
 import { HTTPException } from 'hono/http-exception'
 import type { Context } from 'hono'
-import { notFound } from './_loader'
+import { notFound } from '../[prefecture]/_loader'
 
 const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 export type SessionProps = { kind: 'session'; id: string }

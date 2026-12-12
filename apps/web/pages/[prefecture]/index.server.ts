@@ -1,5 +1,6 @@
 import { defineHandler, defineHead } from 'void'
-import { jurisdictionHead, routeProps, type JurisdictionProps } from './_loader'
+import { hubHead, hubProps, townPlace, type EmptyProps } from './_loader'
+import type { HubProps } from '../../jurisdiction/hub/page'
 
-export const loader = defineHandler<JurisdictionProps>((c) => routeProps(c, [c.req.param('prefecture') ?? '']))
-export const head = defineHead<JurisdictionProps>((_c, props) => jurisdictionHead(props))
+export const loader = defineHandler<HubProps | EmptyProps>((c) => hubProps(c, townPlace(c)))
+export const head = defineHead<HubProps | EmptyProps>((_c, props) => hubHead(props))

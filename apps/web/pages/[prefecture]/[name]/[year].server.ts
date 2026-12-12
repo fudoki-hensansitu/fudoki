@@ -1,5 +1,4 @@
-import { defineHandler, defineHead } from 'void'
-import { jurisdictionHead, routeProps, type JurisdictionProps } from '../_loader'
+import { defineHandler } from 'void'
+import { placeOf, toYear } from '../_loader'
 
-export const loader = defineHandler<JurisdictionProps>((c) => routeProps(c, ['prefecture', 'name', 'year'].map((k) => c.req.param(k) ?? '')))
-export const head = defineHead<JurisdictionProps>((_c, props) => jurisdictionHead(props))
+export const loader = defineHandler<never>((c) => toYear(c, placeOf(c)))
