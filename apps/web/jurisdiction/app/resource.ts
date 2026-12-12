@@ -23,6 +23,7 @@ export class Resources {
   }
 
   set<T>(key: string, value: T) {
+    this.failedAt.delete(key)
     this.map.set(key, settled(value))
   }
 
@@ -46,6 +47,17 @@ export class Resources {
     this.map.set(key, p)
     return p
   }
+}
+
+const KEPT = new Map<string, Resources>()
+export function resourcesOf(code: string) {
+  if (typeof window === 'undefined') return new Resources()
+  const kept = KEPT.get(code)
+  if (kept) return kept
+  const res = new Resources()
+  KEPT.clear()
+  KEPT.set(code, res)
+  return res
 }
 
 const noop = () => () => {}
