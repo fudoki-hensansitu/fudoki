@@ -2,7 +2,7 @@ import { HTTPException } from 'hono/http-exception'
 import { defer } from 'void'
 import type { Context } from 'hono'
 import { emptyHead, financeHead, pageHead, questionsHead, type Head } from '../../jurisdiction/html'
-import { appPageYears, FINANCE_SLUG, hasDocument, TAB_SLUGS, tabOfSlug, type Headline, type PageData, type PageFlow, type PageTab } from '../../jurisdiction/types'
+import { appPageYears, hasDocument, TAB_SLUGS, type Headline, type PageData, type PageFlow, type YearTab } from '../../jurisdiction/types'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../../jurisdiction/domains'
 import { PREFECTURE_MAPS } from '../../jurisdiction/map.generated'
 import { codeOfPath, jurisdictionPath } from '../../jurisdiction/path'
@@ -11,108 +11,115 @@ import { VISIONS } from '../../jurisdiction/visions'
 import type { Env } from '../../server/env'
 import type { CatalogEntry } from '../../server/jurisdiction'
 import { ACCOUNT, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenueFlow, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
-import { appYears, loadYearSnapshot } from '../../server/app-data'
+import { loadYearSnapshot } from '../../server/app-data'
 import type { Snapshot } from '../../jurisdiction/app/data'
-import type { MokuBreakdowns } from '../../jurisdiction/types'
+import type { FinanceProps } from '../../jurisdiction/finance/page'
+import type { HubProps } from '../../jurisdiction/hub/page'
+import type { MoneyProps } from '../../jurisdiction/money/page'
+import type { ProjectsProps } from '../../jurisdiction/projects/page'
 import { siteKey } from '../../server/site-key'
 import { loadLocalFinance } from '../../server/local-finance'
 import { loadRevenue } from '../../server/revenue'
 import { loadQuestions } from '../../jurisdiction/questions'
-import type { QuestionFeed } from '../../jurisdiction/questions/types'
 
 export const notFound = () => new Response('Not Found\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
 export const unavailable = () => new Response('風土記の API に繋がりませんでした。少し待ってからもう一度開いてください。\n', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } })
-
-export type JurisdictionProps = JurisdictionView & {
-  sitekey: string
-  year?: number
-  tab?: PageTab
-  snapshot?: Snapshot
-  flow?: PageFlow
-  setsu?: Promise<MokuBreakdowns>
-  questions?: QuestionFeed
-}
 
 export const YEAR_SEGMENT = /^\d{4}$/
 
 export const PAGE_CACHE = 'public, max-age=300'
 
-export async function jurisdictionProps(c: Context, path: string, yearSegment?: string): Promise<JurisdictionProps> {
-  const env = c.env as unknown as Env
+export type EmptyProps = { kind: 'empty'; entry: CatalogEntry; neighbors: PageData['neighbors'] }
+
+const fail = (status: 404 | 502) => new HTTPException(status, { res: status === 404 ? notFound() : unavailable() })
+const moved = (location: string) => new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: location } }) })
+
+export type Place = { path: string; year?: string }
+
+export function placeOf(c: Context): Place {
+  const [prefecture, name, year] = (['prefecture', 'name', 'year'] as const).map((k) => c.req.param(k) as string | undefined)
+  if (name === undefined || !YEAR_SEGMENT.test(name)) return { path: name === undefined ? `/${prefecture}` : `/${prefecture}/${name}`, ...(year === undefined ? {} : { year }) }
+  if (year !== undefined) throw fail(404)
+  return { path: `/${prefecture}`, year: name }
+}
+
+export const townPlace = (c: Context): string => {
+  const place = placeOf(c)
+  if (place.year !== undefined) throw fail(404)
+  return place.path
+}
+
+async function townOf(c: Context, path: string): Promise<JurisdictionView> {
   let view: JurisdictionView | null
   try {
-    view = await resolveJurisdiction(env, path)
+    view = await resolveJurisdiction(c.env as unknown as Env, path)
   } catch {
-    throw new HTTPException(502, { res: unavailable() })
+    throw fail(502)
   }
-  if (!view) throw new HTTPException(404, { res: notFound() })
+  if (!view) throw fail(404)
   c.header('Cache-Control', PAGE_CACHE)
-  if (yearSegment === undefined) return { ...view, sitekey: siteKey(c) }
-  const years = view.kind === 'page' ? appPageYears(view.data) : []
-  const year = Number(yearSegment)
-  if (!YEAR_SEGMENT.test(yearSegment) || !years.includes(year)) throw new HTTPException(404, { res: notFound() })
-  return { ...view, sitekey: siteKey(c), year }
+  return view
+}
+
+async function pageOf(c: Context, path: string): Promise<PageData> {
+  const view = await townOf(c, path)
+  if (view.kind !== 'page') throw fail(404)
+  return view.data
+}
+
+const accountOf = (c: Context) => new URL(c.req.url).searchParams.get('account') || ACCOUNT
+
+function generalOnly(c: Context) {
+  if (accountOf(c) !== ACCOUNT) throw fail(404)
+}
+
+function yearIn(data: PageData, segment: string | undefined): number {
+  const year = Number(segment)
+  if (segment === undefined || !YEAR_SEGMENT.test(segment) || !appPageYears(data).includes(year)) throw fail(404)
+  return year
+}
+
+export async function hubProps(c: Context, path: string): Promise<HubProps | EmptyProps> {
+  const view = await townOf(c, path)
+  generalOnly(c)
+  if (view.kind !== 'page') return view
+  const questions = appPageYears(view.data).length ? await loadQuestions(view.data.code) : undefined
+  return { data: view.data, ...(questions ? { questions } : {}), sitekey: siteKey(c) }
+}
+
+export async function financeProps(c: Context, path: string): Promise<FinanceProps | EmptyProps> {
+  const view = await townOf(c, path)
+  generalOnly(c)
+  if (view.kind !== 'page') return view
+  const year = appPageYears(view.data)[0]
+  if (year === undefined) throw fail(404)
+  return { data: view.data, year, sitekey: siteKey(c) }
 }
 
 const FIELD_IDS = new Set([...DOMAIN_FRAMES, OTHER_FRAME].map((f) => f.id))
 
-async function toLatestYear(c: Context, path: string, sub: string, tab?: PageTab): Promise<never> {
-  const props = await jurisdictionProps(c, path)
-  const years = props.kind === 'page' ? appPageYears(props.data) : []
+export async function toLatest(c: Context, path: string, tab: YearTab, query = ''): Promise<never> {
+  const data = await pageOf(c, path)
+  const years = appPageYears(data)
   const doc = tab === 'money' ? 'initial' : tab === 'settled' ? 'settlement' : undefined
-  const latest = (doc && props.kind === 'page' ? years.find((y) => hasDocument(props.data, y, doc)) : undefined) ?? years[0]
-  if (latest === undefined) throw new HTTPException(404, { res: notFound() })
-  throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${path}/${latest}${sub}` } }) })
+  const latest = (doc ? years.find((y) => hasDocument(data, y, doc)) : undefined) ?? years[0]
+  if (latest === undefined) throw fail(404)
+  throw moved(`${path}/${latest}/${TAB_SLUGS[tab]}${query}`)
 }
 
-export async function fieldProps(c: Context, path: string, field: string, yearSegment?: string): Promise<never> {
-  if (!FIELD_IDS.has(field)) throw new HTTPException(404, { res: notFound() })
-  const sub = `/${TAB_SLUGS.projects}?field=${field}`
-  if (yearSegment === undefined) return toLatestYear(c, path, sub)
-  throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${path}/${yearSegment}${sub}` } }) })
+export async function toField(c: Context, place: Place, field: string): Promise<never> {
+  if (!FIELD_IDS.has(field)) throw fail(404)
+  const query = `?field=${field}`
+  if (place.year === undefined) return toLatest(c, place.path, 'projects', query)
+  throw moved(`${place.path}/${place.year}/${TAB_SLUGS.projects}${query}`)
 }
 
-async function toYearMoney(c: Context, path: string, yearSegment: string): Promise<never> {
-  const props = await jurisdictionProps(c, path)
-  const initial = props.kind === 'page' && YEAR_SEGMENT.test(yearSegment) && hasDocument(props.data, Number(yearSegment), 'initial')
-  throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${path}/${yearSegment}/${initial ? TAB_SLUGS.money : TAB_SLUGS.settled}` } }) })
-}
-
-async function entryProps(c: Context, path: string): Promise<JurisdictionProps> {
-  const props = await jurisdictionProps(c, path)
-  if (props.kind !== 'page') return props
-  const years = appPageYears(props.data)
-  const initial = years.find((y) => hasDocument(props.data, y, 'initial'))
-  const year = initial ?? years.find((y) => hasDocument(props.data, y, 'settlement')) ?? years[0]
-  if (year === undefined) return props
-  const questions = await loadQuestions(props.data.code)
-  return { ...props, year, tab: 'questions', questions }
-}
-
-export async function tabProps(c: Context, path: string, slug: string, yearSegment?: string): Promise<JurisdictionProps> {
-  const tab = tabOfSlug(slug)
-  if (!tab) throw new HTTPException(404, { res: notFound() })
-  if (yearSegment === undefined) return toLatestYear(c, path, `/${slug}`, tab)
-  return { ...(await jurisdictionProps(c, path, yearSegment)), tab }
-}
-
-export async function routeProps(c: Context, segments: string[]): Promise<JurisdictionProps> {
-  const [prefecture = '', ...rest] = segments
-  const head = rest[0]
-  const named = head !== undefined && !YEAR_SEGMENT.test(head) && head !== 'fields' && head !== FINANCE_SLUG && !tabOfSlug(head)
-  const path = named ? `/${prefecture}/${head}` : `/${prefecture}`
-  const [a, b, f, ...extra] = named ? rest.slice(1) : rest
-  const props = await (async () => {
-    if (extra.length) throw new HTTPException(404, { res: notFound() })
-    if (a === undefined) return entryProps(c, path)
-    if (a === FINANCE_SLUG) return b === undefined ? { ...(await jurisdictionProps(c, path)), tab: 'overview' as const } : Promise.reject(new HTTPException(404, { res: notFound() }))
-    if (a === 'fields') return b !== undefined && f === undefined ? fieldProps(c, path, b) : Promise.reject(new HTTPException(404, { res: notFound() }))
-    if (!YEAR_SEGMENT.test(a)) return b === undefined ? tabProps(c, path, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
-    if (b === undefined) return toYearMoney(c, path, a)
-    if (b === 'fields') return f !== undefined ? fieldProps(c, path, f, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
-    return f === undefined ? tabProps(c, path, b, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
-  })()
-  return withSnapshot(c, props)
+export async function toYear(c: Context, place: Place): Promise<never> {
+  const segment = place.year ?? ''
+  if (!YEAR_SEGMENT.test(segment)) throw fail(404)
+  const view = await townOf(c, place.path)
+  const initial = view.kind === 'page' && hasDocument(view.data, Number(segment), 'initial')
+  throw moved(`${place.path}/${segment}/${initial ? TAB_SLUGS.money : TAB_SLUGS.settled}`)
 }
 
 const SNAPSHOT_WAIT_MS = 3000
@@ -124,52 +131,68 @@ const within = <T,>(p: Promise<T>, ms: number): Promise<T> => {
   return Promise.race([p, deadline]).finally(() => clearTimeout(timer))
 }
 
-async function withSnapshot(c: Context, props: JurisdictionProps): Promise<JurisdictionProps> {
-  if (props.kind !== 'page') return props
+const settledSummaryOf = (env: Env, data: PageData, year: number, initial: boolean) => {
+  const latest = data.settlementYears.at(-1)
+  return year === appPageYears(data)[0] && latest !== undefined && (latest !== year || initial) ? within(loadSettlementSummary(env, data.code, latest), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined
+}
+
+function headlineOf(data: PageData, year: number, summary: Headline['settlement'] | undefined, snapshot: Snapshot | undefined): Headline | undefined {
+  if (year !== appPageYears(data)[0]) return undefined
+  const opened = snapshot?.years[String(year)]
+  return {
+    ...(summary ? { settlement: summary } : opened && opened.kind === 'settlement' ? { settlement: { year, yen: opened.total, areas: areasOfFields(opened.fields) } } : {}),
+    ...(opened && opened.kind === 'initial' && opened.total > 0 ? { budget: { year, yen: opened.total } } : {}),
+  }
+}
+
+const withExtras = (data: PageData, headline: Headline | undefined, revenue?: PageData['revenue']): PageData => (headline || revenue ? { ...data, ...(headline ? { headline } : {}), ...(revenue ? { revenue } : {}) } : data)
+
+export async function moneyProps(c: Context, place: Place, phase: 'initial' | 'settlement'): Promise<MoneyProps> {
+  const data = await pageOf(c, place.path)
+  const year = yearIn(data, place.year)
   const env = c.env as unknown as Env
-  const year = props.year ?? appPageYears(props.data)[0]
-  if (year === undefined) return props
-  const entry = ENTRY_OF.get(props.data)
-  const tabPhase = props.tab === 'money' ? 'initial' : props.tab === 'settled' ? 'settlement' : undefined
-  const phase = tabPhase && hasDocument(props.data, year, tabPhase) ? tabPhase : undefined
-  const account = new URL(c.req.url).searchParams.get('account') || ACCOUNT
-  if (account !== ACCOUNT && (!phase || (entry && !entry.accounts?.[phase]?.[String(year)]?.includes(account)))) throw new HTTPException(404, { res: notFound() })
-  const latestSettled = props.data.settlementYears.at(-1)
-  const newest = year === appPageYears(props.data)[0]
-  const [snapshot, expenditureFlow, revenueFlow, settledSummary, revenue] = await Promise.all([
-    entry ? within(loadYearSnapshot(env, entry, year, { tab: props.tab === 'questions' ? 'money' : (props.tab ?? 'overview') }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
-    entry && phase ? within(loadFlowParts(env, entry.code, year, 'moku', phase, account), FLOW_WAIT_MS)
-      .then(({ drills, loose }): PageFlow | undefined => (drills.length ? { year, phase, account, drills, loose } : undefined))
+  const entry = ENTRY_OF.get(data)
+  const shown = hasDocument(data, year, phase) ? phase : undefined
+  const account = accountOf(c)
+  if (account !== ACCOUNT && (!shown || (entry && !entry.accounts?.[shown]?.[String(year)]?.includes(account)))) throw fail(404)
+  const [snapshot, expenditureFlow, revenueFlow, summary, revenue] = await Promise.all([
+    entry ? within(loadYearSnapshot(env, entry, year, { tab: phase === 'initial' ? 'money' : 'settled' }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
+    entry && shown ? within(loadFlowParts(env, entry.code, year, 'moku', shown, account), FLOW_WAIT_MS)
+      .then(({ drills, loose }): PageFlow | undefined => (drills.length ? { year, phase: shown, account, drills, loose } : undefined))
       .catch(() => undefined) : undefined,
-    entry && phase && account === ACCOUNT ? within(loadRevenueFlow(env, entry.code, year, phase), FLOW_WAIT_MS).catch(() => []) : [],
-    newest && latestSettled !== undefined && (latestSettled !== year || phase === 'initial' || props.tab === 'questions') ? within(loadSettlementSummary(env, props.data.code, latestSettled), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
-    entry && phase ? loadRevenue(env, entry.code) : undefined,
+    entry && shown && account === ACCOUNT ? within(loadRevenueFlow(env, entry.code, year, shown), FLOW_WAIT_MS).catch(() => []) : [],
+    settledSummaryOf(env, data, year, shown === 'initial'),
+    entry && shown ? loadRevenue(env, entry.code) : undefined,
   ])
   const flow = expenditureFlow && revenueFlow.length ? { ...expenditureFlow, revenue: revenueFlow } : expenditureFlow
-  const opened = snapshot?.years[String(year)]
-  const headline: Headline | undefined = newest
-    ? {
-        ...(settledSummary ? { settlement: settledSummary } : opened && opened.kind === 'settlement' ? { settlement: { year, yen: opened.total, areas: areasOfFields(opened.fields) } } : {}),
-        ...(opened && opened.kind === 'initial' && opened.total > 0 ? { budget: { year, yen: opened.total } } : {}),
-      }
-    : undefined
-  if (!snapshot || (phase && !flow)) {
-    c.header('Cache-Control', 'no-store')
-  }
+  if (!snapshot || (shown && !flow)) c.header('Cache-Control', 'no-store')
   const mokuIdsOf = (drills: PageFlow['drills']) => drills.flatMap((k) => k.kou.flatMap((o) => o.moku.map((m) => m.id)))
   const mokuIds = flow ? [...mokuIdsOf(flow.drills), ...flow.loose.map((m) => m.id)] : []
   const revenueMokuIds = flow?.revenue ? mokuIdsOf(flow.revenue) : []
-  const setsu = entry && flow && phase
+  const setsu = entry && flow && shown
     ? defer(async () => {
         const [expenditure, revenue] = await Promise.all([
-          loadMokuBreakdowns(env, entry.code, year, mokuIds, phase, account),
-          revenueMokuIds.length ? loadRevenueSetsuByMoku(env, entry.code, year, revenueMokuIds, phase).catch(() => new Map()) : new Map(),
+          loadMokuBreakdowns(env, entry.code, year, mokuIds, shown, account),
+          revenueMokuIds.length ? loadRevenueSetsuByMoku(env, entry.code, year, revenueMokuIds, shown).catch(() => new Map()) : new Map(),
         ])
         return { setsu: Object.fromEntries([...expenditure.setsu, ...revenue]), projects: Object.fromEntries(expenditure.projects) }
       })
     : undefined
-  const data = headline || revenue ? { ...props.data, ...(headline ? { headline } : {}), ...(revenue ? { revenue } : {}) } : undefined
-  return { ...props, ...(data ? { data } : {}), ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(setsu ? { setsu } : {}) }
+  return { data: withExtras(data, headlineOf(data, year, summary, snapshot), revenue), year, phase, ...(snapshot ? { snapshot } : {}), ...(flow ? { flow } : {}), ...(setsu ? { setsu } : {}), sitekey: siteKey(c) }
+}
+
+export async function projectsProps(c: Context, place: Place): Promise<ProjectsProps> {
+  const data = await pageOf(c, place.path)
+  const year = yearIn(data, place.year)
+  generalOnly(c)
+  const env = c.env as unknown as Env
+  const entry = ENTRY_OF.get(data)
+  const [snapshot, summary] = await Promise.all([
+    entry ? within(loadYearSnapshot(env, entry, year, { tab: 'projects' }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
+    settledSummaryOf(env, data, year, false),
+  ])
+  if (!snapshot) c.header('Cache-Control', 'no-store')
+  return { data: withExtras(data, headlineOf(data, year, summary, snapshot)), year, ...(snapshot ? { snapshot } : {}), sitekey: siteKey(c) }
 }
 
 const areasOfFields = (fields: Record<string, number>) =>
@@ -178,13 +201,12 @@ const areasOfFields = (fields: Record<string, number>) =>
     .filter((a) => a.yen > 0)
     .sort((a, b) => Number(a.other) - Number(b.other) || b.yen - a.yen)
 
-export const jurisdictionHead = (p: JurisdictionProps): Head => {
-  if (p.kind !== 'page') return emptyHead(p.entry)
-  if (p.tab === 'overview') return financeHead(p.data)
-  if (p.questions) return questionsHead(p.data)
-  const year = p.year ?? appPageYears(p.data)[0]
-  const opened = year === undefined ? undefined : p.snapshot?.years[String(year)]
-  return pageHead(p.data, p.year, p.tab && p.tab !== 'questions' ? { tab: p.tab } : undefined, opened && year !== undefined ? { year, kind: opened.kind, yen: opened.total, originTitle: opened.originTitle, areas: areasOfFields(opened.fields) } : undefined)
+export const hubHead = (p: HubProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : questionsHead(p.data))
+export const financeHeadOf = (p: FinanceProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : financeHead(p.data))
+
+export function yearHeadOf(p: { data: PageData; year: number; snapshot?: Snapshot }, tab: YearTab): Head {
+  const opened = p.snapshot?.years[String(p.year)]
+  return pageHead(p.data, p.year, { tab }, opened ? { year: p.year, kind: opened.kind, yen: opened.total, originTitle: opened.originTitle, areas: areasOfFields(opened.fields) } : undefined)
 }
 
 const NEARBY_COUNT = 3

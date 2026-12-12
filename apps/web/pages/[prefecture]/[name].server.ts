@@ -1,13 +1,9 @@
 import { defineHandler, defineHead } from 'void'
-import { jurisdictionHead, routeProps, type JurisdictionProps } from './_loader'
-import { SESSION_HEAD, sessionProps, type SessionProps } from './_session'
+import { hubHead, hubProps, placeOf, toYear, type EmptyProps } from './_loader'
+import type { HubProps } from '../../jurisdiction/hub/page'
 
-export type Props = JurisdictionProps | SessionProps
-
-export const loader = defineHandler<Props>((c) => {
-  const prefecture = c.req.param('prefecture') ?? ''
-  const name = c.req.param('name') ?? ''
-  if (prefecture === 's') return sessionProps(c, name)
-  return routeProps(c, [prefecture, name])
+export const loader = defineHandler<HubProps | EmptyProps>((c) => {
+  const place = placeOf(c)
+  return place.year === undefined ? hubProps(c, place.path) : toYear(c, place)
 })
-export const head = defineHead<Props>((_c, props) => (props.kind === 'session' ? SESSION_HEAD : jurisdictionHead(props)))
+export const head = defineHead<HubProps | EmptyProps>((_c, props) => hubHead(props))

@@ -9,7 +9,8 @@ import { cn } from '@/lib/utils'
 import { FieldIcon } from '../../home/parts'
 import { setSidePanel } from '../../nav/page-scroll'
 import { RequestTown } from '../../nav/request-town'
-import { AskDock, type AskHandle } from '../ask-dock'
+import type { AskHandle } from '../ask-dock'
+import { useDock } from '../dock'
 import { BackTitle } from '../back-title'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../domains'
 import type { AssemblyFields, AssemblyTopic, AssemblyTopicDetail, AssemblyTrend } from '../../server/assembly-routes'
@@ -60,6 +61,10 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
   }, [topics, trend, fieldTrends])
   const group = groups.find((g) => g.id === picked) ?? groups[0]
   const maxShare = Math.max(0.01, ...topics.flatMap((t) => t.shares.map((s) => s.share)))
+  useDock({ name, code, sitekey, year: new Date().getFullYear(), section: '議会', page: `${name}の議会の頁`, askLabel: `${name}の議会について質問`, detail: () => {
+    const t = open ?? asking
+    return t ? `開いている論点: ${t.name}（topic_id ${t.topic_id}）。${t.summary}` : ''
+  }, handle: ask, startOpen: false })
 
   return (
     <div className="@container">
@@ -96,10 +101,6 @@ export function AssemblyPage({ code, name, path, sitekey, topics, trend, fields:
         )}
       </div>
       {open ? <TopicPanel key={open.topic_id} topic={open} trend={trendOf.get(open.topic_id)} maxShare={maxShare} onClose={() => setOpen(null)} onAsk={() => { setAsking(open); setOpen(null); ask.current?.openAsk() }} /> : null}
-      <AskDock name={name} code={code} sitekey={sitekey} year={new Date().getFullYear()} section="議会" page={`${name}の議会の頁`} askLabel={`${name}の議会について質問`} detail={() => {
-        const t = open ?? asking
-        return t ? `開いている論点: ${t.name}（topic_id ${t.topic_id}）。${t.summary}` : ''
-      }} handle={ask} startOpen={false} />
     </div>
   )
 }

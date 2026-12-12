@@ -1,7 +1,7 @@
-import { SessionPage } from '../../chat/session-page'
-import { JurisdictionView } from '../../jurisdiction/view'
-import type { Props } from './[name].server'
+import { HubScreen, type HubProps } from '../../jurisdiction/hub/page'
+import { EmptyTown } from '../../jurisdiction/app/town'
+import type { EmptyProps } from './_loader'
 
-export default function Jurisdiction(props: Props) {
-  return props.kind === 'session' ? <SessionPage id={props.id} /> : <JurisdictionView {...props} />
+export default function Town(props: HubProps | EmptyProps) {
+  return 'kind' in props ? <EmptyTown {...props} /> : <HubScreen {...props} />
 }
