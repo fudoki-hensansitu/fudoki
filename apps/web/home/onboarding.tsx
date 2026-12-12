@@ -107,7 +107,7 @@ export function OtherTowns({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-12 w-full items-center gap-3 rounded-full border border-border bg-background px-4 text-left text-sm text-muted-foreground transition-colors hover:bg-card"
+        className="flex h-12 w-full items-center gap-3 rounded-lg border border-input bg-background px-4 text-left text-sm text-muted-foreground transition-colors hover:bg-card"
       >
         <MagnifyingGlassIcon className="size-5 shrink-0" aria-hidden="true" />
         他のまちを探す
@@ -135,9 +135,9 @@ export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
         風土記は、まちの営みの記録です。自分のまちで、いま何が決まり、何が動いているのか。予算・事業・議会の論点を、出典まで辿れる形で読めます。
       </p>
-      <ul className="mt-4 flex flex-wrap gap-2" aria-label="まちを選ぶと分かること">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="まちを選ぶと分かること">
         {KNOWS.map(({ icon: Icon, text }) => (
-          <li key={text} className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-sm">
+          <li key={text} className="inline-flex items-center gap-2 text-sm">
             <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
             {text}
           </li>
