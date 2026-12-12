@@ -183,9 +183,6 @@ export function financeHead(d: PageData): Head {
   return head(`${d.name}の財政（借金・貯金）｜風土記`, `${d.name}の借金と貯金、事業に回ったお金を、総務省の${source}から年度を並べて見られます。`, `${ORIGIN}${jurisdictionPath(d.code)}/${FINANCE_SLUG}`)
 }
 
-export const assemblyHead = (name: string, code: string): Head =>
-  head(`${name}の議会｜風土記`, `${name}の議会で何が話されているかを、会議録から AI が論点に束ねて見せます。論点ごとの発言の割合・取り上げた議員の数・議会での流れと、直近の傾向。`, `${ORIGIN}${jurisdictionPath(code)}/assembly`)
-
 export const questionsHead = (d: PageData): Head =>
   head(`${d.name}のいま｜風土記`, `借金は多い？貯金はなぜ使わない？${d.name}のお金について気になる問いに、予算書・決算書の数字で答えます。答えからそのまま AI に続けて聞けます。`, `${ORIGIN}${jurisdictionPath(d.code)}`)
 

@@ -2,7 +2,7 @@ import { BACKGROUND_DARK, BACKGROUND_LIGHT } from './tokens'
 export const MANIFEST = JSON.stringify({
   name: '風土記（fudoki）— 役所の分厚い資料、読んでおきました。',
   short_name: '風土記',
-  description: '風土記は、まちが決めたこと、進めている事業、議会で話されていることを記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
+  description: '風土記は、まちが決めたことと進めている事業を記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
   lang: 'ja',
   start_url: '/',
   scope: '/',

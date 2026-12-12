@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChatsCircleIcon, MagnifyingGlassIcon, NavigationArrowIcon, SparkleIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, NavigationArrowIcon, SparkleIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import { Mark } from '../nav/brand'
 import { Picker as TownPicker } from './town-picker'
@@ -118,7 +118,6 @@ export function OtherTowns({ className }: { className?: string }) {
 }
 
 const KNOWS = [
-  { icon: ChatsCircleIcon, text: '議会で何が話されているか' },
   { icon: SparkleIcon, text: '今年なにを始めるか' },
   { icon: WalletIcon, text: '何にいくら使うか' },
 ] as const
@@ -133,7 +132,7 @@ export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
         <Title size="h1">{title}</Title>
       </div>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        風土記は、まちの営みの記録です。自分のまちで、いま何が決まり、何が動いているのか。予算・事業・議会の論点を、出典まで辿れる形で読めます。
+        風土記は、まちの営みの記録です。自分のまちで、いま何が決まり、何が動いているのか。予算や事業を、出典まで辿れる形で読めます。
       </p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="まちを選ぶと分かること">
         {KNOWS.map(({ icon: Icon, text }) => (

@@ -6,7 +6,6 @@ on:
       - '**.py'
       - packages/**
       - apps/api/migrations/**
-      - apps/web/scripts/assembly-topics/**
       - package.json
       - bun.lock
       - bunfig.toml
@@ -47,7 +46,6 @@ jobs:
       - run: bun run --cwd pipeline typecheck
       - run: bun run --cwd pipeline lint
       - run: bun run --cwd pipeline test
-      - run: bun run --cwd apps/web test:topics
       - if: always() && steps.uv-sync.outcome == 'success' && steps.uv-cache.outputs.cache-hit != 'true'
         run: uv cache prune --ci
       - if: always() && steps.uv-sync.outcome == 'success' && steps.uv-cache.outputs.cache-hit != 'true'

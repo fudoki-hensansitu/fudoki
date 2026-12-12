@@ -14,7 +14,7 @@
 | `shared/` | 取り込みと dbt を横断する辞書。取り込みは直接読み、dbt は seed として読む |
 | `dbt/` | 入力準備（`scripts/`）、staging・intermediate・marts、seeds、検査（`tests/`） |
 | `serving/` | marts を D1 へ写す同期（`sync_d1.py`）、表の契約を dbt の yml から読む部品（`contract.py`）、配信の入口（`publish.py`）、Queria への配布 |
-| `assembly/` | 議会の会議録の取り込み（`ingest.py`、読み方は会議録のシステムごとの module）。議会のサイトから手元で取り、発言に切って D1 の `assembly_*` に差分で書く。区側の役職と名前は議会ごとに宣言した印字のルール（`speakers.py`）で分け、当たらない印字があれば止まる。論点に束ねる script は web にある（`apps/web/scripts/assembly-topics/`） |
+| `assembly/` | 議会の会議録の取り込み（`ingest.py`、読み方は会議録のシステムごとの module）。議会のサイトから手元で取り、発言に切って D1 の `assembly_*` に差分で書く。区側の役職と名前は議会ごとに宣言した印字のルール（`speakers.py`）で分け、当たらない印字があれば止まる |
 | `source_text/` | アシスタントが読む出典の頁の文字の組み方 |
 | `verify/` | repo の決まりの検査（`bun run lint`） |
 
