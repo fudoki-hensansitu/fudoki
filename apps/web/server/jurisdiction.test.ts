@@ -5,7 +5,8 @@ import { emptyHead, pageHead, type Head } from '../jurisdiction/html'
 import { homeEntries } from './jurisdiction-routes'
 import { loadCofogFlow, loadFlow, loadFlowParts } from './jurisdiction'
 import { cofogFlowOfDrills } from '../jurisdiction/cofog-flow'
-import { resolveJurisdiction } from '../pages/[prefecture]/_loader'
+import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toField, toLatest, toYear, townPlace } from '../pages/[prefecture]/_loader'
+import { Hono } from 'hono'
 import type { Context } from 'hono'
 import { DETAIL_TABLE, SUBJECT_TABLE } from '../../api/src/expenditure/repository'
 import { searchInputFor } from '../../api/src/shared/usecase'
@@ -37,7 +38,7 @@ const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
 const detailSearch = searchInputFor(DETAIL_TABLE)
 
-function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Row[] } = {}) {
+function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Row[], documents = ['settlement'] } = {}) {
   const rows = [...new Map([...Object.values(CHILDREN).flatMap((axes) => Object.values(axes).flat()), ...KAN, ...MOKU_2025, ...MOKU_2024, ...extraNodes].map((n): [string, Row] => [n.node_id, { ...n, jurisdiction_code: code }])).values()]
   const subjects = rows.filter((n) => n.is_subject).map(toSubject) as Record<string, unknown>[]
   const details = rows.filter((n) => !n.is_subject).map(toDetail) as Record<string, unknown>[]
@@ -48,7 +49,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
       { jurisdiction_code: '131016', name: '千代田区', prefecture_name: '東京都', official_url: null },
       { jurisdiction_code: '130001', name: '東京都', prefecture_name: '東京都', official_url: null },
     ]
-    const expenditures = [2024, 2025].map((fiscal_year) => ({ jurisdiction_code: code, fiscal_year, document_kind: 'settlement', account_name: '一般会計' }))
+    const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ jurisdiction_code: code, fiscal_year, document_kind, account_name: '一般会計' })))
     const q = url.searchParams
     const page = <T,>(key: string, hits: T[]) => {
       const size = Number(q.get('page_size') ?? 100)
@@ -220,5 +221,51 @@ describe('最初の画面に要らない分', () => {
     expect((await get('/api/jurisdictions/131148/2025/project-links?kind=initial&detail=x')).status).toBe(400)
     expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=initial&${Array.from({ length: 101 }, (_, i) => `detail=${i.toString(16).padStart(64, '0')}`).join('&')}`)).status).toBe(400)
     expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=initial&detail=${id}`, web(API))).status).toBe(503)
+  })
+})
+
+describe('町の頁の URL の振り分け', () => {
+  const town = new Hono<{ Bindings: Env }>()
+  const ok = (p: unknown) => Response.json(p)
+  town.get('/:prefecture/finance', async (c) => ok(await financeProps(c, townPlace(c))))
+  town.get('/:prefecture/:name/finance', async (c) => ok(await financeProps(c, townPlace(c))))
+  town.get('/:prefecture/:name/budget', (c) => toLatest(c, townPlace(c), 'money'))
+  town.get('/:prefecture/:name/settlement', (c) => toLatest(c, townPlace(c), 'settled'))
+  town.get('/:prefecture/:name/projects', async (c) => {
+    const place = placeOf(c)
+    return place.year === undefined ? toLatest(c, place.path, 'projects') : ok(await projectsProps(c, place))
+  })
+  town.get('/:prefecture/:name/fields/:field', (c) => toField(c, placeOf(c), c.req.param('field')))
+  town.get('/:prefecture/:name/:year/fields/:field', (c) => toField(c, placeOf(c), c.req.param('field')))
+  town.get('/:prefecture/:name/:year/finance', () => new Response(null, { status: 404 }))
+  town.get('/:prefecture/:name/:year', (c) => toYear(c, placeOf(c)))
+  town.get('/:prefecture/:name', async (c) => {
+    const place = placeOf(c)
+    return place.year === undefined ? ok(await hubProps(c, place.path)) : toYear(c, place)
+  })
+  const settledOnly: Env = { ...web(fixtureApi()), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
+  const withBudget: Env = { ...web(fixtureApi({ documents: ['initial', 'settlement'] })), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
+  const open = async (path: string, e: Env) => {
+    const res = await town.request(`https://fudoki.dev${path}`, {}, e)
+    return `${res.status} ${res.headers.get('Location') ?? ''}`.trim()
+  }
+  test.each([
+    ['/tokyo/nakano/budget', withBudget, '301 /tokyo/nakano/2025/budget'],
+    ['/tokyo/nakano/settlement', withBudget, '301 /tokyo/nakano/2025/settlement'],
+    ['/tokyo/nakano/projects', withBudget, '301 /tokyo/nakano/2025/projects'],
+    ['/tokyo/nakano/2025', withBudget, '301 /tokyo/nakano/2025/budget'],
+    ['/tokyo/nakano/2025', settledOnly, '301 /tokyo/nakano/2025/settlement'],
+    ['/tokyo/nakano/fields/other', withBudget, '301 /tokyo/nakano/2025/projects?field=other'],
+    ['/tokyo/nakano/2024/fields/other', withBudget, '301 /tokyo/nakano/2024/projects?field=other'],
+    ['/tokyo/nakano/fields/nope', withBudget, '404'],
+    ['/tokyo/nakano/2025/finance', withBudget, '404'],
+    ['/tokyo/2025/finance', withBudget, '404'],
+    ['/tokyo/nakano/1999', withBudget, '301 /tokyo/nakano/1999/settlement'],
+    ['/tokyo/nakano/abc', withBudget, '404'],
+    ['/tokyo/nakano?account=x', withBudget, '404'],
+    ['/tokyo/nakano/finance?account=x', withBudget, '404'],
+    ['/tokyo/nakano/2025/projects?account=x', withBudget, '404'],
+  ] as const)('%s', async (path, e, want) => {
+    expect(await open(path, e)).toBe(want)
   })
 })

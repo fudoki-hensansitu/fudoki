@@ -145,7 +145,6 @@ export type YearTab = Exclude<PageTab, 'overview' | 'questions'>
 export const TAB_SLUGS = { projects: 'projects', money: 'budget', settled: 'settlement' } as const satisfies Record<YearTab, string>
 export const TAB_LABELS: Record<YearTab, string> = { projects: '事業', money: '予算', settled: '決算' }
 export const FINANCE_SLUG = 'finance'
-export const tabOfSlug = (slug: string) => (Object.entries(TAB_SLUGS).find(([, s]) => s === slug)?.[0] as YearTab | undefined)
 export const hasDocument = (d: { settlementYears: number[]; initialYears: number[] }, year: number, kind: 'initial' | 'settlement') => (kind === 'initial' ? d.initialYears : d.settlementYears).includes(year)
 
 export const currentFiscalYear = (now = new Date()) => (now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1)
