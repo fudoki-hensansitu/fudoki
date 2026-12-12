@@ -133,7 +133,7 @@ function DebtAndFunds({ at, rows, people, prefecture }: { at: LocalFinance; rows
 
 function Tile({ label, yen, sub, on }: { label: string; yen: number; sub?: string; on?: boolean }) {
   return (
-    <Card size="sm" data-on={on || undefined} className="data-on:border-primary data-on:bg-accent">
+    <Card size="sm">
       <CardContent className="flex flex-col gap-1">
         <span className="text-sm text-muted-foreground">{label}</span>
         <Amt yen={yen} className={on ? cn(titleVariants({ size: 'h1' }), 'text-primary') : titleVariants({ size: 'h3' })} />
@@ -143,7 +143,7 @@ function Tile({ label, yen, sub, on }: { label: string; yen: number; sub?: strin
   )
 }
 
-const DUTY_FILLS = ['bg-muted-foreground', 'bg-paper', 'bg-foreground']
+const DUTY_FILLS = ['bg-muted-foreground', 'bg-border', 'bg-foreground']
 
 function ShareBar({ total, parts }: { total: number; parts: { name: string; yen: number; fill: string }[] }) {
   const pct = (yen: number) => `${((yen / total) * 100).toFixed(1)}%`
