@@ -24,6 +24,8 @@
 - 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く
 - api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
+- 無料枠: REST（`/v1/*`）と MCP の `tools/call` を、呼び出し元（IP、IPv6 は /64）ごとに日本時間の1日で Durable Object（`src/free-tier.ts`）が数え、超えたら理由と相談先を載せて断る（REST は 429、MCP は isError の tool の結果）。数えられないときは通す。瞬間的な連打は WAF（ゾーンの Rate limiting rule）が止める
+- 呼び出しは GA4（web と同じ property）に Measurement Protocol で送る（`src/api-analytics.ts`）。IP は送らず、呼び出し元は Worker の secret `API_CALLER_KEY` を鍵にした HMAC にする。鍵は Google に渡る `GA_API_SECRET` とは別の値にし、どちらかが無ければ送らない
 - 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。列の契約は dbt の yml（`pipeline/dbt` の marts の `_models.yml`・seed・`models/d1/_sources.yml`）だけが持ち、`src/shared/repository/columns.ts` が build のときにそのまま import する（bun は yml を読め、Worker の build は `vite.config.ts` の plugin が読む）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く。D1 の表と索引の形は `migrations/` だけが決め、deploy-api が deploy の前に当てる
 - MCP は tool だけを出し、UI（MCP Apps の View）は持たない
 - 歳出の根を丸ごと返す get は作らない（1つの根の内訳が最大約9,300行ある）。子が多い get はページにし、Worker の CPU と D1 の行数の上限に収める
