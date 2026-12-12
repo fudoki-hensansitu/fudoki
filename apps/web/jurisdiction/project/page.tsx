@@ -25,11 +25,12 @@ export type ProjectProps = { town: Town; id: string; project?: ProjectFull; site
 export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
   const router = useRouter()
   const [res] = React.useState(() => resourcesOf(town.code))
-  if (project && !res.peek(projectLatestKey(project.id))) res.set(projectLatestKey(project.id), project)
+  if (project && [undefined, FAILED].includes(res.peek(projectLatestKey(project.id)))) res.set(projectLatestKey(project.id), project)
   React.useEffect(() => rememberJurisdiction({ code: town.code, name: town.name, path: town.path }), [town.code, town.name, town.path])
   const open = (next: string) => {
-    stepInto()
-    void router.visit(projectHref(town.path, next))
+    const href = projectHref(town.path, next)
+    stepInto(href)
+    void router.visit(href)
   }
   const close = () => backToList(() => void router.visit(`${town.path}/${TAB_SLUGS.projects}`))
   const ready = !!res.peek(projectLatestKey(id))
@@ -50,7 +51,7 @@ export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
           </ClientSuspense>
         </div>
       </div>
-      <AskDock name={town.name} code={town.code} sitekey={sitekey} year={project?.year ?? new Date().getFullYear()} section="事業" askLabel="事業について質問" detail={() => describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(id)))} />
+      <AskDock name={town.name} code={town.code} sitekey={sitekey} year={project?.year} section="事業" askLabel="事業について質問" detail={() => describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(id)))} />
     </div>
   )
 }

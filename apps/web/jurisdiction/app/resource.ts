@@ -23,6 +23,7 @@ export class Resources {
   }
 
   set<T>(key: string, value: T) {
+    this.failedAt.delete(key)
     this.map.set(key, settled(value))
   }
 

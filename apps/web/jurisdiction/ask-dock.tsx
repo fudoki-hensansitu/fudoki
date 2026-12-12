@@ -88,7 +88,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
   page?: string
   code: string
   sitekey: string
-  year: number
+  year?: number
   section?: string
   detail?: () => string
   preset?: (question: string) => PresetAnswer | undefined
@@ -174,7 +174,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
     return [
       `${page ?? `${name}の頁`}（${location.pathname}）を見ている`,
       `自治体コード: ${code}`,
-      `年度: ${reiwa(year)}（${year}年度）`,
+      year === undefined ? '' : `年度: ${reiwa(year)}（${year}年度）`,
       myTownContext(),
       section ? `いま読んでいる節: ${section}` : '',
       detail?.() ?? '',

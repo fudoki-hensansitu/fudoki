@@ -61,7 +61,7 @@ import { IncomeFlow } from './income-flow'
 import { setsuGroups, type SetsuGroup } from '../setsu-groups'
 import { MoneyDetail, type MoneyDetailKey } from './money-detail'
 import { FieldIcon, Infinite, LoadFailed, Mark, ProjectLink, Rows, RowsSkeleton, projectHref, r, yenText } from './parts'
-import { leaveList } from '../project/trail'
+import { forgetList, leaveList } from '../project/trail'
 import './app.css'
 
 const perHead = (y: number, pop: number) => {
@@ -647,8 +647,10 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
     if (q.has('q')) setQuery(q.get('q')!.trim())
   }, [initialTab, idle])
   const openProject = (id: string) => {
-    if (tab === 'projects') leaveList()
-    void router.visit(projectHref(data.path, id))
+    const href = projectHref(data.path, id)
+    if (tab === 'projects') leaveList(href)
+    else forgetList()
+    void router.visit(href)
   }
   React.useEffect(() => {
     if (!idle || tab !== 'projects') return
