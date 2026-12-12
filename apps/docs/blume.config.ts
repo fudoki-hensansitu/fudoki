@@ -11,7 +11,7 @@ const operationRoutes = Object.values(spec.paths)
 
 export default defineConfig({
   title: '風土記 Docs',
-  description: 'まちの営みを記録する風土記。予算・決算・事業評価・議会の論点を、全国同じ形で MCP と REST から使うための文書。',
+  description: 'まちの営みを記録する風土記。予算・決算・事業評価・議会の会議録を、全国同じ形で MCP と REST から使うための文書。',
   logo: { image: { light: '/logo.svg', dark: '/logo-dark.svg', alt: '風土記' }, text: '', href: 'https://fudoki.dev/' },
   content: { root: 'content' },
   i18n: { defaultLocale: 'ja', locales: [{ code: 'ja', label: '日本語' }] },
