@@ -4,39 +4,25 @@ import {
   CaretLeftIcon,
   ChatsCircleIcon,
   ArrowRightIcon,
-  ArrowSquareOutIcon,
-  BankIcon,
-  BasketballIcon,
-  CalendarBlankIcon,
   CaretDownIcon,
-  CaretRightIcon,
-  DotsThreeCircleIcon,
   FileDashedIcon,
   ArrowsSplitIcon,
   TableIcon,
-  FirstAidKitIcon,
   GlobeIcon,
-  HandHeartIcon,
-  HouseLineIcon,
-  LeafIcon,
   ListBulletsIcon,
-  ListDashesIcon,
   MagnifyingGlassIcon,
   ReceiptIcon,
   MapPinIcon,
-  ShieldCheckIcon,
   ArrowDownIcon,
   PiggyBankIcon,
   MapTrifoldIcon,
   MapPinAreaIcon,
-  StorefrontIcon,
-  StudentIcon,
   UsersIcon,
   WalletIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -52,7 +38,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { toggleVariants } from '@/components/ui/toggle'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
-import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon, NewIcon, PlanIcon, SizeIcon, StopIcon, UpIcon } from '../fresh-icons'
+import { NewIcon, StopIcon } from '../fresh-icons'
 import { YearPicker } from '../year-picker'
 import { BackTitle } from '../back-title'
 import { Flow } from '../flow'
@@ -60,71 +46,34 @@ import { FlowTable, type FlowQuery } from '../flow-table'
 import { COFOG_NAMES } from '@fudoki/fiscal/cofog-master'
 import { DOMAIN_FRAMES, OTHER_FRAME, frameOf } from '../domains'
 import { rememberJurisdiction } from '../../home/recent'
-import { Hint } from '@/components/hint'
 import { AskDock, type AskHandle, type PresetAnswer } from '../ask-dock'
-import { scrollPageTo } from '../../nav/page-scroll'
-import { appPageYears, formatAsOf, formatPeople, reiwa, yearName, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow, type YearTotal, TAB_SLUGS, FINANCE_SLUG, hasDocument, type PageTab } from '../types'
+import { appPageYears, formatPeople, reiwa, yearName, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow, type YearTotal, TAB_SLUGS, FINANCE_SLUG, hasDocument, type PageTab } from '../types'
 import { AssistantPanel } from '../assistant-panel'
-import { Chip } from '../chip'
 import { MyTownBadge } from '../my-town-badge'
 import type { Question, QuestionFeed } from '../questions/types'
 import { Title, titleVariants } from '@/components/ui/title'
 import { yearView, type AccountTotal, type Proj, type Snapshot, type YearView } from './data'
-import { fieldSubjects, listKey, listPage, projectLatest, projectLinks, type ListPage, type ListQuery, type ProjectFull } from './api'
+import { fieldSubjects, listKey, listPage, projectLinks, type ListPage, type ListQuery } from './api'
 import { ClientSuspense, FAILED, Resources, type Loaded } from './resource'
-import { Amt, yenParts } from './amount'
+import { Amt } from './amount'
 import { FinanceSections } from './finance'
 import { IncomeFlow } from './income-flow'
 import { setsuGroups, type SetsuGroup } from '../setsu-groups'
 import { MoneyDetail, type MoneyDetailKey } from './money-detail'
+import { FieldIcon, Infinite, LoadFailed, Mark, ProjectLink, Rows, RowsSkeleton, projectHref, r, yenText } from './parts'
+import { leaveList } from '../project/trail'
 import './app.css'
 
-const FIELD_ICON: Record<string, Icon> = {
-  bosai: ShieldCheckIcon, fukushi: HandHeartIcon, kyoiku: StudentIcon, iryo: FirstAidKitIcon, kurashi: HouseLineIcon,
-  sangyo: StorefrontIcon, kankyo: LeafIcon, bunka: BasketballIcon, gyosei: BankIcon, other: DotsThreeCircleIcon,
-}
-const MARK_ICON: Record<string, (p: { className?: string }) => React.ReactNode> = {
-  new: NewIcon, up: UpIcon, keep: KeepIcon, law: LawIcon, plan: PlanIcon, fix: FixIcon, size: SizeIcon, cut: CutIcon, done: DoneIcon, join: JoinIcon, stop: StopIcon, maybe: MaybeStopIcon,
-}
-
-const yenText = (y: number) => yenParts(y).join('')
 const perHead = (y: number, pop: number) => {
   if (!pop) return ''
   const v = y / pop
   return v >= 1e4 ? `1人 ${(v / 1e4).toFixed(1)}万円` : `1人 ${Math.round(v).toLocaleString('ja-JP')}円`
 }
-const r = (y: number) => `R${y - 2018}`
 
 type Ctx = { d: Snapshot; page: PageData; years: number[]; v: YearView; res: Resources; openProject: (id: string) => void; go: Go; openField: (id: string) => void; flow?: PageFlow; flowFailed: boolean; pickAccount: (account: string) => void; setsu?: Promise<MokuBreakdowns>; prevFieldSubjects?: Record<string, string[]>; setYear: (y: number) => void; yearHref: (y: number) => string }
-const DETAIL_SOURCES = 3
-function describeProject(p: Loaded<ProjectFull> | undefined, at?: { year: number; kind: string }): string {
-  if (!p || p === FAILED) return ''
-  const year = at?.year ?? p.year
-  const kind = at?.kind ?? p.kind
-  const now = year === undefined ? null : ((kind === 'initial' ? p.y[String(year)]?.b : p.y[String(year)]?.s) ?? null)
-  const source = (label: string, x: { id: string; fy: number; origin: string; page: number }, name: string) => `${label}: ${r(x.fy)}「${name}」（origin_id ${x.origin}、${x.page}頁、sheet_id ${x.id}）`
-  return [
-    `開いている事業: ${p.name}（${[p.path.filter(Boolean).join(' > '), p.dept].filter(Boolean).join('、')}）${now != null && year !== undefined ? `、${r(year)}の${kind === 'initial' ? '当初予算' : '決算'} ${yenText(now)}` : ''}（project_id ${p.id}）`,
-    ...p.sheets.map((s) => source(`この事業の評価シート（${r(s.fy)}に行った事業の評価）`, s, s.name)).slice(0, DETAIL_SOURCES),
-  ].join('\n')
-}
-
 const AppContext = React.createContext<Ctx>(null!)
 const useApp = () => React.useContext(AppContext)
 
-function FieldIcon({ id, className }: { id: string; className?: string }) {
-  const I = FIELD_ICON[id] ?? DotsThreeCircleIcon
-  return <I className={className} aria-hidden="true" />
-}
-function Mark({ kind, label, className = 'size-6' }: { kind: string; label?: string; className?: string }) {
-  const I = MARK_ICON[kind]
-  if (!I) return null
-  return (
-    <span className="flex shrink-0 text-primary" title={label} aria-label={label} role={label ? 'img' : undefined}>
-      <I className={className} />
-    </span>
-  )
-}
 function SectionHead({ title, sub, children }: { title: string; sub?: string; children?: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
@@ -159,32 +108,12 @@ function Elsewhere() {
   )
 }
 
-function Rows({ children }: { children: React.ReactNode[] }) {
-  return <div className="flex flex-col">{children.map((c, i) => <React.Fragment key={i}>{i ? <Separator /> : null}{c}</React.Fragment>)}</div>
-}
-const fieldName = (v: YearView, id: string) => v.fields.find((f) => f.id === id)?.name ?? 'その他'
-
-function Infinite<T>({ items, render, list, step = 30 }: { items: T[]; render?: (t: T, i: number) => React.ReactNode; list?: (rows: T[]) => React.ReactNode; step?: number }) {
-  const [n, setN] = React.useState(step)
-  return (
-    <>
-      {list ? list(items.slice(0, n)) : <Rows>{items.slice(0, n).map(render!)}</Rows>}
-      {items.length > n ? <MoreDots key={n} onVisible={() => setN((x) => x + step)} /> : null}
-    </>
-  )
-}
-
 function useListPage(q: ListQuery): Loaded<ListPage> {
   const { res } = useApp()
   return React.use(res.get(listKey(q), () => listPage(q)))
 }
 
-const RowsSkeleton = ({ n = 5 }: { n?: number }) => (
-  <div className="flex flex-col gap-2 py-1" aria-busy="true" aria-label="読み込み中">
-    {Array.from({ length: n }, (_, i) => <Skeleton key={i} className="h-12 rounded-lg" />)}
-  </div>
-)
-const LoadFailed = () => <p className="px-3 py-4 text-sm text-muted-foreground">読み込めませんでした。少し待ってから開き直してください。</p>
+const fieldName = (v: YearView, id: string) => v.fields.find((f) => f.id === id)?.name ?? 'その他'
 
 function Paged<T, P extends { rows: T[]; next: string | null }>({ k, first, next, head, render, list }: { k: string; first: () => Promise<P>; next: (token: string) => Promise<P>; head?: (page: P) => React.ReactNode; render?: (t: T, i: number) => React.ReactNode; list?: (rows: T[]) => React.ReactNode }) {
   const { res } = useApp()
@@ -223,27 +152,13 @@ function ProjectList({ q, head, render }: { q: ListQuery; head?: (page: ListPage
 const projectFeatures = tableFeatures({})
 const projectColumn = createColumnHelper<typeof projectFeatures, Proj & { rank: number }>()
 
-const projectHref = (base: string, id: string) => `${base}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}`
-
-function ProjectLink({ id, children }: { id: string; children: React.ReactNode }) {
-  const { page } = useApp()
-  return (
-    <a
-      href={projectHref(page.path, id)}
-      onClick={(e) => (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ? e.stopPropagation() : e.preventDefault())}
-      className="rounded-sm text-left text-foreground no-underline outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
-      {children}
-    </a>
-  )
-}
 
 function ProjectNameCell({ p }: { p: Proj }) {
-  const { v } = useApp()
+  const { v, page } = useApp()
   const ended = v.isEnded(p)
   return (
     <span className="block [overflow-wrap:anywhere]">
-      {p.id.startsWith('moku:') ? <span>{p.name}</span> : <ProjectLink id={p.id}>{p.name}</ProjectLink>}
+      {p.id.startsWith('moku:') ? <span>{p.name}</span> : <ProjectLink href={projectHref(page.path, p.id)}>{p.name}</ProjectLink>}
       {ended || v.isNew(p) ? <span className="ml-2 inline-flex align-middle">{ended ? <Mark kind="stop" label="やめた事業" className="size-5" /> : <Mark kind="new" label="新しく始める事業" className="size-5" />}</span> : null}
     </span>
   )
@@ -632,141 +547,6 @@ function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter
   )
 }
 
-function DetailSection({ icon: I, title, children }: { icon: Icon; title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-6">
-      <Title size="h3" className="mb-2 flex items-center gap-2"><I className="size-5 text-muted-foreground" aria-hidden="true" />{title}</Title>
-      {children}
-    </section>
-  )
-}
-function ProjectTitle({ p, mark }: { p: Pick<ProjectFull, 'name'>; mark: 'new' | 'stop' | null }) {
-  const m = mark === 'stop' ? <Mark kind="stop" label="やめた事業" className="size-7" /> : mark === 'new' ? <Mark kind="new" label="新しく始める事業" className="size-7" /> : null
-  return (
-    <Title size="h2" className="mb-2 flex items-start gap-2">
-      {m ? <span className="flex h-[1lh] shrink-0 items-center">{m}</span> : null}
-      <span className="min-w-0">{p.name}</span>
-    </Title>
-  )
-}
-
-type ProjectHistory = { project: string; depth?: number; fromList?: boolean }
-
-const projectLatestKey = (id: string) => `project-latest:${id}`
-
-function ProjectBack({ res, id, base, label, close, open }: { res: Resources; id: string; base: string; label: string; close: () => void; open: (id: string) => void }) {
-  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(id)))
-  return <ProjectCrumbs base={base} label={label} close={close} open={open} ancestors={p === FAILED ? [] : (p.ancestors ?? [])} />
-}
-function ProjectCrumbs({ base, label, close, open, ancestors }: { base: string; label: string; close: () => void; open: (id: string) => void; ancestors: NonNullable<ProjectFull['ancestors']> }) {
-  return (
-    <Breadcrumb className="min-w-0">
-      <BreadcrumbList className="flex-nowrap text-sm sm:text-base">
-        <BreadcrumbItem className="shrink-0">
-          <BreadcrumbLink render={<button type="button" onClick={close} />} className="inline-flex cursor-pointer items-center gap-1"><CaretLeftIcon className="size-4 shrink-0" aria-hidden="true" />{label}</BreadcrumbLink>
-        </BreadcrumbItem>
-        {ancestors.map((a) => (
-          <React.Fragment key={a.id}>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem className="min-w-[3em]">
-              <BreadcrumbLink href={projectHref(base, a.id)} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); open(a.id) }} className="min-w-0 cursor-pointer truncate">{a.name}</BreadcrumbLink>
-            </BreadcrumbItem>
-          </React.Fragment>
-        ))}
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
-
-function GradeLink({ grade, href, label }: { grade?: string; href?: string; label: string }) {
-  if (!grade) return null
-  if (!href) return <>{grade}</>
-  return (
-    <a href={href} target="_blank" rel="noopener" aria-label={`${label}（評価 ${grade}）`} className="inline-flex items-center gap-1 text-foreground no-underline hover:text-primary hover:underline">
-      {grade}
-      <ArrowSquareOutIcon className="size-3 text-muted-foreground" aria-hidden="true" />
-    </a>
-  )
-}
-
-function SourceAmt({ yen, href, label }: { yen: number | null | undefined; href?: string; label: string }) {
-  if (yen == null || !href) return <Amt yen={yen} />
-  return (
-    <a href={href} target="_blank" rel="noopener" aria-label={`${label}（${yenText(yen)}）`} className="inline-flex items-center gap-1 text-foreground no-underline hover:text-primary hover:underline">
-      <Amt yen={yen} />
-      <ArrowSquareOutIcon className="size-3 text-muted-foreground" aria-hidden="true" />
-    </a>
-  )
-}
-
-function ProjectPage({ id }: { id: string }) {
-  const { res } = useApp()
-  return (
-    <ClientSuspense fallback={<RowsSkeleton n={4} />} ready={!!res.peek(projectLatestKey(id))}>
-      <ProjectPageBody id={id} />
-    </ClientSuspense>
-  )
-}
-
-function ProjectPageBody({ id }: { id: string }) {
-  const { res, openProject } = useApp()
-  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(id)))
-  if (p === FAILED || p.year === undefined || !p.kind) return <LoadFailed />
-  const year = p.year
-  const frame = (p.cofog ? frameOf(p.cofog) : undefined) ?? OTHER_FRAME
-  const rows = Object.keys(p.y).map(Number).sort((a, b) => b - a)
-  const graded = Object.keys(p.grades ?? {}).length > 0
-  return (
-    <>
-      <div className="flex flex-wrap gap-2">
-        <Chip><FieldIcon id={frame.id} />{frame.name}</Chip>
-      </div>
-      <ProjectTitle p={p} mark={p.ended != null ? 'stop' : p.started === year ? 'new' : null} />
-      <DetailSection icon={CalendarBlankIcon} title="年度ごと">
-        <div className={cn('grid max-w-xl text-base', graded ? 'grid-cols-[auto_1fr_1fr_auto]' : 'grid-cols-[auto_1fr_1fr]')}>
-          <span className="py-2" /><span className="py-2 text-right text-muted-foreground">当初予算</span><span className="px-1 py-2 text-right text-muted-foreground">決算</span>
-          {graded ? <span className="px-2 py-2 text-center text-muted-foreground">評価</span> : null}
-          {rows.map((y) => (
-            <div key={y} className={cn('col-span-full grid grid-cols-subgrid', y === year && 'bg-card')}>
-              <Separator className="col-span-full" />
-              <span className="px-1 py-2">{r(y)}</span>
-              <span className="py-2 text-right"><SourceAmt yen={p.y[String(y)]?.b} href={p.src?.[String(y)]?.b} label={`${r(y)}年度の当初予算の出典`} /></span>
-              <span className="px-1 py-2 text-right"><SourceAmt yen={p.y[String(y)]?.s} href={p.src?.[String(y)]?.s} label={`${r(y)}年度の決算の出典`} /></span>
-              {graded ? <span className="px-2 py-2 text-center"><GradeLink grade={p.grades?.[String(y)]} href={p.gradeSrc?.[String(y)]} label={`${r(y)}年度の事業評価の評価シート`} /></span> : null}
-            </div>
-          ))}
-        </div>
-      </DetailSection>
-      {p.kids.length ? (
-        <DetailSection icon={ListDashesIcon} title="内訳">
-          <Infinite items={p.kids} step={10} list={(kids) => (
-            <Table>
-              <TableHeader>
-                <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-9 font-normal">事業名</TableHead>
-                  <TableHead className="h-9 font-normal">年度</TableHead>
-                  <TableHead className="h-9 text-right font-normal">金額</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {kids.map((k, i) => (
-                  <TableRow key={k.id ?? i} onClick={() => k.id && openProject(k.id)} className="cursor-pointer hover:bg-card">
-                    <TableCell className="whitespace-normal py-3 [overflow-wrap:anywhere]">
-                      {k.id ? <ProjectLink id={k.id}>{k.name}</ProjectLink> : k.name}
-                    </TableCell>
-                    <TableCell className="py-3 text-muted-foreground">{k.fy != null ? `${r(k.fy)} ${k.kind === 'initial' ? '当初予算' : '決算'}` : ''}</TableCell>
-                    <TableCell className="py-3 text-right tabular-nums">{k.yen == null ? '—' : yenText(k.yen)}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )} />
-        </DetailSection>
-      ) : null}
-    </>
-  )
-}
-
 function useMedia(query: string) {
   const [on, setOn] = React.useState(false)
   React.useEffect(() => {
@@ -805,16 +585,7 @@ const TABS: { key: TabKey; label: string; icon: Icon }[] = [
   { key: 'overview', label: '財政', icon: PiggyBankIcon },
 ]
 
-const TAB_SEGMENT = new RegExp(`/(${[...Object.values(TAB_SLUGS), FINANCE_SLUG].join('|')})/?$`)
-const basePath = () => location.pathname.replace(PROJECT_PATH, '').replace(TAB_SEGMENT, '').replace(/\/\d{4}\/?$/, '')
-const PROJECT_PATH = /\/projects\/([^/]+)\/?$/
-const projectOfPath = () => {
-  const m = location.pathname.match(PROJECT_PATH)?.[1]
-  return m ? decodeURIComponent(m) : null
-}
-const projectSegment = (id: string) => `projects/${encodeURIComponent(id)}`
-
-export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initialProject, initialProjectFull, initialTab, questions: questionsProp }: { res: Resources; data: PageData; snapshot: Snapshot; flow?: PageFlow; setsu?: Promise<MokuBreakdowns>; sitekey: string; initialProject?: string; initialProjectFull?: ProjectFull; initialTab?: TabKey; questions?: QuestionFeed }) {
+export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initialTab, questions: questionsProp }: { res: Resources; data: PageData; snapshot: Snapshot; flow?: PageFlow; setsu?: Promise<MokuBreakdowns>; sitekey: string; initialTab?: TabKey; questions?: QuestionFeed }) {
   const d = base
   const vision = data.vision?.text
   const emblem = data.emblem?.src ?? null
@@ -822,8 +593,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
   const router = useRouter()
   const navigation = useNavigation()
   for (const [k, page] of Object.entries(d.lists)) if (!res.peek(k)) res.set(k, page)
-  if (initialProjectFull && !res.peek(projectLatestKey(initialProjectFull.id))) res.set(projectLatestKey(initialProjectFull.id), initialProjectFull)
-  React.useEffect(() => rememberJurisdiction({ code: data.code, name: data.name, path: basePath() }), [data.code, data.name])
+  React.useEffect(() => rememberJurisdiction({ code: data.code, name: data.name, path: data.path }), [data.code, data.name, data.path])
   const year = d.year
   const [tab, setTabState] = React.useState<TabKey>(initialTab ?? 'money')
   React.useEffect(() => setTabState(initialTab ?? 'money'), [initialTab, year])
@@ -851,7 +621,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
   }
   const setTab = (t: TabKey, { push = true, query = '' } = {}) => {
     setTabState(t)
-    if (t !== at.current.tab || projectOfPath()) move(pageHref(at.current.year, t) + query, { push })
+    if (t !== at.current.tab) move(pageHref(at.current.year, t) + query, { push })
   }
   const pickAccount = (account: string) => {
     const now = new URLSearchParams(location.search)
@@ -876,31 +646,12 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
     if (field) setFields(field.split(','))
     if (q.has('q')) setQuery(q.get('q')!.trim())
   }, [initialTab, idle])
-  const [projectPage, setProjectPage] = React.useState<string | null>(initialProject ?? null)
   const openProject = (id: string) => {
-    const state = history.state as ProjectHistory | null
-    const next: ProjectHistory = state?.project
-      ? { project: id, depth: (state.depth ?? 1) + 1, fromList: !!state.fromList }
-      : { project: id, depth: 1, fromList: tab === 'projects' && !projectPage }
-    history.pushState({ ...state, ...next }, '', `${basePath()}/${projectSegment(id)}`)
-    React.startTransition(() => setProjectPage(id))
-    scrollPageTo({ top: 0 })
-  }
-  const closeProject = () => {
-    const state = history.state as ProjectHistory | null
-    if (state?.project && state.fromList) return history.go(-(state.depth ?? 1))
-    setProjectPage(null)
-    setTabState('projects')
-    void router.visit(pageHref(year, 'projects'), { preserveState: true })
-    scrollPageTo({ top: 0 })
+    if (tab === 'projects') leaveList()
+    void router.visit(projectHref(data.path, id))
   }
   React.useEffect(() => {
-    const onPop = () => setProjectPage(projectOfPath())
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
-  }, [])
-  React.useEffect(() => {
-    if (!idle || tab !== 'projects' || projectPage || projectOfPath()) return
+    if (!idle || tab !== 'projects') return
     const q = new URLSearchParams(location.search)
     const set = (k: string, x: string) => (x ? q.set(k, x) : q.delete(k))
     set('q', query)
@@ -908,7 +659,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
     set('field', fields.join(','))
     const next = location.pathname + (q.size ? `?${q}` : '') + location.hash
     if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next)
-  }, [idle, tab, projectPage, query, filter, fields.join()])
+  }, [idle, tab, query, filter, fields.join()])
   const prevKey = d.prev ? `field-subjects:${d.code}:${d.prev.year}` : ''
   const [prevFields, setPrevFields] = React.useState<{ key: string; x: Record<string, string[]> }>()
   React.useEffect(() => {
@@ -939,7 +690,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
   }
   const openField = (id: string) => go('projects', { field: id })
 
-  const hub = tab === 'questions' && !projectPage
+  const hub = tab === 'questions'
 
   const people = data.population?.people
   const latestOf = (doc: 'initial' | 'settlement') => years.find((y) => hasDocument(data, y, doc)) ?? year
@@ -1013,11 +764,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         <div className="sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none mx-[calc(50%-50cqw)] px-[calc(50cqw-50%)] glass">
           <Separator className="absolute inset-x-0 bottom-0 data-horizontal:w-auto" />
           <div className="relative z-10 flex h-[52px] min-w-0 items-center">
-            {projectPage ? (
-              <ClientSuspense fallback={<ProjectCrumbs base={data.path} label="事業" close={closeProject} open={openProject} ancestors={[]} />} ready={!!res.peek(projectLatestKey(projectPage))}>
-                <ProjectBack res={res} id={projectPage} base={data.path} label="事業" close={closeProject} open={openProject} />
-              </ClientSuspense>
-            ) : v ? (
+            {v ? (
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <BackTitle href={data.path} town={data.name} title={TABS.find((t) => t.key === tab)?.label ?? ''} />
                 {tab !== 'overview' ? (
@@ -1040,9 +787,6 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
           </div>
           {v ? (
             <AppContext.Provider value={{ d, page: data, years, v, res, openProject, go, openField, flow, flowFailed, pickAccount, setsu, prevFieldSubjects, setYear, yearHref }}>
-              {projectPage ? (
-                <div key={projectPage} className="pt-6"><ProjectPage id={projectPage} /></div>
-              ) : (
                 <div className="pt-6">
                   {panel(tab)}
                   {tab === 'money' || tab === 'settled' ? (
@@ -1065,8 +809,6 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
                     </div>
                   ) : null}
                 </div>
-              )}
-
             </AppContext.Provider>
           ) : (
             <p className="pt-6 text-sm text-muted-foreground">データを読み込めませんでした。頁を読み込み直してください。</p>
@@ -1074,7 +816,7 @@ export function AppPage({ res, data, snapshot: base, flow, setsu, sitekey, initi
         </>
         )}
       </div>
-      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} detail={() => (v ? (projectPage ? describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(projectPage))) : '') : '')} section={TABS.find((t) => t.key === tab)?.label} askLabel={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} launcher={!hub} />
+      <AskDock name={data.name} code={data.code} sitekey={sitekey} year={year} section={TABS.find((t) => t.key === tab)?.label} askLabel={askLabel(tab)} preset={preset} handle={ask} startOpen={!hub} launcher={!hub} />
     </div>
   )
 }

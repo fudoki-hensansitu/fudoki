@@ -48,6 +48,17 @@ export class Resources {
   }
 }
 
+const KEPT = new Map<string, Resources>()
+export function resourcesOf(code: string) {
+  if (typeof window === 'undefined') return new Resources()
+  const kept = KEPT.get(code)
+  if (kept) return kept
+  const res = new Resources()
+  KEPT.clear()
+  KEPT.set(code, res)
+  return res
+}
+
 const noop = () => () => {}
 export const useHydrated = () => React.useSyncExternalStore(noop, () => true, () => false)
 

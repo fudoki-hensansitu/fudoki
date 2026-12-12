@@ -1,7 +1,7 @@
 import { HTTPException } from 'hono/http-exception'
 import { defer } from 'void'
 import type { Context } from 'hono'
-import { emptyHead, financeHead, pageHead, questionsHead, projectFallbackHead, projectHead, type Head } from '../../jurisdiction/html'
+import { emptyHead, financeHead, pageHead, questionsHead, type Head } from '../../jurisdiction/html'
 import { appPageYears, FINANCE_SLUG, hasDocument, TAB_SLUGS, tabOfSlug, type Headline, type PageData, type PageFlow, type PageTab } from '../../jurisdiction/types'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../../jurisdiction/domains'
 import { PREFECTURE_MAPS } from '../../jurisdiction/map.generated'
@@ -17,8 +17,6 @@ import type { MokuBreakdowns } from '../../jurisdiction/types'
 import { siteKey } from '../../server/site-key'
 import { loadLocalFinance } from '../../server/local-finance'
 import { loadRevenue } from '../../server/revenue'
-import { readProjectFull, type ProjectFull } from '../../jurisdiction/app/api'
-import { apiCall, FudokiApiError } from '../../server/fudoki-api'
 import { loadQuestions } from '../../jurisdiction/questions'
 import type { QuestionFeed } from '../../jurisdiction/questions/types'
 
@@ -28,8 +26,6 @@ export const unavailable = () => new Response('風土記の API に繋がりま�
 export type JurisdictionProps = JurisdictionView & {
   sitekey: string
   year?: number
-  project?: string
-  projectFull?: ProjectFull
   tab?: PageTab
   snapshot?: Snapshot
   flow?: PageFlow
@@ -93,32 +89,6 @@ async function entryProps(c: Context, path: string): Promise<JurisdictionProps> 
   return { ...props, year, tab: 'questions', questions }
 }
 
-const PROJECT_SEGMENT = /^[\w:.-]{1,160}$/
-
-export async function projectProps(c: Context, path: string, segment: string): Promise<JurisdictionProps> {
-  let project: string
-  try {
-    project = decodeURIComponent(segment)
-  } catch {
-    throw new HTTPException(404, { res: notFound() })
-  }
-  if (!PROJECT_SEGMENT.test(project)) throw new HTTPException(404, { res: notFound() })
-  const env = c.env as unknown as Env
-  const [props, projectFull] = await Promise.all([
-    jurisdictionProps(c, path),
-    within(readProjectFull(apiCall(env), project), SNAPSHOT_WAIT_MS).catch((e: unknown) => {
-      if (e instanceof FudokiApiError && (e.status === 404 || e.status === 400)) throw new HTTPException(404, { res: notFound() })
-      return undefined
-    }),
-  ])
-  if (projectFull && props.kind === 'page' && projectFull.code !== props.data.code)
-    throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${jurisdictionPath(projectFull.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(project)}` } }) })
-  if (!projectFull) {
-    c.header('Cache-Control', 'no-store')
-  }
-  return { ...props, tab: 'projects', project, ...(projectFull ? { projectFull } : {}) }
-}
-
 export async function tabProps(c: Context, path: string, slug: string, yearSegment?: string): Promise<JurisdictionProps> {
   const tab = tabOfSlug(slug)
   if (!tab) throw new HTTPException(404, { res: notFound() })
@@ -137,7 +107,7 @@ export async function routeProps(c: Context, segments: string[]): Promise<Jurisd
     if (a === undefined) return entryProps(c, path)
     if (a === FINANCE_SLUG) return b === undefined ? { ...(await jurisdictionProps(c, path)), tab: 'overview' as const } : Promise.reject(new HTTPException(404, { res: notFound() }))
     if (a === 'fields') return b !== undefined && f === undefined ? fieldProps(c, path, b) : Promise.reject(new HTTPException(404, { res: notFound() }))
-    if (!YEAR_SEGMENT.test(a)) return b === undefined ? tabProps(c, path, a) : a === 'projects' && f === undefined ? projectProps(c, path, b) : Promise.reject(new HTTPException(404, { res: notFound() }))
+    if (!YEAR_SEGMENT.test(a)) return b === undefined ? tabProps(c, path, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
     if (b === undefined) return toYearMoney(c, path, a)
     if (b === 'fields') return f !== undefined ? fieldProps(c, path, f, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
     return f === undefined ? tabProps(c, path, b, a) : Promise.reject(new HTTPException(404, { res: notFound() }))
@@ -167,7 +137,7 @@ async function withSnapshot(c: Context, props: JurisdictionProps): Promise<Juris
   const latestSettled = props.data.settlementYears.at(-1)
   const newest = year === appPageYears(props.data)[0]
   const [snapshot, expenditureFlow, revenueFlow, settledSummary, revenue] = await Promise.all([
-    entry ? within(loadYearSnapshot(env, entry, year, props.project ? {} : { tab: props.tab === 'questions' ? 'money' : (props.tab ?? 'overview') }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
+    entry ? within(loadYearSnapshot(env, entry, year, { tab: props.tab === 'questions' ? 'money' : (props.tab ?? 'overview') }), SNAPSHOT_WAIT_MS).catch(() => undefined) : undefined,
     entry && phase ? within(loadFlowParts(env, entry.code, year, 'moku', phase, account), FLOW_WAIT_MS)
       .then(({ drills, loose }): PageFlow | undefined => (drills.length ? { year, phase, account, drills, loose } : undefined))
       .catch(() => undefined) : undefined,
@@ -210,8 +180,6 @@ const areasOfFields = (fields: Record<string, number>) =>
 
 export const jurisdictionHead = (p: JurisdictionProps): Head => {
   if (p.kind !== 'page') return emptyHead(p.entry)
-  if (p.projectFull) return projectHead(p.data, p.projectFull)
-  if (p.project) return projectFallbackHead(p.data, p.project)
   if (p.tab === 'overview') return financeHead(p.data)
   if (p.questions) return questionsHead(p.data)
   const year = p.year ?? appPageYears(p.data)[0]

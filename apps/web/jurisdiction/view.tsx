@@ -7,7 +7,7 @@ import type { JurisdictionProps } from '../pages/[prefecture]/_loader'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
 import { AppPage } from './app/app-page'
-import { Resources } from './app/resource'
+import { resourcesOf } from './app/resource'
 
 export function JurisdictionView(props: JurisdictionProps) {
   if (props.kind === 'empty')
@@ -44,9 +44,9 @@ export function JurisdictionView(props: JurisdictionProps) {
 }
 
 function AppHost(props: Extract<JurisdictionProps, { kind: 'page' }>) {
-  const [res] = React.useState(() => new Resources())
+  const [res] = React.useState(() => resourcesOf(props.data.code))
   if (!props.snapshot) return <Reload />
-  return <AppPage res={res} data={props.data} snapshot={props.snapshot} flow={props.flow} setsu={props.setsu} sitekey={props.sitekey} initialProject={props.project} initialProjectFull={props.projectFull} initialTab={props.tab} questions={props.questions} />
+  return <AppPage res={res} data={props.data} snapshot={props.snapshot} flow={props.flow} setsu={props.setsu} sitekey={props.sitekey} initialTab={props.tab} questions={props.questions} />
 }
 
 const RELOAD_MAX_MS = 30_000

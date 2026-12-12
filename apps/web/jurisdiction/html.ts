@@ -5,6 +5,8 @@ import { appPageYears, FINANCE_SLUG, formatYen, hasDocument, TAB_SLUGS, type Pag
 import { DOMAIN_FRAMES, OTHER_FRAME } from './domains'
 import { QUESTIONS } from '@fudoki/fiscal/compare'
 import type { ProjectFull } from './app/api'
+import type { Town } from './project/page'
+import { EMBLEMS } from './emblems'
 
 const ORIGIN = 'https://fudoki.dev'
 const LICENSE_URL = 'https://docs.fudoki.dev/terms'
@@ -149,7 +151,7 @@ export function pageHead(d: PageData, year?: number, section?: Section, opened?:
   return head(title, description, canonical, { meta, script: [{ type: 'application/ld+json', innerHTML: inlineJson([ld, breadcrumb]) }] })
 }
 
-export function projectHead(d: PageData, p: ProjectFull): Head {
+export function projectHead(d: Town, p: ProjectFull): Head {
   const latest = Object.keys(p.y).map(Number).sort((a, b) => b - a)[0]
   const at = latest === undefined ? undefined : p.y[String(latest)]
   const y = latest === undefined ? '' : reiwaFull(latest)
@@ -157,23 +159,20 @@ export function projectHead(d: PageData, p: ProjectFull): Head {
   const amount = at?.s != null ? `${y}決算は約${formatYen(at.s)}${at.b != null ? `（当初予算は約${formatYen(at.b)}）` : ''}。` : at?.b != null ? `${y}当初予算は約${formatYen(at.b)}。` : ''
   const where = [p.dept ? `担当は${p.dept}` : null, p.path.filter(Boolean).length ? `科目は${p.path.filter(Boolean).join('・')}` : null].filter(Boolean).join('、')
   const description = `${d.name}の${p.name}。${amount}${where ? `${where}。` : ''}年度ごとの予算・決算を、予算書・決算書の頁と並べて見られます。`
-  const canonical = `${ORIGIN}${jurisdictionPath(d.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(p.id)}`
+  const path = `${d.path}/${TAB_SLUGS.projects}/${encodeURIComponent(p.id)}`
   const parent = d.prefecturePath ? [{ name: d.prefecture, path: d.prefecturePath }] : []
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: '風土記', path: '/' }, ...parent, { name: d.name, path: jurisdictionPath(d.code) }, { name: p.name, path: `${jurisdictionPath(d.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(p.id)}` }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${ORIGIN}${c.path}` })),
+    itemListElement: [{ name: '風土記', path: '/' }, ...parent, { name: d.name, path: d.path }, { name: p.name, path }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${ORIGIN}${c.path}` })),
   }
-  const own = d.emblem && (d.headline?.settlement?.areas.length ?? 0) > 0
-  const meta = own ? [{ property: 'og:image', content: `${ORIGIN}${assetPath(d.code, 'og.png')}` }] : []
-  return head(title, description, canonical, { meta, script: [{ type: 'application/ld+json', innerHTML: inlineJson(breadcrumb) }] })
+  const settled = Object.values(p.y).some((v) => v.s != null)
+  const meta = EMBLEMS[d.code] && settled ? [{ property: 'og:image', content: `${ORIGIN}${assetPath(d.code, 'og.png')}` }] : []
+  return head(title, description, `${ORIGIN}${path}`, { meta, script: [{ type: 'application/ld+json', innerHTML: inlineJson(breadcrumb) }] })
 }
 
-export const projectFallbackHead = (d: PageData, id: string): Head => {
-  const h = pageHead(d, undefined, { tab: 'projects' })
-  const canonical = `${ORIGIN}${jurisdictionPath(d.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}`
-  return { ...h, meta: h.meta.map((m) => (m.property === 'og:url' ? { ...m, content: canonical } : m)), link: h.link.map((l) => (l.rel === 'canonical' ? { ...l, href: canonical } : l)) }
-}
+export const projectFallbackHead = (d: Town, id: string): Head =>
+  head(`${d.name}の事業｜風土記`, `${d.name}の事業の予算・決算を、予算書・決算書の頁と並べて見られます。`, `${ORIGIN}${d.path}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}`)
 
 export const emptyHead = (e: CatalogEntry): Head =>
   head(`${e.name}｜風土記`, `${e.name}の歳出は風土記にまだ収録されていません。`, `${ORIGIN}${jurisdictionPath(e.code)}`, { meta: [{ name: 'robots', content: 'noindex' }] })
