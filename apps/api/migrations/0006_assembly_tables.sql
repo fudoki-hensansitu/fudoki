@@ -27,23 +27,3 @@ create table if not exists "assembly_member" (
   "given" text not null,
   primary key ("jurisdiction_code", "name")
 );
-create table if not exists "assembly_topic" (
-  "jurisdiction_code" text not null,
-  "topic_id" text not null,
-  "name" text not null,
-  "short" text not null,
-  "summary" text not null,
-  "domain" text not null,
-  "centroid" text not null,
-  primary key ("jurisdiction_code", "topic_id")
-);
-create table if not exists "assembly_topic_chunk" (
-  "meeting_id" text not null,
-  "seq" integer not null,
-  "char_start" integer not null,
-  "char_end" integer not null,
-  "topic_id" text not null,
-  "score" real not null,
-  primary key ("meeting_id", "seq", "char_start")
-);
-create index if not exists "assembly_topic_chunk_topic" on "assembly_topic_chunk" ("topic_id");
