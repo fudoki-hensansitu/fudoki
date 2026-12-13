@@ -247,7 +247,7 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
   if (!flows) return (
     <div role="status" aria-label="お金の流れを読み込んでいます" className="flex flex-col gap-2">
       <Skeleton className="h-6 w-16 rounded-lg" />
-      <Skeleton className="h-9 rounded-full" />
+      <Skeleton className="h-9 rounded-lg" />
       {Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-10 rounded-lg" />)}
     </div>
   )
