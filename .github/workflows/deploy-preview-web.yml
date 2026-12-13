@@ -36,11 +36,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - run: ./node_modules/.bin/cf d1 raw 5b2c16b3-f008-4901-8660-2c66db3c714d --sql "$(grep -v '^--' seeds/preview.sql)" > /dev/null
-        working-directory: apps/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - run: ./node_modules/.bin/cf previews deploy --preview-name "pr-${{ github.event.pull_request.number }}" --prebuilt
         working-directory: apps/web
         env:

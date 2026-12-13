@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useNavigation } from '@void/react'
-import { ChatsCircleIcon, GlobeIcon, ListBulletsIcon, MapPinIcon, PiggyBankIcon, ReceiptIcon, UsersIcon, WalletIcon, type Icon } from '@phosphor-icons/react'
+import { GlobeIcon, ListBulletsIcon, MapPinIcon, PiggyBankIcon, ReceiptIcon, UsersIcon, WalletIcon, type Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
@@ -69,14 +69,7 @@ export function HubScreen({ data, questions, sitekey }: HubProps) {
               {data.officialUrl ? <span className="inline-flex items-center gap-1 sm:gap-2"><GlobeIcon className="size-3.5 sm:size-4" aria-hidden="true" /><Button variant="link" size="inline" nativeButton={false} render={<a href={data.officialUrl} target="_blank" rel="noopener" />}>公式サイト</Button></span> : null}
             </div>
           </div>
-          <nav aria-label="まちのことを見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-5">
-            <Card interactive render={<Link href={`${data.path}/assembly`} />} className="max-sm:col-span-2">
-              <CardContent className="flex flex-col items-start gap-1">
-                <ChatsCircleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-                <CardTitle size="headline" as="span">議会</CardTitle>
-                <span className="text-xs text-muted-foreground">議会で話されていること</span>
-              </CardContent>
-            </Card>
+          <nav aria-label="まちのことを見る" className="grid w-full max-w-[880px] grid-cols-2 gap-3 sm:grid-cols-4">
             {doors.map((d) => (
               <Card key={d.key} interactive render={<Link href={d.href} onClick={() => setOpening(d.key)} aria-busy={opening === d.key || undefined} />}>
                 <CardContent className="flex flex-col items-start gap-1">

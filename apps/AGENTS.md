@@ -7,8 +7,7 @@
 - 頁: ホーム（`/`。住んでいるまちのダッシュボードと、ほかのまちの検索）、API の入口（`/api`。MCP と REST の繋ぎ方と、風土記のアプリへの導線）、会話（`/s/:id`・`/api/*`。会話は自治体の頁の入力から始める）、自治体の頁（`/tokyo/nakano`）、`/favicon.svg`・`/robots.txt`、samples のまち比べが読む地図のデータ（`/data/compare-map.json`）。`/spending`・`/compare` などサンプルの path は samples へ渡す（下の samples）。他は 404 で、HTML を望む要求には見つからない頁（`pages/404.tsx`、`middleware/02.site.ts` が rewrite する）を返す
 - [Void](https://void.cloud/)（Vite）で build する。設定は `void.config.ts`。頁は `pages/`（layout のヘッダーを残して SPA で移る）、API・sitemap・PWA は `routes/`、ファイル（icon・録画・出典の切り抜き）は `public/`（Workers static assets）
 - データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない
-- web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データと、議会の論点）だけ
-- 議会の論点: 論点と区間は web の D1、流れの発言の本文は api の会議録の口から読む（`server/assembly/`）。論点を作るのは手元で人が流す `scripts/assembly-topics/topics.py`（`bun run --cwd apps/web assembly:topics`、Python なので試験は verify-pipeline が `test:topics` で回す）。手順は `.agents/skills/pipeline/references/assembly.md`。1人の議員の発言をまとめて並べる画面・操作・議員ごとの集計は作らず（著作権法40条）、議員は論点ごとの流れの中にだけ出す。流れの区側は「議員の発言の直後の区側の発言」で、答弁と対応づけたものとは書かない
+- web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ）だけ
 - 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（出典の頁 `read_source_page`・人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。出典の頁の文字は AI にだけ渡し、画面と保存には出さない。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
 - 自治体の OG 画像は `/jurisdictions/<code>/og.png` を Worker が頁と同じデータから描く（`server/og-render.ts`）
 - 自治体の頁の loader は最初の画面に要る分だけを await し、評価シート・お金のかかる事業・流れの図の節は Void の `defer` で同じ応答の後ろに流し、画面は使う部分だけを Suspense と `use()` で待つ（defer の値の script に hash を付けられないので、CSP は inline の script を許す）。頁の中の操作で後から要るもの（やめた事業を分野で絞るときの前の年度の分野の科目など）だけ、ブラウザが `/api/jurisdictions/<code>/<year>/*` から読む

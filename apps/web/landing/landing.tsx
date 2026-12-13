@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, EnvelopeSimpleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, TrendUpIcon, WalletIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, CalendarXIcon, ChatsCircleIcon, EnvelopeSimpleIcon, GiftIcon, KeyIcon, ListBulletsIcon, ReceiptIcon, WalletIcon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
@@ -746,32 +746,13 @@ function SankeyCover() {
   )
 }
 
-function TopicCover() {
-  return (
-    <span className="flex size-full items-center justify-center p-4">
-      <span className="flex w-full flex-col gap-1 rounded-lg border border-border bg-background px-4 py-3">
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-primary"><TrendUpIcon className="size-3" aria-hidden="true" />急上昇</span>
-        <span className="text-sm font-medium">放課後の子どもの居場所</span>
-        <span className="line-clamp-1 text-xs text-muted-foreground">学童クラブの待機と、居場所の広げ方</span>
-        <span className="mt-1 flex items-end gap-2" aria-hidden="true">
-          {[8, 14, 24].map((h, i) => <span key={i} className="w-5 rounded-t-sm bg-primary" style={{ height: h }} />)}
-          <span className="ml-auto grid grid-cols-8 gap-1">
-            {Array.from({ length: 16 }, (_, i) => <span key={i} className={i < 9 ? 'size-1.5 rounded-full bg-primary' : 'size-1.5 rounded-full bg-muted'} />)}
-          </span>
-        </span>
-      </span>
-    </span>
-  )
-}
-
 function Apps() {
   const apps = [
     { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/', cover: <SankeyCover /> },
-    { name: '風土記 地方議会', sub: '議会で何が話されたかを、論点ごとに読む。', href: '/', cover: <TopicCover /> },
   ]
   return (
     <Sec id="apps" card title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
-      <ul className="mx-auto grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
+      <ul className="mx-auto grid w-full max-w-sm gap-4 text-left">
         {apps.map((a) => (
           <li key={a.name} data-item>
             <Card interactive render={<Link href={a.href} />} className="h-full px-4 hover:border-border hover:bg-background">
