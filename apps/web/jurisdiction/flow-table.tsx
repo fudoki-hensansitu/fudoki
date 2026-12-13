@@ -188,7 +188,7 @@ function Section({ title, drills, total, query, onQuery, onSetsu, project }: { t
       <Title id={headingId} size="headline" as="h3">{title}</Title>
       <div className="relative">
         <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <Input type="search" value={query} onChange={(e) => onQuery(e.target.value)} placeholder={`${title}の${levels}の名前で探す`} className="h-9 rounded-full pl-9" aria-label={`${title}を名前で探す`} />
+        <Input type="search" value={query} onChange={(e) => onQuery(e.target.value)} placeholder={`${title}の${levels}の名前で探す`} className="h-9 pl-9" aria-label={`${title}を名前で探す`} />
       </div>
       <div ref={wrap} style={term ? { minHeight } : undefined}>
       <Table aria-label={`${title}（${levels}）`}>
@@ -247,7 +247,7 @@ export function FlowTable({ flows, revenue, total, query, onQuery, onRetry, onSe
   if (!flows) return (
     <div role="status" aria-label="お金の流れを読み込んでいます" className="flex flex-col gap-2">
       <Skeleton className="h-6 w-16 rounded-lg" />
-      <Skeleton className="h-9 rounded-full" />
+      <Skeleton className="h-9 rounded-lg" />
       {Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-10 rounded-lg" />)}
     </div>
   )
