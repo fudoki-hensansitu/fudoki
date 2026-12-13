@@ -536,7 +536,7 @@ function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter
     <div className="flex flex-col gap-2">
       <div className="relative">
         <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <Input value={text} onChange={(e) => onText(e.target.value)} placeholder="事業名・担当の課で探す" className="h-9 rounded-full pl-9" aria-label="事業を探す" />
+        <Input value={text} onChange={(e) => onText(e.target.value)} placeholder="事業名・担当の課で探す" className="h-9 pl-9" aria-label="事業を探す" />
       </div>
       <div className="flex min-w-0 items-center gap-2">
         <KindMenu v={v} filter={filter} setFilter={setFilter} />
