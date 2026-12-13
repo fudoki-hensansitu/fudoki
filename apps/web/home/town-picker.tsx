@@ -19,7 +19,7 @@ export function Emblem({ code, name, className = 'size-10' }: { code: string; na
   )
 }
 
-export function Picker({ onPick, placeholder, plain }: { onPick: (e: MapEntry) => void; placeholder: string; plain?: boolean }) {
+export function Picker({ onPick, placeholder }: { onPick: (e: MapEntry) => void; placeholder: string }) {
   const [open, setOpen] = React.useState(false)
   const [inputText, setInputText] = React.useState('')
   const [typedText, setTypedText] = React.useState('')
@@ -33,7 +33,7 @@ export function Picker({ onPick, placeholder, plain }: { onPick: (e: MapEntry) =
     <Combobox autoHighlight open={open} onOpenChange={setOpen} items={entries ?? []} filter={null} onInputValueChange={(v, d) => (setInputText(v), d.reason === 'input-change' && setTypedText(v))} itemToStringLabel={(e: MapEntry) => e.name} value={null} onValueChange={(e) => e && onPick(e as MapEntry)}>
       <div ref={anchor}>
       {/* oxlint-disable-next-line design/color-opacity */}
-      <ComboboxInput showTrigger={false} aria-label="自治体名で探す" placeholder={placeholder} className={cn('h-12 rounded-full px-2 text-sm has-[[data-slot=input-group-control]:focus-visible]:ring-ring/15', plain ? 'border-border bg-background [&_input]:placeholder:text-muted-foreground [&_svg]:text-muted-foreground' : 'border-0 bg-brand-fill text-brand-fill-foreground shadow-[var(--shadow-pill)] dark:bg-brand-fill dark:shadow-none [&_input]:placeholder:text-brand-fill-muted [&_svg]:text-brand-fill-muted')}>
+      <ComboboxInput showTrigger={false} aria-label="自治体名で探す" placeholder={placeholder} className="h-12 rounded-lg border-0 bg-brand-fill px-2 text-sm text-brand-fill-foreground shadow-[var(--shadow-pill)] has-[[data-slot=input-group-control]:focus-visible]:ring-ring/15 dark:bg-brand-fill dark:shadow-none [&_input]:placeholder:text-brand-fill-muted [&_svg]:text-brand-fill-muted">
         <InputGroupAddon>
           <MagnifyingGlassIcon className="size-5" />
         </InputGroupAddon>

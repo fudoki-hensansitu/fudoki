@@ -18,7 +18,15 @@ export function onPageScroll(listener: () => void) {
   return () => document.removeEventListener('scroll', handle, { capture: true })
 }
 
-export function setSidePanel(width: number) {
+const reserved = new Map<string, number>()
+
+export function setSidePanel(owner: string, width: number) {
+  reserved.delete(owner)
+  if (width > 0) reserved.set(owner, width)
+  applySidePanel([...reserved.values()].at(-1) ?? 0)
+}
+
+function applySidePanel(width: number) {
   const root = document.documentElement
   const on = width > 0
   if (on === root.hasAttribute(SIDE_PANEL)) {

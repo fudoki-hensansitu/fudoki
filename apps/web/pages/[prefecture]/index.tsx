@@ -1,6 +1,7 @@
-import { JurisdictionView } from '../../jurisdiction/view'
-import type { JurisdictionProps } from './_loader'
+import { HubScreen, type HubProps } from '../../jurisdiction/hub/page'
+import { EmptyTown } from '../../jurisdiction/app/town'
+import type { EmptyProps } from './_loader'
 
-export default function Jurisdiction(props: JurisdictionProps) {
-  return <JurisdictionView {...props} />
+export default function Town(props: HubProps | EmptyProps) {
+  return 'kind' in props ? <EmptyTown {...props} /> : <HubScreen {...props} />
 }

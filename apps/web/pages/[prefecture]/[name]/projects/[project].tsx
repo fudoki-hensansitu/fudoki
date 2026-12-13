@@ -1,6 +1,5 @@
-import { JurisdictionView } from '../../../../jurisdiction/view'
-import type { JurisdictionProps } from '../../_loader'
+import { ProjectScreen, type ProjectProps } from '../../../../jurisdiction/project/page'
 
-export default function JurisdictionProject(props: JurisdictionProps) {
-  return <JurisdictionView {...props} />
+export default function Project(props: ProjectProps) {
+  return <ProjectScreen key={props.town.code} {...props} />
 }
