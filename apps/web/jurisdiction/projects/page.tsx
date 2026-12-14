@@ -74,7 +74,7 @@ export function ProjectsScreen({ data, year, snapshot, sitekey }: ProjectsProps)
   if (!snapshot) return <Reload />
   const openProject = (id: string) => {
     const href = projectHref(data.path, id)
-    leaveList(href)
+    leaveList(data.path, href)
     void router.visit(href)
   }
   const yearHref = (y: number) => `${data.path}/${y}/${TAB_SLUGS.projects}`

@@ -33,7 +33,7 @@ export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
     stepInto(href)
     void router.visit(href)
   }
-  const close = () => backToList(() => void router.visit(listHref(`${town.path}/${TAB_SLUGS.projects}`)))
+  const close = () => backToList(() => void router.visit(listHref(town.path)))
   const ready = !!res.peek(projectLatestKey(id))
   return (
     <div id="j-app" className="@container">

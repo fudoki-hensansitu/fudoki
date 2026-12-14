@@ -1,17 +1,22 @@
+import { TAB_SLUGS } from '../types'
+
 let trail: { depth: number; at: string } | null = null
-let list: string | null = null
+let list: { town: string; href: string } | null = null
 
 if (typeof window !== 'undefined') window.addEventListener('popstate', () => void (trail = null))
 
 const pathOf = (href: string) => new URL(href, location.href).pathname
 const here = () => trail !== null && location.pathname === trail.at
 
-export function leaveList(href: string) {
-  list = location.pathname + location.search
+export function leaveList(town: string, href: string) {
+  list = { town, href: location.pathname + location.search }
   trail = { depth: 1, at: pathOf(href) }
 }
-export const listHref = (base: string) => (list !== null && pathOf(list) === base ? list : base)
-export const forgetList = () => void (trail = null)
+export const listHref = (town: string) => (list?.town === town ? list.href : `${town}/${TAB_SLUGS.projects}`)
+export function forgetList() {
+  trail = null
+  list = null
+}
 export const stepInto = (href: string) => void (trail = here() ? { depth: trail!.depth + 1, at: pathOf(href) } : null)
 export function backToList(fallback: () => void) {
   if (!here()) {
