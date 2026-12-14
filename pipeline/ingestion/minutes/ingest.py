@@ -2,12 +2,13 @@
 
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024             # ローカルの D1 に、まだ無い会議を足す
     bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の D1 に、まだ無い会議を足す
-    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分だけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
-    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --from 6    # 令和6年から今年まで（既定）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分と、台帳と D1 の食い違いだけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、区側の役職と名前の差だけ出す（--dry-run を外すと書く）
 
+- 取る議会と見始める年は `source_selection/<自治体コード>.json` の `minutes_selection`（selected のときだけ流せる、`since` の年から今年まで）。
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
+- 本番の D1 に書いた会議は、会議録の URL（kensakusystem のセッションの Code= は外す）と content_hash を台帳 `source_selection/minutes/<自治体コード>.jsonl` に足す・書き換える。台帳の変更は PR にして残す。--reparse は台帳を触らない。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
   表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
@@ -25,6 +26,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from ingestion.minutes import ledger
 from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable
 from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
@@ -140,26 +142,29 @@ def main() -> int:
     target.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
     parser.add_argument('--jurisdiction', required=True, choices=CODES, help='自治体コード（131024 中央区など）')
-    parser.add_argument('--from', dest='from_reiwa', type=int, default=6, help='令和の何年から見るか')
     parser.add_argument('--refetch', action='append', default=[], help='入れ済みの会議を取り直す（例 r08_yosan20260305）')
     parser.add_argument('--reparse', action='store_true',
                         help='入れ済みの会議を手元の写しから読み直し、区側の役職と名前だけを書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
     parser.add_argument('--dry-run', action='store_true', help='書き込みはせず、差分だけ出す（--reparse が無ければ会議録の取得もしない）')
     args = parser.parse_args()
 
+    try:
+        since = ledger.since(args.jurisdiction)
+    except ValueError as error:
+        parser.error(str(error))
     source = reader(args.jurisdiction)
     d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
     target_name = 'ローカルの D1' if args.local else '本番の D1'
 
     ready = check_tables(d1, args.dry_run)
     state = read_state(d1, source.code, ready)
-    listed = source.list_ids(args.from_reiwa)
+    listed = source.list_ids(since - 2018)
     if args.reparse:
         return reparse(d1, source, state, args.dry_run, ready)
     for local_id in args.refetch:
         if local_id not in state.meetings:
             parser.error(f'--refetch {local_id} は {target_name} にまだ入っていない。'
-                         '新しい会議は --refetch を外して流す（--from がその会議の年を含むこと）')
+                         '新しい会議は --refetch を外して流す（minutes_selection の since がその会議の年を含むこと）')
     added = [i for i in listed if i not in state.meetings]
     refetch = list(args.refetch)
     print(f'{target_name}: 入れ済み {len(state.meetings)} 会議。サイトの一覧 {len(listed)} 会議のうち、'
@@ -169,6 +174,11 @@ def main() -> int:
             print(f'  + {i}')
         for i in refetch:
             print(f'  ~ {i}')
+        missing, extra, differ = ledger.compare(ledger.read(source.code), state.meetings)
+        print(f'台帳と{target_name}の食い違い: 台帳に無い会議 {len(missing)}、{target_name}に無い会議 {len(extra)}、content_hash が違う会議 {len(differ)}')
+        for label, ids in (('台帳に無い', missing), (f'{target_name}に無い', extra), ('content_hash が違う', differ)):
+            for i in ids[:20]:
+                print(f'  {label}: {i}')
         return 0
     if not added and not refetch:
         print('差分なし。何も書かない')
@@ -203,6 +213,12 @@ def main() -> int:
         return 0
 
     write(d1, statements)
+    if not args.local:
+        rows = ledger.read(source.code)
+        for local_id, meeting, _, _ in changed:
+            rows[local_id] = ledger.Row(local_id, ledger.row_url(meeting.source_url), meeting.content_hash)
+        ledger.write(source.code, rows)
+        print(f'台帳 {ledger.path(source.code).relative_to(PIPELINE.parent)} に {len(changed)} 会議を書いた。PR にして残す')
     print(f'{target_name} に書いた: 会議 {len(changed)}、発言 {speech_count}、議員 {len(new_members)}'
           f'（変わらず飛ばした取り直し {unchanged}、本文の取れない会議 {len(skipped)}、議員の発言で名前が決まらなかったもの {unresolved}）/ cf {d1.calls} 回')
     return 0

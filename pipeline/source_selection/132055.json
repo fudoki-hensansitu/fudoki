@@ -6943,5 +6943,11 @@
       },
       "reason": "令和5年度に実施した事務事業のうち19事業を抽出して令和6年度に評価した行政評価シート。表紙に「令和6年度 青梅市行政評価シート （令和5年度実施事務事業）」とあり、評価対象は令和5年度。事業ごとに目的・概要・事業費、成果指標の目標値と実績値、視点別事業評価（必要性・効率性・有効性）、事業目標達成度評価、今後の方向性を載せる。文字として読める。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/ome",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

@@ -5490,5 +5490,11 @@
       "archive": null,
       "reason": "小笠原村の評価資料を探した。ブラウザで描画して確認した頁: https://www.vill.ogasawara.tokyo.jp/kikaku_seisaku/comprehensiveplan/（小笠原村総合計画）。DuckDuckGo の site 検索でも、補助事業ごとの事業評価書（個別の補助金の事後評価）、教育委員会の点検・評価（選ばない対象）、計画本体のみで、全体の評価資料は無い。確認日：2026-10-23（UTC）。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/ogasawara",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

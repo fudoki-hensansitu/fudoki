@@ -3599,5 +3599,12 @@
       },
       "reason": "令和5年度に実施した事務事業を令和6年度に評価した事務事業評価シート（施策1〜29ごとの29冊）。事務事業ごとに事業の目的・内容、活動指標・成果指標の計画と実績、事業費・執行率、主な取組と取組成果、課題の分析と方向性・改善策を載せる。令和5年度実績の評価で、文字として読める。施策を構成しない事務事業は含めない。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "selected",
+    "url": "https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe",
+    "since": 2024,
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "VOICES。robots.txt が会議録の CGI を禁じていない（2026-11-25 確認、#1115）"
+  }
 }

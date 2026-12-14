@@ -269,6 +269,32 @@ export function targetKey(target: SourceTarget): string {
   ])
 }
 
+const minutesFields = {
+  inspected_at: z.iso.datetime({ offset: true }),
+  reason: nonEmptyString,
+}
+
+export const minutesSelectionSchema = z.discriminatedUnion('status', [
+  z.object({ status: z.literal('selected'), url: z.httpUrl(), since: z.number().int().min(2019), ...minutesFields }).strict(),
+  z.object({ status: z.literal('excluded'), url: z.httpUrl().nullable(), ...minutesFields }).strict(),
+])
+export type MinutesSelection = z.infer<typeof minutesSelectionSchema>
+
+export const minutesRowSchema = z.object({
+  local_id: nonEmptyString,
+  url: z.httpUrl().refine(url => !new URL(url).searchParams.has('Code'), { message: 'Session code in the URL' }),
+  sha: z.string().regex(/^[a-f0-9]{16}$/),
+}).strict()
+export type MinutesRow = z.infer<typeof minutesRowSchema>
+
+export const minutesRowsSchema = z.array(minutesRowSchema).superRefine((rows, ctx) => {
+  for (const [index, row] of rows.entries()) {
+    if (index > 0 && rows[index - 1]!.local_id >= row.local_id) {
+      ctx.addIssue({ code: 'custom', path: [index, 'local_id'], message: 'Rows must be sorted by local_id without duplicates' })
+    }
+  }
+})
+
 export const jurisdictionSelectionsSchema = z.object({
   jurisdiction: z.string().regex(/^\d{6}$/),
   name: nonEmptyString,
@@ -276,6 +302,7 @@ export const jurisdictionSelectionsSchema = z.object({
   selections: sourceSelectionsSchema,
   unresolved_candidates: unresolvedCandidatesSchema,
   evaluation_selections: evaluationSelectionsSchema.optional(),
+  minutes_selection: minutesSelectionSchema.optional(),
 }).strict().superRefine((file, ctx) => {
   for (const [field, selections] of [['selections', file.selections], ['evaluation_selections', file.evaluation_selections ?? []]] as const) {
     for (const [index, selection] of selections.entries()) {

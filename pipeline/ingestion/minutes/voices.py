@@ -69,7 +69,7 @@ class Voices:
 
     def download(self, local_id: str) -> str:
         if local_id not in self._titles:
-            raise Unreadable(f'{local_id}: 一覧に無い会議録（--from が会議の年を含むこと）')
+            raise Unreadable(f'{local_id}: 一覧に無い会議録（minutes_selection の since が会議の年を含むこと）')
         query = {'ACT': '203', 'KENSAKU': '0', 'SORT': '0', 'KTYP': '0,1,2,3',
                  'TITL_SUBT': self._titles[local_id], 'FINO': local_id, 'HATSUGENMODE': '1', 'HYOUJIMODE': '0', 'STYLE': '0'}
         return http(f'{self.cgi}?{urllib.parse.urlencode(query, safe=",", encoding=ENCODING)}', encoding=ENCODING)

@@ -5425,5 +5425,11 @@
       },
       "reason": "令和5年度に実施した計画事業等を令和6年度に評価した内部評価実施結果（318頁、令和6年8月）。施策評価・計画事業評価で、施策・事業ごとに課題・取組方針、実績、評価と理由、指標の目標値と実績値、経費を載せる。文字として読める。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/shinjuku",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }
