@@ -36,7 +36,7 @@ sources:
       description: 印の値。
       data_tests: [not_null]
   - name: assembly_meeting
-    description: 議会の会議（本会議・委員会の1回）。pipeline/assembly/ingest.py が会議録のサイトから取って書く。
+    description: 議会の会議（本会議・委員会の1回）。pipeline/ingestion/minutes/ingest.py が会議録のサイトから取って書く。
     config:
       meta:
         d1: {primary_key: meeting_id}

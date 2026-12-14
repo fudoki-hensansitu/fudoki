@@ -1,0 +1,23 @@
+{
+  "reader": "voices",
+  "speakers": {
+    "plenary": [
+      "role_paren_name"
+    ],
+    "committee": [
+      "role_paren_name",
+      "name_space_role",
+      "role_only"
+    ]
+  },
+  "voices": {
+    "cgi": "https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe",
+    "marks": {
+      "○": "chair",
+      "◆": "member",
+      "◎": "official"
+    },
+    "role_field": false,
+    "headings": ""
+  }
+}

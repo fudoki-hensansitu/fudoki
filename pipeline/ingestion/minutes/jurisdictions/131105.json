@@ -1,0 +1,26 @@
+{
+  "reader": "kensakusystem",
+  "kensakusystem": {
+    "tenant": "meguro"
+  },
+  "speakers": {
+    "plenary": [
+      "name_role"
+    ],
+    "committee": [
+      "name_role"
+    ],
+    "roles": [
+      "会計管理者",
+      "区議会事務局次長",
+      "区議会事務局長",
+      "監査委員",
+      "議会事務局次長",
+      "区民の声課長",
+      "子ども支援部長",
+      "感染症対策課長",
+      "東部地区サービス事務所長",
+      "行政情報マネジメント課長"
+    ]
+  }
+}

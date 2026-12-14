@@ -1,6 +1,6 @@
 import unittest
 
-from assembly.kensaku import split_label
+from ingestion.minutes.kensaku import split_label
 
 
 class SplitLabelTest(unittest.TestCase):

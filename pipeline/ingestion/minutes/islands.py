@@ -6,8 +6,8 @@ import urllib.error
 
 import pypdfium2
 
-from assembly.common import Unreadable, Meeting, Member, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
-from assembly.speakers import Speakers, head_roles
+from ingestion.minutes.common import Unreadable, Meeting, Member, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
+from ingestion.minutes.speakers import Speakers, head_roles
 
 SPEAKER = re.compile(r'^[○〇]([^\n]{1,60}?（[^（）\n]{1,30}?(?:君|議員)）)[\s　]*(.*)$')
 PAGE_NUMBER = re.compile(r'^[\s　]*[-－‐―]\s*[0-9０-９]+\s*[-－‐―][\s　]*$')
@@ -115,14 +115,13 @@ def classify(label: str, members: dict[str, Member]) -> tuple[str, str | None]:
     return 'official', None
 
 
-ISLAND_SPEAKERS = Speakers(plenary=('role_paren_name',), committee=('role_paren_name',))
-
-
 class Kozushima:
-    speakers = ISLAND_SPEAKERS
     code = '133647'
     base = 'https://www.vill.kouzushima.tokyo.jp'
     index = f'{base}/busyo/gikai/'
+
+    def __init__(self, speakers: Speakers) -> None:
+        self.speakers = speakers
 
     def list_ids(self, from_reiwa: int) -> list[str]:
         page = http(self.index)
@@ -150,7 +149,6 @@ class Kozushima:
 
 
 class ToshimaMura:
-    speakers = ISLAND_SPEAKERS
     code = '133621'
     base = 'https://www.toshimamura.org'
     index = f'{base}/about/assembly.html'
@@ -172,7 +170,8 @@ class ToshimaMura:
     def local_id(path: str) -> str:
         return ''.join(re.findall(r'\d', path.split('/_/')[0]))
 
-    def __init__(self) -> None:
+    def __init__(self, speakers: Speakers) -> None:
+        self.speakers = speakers
         self._paths: dict[str, str] = {}
 
     def url(self, local_id: str) -> str:
@@ -189,11 +188,11 @@ class ToshimaMura:
 
 
 class Hachijo:
-    speakers = ISLAND_SPEAKERS
     code = '134015'
     base = 'https://www.town.hachijo.tokyo.jp/chousei/chougikai/katsushin/kaigi-kiroku/kairoku'
 
-    def __init__(self) -> None:
+    def __init__(self, speakers: Speakers) -> None:
+        self.speakers = speakers
         self._pdfs: dict[str, tuple[str, str]] = {}
 
     def list_ids(self, from_reiwa: int) -> list[str]:
@@ -232,6 +231,3 @@ class Hachijo:
         if gou := self._pdfs[local_id][1]:
             meeting.title += f'（{gou}）'
         return meeting, speeches
-
-
-ISLANDS = [Kozushima(), ToshimaMura(), Hachijo()]

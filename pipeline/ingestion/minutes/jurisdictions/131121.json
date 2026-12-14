@@ -1,0 +1,21 @@
+{
+  "reader": "voices",
+  "speakers": {
+    "plenary": [
+      "name_space_role"
+    ],
+    "committee": [
+      "name_space_role"
+    ]
+  },
+  "voices": {
+    "cgi": "https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe",
+    "marks": {
+      "○": "chair",
+      "◆": "member",
+      "◎": "official"
+    },
+    "role_field": true,
+    "headings": "△"
+  }
+}

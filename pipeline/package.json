@@ -25,7 +25,7 @@
     "source-text:preview": "uv run python -m source_text.layout",
     "serving:sync": "uv run python -m serving.sync_d1",
     "publish": "uv run python -m serving.publish",
-    "assembly:ingest": "uv run python -m assembly.ingest",
+    "minutes:ingest": "uv run python -m ingestion.minutes.ingest",
     "serving:queria": "uv run python -m serving.queria"
   },
   "dependencies": {
