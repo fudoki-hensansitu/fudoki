@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from assembly.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
-from assembly.speakers import Speakers, head_roles
+from ingestion.minutes.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
+from ingestion.minutes.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
 ROLE = r'(副?議長|副?委員長|副?会長|委員|議員|理事)'

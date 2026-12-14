@@ -6,8 +6,8 @@ import urllib.error
 
 import pypdfium2
 
-from assembly.common import Unreadable, Meeting, Member, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
-from assembly.speakers import Speakers, head_roles
+from ingestion.minutes.common import Unreadable, Meeting, Member, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
+from ingestion.minutes.speakers import Speakers, head_roles
 
 SPEAKER = re.compile(r'^[○〇]([^\n]{1,60}?（[^（）\n]{1,30}?(?:君|議員)）)[\s　]*(.*)$')
 PAGE_NUMBER = re.compile(r'^[\s　]*[-－‐―]\s*[0-9０-９]+\s*[-－‐―][\s　]*$')

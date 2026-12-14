@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
-from assembly.common import Meeting, Member, Speech, http, reiwa_date, sha, strip_tags
-from assembly.speakers import Speakers, head_roles
+from ingestion.minutes.common import Meeting, Member, Speech, http, reiwa_date, sha, strip_tags
+from ingestion.minutes.speakers import Speakers, head_roles
 
 
 def to_lines(page: str) -> list[str]:

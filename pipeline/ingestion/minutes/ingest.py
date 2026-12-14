@@ -1,11 +1,11 @@
 """議会の会議録を発言単位に切って、D1 に差分で書く（手元で人が流す。CI・Actions では回さない）。
 
-    bun run --cwd pipeline assembly:ingest -- --local --jurisdiction 131024             # ローカルの D1 に、まだ無い会議を足す
-    bun run --cwd pipeline assembly:ingest -- --database-id <id> --jurisdiction 131024  # 本番の D1 に、まだ無い会議を足す
-    bun run --cwd pipeline assembly:ingest -- --local --jurisdiction 131024 --dry-run   # 差分だけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
-    bun run --cwd pipeline assembly:ingest -- --local --jurisdiction 131024 --from 6    # 令和6年から今年まで（既定）
-    bun run --cwd pipeline assembly:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
-    bun run --cwd pipeline assembly:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、区側の役職と名前の差だけ出す（--dry-run を外すと書く）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024             # ローカルの D1 に、まだ無い会議を足す
+    bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の D1 に、まだ無い会議を足す
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分だけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --from 6    # 令和6年から今年まで（既定）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、区側の役職と名前の差だけ出す（--dry-run を外すと書く）
 
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
@@ -26,16 +26,16 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterator
 
-from assembly.chuo import Chuo
-from assembly.islands import ISLANDS
-from assembly.common import Meeting, Member, Speech, State, Unreadable
-from assembly.kensaku import KENSAKU
-from assembly.speakers import assign
-from assembly.voices import VOICES
+from ingestion.minutes.chuo import Chuo
+from ingestion.minutes.islands import ISLANDS
+from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable
+from ingestion.minutes.kensaku import KENSAKU
+from ingestion.minutes.speakers import assign
+from ingestion.minutes.voices import VOICES
 from serving import contract
 from serving.sync_d1 import D1, LOCAL_DATABASE_ID, LOCAL_PERSIST_TO, literal, pack
 
-PIPELINE = Path(__file__).resolve().parents[1]
+PIPELINE = Path(__file__).resolve().parents[2]
 CACHE = PIPELINE / '.cache/assembly'
 BATCH_INTERVAL_SECONDS = 2.0
 READ_MEETINGS_PER_STATEMENT = 100

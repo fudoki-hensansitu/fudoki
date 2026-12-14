@@ -4,9 +4,9 @@ import re
 import urllib.parse
 from dataclasses import dataclass, field
 
-from assembly.common import Meeting, Unreadable, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
-from assembly.kensaku import classify
-from assembly.speakers import Speakers, head_roles
+from ingestion.minutes.common import Meeting, Unreadable, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
+from ingestion.minutes.kensaku import classify
+from ingestion.minutes.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
 KGTP_SESSIONS = ('1', '2', '3')

@@ -35,5 +35,5 @@ requires = ["uv_build==0.13.10"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["ingestion", "staging", "serving", "source_text", "assembly"]
+module-name = ["ingestion", "staging", "serving", "source_text"]
 module-root = ""

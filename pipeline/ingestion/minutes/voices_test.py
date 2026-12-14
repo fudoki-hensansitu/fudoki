@@ -1,7 +1,7 @@
 import unittest
 
-from assembly.speakers import Speakers, assign
-from assembly.voices import CHAIR_MEMBER_OFFICIAL, Voices
+from ingestion.minutes.speakers import Speakers, assign
+from ingestion.minutes.voices import CHAIR_MEMBER_OFFICIAL, Voices
 
 SUGINAMI = Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
                   Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'name_space_role', 'role_only')),

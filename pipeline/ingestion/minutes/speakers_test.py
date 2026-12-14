@@ -1,7 +1,7 @@
 import unittest
 
-from assembly.common import Speech
-from assembly.speakers import Speakers, assign, head_roles, split
+from ingestion.minutes.common import Speech
+from ingestion.minutes.speakers import Speakers, assign, head_roles, split
 
 
 def official(label: str, printed: str = '') -> Speech:
