@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import re
-from datetime import date
 
-from ingestion.minutes.common import Meeting, Member, Speech, http, reiwa_date, sha, strip_tags
+from ingestion.minutes.common import Meeting, Member, Speech, current_reiwa, http, reiwa_date, sha, strip_tags
 from ingestion.minutes.speakers import Speakers, head_roles
 
 
@@ -31,7 +30,7 @@ class Chuo:
 
     def list_ids(self, from_reiwa: int) -> list[str]:
         paths: set[str] = set()
-        for reiwa in range(from_reiwa, date.today().year - 2018 + 1):
+        for reiwa in range(from_reiwa, current_reiwa() + 1):
             page = http(f'{self.base}/kaigiroku/index.cgi',
                         {'term': 'date', 'sel_year': str(reiwa + 30), 'sort_day': 'desc', 'searchlist': '検索'})
             for m in re.finditer(r'kaigiroku\.cgi/(r\d+/[A-Za-z0-9_-]+)\.html', page):
