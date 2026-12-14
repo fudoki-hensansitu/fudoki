@@ -12,12 +12,14 @@ export default defineConfig({
     exports: {
       OriginPdfRelay: exports.durableObject({ state: 'deleted' }),
       EvaluationSearchQuota: exports.durableObject({ state: 'deleted' }),
+      FreeTierCounter: exports.durableObject({ storage: 'sqlite' }),
       SourcePages: exports.worker(),
       Web: exports.worker(),
     },
     observability: { enabled: true, headSamplingRate: 0.1, traces: { enabled: true, headSamplingRate: 0.01 } },
     env: {
       DB: bindings.d1({ name: 'fudoki-api', id: 'b9b6f209-083e-45b3-a896-1014a17a15f9' }),
+      FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
     },
   },
 })

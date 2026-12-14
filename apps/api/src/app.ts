@@ -2,6 +2,10 @@ import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi'
 import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotocol/server'
 import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
+import { routePath } from 'hono/route'
+import type { Context } from 'hono'
+import { clientName, sendApiCall } from './api-analytics'
+import { callerKey, exceededBody, freeTierHeaders, freeTierOf, jstDay, type Take } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
@@ -137,6 +141,14 @@ export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrig
   return handler.fetch(raw, { parsedBody: body })
 }
 
+function waitUntil(c: Context, promise: Promise<unknown>) {
+  try {
+    c.executionCtx.waitUntil(promise)
+  } catch {
+    promise.catch(() => {})
+  }
+}
+
 type RootEnv = AppEnv & { Bindings: Env }
 
 export function createApp() {
@@ -150,7 +162,7 @@ export function createApp() {
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], maxAge: 86400 }))
+  app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], exposeHeaders: ['RateLimit', 'RateLimit-Policy', 'Retry-After'], maxAge: 86400 }))
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
@@ -177,6 +189,55 @@ export function createApp() {
       return c.json(jsonRpcError(e.status === 400 ? -32700 : -32600, e.message), e.status)
     }
     return next()
+  })
+
+  app.use('*', async (c, next) => {
+    const path = c.req.path
+    const isMcp = path === '/mcp' && c.req.method === 'POST'
+    if (!isMcp && !path.startsWith('/v1/')) return next()
+    const body = isMcp ? (c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null) : null
+    const method = typeof body?.method === 'string' ? body.method : null
+    const counted = !isMcp || method === 'tools/call'
+    const now = Date.now()
+    const caller = callerKey(c.req.header('CF-Connecting-IP') ?? '')
+    let take: Take | undefined
+    if (counted) {
+      try {
+        take = await freeTierOf(c.env.FREE_TIER)?.take(caller)
+      } catch (e) {
+        console.error(e)
+      }
+    }
+    if (take && !take.ok) {
+      const limited = exceededBody(take, now)
+      c.res = isMcp
+        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
+        : c.json(limited, 429)
+    } else {
+      await next()
+    }
+    if (take) for (const [name, value] of Object.entries(freeTierHeaders(take, now))) c.res.headers.set(name, value)
+    const route = isMcp ? null : routePath(c, -1)
+    const endpoint = isMcp
+      ? method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid')
+      : route && route !== '*' && route !== '/*' ? route : 'unmatched'
+    const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
+    waitUntil(
+      c,
+      sendApiCall(
+        {
+          surface: isMcp ? 'mcp' : 'rest',
+          endpoint,
+          status: c.res.status,
+          client: clientName(body, c.req.header('User-Agent') ?? ''),
+          exceeded: take?.ok === false,
+          country: typeof country === 'string' ? country : undefined,
+          caller,
+          day: jstDay(now).day,
+        },
+        { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
+      )
+    )
   })
 
   app.get('/', (c) => {
