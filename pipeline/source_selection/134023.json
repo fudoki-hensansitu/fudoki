@@ -38,24 +38,56 @@
       },
       "candidates": [
         {
-          "id": "koho2609",
-          "title": "広報あおがしま 令和8年9月15日発行 第434号（令和7年度決算議会承認一覧）",
+          "id": "koho2610",
+          "title": "広報あおがしま 令和8年10月15日発行 第435号（令和7年度決算）",
           "landing_url": "https://www.vill.aogashima.tokyo.jp/press/index.html",
-          "inspected_at": "2026-10-07T16:25:32+00:00",
+          "inspected_at": "2026-12-14T11:33:11.068150+00:00",
           "files": [
             {
-              "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2609.pdf",
-              "sha256": "c517b9fa7c682fbe6f338ec2cdb5a5c3259a3136295e910320b0dcb673da00b4",
+              "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf",
+              "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
               "format": "pdf",
               "pdf_type": "text",
-              "scope": null
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 2,
+                      "end": 2
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 2,
+                      "end": 2
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
-      "reason": "未公表（広報あおがしま press/index.html（koho2609.pdf の議決一覧まで。press/koho2610.pdf は存在せず）、2026-10-13確認。令和7年度の決算書・事項別明細書の掲載なし）。【従前の確認】令和7年度決算は令和8年9月議会第3回定例会で全会計（一般会計・国民健康保険事業特別会計事業勘定/直営診療施設勘定・介護保険事業特別会計保険事業勘定・介護サービス事業特別会計・後期高齢者医療事業特別会計・簡易水道事業会計・合併処理浄化槽事業会計）承認済み（koho2609の議決一覧）が、決算数値の公表は2026-10-07時点で未確認（10月号未発行）。今回確認した掲載先では決算書・決算明細書の掲載リンクを確認できなかった。",
-      "selected_candidate_id": null,
-      "archive": null
+      "reason": "選定。広報あおがしま 令和8年10月15日発行 第435号（koho2610.pdf）の物理2頁（印字「-２-」）の「令和7年度一般会計決算」記事を一般会計の歳出・歳入の出典に選ぶ。歳出は款11件すべて揃い、合計と一致する（議会費17,317・総務費481,452・民生費58,113・衛生費149,853・農林水産業費399,183・商工費15,096・土木費256,948・消防費9,493・教育費75,974・災害復旧費20,071・公債費8,371、合計1,491,871千円＝記事の歳出合計）。歳入も款の合計1,764,586千円と記事の歳入合計が一致する。単位は千円。範囲は一般会計だけ。不足：特別会計5つ（国民健康保険事業・同診療・介護保険事業・介護サービス事業・後期高齢者医療事業）と公営企業会計2つ（簡易水道・合併処理浄化槽）は同記事に会計ごとの収支計しか載らず款の金額がないため範囲外（物理2頁、2026-12-14確認）。項・目以下の明細も同記事には無い。従前の確認：2026-10-13時点では koho2610.pdf は存在せず未公表だった（koho2609の議決一覧は議案番号・件名・議決結果のみで金額なし）。2026年11月号 koho2611.pdf（sha256 81f24cf4121a9b5ee930d3b26632e56a77d811617721157637e0eeb10c1b1a7f）には決算の記事はない（2026-12-14確認）。",
+      "selected_candidate_id": "koho2610",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "koho2610",
+        "files": [
+          {
+            "key": "fiscal/source-selection/134023/2025/settlement.pdf",
+            "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
+            "final_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf"
+          }
+        ],
+        "archived_at": "2026-12-14T11:34:34.466Z"
+      }
     },
     {
       "target": {
