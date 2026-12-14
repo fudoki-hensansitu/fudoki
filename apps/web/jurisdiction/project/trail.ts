@@ -13,7 +13,10 @@ export function leaveList(town: string, href: string) {
   trail = { depth: 1, at: pathOf(href) }
 }
 export const listHref = (town: string) => (list?.town === town ? list.href : `${town}/${TAB_SLUGS.projects}`)
-export const forgetList = () => void (trail = null)
+export function forgetList() {
+  trail = null
+  list = null
+}
 export const stepInto = (href: string) => void (trail = here() ? { depth: trail!.depth + 1, at: pathOf(href) } : null)
 export function backToList(fallback: () => void) {
   if (!here()) {
