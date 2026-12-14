@@ -12,10 +12,6 @@ ENCODING = 'cp932'
 KGTP_SESSIONS = ('1', '2', '3')
 MARKS = '○◆◎△◇□■●▲'
 MARK_KINDS = ('chair', 'member', 'official')
-CGIS = {
-    '131156': 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
-    '131121': 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe',
-}
 CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
 NAMED_ROLE = re.compile(r'参考人|公述人|副区長|理事')
 GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
@@ -33,6 +29,8 @@ class Voices:
 
     def __post_init__(self) -> None:
         for mark, kind in self.marks.items():
+            if mark not in MARKS:
+                raise ValueError(f'{self.code}: 知らない印: {mark}（{MARKS}）')
             if kind not in MARK_KINDS:
                 raise ValueError(f'{self.code}: 知らない印の意味: {mark} {kind}（{", ".join(MARK_KINDS)}）')
 

@@ -11,6 +11,7 @@
     ]
   },
   "voices": {
+    "cgi": "https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe",
     "marks": {
       "○": "chair",
       "◆": "member",

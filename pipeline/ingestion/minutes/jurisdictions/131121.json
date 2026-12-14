@@ -9,6 +9,7 @@
     ]
   },
   "voices": {
+    "cgi": "https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe",
     "marks": {
       "○": "chair",
       "◆": "member",

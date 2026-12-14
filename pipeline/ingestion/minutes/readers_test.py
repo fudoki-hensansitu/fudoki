@@ -8,7 +8,7 @@ from ingestion.minutes import readers
 from ingestion.minutes.readers import CODES, reader
 
 ISLAND = {'reader': 'kozushima', 'speakers': {'plenary': ['role_paren_name'], 'committee': ['role_paren_name']}}
-VOICES = {'marks': {'○': 'chair'}, 'role_field': False, 'headings': ''}
+VOICES = {'cgi': 'https://example.jp/voiweb.exe', 'marks': {'○': 'chair'}, 'role_field': False, 'headings': ''}
 
 
 class ReaderTest(unittest.TestCase):
@@ -28,6 +28,12 @@ class ReaderTest(unittest.TestCase):
         self.rejects('131156', ISLAND | {'reader': 'voices', 'voices': VOICES | {'marks': {'○': 'speaker'}}})
         self.rejects('133647', ISLAND | {'speakers': {'plenary': ['nope'], 'committee': []}})
         self.rejects('133647', ISLAND | {'speaker': {}})
+        self.rejects('131156', ISLAND | {'reader': 'voices', 'voices': VOICES | {'marks': {'★': 'chair'}}})
+        self.rejects('131156', ISLAND | {'reader': 'voices', 'voices': {k: v for k, v in VOICES.items() if k != 'cgi'}})
+        self.rejects('131105', ISLAND | {'reader': 'kensakusystem'})
+        self.rejects('131105', ISLAND | {'reader': 'kensakusystem', 'kensakusystem': {'tenant': 'meguro', 'host': 'x'}})
+        self.rejects('133647', {'reader': 'kozushima'})
+        self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'head_role': True}})
         self.rejects('133621', ISLAND)
 
 

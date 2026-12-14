@@ -1,5 +1,8 @@
 {
   "reader": "kensakusystem",
+  "kensakusystem": {
+    "tenant": "meguro"
+  },
   "speakers": {
     "plenary": [
       "name_role"

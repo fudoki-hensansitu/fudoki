@@ -8,7 +8,6 @@ from ingestion.minutes.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
 ROLE = r'(副?議長|副?委員長|副?会長|委員|議員|理事)'
-TENANTS = {'131105': 'meguro', '131164': 'toshima', '131229': 'katsushika'}
 HEADINGS = re.compile(r'^(議事日程|本日の会議に付した事件|会議に付した事件|出席(議員|委員|説明員|者)|欠席(議員|委員)|'
                       r'説明のため出席した者|職務のため出席した.*|議会事務局.*|署名議員|議題|付議事件|案件)$')
 

@@ -1,5 +1,8 @@
 {
   "reader": "kensakusystem",
+  "kensakusystem": {
+    "tenant": "toshima"
+  },
   "speakers": {
     "plenary": [
       "role_paren_name"
