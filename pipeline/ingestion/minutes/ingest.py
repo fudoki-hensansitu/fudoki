@@ -12,9 +12,10 @@
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
   表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
 - 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる。
-- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
+- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`jurisdictions/<自治体コード>.json` の `speakers`、分け方は `speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。
+  どの読み方で読むかと、話し手のルール・VOICES の印の意味は議会ごとに `jurisdictions/<自治体コード>.json` に宣言する（`readers.py` が読み込むときに検査する）。
 - DiscussNet（ssp.kaigiroku.net）は robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入るので取らない（新宿・墨田・渋谷・北・荒川・練馬・立川・青梅・昭島・小平・東大和・清瀬・武蔵村山・瑞穂・小笠原、2026-11-25 確認）。
 """
 from __future__ import annotations
@@ -24,19 +25,14 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from ingestion.minutes.chuo import Chuo
-from ingestion.minutes.islands import ISLANDS
 from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable
-from ingestion.minutes.kensaku import KENSAKU
+from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
-from ingestion.minutes.voices import VOICES
 from serving.minutes_d1 import check_tables, member_statement, meeting_statements, read_speakers, read_state, speaker_statement, write
 from serving.sync_d1 import D1, LOCAL_DATABASE_ID, LOCAL_PERSIST_TO
 
 PIPELINE = Path(__file__).resolve().parents[2]
 CACHE = PIPELINE / '.cache/assembly'
-
-SOURCES = {s.code: s for s in [Chuo(), *KENSAKU, *VOICES, *ISLANDS]}
 
 Parsed = tuple[str, Meeting, list[Speech], bool]
 
@@ -78,8 +74,8 @@ def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
     for s in unmatched:
         first.setdefault(s.speaker_label, s.meeting_id)
     print(f'宣言したルール（本会議 {source.speakers.plenary}・委員会 {source.speakers.committee}）に当たらない区側の印字が'
-          f' {len(counts)} 種ある。何も書かない。印字の形が違えばその議会の Speakers にルールを足し、'
-          '役職が一覧に無いだけなら Speakers.roles にその役職を足す', file=sys.stderr)
+          f' {len(counts)} 種ある。何も書かない。印字の形が違えば jurisdictions/{source.code}.json の speakers にルールを足し、'
+          '役職が一覧に無いだけなら speakers.roles にその役職を足す', file=sys.stderr)
     for label, n in counts.most_common():
         print(f'  {label}  {n} 件（{first[label]} ほか）', file=sys.stderr)
     return False
@@ -143,7 +139,7 @@ def main() -> int:
     target.add_argument('--database-id', help='D1 の database id（本番）')
     target.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
-    parser.add_argument('--jurisdiction', required=True, choices=sorted(SOURCES), help='自治体コード（131024 中央区など）')
+    parser.add_argument('--jurisdiction', required=True, choices=CODES, help='自治体コード（131024 中央区など）')
     parser.add_argument('--from', dest='from_reiwa', type=int, default=6, help='令和の何年から見るか')
     parser.add_argument('--refetch', action='append', default=[], help='入れ済みの会議を取り直す（例 r08_yosan20260305）')
     parser.add_argument('--reparse', action='store_true',
@@ -151,7 +147,7 @@ def main() -> int:
     parser.add_argument('--dry-run', action='store_true', help='書き込みはせず、差分だけ出す（--reparse が無ければ会議録の取得もしない）')
     args = parser.parse_args()
 
-    source = SOURCES[args.jurisdiction]
+    source = reader(args.jurisdiction)
     d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
     target_name = 'ローカルの D1' if args.local else '本番の D1'
 

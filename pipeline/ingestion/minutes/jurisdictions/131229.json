@@ -1,0 +1,15 @@
+{
+  "reader": "kensakusystem",
+  "speakers": {
+    "plenary": [
+      "name_role"
+    ],
+    "committee": [
+      "role_only"
+    ],
+    "roles": [
+      "教育委員",
+      "監査委員"
+    ]
+  }
+}

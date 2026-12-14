@@ -11,7 +11,11 @@ from ingestion.minutes.speakers import Speakers, head_roles
 ENCODING = 'cp932'
 KGTP_SESSIONS = ('1', '2', '3')
 MARKS = '○◆◎△◇□■●▲'
-CHAIR_MEMBER_OFFICIAL = {'○': 'chair', '◆': 'member', '◎': 'official'}
+MARK_KINDS = ('chair', 'member', 'official')
+CGIS = {
+    '131156': 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
+    '131121': 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe',
+}
 CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
 NAMED_ROLE = re.compile(r'参考人|公述人|副区長|理事')
 GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
@@ -22,10 +26,15 @@ class Voices:
     code: str
     cgi: str
     speakers: Speakers
-    marks: dict[str, str] = field(default_factory=dict)
-    role_field: bool = False
-    headings: str = ''
+    marks: dict[str, str]
+    role_field: bool
+    headings: str
     _titles: dict[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        for mark, kind in self.marks.items():
+            if kind not in MARK_KINDS:
+                raise ValueError(f'{self.code}: 知らない印の意味: {mark} {kind}（{", ".join(MARK_KINDS)}）')
 
     def list_page(self, year: int, kgtp: str, page: int = 1, hit: int = 0) -> str:
         query = {'ACT': '100', 'KTYP': '0,1,2,3', 'SORT': '0', 'FYY': str(year), 'FMM': '', 'FDD': '',
@@ -145,12 +154,3 @@ class Voices:
             speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text_body, printed))
         meeting.head_roles = head_roles(head)
         return meeting, speeches
-
-
-VOICES = [
-    Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
-           Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'name_space_role', 'role_only')), CHAIR_MEMBER_OFFICIAL),
-    Voices('131121', 'https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe',
-           Speakers(plenary=('name_space_role',), committee=('name_space_role',)), CHAIR_MEMBER_OFFICIAL,
-           role_field=True, headings='△'),
-]

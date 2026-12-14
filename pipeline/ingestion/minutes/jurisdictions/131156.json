@@ -1,0 +1,22 @@
+{
+  "reader": "voices",
+  "speakers": {
+    "plenary": [
+      "role_paren_name"
+    ],
+    "committee": [
+      "role_paren_name",
+      "name_space_role",
+      "role_only"
+    ]
+  },
+  "voices": {
+    "marks": {
+      "○": "chair",
+      "◆": "member",
+      "◎": "official"
+    },
+    "role_field": false,
+    "headings": ""
+  }
+}

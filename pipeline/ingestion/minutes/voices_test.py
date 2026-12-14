@@ -1,11 +1,9 @@
 import unittest
 
-from ingestion.minutes.speakers import Speakers, assign
-from ingestion.minutes.voices import CHAIR_MEMBER_OFFICIAL, Voices
+from ingestion.minutes.readers import reader
+from ingestion.minutes.speakers import assign
 
-SUGINAMI = Voices('131156', 'https://suginami.gijiroku.com/voices/voices/cgi/voiweb.exe',
-                  Speakers(plenary=('role_paren_name',), committee=('role_paren_name', 'name_space_role', 'role_only')),
-                  CHAIR_MEMBER_OFFICIAL)
+SUGINAMI = reader('131156')
 
 
 def page(*labels: str) -> str:
