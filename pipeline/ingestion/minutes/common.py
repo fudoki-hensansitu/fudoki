@@ -112,8 +112,12 @@ def to_ascii_digits(text: str) -> str:
     return text.translate(str.maketrans('０１２３４５６７８９', '0123456789'))
 
 
+def reiwa(year: int) -> int:
+    return year - 2018
+
+
 def current_reiwa() -> int:
-    return date.today().year - 2018
+    return reiwa(date.today().year)
 
 
 def reiwa_date(text: str) -> str:

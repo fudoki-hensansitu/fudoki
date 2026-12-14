@@ -17,7 +17,6 @@
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。
   どの読み方で読むかと、話し手のルール・VOICES の印の意味は議会ごとに `jurisdictions/<自治体コード>.json` に宣言する（`readers.py` が読み込むときに検査する）。
-- DiscussNet（ssp.kaigiroku.net）は robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入るので取らない（新宿・墨田・渋谷・北・荒川・練馬・立川・青梅・昭島・小平・東大和・清瀬・武蔵村山・瑞穂・小笠原、2026-11-25 確認）。
 """
 from __future__ import annotations
 
@@ -27,7 +26,7 @@ from collections import Counter
 from pathlib import Path
 
 from ingestion.minutes import ledger
-from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable
+from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable, reiwa
 from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
 from serving.minutes_d1 import check_tables, member_statement, meeting_statements, read_speakers, read_state, speaker_statement, write
@@ -158,7 +157,7 @@ def main() -> int:
 
     ready = check_tables(d1, args.dry_run)
     state = read_state(d1, source.code, ready)
-    listed = source.list_ids(since - 2018)
+    listed = source.list_ids(reiwa(since))
     if args.reparse:
         return reparse(d1, source, state, args.dry_run, ready)
     for local_id in args.refetch:
