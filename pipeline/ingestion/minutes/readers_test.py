@@ -34,6 +34,7 @@ class ReaderTest(unittest.TestCase):
         self.rejects('131105', ISLAND | {'reader': 'kensakusystem', 'kensakusystem': {'tenant': 'meguro', 'host': 'x'}})
         self.rejects('133647', {'reader': 'kozushima'})
         self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'head_role': True}})
+        self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'head': 'false'}})
         self.rejects('133621', ISLAND)
 
 
