@@ -6,6 +6,7 @@ on:
       - '**.py'
       - packages/**
       - apps/api/migrations/**
+      - apps/api/migrations-assembly/**
       - package.json
       - bun.lock
       - bunfig.toml

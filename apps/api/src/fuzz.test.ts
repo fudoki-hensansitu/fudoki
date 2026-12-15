@@ -124,7 +124,7 @@ describe('handler の fuzz', () => {
       if (!parsed.success) continue
       ran++
       try {
-        await search.run({ db }, parsed.data)
+        await search.run({ db, assembly: db }, parsed.data)
       } catch (e) {
         if (!(e instanceof ApiError)) throw new Error(`想定外の例外 ${String(e)} / 入力: ${JSON.stringify(parsed.data)}`)
       }

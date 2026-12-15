@@ -21,8 +21,16 @@ class SqliteStatement implements Statement {
 }
 
 export function testDb(): { db: Db; sqlite: Database } {
+  return migrated('../migrations/')
+}
+
+export function testAssemblyDb(): { db: Db; sqlite: Database } {
+  return migrated('../migrations-assembly/')
+}
+
+function migrated(dir: string): { db: Db; sqlite: Database } {
   const sqlite = new Database(':memory:')
-  const migrations = new URL('../migrations/', import.meta.url)
+  const migrations = new URL(dir, import.meta.url)
   for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'))
   const db: Db = {
     prepare: (sql) => new SqliteStatement(sqlite, sql),

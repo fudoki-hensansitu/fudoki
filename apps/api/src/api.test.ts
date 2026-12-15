@@ -615,7 +615,7 @@ describe('operation の応答は output の schema に合う', () => {
 
   const run = (name: string, input: unknown) => {
     const op = operations.find((o) => o.name === name)!
-    return op.run({ db }, op.input.parse(input) as never)
+    return op.run({ db, assembly: db }, op.input.parse(input) as never)
   }
   const parse = (name: string, out: unknown) => {
     const result = operations.find((o) => o.name === name)!.output.safeParse(out)

@@ -10,12 +10,13 @@ def migrated():
     import sqlite3
 
     con = sqlite3.connect(':memory:')
-    for path in sorted(MIGRATIONS.glob('*.sql')):
-        con.executescript(path.read_text(encoding='utf-8'))
+    for migrations in MIGRATIONS:
+        for path in sorted(migrations.glob('*.sql')):
+            con.executescript(path.read_text(encoding='utf-8'))
     return con
 
 
-MIGRATIONS = contract.PIPELINE.parent / 'apps/api/migrations'
+MIGRATIONS = [contract.PIPELINE.parent / 'apps/api' / d for d in ('migrations', 'migrations-assembly')]
 
 
 class ContractTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 # 議会の会議録
 
-議会の会議録を会議と発言の単位に切り、D1 の `assembly_*` に差分で書く。入口は `minutes:ingest`（`pipeline/ingestion/minutes/`）。
+議会の会議録を会議と発言の単位に切り、会議録の D1（fudoki-assembly）の `assembly_*` に差分で書く。入口は `minutes:ingest`（`pipeline/ingestion/minutes/`）。
 
 ## 持つもの
 

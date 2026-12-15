@@ -63,7 +63,7 @@ export async function listMeetingRows(ctx: Ctx, f: MeetingFilter): Promise<{ mee
   if (f.held_on_from) conds.push('"held_on" >= ?'), params.push(f.held_on_from)
   if (f.held_on_to) conds.push('"held_on" <= ?'), params.push(f.held_on_to)
   if (f.kind) conds.push('"kind" = ?'), params.push(f.kind)
-  const r = await ctx.db
+  const r = await ctx.assembly
     .prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE ${conds.join(' AND ')} ORDER BY "held_on" DESC, "meeting_id" LIMIT ? OFFSET ?`)
     .bind(...params, f.page_size + 1, offset)
     .all<PublicMeetingRow>()
@@ -72,11 +72,11 @@ export async function listMeetingRows(ctx: Ctx, f: MeetingFilter): Promise<{ mee
 }
 
 export async function getMeetingRow(ctx: Ctx, meetingId: string): Promise<PublicMeetingRow | null> {
-  return ctx.db.prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE "meeting_id" = ?`).bind(meetingId).first<PublicMeetingRow>()
+  return ctx.assembly.prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE "meeting_id" = ?`).bind(meetingId).first<PublicMeetingRow>()
 }
 
 export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: number, limit: number): Promise<PublicSpeech[]> {
-  const r = await ctx.db
+  const r = await ctx.assembly
     .prepare(`SELECT ${SPEECH_SELECT_LIST} FROM ${SPEECH_TABLE} WHERE "meeting_id" = ? AND "seq" >= ? ORDER BY "seq" LIMIT ?`)
     .bind(meetingId, fromSeq, limit)
     .all<PublicSpeech>()
@@ -86,7 +86,7 @@ export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: numbe
 export async function listMemberRows(ctx: Ctx, jurisdictionCode: string, pageSize: number, pageToken?: string): Promise<{ members: MemberRow[]; next_page_token: string | null }> {
   const parts = [jurisdictionCode]
   const offset = await decodeToken(pageToken, parts)
-  const r = await ctx.db
+  const r = await ctx.assembly
     .prepare(`SELECT "name", "surname", "given" FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "name" LIMIT ? OFFSET ?`)
     .bind(jurisdictionCode, pageSize + 1, offset)
     .all<MemberRow>()
