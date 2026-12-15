@@ -16,36 +16,30 @@ MEMBER = 'assembly_member'
 MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'surname', 'given')
 COLUMNS = {MEETING: Meeting.COLUMNS, SPEECH: Speech.COLUMNS, MEMBER: MEMBER_COLUMNS}
 
-SPEAKER_COLUMNS = ('speaker_role', 'speaker_name')
+LOCAL_DATABASE_ID = 'FUDOKI_ASSEMBLY_ID'
+MIGRATIONS = 'apps/api/migrations-assembly'
 
 
-def check_tables(d1: D1, dry_run: bool) -> bool:
+def check_tables(d1: D1) -> None:
     specs = contract.tables()
     results = d1.batch([{'sql': f'select "name" from pragma_table_info({literal(t)})'} for t in COLUMNS])
-    ready = True
     for (table, columns), result in zip(COLUMNS.items(), results):
         declared = tuple(c['name'] for c in specs[table]['columns'])
         if declared != columns:
             raise SystemExit(f'{table}: yml の列 {declared} と minutes_d1.py の列 {columns} が違う。両方を同じにする')
         got = tuple(r[0] for r in result['results']['rows'])
-        if got == declared:
-            continue
-        if dry_run and table == SPEECH and got == tuple(c for c in declared if c not in SPEAKER_COLUMNS):
-            print(f'{table} に役職と名前の列がまだ無い（migration 0008 が当たっていない）。入れ済みの役職と名前を空とみなして差分を出す', flush=True)
-            ready = False
-            continue
-        raise SystemExit(f'{table}: D1 の列 {got} が yml の列 {declared} と違う。当たっていない migration を'
-                         ' `cf d1 migrations apply <db> --dir apps/api/migrations`（手元は --local）で当ててから流し直す')
-    return ready
+        if got != declared:
+            raise SystemExit(f'{table}: D1 の列 {got} が yml の列 {declared} と違う。当たっていない migration を'
+                             f' `cf d1 migrations apply <db> --dir {MIGRATIONS}`（手元は --local）で当ててから流し直す')
 
 
 def meeting_range(code: str) -> str:
     return f'"meeting_id" >= {literal(code + ":")} and "meeting_id" < {literal(code + ";")}'
 
 
-def read_state(d1: D1, code: str, speakers: bool = True) -> State:
+def read_state(d1: D1, code: str) -> State:
     roles = (f'select distinct "speaker_role" from "{SPEECH}" where {meeting_range(code)}'
-             " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null") if speakers else 'select 1 where 0'
+             " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null")
     results = d1.batch([
         {'sql': f'select "meeting_id", "content_hash" from "{MEETING}" where "jurisdiction_code" = {literal(code)}'},
         {'sql': f'select "name", "surname", "given" from "{MEMBER}" where "jurisdiction_code" = {literal(code)}'},
@@ -61,8 +55,8 @@ def read_state(d1: D1, code: str, speakers: bool = True) -> State:
     return state
 
 
-def read_speakers(d1: D1, meeting_ids: list[str], speakers: bool = True) -> dict[str, list[tuple]]:
-    columns = '"speaker_role", "speaker_name"' if speakers else 'NULL, NULL'
+def read_speakers(d1: D1, meeting_ids: list[str]) -> dict[str, list[tuple]]:
+    columns = '"speaker_role", "speaker_name"'
     out: dict[str, list[tuple]] = {}
     for i in range(0, len(meeting_ids), READ_MEETINGS_PER_STATEMENT):
         chunk = ', '.join(literal(m) for m in meeting_ids[i:i + READ_MEETINGS_PER_STATEMENT])

@@ -170,7 +170,7 @@ export function createApp() {
     if (!on) {
       return c.json(errorBody('UNAVAILABLE', '提供を停止しています'), 503, { 'Cache-Control': 'no-store' })
     }
-    c.set('ctx', { db: c.env.DB })
+    c.set('ctx', { db: c.env.DB, assembly: c.env.ASSEMBLY_DB })
     await next()
   })
 

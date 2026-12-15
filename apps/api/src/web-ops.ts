@@ -70,7 +70,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   const parsed = target.input.safeParse(input)
   if (!parsed.success) return fail(400, 'INVALID_ARGUMENT', parsed.error.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; '))
   try {
-    return { ok: true, value: await (target.run as (ctx: Ctx, input: unknown) => Promise<unknown>)({ db: env.DB }, parsed.data) }
+    return { ok: true, value: await (target.run as (ctx: Ctx, input: unknown) => Promise<unknown>)({ db: env.DB, assembly: env.ASSEMBLY_DB }, parsed.data) }
   } catch (e) {
     if (e instanceof ApiError) return fail(e.status, e.code, e.message)
     console.error(e)
@@ -100,7 +100,7 @@ export async function callAssistantTool(env: Env, name: string, input: unknown):
   let suggestions: Suggestion[] = []
   if (def.suggests) {
     try {
-      suggestions = suggestionsFor(name, result.value, await jurisdictionNames({ db: env.DB }, result.value))
+      suggestions = suggestionsFor(name, result.value, await jurisdictionNames({ db: env.DB, assembly: env.ASSEMBLY_DB }, result.value))
     } catch (e) {
       console.error(e)
     }

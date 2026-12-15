@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createApp, tools } from './app'
-import { insertJurisdiction, testDb } from './testing'
+import { insertJurisdiction, testAssemblyDb, testDb } from './testing'
 import { assistantTools, callAssistantTool, callWebOp, WEB_OPS } from './web-ops'
 
 const rpcBody = async (res: Response) => {
@@ -12,7 +12,7 @@ const rpcBody = async (res: Response) => {
 const setup = () => {
   const { db, sqlite } = testDb()
   insertJurisdiction(sqlite, { jurisdiction_code: '131091', name: '品川区' })
-  return { env: { DB: db }, sqlite }
+  return { env: { DB: db, ASSEMBLY_DB: testAssemblyDb().db }, sqlite }
 }
 
 test('web の内部の口は、公開の MCP と同じ tool と get_jurisdiction を同じ入力で呼ぶ', async () => {

@@ -19,6 +19,7 @@ export default defineConfig({
     observability: { enabled: true, headSamplingRate: 0.1, traces: { enabled: true, headSamplingRate: 0.01 } },
     env: {
       DB: bindings.d1({ name: 'fudoki-api', id: 'b9b6f209-083e-45b3-a896-1014a17a15f9' }),
+      ASSEMBLY_DB: bindings.d1({ name: 'fudoki-assembly', id: 'FUDOKI_ASSEMBLY_ID' }),
       FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
     },
   },

@@ -1,7 +1,7 @@
 """議会の会議録を発言単位に切って、D1 に差分で書く（手元で人が流す。CI・Actions では回さない）。
 
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024             # ローカルの D1 に、まだ無い会議を足す
-    bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の D1 に、まだ無い会議を足す
+    bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の会議録の D1（fudoki-assembly）に、まだ無い会議を足す
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分と、台帳と D1 の食い違いだけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、区側の役職と名前の差だけ出す（--dry-run を外すと書く）
@@ -11,7 +11,7 @@
 - 本番の D1 に書いた会議は、会議録の URL（kensakusystem のセッションの Code= は外す）と content_hash を台帳 `source_selection/minutes/<自治体コード>.jsonl` に足す・書き換える。台帳の変更は PR にして残す。--reparse は台帳を触らない。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
-  表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
+  表は予算・決算の D1（fudoki-api）と分けた会議録の D1（fudoki-assembly）に置く。表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations-assembly` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
 - 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる。
 - 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`jurisdictions/<自治体コード>.json` の `speakers`、分け方は `speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
@@ -29,8 +29,8 @@ from ingestion.minutes import ledger
 from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable, reiwa
 from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
-from serving.minutes_d1 import check_tables, member_statement, meeting_statements, read_speakers, read_state, speaker_statement, write
-from serving.sync_d1 import D1, LOCAL_DATABASE_ID, LOCAL_PERSIST_TO
+from serving.minutes_d1 import LOCAL_DATABASE_ID, check_tables, member_statement, meeting_statements, read_speakers, read_state, speaker_statement, write
+from serving.sync_d1 import D1, LOCAL_PERSIST_TO
 
 PIPELINE = Path(__file__).resolve().parents[2]
 CACHE = PIPELINE / '.cache/assembly'
@@ -94,7 +94,7 @@ def show_roles(parsed: list[Parsed]) -> None:
         print(f'  {role}  {n} 件  例: {example[role]}')
 
 
-def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) -> int:
+def reparse(d1: D1, source, state: State, dry_run: bool) -> int:
     pages: list[tuple[str, str, bool]] = []
     gone: list[str] = []
     for i in sorted(state.meetings):
@@ -110,7 +110,7 @@ def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) 
     parsed, skipped = parse_all(source, pages, members)
     if not split_speakers(source, parsed, state.roles):
         return 1
-    current = read_speakers(d1, [m.meeting_id for _, m, _, _ in parsed], speakers)
+    current = read_speakers(d1, [m.meeting_id for _, m, _, _ in parsed])
     statements: list[str] = []
     differ: list[str] = []
     for local_id, meeting, speeches, _ in parsed:
@@ -137,7 +137,7 @@ def reparse(d1: D1, source, state: State, dry_run: bool, speakers: bool = True) 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     target = parser.add_mutually_exclusive_group(required=True)
-    target.add_argument('--database-id', help='D1 の database id（本番）')
+    target.add_argument('--database-id', help='会議録の D1（fudoki-assembly）の database id（本番）')
     target.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
     parser.add_argument('--jurisdiction', required=True, choices=CODES, help='自治体コード（131024 中央区など）')
@@ -155,11 +155,11 @@ def main() -> int:
     d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
     target_name = 'ローカルの D1' if args.local else '本番の D1'
 
-    ready = check_tables(d1, args.dry_run)
-    state = read_state(d1, source.code, ready)
+    check_tables(d1)
+    state = read_state(d1, source.code)
     listed = source.list_ids(reiwa(since))
     if args.reparse:
-        return reparse(d1, source, state, args.dry_run, ready)
+        return reparse(d1, source, state, args.dry_run)
     for local_id in args.refetch:
         if local_id not in state.meetings:
             parser.error(f'--refetch {local_id} は {target_name} にまだ入っていない。'

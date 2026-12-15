@@ -3,12 +3,13 @@ import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
 import { GetAssemblyMeetingOutput, ListAssemblyMeetingsOutput, ListAssemblyMembersOutput } from './assembly/usecase'
 import type { Db } from './shared/repository/db'
-import { testDb } from './testing'
+import { testAssemblyDb, testDb } from './testing'
 
 let db: Db
+let assembly: Db
 let sqlite: Database
 const app = createApp()
-const get = (path: string) => app.request(path, {}, { DB: db })
+const get = (path: string) => app.request(path, {}, { DB: db, ASSEMBLY_DB: assembly })
 const insert = (table: string, row: Record<string, string | number | null>) => {
   const keys = Object.keys(row)
   sqlite.query(`INSERT INTO ${table} (${keys.map((k) => `"${k}"`).join(', ')}) VALUES (${keys.map(() => '?').join(', ')})`).run(...Object.values(row))
@@ -16,7 +17,8 @@ const insert = (table: string, row: Record<string, string | number | null>) => {
 const C = '131024'
 
 beforeEach(() => {
-  ;({ db, sqlite } = testDb())
+  db = testDb().db
+  ;({ db: assembly, sqlite } = testAssemblyDb())
   for (const [id, heldOn, kind] of [['a', '2025-06-10', 'plenary'], ['b', '2025-10-01', 'settlement'], ['c', '2026-03-05', 'budget']] as const)
     insert('assembly_meeting', { meeting_id: `${C}:${id}`, jurisdiction_code: C, title: `会議 ${id}`, kind, body_name: '本会議', held_on: heldOn, source_url: `https://example.test/${id}`, agenda: '', content_hash: 'h' })
   insert('assembly_meeting', { meeting_id: '131016:x', jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })

@@ -71,12 +71,12 @@ describe('事業評価の数（web だけの count_evaluation_sheets）', () => 
       department: null, division: null, budget_yen: 1, settled_yen: 1, grade_label: null, direction: null, direction_code: null, kan_code: null, kou_code: null, moku_code: null, initial_expenditure_subject_id: null, settlement_expenditure_subject_id: null,
     })
     const year = { min: 2024, max: 2024 }
-    const all = await callWebOp({ DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { jurisdiction_code: { eq: ['131091'] } } })
+    const all = await callWebOp({ DB: db, ASSEMBLY_DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { jurisdiction_code: { eq: ['131091'] } } })
     const counts = all.ok ? (all.value as SheetCountOutput).counts.map((c) => [c.outlook?.code ?? null, c.outlook?.grade ?? null, c.size]) : null
     expect(counts).toEqual([[null, null, 1], ['expand', 'A', 1], ['improve', 'C', 1], ['keep', 'B', 1]])
-    const some = await callWebOp({ DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { name: { contains: '子ども' }, direction_code: { eq: ['expand', 'keep'] } } })
+    const some = await callWebOp({ DB: db, ASSEMBLY_DB: db }, 'count_evaluation_sheets', { fiscal_year: year, where: { name: { contains: '子ども' }, direction_code: { eq: ['expand', 'keep'] } } })
     expect(some.ok && (some.value as SheetCountOutput).counts.map((c) => c.size)).toEqual([1, 1])
-    expect(await callWebOp({ DB: db }, 'count_evaluation_sheets', { where: {} })).toMatchObject({ ok: false, status: 400 })
+    expect(await callWebOp({ DB: db, ASSEMBLY_DB: db }, 'count_evaluation_sheets', { where: {} })).toMatchObject({ ok: false, status: 400 })
   })
 })
 
@@ -126,7 +126,7 @@ describe('事業', () => {
     expect((await years({ initial_cofog_code: { eq: ['10'] } })).project_years).toEqual([])
     const sheets = SheetSearchOutput.parse(await (await post('/v1/evaluations/sheets:search', { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })).json())
     expect(sheets.sheets.map((s) => s.sheet_id)).toEqual([H('1')])
-    const counted = await callWebOp({ DB: db }, 'count_evaluation_sheets', { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })
+    const counted = await callWebOp({ DB: db, ASSEMBLY_DB: db }, 'count_evaluation_sheets', { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })
     expect(counted.ok ? (counted.value as SheetCountOutput).counts.map((c) => [c.outlook?.code, c.size]) : null).toEqual([['keep', 1]])
   })
 

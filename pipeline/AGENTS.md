@@ -11,7 +11,7 @@
 | `ingestion/generic/` | 自治体の書式を書かない汎用の変換器。固定した読み方は管理 JSON の `options.workflow`、選べる実装は `patterns/` |
 | `ingestion/lib/` | 共通処理。木の検査・網羅の検査・OCR の入口（`scan_ocr.py`、[説明](ingestion/lib/scan_ocr.md)）・PDF の表の組み立て（`pdf_table.py`、[説明](ingestion/lib/pdf_table.md)） |
 | `ingestion/project/` | 事業評価の評価シートの取り込みと、事業・評価シートのつなぎの規則。様式ごとの読み方は `layouts/`、工程ごとのパターンは `sheet/` |
-| `ingestion/minutes/` | 議会の会議録の取り込み（`ingest.py`、読み方は会議録のシステムごとの module、どの読み方で読むかと話し手のルールは議会ごとの宣言 `jurisdictions/<自治体コード>.json`）。議会のサイトから手元で取り、発言に切って D1 の `assembly_*` に差分で書く（D1 を読み書きするのは `serving/minutes_d1.py`）。区側の役職と名前は議会ごとに宣言した印字のルール（宣言の `speakers`、分け方は `speakers.py`）で分け、当たらない印字があれば止まる |
+| `ingestion/minutes/` | 議会の会議録の取り込み（`ingest.py`、読み方は会議録のシステムごとの module、どの読み方で読むかと話し手のルールは議会ごとの宣言 `jurisdictions/<自治体コード>.json`）。議会のサイトから手元で取り、発言に切って会議録の D1（fudoki-assembly、予算・決算の fudoki-api とは別）の `assembly_*` に差分で書く（D1 を読み書きするのは `serving/minutes_d1.py`）。区側の役職と名前は議会ごとに宣言した印字のルール（宣言の `speakers`、分け方は `speakers.py`）で分け、当たらない印字があれば止まる |
 | `shared/` | 取り込みと dbt を横断する辞書。取り込みは直接読み、dbt は seed として読む |
 | `dbt/` | 入力準備（`scripts/`）、staging・intermediate・marts、seeds、検査（`tests/`） |
 | `serving/` | marts を D1 へ写す同期（`sync_d1.py`）、会議録を D1 に書く部品（`minutes_d1.py`）、表の契約を dbt の yml から読む部品（`contract.py`）、配信の入口（`publish.py`）、Queria への配布 |
@@ -75,6 +75,6 @@ script はこの package の `package.json` が持つ。使い方は各 script �
 ### 配信
 
 - marts の表を同名・同列のまま D1 に写す。表名は集約の名前で始める
-- 同期は変わった行だけを書く。D1 に書くのは `serving/sync_d1.py` だけで、同時に2つ流さない。例外は会議録の `serving/minutes_d1.py` で、`ingestion/minutes/ingest.py` から手元で流し、`assembly_*` の表だけを書く（表は migration が作る）。D1 の表と索引の形は `apps/api/migrations` が決め、同期は表を作らない・作り直さない。marts の列を変えるときは migration も足す。同期の写しの印を置く `sync_state` は `sync_d1.py` が自分で作る
+- 同期は変わった行だけを書く。D1 に書くのは `serving/sync_d1.py` だけで、同時に2つ流さない。例外は会議録の `serving/minutes_d1.py` で、`ingestion/minutes/ingest.py` から手元で流し、会議録の D1 の `assembly_*` の表だけを書く（表は `apps/api/migrations-assembly` が作る）。D1 の表と索引の形は `apps/api/migrations` が決め、同期は表を作らない・作り直さない。marts の列を変えるときは migration も足す。同期の写しの印を置く `sync_state` は `sync_d1.py` が自分で作る
 - main への merge で `sync-d1.yml` が変わった範囲を build し、本番 D1 へ写す（入口は `publish`）。取り込みの PR では R2 にも本番にも手で書かない
 - Queria の公開データセットには、Queria 用の marts（`marts/queria/`）を同名・同列のまま写す。Queria の規約に合わせた形はこの marts で作り、写す側では変えない。手順は `.agents/skills/pipeline/references/queria.md`
