@@ -312,6 +312,11 @@
       "ocdId": "ocd-division/country:jp/prefecture:09/city:092037",
       "slug": "tochigi"
     },
+    "092088": {
+      "name": "小山市",
+      "ocdId": "ocd-division/country:jp/prefecture:09/city:092088",
+      "slug": "oyama"
+    },
     "092096": {
       "name": "真岡市",
       "ocdId": "ocd-division/country:jp/prefecture:09/city:092096",
