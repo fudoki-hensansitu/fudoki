@@ -1,0 +1,21 @@
+[
+  {
+    "workflow": {
+      "page": "^\\(1\\)実施計画決算",
+      "fields": [
+        "^事業名 (?P<name>.+)$",
+        "^(?P<division>\\S+)\\n[^\\n]*部名 (?P<department>\\S+) 課名 係名 [^\\n]*\\n(?P<division_more>\\S+)$",
+        "部名 (?P<department>\\S+) 課名 (?P<division>(?!係名 )\\S+)",
+        "^予算科目 款 ?(?P<kan>\\S+) 項 ?(?P<kou>\\S+) 目 ?(?P<moku>\\S+) 大事業 ?(?P<jigyo>\\S+)$",
+        "予算現額\\(千円\\) (?P<budget>[\\d,]+)",
+        "^合計 (?P<settled>[\\d,]+)$",
+        "二次評価 (?P<grade>[SABCD] \\S+?である。)"
+      ],
+      "unit": {
+        "budget": "千円",
+        "settled": "円"
+      }
+    },
+    "note": "1頁1枚（実施計画事業の決算）。金額は予算現額（千円）と支出済額の合計（円）。区分は二次評価"
+  }
+]

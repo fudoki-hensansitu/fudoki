@@ -21,8 +21,9 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(scope(
             'pipeline/ingestion/fiscal/jurisdictions/131016/2024/settlement/expenditure.json',
             'pipeline/source_selection/132098.json',
+            'pipeline/ingestion/project/jurisdictions/132021.json',
             'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv',
-        ), {'mode': 'jurisdictions', 'jurisdictions': ['131016', '132098']})
+        ), {'mode': 'jurisdictions', 'jurisdictions': ['131016', '132021', '132098']})
 
     def test_seed_without_jurisdiction_column_is_full(self):
         self.assertEqual(scope('pipeline/dbt/seeds/cofog/cofog_master.csv')['mode'], 'full')
@@ -34,7 +35,6 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/ingestion/fiscal/manifest.py',
             'pipeline/ingestion/lib/node_tables.py',
             'pipeline/ingestion/lib/ocr_variant_chars.json',
-            'pipeline/ingestion/project/origins.json',
             'pipeline/serving/sync_d1.py',
             'packages/jurisdictions/src/index.ts',
             'uv.lock',

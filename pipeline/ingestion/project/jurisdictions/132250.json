@@ -1,0 +1,15 @@
+[
+  {
+    "workflow": {
+      "page": "地方公会計制度を活用した事務事業評価票",
+      "fields": [
+        "^No \\d+ 事業名 (?P<name>.+?) 部・課 (?P<department>\\S+?部)(?P<division>\\S+)$",
+        "^No \\d+ 事業名 (?P<name>.+?) 部・課 (?P<division>\\S+)$",
+        "^No \\d+ 予算書上の事業名 (?P<name>.+)$",
+        "^予算科目 款 (?P<kan_code>\\d+) (?P<kan>\\S+) 項 (?P<kou_code>\\d+) (?P<kou>\\S+) 目 (?P<moku_code>\\d+) (?P<moku>\\S+) 事業 (?P<jigyo_code>\\d+) (?P<jigyo>\\S+)",
+        "担当課 (?P<department>\\S+) (?P<division>\\S+)$"
+      ]
+    },
+    "note": "地方公会計制度を活用した事務事業評価票（1事業1〜2頁）。財務は発生主義の行政コストなので金額は読まない。評価は委員会のコメントで区分が無い"
+  }
+]

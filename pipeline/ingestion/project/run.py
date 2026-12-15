@@ -12,7 +12,7 @@ from ingestion.paths import CACHE, PIPELINE
 from ingestion.project import sheet
 
 HERE = Path(__file__).parent
-ORIGINS = HERE / 'origins.json'
+JURISDICTIONS = HERE / 'jurisdictions'
 SELECTIONS = HERE.parents[1] / 'source_selection'
 READINGS = CACHE / 'project'
 PAGE_TEXTS = CACHE / 'source-page-text'
@@ -20,8 +20,13 @@ BBOX_CODE = [PIPELINE / 'ingestion/generic/page_words.py', PIPELINE / 'ingestion
 PAGE_TEXT_CODE = [*BBOX_CODE, PIPELINE / 'source_text/layout.py']
 
 
+def declaration(jurisdiction: str) -> Path:
+    return JURISDICTIONS / f'{jurisdiction}.json'
+
+
 def origins() -> dict:
-    return json.loads(ORIGINS.read_text(encoding='utf-8'))
+    return {'sheets': [{'jurisdiction': path.stem, **entry} for path in sorted(JURISDICTIONS.glob('*.json'))
+                       for entry in json.loads(path.read_text(encoding='utf-8'))]}
 
 
 def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[dict]:

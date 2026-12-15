@@ -106,9 +106,9 @@ def main() -> None:
     parser.add_argument('jurisdiction')
     parser.add_argument('--save', action='store_true', help='固定した観測を R2 に置く')
     args = parser.parse_args()
-    origins_path = run.HERE / 'origins.json'
-    declared = json.loads(origins_path.read_text(encoding='utf-8'))
-    entries = [e for e in declared['sheets'] if e['jurisdiction'] == args.jurisdiction and 'ocr' in e]
+    path = run.declaration(args.jurisdiction)
+    declared = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    entries = [{'jurisdiction': args.jurisdiction, **e} for e in declared if 'ocr' in e]
     if not entries:
         raise SystemExit(f'{args.jurisdiction}: 宣言に ocr が無い')
     for entry in entries:
@@ -133,21 +133,20 @@ def main() -> None:
             path.with_name(f'{sha}.run.json').write_text(json.dumps(record, ensure_ascii=False, indent=1) + '\n')
             observations[sha] = pin = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
             print(f'{origin["fiscal_year"]} {sha[:12]}: {len(json.loads(data)["pages"])} 頁を読んだ', file=sys.stderr)
-            pin_declaration(origins_path, entry, sha, pin)
+            pin_declaration(path, entry, sha, pin)
 
 
-def pin_declaration(origins_path: Path, entry: dict, sha: str, pin: dict) -> None:
+def pin_declaration(path: Path, entry: dict, sha: str, pin: dict) -> None:
     import fcntl
 
     with open(OBJECTS.parent / 'project-ocr.lock', 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        declared = json.loads(origins_path.read_text(encoding='utf-8'))
-        target = next(e for e in declared['sheets'] if e['jurisdiction'] == entry['jurisdiction']
-                      and e.get('years') == entry.get('years') and 'ocr' in e)
+        declared = json.loads(path.read_text(encoding='utf-8'))
+        target = next(e for e in declared if e.get('years') == entry.get('years') and 'ocr' in e)
         target['ocr'].setdefault('observations', {})[sha] = pin
-        temporary = origins_path.with_name(f'.{origins_path.name}.tmp')
+        temporary = path.with_name(f'.{path.name}.tmp')
         temporary.write_text(json.dumps(declared, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        os.replace(temporary, origins_path)
+        os.replace(temporary, path)
 
 
 if __name__ == '__main__':
