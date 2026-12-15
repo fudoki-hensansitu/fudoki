@@ -37,7 +37,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - working-directory: apps/api
-        run: ./node_modules/.bin/cf d1 migrations apply FUDOKI_ASSEMBLY_ID --dir migrations-assembly
+        run: ./node_modules/.bin/cf d1 migrations apply b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea --dir migrations-assembly
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

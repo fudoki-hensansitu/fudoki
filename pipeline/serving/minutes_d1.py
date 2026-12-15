@@ -16,7 +16,7 @@ MEMBER = 'assembly_member'
 MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'surname', 'given')
 COLUMNS = {MEETING: Meeting.COLUMNS, SPEECH: Speech.COLUMNS, MEMBER: MEMBER_COLUMNS}
 
-LOCAL_DATABASE_ID = 'FUDOKI_ASSEMBLY_ID'
+LOCAL_DATABASE_ID = 'b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea'
 MIGRATIONS = 'apps/api/migrations-assembly'
 
 
