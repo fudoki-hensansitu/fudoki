@@ -21,7 +21,7 @@
     "@cloudflare/config": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
     "@modelcontextprotocol/client": "2.4.0",
-    "@modelcontextprotocol/inspector": "2.17.0",
+    "@modelcontextprotocol/inspector": "2.18.0",
     "@types/bun": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
@@ -29,7 +29,7 @@
     "yaml": "2.9.1"
   },
   "dependencies": {
-    "@hono/zod-openapi": "1.6.3",
+    "@hono/zod-openapi": "1.6.4",
     "@modelcontextprotocol/server": "2.4.0",
     "hono": "catalog:",
     "zod": "catalog:"
