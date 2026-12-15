@@ -7,7 +7,20 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      bun:
+      development:
+        dependency-type: development
+      catalog-development:
+        patterns:
+          - '@cloudflare/config'
+          - '@cloudflare/vite-plugin'
+          - '@types/*'
+          - cf
+          - oxlint
+          - shadcn
+          - typescript
+          - vite
+      production:
+        dependency-type: production
         update-types: [minor, patch]
   - package-ecosystem: uv
     directory: /
@@ -16,7 +29,10 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      uv:
+      development:
+        dependency-type: development
+      production:
+        dependency-type: production
         update-types: [minor, patch]
     ignore:
       - dependency-name: 'fudoki-pipeline*'
@@ -27,5 +43,5 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      github-actions:
+      production:
         update-types: [minor, patch]
