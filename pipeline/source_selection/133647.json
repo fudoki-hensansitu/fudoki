@@ -1035,5 +1035,12 @@
       "archive": null,
       "reason": "神津島村の評価資料を探した。ブラウザで描画して確認した頁: https://www.vill.kouzushima.tokyo.jp/busyo/kikakuzaisei/（企画財政課）。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・総合計画 進捗 評価など）でも、事業ごとの目標・実績・評価・課題を載せる事務事業評価・施策評価・行政評価の公表は出ず、教育委員会の点検・評価（選ばない対象）、社会資本総合整備計画の事後評価、総合計画・個別計画の本体、事務報告書（活動報告）のみ。確認日：2026-10-23（UTC）。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "selected",
+    "url": "https://www.vill.kouzushima.tokyo.jp/busyo/gikai/",
+    "since": 2024,
+    "inspected_at": "2026-11-27T02:57:19Z",
+    "reason": "会議録を文字の読める PDF で出している（2026-11-27 確認、#1124）"
+  }
 }

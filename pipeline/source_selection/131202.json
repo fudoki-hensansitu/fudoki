@@ -2292,5 +2292,11 @@
       "archive": null,
       "reason": "練馬区の評価資料を探した。主要事業成果報告書（R6syuyoujigyou.pdf・R5syuyoujigyou.pdf、従前の調査で確認）は事業ごとの概要と経費の執行状況（予算額・執行額・不用額・執行率）のみで評価・今後の方向の欄が無い。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・事業評価シート）では、令和の事務事業評価・施策評価の公表は出ず、平成21〜25年度の行政評価委員会の旧資料と会議録のみ（行政評価委員会の頁 https://www.city.nerima.tokyo.jp/kusei/kaigi/kaigiroku/gyouseiunei/gyouseihyouka/index.html は検索結果で確認）。一方、ブラウザで描画した第2次みどりの風吹くまちビジョン アクションプラン［年度別取組計画］の進捗状況の頁（https://www.city.nerima.tokyo.jp/kusei/sougoukeikaku/sougoukeikaugaiyou/vision2/dai2jikpiap.html）にある令和5年度末の進捗状況（R05_kpi_ap.pdf、60頁）は、基本目標・計画ごとの取組について目標値・令和4年度末と令和5年度末の実績・目標値に対する進捗状況（A など）・備考を載せる。取組単位で決算額・課題・今後の方向の欄が無く、事業の支出と結びつかないため選ばない（課題・今後の方向の欄が無く、評価資料の条件を満たさない）。確認日：2026-10-23（UTC）。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/nerima",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

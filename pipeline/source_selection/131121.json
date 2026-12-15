@@ -2732,5 +2732,12 @@
       },
       "reason": "令和5年度決算の主要事業の説明（46頁、作成2024-08-27）。世田谷区未来つながるプランの施策を対象に、成果指標（全77指標）の達成状況と要因分析、事業ごとの取組・実績、予算現額・決算額、今後の政策展開を載せる。文字として読める。予算の執行実績・目次は評価の本体ではないため含めない。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "selected",
+    "url": "https://kugi.city.setagaya.tokyo.jp/voices/CGI/voiweb.exe",
+    "since": 2024,
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "VOICES。robots.txt が会議録の CGI を禁じていない（2026-11-25 確認、#1115）"
+  }
 }

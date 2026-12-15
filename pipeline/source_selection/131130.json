@@ -2141,5 +2141,11 @@
       },
       "reason": "令和5年度決算の主要な施策の成果に関する報告書（令和5年）。2頁目に「令和５年度決算に係る主要な施策の成果について、報告書を提出します」とあり、事業ごとに目的・概要、令和5年度実施内容、決算額、成果目標・実績（指標の目標値・実績値・達成率）、課題・今後の方向性を1事業1頁で載せる。実績は令和5年度。文字として読める。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/shibuya",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

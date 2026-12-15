@@ -3117,5 +3117,11 @@
       },
       "reason": "令和6年度に評価した行政評価報告書（262頁、令和7年3月）。内部評価・外部評価の総括、評価結果（今後の方向性）の一覧、令和5年度に実施した事業の行政評価調書（目的・実績・評価・課題・方向性）を載せる。文字として読める。部署別の評価調書と同じ内容を1本にまとめた報告書を代表にした。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/musashimurayama",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

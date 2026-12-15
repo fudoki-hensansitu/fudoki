@@ -2060,5 +2060,11 @@
       "archive": null,
       "reason": "ブラウザで描画した主要施策の成果の頁（https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/kihonkeikaku/past/plan_seika/index.html）に「事業内容と決算額を合わせて、分野ごとに取りまとめています」とある。令和5年度主要施策の成果（r5aramashi.pdf など、従前の調査で確認）は事業の取組内容と決算額・実績件数が中心で、目標・評価・課題・方向の欄が無いため選ばない。総合計画推進プロジェクト（行政評価等）の頁（https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/kihonkeikaku/shin_kihonkeikaku/suishin_project/index.html）は行政評価（施策評価・事務事業評価）の運用手引き（manual.pdf）のみで、評価結果の掲載は無い。予算編成過程及び事業レビュー結果の公表の頁（https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r06-hennseikatei.html）は予算案の付属資料の案内、令和7年度事業見直し（R7jigyouminaoshi.pdf、48頁）は見直し対象46事業のみで、いずれも全体を覆う評価資料ではない。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・主要施策の成果・事業評価 令和6年度）でも他の評価資料は出ない。確認日：2026-10-23（UTC）。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": null,
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "VOICES。robots.txt が会議録の CGI（/voices/cgi/・/voices2/cgi/）を禁じていて、会議録はその CGI からしか出ない（2026-11-25 確認、#1115）"
+  }
 }

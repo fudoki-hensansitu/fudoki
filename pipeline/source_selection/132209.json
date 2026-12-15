@@ -3666,5 +3666,11 @@
       },
       "reason": "令和5年度に実施した事業を評価した東大和市のリアルタイム事務事業評価調書16冊。調書に「C）R5年度の実績」「D）分析（令和5年度の実績を踏まえて）」「R5予算額及び決算額」とあり、最新の実績は令和5年度。事業目的・概要、過去の成果、事業コスト、課題、主管課の意向、評価会議の意見、実績と要因、予算反映状況を載せる。文字として読める。施策評価シート（施策単位）は事業単位の細かい調書を代表にしたため含めない。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/higashiyamato",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

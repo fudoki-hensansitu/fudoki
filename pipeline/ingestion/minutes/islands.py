@@ -98,7 +98,7 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
 
 def listed[T](urls: dict[str, T], local_id: str) -> T:
     if local_id not in urls:
-        raise Unreadable(f'{local_id}: 議会のサイトの一覧に無い（--from が会議の年を含むこと）')
+        raise Unreadable(f'{local_id}: 議会のサイトの一覧に無い（minutes_selection の since が会議の年を含むこと）')
     return urls[local_id]
 
 

@@ -5386,5 +5386,11 @@
       },
       "reason": "令和5年度に実施した事業を評価した令和6年度の清瀬市行政評価。施策評価シートは「評価対象年度（令和5年度）」と明記し、事業ごとに「令和5年度決算額」と施策の方向性、課題・方向性を載せる。外部評価市民アンケート報告を合わせて選定。文字として読める。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/kiyose",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }

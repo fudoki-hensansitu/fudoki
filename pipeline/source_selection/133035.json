@@ -5611,5 +5611,11 @@
       "archive": null,
       "reason": "選ばない。2023年度（令和5年度）の評価は、2024年度に選んだ施策分野評価シート35冊（https://www.town.mizuho.tokyo.jp/tyosei/002/001/002/p009025.html、更新日2026-02-26）の令和5年度の列（施策数値指標の実績、予算額・決算額）と重点施策の令和5年度の進捗状況・評価にも載っている。ただし同じ35ファイルは令和3〜6年度を1冊に持つ最新版1組だけの公開で、令和5年度版は別に公開されていない。各頁に令和3〜6年度の列が並ぶ作りで、頁の範囲で令和5年度分だけを分けられない。同じファイルは2024年度に選んだので2023年度には選ばない。令和5年度の実績・決算額・評価は2024年度の選定の資料で引ける。行政評価の頁（https://www.town.mizuho.tokyo.jp/tyosei/004/index.html）は行政評価委員会の資料のみ。事務報告書は活動報告。確認日：2026-10-23（UTC）。"
     }
-  ]
+  ],
+  "minutes_selection": {
+    "status": "excluded",
+    "url": "https://ssp.kaigiroku.net/tenant/mizuho",
+    "inspected_at": "2026-11-25T16:20:36Z",
+    "reason": "DiscussNet（ssp.kaigiroku.net）。robots.txt が /tenant/ 以外を禁じ、会議録を返す API（/dnp/search/）も禁止に入る（2026-11-25 確認）"
+  }
 }
