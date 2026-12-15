@@ -75,6 +75,6 @@ script はこの package の `package.json` が持つ。使い方は各 script �
 ### 配信
 
 - marts の表を同名・同列のまま D1 に写す。表名は集約の名前で始める
-- 同期は変わった行だけを書く。D1 に書くのは `serving/sync_d1.py` だけで、同時に2つ流さない。例外は会議録の `serving/minutes_d1.py` で、`ingestion/minutes/ingest.py` から手元で流し、会議録の D1 の `assembly_*` の表だけを書く（表は `apps/api/migrations-assembly` が作る）。D1 の表と索引の形は `apps/api/migrations` が決め、同期は表を作らない・作り直さない。marts の列を変えるときは migration も足す。同期の写しの印を置く `sync_state` は `sync_d1.py` が自分で作る
+- 同期は変わった行だけを書く。D1 に書くのは `serving/sync_d1.py` だけで、同時に2つ流さない。例外は会議録の `serving/minutes_d1.py` で、`ingestion/minutes/ingest.py` から手元で流し、会議録の D1 の `assembly_*` の表だけを書く。D1 の表と索引の形は、予算・決算は `apps/api/migrations`、会議録は `apps/api/migrations-assembly` が決め、同期は表を作らない・作り直さない。marts の列を変えるときは migration も足す。同期の写しの印を置く `sync_state` は `sync_d1.py` が自分で作る
 - main への merge で `sync-d1.yml` が変わった範囲を build し、本番 D1 へ写す（入口は `publish`）。取り込みの PR では R2 にも本番にも手で書かない
 - Queria の公開データセットには、Queria 用の marts（`marts/queria/`）を同名・同列のまま写す。Queria の規約に合わせた形はこの marts で作り、写す側では変えない。手順は `.agents/skills/pipeline/references/queria.md`
