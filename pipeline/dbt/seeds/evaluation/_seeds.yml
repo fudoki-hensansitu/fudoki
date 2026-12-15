@@ -26,3 +26,16 @@ seeds:
           - accepted_values:
               arguments:
                 values: ['seed', 'none']
+  - name: evaluation_settled_exception
+    meta:
+      role: judgment
+    description: |
+      評価シートの決算額が事業の決算の内訳と合わなくても止めない自治体・年度。**風土記の判断**。
+      tests/evaluation_settled_matched.sql は、比べられる事業が20以上ある自治体・年度で、シートの決算額の計と
+      事業の決算の内訳が千円の丸め内で合う事業が7割を切ると止まる。読み方を直せない理由（シートの金額が事業の一部、など）が
+      わかったときだけ行を置き、理由を reason に書く。合うようになった行は残すと止まる。
+    config:
+      column_types:
+        jurisdiction_code: varchar
+        fiscal_year: integer
+        reason: varchar

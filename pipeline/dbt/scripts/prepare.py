@@ -325,7 +325,7 @@ def main() -> None:
     if args.build:
         subprocess.run(['dbt', 'build', '--full-refresh', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
                         '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
-                        'cofog_master', '+marts.evaluation', '+marts.project', '+marts.source',
+                        'cofog_master', 'evaluation_settled_exception', '+marts.evaluation', '+marts.project', '+marts.source',
                         *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
                        cwd=DBT, stdout=sys.stderr, check=True)
         result['dbt_build'] = 'passed'
