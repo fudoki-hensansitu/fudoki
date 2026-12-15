@@ -9,4 +9,3 @@ fudoki:
         - module: staging
       settings:
         memory_limit: "{{ env_var('FUDOKI_DUCKDB_MEMORY_LIMIT', '4GB') }}"
-        threads: 1
