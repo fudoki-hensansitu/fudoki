@@ -22,6 +22,9 @@ updates:
       production:
         dependency-type: production
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: hono
+        update-types: [version-update:semver-major]
   - package-ecosystem: uv
     directory: /
     schedule:
