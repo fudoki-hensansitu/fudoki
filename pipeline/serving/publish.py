@@ -8,7 +8,7 @@
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
-- 取り込みの宣言・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行だけが変わった → その自治体だけ
+- 取り込みの宣言（評価シートの読み方を含む）・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行だけが変わった → その自治体だけ
   （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない）
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
 - 取り込みのコードのうち build が import しないもの（変換器・保存の検査・refresh）と変換器の宣言 → 見ない。
@@ -59,6 +59,7 @@ CONVERTER_DATA = (
 JURISDICTION_PATHS = (
     re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/(\d{6})/\d{4}/.+\.json$'),
     re.compile(r'^pipeline/source_selection/(\d{6})\.json$'),
+    re.compile(r'^pipeline/ingestion/project/jurisdictions/(\d{6})\.json$'),
 )
 SEEDS = re.compile(r'^pipeline/dbt/seeds/.+\.csv$')
 CODE = re.compile(r'[0-9]{6}')

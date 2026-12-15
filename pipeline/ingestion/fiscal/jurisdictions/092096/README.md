@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 決算（歳入歳出決算書の事項別明細書） | R5・R6・R7 | text PDF（`generic_text`）。歳出・歳入 |
 | 当初予算（予算に関する説明書の事項別明細書） | R7・R8 | scan PDF（`generic_scan`、Paddle の OCR）。歳出・歳入 |
-| 事業評価（事務事業マネージメントシート） | R2〜R6 | text PDF、1事業1ファイル（`ingestion/project/origins.json` の `sheets`） |
+| 事業評価（事務事業マネージメントシート） | R2〜R6 | text PDF、1事業1ファイル（`ingestion/project/jurisdictions/092096.json`） |
 | プレス発表（主な新規・拡充事業、継続事業） | R5〜R8 | text PDF（`origins.json` の `press`） |
 
 予算書（予算に関する説明書）は R6 以前を公開していない（会計別予算の概要の表は R2 からあるが、事業の単位の内訳が無い）。プレス発表は R4 以前の様式が違うので取らない。補正予算・予算付表・事業概要報告書は取らない。
