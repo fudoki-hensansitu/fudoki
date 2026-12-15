@@ -5,7 +5,7 @@ import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/valida
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
 import { SYNCED_TABLES } from './shared/repository/columns'
-import { insertDetail, insertOrigin, insertSubject, testDb } from './testing'
+import { insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb } from './testing'
 
 let db: Db
 let sqlite: Database
@@ -615,7 +615,7 @@ describe('operation の応答は output の schema に合う', () => {
 
   const run = (name: string, input: unknown) => {
     const op = operations.find((o) => o.name === name)!
-    return op.run({ db, assembly: db }, op.input.parse(input) as never)
+    return op.run({ db, assembly: testAssemblyDb().db }, op.input.parse(input) as never)
   }
   const parse = (name: string, out: unknown) => {
     const result = operations.find((o) => o.name === name)!.output.safeParse(out)
