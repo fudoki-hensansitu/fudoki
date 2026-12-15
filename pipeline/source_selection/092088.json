@@ -1,0 +1,1427 @@
+{
+  "jurisdiction": "092088",
+  "name": "小山市",
+  "official_url": "https://www.city.oyama.tochigi.jp/",
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和8年度小山市予算書〔付 予算に関する説明書〕",
+          "landing_url": "https://www.city.oyama.tochigi.jp/data/doc/1773881593_doc_359_0.pdf",
+          "inspected_at": "2026-12-15T11:43:28+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1773881593_doc_359_0.pdf",
+              "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 6,
+                      "end": 7
+                    },
+                    {
+                      "start": 18,
+                      "end": 53
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 8,
+                      "end": 8
+                    },
+                    {
+                      "start": 54,
+                      "end": 159
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 190,
+                      "end": 190
+                    },
+                    {
+                      "start": 196,
+                      "end": 201
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 191,
+                      "end": 191
+                    },
+                    {
+                      "start": 202,
+                      "end": 213
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 222,
+                      "end": 222
+                    },
+                    {
+                      "start": 228,
+                      "end": 233
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 223,
+                      "end": 223
+                    },
+                    {
+                      "start": 234,
+                      "end": 255
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 264,
+                      "end": 264
+                    },
+                    {
+                      "start": 268,
+                      "end": 271
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 264,
+                      "end": 264
+                    },
+                    {
+                      "start": 272,
+                      "end": 275
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 282,
+                      "end": 282
+                    },
+                    {
+                      "start": 286,
+                      "end": 287
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 282,
+                      "end": 282
+                    },
+                    {
+                      "start": 288,
+                      "end": 290
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 294,
+                      "end": 294
+                    },
+                    {
+                      "start": 298,
+                      "end": 299
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 294,
+                      "end": 294
+                    },
+                    {
+                      "start": 300,
+                      "end": 306
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 310,
+                      "end": 310
+                    },
+                    {
+                      "start": 312,
+                      "end": 313
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 310,
+                      "end": 310
+                    },
+                    {
+                      "start": 314,
+                      "end": 315
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 322,
+                      "end": 322
+                    },
+                    {
+                      "start": 324,
+                      "end": 325
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 322,
+                      "end": 322
+                    },
+                    {
+                      "start": 326,
+                      "end": 330
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 334,
+                      "end": 334
+                    },
+                    {
+                      "start": 336,
+                      "end": 337
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 334,
+                      "end": 334
+                    },
+                    {
+                      "start": 338,
+                      "end": 339
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 343,
+                      "end": 344
+                    },
+                    {
+                      "start": 347,
+                      "end": 349
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 371,
+                      "end": 372
+                    },
+                    {
+                      "start": 375,
+                      "end": 379
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "小山市公式サイトの「令和8年度小山市予算書〔付 予算に関する説明書〕」（1冊の text PDF、398頁、A4。予算書本体に議案第1号から第11号を含むため、予算書本体のURLを landing_url とした。令和8年第1回定例会の議案書本体のPDFは市公式サイトで見つからなかった）。一般会計・特別会計8つは第1表の頁と歳入歳出予算事項別明細書の歳入・歳出の頁を範囲にする。明細は款・項・目・節を千円単位で印字する。各会計の第1表の款の本年度金額の合計が合計と一致することを確認した（一般会計 84,200,000千円、国民健康保険特別会計 15,952,000千円、介護保険特別会計 13,043,000千円、後期高齢者医療特別会計 2,703,000千円、病院事業債管理事業特別会計 2,262,000千円、墓園やすらぎの森事業特別会計 144,000千円、栃木県南地方卸売市場特別会計 57,000千円、与良川水系湛水防除事業特別会計 60,200千円、公共用地先行取得事業特別会計 910千円）。水道・下水道事業会計は歳出のみ（議案の第3条・第4条の頁と予算実施計画の頁）。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092088/2026/initial.pdf",
+            "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1773881593_doc_359_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:44:24.313Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和7年度小山市予算書",
+          "landing_url": "https://www.city.oyama.tochigi.jp/data/doc/1739921597_doc_570_0.pdf",
+          "inspected_at": "2026-12-15T11:43:28+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1738891761_doc_570_0.pdf",
+              "sha256": "98fa4f91199069074283f7d0cedcfd86dd7819c53965ee38cba4f16dd5e7956c",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 6,
+                      "end": 7
+                    },
+                    {
+                      "start": 18,
+                      "end": 53
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 8,
+                      "end": 8
+                    },
+                    {
+                      "start": 54,
+                      "end": 159
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 188,
+                      "end": 188
+                    },
+                    {
+                      "start": 194,
+                      "end": 199
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 189,
+                      "end": 189
+                    },
+                    {
+                      "start": 200,
+                      "end": 211
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 220,
+                      "end": 220
+                    },
+                    {
+                      "start": 226,
+                      "end": 231
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 221,
+                      "end": 221
+                    },
+                    {
+                      "start": 232,
+                      "end": 251
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 260,
+                      "end": 260
+                    },
+                    {
+                      "start": 264,
+                      "end": 265
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 260,
+                      "end": 260
+                    },
+                    {
+                      "start": 266,
+                      "end": 269
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 276,
+                      "end": 276
+                    },
+                    {
+                      "start": 280,
+                      "end": 281
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 276,
+                      "end": 276
+                    },
+                    {
+                      "start": 282,
+                      "end": 284
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 288,
+                      "end": 288
+                    },
+                    {
+                      "start": 292,
+                      "end": 293
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 288,
+                      "end": 288
+                    },
+                    {
+                      "start": 294,
+                      "end": 300
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 304,
+                      "end": 304
+                    },
+                    {
+                      "start": 306,
+                      "end": 307
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 304,
+                      "end": 304
+                    },
+                    {
+                      "start": 308,
+                      "end": 309
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 316,
+                      "end": 316
+                    },
+                    {
+                      "start": 318,
+                      "end": 319
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 316,
+                      "end": 316
+                    },
+                    {
+                      "start": 320,
+                      "end": 324
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 328,
+                      "end": 328
+                    },
+                    {
+                      "start": 330,
+                      "end": 331
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 328,
+                      "end": 328
+                    },
+                    {
+                      "start": 332,
+                      "end": 333
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 337,
+                      "end": 338
+                    },
+                    {
+                      "start": 340,
+                      "end": 342
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 361,
+                      "end": 362
+                    },
+                    {
+                      "start": 365,
+                      "end": 369
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "小山市公式サイトの令和7年第1回定例会議案書（付議事件表で議案第1〜12号を別冊とする）の「令和7年度小山市予算書」（1冊の text PDF、386頁、A4）。一般会計・特別会計8つは第1表の頁と歳入歳出予算事項別明細書の歳入・歳出の頁を範囲にする。明細は款・項・目・節を千円単位で印字する。各会計の第1表の款の本年度金額の合計が合計と一致することを確認した（一般会計 79,100,000千円、国民健康保険特別会計 16,066,000千円、介護保険特別会計 12,492,000千円、後期高齢者医療特別会計 2,472,000千円、病院事業債管理事業特別会計 1,703,000千円、墓園やすらぎの森事業特別会計 94,000千円、栃木県南地方卸売市場特別会計 49,000千円、与良川水系湛水防除事業特別会計 57,100千円、公共用地先行取得事業特別会計 5,500千円）。水道・下水道事業会計は歳出のみ（議案の第3条・第4条の頁と予算実施計画の頁）。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092088/2025/initial.pdf",
+            "sha256": "98fa4f91199069074283f7d0cedcfd86dd7819c53965ee38cba4f16dd5e7956c",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1738891761_doc_570_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:44:35.106Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和6年度小山市予算書",
+          "landing_url": "https://www.city.oyama.tochigi.jp/data/doc/1711606487_doc_143_0.pdf",
+          "inspected_at": "2026-12-15T11:43:28+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1707805151_doc_143_0.pdf",
+              "sha256": "d4a3acf506c48d10bb854b3aebb4f26c919dba054cb0aecfa7a5d4c3f5e3caf0",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 5,
+                      "end": 6
+                    },
+                    {
+                      "start": 19,
+                      "end": 54
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 7,
+                      "end": 7
+                    },
+                    {
+                      "start": 55,
+                      "end": 164
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 189,
+                      "end": 189
+                    },
+                    {
+                      "start": 195,
+                      "end": 200
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 190,
+                      "end": 190
+                    },
+                    {
+                      "start": 201,
+                      "end": 212
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 221,
+                      "end": 221
+                    },
+                    {
+                      "start": 227,
+                      "end": 232
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 222,
+                      "end": 222
+                    },
+                    {
+                      "start": 233,
+                      "end": 252
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 261,
+                      "end": 261
+                    },
+                    {
+                      "start": 265,
+                      "end": 266
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 261,
+                      "end": 261
+                    },
+                    {
+                      "start": 267,
+                      "end": 270
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 277,
+                      "end": 277
+                    },
+                    {
+                      "start": 281,
+                      "end": 282
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 277,
+                      "end": 277
+                    },
+                    {
+                      "start": 283,
+                      "end": 285
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 289,
+                      "end": 289
+                    },
+                    {
+                      "start": 293,
+                      "end": 294
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 289,
+                      "end": 289
+                    },
+                    {
+                      "start": 295,
+                      "end": 301
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 305,
+                      "end": 305
+                    },
+                    {
+                      "start": 307,
+                      "end": 308
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 305,
+                      "end": 305
+                    },
+                    {
+                      "start": 309,
+                      "end": 310
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 317,
+                      "end": 317
+                    },
+                    {
+                      "start": 319,
+                      "end": 320
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 317,
+                      "end": 317
+                    },
+                    {
+                      "start": 321,
+                      "end": 325
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 329,
+                      "end": 329
+                    },
+                    {
+                      "start": 333,
+                      "end": 334
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 329,
+                      "end": 329
+                    },
+                    {
+                      "start": 335,
+                      "end": 336
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 340,
+                      "end": 341
+                    },
+                    {
+                      "start": 343,
+                      "end": 345
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 366,
+                      "end": 367
+                    },
+                    {
+                      "start": 370,
+                      "end": 374
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "小山市公式サイトの令和6年第2回定例会議案書（付議事件表で議案第2〜12号を別冊とする）の「令和6年度小山市予算書」（1冊の text PDF、392頁、A4）。一般会計・特別会計8つは第1表の頁と歳入歳出予算事項別明細書の歳入・歳出の頁を範囲にする。明細は款・項・目・節を千円単位で印字する。各会計の第1表の款の本年度金額の合計が合計と一致することを確認した（一般会計 71,200,000千円、国民健康保険特別会計 16,159,000千円、介護保険特別会計 12,098,000千円、後期高齢者医療特別会計 2,521,000千円、病院事業債管理事業特別会計 836,000千円、墓園やすらぎの森事業特別会計 90,000千円、栃木県南地方卸売市場特別会計 32,000千円、与良川水系湛水防除事業特別会計 60,000千円、公共用地先行取得事業特別会計 141,300千円）。水道・下水道事業会計は歳出のみ（議案の第3条・第4条の頁と予算実施計画の頁）。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092088/2024/initial.pdf",
+            "sha256": "d4a3acf506c48d10bb854b3aebb4f26c919dba054cb0aecfa7a5d4c3f5e3caf0",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1707805151_doc_143_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:44:45.898Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "candidates": [],
+      "reason": "未取得（小山市公式サイトの検索とGoogleのサイト内検索、サイトマップを確認。令和5年第1回定例会の議案第1〜12号（一般会計予算ほか）は小山市議会だより第312号で確認できるが、予算書本体のPDFは見つからなかった。確認日 2026-12-15）。",
+      "selected_candidate_id": null,
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "candidates": [],
+      "reason": "未取得（小山市公式サイトの検索とGoogleのサイト内検索を確認。令和7年度の歳入歳出決算書・決算審査意見書のPDFは見つからなかった。市長定例記者会見（令和8年8月10日）では令和7年度普通会計決算の速報値のみ公表されている。確認日 2026-12-15）。",
+      "selected_candidate_id": null,
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和6年度小山市一般会計及び特別会計歳入歳出決算並びに基金運用状況審査意見書／令和6年度小山市公営企業会計決算審査意見書",
+          "landing_url": "https://www.city.oyama.tochigi.jp/data/doc/1756267278_doc_570_0.pdf",
+          "inspected_at": "2026-12-15T11:43:28+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382919_doc_574_0.pdf",
+              "sha256": "06dd03a88a681a0491c17c3a363cab0f14f95845f682899b69afbf86630d759b",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 41,
+                      "end": 41
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 43,
+                      "end": 43
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382927_doc_574_0.pdf",
+              "sha256": "3bfd54534933e34d52c2c6c6f536b27d804930a4c6abf7d3ed352b004496e2dc",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 16,
+                      "end": 16
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 36,
+                      "end": 37
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "令和6年度の決算書本体は市公式サイトで公表が確認できず（確認日 2026-12-15。令和7年第3回定例会議案書の付議事件表は議案第65〜74号の決算認定を別冊とするが、決算書本体のPDFは見つからなかった）。代わりに監査委員の審査意見書2冊から款レベルの出典を選定した（栃木市の2024・2023年度決算と同じ方法）。一般会計は一般会計及び特別会計歳入歳出決算並びに基金運用状況審査意見書（小監第55号、令和7年8月20日、49頁）の資料2（歳入決算状況表）・資料4（歳出決算状況表）の頁で、22歳入款の収入済額の合計 78,296,477,546円と14歳出款の支出済額の合計 76,204,984,924円がそれぞれの合計と一致することを確認した。水道・下水道事業会計は公営企業会計決算審査意見書（小監第45号、令和7年8月5日、42頁）の別表1（予算決算対照表）の頁で歳出のみ。8つの特別会計は、意見書にも令和6年度主要な施策の成果及び予算執行の実績並びに財政健全化指標の報告書にも款レベルの表がなく、選定の対象外とした（決算書本体が公表されれば追加できる）。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092088/2024/settlement-1.pdf",
+            "sha256": "06dd03a88a681a0491c17c3a363cab0f14f95845f682899b69afbf86630d759b",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382919_doc_574_0.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092088/2024/settlement-2.pdf",
+            "sha256": "3bfd54534933e34d52c2c6c6f536b27d804930a4c6abf7d3ed352b004496e2dc",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382927_doc_574_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:44:58.479Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092088",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和5年度小山市歳入歳出決算書",
+          "landing_url": "https://www.city.oyama.tochigi.jp/data/doc/1725002169_doc_570_0.pdf",
+          "inspected_at": "2026-12-15T11:43:28+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.oyama.tochigi.jp/data/doc/1725002169_doc_570_0.pdf",
+              "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 7
+                    },
+                    {
+                      "start": 12,
+                      "end": 39
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 8,
+                      "end": 11
+                    },
+                    {
+                      "start": 40,
+                      "end": 111
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 114,
+                      "end": 115
+                    },
+                    {
+                      "start": 118,
+                      "end": 125
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 116,
+                      "end": 117
+                    },
+                    {
+                      "start": 126,
+                      "end": 135
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 138,
+                      "end": 139
+                    },
+                    {
+                      "start": 142,
+                      "end": 151
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 140,
+                      "end": 141
+                    },
+                    {
+                      "start": 152,
+                      "end": 167
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 170,
+                      "end": 171
+                    },
+                    {
+                      "start": 174,
+                      "end": 177
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 172,
+                      "end": 173
+                    },
+                    {
+                      "start": 178,
+                      "end": 181
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 184,
+                      "end": 185
+                    },
+                    {
+                      "start": 188,
+                      "end": 189
+                    }
+                  ]
+                },
+                {
+                  "account": "病院事業債管理事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 186,
+                      "end": 187
+                    },
+                    {
+                      "start": 190,
+                      "end": 191
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 194,
+                      "end": 195
+                    },
+                    {
+                      "start": 198,
+                      "end": 199
+                    }
+                  ]
+                },
+                {
+                  "account": "墓園やすらぎの森事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 196,
+                      "end": 197
+                    },
+                    {
+                      "start": 200,
+                      "end": 201
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 204,
+                      "end": 205
+                    },
+                    {
+                      "start": 208,
+                      "end": 209
+                    }
+                  ]
+                },
+                {
+                  "account": "栃木県南地方卸売市場特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 206,
+                      "end": 207
+                    },
+                    {
+                      "start": 210,
+                      "end": 211
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 214,
+                      "end": 215
+                    },
+                    {
+                      "start": 218,
+                      "end": 219
+                    }
+                  ]
+                },
+                {
+                  "account": "与良川水系湛水防除事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 216,
+                      "end": 217
+                    },
+                    {
+                      "start": 220,
+                      "end": 221
+                    }
+                  ]
+                },
+                {
+                  "account": "テクノパーク小山南部造成事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 224,
+                      "end": 225
+                    },
+                    {
+                      "start": 228,
+                      "end": 229
+                    }
+                  ]
+                },
+                {
+                  "account": "テクノパーク小山南部造成事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 226,
+                      "end": 227
+                    },
+                    {
+                      "start": 230,
+                      "end": 231
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 234,
+                      "end": 235
+                    },
+                    {
+                      "start": 238,
+                      "end": 239
+                    }
+                  ]
+                },
+                {
+                  "account": "公共用地先行取得事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 236,
+                      "end": 237
+                    },
+                    {
+                      "start": 240,
+                      "end": 241
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 244,
+                      "end": 247
+                    },
+                    {
+                      "start": 270,
+                      "end": 274
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 284,
+                      "end": 287
+                    },
+                    {
+                      "start": 319,
+                      "end": 325
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "小山市公式サイトの「令和5年度小山市歳入歳出決算書」（1冊の text PDF、356頁、A4。令和6年第3回定例会の議案書本体のPDFは市公式サイトで見つからなかったため、決算書本体のURLを landing_url とした）。一般会計・特別会計9つは歳入歳出決算書の款表の頁と歳入歳出決算事項別明細書の歳入・歳出の頁を範囲にする。決算書は款・項を円単位で印字する。各会計の決算書款表の予算現額の合計が合計と一致することを確認した（一般会計 79,445,085,000円）。一般会計の収入済額 76,044,166,151円・支出済額 72,908,456,659円は決算書款表の合計と一致し、監査委員の令和5年度審査意見書（小監第53号）の総括とも一致する。水道・下水道事業会計は歳出のみ（決算報告書の頁と収益費用明細書の頁）。テクノパーク小山南部造成事業特別会計は令和5年度のみ存在し、令和6年度以降の予算書・意見書にはない。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092088/2023/settlement.pdf",
+            "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a",
+            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1725002169_doc_570_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:45:12.013Z"
+      }
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": []
+}
