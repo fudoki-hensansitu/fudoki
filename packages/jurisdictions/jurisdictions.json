@@ -307,6 +307,11 @@
       "ocdId": "ocd-division/country:jp/prefecture:09/city:092011",
       "slug": "utsunomiya"
     },
+    "092029": {
+      "name": "足利市",
+      "ocdId": "ocd-division/country:jp/prefecture:09/city:092029",
+      "slug": "ashikaga"
+    },
     "092037": {
       "name": "栃木市",
       "ocdId": "ocd-division/country:jp/prefecture:09/city:092037",
