@@ -21,8 +21,8 @@ dependencies = [
 [project.optional-dependencies]
 paddle-ocr = [
     "onnxruntime==1.32.0",
-    "paddleocr==3.7.0",
-    "paddlex==3.7.2",
+    "paddleocr==3.8.0",
+    "paddlex==3.8.0",
     "pillow==13.0.0",
 ]
 # runtime="paddle" だけが要る。既定の onnxruntime には不要
