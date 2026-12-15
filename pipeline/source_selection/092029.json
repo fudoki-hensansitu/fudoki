@@ -1,0 +1,1791 @@
+{
+  "jurisdiction": "092029",
+  "name": "足利市",
+  "official_url": "https://www.city.ashikaga.tochigi.jp/",
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和8年度足利市予算説明書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/69c20de5cc53f.pdf",
+              "sha256": "1543530d2e15d2479b7de17261c0e592ce25e1cb8a667fa391b345775797acc8",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 4
+                    },
+                    {
+                      "start": 6,
+                      "end": 38
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 5,
+                      "end": 5
+                    },
+                    {
+                      "start": 39,
+                      "end": 99
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 119,
+                      "end": 119
+                    },
+                    {
+                      "start": 120,
+                      "end": 122
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 119,
+                      "end": 119
+                    },
+                    {
+                      "start": 123,
+                      "end": 131
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 142,
+                      "end": 142
+                    },
+                    {
+                      "start": 143,
+                      "end": 147
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 142,
+                      "end": 142
+                    },
+                    {
+                      "start": 148,
+                      "end": 154
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 164,
+                      "end": 164
+                    },
+                    {
+                      "start": 165,
+                      "end": 165
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 164,
+                      "end": 164
+                    },
+                    {
+                      "start": 166,
+                      "end": 167
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 174,
+                      "end": 174
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 175,
+                      "end": 175
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 178,
+                      "end": 178
+                    },
+                    {
+                      "start": 179,
+                      "end": 179
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 178,
+                      "end": 178
+                    },
+                    {
+                      "start": 180,
+                      "end": 181
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 185,
+                      "end": 186
+                    },
+                    {
+                      "start": 188,
+                      "end": 188
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 203,
+                      "end": 203
+                    },
+                    {
+                      "start": 204,
+                      "end": 204
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 218,
+                      "end": 219
+                    },
+                    {
+                      "start": 221,
+                      "end": 221
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「予算・決算」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html）の「令和8年度足利市予算説明書」（1冊の text PDF、233頁、A3。歳入歳出予算事項別明細書と予算実施計画を含む）。一般会計・特別会計5つは歳入歳出予算事項別明細書の歳入・歳出（総括表の頁と歳入・歳出の明細の頁）を範囲にする。明細は款・項・目・節を千円単位で印字し、款・項は表の上に印字する。款の本年度金額の合計が総括表の各会計の合計と一致すること、明細の款の金額が総括表の款の金額と一致することを確認した（一般会計 71,000,000千円、介護保険特別会計（保険事業勘定） 14,569,000千円、国民健康保険特別会計（事業勘定） 13,904,000千円、後期高齢者医療特別会計 2,676,000千円、太陽光発電事業特別会計 55,300千円、あがた駅北産業団地開発事業特別会計 2,822,000千円。歳入と歳出は同額）。水道事業会計・工業用水道事業会計・下水道事業会計は予算実施計画の支出の頁（収益的支出・資本的支出、款・項・目、予定額、千円）を範囲にする。収入の頁は範囲外。項の予定額の合計が款の予定額と一致することを確認した（水道事業会計 収益的支出 2,806,000千円・資本的支出 1,915,000千円、工業用水道事業会計 収益的支出 160,300千円・資本的支出 134,700千円、下水道事業会計 収益的支出 4,015,000千円・資本的支出 4,701,000千円）。給与費明細書・継続費・債務負担行為・地方債の調書・キャッシュ・フロー計算書・予定貸借対照表・注記は範囲外。物理頁: 一般会計4〜99、介護保険特別会計（保険事業勘定）119〜131、国民健康保険特別会計（事業勘定）142〜154、後期高齢者医療特別会計164〜167、太陽光発電事業特別会計173〜175、あがた駅北産業団地開発事業特別会計178〜181、水道事業会計185〜186・188、工業用水道事業会計203〜204、下水道事業会計218〜219・221。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2026/initial.pdf",
+            "sha256": "1543530d2e15d2479b7de17261c0e592ce25e1cb8a667fa391b345775797acc8",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/69c20de5cc53f.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:06:07.087Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和7年度足利市予算説明書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/67e3a9e236db6.pdf",
+              "sha256": "2f672e42fe5405e45816dc0c2d5725ebb1d81abe55659b1200e717d9105b245d",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 4
+                    },
+                    {
+                      "start": 6,
+                      "end": 38
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 5,
+                      "end": 5
+                    },
+                    {
+                      "start": 39,
+                      "end": 98
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 118,
+                      "end": 118
+                    },
+                    {
+                      "start": 119,
+                      "end": 121
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 118,
+                      "end": 118
+                    },
+                    {
+                      "start": 122,
+                      "end": 131
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 141,
+                      "end": 141
+                    },
+                    {
+                      "start": 142,
+                      "end": 146
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 141,
+                      "end": 141
+                    },
+                    {
+                      "start": 147,
+                      "end": 153
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 164,
+                      "end": 164
+                    },
+                    {
+                      "start": 165,
+                      "end": 165
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 164,
+                      "end": 164
+                    },
+                    {
+                      "start": 166,
+                      "end": 167
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 174,
+                      "end": 174
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 175,
+                      "end": 175
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 178,
+                      "end": 178
+                    },
+                    {
+                      "start": 179,
+                      "end": 179
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 178,
+                      "end": 178
+                    },
+                    {
+                      "start": 180,
+                      "end": 181
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 185,
+                      "end": 186
+                    },
+                    {
+                      "start": 188,
+                      "end": 188
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 203,
+                      "end": 203
+                    },
+                    {
+                      "start": 204,
+                      "end": 204
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 218,
+                      "end": 219
+                    },
+                    {
+                      "start": 221,
+                      "end": 221
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「予算・決算」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html）の「令和7年度足利市予算説明書」（1冊の text PDF、233頁、A3。歳入歳出予算事項別明細書と予算実施計画を含む）。一般会計・特別会計5つは歳入歳出予算事項別明細書の歳入・歳出（総括表の頁と歳入・歳出の明細の頁）を範囲にする。明細は款・項・目・節を千円単位で印字し、款・項は表の上に印字する。款の本年度金額の合計が総括表の各会計の合計と一致すること、明細の款の金額が総括表の款の金額と一致することを確認した（一般会計 59,800,000千円、介護保険特別会計（保険事業勘定） 14,436,000千円、国民健康保険特別会計（事業勘定） 14,185,000千円、後期高齢者医療特別会計 2,481,000千円、太陽光発電事業特別会計 61,000千円、あがた駅北産業団地開発事業特別会計 490,000千円。歳入と歳出は同額）。水道事業会計・工業用水道事業会計・下水道事業会計は予算実施計画の支出の頁（収益的支出・資本的支出、款・項・目、予定額、千円）を範囲にする。収入の頁は範囲外。項の予定額の合計が款の予定額と一致することを確認した（水道事業会計 収益的支出 2,775,300千円・資本的支出 2,241,700千円、工業用水道事業会計 収益的支出 165,200千円・資本的支出 146,800千円、下水道事業会計 収益的支出 3,876,900千円・資本的支出 4,552,100千円）。給与費明細書・継続費・債務負担行為・地方債の調書・キャッシュ・フロー計算書・予定貸借対照表・注記は範囲外。物理頁: 一般会計4〜98、介護保険特別会計（保険事業勘定）118〜131、国民健康保険特別会計（事業勘定）141〜153、後期高齢者医療特別会計164〜167、太陽光発電事業特別会計173〜175、あがた駅北産業団地開発事業特別会計178〜181、水道事業会計185〜186・188、工業用水道事業会計203〜204、下水道事業会計218〜219・221。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2025/initial.pdf",
+            "sha256": "2f672e42fe5405e45816dc0c2d5725ebb1d81abe55659b1200e717d9105b245d",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/67e3a9e236db6.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:06:19.211Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和6年度足利市予算説明書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66020b9f056b6.pdf",
+              "sha256": "20667589e1e65f7ced2ee664c38331ee367fac672921a1c7c2b029f0c8592768",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 4
+                    },
+                    {
+                      "start": 6,
+                      "end": 37
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 5,
+                      "end": 5
+                    },
+                    {
+                      "start": 38,
+                      "end": 97
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 113,
+                      "end": 113
+                    },
+                    {
+                      "start": 114,
+                      "end": 116
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 113,
+                      "end": 113
+                    },
+                    {
+                      "start": 117,
+                      "end": 126
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 136,
+                      "end": 136
+                    },
+                    {
+                      "start": 137,
+                      "end": 141
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 136,
+                      "end": 136
+                    },
+                    {
+                      "start": 142,
+                      "end": 148
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 159,
+                      "end": 159
+                    },
+                    {
+                      "start": 160,
+                      "end": 160
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 159,
+                      "end": 159
+                    },
+                    {
+                      "start": 161,
+                      "end": 162
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 168,
+                      "end": 168
+                    },
+                    {
+                      "start": 169,
+                      "end": 169
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 168,
+                      "end": 168
+                    },
+                    {
+                      "start": 170,
+                      "end": 170
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 174,
+                      "end": 174
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 173,
+                      "end": 173
+                    },
+                    {
+                      "start": 175,
+                      "end": 176
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 180,
+                      "end": 181
+                    },
+                    {
+                      "start": 183,
+                      "end": 183
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 199,
+                      "end": 199
+                    },
+                    {
+                      "start": 200,
+                      "end": 200
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 214,
+                      "end": 215
+                    },
+                    {
+                      "start": 217,
+                      "end": 217
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「予算・決算」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html）の「令和6年度足利市予算説明書」（1冊の text PDF、228頁、A3。歳入歳出予算事項別明細書と予算実施計画を含む）。一般会計・特別会計5つは歳入歳出予算事項別明細書の歳入・歳出（総括表の頁と歳入・歳出の明細の頁）を範囲にする。明細は款・項・目・節を千円単位で印字し、款・項は表の上に印字する。款の本年度金額の合計が総括表の各会計の合計と一致すること、明細の款の金額が総括表の款の金額と一致することを確認した（一般会計 54,200,000千円、介護保険特別会計（保険事業勘定） 14,191,000千円、国民健康保険特別会計（事業勘定） 14,035,000千円、後期高齢者医療特別会計 2,542,000千円、太陽光発電事業特別会計 66,300千円、あがた駅北産業団地開発事業特別会計 785,000千円。歳入と歳出は同額）。水道事業会計・工業用水道事業会計・下水道事業会計は予算実施計画の支出の頁（収益的支出・資本的支出、款・項・目、予定額、千円）を範囲にする。収入の頁は範囲外。項の予定額の合計が款の予定額と一致することを確認した（水道事業会計 収益的支出 2,572,400千円・資本的支出 2,173,600千円、工業用水道事業会計 収益的支出 165,000千円・資本的支出 54,100千円、下水道事業会計 収益的支出 3,843,500千円・資本的支出 4,277,500千円）。給与費明細書・継続費・債務負担行為・地方債の調書・キャッシュ・フロー計算書・予定貸借対照表・注記は範囲外。物理頁: 一般会計4〜97、介護保険特別会計（保険事業勘定）113〜126、国民健康保険特別会計（事業勘定）136〜148、後期高齢者医療特別会計159〜162、太陽光発電事業特別会計168〜170、あがた駅北産業団地開発事業特別会計173〜176、水道事業会計180〜181・183、工業用水道事業会計199〜200、下水道事業会計214〜215・217。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2024/initial.pdf",
+            "sha256": "20667589e1e65f7ced2ee664c38331ee367fac672921a1c7c2b029f0c8592768",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66020b9f056b6.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:06:31.273Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和5年度当初予算説明書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/641d535dda3f2.pdf",
+              "sha256": "6fc57cf38b33209f6b15fc76ef98cd2d63d8c9755e5459ac7fcad6701a424860",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 4
+                    },
+                    {
+                      "start": 6,
+                      "end": 38
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 5,
+                      "end": 5
+                    },
+                    {
+                      "start": 39,
+                      "end": 97
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 114,
+                      "end": 114
+                    },
+                    {
+                      "start": 115,
+                      "end": 117
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 114,
+                      "end": 114
+                    },
+                    {
+                      "start": 118,
+                      "end": 127
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 137,
+                      "end": 137
+                    },
+                    {
+                      "start": 138,
+                      "end": 142
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 137,
+                      "end": 137
+                    },
+                    {
+                      "start": 143,
+                      "end": 150
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 161,
+                      "end": 161
+                    },
+                    {
+                      "start": 162,
+                      "end": 162
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 161,
+                      "end": 161
+                    },
+                    {
+                      "start": 163,
+                      "end": 164
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 170,
+                      "end": 170
+                    },
+                    {
+                      "start": 171,
+                      "end": 171
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 170,
+                      "end": 170
+                    },
+                    {
+                      "start": 172,
+                      "end": 172
+                    }
+                  ]
+                },
+                {
+                  "account": "（仮称）あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 175,
+                      "end": 175
+                    },
+                    {
+                      "start": 176,
+                      "end": 176
+                    }
+                  ]
+                },
+                {
+                  "account": "（仮称）あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 175,
+                      "end": 175
+                    },
+                    {
+                      "start": 177,
+                      "end": 178
+                    }
+                  ]
+                },
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 182,
+                      "end": 182
+                    },
+                    {
+                      "start": 184,
+                      "end": 184
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 201,
+                      "end": 201
+                    },
+                    {
+                      "start": 202,
+                      "end": 202
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 216,
+                      "end": 216
+                    },
+                    {
+                      "start": 218,
+                      "end": 218
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「予算・決算」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000084/000462/p001620.html）の「令和5年度当初予算説明書」（1冊の text PDF、230頁、A3。歳入歳出予算事項別明細書と予算実施計画を含む）。一般会計・特別会計5つは歳入歳出予算事項別明細書の歳入・歳出（総括表の頁と歳入・歳出の明細の頁）を範囲にする。明細は款・項・目・節を千円単位で印字し、款・項は表の上に印字する。款の本年度金額の合計が総括表の各会計の合計と一致すること、明細の款の金額が総括表の款の金額と一致することを確認した（一般会計 53,700,000千円、介護保険特別会計（保険事業勘定） 14,174,000千円、国民健康保険特別会計（事業勘定） 14,260,000千円、後期高齢者医療特別会計 2,157,000千円、太陽光発電事業特別会計 53,800千円、（仮称）あがた駅北産業団地開発事業特別会計 899,000千円。歳入と歳出は同額）。水道事業会計・工業用水道事業会計・下水道事業会計は予算実施計画の支出の頁（収益的支出・資本的支出、款・項・目、予定額、千円）を範囲にする。収入の頁は範囲外。項の予定額の合計が款の予定額と一致することを確認した（水道事業会計 収益的支出 2,415,400千円・資本的支出 1,911,600千円、工業用水道事業会計 収益的支出 174,500千円・資本的支出 62,500千円、下水道事業会計 収益的支出 3,904,500千円・資本的支出 4,303,500千円）。給与費明細書・継続費・債務負担行為・地方債の調書・キャッシュ・フロー計算書・予定貸借対照表・注記は範囲外。物理頁: 一般会計4〜97、介護保険特別会計（保険事業勘定）114〜127、国民健康保険特別会計（事業勘定）137〜150、後期高齢者医療特別会計161〜164、太陽光発電事業特別会計170〜172、（仮称）あがた駅北産業団地開発事業特別会計175〜178、水道事業会計182・184、工業用水道事業会計201〜202、下水道事業会計216・218。令和5年度のあがた駅北産業団地開発事業特別会計は資料の印字どおり（仮称）あがた駅北産業団地開発事業特別会計としている。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2023/initial.pdf",
+            "sha256": "6fc57cf38b33209f6b15fc76ef98cd2d63d8c9755e5459ac7fcad6701a424860",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/641d535dda3f2.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:06:44.787Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和7年度足利市歳入歳出決算書及び決算事項別明細書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000078/000434/000815/p008694.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4b7e7c1e.pdf",
+              "sha256": "cf42208c5e53aaf3c18bd894919170ac2389c98b63101636280142a9f64e36b7",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 6
+                    },
+                    {
+                      "start": 25,
+                      "end": 62
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 7,
+                      "end": 8
+                    },
+                    {
+                      "start": 63,
+                      "end": 120
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 10,
+                      "end": 10
+                    },
+                    {
+                      "start": 122,
+                      "end": 130
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 11,
+                      "end": 11
+                    },
+                    {
+                      "start": 131,
+                      "end": 141
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 13,
+                      "end": 13
+                    },
+                    {
+                      "start": 143,
+                      "end": 152
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 14,
+                      "end": 14
+                    },
+                    {
+                      "start": 153,
+                      "end": 162
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 16,
+                      "end": 16
+                    },
+                    {
+                      "start": 164,
+                      "end": 168
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 17,
+                      "end": 17
+                    },
+                    {
+                      "start": 169,
+                      "end": 172
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 19,
+                      "end": 19
+                    },
+                    {
+                      "start": 174,
+                      "end": 178
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 20,
+                      "end": 20
+                    },
+                    {
+                      "start": 179,
+                      "end": 180
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 22,
+                      "end": 22
+                    },
+                    {
+                      "start": 182,
+                      "end": 186
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 23,
+                      "end": 23
+                    },
+                    {
+                      "start": 187,
+                      "end": 189
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4c8927fa.pdf",
+              "sha256": "beb22eaed6639c0575b7585266d737709fb95fefb707490dafb0595bd94e1e4e",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 19,
+                      "end": 20
+                    },
+                    {
+                      "start": 30,
+                      "end": 35
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 54,
+                      "end": 55
+                    },
+                    {
+                      "start": 64,
+                      "end": 65
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 82,
+                      "end": 83
+                    },
+                    {
+                      "start": 92,
+                      "end": 96
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「令和8年第5回市議会定例会議案」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000078/000434/000815/p008694.html）の「08_歳入歳出決算書／決算事項別明細書」（令和7年度足利市歳入歳出決算書及び決算事項別明細書、1冊の text PDF、201頁、A3）。一般会計・特別会計5つは歳入歳出決算書の款表の頁と歳入歳出決算事項別明細書の歳入・歳出の頁を範囲にする。決算書は款・項を円単位で印字し（歳入は予算現額・調定額・収入済額・不納欠損額・収入未済額、歳出は予算現額・支出済額・翌年度繰越額・不用額）、明細書は款・項・目・節を円単位で印字する。款の収入済額・支出済額の合計が決算書の各会計の合計と一致することを、決算書の款表と明細書の両方で確認した（一般会計 歳入 63,946,801,123円・歳出 60,278,732,717円、介護保険特別会計（保険事業勘定） 歳入 14,794,381,852円・歳出 14,429,320,114円、国民健康保険特別会計（事業勘定） 歳入 13,171,251,355円・歳出 13,152,257,427円、後期高齢者医療特別会計 歳入 2,503,080,452円・歳出 2,488,211,924円、太陽光発電事業特別会計 歳入 60,321,386円・歳出 59,526,090円、あがた駅北産業団地開発事業特別会計 歳入 670,335,756円・歳出 498,443,722円）。実質収支に関する調書・財産に関する調書・基金運用状況に関する調書は範囲外。同じ議案の頁の「10_水道事業会計、工業用水道事業会計、下水道事業会計決算書」（令和7年度足利市水道事業会計、工業用水道事業会計、下水道事業会計決算書、1冊の text PDF、105頁、A4）も同じ選定に含める。水道事業会計・工業用水道事業会計・下水道事業会計は決算報告書の支出の頁（収益的支出・資本的支出、款・項、決算額、円、消費税込）と収益費用明細書の費用の頁（款・項・目・節、決算額、円、消費税抜）を範囲にする。収入の頁は範囲外。項の決算額の合計が款の決算額と一致することを決算報告書で確認し、目の決算額の合計が項の決算額と、項の合計が款の決算額と一致することを収益費用明細書で確認した（決算報告書: 水道事業会計 収益的支出 2,481,030,566円・資本的支出 1,606,727,614円、工業用水道事業会計 収益的支出 135,910,159円・資本的支出 35,222,800円、下水道事業会計 収益的支出 3,674,106,488円・資本的支出 4,346,428,746円。収益費用明細書の款の合計: 水道事業会計 2,386,290,406円、工業用水道事業会計 125,126,609円、下水道事業会計 3,599,342,028円）。決算報告書の決算額は消費税込、収益費用明細書の金額は消費税抜のため、款の合計は両者で異なる。資本的収支明細書は栃木市の選定と同様に範囲外。物理頁: 決算書本体: 一般会計4〜120、介護保険特別会計（保険事業勘定）10〜11・122〜141、国民健康保険特別会計（事業勘定）13〜14・143〜162、後期高齢者医療特別会計16〜17・164〜172、太陽光発電事業特別会計19〜20・174〜180、あがた駅北産業団地開発事業特別会計22〜23・182〜189。企業会計決算書: 水道事業会計19〜20・30〜35、工業用水道事業会計54〜55・64〜65、下水道事業会計82〜83・92〜96。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2025/settlement-2.pdf",
+            "sha256": "cf42208c5e53aaf3c18bd894919170ac2389c98b63101636280142a9f64e36b7",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4b7e7c1e.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092029/2025/settlement-1.pdf",
+            "sha256": "beb22eaed6639c0575b7585266d737709fb95fefb707490dafb0595bd94e1e4e",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4c8927fa.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:06:59.542Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和6年度足利市歳入歳出決算書及び決算事項別明細書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/goverment/000078/000434/000815/p007466.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68ad4ad51d8c2.pdf",
+              "sha256": "fa8ac64e03af98f60af64ed865d5b986766f996bd689ebd372065152336dc22e",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 6
+                    },
+                    {
+                      "start": 25,
+                      "end": 62
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 7,
+                      "end": 8
+                    },
+                    {
+                      "start": 63,
+                      "end": 121
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 10,
+                      "end": 10
+                    },
+                    {
+                      "start": 123,
+                      "end": 131
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 11,
+                      "end": 11
+                    },
+                    {
+                      "start": 132,
+                      "end": 143
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 13,
+                      "end": 13
+                    },
+                    {
+                      "start": 145,
+                      "end": 154
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 14,
+                      "end": 14
+                    },
+                    {
+                      "start": 155,
+                      "end": 164
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 16,
+                      "end": 16
+                    },
+                    {
+                      "start": 166,
+                      "end": 170
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 17,
+                      "end": 17
+                    },
+                    {
+                      "start": 171,
+                      "end": 174
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 19,
+                      "end": 19
+                    },
+                    {
+                      "start": 176,
+                      "end": 180
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 20,
+                      "end": 20
+                    },
+                    {
+                      "start": 181,
+                      "end": 182
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 22,
+                      "end": 22
+                    },
+                    {
+                      "start": 184,
+                      "end": 188
+                    }
+                  ]
+                },
+                {
+                  "account": "あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 23,
+                      "end": 23
+                    },
+                    {
+                      "start": 189,
+                      "end": 191
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68d361af97c0d.pdf",
+              "sha256": "61f86e2b1cda5bdd106eecee9b592b1dbcb9b9e6710509a1871276f2885d7864",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 18,
+                      "end": 19
+                    },
+                    {
+                      "start": 29,
+                      "end": 34
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 52,
+                      "end": 53
+                    },
+                    {
+                      "start": 62,
+                      "end": 63
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 77,
+                      "end": 78
+                    },
+                    {
+                      "start": 87,
+                      "end": 91
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「令和7年第5回市議会定例会議案」の頁（https://www.city.ashikaga.tochigi.jp/goverment/000078/000434/000815/p007466.html）の「11 歳入歳出決算書・決算事項別明細書」（令和6年度足利市歳入歳出決算書及び決算事項別明細書、1冊の text PDF、203頁、A3）。一般会計・特別会計5つは歳入歳出決算書の款表の頁と歳入歳出決算事項別明細書の歳入・歳出の頁を範囲にする。決算書は款・項を円単位で印字し（歳入は予算現額・調定額・収入済額・不納欠損額・収入未済額、歳出は予算現額・支出済額・翌年度繰越額・不用額）、明細書は款・項・目・節を円単位で印字する。款の収入済額・支出済額の合計が決算書の各会計の合計と一致することを、決算書の款表と明細書の両方で確認した（一般会計 歳入 61,047,730,602円・歳出 57,913,382,744円、介護保険特別会計（保険事業勘定） 歳入 14,668,495,051円・歳出 14,348,394,079円、国民健康保険特別会計（事業勘定） 歳入 13,398,584,750円・歳出 13,382,769,576円、後期高齢者医療特別会計 歳入 2,333,483,131円・歳出 2,319,093,409円、太陽光発電事業特別会計 歳入 66,521,944円・歳出 59,311,980円、あがた駅北産業団地開発事業特別会計 歳入 1,306,283,158円・歳出 747,404,327円）。実質収支に関する調書・財産に関する調書・基金運用状況に関する調書は範囲外。同じ議案の頁の「13_水道事業会計・工業用水道事業会計・下水道事業会計決算書」（令和6年度足利市水道事業会計、工業用水道事業会計、下水道事業会計決算書、1冊の text PDF、100頁、A4）も同じ選定に含める。水道事業会計・工業用水道事業会計・下水道事業会計は決算報告書の支出の頁（収益的支出・資本的支出、款・項、決算額、円、消費税込）と収益費用明細書の費用の頁（款・項・目・節、決算額、円、消費税抜）を範囲にする。収入の頁は範囲外。項の決算額の合計が款の決算額と一致することを決算報告書で確認し、目の決算額の合計が項の決算額と、項の合計が款の決算額と一致することを収益費用明細書で確認した（決算報告書: 水道事業会計 収益的支出 2,391,363,253円・資本的支出 1,644,299,736円、工業用水道事業会計 収益的支出 139,843,613円・資本的支出 40,633,627円、下水道事業会計 収益的支出 3,681,085,779円・資本的支出 4,341,625,074円。収益費用明細書の款の合計: 水道事業会計 2,307,815,376円、工業用水道事業会計 128,940,383円、下水道事業会計 3,591,638,869円）。決算報告書の決算額は消費税込、収益費用明細書の金額は消費税抜のため、款の合計は両者で異なる。資本的収支明細書は栃木市の選定と同様に範囲外。物理頁: 決算書本体: 一般会計4〜121、介護保険特別会計（保険事業勘定）10〜11・123〜143、国民健康保険特別会計（事業勘定）13〜14・145〜164、後期高齢者医療特別会計16〜17・166〜174、太陽光発電事業特別会計19〜20・176〜182、あがた駅北産業団地開発事業特別会計22〜23・184〜191。企業会計決算書: 水道事業会計18〜19・29〜34、工業用水道事業会計52〜53・62〜63、下水道事業会計77〜78・87〜91。監査意見書（令和6年度足利市一般会計及び特別会計歳入歳出決算並びに基金運用状況審査意見書、https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68df1797c663d.pdf）も市監査委員事務局の頁に公開されているが、款ごとの表があるのは一般会計だけで、特別会計は会計の合計と主な款の記述だけで款の金額がすべて印字されていないため、決算書本体を優先して選んだ。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2024/settlement-2.pdf",
+            "sha256": "fa8ac64e03af98f60af64ed865d5b986766f996bd689ebd372065152336dc22e",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68ad4ad51d8c2.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092029/2024/settlement-1.pdf",
+            "sha256": "61f86e2b1cda5bdd106eecee9b592b1dbcb9b9e6710509a1871276f2885d7864",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68d361af97c0d.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:07:18.729Z"
+      }
+    },
+    {
+      "target": {
+        "jurisdiction": "092029",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "candidates": [
+        {
+          "id": "representative",
+          "title": "令和5年度足利市歳入歳出決算書及び決算事項別明細書",
+          "landing_url": "https://www.city.ashikaga.tochigi.jp/category/000000/p006368.html",
+          "inspected_at": "2026-12-15T11:04:55+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4aeaace07.pdf",
+              "sha256": "98aab8f8bfa5d52d34a5ea96872f152a289db109ccbd67c299f3ca488443997b",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "一般会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 4,
+                      "end": 6
+                    },
+                    {
+                      "start": 25,
+                      "end": 63
+                    }
+                  ]
+                },
+                {
+                  "account": "一般会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 7,
+                      "end": 8
+                    },
+                    {
+                      "start": 64,
+                      "end": 120
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 10,
+                      "end": 10
+                    },
+                    {
+                      "start": 122,
+                      "end": 130
+                    }
+                  ]
+                },
+                {
+                  "account": "介護保険特別会計（保険事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 11,
+                      "end": 11
+                    },
+                    {
+                      "start": 131,
+                      "end": 142
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 13,
+                      "end": 13
+                    },
+                    {
+                      "start": 144,
+                      "end": 153
+                    }
+                  ]
+                },
+                {
+                  "account": "国民健康保険特別会計（事業勘定）",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 14,
+                      "end": 14
+                    },
+                    {
+                      "start": 154,
+                      "end": 163
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 16,
+                      "end": 16
+                    },
+                    {
+                      "start": 165,
+                      "end": 169
+                    }
+                  ]
+                },
+                {
+                  "account": "後期高齢者医療特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 17,
+                      "end": 17
+                    },
+                    {
+                      "start": 170,
+                      "end": 173
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 19,
+                      "end": 19
+                    },
+                    {
+                      "start": 175,
+                      "end": 179
+                    }
+                  ]
+                },
+                {
+                  "account": "太陽光発電事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 20,
+                      "end": 20
+                    },
+                    {
+                      "start": 180,
+                      "end": 181
+                    }
+                  ]
+                },
+                {
+                  "account": "（仮称）あがた駅北産業団地開発事業特別会計",
+                  "direction": "revenue",
+                  "pages": [
+                    {
+                      "start": 22,
+                      "end": 22
+                    },
+                    {
+                      "start": 183,
+                      "end": 187
+                    }
+                  ]
+                },
+                {
+                  "account": "（仮称）あがた駅北産業団地開発事業特別会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 23,
+                      "end": 23
+                    },
+                    {
+                      "start": 188,
+                      "end": 190
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "download_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4b0915e07.pdf",
+              "sha256": "3c89212431fd271fccc388a26e132d81d92de59e764ed5edef5d80e77660b109",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": [
+                {
+                  "account": "水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 18,
+                      "end": 19
+                    },
+                    {
+                      "start": 29,
+                      "end": 34
+                    }
+                  ]
+                },
+                {
+                  "account": "工業用水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 52,
+                      "end": 53
+                    },
+                    {
+                      "start": 62,
+                      "end": 63
+                    }
+                  ]
+                },
+                {
+                  "account": "下水道事業会計",
+                  "direction": "expenditure",
+                  "pages": [
+                    {
+                      "start": 77,
+                      "end": 78
+                    },
+                    {
+                      "start": 87,
+                      "end": 91
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reason": "足利市公式サイトの「令和6年第4回市議会定例会議案」の頁（https://www.city.ashikaga.tochigi.jp/category/000000/p006368.html）の「06_歳入歳出決算書／決算事項別明細書」（令和5年度足利市歳入歳出決算書及び決算事項別明細書、1冊の text PDF、202頁、A3）。一般会計・特別会計5つは歳入歳出決算書の款表の頁と歳入歳出決算事項別明細書の歳入・歳出の頁を範囲にする。決算書は款・項を円単位で印字し（歳入は予算現額・調定額・収入済額・不納欠損額・収入未済額、歳出は予算現額・支出済額・翌年度繰越額・不用額）、明細書は款・項・目・節を円単位で印字する。款の収入済額・支出済額の合計が決算書の各会計の合計と一致することを、決算書の款表と明細書の両方で確認した（一般会計 歳入 59,763,849,464円・歳出 55,477,141,743円、介護保険特別会計（保険事業勘定） 歳入 14,278,695,763円・歳出 13,947,600,747円、国民健康保険特別会計（事業勘定） 歳入 13,617,236,887円・歳出 13,594,438,734円、後期高齢者医療特別会計 歳入 2,133,541,875円・歳出 2,121,394,893円、太陽光発電事業特別会計 歳入 55,595,313円・歳出 50,550,512円、（仮称）あがた駅北産業団地開発事業特別会計 歳入 556,682,592円・歳出 554,681,592円）。実質収支に関する調書・財産に関する調書・基金運用状況に関する調書は範囲外。同じ議案の頁の「08_水道事業会計、工業用水道事業会計、下水道事業会計決算書」（令和5年度足利市水道事業会計、工業用水道事業会計、下水道事業会計決算書、1冊の text PDF、100頁、A4）も同じ選定に含める。水道事業会計・工業用水道事業会計・下水道事業会計は決算報告書の支出の頁（収益的支出・資本的支出、款・項、決算額、円、消費税込）と収益費用明細書の費用の頁（款・項・目・節、決算額、円、消費税抜）を範囲にする。収入の頁は範囲外。項の決算額の合計が款の決算額と一致することを決算報告書で確認し、目の決算額の合計が項の決算額と、項の合計が款の決算額と一致することを収益費用明細書で確認した（決算報告書: 水道事業会計 収益的支出 2,235,930,676円・資本的支出 1,572,764,110円、工業用水道事業会計 収益的支出 140,245,845円・資本的支出 37,905,921円、下水道事業会計 収益的支出 3,673,764,552円・資本的支出 4,205,901,223円。収益費用明細書の款の合計: 水道事業会計 2,130,947,664円、工業用水道事業会計 129,050,324円、下水道事業会計 3,563,599,305円）。決算報告書の決算額は消費税込、収益費用明細書の金額は消費税抜のため、款の合計は両者で異なる。資本的収支明細書は栃木市の選定と同様に範囲外。物理頁: 決算書本体: 一般会計4〜120、介護保険特別会計（保険事業勘定）10〜11・122〜142、国民健康保険特別会計（事業勘定）13〜14・144〜163、後期高齢者医療特別会計16〜17・165〜173、太陽光発電事業特別会計19〜20・175〜181、（仮称）あがた駅北産業団地開発事業特別会計22〜23・183〜190。企業会計決算書: 水道事業会計18〜19・29〜34、工業用水道事業会計52〜53・62〜63、下水道事業会計77〜78・87〜91。監査意見書（令和5年度足利市一般会計及び特別会計歳入歳出決算並びに基金運用状況審査意見書、https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66ed50bb0c830.pdf）も市監査委員事務局の頁に公開されているが、款ごとの表があるのは一般会計だけで、特別会計は会計の合計と主な款の記述だけで款の金額がすべて印字されていないため、決算書本体を優先して選んだ。令和5年度のあがた駅北産業団地開発事業特別会計は資料の印字どおり（仮称）あがた駅北産業団地開発事業特別会計としている。確認日 2026-12-15。",
+      "selected_candidate_id": "representative",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "candidate_id": "representative",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092029/2023/settlement-2.pdf",
+            "sha256": "98aab8f8bfa5d52d34a5ea96872f152a289db109ccbd67c299f3ca488443997b",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4aeaace07.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092029/2023/settlement-1.pdf",
+            "sha256": "3c89212431fd271fccc388a26e132d81d92de59e764ed5edef5d80e77660b109",
+            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4b0915e07.pdf"
+          }
+        ],
+        "archived_at": "2026-12-15T11:07:38.974Z"
+      }
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": []
+}
