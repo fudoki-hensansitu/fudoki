@@ -8,7 +8,8 @@
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
-- 取り込みの宣言・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行だけが変わった → その自治体だけ
+- 取り込みの宣言・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行・
+  評価シートの読み方（ingestion/project/origins.json）の自治体ごとの項目だけが変わった → その自治体だけ
   （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない）
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
 - 取り込みのコードのうち build が import しないもの（変換器・保存の検査・refresh）と変換器の宣言 → 見ない。
@@ -61,6 +62,7 @@ JURISDICTION_PATHS = (
     re.compile(r'^pipeline/source_selection/(\d{6})\.json$'),
 )
 SEEDS = re.compile(r'^pipeline/dbt/seeds/.+\.csv$')
+PROJECT_ORIGINS = 'pipeline/ingestion/project/origins.json'
 CODE = re.compile(r'[0-9]{6}')
 
 
@@ -131,6 +133,24 @@ def seed_codes(header: str, diff: list[str]) -> set[str] | None:
     return codes
 
 
+def origins_codes(before: dict | None, after: dict | None) -> set[str] | None:
+    def entries(doc: dict | None) -> dict[str, list[str]] | None:
+        doc = doc or {'sheets': []}
+        if set(doc) != {'sheets'}:
+            return None
+        grouped: dict[str, list[str]] = {}
+        for entry in doc['sheets']:
+            code = entry.get('jurisdiction')
+            if not isinstance(code, str) or not CODE.fullmatch(code):
+                return None
+            grouped.setdefault(code, []).append(json.dumps(entry, sort_keys=True, ensure_ascii=False))
+        return grouped
+    old, new = entries(before), entries(after)
+    if old is None or new is None:
+        return None
+    return {code for code in old.keys() | new.keys() if old.get(code) != new.get(code)}
+
+
 def classify(paths: list[str], seed: Callable[[str], set[str] | None], build: set[str]) -> dict:
     jurisdictions: set[str] = set()
     full = None
@@ -144,7 +164,7 @@ def classify(paths: list[str], seed: Callable[[str], set[str] | None], build: se
         if match := next((m for p in JURISDICTION_PATHS if (m := p.match(path))), None):
             jurisdictions.add(match.group(1))
             continue
-        codes = seed(path) if SEEDS.match(path) else None
+        codes = seed(path) if SEEDS.match(path) or path == PROJECT_ORIGINS else None
         if codes is None:
             full = full or path
             continue
@@ -162,6 +182,9 @@ def path_exists(ref: str, path: str) -> bool:
 
 def scope(base: str, head: str) -> dict:
     def seed(path: str) -> set[str] | None:
+        if path == PROJECT_ORIGINS:
+            return origins_codes(*(json.loads(git('show', f'{ref}:{path}')) if path_exists(ref, path) else None
+                                   for ref in (base, head)))
         ref = head if path_exists(head, path) else base
         header = (git('show', f'{ref}:{path}').splitlines() or [''])[0]
         return seed_codes(header, git('diff', '--unified=0', base, head, '--', path).splitlines())

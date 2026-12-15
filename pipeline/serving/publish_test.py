@@ -1,11 +1,12 @@
 import unittest
 
-from serving.publish import build_modules, classify, seed_codes
+from serving.publish import build_modules, classify, origins_codes, seed_codes
 
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
     'pipeline/dbt/seeds/evaluation/evaluation_sheet_link.csv': {'132098', '131016'},
     'pipeline/dbt/seeds/cofog/cofog_master.csv': None,
+    'pipeline/ingestion/project/origins.json': {'132021'},
 }
 
 
@@ -24,6 +25,10 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv',
         ), {'mode': 'jurisdictions', 'jurisdictions': ['131016', '132098']})
 
+    def test_project_origins_are_scoped(self):
+        self.assertEqual(scope('pipeline/ingestion/project/origins.json'),
+                         {'mode': 'jurisdictions', 'jurisdictions': ['132021']})
+
     def test_seed_without_jurisdiction_column_is_full(self):
         self.assertEqual(scope('pipeline/dbt/seeds/cofog/cofog_master.csv')['mode'], 'full')
 
@@ -34,7 +39,6 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/ingestion/fiscal/manifest.py',
             'pipeline/ingestion/lib/node_tables.py',
             'pipeline/ingestion/lib/ocr_variant_chars.json',
-            'pipeline/ingestion/project/origins.json',
             'pipeline/serving/sync_d1.py',
             'packages/jurisdictions/src/index.ts',
             'uv.lock',
@@ -136,6 +140,25 @@ class SeedCodesTest(unittest.TestCase):
 
     def test_shared_rule_is_full(self):
         self.assertIsNone(seed_codes('priority,rule_id,applies_to,match_kan', ['+-903,a,132021,民生費', '+5,c,,総務費']))
+
+
+
+class OriginsCodesTest(unittest.TestCase):
+    def test_changed_jurisdictions(self):
+        before = {'sheets': [{'jurisdiction': '131091', 'layout': 'a'}, {'jurisdiction': '132021', 'years': [2023, 2024]}]}
+        after = {'sheets': [{'jurisdiction': '131091', 'layout': 'a'}, {'jurisdiction': '132021', 'years': [2023]},
+                            {'jurisdiction': '132021', 'years': [2024]}, {'jurisdiction': '132098', 'layout': 'b'}]}
+        self.assertEqual(origins_codes(before, after), {'132021', '132098'})
+
+    def test_removed_and_new_file(self):
+        self.assertEqual(origins_codes({'sheets': [{'jurisdiction': '131091'}]}, None), {'131091'})
+        self.assertEqual(origins_codes(None, {'sheets': [{'jurisdiction': '131091'}]}), {'131091'})
+
+    def test_shared_key_is_full(self):
+        self.assertIsNone(origins_codes({'sheets': []}, {'sheets': [], 'defaults': {}}))
+
+    def test_entry_without_code_is_full(self):
+        self.assertIsNone(origins_codes({'sheets': []}, {'sheets': [{'layout': 'a'}]}))
 
 
 if __name__ == '__main__':
