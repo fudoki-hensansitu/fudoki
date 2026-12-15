@@ -36,6 +36,8 @@ updates:
         update-types: [minor, patch]
     ignore:
       - dependency-name: 'fudoki-pipeline*'
+      - dependency-name: numpy
+        versions: ['>=2.4']
   - package-ecosystem: github-actions
     directory: /
     schedule:
