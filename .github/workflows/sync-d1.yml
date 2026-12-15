@@ -106,9 +106,11 @@ jobs:
         run: |
           found=$(uv run python -c 'import json, os; from serving.publish import scope; print(json.dumps(scope(os.environ["SINCE"], "HEAD"), ensure_ascii=False))')
           echo "$found"
-          codes=$(echo "$found" | jq -r '.jurisdictions[]')
-          echo "args=$(for c in $codes; do printf -- '--jurisdiction %s ' "$c"; done)" >> "$GITHUB_OUTPUT"
-          [ -n "$codes" ] || echo "none=true" >> "$GITHUB_OUTPUT"
+          case $(echo "$found" | jq -r '.mode') in
+            full) echo "args=--all" >> "$GITHUB_OUTPUT" ;;
+            none) echo "none=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "args=$(echo "$found" | jq -r '.jurisdictions | map("--jurisdiction " + .) | join(" ")')" >> "$GITHUB_OUTPUT" ;;
+          esac
       - id: observation-after
         if: ${{ !cancelled() && steps.scope.outputs.since != '' }}
         run: echo "files=$(find pipeline/.cache/generic-observation -type f -printf '%P %s\n' 2>/dev/null | sort | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
