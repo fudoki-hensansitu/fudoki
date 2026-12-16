@@ -16,6 +16,7 @@ sidebar:
 | `get_evaluation` | `GET /v1/evaluations/{evaluation_id}` | 1 つの自治体・年度の事業評価と、評価シートの一覧（ページ送り） |
 | `get_evaluation_sheet` | `GET /v1/evaluations/sheets/{sheet_id}` | 評価シート 1 枚と、その指標・指標の値 |
 | `search_evaluation_sheets` | `POST /v1/evaluations/sheets:search` | 評価シートを年度・自治体・事業名・方向性の区分（`direction_code`）などで絞って一覧する |
+| `count_evaluation_sheets` | `POST /v1/evaluations/sheets:count` | `search_evaluation_sheets` と同じ条件で、当たるシートを方向性の区分（`outlook`）ごとに数える |
 
 ## 事業
 

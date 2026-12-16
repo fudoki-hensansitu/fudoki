@@ -336,10 +336,12 @@ describe('MCP', () => {
     expect(init.body.result.instructions).toContain('read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes')
     const list = await rpc('tools/list')
     expect(list.body.result.tools.map((t: { name: string }) => t.name).sort()).toEqual([
+      'count_evaluation_sheets',
       'get_assembly_meeting',
       'get_evaluation',
       'get_evaluation_sheet',
       'get_expenditure_line',
+      'get_jurisdiction',
       'get_project',
       'get_revenue_line',
       'list_assembly_meetings',
@@ -570,10 +572,12 @@ describe('MCP 2026-07-28', () => {
   test('initialize なしで tools/list と tools/call が通る', async () => {
     const list = await rpcBody(await modern('tools/list'))
     expect(list.result.tools.map((t: { name: string }) => t.name).sort()).toEqual([
+      'count_evaluation_sheets',
       'get_assembly_meeting',
       'get_evaluation',
       'get_evaluation_sheet',
       'get_expenditure_line',
+      'get_jurisdiction',
       'get_project',
       'get_revenue_line',
       'list_assembly_meetings',

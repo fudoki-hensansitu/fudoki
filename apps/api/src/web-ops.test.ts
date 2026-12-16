@@ -15,9 +15,9 @@ const setup = () => {
   return { env: { DB: db, ASSEMBLY_DB: testAssemblyDb().db }, sqlite }
 }
 
-test('web の内部の口は、公開の MCP と同じ tool と get_jurisdiction を同じ入力で呼ぶ', async () => {
+test('web の内部の口は、公開の MCP と同じ tool を同じ入力で呼ぶ', async () => {
   const { env } = setup()
-  expect(Object.keys(WEB_OPS).sort()).toEqual([...tools.map((t) => t.name), 'get_jurisdiction', 'count_evaluation_sheets'].sort())
+  expect(Object.keys(WEB_OPS).sort()).toEqual(tools.map((t) => t.name).sort())
   const list = await callWebOp(env, 'list_jurisdictions', { name: '品川' })
   expect(list.ok && (list.value as { jurisdictions: { name: string }[] }).jurisdictions.map((j) => j.name)).toEqual(['品川区'])
   const one = await callWebOp(env, 'get_jurisdiction', { jurisdiction_code: '131091' })
@@ -51,11 +51,11 @@ test('アシスタントの tool は公開の /mcp の tool と同じ名前・�
   for (const d of defs) expect(Object.keys(WEB_OPS)).toContain(d.name)
 })
 
-test('アシスタントの tool は結果を返し、WEB_OPS に無い名前や tool にしていない操作は 404', async () => {
+test('アシスタントの tool は結果を返し、WEB_OPS に無い名前は 404', async () => {
   const { env } = setup()
   const r = await callAssistantTool(env, 'list_jurisdictions', { name: '品川' })
   expect(r.ok && (r.value.value as { jurisdictions: { name: string }[] }).jurisdictions.map((j) => j.name)).toEqual(['品川区'])
-  expect(await callAssistantTool(env, 'get_jurisdiction', { jurisdiction_code: '131091' })).toMatchObject({ ok: false, status: 404 })
+  expect(await callAssistantTool(env, 'get_jurisdiction', { jurisdiction_code: '131091' })).toMatchObject({ ok: true })
   expect(await callAssistantTool(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callAssistantTool(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400 })
 })

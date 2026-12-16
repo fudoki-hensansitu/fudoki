@@ -51,10 +51,12 @@ describe('公開の MCP の tool', () => {
   test('Directory exposes stable tool names with English capability descriptions', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; title: string; description: string; inputSchema: { properties: Record<string, { enum?: string[] }> } }[]
     expect(tools.map((t) => t.name).sort()).toEqual([
+      'count_evaluation_sheets',
       'get_assembly_meeting',
       'get_evaluation',
       'get_evaluation_sheet',
       'get_expenditure_line',
+      'get_jurisdiction',
       'get_project',
       'get_revenue_line',
       'list_assembly_meetings',

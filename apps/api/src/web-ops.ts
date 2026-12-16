@@ -78,10 +78,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   }
 }
 
-const ASSISTANT_TOOLS: { name: WebOpName; description: string; suggests: boolean }[] = [
-  ...tools.map((t) => ({ name: t.name as WebOpName, description: t.description, suggests: !!t.suggests })),
-  { name: 'count_evaluation_sheets', description: evaluationTools.countSheets.description, suggests: false },
-]
+const ASSISTANT_TOOLS: { name: WebOpName; description: string; suggests: boolean }[] = tools.map((t) => ({ name: t.name as WebOpName, description: t.description, suggests: !!t.suggests }))
 
 let assistantToolDefs: AssistantTool[] | undefined
 export function assistantTools(): AssistantTool[] {

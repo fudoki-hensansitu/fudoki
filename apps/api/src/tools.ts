@@ -8,6 +8,7 @@ import type { Tool } from './shared/usecase'
 
 export const tools: Tool[] = [
   jurisdictionTools.list,
+  jurisdictionTools.get,
   assemblyTools.listMeetings,
   assemblyTools.getMeeting,
   assemblyTools.listMembers,
@@ -23,6 +24,7 @@ export const tools: Tool[] = [
   evaluationTools.get,
   evaluationTools.getSheet,
   evaluationTools.searchSheets,
+  evaluationTools.countSheets,
   projectTools.get,
   projectTools.search,
 ]

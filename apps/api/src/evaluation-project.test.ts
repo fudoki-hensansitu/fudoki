@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { createApp } from './app'
 import type { Db } from './shared/repository/db'
-import { EvaluationOutput, SheetOutput, SheetSearchOutput, type SheetCountOutput } from './evaluation/usecase'
+import { EvaluationOutput, SheetOutput, SheetSearchOutput, SheetCountOutput } from './evaluation/usecase'
 import { callWebOp } from './web-ops'
 import { ProjectOutput, ProjectSearchOutput } from './project/usecase'
 import { insertDetail, insertSubject, testAssemblyDb, testDb } from './testing'
@@ -63,7 +63,7 @@ describe('事業評価', () => {
   })
 })
 
-describe('事業評価の数（web だけの count_evaluation_sheets）', () => {
+describe('事業評価の数（count_evaluation_sheets）', () => {
   test('条件に当たるシートを方向性の区分ごとに数え、区分の当たらないシートは outlook を空にまとめる', async () => {
     insert('evaluation_sheet', {
       sheet_id: H('9'), evaluation_id: EV, origin_id: 's1', jurisdiction_code: '131091', fiscal_year: 2024, page: 9,
@@ -77,6 +77,9 @@ describe('事業評価の数（web だけの count_evaluation_sheets）', () => 
     const some = await callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'count_evaluation_sheets', { fiscal_year: year, where: { name: { contains: '子ども' }, direction_code: { eq: ['expand', 'keep'] } } })
     expect(some.ok && (some.value as SheetCountOutput).counts.map((c) => c.size)).toEqual([1, 1])
     expect(await callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'count_evaluation_sheets', { where: {} })).toMatchObject({ ok: false, status: 400 })
+    const rest = SheetCountOutput.parse(await (await post('/v1/evaluations/sheets:count', { fiscal_year: year, where: { jurisdiction_code: { eq: ['131091'] } } })).json())
+    expect(rest.counts.map((c) => c.size)).toEqual([1, 1, 1, 1])
+    expect((await post('/v1/evaluations/sheets:count', { where: {} })).status).toBe(400)
   })
 })
 

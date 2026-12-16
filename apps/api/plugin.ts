@@ -16,7 +16,7 @@ type Feature = { tools: string[]; en: string; ja: string }
 
 const FEATURES: Feature[] = [
   {
-    tools: ['list_jurisdictions', 'list_expenditures', 'search_expenditure_subjects', 'search_expenditure_details', 'get_expenditure_line'],
+    tools: ['list_jurisdictions', 'get_jurisdiction', 'list_expenditures', 'search_expenditure_subjects', 'search_expenditure_details', 'get_expenditure_line'],
     en: 'Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents.',
     ja: '自治体の当初予算・決算の歳出を事業の単位で検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。',
   },
@@ -26,7 +26,7 @@ const FEATURES: Feature[] = [
     ja: '同じ予算・決算の歳入を科目ごとに引けます。',
   },
   {
-    tools: ['list_evaluations', 'get_evaluation', 'get_evaluation_sheet', 'search_evaluation_sheets'],
+    tools: ['list_evaluations', 'get_evaluation', 'get_evaluation_sheet', 'search_evaluation_sheets', 'count_evaluation_sheets'],
     en: 'For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page.',
     ja: '収録した自治体は、事業評価の評価シートを出典の頁つきで引けます。',
   },

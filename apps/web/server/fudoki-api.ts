@@ -78,6 +78,8 @@ function restRequest(name: WebOpName, input: Record<string, unknown>): Request |
     }
     case 'search_evaluation_sheets':
       return post('/v1/evaluations/sheets:search')
+    case 'count_evaluation_sheets':
+      return post('/v1/evaluations/sheets:count')
     case 'search_projects':
       return post('/v1/projects:search')
     case 'list_revenues': {

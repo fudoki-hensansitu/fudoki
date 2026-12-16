@@ -1,7 +1,7 @@
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
 import { pageTokenOf } from '../shared/usecase'
-import { EvaluationId, EvaluationList, EvaluationOutput, SHEET_SEARCH_EXAMPLE, SheetId, SheetOutput, SheetSearchOutput, evaluationTools as t } from './usecase'
+import { EvaluationId, EvaluationList, EvaluationOutput, SHEET_SEARCH_EXAMPLE, SheetId, SheetCountOutput, SheetOutput, SheetSearchOutput, evaluationTools as t } from './usecase'
 
 const listRoute = createRoute({
   method: 'get',
@@ -46,8 +46,19 @@ const searchSheetsRoute = createRoute({
   responses: { ...ok(SheetSearchOutput), ...postErrors },
 })
 
+const countSheetsRoute = createRoute({
+  method: 'post',
+  path: '/v1/evaluations/sheets:count',
+  operationId: t.countSheets.name,
+  summary: '評価シートを方向性の区分ごとに数える',
+  description: t.countSheets.description,
+  request: { body: { required: true, content: { 'application/json': { schema: t.countSheets.input, example: SHEET_SEARCH_EXAMPLE } } } },
+  responses: { ...ok(SheetCountOutput), ...postErrors },
+})
+
 export const evaluationRoutes = routes()
   .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
   .openapi(searchSheetsRoute, async (c) => c.json(await t.searchSheets.run(c.get('ctx'), c.req.valid('json')), 200))
+  .openapi(countSheetsRoute, async (c) => c.json(await t.countSheets.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(getSheetRoute, async (c) => c.json(await t.getSheet.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
