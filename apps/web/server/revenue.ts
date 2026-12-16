@@ -5,7 +5,7 @@ import { logError } from './log'
 
 export async function loadRevenue(env: Env, code: string): Promise<RevenueDoc[]> {
   try {
-    const { revenues } = await apiCall(env)('get_revenue', { jurisdiction_code: code, account_kind: '一般会計' })
+    const { revenues } = await apiCall(env)('list_revenues', { jurisdiction_code: code, account_name: '一般会計', page_size: 1000 })
     return revenues.map((r) => {
       const at = r.kan.find((k) => k.page != null)
       const page = at?.page ?? null

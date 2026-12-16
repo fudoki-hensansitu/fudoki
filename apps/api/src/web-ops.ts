@@ -24,7 +24,7 @@ export const WEB_OPS = {
   search_expenditure_subjects: ofTool(expenditureTools.searchSubjects),
   search_expenditure_details: ofTool(expenditureTools.searchDetails),
   get_expenditure_line: ofTool(expenditureTools.getLine),
-  get_revenue: ofTool(revenueTools.get),
+  list_revenues: ofTool(revenueTools.list),
   search_revenue_subjects: ofTool(revenueTools.searchSubjects),
   search_revenue_details: ofTool(revenueTools.searchDetails),
   get_revenue_line: ofTool(revenueTools.getLine),

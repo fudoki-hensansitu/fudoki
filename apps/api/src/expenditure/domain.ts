@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { COFOG_STATUSES, DETAIL_BREAKDOWNS, SUBJECT_LEVELS } from '../shared/domain'
+import { COFOG_STATUSES, DETAIL_BREAKDOWNS, MAX_TEXT_LENGTH, SUBJECT_LEVELS } from '../shared/domain'
 
 export const Breakdown = z.enum(DETAIL_BREAKDOWNS).describe('内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他')
 export const SubjectLevel = z.enum(SUBJECT_LEVELS).describe('科目の段。kan 款・kou 項・moku 目')
@@ -24,3 +24,5 @@ export const UNCOVERED_SOURCES = [
 
 export const MAX_EXPENDITURE_PAGE_SIZE = 1000
 export const DEFAULT_EXPENDITURE_PAGE_SIZE = 100
+
+export const AccountName = z.string().min(1).max(MAX_TEXT_LENGTH).regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません').optional().describe('会計の名前（例: 一般会計）。完全一致。')

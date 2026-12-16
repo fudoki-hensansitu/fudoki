@@ -1,27 +1,27 @@
 import { z } from 'zod'
 import { DocumentKind, FiscalYear, JurisdictionCode } from '../shared/domain'
+import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
-import { INPUT_HELP, nextPageToken, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Revenue } from './domain'
-import { getRevenue, getRevenueLine, RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
+import { getRevenueLine, listRevenues, RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
 
-export const RevenueInput = z.strictObject({
-  jurisdiction_code: JurisdictionCode,
-  fiscal_year: FiscalYear.optional().describe('Only this fiscal year (Gregorian). All covered years when omitted.'),
-  document_kind: DocumentKind.optional().describe('Only this document kind. Never add initial and settlement amounts.'),
-  account_kind: z.string().max(50).optional().describe('Only this account kind (e.g. "一般会計"). All accounts when omitted.'),
+export const RevenueListInput = z.strictObject({
+  jurisdiction_code: JurisdictionCode.optional(),
+  fiscal_year: FiscalYear.optional(),
+  document_kind: DocumentKind.optional(),
+  account_name: AccountName,
+  page_size: pageSize(MAX_EXPENDITURE_PAGE_SIZE, DEFAULT_EXPENDITURE_PAGE_SIZE, 'revenues'),
+  page_token: pageTokenOf('jurisdiction_code, fiscal_year, document_kind and account_name'),
 })
+export type RevenueListInput = z.output<typeof RevenueListInput>
 
-export const RevenueQuery = RevenueInput.extend({
-  fiscal_year: z.coerce.number().int().min(1900).max(2200).optional().describe(RevenueInput.shape.fiscal_year.description ?? ''),
+export const RevenueList = z.strictObject({
+  revenues: z.array(Revenue).describe('自治体コード・年度・資料区分の順。同じ資料は一般会計が先。'),
+  next_page_token: nextPageToken,
 })
-
-export const RevenueOutput = z.strictObject({
-  revenues: z.array(Revenue).describe('Newest fiscal year first; the general account first within a document'),
-})
-export type RevenueOutput = z.infer<typeof RevenueOutput>
-export type RevenueInput = z.infer<typeof RevenueInput>
+export type RevenueList = z.infer<typeof RevenueList>
 
 export const RevenueSubjectSearchInput = searchInputFor(REVENUE_SUBJECT_TABLE)
 export const RevenueSubjectSearchOutput = z.strictObject({
@@ -51,11 +51,12 @@ export const RevenueLineOutput = z.strictObject({
 })
 export type RevenueLineOutput = z.infer<typeof RevenueLineOutput>
 
-const getRevenueDescription =
-  'Get revenue (歳入) of one municipality: for each document (fiscal year, document kind) and account, the total and the kan (款) with printed amounts. ' +
+const listDescription =
+  'List what Fudoki covers for revenue (歳入): one row per municipality, fiscal year, document kind and account, with the total and the kan (款) with printed amounts. ' +
+  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
   'Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts. The kan add up to total_yen. ' +
   'category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), ' +
-  'specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Use list_jurisdictions to find the six-digit code first. ' +
+  'specific_grant (national and prefectural disbursements for set purposes), borrowing and other. ' +
   'Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero.'
 
 export const REVENUE_SUBJECT_SEARCH_EXAMPLE = {
@@ -68,7 +69,7 @@ export const REVENUE_SUBJECT_SEARCH_EXAMPLE = {
 
 const searchSubjectsDescription =
   'Search revenue subjects: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level column: "kan", "kou" or "moku"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. ' +
-  'Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Text filters match printed names (name, kan_name, kou_name, moku_name); category is the Fudoki revenue category of the kan (see get_revenue). ' +
+  'Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Text filters match printed names (name, kan_name, kou_name, moku_name); category is the Fudoki revenue category of the kan (see list_revenues). ' +
   INPUT_HELP +
   ' Adding amounts: rows with level "kan" of one municipality, year, document kind and account add up to total revenue; so do rows with is_leaf = true. Never mix parents and children. ' +
   'Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero.'
@@ -92,13 +93,13 @@ const getLineDescription =
   'Return one revenue subject (款/項/目) by id with its child subjects (項 below a 款, 目 below a 項), print locations and sources. Child subjects add up to the subject amount.'
 
 export const revenueTools = {
-  get: {
-    name: 'get_revenue',
-    title: 'Revenue by kan',
-    description: getRevenueDescription,
-    input: RevenueInput,
-    output: RevenueOutput,
-    run: (ctx: Ctx, input: RevenueInput) => getRevenue(ctx, input),
+  list: {
+    name: 'list_revenues',
+    title: 'Revenue coverage, totals and kan',
+    description: listDescription,
+    input: RevenueListInput,
+    output: RevenueList,
+    run: (ctx: Ctx, input: RevenueListInput) => listRevenues(ctx, input),
   },
   searchSubjects: {
     name: 'search_revenue_subjects',

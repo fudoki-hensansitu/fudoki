@@ -15,7 +15,7 @@ export const tools: Tool[] = [
   expenditureTools.searchSubjects,
   expenditureTools.searchDetails,
   expenditureTools.getLine,
-  revenueTools.get,
+  revenueTools.list,
   revenueTools.searchSubjects,
   revenueTools.searchDetails,
   revenueTools.getLine,

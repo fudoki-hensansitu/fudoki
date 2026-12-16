@@ -51,8 +51,21 @@ describe('公開の MCP の tool', () => {
   test('Directory exposes stable tool names with English capability descriptions', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; title: string; description: string; inputSchema: { properties: Record<string, { enum?: string[] }> } }[]
     expect(tools.map((t) => t.name).sort()).toEqual([
-      'get_assembly_meeting', 'get_evaluation', 'get_evaluation_sheet', 'get_expenditure_line', 'get_project', 'get_revenue', 'get_revenue_line', 'list_assembly_meetings', 'list_assembly_members', 'list_evaluations', 'list_expenditures', 'list_jurisdictions',
-      'search_evaluation_sheets', 'search_expenditure_details', 'search_expenditure_subjects',
+      'get_assembly_meeting',
+      'get_evaluation',
+      'get_evaluation_sheet',
+      'get_expenditure_line',
+      'get_project',
+      'get_revenue_line',
+      'list_assembly_meetings',
+      'list_assembly_members',
+      'list_evaluations',
+      'list_expenditures',
+      'list_jurisdictions',
+      'list_revenues',
+      'search_evaluation_sheets',
+      'search_expenditure_details',
+      'search_expenditure_subjects',
       'search_projects',
       'search_revenue_details',
       'search_revenue_subjects',

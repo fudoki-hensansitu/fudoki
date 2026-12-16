@@ -21,7 +21,7 @@ const FEATURES: Feature[] = [
     ja: '自治体の当初予算・決算の歳出を事業の単位で検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。',
   },
   {
-    tools: ['get_revenue', 'search_revenue_subjects', 'search_revenue_details', 'get_revenue_line'],
+    tools: ['list_revenues', 'search_revenue_subjects', 'search_revenue_details', 'get_revenue_line'],
     en: 'Read revenue in the same budgets and settlements by subject.',
     ja: '同じ予算・決算の歳入を科目ごとに引けます。',
   },

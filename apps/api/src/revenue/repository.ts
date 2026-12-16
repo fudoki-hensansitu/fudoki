@@ -3,6 +3,7 @@ import { AMOUNT_PHASES, ApiError, SUBJECT_LEVELS } from '../shared/domain'
 import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, SYNCED_TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow as FiscalOriginRow } from '../shared/repository/origin'
+import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
 import { RevenueCategory, type Revenue } from './domain'
 
@@ -140,11 +141,13 @@ export type RevenueSubjectRow = z.infer<typeof RevenueSubjectRow>
 export type RevenueDetailRow = z.infer<typeof RevenueDetailRow>
 export type RevenueLocationRow = z.infer<typeof RevenueLocationRow>
 
-export interface RevenueFilter {
-  jurisdiction_code: string
+export interface RevenueListQuery {
+  jurisdiction_code?: string
   fiscal_year?: number
   document_kind?: string
-  account_kind?: string
+  account_name?: string
+  page_size: number
+  page_token?: string
 }
 
 type SearchResult<K extends string, R> = { [k in K]: R[] } & { next_page_token: string | null; origins: FiscalOriginRow[] }
@@ -156,46 +159,47 @@ type Root = Omit<Revenue, 'kan' | 'origins'>
 type Kan = Revenue['kan'][number] & { revenue_id: string }
 type OriginRow = Revenue['origins'][number] & { revenue_id: string } & Record<string, unknown>
 
-function rootFilter(input: RevenueFilter): { where: string; params: unknown[] } {
-  const conds = ['r."jurisdiction_code" = ?']
-  const params: unknown[] = [input.jurisdiction_code]
-  if (input.fiscal_year !== undefined) conds.push('r."fiscal_year" = ?'), params.push(input.fiscal_year)
-  if (input.document_kind !== undefined) conds.push('r."document_kind" = ?'), params.push(input.document_kind)
-  if (input.account_kind !== undefined) conds.push('r."account_kind" = ?'), params.push(input.account_kind)
-  return { where: conds.join(' AND '), params }
-}
+const LIST_FILTERS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const
 
-export async function getRevenue(ctx: Ctx, input: RevenueFilter): Promise<{ revenues: Revenue[] }> {
+export async function listRevenues(ctx: Ctx, input: RevenueListQuery): Promise<{ revenues: Revenue[]; next_page_token: string | null }> {
   const { db } = ctx
-  const { where, params } = rootFilter(input)
+  const filters = LIST_FILTERS.filter((k) => input[k] !== undefined)
+  const where = filters.length ? filters.map((k) => `r."${k}" = ?`).join(' AND ') : '1 = 1'
+  const fp = ['revenues', ...filters.map((k) => [k, input[k]])]
+  const offset = await decodeToken(input.page_token, fp)
+  const ordered = (columns: string) =>
+    `SELECT ${columns} FROM revenue r WHERE ${where} ` +
+    `ORDER BY r."jurisdiction_code", r."fiscal_year", r."document_kind", r."amendment_number", r."account_kind" <> '一般会計', r."account_name", r."revenue_id" LIMIT ? OFFSET ?`
+  const page = ordered('r."revenue_id"')
+  const params = [...filters.map((k) => input[k]!), input.page_size + 1, offset]
   const originColumns = ORIGIN_SELECT_LIST.split(', ').map((c) => `o.${c}`).join(', ')
   const [roots, kan, origins] = await db.batch([
-    db.prepare(
-      `SELECT ${REVENUE_ROOT_COLUMNS.map((c) => `r."${c}"`).join(', ')} FROM revenue r WHERE ${where} ` +
-        `ORDER BY r."fiscal_year" DESC, r."document_kind", r."account_kind" <> '一般会計', r."account_name", r."revenue_id"`
-    ).bind(...params),
+    db.prepare(ordered(REVENUE_ROOT_COLUMNS.map((c) => `r."${c}"`).join(', '))).bind(...params),
     db.prepare(
       `SELECT s."revenue_id", s."subject_id", s."code", s."name", s."amount_yen", c."category", l."source_page" AS "page", l."origin_id" ` +
-        `FROM revenue_subject s JOIN revenue r ON r."revenue_id" = s."revenue_id" ` +
+        `FROM (${page}) p JOIN revenue_subject s ON s."revenue_id" = p."revenue_id" JOIN revenue r ON r."revenue_id" = s."revenue_id" ` +
         `LEFT JOIN fiscal_revenue_category c ON c."kan_name" = s."name" AND ${isMunicipalGeneralAccount('r')} ` +
         `LEFT JOIN revenue_location l ON l."line_id" = s."subject_id" ` +
-        `WHERE s."level" = 'kan' AND ${where} ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
+        `WHERE s."level" = 'kan' ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
     ).bind(...params),
     db.prepare(
-      `SELECT k."revenue_id", ${originColumns} FROM revenue_origin_link k JOIN revenue r ON r."revenue_id" = k."revenue_id" ` +
-        `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" WHERE ${where} ORDER BY k."revenue_id", o."origin_id"`
+      `SELECT k."revenue_id", ${originColumns} FROM (${page}) p JOIN revenue_origin_link k ON k."revenue_id" = p."revenue_id" ` +
+        `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" ORDER BY k."revenue_id", o."origin_id"`
     ).bind(...params),
   ])
   const kanOf = new Map<string, Kan[]>()
   for (const k of kan!.results as Kan[]) (kanOf.get(k.revenue_id) ?? kanOf.set(k.revenue_id, []).get(k.revenue_id)!).push(k)
   const originsOf = new Map<string, OriginRow[]>()
   for (const o of origins!.results as OriginRow[]) (originsOf.get(o.revenue_id) ?? originsOf.set(o.revenue_id, []).get(o.revenue_id)!).push(o)
+  const all = roots!.results as Root[]
+  const more = all.length > input.page_size
   return {
-    revenues: (roots!.results as Root[]).map((root) => ({
+    revenues: all.slice(0, input.page_size).map((root) => ({
       ...root,
       kan: (kanOf.get(root.revenue_id) ?? []).map(({ revenue_id: _, ...k }) => k),
       origins: (originsOf.get(root.revenue_id) ?? []).map(({ origin_id, title, url, sha256, format }) => ({ origin_id, title, url, sha256, format })),
     })),
+    next_page_token: more ? await nextToken(offset + input.page_size, fp) : null,
   }
 }
 

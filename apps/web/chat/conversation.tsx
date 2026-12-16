@@ -45,7 +45,7 @@ const TOOL_LABELS: Record<string, string> = {
   get_project: '事業を開く',
   search_projects: '事業を検索',
   count_evaluation_sheets: '評価シートを数える',
-  get_revenue: '歳入を開く',
+  list_revenues: '歳入を開く',
   search_revenue_subjects: '歳入を検索',
   search_revenue_details: '歳入の内訳を検索',
   get_revenue_line: '歳入の科目・内訳を開く',

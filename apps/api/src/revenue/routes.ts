@@ -1,15 +1,25 @@
 import { createRoute, z } from '@hono/zod-openapi'
-import { getErrors, ok, postErrors, routes } from '../shared/http'
-import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueOutput, RevenueQuery, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'
+import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
+import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
+import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueList, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'
 
-const getRevenueRoute = createRoute({
+const listRoute = createRoute({
   method: 'get',
   path: '/v1/revenues',
-  operationId: t.get.name,
-  summary: '自治体の歳入（款）を取得する',
-  description: t.get.description,
-  request: { query: RevenueQuery },
-  responses: { ...ok(RevenueOutput), ...getErrors },
+  operationId: t.list.name,
+  summary: '収録した歳入の資料（資料×会計）と、その総額・款の一覧',
+  description: t.list.description,
+  request: {
+    query: z.strictObject({
+      jurisdiction_code: t.list.input.shape.jurisdiction_code,
+      fiscal_year: z.coerce.number().pipe(t.list.input.shape.fiscal_year.unwrap()).optional(),
+      document_kind: t.list.input.shape.document_kind,
+      account_name: t.list.input.shape.account_name,
+      page_size: queryPageSize(MAX_EXPENDITURE_PAGE_SIZE, DEFAULT_EXPENDITURE_PAGE_SIZE, 'revenues'),
+      page_token: t.list.input.shape.page_token,
+    }),
+  },
+  responses: { ...ok(RevenueList), ...getErrors },
 })
 
 const searchSubjectsRoute = createRoute({
@@ -43,7 +53,7 @@ const getLineRoute = createRoute({
 })
 
 export const revenueRoutes = routes()
-  .openapi(getRevenueRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
   .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), c.req.valid('param')), 200))

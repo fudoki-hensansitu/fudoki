@@ -2,15 +2,15 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import type { Db } from './shared/repository/db'
 import { insertOrigin, testDb } from './testing'
-import { RevenueOutput } from './revenue/usecase'
+import { RevenueList } from './revenue/usecase'
 import { callWebOp } from './web-ops'
 
 let db: Db
 let sqlite: Database
 const call = async (input: Record<string, unknown>) => {
-  const res = await callWebOp({ DB: db } as never, 'get_revenue', input)
+  const res = await callWebOp({ DB: db } as never, 'list_revenues', input)
   expect(res.ok).toBe(true)
-  return RevenueOutput.parse((res as { value: unknown }).value)
+  return RevenueList.parse((res as { value: unknown }).value)
 }
 const insert = (table: string, row: Record<string, unknown>) =>
   sqlite.query(`INSERT INTO ${table} (${Object.keys(row).join(',')}) VALUES (${Object.keys(row).map(() => '?').join(',')})`).run(...(Object.values(row) as never[]))
@@ -36,15 +36,15 @@ beforeEach(() => {
   root('r-2025-settlement', 2025, 'settlement', '一般会計', 70, [['1', '特別区税', 70]])
 })
 
-describe('歳入（get_revenue）', () => {
-  test('新しい年度から、一般会計を先に、款を印字の番号の順に返す。款の和が総額', async () => {
+describe('歳入の資料（list_revenues）', () => {
+  test('自治体コード・年度・資料区分の順に、一般会計を先に、款を印字の番号の順に返す。款の和が総額', async () => {
     const { revenues } = await call({ jurisdiction_code: '131091' })
     expect(revenues.map((r) => [r.fiscal_year, r.document_kind, r.account_name])).toEqual([
+      [2025, 'settlement', '一般会計'],
       [2026, 'initial', '一般会計'],
       [2026, 'initial', '国民健康保険事業会計'],
-      [2025, 'settlement', '一般会計'],
     ])
-    const general = revenues[0]!
+    const general = revenues[1]!
     expect(general.kan.map((k) => k.code)).toEqual(['1', '2', '10'])
     expect(general.kan.reduce((s, k) => s + (k.amount_yen ?? 0), 0)).toBe(general.total_yen)
     expect(general.origins.map((o) => o.title)).toEqual(['予算書'])
@@ -60,7 +60,7 @@ describe('歳入（get_revenue）', () => {
     expect(revenues[1]!.kan[0]!.category).toBeNull()
   })
 
-  test('辞書にある款の名前でも、特別会計と都道府県の款は区分が null（get_revenue・search_revenue_subjects とも）', async () => {
+  test('辞書にある款の名前でも、特別会計と都道府県の款は区分が null（list_revenues・search_revenue_subjects とも）', async () => {
     root('r-2026-special', 2026, 'initial', '特別会計', 40, [['1', '特別区税', 40]])
     insert('revenue', { revenue_id: 'r-pref', jurisdiction_code: '130001', fiscal_year: 2026, document_kind: 'initial', amendment_number: null, account_name: '一般会計', account_kind: '一般会計', total_yen: 10 })
     insert('revenue_subject', { subject_id: 'r-pref-1', node_key: 'r-pref-1', parent_subject_id: null, revenue_id: 'r-pref', level: 'kan', code: '1', name: '特別区税', amount_yen: 10, origin_id: 'o-initial' })
@@ -75,10 +75,23 @@ describe('歳入（get_revenue）', () => {
     ])
   })
 
-  test('年度・資料区分・会計の種類で絞る。収録の無い自治体は空', async () => {
-    const { revenues } = await call({ jurisdiction_code: '131091', document_kind: 'settlement', account_kind: '一般会計' })
+  test('年度・資料区分・会計の名前で絞る。収録の無い自治体は空', async () => {
+    const { revenues } = await call({ jurisdiction_code: '131091', document_kind: 'settlement', account_name: '一般会計' })
     expect(revenues.map((r) => r.revenue_id)).toEqual(['r-2025-settlement'])
     expect((await call({ jurisdiction_code: '132039' })).revenues).toEqual([])
+  })
+
+  test('自治体を省くと全自治体を返し、page_size と page_token で頁を送る', async () => {
+    insert('revenue', { revenue_id: 'r-other', jurisdiction_code: '132039', fiscal_year: 2025, document_kind: 'initial', amendment_number: null, account_name: '一般会計', account_kind: '一般会計', total_yen: 1 })
+    const first = await call({ page_size: 2 })
+    expect(first.revenues.map((r) => r.revenue_id)).toEqual(['r-2025-settlement', 'r-2026-initial'])
+    expect(first.next_page_token).toBeString()
+    const second = await call({ page_size: 2, page_token: first.next_page_token })
+    expect(second.revenues.map((r) => r.revenue_id)).toEqual(['r-2026-nh', 'r-other'])
+    expect(second.revenues[0]!.kan.map((k) => k.name)).toEqual(['国民健康保険料'])
+    expect(second.next_page_token).toBeNull()
+    const other = await callWebOp({ DB: db } as never, 'list_revenues', { page_size: 2, page_token: first.next_page_token, fiscal_year: 2026 })
+    expect(other.ok).toBe(false)
   })
 })
 
