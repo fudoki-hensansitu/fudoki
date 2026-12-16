@@ -16,7 +16,7 @@ export interface Tool {
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
 }
 
-export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_PAGE_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
+export const NEXT_PAGE_TOKEN_HELP = `次のページの token。最後のページなら null。${MAX_PAGE_OFFSET} 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。`
 
 export const nextPageToken = z.string().nullable().describe(NEXT_PAGE_TOKEN_HELP)
 

@@ -103,10 +103,12 @@ async function askPlatform(env: AuthEnv, key: string): Promise<Verdict> {
 }
 
 export async function verifyKey(deps: AuthDeps, env: AuthEnv, key: string, ip: string): Promise<Verdict | 'blocked'> {
-  if (await deps.cache().match(await cacheRequest('blocked-ip', ip))) return 'blocked'
   const cacheKey = await cacheRequest('api-key', key)
   const hit = await deps.cache().match(cacheKey)
-  if (hit) return (await hit.json()) as Verdict
+  const cached = hit ? ((await hit.json()) as Verdict) : null
+  if (cached && cached.kind !== 'invalid') return cached
+  if (await deps.cache().match(await cacheRequest('blocked-ip', ip))) return 'blocked'
+  if (cached) return cached
   const verdict = await askPlatform(env, key)
   await deps.cache().put(cacheKey, new Response(JSON.stringify(verdict), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${VERDICT_TTL_SECONDS}` } }))
   return verdict

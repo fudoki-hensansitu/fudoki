@@ -3562,7 +3562,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -3823,7 +3823,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -4054,7 +4054,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -4191,7 +4191,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -4450,7 +4450,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -4700,7 +4700,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -4958,7 +4958,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -5373,7 +5373,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     },
                     "origins": {
                       "type": "array",
@@ -5724,7 +5724,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     },
                     "origins": {
                       "type": "array",
@@ -5889,7 +5889,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -6118,7 +6118,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -6511,7 +6511,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     },
                     "origins": {
                       "type": "array",
@@ -6985,7 +6985,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -7214,7 +7214,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -7534,7 +7534,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -7720,7 +7720,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -7970,7 +7970,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -8218,7 +8218,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     }
                   },
                   "required": [
@@ -8631,7 +8631,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     },
                     "origins": {
                       "type": "array",
@@ -8936,7 +8936,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                      "description": "次のページの token。最後のページなら null。100000 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。"
                     },
                     "origins": {
                       "type": "array",

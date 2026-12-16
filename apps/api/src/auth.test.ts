@@ -89,7 +89,7 @@ describe('REST の API キー', () => {
     expect(cache.store.size).toBe(0)
   })
 
-  test('確かめるのに失敗し続けた IP は 429 にし、60秒は確かめ済みの正しいキーも platform を呼ばず止める', async () => {
+  test('確かめるのに失敗し続けた IP は 429 にし、60秒は確かめていないキーを platform を呼ばず止める。確かめ済みの正しいキーは通す', async () => {
     env.API_KEY_FAILURES = limiter(FAILURES_PER_MINUTE)
     expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
     for (let i = 0; i < FAILURES_PER_MINUTE; i++) expect((await get('/v1/jurisdictions', bearer(`sk_bad_${i}`))).status).toBe(401)
@@ -97,7 +97,9 @@ describe('REST の API キー', () => {
     expect(blocked.status).toBe(429)
     expect(blocked.headers.get('Retry-After')).toBe('60')
     const before = platform.calls.length
-    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(429)
+    expect((await get('/v1/jurisdictions', bearer('sk_unseen'))).status).toBe(429)
+    expect(platform.calls.length).toBe(before)
+    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
     expect(platform.calls.length).toBe(before)
     expect((await app.request('/v1/jurisdictions', { headers: { 'CF-Connecting-IP': '198.51.100.1', ...bearer(TEST_API_KEY) } }, env)).status).toBe(200)
   })
