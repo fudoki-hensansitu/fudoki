@@ -276,6 +276,22 @@ describe('get', () => {
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o1', 'o2'])
   })
 
+  test('印字の位置は行の種類と、名前・金額の頁・行番号・枠に分けて返す', async () => {
+    sqlite.query('DELETE FROM expenditure_location WHERE line_id = ?').run(S1)
+    sqlite
+      .query('INSERT INTO expenditure_location (line_id, origin_id, kind, source_page, source_x0, source_y0, source_x1, source_y1, amount_source_page, amount_source_y0, amount_source_y1) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(S1, 'o2', 'pdf', 3, 10, 20, 30, 40, 4, 50, 60)
+    const body = await (await get(SUBJECT(M1))).json()
+    expect(body.locations.find((l: { line_id: string }) => l.line_id === S1)).toEqual({
+      origin_id: 'o2',
+      line_id: S1,
+      kind: 'detail',
+      name: { page: 3, line: null, box: { x0: 10, y0: 20, x1: 30, y1: 40 } },
+      amount: { page: 4, line: null, box: { x0: null, y0: 50, x1: null, y1: 60 } },
+    })
+    expect(body.locations.find((l: { line_id: string }) => l.line_id === M1).kind).toBe('subject')
+  })
+
   test('内訳を取得する', async () => {
     const res = await get(`/v1/expenditures/lines/${S1}`)
     expect(res.status).toBe(200)

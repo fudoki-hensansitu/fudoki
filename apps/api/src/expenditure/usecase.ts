@@ -1,10 +1,10 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, Location } from '../shared/domain'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
-import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
-import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
-import { DetailRow, ExpenditureTotals, getLine, listExpenditures, LocationRow, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
+import { INPUT_HELP, nestLocations, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { AccountName, COFOG_DIVISIONS, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
+import { DetailRow, getLine, type ExpenditureTotals, listExpenditures, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 const LOCATIONS_HELP = '結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'
@@ -36,7 +36,7 @@ export const LineOutput = z.strictObject({
     .array(DetailRow)
     .describe('科目なら直下の内訳（depth = 1）、内訳なら子の内訳。breakdown の順（other・project・setsu）に並ぶ。breakdown の違う内訳を同じ金額に混ぜて足さない。'),
   next_page_token: nextPageToken.describe('details の次のページの token。無ければ null。'),
-  locations: z.array(LocationRow).describe(LOCATIONS_HELP),
+  locations: z.array(Location).describe(LOCATIONS_HELP),
   origins: z.array(OriginRow).describe(ORIGINS_HELP),
 })
 export type LineOutput = z.infer<typeof LineOutput>
@@ -61,7 +61,7 @@ export const ExpenditureListInput = z.strictObject({
 })
 export type ExpenditureListInput = z.output<typeof ExpenditureListInput>
 export const ExpenditureList = z.strictObject({
-  expenditures: z.array(ExpenditureTotals).describe('自治体コード・年度・資料区分の順。同じ資料は一般会計が先。'),
+  expenditures: z.array(Expenditure).describe('自治体コード・年度・資料区分の順。同じ資料は一般会計が先。'),
   next_page_token: nextPageToken,
   uncovered_sources: z.array(UncoveredSource).describe(UNCOVERED_SOURCES_HELP),
 })
@@ -116,6 +116,18 @@ export const LineInputSchema = z.strictObject({
   page_token: pageTokenOf('line_id'),
 })
 
+const expenditureOf = (r: ExpenditureTotals): Expenditure => ({
+  expenditure_id: r.expenditure_id,
+  jurisdiction_code: r.jurisdiction_code,
+  fiscal_year: r.fiscal_year,
+  document_kind: r.document_kind,
+  amendment_number: r.amendment_number,
+  account_name: r.account_name,
+  account_kind: r.account_kind,
+  total_yen: r.total_yen,
+  cofog: [...COFOG_DIVISIONS.map((code) => ({ code, amount_yen: r[`cofog_${code}_yen`] })), { code: 'unclassified' as const, amount_yen: r.cofog_unclassified_yen }],
+})
+
 export const expenditureTools = {
   searchSubjects: {
     name: 'search_expenditure_subjects',
@@ -142,7 +154,7 @@ export const expenditureTools = {
     input: LineInputSchema,
     output: LineOutput,
     suggests: true,
-    run: (ctx: Ctx, input: z.output<typeof LineInputSchema>) => getLine(ctx, input),
+    run: async (ctx: Ctx, input: z.output<typeof LineInputSchema>) => nestLocations(await getLine(ctx, input)),
   },
   list: {
     name: 'list_expenditures',
@@ -150,7 +162,10 @@ export const expenditureTools = {
     description: listDescription,
     input: ExpenditureListInput,
     output: ExpenditureList,
-    run: async (ctx: Ctx, input: ExpenditureListInput) => ({ ...(await listExpenditures(ctx, input)), uncovered_sources: UNCOVERED_SOURCES }),
+    run: async (ctx: Ctx, input: ExpenditureListInput) => {
+      const { expenditures, next_page_token } = await listExpenditures(ctx, input)
+      return { expenditures: expenditures.map(expenditureOf), next_page_token, uncovered_sources: UNCOVERED_SOURCES }
+    },
   },
 } satisfies Record<string, Tool>
 

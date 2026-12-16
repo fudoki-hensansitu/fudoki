@@ -236,9 +236,9 @@ async function sourcesOf(call: ApiCall, years: { fiscal_year: number; initial_ex
     lines.map(async ([k, fy, id]) => {
       try {
         const r = await call('get_expenditure_line', { line_id: id, page_size: 1 } as WebOpInput<'get_expenditure_line'>)
-        const at = r.locations.find((l) => l.line_id === id && l.source_page != null)
+        const at = r.locations.find((l) => l.line_id === id && l.name.page != null)
         const origin = r.origins.find((o) => o.origin_id === (at?.origin_id ?? r.line.origin_id))
-        return origin ? ([k, fy, at ? `${origin.url}#page=${at.source_page}` : origin.url] as const) : null
+        return origin ? ([k, fy, at ? `${origin.url}#page=${at.name.page}` : origin.url] as const) : null
       } catch {
         return null
       }

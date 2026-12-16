@@ -7,6 +7,8 @@ import { callWebOp } from './web-ops'
 const AMOUNT_KEYS = ['total_yen', ...['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'].map((d) => `cofog_${d}_yen`), 'cofog_unclassified_yen']
 const amounts = (total: number, c10: number, c09: number, rest: number) => ({ ...Object.fromEntries(AMOUNT_KEYS.map((k) => [k, 0])), total_yen: total, cofog_10_yen: c10, cofog_09_yen: c09, cofog_unclassified_yen: rest })
 const NO_AMOUNTS = Object.fromEntries(AMOUNT_KEYS.map((k) => [k, null]))
+const CODES = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'unclassified']
+const nested = (a: Record<string, number | null>) => ({ total_yen: a.total_yen, cofog: CODES.map((code) => ({ code, amount_yen: a[code === 'unclassified' ? 'cofog_unclassified_yen' : `cofog_${code}_yen`] })) })
 
 let db: Db
 let sqlite: Database
@@ -40,8 +42,8 @@ describe('歳出の根の額（list_expenditures）', () => {
     const { expenditures } = await call('list_expenditures', v)
     const id = (account: string) => JSON.stringify([v.jurisdiction_code, v.fiscal_year, v.document_kind, account])
     expect(expenditures).toEqual([
-      { expenditure_id: id('一般会計'), ...v, amendment_number: null, account_name: '一般会計', account_kind: '一般会計', ...amounts(70_000, 40_000, 20_000, 10_000) },
-      { expenditure_id: id('国民健康保険事業会計'), ...v, amendment_number: null, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', ...NO_AMOUNTS },
+      { expenditure_id: id('一般会計'), ...v, amendment_number: null, account_name: '一般会計', account_kind: '一般会計', ...nested(amounts(70_000, 40_000, 20_000, 10_000)) },
+      { expenditure_id: id('国民健康保険事業会計'), ...v, amendment_number: null, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', ...nested(NO_AMOUNTS) },
     ])
   })
 })

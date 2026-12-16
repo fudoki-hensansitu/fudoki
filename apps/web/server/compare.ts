@@ -6,15 +6,13 @@ import { apiCall, type WebOpOutput } from './fudoki-api'
 export type FieldTotals = { total: number; fields: Record<string, number> }
 
 type Totals = WebOpOutput<'list_expenditures'>['expenditures'][number]
-const DIVISIONS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'] as const
 const ACCOUNT = '一般会計'
 
 function fieldTotalsOf(t: Totals): FieldTotals | undefined {
   if (t.total_yen == null || !(t.total_yen > 0)) return undefined
   const fields: Record<string, number> = {}
   const add = (id: string, yen: number | null) => yen && (fields[id] = (fields[id] ?? 0) + yen)
-  for (const d of DIVISIONS) add((frameOf(d) ?? OTHER_FRAME).id, t[`cofog_${d}_yen`])
-  add(OTHER_FRAME.id, t.cofog_unclassified_yen)
+  for (const c of t.cofog) add((c.code === 'unclassified' ? OTHER_FRAME : (frameOf(c.code) ?? OTHER_FRAME)).id, c.amount_yen)
   return { total: t.total_yen, fields }
 }
 

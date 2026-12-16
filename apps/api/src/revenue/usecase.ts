@@ -1,11 +1,11 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, Location } from '../shared/domain'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
-import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { INPUT_HELP, nestLocations, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Revenue } from './domain'
-import { getRevenueLine, listRevenues, revenueDetailShape, RevenueDetailRow, RevenueLocationRow, revenueSubjectShape, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
+import { getRevenueLine, listRevenues, revenueDetailShape, RevenueDetailRow, revenueSubjectShape, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
 
 export const RevenueListInput = z.strictObject({
   jurisdiction_code: JurisdictionCode.optional(),
@@ -56,7 +56,7 @@ export const RevenueLineOutput = z.strictObject({
   child_subjects: z.array(RevenueSubjectRow).describe('子の科目（款なら項、項なら目）。内訳なら空。ページを切らずに返す。'),
   details: z.array(RevenueDetailRow).describe('科目なら直下の内訳（depth = 1）、内訳なら子の内訳。印字の番号の順。'),
   next_page_token: nextPageToken.describe('details の次のページの token。無ければ null。'),
-  locations: z.array(RevenueLocationRow).describe('結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'),
+  locations: z.array(Location).describe('結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'),
   origins: z.array(OriginRow).describe('結果の行が印字された出典。'),
 })
 export type RevenueLineOutput = z.infer<typeof RevenueLineOutput>
@@ -135,6 +135,6 @@ export const revenueTools = {
     description: getLineDescription,
     input: RevenueLineInput,
     output: RevenueLineOutput,
-    run: (ctx: Ctx, input: RevenueLineInput) => getRevenueLine(ctx, input),
+    run: async (ctx: Ctx, input: RevenueLineInput) => nestLocations(await getRevenueLine(ctx, input)),
   },
 } satisfies Record<string, Tool>

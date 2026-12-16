@@ -53,16 +53,16 @@ sidebar:
 
 ## 出典の頁と位置を確かめる
 
-印字の位置は歳出の行の取得（`get_expenditure_line`）の `locations` に、行の ID（`line_id`）ごとに入ります。
+印字の位置は行の取得（`get_expenditure_line`・`get_revenue_line`）の `locations` に、行の ID（`line_id`）ごとに入ります。
 
-| 列 | 中身 |
+| 項目 | 中身 |
 | --- | --- |
-| `kind` | 出典の形式（`pdf`・`csv`） |
-| `source_page` | 項目が印字された頁 |
-| `amount_source_page` | 採用した金額が印字された頁 |
-| `source_x0`〜`source_y1`、`amount_source_x0`〜`amount_source_y1` | 頁の左上を原点とする印字の枠（pt） |
+| `kind` | `line_id` が科目（`subject`）か内訳（`detail`）か |
+| `name` | 項目の名前の印字の位置（`page`・`line`・`box`） |
+| `amount` | 採用した金額の印字の位置（`page`・`line`・`box`） |
+| `box` | 頁の左上を原点とする印字の枠（pt。`x0`・`y0`・`x1`・`y1`） |
 
 - 頁は出典ファイル（`origin_id` が指す 1 つの PDF）の 1 から数えた番号で、紙面の印刷頁とは別です。URL に `#page=<番号>` を付けると、Chrome・Edge・Firefox・Acrobat ではその頁が開きます。
-- 横の座標（x0・x1）が null の自治体があります。金額の座標は、一つの印字が全額のときだけ入ります。
+- 横の座標（`x0`・`x1`）が null の自治体があります。金額の枠は、一つの印字が全額のときだけ入ります。
 - 頁だけで足りるときは、`search_expenditure_subjects`・`search_expenditure_details` の行の `source_page` にも同じ頁が入っています（CSV の出典と位置の分からない行は null）。
-- CSV の出典（`kind = "csv"`）は頁の代わりに `source_line`・`amount_source_line` に 1 から数えた物理行（見出しが 1 行目）が入り、頁と座標は持ちません。
+- CSV の出典（`origins` の `format = "csv"`）は頁の代わりに `line` に 1 から数えた物理行（見出しが 1 行目）が入り、`page` と `box` は null です。
