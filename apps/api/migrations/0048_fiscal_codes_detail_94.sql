@@ -1,0 +1,1 @@
+update "expenditure_detail" set "breakdown" = case "breakdown" when '事業' then 'project' when '節' then 'setsu' when 'その他' then 'other' end where "detail_id" >= '94' and "detail_id" < '98' and "breakdown" in ('事業', '節', 'その他');
