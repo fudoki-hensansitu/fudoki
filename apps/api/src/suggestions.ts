@@ -19,15 +19,13 @@ const yearOf = (n: Node) => `${n.fiscal_year}年度${KIND_LABEL[n.document_kind]
 const short = (name: string) => (name.length > LABEL_NAME_CHARS ? `${name.slice(0, LABEL_NAME_CHARS)}…` : name)
 const biggest = (nodes: Node[]) => nodes.reduce<Node | undefined>((top, n) => (n.amount_yen !== null && n.amount_yen > (top?.amount_yen ?? -1) ? n : top), undefined)
 
+const SUGGESTING = new Set(['list_expenditure_subjects', 'list_expenditure_details', 'search_expenditure_subjects', 'search_expenditure_details'])
+
 export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Record<string, string>): Suggestion[] {
   let focus: Node | undefined
   let drill: Node | undefined
-  if (tool === 'get_expenditure_line') {
-    const o = out as { line: Node; child_subjects: Node[]; details: Node[] }
-    focus = o.line
-    drill = biggest([...o.child_subjects, ...o.details].filter((n) => !n.is_leaf))
-  } else if (tool === 'search_expenditure_subjects' || tool === 'search_expenditure_details') {
-    const rows = (out as { subjects?: Node[]; details?: Node[] })
+  if (SUGGESTING.has(tool)) {
+    const rows = out as { subjects?: Node[]; details?: Node[] }
     const nodes = rows.subjects ?? rows.details ?? []
     focus = biggest(nodes)
     drill = biggest(nodes.filter((n) => !n.is_leaf))
@@ -44,8 +42,7 @@ export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Re
 
 export async function jurisdictionNames(ctx: Ctx, out: unknown): Promise<Record<string, string>> {
   type Coded = { jurisdiction_code: string }
-  const o = out as { subjects?: Coded[]; details?: Coded[]; line?: Coded; child_subjects?: Coded[] }
-  const details = o.details ?? []
-  const codes = [...new Set([...(o.subjects ?? []), ...details, ...(o.line ? [o.line] : []), ...(o.child_subjects ?? [])].map((n) => n.jurisdiction_code))]
+  const o = out as { subjects?: Coded[]; details?: Coded[] }
+  const codes = [...new Set([...(o.subjects ?? []), ...(o.details ?? [])].map((n) => n.jurisdiction_code))]
   return namesOf(ctx, codes)
 }

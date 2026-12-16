@@ -2,7 +2,9 @@ import { z } from 'zod'
 import { ApiError, JurisdictionCode, MeetingKind } from '../shared/domain'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
-import { getMeetingRow, listMeetingRows, listMemberRows, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage } from './repository'
+import { getMeetingRow, getMemberRow, listMeetingRows, listMemberRows, MemberId, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage, type PublicMeetingRow } from './repository'
+
+export { MemberId }
 
 export const MeetingId = z
   .string()
@@ -33,17 +35,20 @@ export const ListAssemblyMeetingsOutput = z.strictObject({
 })
 export type ListAssemblyMeetingsOutput = z.infer<typeof ListAssemblyMeetingsOutput>
 
-export const GetAssemblyMeetingInput = z.strictObject({
+export const GetAssemblyMeetingInput = z.strictObject({ meeting_id: MeetingId })
+
+export const ListAssemblySpeechesInput = z.strictObject({
   meeting_id: MeetingId,
   page_size: pageSize(MAX_SPEECH_PAGE_SIZE, DEFAULT_SPEECH_PAGE_SIZE, 'speeches'),
   page_token: pageTokenOf('meeting_id'),
 })
-export const GetAssemblyMeetingOutput = z.strictObject({
-  meeting: PublicMeeting,
+export const ListAssemblySpeechesOutput = z.strictObject({
   speeches: z.array(PublicSpeech).describe('発言を seq の順に'),
-  next_page_token: nextPageToken.describe('続きの発言の頁の token。無ければ null。'),
+  next_page_token: nextPageToken,
 })
-export type GetAssemblyMeetingOutput = z.infer<typeof GetAssemblyMeetingOutput>
+export type ListAssemblySpeechesOutput = z.infer<typeof ListAssemblySpeechesOutput>
+
+export const GetAssemblyMemberInput = z.strictObject({ member_id: MemberId })
 
 export const ListAssemblyMembersInput = z.strictObject({
   jurisdiction_code: JurisdictionCode,
@@ -55,13 +60,25 @@ export const ListAssemblyMembersOutput = z.strictObject({
   next_page_token: nextPageToken,
 })
 
-async function getMeeting(ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>): Promise<GetAssemblyMeetingOutput> {
-  const parts = ['get_assembly_meeting', input.meeting_id]
+async function getMeeting(ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>): Promise<PublicMeetingRow> {
+  const meeting = await getMeetingRow(ctx, input.meeting_id)
+  if (!meeting) throw new ApiError(404, 'NOT_FOUND', `会議が見つかりません: ${input.meeting_id}`)
+  return meeting
+}
+
+async function listSpeeches(ctx: Ctx, input: z.output<typeof ListAssemblySpeechesInput>): Promise<ListAssemblySpeechesOutput> {
+  const parts = ['list_assembly_speeches', input.meeting_id]
   const fromSeq = await decodeToken(input.page_token, parts)
   const [meeting, speeches] = await Promise.all([getMeetingRow(ctx, input.meeting_id), readSpeechPage(ctx, input.meeting_id, fromSeq, input.page_size + 1)])
   if (!meeting) throw new ApiError(404, 'NOT_FOUND', `会議が見つかりません: ${input.meeting_id}`)
   const next = speeches[input.page_size]
-  return { meeting, speeches: speeches.slice(0, input.page_size), next_page_token: next ? await nextToken(next.seq, parts) : null }
+  return { speeches: speeches.slice(0, input.page_size), next_page_token: next ? await nextToken(next.seq, parts) : null }
+}
+
+async function getMember(ctx: Ctx, input: z.output<typeof GetAssemblyMemberInput>): Promise<MemberRow> {
+  const member = await getMemberRow(ctx, input.member_id)
+  if (!member) throw new ApiError(404, 'NOT_FOUND', `議員が見つかりません: ${input.member_id}`)
+  return member
 }
 
 const MINUTES =
@@ -71,33 +88,49 @@ const MINUTES =
 export const assemblyTools = {
   listMeetings: {
     name: 'list_assembly_meetings',
-    title: 'Council meetings',
+    title: 'List council meetings',
     description:
       'List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality, newest first. ' + MINUTES +
-      'Filter by date range and kind; pass meeting_id to get_assembly_meeting for the speeches.',
+      'Filter by date range and kind; pass meeting_id to list_assembly_speeches for the speeches.',
     input: ListAssemblyMeetingsInput,
     output: ListAssemblyMeetingsOutput,
     run: (ctx: Ctx, input: z.output<typeof ListAssemblyMeetingsInput>) => listMeetingRows(ctx, input),
   },
   getMeeting: {
     name: 'get_assembly_meeting',
-    title: 'Council meeting',
-    description:
-      'Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
-      'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
-      'For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.',
+    title: 'Get council meeting',
+    description: 'Return one council meeting (title, kind, body, date, agenda, source_url). ' + MINUTES + 'Its speeches come from list_assembly_speeches.',
     input: GetAssemblyMeetingInput,
-    output: GetAssemblyMeetingOutput,
+    output: PublicMeeting,
     run: (ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>) => getMeeting(ctx, input),
+  },
+  listSpeeches: {
+    name: 'list_assembly_speeches',
+    title: 'List council meeting speeches',
+    description:
+      'List the speeches of one council meeting in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
+      'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member_id points to get_assembly_member, only when the minutes settle who it is. ' +
+      'For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.',
+    input: ListAssemblySpeechesInput,
+    output: ListAssemblySpeechesOutput,
+    run: (ctx: Ctx, input: z.output<typeof ListAssemblySpeechesInput>) => listSpeeches(ctx, input),
   },
   listMembers: {
     name: 'list_assembly_members',
-    title: 'Council members',
+    title: 'List council members',
     description:
-      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of get_assembly_meeting. ' +
+      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. ' +
       'It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.',
     input: ListAssemblyMembersInput,
     output: ListAssemblyMembersOutput,
     run: (ctx: Ctx, input: z.output<typeof ListAssemblyMembersInput>) => listMemberRows(ctx, input.jurisdiction_code, input.page_size, input.page_token),
+  },
+  getMember: {
+    name: 'get_assembly_member',
+    title: 'Get council member',
+    description: 'Return one council member by member_id (from list_assembly_members or speaker.member_id on a speech).',
+    input: GetAssemblyMemberInput,
+    output: MemberRow,
+    run: (ctx: Ctx, input: z.output<typeof GetAssemblyMemberInput>) => getMember(ctx, input),
   },
 } satisfies Record<string, Tool>

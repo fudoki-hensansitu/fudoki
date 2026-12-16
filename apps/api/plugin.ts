@@ -17,27 +17,27 @@ type Feature = { tools: string[]; en: string; ja: string }
 
 const FEATURES: Feature[] = [
   {
-    tools: ['list_jurisdictions', 'get_jurisdiction', 'list_expenditures', 'search_expenditure_subjects', 'search_expenditure_details', 'get_expenditure_line'],
+    tools: ['list_jurisdictions', 'get_jurisdiction', 'list_expenditures', 'get_expenditure', 'list_expenditure_subjects', 'get_expenditure_subject', 'list_expenditure_details', 'get_expenditure_detail', 'search_expenditure_subjects', 'search_expenditure_details'],
     en: 'Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents.',
     ja: '自治体の当初予算・決算の歳出を事業の単位で検索し、収録範囲・会計・粒度を確かめて比較できます。内訳と出典の位置を確認できます。',
   },
   {
-    tools: ['list_revenues', 'search_revenue_subjects', 'search_revenue_details', 'get_revenue_line'],
+    tools: ['list_revenues', 'get_revenue', 'list_revenue_subjects', 'get_revenue_subject', 'list_revenue_details', 'get_revenue_detail', 'search_revenue_subjects', 'search_revenue_details'],
     en: 'Read revenue in the same budgets and settlements by subject.',
     ja: '同じ予算・決算の歳入を科目ごとに引けます。',
   },
   {
-    tools: ['list_evaluations', 'get_evaluation', 'get_evaluation_sheet', 'search_evaluation_sheets', 'count_evaluation_sheets'],
+    tools: ['list_evaluations', 'get_evaluation', 'list_evaluation_sheets', 'get_evaluation_sheet', 'search_evaluation_sheets', 'count_evaluation_sheets'],
     en: 'For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page.',
     ja: '収録した自治体は、事業評価の評価シートを出典の頁つきで引けます。',
   },
   {
-    tools: ['get_project', 'search_projects'],
+    tools: ['get_project', 'list_project_years', 'search_project_years'],
     en: 'Follow projects across fiscal years, including when they started and ended.',
     ja: '年度をまたいだ事業と、始めた・終えた年度を引けます。',
   },
   {
-    tools: ['list_assembly_meetings', 'get_assembly_meeting', 'list_assembly_members'],
+    tools: ['list_assembly_meetings', 'get_assembly_meeting', 'list_assembly_speeches', 'list_assembly_members', 'get_assembly_member'],
     en: 'Read council meeting minutes speech by speech and the members named in them.',
     ja: '議会の会議録を発言の単位で読み、会議録に名前が出た議員を引けます。',
   },
@@ -66,9 +66,9 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
   {
     description: '明細の内訳と出典確認。公開データのみ、認証不要。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
     prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
-    tools_triggered: 'search_expenditure_subjects, get_expenditure_line',
+    tools_triggered: 'search_expenditure_subjects, list_expenditure_details, get_expenditure',
     expected_behavior:
-      'document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで取得する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL、locationsのsource_pageとamount_source_pageを示し、ファイル頁と紙面頁を区別する。',
+      'document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL（get_expenditure の origins）、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
   },
   {
     description: 'COFOG分類の集計。検索上限に達したら総額を断言しない。',

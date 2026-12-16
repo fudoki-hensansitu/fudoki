@@ -1,11 +1,12 @@
 import { z } from 'zod'
 import type { Env } from './env'
-import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
+import { evaluationWebOps } from './evaluation/web'
 import { expenditureTools } from './expenditure/usecase'
+import { expenditureWebOps } from './expenditure/web'
 import { jurisdictionTools } from './jurisdiction/usecase'
-import { projectTools } from './project/usecase'
-import { revenueTools } from './revenue/usecase'
+import { projectWebOps } from './project/web'
+import { revenueWebOps } from './revenue/web'
 import { ApiError } from './shared/domain'
 import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
@@ -21,23 +22,17 @@ export const WEB_OPS = {
   list_jurisdictions: ofTool(jurisdictionTools.list),
   get_jurisdiction: ofTool(jurisdictionTools.get),
   list_expenditures: ofTool(expenditureTools.list),
-  search_expenditure_subjects: ofTool(expenditureTools.searchSubjects),
-  search_expenditure_details: ofTool(expenditureTools.searchDetails),
-  get_expenditure_line: ofTool(expenditureTools.getLine),
-  list_revenues: ofTool(revenueTools.list),
-  search_revenue_subjects: ofTool(revenueTools.searchSubjects),
-  search_revenue_details: ofTool(revenueTools.searchDetails),
-  get_revenue_line: ofTool(revenueTools.getLine),
+  search_expenditure_subjects: ofTool(expenditureWebOps.searchSubjects),
+  search_expenditure_details: ofTool(expenditureWebOps.searchDetails),
+  get_expenditure_line: ofTool(expenditureWebOps.getLine),
+  list_revenues: ofTool(revenueWebOps.list),
+  search_revenue_subjects: ofTool(revenueWebOps.searchSubjects),
+  search_revenue_details: ofTool(revenueWebOps.searchDetails),
   list_evaluations: ofTool(evaluationTools.list),
-  get_evaluation: ofTool(evaluationTools.get),
-  get_evaluation_sheet: ofTool(evaluationTools.getSheet),
-  search_evaluation_sheets: ofTool(evaluationTools.searchSheets),
+  search_evaluation_sheets: ofTool(evaluationWebOps.searchSheets),
   count_evaluation_sheets: ofTool(evaluationTools.countSheets),
-  get_project: ofTool(projectTools.get),
-  search_projects: ofTool(projectTools.search),
-  list_assembly_meetings: ofTool(assemblyTools.listMeetings),
-  get_assembly_meeting: ofTool(assemblyTools.getMeeting),
-  list_assembly_members: ofTool(assemblyTools.listMembers),
+  get_project: ofTool(projectWebOps.get),
+  search_projects: ofTool(projectWebOps.search),
 }
 
 export type WebOpName = keyof typeof WEB_OPS
@@ -62,9 +57,10 @@ export interface WebRpc {
   runTool(name: string, input: unknown): Promise<WebResult<AssistantToolResult>>
 }
 
-export async function callWebOp(env: Env, name: string, input: unknown): Promise<WebResult<unknown>> {
+type Target = { input: z.ZodObject; run: (ctx: Ctx, input: never) => Promise<unknown> }
+
+async function runTarget(env: Env, target: Target | undefined, name: string, input: unknown): Promise<WebResult<unknown>> {
   const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
-  const target = Object.hasOwn(WEB_OPS, name) ? WEB_OPS[name as WebOpName] : undefined
   if (!target) return fail(404, 'NOT_FOUND', `存在しない操作です: ${name}`)
   if (!(await isServing(env.DB))) return fail(503, 'UNAVAILABLE', '提供を停止しています')
   const parsed = target.input.safeParse(input)
@@ -78,21 +74,21 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   }
 }
 
-const ASSISTANT_TOOLS: { name: WebOpName; description: string; suggests: boolean }[] = tools.map((t) => ({ name: t.name as WebOpName, description: t.description, suggests: !!t.suggests }))
+export const callWebOp = (env: Env, name: string, input: unknown) => runTarget(env, Object.hasOwn(WEB_OPS, name) ? WEB_OPS[name as WebOpName] : undefined, name, input)
 
 let assistantToolDefs: AssistantTool[] | undefined
 export function assistantTools(): AssistantTool[] {
-  assistantToolDefs ??= ASSISTANT_TOOLS.map(({ name, description }) => {
-    const { $schema: _, ...schema } = z.toJSONSchema(WEB_OPS[name].input, { io: 'input', target: 'draft-2020-12', unrepresentable: 'any' }) as Record<string, unknown>
+  assistantToolDefs ??= tools.map(({ name, description, input }) => {
+    const { $schema: _, ...schema } = z.toJSONSchema(input, { io: 'input', target: 'draft-2020-12', unrepresentable: 'any' }) as Record<string, unknown>
     return { name, description, inputSchema: { type: 'object', ...schema } }
   })
   return assistantToolDefs
 }
 
 export async function callAssistantTool(env: Env, name: string, input: unknown): Promise<WebResult<AssistantToolResult>> {
-  const def = ASSISTANT_TOOLS.find((t) => t.name === name)
+  const def = tools.find((t) => t.name === name)
   if (!def) return { ok: false, status: 404, code: 'NOT_FOUND', message: `存在しない tool です: ${name}` }
-  const result = await callWebOp(env, name, input)
+  const result = await runTarget(env, def, name, input)
   if (!result.ok) return result
   let suggestions: Suggestion[] = []
   if (def.suggests) {

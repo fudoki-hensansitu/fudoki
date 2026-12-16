@@ -22,7 +22,7 @@ const getRoute = createRoute({
   operationId: t.get.name,
   summary: '自治体を取得する',
   description: t.get.description,
-  request: { params: z.strictObject({ jurisdiction_code: JurisdictionCode }) },
+  request: { params: z.strictObject({ jurisdiction_code: JurisdictionCode }), query: z.strictObject({}) },
   responses: { ...ok(t.get.output), ...getErrors },
 })
 

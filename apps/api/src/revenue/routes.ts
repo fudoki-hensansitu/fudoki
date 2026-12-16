@@ -1,63 +1,121 @@
 import { createRoute, z } from '@hono/zod-openapi'
-import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
 import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
-import { pageTokenOf } from '../shared/usecase'
-import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueList, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'
+import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
+import { REVENUE_DETAIL_SEARCH_EXAMPLE as DETAIL_SEARCH_EXAMPLE, RevenueDetailId as DetailId, RevenueId, REVENUE_SUBJECT_SEARCH_EXAMPLE as SUBJECT_SEARCH_EXAMPLE, RevenueSubjectId as SubjectId, revenueTools as t } from './usecase'
+
+const int = (s: z.ZodType) => z.coerce.number().pipe(s as never).optional()
 
 const listRoute = createRoute({
   method: 'get',
   path: '/v1/revenues',
   operationId: t.list.name,
-  summary: '収録した歳入の資料（資料×会計）と、その総額・款の一覧',
+  summary: '歳入（資料×会計）の一覧',
   description: t.list.description,
   request: {
     query: z.strictObject({
       jurisdiction_code: t.list.input.shape.jurisdiction_code,
-      fiscal_year: z.coerce.number().pipe(t.list.input.shape.fiscal_year.unwrap()).optional(),
+      fiscal_year: int(t.list.input.shape.fiscal_year.unwrap()),
       document_kind: t.list.input.shape.document_kind,
       account_name: t.list.input.shape.account_name,
       page_size: queryPageSize(MAX_EXPENDITURE_PAGE_SIZE, DEFAULT_EXPENDITURE_PAGE_SIZE, 'revenues'),
       page_token: t.list.input.shape.page_token,
     }),
   },
-  responses: { ...ok(RevenueList), ...getErrors },
+  responses: { ...ok(t.list.output), ...getErrors },
+})
+
+const getRoute = createRoute({
+  method: 'get',
+  path: '/v1/revenues/{revenue_id}',
+  operationId: t.get.name,
+  summary: '歳入を取得する',
+  description: t.get.description,
+  request: { params: z.strictObject({ revenue_id: RevenueId }), query: z.strictObject({}) },
+  responses: { ...ok(t.get.output), ...getErrors },
+})
+
+const listSubjectsRoute = createRoute({
+  method: 'get',
+  path: '/v1/revenues/{revenue_id}/subjects',
+  operationId: t.listSubjects.name,
+  summary: '歳入の科目（款・項・目）の一覧',
+  description: t.listSubjects.description,
+  request: {
+    params: z.strictObject({ revenue_id: RevenueId }),
+    query: z.strictObject({
+      level: t.listSubjects.input.shape.level,
+      parent_subject_id: t.listSubjects.input.shape.parent_subject_id,
+      page_size: queryPageSize(),
+      page_token: t.listSubjects.input.shape.page_token,
+    }),
+  },
+  responses: { ...ok(t.listSubjects.output), ...getErrors },
+})
+
+const getSubjectRoute = createRoute({
+  method: 'get',
+  path: '/v1/revenue-subjects/{subject_id}',
+  operationId: t.getSubject.name,
+  summary: '歳入の科目を取得する',
+  description: t.getSubject.description,
+  request: { params: z.strictObject({ subject_id: SubjectId }), query: z.strictObject({}) },
+  responses: { ...ok(t.getSubject.output), ...getErrors },
+})
+
+const listDetailsRoute = createRoute({
+  method: 'get',
+  path: '/v1/revenue-subjects/{subject_id}/details',
+  operationId: t.listDetails.name,
+  summary: '歳入の内訳（節）の一覧',
+  description: t.listDetails.description,
+  request: {
+    params: z.strictObject({ subject_id: SubjectId }),
+    query: z.strictObject({
+      depth: int(t.listDetails.input.shape.depth.unwrap()),
+      parent_detail_id: t.listDetails.input.shape.parent_detail_id,
+      page_size: queryPageSize(),
+      page_token: t.listDetails.input.shape.page_token,
+    }),
+  },
+  responses: { ...ok(t.listDetails.output), ...getErrors },
+})
+
+const getDetailRoute = createRoute({
+  method: 'get',
+  path: '/v1/revenue-details/{detail_id}',
+  operationId: t.getDetail.name,
+  summary: '歳入の内訳を取得する',
+  description: t.getDetail.description,
+  request: { params: z.strictObject({ detail_id: DetailId }), query: z.strictObject({}) },
+  responses: { ...ok(t.getDetail.output), ...getErrors },
 })
 
 const searchSubjectsRoute = createRoute({
   method: 'post',
-  path: '/v1/revenues/subjects:search',
+  path: '/v1/revenue-subjects:search',
   operationId: t.searchSubjects.name,
   summary: '歳入の科目（款・項・目）を検索する',
   description: t.searchSubjects.description,
-  request: { body: { required: true, content: { 'application/json': { schema: t.searchSubjects.input, example: REVENUE_SUBJECT_SEARCH_EXAMPLE } } } },
-  responses: { ...ok(RevenueSubjectSearchOutput), ...postErrors },
+  request: { body: { required: true, content: { 'application/json': { schema: t.searchSubjects.input, example: SUBJECT_SEARCH_EXAMPLE } } } },
+  responses: { ...ok(t.searchSubjects.output), ...postErrors },
 })
 
 const searchDetailsRoute = createRoute({
   method: 'post',
-  path: '/v1/revenues/details:search',
+  path: '/v1/revenue-details:search',
   operationId: t.searchDetails.name,
   summary: '歳入の内訳（節）を検索する',
   description: t.searchDetails.description,
-  request: { body: { required: true, content: { 'application/json': { schema: t.searchDetails.input, example: REVENUE_DETAIL_SEARCH_EXAMPLE } } } },
-  responses: { ...ok(RevenueDetailSearchOutput), ...postErrors },
-})
-
-const getLineRoute = createRoute({
-  method: 'get',
-  path: '/v1/revenues/lines/{line_id}',
-  operationId: t.getLine.name,
-  summary: '歳入の行（科目か内訳）と、その直下を取得する',
-  description: t.getLine.description,
-  request: {
-    params: z.strictObject({ line_id: RevenueLineId }),
-    query: z.strictObject({ page_size: queryPageSize(), page_token: pageTokenOf('line_id') }),
-  },
-  responses: { ...ok(RevenueLineOutput), ...getErrors },
+  request: { body: { required: true, content: { 'application/json': { schema: t.searchDetails.input, example: DETAIL_SEARCH_EXAMPLE } } } },
+  responses: { ...ok(t.searchDetails.output), ...postErrors },
 })
 
 export const revenueRoutes = routes()
-  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query') as never), 200))
+  .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(listSubjectsRoute, async (c) => c.json(await t.listSubjects.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') } as never), 200))
+  .openapi(getSubjectRoute, async (c) => c.json(await t.getSubject.run(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(listDetailsRoute, async (c) => c.json(await t.listDetails.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') } as never), 200))
+  .openapi(getDetailRoute, async (c) => c.json(await t.getDetail.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))

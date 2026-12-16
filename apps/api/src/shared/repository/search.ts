@@ -113,7 +113,7 @@ export interface Condition {
 export const withExtra = (where: Condition, extra: Condition | undefined): Condition =>
   extra ? { sql: `${where.sql} AND ${extra.sql}`, params: [...where.params, ...extra.params] } : where
 
-export async function searchRows(t: FiscalTable, origin: OriginSource | null, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; keysOnly?: boolean } = {}) {
+export async function searchRows(t: FiscalTable, origin: OriginSource | null, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; keysOnly?: boolean; raw?: boolean } = {}) {
   const { db } = ctx
   const where = withExtra(buildWhere(t, input.document_kind, input.fiscal_year, input.where as never), opts.extra)
   const order = [...(input.order_by ?? [])]
@@ -141,7 +141,7 @@ export async function searchRows(t: FiscalTable, origin: OriginSource | null, ct
   const origins = results[1]
   const more = page.results.length > limit
   return {
-    rows: page.results.slice(0, limit).map((r) => toRow(opts.keysOnly ? t.columns.filter((c) => c.name === t.primaryKey) : t.columns, r)),
+    rows: opts.raw ? page.results.slice(0, limit) : page.results.slice(0, limit).map((r) => toRow(opts.keysOnly ? t.columns.filter((c) => c.name === t.primaryKey) : t.columns, r)),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     origins: origins?.results ?? [],
   }

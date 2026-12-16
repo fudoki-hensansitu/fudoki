@@ -7,15 +7,17 @@ import {
   DEFAULT_MEETING_PAGE_SIZE,
   DEFAULT_MEMBER_PAGE_SIZE,
   DEFAULT_SPEECH_PAGE_SIZE,
-  GetAssemblyMeetingOutput,
   ListAssemblyMeetingsOutput,
   ListAssemblyMembersOutput,
+  ListAssemblySpeechesOutput,
+  MemberId,
   MAX_MEETING_PAGE_SIZE,
   MAX_MEMBER_PAGE_SIZE,
   MAX_SPEECH_PAGE_SIZE,
   MeetingId,
   meetingFilters,
 } from './usecase'
+import { MemberRow, PublicMeeting } from './repository'
 
 const listRoute = createRoute({
   method: 'get',
@@ -31,8 +33,18 @@ const getRoute = createRoute({
   method: 'get',
   path: '/v1/assembly-meetings/{meeting_id}',
   operationId: t.getMeeting.name,
-  summary: '議会の会議を発言まで取得する',
+  summary: '議会の会議',
   description: t.getMeeting.description,
+  request: { params: z.strictObject({ meeting_id: MeetingId }), query: z.strictObject({}) },
+  responses: { ...ok(PublicMeeting), ...getErrors },
+})
+
+const speechesRoute = createRoute({
+  method: 'get',
+  path: '/v1/assembly-meetings/{meeting_id}/speeches',
+  operationId: t.listSpeeches.name,
+  summary: '会議の発言の一覧',
+  description: t.listSpeeches.description,
   request: {
     params: z.strictObject({ meeting_id: MeetingId }),
     query: z.strictObject({
@@ -40,7 +52,17 @@ const getRoute = createRoute({
       page_token: pageTokenOf('meeting_id'),
     }),
   },
-  responses: { ...ok(GetAssemblyMeetingOutput), ...getErrors },
+  responses: { ...ok(ListAssemblySpeechesOutput), ...getErrors },
+})
+
+const memberRoute = createRoute({
+  method: 'get',
+  path: '/v1/assembly-members/{member_id}',
+  operationId: t.getMember.name,
+  summary: '議員',
+  description: t.getMember.description,
+  request: { params: z.strictObject({ member_id: MemberId }), query: z.strictObject({}) },
+  responses: { ...ok(MemberRow), ...getErrors },
 })
 
 const membersRoute = createRoute({
@@ -61,5 +83,7 @@ const membersRoute = createRoute({
 
 export const assemblyRoutes = routes()
   .openapi(listRoute, async (c) => c.json(await t.listMeetings.run(c.get('ctx'), c.req.valid('query')), 200))
-  .openapi(getRoute, async (c) => c.json(await t.getMeeting.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
+  .openapi(getRoute, async (c) => c.json(await t.getMeeting.run(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(speechesRoute, async (c) => c.json(await t.listSpeeches.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(membersRoute, async (c) => c.json(await t.listMembers.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(memberRoute, async (c) => c.json(await t.getMember.run(c.get('ctx'), c.req.valid('param')), 200))

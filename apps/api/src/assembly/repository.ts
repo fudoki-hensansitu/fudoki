@@ -27,6 +27,8 @@ const MEETING_SELECT_LIST = Object.keys(PublicMeeting.shape).map((c) => `"${c}"`
 
 export const MemberId = z
   .string()
+  .max(200)
+  .regex(/^\d{6}:.+$/, 'member_id は「自治体コード:フルネーム」の形です')
   .describe('議員の ID。自治体コードと議員のフルネームから作る（例: "131024:山田太郎"）。')
 
 export const SpeechRow = z.strictObject(
@@ -62,6 +64,7 @@ export type Speaker = z.infer<typeof Speaker>
 
 export const PublicSpeech = z
   .strictObject({
+    meeting_id: z.string().describe('発言のあった会議（get_assembly_meeting の meeting_id）。'),
     seq: z.int().describe('会議の中での発言の順番（1から）。'),
     speaker: Speaker,
     body: z.string().describe('発言の全文（会議録の印字のまま）。'),
@@ -69,11 +72,11 @@ export const PublicSpeech = z
   .meta({ id: 'AssemblySpeech', description: '会議の発言。会議録の「○」で区切った1つ。' })
 export type PublicSpeech = z.infer<typeof PublicSpeech>
 
-const SPEECH_SELECT_LIST = Object.keys(SpeechRow.shape)
+const SPEECH_SELECT_LIST = ['meeting_id', ...Object.keys(SpeechRow.shape)]
   .map((c) => (c === 'member_name' ? `substr("meeting_id", 1, 6) || ':' || "member_name" AS "member_id"` : `"${c}"`))
   .join(', ')
 
-type SpeechRead = Omit<SpeechRow, 'member_name'> & { member_id: string | null }
+type SpeechRead = Omit<SpeechRow, 'member_name'> & { meeting_id: string; member_id: string | null }
 
 function speakerOf(r: SpeechRead): Speaker {
   const label = r.speaker_label
@@ -85,12 +88,23 @@ function speakerOf(r: SpeechRead): Speaker {
   return { kind: r.speaker_kind, label }
 }
 
-const speechOf = (r: SpeechRead): PublicSpeech => ({ seq: r.seq, speaker: speakerOf(r), body: r.body })
+const speechOf = (r: SpeechRead): PublicSpeech => ({ meeting_id: r.meeting_id, seq: r.seq, speaker: speakerOf(r), body: r.body })
 
 export const MemberRow = z
-  .strictObject({ member_id: MemberId, ...described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }) })
+  .strictObject({ member_id: MemberId, ...described(MEMBER_TABLE, { jurisdiction_code: z.string(), name: z.string(), surname: z.string(), given: z.string() }) })
   .meta({ id: 'AssemblyMember', description: '議員。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。' })
 export type MemberRow = z.infer<typeof MemberRow>
+
+const MEMBER_SELECT_LIST = `"jurisdiction_code" || ':' || "name" AS "member_id", "jurisdiction_code", "name", "surname", "given"`
+
+export async function getMemberRow(ctx: Ctx, memberId: string): Promise<MemberRow | null> {
+  const at = memberId.indexOf(':')
+  if (at < 0) return null
+  return ctx.assembly
+    .prepare(`SELECT ${MEMBER_SELECT_LIST} FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? AND "name" = ?`)
+    .bind(memberId.slice(0, at), memberId.slice(at + 1))
+    .first<MemberRow>()
+}
 
 export interface MeetingFilter {
   jurisdiction_code: string
@@ -133,7 +147,7 @@ export async function listMemberRows(ctx: Ctx, jurisdictionCode: string, pageSiz
   const parts = [jurisdictionCode]
   const offset = await decodeToken(pageToken, parts)
   const r = await ctx.assembly
-    .prepare(`SELECT "jurisdiction_code" || ':' || "name" AS "member_id", "name", "surname", "given" FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "name" LIMIT ? OFFSET ?`)
+    .prepare(`SELECT ${MEMBER_SELECT_LIST} FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "name" LIMIT ? OFFSET ?`)
     .bind(jurisdictionCode, pageSize + 1, offset)
     .all<MemberRow>()
   return { members: r.results.slice(0, pageSize), next_page_token: r.results.length > pageSize ? await nextToken(offset + pageSize, parts) : null }

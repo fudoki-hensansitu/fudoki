@@ -185,7 +185,7 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
     insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: 'kan', origin_id: 'o2' })
     const e = (await expenditures(`?jurisdiction_code=132039&document_kind=settlement&account_name=${encodeURIComponent('国民健康保険事業会計')}`)).expenditures[0]
     const res = await app.request(
-      '/v1/expenditures/subjects:search',
+      '/v1/expenditure-subjects:search',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -208,8 +208,8 @@ describe('事業評価の年度（GET /v1/evaluations・list_evaluations）', ()
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({
       evaluations: [
-        { evaluation_id: 'e1', jurisdiction_code: '132039', fiscal_year: 2024 },
-        { evaluation_id: 'e2', jurisdiction_code: '132039', fiscal_year: 2025 },
+        { evaluation_id: 'e1', jurisdiction_code: '132039', fiscal_year: 2024, origins: [] },
+        { evaluation_id: 'e2', jurisdiction_code: '132039', fiscal_year: 2025, origins: [] },
       ],
       next_page_token: null,
     })

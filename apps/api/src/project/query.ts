@@ -4,6 +4,8 @@ import { COFOG_CODE_COLUMNS, columnsOf, described, pathExprs, primaryKeyOf, sele
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
+import { decodeToken, nextToken } from '../shared/repository/paging'
+import { toProject, toProjectYear } from './domain'
 
 const joined = (name: string, type: ColumnType, description: string, nullable = true): ColumnSpec => ({ name, type, description, nullable })
 
@@ -161,7 +163,7 @@ export async function getProject(ctx: Ctx, input: { project_id: string }): Promi
   } as { project: ProjectRow; years: ProjectYearRow[] }
 }
 
-export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ project_years: ProjectYearRow[]; projects: ProjectRow[]; next_page_token: string | null }> {
+async function searchYears(ctx: Ctx, input: SearchQuery) {
   const byYearKey = PROJECT_YEAR_KEY_COLUMNS.some((c) => (input.where as Record<string, { eq?: unknown } | undefined> | undefined)?.[c]?.eq !== undefined)
   const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true })
   const yearIds = keys.map((k) => k.project_year_id as string)
@@ -171,6 +173,12 @@ export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ pr
     : []
   const byId = new Map(yearRows.map((r) => [r.project_year_id as string, r]))
   const years = yearIds.flatMap((id) => (byId.has(id) ? [Object.fromEntries(Y.columns.map((c) => [c.name, (byId.get(id) as Record<string, unknown>)[c.name] ?? null]))] : []))
+  return { years, next_page_token }
+}
+
+export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ project_years: ProjectYearRow[]; projects: ProjectRow[]; next_page_token: string | null }> {
+  const { db } = ctx
+  const { years, next_page_token } = await searchYears(ctx, input)
   const ids = [...new Set(years.map((r) => r.project_id as string))].sort()
   const chunks = Array.from({ length: Math.ceil(ids.length / MAX_SEARCH_BINDS) }, (_, i) => ids.slice(i * MAX_SEARCH_BINDS, (i + 1) * MAX_SEARCH_BINDS))
   const found = chunks.length
@@ -178,4 +186,30 @@ export async function searchProjects(ctx: Ctx, input: SearchQuery): Promise<{ pr
     : []
   const projects = found.flatMap((r) => r.results.map((p) => toRow(PROJECT_COLUMNS, p as Record<string, unknown>)))
   return { project_years: years, projects, next_page_token } as { project_years: ProjectYearRow[]; projects: ProjectRow[]; next_page_token: string | null }
+}
+
+export async function getProjectResource(ctx: Ctx, id: string) {
+  const r = await ctx.db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ?`).bind(id).first<Record<string, unknown>>()
+  if (!r) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
+  return toProject(toRow(PROJECT_COLUMNS, r))
+}
+
+export async function listProjectYears(ctx: Ctx, id: string, input: { page_size: number; page_token?: string }) {
+  const fp = ['list_project_years', id]
+  const offset = await decodeToken(input.page_token, fp)
+  const [root, years] = await ctx.db.batch([
+    ctx.db.prepare(`SELECT 1 FROM ${PROJECT_TABLE} WHERE "project_id" = ?`).bind(id),
+    ctx.db.prepare(`SELECT ${Y.selectList} FROM ${Y.table} WHERE "project_id" = ? ORDER BY "fiscal_year", "project_year_id" LIMIT ? OFFSET ?`).bind(id, input.page_size + 1, offset),
+  ])
+  if (!root!.results[0]) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
+  const found = years!.results as Record<string, unknown>[]
+  return {
+    project_years: found.slice(0, input.page_size).map((y) => toProjectYear(toRow(Y.columns, y))),
+    next_page_token: found.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null,
+  }
+}
+
+export async function searchProjectYears(ctx: Ctx, input: SearchQuery) {
+  const { years, next_page_token } = await searchYears(ctx, input)
+  return { project_years: years.map(toProjectYear), next_page_token }
 }

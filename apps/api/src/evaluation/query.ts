@@ -1,8 +1,10 @@
+import type { z } from 'zod'
+import type { EvaluationOrigin } from './domain'
 import { COFOG_CODE_COLUMNS, selectList, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { buildWhere, searchRows, withExtra, type SearchQuery } from '../shared/repository/search'
 import { outlookOf } from './domain'
-import { byProjects, EVALUATION_SHEET_TABLE, ORIGIN, readProjects, S, withOutlookAndProjects, type SheetCountResult, type SheetSearchResult } from './repository'
+import { byProjects, EVALUATION_SHEET_TABLE, ORIGIN, readProjects, S, sheetsOf, withOutlookAndProjects, type SheetCountResult, type SheetSearchResult } from './repository'
 
 const cofogOf = (subjectId: string) => `(SELECT k."cofog_code" FROM expenditure_subject k WHERE k."subject_id" = ${subjectId})`
 
@@ -35,4 +37,10 @@ export async function countSheets(ctx: Ctx, input: SheetSearch): Promise<SheetCo
     .bind(...where.params)
     .all<{ direction_code: string | null; n: number }>()
   return { counts: r.results.map((c) => ({ outlook: outlookOf(c.direction_code), size: Number(c.n) })) } as SheetCountResult
+}
+
+export async function searchSheetResources(ctx: Ctx, input: SheetSearch) {
+  const { rows: found, next_page_token, origins } = await searchRows(EVALUATION_SHEET_SEARCH, ORIGIN, ctx, input, { extra: byProjects(input.project_ids) })
+  const raw = found.map((r) => Object.fromEntries(S.columns.map((c) => [c.name, r[c.name] ?? null])))
+  return { sheets: await sheetsOf(ctx, raw), next_page_token, origins: (origins as Record<string, unknown>[]).map(({ origin_id, title, url, landing_url, sha256 }) => ({ origin_id, title, url, landing_url, sha256 }) as z.infer<typeof EvaluationOrigin>) }
 }

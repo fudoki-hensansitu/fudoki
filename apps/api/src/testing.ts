@@ -50,13 +50,15 @@ function insertRow(sqlite: Database, table: string, defaults: Record<string, unk
   sqlite.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`).run(...(Object.values(full) as never[]))
 }
 
+export const hexId = (...parts: unknown[]) => new Bun.CryptoHasher('sha256').update(JSON.stringify(parts)).digest('hex')
+
 const ROOT_KEYS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
 
 function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   if (typeof row.expenditure_id === 'string' && sqlite.query('SELECT 1 FROM expenditure WHERE expenditure_id = ?').get(row.expenditure_id)) return row.expenditure_id
   const root = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', amendment_number: null, account_name: '一般会計', ...Object.fromEntries(ROOT_KEYS.filter((k) => k in row).map((k) => [k, row[k]])) }
   const full = { account_kind: root.account_name, ...root }
-  const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
+  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}, total_yen) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')}, 0)`)
     .run(id, ...(ROOT_KEYS.map((k) => full[k as keyof typeof full] ?? null) as never[]))
@@ -64,7 +66,7 @@ function rootOf(sqlite: Database, row: Record<string, unknown>): string {
 }
 
 function insertOwnLocation(sqlite: Database, rowId: unknown, originId: unknown) {
-  if (originId !== undefined && originId !== null) insertLocation(sqlite, { line_id: rowId as string, origin_id: originId as string })
+  if (!sqlite.query('SELECT 1 FROM expenditure_location WHERE line_id = ?').get(rowId as string)) insertLocation(sqlite, { line_id: rowId as string, origin_id: (originId as string | null | undefined) ?? 'x' })
 }
 
 export function insertSubject(sqlite: Database, row: Record<string, string | number | null>) {
@@ -80,6 +82,7 @@ export function insertDetail(sqlite: Database, row: Record<string, string | numb
 }
 
 export function insertLocation(sqlite: Database, row: Record<string, string | number | null>) {
+  sqlite.query('DELETE FROM expenditure_location WHERE line_id = ?').run(row.line_id as string)
   insertRow(sqlite, 'expenditure_location', { kind: 'pdf' }, row)
 }
 
@@ -104,7 +107,7 @@ export function insertCoverage(
 ) {
   const { amounts: given = {}, ...full } = { account_kind: row.account_name, ...row }
   const amounts = { total_yen: 0, ...given }
-  const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
+  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   const columns = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', ...Object.keys(amounts)]
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`)

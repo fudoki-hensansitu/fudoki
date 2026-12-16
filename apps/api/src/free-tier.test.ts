@@ -263,7 +263,7 @@ describe('API の無料枠', () => {
   test('MCP は匿名のまま IP ごとに数え、isError でない tools/call だけを数える', async () => {
     expect((await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })).status).toBe(200)
     expect(names).toEqual([])
-    const bad = await call('get_expenditure_line', { line_id: 'f'.repeat(64) })
+    const bad = await call('get_expenditure_subject', { subject_id: 'f'.repeat(64) })
     expect(bad.body.result.isError).toBe(true)
     expect(used()).toBe(0)
     const ok = await call('list_jurisdictions', {})

@@ -15,5 +15,5 @@ export const OriginRow = z
       sha256: z.string(),
     })
   )
-  .meta({ id: 'FiscalOrigin', description: '出典（資料名・URL・SHA-256）。予算書・決算書の1冊。' })
+  .meta({ id: 'LegacyOriginRow' })
 export type OriginRow = z.infer<typeof OriginRow>

@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { AMOUNT_PHASES } from '../../../../../packages/fiscal/codes'
 import jurisdictionYml from '../../../../../pipeline/dbt/models/marts/jurisdiction/_models.yml'
 import fiscalYml from '../../../../../pipeline/dbt/models/marts/fiscal/_models.yml'
 import expenditureYml from '../../../../../pipeline/dbt/models/marts/expenditure/_models.yml'
@@ -94,13 +93,12 @@ export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTab
   }
 }
 
-export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
+export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind'] as const
 
 const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
   (
     [
-      ['amount_phase', 'string', '金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。', false, AMOUNT_PHASES],
-      ['kan_code', 'string', '所属する出典の款番号（款では自分）。科目の親を辿って求める。', false],
+      ['kan_code', 'string', '所属する出典の款番号（款では自分）。科目の親を辿って求める。印字が無ければ NULL。', true],
       ['kan_name', 'string', '所属する款の出典の名称（款では自分）。款の番号は自治体ごとに違うので、比較の絞り込みはこの列で行う。', false],
       ['kou_code', 'string', '所属する出典の項番号（項では自分）。款と、款の直下の目では NULL。', true],
       ['kou_name', 'string', '所属する項の出典の名称（項では自分）。款と、款の直下の目では NULL。', true],
@@ -108,7 +106,7 @@ const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
       ['moku_name', 'string', '所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。', true],
       ['source_page', 'integer', '名前が印字された出典の頁（origin_id の PDF の中で1から数える）。URL に #page=<頁> を付けるとその頁が開く。CSV の出典と、位置の分からない行では NULL。', true],
     ] as const
-  ).map(([name, type, description, nullable, values]) => [name, { name, type, description, nullable, ...(values ? { values: [...values] } : {}) }])
+  ).map(([name, type, description, nullable]) => [name, { name, type, description, nullable }])
 )
 export const DETAIL_LEAF: ColumnSpec = { name: 'is_leaf', type: 'boolean', nullable: false, description: '内訳の子を持たないか。' }
 
@@ -139,8 +137,6 @@ export function searchView(kind: FiscalTable['kind'], table: string, order: read
     selectList: selectList(columns),
   }
 }
-
-export const AMOUNT_PHASE = `CASE e."document_kind" WHEN 'settlement' THEN 'executed' ELSE 'approved' END`
 
 export const ORIGIN_TABLE = 'fiscal_origin'
 export const ORIGIN_SELECT_LIST = selectList(SYNCED_TABLES[ORIGIN_TABLE]!.columns)

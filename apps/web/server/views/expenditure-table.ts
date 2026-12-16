@@ -27,7 +27,7 @@ type Origins = WebOpOutput<'search_expenditure_subjects'>['origins']
 type Subject = WebOpOutput<'search_expenditure_subjects'>['subjects'][number]
 type Detail = WebOpOutput<'search_expenditure_details'>['details'][number]
 
-const PHASE_LABEL: Record<Subject['amount_phase'], string> = { proposed: '予算案の額', approved: '当初予算額', adjusted: '補正後の予算額', adjusted_before_transfer: '補正後の予算額', executed: '決算額' }
+const AMOUNT_LABEL = { settlement: '決算額', initial: '当初予算額' } as const
 const DOC_LABEL = { settlement: '決算', initial: '当初予算' } as const
 
 const yenText = (yen: number | null) => (yen == null ? '金額なし' : `${yen.toLocaleString('ja-JP')}円`)
@@ -121,7 +121,7 @@ export function showExpenditureTableTool(env: Env) {
         return viewResult(message, {
           kind: 'expenditure_table',
           v: 1,
-          data: { table: r.kind, title, amountLabel: PHASE_LABEL[first.amount_phase], groups, hasMore, path: s.single ? await pagePath(env, first) : null },
+          data: { table: r.kind, title, amountLabel: AMOUNT_LABEL[first.document_kind], groups, hasMore, path: s.single ? await pagePath(env, first) : null },
         })
       } catch (e) {
         if (e instanceof FudokiApiError && e.status === 400) return viewError(`検索の引数が正しくありません: ${e.message}`)

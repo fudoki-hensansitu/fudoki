@@ -1,11 +1,12 @@
 import { z } from 'zod'
-import { AmountPhase, ApiError, DEFAULT_PAGE_SIZE, DocumentKind, OriginFormat, Yen } from '../shared/domain'
-import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
+import { ApiError, DEFAULT_PAGE_SIZE, DocumentKind, OriginFormat } from '../shared/domain'
+import { DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, CofogStatus, type Expenditure, SubjectLevel } from './domain'
+import { Breakdown, CofogStatus, SubjectLevel } from './domain'
+import { omitColumns, type Tree } from '../shared/repository/tree'
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -31,13 +32,12 @@ const rootAndPath = (subject: 'x' | 's') =>
 export const SUBJECT_TABLE = searchView(
   'subjects',
   'expenditure_subject',
-  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4), 'level', 'code', 'name',
+  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS, 'level', 'code', 'name',
     'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf',
     'cofog_status', 'cofog_code', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
   {
     ...pathExprs('x'),
     source_page: sourcePage('subject_id'),
-    amount_phase: AMOUNT_PHASE,
     is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
   },
   `expenditure_subject x ${rootAndPath('x')}`,
@@ -48,14 +48,13 @@ export const SUBJECT_TABLE = searchView(
 export const DETAIL_TABLE = searchView(
   'details',
   'expenditure_detail',
-  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4),
+  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS,
     'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
     'breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
     'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
   {
     ...pathExprs('s'),
     source_page: sourcePage('detail_id'),
-    amount_phase: AMOUNT_PHASE,
     is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_detail c WHERE c."parent_detail_id" = x."detail_id")`,
     is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
   },
@@ -69,17 +68,28 @@ export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
 
 export const COVERAGE_TABLE = 'expenditure'
 
+const order = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
+
+export const EXPENDITURE: Tree = {
+  what: '歳出',
+  root: { table: 'expenditure', id: 'expenditure_id', originLink: 'expenditure_origin_link' },
+  subjectTable: 'expenditure_subject',
+  subjects: omitColumns(SUBJECT_TABLE, ['source_page']),
+  details: omitColumns(DETAIL_TABLE, ['source_page']),
+  location: `(SELECT *, "kind" AS "format" FROM ${LOCATION_TABLE})`,
+  subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
+  detailOrder: `"breakdown", "depth", ${order('code')}, "detail_id"`,
+}
+
 
 const lineCommon = {
   expenditure_id: z.string(),
   jurisdiction_code: z.string(),
   fiscal_year: z.int(),
   document_kind: DocumentKind,
-  amendment_number: z.int().nullable(),
-  amount_phase: AmountPhase,
   account_name: z.string(),
   account_kind: z.string(),
-  kan_code: z.string(),
+  kan_code: z.string().nullable(),
   kan_name: z.string(),
   kou_code: z.string().nullable(),
   kou_name: z.string().nullable(),
@@ -222,66 +232,4 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
     locations: locations!.results,
     origins: origins!.results,
   } as LineResult
-}
-
-const ROOT_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', 'total_yen']
-
-export interface ExpenditureListQuery {
-  jurisdiction_code?: string
-  fiscal_year?: number
-  document_kind?: string
-  account_name?: string
-  page_size: number
-  page_token?: string
-}
-
-type Root = Omit<Expenditure, 'kan' | 'origins'>
-type KanRow = Expenditure['kan'][number] & { expenditure_id: string }
-type RootOrigin = Expenditure['origins'][number] & { expenditure_id: string } & Record<string, unknown>
-
-const LIST_FILTERS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const
-
-const groupBy = <T extends { expenditure_id: string }>(rows: T[]) => {
-  const out = new Map<string, T[]>()
-  for (const r of rows) (out.get(r.expenditure_id) ?? out.set(r.expenditure_id, []).get(r.expenditure_id)!).push(r)
-  return out
-}
-
-export async function listExpenditures(ctx: Ctx, input: ExpenditureListQuery): Promise<{ expenditures: Expenditure[]; next_page_token: string | null }> {
-  const { db } = ctx
-  const filters = LIST_FILTERS.filter((k) => input[k] !== undefined)
-  const where = filters.length ? filters.map((k) => `e."${k}" = ?`).join(' AND ') : '1 = 1'
-  const fp = ['expenditures', ...filters.map((k) => [k, input[k]])]
-  const offset = await decodeToken(input.page_token, fp)
-  const ordered = (columns: string) =>
-    `SELECT ${columns} FROM ${COVERAGE_TABLE} e WHERE ${where} ` +
-    `ORDER BY e."jurisdiction_code", e."fiscal_year", e."document_kind", e."amendment_number", e."account_kind" <> '一般会計', e."account_name", e."expenditure_id" LIMIT ? OFFSET ?`
-  const page = ordered('e."expenditure_id"')
-  const params = [...filters.map((k) => input[k]!), input.page_size + 1, offset]
-  const originColumns = ORIGIN_SELECT_LIST.split(', ').map((c) => `o.${c}`).join(', ')
-  const [roots, kan, origins] = await db.batch([
-    db.prepare(ordered(ROOT_SELECT.map((c) => `e."${c}"`).join(', '))).bind(...params),
-    db.prepare(
-      `SELECT s."expenditure_id", s."subject_id", s."code", s."name", s."amount_yen", l."source_page" AS "page", l."origin_id" ` +
-        `FROM (${page}) p JOIN ${SUBJECT_TABLE.table} s ON s."expenditure_id" = p."expenditure_id" ` +
-        `LEFT JOIN ${LOCATION_TABLE} l ON l."line_id" = s."subject_id" ` +
-        `WHERE s."level" = 'kan' ORDER BY s."expenditure_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
-    ).bind(...params),
-    db.prepare(
-      `SELECT k."expenditure_id", ${originColumns} FROM (${page}) p JOIN expenditure_origin_link k ON k."expenditure_id" = p."expenditure_id" ` +
-        `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" ORDER BY k."expenditure_id", o."origin_id"`
-    ).bind(...params),
-  ])
-  const kanOf = groupBy(kan!.results as KanRow[])
-  const originsOf = groupBy(origins!.results as RootOrigin[])
-  const all = roots!.results as Root[]
-  const more = all.length > input.page_size
-  return {
-    expenditures: all.slice(0, input.page_size).map((root) => ({
-      ...root,
-      kan: (kanOf.get(root.expenditure_id) ?? []).map(({ expenditure_id: _, ...k }) => k),
-      origins: (originsOf.get(root.expenditure_id) ?? []).map(({ origin_id, title, url, sha256, format }) => ({ origin_id, title, url, sha256, format })),
-    })) as Expenditure[],
-    next_page_token: more ? await nextToken(offset + input.page_size, fp) : null,
-  }
 }

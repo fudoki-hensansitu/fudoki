@@ -52,8 +52,8 @@
             {
               "description": "明細の内訳と出典確認。公開データのみ、認証不要。中野区2025年度決算一般会計は2026-10-14に収録を確認。",
               "prompt": "中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。",
-              "tools_triggered": "search_expenditure_subjects, get_expenditure_line",
-              "expected_behavior": "document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで取得する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL、locationsのsource_pageとamount_source_pageを示し、ファイル頁と紙面頁を区別する。"
+              "tools_triggered": "search_expenditure_subjects, list_expenditure_details, get_expenditure",
+              "expected_behavior": "document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL（get_expenditure の origins）、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。"
             },
             {
               "description": "COFOG分類の集計。検索上限に達したら総額を断言しない。",
