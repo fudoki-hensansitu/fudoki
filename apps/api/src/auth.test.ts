@@ -89,8 +89,9 @@ describe('REST の API キー', () => {
     expect(cache.store.size).toBe(0)
   })
 
-  test('確かめるのに失敗し続けた IP は 429 にし、60秒は正しいキーでも platform を呼ばない', async () => {
+  test('確かめるのに失敗し続けた IP は 429 にし、60秒は確かめ済みの正しいキーも platform を呼ばず止める', async () => {
     env.API_KEY_FAILURES = limiter(FAILURES_PER_MINUTE)
+    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
     for (let i = 0; i < FAILURES_PER_MINUTE; i++) expect((await get('/v1/jurisdictions', bearer(`sk_bad_${i}`))).status).toBe(401)
     const blocked = await get('/v1/jurisdictions', bearer('sk_bad_x'))
     expect(blocked.status).toBe(429)

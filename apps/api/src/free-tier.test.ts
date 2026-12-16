@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { gaPayload, sendApiCall } from './api-analytics'
-import { callerKey, FreeTierCounter, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
+import { FreeTierCounter, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
+import { callerKey } from './shared/http'
 import type { Db } from './shared/repository/db'
 import { authedApp, testDb, TEST_USER_ID } from './testing'
 
@@ -92,7 +93,7 @@ describe('請求の台帳', () => {
   let db: Db
   let sqlite: Database
   const day = Date.UTC(2026, 11, 8, 3, 0, 0)
-  const rows = () => sqlite.query('SELECT user_id, day, surface, calls FROM api_usage_daily ORDER BY day').all()
+  const rows = () => sqlite.query('SELECT user_id, day, surface, calls FROM api_usage_daily ORDER BY day, surface').all()
 
   beforeEach(() => {
     ;({ db, sqlite } = testDb())
@@ -111,6 +112,22 @@ describe('請求の台帳', () => {
     await counter.alarm()
     expect(rows()).toEqual([{ user_id: 'user_a', day: '2026-12-08', surface: 'rest', calls: 3 }])
     expect(s.map.size).toBe(0)
+  })
+
+  test('同じ利用者の REST と MCP は1つの枠を分け合い、台帳には入口ごとに1行ずつ書く', async () => {
+    const s = fakeState()
+    const clock = { t: day }
+    const counter = new FreeTierCounter(s.state, { DB: db }, () => clock.t)
+    await commit(counter)
+    await commit(counter, { user_id: 'user_a', surface: 'mcp' })
+    await commit(counter, { user_id: 'user_a', surface: 'mcp' })
+    expect(await check(counter, 3)).toMatchObject({ ok: false, used: 3 })
+    clock.t = jstDay(day).resetAt
+    await counter.alarm()
+    expect(rows()).toEqual([
+      { user_id: 'user_a', day: '2026-12-08', surface: 'mcp', calls: 2 },
+      { user_id: 'user_a', day: '2026-12-08', surface: 'rest', calls: 1 },
+    ])
   })
 
   test('書き直しても行は増えず、回数を上書きする', async () => {
@@ -164,7 +181,7 @@ describe('請求の台帳', () => {
     s.fire()
     await counter.alarm()
     expect(rows()).toEqual([])
-    expect([...s.map.keys()]).toEqual([`count:${jstDay(clock.t).day}`])
+    expect([...s.map.keys()]).toEqual([`count:${jstDay(clock.t).day}:ip`])
     expect(s.alarms.at(-1)).toBe(jstDay(clock.t).resetAt)
   })
 })
@@ -180,8 +197,9 @@ describe('API の無料枠', () => {
     const counter = new FreeTierCounter(state.state)
     return { idFromName: (name) => (names.push(name), name), get: () => ({ fetch: (r) => counter.fetch(r) }) }
   }
-  const used = () => (state.map.get(`count:${jstDay(Date.now()).day}`) as { count: number } | undefined)?.count ?? 0
-  const limit = (n: number) => state.map.set(`count:${jstDay(Date.now()).day}`, { day: jstDay(Date.now()).day, count: n, ledger: null })
+  const used = () =>
+    [...state.map].filter(([k]) => k.startsWith(`count:${jstDay(Date.now()).day}:`)).reduce((sum, [, v]) => sum + (v as { count: number }).count, 0)
+  const limit = (n: number) => state.map.set(`count:${jstDay(Date.now()).day}:ip`, { day: jstDay(Date.now()).day, count: n, ledger: null })
   const settle = async () => {
     await Promise.all(pending)
     pending = []
@@ -215,7 +233,7 @@ describe('API の無料枠', () => {
     expect(res.headers.get('RateLimit')).toStartWith('"free";r=199;')
     expect(names.every((n) => n === `user:${TEST_USER_ID}`)).toBe(true)
     expect(used()).toBe(1)
-    const commitBody = state.map.get(`count:${jstDay(Date.now()).day}`) as { ledger: unknown }
+    const commitBody = state.map.get(`count:${jstDay(Date.now()).day}:rest`) as { ledger: unknown }
     expect(commitBody.ledger).toEqual({ user_id: TEST_USER_ID, surface: 'rest' })
   })
 
@@ -252,7 +270,7 @@ describe('API の無料枠', () => {
     expect(ok.body.result.isError).toBeUndefined()
     expect(used()).toBe(1)
     expect(names.every((n) => n === '203.0.113.7')).toBe(true)
-    expect(state.map.get(`count:${jstDay(Date.now()).day}`)).toMatchObject({ ledger: null })
+    expect(state.map.get(`count:${jstDay(Date.now()).day}:ip`)).toMatchObject({ ledger: null })
   })
 
   test('MCP は枠を超えたら AI が読める tool のエラーで返す', async () => {

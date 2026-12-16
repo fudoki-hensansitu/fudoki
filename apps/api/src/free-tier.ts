@@ -15,24 +15,6 @@ export function jstDay(now: number): { day: number; resetAt: number } {
 
 export const jstDate = (day: number) => new Date(day * DAY_MS).toISOString().slice(0, 10)
 
-function ipv6Groups(ip: string): string[] | null {
-  const [head, tail, ...rest] = ip.split('::')
-  if (rest.length > 0) return null
-  const left = head ? head.split(':') : []
-  const right = tail ? tail.split(':') : []
-  const fill = tail === undefined ? 0 : 8 - left.length - right.length
-  if (fill < 0) return null
-  const groups = [...left, ...Array<string>(fill).fill('0'), ...right]
-  return groups.length === 8 && groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g)) ? groups.map((g) => g.toLowerCase().padStart(4, '0')) : null
-}
-
-export function callerKey(ip: string): string {
-  if (!ip) return 'unknown'
-  if (!ip.includes(':')) return ip
-  const groups = ipv6Groups(ip)
-  return groups ? `${groups.slice(0, 4).join(':')}::/64` : ip
-}
-
 export type Surface = 'rest' | 'mcp'
 
 export type Caller = { kind: 'user'; userId: string; surface: Surface } | { kind: 'ip'; key: string }
@@ -132,7 +114,7 @@ export class FreeTierCounter {
     if (path === '/check') {
       if (!positive(input?.limit)) return Response.json({ error: '上限が不正です' }, { status: 400 })
       const { day, resetAt } = jstDay(this.now())
-      const used = (await this.state.storage.get<DayCount>(`${COUNT_PREFIX}${day}`))?.count ?? 0
+      const used = await this.usedOn(day)
       return Response.json({ ok: used < input.limit, used, limit: input.limit, resetAt } satisfies Take)
     }
     if (path === '/commit') {
@@ -140,14 +122,19 @@ export class FreeTierCounter {
       if (!isLedger(ledger)) return Response.json({ error: '台帳の宛先が不正です' }, { status: 400 })
       return this.state.blockConcurrencyWhile(async () => {
         const { day, resetAt } = jstDay(this.now())
-        const key = `${COUNT_PREFIX}${day}`
-        const used = ((await this.state.storage.get<DayCount>(key))?.count ?? 0) + 1
-        await this.state.storage.put(key, { day, count: used, ledger } satisfies DayCount)
+        const key = `${COUNT_PREFIX}${day}:${ledger?.surface ?? 'ip'}`
+        const count = ((await this.state.storage.get<DayCount>(key))?.count ?? 0) + 1
+        await this.state.storage.put(key, { day, count, ledger } satisfies DayCount)
         if ((await this.state.storage.getAlarm()) === null) await this.state.storage.setAlarm(resetAt)
-        return Response.json({ used, resetAt })
+        return Response.json({ used: await this.usedOn(day), resetAt })
       })
     }
     return Response.json({ error: '知らない操作です' }, { status: 404 })
+  }
+
+  private async usedOn(day: number): Promise<number> {
+    const entries = await this.state.storage.list<DayCount>({ prefix: `${COUNT_PREFIX}${day}:` })
+    return [...entries.values()].reduce((sum, entry) => sum + entry.count, 0)
   }
 
   async alarm(): Promise<void> {
