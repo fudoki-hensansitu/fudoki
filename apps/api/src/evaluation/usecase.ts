@@ -37,11 +37,11 @@ export const SHEET_COUNT_EXAMPLE = {
 }
 
 const GRADES =
-  'Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. ' +
-  'The evaluation itself is each municipality\'s own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. '
+  'Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. ' +
+  'The evaluation itself is each municipality\'s own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. '
 
 const searchSheetsDescription =
-  'Search evaluation sheets (事務事業評価). ' +
+  'Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. ' +
   GRADES +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
   `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}. ` +

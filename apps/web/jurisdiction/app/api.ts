@@ -135,7 +135,7 @@ export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['
   dir: s.direction,
   dc: s.outlook?.code ?? null,
   dl: s.outlook ? DIRECTION_LABELS[s.outlook.code] : null,
-  div: s.division,
+  div: s.department,
   acct: s.budget_subject.account_name ?? '',
   b: s.budget_yen,
   s: s.settled_yen,

@@ -1824,19 +1824,19 @@
             "type": "string",
             "description": "事業の名前（シートの印字）"
           },
+          "bureau": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "シートに印字された所管の部"
+          },
           "department": {
             "type": [
               "string",
               "null"
             ],
-            "description": "所管の部"
-          },
-          "division": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "所管の課"
+            "description": "シートに印字された所管の課"
           },
           "budget_subject": {
             "type": "object",
@@ -1877,11 +1877,12 @@
                   }
                 ]
               },
-              "jigyo_name": {
+              "project_name": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "description": "予算科目の事業の印字"
               }
             },
             "required": [
@@ -1889,7 +1890,7 @@
               "kan",
               "kou",
               "moku",
-              "jigyo_name"
+              "project_name"
             ],
             "additionalProperties": false,
             "description": "シートに印字された予算科目。印字が無い段は null。"
@@ -1908,12 +1909,12 @@
             ],
             "description": "シートに印字された決算額。歳出の額と足さない。"
           },
-          "grade_label": {
+          "printed_grade": {
             "type": [
               "string",
               "null"
             ],
-            "description": "シートに印字された評価"
+            "description": "シートに印字された評価の区分（自治体ごとの表記のまま）"
           },
           "direction": {
             "type": [
@@ -1990,12 +1991,12 @@
           "jurisdiction_code",
           "fiscal_year",
           "name",
+          "bureau",
           "department",
-          "division",
           "budget_subject",
           "budget_yen",
           "settled_yen",
-          "grade_label",
+          "printed_grade",
           "direction",
           "outlook",
           "initial_expenditure_subject_id",
@@ -2114,15 +2115,15 @@
           "kan_name",
           "kou_name",
           "moku_name",
-          "jigyo_name",
+          "project_name",
           "kan_code",
           "kou_code",
           "moku_code",
+          "bureau",
           "department",
-          "division",
           "budget_yen",
           "settled_yen",
-          "grade_label",
+          "printed_grade",
           "direction",
           "direction_code",
           "initial_expenditure_subject_id",
@@ -6062,7 +6063,7 @@
       "get": {
         "operationId": "list_evaluation_sheets",
         "summary": "事業評価の評価シートの一覧",
-        "description": "List the evaluation sheets of one project evaluation year, in printed order (paged with page_size and page_token). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. ",
+        "description": "List the evaluation sheets of one project evaluation year, in printed order (paged with page_size and page_token). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
         "parameters": [
           {
             "schema": {
@@ -6199,7 +6200,7 @@
       "get": {
         "operationId": "get_evaluation_sheet",
         "summary": "評価シートを取得する",
-        "description": "Return one evaluation sheet by sheet_id with its indicators and the target and actual value per fiscal year, as printed on the sheet (text, not numbers). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. ",
+        "description": "Return one evaluation sheet by sheet_id with its indicators and the target and actual value per fiscal year, as printed on the sheet (text, not numbers). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
         "parameters": [
           {
             "schema": {
@@ -6291,7 +6292,7 @@
       "post": {
         "operationId": "search_evaluation_sheets",
         "summary": "評価シートを検索する",
-        "description": "Search evaluation sheets (事務事業評価). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
         "requestBody": {
           "required": true,
           "content": {
@@ -6376,7 +6377,7 @@
                       "moku_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "jigyo_name": {
+                      "project_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "kan_code": {
@@ -6388,10 +6389,10 @@
                       "moku_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "department": {
+                      "bureau": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "division": {
+                      "department": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "budget_yen": {
@@ -6400,7 +6401,7 @@
                       "settled_yen": {
                         "$ref": "#/components/schemas/IntegerCondition"
                       },
-                      "grade_label": {
+                      "printed_grade": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "direction": {
@@ -6698,7 +6699,7 @@
                       "moku_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "jigyo_name": {
+                      "project_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "kan_code": {
@@ -6710,10 +6711,10 @@
                       "moku_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "department": {
+                      "bureau": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "division": {
+                      "department": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "budget_yen": {
@@ -6722,7 +6723,7 @@
                       "settled_yen": {
                         "$ref": "#/components/schemas/IntegerCondition"
                       },
-                      "grade_label": {
+                      "printed_grade": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "direction": {

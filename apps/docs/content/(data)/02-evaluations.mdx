@@ -36,7 +36,7 @@ sidebar:
 
 - 評価シートの金額は、歳出の金額（支出済額・当初予算額）に足しません。
 - 事業は予算書の入れ子のまま親子を持ち、子の事業の額は親の事業の額に含まれます。事業どうしを足しません。
-- 評価の印字（`grade_label`）と今後の方向性の印字（`direction`）は、自治体ごとに書き方が違います。`direction_code` はそれを共通の区分に当てたもの、`outlook.grade`（A 広げる・B 続ける・C 見直す・D 終える）はその区分を4つにまとめたもので、どちらも風土記の判断です。`outlook` は表の列ではないので `where` では絞れません。A〜D で絞るときは `direction_code` で絞ります（A は new・expand、B は keep・statutory・as_planned、C は improve・resize・reduce、D は merge・complete・end・consider_end）。
+- 評価の区分の印字（`printed_grade`）と今後の方向性の印字（`direction`）は、自治体ごとに書き方が違います。`direction_code` はそれを共通の区分に当てたもの、`outlook.grade`（A 広げる・B 続ける・C 見直す・D 終える）はその区分を4つにまとめたもので、どちらも風土記の判断です。`outlook` は表の列ではないので `where` では絞れません。A〜D で絞るときは `direction_code` で絞ります（A は new・expand、B は keep・statutory・as_planned、C は improve・resize・reduce、D は merge・complete・end・consider_end）。
 - 評価は各自治体が自ら付けたものです。自治体どうしの順位付けには使いません。
 - 事業の年度の行は `origin_id` と `page` を持ちません。出典は `initial_expenditure_detail_id`・`settlement_expenditure_detail_id` を `get_expenditure_line` に渡して辿ります。
 - ほかの行の `origin_id` と `page` が、出典の資料と物理頁（PDF の 1 から数えた頁）を指します。出典は応答の `origins` にあります。資料の著作権は各自治体にあります。

@@ -62,12 +62,17 @@ describe('事業評価', () => {
 
   test('シートは印字の予算科目と、指標の年度ごとの値を返す', async () => {
     const body = EvaluationSheet.parse(await (await get(`/v1/evaluation-sheets/${H('0')}`)).json())
-    expect(body.budget_subject).toEqual({ account_name: '一般会計', kan: { code: null, name: '民生費' }, kou: null, moku: null, jigyo_name: null })
+    expect(body.budget_subject).toEqual({ account_name: '一般会計', kan: { code: null, name: '民生費' }, kou: null, moku: null, project_name: null })
     expect([body.outlook, body.origin_id, body.page]).toEqual([{ code: 'expand', grade: 'A' }, 's1', 1])
     expect(body.indicators).toEqual([
       { indicator_id: IND, name: '参加者数', unit: '人', definition: null, final_target: '100', final_target_year: '令和8年度', values: [{ fiscal_year: 2024, target: '80', actual: '75' }] },
     ])
     expect((await get(`/v1/evaluation-sheets/${H('f')}`)).status).toBe(404)
+    sqlite.query(`UPDATE evaluation_sheet SET "department" = '子ども未来部', "division" = '子ども育成課', "grade_label" = '拡充', "jigyo_name" = '子育て' WHERE "sheet_id" = ?`).run(H('0'))
+    const printed = EvaluationSheet.parse(await (await get(`/v1/evaluation-sheets/${H('0')}`)).json())
+    expect([printed.bureau, printed.department, printed.printed_grade, printed.budget_subject.project_name]).toEqual(['子ども未来部', '子ども育成課', '拡充', '子育て'])
+    const byBureau = SheetSearchOutput.parse(await (await post('/v1/evaluation-sheets:search', { fiscal_year: { min: 2024, max: 2024 }, where: { bureau: { eq: ['子ども未来部'] }, department: { eq: ['子ども育成課'] }, printed_grade: { eq: ['拡充'] }, project_name: { eq: ['子育て'] } } })).json()).sheets
+    expect(byBureau).toEqual([printed])
     expect((await get(`/v1/evaluation-sheets/${H('0')}?page_size=1`)).status).toBe(400)
   })
 
