@@ -3,12 +3,12 @@ import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
 import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
-import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
+import { MemberRow, PublicMeeting, SpeechRow } from './assembly/repository'
 import { DIRECTION_GRADES, DirectionCode } from './evaluation/domain'
 import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
 import { z } from 'zod'
-import { DocumentKind } from './shared/domain'
-import { Breakdown, LocationKind } from './expenditure/domain'
+import { DocumentKind, OriginFormat } from './shared/domain'
+import { Breakdown } from './expenditure/domain'
 import { DetailRow, LocationRow, SubjectRow } from './expenditure/repository'
 import { OriginRow } from './shared/repository/origin'
 import { JurisdictionList } from './jurisdiction/usecase'
@@ -40,7 +40,7 @@ describe('型と表の値', () => {
     ['revenue_subject', 'document_kind', DocumentKind.options],
     ['revenue_subject', 'category', RevenueCategory.options],
     ['revenue_detail', 'document_kind', DocumentKind.options],
-    ['expenditure_location', 'kind', LocationKind.options],
+    ['expenditure_location', 'kind', OriginFormat.options],
     ['evaluation_sheet', 'direction_code', DirectionCode.options],
     ['evaluation_sheet', 'direction_code', Object.keys(DIRECTION_GRADES)],
   ] as const)('%s.%s', (table, column, options) => {
@@ -100,7 +100,7 @@ describe('API の行の schema と表の列', () => {
 describe('会議録の行の schema と表の列', () => {
   test.each([
     ['assembly_meeting', shapeOf(PublicMeeting)],
-    ['assembly_speech', shapeOf(PublicSpeech)],
+    ['assembly_speech', shapeOf(SpeechRow)],
     ['assembly_member', shapeOf(MemberRow)],
   ] as const)('%s', (table, shape) => {
     const columns = columnsOfTable(table)

@@ -1,10 +1,7 @@
 import { z } from 'zod'
-import { COFOG_STATUSES, DETAIL_BREAKDOWNS, DocumentKind, MAX_TEXT_LENGTH, Origin, OriginFormat, SUBJECT_LEVELS, Yen } from '../shared/domain'
+import { DocumentKind, MAX_TEXT_LENGTH, Origin, OriginFormat, Yen } from '../shared/domain'
 
-export const Breakdown = z.enum(DETAIL_BREAKDOWNS).describe('内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他')
-export const SubjectLevel = z.enum(SUBJECT_LEVELS).describe('科目の段。kan 款・kou 項・moku 目')
-export const CofogStatus = z.enum(COFOG_STATUSES)
-export const LocationKind = z.enum(['pdf', 'csv'])
+export { Breakdown, CofogStatus, SubjectLevel } from '../shared/domain'
 
 
 export const MAX_EXPENDITURE_PAGE_SIZE = 1000

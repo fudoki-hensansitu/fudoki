@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { ApiError, JurisdictionCode } from '../shared/domain'
+import { ApiError, JurisdictionCode, MeetingKind } from '../shared/domain'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
-import { MEETING_KINDS } from './domain'
 import { getMeetingRow, listMeetingRows, listMemberRows, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage } from './repository'
 
 export const MeetingId = z
@@ -24,7 +23,7 @@ export const meetingFilters = {
   jurisdiction_code: JurisdictionCode,
   held_on_from: Day.optional().describe('Only meetings held on or after this day (YYYY-MM-DD).'),
   held_on_to: Day.optional().describe('Only meetings held on or before this day (YYYY-MM-DD).'),
-  kind: z.enum(MEETING_KINDS).optional().describe('Only this kind of meeting: plenary, budget (budget special committee), settlement (settlement special committee), committee (standing committee), special (other special committee), steering (steering committee).'),
+  kind: MeetingKind.optional().describe('Only this kind of meeting.'),
   page_token: pageTokenOf('jurisdiction_code, held_on_from, held_on_to and kind'),
 }
 export const ListAssemblyMeetingsInput = z.strictObject({ ...meetingFilters, page_size: pageSize(MAX_MEETING_PAGE_SIZE, DEFAULT_MEETING_PAGE_SIZE, 'meetings') })
@@ -85,8 +84,8 @@ export const assemblyTools = {
     title: 'Council meeting',
     description:
       'Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
-      'speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
-      'For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.',
+      'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
+      'For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.',
     input: GetAssemblyMeetingInput,
     output: GetAssemblyMeetingOutput,
     run: (ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>) => getMeeting(ctx, input),
@@ -95,7 +94,7 @@ export const assemblyTools = {
     name: 'list_assembly_members',
     title: 'Council members',
     description:
-      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches member_id on the speeches of get_assembly_meeting. ' +
+      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of get_assembly_meeting. ' +
       'It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.',
     input: ListAssemblyMembersInput,
     output: ListAssemblyMembersOutput,

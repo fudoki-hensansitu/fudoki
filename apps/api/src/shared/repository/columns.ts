@@ -70,7 +70,6 @@ export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
 
 export const selectList = (columns: ColumnSpec[]) => columns.map((c) => `"${c.name}"`).join(', ')
 
-export const DOCUMENT_KINDS = ['settlement', 'initial'] as const
 
 export interface FiscalTable {
   kind: 'subjects' | 'details' | 'revenue_subjects' | 'revenue_details' | 'evaluation_sheets' | 'project_years'

@@ -10,7 +10,7 @@ import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
-import { MAX_BODY_BYTES, validationHook, type AppEnv } from './shared/http'
+import { MAX_BODY_BYTES, validationHook, withNamedEnums, type AppEnv } from './shared/http'
 import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
@@ -79,6 +79,8 @@ export const OPENAPI_CONFIG = {
   servers: [{ url: 'https://api.fudoki.dev' }],
   security: [{ apiKey: [] }],
 }
+
+export const openApiDocument = (app: Pick<OpenAPIHono, 'getOpenAPI31Document'>) => withNamedEnums(app.getOpenAPI31Document(OPENAPI_CONFIG))
 
 preloadSchemas()
 
@@ -288,7 +290,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
 
   app.route('/', apiRoutes)
 
-  app.doc31('/openapi.json', OPENAPI_CONFIG)
+  app.get('/openapi.json', (c) => c.json(openApiDocument(app)))
 
   app.all('/mcp', async (c) => {
     if (c.req.method !== 'POST')

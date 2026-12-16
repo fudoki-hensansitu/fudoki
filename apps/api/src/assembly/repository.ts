@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { described } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import { MEETING_KINDS, SPEAKER_KINDS } from './domain'
+import { MeetingKind, SpeakerKind } from '../shared/domain'
 
 export const MEETING_TABLE = 'assembly_meeting'
 export const SPEECH_TABLE = 'assembly_speech'
@@ -14,7 +14,7 @@ export const PublicMeeting = z
       meeting_id: z.string(),
       jurisdiction_code: z.string(),
       title: z.string(),
-      kind: z.enum(MEETING_KINDS),
+      kind: MeetingKind,
       body_name: z.string(),
       held_on: z.string(),
       source_url: z.string(),
@@ -29,23 +29,66 @@ export const MemberId = z
   .string()
   .describe('議員の ID。自治体コードと議員のフルネームから作る（例: "131024:山田太郎"）。')
 
+export const SpeechRow = z.strictObject(
+  described(SPEECH_TABLE, {
+    seq: z.int(),
+    speaker_label: z.string(),
+    speaker_kind: SpeakerKind,
+    speaker_role: z.string().nullable(),
+    speaker_name: z.string().nullable(),
+    member_name: z.string().nullable(),
+    body: z.string(),
+  })
+)
+type SpeechRow = z.infer<typeof SpeechRow>
+
+const label = z.string().describe('会議録の「○」の後ろの印字のまま。')
+
+export const Speaker = z
+  .discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('member').describe('議員'),
+      label,
+      member_id: MemberId.nullable().describe('話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。'),
+    }),
+    z.strictObject({
+      kind: z.literal('official').describe('執行機関の側'),
+      label,
+      role: z.string().describe('役職（「区長」「財政課長」）。印字から分ける。'),
+      name: z.string().nullable().describe('名前（印字のまま。姓だけのことがある）。印字に名前が無ければ NULL。'),
+    }),
+    z.strictObject({ kind: z.literal('chair').describe('議長や委員長などの進行'), label }),
+    z.strictObject({ kind: z.literal('other').describe('それ以外'), label }),
+  ])
+  .meta({ id: 'AssemblySpeaker', description: '発言の話し手。kind で持つ項目が変わる。' })
+export type Speaker = z.infer<typeof Speaker>
+
 export const PublicSpeech = z
   .strictObject({
-    ...described(SPEECH_TABLE, {
-      seq: z.int(),
-      speaker_label: z.string(),
-      speaker_kind: z.enum(SPEAKER_KINDS),
-      speaker_role: z.string().nullable(),
-      speaker_name: z.string().nullable(),
-      body: z.string(),
-    }),
-    member_id: MemberId.nullable().describe('話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。'),
+    seq: z.int().describe('会議の中での発言の順番（1から）。'),
+    speaker: Speaker,
+    body: z.string().describe('発言の全文（会議録の印字のまま）。'),
   })
-  .meta({ id: 'AssemblySpeech', description: '会議の発言。会議録の「○」で区切った1つ。話し手は印字のまま。' })
+  .meta({ id: 'AssemblySpeech', description: '会議の発言。会議録の「○」で区切った1つ。' })
 export type PublicSpeech = z.infer<typeof PublicSpeech>
-const SPEECH_SELECT_LIST = Object.keys(PublicSpeech.shape)
-  .map((c) => (c === 'member_id' ? `substr("meeting_id", 1, 6) || ':' || "member_name" AS "member_id"` : `"${c}"`))
+
+const SPEECH_SELECT_LIST = Object.keys(SpeechRow.shape)
+  .map((c) => (c === 'member_name' ? `substr("meeting_id", 1, 6) || ':' || "member_name" AS "member_id"` : `"${c}"`))
   .join(', ')
+
+type SpeechRead = Omit<SpeechRow, 'member_name'> & { member_id: string | null }
+
+function speakerOf(r: SpeechRead): Speaker {
+  const label = r.speaker_label
+  if (r.speaker_kind === 'member') return { kind: 'member', label, member_id: r.member_id }
+  if (r.speaker_kind === 'official') {
+    if (r.speaker_role === null) throw new Error(`執行機関の側の発言に役職が無い: ${label}`)
+    return { kind: 'official', label, role: r.speaker_role, name: r.speaker_name }
+  }
+  return { kind: r.speaker_kind, label }
+}
+
+const speechOf = (r: SpeechRead): PublicSpeech => ({ seq: r.seq, speaker: speakerOf(r), body: r.body })
 
 export const MemberRow = z
   .strictObject({ member_id: MemberId, ...described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }) })
@@ -85,8 +128,8 @@ export async function readSpeechPage(ctx: Ctx, meetingId: string, fromSeq: numbe
   const r = await ctx.assembly
     .prepare(`SELECT ${SPEECH_SELECT_LIST} FROM ${SPEECH_TABLE} WHERE "meeting_id" = ? AND "seq" >= ? ORDER BY "seq" LIMIT ?`)
     .bind(meetingId, fromSeq, limit)
-    .all<PublicSpeech>()
-  return r.results
+    .all<SpeechRead>()
+  return r.results.map(speechOf)
 }
 
 export async function listMemberRows(ctx: Ctx, jurisdictionCode: string, pageSize: number, pageToken?: string): Promise<{ members: MemberRow[]; next_page_token: string | null }> {

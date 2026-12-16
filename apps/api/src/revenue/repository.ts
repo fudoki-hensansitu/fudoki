@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AMOUNT_PHASES, ApiError, DEFAULT_PAGE_SIZE, SUBJECT_LEVELS } from '../shared/domain'
+import { AmountPhase, ApiError, DEFAULT_PAGE_SIZE, DocumentKind, SubjectLevel } from '../shared/domain'
 import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, SYNCED_TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow as FiscalOriginRow } from '../shared/repository/origin'
@@ -67,12 +67,12 @@ export const revenueSubjectShape = described(REVENUE_SUBJECT_TABLE.columns, {
   revenue_id: z.string(),
   jurisdiction_code: z.string(),
   fiscal_year: z.int(),
-  document_kind: z.enum(['settlement', 'initial']),
+  document_kind: DocumentKind,
   amendment_number: z.int().nullable(),
-  amount_phase: z.enum(AMOUNT_PHASES),
+  amount_phase: AmountPhase,
   account_name: z.string(),
   account_kind: z.string(),
-  level: z.enum(SUBJECT_LEVELS),
+  level: SubjectLevel,
   code: z.string().nullable(),
   name: z.string(),
   kan_code: z.string(),
@@ -96,9 +96,9 @@ export const revenueDetailShape = described(REVENUE_DETAIL_TABLE.columns, {
   revenue_id: z.string(),
   jurisdiction_code: z.string(),
   fiscal_year: z.int(),
-  document_kind: z.enum(['settlement', 'initial']),
+  document_kind: DocumentKind,
   amendment_number: z.int().nullable(),
-  amount_phase: z.enum(AMOUNT_PHASES),
+  amount_phase: AmountPhase,
   account_name: z.string(),
   account_kind: z.string(),
   kan_code: z.string(),

@@ -1,16 +1,14 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, REVENUE_CATEGORIES, Yen } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, RevenueCategory, Yen } from '../shared/domain'
 
-export const RevenueCategory = z
-  .enum(REVENUE_CATEGORIES)
-  .describe('Fudoki judgment: revenue category of the kan, looked up by the kan name. Covers kan of municipal general accounts; null where the name is not in the table (other accounts, prefectures).')
+export { RevenueCategory } from '../shared/domain'
 
 export const RevenueKan = z.strictObject({
   subject_id: z.string(),
   code: z.string().nullable().describe('Printed kan number'),
   name: z.string().describe('Printed kan name (NFKC-normalized)'),
   amount_yen: Yen.nullable().describe('Amount of the document kind: received (収入済額) for settlement, initial budget for initial'),
-  category: RevenueCategory.nullable(),
+  category: RevenueCategory.nullable().describe('Fudoki judgment: revenue category of the kan, looked up by the kan name. Covers kan of municipal general accounts; null where the name is not in the table (other accounts, prefectures).'),
   page: z.int().min(1).nullable().describe('Page of the origin file where the kan name is printed'),
   origin_id: z.string().nullable().describe('Origin file the page refers to (one of origins[].origin_id)'),
 })

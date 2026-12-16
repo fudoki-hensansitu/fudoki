@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { DIRECTION_CODES, GRADES } from '../shared/domain'
+import { DirectionCode, Grade } from '../shared/domain'
 
-export const Grade = z.enum(GRADES)
-export const DirectionCode = z.enum(DIRECTION_CODES)
+export { DirectionCode, Grade } from '../shared/domain'
 
 export const DIRECTION_GRADES: Record<z.infer<typeof DirectionCode>, z.infer<typeof Grade>> = {
   new: 'A',

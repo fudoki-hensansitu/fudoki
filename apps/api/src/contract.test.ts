@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
-import { createApp, OPENAPI_CONFIG } from './app'
+import { createApp, openApiDocument } from './app'
 import { YMLS } from './shared/repository/columns'
 
 test('bun と Worker の build で、dbt の yml を同じに読む', () => {
@@ -13,5 +13,5 @@ test('bun と Worker の build で、dbt の yml を同じに読む', () => {
 
 test('公開の OpenAPI は repo の apps/api/openapi.json と同じ（違うなら bun run --cwd apps/api openapi openapi.json で書き直し、差を PR で見せる）', () => {
   const committed = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'))
-  expect(JSON.parse(JSON.stringify(createApp().getOpenAPI31Document(OPENAPI_CONFIG)))).toEqual(committed)
+  expect(JSON.parse(JSON.stringify(openApiDocument(createApp())))).toEqual(committed)
 })

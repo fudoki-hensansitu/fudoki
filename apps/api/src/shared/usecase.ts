@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { locationOf, type LocationColumns, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
-import { DOCUMENT_KINDS, type ColumnSpec, type FiscalTable } from './repository/columns'
+import { DocumentKind, locationOf, type LocationColumns, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
+import type { ColumnSpec, FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
@@ -84,7 +84,6 @@ const codeCondition = (values: [string, ...string[]]) => {
       is_null: z.boolean().optional().describe('true matches NULL; false matches non-NULL'),
     })
     .refine(oneOrMore, KEYS_MESSAGE)
-    .describe(`One of the codes ${values.join(', ')}.`)
 }
 
 export const conditionOf = (type: ColumnSpec['type'], values?: ColumnSpec['values']) =>
@@ -98,9 +97,7 @@ export const conditionOf = (type: ColumnSpec['type'], values?: ColumnSpec['value
         ? numberCondition
         : booleanCondition
 
-const DOCUMENT_KIND_INPUT = z
-  .enum(DOCUMENT_KINDS)
-  .describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
+const DOCUMENT_KIND_INPUT = DocumentKind.describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
 
 function searchShape(t: FiscalTable) {
   const columnNames = t.columns.map((c) => c.name).filter((n) => n !== 'document_kind') as [string, ...string[]]

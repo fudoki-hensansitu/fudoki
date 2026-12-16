@@ -189,15 +189,7 @@
             "description": "会議録の題名（印字のまま）。"
           },
           "kind": {
-            "type": "string",
-            "enum": [
-              "plenary",
-              "budget",
-              "settlement",
-              "committee",
-              "special",
-              "steering"
-            ],
+            "$ref": "#/components/schemas/MeetingKind",
             "description": "会議の種類。plenary 本会議・budget 予算の特別委員会・settlement 決算の特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会。"
           },
           "body_name": {
@@ -237,57 +229,131 @@
             "type": "integer",
             "description": "会議の中での発言の順番（1から）。"
           },
-          "speaker_label": {
-            "type": "string",
-            "description": "話し手。会議録の「○」の後ろの印字のまま。"
-          },
-          "speaker_kind": {
-            "type": "string",
-            "enum": [
-              "member",
-              "chair",
-              "official",
-              "other"
-            ],
-            "description": "話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外。"
-          },
-          "speaker_role": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "区側（speaker_kind が official）の話し手の役職（「区長」「財政課長」「都市計画課長（参事）」）。議会ごとに宣言した印字の形のルールで speaker_label から分ける。区側でなければ NULL。"
-          },
-          "speaker_name": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "区側の話し手の名前（印字のまま。姓だけのことがある）。印字に名前が無い（「（財政課長）」）か区側でなければ NULL。"
+          "speaker": {
+            "$ref": "#/components/schemas/AssemblySpeaker"
           },
           "body": {
             "type": "string",
             "description": "発言の全文（会議録の印字のまま）。"
-          },
-          "member_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
           }
         },
         "required": [
           "seq",
-          "speaker_label",
-          "speaker_kind",
-          "speaker_role",
-          "speaker_name",
-          "body",
-          "member_id"
+          "speaker",
+          "body"
         ],
         "additionalProperties": false,
-        "description": "会議の発言。会議録の「○」で区切った1つ。話し手は印字のまま。"
+        "description": "会議の発言。会議録の「○」で区切った1つ。"
+      },
+      "AssemblySpeaker": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "member"
+                ],
+                "description": "議員"
+              },
+              "label": {
+                "type": "string",
+                "description": "会議録の「○」の後ろの印字のまま。"
+              },
+              "member_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "member_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "official"
+                ],
+                "description": "執行機関の側"
+              },
+              "label": {
+                "type": "string",
+                "description": "会議録の「○」の後ろの印字のまま。"
+              },
+              "role": {
+                "type": "string",
+                "description": "役職（「区長」「財政課長」）。印字から分ける。"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "名前（印字のまま。姓だけのことがある）。印字に名前が無ければ NULL。"
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "role",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "chair"
+                ],
+                "description": "議長や委員長などの進行"
+              },
+              "label": {
+                "type": "string",
+                "description": "会議録の「○」の後ろの印字のまま。"
+              }
+            },
+            "required": [
+              "kind",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "other"
+                ],
+                "description": "それ以外"
+              },
+              "label": {
+                "type": "string",
+                "description": "会議録の「○」の後ろの印字のまま。"
+              }
+            },
+            "required": [
+              "kind",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "発言の話し手。kind で持つ項目が変わる。"
       },
       "AssemblyMember": {
         "type": "object",
@@ -331,12 +397,7 @@
             "type": "integer"
           },
           "document_kind": {
-            "type": "string",
-            "enum": [
-              "initial",
-              "settlement"
-            ],
-            "description": "資料区分。initial は当初予算、settlement は決算"
+            "$ref": "#/components/schemas/DocumentKind"
           },
           "amendment_number": {
             "type": [
@@ -389,11 +450,7 @@
                   "description": "風土記が保存したファイルの SHA-256"
                 },
                 "format": {
-                  "type": "string",
-                  "enum": [
-                    "pdf",
-                    "csv"
-                  ]
+                  "$ref": "#/components/schemas/OriginFormat"
                 }
               },
               "required": [
@@ -505,11 +562,7 @@
             "description": "会計年度（西暦）。"
           },
           "document_kind": {
-            "type": "string",
-            "enum": [
-              "settlement",
-              "initial"
-            ],
+            "$ref": "#/components/schemas/DocumentKind",
             "description": "資料区分（settlement 決算・initial 当初予算）。"
           },
           "amendment_number": {
@@ -520,14 +573,7 @@
             "description": "補正予算の号数。補正予算以外はNULL。"
           },
           "amount_phase": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "approved",
-              "adjusted",
-              "adjusted_before_transfer",
-              "executed"
-            ],
+            "$ref": "#/components/schemas/AmountPhase",
             "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
           },
           "account_name": {
@@ -575,12 +621,7 @@
             "description": "所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。"
           },
           "level": {
-            "type": "string",
-            "enum": [
-              "kan",
-              "kou",
-              "moku"
-            ],
+            "$ref": "#/components/schemas/SubjectLevel",
             "description": "科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。"
           },
           "code": {
@@ -603,16 +644,13 @@
             "description": "科目の子を持たないか（目と、目の無い項）。同じ資料の is_leaf の行の和が歳出の総額。例外は神戸市の2025年度一般会計で、170,000円足りない（内訳の表の is_subject_remainder を見る）。"
           },
           "cofog_status": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "enum": [
-              "assigned",
-              "tentative",
-              "unclassifiable",
-              "out_of_scope",
-              null
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CofogStatus"
+              },
+              {
+                "type": "null"
+              }
             ],
             "description": "風土記の判断。目だけにassigned・tentative・unclassifiable・out_of_scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。"
           },
@@ -869,11 +907,7 @@
             "description": "会計年度（西暦）。"
           },
           "document_kind": {
-            "type": "string",
-            "enum": [
-              "settlement",
-              "initial"
-            ],
+            "$ref": "#/components/schemas/DocumentKind",
             "description": "資料区分（settlement 決算・initial 当初予算）。"
           },
           "amendment_number": {
@@ -884,14 +918,7 @@
             "description": "補正予算の号数。補正予算以外はNULL。"
           },
           "amount_phase": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "approved",
-              "adjusted",
-              "adjusted_before_transfer",
-              "executed"
-            ],
+            "$ref": "#/components/schemas/AmountPhase",
             "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
           },
           "account_name": {
@@ -939,12 +966,7 @@
             "description": "所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。"
           },
           "breakdown": {
-            "type": "string",
-            "enum": [
-              "project",
-              "setsu",
-              "other"
-            ],
+            "$ref": "#/components/schemas/Breakdown",
             "description": "風土記の判断。枝の分け方。project（事業）・setsu（節）・other（その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。"
           },
           "source_heading": {
@@ -1366,24 +1388,13 @@
             "description": "今後の方向性の印字（シートの表記、例「手法等の改善」）。"
           },
           "direction_code": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "enum": [
-              "new",
-              "expand",
-              "keep",
-              "statutory",
-              "as_planned",
-              "improve",
-              "resize",
-              "reduce",
-              "merge",
-              "complete",
-              "end",
-              "consider_end",
-              null
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DirectionCode"
+              },
+              {
+                "type": "null"
+              }
             ],
             "description": "風土記の判断。今後の方向性の印字（方向性の欄の無い様式は評価の区分の印字）を共通の区分に当てたもの。new（新しく始める）・expand（広げる）・keep（今のまま続ける）・statutory（法令で決まっている）・as_planned（計画どおり続ける）・improve（やり方を見直す）・resize（対象・規模を見直す）・reduce（縮小・一部をやめる）・merge（ほかの事業へ統合）・complete（完了）・end（やめる）・consider_end（やめるか検討中）。当て方は ingestion/project/sheet の既定と ingestion/project/jurisdictions の directions。当たらなければ空。A〜D の4区分は持たず、API がこの区分からまとめる。"
           },
@@ -1408,31 +1419,11 @@
             ],
             "properties": {
               "code": {
-                "type": "string",
-                "enum": [
-                  "new",
-                  "expand",
-                  "keep",
-                  "statutory",
-                  "as_planned",
-                  "improve",
-                  "resize",
-                  "reduce",
-                  "merge",
-                  "complete",
-                  "end",
-                  "consider_end"
-                ],
+                "$ref": "#/components/schemas/DirectionCode",
                 "description": "今後の方向性の区分（direction_code）"
               },
               "grade": {
-                "type": "string",
-                "enum": [
-                  "A",
-                  "B",
-                  "C",
-                  "D"
-                ],
+                "$ref": "#/components/schemas/Grade",
                 "description": "区分を4つにまとめたもの（A 広げる・B 続ける・C 見直す・D 終える）"
               }
             },
@@ -1776,11 +1767,7 @@
             "description": "事業の行がある最初の会計年度（西暦）。"
           },
           "first_year_kind": {
-            "type": "string",
-            "enum": [
-              "confirmed",
-              "before_coverage"
-            ],
+            "$ref": "#/components/schemas/FirstYearKind",
             "description": "confirmed（前の年度の資料があり、そこに無かった）か before_coverage（前の年度の資料が無く、それより前は分からない）。"
           },
           "last_year": {
@@ -1791,12 +1778,7 @@
             "description": "事業の行がある最後の会計年度（西暦）。last_year_kind が latest のときは NULL。"
           },
           "last_year_kind": {
-            "type": "string",
-            "enum": [
-              "confirmed",
-              "latest",
-              "unknown"
-            ],
+            "$ref": "#/components/schemas/LastYearKind",
             "description": "confirmed（次の年度の資料があり、そこに無かった）・latest（収録の最新の年度にある）・unknown（次の年度の資料がその会計に無い）。"
           },
           "parent_project_id": {
@@ -1852,11 +1834,7 @@
             "description": "会計年度（西暦）。"
           },
           "document_kind": {
-            "type": "string",
-            "enum": [
-              "settlement",
-              "initial"
-            ],
+            "$ref": "#/components/schemas/DocumentKind",
             "description": "資料区分（settlement 決算・initial 当初予算）。"
           },
           "amendment_number": {
@@ -1867,14 +1845,7 @@
             "description": "補正予算の号数。当初予算・決算は NULL。"
           },
           "amount_phase": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "approved",
-              "adjusted",
-              "adjusted_before_transfer",
-              "executed"
-            ],
+            "$ref": "#/components/schemas/AmountPhase",
             "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
           },
           "account_name": {
@@ -1886,12 +1857,7 @@
             "description": "会計の種類（一般会計・国民健康保険など）。会計名から共通の辞書（account_kind_map）で引く風土記の判断。"
           },
           "level": {
-            "type": "string",
-            "enum": [
-              "kan",
-              "kou",
-              "moku"
-            ],
+            "$ref": "#/components/schemas/SubjectLevel",
             "description": "科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。"
           },
           "code": {
@@ -1950,17 +1916,13 @@
             "description": "科目の子を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の行の和が歳入の総額。"
           },
           "category": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "enum": [
-              "local_tax",
-              "general_grant",
-              "specific_grant",
-              "borrowing",
-              "other",
-              null
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RevenueCategory"
+              },
+              {
+                "type": "null"
+              }
             ],
             "description": "所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他。辞書に無い款（一般会計以外・都道府県など）は NULL。"
           },
@@ -2033,11 +1995,7 @@
             "description": "会計年度（西暦）。"
           },
           "document_kind": {
-            "type": "string",
-            "enum": [
-              "settlement",
-              "initial"
-            ],
+            "$ref": "#/components/schemas/DocumentKind",
             "description": "資料区分（settlement 決算・initial 当初予算）。"
           },
           "amendment_number": {
@@ -2048,14 +2006,7 @@
             "description": "補正予算の号数。当初予算・決算は NULL。"
           },
           "amount_phase": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "approved",
-              "adjusted",
-              "adjusted_before_transfer",
-              "executed"
-            ],
+            "$ref": "#/components/schemas/AmountPhase",
             "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
           },
           "account_name": {
@@ -2171,6 +2122,139 @@
         ],
         "additionalProperties": false,
         "description": "歳入の内訳（科目の下の節と、その下の印字）。"
+      },
+      "OriginFormat": {
+        "type": "string",
+        "enum": [
+          "pdf",
+          "csv"
+        ],
+        "description": "出典のファイル形式"
+      },
+      "DocumentKind": {
+        "type": "string",
+        "enum": [
+          "initial",
+          "settlement"
+        ],
+        "description": "資料区分。initial 当初予算・settlement 決算"
+      },
+      "AmountPhase": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "approved",
+          "adjusted",
+          "adjusted_before_transfer",
+          "executed"
+        ],
+        "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績"
+      },
+      "SubjectLevel": {
+        "type": "string",
+        "enum": [
+          "kan",
+          "kou",
+          "moku"
+        ],
+        "description": "科目の段。kan 款・kou 項・moku 目"
+      },
+      "Breakdown": {
+        "type": "string",
+        "enum": [
+          "project",
+          "setsu",
+          "other"
+        ],
+        "description": "内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他"
+      },
+      "CofogStatus": {
+        "type": "string",
+        "enum": [
+          "assigned",
+          "tentative",
+          "unclassifiable",
+          "out_of_scope"
+        ],
+        "description": "COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定・unclassifiable 分類できない・out_of_scope 対象外"
+      },
+      "RevenueCategory": {
+        "type": "string",
+        "enum": [
+          "local_tax",
+          "general_grant",
+          "specific_grant",
+          "borrowing",
+          "other"
+        ],
+        "description": "歳入の区分（風土記の判断）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他"
+      },
+      "DirectionCode": {
+        "type": "string",
+        "enum": [
+          "new",
+          "expand",
+          "keep",
+          "statutory",
+          "as_planned",
+          "improve",
+          "resize",
+          "reduce",
+          "merge",
+          "complete",
+          "end",
+          "consider_end"
+        ],
+        "description": "事業評価の今後の方向性の区分"
+      },
+      "Grade": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "description": "今後の方向性を4つにまとめたもの。A 広げる・B 続ける・C 見直す・D 終える"
+      },
+      "FirstYearKind": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "before_coverage"
+        ],
+        "description": "事業の最初の年度の確かさ。confirmed 前の年度の資料があり、そこに無かった・before_coverage 前の年度の資料が無く、それより前は分からない"
+      },
+      "LastYearKind": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "latest",
+          "unknown"
+        ],
+        "description": "事業の最後の年度の確かさ。confirmed 次の年度の資料があり、そこに無かった・latest 収録の最新の年度にある・unknown 次の年度の資料がその会計に無い"
+      },
+      "MeetingKind": {
+        "type": "string",
+        "enum": [
+          "plenary",
+          "budget",
+          "settlement",
+          "committee",
+          "special",
+          "steering"
+        ],
+        "description": "会議の種類。plenary 本会議・budget 予算特別委員会・settlement 決算特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会"
+      },
+      "SpeakerKind": {
+        "type": "string",
+        "enum": [
+          "member",
+          "chair",
+          "official",
+          "other"
+        ],
+        "description": "話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外"
       }
     },
     "parameters": {}
@@ -2469,19 +2553,11 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "plenary",
-                "budget",
-                "settlement",
-                "committee",
-                "special",
-                "steering"
-              ],
-              "description": "Only this kind of meeting: plenary, budget (budget special committee), settlement (settlement special committee), committee (standing committee), special (other special committee), steering (steering committee)."
+              "$ref": "#/components/schemas/MeetingKind",
+              "description": "Only this kind of meeting."
             },
             "required": false,
-            "description": "Only this kind of meeting: plenary, budget (budget special committee), settlement (settlement special committee), committee (standing committee), special (other special committee), steering (steering committee).",
+            "description": "Only this kind of meeting.",
             "name": "kind",
             "in": "query"
           },
@@ -2609,7 +2685,7 @@
       "get": {
         "operationId": "get_assembly_meeting",
         "summary": "議会の会議を発言まで取得する",
-        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_id points to the member in list_assembly_members, only when the minutes settle who it is. For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.",
+        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.",
         "parameters": [
           {
             "schema": {
@@ -2751,7 +2827,7 @@
       "get": {
         "operationId": "list_assembly_members",
         "summary": "議員の一覧",
-        "description": "List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches member_id on the speeches of get_assembly_meeting. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
+        "description": "List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of get_assembly_meeting. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
         "parameters": [
           {
             "schema": {
@@ -2911,15 +2987,9 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "initial",
-                "settlement"
-              ],
-              "description": "資料区分。initial は当初予算、settlement は決算"
+              "$ref": "#/components/schemas/DocumentKind"
             },
             "required": false,
-            "description": "資料区分。initial は当初予算、settlement は決算",
             "name": "document_kind",
             "in": "query"
           },
@@ -3093,11 +3163,7 @@
                 "type": "object",
                 "properties": {
                   "document_kind": {
-                    "type": "string",
-                    "enum": [
-                      "settlement",
-                      "initial"
-                    ],
+                    "$ref": "#/components/schemas/DocumentKind",
                     "description": "Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings."
                   },
                   "fiscal_year": {
@@ -3148,14 +3214,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3164,14 +3223,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3182,8 +3234,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes proposed, approved, adjusted, adjusted_before_transfer, executed."
+                        "additionalProperties": false
                       },
                       "account_name": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -3197,12 +3248,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ]
+                              "$ref": "#/components/schemas/SubjectLevel"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3211,12 +3257,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ]
+                              "$ref": "#/components/schemas/SubjectLevel"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3227,8 +3268,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes kan, kou, moku."
+                        "additionalProperties": false
                       },
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -3266,13 +3306,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "assigned",
-                                "tentative",
-                                "unclassifiable",
-                                "out_of_scope"
-                              ]
+                              "$ref": "#/components/schemas/CofogStatus"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3281,13 +3315,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "assigned",
-                                "tentative",
-                                "unclassifiable",
-                                "out_of_scope"
-                              ]
+                              "$ref": "#/components/schemas/CofogStatus"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3298,8 +3326,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes assigned, tentative, unclassifiable, out_of_scope."
+                        "additionalProperties": false
                       },
                       "cofog_code": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -3560,11 +3587,7 @@
                 "type": "object",
                 "properties": {
                   "document_kind": {
-                    "type": "string",
-                    "enum": [
-                      "settlement",
-                      "initial"
-                    ],
+                    "$ref": "#/components/schemas/DocumentKind",
                     "description": "Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings."
                   },
                   "fiscal_year": {
@@ -3618,14 +3641,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3634,14 +3650,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3652,8 +3661,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes proposed, approved, adjusted, adjusted_before_transfer, executed."
+                        "additionalProperties": false
                       },
                       "account_name": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -3685,12 +3693,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "project",
-                                "setsu",
-                                "other"
-                              ]
+                              "$ref": "#/components/schemas/Breakdown"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3699,12 +3702,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "project",
-                                "setsu",
-                                "other"
-                              ]
+                              "$ref": "#/components/schemas/Breakdown"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -3715,8 +3713,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes project, setsu, other."
+                        "additionalProperties": false
                       },
                       "source_heading": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -4051,11 +4048,7 @@
                               "description": "会計年度（西暦）。"
                             },
                             "document_kind": {
-                              "type": "string",
-                              "enum": [
-                                "settlement",
-                                "initial"
-                              ],
+                              "$ref": "#/components/schemas/DocumentKind",
                               "description": "資料区分（settlement 決算・initial 当初予算）。"
                             },
                             "amendment_number": {
@@ -4066,14 +4059,7 @@
                               "description": "補正予算の号数。補正予算以外はNULL。"
                             },
                             "amount_phase": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ],
+                              "$ref": "#/components/schemas/AmountPhase",
                               "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
                             },
                             "account_name": {
@@ -4121,12 +4107,7 @@
                               "description": "所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。"
                             },
                             "level": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ],
+                              "$ref": "#/components/schemas/SubjectLevel",
                               "description": "科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。"
                             },
                             "code": {
@@ -4149,16 +4130,13 @@
                               "description": "科目の子を持たないか（目と、目の無い項）。同じ資料の is_leaf の行の和が歳出の総額。例外は神戸市の2025年度一般会計で、170,000円足りない（内訳の表の is_subject_remainder を見る）。"
                             },
                             "cofog_status": {
-                              "type": [
-                                "string",
-                                "null"
-                              ],
-                              "enum": [
-                                "assigned",
-                                "tentative",
-                                "unclassifiable",
-                                "out_of_scope",
-                                null
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/CofogStatus"
+                                },
+                                {
+                                  "type": "null"
+                                }
                               ],
                               "description": "風土記の判断。目だけにassigned・tentative・unclassifiable・out_of_scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。"
                             },
@@ -4266,11 +4244,7 @@
                               "description": "会計年度（西暦）。"
                             },
                             "document_kind": {
-                              "type": "string",
-                              "enum": [
-                                "settlement",
-                                "initial"
-                              ],
+                              "$ref": "#/components/schemas/DocumentKind",
                               "description": "資料区分（settlement 決算・initial 当初予算）。"
                             },
                             "amendment_number": {
@@ -4281,14 +4255,7 @@
                               "description": "補正予算の号数。補正予算以外はNULL。"
                             },
                             "amount_phase": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ],
+                              "$ref": "#/components/schemas/AmountPhase",
                               "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
                             },
                             "account_name": {
@@ -4336,12 +4303,7 @@
                               "description": "所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。"
                             },
                             "breakdown": {
-                              "type": "string",
-                              "enum": [
-                                "project",
-                                "setsu",
-                                "other"
-                              ],
+                              "$ref": "#/components/schemas/Breakdown",
                               "description": "風土記の判断。枝の分け方。project（事業）・setsu（節）・other（その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。"
                             },
                             "source_heading": {
@@ -4834,21 +4796,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "new",
-                                "expand",
-                                "keep",
-                                "statutory",
-                                "as_planned",
-                                "improve",
-                                "resize",
-                                "reduce",
-                                "merge",
-                                "complete",
-                                "end",
-                                "consider_end"
-                              ]
+                              "$ref": "#/components/schemas/DirectionCode"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -4857,21 +4805,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "new",
-                                "expand",
-                                "keep",
-                                "statutory",
-                                "as_planned",
-                                "improve",
-                                "resize",
-                                "reduce",
-                                "merge",
-                                "complete",
-                                "end",
-                                "consider_end"
-                              ]
+                              "$ref": "#/components/schemas/DirectionCode"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -4882,8 +4816,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end."
+                        "additionalProperties": false
                       },
                       "initial_expenditure_subject_id": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -5228,21 +5161,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "new",
-                                "expand",
-                                "keep",
-                                "statutory",
-                                "as_planned",
-                                "improve",
-                                "resize",
-                                "reduce",
-                                "merge",
-                                "complete",
-                                "end",
-                                "consider_end"
-                              ]
+                              "$ref": "#/components/schemas/DirectionCode"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5251,21 +5170,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "new",
-                                "expand",
-                                "keep",
-                                "statutory",
-                                "as_planned",
-                                "improve",
-                                "resize",
-                                "reduce",
-                                "merge",
-                                "complete",
-                                "end",
-                                "consider_end"
-                              ]
+                              "$ref": "#/components/schemas/DirectionCode"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5276,8 +5181,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end."
+                        "additionalProperties": false
                       },
                       "initial_expenditure_subject_id": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -5395,31 +5299,11 @@
                             ],
                             "properties": {
                               "code": {
-                                "type": "string",
-                                "enum": [
-                                  "new",
-                                  "expand",
-                                  "keep",
-                                  "statutory",
-                                  "as_planned",
-                                  "improve",
-                                  "resize",
-                                  "reduce",
-                                  "merge",
-                                  "complete",
-                                  "end",
-                                  "consider_end"
-                                ],
+                                "$ref": "#/components/schemas/DirectionCode",
                                 "description": "今後の方向性の区分（direction_code）"
                               },
                               "grade": {
-                                "type": "string",
-                                "enum": [
-                                  "A",
-                                  "B",
-                                  "C",
-                                  "D"
-                                ],
+                                "$ref": "#/components/schemas/Grade",
                                 "description": "区分を4つにまとめたもの（A 広げる・B 続ける・C 見直す・D 終える）"
                               }
                             },
@@ -5920,11 +5804,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "confirmed",
-                                "before_coverage"
-                              ]
+                              "$ref": "#/components/schemas/FirstYearKind"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5933,11 +5813,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "confirmed",
-                                "before_coverage"
-                              ]
+                              "$ref": "#/components/schemas/FirstYearKind"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5948,8 +5824,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes confirmed, before_coverage."
+                        "additionalProperties": false
                       },
                       "last_year": {
                         "$ref": "#/components/schemas/IntegerCondition"
@@ -5960,12 +5835,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "confirmed",
-                                "latest",
-                                "unknown"
-                              ]
+                              "$ref": "#/components/schemas/LastYearKind"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5974,12 +5844,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "confirmed",
-                                "latest",
-                                "unknown"
-                              ]
+                              "$ref": "#/components/schemas/LastYearKind"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -5990,8 +5855,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes confirmed, latest, unknown."
+                        "additionalProperties": false
                       },
                       "parent_project_id": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -6329,15 +6193,9 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "initial",
-                "settlement"
-              ],
-              "description": "資料区分。initial は当初予算、settlement は決算"
+              "$ref": "#/components/schemas/DocumentKind"
             },
             "required": false,
-            "description": "資料区分。initial は当初予算、settlement は決算",
             "name": "document_kind",
             "in": "query"
           },
@@ -6407,12 +6265,7 @@
                             "description": "会計年度（西暦。R7年度 = 2025）"
                           },
                           "document_kind": {
-                            "type": "string",
-                            "enum": [
-                              "initial",
-                              "settlement"
-                            ],
-                            "description": "資料区分。initial は当初予算、settlement は決算"
+                            "$ref": "#/components/schemas/DocumentKind"
                           },
                           "amendment_number": {
                             "type": [
@@ -6459,17 +6312,13 @@
                                   "description": "Amount of the document kind: received (収入済額) for settlement, initial budget for initial"
                                 },
                                 "category": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ],
-                                  "enum": [
-                                    "local_tax",
-                                    "general_grant",
-                                    "specific_grant",
-                                    "borrowing",
-                                    "other",
-                                    null
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/components/schemas/RevenueCategory"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
                                   ],
                                   "description": "Fudoki judgment: revenue category of the kan, looked up by the kan name. Covers kan of municipal general accounts; null where the name is not in the table (other accounts, prefectures)."
                                 },
@@ -6528,11 +6377,7 @@
                                   "description": "風土記が保存したファイルの SHA-256"
                                 },
                                 "format": {
-                                  "type": "string",
-                                  "enum": [
-                                    "pdf",
-                                    "csv"
-                                  ]
+                                  "$ref": "#/components/schemas/OriginFormat"
                                 }
                               },
                               "required": [
@@ -6686,11 +6531,7 @@
                 "type": "object",
                 "properties": {
                   "document_kind": {
-                    "type": "string",
-                    "enum": [
-                      "settlement",
-                      "initial"
-                    ],
+                    "$ref": "#/components/schemas/DocumentKind",
                     "description": "Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings."
                   },
                   "fiscal_year": {
@@ -6741,14 +6582,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6757,14 +6591,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6775,8 +6602,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes proposed, approved, adjusted, adjusted_before_transfer, executed."
+                        "additionalProperties": false
                       },
                       "account_name": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -6790,12 +6616,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ]
+                              "$ref": "#/components/schemas/SubjectLevel"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6804,12 +6625,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ]
+                              "$ref": "#/components/schemas/SubjectLevel"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6820,8 +6636,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes kan, kou, moku."
+                        "additionalProperties": false
                       },
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -6859,14 +6674,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "local_tax",
-                                "general_grant",
-                                "specific_grant",
-                                "borrowing",
-                                "other"
-                              ]
+                              "$ref": "#/components/schemas/RevenueCategory"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6875,14 +6683,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "local_tax",
-                                "general_grant",
-                                "specific_grant",
-                                "borrowing",
-                                "other"
-                              ]
+                              "$ref": "#/components/schemas/RevenueCategory"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -6893,8 +6694,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes local_tax, general_grant, specific_grant, borrowing, other."
+                        "additionalProperties": false
                       },
                       "origin_id": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -7136,11 +6936,7 @@
                 "type": "object",
                 "properties": {
                   "document_kind": {
-                    "type": "string",
-                    "enum": [
-                      "settlement",
-                      "initial"
-                    ],
+                    "$ref": "#/components/schemas/DocumentKind",
                     "description": "Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings."
                   },
                   "fiscal_year": {
@@ -7194,14 +6990,7 @@
                           "eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -7210,14 +6999,7 @@
                           "not_eq": {
                             "type": "array",
                             "items": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ]
+                              "$ref": "#/components/schemas/AmountPhase"
                             },
                             "minItems": 1,
                             "maxItems": 100,
@@ -7228,8 +7010,7 @@
                             "description": "true matches NULL; false matches non-NULL"
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "One of the codes proposed, approved, adjusted, adjusted_before_transfer, executed."
+                        "additionalProperties": false
                       },
                       "account_name": {
                         "$ref": "#/components/schemas/StringCondition"
@@ -7563,11 +7344,7 @@
                               "description": "会計年度（西暦）。"
                             },
                             "document_kind": {
-                              "type": "string",
-                              "enum": [
-                                "settlement",
-                                "initial"
-                              ],
+                              "$ref": "#/components/schemas/DocumentKind",
                               "description": "資料区分（settlement 決算・initial 当初予算）。"
                             },
                             "amendment_number": {
@@ -7578,14 +7355,7 @@
                               "description": "補正予算の号数。当初予算・決算は NULL。"
                             },
                             "amount_phase": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ],
+                              "$ref": "#/components/schemas/AmountPhase",
                               "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
                             },
                             "account_name": {
@@ -7597,12 +7367,7 @@
                               "description": "会計の種類（一般会計・国民健康保険など）。会計名から共通の辞書（account_kind_map）で引く風土記の判断。"
                             },
                             "level": {
-                              "type": "string",
-                              "enum": [
-                                "kan",
-                                "kou",
-                                "moku"
-                              ],
+                              "$ref": "#/components/schemas/SubjectLevel",
                               "description": "科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。"
                             },
                             "code": {
@@ -7661,17 +7426,13 @@
                               "description": "科目の子を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の行の和が歳入の総額。"
                             },
                             "category": {
-                              "type": [
-                                "string",
-                                "null"
-                              ],
-                              "enum": [
-                                "local_tax",
-                                "general_grant",
-                                "specific_grant",
-                                "borrowing",
-                                "other",
-                                null
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/RevenueCategory"
+                                },
+                                {
+                                  "type": "null"
+                                }
                               ],
                               "description": "所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他。辞書に無い款（一般会計以外・都道府県など）は NULL。"
                             },
@@ -7750,11 +7511,7 @@
                               "description": "会計年度（西暦）。"
                             },
                             "document_kind": {
-                              "type": "string",
-                              "enum": [
-                                "settlement",
-                                "initial"
-                              ],
+                              "$ref": "#/components/schemas/DocumentKind",
                               "description": "資料区分（settlement 決算・initial 当初予算）。"
                             },
                             "amendment_number": {
@@ -7765,14 +7522,7 @@
                               "description": "補正予算の号数。当初予算・決算は NULL。"
                             },
                             "amount_phase": {
-                              "type": "string",
-                              "enum": [
-                                "proposed",
-                                "approved",
-                                "adjusted",
-                                "adjusted_before_transfer",
-                                "executed"
-                              ],
+                              "$ref": "#/components/schemas/AmountPhase",
                               "description": "金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。"
                             },
                             "account_name": {

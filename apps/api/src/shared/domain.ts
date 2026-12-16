@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
-export { AMOUNT_PHASES, COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
+import { AMOUNT_PHASES, COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
+
+export { AMOUNT_PHASES, COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS }
 
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
@@ -8,8 +10,28 @@ export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地�
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const RowId = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what} (64 lowercase hexadecimal characters).`)
 
-export const OriginFormat = z.enum(['pdf', 'csv'])
-export const DocumentKind = z.enum(['initial', 'settlement']).describe('資料区分。initial は当初予算、settlement は決算')
+const NAMED_ENUMS: { name: string; values: readonly string[]; description: string }[] = []
+
+function named<const T extends readonly [string, ...string[]]>(name: string, values: T, description: string) {
+  NAMED_ENUMS.push({ name, values, description })
+  return z.enum(values)
+}
+
+export const OriginFormat = named('OriginFormat', ['pdf', 'csv'], '出典のファイル形式')
+export const DocumentKind = named('DocumentKind', ['initial', 'settlement'], '資料区分。initial 当初予算・settlement 決算')
+export const AmountPhase = named('AmountPhase', AMOUNT_PHASES, '金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績')
+export const SubjectLevel = named('SubjectLevel', SUBJECT_LEVELS, '科目の段。kan 款・kou 項・moku 目')
+export const Breakdown = named('Breakdown', DETAIL_BREAKDOWNS, '内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他')
+export const CofogStatus = named('CofogStatus', COFOG_STATUSES, 'COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定・unclassifiable 分類できない・out_of_scope 対象外')
+export const RevenueCategory = named('RevenueCategory', REVENUE_CATEGORIES, '歳入の区分（風土記の判断）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他')
+export const DirectionCode = named('DirectionCode', DIRECTION_CODES, '事業評価の今後の方向性の区分')
+export const Grade = named('Grade', GRADES, '今後の方向性を4つにまとめたもの。A 広げる・B 続ける・C 見直す・D 終える')
+export const FirstYearKind = named('FirstYearKind', ['confirmed', 'before_coverage'], '事業の最初の年度の確かさ。confirmed 前の年度の資料があり、そこに無かった・before_coverage 前の年度の資料が無く、それより前は分からない')
+export const LastYearKind = named('LastYearKind', ['confirmed', 'latest', 'unknown'], '事業の最後の年度の確かさ。confirmed 次の年度の資料があり、そこに無かった・latest 収録の最新の年度にある・unknown 次の年度の資料がその会計に無い')
+export const MeetingKind = named('MeetingKind', ['plenary', 'budget', 'settlement', 'committee', 'special', 'steering'], '会議の種類。plenary 本会議・budget 予算特別委員会・settlement 決算特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会')
+export const SpeakerKind = named('SpeakerKind', ['member', 'chair', 'official', 'other'], '話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外')
+
+export const namedEnums = () => NAMED_ENUMS
 
 export const Origin = z.strictObject({
   origin_id: z.string(),

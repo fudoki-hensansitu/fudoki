@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ApiError, MAX_SEARCH_BINDS } from '../shared/domain'
+import { ApiError, FirstYearKind, LastYearKind, MAX_SEARCH_BINDS } from '../shared/domain'
 import { COFOG_CODE_COLUMNS, columnsOf, described, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
@@ -111,9 +111,9 @@ export const ProjectRow = z
       name: z.string(),
       account_name: z.string(),
       first_year: z.int(),
-      first_year_kind: z.enum(['confirmed', 'before_coverage']),
+      first_year_kind: FirstYearKind,
       last_year: z.int().nullable(),
-      last_year_kind: z.enum(['confirmed', 'latest', 'unknown']),
+      last_year_kind: LastYearKind,
       parent_project_id: z.string().nullable(),
     })
   )

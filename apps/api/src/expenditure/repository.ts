@@ -1,11 +1,11 @@
 import { z } from 'zod'
-import { AMOUNT_PHASES, ApiError, DEFAULT_PAGE_SIZE, DocumentKind, Yen } from '../shared/domain'
+import { AmountPhase, ApiError, DEFAULT_PAGE_SIZE, DocumentKind, OriginFormat, Yen } from '../shared/domain'
 import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, CofogStatus, type Expenditure, LocationKind, SubjectLevel } from './domain'
+import { Breakdown, CofogStatus, type Expenditure, SubjectLevel } from './domain'
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -69,16 +69,14 @@ export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
 
 export const COVERAGE_TABLE = 'expenditure'
 
-const amountPhase = z.enum(AMOUNT_PHASES)
-const docKind = z.enum(['settlement', 'initial'])
 
 const lineCommon = {
   expenditure_id: z.string(),
   jurisdiction_code: z.string(),
   fiscal_year: z.int(),
-  document_kind: docKind,
+  document_kind: DocumentKind,
   amendment_number: z.int().nullable(),
-  amount_phase: amountPhase,
+  amount_phase: AmountPhase,
   account_name: z.string(),
   account_kind: z.string(),
   kan_code: z.string(),
@@ -94,7 +92,7 @@ export const LocationRow = z
     described('expenditure_location', {
       line_id: z.string(),
       origin_id: z.string(),
-      kind: LocationKind,
+      kind: OriginFormat,
       source_page: z.int().nullable(),
       source_x0: z.number().nullable(),
       source_y0: z.number().nullable(),
