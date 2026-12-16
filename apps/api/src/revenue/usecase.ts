@@ -5,7 +5,7 @@ import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Revenue } from './domain'
-import { getRevenueLine, listRevenues, RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
+import { getRevenueLine, listRevenues, revenueDetailShape, RevenueDetailRow, RevenueLocationRow, revenueSubjectShape, RevenueSubjectRow, searchRevenueDetails, searchRevenueSubjects } from './repository'
 
 export const RevenueListInput = z.strictObject({
   jurisdiction_code: JurisdictionCode.optional(),
@@ -39,15 +39,25 @@ export const RevenueDetailSearchOutput = z.strictObject({
 })
 export type RevenueDetailSearchOutput = z.infer<typeof RevenueDetailSearchOutput>
 
-export const RevenueLineId = z.string().regex(/^[0-9a-f]{64}$/).describe('subject_id from a revenue search response (64 lowercase hexadecimal characters).')
-export const RevenueLineInput = z.strictObject({ line_id: RevenueLineId })
-export type RevenueLineInput = z.infer<typeof RevenueLineInput>
+export const RevenueLineId = z.string().regex(/^[0-9a-f]{64}$/).describe('subject_id or detail_id from a revenue search response (64 lowercase hexadecimal characters).')
+export const RevenueLineInput = z.strictObject({
+  line_id: RevenueLineId,
+  page_size: pageSize(),
+  page_token: pageTokenOf('line_id'),
+})
+export type RevenueLineInput = z.output<typeof RevenueLineInput>
 
+export const RevenueLine = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('subject'), ...revenueSubjectShape }),
+  z.strictObject({ kind: z.literal('detail'), ...revenueDetailShape }),
+])
 export const RevenueLineOutput = z.strictObject({
-  line: RevenueSubjectRow,
-  child_subjects: z.array(RevenueSubjectRow).describe('子の科目（款なら項、項なら目）。ページを切らずに返す。'),
-  locations: z.array(RevenueLocationRow).describe('行と子の科目が印字された位置。subject_id を line_id で引く。'),
-  origins: z.array(OriginRow).describe('行と子の科目が印字された出典。'),
+  line: RevenueLine.describe('kind が subject なら科目、detail なら内訳。'),
+  child_subjects: z.array(RevenueSubjectRow).describe('子の科目（款なら項、項なら目）。内訳なら空。ページを切らずに返す。'),
+  details: z.array(RevenueDetailRow).describe('科目なら直下の内訳（depth = 1）、内訳なら子の内訳。印字の番号の順。'),
+  next_page_token: nextPageToken.describe('details の次のページの token。無ければ null。'),
+  locations: z.array(RevenueLocationRow).describe('結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'),
+  origins: z.array(OriginRow).describe('結果の行が印字された出典。'),
 })
 export type RevenueLineOutput = z.infer<typeof RevenueLineOutput>
 
@@ -90,7 +100,9 @@ const searchDetailsDescription =
   'Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero.'
 
 const getLineDescription =
-  'Return one revenue subject (款/項/目) by id with its child subjects (項 below a 款, 目 below a 項), print locations and sources. Child subjects add up to the subject amount.'
+  'Return one revenue line by id: a subject (款/項/目, kind "subject") or a detail (kind "detail"), with print locations and sources. ' +
+  'For a subject, also return its child subjects (項 below a 款, 目 below a 項) and the details directly below it (depth 1); for a detail, its child details. Details are paged with page_size and page_token. ' +
+  'Child subjects add up to the subject amount; so do details of depth 1 (except rows without a printed amount).'
 
 export const revenueTools = {
   list: {
@@ -119,7 +131,7 @@ export const revenueTools = {
   },
   getLine: {
     name: 'get_revenue_line',
-    title: 'Revenue subject with its children',
+    title: 'Revenue line with its children',
     description: getLineDescription,
     input: RevenueLineInput,
     output: RevenueLineOutput,

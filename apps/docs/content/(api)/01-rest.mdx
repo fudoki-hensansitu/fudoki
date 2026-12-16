@@ -42,7 +42,7 @@ sidebar:
     curl 'https://api.fudoki.dev/v1/expenditures/lines/<subject_id>'
     ```
 
-    科目と、子の科目、直下の内訳を分け方（`breakdown`：`project` 事業・`setsu` 節・`other` その他）ごとに返します。内訳の子も同じ `GET /v1/expenditures/lines/<detail_id>` で辿ります。印字の位置は `locations` に入ります。
+    科目と、子の科目、直下の内訳を返します。内訳は分け方（`breakdown`：`project` 事業・`setsu` 節・`other` その他）の順に1つの配列で並び、分け方の違う内訳は足しません。内訳の子も同じ `GET /v1/expenditures/lines/<detail_id>` で辿ります。印字の位置は `locations` に入ります。
   </Step>
 </Steps>
 

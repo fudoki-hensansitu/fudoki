@@ -1,6 +1,7 @@
 import { createRoute, z } from '@hono/zod-openapi'
 import { DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
 import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
+import { pageTokenOf } from '../shared/usecase'
 import { REVENUE_DETAIL_SEARCH_EXAMPLE, REVENUE_SUBJECT_SEARCH_EXAMPLE, RevenueDetailSearchOutput, RevenueLineId, RevenueLineOutput, RevenueList, RevenueSubjectSearchOutput, revenueTools as t } from './usecase'
 
 const listRoute = createRoute({
@@ -46,9 +47,12 @@ const getLineRoute = createRoute({
   method: 'get',
   path: '/v1/revenues/lines/{line_id}',
   operationId: t.getLine.name,
-  summary: '歳入の科目と、その子の科目を取得する',
+  summary: '歳入の行（科目か内訳）と、その直下を取得する',
   description: t.getLine.description,
-  request: { params: z.strictObject({ line_id: RevenueLineId }) },
+  request: {
+    params: z.strictObject({ line_id: RevenueLineId }),
+    query: z.strictObject({ page_size: queryPageSize(), page_token: pageTokenOf('line_id') }),
+  },
   responses: { ...ok(RevenueLineOutput), ...getErrors },
 })
 
@@ -56,4 +60,4 @@ export const revenueRoutes = routes()
   .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
   .openapi(searchSubjectsRoute, async (c) => c.json(await t.searchSubjects.run(c.get('ctx'), c.req.valid('json')), 200))
   .openapi(searchDetailsRoute, async (c) => c.json(await t.searchDetails.run(c.get('ctx'), c.req.valid('json')), 200))
-  .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), c.req.valid('param')), 200))
+  .openapi(getLineRoute, async (c) => c.json(await t.getLine.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))

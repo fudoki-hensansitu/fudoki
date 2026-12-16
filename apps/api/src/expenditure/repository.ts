@@ -178,7 +178,7 @@ export type ExpenditureTotals = z.infer<typeof ExpenditureTotals>
 
 type SearchResult<K extends string, R> = { [k in K]: R[] } & { next_page_token: string | null; origins: OriginRow[] }
 type Line = ({ kind: 'subject' } & SubjectRow) | ({ kind: 'detail' } & DetailRow)
-type LineResult = { line: Line; child_subjects: SubjectRow[]; details: Record<string, DetailRow[]>; next_page_token: string | null; locations: LocationRow[]; origins: OriginRow[] }
+type LineResult = { line: Line; child_subjects: SubjectRow[]; details: DetailRow[]; next_page_token: string | null; locations: LocationRow[]; origins: OriginRow[] }
 
 const EXPENDITURE_ORIGIN = { table: ORIGIN_TABLE, selectList: ORIGIN_SELECT_LIST }
 
@@ -200,12 +200,6 @@ const originsOf = (ctx: Ctx, ids: string) =>
   )
 
 const MAX_CHILD_SUBJECTS = 1000
-
-const groupByBreakdown = (rows: Row[]) => {
-  const out: Record<string, Row[]> = {}
-  for (const r of rows) (out[String(r.breakdown)] ??= []).push(r)
-  return out
-}
 
 export interface LineInput {
   line_id: string
@@ -242,7 +236,7 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   return {
     line,
     child_subjects: childSubjects!.results.map((r) => toRow(s.columns, r)),
-    details: groupByBreakdown(childDetails!.results.slice(0, limit).map((r) => toRow(d.columns, r))),
+    details: childDetails!.results.slice(0, limit).map((r) => toRow(d.columns, r)),
     next_page_token: more ? await nextToken(offset + limit, fp) : null,
     locations: locations!.results,
     origins: origins!.results,

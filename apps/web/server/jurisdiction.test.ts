@@ -79,9 +79,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
     }
     const m = url.pathname.match(/^\/v1\/expenditures\/lines\/([0-9a-f]{64})$/)
     if (m) {
-      const byBreakdown: Record<string, unknown[]> = {}
-      for (const d of details.filter((d) => d.subject_id === m[1])) (byBreakdown[String(d.breakdown)] ??= []).push(d)
-      return Response.json({ line: { kind: 'subject', ...subjects.find((n) => n.subject_id === m[1]) }, child_subjects: subjects.filter((n) => n.parent_subject_id === m[1]), details: byBreakdown, next_page_token: null })
+      return Response.json({ line: { kind: 'subject', ...subjects.find((n) => n.subject_id === m[1]) }, child_subjects: subjects.filter((n) => n.parent_subject_id === m[1]), details: details.filter((d) => d.subject_id === m[1]), next_page_token: null })
     }
     return new Response('nf', { status: 404 })
   } }

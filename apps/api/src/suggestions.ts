@@ -23,9 +23,9 @@ export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Re
   let focus: Node | undefined
   let drill: Node | undefined
   if (tool === 'get_expenditure_line') {
-    const o = out as { line: Node; child_subjects: Node[]; details: Record<string, Node[]> }
+    const o = out as { line: Node; child_subjects: Node[]; details: Node[] }
     focus = o.line
-    drill = biggest([...o.child_subjects, ...Object.values(o.details).flat()].filter((n) => !n.is_leaf))
+    drill = biggest([...o.child_subjects, ...o.details].filter((n) => !n.is_leaf))
   } else if (tool === 'search_expenditure_subjects' || tool === 'search_expenditure_details') {
     const rows = (out as { subjects?: Node[]; details?: Node[] })
     const nodes = rows.subjects ?? rows.details ?? []
@@ -44,8 +44,8 @@ export function suggestionsFor(tool: string, out: unknown, jurisdictionNames: Re
 
 export async function jurisdictionNames(ctx: Ctx, out: unknown): Promise<Record<string, string>> {
   type Coded = { jurisdiction_code: string }
-  const o = out as { subjects?: Coded[]; details?: Coded[] | Record<string, Coded[]>; line?: Coded; child_subjects?: Coded[] }
-  const details = Array.isArray(o.details) ? o.details : Object.values(o.details ?? {}).flat()
+  const o = out as { subjects?: Coded[]; details?: Coded[]; line?: Coded; child_subjects?: Coded[] }
+  const details = o.details ?? []
   const codes = [...new Set([...(o.subjects ?? []), ...details, ...(o.line ? [o.line] : []), ...(o.child_subjects ?? [])].map((n) => n.jurisdiction_code))]
   return namesOf(ctx, codes)
 }

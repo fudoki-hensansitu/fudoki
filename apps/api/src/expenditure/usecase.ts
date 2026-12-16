@@ -33,8 +33,8 @@ export const LineOutput = z.strictObject({
   line: Line.describe('kind が subject なら科目、detail なら内訳。'),
   child_subjects: z.array(SubjectRow).describe('子の科目（款なら項、項なら目）。内訳なら空。ページを切らずに返す。'),
   details: z
-    .record(z.string(), z.array(DetailRow))
-    .describe('科目なら直下の内訳（depth = 1）、内訳なら子の内訳を breakdown ごとに。breakdown の違う内訳を同じ金額に混ぜて足さない。'),
+    .array(DetailRow)
+    .describe('科目なら直下の内訳（depth = 1）、内訳なら子の内訳。breakdown の順（other・project・setsu）に並ぶ。breakdown の違う内訳を同じ金額に混ぜて足さない。'),
   next_page_token: nextPageToken.describe('details の次のページの token。無ければ null。'),
   locations: z.array(LocationRow).describe(LOCATIONS_HELP),
   origins: z.array(OriginRow).describe(ORIGINS_HELP),
@@ -108,7 +108,7 @@ const searchDetailsDescription =
 
 const getLineDescription =
   'Return one expenditure line by id: a subject (款/項/目, kind "subject") or a detail (kind "detail"), with print locations and sources. ' +
-  'For a subject, also return its child subjects and the details directly below it (depth 1); for a detail, its child details. Details are grouped by breakdown (project, setsu, other) and paged with page_size and page_token. Sum details only within one breakdown.'
+  'For a subject, also return its child subjects and the details directly below it (depth 1); for a detail, its child details. Details are ordered by breakdown (other, project, setsu) and paged with page_size and page_token. Sum details only within one breakdown.'
 
 export const LineInputSchema = z.strictObject({
   line_id: LineId,

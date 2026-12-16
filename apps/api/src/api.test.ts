@@ -263,17 +263,16 @@ describe('get', () => {
     expect(body.line.kind).toBe('subject')
     expect(body.line.subject_id).toBe(K1)
     expect(body.child_subjects.map((n: { subject_id: string }) => n.subject_id)).toEqual([M1, M2])
-    expect(body.details).toEqual({})
+    expect(body.details).toEqual([])
     expect(body.next_page_token).toBeNull()
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o1'])
     expect(body.locations.map((l: { line_id: string }) => l.line_id).sort()).toEqual([K1, M1, M2])
   })
 
-  test('目は直下の内訳を breakdown ごとに返し、内訳の出典も含む', async () => {
+  test('目は直下の内訳を breakdown の順に返し、内訳の出典も含む', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.child_subjects).toEqual([])
-    expect(Object.keys(body.details)).toEqual(['setsu'])
-    expect(body.details['setsu'].map((d: { detail_id: string }) => d.detail_id)).toEqual([S1])
+    expect(body.details.map((d: { detail_id: string; breakdown: string }) => [d.breakdown, d.detail_id])).toEqual([['setsu', S1]])
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o1', 'o2'])
   })
 
@@ -284,7 +283,7 @@ describe('get', () => {
     expect(body.line.kind).toBe('detail')
     expect(body.line.detail_id).toBe(S1)
     expect(body.child_subjects).toEqual([])
-    expect(body.details).toEqual({})
+    expect(body.details).toEqual([])
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o2'])
   })
 
