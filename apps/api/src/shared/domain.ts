@@ -19,19 +19,35 @@ export const Origin = z.strictObject({
 })
 export type Origin = z.infer<typeof Origin>
 
+export const ERROR_CODES = [
+  'INVALID_ARGUMENT',
+  'UNAUTHENTICATED',
+  'PERMISSION_DENIED',
+  'NOT_FOUND',
+  'METHOD_NOT_ALLOWED',
+  'NOT_ACCEPTABLE',
+  'PAYLOAD_TOO_LARGE',
+  'UNSUPPORTED_MEDIA_TYPE',
+  'RESOURCE_EXHAUSTED',
+  'INTERNAL',
+  'UNAVAILABLE',
+] as const
+export type ErrorCode = (typeof ERROR_CODES)[number]
+
 export class ApiError extends Error {
   constructor(
     readonly status: 400 | 404 | 413 | 415 | 503,
-    readonly code: 'INVALID_ARGUMENT' | 'NOT_FOUND' | 'UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE',
-    message: string
+    readonly code: Extract<ErrorCode, 'INVALID_ARGUMENT' | 'NOT_FOUND' | 'UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE'>,
+    message: string,
+    readonly field?: string
   ) {
     super(message)
   }
 }
 
-export const invalid = (message: string) => new ApiError(400, 'INVALID_ARGUMENT', message)
+export const invalid = (message: string, field?: string) => new ApiError(400, 'INVALID_ARGUMENT', message, field)
 
-export const errorBody = (code: string, message: string) => ({ error: { code, message } })
+export const errorBody = (code: ErrorCode, message: string, field?: string) => ({ error: { code, message, ...(field ? { details: { field } } : {}) } })
 
 export const MAX_EQ_VALUES = 100
 export const MAX_TEXT_LENGTH = 200

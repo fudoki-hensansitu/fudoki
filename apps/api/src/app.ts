@@ -9,7 +9,7 @@ import { callerKey, exceededBody, freeTierHeaders, freeTierOf, jstDay, type Take
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
-import { ApiError, errorBody, invalid } from './shared/domain'
+import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
 import { MAX_BODY_BYTES, validationHook, type AppEnv } from './shared/http'
 import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
@@ -62,7 +62,7 @@ export function parseJsonRejectingProto(text: string): unknown {
   }
 }
 
-const HTTP_CODES: Record<number, string> = {
+const HTTP_CODES: Record<number, ErrorCode> = {
   400: 'INVALID_ARGUMENT',
   404: 'NOT_FOUND',
   405: 'METHOD_NOT_ALLOWED',
@@ -106,7 +106,7 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
       return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }
     } catch (e) {
       if (!(e instanceof ApiError)) console.error(e)
-      const body = e instanceof ApiError ? errorBody(e.code, e.message) : errorBody('INTERNAL', '内部エラー')
+      const body = e instanceof ApiError ? errorBody(e.code, e.message, e.field) : errorBody('INTERNAL', '内部エラー')
       return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] }
     }
   }
@@ -274,7 +274,7 @@ export function createApp() {
 
   app.all('/mcp', async (c) => {
     if (c.req.method !== 'POST')
-      return c.json(errorBody('INVALID_ARGUMENT', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' })
+      return c.json(errorBody('METHOD_NOT_ALLOWED', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' })
     return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), new URL(c.req.url).origin)
   })
 
@@ -282,7 +282,7 @@ export function createApp() {
 
   app.onError((e, c) => {
     if (e instanceof ApiError) {
-      return c.json(errorBody(e.code, e.message), e.status)
+      return c.json(errorBody(e.code, e.message, e.field), e.status)
     }
     if (e instanceof HTTPException) {
       if (e.res) return e.getResponse()

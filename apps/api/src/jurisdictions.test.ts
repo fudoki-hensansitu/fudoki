@@ -109,7 +109,7 @@ describe('自治体（GET /v1/jurisdictions・list_jurisdictions）', () => {
   })
 
   test('入力の誤りは 400', async () => {
-    for (const q of ['?code=1320', '?code=1320391', '?code=13203a', '?page_size=0', '?page_size=101', '?prefecture_code=1', '?prefecture_code=1a', '?document_kind=draft', `?name=${'a'.repeat(51)}`, '?extra=1'])
+    for (const q of ['?code=1320', '?code=1320391', '?code=13203a', '?page_size=0', '?prefecture_code=1', '?prefecture_code=1a', '?document_kind=draft', `?name=${'a'.repeat(51)}`, '?extra=1'])
       expect((await get(`/v1/jurisdictions${q}`)).status, q).toBe(400)
   })
 
@@ -173,7 +173,7 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
   })
 
   test('入力の誤りは 400', async () => {
-    for (const q of ['?jurisdiction_code=13203', '?fiscal_year=20xx', '?document_kind=draft', '?page_size=0', '?page_size=1001', '?extra=1'])
+    for (const q of ['?jurisdiction_code=13203', '?fiscal_year=20xx', '?document_kind=draft', '?page_size=0', '?extra=1'])
       expect((await get(`/v1/expenditures${q}`)).status, q).toBe(400)
   })
 

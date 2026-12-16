@@ -28,9 +28,9 @@ export const pageTokenOf = (keep: string) =>
     .optional()
     .describe(`next_page_token from the previous response. Keep ${keep} unchanged.`)
 
-export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (1–${max}; default ${def}).`
+export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (default ${def}). Values above ${max} are treated as ${max}.`
 export const pageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
+  z.int().min(1).default(def).transform((v) => Math.min(v, max)).describe(pageSizeDescription(max, def, what))
 
 const oneOrMore = (o: object) => Object.values(o).some((v) => v !== undefined)
 const KEYS_MESSAGE = '条件のキーが1つ以上必要です'
@@ -127,7 +127,7 @@ function searchShape(t: FiscalTable) {
       .max(MAX_ORDER_KEYS)
       .optional()
       .describe(`Sort order; ${t.primaryKey} is appended as a tie breaker.`),
-    page_size: z.int().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE).describe('Number of results per page.'),
+    page_size: pageSize(),
     page_token: z.string().max(512).regex(/^[A-Za-z0-9_-]*$/, 'page_token の形式が不正です').optional().describe('next_page_token from the previous response. Keep all input except page_size unchanged.'),
   }
 }

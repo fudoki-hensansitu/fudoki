@@ -1,15 +1,35 @@
 import { OpenAPIHono, z } from '@hono/zod-openapi'
-import { DEFAULT_PAGE_SIZE, errorBody, MAX_PAGE_SIZE } from './domain'
+import { DEFAULT_PAGE_SIZE, ERROR_CODES, errorBody, MAX_PAGE_SIZE } from './domain'
 import { pageSizeDescription, type Ctx } from './usecase'
 
 export type AppEnv = { Variables: { ctx: Ctx; json: unknown } }
 
 export const queryPageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.coerce.number().int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
+  z.coerce.number().int().min(1).default(def).transform((v) => Math.min(v, max)).describe(pageSizeDescription(max, def, what))
 
 export const MAX_BODY_BYTES = 16 * 1024
 
-export const ErrorBody = z.object({ error: z.object({ code: z.string(), message: z.string() }) })
+export const ErrorBody = z
+  .object({
+    error: z.object({
+      code: z.enum(ERROR_CODES).describe('誤りの種類。分岐にはこの値を使う。'),
+      message: z.string().describe('人と AI が読む説明（日本語）。分岐には使わない。'),
+      details: z.object({ field: z.string().optional().describe('誤りのある入力の場所（例: where.level.eq.0）。') }).optional(),
+      free_tier: z
+        .object({
+          limit: z.int(),
+          used: z.int(),
+          window: z.literal('day'),
+          timezone: z.literal('Asia/Tokyo'),
+          reset_at: z.string(),
+          retry_after_seconds: z.int(),
+        })
+        .optional()
+        .describe('RESOURCE_EXHAUSTED のときの無料枠。'),
+      more: z.object({ contact: z.string(), guide: z.string() }).optional().describe('RESOURCE_EXHAUSTED のときの連絡先と案内。'),
+    }),
+  })
+  .meta({ id: 'ErrorResponse', description: '誤りの応答。知らない code や項目が来ても落ちないようにする。' })
 
 const json = <S extends z.ZodType>(schema: S) => ({ 'application/json': { schema } })
 
@@ -30,8 +50,9 @@ export const ok = <S extends z.ZodType>(schema: S) => ({ 200: { description: '�
 
 export const validationHook = (result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }, c: { json: (body: unknown, status: 400) => Response }) => {
   if (result.success) return
-  const message = result.error!.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; ')
-  return c.json(errorBody('INVALID_ARGUMENT', message), 400)
+  const issues = result.error!.issues
+  const message = issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; ')
+  return c.json(errorBody('INVALID_ARGUMENT', message, issues[0]?.path.length ? issues[0].path.join('.') : undefined), 400)
 }
 
 export const routes = () => new OpenAPIHono<AppEnv>({ defaultHook: validationHook as never })

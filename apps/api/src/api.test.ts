@@ -205,7 +205,6 @@ describe('search', () => {
     ['order_by が 6 個', { order_by: Array.from({ length: 6 }, () => ({ column: 'name' })) }],
     ['order_by が同じ列', { order_by: [{ column: 'name' }, { column: 'name', desc: true }] }],
     ['page_size が 0', { page_size: 0 }],
-    ['page_size が 1001', { page_size: 1001 }],
     ['page_size が小数', { page_size: 1.5 }],
     ['filter 文字列は受けない', { filter: 'document_kind = "settlement"' }],
   ])('%s は 400 と {error: {code, message}}', async (_, body) => {
@@ -215,6 +214,23 @@ describe('search', () => {
     const json = await r.json()
     expect(json.error.code).toBe('INVALID_ARGUMENT')
     expect(json.error.message).toBeString()
+  })
+
+  test('上限を超えた page_size は 400 にせず上限に丸める', async () => {
+    const r = await search({ page_size: 100_000 })
+    expect(r.status).toBe(200)
+    expect((await r.json()).subjects.length).toBeLessThanOrEqual(1000)
+  })
+
+  test('MCP に POST 以外で来たら 405 と METHOD_NOT_ALLOWED', async () => {
+    const r = await get('/mcp')
+    expect(r.status).toBe(405)
+    expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED')
+  })
+
+  test('誤りの応答は誤りのある入力の場所を details.field に返す', async () => {
+    const json = await (await search({ where: { level: { eq: ['目'] } } })).json()
+    expect(json.error.details.field).toBe('where.level.eq.0')
   })
 
   test('bind がちょうど上限なら通る', async () => {
@@ -447,7 +463,7 @@ describe('REST の入口の検査', () => {
     expect((await get(`${SUBJECT(K1)}?foo=1`)).status).toBe(400)
     expect((await get(`${SUBJECT(K1)}?page_size=abc`)).status).toBe(400)
     expect((await get(`${SUBJECT(K1)}?page_size=0`)).status).toBe(400)
-    expect((await get(`${SUBJECT(K1)}?page_size=1001`)).status).toBe(400)
+    expect((await get(`${SUBJECT(K1)}?page_size=1001`)).status).toBe(200)
     expect((await get(`${SUBJECT(K1)}?page_size=2`)).status).toBe(200)
   })
 
