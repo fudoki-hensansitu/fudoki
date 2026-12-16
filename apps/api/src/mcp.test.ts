@@ -79,6 +79,14 @@ describe('公開の MCP の tool', () => {
     expect(JSON.parse(one.content[0].text)).toMatchObject({ subject_id: subjectId, name: '総務費', amount_yen: 123456, origin_id: 'o1' })
   })
 
+  test('項の無い款も get_expenditure_subject の出力の型を通る（取り込みで項が無い款がある）', async () => {
+    const subjectId = hexId('leaf-kan')
+    insertSubject(sqlite, { subject_id: subjectId, name: '消防費', level: 'kan', amount_yen: 100, origin_id: 'o1' })
+    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { subject_id: subjectId } })).result
+    expect(one.isError).toBeUndefined()
+    expect(JSON.parse(one.content[0].text)).toMatchObject({ level: 'kan', is_leaf: true })
+  })
+
   test('次の質問の候補を出す tool は、結果の自治体コードに対応する自治体名を _meta にだけ載せる', async () => {
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
     insertSubject(sqlite, { subject_id: hexId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })

@@ -41,12 +41,12 @@ const subject = {
   amount_yen: Yen.describe('資料区分の額。決算は支出済額、当初予算は予算額。'),
 }
 
-const LEAF = '子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。'
+const LEAF = '子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。'
 const parent = Id('親の科目の ID')
 
 export const ExpenditureSubject = z
   .discriminatedUnion('level', [
-    z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.literal(false).describe(`${LEAF}款は必ず子を持つ。`), parent_subject_id: z.null() }),
+    z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.boolean().describe(`${LEAF}項の無い款だけが true。`), parent_subject_id: z.null() }),
     z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject_id: parent, kan: Printed }),
     z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), cofog: Cofog }),
   ])

@@ -588,10 +588,7 @@
               },
               "is_leaf": {
                 "type": "boolean",
-                "enum": [
-                  false
-                ],
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。款は必ず子を持つ。"
+                "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。項の無い款だけが true。"
               },
               "parent_subject_id": {
                 "type": "null"
@@ -707,7 +704,7 @@
               },
               "is_leaf": {
                 "type": "boolean",
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。目の無い項だけが true。"
+                "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目の無い項だけが true。"
               },
               "parent_subject_id": {
                 "type": "string",
@@ -832,7 +829,7 @@
                 "enum": [
                   true
                 ],
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
+                "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
               },
               "parent_subject_id": {
                 "type": "string",

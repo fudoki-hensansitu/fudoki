@@ -5,9 +5,6 @@ union all
 select 'expenditure_subject.interfund', subject_id from {{ ref('expenditure_subject') }}
 where interfund_transfer_to is not null and not coalesce(is_interfund_transfer, false)
 union all
-select 'expenditure_subject.kan_leaf', k.subject_id from {{ ref('expenditure_subject') }} k
-where k.level = 'kan' and not exists (select 1 from {{ ref('expenditure_subject') }} c where c.parent_subject_id = k.subject_id)
-union all
 select 'expenditure_subject.moku_leaf', m.subject_id from {{ ref('expenditure_subject') }} m
 where m.level = 'moku' and exists (select 1 from {{ ref('expenditure_subject') }} c where c.parent_subject_id = m.subject_id)
 union all
