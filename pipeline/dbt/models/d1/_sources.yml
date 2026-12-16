@@ -35,6 +35,34 @@ sources:
       data_type: varchar
       description: 印の値。
       data_tests: [not_null]
+  - name: api_usage_daily
+    description: 公開の API の利用者ごと・日ごとの呼び出しの回数（請求の正本）。api の無料枠の Durable Object（apps/api/src/free-tier.ts）が日の替わりに書き、書けたのを確かめてから自分の回数を消す。IP の回数は置かない。
+    config:
+      meta:
+        d1:
+          primary_key: [user_id, day, surface]
+          private: 利用者ごとの請求の記録で、公開するデータではない
+    columns:
+    - name: user_id
+      data_type: varchar
+      description: WorkOS の利用者 ID。
+      data_tests: [not_null]
+    - name: day
+      data_type: varchar
+      description: 日本時間の日付（YYYY-MM-DD）。
+      data_tests: [not_null]
+    - name: surface
+      data_type: varchar
+      description: 呼び出した面（rest は REST、mcp は MCP）。
+      data_tests:
+      - not_null
+      - accepted_values:
+          arguments:
+            values: [rest, mcp]
+    - name: calls
+      data_type: bigint
+      description: 数えた呼び出しの回数（REST の 2xx と、MCP の isError でない tools/call）。
+      data_tests: [not_null]
   - name: assembly_meeting
     description: 議会の会議（本会議・委員会の1回）。pipeline/ingestion/minutes/ingest.py が会議録のサイトから取って書く。
     config:
