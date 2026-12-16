@@ -3,7 +3,7 @@ import { DocumentKind, FiscalYear, JurisdictionCode, Location } from '../shared/
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nestLocations, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
-import { AccountName, COFOG_DIVISIONS, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE, UNCOVERED_SOURCES } from './domain'
+import { AccountName, COFOG_DIVISIONS, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
 import { DetailRow, getLine, type ExpenditureTotals, listExpenditures, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
@@ -43,14 +43,6 @@ export type LineOutput = z.infer<typeof LineOutput>
 export type SubjectSearchOutput = z.infer<typeof SubjectSearchOutput>
 export type DetailSearchOutput = z.infer<typeof DetailSearchOutput>
 
-export const UncoveredSource = z
-  .strictObject({ title: z.string(), url: z.string(), description: z.string() })
-  .meta({ id: 'UncoveredSource', description: '収録の無い年度で使える、風土記の外の統計の出典。' })
-
-export const UNCOVERED_SOURCES_HELP =
-  '収録の無い自治体・年度の決算を見たいときの、風土記の外の統計の出典（どの自治体でも同じ）。風土記はこの数字を取り込まない。' +
-  'どれも普通会計の決算で、事業（目）の単位は無く、風土記の一般会計とは範囲が違い合計も一致しない。当初予算と未公表の年度の数字は無い。'
-
 export const ExpenditureListInput = z.strictObject({
   jurisdiction_code: JurisdictionCode.optional(),
   fiscal_year: FiscalYear.optional(),
@@ -63,7 +55,6 @@ export type ExpenditureListInput = z.output<typeof ExpenditureListInput>
 export const ExpenditureList = z.strictObject({
   expenditures: z.array(Expenditure).describe('自治体コード・年度・資料区分の順。同じ資料は一般会計が先。'),
   next_page_token: nextPageToken,
-  uncovered_sources: z.array(UncoveredSource).describe(UNCOVERED_SOURCES_HELP),
 })
 export type ExpenditureList = z.infer<typeof ExpenditureList>
 
@@ -71,7 +62,7 @@ const listDescription =
   'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with the total and the amount per COFOG division. ' +
   'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. ' +
   'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
-  'When a wanted settlement year is not covered (for example, the municipality has not published its settlement document), do not treat it as zero; point the user to uncovered_sources, which hold official statistics at kan/kou level for the ordinary account (普通会計), not comparable to Fudoki general-account totals. ' +
+  'When a wanted settlement year is not covered (for example, the municipality has not published its settlement document), do not treat it as zero; point the user to official statistics outside Fudoki: 市町村決算カード (総務省, https://www.soumu.go.jp/iken/zaisei/card.html) and 地方財政状況調査 市町村分 調査表 (e-Stat, https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755; the survey year is the year after the fiscal year). They are ordinary-account (普通会計) settlements at kan/kou level with no project rows, not comparable to Fudoki general-account totals. ' +
   'Use returned jurisdiction_code, fiscal_year, document_kind and account_name directly in search_expenditure_subjects and search_expenditure_details.'
 
 export const SUBJECT_SEARCH_EXAMPLE = {
@@ -164,7 +155,7 @@ export const expenditureTools = {
     output: ExpenditureList,
     run: async (ctx: Ctx, input: ExpenditureListInput) => {
       const { expenditures, next_page_token } = await listExpenditures(ctx, input)
-      return { expenditures: expenditures.map(expenditureOf), next_page_token, uncovered_sources: UNCOVERED_SOURCES }
+      return { expenditures: expenditures.map(expenditureOf), next_page_token }
     },
   },
 } satisfies Record<string, Tool>

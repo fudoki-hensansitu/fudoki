@@ -144,10 +144,6 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
   test('資料×会計を自治体・年度・資料区分の順に返し、同じ資料は一般会計を先にする', async () => {
     const body = await expenditures()
     expect(keys(body)).toEqual(['132039 2024 initial 一般会計', '132039 2024 settlement 一般会計', '132039 2024 settlement 国民健康保険事業会計', '132063 2024 settlement 一般会計'])
-    expect(body.uncovered_sources.map((s: { url: string }) => s.url)).toEqual([
-      'https://www.soumu.go.jp/iken/zaisei/card.html',
-      'https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755',
-    ])
   })
 
   test('自治体・年度・資料区分・会計で絞る。収録の無い自治体は空', async () => {
