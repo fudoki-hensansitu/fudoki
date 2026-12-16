@@ -3,6 +3,7 @@ import { listQuery, type Kan, type YearData, type Snapshot } from '../jurisdicti
 import { listKey, readListPage } from '../jurisdiction/app/api'
 import type { Env } from './env'
 import { apiCall, cofogCodeOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { pathsIn, type SubjectPath } from './subject-path'
 import { loadAccountTotals, shownSettlementYears, type CatalogEntry } from './jurisdiction'
 import { appPageYears, type PageTab } from '../jurisdiction/types'
 import { jurisdictionPath } from '../jurisdiction/path'
@@ -14,12 +15,11 @@ type SubjectBody = WebOpInput<'search_expenditure_subjects'>
 type Kind = 'initial' | 'settlement'
 
 type TreeSubject = WebOpOutput<'search_expenditure_subjects'>['subjects'][number]
-const codesOf = (s: TreeSubject): (string | null)[] => (s.level === 'kan' ? [s.code, null, null] : s.level === 'kou' ? [s.kan.code, s.code, null] : [s.kan.code, s.kou?.code ?? null, s.code])
 const codeNumber = (c: string | null | undefined) => (c != null && c !== '' && Number.isFinite(Number(c)) ? Number(c) : Number.MAX_SAFE_INTEGER)
-const bySubjectCode = (a: TreeSubject, b: TreeSubject) => {
-  const x = codesOf(a)
-  const y = codesOf(b)
-  return codeNumber(x[0]) - codeNumber(y[0]) || codeNumber(x[1]) - codeNumber(y[1]) || codeNumber(x[2]) - codeNumber(y[2])
+const bySubjectCode = (paths: Map<string, SubjectPath>) => (a: TreeSubject, b: TreeSubject) => {
+  const x = paths.get(a.subject_id)
+  const y = paths.get(b.subject_id)
+  return codeNumber(x?.kan.code) - codeNumber(y?.kan.code) || codeNumber(x?.kou?.code) - codeNumber(y?.kou?.code) || codeNumber(x?.moku?.code) - codeNumber(y?.moku?.code)
 }
 
 async function all<R extends { next_page_token?: string | null }, T>(page: (token?: string) => Promise<R>, rows: (r: R) => T[]): Promise<{ rows: T[]; last: R | undefined }> {
@@ -64,7 +64,7 @@ export function appYears(entry: Pick<CatalogEntry, 'initialYears' | 'settlementY
 }
 
 export function subjectTree(subjects: readonly TreeSubject[]) {
-  const rows = [...subjects].sort(bySubjectCode)
+  const rows = [...subjects].sort(bySubjectCode(pathsIn(subjects)))
   const kan: Kan[] = []
   const fields: Record<string, number> = {}
   const fieldSubjects: Record<string, string[]> = {}

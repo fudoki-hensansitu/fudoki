@@ -23,8 +23,6 @@ type PrintLocation = { format: 'pdf'; name: { page: number | null } } | { format
 
 export const pageOf = (l: PrintLocation) => (l.format === 'pdf' ? l.name.page : null)
 export const cofogCodeOf = (s: ApiSubject) => (s.level === 'moku' && 'code' in s.cofog ? s.cofog.code : null)
-export const pathOf = (s: { level: 'kan'; name: string } | { level: 'kou'; name: string; kan: { name: string } } | { level: 'moku'; kan: { name: string }; kou: { name: string } | null }): [string, string | null] =>
-  s.level === 'kan' ? [s.name, null] : s.level === 'kou' ? [s.kan.name, s.name] : [s.kan.name, s.kou?.name ?? null]
 
 export type ApiCall = <N extends WebOpName>(name: N, input: WebOpInput<N>) => Promise<WebOpOutput<N>>
 

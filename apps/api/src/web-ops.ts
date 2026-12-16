@@ -3,7 +3,7 @@ import type { Env } from './env'
 import { ApiError } from './shared/domain'
 import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
-import { jurisdictionNames, suggestionsFor } from './suggestions'
+import { scopesFor, suggestionsFor } from './suggestions'
 import { TOOLS, tools } from './tools'
 import type { Suggestion } from '../../../packages/fiscal/suggestions'
 
@@ -67,7 +67,7 @@ export async function callAssistantTool(env: Env, name: string, input: unknown):
   let suggestions: Suggestion[] = []
   if (def.suggests) {
     try {
-      suggestions = suggestionsFor(name, result.value, await jurisdictionNames({ db: env.DB, assembly: env.ASSEMBLY_DB }, result.value))
+      suggestions = suggestionsFor(name, result.value, await scopesFor({ db: env.DB, assembly: env.ASSEMBLY_DB }, name, result.value))
     } catch (e) {
       console.error(e)
     }

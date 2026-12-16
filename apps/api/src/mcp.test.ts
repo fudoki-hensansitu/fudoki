@@ -72,7 +72,7 @@ describe('公開の MCP の tool', () => {
     expect(search.isError).toBeUndefined()
     const text = JSON.parse(search.content[0].text)
     expect(text).toEqual(search.structuredContent)
-    expect(text.subjects[0]).toMatchObject({ name: '総務費', amount_yen: 123456, fiscal_year: 2024, document_kind: 'settlement', origin_id: 'o1' })
+    expect(text.subjects[0]).toMatchObject({ name: '総務費', amount_yen: 123456, origin_id: 'o1' })
     expect(text.origins).toContainEqual(expect.objectContaining({ title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'a'.repeat(64) }))
     const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { subject_id: subjectId } })).result
     expect(one.isError).toBeUndefined()

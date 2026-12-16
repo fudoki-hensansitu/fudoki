@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, exclusiveUnion, Id, FiscalOrigin, FiscalYear, IntLiteral, JurisdictionCode, Location, Printed, PrintedOrNull, Yen } from '../shared/domain'
+import { DocumentKind, exclusiveUnion, Id, FiscalOrigin, FiscalYear, IntLiteral, JurisdictionCode, Location, Yen } from '../shared/domain'
 import { Cofog, DetailBreakdown, InterfundTransfer } from './domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
@@ -24,8 +24,6 @@ export type Expenditure = z.infer<typeof Expenditure>
 
 const line = {
   ...described('expenditure_detail', { node_key: z.string() }),
-  expenditure_id: Id('歳出の ID'),
-  ...root,
   ...described('expenditure_detail', { code: z.string().nullable(), name: z.string() }),
   is_leaf: z.boolean(),
   interfund_transfer: InterfundTransfer.nullable().describe('他の会計への繰出しなら値がある。'),
@@ -37,6 +35,7 @@ const { is_leaf: _, ...lineWithoutLeaf } = line
 
 const subject = {
   subject_id: Id('科目の ID'),
+  expenditure_id: Id('科目が属する歳出の ID'),
   ...lineWithoutLeaf,
   amount_yen: Yen.describe('資料区分の額。決算は支出済額、当初予算は予算額。'),
 }
@@ -47,19 +46,16 @@ const parent = Id('親の科目の ID')
 export const ExpenditureSubject = z
   .discriminatedUnion('level', [
     z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.boolean().describe(`${LEAF}項の無い款だけが true。`), parent_subject_id: z.null() }),
-    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject_id: parent, kan: Printed }),
-    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), cofog: Cofog }),
+    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject_id: parent }),
+    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, cofog: Cofog }),
   ])
-  .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。' })
+  .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は expenditure_id の歳出が、所属する款・項は parent_subject_id の科目が持つ。' })
 export type ExpenditureSubject = z.infer<typeof ExpenditureSubject>
 
 const detail = {
   detail_id: Id('内訳の ID'),
   subject_id: Id('内訳が属する科目の ID'),
   ...line,
-  kan: Printed,
-  kou: PrintedOrNull,
-  moku: PrintedOrNull.describe('目の無い項の内訳なら null'),
   breakdown: DetailBreakdown,
   ...described('expenditure_detail', { source_heading: z.string(), node_kind: z.string(), department: z.string().nullable() }),
   amount_yen: Yen.nullable().describe('資料区分の額。金額が印字されていなければ null。'),
@@ -77,22 +73,14 @@ export const ExpenditureDetail = exclusiveUnion(
     }),
     z.strictObject({ depth: z.int().min(2).describe('内訳の深さ。2 以上は内訳の内訳。'), ...detail, parent_detail_id: Id('親の内訳の ID') }),
   ],
-  '歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。'
+  '歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。歳出・款・項・目は subject_id の科目から辿る。'
 )
 export type ExpenditureDetail = z.infer<typeof ExpenditureDetail>
 
 export const toExpenditure = (r: RootRow): Expenditure => r as unknown as Expenditure
 
-const printed = (code: unknown, name: unknown) => (name === null ? null : { code: code as string | null, name: name as string })
-
 const lineOf = (r: LocatedRow) => ({
   node_key: r.node_key,
-  expenditure_id: r.expenditure_id,
-  jurisdiction_code: r.jurisdiction_code,
-  fiscal_year: r.fiscal_year,
-  document_kind: r.document_kind,
-  account_name: r.account_name,
-  account_kind: r.account_kind,
   code: r.code,
   name: r.name,
   amount_yen: r.amount_yen,
@@ -103,12 +91,11 @@ const lineOf = (r: LocatedRow) => ({
 })
 
 export function toSubject(r: LocatedRow): ExpenditureSubject {
-  const base = { subject_id: r.subject_id, ...lineOf(r) }
-  const kan = printed(r.kan_code, r.kan_name)!
+  const base = { subject_id: r.subject_id, expenditure_id: r.expenditure_id, ...lineOf(r) }
   if (r.level === 'kan') return { level: 'kan', ...base, parent_subject_id: null } as ExpenditureSubject
-  if (r.level === 'kou') return { level: 'kou', ...base, parent_subject_id: r.parent_subject_id, kan } as ExpenditureSubject
+  if (r.level === 'kou') return { level: 'kou', ...base, parent_subject_id: r.parent_subject_id } as ExpenditureSubject
   const cofog = r.cofog_status === 'assigned' || r.cofog_status === 'tentative' ? { status: r.cofog_status, code: r.cofog_code } : { status: r.cofog_status }
-  return { level: 'moku', ...base, parent_subject_id: r.parent_subject_id, kan, kou: printed(r.kou_code, r.kou_name), cofog } as ExpenditureSubject
+  return { level: 'moku', ...base, parent_subject_id: r.parent_subject_id, cofog } as ExpenditureSubject
 }
 
 export function toDetail(r: LocatedRow): ExpenditureDetail {
@@ -117,9 +104,6 @@ export function toDetail(r: LocatedRow): ExpenditureDetail {
     detail_id: r.detail_id,
     subject_id: r.subject_id,
     ...lineOf(r),
-    kan: printed(r.kan_code, r.kan_name)!,
-    kou: printed(r.kou_code, r.kou_name),
-    moku: printed(r.moku_code, r.moku_name),
     breakdown,
     source_heading: r.source_heading,
     node_kind: r.node_kind,

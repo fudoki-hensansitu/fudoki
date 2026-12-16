@@ -1,5 +1,6 @@
 import { DIRECTION_LABELS } from '@fudoki/fiscal/codes'
 import { cofogCodeOf, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../../server/fudoki-api'
+import { fetchPaths, namesOf, type SubjectPath } from '../../server/subject-path'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'
 
@@ -62,13 +63,22 @@ const BRACKET_DEPT = /\[([^[\]0-9０-９]*(?:課|部|局|室|所|係|センタ�
 const clean = (name: string) => name.replace(/【[^】]*】/g, '').replace(BRACKET_DEPT, '').trim()
 const deptOf = (name: string) => name.match(/【([^】]+)】[^【】]*$/)?.[1] ?? name.match(BRACKET_DEPT)?.[1] ?? null
 
-function toRow(y: YearRow, kind: Kind, p: Project | undefined): ProjRow {
+const pathLineOf = (y: YearRow): { subject_id: string; document_kind: Kind } =>
+  y.kind === 'settlement' ? { subject_id: y.settlement.subject_id, document_kind: 'settlement' } : { subject_id: y.initial.subject_id, document_kind: 'initial' }
+
+async function yearPaths(call: ApiCall, years: YearRow[]): Promise<Map<string, SubjectPath>> {
+  return fetchPaths(call, years.map((y) => ({ ...pathLineOf(y), fiscal_year: { min: y.fiscal_year, max: y.fiscal_year } })))
+}
+
+const pathOf = (paths: Map<string, SubjectPath>, y: YearRow) => namesOf(paths.get(pathLineOf(y).subject_id))
+
+function toRow(y: YearRow, kind: Kind, p: Project | undefined, paths: Map<string, SubjectPath>): ProjRow {
   return {
     id: y.project_id,
     fy: y.fiscal_year,
     name: clean(y.name),
     dept: deptOf(y.name),
-    path: [y.kan.name, y.kou?.name ?? null, y.moku?.name ?? null],
+    path: pathOf(paths, y),
     subject: subjectOf(y, kind),
     yen: amountOf(y, kind),
     started: startedOf(p),
@@ -81,9 +91,9 @@ const searchYears = (call: ApiCall, json: SearchBody) => call('search_project_ye
 
 const rowsOf = async (call: ApiCall, r: SearchResult, kind: Kind) => {
   const ids = [...new Set(r.project_years.map((y) => y.project_id))]
-  const found = await Promise.all(ids.map((id) => call('get_project', { project_id: id }).catch(() => undefined)))
+  const [found, paths] = await Promise.all([Promise.all(ids.map((id) => call('get_project', { project_id: id }).catch(() => undefined))), yearPaths(call, r.project_years)])
   const projects = new Map(ids.map((id, i) => [id, found[i]]))
-  return r.project_years.map((y) => toRow(y, kind, projects.get(y.project_id)))
+  return r.project_years.map((y) => toRow(y, kind, projects.get(y.project_id), paths))
 }
 
 function bodyOf(q: ListQuery, pageSize: number, token?: string): { body: SearchBody; kind: Kind } {
@@ -127,9 +137,9 @@ async function withGrades(call: ApiCall, rows: ProjRow[]): Promise<ProjRow[]> {
 type SheetBody = WebOpInput<'search_evaluation_sheets'>
 type SheetResult = WebOpOutput<'search_evaluation_sheets'>
 
-export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['origins']): Sheet => ({
+export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['origins'], fy: number): Sheet => ({
   id: s.sheet_id,
-  fy: s.fiscal_year,
+  fy,
   name: s.name,
   grade: s.outlook?.grade ?? null,
   dir: s.direction,
@@ -147,7 +157,10 @@ export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['
 
 const searchSheets = async (call: ApiCall, year: number | { min: number; max: number }, where: Record<string, unknown>, pageSize: number, token?: string, projectIds?: string[]) => {
   const r = await call('search_evaluation_sheets', { fiscal_year: typeof year === 'number' ? { min: year, max: year } : year, where: projectIds ? { ...where, project_id: { eq: projectIds } } : where, order_by: [{ column: 'settled_yen', desc: true }], page_size: pageSize, ...(token ? { page_token: token } : {}) } as SheetBody)
-  return { rows: r.sheets.map((s) => toSheet(s, r.origins)), next: r.next_page_token ?? null }
+  const evaluations = [...new Set(r.sheets.map((s) => s.evaluation_id))]
+  const found = await Promise.all(evaluations.map((id) => call('get_evaluation', { evaluation_id: id })))
+  const years = new Map(found.map((e) => [e.evaluation_id, e.fiscal_year]))
+  return { rows: r.sheets.flatMap((s) => (years.has(s.evaluation_id) ? [toSheet(s, r.origins, years.get(s.evaluation_id)!)] : [])), next: r.next_page_token ?? null }
 }
 
 const MAX_SHEET_YEARS = 5
@@ -203,15 +216,19 @@ export async function readProjectFull(call: ApiCall, id: string, at?: { year: nu
   const sheets = at ? await readSheetsOfProjects(call, span, [id, ...kids.project_years.map((k) => k.project_id)]) : []
   const here = years.find((y) => y.fiscal_year === year) ?? latest
   const subject = here ? subjectOf(here, kind) : null
-  const [cofog, src, ancestors, graded] = at
-    ? [undefined, undefined, undefined, undefined]
-    : await Promise.all([subject ? subjectCofog(call, subject) : null, sourcesOf(call, years), ancestorsOf(call, p.parent_project_id), gradesOf(call, span, id)])
+  const [cofog, src, ancestors, graded, paths] = await Promise.all([
+    at || !subject ? null : subjectCofog(call, subject),
+    at ? undefined : sourcesOf(call, years),
+    at ? undefined : ancestorsOf(call, p.parent_project_id),
+    at ? undefined : gradesOf(call, span, id),
+    latest ? yearPaths(call, [latest]) : new Map<string, SubjectPath>(),
+  ])
   return {
     id,
     code: p.jurisdiction_code,
     name: clean(p.name),
     dept: deptOf(latest?.name ?? p.name),
-    path: latest ? [latest.kan.name, latest.kou?.name ?? null, latest.moku?.name ?? null] : [],
+    path: latest ? pathOf(paths, latest) : [],
     started: startedOf(p),
     ended: endedOf(p),
     y: Object.fromEntries(years.map((y) => [String(y.fiscal_year), { b: amountOf(y, 'initial'), s: amountOf(y, 'settlement') }])),
@@ -247,14 +264,16 @@ async function ancestorsOf(call: ApiCall, parentId: string | null): Promise<NonN
 }
 
 async function sourcesOf(call: ApiCall, years: YearRow[]): Promise<NonNullable<ProjectFull['src']>> {
-  const lines = years.flatMap((y) => [['b', y.fiscal_year, initialOf(y)?.detail_id], ['s', y.fiscal_year, settlementOf(y)?.detail_id]] as const).filter((x): x is readonly ['b' | 's', number, string] => !!x[2])
+  const lines = years.flatMap((y) => [['b', y.fiscal_year, initialOf(y)], ['s', y.fiscal_year, settlementOf(y)]] as const).filter((x): x is readonly ['b' | 's', number, Line] => !!x[2])
   const roots = new Map<string, Promise<WebOpOutput<'get_expenditure'>>>()
-  const rootOf = (id: string) => roots.get(id) ?? roots.set(id, call('get_expenditure', { expenditure_id: id })).get(id)!
+  const rootOf = (subjectId: string) =>
+    roots.get(subjectId) ??
+    roots.set(subjectId, call('get_expenditure_subject', { subject_id: subjectId }).then((s) => call('get_expenditure', { expenditure_id: s.expenditure_id }))).get(subjectId)!
   const found = await Promise.all(
-    lines.map(async ([k, fy, id]) => {
+    lines.map(async ([k, fy, line]) => {
       try {
-        const d = await call('get_expenditure_detail', { detail_id: id })
-        const origin = (await rootOf(d.expenditure_id)).origins.find((o) => o.origin_id === d.origin_id)
+        const d = await call('get_expenditure_detail', { detail_id: line.detail_id })
+        const origin = (await rootOf(d.subject_id)).origins.find((o) => o.origin_id === d.origin_id)
         const page = pageOf(d.location)
         return origin ? ([k, fy, page != null ? `${origin.url}#page=${page}` : origin.url] as const) : null
       } catch {

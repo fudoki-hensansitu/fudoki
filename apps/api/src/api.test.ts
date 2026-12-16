@@ -149,8 +149,7 @@ describe('search', () => {
   test('document_kind で行を絞り、決算と当初予算は node_key で対応する', async () => {
     const body = await (await post(SEARCH, { document_kind: 'initial', fiscal_year: { min: 2024, max: 2024 } })).json()
     expect(ids(body)).toEqual([K1I])
-    expect(body.subjects[0].document_kind).toBe('initial')
-    expect(body.subjects[0]).not.toHaveProperty('amount_phase')
+    for (const key of ['document_kind', 'jurisdiction_code', 'fiscal_year', 'account_name', 'account_kind', 'amount_phase']) expect(body.subjects[0]).not.toHaveProperty(key)
     expect(body.subjects[0].expenditure_id).toBe(EI)
     expect(body.subjects[0].node_key).toBe(K1)
     expect(body.subjects[0].amount_yen).toBe(950)
@@ -311,12 +310,12 @@ describe('get と list', () => {
     for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'amount_phase', 'cofog', 'kan']) expect(body).not.toHaveProperty(key)
   })
 
-  test('目は所属する款と COFOG を持つ', async () => {
+  test('目は親の科目の ID と COFOG を持ち、款・項の印字は写さない', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.level).toBe('moku')
     expect(body.parent_subject_id).toBe(K1)
-    expect(body.kan).toEqual({ code: '1', name: '総務費' })
-    expect(body.kou).toBeNull()
+    expect(body.expenditure_id).toBe(E)
+    for (const key of ['kan', 'kou', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind']) expect(body).not.toHaveProperty(key)
     expect(body.cofog).toEqual({ status: 'assigned', code: '01.3' })
     expect((await (await get(SUBJECT(OLD))).json()).cofog).toEqual({ status: 'out_of_scope' })
   })
@@ -342,7 +341,7 @@ describe('get と list', () => {
     expect((await (await get(`${DETAILS(M1)}?depth=2`)).json()).details).toEqual([])
   })
 
-  test('get_expenditure_detail は内訳だけを返し、所属する科目の印字を持つ', async () => {
+  test('get_expenditure_detail は内訳だけを返し、親は subject_id で指す', async () => {
     const res = await get(DETAIL(S1))
     expect(res.status).toBe(200)
     const body = await res.json()
@@ -351,10 +350,8 @@ describe('get と list', () => {
     expect(body.depth).toBe(1)
     expect(body.parent_detail_id).toBeNull()
     expect(body.is_subject_remainder).toBe(false)
-    expect(body.kan).toEqual({ code: '1', name: '総務費' })
-    expect(body.moku).toEqual({ code: '1', name: '庁舎管理費' })
     expect(body.origin_id).toBe('o2')
-    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line']) expect(body).not.toHaveProperty(key)
+    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(body).not.toHaveProperty(key)
   })
 
   test('印字の位置は format で分け、PDF は名前・金額の頁と枠、CSV は行番号を返す', async () => {

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, exclusiveUnion, FiscalOrigin, Id, FiscalYear, IntLiteral, JurisdictionCode, PdfLocation, Printed, PrintedOrNull, RevenueCategory, Yen } from '../shared/domain'
+import { DocumentKind, exclusiveUnion, FiscalOrigin, Id, FiscalYear, IntLiteral, JurisdictionCode, PdfLocation, RevenueCategory, Yen } from '../shared/domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
 
@@ -23,8 +23,6 @@ export type Revenue = z.infer<typeof Revenue>
 
 const line = {
   ...described('revenue_detail', { node_key: z.string() }),
-  revenue_id: Id('歳入の ID'),
-  ...root,
   ...described('revenue_detail', { code: z.string().nullable(), name: z.string() }),
   origin_id: z.string().describe('印字された出典（Revenue.origins の origin_id）'),
   location: PdfLocation,
@@ -32,6 +30,7 @@ const line = {
 
 const subject = {
   subject_id: Id('科目の ID'),
+  revenue_id: Id('科目が属する歳入の ID'),
   ...line,
   amount_yen: Yen.describe('資料区分の額。決算は収入済額、当初予算は予算額。'),
 }
@@ -45,19 +44,16 @@ const category = RevenueCategory.nullable().describe('所属する款の歳入�
 export const RevenueSubject = z
   .discriminatedUnion('level', [
     z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: isLeaf, parent_subject_id: z.null(), category }),
-    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: isLeaf, parent_subject_id: parent, kan: Printed, category }),
-    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), category }),
+    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: isLeaf, parent_subject_id: parent, category }),
+    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, category }),
   ])
-  .meta({ id: 'RevenueSubject', description: '歳入の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。' })
+  .meta({ id: 'RevenueSubject', description: '歳入の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は revenue_id の歳入が、所属する款・項は parent_subject_id の科目が持つ。' })
 export type RevenueSubject = z.infer<typeof RevenueSubject>
 
 const detail = {
   detail_id: Id('内訳の ID'),
   subject_id: Id('内訳が属する科目の ID'),
   ...line,
-  kan: Printed,
-  kou: PrintedOrNull,
-  moku: PrintedOrNull.describe('目の無い科目の内訳なら null'),
   ...described('revenue_detail', { source_heading: z.string(), node_kind: z.string() }),
   amount_yen: Yen.nullable().describe('資料区分の額。金額が印字されていなければ null。'),
   is_leaf: z.boolean().describe('子の内訳を持たないか'),
@@ -69,22 +65,14 @@ export const RevenueDetail = exclusiveUnion(
     z.strictObject({ depth: IntLiteral(1).describe('内訳の深さ。1 が科目の直下。'), ...detail, parent_detail_id: z.null() }),
     z.strictObject({ depth: z.int().min(2).describe('内訳の深さ。2 以上は内訳の内訳。'), ...detail, parent_detail_id: Id('親の内訳の ID') }),
   ],
-  '歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。'
+  '歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。歳入・款・項・目は subject_id の科目から辿る。'
 )
 export type RevenueDetail = z.infer<typeof RevenueDetail>
 
 export const toRevenue = (r: RootRow): Revenue => r as unknown as Revenue
 
-const printed = (code: unknown, name: unknown) => (name === null ? null : { code: code as string | null, name: name as string })
-
 const lineOf = (r: LocatedRow) => ({
   node_key: r.node_key,
-  revenue_id: r.revenue_id,
-  jurisdiction_code: r.jurisdiction_code,
-  fiscal_year: r.fiscal_year,
-  document_kind: r.document_kind,
-  account_name: r.account_name,
-  account_kind: r.account_kind,
   code: r.code,
   name: r.name,
   amount_yen: r.amount_yen,
@@ -94,11 +82,9 @@ const lineOf = (r: LocatedRow) => ({
 })
 
 export function toRevenueSubject(r: LocatedRow): RevenueSubject {
-  const base = { subject_id: r.subject_id, ...lineOf(r), category: r.category }
-  const kan = printed(r.kan_code, r.kan_name)!
+  const base = { subject_id: r.subject_id, revenue_id: r.revenue_id, ...lineOf(r), category: r.category }
   if (r.level === 'kan') return { level: 'kan', ...base, parent_subject_id: null } as RevenueSubject
-  if (r.level === 'kou') return { level: 'kou', ...base, parent_subject_id: r.parent_subject_id, kan } as RevenueSubject
-  return { level: 'moku', ...base, parent_subject_id: r.parent_subject_id, kan, kou: printed(r.kou_code, r.kou_name) } as RevenueSubject
+  return { level: r.level, ...base, parent_subject_id: r.parent_subject_id } as RevenueSubject
 }
 
 export function toRevenueDetail(r: LocatedRow): RevenueDetail {
@@ -106,9 +92,6 @@ export function toRevenueDetail(r: LocatedRow): RevenueDetail {
     detail_id: r.detail_id,
     subject_id: r.subject_id,
     ...lineOf(r),
-    kan: printed(r.kan_code, r.kan_name)!,
-    kou: printed(r.kou_code, r.kou_name),
-    moku: printed(r.moku_code, r.moku_name),
     source_heading: r.source_heading,
     node_kind: r.node_kind,
   }

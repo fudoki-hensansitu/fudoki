@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FiscalYear, Id, JurisdictionCode, Printed, PrintedOrNull, Yen } from '../shared/domain'
+import { FiscalYear, Id, JurisdictionCode, Yen } from '../shared/domain'
 
 export const FirstYear = z
   .strictObject({
@@ -41,14 +41,9 @@ export const ProjectLine = z
 
 const year = {
   project_year_id: Id('事業の年度の ID'),
-  project_id: Id('事業の ID'),
-  jurisdiction_code: JurisdictionCode,
+  project_id: Id('年度が属する事業の ID'),
   fiscal_year: FiscalYear,
   name: z.string().describe('この年度の事業の名前（当初予算の表記を優先）'),
-  account_name: z.string().describe('この年度の会計の名前'),
-  kan: Printed.describe('事業の行が載る款。当初予算の行を優先。'),
-  kou: PrintedOrNull.describe('項。款の直下の目の下の事業は null。'),
-  moku: PrintedOrNull.describe('目。目の無い項の下の事業は null。'),
 }
 
 export const ProjectYear = z
@@ -57,7 +52,7 @@ export const ProjectYear = z
     z.strictObject({ kind: z.literal('initial'), ...year, initial: ProjectLine }),
     z.strictObject({ kind: z.literal('settlement'), ...year, settlement: ProjectLine }),
   ])
-  .meta({ id: 'ProjectYear', description: '事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。' })
+  .meta({ id: 'ProjectYear', description: '事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。自治体は project_id の事業が、会計・款・項・目は行の subject_id の科目が持つ。' })
 export type ProjectYear = z.infer<typeof ProjectYear>
 
 export function toProject(r: Record<string, unknown>): Project {
@@ -72,19 +67,12 @@ export function toProject(r: Record<string, unknown>): Project {
   } as Project
 }
 
-const printed = (code: unknown, name: unknown) => (name === null || name === undefined ? null : { code: (code ?? null) as string | null, name: name as string })
-
 export function toProjectYear(r: Record<string, unknown>): ProjectYear {
   const base = {
     project_year_id: r.project_year_id,
     project_id: r.project_id,
-    jurisdiction_code: r.jurisdiction_code,
     fiscal_year: r.fiscal_year,
     name: r.name,
-    account_name: r.account_name,
-    kan: printed(r.kan_code, r.kan_name),
-    kou: printed(r.kou_code, r.kou_name),
-    moku: printed(r.moku_code, r.moku_name),
   }
   const initial = r.initial_expenditure_detail_id ? { detail_id: r.initial_expenditure_detail_id, subject_id: r.initial_expenditure_subject_id, amount_yen: r.budget_yen } : null
   const settlement = r.settlement_expenditure_detail_id ? { detail_id: r.settlement_expenditure_detail_id, subject_id: r.settlement_expenditure_subject_id, amount_yen: r.settled_yen } : null

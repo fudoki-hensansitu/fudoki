@@ -74,9 +74,7 @@ export const Indicator = z
 export const EvaluationSheet = z
   .strictObject({
     sheet_id: Id('評価シートの ID'),
-    evaluation_id: Id('事業評価の ID'),
-    jurisdiction_code: JurisdictionCode,
-    fiscal_year: FiscalYear,
+    evaluation_id: Id('シートが属する事業評価の ID'),
     name: z.string().describe('事業の名前（シートの印字）'),
     bureau: z.string().nullable().describe('シートに印字された所管の部'),
     department: z.string().nullable().describe('シートに印字された所管の課'),
@@ -95,7 +93,7 @@ export const EvaluationSheet = z
     origin_id: z.string().describe('印字された冊（Evaluation.origins の origin_id）'),
     page: z.int().min(1).describe('冊の中の1始まりの頁'),
   })
-  .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。' })
+  .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。自治体と年度は evaluation_id の事業評価が持つ。' })
 export type EvaluationSheet = z.infer<typeof EvaluationSheet>
 
 const printed = (code: unknown, name: unknown) => (name === null ? null : { code: (code ?? null) as string | null, name: name as string })
@@ -104,8 +102,6 @@ export function toSheet(r: Record<string, unknown>, projects: string[], indicato
   return {
     sheet_id: r.sheet_id,
     evaluation_id: r.evaluation_id,
-    jurisdiction_code: r.jurisdiction_code,
-    fiscal_year: r.fiscal_year,
     name: r.name,
     bureau: r.department,
     department: r.division,

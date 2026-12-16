@@ -14,7 +14,7 @@ import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNam
 import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
-import { jurisdictionNames, suggestionsFor } from './suggestions'
+import { jurisdictionNamesOf, scopesFor, suggestionsFor } from './suggestions'
 import { tools } from './tools'
 
 export { tools }
@@ -104,9 +104,9 @@ function mcpServer(ctx: Ctx, apiOrigin: string, onToolResult?: ToolResultListene
       const out = await op.run(ctx, args)
       let meta: Record<string, unknown> = { apiOrigin }
       if (op.suggests) {
-        const names = await jurisdictionNames(ctx, out)
-        const suggestions = suggestionsFor(op.name, out, names)
-        meta = { apiOrigin, jurisdictionNames: names, ...(suggestions.length > 0 ? { [SUGGESTIONS_META_KEY]: suggestions } : {}) }
+        const scopes = await scopesFor(ctx, op.name, out)
+        const suggestions = suggestionsFor(op.name, out, scopes)
+        meta = { apiOrigin, jurisdictionNames: jurisdictionNamesOf(scopes), ...(suggestions.length > 0 ? { [SUGGESTIONS_META_KEY]: suggestions } : {}) }
       }
       onToolResult?.(false)
       return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }

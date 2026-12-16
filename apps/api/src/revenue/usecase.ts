@@ -66,7 +66,9 @@ export const REVENUE_DETAIL_SEARCH_EXAMPLE = {
   page_size: 50,
 }
 
-const FILTER_NAMES = 'Filter columns are flat: a nested field is filtered by its path joined with "_" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name). '
+const FILTER_NAMES =
+  'Rows carry only their own values and the id of their parent (revenue_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_revenue, and the kan and kou a row belongs to from its parent subjects. ' +
+  'where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). '
 
 const CATEGORY =
   'category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), ' +
@@ -142,7 +144,7 @@ export const revenueTools = {
   getSubject: {
     name: 'get_revenue_subject',
     title: 'Get revenue subject',
-    description: 'Return one revenue subject (款・項・目) by subject_id, with the kan and kou it belongs to, its print location and origin_id.',
+    description: 'Return one revenue subject (款・項・目) by subject_id, with its revenue_id, parent_subject_id, print location and origin_id.',
     input: z.strictObject({ subject_id: RevenueSubjectId }),
     output: RevenueSubject,
     run: async (ctx: Ctx, input: { subject_id: string }) => toRevenueSubject(await getSubject(ctx, REVENUE, input.subject_id)),
@@ -161,7 +163,7 @@ export const revenueTools = {
   getDetail: {
     name: 'get_revenue_detail',
     title: 'Get revenue detail',
-    description: 'Return one revenue detail by detail_id, with the subject path it belongs to, its print location and origin_id.',
+    description: 'Return one revenue detail by detail_id, with the subject_id it sits under, its print location and origin_id.',
     input: z.strictObject({ detail_id: RevenueDetailId }),
     output: RevenueDetail,
     run: async (ctx: Ctx, input: { detail_id: string }) => toRevenueDetail(await getDetail(ctx, REVENUE, input.detail_id)),

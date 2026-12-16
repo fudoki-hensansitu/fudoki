@@ -1,7 +1,8 @@
 import { type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type Setsu } from '../jurisdiction/types'
 import { cofogFlowOf } from '../jurisdiction/cofog-flow'
 import type { Env } from './env'
-import { apiCall, cofogCodeOf, FudokiApiError, pageOf, pathOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, cofogCodeOf, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { namesOf, pathsIn } from './subject-path'
 import { jurisdictionPath } from '../jurisdiction/path'
 import { loadPopulations } from './population'
 
@@ -141,6 +142,8 @@ async function searchAll<K extends 'subjects' | 'details'>(env: Env, table: K, c
   return out as (K extends 'subjects' ? ApiSubject : ApiDetail)[]
 }
 
+const kanKouOf = (paths: ReturnType<typeof pathsIn>, id: string): [string | null, string | null] => namesOf(paths.get(id)).slice(0, 2) as [string | null, string | null]
+
 const byAmount = (a: { amount_yen: number | null }, b: { amount_yen: number | null }) => (b.amount_yen ?? 0) - (a.amount_yen ?? 0)
 
 const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown.setsu?.length ? byBreakdown.setsu : (byBreakdown.project ?? [])
@@ -211,7 +214,8 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
       moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((moku) => (placed.add(moku.subject_id), mokuOf(moku, [kan.name, kou.name]))),
     })),
   }))
-  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, pathOf(m)))
+  const paths = pathsIn(subjects)
+  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, kanKouOf(paths, m.subject_id)))
   return { drills, loose }
 }
 
@@ -272,18 +276,17 @@ const sumYen = (lines: { yen: number; amountMissing?: true }[]) => lines.reduce(
 const partial = (lines: { amountMissing?: true }[]) => (lines.some((l) => l.amountMissing) ? { amountMissing: true as const } : {})
 
 export async function loadCofogFlow(env: Env, code: string, year: number, depth: FlowDepth = 'kou', kind: DocumentKind = 'settlement', account: string = ACCOUNT): Promise<Drill[]> {
-  const moku = await searchAll(env, 'subjects', code, year, { level: { eq: ['moku'] } }, kind, account)
+  const subjects = await searchAll(env, 'subjects', code, year, {}, kind, account)
+  const paths = pathsIn(subjects)
+  const moku = subjects.filter((n) => n.level === 'moku')
   const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
-  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: pathOf(m), cofog: cofogCodeOf(m) })), depth !== 'kou')
+  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: kanKouOf(paths, m.subject_id), cofog: cofogCodeOf(m) })), depth !== 'kou')
 }
 
 export async function loadAccountTotals(env: Env, code: string, year: number, kind: DocumentKind, accounts: string[]): Promise<{ name: string; yen: number; amountMissing?: true }[]> {
-  const kan = await searchAll(env, 'subjects', code, year, { account_name: { eq: accounts }, level: { eq: ['kan'] } }, kind)
-  const totals = accounts.map((account) => {
-    const lines = kan.filter((n) => n.account_name === account).map((n) => amount(n))
-    return { name: account, yen: sumYen(lines), ...partial(lines) }
-  })
-  return totals.filter((t) => t.yen > 0 || t.amountMissing).sort((a, b) => Number(b.name === ACCOUNT) - Number(a.name === ACCOUNT) || b.yen - a.yen)
+  const expenditures = (await apiCall(env)('list_expenditures', { jurisdiction_code: code, fiscal_year: year, document_kind: kind, page_size: 1000 })).expenditures
+  const totals = accounts.map((account) => ({ name: account, yen: expenditures.filter((e) => e.account_name === account).reduce((sum, e) => sum + e.total_yen, 0) }))
+  return totals.filter((t) => t.yen > 0).sort((a, b) => Number(b.name === ACCOUNT) - Number(a.name === ACCOUNT) || b.yen - a.yen)
 }
 
 export async function loadBudgetTotal(env: Env, code: string, year: number): Promise<{ year: number; yen: number; amountMissing?: true }> {

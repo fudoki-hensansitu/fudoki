@@ -10,10 +10,15 @@ const ACCOUNT = '一般会計'
 export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind = 'settlement'): Promise<Map<string, FieldTotals>> {
   const call = apiCall(env)
   const totals = new Map<string, number>()
+  const codeOf = new Map<string, string>()
   let token: string | undefined
   do {
     const r = await call('list_expenditures', { jurisdiction_code: '-', fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
-    for (const e of r.expenditures) if (e.total_yen > 0) totals.set(e.jurisdiction_code, e.total_yen)
+    for (const e of r.expenditures) {
+      if (e.total_yen <= 0) continue
+      totals.set(e.jurisdiction_code, e.total_yen)
+      codeOf.set(e.expenditure_id, e.jurisdiction_code)
+    }
     token = r.next_page_token ?? undefined
   } while (token)
   const fields = new Map<string, Record<string, number>>()
@@ -27,11 +32,12 @@ export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind
     } as WebOpInput<'search_expenditure_subjects'>)
     for (const s of r.subjects) {
       const cofog = cofogCodeOf(s)
-      if (!s.amount_yen || !cofog || !totals.has(s.jurisdiction_code)) continue
+      const code = codeOf.get(s.expenditure_id)
+      if (!s.amount_yen || !cofog || !code) continue
       const id = (frameOf(cofog.split('.')[0]!) ?? OTHER_FRAME).id
-      const f = fields.get(s.jurisdiction_code) ?? {}
+      const f = fields.get(code) ?? {}
       f[id] = (f[id] ?? 0) + s.amount_yen
-      fields.set(s.jurisdiction_code, f)
+      fields.set(code, f)
     }
     token = r.next_page_token ?? undefined
   } while (token)

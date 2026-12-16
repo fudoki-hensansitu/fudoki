@@ -218,17 +218,12 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
     detail({ id: D3, parent: D1, subject: MOKU, revenue: REV(), depth: 2, code: null, name: '現年度分', yen: 20, page: 42 })
   })
 
-  test('目を、所属する款・項・区分・印字の頁と枠つきで返す。無い ID は 404、形の違う ID は 400', async () => {
+  test('目を、親の歳入・科目の ID と区分・印字の頁と枠つきで返す。無い ID は 404、形の違う ID は 400', async () => {
     expect(await getSubject(MOKU)).toEqual({
       level: 'moku',
       subject_id: MOKU,
-      node_key: MOKU,
       revenue_id: REV(),
-      jurisdiction_code: '131091',
-      fiscal_year: 2025,
-      document_kind: 'settlement',
-      account_name: '一般会計',
-      account_kind: '一般会計',
+      node_key: MOKU,
       code: '1',
       name: '普通交付金',
       origin_id: 'o-settlement',
@@ -236,12 +231,10 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
       amount_yen: 30,
       is_leaf: true,
       parent_subject_id: KOU,
-      kan: { code: '2', name: '特別区交付金' },
-      kou: { code: '1', name: '特別区財政調整交付金' },
       category: 'general_grant',
     })
     const kou = await getSubject(KOU)
-    expect([kou.level, kou.is_leaf, kou.parent_subject_id, kou.level === 'kou' && kou.kan]).toEqual(['kou', false, KAN, { code: '2', name: '特別区交付金' }])
+    expect([kou.level, kou.is_leaf, kou.parent_subject_id]).toEqual(['kou', false, KAN])
     expect((await listSubjects(REV(), { parent_subject_id: KOU })).subjects.map((s) => s.subject_id)).toEqual([MOKU])
     expect((await request(`/v1/revenue-subjects/${MISSING}`)).status).toBe(404)
     expect((await request(`/v1/revenue-subjects/${MOKU.toUpperCase()}`)).status).toBe(400)
@@ -265,16 +258,13 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
     expect((await request(`/v1/revenue-subjects/${MISSING}/details`)).status).toBe(404)
   })
 
-  test('内訳を、所属する科目の経路・親・印字の頁つきで返す。無い ID は 404、形の違う ID は 400', async () => {
+  test('内訳を、親の科目・内訳の ID と印字の頁つきで返し、科目の経路は写さない。無い ID は 404、形の違う ID は 400', async () => {
     const d3 = await getDetail(D3)
-    expect([d3.depth, d3.parent_detail_id, d3.subject_id, d3.revenue_id, d3.kan, d3.kou, d3.moku, d3.amount_yen, d3.is_leaf, d3.location.name.page, d3.origin_id]).toEqual([
+    for (const key of ['revenue_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(d3).not.toHaveProperty(key)
+    expect([d3.depth, d3.parent_detail_id, d3.subject_id, d3.amount_yen, d3.is_leaf, d3.location.name.page, d3.origin_id]).toEqual([
       2,
       D1,
       MOKU,
-      REV(),
-      { code: '2', name: '特別区交付金' },
-      { code: '1', name: '特別区財政調整交付金' },
-      { code: '1', name: '普通交付金' },
       20,
       true,
       42,
@@ -284,12 +274,12 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
     expect((await request('/v1/revenue-details/d1')).status).toBe(400)
   })
 
-  test('search_revenue_subjects は項・目を、根の値・所属する款・項・区分・子の有無つきで返し、出典を添える', async () => {
+  test('search_revenue_subjects は所属する款の名前で絞れ、行は親の ID・区分・子の有無を返し、出典を添える', async () => {
     const res = await searchSubjects({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 }, where: { kan_name: { eq: ['特別区交付金'] } }, order_by: [{ column: 'code' }] })
-    expect(res.subjects.map((s) => [s.level, s.name, s.level === 'kan' ? null : s.kan.name, s.level === 'moku' ? s.kou?.name : null, s.category, s.is_leaf, s.jurisdiction_code])).toEqual([
-      ['kou', '特別区財政調整交付金', '特別区交付金', null, 'general_grant', false, '131091'],
-      ['moku', '普通交付金', '特別区交付金', '特別区財政調整交付金', 'general_grant', true, '131091'],
-      ['kan', '特別区交付金', null, null, 'general_grant', false, '131091'],
+    expect(res.subjects.map((s) => [s.level, s.name, s.parent_subject_id, s.revenue_id, s.category, s.is_leaf])).toEqual([
+      ['kou', '特別区財政調整交付金', KAN, REV(), 'general_grant', false],
+      ['moku', '普通交付金', KOU, REV(), 'general_grant', true],
+      ['kan', '特別区交付金', null, REV(), 'general_grant', false],
     ])
     expect(res.origins.map((o) => o.origin_id)).toEqual(['o-settlement'])
   })
@@ -300,11 +290,11 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
     expect((await searchSubjects({ document_kind: 'initial', fiscal_year: { min: 2020, max: 2020 } })).subjects).toEqual([])
   })
 
-  test('search_revenue_details は目の下の節を、根の値・所属する款・項・目つきで返す。depth = 1 の和が目の額', async () => {
-    const res = await searchDetails({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 }, where: { subject_id: { eq: [MOKU] }, depth: { eq: [1] } }, order_by: [{ column: 'amount_yen', desc: true }] })
-    expect(res.details.map((d) => [d.name, d.amount_yen, d.kan.name, d.kou?.name, d.moku?.name, d.is_leaf, d.jurisdiction_code])).toEqual([
-      ['普通交付金', 20, '特別区交付金', '特別区財政調整交付金', '普通交付金', false, '131091'],
-      ['特別交付金', 10, '特別区交付金', '特別区財政調整交付金', '普通交付金', true, '131091'],
+  test('search_revenue_details は目の下の節を、所属する目の名前と自治体で絞り、親の科目の ID つきで返す。depth = 1 の和が目の額', async () => {
+    const res = await searchDetails({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 }, where: { jurisdiction_code: { eq: ['131091'] }, moku_name: { eq: ['普通交付金'] }, depth: { eq: [1] } }, order_by: [{ column: 'amount_yen', desc: true }] })
+    expect(res.details.map((d) => [d.name, d.amount_yen, d.subject_id, d.is_leaf])).toEqual([
+      ['普通交付金', 20, MOKU, false],
+      ['特別交付金', 10, MOKU, true],
     ])
     expect(res.details.reduce((s, d) => s + (d.amount_yen ?? 0), 0)).toBe(30)
     expect(res.origins.map((o) => o.origin_id)).toEqual(['o-settlement'])

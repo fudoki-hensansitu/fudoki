@@ -72,7 +72,9 @@ export const DETAIL_SEARCH_EXAMPLE = {
 }
 
 const FILTER_NAMES =
-  'Filter columns are flat: a nested field is filtered by its path joined with "_" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name, cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). '
+  'Rows carry only their own values and the id of their parent (expenditure_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_expenditure, and the kan and kou a row belongs to from its parent subjects. ' +
+  'where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). ' +
+  'Other filter columns are flat: a nested field is filtered by its path joined with "_" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). '
 
 const listDescription =
   'List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. ' +
@@ -86,13 +88,13 @@ const listSubjectsDescription =
   'List the subjects of one expenditure: 款 (level "kan"), 項 ("kou") and 目 ("moku"), in printed number order. Filter level "kan" for the top, or parent_subject_id for the children of one subject. ' +
   'Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Each moku carries its COFOG assignment (cofog). Use list_expenditure_details with subject_id for the projects and setsu below a subject.'
 
-const getSubjectDescription = 'Return one expenditure subject (款・項・目) by subject_id, with the kan and kou it belongs to, its print location and origin_id.'
+const getSubjectDescription = 'Return one expenditure subject (款・項・目) by subject_id, with its expenditure_id, parent_subject_id, print location and origin_id.'
 
 const listDetailsDescription =
   'List the details printed below one subject (mostly a 目): projects (breakdown "project"), statutory setsu ("setsu") or other source breakdowns ("other"), ordered by breakdown, depth and printed number. ' +
   'Filter breakdown and depth 1 for one way of splitting the subject; details of one breakdown with depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths. Filter parent_detail_id for the children of one detail.'
 
-const getDetailDescription = 'Return one expenditure detail by detail_id, with the subject path it belongs to, its print location and origin_id.'
+const getDetailDescription = 'Return one expenditure detail by detail_id, with the subject_id it sits under, its print location and origin_id.'
 
 const searchSubjectsDescription =
   'Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: "kan", "kou" or "moku"). ' +

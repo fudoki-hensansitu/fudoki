@@ -513,36 +513,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
-              },
               "expenditure_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳出の ID（64桁の16進数）"
+                "description": "科目が属する歳出の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
               },
               "code": {
                 "type": [
@@ -597,13 +575,8 @@
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "expenditure_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "interfund_transfer",
@@ -629,36 +602,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
-              },
               "expenditure_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳出の ID（64桁の16進数）"
+                "description": "科目が属する歳出の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
               },
               "code": {
                 "type": [
@@ -710,21 +661,13 @@
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "親の科目の ID（64桁の16進数）"
-              },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
               }
             },
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "expenditure_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "interfund_transfer",
@@ -732,8 +675,7 @@
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id",
-              "kan"
+              "parent_subject_id"
             ],
             "additionalProperties": false
           },
@@ -751,36 +693,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
-              },
               "expenditure_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳出の ID（64桁の16進数）"
+                "description": "科目が属する歳出の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
               },
               "code": {
                 "type": [
@@ -836,20 +756,6 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "親の科目の ID（64桁の16進数）"
               },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "款の直下の目なら null"
-              },
               "cofog": {
                 "$ref": "#/components/schemas/Cofog"
               }
@@ -857,13 +763,8 @@
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "expenditure_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "interfund_transfer",
@@ -872,14 +773,12 @@
               "amount_yen",
               "is_leaf",
               "parent_subject_id",
-              "kan",
-              "kou",
               "cofog"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳出の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。"
+        "description": "歳出の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は expenditure_id の歳出が、所属する款・項は parent_subject_id の科目が持つ。"
       },
       "Location": {
         "oneOf": [
@@ -1077,28 +976,6 @@
         "additionalProperties": false,
         "description": "CSV の出典（origin_id）の中で、行が書かれた行番号。"
       },
-      "Printed": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "印字された番号。無ければ null。"
-          },
-          "name": {
-            "type": "string",
-            "description": "印字された名前"
-          }
-        },
-        "required": [
-          "code",
-          "name"
-        ],
-        "additionalProperties": false,
-        "description": "出典に印字された科目の番号と名前。"
-      },
       "Cofog": {
         "oneOf": [
           {
@@ -1165,33 +1042,6 @@
                 "type": "string",
                 "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
               },
-              "expenditure_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "歳出の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
-              },
               "code": {
                 "type": [
                   "string",
@@ -1233,30 +1083,6 @@
               },
               "location": {
                 "$ref": "#/components/schemas/Location"
-              },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目の無い項の内訳なら null"
               },
               "breakdown": {
                 "$ref": "#/components/schemas/DetailBreakdown"
@@ -1296,21 +1122,12 @@
               "detail_id",
               "subject_id",
               "node_key",
-              "expenditure_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
               "code",
               "name",
               "is_leaf",
               "interfund_transfer",
               "origin_id",
               "location",
-              "kan",
-              "kou",
-              "moku",
               "breakdown",
               "source_heading",
               "node_kind",
@@ -1342,33 +1159,6 @@
               "node_key": {
                 "type": "string",
                 "description": "今の木の node_id。自治体・年度・会計・款項目番号、または親・軸・段・番号・名称から作り、資料区分を含まない。同じ自治体・年度の当初予算と決算の同じ科目は同じ値になる（内訳は見出し・名称が資料で違うと一致しない）。年度をまたいだ同一性は保証しない。"
-              },
-              "expenditure_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "歳出の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
               },
               "code": {
                 "type": [
@@ -1412,30 +1202,6 @@
               "location": {
                 "$ref": "#/components/schemas/Location"
               },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目の無い項の内訳なら null"
-              },
               "breakdown": {
                 "$ref": "#/components/schemas/DetailBreakdown"
               },
@@ -1472,21 +1238,12 @@
               "detail_id",
               "subject_id",
               "node_key",
-              "expenditure_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
               "code",
               "name",
               "is_leaf",
               "interfund_transfer",
               "origin_id",
               "location",
-              "kan",
-              "kou",
-              "moku",
               "breakdown",
               "source_heading",
               "node_kind",
@@ -1497,7 +1254,7 @@
             "additionalProperties": false
           }
         ],
-        "description": "歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。"
+        "description": "歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。歳出・款・項・目は subject_id の科目から辿る。"
       },
       "DetailBreakdown": {
         "oneOf": [
@@ -1804,18 +1561,7 @@
           "evaluation_id": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$",
-            "description": "事業評価の ID（64桁の16進数）"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "pattern": "^\\d{6}$",
-            "description": "全国地方公共団体コード（6桁）"
-          },
-          "fiscal_year": {
-            "type": "integer",
-            "minimum": 1900,
-            "maximum": 2200,
-            "description": "会計年度（西暦。R7年度 = 2025）"
+            "description": "シートが属する事業評価の ID（64桁の16進数）"
           },
           "name": {
             "type": "string",
@@ -1985,8 +1731,6 @@
         "required": [
           "sheet_id",
           "evaluation_id",
-          "jurisdiction_code",
-          "fiscal_year",
           "name",
           "bureau",
           "department",
@@ -2004,7 +1748,29 @@
           "page"
         ],
         "additionalProperties": false,
-        "description": "評価シート。1枚が事業（品川は小事業）の1年度。"
+        "description": "評価シート。1枚が事業（品川は小事業）の1年度。自治体と年度は evaluation_id の事業評価が持つ。"
+      },
+      "Printed": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "印字された番号。無ければ null。"
+          },
+          "name": {
+            "type": "string",
+            "description": "印字された名前"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "出典に印字された科目の番号と名前。"
       },
       "Indicator": {
         "type": "object",
@@ -2261,12 +2027,7 @@
               "project_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
+                "description": "年度が属する事業の ID（64桁の16進数）"
               },
               "fiscal_year": {
                 "type": "integer",
@@ -2277,54 +2038,6 @@
               "name": {
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "この年度の会計の名前"
-              },
-              "kan": {
-                "type": "object",
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
-                  }
-                },
-                "required": [
-                  "code",
-                  "name"
-                ],
-                "additionalProperties": false,
-                "description": "事業の行が載る款。当初予算の行を優先。"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "項。款の直下の目の下の事業は null。"
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目。目の無い項の下の事業は null。"
               },
               "initial": {
                 "$ref": "#/components/schemas/ProjectLine"
@@ -2337,13 +2050,8 @@
               "kind",
               "project_year_id",
               "project_id",
-              "jurisdiction_code",
               "fiscal_year",
               "name",
-              "account_name",
-              "kan",
-              "kou",
-              "moku",
               "initial",
               "settlement"
             ],
@@ -2366,12 +2074,7 @@
               "project_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
+                "description": "年度が属する事業の ID（64桁の16進数）"
               },
               "fiscal_year": {
                 "type": "integer",
@@ -2383,54 +2086,6 @@
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
               },
-              "account_name": {
-                "type": "string",
-                "description": "この年度の会計の名前"
-              },
-              "kan": {
-                "type": "object",
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
-                  }
-                },
-                "required": [
-                  "code",
-                  "name"
-                ],
-                "additionalProperties": false,
-                "description": "事業の行が載る款。当初予算の行を優先。"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "項。款の直下の目の下の事業は null。"
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目。目の無い項の下の事業は null。"
-              },
               "initial": {
                 "$ref": "#/components/schemas/ProjectLine"
               }
@@ -2439,13 +2094,8 @@
               "kind",
               "project_year_id",
               "project_id",
-              "jurisdiction_code",
               "fiscal_year",
               "name",
-              "account_name",
-              "kan",
-              "kou",
-              "moku",
               "initial"
             ],
             "additionalProperties": false
@@ -2467,12 +2117,7 @@
               "project_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
+                "description": "年度が属する事業の ID（64桁の16進数）"
               },
               "fiscal_year": {
                 "type": "integer",
@@ -2484,54 +2129,6 @@
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
               },
-              "account_name": {
-                "type": "string",
-                "description": "この年度の会計の名前"
-              },
-              "kan": {
-                "type": "object",
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
-                  }
-                },
-                "required": [
-                  "code",
-                  "name"
-                ],
-                "additionalProperties": false,
-                "description": "事業の行が載る款。当初予算の行を優先。"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "項。款の直下の目の下の事業は null。"
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目。目の無い項の下の事業は null。"
-              },
               "settlement": {
                 "$ref": "#/components/schemas/ProjectLine"
               }
@@ -2540,19 +2137,14 @@
               "kind",
               "project_year_id",
               "project_id",
-              "jurisdiction_code",
               "fiscal_year",
               "name",
-              "account_name",
-              "kan",
-              "kou",
-              "moku",
               "settlement"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。"
+        "description": "事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。自治体は project_id の事業が、会計・款・項・目は行の subject_id の科目が持つ。"
       },
       "ProjectLine": {
         "type": "object",
@@ -2683,36 +2275,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
-              },
               "revenue_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳入の ID（64桁の16進数）"
+                "description": "科目が属する歳入の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
               },
               "code": {
                 "type": [
@@ -2758,13 +2328,8 @@
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "revenue_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "origin_id",
@@ -2790,36 +2355,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
-              },
               "revenue_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳入の ID（64桁の16進数）"
+                "description": "科目が属する歳入の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
               },
               "code": {
                 "type": [
@@ -2852,9 +2395,6 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "親の科目の ID（64桁の16進数）"
               },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
               "category": {
                 "anyOf": [
                   {
@@ -2870,13 +2410,8 @@
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "revenue_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "origin_id",
@@ -2884,7 +2419,6 @@
               "amount_yen",
               "is_leaf",
               "parent_subject_id",
-              "kan",
               "category"
             ],
             "additionalProperties": false
@@ -2903,36 +2437,14 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "科目の ID（64桁の16進数）"
               },
-              "node_key": {
-                "type": "string",
-                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
-              },
               "revenue_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
-                "description": "歳入の ID（64桁の16進数）"
+                "description": "科目が属する歳入の ID（64桁の16進数）"
               },
-              "jurisdiction_code": {
+              "node_key": {
                 "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
+                "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
               },
               "code": {
                 "type": [
@@ -2968,20 +2480,6 @@
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "親の科目の ID（64桁の16進数）"
               },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "款の直下の目なら null"
-              },
               "category": {
                 "anyOf": [
                   {
@@ -2997,13 +2495,8 @@
             "required": [
               "level",
               "subject_id",
-              "node_key",
               "revenue_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
+              "node_key",
               "code",
               "name",
               "origin_id",
@@ -3011,14 +2504,12 @@
               "amount_yen",
               "is_leaf",
               "parent_subject_id",
-              "kan",
-              "kou",
               "category"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳入の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。"
+        "description": "歳入の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は revenue_id の歳入が、所属する款・項は parent_subject_id の科目が持つ。"
       },
       "RevenueDetail": {
         "oneOf": [
@@ -3044,33 +2535,6 @@
                 "type": "string",
                 "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
               },
-              "revenue_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "歳入の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
-              },
               "code": {
                 "type": [
                   "string",
@@ -3088,30 +2552,6 @@
               },
               "location": {
                 "$ref": "#/components/schemas/PdfLocation"
-              },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目の無い科目の内訳なら null"
               },
               "source_heading": {
                 "type": "string",
@@ -3141,19 +2581,10 @@
               "detail_id",
               "subject_id",
               "node_key",
-              "revenue_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
               "code",
               "name",
               "origin_id",
               "location",
-              "kan",
-              "kou",
-              "moku",
               "source_heading",
               "node_kind",
               "amount_yen",
@@ -3184,33 +2615,6 @@
                 "type": "string",
                 "description": "今の木の node_id。親・軸・段・番号・名称から作る。"
               },
-              "revenue_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "歳入の ID（64桁の16進数）"
-              },
-              "jurisdiction_code": {
-                "type": "string",
-                "pattern": "^\\d{6}$",
-                "description": "全国地方公共団体コード（6桁）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
-              "document_kind": {
-                "$ref": "#/components/schemas/DocumentKind"
-              },
-              "account_name": {
-                "type": "string",
-                "description": "出典の会計名"
-              },
-              "account_kind": {
-                "type": "string",
-                "description": "自治体をまたいで揃えた会計の種類"
-              },
               "code": {
                 "type": [
                   "string",
@@ -3228,30 +2632,6 @@
               },
               "location": {
                 "$ref": "#/components/schemas/PdfLocation"
-              },
-              "kan": {
-                "$ref": "#/components/schemas/Printed"
-              },
-              "kou": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "moku": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Printed"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "目の無い科目の内訳なら null"
               },
               "source_heading": {
                 "type": "string",
@@ -3283,19 +2663,10 @@
               "detail_id",
               "subject_id",
               "node_key",
-              "revenue_id",
-              "jurisdiction_code",
-              "fiscal_year",
-              "document_kind",
-              "account_name",
-              "account_kind",
               "code",
               "name",
               "origin_id",
               "location",
-              "kan",
-              "kou",
-              "moku",
               "source_heading",
               "node_kind",
               "amount_yen",
@@ -3305,7 +2676,7 @@
             "additionalProperties": false
           }
         ],
-        "description": "歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。"
+        "description": "歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。歳入・款・項・目は subject_id の科目から辿る。"
       },
       "RevenueSubjectSortKey": {
         "type": "string",
@@ -4779,7 +4150,7 @@
       "get": {
         "operationId": "get_expenditure_subject",
         "summary": "歳出の科目を取得する",
-        "description": "Return one expenditure subject (款・項・目) by subject_id, with the kan and kou it belongs to, its print location and origin_id.",
+        "description": "Return one expenditure subject (款・項・目) by subject_id, with its expenditure_id, parent_subject_id, print location and origin_id.",
         "parameters": [
           {
             "schema": {
@@ -5037,7 +4408,7 @@
       "get": {
         "operationId": "get_expenditure_detail",
         "summary": "歳出の内訳を取得する",
-        "description": "Return one expenditure detail by detail_id, with the subject path it belongs to, its print location and origin_id.",
+        "description": "Return one expenditure detail by detail_id, with the subject_id it sits under, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
@@ -5129,7 +4500,7 @@
       "post": {
         "operationId": "search_expenditure_subjects",
         "summary": "歳出の科目（款・項・目）を検索する",
-        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). For comparisons across municipalities or years, filter level to \"moku\" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (name, kan_name, kou_name, moku_name). Filter columns are flat: a nested field is filtered by its path joined with \"_\" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name, cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. \"10\") belongs to no group, so do not include it in \"10.2*\". The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.",
+        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). For comparisons across municipalities or years, filter level to \"moku\" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (name, kan_name, kou_name, moku_name). Rows carry only their own values and the id of their parent (expenditure_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_expenditure, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. \"10\") belongs to no group, so do not include it in \"10.2*\". The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.",
         "requestBody": {
           "required": true,
           "content": {
@@ -5480,7 +4851,7 @@
       "post": {
         "operationId": "search_expenditure_details",
         "summary": "歳出の内訳（事業・節）を検索する",
-        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division printed at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Narrow by jurisdiction_code when searching names to keep scans small. Filter columns are flat: a nested field is filtered by its path joined with \"_\" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name, cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject_id, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
+        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division printed at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Narrow by jurisdiction_code when searching names to keep scans small. Rows carry only their own values and the id of their parent (expenditure_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_expenditure, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject_id, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
         "requestBody": {
           "required": true,
           "content": {
@@ -6289,7 +5660,7 @@
       "post": {
         "operationId": "search_evaluation_sheets",
         "summary": "評価シートを検索する",
-        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. Each sheet carries evaluation_id; its municipality and fiscal year are on the evaluation (get_evaluation), while where can still filter by jurisdiction_code. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
         "requestBody": {
           "required": true,
           "content": {
@@ -6927,7 +6298,7 @@
       "get": {
         "operationId": "list_projects",
         "summary": "事業の一覧",
-        "description": "List the projects of one municipality (jurisdiction_code; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "List the projects of one municipality (jurisdiction_code; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
@@ -7064,7 +6435,7 @@
       "get": {
         "operationId": "get_project",
         "summary": "事業を取得する",
-        "description": "Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with where project_id eq [this project_id]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with where project_id eq [this project_id]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
@@ -7156,7 +6527,7 @@
       "get": {
         "operationId": "list_project_years",
         "summary": "事業の年度の一覧",
-        "description": "List the fiscal years of one project, in year order. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "List the fiscal years of one project, in year order. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
@@ -7293,7 +6664,7 @@
       "post": {
         "operationId": "search_project_years",
         "summary": "事業の年度を検索する",
-        "description": "Search project years (one per project and fiscal year) across municipalities. Filter columns are flat: initial.detail_id → initial_expenditure_detail_id, initial.subject_id → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen). where can also filter by the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
+        "description": "Search project years (one per project and fiscal year) across municipalities. Filter columns are flat: initial.detail_id → initial_expenditure_detail_id, initial.subject_id → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen). where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
         "requestBody": {
           "required": true,
           "content": {
@@ -8049,7 +7420,7 @@
       "get": {
         "operationId": "get_revenue_subject",
         "summary": "歳入の科目を取得する",
-        "description": "Return one revenue subject (款・項・目) by subject_id, with the kan and kou it belongs to, its print location and origin_id.",
+        "description": "Return one revenue subject (款・項・目) by subject_id, with its revenue_id, parent_subject_id, print location and origin_id.",
         "parameters": [
           {
             "schema": {
@@ -8297,7 +7668,7 @@
       "get": {
         "operationId": "get_revenue_detail",
         "summary": "歳入の内訳を取得する",
-        "description": "Return one revenue detail by detail_id, with the subject path it belongs to, its print location and origin_id.",
+        "description": "Return one revenue detail by detail_id, with the subject_id it sits under, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
@@ -8389,7 +7760,7 @@
       "post": {
         "operationId": "search_revenue_subjects",
         "summary": "歳入の科目（款・項・目）を検索する",
-        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. Text filters match printed names (name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Filter columns are flat: a nested field is filtered by its path joined with \"_\" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. Text filters match printed names (name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Rows carry only their own values and the id of their parent (revenue_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_revenue, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "requestBody": {
           "required": true,
           "content": {
@@ -8738,7 +8109,7 @@
       "post": {
         "operationId": "search_revenue_details",
         "summary": "歳入の内訳（節）を検索する",
-        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. Filter columns are flat: a nested field is filtered by its path joined with \"_\" (kan.name → kan_name, kou.code → kou_code, moku.name → moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. Rows carry only their own values and the id of their parent (revenue_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_revenue, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "requestBody": {
           "required": true,
           "content": {

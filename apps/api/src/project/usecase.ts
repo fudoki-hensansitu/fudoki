@@ -25,12 +25,13 @@ export const PROJECT_SEARCH_EXAMPLE = {
 const PROJECTS =
   'A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki\'s judgment. ' +
   'Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. ' +
+  'A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). ' +
   'Projects nest like the budget book (parent_project_id): a child project\'s amount is included in its parent\'s, so never add projects together. '
 
 const searchDescription =
   'Search project years (one per project and fiscal year) across municipalities. ' +
   'Filter columns are flat: initial.detail_id → initial_expenditure_detail_id, initial.subject_id → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen). ' +
-  'where can also filter by the project\'s first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). ' +
+  'where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project\'s first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). ' +
   PROJECTS +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
   `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}.`
