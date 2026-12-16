@@ -3,7 +3,7 @@ import type { Database } from 'bun:sqlite'
 import { ListAssemblyMeetingsOutput, ListAssemblyMembersOutput, ListAssemblySpeechesOutput } from './assembly/usecase'
 import { MemberRow, PublicMeeting } from './assembly/repository'
 import type { Db } from './shared/repository/db'
-import { testAssemblyDb, testDb, authedApp } from './testing'
+import { insertJurisdiction, testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
 let assembly: Db
@@ -19,7 +19,10 @@ const AOKI = `${C}:青木一郎`
 const speeches = async (path: string) => ListAssemblySpeechesOutput.parse(await (await get(path)).json())
 
 beforeEach(() => {
-  db = testDb().db
+  const main = testDb()
+  db = main.db
+  insertJurisdiction(main.sqlite, { jurisdiction_code: C, name: '中央区' })
+  insertJurisdiction(main.sqlite, { jurisdiction_code: '131016', name: '千代田区' })
   ;({ db: assembly, sqlite } = testAssemblyDb())
   for (const [id, heldOn, kind] of [['a', '2025-06-10', 'plenary'], ['b', '2025-10-01', 'settlement'], ['c', '2026-03-05', 'budget']] as const)
     insert('assembly_meeting', { meeting_id: `${C}:${id}`, jurisdiction_code: C, title: `会議 ${id}`, kind, body_name: '本会議', held_on: heldOn, source_url: `https://example.test/${id}`, agenda: '', content_hash: 'h' })
@@ -30,22 +33,24 @@ beforeEach(() => {
 })
 
 test('会議は自治体ごとに新しい開催日から並び、日付と種類で絞れる', async () => {
-  const all = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}`)).json())
+  const all = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-meetings`)).json())
   expect(all.meetings.map((m) => m.meeting_id)).toEqual([`${C}:c`, `${C}:b`, `${C}:a`])
   expect(all.meetings[0]).not.toHaveProperty('content_hash')
-  const since = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}&held_on_from=2025-07-01&held_on_to=2025-12-31`)).json())
+  const since = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-meetings?held_on_from=2025-07-01&held_on_to=2025-12-31`)).json())
   expect(since.meetings.map((m) => m.meeting_id)).toEqual([`${C}:b`])
-  const budget = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}&kind=budget`)).json())
+  const budget = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-meetings?kind=budget`)).json())
   expect(budget.meetings.map((m) => m.meeting_id)).toEqual([`${C}:c`])
 })
 
 test('会議の一覧はページで辿れる', async () => {
-  const first = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}&page_size=2`)).json())
+  const first = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-meetings?page_size=2`)).json())
   expect(first.meetings).toHaveLength(2)
-  const second = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/assembly-meetings?jurisdiction_code=${C}&page_size=2&page_token=${first.next_page_token}`)).json())
+  const second = ListAssemblyMeetingsOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-meetings?page_size=2&page_token=${first.next_page_token}`)).json())
   expect(second.meetings.map((m) => m.meeting_id)).toEqual([`${C}:a`])
   expect(second.next_page_token).toBeNull()
-  expect((await get(`/v1/assembly-meetings?jurisdiction_code=${C}&kind=plenary&page_size=2&page_token=${first.next_page_token}`)).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assembly-meetings?kind=plenary&page_size=2&page_token=${first.next_page_token}`)).status).toBe(400)
+  expect((await get('/v1/jurisdictions/999999/assembly-meetings')).status).toBe(404)
+  expect((await get('/v1/jurisdictions/-/assembly-meetings')).status).toBe(400)
 })
 
 test('会議の取得は会議だけを返し、問い合わせの項目は受け付けない', async () => {
@@ -74,10 +79,11 @@ test('会議の発言は会議の下の一覧で、seq の順に page_token で�
 })
 
 test('議員は自治体ごとに名前の順で、発言の member_id から引ける', async () => {
-  const out = ListAssemblyMembersOutput.parse(await (await get(`/v1/assembly-members?jurisdiction_code=${C}`)).json())
+  const out = ListAssemblyMembersOutput.parse(await (await get(`/v1/jurisdictions/${C}/assembly-members`)).json())
   const aoki = { member_id: AOKI, jurisdiction_code: C, name: '青木一郎', surname: '青木', given: '一郎' }
   expect(out.members).toEqual([aoki])
-  expect(ListAssemblyMembersOutput.parse(await (await get('/v1/assembly-members?jurisdiction_code=131016')).json()).members).toEqual([])
+  expect(ListAssemblyMembersOutput.parse(await (await get('/v1/jurisdictions/131016/assembly-members')).json()).members).toEqual([])
+  expect((await get('/v1/jurisdictions/999999/assembly-members')).status).toBe(404)
   const speaker = (await speeches(`/v1/assembly-meetings/${C}:a/speeches?page_size=1`)).speeches[0]!.speaker
   const memberId = speaker.kind === 'member' ? speaker.member_id : null
   expect(MemberRow.parse(await (await get(`/v1/assembly-members/${encodeURIComponent(memberId!)}`)).json())).toEqual(aoki)

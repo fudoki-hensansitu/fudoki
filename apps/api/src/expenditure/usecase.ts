@@ -1,14 +1,15 @@
 import { z } from 'zod'
-import { Breakdown, DocumentKind, FiscalOrigin, FiscalYear, JurisdictionCode, SubjectLevel } from '../shared/domain'
-import { getDetail, getRoot, getSubject, listDetails, listRoots, listSubjects, searchLines } from '../shared/repository/tree'
+import { Breakdown, DocumentKind, FiscalOrigin, FiscalYear, JurisdictionParent, SubjectLevel } from '../shared/domain'
+import { getDetail, getRoot, getSubject, listDetails, listSubjects, searchLines } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, Id, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
+import { listExpenditureRoots } from './query'
 import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureSubject, toDetail, toExpenditure, toSubject } from './repository'
 
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
 
 export const ExpenditureListInput = z.strictObject({
-  jurisdiction_code: JurisdictionCode.optional(),
+  jurisdiction_code: JurisdictionParent,
   fiscal_year: FiscalYear.optional(),
   document_kind: DocumentKind.optional(),
   account_name: AccountName,
@@ -76,7 +77,7 @@ const FILTER_NAMES =
 const listDescription =
   'List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. ' +
   'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no expenditure has none covered; when a wanted year is not covered, say so and do not treat it as zero. ' +
-  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). ' +
+  'jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or "-" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). ' +
   'Use list_expenditure_subjects with expenditure_id to read its kan, kou and moku.'
 
 const getDescription = 'Return one expenditure by expenditure_id: its municipality, fiscal year, document kind, account, total and sources.'
@@ -120,7 +121,7 @@ export const expenditureTools = {
     input: ExpenditureListInput,
     output: ExpenditureList,
     run: async (ctx: Ctx, input: z.output<typeof ExpenditureListInput>) => {
-      const r = await listRoots(ctx, EXPENDITURE, input)
+      const r = await listExpenditureRoots(ctx, input)
       return { expenditures: r.rows.map(toExpenditure), next_page_token: r.next_page_token }
     },
   },

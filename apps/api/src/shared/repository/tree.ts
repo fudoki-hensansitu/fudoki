@@ -1,6 +1,6 @@
-import { ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
+import { ANY_JURISDICTION, ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
 import { ORIGIN_TABLE, toRow, type FiscalTable, type Row } from './columns'
-import type { Ctx } from './db'
+import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
 import { searchRows, type Condition, type SearchQuery } from './search'
 
@@ -64,7 +64,7 @@ async function childPage(ctx: Ctx, parent: { table: string; key: string; id: str
 }
 
 export interface RootQuery {
-  jurisdiction_code?: string
+  jurisdiction_code: string
   fiscal_year?: number
   document_kind?: string
   account_name?: string
@@ -77,13 +77,13 @@ const ROOT_SELECT = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'accou
 
 export type RootRow = Record<string, string | number> & { origins: FiscalOrigin[] }
 
-async function rootsWhere(ctx: Ctx, tree: Tree, where: string, params: (string | number)[], limit: number, offset: number): Promise<RootRow[]> {
+async function rootsWhere(ctx: Ctx, tree: Tree, where: string, params: (string | number)[], limit: number, offset: number, parent?: ParentCheck): Promise<RootRow[]> {
   const { table, id, originLink } = tree.root
   const ordered = (columns: string) =>
     `SELECT ${columns} FROM ${table} e WHERE ${where} ` +
     `ORDER BY e."jurisdiction_code", e."fiscal_year", e."document_kind", e."account_kind" <> '一般会計', e."account_name", e."${id}" LIMIT ? OFFSET ?`
   const all = [...params, limit, offset]
-  const [roots, origins] = await ctx.db.batch([
+  const [roots, origins, found] = await ctx.db.batch([
     ctx.db.prepare(ordered([id, ...ROOT_SELECT].map((c) => `e."${c}"`).join(', '))).bind(...all),
     ctx.db
       .prepare(
@@ -91,17 +91,19 @@ async function rootsWhere(ctx: Ctx, tree: Tree, where: string, params: (string |
           `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" ORDER BY k."${id}", o."origin_id"`
       )
       .bind(...all),
+    ...(parent ? [parent.found] : []),
   ])
+  if (parent && found!.results.length === 0) throw parent.notFound()
   const byRoot = new Map<string, FiscalOrigin[]>()
   for (const { root_id, ...o } of origins!.results as (FiscalOrigin & { root_id: string })[]) (byRoot.get(root_id) ?? byRoot.set(root_id, []).get(root_id)!).push(o)
   return (roots!.results as Record<string, string | number>[]).map((r) => ({ ...r, origins: byRoot.get(String(r[id])) ?? [] }) as RootRow)
 }
 
-export async function listRoots(ctx: Ctx, tree: Tree, input: RootQuery) {
-  const filters = ROOT_FILTERS.filter((k) => input[k] !== undefined)
-  const fp = [`list_${tree.root.table}s`, ...filters.map((k) => [k, input[k]])]
+export async function listRoots(ctx: Ctx, tree: Tree, input: RootQuery, parent: ParentCheck | null) {
+  const filters = ROOT_FILTERS.filter((k) => input[k] !== undefined && input[k] !== ANY_JURISDICTION)
+  const fp = [`list_${tree.root.table}s`, input.jurisdiction_code, ...filters.map((k) => [k, input[k]])]
   const offset = await decodeToken(input.page_token, fp)
-  const rows = await rootsWhere(ctx, tree, filters.length ? filters.map((k) => `e."${k}" = ?`).join(' AND ') : '1 = 1', filters.map((k) => input[k]!), input.page_size + 1, offset)
+  const rows = await rootsWhere(ctx, tree, filters.length ? filters.map((k) => `e."${k}" = ?`).join(' AND ') : '1 = 1', filters.map((k) => input[k]!), input.page_size + 1, offset, parent ?? undefined)
   return { rows: rows.slice(0, input.page_size), next_page_token: rows.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null }
 }
 

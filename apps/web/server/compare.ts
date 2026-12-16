@@ -12,7 +12,7 @@ export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind
   const totals = new Map<string, number>()
   let token: string | undefined
   do {
-    const r = await call('list_expenditures', { fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
+    const r = await call('list_expenditures', { jurisdiction_code: '-', fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
     for (const e of r.expenditures) if (e.total_yen > 0) totals.set(e.jurisdiction_code, e.total_yen)
     token = r.next_page_token ?? undefined
   } while (token)

@@ -64,8 +64,9 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
     }
     if (url.pathname === '/v1/jurisdictions')
       return page('jurisdictions', jurisdictions.filter((j) => (!q.get('code') || j.jurisdiction_code === q.get('code')) && (!q.get('prefecture_code') || j.jurisdiction_code.startsWith(q.get('prefecture_code')!))))
-    if (url.pathname === '/v1/expenditures') return page('expenditures', expenditures.filter((e) => !q.get('jurisdiction_code') || e.jurisdiction_code === q.get('jurisdiction_code')))
-    if (url.pathname === '/v1/evaluations') return page('evaluations', [])
+    const under = /^\/v1\/jurisdictions\/([^/]+)\/(expenditures|evaluations)$/.exec(url.pathname)
+    if (under?.[2] === 'expenditures') return page('expenditures', expenditures.filter((e) => under[1] === '-' || e.jurisdiction_code === under[1]))
+    if (under?.[2] === 'evaluations') return page('evaluations', [])
     const one = url.pathname.match(/^\/v1\/jurisdictions\/(\d{6})$/)
     if (one) {
       const j = jurisdictions.find((x) => x.jurisdiction_code === one[1])

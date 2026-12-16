@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { ApiError } from '../shared/domain'
+import { ANY_JURISDICTION, ApiError } from '../shared/domain'
 import { columnsOf, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
-import type { Ctx } from '../shared/repository/db'
+import type { Ctx, ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import type { Condition } from '../shared/repository/search'
 import { Indicator, IndicatorValue, Outlook, toSheet, type Evaluation, type EvaluationSheet } from './domain'
@@ -29,10 +29,10 @@ export const byProjects = (projectIds: string[] | undefined): Condition | undefi
 
 const ORIGIN_FIELDS = ['origin_id', 'title', 'url', 'landing_url', 'sha256']
 
-async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limit: number, offset: number): Promise<Evaluation[]> {
+async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limit: number, offset: number, parent?: ParentCheck): Promise<Evaluation[]> {
   const ordered = (columns: string) => `SELECT ${columns} FROM ${EVALUATION_TABLE} e WHERE ${where} ORDER BY e."jurisdiction_code", e."fiscal_year", e."evaluation_id" LIMIT ? OFFSET ?`
   const all = [...params, limit, offset]
-  const [roots, origins] = await ctx.db.batch([
+  const [roots, origins, found] = await ctx.db.batch([
     ctx.db.prepare(ordered('e."evaluation_id", e."jurisdiction_code", e."fiscal_year"')).bind(...all),
     ctx.db
       .prepare(
@@ -40,7 +40,9 @@ async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limi
           `JOIN ${EVALUATION_ORIGIN_TABLE} o ON o."evaluation_id" = p."evaluation_id" ORDER BY o."evaluation_id", o."origin_id"`
       )
       .bind(...all),
+    ...(parent ? [parent.found] : []),
   ])
+  if (parent && found!.results.length === 0) throw parent.notFound()
   const byRoot = new Map<string, Record<string, unknown>[]>()
   for (const { evaluation_id, ...o } of origins!.results as Record<string, unknown>[]) {
     const key = evaluation_id as string
@@ -49,11 +51,12 @@ async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limi
   return (roots!.results as Record<string, unknown>[]).map((r) => ({ ...r, origins: byRoot.get(r.evaluation_id as string) ?? [] }) as Evaluation)
 }
 
-export async function listEvaluationRoots(ctx: Ctx, input: { jurisdiction_code?: string; page_size: number; page_token?: string }) {
+export async function listEvaluationRoots(ctx: Ctx, input: { jurisdiction_code: string; page_size: number; page_token?: string }, parent: ParentCheck | null) {
   const code = input.jurisdiction_code
-  const fp = ['evaluations', code ?? null]
+  const any = code === ANY_JURISDICTION
+  const fp = ['evaluations', code]
   const offset = await decodeToken(input.page_token, fp)
-  const found = await evaluationsWhere(ctx, code === undefined ? '1 = 1' : 'e."jurisdiction_code" = ?', code === undefined ? [] : [code], input.page_size + 1, offset)
+  const found = await evaluationsWhere(ctx, any ? '1 = 1' : 'e."jurisdiction_code" = ?', any ? [] : [code], input.page_size + 1, offset, parent ?? undefined)
   return { evaluations: found.slice(0, input.page_size), next_page_token: found.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null }
 }
 

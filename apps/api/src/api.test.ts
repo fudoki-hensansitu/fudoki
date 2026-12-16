@@ -293,7 +293,7 @@ describe('get と list', () => {
   })
 
   test('list_expenditures は資料区分と年度で絞る', async () => {
-    const body = await (await get('/v1/expenditures?fiscal_year=2024&document_kind=initial')).json()
+    const body = await (await get('/v1/jurisdictions/-/expenditures?fiscal_year=2024&document_kind=initial')).json()
     expect(body.expenditures.map((e: { expenditure_id: string }) => e.expenditure_id)).toEqual([EI])
     expect(body.next_page_token).toBeNull()
   })
@@ -581,7 +581,7 @@ describe('REST の入口の検査', () => {
   })
 
   test('List の query と path は strict', async () => {
-    for (const list of [SUBJECTS(E), DETAILS(M1), '/v1/expenditures']) {
+    for (const list of [SUBJECTS(E), DETAILS(M1), '/v1/jurisdictions/-/expenditures']) {
       expect((await get(`${list}?foo=1`)).status, list).toBe(400)
       expect((await get(`${list}?page_size=abc`)).status, list).toBe(400)
       expect((await get(`${list}?page_size=0`)).status, list).toBe(400)
@@ -594,7 +594,7 @@ describe('REST の入口の検査', () => {
     expect((await get(`${DETAILS(M1)}?depth=abc`)).status).toBe(400)
     expect((await get(`${DETAILS(M1)}?depth=0`)).status).toBe(400)
     expect((await get(`${DETAILS(M1)}?depth=1.5`)).status).toBe(400)
-    expect((await get(`/v1/expenditures?fiscal_year=1e20`)).status).toBe(400)
+    expect((await get(`/v1/jurisdictions/-/expenditures?fiscal_year=1e20`)).status).toBe(400)
   })
 
 })
@@ -775,7 +775,7 @@ describe('operation の応答は output の schema に合う', () => {
   const calls = (document_kind: 'settlement' | 'initial'): [string, Record<string, unknown>][] => {
     const { R, P, Q, C, D, D2 } = IDS[document_kind]
     return [
-      ['list_expenditures', { fiscal_year: 2023, document_kind }],
+      ['list_expenditures', { jurisdiction_code: '-', fiscal_year: 2023, document_kind }],
       ['get_expenditure', { expenditure_id: R }],
       ['list_expenditure_subjects', { expenditure_id: R }],
       ['list_expenditure_subjects', { expenditure_id: R, page_size: 1 }],

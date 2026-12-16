@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { ApiError } from '../shared/domain'
+import { ANY_JURISDICTION, ApiError } from '../shared/domain'
 import { columnsOf, described, selectListOf, toRow } from '../shared/repository/columns'
-import { D1_MAX_BINDS_PER_STATEMENT, type Ctx } from '../shared/repository/db'
+import { D1_MAX_BINDS_PER_STATEMENT, type Ctx, type ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
 
@@ -67,9 +67,18 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
   }
 }
 
+const jurisdictionNotFound = (code: string) => new ApiError(404, 'NOT_FOUND', `自治体が見つかりません: ${code}`)
+
+export const jurisdictionParent = (ctx: Ctx, code: string): ParentCheck => ({
+  found: ctx.db.prepare(`SELECT 1 AS "found" FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" = ? LIMIT 1`).bind(code),
+  notFound: () => jurisdictionNotFound(code),
+})
+
+export const jurisdictionParentOrAny = (ctx: Ctx, code: string): ParentCheck | null => (code === ANY_JURISDICTION ? null : jurisdictionParent(ctx, code))
+
 export async function getJurisdiction(ctx: Ctx, code: string): Promise<JurisdictionRow> {
   const raw = await ctx.db.prepare(`SELECT ${JURISDICTION_SELECT_LIST} FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" = ?`).bind(code).first()
-  if (!raw) throw new ApiError(404, 'NOT_FOUND', `自治体が見つかりません: ${code}`)
+  if (!raw) throw jurisdictionNotFound(code)
   return toRow(JURISDICTION_COLUMNS, raw) as JurisdictionRow
 }
 

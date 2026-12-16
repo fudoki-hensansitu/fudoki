@@ -7,13 +7,13 @@ const int = (s: z.ZodType) => z.coerce.number().pipe(s as never).optional()
 
 const listRoute = createRoute({
   method: 'get',
-  path: '/v1/revenues',
+  path: '/v1/jurisdictions/{jurisdiction_code}/revenues',
   operationId: t.list.name,
   summary: '歳入（資料×会計）の一覧',
   description: t.list.description,
   request: {
+    params: z.strictObject({ jurisdiction_code: t.list.input.shape.jurisdiction_code }),
     query: z.strictObject({
-      jurisdiction_code: t.list.input.shape.jurisdiction_code,
       fiscal_year: int(t.list.input.shape.fiscal_year.unwrap()),
       document_kind: t.list.input.shape.document_kind,
       account_name: t.list.input.shape.account_name,
@@ -111,7 +111,7 @@ const searchDetailsRoute = createRoute({
 })
 
 export const revenueRoutes = routes()
-  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query') as never), 200))
+  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') } as never), 200))
   .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(listSubjectsRoute, async (c) => c.json(await t.listSubjects.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') } as never), 200))
   .openapi(getSubjectRoute, async (c) => c.json(await t.getSubject.run(c.get('ctx'), c.req.valid('param')), 200))

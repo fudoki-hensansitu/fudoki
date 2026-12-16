@@ -1,8 +1,9 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalOrigin, FiscalYear, JurisdictionCode, SubjectLevel } from '../shared/domain'
-import { getDetail, getRoot, getSubject, listDetails, listRoots, listSubjects, searchLines, type LocatedRow } from '../shared/repository/tree'
+import { DocumentKind, FiscalOrigin, FiscalYear, JurisdictionParent, SubjectLevel } from '../shared/domain'
+import { getDetail, getRoot, getSubject, listDetails, listSubjects, searchLines, type LocatedRow } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, Id, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
+import { listRevenueRoots } from './query'
 import { REVENUE, Revenue, RevenueDetail, RevenueSubject, toRevenue, toRevenueDetail, toRevenueSubject } from './repository'
 
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
@@ -14,7 +15,7 @@ export const RevenueSubjectId = Id('科目の ID（subject_id）')
 export const RevenueDetailId = Id('内訳の ID（detail_id）')
 
 export const RevenueListInput = z.strictObject({
-  jurisdiction_code: JurisdictionCode.optional(),
+  jurisdiction_code: JurisdictionParent,
   fiscal_year: FiscalYear.optional(),
   document_kind: DocumentKind.optional(),
   account_name: AccountName,
@@ -73,7 +74,7 @@ const CATEGORY =
 
 const listDescription =
   'List what Fudoki covers for revenue (歳入): one revenue per municipality, fiscal year, document kind and account, with its total and sources. ' +
-  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). ' +
+  'jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or "-" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). ' +
   'Use list_revenue_subjects with revenue_id to read its kan, kou and moku. ' +
   COVERAGE
 
@@ -115,7 +116,7 @@ export const revenueTools = {
     input: RevenueListInput,
     output: RevenueList,
     run: async (ctx: Ctx, input: z.output<typeof RevenueListInput>) => {
-      const r = await listRoots(ctx, REVENUE, input)
+      const r = await listRevenueRoots(ctx, input)
       return { revenues: r.rows.map(toRevenue), next_page_token: r.next_page_token }
     },
   },

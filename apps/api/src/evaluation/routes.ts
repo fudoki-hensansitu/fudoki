@@ -5,11 +5,14 @@ import { EvaluationId, SHEET_SEARCH_EXAMPLE, SheetId, evaluationTools as t } fro
 
 const listRoute = createRoute({
   method: 'get',
-  path: '/v1/evaluations',
+  path: '/v1/jurisdictions/{jurisdiction_code}/evaluations',
   operationId: t.list.name,
   summary: '事業評価（自治体×年度）の一覧',
   description: t.list.description,
-  request: { query: z.strictObject({ jurisdiction_code: t.list.input.shape.jurisdiction_code, page_size: queryPageSize(), page_token: pageTokenOf('jurisdiction_code') }) },
+  request: {
+    params: z.strictObject({ jurisdiction_code: t.list.input.shape.jurisdiction_code }),
+    query: z.strictObject({ page_size: queryPageSize(), page_token: t.list.input.shape.page_token }),
+  },
   responses: { ...ok(t.list.output), ...getErrors },
 })
 
@@ -67,7 +70,7 @@ const countSheetsRoute = createRoute({
 })
 
 export const evaluationRoutes = routes()
-  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(listSheetsRoute, async (c) => c.json(await t.listSheets.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(getSheetRoute, async (c) => c.json(await t.getSheet.run(c.get('ctx'), c.req.valid('param')), 200))

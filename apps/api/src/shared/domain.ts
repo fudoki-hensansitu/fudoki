@@ -7,6 +7,11 @@ export { COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CAT
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
 export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
+export const ANY_JURISDICTION = '-'
+export const JurisdictionParent = z
+  .string()
+  .regex(/^(?:\d{6}|-)$/, 'jurisdiction_code は6桁の数字か - です')
+  .describe('親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。')
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const Id = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what}（64桁の16進数）`)
 

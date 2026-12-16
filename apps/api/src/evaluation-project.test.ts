@@ -6,7 +6,7 @@ import { EvaluationList, SheetCountOutput, SheetList, SheetSearchOutput } from '
 import { callWebOp } from './web-ops'
 import { Project, type ProjectYear } from './project/domain'
 import { ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
-import { hexId, insertDetail, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { hexId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
 let sqlite: Database
@@ -33,6 +33,7 @@ const sheet = (id: string, page: number, name: string, yen: number, code: string
 
 beforeEach(() => {
   ;({ db, sqlite } = testDb())
+  insertJurisdiction(sqlite, { jurisdiction_code: '131091', name: '品川区' })
   insert('evaluation', { evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024 })
   insert('evaluation', { evaluation_id: EV2, jurisdiction_code: '131091', fiscal_year: 2025 })
   insert('evaluation_origin', { origin_id: 's1', evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024, title: '評価シート', url: 'https://example.test/s1.pdf', landing_url: null, sha256: H('1') })
@@ -43,7 +44,7 @@ beforeEach(() => {
 
 describe('事業評価', () => {
   test('事業評価は根と出典だけを返し、シートは評価の下の一覧でページに切る', async () => {
-    const list = EvaluationList.parse(await (await get('/v1/evaluations?jurisdiction_code=131091')).json())
+    const list = EvaluationList.parse(await (await get('/v1/jurisdictions/131091/evaluations')).json())
     expect(list.evaluations.map((e) => [e.evaluation_id, e.origins.map((o) => o.origin_id)])).toEqual([[EV, ['s1']], [EV2, []]])
     const root = Evaluation.parse(await (await get(`/v1/evaluations/${EV}`)).json())
     expect([root.fiscal_year, root.origins.map((o) => o.origin_id)]).toEqual([2024, ['s1']])

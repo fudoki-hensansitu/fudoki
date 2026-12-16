@@ -3471,11 +3471,11 @@
         }
       }
     },
-    "/v1/assembly-meetings": {
+    "/v1/jurisdictions/{jurisdiction_code}/assembly-meetings": {
       "get": {
         "operationId": "list_assembly_meetings",
         "summary": "議会の会議の一覧",
-        "description": "List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality, newest first. Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Filter by date range and kind; pass meeting_id to list_assembly_speeches for the speeches.",
+        "description": "List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND), newest first. Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Filter by date range and kind; pass meeting_id to list_assembly_speeches for the speeches.",
         "parameters": [
           {
             "schema": {
@@ -3486,7 +3486,7 @@
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
             "name": "jurisdiction_code",
-            "in": "query"
+            "in": "path"
           },
           {
             "schema": {
@@ -3871,11 +3871,11 @@
         }
       }
     },
-    "/v1/assembly-members": {
+    "/v1/jurisdictions/{jurisdiction_code}/assembly-members": {
       "get": {
         "operationId": "list_assembly_members",
         "summary": "議員の一覧",
-        "description": "List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
+        "description": "List the council members of a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND) whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
         "parameters": [
           {
             "schema": {
@@ -3886,7 +3886,7 @@
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
             "name": "jurisdiction_code",
-            "in": "query"
+            "in": "path"
           },
           {
             "schema": {
@@ -4101,22 +4101,22 @@
         }
       }
     },
-    "/v1/expenditures": {
+    "/v1/jurisdictions/{jurisdiction_code}/expenditures": {
       "get": {
         "operationId": "list_expenditures",
         "summary": "歳出（資料×会計）の一覧",
-        "description": "List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no expenditure has none covered; when a wanted year is not covered, say so and do not treat it as zero. Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_expenditure_subjects with expenditure_id to read its kan, kou and moku.",
+        "description": "List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no expenditure has none covered; when a wanted year is not covered, say so and do not treat it as zero. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_expenditure_subjects with expenditure_id to read its kan, kou and moku.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^\\d{6}$",
-              "description": "全国地方公共団体コード（6桁）"
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
             },
-            "required": false,
-            "description": "全国地方公共団体コード（6桁）",
+            "required": true,
+            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
             "name": "jurisdiction_code",
-            "in": "query"
+            "in": "path"
           },
           {
             "schema": {
@@ -5626,22 +5626,22 @@
         }
       }
     },
-    "/v1/evaluations": {
+    "/v1/jurisdictions/{jurisdiction_code}/evaluations": {
       "get": {
         "operationId": "list_evaluations",
         "summary": "事業評価（自治体×年度）の一覧",
-        "description": "List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions). Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.",
+        "description": "List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^\\d{6}$",
-              "description": "全国地方公共団体コード（6桁）"
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
             },
-            "required": false,
-            "description": "全国地方公共団体コード（6桁）",
+            "required": true,
+            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
             "name": "jurisdiction_code",
-            "in": "query"
+            "in": "path"
           },
           {
             "schema": {
@@ -7417,22 +7417,22 @@
         }
       }
     },
-    "/v1/revenues": {
+    "/v1/jurisdictions/{jurisdiction_code}/revenues": {
       "get": {
         "operationId": "list_revenues",
         "summary": "歳入（資料×会計）の一覧",
-        "description": "List what Fudoki covers for revenue (歳入): one revenue per municipality, fiscal year, document kind and account, with its total and sources. Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_revenue_subjects with revenue_id to read its kan, kou and moku. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "List what Fudoki covers for revenue (歳入): one revenue per municipality, fiscal year, document kind and account, with its total and sources. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_revenue_subjects with revenue_id to read its kan, kou and moku. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^\\d{6}$",
-              "description": "全国地方公共団体コード（6桁）"
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
             },
-            "required": false,
-            "description": "全国地方公共団体コード（6桁）",
+            "required": true,
+            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
             "name": "jurisdiction_code",
-            "in": "query"
+            "in": "path"
           },
           {
             "schema": {

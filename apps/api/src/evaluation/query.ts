@@ -4,7 +4,8 @@ import { COFOG_CODE_COLUMNS, selectList, type FiscalTable } from '../shared/repo
 import type { Ctx } from '../shared/repository/db'
 import { buildWhere, searchRows, withExtra, type SearchQuery } from '../shared/repository/search'
 import { outlookOf } from './domain'
-import { byProjects, EVALUATION_SHEET_TABLE, ORIGIN, S, sheetsOf, type SheetCountResult } from './repository'
+import { jurisdictionParentOrAny } from '../jurisdiction/repository'
+import { byProjects, EVALUATION_SHEET_TABLE, listEvaluationRoots, ORIGIN, S, sheetsOf, type SheetCountResult } from './repository'
 
 const cofogOf = (subjectId: string) => `(SELECT k."cofog_code" FROM expenditure_subject k WHERE k."subject_id" = ${subjectId})`
 
@@ -37,3 +38,5 @@ export async function searchSheetResources(ctx: Ctx, input: SheetSearch) {
   const raw = found.map((r) => Object.fromEntries(S.columns.map((c) => [c.name, r[c.name] ?? null])))
   return { sheets: await sheetsOf(ctx, raw), next_page_token, origins: (origins as Record<string, unknown>[]).map(({ origin_id, title, url, landing_url, sha256 }) => ({ origin_id, title, url, landing_url, sha256 }) as z.infer<typeof EvaluationOrigin>) }
 }
+
+export const listEvaluations = (ctx: Ctx, input: { jurisdiction_code: string; page_size: number; page_token?: string }) => listEvaluationRoots(ctx, input, jurisdictionParentOrAny(ctx, input.jurisdiction_code))

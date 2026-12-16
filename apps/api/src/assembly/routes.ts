@@ -1,6 +1,5 @@
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, queryPageSize, routes } from '../shared/http'
-import { JurisdictionCode } from '../shared/domain'
 import { pageTokenOf } from '../shared/usecase'
 import {
   assemblyTools as t,
@@ -18,13 +17,18 @@ import {
   meetingFilters,
 } from './usecase'
 
+const { jurisdiction_code, ...meetingQuery } = meetingFilters
+
 const listRoute = createRoute({
   method: 'get',
-  path: '/v1/assembly-meetings',
+  path: '/v1/jurisdictions/{jurisdiction_code}/assembly-meetings',
   operationId: t.listMeetings.name,
   summary: '議会の会議の一覧',
   description: t.listMeetings.description,
-  request: { query: z.strictObject({ ...meetingFilters, page_size: queryPageSize(MAX_MEETING_PAGE_SIZE, DEFAULT_MEETING_PAGE_SIZE, 'meetings') }) },
+  request: {
+    params: z.strictObject({ jurisdiction_code }),
+    query: z.strictObject({ ...meetingQuery, page_size: queryPageSize(MAX_MEETING_PAGE_SIZE, DEFAULT_MEETING_PAGE_SIZE, 'meetings') }),
+  },
   responses: { ...ok(ListAssemblyMeetingsOutput), ...getErrors },
 })
 
@@ -66,13 +70,13 @@ const memberRoute = createRoute({
 
 const membersRoute = createRoute({
   method: 'get',
-  path: '/v1/assembly-members',
+  path: '/v1/jurisdictions/{jurisdiction_code}/assembly-members',
   operationId: t.listMembers.name,
   summary: '議員の一覧',
   description: t.listMembers.description,
   request: {
+    params: z.strictObject({ jurisdiction_code }),
     query: z.strictObject({
-      jurisdiction_code: JurisdictionCode,
       page_size: queryPageSize(MAX_MEMBER_PAGE_SIZE, DEFAULT_MEMBER_PAGE_SIZE, 'members'),
       page_token: pageTokenOf('jurisdiction_code'),
     }),
@@ -81,8 +85,8 @@ const membersRoute = createRoute({
 })
 
 export const assemblyRoutes = routes()
-  .openapi(listRoute, async (c) => c.json(await t.listMeetings.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(listRoute, async (c) => c.json(await t.listMeetings.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(getRoute, async (c) => c.json(await t.getMeeting.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(speechesRoute, async (c) => c.json(await t.listSpeeches.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
-  .openapi(membersRoute, async (c) => c.json(await t.listMembers.run(c.get('ctx'), c.req.valid('query')), 200))
+  .openapi(membersRoute, async (c) => c.json(await t.listMembers.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(memberRoute, async (c) => c.json(await t.getMember.run(c.get('ctx'), c.req.valid('param')), 200))

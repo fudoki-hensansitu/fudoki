@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { Id, JurisdictionCode, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
-import { countSheets, EVALUATION_SHEET_SEARCH, searchSheetResources } from './query'
+import { Id, JurisdictionParent, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
+import { countSheets, EVALUATION_SHEET_SEARCH, listEvaluations, searchSheetResources } from './query'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
 import { Evaluation, EvaluationOrigin, EvaluationSheet, Outlook } from './domain'
-import { getEvaluationRoot, getSheetResource, listEvaluationRoots, listSheets } from './repository'
+import { getEvaluationRoot, getSheetResource, listSheets } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 
@@ -60,9 +60,8 @@ const getSheetDescription =
 export const SheetListInput = z.strictObject({ evaluation_id: EvaluationId, page_size: pageSize(), page_token: pageTokenOf('evaluation_id') })
 export const SheetList = z.strictObject({ sheets: z.array(EvaluationSheet).describe('冊・頁の順'), next_page_token: nextPageToken })
 
-
 export const EvaluationListInput = z.strictObject({
-  jurisdiction_code: JurisdictionCode.optional(),
+  jurisdiction_code: JurisdictionParent,
   page_size: pageSize(),
   page_token: pageTokenOf('jurisdiction_code'),
 })
@@ -73,7 +72,7 @@ export const EvaluationList = z.strictObject({
 
 const LIST_EVALUATIONS_DESCRIPTION =
   'List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. ' +
-  'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions). Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.'
+  'jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or "-" for every municipality; an unknown municipality is NOT_FOUND. Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.'
 
 const COUNT_SHEETS_DESCRIPTION =
   'Count evaluation sheets matching the same input as search_evaluation_sheets. Rows are grouped by direction_code; each row\'s outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. ' +
@@ -86,7 +85,7 @@ export const evaluationTools = {
     description: LIST_EVALUATIONS_DESCRIPTION,
     input: EvaluationListInput,
     output: EvaluationList,
-    run: (ctx: Ctx, input: z.output<typeof EvaluationListInput>) => listEvaluationRoots(ctx, input),
+    run: (ctx: Ctx, input: z.output<typeof EvaluationListInput>) => listEvaluations(ctx, input),
   },
   get: {
     name: 'get_evaluation',

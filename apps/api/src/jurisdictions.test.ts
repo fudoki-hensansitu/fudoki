@@ -132,9 +132,9 @@ describe('自治体（GET /v1/jurisdictions・list_jurisdictions）', () => {
 
 })
 
-describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => {
-  const expenditures = async (query = '') => {
-    const res = await get(`/v1/expenditures${query}`)
+describe('歳出の資料（GET /v1/jurisdictions/{jurisdiction_code}/expenditures・list_expenditures）', () => {
+  const expenditures = async (query = '', code = '-') => {
+    const res = await get(`/v1/jurisdictions/${code}/expenditures${query}`)
     expect(res.status, query).toBe(200)
     return res.json()
   }
@@ -146,10 +146,11 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
     expect(keys(body)).toEqual(['132039 2024 initial 一般会計', '132039 2024 settlement 一般会計', '132039 2024 settlement 国民健康保険事業会計', '132063 2024 settlement 一般会計'])
   })
 
-  test('自治体・年度・資料区分・会計で絞る。収録の無い自治体は空', async () => {
-    expect(keys(await expenditures('?jurisdiction_code=132039&document_kind=settlement'))).toEqual(['132039 2024 settlement 一般会計', '132039 2024 settlement 国民健康保険事業会計'])
+  test('自治体・年度・資料区分・会計で絞る。収録の無い自治体は空、無い自治体は 404', async () => {
+    expect(keys(await expenditures('?document_kind=settlement', '132039'))).toEqual(['132039 2024 settlement 一般会計', '132039 2024 settlement 国民健康保険事業会計'])
     expect(keys(await expenditures(`?account_name=${encodeURIComponent('一般会計')}&fiscal_year=2024&document_kind=settlement`))).toEqual(['132039 2024 settlement 一般会計', '132063 2024 settlement 一般会計'])
-    expect((await expenditures('?jurisdiction_code=131016')).expenditures).toEqual([])
+    expect((await expenditures('', '131016')).expenditures).toEqual([])
+    expect((await get('/v1/jurisdictions/999999/expenditures')).status).toBe(404)
   })
 
   test('ページをまたいで欠落・重複なく返し、page_token は同じ条件にだけ使える', async () => {
@@ -164,12 +165,14 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
     }
     expect(seen).toEqual(all)
     const first = await expenditures('?page_size=1')
-    expect((await get(`/v1/expenditures?page_size=1&document_kind=initial&page_token=${first.next_page_token}`)).status).toBe(400)
+    expect((await get(`/v1/jurisdictions/-/expenditures?page_size=1&document_kind=initial&page_token=${first.next_page_token}`)).status).toBe(400)
+    expect((await get(`/v1/jurisdictions/132039/expenditures?page_size=1&page_token=${first.next_page_token}`)).status).toBe(400)
   })
 
   test('入力の誤りは 400', async () => {
-    for (const q of ['?jurisdiction_code=13203', '?fiscal_year=20xx', '?document_kind=draft', '?page_size=0', '?extra=1'])
-      expect((await get(`/v1/expenditures${q}`)).status, q).toBe(400)
+    for (const q of ['?jurisdiction_code=132039', '?fiscal_year=20xx', '?document_kind=draft', '?page_size=0', '?extra=1'])
+      expect((await get(`/v1/jurisdictions/-/expenditures${q}`)).status, q).toBe(400)
+    expect((await get('/v1/jurisdictions/13203/expenditures')).status).toBe(400)
   })
 
   test('MCP の tool でも同じ結果を返し、structuredContent が outputSchema に通る', async () => {
@@ -178,12 +181,12 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
     const body = await rpc('tools/call', { name: 'list_expenditures', arguments: { jurisdiction_code: '132039' } })
     const result = validate(body.result.structuredContent)
     expect(result.valid, result.valid ? '' : result.errorMessage).toBe(true)
-    expect(body.result.structuredContent).toEqual(await expenditures('?jurisdiction_code=132039'))
+    expect(body.result.structuredContent).toEqual(await expenditures('', '132039'))
   })
 
   test('返った条件でそのまま明細を検索できる', async () => {
     insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: 'kan', origin_id: 'o2' })
-    const e = (await expenditures(`?jurisdiction_code=132039&document_kind=settlement&account_name=${encodeURIComponent('国民健康保険事業会計')}`)).expenditures[0]
+    const e = (await expenditures(`?document_kind=settlement&account_name=${encodeURIComponent('国民健康保険事業会計')}`, '132039')).expenditures[0]
     const res = await app.request(
       '/v1/expenditure-subjects:search',
       {
@@ -201,10 +204,10 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
   })
 })
 
-describe('事業評価の年度（GET /v1/evaluations・list_evaluations）', () => {
-  test('自治体で絞り、自治体コード・年度の順に返す', async () => {
+describe('事業評価の年度（GET /v1/jurisdictions/{jurisdiction_code}/evaluations・list_evaluations）', () => {
+  test('自治体の下に、自治体コード・年度の順に返す。- はすべての自治体、無い自治体は 404', async () => {
     sqlite.exec(`INSERT INTO evaluation (evaluation_id, jurisdiction_code, fiscal_year) VALUES ('e2', '132039', 2025), ('e1', '132039', 2024), ('e3', '132063', 2024)`)
-    const res = await get('/v1/evaluations?jurisdiction_code=132039')
+    const res = await get('/v1/jurisdictions/132039/evaluations')
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({
       evaluations: [
@@ -213,7 +216,8 @@ describe('事業評価の年度（GET /v1/evaluations・list_evaluations）', ()
       ],
       next_page_token: null,
     })
-    expect((await (await get('/v1/evaluations')).json()).evaluations.map((e: { evaluation_id: string }) => e.evaluation_id)).toEqual(['e1', 'e2', 'e3'])
-    expect((await get('/v1/evaluations?jurisdiction_code=1320')).status).toBe(400)
+    expect((await (await get('/v1/jurisdictions/-/evaluations')).json()).evaluations.map((e: { evaluation_id: string }) => e.evaluation_id)).toEqual(['e1', 'e2', 'e3'])
+    expect((await get('/v1/jurisdictions/1320/evaluations')).status).toBe(400)
+    expect((await get('/v1/jurisdictions/999999/evaluations')).status).toBe(404)
   })
 })

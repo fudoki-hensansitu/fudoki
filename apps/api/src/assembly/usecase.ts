@@ -2,7 +2,8 @@ import { z } from 'zod'
 import { ApiError, JurisdictionCode, MeetingKind } from '../shared/domain'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
-import { getMeetingRow, getMemberRow, listMeetingRows, listMemberRows, MemberId, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage, type PublicMeetingRow } from './repository'
+import { listMeetings, listMembers } from './query'
+import { getMeetingRow, getMemberRow, MemberId, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage, type PublicMeetingRow } from './repository'
 
 export { MemberId }
 
@@ -90,11 +91,11 @@ export const assemblyTools = {
     name: 'list_assembly_meetings',
     title: 'List council meetings',
     description:
-      'List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality, newest first. ' + MINUTES +
+      'List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND), newest first. ' + MINUTES +
       'Filter by date range and kind; pass meeting_id to list_assembly_speeches for the speeches.',
     input: ListAssemblyMeetingsInput,
     output: ListAssemblyMeetingsOutput,
-    run: (ctx: Ctx, input: z.output<typeof ListAssemblyMeetingsInput>) => listMeetingRows(ctx, input),
+    run: (ctx: Ctx, input: z.output<typeof ListAssemblyMeetingsInput>) => listMeetings(ctx, input),
   },
   getMeeting: {
     name: 'get_assembly_meeting',
@@ -119,11 +120,11 @@ export const assemblyTools = {
     name: 'list_assembly_members',
     title: 'List council members',
     description:
-      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. ' +
+      'List the council members of a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND) whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. ' +
       'It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.',
     input: ListAssemblyMembersInput,
     output: ListAssemblyMembersOutput,
-    run: (ctx: Ctx, input: z.output<typeof ListAssemblyMembersInput>) => listMemberRows(ctx, input.jurisdiction_code, input.page_size, input.page_token),
+    run: (ctx: Ctx, input: z.output<typeof ListAssemblyMembersInput>) => listMembers(ctx, input.jurisdiction_code, input.page_size, input.page_token),
   },
   getMember: {
     name: 'get_assembly_member',

@@ -59,11 +59,11 @@ const readJurisdictions = (env: Env, prefectureCode?: string) =>
   )
 const readExpenditures = (env: Env, code?: string) =>
   readAll((token) =>
-    apiCall(env)('list_expenditures', { page_size: 1000, ...(code ? { jurisdiction_code: code } : {}), ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
+    apiCall(env)('list_expenditures', { jurisdiction_code: code ?? '-', page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
   )
 const readEvaluations = (env: Env, code?: string) =>
   readAll((token) =>
-    apiCall(env)('list_evaluations', { page_size: 1000, ...(code ? { jurisdiction_code: code } : {}), ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.evaluations, next_page_token: r.next_page_token }))
+    apiCall(env)('list_evaluations', { jurisdiction_code: code ?? '-', page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.evaluations, next_page_token: r.next_page_token }))
   )
 
 const groupBy = <T extends { jurisdiction_code: string }>(rows: T[]) => {

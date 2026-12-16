@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import type { z } from 'zod'
 import type { Db } from './shared/repository/db'
-import { authedApp, hexId, insertOrigin, testDb } from './testing'
+import { authedApp, hexId, insertJurisdiction, insertOrigin, testDb } from './testing'
 import { revenueTools as t } from './revenue/usecase'
 
 let db: Db
@@ -20,7 +20,7 @@ const qs = (query: Record<string, string | number | undefined>) => {
   const entries = Object.entries(query).filter(([, v]) => v !== undefined) as [string, string][]
   return entries.length ? `?${new URLSearchParams(entries.map(([k, v]) => [k, String(v)]))}` : ''
 }
-const listRevenues = async (query: Record<string, string | number | undefined>) => okOf(t.list.output, await request(`/v1/revenues${qs(query)}`))
+const listRevenues = async ({ jurisdiction_code = '-', ...query }: Record<string, string | number | undefined>) => okOf(t.list.output, await request(`/v1/jurisdictions/${jurisdiction_code}/revenues${qs(query)}`))
 const getRevenue = async (id: string) => okOf(t.get.output, await request(`/v1/revenues/${id}`))
 const listSubjects = async (id: string, query: Record<string, string | number | undefined> = {}) => okOf(t.listSubjects.output, await request(`/v1/revenues/${id}/subjects${qs(query)}`))
 const getSubject = async (id: string) => okOf(t.getSubject.output, await request(`/v1/revenue-subjects/${id}`))
@@ -94,6 +94,8 @@ const O_INITIAL = { origin_id: 'o-initial', title: '予算書', url: 'https://ex
 
 beforeEach(() => {
   ;({ db, sqlite } = testDb())
+  insertJurisdiction(sqlite, { jurisdiction_code: '131091', name: '品川区' })
+  insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
   insertOrigin(sqlite, { origin_id: 'o-initial', title: '予算書', url: 'https://example.test/initial.pdf', document_kind: 'initial', sha256: 'a'.repeat(64) })
   insertOrigin(sqlite, { origin_id: 'o-settlement', title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'b'.repeat(64) })
   for (const [kan_name, category] of [['特別区税', 'local_tax'], ['特別区交付金', 'general_grant'], ['国庫支出金', 'specific_grant']]) insert('fiscal_revenue_category', { kan_name, category })
@@ -120,7 +122,7 @@ describe('歳入（list_revenues・get_revenue）', () => {
     expect((await listRevenues({ jurisdiction_code: '132039' })).revenues).toEqual([])
   })
 
-  test('自治体を省くと全自治体を返し、page_size と page_token で頁を送る。条件を変えた page_token は 400', async () => {
+  test('自治体を - にすると全自治体を返し、page_size と page_token で頁を送る。条件を変えた page_token は 400、無い自治体は 404', async () => {
     root('other', 2025, 'initial', '一般会計', 1, [], '132039')
     const first = await listRevenues({ page_size: 2 })
     expect(first.revenues.map((r) => r.revenue_id)).toEqual([R('2025-settlement'), R('2026-initial')])
@@ -128,7 +130,8 @@ describe('歳入（list_revenues・get_revenue）', () => {
     const second = await listRevenues({ page_size: 2, page_token: first.next_page_token! })
     expect(second.revenues.map((r) => r.revenue_id)).toEqual([R('2026-nh'), R('other')])
     expect(second.next_page_token).toBeNull()
-    expect((await request(`/v1/revenues${qs({ page_size: 2, page_token: first.next_page_token!, fiscal_year: 2026 })}`)).status).toBe(400)
+    expect((await request(`/v1/jurisdictions/-/revenues${qs({ page_size: 2, page_token: first.next_page_token!, fiscal_year: 2026 })}`)).status).toBe(400)
+    expect((await request('/v1/jurisdictions/999999/revenues')).status).toBe(404)
   })
 
   test('ID で1つ返す。無い ID は 404、64桁の16進数でない ID は 400', async () => {
