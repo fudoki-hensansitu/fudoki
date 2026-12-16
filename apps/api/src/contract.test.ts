@@ -15,3 +15,7 @@ test('公開の OpenAPI は repo の apps/api/openapi.json と同じ（違うな
   const committed = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'))
   expect(JSON.parse(JSON.stringify(openApiDocument(createApp())))).toEqual(committed)
 })
+
+test('公開の OpenAPI に null を許す参照を allOf で書かない（allOf は null を通さず、型と実際の値がずれる）', () => {
+  expect(JSON.stringify(openApiDocument(createApp()))).not.toContain('"allOf"')
+})

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalOrigin, Id, FiscalYear, JurisdictionCode, PdfLocation, Printed, RevenueCategory, Yen } from '../shared/domain'
+import { DocumentKind, FiscalOrigin, Id, FiscalYear, JurisdictionCode, PdfLocation, Printed, PrintedOrNull, RevenueCategory, Yen } from '../shared/domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
 
@@ -44,7 +44,7 @@ export const RevenueSubject = z
   .discriminatedUnion('level', [
     z.strictObject({ level: z.literal('kan'), ...subject, parent_subject_id: z.null(), category }),
     z.strictObject({ level: z.literal('kou'), ...subject, parent_subject_id: parent, kan: Printed, category }),
-    z.strictObject({ level: z.literal('moku'), ...subject, parent_subject_id: parent, kan: Printed, kou: Printed.nullable().describe('款の直下の目なら null'), category }),
+    z.strictObject({ level: z.literal('moku'), ...subject, parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), category }),
   ])
   .meta({ id: 'RevenueSubject', description: '歳入の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。' })
 export type RevenueSubject = z.infer<typeof RevenueSubject>
@@ -54,8 +54,8 @@ const detail = {
   subject_id: Id('内訳が属する科目の ID'),
   ...line,
   kan: Printed,
-  kou: Printed.nullable(),
-  moku: Printed.nullable().describe('目の無い科目の内訳なら null'),
+  kou: PrintedOrNull,
+  moku: PrintedOrNull.describe('目の無い科目の内訳なら null'),
   ...described('revenue_detail', { source_heading: z.string(), node_kind: z.string() }),
   amount_yen: Yen.nullable().describe('資料区分の額。金額が印字されていなければ null。'),
   is_leaf: z.boolean().describe('子の内訳を持たないか'),

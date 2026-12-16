@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DirectionCode, FiscalYear, Id, Grade, JurisdictionCode, Printed, Yen } from '../shared/domain'
+import { DirectionCode, FiscalYear, Id, Grade, JurisdictionCode, PrintedOrNull, Yen } from '../shared/domain'
 
 export { DirectionCode, Grade } from '../shared/domain'
 
@@ -81,7 +81,7 @@ export const EvaluationSheet = z
     department: z.string().nullable().describe('所管の部'),
     division: z.string().nullable().describe('所管の課'),
     budget_subject: z
-      .strictObject({ account_name: z.string().nullable(), kan: Printed.nullable(), kou: Printed.nullable(), moku: Printed.nullable(), jigyo_name: z.string().nullable() })
+      .strictObject({ account_name: z.string().nullable(), kan: PrintedOrNull, kou: PrintedOrNull, moku: PrintedOrNull, jigyo_name: z.string().nullable() })
       .describe('シートに印字された予算科目。印字が無い段は null。'),
     budget_yen: Yen.nullable().describe('シートに印字された予算額。歳出の額と足さない。'),
     settled_yen: Yen.nullable().describe('シートに印字された決算額。歳出の額と足さない。'),

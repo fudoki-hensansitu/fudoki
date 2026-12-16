@@ -837,28 +837,14 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "款の直下の目なら null"
               },
               "cofog": {
@@ -1250,41 +1236,24 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "moku": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "目の無い項の内訳なら null"
               },
               "breakdown": {
@@ -1444,41 +1413,24 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "moku": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "目の無い項の内訳なら null"
               },
               "breakdown": {
@@ -1830,41 +1782,32 @@
                 ]
               },
               "kan": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "kou": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "moku": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
@@ -2825,28 +2768,14 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "款の直下の目なら null"
               },
               "category": {
@@ -2961,41 +2890,24 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "moku": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "目の無い科目の内訳なら null"
               },
               "source_heading": {
@@ -3117,41 +3029,24 @@
                 "$ref": "#/components/schemas/Printed"
               },
               "kou": {
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/Printed"
                   },
                   {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "null"
                   }
                 ]
               },
               "moku": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "code": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "印字された番号。無ければ null。"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "印字された名前"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "code",
-                  "name"
                 ],
-                "additionalProperties": false,
                 "description": "目の無い科目の内訳なら null"
               },
               "source_heading": {

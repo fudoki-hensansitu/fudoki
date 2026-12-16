@@ -62,6 +62,8 @@ export const Printed = z
   .strictObject({ code: z.string().nullable().describe('印字された番号。無ければ null。'), name: z.string().describe('印字された名前') })
   .meta({ id: 'Printed', description: '出典に印字された科目の番号と名前。' })
 
+export const PrintedOrNull = z.union([Printed, z.null()])
+
 const PdfPrint = z.strictObject({
   page: z.int().min(1).nullable().describe('PDF の1始まりの頁。紙面の頁番号ではなく、origin_id が指すファイルの中での番号。URL に #page=<頁> を付けるとその頁が開く。'),
   box: Box.nullable().describe('印字の枠。取り込みの表に値が無ければ null。'),
