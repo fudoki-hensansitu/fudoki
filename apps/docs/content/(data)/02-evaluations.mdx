@@ -24,6 +24,7 @@ sidebar:
 
 | tool | REST | 返すもの |
 | --- | --- | --- |
+| `list_projects` | `GET /v1/jurisdictions/{jurisdiction_code}/projects` | 1 つの自治体の事業の一覧（ページ送り） |
 | `get_project` | `GET /v1/projects/{project_id}` | 事業 1 つの年度ごとの当初予算額・支出済額（直下の事業は `search_projects` の `parent_project_id` で引く） |
 | `search_projects` | `POST /v1/projects:search` | 事業の年度を年度・自治体・名前・款項目などで絞って一覧する |
 

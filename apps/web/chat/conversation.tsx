@@ -43,6 +43,7 @@ const TOOL_LABELS: Record<string, string> = {
   get_evaluation: '事業評価を開く',
   get_evaluation_sheet: '評価シートを開く',
   search_evaluation_sheets: '評価シートを検索',
+  list_projects: '事業を一覧',
   get_project: '事業を開く',
   list_project_years: '事業の年度を開く',
   search_project_years: '事業を検索',

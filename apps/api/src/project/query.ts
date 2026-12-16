@@ -4,6 +4,7 @@ import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 import { decodeToken, nextToken } from '../shared/repository/paging'
+import { jurisdictionParent } from '../jurisdiction/repository'
 import { toProject, toProjectYear } from './domain'
 
 const joined = (name: string, type: ColumnType, description: string, nullable = true): ColumnSpec => ({ name, type, description, nullable })
@@ -123,6 +124,27 @@ export async function getProjectResource(ctx: Ctx, id: string) {
   const r = await ctx.db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ?`).bind(id).first<Record<string, unknown>>()
   if (!r) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
   return toProject(toRow(PROJECT_COLUMNS, r))
+}
+
+export async function listProjects(ctx: Ctx, code: string, input: { page_size: number; page_token?: string }) {
+  const parent = jurisdictionParent(ctx, code)
+  const fp = ['list_projects', code]
+  const offset = await decodeToken(input.page_token, fp)
+  const [found, projects] = await ctx.db.batch([
+    parent.found,
+    ctx.db
+      .prepare(
+        `SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" IN ` +
+          `(SELECT "project_id" FROM ${PROJECT_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "project_id" LIMIT ? OFFSET ?) ORDER BY "project_id"`
+      )
+      .bind(code, input.page_size + 1, offset),
+  ])
+  if (!found!.results[0]) throw parent.notFound()
+  const rows = projects!.results as Record<string, unknown>[]
+  return {
+    projects: rows.slice(0, input.page_size).map((r) => toProject(toRow(PROJECT_COLUMNS, r))),
+    next_page_token: rows.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null,
+  }
 }
 
 export async function listProjectYears(ctx: Ctx, id: string, input: { page_size: number; page_token?: string }) {

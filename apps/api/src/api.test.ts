@@ -414,6 +414,7 @@ const TOOL_NAMES = [
   'list_expenditures',
   'list_jurisdictions',
   'list_project_years',
+  'list_projects',
   'list_revenue_details',
   'list_revenue_subjects',
   'list_revenues',

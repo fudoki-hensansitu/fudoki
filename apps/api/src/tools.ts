@@ -31,6 +31,7 @@ export const TOOLS = {
   get_evaluation_sheet: evaluationTools.getSheet,
   search_evaluation_sheets: evaluationTools.searchSheets,
   count_evaluation_sheets: evaluationTools.countSheets,
+  list_projects: projectTools.list,
   get_project: projectTools.get,
   list_project_years: projectTools.listYears,
   search_project_years: projectTools.search,

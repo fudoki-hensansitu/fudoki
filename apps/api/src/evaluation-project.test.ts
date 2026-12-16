@@ -5,7 +5,7 @@ import { Evaluation, EvaluationSheet } from './evaluation/domain'
 import { EvaluationList, SheetCountOutput, SheetList, SheetSearchOutput } from './evaluation/usecase'
 import { callWebOp } from './web-ops'
 import { Project, type ProjectYear } from './project/domain'
-import { ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
+import { ProjectList, ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
 import { hexId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
@@ -166,6 +166,21 @@ describe('事業', () => {
     expect((await get(`/v1/projects/${H('f')}`)).status).toBe(404)
     expect((await get(`/v1/projects/${H('f')}/years`)).status).toBe(404)
     expect((await get('/v1/projects/xyz')).status).toBe(400)
+  })
+
+  test('事業は自治体の下の一覧で引き、ページに切る。無い自治体は 404', async () => {
+    const all = ProjectList.parse(await (await get('/v1/jurisdictions/131091/projects')).json())
+    expect(all.projects.map((p) => [p.project_id, p.name, p.parent_project_id])).toEqual([[P, '子育て支援事業費', null], [CHILD, '家庭相談', P]])
+    expect(all.projects[0]).toEqual(Project.parse(await (await get(`/v1/projects/${P}`)).json()))
+    const first = ProjectList.parse(await (await get('/v1/jurisdictions/131091/projects?page_size=1')).json())
+    const second = ProjectList.parse(await (await get(`/v1/jurisdictions/131091/projects?page_size=1&page_token=${first.next_page_token}`)).json())
+    expect([...first.projects, ...second.projects].map((p) => p.project_id)).toEqual([P, CHILD])
+    expect(second.next_page_token).toBeNull()
+    insertJurisdiction(sqlite, { jurisdiction_code: '131016', name: '千代田区' })
+    expect(ProjectList.parse(await (await get('/v1/jurisdictions/131016/projects')).json()).projects).toEqual([])
+    expect((await get(`/v1/jurisdictions/131016/projects?page_size=1&page_token=${first.next_page_token}`)).status).toBe(400)
+    expect((await get('/v1/jurisdictions/999999/projects')).status).toBe(404)
+    expect((await get('/v1/jurisdictions/-/projects')).status).toBe(400)
   })
 
   test('直下の事業は親で検索し、評価シートはつなぎの表で引く', async () => {

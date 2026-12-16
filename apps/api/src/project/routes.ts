@@ -3,6 +3,19 @@ import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http
 import { pageTokenOf } from '../shared/usecase'
 import { PROJECT_SEARCH_EXAMPLE, ProjectId, projectTools as t } from './usecase'
 
+const listRoute = createRoute({
+  method: 'get',
+  path: '/v1/jurisdictions/{jurisdiction_code}/projects',
+  operationId: t.list.name,
+  summary: '事業の一覧',
+  description: t.list.description,
+  request: {
+    params: z.strictObject({ jurisdiction_code: t.list.input.shape.jurisdiction_code }),
+    query: z.strictObject({ page_size: queryPageSize(), page_token: t.list.input.shape.page_token }),
+  },
+  responses: { ...ok(t.list.output), ...getErrors },
+})
+
 const getRoute = createRoute({
   method: 'get',
   path: '/v1/projects/{project_id}',
@@ -37,6 +50,7 @@ const searchRoute = createRoute({
 })
 
 export const projectRoutes = routes()
+  .openapi(listRoute, async (c) => c.json(await t.list.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(getRoute, async (c) => c.json(await t.get.run(c.get('ctx'), c.req.valid('param')), 200))
   .openapi(listYearsRoute, async (c) => c.json(await t.listYears.run(c.get('ctx'), { ...c.req.valid('param'), ...c.req.valid('query') }), 200))
   .openapi(searchRoute, async (c) => c.json(await t.search.run(c.get('ctx'), c.req.valid('json')), 200))

@@ -6833,6 +6833,143 @@
         }
       }
     },
+    "/v1/jurisdictions/{jurisdiction_code}/projects": {
+      "get": {
+        "operationId": "list_projects",
+        "summary": "事業の一覧",
+        "description": "List the projects of one municipality (jurisdiction_code; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction_code",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 100,
+              "description": "Number of results per page (default 100). Values above 1000 are treated as 1000."
+            },
+            "required": false,
+            "description": "Number of results per page (default 100). Values above 1000 are treated as 1000.",
+            "name": "page_size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 512,
+              "pattern": "^[A-Za-z0-9_-]*$",
+              "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged."
+            },
+            "required": false,
+            "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged.",
+            "name": "page_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Project"
+                      },
+                      "description": "project_id の順（並びに意味は無い）"
+                    },
+                    "next_page_token": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "次のページの token。無ければ null。位置は 100000 件目までで、それ以上は null になるので、条件を絞って問い合わせる。"
+                    }
+                  },
+                  "required": [
+                    "projects",
+                    "next_page_token"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "入力が不正",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API キーが無い・無効",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API キーに fudoki:read の権限が無い",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "見つからない",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "提供を止めている",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/projects/{project_id}": {
       "get": {
         "operationId": "get_project",

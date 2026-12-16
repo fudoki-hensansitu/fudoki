@@ -1,10 +1,13 @@
 import { z } from 'zod'
-import { Id, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
+import { Id, JurisdictionCode, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Project, ProjectYear } from './domain'
-import { getProjectResource, listProjectYears, PROJECT_YEAR_SEARCH, searchProjectYears } from './query'
+import { getProjectResource, listProjects, listProjectYears, PROJECT_YEAR_SEARCH, searchProjectYears } from './query'
 
 export const ProjectId = Id('事業の ID（project_id）')
+
+export const ProjectListInput = z.strictObject({ jurisdiction_code: JurisdictionCode, page_size: pageSize(), page_token: pageTokenOf('jurisdiction_code') })
+export const ProjectList = z.strictObject({ projects: z.array(Project).describe('project_id の順（並びに意味は無い）'), next_page_token: nextPageToken })
 
 export const ProjectYearListInput = z.strictObject({ project_id: ProjectId, page_size: pageSize(), page_token: pageTokenOf('project_id') })
 export const ProjectYearList = z.strictObject({ project_years: z.array(ProjectYear).describe('年度の順'), next_page_token: nextPageToken })
@@ -37,9 +40,22 @@ const getDescription =
   'Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with project_ids [this project_id]. ' +
   PROJECTS
 
+const listDescription =
+  'List the projects of one municipality (jurisdiction_code; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. ' +
+  'Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. ' +
+  PROJECTS
+
 const listYearsDescription = 'List the fiscal years of one project, in year order. ' + PROJECTS
 
 export const projectTools = {
+  list: {
+    name: 'list_projects',
+    title: 'List projects',
+    description: listDescription,
+    input: ProjectListInput,
+    output: ProjectList,
+    run: (ctx: Ctx, { jurisdiction_code, ...paging }: z.output<typeof ProjectListInput>) => listProjects(ctx, jurisdiction_code, paging),
+  },
   get: {
     name: 'get_project',
     title: 'Get project',
