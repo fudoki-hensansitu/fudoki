@@ -62,7 +62,7 @@ const listDescription =
   'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with the total and the amount per COFOG division. ' +
   'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. ' +
   'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
-  'When a wanted settlement year is not covered (for example, the municipality has not published its settlement document), do not treat it as zero; point the user to official statistics outside Fudoki: 市町村決算カード (総務省, https://www.soumu.go.jp/iken/zaisei/card.html) and 地方財政状況調査 市町村分 調査表 (e-Stat, https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755; the survey year is the year after the fiscal year). They are ordinary-account (普通会計) settlements at kan/kou level with no project rows, not comparable to Fudoki general-account totals. ' +
+  'When a wanted year is not covered, say so; do not treat it as zero. ' +
   'Use returned jurisdiction_code, fiscal_year, document_kind and account_name directly in search_expenditure_subjects and search_expenditure_details.'
 
 export const SUBJECT_SEARCH_EXAMPLE = {
