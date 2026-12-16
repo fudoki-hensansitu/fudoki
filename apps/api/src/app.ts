@@ -1,11 +1,11 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi'
 import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotocol/server'
 import { HTTPException } from 'hono/http-exception'
-import { cors } from 'hono/cors'
 import { routePath } from 'hono/route'
 import type { Context } from 'hono'
 import { clientName, sendApiCall } from './api-analytics'
-import { callerKey, exceededBody, freeTierHeaders, freeTierOf, jstDay, type Take } from './free-tier'
+import { apiKeyAuth, workerAuthDeps, type ApiUser, type AuthDeps } from './auth'
+import { callerKey, exceededBody, freeTierHeaders, freeTierOf, jstDay, type Caller, type Take } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
@@ -81,7 +81,9 @@ export const OPENAPI_CONFIG = {
 
 preloadSchemas()
 
-function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
+type ToolResultListener = (isError: boolean) => void
+
+function mcpServer(ctx: Ctx, apiOrigin: string, onToolResult?: ToolResultListener): McpServer {
   const server = new McpServer(
     {
       name: 'fudoki-api',
@@ -103,8 +105,10 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
         const suggestions = suggestionsFor(op.name, out, names)
         meta = { apiOrigin, jurisdictionNames: names, ...(suggestions.length > 0 ? { [SUGGESTIONS_META_KEY]: suggestions } : {}) }
       }
+      onToolResult?.(false)
       return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }
     } catch (e) {
+      onToolResult?.(true)
       if (!(e instanceof ApiError)) console.error(e)
       const body = e instanceof ApiError ? errorBody(e.code, e.message, e.field) : errorBody('INTERNAL', '内部エラー')
       return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] }
@@ -127,12 +131,12 @@ function mcpServer(ctx: Ctx, apiOrigin: string): McpServer {
   return server
 }
 
-export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrigin: string): Promise<Response> {
+export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrigin: string, onToolResult?: ToolResultListener): Promise<Response> {
   const json = (value: unknown, status: number) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } })
   if (Array.isArray(body)) return json(jsonRpcError(-32600, 'JSON-RPC の batch は受け付けません。要求を1つずつ送ってください'), 400)
   if ((body as { method?: unknown } | null)?.method === 'subscriptions/listen')
     return json({ ...jsonRpcError(-32601, 'subscriptions/listen は受け付けません'), id: (body as { id?: unknown }).id ?? null }, 400)
-  const handler = createMcpHandler(() => mcpServer(ctx, apiOrigin), {
+  const handler = createMcpHandler(() => mcpServer(ctx, apiOrigin, onToolResult), {
     legacy: 'stateless',
     responseMode: 'auto',
     maxRequestBodySize: MAX_BODY_BYTES,
@@ -149,9 +153,9 @@ function waitUntil(c: Context, promise: Promise<unknown>) {
   }
 }
 
-type RootEnv = AppEnv & { Bindings: Env }
+type RootEnv = AppEnv & { Bindings: Env; Variables: { user?: ApiUser; onToolResult?: ToolResultListener } }
 
-export function createApp() {
+export function createApp(authDeps: AuthDeps = workerAuthDeps) {
   const app = new OpenAPIHono<RootEnv>({ defaultHook: validationHook as never })
 
   app.use('*', async (c, next) => {
@@ -162,7 +166,7 @@ export function createApp() {
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST'], allowHeaders: ['Content-Type'], exposeHeaders: ['RateLimit', 'RateLimit-Policy', 'Retry-After'], maxAge: 86400 }))
+  app.use('/v1/*', apiKeyAuth(authDeps))
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
@@ -194,29 +198,36 @@ export function createApp() {
   app.use('*', async (c, next) => {
     const path = c.req.path
     const isMcp = path === '/mcp' && c.req.method === 'POST'
-    if (!isMcp && !path.startsWith('/v1/')) return next()
+    const user = c.get('user')
+    if (!isMcp && !(path.startsWith('/v1/') && user)) return next()
     const body = isMcp ? (c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null) : null
     const method = typeof body?.method === 'string' ? body.method : null
     const counted = !isMcp || method === 'tools/call'
     const now = Date.now()
-    const caller = callerKey(c.req.header('CF-Connecting-IP') ?? '')
+    const caller: Caller = !isMcp && user ? { kind: 'user', userId: user.userId, surface: 'rest' } : { kind: 'ip', key: callerKey(c.req.header('CF-Connecting-IP') ?? '') }
+    const tier = counted ? freeTierOf(c.env.FREE_TIER) : undefined
     let take: Take | undefined
-    if (counted) {
-      try {
-        take = await freeTierOf(c.env.FREE_TIER)?.take(caller)
-      } catch (e) {
-        console.error(e)
-      }
+    try {
+      take = await tier?.check(caller)
+    } catch (e) {
+      console.error(e)
+    }
+    let billed = false
+    const bill = () => {
+      billed = true
+      if (tier) waitUntil(c, tier.commit(caller).catch((e) => console.error(e)))
     }
     if (take && !take.ok) {
-      const limited = exceededBody(take, now)
+      const limited = exceededBody(take, now, caller)
       c.res = isMcp
         ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
         : c.json(limited, 429)
     } else {
+      if (isMcp && counted) c.set('onToolResult', (isError) => void (isError || bill()))
       await next()
+      if (!isMcp && c.res.status >= 200 && c.res.status < 300) bill()
     }
-    if (take) for (const [name, value] of Object.entries(freeTierHeaders(take, now))) c.res.headers.set(name, value)
+    if (take) for (const [name, value] of Object.entries(freeTierHeaders(billed || (isMcp && take.ok) ? { ...take, used: take.used + 1 } : take, now))) c.res.headers.set(name, value)
     const route = isMcp ? null : routePath(c, -1)
     const endpoint = isMcp
       ? method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid')
@@ -232,7 +243,7 @@ export function createApp() {
           client: clientName(body, c.req.header('User-Agent') ?? ''),
           exceeded: take?.ok === false,
           country: typeof country === 'string' ? country : undefined,
-          caller,
+          caller: caller.kind === 'user' ? caller.userId : caller.key,
           day: jstDay(now).day,
         },
         { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
@@ -275,7 +286,7 @@ export function createApp() {
   app.all('/mcp', async (c) => {
     if (c.req.method !== 'POST')
       return c.json(errorBody('METHOD_NOT_ALLOWED', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' })
-    return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), new URL(c.req.url).origin)
+    return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), new URL(c.req.url).origin, c.get('onToolResult'))
   })
 
   app.notFound((c) => c.json(errorBody('NOT_FOUND', '存在しないパスです'), 404))

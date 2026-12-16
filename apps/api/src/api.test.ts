@@ -1,15 +1,14 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import { createApp } from './app'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
 import { SYNCED_TABLES } from './shared/repository/columns'
-import { insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb } from './testing'
+import { insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
 let sqlite: Database
-const app = createApp()
+const app = authedApp()
 
 const id = (prefix: string) => prefix.padEnd(64, '0')
 const [K1, M1, M2, S1, OLD, K1I] = [id('a1'), id('b1'), id('b2'), id('c1'), id('d1'), id('a2')]
@@ -74,12 +73,12 @@ describe('crawler の除外', () => {
 })
 
 describe('ブラウザからの読み取り（CORS）', () => {
-  test('/v1/ の下は誰でも読め、資格情報は許さない。preflight は D1 を読まない', async () => {
-    sqlite.query('DROP TABLE control').run()
+  test('/v1/ の下も /mcp も CORS の header を返さない', async () => {
     const pre = await app.request(SEARCH, { method: 'OPTIONS', headers: { Origin: 'https://example.test', 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' } }, { DB: db })
-    expect(pre.status).toBe(204)
-    expect(pre.headers.get('Access-Control-Allow-Origin')).toBe('*')
-    expect(pre.headers.get('Access-Control-Allow-Credentials')).toBeNull()
+    expect(pre.headers.get('Access-Control-Allow-Origin')).toBeNull()
+    const res = await app.request('/v1/jurisdictions', { headers: { Origin: 'https://example.test' } }, { DB: db })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBeNull()
     expect((await get('/mcp')).headers.get('Access-Control-Allow-Origin')).toBeNull()
   })
 })

@@ -1,15 +1,14 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import { createApp } from './app'
 import type { Db } from './shared/repository/db'
 import { EvaluationOutput, SheetOutput, SheetSearchOutput, SheetCountOutput } from './evaluation/usecase'
 import { callWebOp } from './web-ops'
 import { ProjectOutput, ProjectSearchOutput } from './project/usecase'
-import { insertDetail, insertSubject, testAssemblyDb, testDb } from './testing'
+import { insertDetail, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
 let sqlite: Database
-const app = createApp()
+const app = authedApp()
 const H = (c: string) => c.repeat(64)
 const EV = H('e')
 const get = (path: string) => app.request(path, {}, { DB: db })

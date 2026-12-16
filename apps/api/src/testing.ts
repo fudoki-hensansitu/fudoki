@@ -1,4 +1,5 @@
 import { Database } from 'bun:sqlite'
+import { createApp } from './app'
 import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
@@ -110,4 +111,65 @@ export function insertCoverage(
   sqlite
     .query('INSERT INTO expenditure_origin_link (link_id, expenditure_id, origin_id) VALUES (?, ?, ?)')
     .run(JSON.stringify([id, full.origin_id]), id, full.origin_id)
+}
+
+export const TEST_API_KEY = 'sk_test_valid'
+export const TEST_USER_ID = 'user_test'
+export const TEST_SECRET = 'internal-secret'
+
+export function memoryCache() {
+  const store = new Map<string, string>()
+  return {
+    store,
+    match: async (req: Request) => (store.has(req.url) ? new Response(store.get(req.url)) : undefined),
+    put: async (req: Request, res: Response) => void store.set(req.url, await res.text()),
+  }
+}
+
+type StubKey = { user_id: string; organization_id: string; permissions: string[] }
+
+export function platformStub(keys: Record<string, StubKey> = {}) {
+  const calls: string[] = []
+  const all: Record<string, StubKey> = { [TEST_API_KEY]: { user_id: TEST_USER_ID, organization_id: 'org_test', permissions: ['fudoki:read'] }, ...keys }
+  const fetch = async (req: Request) => {
+    if (req.headers.get('x-internal-secret') !== TEST_SECRET) return new Response('', { status: 404 })
+    const { key } = (await req.json()) as { key: string }
+    calls.push(key)
+    const found = all[key]
+    return found ? Response.json(found) : Response.json({ error: 'invalid_key' }, { status: 401 })
+  }
+  return { fetch, calls }
+}
+
+export function limiter(limit = Infinity) {
+  const counts = new Map<string, number>()
+  return {
+    counts,
+    limit: async ({ key }: { key: string }) => {
+      const n = (counts.get(key) ?? 0) + 1
+      counts.set(key, n)
+      return { success: n <= limit }
+    },
+  }
+}
+
+export const authEnv = (platform = platformStub()) => ({
+  PLATFORM: platform,
+  PLATFORM_INTERNAL_SECRET: TEST_SECRET,
+  API_KEY_FAILURES: limiter(),
+  API_CALLER_LIMIT: limiter(),
+})
+
+export function authedApp() {
+  const cache = memoryCache()
+  const app = createApp({ cache: () => cache })
+  const withKey = (init: RequestInit = {}) => {
+    const headers = new Headers(init.headers)
+    if (!headers.has('authorization')) headers.set('authorization', `Bearer ${TEST_API_KEY}`)
+    return { ...init, headers }
+  }
+  return {
+    request: (path: string, init?: RequestInit, env: object = {}, executionCtx?: object) => app.request(path, withKey(init), { ...authEnv(), ...env }, executionCtx as never),
+    fetch: (req: Request, env: object = {}) => app.fetch(new Request(req, withKey({ headers: req.headers })), { ...authEnv(), ...env }),
+  }
 }

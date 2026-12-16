@@ -1,13 +1,12 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
-import { createApp } from './app'
 import type { Db } from './shared/repository/db'
-import { insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
+import { insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb, authedApp } from './testing'
 
 let db: Db
 let sqlite: Database
-const app = createApp()
+const app = authedApp()
 
 const get = (path: string) => app.request(path, {}, { DB: db })
 const list = async (query = '') => {

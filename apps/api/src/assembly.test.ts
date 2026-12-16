@@ -1,14 +1,13 @@
 import { beforeEach, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
-import { createApp } from './app'
 import { GetAssemblyMeetingOutput, ListAssemblyMeetingsOutput, ListAssemblyMembersOutput } from './assembly/usecase'
 import type { Db } from './shared/repository/db'
-import { testAssemblyDb, testDb } from './testing'
+import { testAssemblyDb, testDb, authedApp } from './testing'
 
 let db: Db
 let assembly: Db
 let sqlite: Database
-const app = createApp()
+const app = authedApp()
 const get = (path: string) => app.request(path, {}, { DB: db, ASSEMBLY_DB: assembly })
 const insert = (table: string, row: Record<string, string | number | null>) => {
   const keys = Object.keys(row)
