@@ -6210,7 +6210,7 @@
       "post": {
         "operationId": "search_evaluation_sheets",
         "summary": "評価シートを検索する",
-        "description": "Search evaluation sheets (事務事業評価). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to, and the project_ids input returns the sheets linked to any of the given projects (Fudoki's judgment); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "description": "Search evaluation sheets (事務事業評価). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). grade_label and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote grade_label and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
         "requestBody": {
           "required": true,
           "content": {
@@ -6364,6 +6364,9 @@
                       },
                       "settlement_cofog_code": {
                         "$ref": "#/components/schemas/StringCondition"
+                      },
+                      "project_id": {
+                        "$ref": "#/components/schemas/StringCondition"
                       }
                     },
                     "additionalProperties": false,
@@ -6400,17 +6403,6 @@
                     "maxLength": 512,
                     "pattern": "^[A-Za-z0-9_-]*$",
                     "description": "next_page_token from the previous response. Keep all input except page_size unchanged."
-                  },
-                  "project_ids": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 128
-                    },
-                    "minItems": 1,
-                    "maxItems": 200,
-                    "description": "Only sheets linked to any of these projects (project_id; up to 200)."
                   }
                 },
                 "required": [
@@ -6694,21 +6686,13 @@
                       },
                       "settlement_cofog_code": {
                         "$ref": "#/components/schemas/StringCondition"
+                      },
+                      "project_id": {
+                        "$ref": "#/components/schemas/StringCondition"
                       }
                     },
                     "additionalProperties": false,
                     "description": "Conditions per column, combined with AND."
-                  },
-                  "project_ids": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 128
-                    },
-                    "minItems": 1,
-                    "maxItems": 200,
-                    "description": "Only sheets linked to any of these projects (project_id; up to 200)."
                   }
                 },
                 "required": [
@@ -7001,7 +6985,7 @@
       "get": {
         "operationId": "get_project",
         "summary": "事業を取得する",
-        "description": "Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with project_ids [this project_id]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with where project_id eq [this project_id]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {

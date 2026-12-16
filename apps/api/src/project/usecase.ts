@@ -37,7 +37,7 @@ const searchDescription =
 
 const getDescription =
   'Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. ' +
-  'Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with project_ids [this project_id]. ' +
+  'Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with where project_id eq [this project_id]. ' +
   PROJECTS
 
 const listDescription =

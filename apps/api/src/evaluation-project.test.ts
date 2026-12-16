@@ -186,8 +186,18 @@ describe('事業', () => {
 
   test('直下の事業は親で検索し、評価シートはつなぎの表で引く', async () => {
     expect((await searchYears({ parent_project_id: { eq: [P] } }, { min: 2026, max: 2026 })).project_years.map((y) => y.project_id)).toEqual([CHILD])
-    const sheets = SheetSearchOutput.parse(await (await post('/v1/evaluation-sheets:search', { fiscal_year: { min: 2024, max: 2026 }, project_ids: [P] })).json())
-    expect(sheets.sheets.map((s) => [s.sheet_id, s.project_ids])).toEqual([[H('0'), [P]]])
+    const search = async (where: unknown) => SheetSearchOutput.parse(await (await post('/v1/evaluation-sheets:search', { fiscal_year: { min: 2024, max: 2026 }, where })).json()).sheets
+    const sheets = await search({ project_id: { eq: [P] } })
+    expect(sheets.map((s) => [s.sheet_id, s.project_ids])).toEqual([[H('0'), [P]]])
+    const all = (await search(undefined)).map((s) => s.sheet_id).sort()
+    const linked = (await search({ project_id: { is_null: false } })).map((s) => s.sheet_id)
+    expect(linked).toContain(H('0'))
+    expect((await search({ project_id: { not_eq: [P] } })).map((s) => s.sheet_id).sort()).toEqual(all.filter((id) => id !== H('0')))
+    expect([...(await search({ project_id: { is_null: true } })), ...(await search({ project_id: { is_null: false } }))].map((s) => s.sheet_id).sort()).toEqual(all)
+    expect((await search({ project_id: { prefix: P.slice(0, 8) } })).map((s) => s.sheet_id)).toContain(H('0'))
+    const counted = await count({ fiscal_year: { min: 2024, max: 2026 }, where: { project_id: { eq: [P] } } })
+    expect(counted.ok && (counted.value as SheetCountOutput).counts.reduce((n, c) => n + c.size, 0)).toBe(1)
+    expect((await post('/v1/evaluation-sheets:search', { fiscal_year: { min: 2024, max: 2026 }, project_ids: [P] })).status).toBe(400)
   })
 
   test('事業の年度と評価シートは、科目の COFOG で絞れる（科目の ID を並べずに済む）', async () => {

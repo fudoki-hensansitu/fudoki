@@ -125,7 +125,10 @@ const sortKeyOf = (t: FiscalTable): SortKey => {
 function searchShape(t: FiscalTable) {
   const whereSchema = z.strictObject(
     Object.fromEntries(
-      t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type, c.values).optional()])
+      [
+        ...t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type, c.values)] as const),
+        ...(t.links ?? []).map((l) => [l.name, stringCondition] as const),
+      ].map(([name, condition]) => [name, condition.optional()])
     )
   )
   return {
@@ -176,13 +179,9 @@ export function yearSearchInputFor(t: FiscalTable) {
   return z.strictObject(searchShape(t)).superRefine(checkSearch)
 }
 
-export function yearSearchInputWith<E extends z.ZodRawShape>(t: FiscalTable, extra: E) {
-  return z.strictObject({ ...searchShape(t), ...extra }).superRefine((v, ctx) => checkSearch(v as ShapeValue, ctx))
-}
-
-export function yearCountInputWith<E extends z.ZodRawShape>(t: FiscalTable, extra: E) {
+export function yearCountInputFor(t: FiscalTable) {
   const { order_by: _order, page_size: _size, page_token: _token, ...shape } = searchShape(t)
-  return z.strictObject({ ...shape, ...extra }).superRefine((v, ctx) => checkSearch(v as ShapeValue, ctx))
+  return z.strictObject(shape).superRefine(checkSearch)
 }
 
 export const INPUT_HELP =

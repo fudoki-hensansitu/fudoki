@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { Id, JurisdictionParent, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
 import { countSheets, EVALUATION_SHEET_SEARCH, listEvaluations, searchSheetResources } from './query'
-import { nextPageToken, pageSize, pageTokenOf, yearCountInputWith, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
+import { nextPageToken, pageSize, pageTokenOf, yearCountInputFor, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Evaluation, EvaluationOrigin, EvaluationSheet, Outlook } from './domain'
 import { getEvaluationRoot, getSheetResource, listSheets } from './repository'
 
@@ -10,17 +10,8 @@ const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引�
 export const EvaluationId = Id('事業評価の ID（list_evaluations の evaluation_id）')
 export const SheetId = Id('評価シートの ID（sheet_id）')
 
-export const MAX_PROJECT_IDS = 200
-const PROJECT_IDS = {
-  project_ids: z
-    .array(z.string().min(1).max(128))
-    .min(1)
-    .max(MAX_PROJECT_IDS)
-    .optional()
-    .describe(`Only sheets linked to any of these projects (project_id; up to ${MAX_PROJECT_IDS}).`),
-}
-export const SheetSearchInput = yearSearchInputWith(EVALUATION_SHEET_SEARCH, PROJECT_IDS)
-export const SheetCountInput = yearCountInputWith(EVALUATION_SHEET_SEARCH, PROJECT_IDS)
+export const SheetSearchInput = yearSearchInputFor(EVALUATION_SHEET_SEARCH)
+export const SheetCountInput = yearCountInputFor(EVALUATION_SHEET_SEARCH)
 export const SheetSearchOutput = z.strictObject({
   sheets: z.array(EvaluationSheet),
   next_page_token: nextPageToken,
@@ -54,7 +45,7 @@ const searchSheetsDescription =
   GRADES +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
   `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}. ` +
-  'Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to, and the project_ids input returns the sheets linked to any of the given projects (Fudoki\'s judgment); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet\'s printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet\'s own amounts and are never added to expenditure lines. ' +
+  'Narrow by jurisdiction_code when searching names. project_ids on each sheet are the projects it was linked to (Fudoki\'s judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet\'s printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet\'s own amounts and are never added to expenditure lines. ' +
   'Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).'
 
 const getEvaluationDescription = 'Return one project evaluation year of a municipality by evaluation_id, with its sources. Use list_evaluation_sheets for its sheets.'

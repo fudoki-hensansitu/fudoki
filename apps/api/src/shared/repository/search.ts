@@ -34,6 +34,12 @@ export function countBinds(
 
 export const globEscape = (text: string) => text.replace(/[*?[]/g, (m) => `[${m}]`)
 
+const globWithin = (column: string, pattern: string) => {
+  if (new TextEncoder().encode(pattern).length > MAX_GLOB_BYTES)
+    throw invalid(`${column} の prefix・suffix・contains は escape 後に ${MAX_GLOB_BYTES} バイト以内にしてください（* ? [ は 3 バイトになります）`)
+  return pattern
+}
+
 export const REQUIRED_COLUMNS = new Set(['document_kind', 'fiscal_year'])
 
 export function buildWhere(
@@ -53,13 +59,31 @@ export function buildWhere(
     parts.push(`"${column}" ${op} ?`)
     params.push(value)
   }
-  const glob = (column: string, pattern: string) => {
-    if (new TextEncoder().encode(pattern).length > MAX_GLOB_BYTES)
-      throw invalid(`${column} の prefix・suffix・contains は escape 後に ${MAX_GLOB_BYTES} バイト以内にしてください（* ? [ は 3 バイトになります）`)
-    bind(column, 'GLOB', pattern)
-  }
+  const glob = (column: string, pattern: string) => bind(column, 'GLOB', globWithin(column, pattern))
   for (const [column, cond] of Object.entries(where ?? {})) {
     if (cond === undefined) continue
+    const link = t.links?.find((l) => l.name === column)
+    if (link) {
+      const sub = (pred: string, negate: boolean) => parts.push(`"${link.key}" ${negate ? 'NOT IN' : 'IN'} (SELECT "${link.key}" FROM ${link.table}${pred ? ` WHERE ${pred}` : ''})`)
+      if (cond.is_null !== undefined) sub('', cond.is_null as boolean)
+      for (const [key, negate] of [['eq', false], ['not_eq', true]] as const) {
+        const values = cond[key] as string[] | undefined
+        if (values === undefined) continue
+        sub(`"${column}" IN (${values.map(() => '?').join(', ')})`, negate)
+        params.push(...values)
+      }
+      const patterns = [
+        cond.prefix === undefined ? null : `${globEscape(cond.prefix as string)}*`,
+        cond.suffix === undefined ? null : `*${globEscape(cond.suffix as string)}`,
+        cond.contains === undefined ? null : `*${globEscape(cond.contains as string)}*`,
+      ]
+      for (const pattern of patterns) {
+        if (pattern === null) continue
+        sub(`"${column}" GLOB ?`, false)
+        params.push(globWithin(column, pattern))
+      }
+      continue
+    }
     const type = t.types.get(column)
     if (type === undefined || REQUIRED_COLUMNS.has(column)) throw invalid(`where に使えない列です: ${column}`)
     const list = (key: 'eq' | 'not_eq', negate: boolean) => {

@@ -3,7 +3,6 @@ import { ANY_JURISDICTION, ApiError } from '../shared/domain'
 import { columnsOf, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx, ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import type { Condition } from '../shared/repository/search'
 import { Indicator, IndicatorValue, Outlook, toSheet, type Evaluation, type EvaluationSheet } from './domain'
 
 export const EVALUATION_TABLE = 'evaluation'
@@ -24,8 +23,6 @@ const projectsOf = (results: Record<string, unknown>[]) => {
   for (const r of results) out.set(r.sheet_id as string, [...(out.get(r.sheet_id as string) ?? []), r.project_id as string])
   return out
 }
-export const byProjects = (projectIds: string[] | undefined): Condition | undefined =>
-  projectIds ? { sql: `"sheet_id" IN (SELECT "sheet_id" FROM ${L} WHERE "project_id" IN (SELECT value FROM json_each(?)))`, params: [JSON.stringify(projectIds)] } : undefined
 
 const ORIGIN_FIELDS = ['origin_id', 'title', 'url', 'landing_url', 'sha256']
 

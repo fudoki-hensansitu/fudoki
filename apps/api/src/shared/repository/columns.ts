@@ -70,6 +70,12 @@ export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
 export const selectList = (columns: ColumnSpec[]) => columns.map((c) => `"${c.name}"`).join(', ')
 
 
+export interface LinkedColumn {
+  name: string
+  table: string
+  key: string
+}
+
 export interface FiscalTable {
   kind: 'subjects' | 'details' | 'revenue_subjects' | 'revenue_details' | 'evaluation_sheets' | 'project_years'
   table: string
@@ -78,6 +84,7 @@ export interface FiscalTable {
   columns: ColumnSpec[]
   types: ReadonlyMap<string, ColumnType>
   selectList: string
+  links?: LinkedColumn[]
 }
 
 export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTable => {
