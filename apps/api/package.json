@@ -20,7 +20,7 @@
     "cf": "catalog:",
     "@cloudflare/config": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/inspector": "2.18.0",
     "@types/bun": "catalog:",
     "oxlint": "catalog:",
