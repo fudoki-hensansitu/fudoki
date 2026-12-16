@@ -21,14 +21,14 @@ sidebar:
 | tool | 使いどころ |
 | --- | --- |
 | `list_jurisdictions`・`get_jurisdiction` | 自治体の名前・6桁のコード・都道府県を返す（一覧と、コードで1つ） |
-| `list_assembly_meetings`・`get_assembly_meeting`・`list_assembly_members` | 議会の会議録を返す。会議の一覧、会議と発言（印字のまま。問いと答弁の対応は持たない）、議員の名前。収録している自治体は一部 |
-| `list_expenditures` | 収録している歳出の資料（年度・資料区分・会計）と、その総額・分野の額を返す |
-| `search_expenditure_subjects` | 科目（款・項・目）を自治体・年度・段・COFOG などで絞って一覧する |
-| `search_expenditure_details` | 科目の下の内訳（事業・節）を分け方・所管課などで絞って一覧する |
-| `get_expenditure_line` | 科目か内訳を一つと、その直下（科目なら子の科目と内訳、内訳なら子）を返す。内訳は分け方（事業・節など）の順に並ぶ |
-| `list_revenues`・`search_revenue_subjects`・`search_revenue_details`・`get_revenue_line` | 歳入を返す。`list_revenues` は資料・会計ごとの総額と款と区分、`search_revenue_subjects` は款・項・目を歳出の科目と同じ形で、`get_revenue_line` は科目か内訳と、その直下を歳出の行の取得と同じ形で、`search_revenue_details` は目の下の節を歳出の内訳と同じ形で返す |
-| `list_evaluations`・`get_evaluation`・`get_evaluation_sheet`・`search_evaluation_sheets`・`count_evaluation_sheets` | 収録した事業評価の年度と、評価シート・指標、条件に当たるシートの方向性の区分ごとの数を返す（[事業評価と事業](/evaluations)） |
+| `list_expenditures`・`get_expenditure` | 収録している歳出（自治体・年度・資料区分・会計ごとに1つ）と、その総額・出典を返す。`list_expenditures` の `-` はすべての自治体 |
+| `list_expenditure_subjects`・`get_expenditure_subject` | 1つの歳出の科目（款・項・目）を印字の順に返す。段（`level`）や親の科目（`parent_subject_id`）で絞る |
+| `list_expenditure_details`・`get_expenditure_detail` | 1つの科目の下の内訳（事業・節）を、分け方・段の順に返す |
+| `search_expenditure_subjects`・`search_expenditure_details` | 科目・内訳を、自治体・年度・会計・款項目の名前・COFOG・所管課などで自治体をまたいで絞る |
+| `list_revenues`・`get_revenue`・`list_revenue_subjects`・`get_revenue_subject`・`list_revenue_details`・`get_revenue_detail`・`search_revenue_subjects`・`search_revenue_details` | 歳入を歳出と同じ形で返す。款には歳入の区分（`category`）が付く |
+| `list_evaluations`・`get_evaluation`・`list_evaluation_sheets`・`get_evaluation_sheet`・`search_evaluation_sheets`・`count_evaluation_sheets` | 収録した事業評価の年度と、評価シート・指標、条件に当たるシートの方向性の区分ごとの数を返す（[事業評価と事業](/evaluations)） |
 | `list_projects`・`get_project`・`list_project_years`・`search_project_years` | 予算書・決算書の事業を年度をまたいでつないだものを返す（[事業評価と事業](/evaluations)） |
+| `list_assembly_meetings`・`get_assembly_meeting`・`list_assembly_speeches`・`list_assembly_members`・`get_assembly_member` | 議会の会議録を返す。会議の一覧、会議、発言（印字のまま。問いと答弁の対応は持たない）、議員。収録している自治体は一部 |
 
 ## 使えないことと上限
 

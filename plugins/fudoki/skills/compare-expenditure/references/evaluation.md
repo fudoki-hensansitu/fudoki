@@ -5,18 +5,21 @@
 ## tool
 
 - `list_evaluations`: 自治体ごとの事業評価の年度（`evaluation_id`・`fiscal_year`）を返す。収録の有無と ID はここで確かめる。自治体コードは `list_jurisdictions` で引く。
-- `get_evaluation`: 1つの自治体・年度の事業評価と、評価シートの一覧（`next_page_token` でページ送り）。
+- `get_evaluation`: 1つの自治体・年度の事業評価と、その出典。
+- `list_evaluation_sheets`: 事業評価の評価シートの一覧（冊・頁の順、`next_page_token` でページ送り）。
 - `get_evaluation_sheet`: 評価シート1枚と、その指標・指標の値。
 - `search_evaluation_sheets`: 評価シートを年度（5年以内）・自治体・事業名・評価などで絞る。
-- `search_projects`: 予算書・決算書の事業を年度をまたいでつないだ事業の年度を、年度・自治体・名前などで絞る（予算書・決算書に事業の内訳がある自治体）。新しく始めた・やめた事業は事業の `first_year`・`last_year`（`*_kind` が `confirmed` のもの）で分かる。
-- `get_project`: 事業1つの年度ごとの当初予算額・支出済額。直下の事業は `search_projects` の `parent_project_id` で引く。
+- `count_evaluation_sheets`: `search_evaluation_sheets` と同じ条件で、当たるシートを方向性の区分ごとに数える。
+- `list_projects`・`get_project`: 予算書・決算書の事業を年度をまたいでつないだ事業（予算書・決算書に事業の内訳がある自治体）。新しく始めた・やめた事業は `first_year`・`last_year`（`kind` が `confirmed` のもの）で分かる。
+- `list_project_years`: 事業1つの年度ごとの当初予算・決算の行（`initial`・`settlement` の `detail_id`・`subject_id`・`amount_yen`）。
+- `search_project_years`: 事業の年度を、年度・自治体・名前・款項目などで絞る。直下の事業は `where` の `parent_project_id` で引く。
 
 `fiscal_year` は西暦の整数。事業評価では評価された実績の年度。
 
 ## 手順
 
 1. `list_jurisdictions` で自治体コード（6桁）を引き、`list_evaluations` で収録している事業評価の年度を確かめる。無ければ収録していないと答える（出典に無いとは言えない）。
-2. 事業名が分かれば `search_evaluation_sheets` の `where` で絞る（`contains` など）。一覧が要るなら `get_evaluation`。
+2. 事業名が分かれば `search_evaluation_sheets` の `where` で絞る（`contains` など）。一覧が要るなら `list_evaluation_sheets`。
 3. 事業の推移と評価を合わせて問われたら、評価シートは `search_evaluation_sheets` の `where` に `project_id: { eq: [事業ID] }` を渡して引く（シートの `project_ids` がつながった事業）。
 4. 指標や実績を問われたら `get_evaluation_sheet` で指標の値まで取る。前年度の列を対象年度として読まない。確かめられない値は推測せず不明とする。
 5. 表に無い詳細（目的の文など）は、行の `origin_id` と `page`（PDF の物理頁）が指す出典の頁を読んで確かめる。出典は応答の `origins` にある。

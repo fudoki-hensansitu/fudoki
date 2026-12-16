@@ -19,13 +19,15 @@ sidebar:
     ```bash
     curl 'https://api.fudoki.dev/v1/jurisdictions?name=%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82' \
       -H "Authorization: Bearer $FUDOKI_API_KEY"
+    curl 'https://api.fudoki.dev/v1/jurisdictions/132039/expenditures' \
+      -H "Authorization: Bearer $FUDOKI_API_KEY"
     ```
 
-    `name`（部分一致。例は「武蔵野市」）か `code`（6 桁か 5 桁）で絞ると、6 桁の自治体コードと、収録している年度・資料区分・会計、事業評価の年度が返ります。検索の `jurisdiction_code` は 6 桁だけを受け付けるので、ここで引いたコードを使います。
+    `name`（部分一致。例は「武蔵野市」）か `code`（6 桁か 5 桁）で絞ると、6 桁の自治体コードが返ります。自治体の下の `expenditures` は、収録している歳出（年度・資料区分・会計ごとに 1 つ）と総額・出典を返します。`-` を自治体コードの代わりに置くと、すべての自治体の歳出を返します。
   </Step>
   <Step title="科目を検索する">
     ```bash
-    curl -X POST 'https://api.fudoki.dev/v1/expenditures/subjects:search' \
+    curl -X POST 'https://api.fudoki.dev/v1/expenditure-subjects:search' \
       -H "Authorization: Bearer $FUDOKI_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
@@ -37,15 +39,15 @@ sidebar:
       }'
     ```
 
-    `document_kind`（`settlement` は決算、`initial` は当初予算）と `fiscal_year`（西暦、5 年以内）が必須です。款・項・目は科目（`subjects:search`）、その下の事業・節は内訳（`POST /v1/expenditures/details:search`）を同じ形で検索します。列の意味と金額を足すときの条件は、[API リファレンス](/reference)の各操作の説明と schema にあります。
+    `document_kind`（`settlement` は決算、`initial` は当初予算）と `fiscal_year`（西暦、5 年以内）が必須です。款・項・目は科目（`expenditure-subjects:search`）、その下の事業・節は内訳（`POST /v1/expenditure-details:search`）を同じ形で検索します。`where` では、自治体・会計・款・項・目の名前など、科目が属する歳出や親の値でも絞れます。列の意味と金額を足すときの条件は、[API リファレンス](/reference)の各操作の説明と schema にあります。
   </Step>
   <Step title="内訳を辿る">
     ```bash
-    curl 'https://api.fudoki.dev/v1/expenditures/lines/<subject_id>' \
+    curl 'https://api.fudoki.dev/v1/expenditure-subjects/<subject_id>/details?breakdown=project&depth=1' \
       -H "Authorization: Bearer $FUDOKI_API_KEY"
     ```
 
-    科目と、子の科目、直下の内訳を返します。内訳は分け方（`breakdown`：`project` 事業・`setsu` 節・`other` その他）の順に1つの配列で並び、分け方の違う内訳は足しません。内訳の子も同じ `GET /v1/expenditures/lines/<detail_id>` で辿ります。印字の位置は `locations` に入ります。
+    科目の直下の内訳を返します。分け方（`breakdown`：`project` 事業・`setsu` 節・`other` その他）の違う内訳は足しません。内訳の子は `parent_detail_id` で、子の科目は `GET /v1/expenditures/<expenditure_id>/subjects?parent_subject_id=<subject_id>` で辿ります。科目・内訳は自分の値と親の ID だけを持つので、自治体・年度・会計は `GET /v1/expenditures/<expenditure_id>` から引きます。印字の位置は各行の `location` に入ります。
   </Step>
 </Steps>
 
@@ -65,11 +67,11 @@ sidebar:
 
 ## 続きのページを取る
 
-応答の `next_page_token` が null でなければ、次の要求に `page_token` として渡します（科目・内訳の取得と自治体の一覧では query に付けます）。`page_size` の上限は 1000（既定 100）、自治体の一覧は 100（既定 20）。上限を超えた値は 400 にせず上限に丸めます。100,000 件目より先の `page_token` は INVALID_ARGUMENT（400）を返すので、条件を絞ってください。
+応答の `next_page_token` が null でなければ、次の要求に `page_token` として渡します（GET の一覧では query に付けます）。`page_size` の上限は 1000（既定 100）、自治体の一覧は 100（既定 20）。上限を超えた値は 400 にせず上限に丸めます。100,000 件目より先の `page_token` は INVALID_ARGUMENT（400）を返すので、条件を絞ってください。
 
 ## 出典を確かめる
 
-応答の `origins` に、行の `origin_id` が指す出典（資料名・公開 URL・形式・SHA-256）が入ります。1 つの自治体（`GET /v1/jurisdictions/{jurisdiction_code}`）は会計ごとの出典も返します。
+検索の応答の `origins` と、歳出・歳入（`GET /v1/expenditures/{expenditure_id}`・`GET /v1/revenues/{revenue_id}`）の `origins` に、行の `origin_id` が指す出典（資料名・公開 URL・形式・SHA-256）が入ります。
 
 ## エラーに対処する
 

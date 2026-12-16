@@ -3,7 +3,7 @@ import { tools } from './src/tools'
 const VERSION = '0.9.0'
 
 const RELEASE_NOTES = [
-  '0.9.0: 自治体の下の一覧（list_expenditures・list_revenues・list_evaluations・list_assembly_meetings・list_assembly_members）は jurisdiction_code が必須になり、歳出・歳入・事業評価は - で自治体をまたぐ。自治体の事業を一覧する list_projects を足した。order_by の列は検索ごとの名前つきの enum にした。count_evaluation_sheets は order_by・page_size・page_token を受けない。評価シートの事業の絞り込みは where の project_id（project_ids は外した）。科目・内訳・評価シート・事業の年度は自分の値と親の ID（expenditure_id・revenue_id・subject_id・evaluation_id・project_id）だけを返し、親から決まる自治体・年度・資料区分・会計・款・項・目は返さない（検索の where では今までどおり絞り込める）。評価シートの部は bureau、課は department、評価の区分の印字は printed_grade、予算科目の事業は budget_subject.project_name。',
+  '0.9.0: 自治体の下の一覧（list_expenditures・list_revenues・list_evaluations・list_assembly_meetings・list_assembly_members）は jurisdiction_code が必須になり、歳出・歳入・事業評価は - で自治体をまたぐ。自治体の事業を一覧する list_projects を足した。order_by の列は検索ごとの名前つきの enum にした。count_evaluation_sheets は order_by・page_size・page_token を受けない。評価シートの事業の絞り込みは where の project_id（project_ids は外した）。科目・内訳・評価シート・事業の年度は自分の値と親の ID（expenditure_id・revenue_id・subject_id・evaluation_id・project_id）だけを返し、親から決まる自治体・年度・資料区分・会計・款・項・目は返さない（検索の where では今までどおり絞り込める）。評価シートの部は bureau、課は department、評価の区分の印字は printed_grade、予算科目の事業は budget_subject.project_name。行の取得（get_expenditure_line・get_revenue_line）を外し、科目・内訳は get_expenditure_subject・get_expenditure_detail で1つ、list_expenditure_subjects・list_expenditure_details で親の下を引く。get_evaluation は評価シートを返さず、list_evaluation_sheets で引く。印字の位置は各行の location。compare-expenditure の skill をこの形に書き直した。',
   '0.8.0: 値を英字のコードにした（科目の level は kan・kou・moku、内訳の breakdown は project・setsu・other、cofog_status の out_of_scope、歳入の区分、評価の outlook は code と grade だけ）。get_revenue を list_revenues にし、get_jurisdiction と count_evaluation_sheets を足した。行の取得の内訳（details）は配列、印字の位置は name・amount の入れ子、会議録の発言は page_token で頁を送る。',
   '0.7.0: 説明を MCP の tool から組み立てるようにした。歳入と議会の会議録・議員の tool を説明に足し、外した予算案の施策の記述を消した。',
   '0.6.0: 予算案のプレス発表の施策のtool（get_budget_proposal・search_budget_measures）を外した。新しく始めた・やめた事業は get_project・search_projects の始めた年度・終えた年度で引く。評価シートは project_ids で事業につながる。',
@@ -62,21 +62,21 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
     prompt: '中野区の2025年度決算、一般会計の目を、金額の大きい順に3件見せて。',
     tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
     expected_behavior:
-      'search_expenditure_subjects で document_kind=settlement、fiscal_year=min/max 2025、jurisdiction_code=131148、account_name=一般会計、level=目に絞り、amount_yen降順で3件。円単位と出典を示す。',
+      'search_expenditure_subjects で document_kind=settlement、fiscal_year=min/max 2025、jurisdiction_code=131148、account_name=一般会計、level=mokuに絞り、amount_yen降順で3件。円単位と出典を示す。',
   },
   {
     description: '明細の内訳と出典確認。公開データのみ、認証不要。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
     prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
     tools_triggered: 'search_expenditure_subjects, list_expenditure_details, get_expenditure',
     expected_behavior:
-      'document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=目、amount_yen降順で1件を検索し、返されたsubject_idで内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL（get_expenditure の origins）、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
+      'document_kind=settlement、fiscal_year=2025、jurisdiction_code=131148、account_name=一般会計、level=moku、amount_yen降順で1件を検索し、返されたsubject_idで内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。origin_idに対応する資料名・URL（get_expenditure の origins）、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
   },
   {
     description: 'COFOG分類の集計。検索上限に達したら総額を断言しない。',
     prompt: '中野区の2025年度決算一般会計について、COFOGの社会保護（10）の目を集計し、暫定分類と分類できない項目の扱いも説明して。',
     tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
     expected_behavior:
-      '同じ自治体・年度・資料区分・会計の目（level=目）に限定し、cofog_code prefix=10で検索する。next_page_tokenを辿り、分類状態と欠損を示す。全件取得できなければ取得分の小計と明記する。',
+      '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、cofog_code prefix=10で検索する。next_page_tokenを辿り、分類状態と欠損を示す。全件取得できなければ取得分の小計と明記する。',
   },
   {
     description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、認証不要。',
