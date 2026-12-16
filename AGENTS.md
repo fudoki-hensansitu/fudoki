@@ -42,7 +42,7 @@ _Avoid_: fudoki、fudoki（風土記）、fudoki API プラットフォーム、
 **補正後の予算（adjusted）**:
 補正や流用・充用などを反映した予算現額。補正による増減額だけを表すものではない。
 
-**補正後の予算（流用・充用前）（adjusted-before-transfer）**:
+**補正後の予算（流用・充用前）（adjusted_before_transfer）**:
 補正を反映し、流用・充用を反映する前の予算額。
 
 **決算・執行実績（executed）**:
