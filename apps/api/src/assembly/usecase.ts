@@ -84,7 +84,7 @@ export const assemblyTools = {
     title: 'Council meeting',
     description:
       'Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
-      'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
+      'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
       'For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.',
     input: GetAssemblyMeetingInput,
     output: GetAssemblyMeetingOutput,

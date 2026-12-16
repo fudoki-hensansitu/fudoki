@@ -282,6 +282,35 @@
               "kind": {
                 "type": "string",
                 "enum": [
+                  "chair"
+                ],
+                "description": "議長や委員長などの進行（議員がする）"
+              },
+              "label": {
+                "type": "string",
+                "description": "会議録の「○」の後ろの印字のまま。"
+              },
+              "member_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "member_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
                   "official"
                 ],
                 "description": "執行機関の側"
@@ -307,27 +336,6 @@
               "label",
               "role",
               "name"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "kind": {
-                "type": "string",
-                "enum": [
-                  "chair"
-                ],
-                "description": "議長や委員長などの進行"
-              },
-              "label": {
-                "type": "string",
-                "description": "会議録の「○」の後ろの印字のまま。"
-              }
-            },
-            "required": [
-              "kind",
-              "label"
             ],
             "additionalProperties": false
           },
@@ -382,7 +390,7 @@
           "given"
         ],
         "additionalProperties": false,
-        "description": "議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。"
+        "description": "議員。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。"
       },
       "Expenditure": {
         "type": "object",
@@ -717,7 +725,7 @@
         "additionalProperties": false,
         "description": "歳出の科目（款・項・目）。"
       },
-      "ExpenditureOriginRow": {
+      "FiscalOrigin": {
         "type": "object",
         "properties": {
           "origin_id": {
@@ -2245,16 +2253,6 @@
           "steering"
         ],
         "description": "会議の種類。plenary 本会議・budget 予算特別委員会・settlement 決算特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会"
-      },
-      "SpeakerKind": {
-        "type": "string",
-        "enum": [
-          "member",
-          "chair",
-          "official",
-          "other"
-        ],
-        "description": "話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外"
       }
     },
     "parameters": {}
@@ -2685,7 +2683,7 @@
       "get": {
         "operationId": "get_assembly_meeting",
         "summary": "議会の会議を発言まで取得する",
-        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.",
+        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member_id points to the member in list_assembly_members, only when the minutes settle who it is. For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.",
         "parameters": [
           {
             "schema": {
@@ -3442,7 +3440,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が指す出典。行の origin_id から引く。"
                     }
@@ -3861,7 +3859,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が指す出典。行の origin_id から引く。"
                     }
@@ -4453,7 +4451,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が指す出典。行の origin_id から引く。"
                     }
@@ -6060,7 +6058,7 @@
     "/v1/projects/{project_id}": {
       "get": {
         "operationId": "get_project",
-        "summary": "事業を年度と評価シートまで取得する",
+        "summary": "事業を年度ごとの行まで取得する",
         "description": "Return one project by project_id and its years. Child projects are not included: find them with search_projects (where parent_project_id eq [this project_id]). Evaluation sheets are not included: find them with search_evaluation_sheets (project_ids [this project_id]). first_year_kind before_coverage means the previous year is not covered, so the project may be older; last_year_kind latest means it is in the latest covered year, unknown means the next year is not covered. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial_expenditure_detail_id, budget_yen) and the settlement line (settlement_expenditure_detail_id, settled_yen) of that year, either may be null. Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together; open the lines with get_expenditure_line for sources. ",
         "parameters": [
           {
@@ -6794,7 +6792,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が指す出典。行の origin_id から引く。"
                     }
@@ -7157,7 +7155,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が指す出典。行の origin_id から引く。"
                     }
@@ -7673,7 +7671,7 @@
                     "origins": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ExpenditureOriginRow"
+                        "$ref": "#/components/schemas/FiscalOrigin"
                       },
                       "description": "結果の行が印字された出典。"
                     }

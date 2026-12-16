@@ -29,7 +29,6 @@ export const Grade = named('Grade', GRADES, '今後の方向性を4つにまと�
 export const FirstYearKind = named('FirstYearKind', ['confirmed', 'before_coverage'], '事業の最初の年度の確かさ。confirmed 前の年度の資料があり、そこに無かった・before_coverage 前の年度の資料が無く、それより前は分からない')
 export const LastYearKind = named('LastYearKind', ['confirmed', 'latest', 'unknown'], '事業の最後の年度の確かさ。confirmed 次の年度の資料があり、そこに無かった・latest 収録の最新の年度にある・unknown 次の年度の資料がその会計に無い')
 export const MeetingKind = named('MeetingKind', ['plenary', 'budget', 'settlement', 'committee', 'special', 'steering'], '会議の種類。plenary 本会議・budget 予算特別委員会・settlement 決算特別委員会・committee 常任委員会・special その他の特別委員会・steering 議会運営委員会')
-export const SpeakerKind = named('SpeakerKind', ['member', 'chair', 'official', 'other'], '話し手の種類。member 議員・chair 議長や委員長などの進行・official 執行機関の側・other それ以外')
 
 export const namedEnums = () => NAMED_ENUMS
 

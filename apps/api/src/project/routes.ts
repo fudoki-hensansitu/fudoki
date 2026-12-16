@@ -6,7 +6,7 @@ const getRoute = createRoute({
   method: 'get',
   path: '/v1/projects/{project_id}',
   operationId: t.get.name,
-  summary: '事業を年度と評価シートまで取得する',
+  summary: '事業を年度ごとの行まで取得する',
   description: t.get.description,
   request: { params: z.strictObject({ project_id: ProjectId }) },
   responses: { ...ok(ProjectOutput), ...getErrors },

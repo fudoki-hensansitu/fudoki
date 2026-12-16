@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { described } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import { MeetingKind, SpeakerKind } from '../shared/domain'
+import { MeetingKind } from '../shared/domain'
 
 export const MEETING_TABLE = 'assembly_meeting'
 export const SPEECH_TABLE = 'assembly_speech'
@@ -33,7 +33,7 @@ export const SpeechRow = z.strictObject(
   described(SPEECH_TABLE, {
     seq: z.int(),
     speaker_label: z.string(),
-    speaker_kind: SpeakerKind,
+    speaker_kind: z.enum(['member', 'chair', 'official', 'other']),
     speaker_role: z.string().nullable(),
     speaker_name: z.string().nullable(),
     member_name: z.string().nullable(),
@@ -43,21 +43,18 @@ export const SpeechRow = z.strictObject(
 type SpeechRow = z.infer<typeof SpeechRow>
 
 const label = z.string().describe('会議録の「○」の後ろの印字のまま。')
+const member_id = MemberId.nullable().describe('話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。')
 
 export const Speaker = z
   .discriminatedUnion('kind', [
-    z.strictObject({
-      kind: z.literal('member').describe('議員'),
-      label,
-      member_id: MemberId.nullable().describe('話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。'),
-    }),
+    z.strictObject({ kind: z.literal('member').describe('議員'), label, member_id }),
+    z.strictObject({ kind: z.literal('chair').describe('議長や委員長などの進行（議員がする）'), label, member_id }),
     z.strictObject({
       kind: z.literal('official').describe('執行機関の側'),
       label,
       role: z.string().describe('役職（「区長」「財政課長」）。印字から分ける。'),
       name: z.string().nullable().describe('名前（印字のまま。姓だけのことがある）。印字に名前が無ければ NULL。'),
     }),
-    z.strictObject({ kind: z.literal('chair').describe('議長や委員長などの進行'), label }),
     z.strictObject({ kind: z.literal('other').describe('それ以外'), label }),
   ])
   .meta({ id: 'AssemblySpeaker', description: '発言の話し手。kind で持つ項目が変わる。' })
@@ -80,7 +77,7 @@ type SpeechRead = Omit<SpeechRow, 'member_name'> & { member_id: string | null }
 
 function speakerOf(r: SpeechRead): Speaker {
   const label = r.speaker_label
-  if (r.speaker_kind === 'member') return { kind: 'member', label, member_id: r.member_id }
+  if (r.speaker_kind === 'member' || r.speaker_kind === 'chair') return { kind: r.speaker_kind, label, member_id: r.member_id }
   if (r.speaker_kind === 'official') {
     if (r.speaker_role === null) throw new Error(`執行機関の側の発言に役職が無い: ${label}`)
     return { kind: 'official', label, role: r.speaker_role, name: r.speaker_name }
@@ -92,7 +89,7 @@ const speechOf = (r: SpeechRead): PublicSpeech => ({ seq: r.seq, speaker: speake
 
 export const MemberRow = z
   .strictObject({ member_id: MemberId, ...described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }) })
-  .meta({ id: 'AssemblyMember', description: '議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。' })
+  .meta({ id: 'AssemblyMember', description: '議員。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。' })
 export type MemberRow = z.infer<typeof MemberRow>
 
 export interface MeetingFilter {
