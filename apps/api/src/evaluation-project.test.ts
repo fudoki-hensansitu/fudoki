@@ -97,6 +97,7 @@ describe('事業評価の数（count_evaluation_sheets）', () => {
     const rest = SheetCountOutput.parse(await (await post('/v1/evaluation-sheets:count', { fiscal_year: year, where: { jurisdiction_code: { eq: ['131091'] } } })).json())
     expect(rest.counts.map((c) => c.size)).toEqual([1, 1, 1, 1])
     expect((await post('/v1/evaluation-sheets:count', { where: {} })).status).toBe(400)
+    expect(await count({ fiscal_year: year, page_size: 10 })).toMatchObject({ ok: false, status: 400 })
   })
 })
 

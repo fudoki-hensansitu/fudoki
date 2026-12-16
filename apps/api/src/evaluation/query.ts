@@ -23,7 +23,9 @@ export const EVALUATION_SHEET_SEARCH: FiscalTable = (() => {
 
 export type SheetSearch = SearchQuery & { project_ids?: string[] }
 
-export async function countSheets(ctx: Ctx, input: SheetSearch): Promise<SheetCountResult> {
+export type SheetCount = Pick<SearchQuery, 'fiscal_year' | 'where'> & { project_ids?: string[] }
+
+export async function countSheets(ctx: Ctx, input: SheetCount): Promise<SheetCountResult> {
   const T = EVALUATION_SHEET_SEARCH
   const where = withExtra(buildWhere(T, undefined, input.fiscal_year, input.where as never), byProjects(input.project_ids))
   const r = await ctx.db

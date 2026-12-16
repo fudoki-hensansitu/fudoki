@@ -1,7 +1,7 @@
 import { createRoute, z } from '@hono/zod-openapi'
 import { getErrors, ok, postErrors, queryPageSize, routes } from '../shared/http'
 import { pageTokenOf } from '../shared/usecase'
-import { EvaluationId, SHEET_SEARCH_EXAMPLE, SheetId, evaluationTools as t } from './usecase'
+import { EvaluationId, SHEET_COUNT_EXAMPLE, SHEET_SEARCH_EXAMPLE, SheetId, evaluationTools as t } from './usecase'
 
 const listRoute = createRoute({
   method: 'get',
@@ -65,7 +65,7 @@ const countSheetsRoute = createRoute({
   operationId: t.countSheets.name,
   summary: '評価シートを方向性の区分ごとに数える',
   description: t.countSheets.description,
-  request: { body: { required: true, content: { 'application/json': { schema: t.countSheets.input, example: SHEET_SEARCH_EXAMPLE } } } },
+  request: { body: { required: true, content: { 'application/json': { schema: t.countSheets.input, example: SHEET_COUNT_EXAMPLE } } } },
   responses: { ...ok(t.countSheets.output), ...postErrors },
 })
 

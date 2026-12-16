@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { Id, JurisdictionParent, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS } from '../shared/domain'
 import { countSheets, EVALUATION_SHEET_SEARCH, listEvaluations, searchSheetResources } from './query'
-import { nextPageToken, pageSize, pageTokenOf, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
+import { nextPageToken, pageSize, pageTokenOf, yearCountInputWith, yearSearchInputWith, type Ctx, type Tool } from '../shared/usecase'
 import { Evaluation, EvaluationOrigin, EvaluationSheet, Outlook } from './domain'
 import { getEvaluationRoot, getSheetResource, listSheets } from './repository'
 
@@ -11,14 +11,16 @@ export const EvaluationId = Id('事業評価の ID（list_evaluations の evalua
 export const SheetId = Id('評価シートの ID（sheet_id）')
 
 export const MAX_PROJECT_IDS = 200
-export const SheetSearchInput = yearSearchInputWith(EVALUATION_SHEET_SEARCH, {
+const PROJECT_IDS = {
   project_ids: z
     .array(z.string().min(1).max(128))
     .min(1)
     .max(MAX_PROJECT_IDS)
     .optional()
     .describe(`Only sheets linked to any of these projects (project_id; up to ${MAX_PROJECT_IDS}).`),
-})
+}
+export const SheetSearchInput = yearSearchInputWith(EVALUATION_SHEET_SEARCH, PROJECT_IDS)
+export const SheetCountInput = yearCountInputWith(EVALUATION_SHEET_SEARCH, PROJECT_IDS)
 export const SheetSearchOutput = z.strictObject({
   sheets: z.array(EvaluationSheet),
   next_page_token: nextPageToken,
@@ -36,6 +38,11 @@ export const SHEET_SEARCH_EXAMPLE = {
   where: { jurisdiction_code: { eq: ['131091'] }, name: { contains: '子ども' } },
   order_by: [{ column: 'settled_yen', desc: true }],
   page_size: 50,
+}
+
+export const SHEET_COUNT_EXAMPLE = {
+  fiscal_year: { min: 2024, max: 2024 },
+  where: { jurisdiction_code: { eq: ['131091'] }, name: { contains: '子ども' } },
 }
 
 const GRADES =
@@ -75,8 +82,8 @@ const LIST_EVALUATIONS_DESCRIPTION =
   'jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or "-" for every municipality; an unknown municipality is NOT_FOUND. Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.'
 
 const COUNT_SHEETS_DESCRIPTION =
-  'Count evaluation sheets matching the same input as search_evaluation_sheets. Rows are grouped by direction_code; each row\'s outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. ' +
-  'Use it for "how many projects were judged to end or be reviewed" style questions instead of paging through search results. page_size, page_token and order_by are ignored.'
+  'Count evaluation sheets matching the same fiscal_year and where as search_evaluation_sheets. Rows are grouped by direction_code; each row\'s outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. ' +
+  'Use it for "how many projects were judged to end or be reviewed" style questions instead of paging through search results.'
 
 export const evaluationTools = {
   list: {
@@ -123,8 +130,8 @@ export const evaluationTools = {
     name: 'count_evaluation_sheets',
     title: 'Count evaluation sheets',
     description: COUNT_SHEETS_DESCRIPTION,
-    input: SheetSearchInput,
+    input: SheetCountInput,
     output: SheetCountOutput,
-    run: (ctx: Ctx, input: z.output<typeof SheetSearchInput>) => countSheets(ctx, input),
+    run: (ctx: Ctx, input: z.output<typeof SheetCountInput>) => countSheets(ctx, input),
   },
 } satisfies Record<string, Tool>

@@ -180,6 +180,11 @@ export function yearSearchInputWith<E extends z.ZodRawShape>(t: FiscalTable, ext
   return z.strictObject({ ...searchShape(t), ...extra }).superRefine((v, ctx) => checkSearch(v as ShapeValue, ctx))
 }
 
+export function yearCountInputWith<E extends z.ZodRawShape>(t: FiscalTable, extra: E) {
+  const { order_by: _order, page_size: _size, page_token: _token, ...shape } = searchShape(t)
+  return z.strictObject({ ...shape, ...extra }).superRefine((v, ctx) => checkSearch(v as ShapeValue, ctx))
+}
+
 export const INPUT_HELP =
   `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
   `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +

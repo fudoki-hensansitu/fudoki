@@ -6547,7 +6547,7 @@
       "post": {
         "operationId": "count_evaluation_sheets",
         "summary": "評価シートを方向性の区分ごとに数える",
-        "description": "Count evaluation sheets matching the same input as search_evaluation_sheets. Rows are grouped by direction_code; each row's outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. Use it for \"how many projects were judged to end or be reviewed\" style questions instead of paging through search results. page_size, page_token and order_by are ignored.",
+        "description": "Count evaluation sheets matching the same fiscal_year and where as search_evaluation_sheets. Rows are grouped by direction_code; each row's outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. Use it for \"how many projects were judged to end or be reviewed\" style questions instead of paging through search results.",
         "requestBody": {
           "required": true,
           "content": {
@@ -6566,14 +6566,7 @@
                   "name": {
                     "contains": "子ども"
                   }
-                },
-                "order_by": [
-                  {
-                    "column": "settled_yen",
-                    "desc": true
-                  }
-                ],
-                "page_size": 50
+                }
               },
               "schema": {
                 "type": "object",
@@ -6705,38 +6698,6 @@
                     },
                     "additionalProperties": false,
                     "description": "Conditions per column, combined with AND."
-                  },
-                  "order_by": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "column": {
-                          "$ref": "#/components/schemas/EvaluationSheetSortKey"
-                        },
-                        "desc": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "column"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "maxItems": 5,
-                    "description": "Sort order; sheet_id is appended as a tie breaker."
-                  },
-                  "page_size": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "default": 100,
-                    "description": "Number of results per page (default 100). Values above 1000 are treated as 1000."
-                  },
-                  "page_token": {
-                    "type": "string",
-                    "maxLength": 512,
-                    "pattern": "^[A-Za-z0-9_-]*$",
-                    "description": "next_page_token from the previous response. Keep all input except page_size unchanged."
                   },
                   "project_ids": {
                     "type": "array",
