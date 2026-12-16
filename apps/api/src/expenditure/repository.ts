@@ -5,7 +5,7 @@ import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, CofogStatus, LocationKind, SubjectLevel } from './domain'
+import { Breakdown, CofogStatus, type Expenditure, LocationKind, SubjectLevel } from './domain'
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -158,20 +158,6 @@ export type SubjectRow = z.infer<typeof SubjectRow>
 export type DetailRow = z.infer<typeof DetailRow>
 export type LocationRow = z.infer<typeof LocationRow>
 
-export const ExpenditureTotals = z
-  .strictObject(
-    described('expenditure', {
-      expenditure_id: z.string(),
-      jurisdiction_code: z.string(),
-      fiscal_year: z.int(),
-      document_kind: DocumentKind,
-      amendment_number: z.int().nullable(),
-      account_name: z.string(),
-      account_kind: z.string(),
-      total_yen: Yen,
-    })
-  )
-export type ExpenditureTotals = z.infer<typeof ExpenditureTotals>
 
 type SearchResult<K extends string, R> = { [k in K]: R[] } & { next_page_token: string | null; origins: OriginRow[] }
 type Line = ({ kind: 'subject' } & SubjectRow) | ({ kind: 'detail' } & DetailRow)
@@ -240,7 +226,7 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   } as LineResult
 }
 
-const TOTALS_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', 'total_yen'].map((c) => `"${c}"`).join(', ')
+const ROOT_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', 'total_yen']
 
 export interface ExpenditureListQuery {
   jurisdiction_code?: string
@@ -251,15 +237,53 @@ export interface ExpenditureListQuery {
   page_token?: string
 }
 
-export async function listExpenditures(ctx: Ctx, input: ExpenditureListQuery): Promise<{ expenditures: ExpenditureTotals[]; next_page_token: string | null }> {
-  const filters = (['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const).filter((k) => input[k] !== undefined)
-  const where = filters.length ? filters.map((k) => `"${k}" = ?`).join(' AND ') : '1 = 1'
+type Root = Omit<Expenditure, 'kan' | 'origins'>
+type KanRow = Expenditure['kan'][number] & { expenditure_id: string }
+type RootOrigin = Expenditure['origins'][number] & { expenditure_id: string } & Record<string, unknown>
+
+const LIST_FILTERS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const
+
+const groupBy = <T extends { expenditure_id: string }>(rows: T[]) => {
+  const out = new Map<string, T[]>()
+  for (const r of rows) (out.get(r.expenditure_id) ?? out.set(r.expenditure_id, []).get(r.expenditure_id)!).push(r)
+  return out
+}
+
+export async function listExpenditures(ctx: Ctx, input: ExpenditureListQuery): Promise<{ expenditures: Expenditure[]; next_page_token: string | null }> {
+  const { db } = ctx
+  const filters = LIST_FILTERS.filter((k) => input[k] !== undefined)
+  const where = filters.length ? filters.map((k) => `e."${k}" = ?`).join(' AND ') : '1 = 1'
   const fp = ['expenditures', ...filters.map((k) => [k, input[k]])]
   const offset = await decodeToken(input.page_token, fp)
-  const sql =
-    `SELECT ${TOTALS_SELECT} FROM ${COVERAGE_TABLE} WHERE ${where} ` +
-    `ORDER BY "jurisdiction_code", "fiscal_year", "document_kind", "amendment_number", "account_kind" <> '一般会計', "account_name", "expenditure_id" LIMIT ? OFFSET ?`
-  const { results } = await ctx.db.prepare(sql).bind(...filters.map((k) => input[k]!), input.page_size + 1, offset).all<ExpenditureTotals>()
-  const more = results.length > input.page_size
-  return { expenditures: results.slice(0, input.page_size), next_page_token: more ? await nextToken(offset + input.page_size, fp) : null }
+  const ordered = (columns: string) =>
+    `SELECT ${columns} FROM ${COVERAGE_TABLE} e WHERE ${where} ` +
+    `ORDER BY e."jurisdiction_code", e."fiscal_year", e."document_kind", e."amendment_number", e."account_kind" <> '一般会計', e."account_name", e."expenditure_id" LIMIT ? OFFSET ?`
+  const page = ordered('e."expenditure_id"')
+  const params = [...filters.map((k) => input[k]!), input.page_size + 1, offset]
+  const originColumns = ORIGIN_SELECT_LIST.split(', ').map((c) => `o.${c}`).join(', ')
+  const [roots, kan, origins] = await db.batch([
+    db.prepare(ordered(ROOT_SELECT.map((c) => `e."${c}"`).join(', '))).bind(...params),
+    db.prepare(
+      `SELECT s."expenditure_id", s."subject_id", s."code", s."name", s."amount_yen", l."source_page" AS "page", l."origin_id" ` +
+        `FROM (${page}) p JOIN ${SUBJECT_TABLE.table} s ON s."expenditure_id" = p."expenditure_id" ` +
+        `LEFT JOIN ${LOCATION_TABLE} l ON l."line_id" = s."subject_id" ` +
+        `WHERE s."level" = 'kan' ORDER BY s."expenditure_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
+    ).bind(...params),
+    db.prepare(
+      `SELECT k."expenditure_id", ${originColumns} FROM (${page}) p JOIN expenditure_origin_link k ON k."expenditure_id" = p."expenditure_id" ` +
+        `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" ORDER BY k."expenditure_id", o."origin_id"`
+    ).bind(...params),
+  ])
+  const kanOf = groupBy(kan!.results as KanRow[])
+  const originsOf = groupBy(origins!.results as RootOrigin[])
+  const all = roots!.results as Root[]
+  const more = all.length > input.page_size
+  return {
+    expenditures: all.slice(0, input.page_size).map((root) => ({
+      ...root,
+      kan: (kanOf.get(root.expenditure_id) ?? []).map(({ expenditure_id: _, ...k }) => k),
+      origins: (originsOf.get(root.expenditure_id) ?? []).map(({ origin_id, title, url, sha256, format }) => ({ origin_id, title, url, sha256, format })),
+    })) as Expenditure[],
+    next_page_token: more ? await nextToken(offset + input.page_size, fp) : null,
+  }
 }

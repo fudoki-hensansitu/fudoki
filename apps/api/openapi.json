@@ -350,6 +350,57 @@
           "total_yen": {
             "type": "integer",
             "description": "総額（円）。款の行の金額の和（会計の合計）。"
+          },
+          "kan": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenditureKan"
+            },
+            "description": "款。番号の順。"
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "origin_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "資料名"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "公式サイトの公開 URL（ファイルそのもの）"
+                },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "風土記が保存したファイルの SHA-256"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "pdf",
+                    "csv"
+                  ]
+                }
+              },
+              "required": [
+                "origin_id",
+                "title",
+                "url",
+                "sha256",
+                "format"
+              ],
+              "additionalProperties": false
+            },
+            "description": "この資料・会計の出典"
           }
         },
         "required": [
@@ -360,10 +411,63 @@
           "amendment_number",
           "account_name",
           "account_kind",
-          "total_yen"
+          "total_yen",
+          "kan",
+          "origins"
         ],
         "additionalProperties": false,
-        "description": "歳出の根（自治体・年度・資料・会計ごとの1行）と、その総額。"
+        "description": "歳出の根（自治体・年度・資料・会計ごとの1行）と、その総額・款・出典。"
+      },
+      "ExpenditureKan": {
+        "type": "object",
+        "properties": {
+          "subject_id": {
+            "type": "string",
+            "description": "款の行の ID。get_expenditure_line の line_id に渡すと項と内訳を辿れる。"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "印字された款の番号"
+          },
+          "name": {
+            "type": "string",
+            "description": "印字された款の名前"
+          },
+          "amount_yen": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "資料区分の額。決算は支出済額、当初予算は予算額。"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "款の名前が印字された出典の頁"
+          },
+          "origin_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "頁が指す出典（origins の origin_id のどれか）"
+          }
+        },
+        "required": [
+          "subject_id",
+          "code",
+          "name",
+          "amount_yen",
+          "page",
+          "origin_id"
+        ],
+        "additionalProperties": false
       },
       "SubjectRow": {
         "type": "object",
@@ -2779,7 +2883,7 @@
       "get": {
         "operationId": "list_expenditures",
         "summary": "収録した歳出の資料（資料×会計）と、その総額の一覧",
-        "description": "List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total. To total by COFOG, add up subject amounts by cofog_code with search_expenditure_subjects. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). When a wanted year is not covered, say so; do not treat it as zero. Use returned jurisdiction_code, fiscal_year, document_kind and account_name directly in search_expenditure_subjects and search_expenditure_details.",
+        "description": "List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total, its kan (款) and its sources. Pass the subject_id of a kan to get_expenditure_line to go down to 項, 目 and details. To total by COFOG, add up subject amounts by cofog_code with search_expenditure_subjects. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). When a wanted year is not covered, say so; do not treat it as zero. Use returned jurisdiction_code, fiscal_year, document_kind and account_name directly in search_expenditure_subjects and search_expenditure_details.",
         "parameters": [
           {
             "schema": {

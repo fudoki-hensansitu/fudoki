@@ -4,7 +4,7 @@ import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nestLocations, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
-import { DetailRow, getLine, type ExpenditureTotals, listExpenditures, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
+import { DetailRow, getLine, listExpenditures, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 const LOCATIONS_HELP = '結果の行が印字された位置。行の subject_id・detail_id を line_id で引く。'
@@ -59,7 +59,7 @@ export const ExpenditureList = z.strictObject({
 export type ExpenditureList = z.infer<typeof ExpenditureList>
 
 const listDescription =
-  'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total. To total by COFOG, add up subject amounts by cofog_code with search_expenditure_subjects. ' +
+  'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total, its kan (款) and its sources. Pass the subject_id of a kan to get_expenditure_line to go down to 項, 目 and details. To total by COFOG, add up subject amounts by cofog_code with search_expenditure_subjects. ' +
   'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. ' +
   'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
   'When a wanted year is not covered, say so; do not treat it as zero. ' +
@@ -107,17 +107,6 @@ export const LineInputSchema = z.strictObject({
   page_token: pageTokenOf('line_id'),
 })
 
-const expenditureOf = (r: ExpenditureTotals): Expenditure => ({
-  expenditure_id: r.expenditure_id,
-  jurisdiction_code: r.jurisdiction_code,
-  fiscal_year: r.fiscal_year,
-  document_kind: r.document_kind,
-  amendment_number: r.amendment_number,
-  account_name: r.account_name,
-  account_kind: r.account_kind,
-  total_yen: r.total_yen,
-})
-
 export const expenditureTools = {
   searchSubjects: {
     name: 'search_expenditure_subjects',
@@ -152,10 +141,7 @@ export const expenditureTools = {
     description: listDescription,
     input: ExpenditureListInput,
     output: ExpenditureList,
-    run: async (ctx: Ctx, input: ExpenditureListInput) => {
-      const { expenditures, next_page_token } = await listExpenditures(ctx, input)
-      return { expenditures: expenditures.map(expenditureOf), next_page_token }
-    },
+    run: (ctx: Ctx, input: ExpenditureListInput) => listExpenditures(ctx, input),
   },
 } satisfies Record<string, Tool>
 
