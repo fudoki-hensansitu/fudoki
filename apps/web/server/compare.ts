@@ -1,31 +1,47 @@
 import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
 import type { DocumentKind } from './jurisdiction'
 import type { Env } from './env'
-import { apiCall, type WebOpOutput } from './fudoki-api'
+import { apiCall, type WebOpInput } from './fudoki-api'
 
 export type FieldTotals = { total: number; fields: Record<string, number> }
 
-type Totals = WebOpOutput<'list_expenditures'>['expenditures'][number]
 const ACCOUNT = '一般会計'
 
-function fieldTotalsOf(t: Totals): FieldTotals | undefined {
-  if (t.total_yen == null || !(t.total_yen > 0)) return undefined
-  const fields: Record<string, number> = {}
-  const add = (id: string, yen: number | null) => yen && (fields[id] = (fields[id] ?? 0) + yen)
-  for (const c of t.cofog) add((c.code === 'unclassified' ? OTHER_FRAME : (frameOf(c.code) ?? OTHER_FRAME)).id, c.amount_yen)
-  return { total: t.total_yen, fields }
-}
-
 export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind = 'settlement'): Promise<Map<string, FieldTotals>> {
-  const out = new Map<string, FieldTotals>()
+  const call = apiCall(env)
+  const totals = new Map<string, number>()
   let token: string | undefined
   do {
-    const r = await apiCall(env)('list_expenditures', { fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
-    for (const e of r.expenditures) {
-      const t = fieldTotalsOf(e)
-      if (t) out.set(e.jurisdiction_code, t)
+    const r = await call('list_expenditures', { fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
+    for (const e of r.expenditures) if (e.total_yen > 0) totals.set(e.jurisdiction_code, e.total_yen)
+    token = r.next_page_token ?? undefined
+  } while (token)
+  const fields = new Map<string, Record<string, number>>()
+  do {
+    const r = await call('search_expenditure_subjects', {
+      document_kind: kind,
+      fiscal_year: { min: year, max: year },
+      where: { account_name: { eq: [ACCOUNT] }, is_leaf: { eq: true }, cofog_code: { is_null: false } },
+      page_size: 1000,
+      ...(token ? { page_token: token } : {}),
+    } as WebOpInput<'search_expenditure_subjects'>)
+    for (const s of r.subjects) {
+      if (!s.amount_yen || !s.cofog_code || !totals.has(s.jurisdiction_code)) continue
+      const id = (frameOf(s.cofog_code.split('.')[0]!) ?? OTHER_FRAME).id
+      const f = fields.get(s.jurisdiction_code) ?? {}
+      f[id] = (f[id] ?? 0) + s.amount_yen
+      fields.set(s.jurisdiction_code, f)
     }
     token = r.next_page_token ?? undefined
   } while (token)
+  const out = new Map<string, FieldTotals>()
+  for (const [code, total] of totals) {
+    const f = { ...fields.get(code) }
+    const classified = Object.entries(f).reduce((sum, [id, yen]) => (id === OTHER_FRAME.id ? sum : sum + yen), 0)
+    const other = total - classified
+    if (other) f[OTHER_FRAME.id] = other
+    else delete f[OTHER_FRAME.id]
+    out.set(code, { total, fields: f })
+  }
   return out
 }

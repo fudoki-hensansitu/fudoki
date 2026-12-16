@@ -3,7 +3,7 @@ import { DocumentKind, FiscalYear, JurisdictionCode, Location } from '../shared/
 import { DETAIL_TABLE, SUBJECT_TABLE } from './repository'
 import { OriginRow } from '../shared/repository/origin'
 import { INPUT_HELP, nestLocations, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
-import { AccountName, COFOG_DIVISIONS, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
+import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, Expenditure, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
 import { DetailRow, getLine, type ExpenditureTotals, listExpenditures, searchDetails, searchSubjects, detailShape, subjectShape, SubjectRow } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
@@ -59,7 +59,7 @@ export const ExpenditureList = z.strictObject({
 export type ExpenditureList = z.infer<typeof ExpenditureList>
 
 const listDescription =
-  'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with the total and the amount per COFOG division. ' +
+  'List what Fudoki covers for expenditure: one row per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total. To total by COFOG, add up subject amounts by cofog_code with search_expenditure_subjects. ' +
   'Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no rows has no expenditure covered. ' +
   'Filter by jurisdiction_code (six digits; resolve names with list_jurisdictions), fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 rows (maximum 1000). ' +
   'When a wanted year is not covered, say so; do not treat it as zero. ' +
@@ -116,7 +116,6 @@ const expenditureOf = (r: ExpenditureTotals): Expenditure => ({
   account_name: r.account_name,
   account_kind: r.account_kind,
   total_yen: r.total_yen,
-  cofog: [...COFOG_DIVISIONS.map((code) => ({ code, amount_yen: r[`cofog_${code}_yen`] })), { code: 'unclassified' as const, amount_yen: r.cofog_unclassified_yen }],
 })
 
 export const expenditureTools = {

@@ -58,7 +58,7 @@ function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   const full = { account_kind: root.account_name, ...root }
   const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
   sqlite
-    .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')})`)
+    .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}, total_yen) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')}, 0)`)
     .run(id, ...(ROOT_KEYS.map((k) => full[k as keyof typeof full] ?? null) as never[]))
   return id
 }
@@ -102,7 +102,8 @@ export function insertCoverage(
   sqlite: Database,
   row: { jurisdiction_code: string; fiscal_year: number; document_kind: string; account_name: string; account_kind?: string; origin_id: string; amounts?: Record<string, number> }
 ) {
-  const { amounts = {}, ...full } = { account_kind: row.account_name, ...row }
+  const { amounts: given = {}, ...full } = { account_kind: row.account_name, ...row }
+  const amounts = { total_yen: 0, ...given }
   const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
   const columns = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', ...Object.keys(amounts)]
   sqlite

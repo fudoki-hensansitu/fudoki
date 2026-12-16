@@ -5,7 +5,7 @@ import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, COFOG_DIVISIONS, CofogStatus, LocationKind, SubjectLevel } from './domain'
+import { Breakdown, CofogStatus, LocationKind, SubjectLevel } from './domain'
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -158,8 +158,6 @@ export type SubjectRow = z.infer<typeof SubjectRow>
 export type DetailRow = z.infer<typeof DetailRow>
 export type LocationRow = z.infer<typeof LocationRow>
 
-export const AMOUNT_COLUMNS = ['total_yen', ...COFOG_DIVISIONS.map((d) => `cofog_${d}_yen` as const), 'cofog_unclassified_yen'] as const
-
 export const ExpenditureTotals = z
   .strictObject(
     described('expenditure', {
@@ -170,7 +168,7 @@ export const ExpenditureTotals = z
       amendment_number: z.int().nullable(),
       account_name: z.string(),
       account_kind: z.string(),
-      ...(Object.fromEntries(AMOUNT_COLUMNS.map((c) => [c, Yen.nullable()])) as Record<(typeof AMOUNT_COLUMNS)[number], z.ZodNullable<typeof Yen>>),
+      total_yen: Yen,
     })
   )
 export type ExpenditureTotals = z.infer<typeof ExpenditureTotals>
@@ -242,7 +240,7 @@ export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
   } as LineResult
 }
 
-const TOTALS_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', ...AMOUNT_COLUMNS].map((c) => `"${c}"`).join(', ')
+const TOTALS_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', 'total_yen'].map((c) => `"${c}"`).join(', ')
 
 export interface ExpenditureListQuery {
   jurisdiction_code?: string
