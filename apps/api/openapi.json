@@ -265,16 +265,16 @@
             ],
             "description": "区側の話し手の名前（印字のまま。姓だけのことがある）。印字に名前が無い（「（財政課長）」）か区側でなければ NULL。"
           },
-          "member_name": {
+          "body": {
+            "type": "string",
+            "description": "発言の全文（会議録の印字のまま）。"
+          },
+          "member_id": {
             "type": [
               "string",
               "null"
             ],
-            "description": "議員のフルネーム。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
-          },
-          "body": {
-            "type": "string",
-            "description": "発言の全文（会議録の印字のまま）。"
+            "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
           }
         },
         "required": [
@@ -283,8 +283,8 @@
           "speaker_kind",
           "speaker_role",
           "speaker_name",
-          "member_name",
-          "body"
+          "body",
+          "member_id"
         ],
         "additionalProperties": false,
         "description": "会議の発言。会議録の「○」で区切った1つ。話し手は印字のまま。"
@@ -292,9 +292,13 @@
       "AssemblyMember": {
         "type": "object",
         "properties": {
+          "member_id": {
+            "type": "string",
+            "description": "議員の ID。自治体コードと議員のフルネームから作る（例: \"131024:山田太郎\"）。"
+          },
           "name": {
             "type": "string",
-            "description": "議員のフルネーム。assembly_speech の member_name と同じ値。"
+            "description": "議員のフルネーム。"
           },
           "surname": {
             "type": "string",
@@ -306,6 +310,7 @@
           }
         },
         "required": [
+          "member_id",
           "name",
           "surname",
           "given"
@@ -2604,7 +2609,7 @@
       "get": {
         "operationId": "get_assembly_meeting",
         "summary": "議会の会議を発言まで取得する",
-        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_name is the member's full name only when the minutes settle it. For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.",
+        "description": "Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_id points to the member in list_assembly_members, only when the minutes settle who it is. For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.",
         "parameters": [
           {
             "schema": {
@@ -2746,7 +2751,7 @@
       "get": {
         "operationId": "list_assembly_members",
         "summary": "議員の一覧",
-        "description": "List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. name matches member_name in get_assembly_meeting. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
+        "description": "List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches member_id on the speeches of get_assembly_meeting. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
         "parameters": [
           {
             "schema": {

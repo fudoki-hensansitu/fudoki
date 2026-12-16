@@ -49,7 +49,8 @@ test('会議の発言を seq の順に、page_token で辿れる', async () => {
   const first = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2`)).json())
   expect(first.meeting.title).toBe('会議 a')
   expect(first.speeches.map((s) => s.seq)).toEqual([1, 2])
-  expect(first.speeches[1]).toEqual({ seq: 2, speaker_label: '区長（山本泰人君）', speaker_kind: 'official', speaker_role: '区長', speaker_name: '山本泰人', member_name: null, body: '発言 2' })
+  expect(first.speeches[1]).toEqual({ seq: 2, speaker_label: '区長（山本泰人君）', speaker_kind: 'official', speaker_role: '区長', speaker_name: '山本泰人', body: '発言 2', member_id: null })
+  expect(first.speeches[0]?.member_id).toBe(`${C}:青木一郎`)
   const second = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2&page_token=${first.next_page_token}`)).json())
   expect(second.speeches.map((s) => s.seq)).toEqual([3, 4])
   const last = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2&page_token=${second.next_page_token}`)).json())
@@ -63,6 +64,6 @@ test('会議の発言を seq の順に、page_token で辿れる', async () => {
 
 test('議員は自治体ごとに名前の順', async () => {
   const out = ListAssemblyMembersOutput.parse(await (await get(`/v1/assembly-members?jurisdiction_code=${C}`)).json())
-  expect(out.members).toEqual([{ name: '青木一郎', surname: '青木', given: '一郎' }])
+  expect(out.members).toEqual([{ member_id: `${C}:青木一郎`, name: '青木一郎', surname: '青木', given: '一郎' }])
   expect(ListAssemblyMembersOutput.parse(await (await get('/v1/assembly-members?jurisdiction_code=131016')).json()).members).toEqual([])
 })

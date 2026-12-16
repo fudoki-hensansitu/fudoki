@@ -25,24 +25,30 @@ export const PublicMeeting = z
 export type PublicMeetingRow = z.infer<typeof PublicMeeting>
 const MEETING_SELECT_LIST = Object.keys(PublicMeeting.shape).map((c) => `"${c}"`).join(', ')
 
+export const MemberId = z
+  .string()
+  .describe('議員の ID。自治体コードと議員のフルネームから作る（例: "131024:山田太郎"）。')
+
 export const PublicSpeech = z
-  .strictObject(
-    described(SPEECH_TABLE, {
+  .strictObject({
+    ...described(SPEECH_TABLE, {
       seq: z.int(),
       speaker_label: z.string(),
       speaker_kind: z.enum(SPEAKER_KINDS),
       speaker_role: z.string().nullable(),
       speaker_name: z.string().nullable(),
-      member_name: z.string().nullable(),
       body: z.string(),
-    })
-  )
+    }),
+    member_id: MemberId.nullable().describe('話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。'),
+  })
   .meta({ id: 'AssemblySpeech', description: '会議の発言。会議録の「○」で区切った1つ。話し手は印字のまま。' })
 export type PublicSpeech = z.infer<typeof PublicSpeech>
-const SPEECH_SELECT_LIST = Object.keys(PublicSpeech.shape).map((c) => `"${c}"`).join(', ')
+const SPEECH_SELECT_LIST = Object.keys(PublicSpeech.shape)
+  .map((c) => (c === 'member_id' ? `substr("meeting_id", 1, 6) || ':' || "member_name" AS "member_id"` : `"${c}"`))
+  .join(', ')
 
 export const MemberRow = z
-  .strictObject(described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }))
+  .strictObject({ member_id: MemberId, ...described(MEMBER_TABLE, { name: z.string(), surname: z.string(), given: z.string() }) })
   .meta({ id: 'AssemblyMember', description: '議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。' })
 export type MemberRow = z.infer<typeof MemberRow>
 
@@ -87,7 +93,7 @@ export async function listMemberRows(ctx: Ctx, jurisdictionCode: string, pageSiz
   const parts = [jurisdictionCode]
   const offset = await decodeToken(pageToken, parts)
   const r = await ctx.assembly
-    .prepare(`SELECT "name", "surname", "given" FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "name" LIMIT ? OFFSET ?`)
+    .prepare(`SELECT "jurisdiction_code" || ':' || "name" AS "member_id", "name", "surname", "given" FROM ${MEMBER_TABLE} WHERE "jurisdiction_code" = ? ORDER BY "name" LIMIT ? OFFSET ?`)
     .bind(jurisdictionCode, pageSize + 1, offset)
     .all<MemberRow>()
   return { members: r.results.slice(0, pageSize), next_page_token: r.results.length > pageSize ? await nextToken(offset + pageSize, parts) : null }

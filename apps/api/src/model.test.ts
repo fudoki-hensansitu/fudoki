@@ -105,6 +105,7 @@ describe('会議録の行の schema と表の列', () => {
   ] as const)('%s', (table, shape) => {
     const columns = columnsOfTable(table)
     for (const [name, schema] of Object.entries(shape)) {
+      if (name === 'member_id') continue
       const c = columns.find((x) => x.name === name)
       expect(c, `${table}.${name}`).toBeDefined()
       const got = describeColumn(schema)

@@ -85,7 +85,7 @@ export const assemblyTools = {
     title: 'Council meeting',
     description:
       'Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
-      'speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_name is the member\'s full name only when the minutes settle it. ' +
+      'speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_id points to the member in list_assembly_members, only when the minutes settle who it is. ' +
       'For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.',
     input: GetAssemblyMeetingInput,
     output: GetAssemblyMeetingOutput,
@@ -95,7 +95,7 @@ export const assemblyTools = {
     name: 'list_assembly_members',
     title: 'Council members',
     description:
-      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. name matches member_name in get_assembly_meeting. ' +
+      'List the council members of a municipality whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches member_id on the speeches of get_assembly_meeting. ' +
       'It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.',
     input: ListAssemblyMembersInput,
     output: ListAssemblyMembersOutput,
