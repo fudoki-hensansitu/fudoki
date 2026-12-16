@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ApiError } from '../shared/domain'
+import { AMOUNT_PHASES, ApiError, SUBJECT_LEVELS } from '../shared/domain'
 import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, SYNCED_TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow as FiscalOriginRow } from '../shared/repository/origin'
@@ -16,7 +16,7 @@ const REVENUE_CATEGORY: ColumnSpec = {
   ...SYNCED_TABLES['fiscal_revenue_category']!.columns.find((c) => c.name === 'category')!,
   nullable: true,
   description:
-    '所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。まちの税・国・都道府県から配られるお金・国・都道府県の支出金・借入れ・その他。辞書に無い款（一般会計以外・都道府県など）は NULL。',
+    '所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他。辞書に無い款（一般会計以外・都道府県など）は NULL。',
 }
 const revenuePath = pathExprs('x')
 
@@ -68,10 +68,10 @@ const revenueSubjectShape = described(REVENUE_SUBJECT_TABLE.columns, {
   fiscal_year: z.int(),
   document_kind: z.enum(['settlement', 'initial']),
   amendment_number: z.int().nullable(),
-  amount_phase: z.enum(['executed', 'approved']),
+  amount_phase: z.enum(AMOUNT_PHASES),
   account_name: z.string(),
   account_kind: z.string(),
-  level: z.enum(['款', '項', '目']),
+  level: z.enum(SUBJECT_LEVELS),
   code: z.string().nullable(),
   name: z.string(),
   kan_code: z.string(),
@@ -97,7 +97,7 @@ const revenueDetailShape = described(REVENUE_DETAIL_TABLE.columns, {
   fiscal_year: z.int(),
   document_kind: z.enum(['settlement', 'initial']),
   amendment_number: z.int().nullable(),
-  amount_phase: z.enum(['executed', 'approved']),
+  amount_phase: z.enum(AMOUNT_PHASES),
   account_name: z.string(),
   account_kind: z.string(),
   kan_code: z.string(),
@@ -179,7 +179,7 @@ export async function getRevenue(ctx: Ctx, input: RevenueFilter): Promise<{ reve
         `FROM revenue_subject s JOIN revenue r ON r."revenue_id" = s."revenue_id" ` +
         `LEFT JOIN fiscal_revenue_category c ON c."kan_name" = s."name" AND ${isMunicipalGeneralAccount('r')} ` +
         `LEFT JOIN revenue_location l ON l."line_id" = s."subject_id" ` +
-        `WHERE s."level" = '款' AND ${where} ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
+        `WHERE s."level" = 'kan' AND ${where} ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
     ).bind(...params),
     db.prepare(
       `SELECT k."revenue_id", ${originColumns} FROM revenue_origin_link k JOIN revenue r ON r."revenue_id" = k."revenue_id" ` +

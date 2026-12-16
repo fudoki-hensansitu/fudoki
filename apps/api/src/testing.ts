@@ -68,13 +68,13 @@ function insertOwnLocation(sqlite: Database, rowId: unknown, originId: unknown) 
 
 export function insertSubject(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.subject_id ?? row.node_key ?? crypto.randomUUID()
-  insertRow(sqlite, 'expenditure_subject', { subject_id: id, node_key: id, level: '目', code: '1' }, { ...row, expenditure_id: rootOf(sqlite, row) })
+  insertRow(sqlite, 'expenditure_subject', { subject_id: id, node_key: id, level: 'moku', code: '1' }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 
 export function insertDetail(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.detail_id ?? row.node_key ?? crypto.randomUUID()
-  insertRow(sqlite, 'expenditure_detail', { detail_id: id, node_key: id, breakdown: '事業', source_heading: '備考', node_kind: '内訳1', depth: 1 }, { ...row, expenditure_id: rootOf(sqlite, row) })
+  insertRow(sqlite, 'expenditure_detail', { detail_id: id, node_key: id, breakdown: 'project', source_heading: '備考', node_kind: '内訳1', depth: 1 }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 

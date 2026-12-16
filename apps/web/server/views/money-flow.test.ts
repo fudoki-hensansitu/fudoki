@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { incomeFlowOf } from '../../jurisdiction/app/income-flow-data'
 import type { Drill, RevenueDoc } from '../../jurisdiction/types'
 
-const kan = (name: string, yen: number, category: RevenueDoc['kan'][number]['category'] = 'その他') => ({ name, yen, category, page: null })
+const kan = (name: string, yen: number, category: RevenueDoc['kan'][number]['category'] = 'other') => ({ name, yen, category, page: null })
 const docOf = (k: RevenueDoc['kan']): RevenueDoc => ({ year: 2024, kind: 'settlement', total: k.reduce((s, x) => s + (x.yen ?? 0), 0), kan: k, origin: null })
 const fields = [{ id: 'fukushi', name: '社会保護', yen: 60 }, { id: 'other', name: 'その他', yen: 20 }]
 
@@ -17,7 +17,7 @@ test('款が8つを超えると多い順に7つを出し、残りを「ほかの
 })
 
 test('決算で入るが使うより多い分は「翌年度へ繰り越すお金など」として使うに足し、両側の和を揃える', () => {
-  const doc = docOf([kan('特別区税', 70, 'まちの税'), kan('国庫支出金', 30)])
+  const doc = docOf([kan('特別区税', 70, 'local_tax'), kan('国庫支出金', 30)])
   const flow = incomeFlowOf({ doc, phase: 'settlement', expTotal: 80, fields, pop: 0 })
   expect(flow.outgoing.at(-1)).toMatchObject({ id: 'rest', yen: 20, tone: 'rest' })
   expect(flow.outgoing.reduce((s, n) => s + n.yen, 0)).toBe(flow.revenue)
@@ -25,7 +25,7 @@ test('決算で入るが使うより多い分は「翌年度へ繰り越すお�
 })
 
 test('1人あたりの入るは住民税（個人）の節の和で割り、住民税の項が無ければまちの税で割る', () => {
-  const doc = docOf([kan('特別区税', 70, 'まちの税'), kan('国庫支出金', 30)])
+  const doc = docOf([kan('特別区税', 70, 'local_tax'), kan('国庫支出金', 30)])
   const line = (name: string, yen: number) => ({ id: name, name, yen })
   const revenue: Drill[] = [{
     kan: line('特別区税', 70),

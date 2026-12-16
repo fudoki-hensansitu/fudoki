@@ -60,6 +60,9 @@ _Avoid_: fudoki、fudoki（風土記）、fudoki API プラットフォーム、
 **歳出（expenditure）**:
 自治体から出る金額。
 
+**歳入の区分（revenue category）**:
+市区町村の一般会計の歳入の款を、風土記が分ける区分。local_tax（まちの税）・general_grant（国・都道府県から配られるお金）・specific_grant（国・都道府県の支出金）・borrowing（借入れ）・other（その他）。値は英字のコードで配り、表示名は packages/fiscal が持つ。
+
 **予算（budget）**:
 自治体・年度ごとに、科目別の歳入・歳出の金額を持つデータ。風土記では予算案から決算・執行実績までを金額の段階で区別する。
 

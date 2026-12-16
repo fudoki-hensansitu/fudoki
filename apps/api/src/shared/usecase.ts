@@ -75,8 +75,22 @@ const numberCondition = z
 
 const booleanCondition = z.strictObject({ eq: z.boolean() }).meta({ id: 'BooleanCondition' })
 
-export const conditionOf = (type: ColumnSpec['type']) =>
-  type === 'string'
+const codeCondition = (values: [string, ...string[]]) => {
+  const codes = z.array(z.enum(values)).min(1).max(MAX_EQ_VALUES)
+  return z
+    .strictObject({
+      eq: codes.optional().describe('Equal to any code (OR)'),
+      not_eq: codes.optional().describe('Not equal to any listed code'),
+      is_null: z.boolean().optional().describe('true matches NULL; false matches non-NULL'),
+    })
+    .refine(oneOrMore, KEYS_MESSAGE)
+    .describe(`One of the codes ${values.join(', ')}.`)
+}
+
+export const conditionOf = (type: ColumnSpec['type'], values?: ColumnSpec['values']) =>
+  type === 'string' && values?.length
+    ? codeCondition(values.map(String) as [string, ...string[]])
+    : type === 'string'
     ? stringCondition
     : type === 'integer'
       ? integerCondition
@@ -92,7 +106,7 @@ function searchShape(t: FiscalTable) {
   const columnNames = t.columns.map((c) => c.name).filter((n) => n !== 'document_kind') as [string, ...string[]]
   const whereSchema = z.strictObject(
     Object.fromEntries(
-      t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type).optional()])
+      t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type, c.values).optional()])
     )
   )
   return {
@@ -151,5 +165,5 @@ export type SearchInput = z.output<ReturnType<typeof yearSearchInputFor>> & { do
 
 export const INPUT_HELP =
   `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
   `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_SEARCH_BINDS} in total. Column meanings are in the output schema descriptions.`

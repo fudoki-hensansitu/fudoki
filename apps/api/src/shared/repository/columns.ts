@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { AMOUNT_PHASES } from '../../../../../packages/fiscal/codes'
 import jurisdictionYml from '../../../../../pipeline/dbt/models/marts/jurisdiction/_models.yml'
 import fiscalYml from '../../../../../pipeline/dbt/models/marts/fiscal/_models.yml'
 import expenditureYml from '../../../../../pipeline/dbt/models/marts/expenditure/_models.yml'
@@ -99,7 +100,7 @@ export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind'
 const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
   (
     [
-      ['amount_phase', 'string', '金額の段階（executed 決算・執行実績、approved 当初予算）。document_kind と1対1。', false, ['executed', 'approved']],
+      ['amount_phase', 'string', '金額の段階。proposed 予算案・approved 当初予算・adjusted 補正後の予算・adjusted_before_transfer 補正後の予算（流用・充用前）・executed 決算・執行実績。今は document_kind と1対1で、settlement は executed、initial は approved。', false, AMOUNT_PHASES],
       ['kan_code', 'string', '所属する出典の款番号（款では自分）。科目の親を辿って求める。', false],
       ['kan_name', 'string', '所属する款の出典の名称（款では自分）。款の番号は自治体ごとに違うので、比較の絞り込みはこの列で行う。', false],
       ['kou_code', 'string', '所属する出典の項番号（項では自分）。款と、款の直下の目では NULL。', true],
@@ -113,12 +114,12 @@ const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
 export const DETAIL_LEAF: ColumnSpec = { name: 'is_leaf', type: 'boolean', nullable: false, description: '内訳の子を持たないか。' }
 
 export const pathExprs = (subject: string, parent = 'p', grandparent = 'g') => ({
-  kan_code: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."code" WHEN ${parent}."level" = '款' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
-  kan_name: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."name" WHEN ${parent}."level" = '款' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
-  kou_code: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."code" WHEN ${parent}."level" = '項' THEN ${parent}."code" END`,
-  kou_name: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."name" WHEN ${parent}."level" = '項' THEN ${parent}."name" END`,
-  moku_code: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."code" END`,
-  moku_name: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."name" END`,
+  kan_code: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."code" WHEN ${parent}."level" = 'kan' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
+  kan_name: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."name" WHEN ${parent}."level" = 'kan' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
+  kou_code: `CASE WHEN ${subject}."level" = 'kou' THEN ${subject}."code" WHEN ${parent}."level" = 'kou' THEN ${parent}."code" END`,
+  kou_name: `CASE WHEN ${subject}."level" = 'kou' THEN ${subject}."name" WHEN ${parent}."level" = 'kou' THEN ${parent}."name" END`,
+  moku_code: `CASE WHEN ${subject}."level" = 'moku' THEN ${subject}."code" END`,
+  moku_name: `CASE WHEN ${subject}."level" = 'moku' THEN ${subject}."name" END`,
 })
 
 export function searchView(kind: FiscalTable['kind'], table: string, order: readonly string[], exprs: Record<string, string>, from: string, extra: Record<string, ColumnSpec>, rootTable: string): FiscalTable {

@@ -33,8 +33,8 @@ const CHILDREN: Record<string, Record<string, Row[]>> = {
   [id(11)]: { 節: [node({ node_id: id(30), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '扶助費', amount_yen: 250, fiscal_year: 2025 }), node({ node_id: id(31), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '委託料', amount_yen: 50, fiscal_year: 2025 })] },
 }
 
-const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, subject_id: node_id, parent_subject_id: parent_node_id, level: node_kind })
-const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? '事業' : axis, depth: 1 })
+const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, subject_id: node_id, parent_subject_id: parent_node_id, level: ({ 款: 'kan', 項: 'kou', 目: 'moku' } as Record<string, string>)[String(node_kind)] ?? node_kind })
+const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : axis, depth: 1 })
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
 const detailSearch = searchInputFor(DETAIL_TABLE)
 

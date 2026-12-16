@@ -88,15 +88,15 @@ models:
           field: revenue_id
   - name: level
     data_type: varchar
-    description: 科目の段（款・項・目）。足すときは同じ資料で一つの段か末端に絞る。
+    description: 科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。
     data_tests:
     - not_null
     - accepted_values:
         arguments:
           values:
-          - 款
-          - 項
-          - 目
+          - kan
+          - kou
+          - moku
   - name: code
     data_type: varchar
     description: 出典の番号をNFKC・前後trimした値。番号がない段はNULL。

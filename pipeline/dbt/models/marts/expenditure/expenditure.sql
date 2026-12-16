@@ -8,7 +8,7 @@ with roots as (
 kan as (
     select expenditure_id, sum(amount_yen) as total_yen
     from {{ ref('expenditure_subject') }}
-    where level = '款'
+    where level = 'kan'
     group by expenditure_id
 ),
 

@@ -36,12 +36,12 @@ beforeEach(() => {
   ;({ db, sqlite } = testDb())
   insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1', sha256: 'aaa' })
   insertOrigin(sqlite, { origin_id: 'o2', title: '決算書2', url: 'https://example.test/o2', sha256: 'bbb' })
-  insertSubject(sqlite, { subject_id: K1, level: '款', name: '総務費', amount_yen: 900, origin_id: 'o1' })
-  insertSubject(sqlite, { subject_id: M1, parent_subject_id: K1, level: '目', name: '庁舎管理費', amount_yen: 500, cofog_code: '01.3', origin_id: 'o1' })
-  insertSubject(sqlite, { subject_id: M2, parent_subject_id: K1, level: '目', name: '広報費', amount_yen: 400, cofog_code: '01.3', origin_id: 'o1' })
-  insertDetail(sqlite, { detail_id: S1, subject_id: M1, breakdown: '節', source_heading: '節', node_kind: '節', name: '委託料', amount_yen: 500, origin_id: 'o2' })
-  insertSubject(sqlite, { document_kind: 'initial', subject_id: K1I, node_key: K1, level: '款', name: '総務費', amount_yen: 950, origin_id: 'o1' })
-  insertSubject(sqlite, { subject_id: OLD, fiscal_year: 2019, level: '目', name: '古い', amount_yen: 1 })
+  insertSubject(sqlite, { subject_id: K1, level: 'kan', name: '総務費', amount_yen: 900, origin_id: 'o1' })
+  insertSubject(sqlite, { subject_id: M1, parent_subject_id: K1, level: 'moku', name: '庁舎管理費', amount_yen: 500, cofog_code: '01.3', origin_id: 'o1' })
+  insertSubject(sqlite, { subject_id: M2, parent_subject_id: K1, level: 'moku', name: '広報費', amount_yen: 400, cofog_code: '01.3', origin_id: 'o1' })
+  insertDetail(sqlite, { detail_id: S1, subject_id: M1, breakdown: 'setsu', source_heading: '節', node_kind: '節', name: '委託料', amount_yen: 500, origin_id: 'o2' })
+  insertSubject(sqlite, { document_kind: 'initial', subject_id: K1I, node_key: K1, level: 'kan', name: '総務費', amount_yen: 950, origin_id: 'o1' })
+  insertSubject(sqlite, { subject_id: OLD, fiscal_year: 2019, level: 'moku', name: '古い', amount_yen: 1 })
 })
 
 describe('kill switch', () => {
@@ -111,7 +111,7 @@ describe('GET /health', () => {
 
 describe('search', () => {
   test('絞り込み・boolean の復元・origins は一度ずつ', async () => {
-    const res = await search({ where: { level: { eq: ['目'] } }, order_by: [{ column: 'amount_yen', desc: true }] })
+    const res = await search({ where: { level: { eq: ['moku'] } }, order_by: [{ column: 'amount_yen', desc: true }] })
     expect(res.status).toBe(200)
     const body = await res.json()
     expect(ids(body)).toEqual([M1, M2])
@@ -133,12 +133,23 @@ describe('search', () => {
   })
 
   test('内訳の検索は breakdown で絞れる', async () => {
-    const res = await post('/v1/expenditures/details:search', { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { breakdown: { eq: ['節'] } } })
+    const res = await post('/v1/expenditures/details:search', { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { breakdown: { eq: ['setsu'] } } })
     expect(res.status).toBe(200)
     const body = await res.json()
     expect(body.details.map((d: { detail_id: string }) => d.detail_id)).toEqual([S1])
     expect(body.details[0].subject_id).toBe(M1)
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o2'])
+  })
+
+  test('列挙の列に知らない値を渡すと 0 件ではなく 400 で正しいコードを返す', async () => {
+    const res = await search({ where: { level: { eq: ['目'] } } })
+    expect(res.status).toBe(400)
+    const body = await res.json()
+    expect(body.error.code).toBe('INVALID_ARGUMENT')
+    expect(body.error.message).toContain('"kan"|"kou"|"moku"')
+    const details = await post('/v1/expenditures/details:search', { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { breakdown: { eq: ['事業'] } } })
+    expect(details.status).toBe(400)
+    expect((await details.json()).error.message).toContain('"project"|"setsu"|"other"')
   })
 
   test('GLOB の特殊文字は escape される', async () => {
@@ -245,8 +256,8 @@ describe('get', () => {
   test('目は直下の内訳を breakdown ごとに返し、内訳の出典も含む', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.child_subjects).toEqual([])
-    expect(Object.keys(body.details)).toEqual(['節'])
-    expect(body.details['節'].map((d: { detail_id: string }) => d.detail_id)).toEqual([S1])
+    expect(Object.keys(body.details)).toEqual(['setsu'])
+    expect(body.details['setsu'].map((d: { detail_id: string }) => d.detail_id)).toEqual([S1])
     expect(body.origins.map((o: { origin_id: string }) => o.origin_id)).toEqual(['o1', 'o2'])
   })
 
@@ -313,7 +324,7 @@ describe('MCP', () => {
       'search_revenue_details',
       'search_revenue_subjects',
     ])
-    const res = await call('search_expenditure_subjects', { ...base, where: { level: { eq: ['目'] } }, page_size: 1 })
+    const res = await call('search_expenditure_subjects', { ...base, where: { level: { eq: ['moku'] } }, page_size: 1 })
     const out = JSON.parse(res.body.result.content[0].text)
     expect(out.subjects).toHaveLength(1)
     expect(out.next_page_token).toBeString()
@@ -607,9 +618,9 @@ describe('operation の応答は output の schema に合う', () => {
     for (const document_kind of ['settlement', 'initial'] as const) {
       const { P, C, D } = IDS[document_kind]
       const amount_phase = document_kind === 'settlement' ? 'executed' : 'approved'
-      insertSubject(sqlite, filled('expenditure_subject', { document_kind, amount_phase, subject_id: P, fiscal_year: 2023, origin_id: 'of', level: '款', code: '1' }))
-      insertSubject(sqlite, filled('expenditure_subject', { document_kind, amount_phase, subject_id: C, parent_subject_id: P, fiscal_year: 2023, origin_id: 'of', level: '目', code: '1' }))
-      insertDetail(sqlite, filled('expenditure_detail', { document_kind, amount_phase, detail_id: D, subject_id: C, fiscal_year: 2023, origin_id: 'of', breakdown: '事業', depth: 1 }))
+      insertSubject(sqlite, filled('expenditure_subject', { document_kind, amount_phase, subject_id: P, fiscal_year: 2023, origin_id: 'of', level: 'kan', code: '1' }))
+      insertSubject(sqlite, filled('expenditure_subject', { document_kind, amount_phase, subject_id: C, parent_subject_id: P, fiscal_year: 2023, origin_id: 'of', level: 'moku', code: '1' }))
+      insertDetail(sqlite, filled('expenditure_detail', { document_kind, amount_phase, detail_id: D, subject_id: C, fiscal_year: 2023, origin_id: 'of', breakdown: 'project', depth: 1 }))
     }
   })
 

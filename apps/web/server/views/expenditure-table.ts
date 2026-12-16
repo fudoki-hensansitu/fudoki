@@ -1,4 +1,5 @@
 import { dynamicTool, jsonSchema } from 'ai'
+import { BREAKDOWN_LABELS, LEVEL_LABELS } from '@fudoki/fiscal/codes'
 import registry from '../../../../packages/jurisdictions/jurisdictions.json'
 import type { ViewData } from '../../chat/views/schema'
 import { reiwa } from '../../jurisdiction/types'
@@ -26,7 +27,7 @@ type Origins = WebOpOutput<'search_expenditure_subjects'>['origins']
 type Subject = WebOpOutput<'search_expenditure_subjects'>['subjects'][number]
 type Detail = WebOpOutput<'search_expenditure_details'>['details'][number]
 
-const PHASE_LABEL = { executed: '決算額', approved: '当初予算額' } as const
+const PHASE_LABEL: Record<Subject['amount_phase'], string> = { proposed: '予算案の額', approved: '当初予算額', adjusted: '補正後の予算額', adjusted_before_transfer: '補正後の予算額', executed: '決算額' }
 const DOC_LABEL = { settlement: '決算', initial: '当初予算' } as const
 
 const yenText = (yen: number | null) => (yen == null ? '金額なし' : `${yen.toLocaleString('ja-JP')}円`)
@@ -48,8 +49,8 @@ function scope(rows: (Subject | Detail)[]) {
 function subjectRows(rows: Subject[], origins: Origins, where: (r: Subject) => string | null): Row[] {
   return rows.map((r) => ({
     name: r.name,
-    level: r.level,
-    under: r.level === '款' ? null : r.level === '項' ? r.kan_name : [r.kan_name, r.kou_name].filter(Boolean).join(' › '),
+    level: LEVEL_LABELS[r.level],
+    under: r.level === 'kan' ? null : r.level === 'kou' ? r.kan_name : [r.kan_name, r.kou_name].filter(Boolean).join(' › '),
     department: null,
     yen: r.amount_yen,
     url: urlOf(origins, r),
@@ -59,7 +60,7 @@ function subjectRows(rows: Subject[], origins: Origins, where: (r: Subject) => s
 
 function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => string | null) {
   const names = new Map(rows.map((r) => [r.detail_id, r.name]))
-  const groups = new Map<string, Row[]>()
+  const groups = new Map<Detail['breakdown'], Row[]>()
   for (const r of rows) {
     const list = groups.get(r.breakdown) ?? groups.set(r.breakdown, []).get(r.breakdown)!
     list.push({
@@ -72,7 +73,7 @@ function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => st
       where: where(r),
     })
   }
-  return [...groups].map(([b, list]) => ({ heading: b === 'その他' ? 'その他の内訳' : `${b}で分けた内訳`, rows: list }))
+  return [...groups].map(([b, list]) => ({ heading: b === 'other' ? 'その他の内訳' : `${BREAKDOWN_LABELS[b]}で分けた内訳`, rows: list }))
 }
 
 async function pagePath(env: Env, r: Subject | Detail) {

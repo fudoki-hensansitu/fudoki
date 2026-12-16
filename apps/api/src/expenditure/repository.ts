@@ -1,11 +1,11 @@
 import { z } from 'zod'
-import { ApiError, DEFAULT_PAGE_SIZE, DocumentKind, Yen } from '../shared/domain'
+import { AMOUNT_PHASES, ApiError, DEFAULT_PAGE_SIZE, DocumentKind, Yen } from '../shared/domain'
 import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import type { OriginRow } from '../shared/repository/origin'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, COFOG_DIVISIONS, LocationKind } from './domain'
+import { Breakdown, COFOG_DIVISIONS, CofogStatus, LocationKind, SubjectLevel } from './domain'
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -69,8 +69,7 @@ export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
 
 export const COVERAGE_TABLE = 'expenditure'
 
-const amountPhase = z.enum(['executed', 'approved'])
-const level = z.enum(['款', '項', '目'])
+const amountPhase = z.enum(AMOUNT_PHASES)
 const docKind = z.enum(['settlement', 'initial'])
 
 const lineCommon = {
@@ -117,12 +116,12 @@ export const subjectShape = described(SUBJECT_TABLE.columns, {
   node_key: z.string(),
   parent_subject_id: z.string().nullable(),
   ...lineCommon,
-  level,
+  level: SubjectLevel,
   code: z.string().nullable(),
   name: z.string(),
   amount_yen: z.int(),
   is_leaf: z.boolean(),
-  cofog_status: z.string().nullable(),
+  cofog_status: CofogStatus.nullable(),
   cofog_code: z.string().nullable(),
   is_interfund_transfer: z.boolean(),
   interfund_transfer_to: z.string().nullable(),

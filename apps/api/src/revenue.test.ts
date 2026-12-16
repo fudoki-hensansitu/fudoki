@@ -20,8 +20,8 @@ function root(id: string, year: number, kind: string, account: string, total: nu
   insert('revenue_origin_link', { link_id: `${id}-o`, revenue_id: id, origin_id: kind === 'initial' ? 'o-initial' : 'o-settlement' })
   for (const [code, name, yen] of kan) {
     const sid = `${id}-${code}`
-    insert('revenue_subject', { subject_id: sid, node_key: sid, parent_subject_id: null, revenue_id: id, level: '款', code, name, amount_yen: yen, origin_id: 'o-initial' })
-    insert('revenue_subject', { subject_id: `${sid}-1`, node_key: `${sid}-1`, parent_subject_id: sid, revenue_id: id, level: '項', code: '1', name: `${name}の項`, amount_yen: yen, origin_id: 'o-initial' })
+    insert('revenue_subject', { subject_id: sid, node_key: sid, parent_subject_id: null, revenue_id: id, level: 'kan', code, name, amount_yen: yen, origin_id: 'o-initial' })
+    insert('revenue_subject', { subject_id: `${sid}-1`, node_key: `${sid}-1`, parent_subject_id: sid, revenue_id: id, level: 'kou', code: '1', name: `${name}の項`, amount_yen: yen, origin_id: 'o-initial' })
     insert('revenue_location', { line_id: sid, origin_id: 'o-initial', source_page: Number(code) + 10 })
   }
 }
@@ -30,7 +30,7 @@ beforeEach(() => {
   ;({ db, sqlite } = testDb())
   insertOrigin(sqlite, { origin_id: 'o-initial', title: '予算書', url: 'https://example.test/initial.pdf', document_kind: 'initial', sha256: 'a'.repeat(64) })
   insertOrigin(sqlite, { origin_id: 'o-settlement', title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'b'.repeat(64) })
-  for (const [kan_name, category] of [['特別区税', 'まちの税'], ['特別区交付金', '国・都道府県から配られるお金'], ['国庫支出金', '国・都道府県の支出金']]) insert('fiscal_revenue_category', { kan_name, category })
+  for (const [kan_name, category] of [['特別区税', 'local_tax'], ['特別区交付金', 'general_grant'], ['国庫支出金', 'specific_grant']]) insert('fiscal_revenue_category', { kan_name, category })
   root('r-2026-initial', 2026, 'initial', '一般会計', 600, [['10', '国庫支出金', 300], ['1', '特別区税', 200], ['2', '特別区交付金', 100]])
   root('r-2026-nh', 2026, 'initial', '国民健康保険事業会計', 50, [['1', '国民健康保険料', 50]])
   root('r-2025-settlement', 2025, 'settlement', '一般会計', 70, [['1', '特別区税', 70]])
@@ -53,9 +53,9 @@ describe('歳入（get_revenue）', () => {
   test('区分は款の名前で辞書を引き、辞書に無い款は null。印字の頁とその冊を返す', async () => {
     const { revenues } = await call({ jurisdiction_code: '131091', fiscal_year: 2026 })
     expect(revenues[0]!.kan.map((k) => [k.name, k.category, k.page, k.origin_id])).toEqual([
-      ['特別区税', 'まちの税', 11, 'o-initial'],
-      ['特別区交付金', '国・都道府県から配られるお金', 12, 'o-initial'],
-      ['国庫支出金', '国・都道府県の支出金', 20, 'o-initial'],
+      ['特別区税', 'local_tax', 11, 'o-initial'],
+      ['特別区交付金', 'general_grant', 12, 'o-initial'],
+      ['国庫支出金', 'specific_grant', 20, 'o-initial'],
     ])
     expect(revenues[1]!.kan[0]!.category).toBeNull()
   })
@@ -63,13 +63,13 @@ describe('歳入（get_revenue）', () => {
   test('辞書にある款の名前でも、特別会計と都道府県の款は区分が null（get_revenue・search_revenue_subjects とも）', async () => {
     root('r-2026-special', 2026, 'initial', '特別会計', 40, [['1', '特別区税', 40]])
     insert('revenue', { revenue_id: 'r-pref', jurisdiction_code: '130001', fiscal_year: 2026, document_kind: 'initial', amendment_number: null, account_name: '一般会計', account_kind: '一般会計', total_yen: 10 })
-    insert('revenue_subject', { subject_id: 'r-pref-1', node_key: 'r-pref-1', parent_subject_id: null, revenue_id: 'r-pref', level: '款', code: '1', name: '特別区税', amount_yen: 10, origin_id: 'o-initial' })
+    insert('revenue_subject', { subject_id: 'r-pref-1', node_key: 'r-pref-1', parent_subject_id: null, revenue_id: 'r-pref', level: 'kan', code: '1', name: '特別区税', amount_yen: 10, origin_id: 'o-initial' })
     const special = (await call({ jurisdiction_code: '131091', fiscal_year: 2026 })).revenues.find((r) => r.revenue_id === 'r-2026-special')!
     expect(special.kan[0]!.category).toBeNull()
     expect((await call({ jurisdiction_code: '130001' })).revenues[0]!.kan[0]!.category).toBeNull()
-    const res = (await callWebOp({ DB: db } as never, 'search_revenue_subjects', { document_kind: 'initial', fiscal_year: { min: 2026, max: 2026 }, where: { level: { eq: ['款'] }, kan_name: { eq: ['特別区税'] } }, page_size: 100 })) as { value: { subjects: any[] } }
+    const res = (await callWebOp({ DB: db } as never, 'search_revenue_subjects', { document_kind: 'initial', fiscal_year: { min: 2026, max: 2026 }, where: { level: { eq: ['kan'] }, kan_name: { eq: ['特別区税'] } }, page_size: 100 })) as { value: { subjects: any[] } }
     expect(res.value.subjects.map((s) => [s.revenue_id, s.category]).sort()).toEqual([
-      ['r-2026-initial', 'まちの税'],
+      ['r-2026-initial', 'local_tax'],
       ['r-2026-special', null],
       ['r-pref', null],
     ])
@@ -88,9 +88,9 @@ describe('歳入の科目・内訳（search_revenue_subjects・search_revenue_de
   const KOU = 'b'.repeat(64)
   const MOKU = 'c'.repeat(64)
   beforeEach(() => {
-    insert('revenue_subject', { subject_id: KAN, node_key: KAN, parent_subject_id: null, revenue_id: 'r-2025-settlement', level: '款', code: '2', name: '特別区交付金', amount_yen: 30, origin_id: 'o-settlement' })
-    insert('revenue_subject', { subject_id: KOU, node_key: KOU, parent_subject_id: KAN, revenue_id: 'r-2025-settlement', level: '項', code: '1', name: '特別区財政調整交付金', amount_yen: 30, origin_id: 'o-settlement' })
-    insert('revenue_subject', { subject_id: MOKU, node_key: MOKU, parent_subject_id: KOU, revenue_id: 'r-2025-settlement', level: '目', code: '1', name: '普通交付金', amount_yen: 30, origin_id: 'o-settlement' })
+    insert('revenue_subject', { subject_id: KAN, node_key: KAN, parent_subject_id: null, revenue_id: 'r-2025-settlement', level: 'kan', code: '2', name: '特別区交付金', amount_yen: 30, origin_id: 'o-settlement' })
+    insert('revenue_subject', { subject_id: KOU, node_key: KOU, parent_subject_id: KAN, revenue_id: 'r-2025-settlement', level: 'kou', code: '1', name: '特別区財政調整交付金', amount_yen: 30, origin_id: 'o-settlement' })
+    insert('revenue_subject', { subject_id: MOKU, node_key: MOKU, parent_subject_id: KOU, revenue_id: 'r-2025-settlement', level: 'moku', code: '1', name: '普通交付金', amount_yen: 30, origin_id: 'o-settlement' })
     insert('revenue_location', { line_id: MOKU, origin_id: 'o-settlement', source_page: 40 })
   })
 
@@ -99,9 +99,9 @@ describe('歳入の科目・内訳（search_revenue_subjects・search_revenue_de
     expect(res.ok).toBe(true)
     const rows = res.value.subjects.map((s: any) => [s.level, s.name, s.kan_name, s.kou_name, s.moku_name, s.category, s.is_leaf, s.amount_phase, s.jurisdiction_code])
     expect(rows).toEqual([
-      ['項', '特別区財政調整交付金', '特別区交付金', '特別区財政調整交付金', null, '国・都道府県から配られるお金', false, 'executed', '131091'],
-      ['目', '普通交付金', '特別区交付金', '特別区財政調整交付金', '普通交付金', '国・都道府県から配られるお金', true, 'executed', '131091'],
-      ['款', '特別区交付金', '特別区交付金', null, null, '国・都道府県から配られるお金', false, 'executed', '131091'],
+      ['kou', '特別区財政調整交付金', '特別区交付金', '特別区財政調整交付金', null, 'general_grant', false, 'executed', '131091'],
+      ['moku', '普通交付金', '特別区交付金', '特別区財政調整交付金', '普通交付金', 'general_grant', true, 'executed', '131091'],
+      ['kan', '特別区交付金', '特別区交付金', null, null, 'general_grant', false, 'executed', '131091'],
     ])
     expect(res.value.origins.map((o: any) => o.origin_id)).toEqual(['o-settlement'])
   })
@@ -134,7 +134,7 @@ describe('歳入の科目・内訳（search_revenue_subjects・search_revenue_de
   test('行と子の科目・印字の位置・出典を返し、無い行は 404', async () => {
     const res = await op('get_revenue_line', { line_id: KOU })
     expect(res.ok).toBe(true)
-    expect([res.value.line.name, res.value.line.level]).toEqual(['特別区財政調整交付金', '項'])
+    expect([res.value.line.name, res.value.line.level]).toEqual(['特別区財政調整交付金', 'kou'])
     expect(res.value.child_subjects.map((s: any) => s.name)).toEqual(['普通交付金'])
     expect(res.value.locations.map((l: any) => [l.line_id, l.source_page])).toEqual([[MOKU, 40]])
     expect(res.value.origins.map((o: any) => o.origin_id)).toEqual(['o-settlement'])

@@ -68,14 +68,14 @@ export function subjectTree(subjects: readonly TreeSubject[]) {
   const looseMoku: YearData['looseMoku'] = []
   const kanById = new Map<string, Kan>()
   const kouById = new Map<string, Kan['kou'][number]>()
-  for (const r of (['款', '項', '目'] as const).flatMap((level) => rows.filter((x) => x.level === level))) {
+  for (const r of (['kan', 'kou', 'moku'] as const).flatMap((level) => rows.filter((x) => x.level === level))) {
     const yen = r.amount_yen ?? 0
     if (r.is_leaf) (fieldSubjects[fieldOf(r.cofog_code)] ??= []).push(r.subject_id)
-    if (r.level === '款') {
+    if (r.level === 'kan') {
       const k: Kan = { name: r.name, yen, kou: [] }
       kan.push(k)
       kanById.set(r.subject_id, k)
-    } else if (r.level === '項') {
+    } else if (r.level === 'kou') {
       const o = { name: r.name, yen, moku: [] }
       kanById.get(r.parent_subject_id ?? '')?.kou.push(o)
       kouById.set(r.subject_id, o)
@@ -83,7 +83,7 @@ export function subjectTree(subjects: readonly TreeSubject[]) {
         const field = fieldOf(r.cofog_code)
         fields[field] = (fields[field] ?? 0) + yen
       }
-    } else if (r.level === '目') {
+    } else if (r.level === 'moku') {
       const field = fieldOf(r.cofog_code)
       const kou = kouById.get(r.parent_subject_id ?? '')
       ;(kou?.moku ?? looseMoku).push({ id: r.subject_id, name: r.name, yen, field, cofog: r.cofog_code ?? null })

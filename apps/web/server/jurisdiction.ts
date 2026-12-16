@@ -142,7 +142,7 @@ async function searchAll<K extends 'subjects' | 'details'>(env: Env, table: K, c
 
 const byAmount = (a: { amount_yen: number | null }, b: { amount_yen: number | null }) => (b.amount_yen ?? 0) - (a.amount_yen ?? 0)
 
-const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown['節']?.length ? byBreakdown['節'] : (byBreakdown['事業'] ?? [])
+const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown.setsu?.length ? byBreakdown.setsu : (byBreakdown.project ?? [])
 
 export async function loadProjectIdsByDetail(env: Env, code: string, year: number, kind: DocumentKind, detailIds: string[]): Promise<Record<string, string>> {
   const column = kind === 'initial' ? 'initial_expenditure_detail_id' : 'settlement_expenditure_detail_id'
@@ -164,7 +164,7 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
   const projectsByMoku = new Map<string, Setsu[]>()
   const chunks = Array.from({ length: Math.ceil(mokuIds.length / 50) }, (_, i) => mokuIds.slice(i * 50, (i + 1) * 50))
   const origins: OriginUrls = new Map()
-  const pages = await Promise.all(chunks.map((ids) => searchAll(env, 'details', code, year, { depth: { eq: [1] }, breakdown: { eq: ['節', '事業'] }, subject_id: { eq: ids } }, kind, account, origins)))
+  const pages = await Promise.all(chunks.map((ids) => searchAll(env, 'details', code, year, { depth: { eq: [1] }, breakdown: { eq: ['setsu', 'project'] }, subject_id: { eq: ids } }, kind, account, origins)))
   for (const rows of pages) {
     const groups = new Map<string, Record<string, ApiDetail[]>>()
     for (const n of rows) {
@@ -172,11 +172,11 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
       ;(byBreakdown[n.breakdown] ??= []).push(n)
       groups.set(n.subject_id, byBreakdown)
     }
-    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.expenditure_setsu_id ? { setsuId: n.expenditure_setsu_id } : {}), ...(n.breakdown === '事業' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
+    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.expenditure_setsu_id ? { setsuId: n.expenditure_setsu_id } : {}), ...(n.breakdown === 'project' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
     for (const [moku, byBreakdown] of groups) {
       const picked = pickBreakdown(byBreakdown)
       setsuByMoku.set(moku, [...picked].sort(byAmount).map(toSetsu))
-      if (picked !== byBreakdown['事業'] && byBreakdown['事業']?.length) projectsByMoku.set(moku, [...byBreakdown['事業']].sort(byAmount).map(toSetsu))
+      if (picked !== byBreakdown.project && byBreakdown.project?.length) projectsByMoku.set(moku, [...byBreakdown.project].sort(byAmount).map(toSetsu))
     }
   }
   return { setsu: setsuByMoku, projects: projectsByMoku }
@@ -188,7 +188,7 @@ export async function loadFlow(env: Env, code: string, year: number, depth: Flow
 
 export async function loadFlowParts(env: Env, code: string, year: number, depth: FlowDepth = 'kou', kind: DocumentKind = 'settlement', account: string = ACCOUNT): Promise<{ drills: Drill[]; loose: Moku[] }> {
   const origins: OriginUrls = new Map()
-  const subjects = await searchAll(env, 'subjects', code, year, { level: { eq: depth === 'kou' ? ['款', '項'] : ['款', '項', '目'] } }, kind, account, origins)
+  const subjects = await searchAll(env, 'subjects', code, year, { level: { eq: depth === 'kou' ? ['kan', 'kou'] : ['kan', 'kou', 'moku'] } }, kind, account, origins)
   const byParent = new Map<string, ApiSubject[]>()
   for (const n of subjects) {
     if (!n.parent_subject_id) continue
@@ -196,17 +196,17 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
     siblings.push(n)
     byParent.set(n.parent_subject_id, siblings)
   }
-  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === '目').map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
+  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === 'moku').map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
   const placed = new Set<string>()
   const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(m.subject_id) ?? [], path, cofog: m.cofog_code ?? null })
-  const drills = subjects.filter((n) => n.level === '款').sort(byAmount).map((kan) => ({
+  const drills = subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: line(kan, origins),
-    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === '項').sort(byAmount).map((kou) => ({
+    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
       ...line(kou, origins),
-      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === '目').sort(byAmount).map((moku) => (placed.add(moku.subject_id), mokuOf(moku, [kan.name, kou.name]))),
+      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((moku) => (placed.add(moku.subject_id), mokuOf(moku, [kan.name, kou.name]))),
     })),
   }))
-  const loose = subjects.filter((n) => n.level === '目' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, [m.kan_name ?? null, m.kou_name ?? null]))
+  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, [m.kan_name ?? null, m.kou_name ?? null]))
   return { drills, loose }
 }
 
@@ -253,11 +253,11 @@ export async function loadRevenueFlow(env: Env, code: string, year: number, kind
   const byParent = new Map<string, RevenueSubject[]>()
   for (const n of subjects) if (n.parent_subject_id) (byParent.get(n.parent_subject_id) ?? byParent.set(n.parent_subject_id, []).get(n.parent_subject_id)!).push(n)
   const lineOf = (n: RevenueSubject): Line => ({ id: n.subject_id, name: n.name, ...amount(n) })
-  return subjects.filter((n) => n.level === '款').sort(byAmount).map((kan) => ({
+  return subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: lineOf(kan),
-    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === '項').sort(byAmount).map((kou) => ({
+    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
       ...lineOf(kou),
-      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === '目').sort(byAmount).map((m) => ({ ...lineOf(m), setsu: [] })),
+      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((m) => ({ ...lineOf(m), setsu: [] })),
     })),
   }))
 }
@@ -267,13 +267,13 @@ const sumYen = (lines: { yen: number; amountMissing?: true }[]) => lines.reduce(
 const partial = (lines: { amountMissing?: true }[]) => (lines.some((l) => l.amountMissing) ? { amountMissing: true as const } : {})
 
 export async function loadCofogFlow(env: Env, code: string, year: number, depth: FlowDepth = 'kou', kind: DocumentKind = 'settlement', account: string = ACCOUNT): Promise<Drill[]> {
-  const moku = await searchAll(env, 'subjects', code, year, { level: { eq: ['目'] } }, kind, account)
+  const moku = await searchAll(env, 'subjects', code, year, { level: { eq: ['moku'] } }, kind, account)
   const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
   return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: [m.kan_name ?? null, m.kou_name ?? null], cofog: m.cofog_code ?? null })), depth !== 'kou')
 }
 
 export async function loadAccountTotals(env: Env, code: string, year: number, kind: DocumentKind, accounts: string[]): Promise<{ name: string; yen: number; amountMissing?: true }[]> {
-  const kan = await searchAll(env, 'subjects', code, year, { account_name: { eq: accounts }, level: { eq: ['款'] } }, kind)
+  const kan = await searchAll(env, 'subjects', code, year, { account_name: { eq: accounts }, level: { eq: ['kan'] } }, kind)
   const totals = accounts.map((account) => {
     const lines = kan.filter((n) => n.account_name === account).map((n) => amount(n))
     return { name: account, yen: sumYen(lines), ...partial(lines) }
@@ -282,13 +282,13 @@ export async function loadAccountTotals(env: Env, code: string, year: number, ki
 }
 
 export async function loadBudgetTotal(env: Env, code: string, year: number): Promise<{ year: number; yen: number; amountMissing?: true }> {
-  const kan = await searchAll(env, 'subjects', code, year, { level: { eq: ['款'] } }, 'initial')
+  const kan = await searchAll(env, 'subjects', code, year, { level: { eq: ['kan'] } }, 'initial')
   const lines = kan.map((n) => amount(n))
   return { year, yen: sumYen(lines), ...partial(lines) }
 }
 
 export async function loadSettlementSummary(env: Env, code: string, year: number): Promise<{ year: number; yen: number; areas: { name: string; yen: number; other: boolean }[] }> {
-  const [kan, flow] = await Promise.all([searchAll(env, 'subjects', code, year, { level: { eq: ['款'] } }), loadCofogFlow(env, code, year)])
+  const [kan, flow] = await Promise.all([searchAll(env, 'subjects', code, year, { level: { eq: ['kan'] } }), loadCofogFlow(env, code, year)])
   return { year, yen: sumYen(kan.map((n) => amount(n))), areas: areasOf(flow) }
 }
 

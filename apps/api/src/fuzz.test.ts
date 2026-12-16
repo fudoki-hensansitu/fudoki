@@ -59,8 +59,9 @@ function validQuery(r: () => number): unknown {
   const list = <T>(f: () => T) => Array.from({ length: 1 + Math.floor(r() * 4) }, f)
   const str = (): Record<string, unknown> => ({ ...(r() < 0.4 && { eq: list(text) }), ...(r() < 0.3 && { not_eq: list(text) }), ...(r() < 0.3 && { prefix: text() }), ...(r() < 0.3 && { suffix: text() }), ...(r() < 0.3 && { contains: text() }), ...(r() < 0.2 && { is_null: r() < 0.5 }) })
   const int = (): Record<string, unknown> => ({ ...(r() < 0.4 && { eq: list(() => Math.floor(r() * 3000) - 5) }), ...(r() < 0.3 && { min: Math.floor(r() * 100) - 50 }), ...(r() < 0.3 && { max: Math.floor(r() * 100) }), ...(r() < 0.2 && { is_null: r() < 0.5 }) })
+  const level = (): Record<string, unknown> => ({ ...(r() < 0.5 && { eq: list(() => pick(r, ['kan', 'kou', 'moku'])) }), ...(r() < 0.3 && { not_eq: list(() => pick(r, ['kan', 'kou', 'moku'])) }), ...(r() < 0.2 && { is_null: r() < 0.5 }) })
   const where: Record<string, unknown> = {}
-  for (const [col, make] of [['name', str], ['code', str], ['level', str], ['cofog_code', str], ['amount_yen', int]] as const) {
+  for (const [col, make] of [['name', str], ['code', str], ['level', level], ['cofog_code', str], ['amount_yen', int]] as const) {
     const c = make()
     if (r() < 0.5 && Object.keys(c).length > 0) where[col] = c
   }
@@ -115,7 +116,7 @@ describe('schema の fuzz', () => {
 describe('handler の fuzz', () => {
   test('schema を通った入力は正常に終わるか ApiError だけ', async () => {
     const { db, sqlite } = testDb()
-    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), level: '目', name: '庁舎', amount_yen: 5 })
+    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), level: 'moku', name: '庁舎', amount_yen: 5 })
     const r = rng(12)
     const started = performance.now()
     let ran = 0

@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+export { AMOUNT_PHASES, COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
+
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
 export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
@@ -16,9 +18,6 @@ export const Origin = z.strictObject({
   sha256: Sha256.nullable().describe('風土記が保存したファイルの SHA-256'),
 })
 export type Origin = z.infer<typeof Origin>
-
-export const PagedOrigin = Origin.extend({ page: z.int().min(1).describe('ファイルの中で1から数えた頁') })
-export type PagedOrigin = z.infer<typeof PagedOrigin>
 
 export class ApiError extends Error {
   constructor(

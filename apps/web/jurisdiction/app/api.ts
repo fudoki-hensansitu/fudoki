@@ -1,3 +1,4 @@
+import { DIRECTION_LABELS } from '@fudoki/fiscal/codes'
 import type { ApiCall, WebOpInput, WebOpOutput } from '../../server/fudoki-api'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'
@@ -123,7 +124,7 @@ export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['
   grade: s.outlook?.grade ?? null,
   dir: s.direction,
   dc: s.outlook?.code ?? null,
-  dl: s.outlook?.label ?? null,
+  dl: s.outlook ? DIRECTION_LABELS[s.outlook.code] : null,
   div: s.division,
   acct: s.account_name ?? '',
   b: s.budget_yen,

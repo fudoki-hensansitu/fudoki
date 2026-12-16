@@ -89,12 +89,12 @@ describe('事業', () => {
       insert('project', { project_id: id, jurisdiction_code: '131091', first_year: 2024, first_year_kind: 'before_coverage', last_year: null, last_year_kind: 'latest', parent_project_id: parent })
     for (const [fy, kind] of [[2024, 'initial'], [2024, 'settlement'], [2026, 'initial']] as const) {
       const root = { jurisdiction_code: '131091', fiscal_year: fy, document_kind: kind, account_name: '一般会計' }
-      insertSubject(sqlite, { ...root, subject_id: `k-${kind}-${fy}`, level: '款', name: '民生費', amount_yen: 1 })
-      insertSubject(sqlite, { ...root, subject_id: `h-${kind}-${fy}`, parent_subject_id: `k-${kind}-${fy}`, level: '項', name: '児童福祉費', amount_yen: 1 })
-      insertSubject(sqlite, { ...root, subject_id: `s-${kind}-${fy}`, parent_subject_id: `h-${kind}-${fy}`, level: '目', name: '児童福祉総務費', amount_yen: 1 })
+      insertSubject(sqlite, { ...root, subject_id: `k-${kind}-${fy}`, level: 'kan', name: '民生費', amount_yen: 1 })
+      insertSubject(sqlite, { ...root, subject_id: `h-${kind}-${fy}`, parent_subject_id: `k-${kind}-${fy}`, level: 'kou', name: '児童福祉費', amount_yen: 1 })
+      insertSubject(sqlite, { ...root, subject_id: `s-${kind}-${fy}`, parent_subject_id: `h-${kind}-${fy}`, level: 'moku', name: '児童福祉総務費', amount_yen: 1 })
     }
     for (const [id, fy, kind, name, yen] of [['d-old', 2024, 'initial', '子育て支援費', 1000], ['d-settled', 2024, 'settlement', '子育て支援費', 900], ['d-initial', 2026, 'initial', '子育て支援事業費', 1100], ['d-child', 2026, 'initial', '家庭相談', 100]] as const)
-      insertDetail(sqlite, { detail_id: id, subject_id: `s-${kind}-${fy}`, jurisdiction_code: '131091', fiscal_year: fy, document_kind: kind, account_name: '一般会計', breakdown: '事業', depth: 1, name, amount_yen: yen })
+      insertDetail(sqlite, { detail_id: id, subject_id: `s-${kind}-${fy}`, jurisdiction_code: '131091', fiscal_year: fy, document_kind: kind, account_name: '一般会計', breakdown: 'project', depth: 1, name, amount_yen: yen })
     for (const [yid, pid, fy, budget, settled] of [[H('4'), P, 2024, 'd-old', 'd-settled'], [H('6'), P, 2026, 'd-initial', null], [H('7'), CHILD, 2026, 'd-child', null]] as const)
       insert('project_year', { project_year_id: yid, project_id: pid, fiscal_year: fy, initial_expenditure_detail_id: budget, settlement_expenditure_detail_id: settled })
   })

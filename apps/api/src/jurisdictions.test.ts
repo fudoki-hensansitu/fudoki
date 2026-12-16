@@ -187,7 +187,7 @@ describe('歳出の資料（GET /v1/expenditures・list_expenditures）', () => 
   })
 
   test('返った条件でそのまま明細を検索できる', async () => {
-    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: '款', origin_id: 'o2' })
+    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: 'kan', origin_id: 'o2' })
     const e = (await expenditures(`?jurisdiction_code=132039&document_kind=settlement&account_name=${encodeURIComponent('国民健康保険事業会計')}`)).expenditures[0]
     const res = await app.request(
       '/v1/expenditures/subjects:search',

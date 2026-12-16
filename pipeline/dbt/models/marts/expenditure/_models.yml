@@ -35,15 +35,15 @@ models:
           field: expenditure_id
   - name: level
     data_type: varchar
-    description: 科目の段（款・項・目）。足すときは同じ資料で一つの段か末端に絞る。
+    description: 科目の段。kan（款）・kou（項）・moku（目）。足すときは同じ資料で一つの段か末端に絞る。
     data_tests:
     - not_null
     - accepted_values:
         arguments:
           values:
-          - 款
-          - 項
-          - 目
+          - kan
+          - kou
+          - moku
   - name: code
     data_type: varchar
     description: 出典の番号をNFKC・前後trimした値。番号がない段はNULL。
@@ -58,7 +58,15 @@ models:
     data_tests: *id001
   - name: cofog_status
     data_type: varchar
-    description: 風土記の判断。目だけにassigned・tentative・unclassifiable・out-of-scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。
+    description: 風土記の判断。目だけにassigned・tentative・unclassifiable・out_of_scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - assigned
+          - tentative
+          - unclassifiable
+          - out_of_scope
   - name: cofog_code
     data_type: varchar
     description: 風土記が目に割り当てたCOFOGコード。一つのコードだけを持ち、上位は前方一致で求める。assigned・tentativeのときだけ値を持つ。
@@ -127,15 +135,15 @@ models:
           field: expenditure_id
   - name: breakdown
     data_type: varchar
-    description: 風土記の判断。枝の分け方（事業・節・その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。
+    description: 風土記の判断。枝の分け方。project（事業）・setsu（節）・other（その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。
     data_tests:
     - not_null
     - accepted_values:
         arguments:
           values:
-          - 事業
-          - 節
-          - その他
+          - project
+          - setsu
+          - other
   - name: source_heading
     data_type: varchar
     description: 出典の見出し（備考・説明・節・細節など）。CSV は科目。
@@ -334,7 +342,7 @@ models:
     description: COFOG の大分類 10（福祉・子育て）の額（円）。科目の表の末端の行のうち cofog_code が 10 かその下の行の金額の和（風土記の判断による分類）。科目の表に行が無ければNULL。
   - name: cofog_unclassified_yen
     data_type: bigint
-    description: total_yen から大分類の額の和を引いた残り（円）。COFOG コードの無い末端の行（cofog_status が unclassifiable・out-of-scope の目と、目の無い項）と、末端の和に入らない額（目を立てずに印字された項の内訳など）。大分類の額とこの額を足すと total_yen になる。科目の表に行が無ければNULL。
+    description: total_yen から大分類の額の和を引いた残り（円）。COFOG コードの無い末端の行（cofog_status が unclassifiable・out_of_scope の目と、目の無い項）と、末端の和に入らない額（目を立てずに印字された項の内訳など）。大分類の額とこの額を足すと total_yen になる。科目の表に行が無ければNULL。
 - name: expenditure_origin_link
   description: 歳出の根と出典（冊）の組。1冊が複数の会計にまたがり、1つの会計が分冊になることもある。
   config:

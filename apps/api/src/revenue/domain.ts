@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, Yen } from '../shared/domain'
+import { DocumentKind, FiscalYear, JurisdictionCode, Origin, OriginFormat, REVENUE_CATEGORIES, Yen } from '../shared/domain'
 
 export const RevenueCategory = z
-  .enum(['まちの税', '国・都道府県から配られるお金', '国・都道府県の支出金', '借入れ', 'その他'])
+  .enum(REVENUE_CATEGORIES)
   .describe('Fudoki judgment: revenue category of the kan, looked up by the kan name. Covers kan of municipal general accounts; null where the name is not in the table (other accounts, prefectures).')
 
 export const RevenueKan = z.strictObject({

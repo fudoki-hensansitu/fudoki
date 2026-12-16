@@ -4,7 +4,7 @@ import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } fro
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
 import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
 import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
-import { DIRECTIONS, DirectionCode } from './evaluation/domain'
+import { DIRECTION_GRADES, DirectionCode } from './evaluation/domain'
 import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
 import { z } from 'zod'
 import { DocumentKind } from './shared/domain'
@@ -42,7 +42,7 @@ describe('型と表の値', () => {
     ['revenue_detail', 'document_kind', DocumentKind.options],
     ['expenditure_location', 'kind', LocationKind.options],
     ['evaluation_sheet', 'direction_code', DirectionCode.options],
-    ['evaluation_sheet', 'direction_code', Object.keys(DIRECTIONS)],
+    ['evaluation_sheet', 'direction_code', Object.keys(DIRECTION_GRADES)],
   ] as const)('%s.%s', (table, column, options) => {
     expect(values(table, column)).toEqual(sorted(options))
   })
