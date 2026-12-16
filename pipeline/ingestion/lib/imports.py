@@ -102,7 +102,7 @@ def closure(entries: Iterable[Path], *, roots: tuple[Path, ...] = (PIPELINE,),
         pending.extend(more(path))
         if path.suffix == '.py':
             pending.extend(target for target in targets(path, roots=roots, top_level=top_level(path))
-                           if target not in found and target.is_file() and follow(path, target))
+                           if target.is_file() and follow(path, target) and target not in found)
     return found
 
 
