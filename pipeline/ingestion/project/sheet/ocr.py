@@ -22,8 +22,6 @@ from pathlib import Path
 from ingestion import r2
 from ingestion.fiscal.manifest import BUCKET
 from ingestion.fiscal.storage import OBJECTS
-from ingestion.generic import page_words
-from ingestion.lib.ocr_ink import superseded
 
 REQUEST = {'engine': 'paddle', 'vlm_fallback': False, 'allow_blank': True}
 
@@ -60,37 +58,8 @@ def fetch(source_sha256: str, pin: dict, *, remote: bool = False) -> bytes:
     return verify(path, pin)
 
 
-def pages(data: bytes) -> list[page_words.Page]:
-    observation = json.loads(data)
-    out = []
-    for page in observation['pages']:
-        width, height = page['displayed_pdf_size_pt']
-        gone = superseded(page)
-        words = [page_words.Word(item['raw_text'].replace('·', '・'), *item['bbox_pdf_pt'])
-                 for region in page['regions'] for item in region['observations']
-                 if item['kind'] == 'region' and item.get('bbox_pdf_pt') and item['raw_text'].strip() and item['id'] not in gone]
-        out.append(page_words.Page(page['page_number'], width, height, distinct(words)))
-    return out
-
-
-def distinct(words: list) -> list:
-    def area(word) -> float:
-        return max(word.x1 - word.x0, 0) * max(word.y1 - word.y0, 0)
-
-    def covered(small, large) -> bool:
-        x = min(small.x1, large.x1) - max(small.x0, large.x0)
-        y = min(small.y1, large.y1) - max(small.y0, large.y0)
-        return x > 0 and y > 0 and x * y >= 0.6 * area(small)
-
-    order = sorted(range(len(words)), key=lambda i: area(words[i]), reverse=True)
-    kept: list[int] = []
-    for i in order:
-        if not any(covered(words[i], words[j]) for j in kept):
-            kept.append(i)
-    return [words[i] for i in sorted(kept)]
-
-
 def acquire(path: Path, request: dict) -> tuple[bytes, dict]:
+    from ingestion.generic import page_words
     from ingestion.lib import scan_ocr
 
     request = {**REQUEST, **request}
@@ -106,8 +75,8 @@ def main() -> None:
     parser.add_argument('jurisdiction')
     parser.add_argument('--save', action='store_true', help='固定した観測を R2 に置く')
     args = parser.parse_args()
-    path = run.declaration(args.jurisdiction)
-    declared = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    declaration = run.declaration(args.jurisdiction)
+    declared = json.loads(declaration.read_text(encoding='utf-8')) if declaration.exists() else []
     entries = [{'jurisdiction': args.jurisdiction, **e} for e in declared if 'ocr' in e]
     if not entries:
         raise SystemExit(f'{args.jurisdiction}: 宣言に ocr が無い')
@@ -133,7 +102,7 @@ def main() -> None:
             path.with_name(f'{sha}.run.json').write_text(json.dumps(record, ensure_ascii=False, indent=1) + '\n')
             observations[sha] = pin = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
             print(f'{origin["fiscal_year"]} {sha[:12]}: {len(json.loads(data)["pages"])} 頁を読んだ', file=sys.stderr)
-            pin_declaration(path, entry, sha, pin)
+            pin_declaration(declaration, entry, sha, pin)
 
 
 def pin_declaration(path: Path, entry: dict, sha: str, pin: dict) -> None:
