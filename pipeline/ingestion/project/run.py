@@ -5,9 +5,13 @@ import hashlib
 import importlib
 import json
 import os
+from concurrent.futures import ProcessPoolExecutor
+from functools import cache
+from itertools import repeat
 from pathlib import Path
 
 from ingestion.fiscal.storage import fetch, object_path
+from ingestion.lib import imports, poppler
 from ingestion.paths import CACHE, PIPELINE
 from ingestion.project import sheet
 
@@ -16,8 +20,11 @@ JURISDICTIONS = HERE / 'jurisdictions'
 SELECTIONS = HERE.parents[1] / 'source_selection'
 READINGS = CACHE / 'project'
 PAGE_TEXTS = CACHE / 'source-page-text'
-BBOX_CODE = [PIPELINE / 'ingestion/generic/page_words.py', PIPELINE / 'ingestion/generic/observe.py']
-PAGE_TEXT_CODE = [*BBOX_CODE, PIPELINE / 'source_text/layout.py']
+SHEET = PIPELINE / 'ingestion/project/sheet/__init__.py'
+OCR_WORDS = PIPELINE / 'ingestion/project/sheet/ocr_words.py'
+PAGE_TEXT = PIPELINE / 'source_text/layout.py'
+LAYOUTS = PIPELINE / 'ingestion/project/layouts'
+READING_ONLY = frozenset({OCR_WORDS, PIPELINE / 'ingestion/project/sheet/ocr.py', PAGE_TEXT, *LAYOUTS.glob('*.py')})
 
 
 def declaration(jurisdiction: str) -> Path:
@@ -56,17 +63,20 @@ def layout(name: str):
     return importlib.import_module(f'ingestion.project.layouts.{name}')
 
 
+def reading_entries(origin: dict) -> tuple[Path, ...]:
+    if 'workflow' not in origin:
+        return (LAYOUTS / f'{origin["layout"]}.py',)
+    return (SHEET, OCR_WORDS) if 'ocr' in origin else (SHEET,)
+
+
+@cache
+def code(entries: tuple[Path, ...]) -> str:
+    return imports.fingerprint(imports.closure(entries), poppler.pinned())
+
+
 def code_fingerprint(origin: dict) -> str:
-    workflow = origin.get('workflow')
-    files = sheet.modules() if workflow else [Path(layout(origin['layout']).__file__)]
-    from importlib.metadata import version
-
-    from ingestion.lib import poppler
-
-    digest = hashlib.sha256(f'{poppler.pinned()} pdfplumber {version("pdfplumber")}'.encode())
-    for path in [*files, *BBOX_CODE]:
-        digest.update(path.read_bytes())
-    if workflow is not None:
+    digest = hashlib.sha256(code(reading_entries(origin)).encode())
+    if (workflow := origin.get('workflow')) is not None:
         digest.update(json.dumps(workflow, ensure_ascii=False, sort_keys=True).encode())
     if origin.get('ocr'):
         digest.update(origin['ocr']['sha256'].encode())
@@ -81,30 +91,27 @@ def read_cached(path: Path, origin: dict, *, remote: bool = False) -> object:
     if 'ocr' in origin and origin['ocr'] is None:
         raise ValueError(f'{origin["jurisdiction"]} {origin["fiscal_year"]} {origin["sha256"][:12]}: OCR の観測が宣言に固定されていない'
                          '（python -m ingestion.project.sheet.ocr で読む）')
-    cache = reading_cache(origin)
-    if cache.exists():
-        return json.loads(cache.read_text(encoding='utf-8'))
+    saved = reading_cache(origin)
+    if saved.exists():
+        return json.loads(saved.read_text(encoding='utf-8'))
     if 'ocr' in origin:
-        from ingestion.project.sheet import ocr
+        from ingestion.project.sheet import ocr, ocr_words
 
-        result = sheet.read(path, origin['workflow'], ocr.pages(ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)))
+        result = sheet.read(path, origin['workflow'], ocr_words.pages(ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)))
     elif 'workflow' in origin:
         result = sheet.read(path, origin['workflow'])
     else:
         result = layout(origin['layout']).read(path)
     data = [dataclasses.asdict(r) for r in result]
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    temporary = saved.with_name(f'.{saved.name}.{os.getpid()}.tmp')
+    temporary.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+    os.replace(temporary, saved)
     return data
 
 
 def page_text_fingerprint() -> str:
-    from ingestion.lib import poppler
-
-    digest = hashlib.sha256(poppler.pinned().encode())
-    for path in PAGE_TEXT_CODE:
-        digest.update(path.read_bytes())
-    return digest.hexdigest()[:16]
+    return code((PAGE_TEXT,))
 
 
 def page_text_cache(sha256: str) -> Path:
@@ -112,22 +119,20 @@ def page_text_cache(sha256: str) -> Path:
 
 
 def page_texts_cached(path: Path, sha256: str) -> list[str]:
-    cache = page_text_cache(sha256)
-    if cache.exists():
-        return json.loads(cache.read_text(encoding='utf-8'))
+    saved = page_text_cache(sha256)
+    if saved.exists():
+        return json.loads(saved.read_text(encoding='utf-8'))
     from source_text.layout import page_texts
 
     texts = page_texts(path)
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    temporary = cache.with_suffix('.tmp')
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    temporary = saved.with_suffix('.tmp')
     temporary.write_text(json.dumps(texts, ensure_ascii=False), encoding='utf-8')
-    os.replace(temporary, cache)
+    os.replace(temporary, saved)
     return texts
 
 
 def page_text_rows(paths: dict[str, Path]) -> list[tuple]:
-    from concurrent.futures import ProcessPoolExecutor
-
     items = sorted((sha256, path) for sha256, path in paths.items() if path.suffix.lower() == '.pdf')
     with ProcessPoolExecutor(max_workers=max(1, min(len(items), os.cpu_count() or 1))) as pool:
         read = list(pool.map(page_texts_cached, [p for _, p in items], [s for s, _ in items]))
@@ -146,6 +151,15 @@ def origin_id(origin: dict) -> str:
     return origin['sha256']
 
 
+def read_origin(origin: dict, remote: bool, page_texts: bool) -> list:
+    path = object_path(origin['reference'])
+    sheets = read_cached(path if reading_cache(origin).exists() else fetch(origin['reference'], remote=remote),
+                         origin, remote=remote)
+    if sheets and page_texts and path.suffix.lower() == '.pdf' and not page_text_cache(origin['sha256']).exists():
+        fetch(origin['reference'], remote=remote)
+    return sheets
+
+
 def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_texts: bool = True) -> dict[str, list[tuple]]:
     declared = origins()
     if jurisdictions:
@@ -154,12 +168,11 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
         'project_origin', 'project_evaluation_sheet', 'project_evaluation_indicator', 'project_evaluation_indicator_value',
         'project_source_page_text')}
     paths: dict[str, Path] = {}
-    for origin in sheet_sources(declared['sheets']):
+    sources = sheet_sources(declared['sheets'])
+    with ProcessPoolExecutor(max_workers=max(1, min(len(sources), os.cpu_count() or 1))) as pool:
+        read = list(pool.map(read_origin, sources, repeat(remote), repeat(page_texts)))
+    for origin, sheets in zip(sources, read):
         path = object_path(origin['reference'])
-        sheets = read_cached(path if reading_cache(origin).exists() else fetch(origin['reference'], remote=remote),
-                             origin, remote=remote)
-        if sheets and page_texts and path.suffix.lower() == '.pdf' and not page_text_cache(origin['sha256']).exists():
-            fetch(origin['reference'], remote=remote)
         if not sheets:
             continue
         paths[origin['sha256']] = path

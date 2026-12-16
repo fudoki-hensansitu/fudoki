@@ -9,6 +9,7 @@ from pathlib import Path
 
 import jsonschema
 
+from ingestion.lib.imports import closure, derived as _derived, sha_code, tree as code_tree
 from ingestion.paths import PIPELINE
 
 HERE = Path(__file__).resolve().parent
@@ -35,33 +36,6 @@ def canonical(value: object) -> bytes:
 def sha_file(path: Path) -> str:
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
-
-
-_DERIVED: dict[tuple[str, str, str], object] = {}
-
-
-def _derived(kind: str, path: Path, make):
-    data = path.read_bytes()
-    key = (kind, str(path), hashlib.sha256(data).hexdigest())
-    if key not in _DERIVED:
-        _DERIVED[key] = make(data)
-    return _DERIVED[key]
-
-
-def sha_code(path: Path) -> str:
-    if path.suffix != '.py':
-        return sha_file(path)
-    return _derived('sha_code', path, lambda data: _sha_tree(data.decode()))
-
-
-def _sha_tree(text: str) -> str:
-    tree = ast.parse(text)
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
-            first = node.body[0]
-            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
-                node.body = node.body[1:] or [ast.Pass()]
-    return hashlib.sha256(ast.dump(tree, include_attributes=False).encode()).hexdigest()
 
 
 def document_slot(target: dict) -> str:
@@ -116,7 +90,7 @@ def options_schema(conversion: dict) -> str:
     return str(Path(conversion['converter']).with_name('options.schema.json'))
 
 
-FINGERPRINT_EXCLUDED = frozenset({'fiscal/manifest.py'})
+FINGERPRINT_EXCLUDED = frozenset({'fiscal/manifest.py', 'lib/imports.py'})
 GENERIC_PDF_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py',
                                     'fiscal/layouts/generic_scan/convert.py',
                                     'fiscal/layouts/workflow_text/convert.py'})
@@ -167,36 +141,6 @@ def check_module_violations(path: Path, *, tree: ast.Module | None = None) -> li
     return sorted(set(found))
 
 
-def code_tree(path: Path) -> ast.Module:
-    return _derived('tree', path, lambda data: ast.parse(data.decode()))
-
-
-def _module_references(path: Path) -> list[list[str] | str]:
-    def make(data: bytes) -> list[list[str] | str]:
-        found: list[list[str] | str] = []
-        for node in ast.walk(code_tree(path)):
-            modules = []
-            if isinstance(node, ast.Import):
-                modules = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-                modules = [node.module, *[node.module + '.' + alias.name for alias in node.names]]
-            elif isinstance(node, ast.ImportFrom) and node.level:
-                base = list(path.relative_to(INGESTION).parent.parts)
-                base = base[:len(base) - node.level + 1]
-                module = 'ingestion.' + '.'.join([*base, *node.module.split('.')] if node.module else base)
-                modules = [module, *[module + '.' + alias.name for alias in node.names]]
-            elif isinstance(node, ast.Constant) and isinstance(node.value, str):
-                if node.value.startswith('ingestion.'):
-                    modules = [node.value]
-                if node.value.endswith(('.json', '.toml', '.swift')):
-                    found.append(node.value)
-            modules = [module for module in modules if module.startswith('ingestion.')]
-            if modules:
-                found.append(modules)
-        return found
-    return _derived('modules', path, make)
-
-
 def _resource_references(path: Path) -> tuple[list[str], list | None]:
     def make(data: bytes) -> tuple[list[str], list | None]:
         tree = code_tree(path)
@@ -237,50 +181,33 @@ def dependencies(conversion: dict, *, patterns: dict | None = None) -> list[str]
                                    for module in selections(profile['workflow']).values())
         pending.extend(module.removeprefix('ingestion.').replace('.', '/') + '.py'
                        for module in (selections(workflow) if patterns is None else patterns).values())
-    found = set()
-    while pending:
-        relative = pending.pop()
-        if relative in found:
-            continue
-        found.add(relative)
-        path = code_path(relative)
+    def more(path: Path) -> list[Path]:
+        relative = str(path.relative_to(INGESTION))
         if relative == 'generic/runtime.py' and workflow is None:
-            pending.append('generic/discovery.py')
+            return [INGESTION / 'generic/discovery.py']
         if relative == 'generic/discovery.py':
-            pending.extend(module.removeprefix('ingestion.').replace('.', '/') + '.py'
-                           for module in discovery_patterns().values())
-        if path.suffix != '.py':
-            continue
-        for parent in path.relative_to(INGESTION).parents:
-            initializer = parent / '__init__.py'
-            if (INGESTION / initializer).is_file():
-                pending.append(str(initializer))
-        importer = relative
-        for reference in _module_references(path):
-            if isinstance(reference, str):
-                candidate = path.with_suffix(reference) if reference.startswith('.') else path.parent / reference
-                if candidate.is_file() and candidate.resolve().is_relative_to(INGESTION.resolve()):
-                    dependency = str(candidate.relative_to(INGESTION))
-                    if dependency != 'generic/patterns/catalog.json':
-                        pending.append(dependency)
-                continue
-            for module in reference:
-                target = INGESTION / Path(*module.split('.')[1:])
-                candidate = target / '__init__.py' if target.is_dir() else target.with_suffix('.py')
-                if not candidate.is_file():
-                    continue
-                dependency = str(candidate.relative_to(INGESTION))
-                if dependency in FINGERPRINT_EXCLUDED:
-                    continue
-                if is_check_module(dependency) and (importer, dependency) not in RESULT_SHAPES_TABLE:
-                    violations = _derived('violations', candidate,
-                                          lambda data, candidate=candidate: check_module_violations(
-                                              candidate, tree=code_tree(candidate)))
-                    if violations:
-                        raise ValueError(f'Check module {dependency} must not produce tables: {"; ".join(violations)}')
-                    continue
-                pending.append(dependency)
-    return sorted(found)
+            return [INGESTION / (module.removeprefix('ingestion.').replace('.', '/') + '.py')
+                    for module in discovery_patterns().values()]
+        return []
+
+    def follow(importer: Path, target: Path) -> bool:
+        if not (target.resolve() if '..' in target.parts else target).is_relative_to(INGESTION):
+            return False
+        dependency = str(target.relative_to(INGESTION))
+        if dependency in FINGERPRINT_EXCLUDED or dependency == 'generic/patterns/catalog.json':
+            return False
+        if is_check_module(dependency) and (str(importer.relative_to(INGESTION)), dependency) not in RESULT_SHAPES_TABLE:
+            violations = _derived('violations', target, lambda data: check_module_violations(target, tree=code_tree(target)))
+            if violations:
+                raise ValueError(f'Check module {dependency} must not produce tables: {"; ".join(violations)}')
+            return False
+        return True
+
+    found = closure([code_path(relative) for relative in pending], roots=(INGESTION.parent,), follow=follow, more=more)
+    relatives = sorted(str(path.relative_to(INGESTION)) for path in found)
+    for relative in relatives:
+        code_path(relative)
+    return relatives
 
 
 def resources(files: list[str]) -> list[str]:

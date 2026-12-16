@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from ingestion.generic.observe import Word, drop_hidden_copies
+from ingestion.generic.pdf_words import Word, drop_hidden_copies
 
 
 class TwinAmountColumnsTest(unittest.TestCase):

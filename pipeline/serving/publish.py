@@ -8,18 +8,19 @@
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
-- 取り込みの宣言（評価シートの読み方を含む）・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行だけが変わった → その自治体だけ
-  （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない）
+- 取り込みの宣言（評価シートの読み方を含む）・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行・
+  自治体の一覧（packages/jurisdictions/jurisdictions.json）の行だけが変わった → その自治体だけ
+  （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない。一覧の行を消した・財政の表の無い自治体の行・ほかの項目 → 全件）
+- 評価シートの読み取りだけが使うコード（様式ごとの読み方・OCR の語・頁の文字）→ それで読む自治体だけ
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
-- 取り込みのコードのうち build が import しないもの（変換器・保存の検査・refresh）と変換器の宣言 → 見ない。
+- pipeline の Python のうち build が import しないもの（変換器・保存の検査・refresh・OCR の取得など）と変換器の宣言 → 見ない。
   build は R2 に保存済みの表を読むので、変換器を変えても marts は変わらない。表が変わるときは管理 JSON の記録が変わる
-- 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）→ 見ない
+- 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
 - marts の入力が変わっていない（web・docs だけ、文書・テストだけなど） → 何もしない
 自治体に絞れると分かるもの以外は全件に倒す（同期は D1 との差分しか書かないので、広く流しても書き込みは増えない）。
 自治体で絞った build は生成 macro `fiscal_*_relations.sql` を書き換えるので、終わったら元に戻す。
 """
 import argparse
-import ast
 import csv
 import importlib.util
 import json
@@ -27,6 +28,8 @@ import re
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+
+from ingestion.lib.imports import closure
 
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = ROOT / 'pipeline'
@@ -43,13 +46,14 @@ IGNORED = (
     re.compile(r'\.digit-recheck\.jsonl$'),
     re.compile(r'^pipeline/dbt/macros/fiscal_(csv|pdf)_relations\.sql$'),
     re.compile(r'^pipeline/.+\.ts$'),
+    re.compile(r'^pipeline/package\.json$'),
 )
 BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
-                 'serving/contract.py')
-BUILD_PACKAGES = ('dbt/models', 'ingestion/project')
-TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py', 'ingestion/project/sheet/ocr.py')
+                 'serving/contract.py', 'staging/__init__.py')
+TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py')
 MODULE_ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts')
-INGESTION = re.compile(r'^pipeline/ingestion/.+\.py$')
+PYTHON = re.compile(r'^pipeline/.+\.py$')
+REGISTRY = 'packages/jurisdictions/jurisdictions.json'
 CONVERTER_DATA = (
     re.compile(r'^pipeline/ingestion/fiscal/layouts/'),
     re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/\d{6}/layouts/'),
@@ -65,46 +69,24 @@ SEEDS = re.compile(r'^pipeline/dbt/seeds/.+\.csv$')
 CODE = re.compile(r'[0-9]{6}')
 
 
-def module_file(name: str) -> Path | None:
-    for root in MODULE_ROOTS:
-        path = root.joinpath(*name.split('.'))
-        for candidate in (path.with_suffix('.py'), path / '__init__.py'):
-            if candidate.is_file():
-                return candidate
-    return None
-
-
-def imported(path: Path) -> list[str]:
-    tree = ast.parse(path.read_text(encoding='utf-8'))
-    names = []
-    top = str(path.relative_to(PIPELINE)) in TOP_LEVEL_ONLY
-    for node in tree.body if top else ast.walk(tree):
-        if isinstance(node, ast.Import):
-            names += [alias.name for alias in node.names]
-        elif isinstance(node, ast.ImportFrom):
-            module = node.module or ''
-            if node.level:
-                package = path.relative_to(PIPELINE).with_suffix('').parts[:-1]
-                base = package[:len(package) - (node.level - 1)]
-                module = '.'.join([*base, *([module] if module else [])])
-            if module:
-                names += [module, *(f'{module}.{alias.name}' for alias in node.names)]
-    return names
-
-
 def build_modules() -> set[str]:
-    pending = [PIPELINE / e for e in BUILD_ENTRIES] + [p for d in BUILD_PACKAGES for p in (PIPELINE / d).rglob('*.py')
+    from ingestion.project import run
+
+    entries = [PIPELINE / e for e in BUILD_ENTRIES] + [p for p in (PIPELINE / 'dbt/models').rglob('*.py')
                                                        if not p.name.endswith('_test.py')]
-    seen: set[Path] = set()
-    while pending:
-        path = pending.pop()
-        if path in seen:
-            continue
-        seen.add(path)
-        for name in imported(path):
-            parts = name.split('.')
-            pending += [f for i in range(1, len(parts) + 1) if (f := module_file('.'.join(parts[:i]))) and f not in seen]
-    return {str(p.relative_to(ROOT)) for p in seen}
+    found = closure(entries, roots=MODULE_ROOTS, follow=lambda importer, target: target not in run.READING_ONLY,
+                    top_level=lambda path: str(path.relative_to(PIPELINE)) in TOP_LEVEL_ONLY)
+    return {str(p.relative_to(ROOT)) for p in found}
+
+
+def reading_modules() -> dict[str, set[str]]:
+    from ingestion.project import run
+
+    found: dict[str, set[str]] = {}
+    for entry in run.origins()['sheets']:
+        for path in closure([*run.reading_entries(entry), run.PAGE_TEXT]):
+            found.setdefault(str(path.relative_to(ROOT)), set()).add(entry['jurisdiction'])
+    return found
 
 
 def git(*args: str) -> str:
@@ -132,20 +114,22 @@ def seed_codes(header: str, diff: list[str]) -> set[str] | None:
     return codes
 
 
-def classify(paths: list[str], seed: Callable[[str], set[str] | None], build: set[str]) -> dict:
+def classify(paths: list[str], rows: Callable[[str], set[str] | None], build: set[str],
+             reading: dict[str, set[str]]) -> dict:
     jurisdictions: set[str] = set()
     full = None
     for path in paths:
         if not any(p.match(path) for p in INPUTS) or any(p.search(path) for p in IGNORED):
             continue
-        if INGESTION.match(path) and path not in build:
+        if PYTHON.match(path) and path not in build:
+            jurisdictions |= reading.get(path, set())
             continue
         if not path.endswith('.py') and any(p.match(path) for p in CONVERTER_DATA):
             continue
         if match := next((m for p in JURISDICTION_PATHS if (m := p.match(path))), None):
             jurisdictions.add(match.group(1))
             continue
-        codes = seed(path) if SEEDS.match(path) else None
+        codes = rows(path) if SEEDS.match(path) or path == REGISTRY else None
         if codes is None:
             full = full or path
             continue
@@ -157,16 +141,33 @@ def classify(paths: list[str], seed: Callable[[str], set[str] | None], build: se
     return {'mode': 'jurisdictions', 'jurisdictions': sorted(jurisdictions)}
 
 
+def registry_codes(before: str, after: str) -> set[str] | None:
+    old, new = (json.loads(text) if text else {} for text in (before, after))
+    if {k: v for k, v in old.items() if k not in ('jurisdictions', 'generatedAt')} != \
+            {k: v for k, v in new.items() if k not in ('jurisdictions', 'generatedAt')}:
+        return None
+    old, new = old.get('jurisdictions', {}), new.get('jurisdictions', {})
+    if set(old) - set(new):
+        return None
+    return {code for code, entry in new.items() if old.get(code) != entry}
+
+
 def path_exists(ref: str, path: str) -> bool:
     return subprocess.run(['git', 'cat-file', '-e', f'{ref}:{path}'], cwd=ROOT, capture_output=True).returncode == 0
 
 
 def scope(base: str, head: str) -> dict:
-    def seed(path: str) -> set[str] | None:
+    def show(ref: str, path: str) -> str:
+        return git('show', f'{ref}:{path}') if path_exists(ref, path) else ''
+
+    def rows(path: str) -> set[str] | None:
+        if path == REGISTRY:
+            codes = registry_codes(show(base, path), show(head, path))
+            return codes if codes is None or set(declared_fiscal(sorted(codes))) == codes else None
         ref = head if path_exists(head, path) else base
         header = (git('show', f'{ref}:{path}').splitlines() or [''])[0]
         return seed_codes(header, git('diff', '--unified=0', base, head, '--', path).splitlines())
-    return classify(git('diff', '--name-only', base, head).splitlines(), seed, build_modules())
+    return classify(git('diff', '--name-only', base, head).splitlines(), rows, build_modules(), reading_modules())
 
 
 def declared_fiscal(codes: list[str]) -> list[str]:

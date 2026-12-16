@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from statistics import median
 
-from ingestion.generic import observe
+from ingestion.generic import pdf_words
 from ingestion.lib import poppler
 
 SAME_LINE = 0.5
@@ -44,11 +44,11 @@ def pages(pdf: Path) -> list[Page]:
     count = page_count(pdf)
     if count == 0:
         return []
-    observed = observe.words(pdf, 1, count)
+    observed = pdf_words.words(pdf, 1, count)
     out = []
     for number in range(1, count + 1):
         width, height, items = observed[number]
-        items = observe.drop_hidden_copies(pdf, number, width, items)
+        items = pdf_words.drop_hidden_copies(pdf, number, width, items)
         out.append(Page(number, width, height, [Word(w.text, w.x0, w.y0, w.x1, w.y1) for w in items]))
     return out
 
