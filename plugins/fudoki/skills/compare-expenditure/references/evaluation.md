@@ -24,7 +24,7 @@
 
 ## 評価と金額の扱い
 
-- 評価・方向性の印字（`grade_label`・`direction`）は自治体ごとに書き方が違う。`direction_code` と `outlook.grade`（A〜D）は、それを共通の区分にそろえた風土記の判断として示す。A〜D で絞るときは `direction_code` で絞る（A は new・expand、B は keep・statutory・as_planned、C は improve・resize・reduce、D は merge・complete・end・consider_end。`outlook` は `where` では絞れない）。
+- 評価・方向性の印字（`grade_label`・`direction`）は自治体ごとに書き方が違う。`direction_code` と `outlook.grade`（A〜D）は、それを共通の区分にそろえた風土記の判断として示す。A〜D で絞るときは `direction_code` で絞る（A は new・expand、B は keep・statutory・as_planned、C は improve・resize・reduce、D は merge・complete・end・consider_end。`outlook` は `where` では絞れない）。区分ごとの件数は `count_evaluation_sheets` が同じ条件で数える。
 - 評価は各自治体が自ら付けたもの。自治体どうしの順位付けや良し悪しの比較に使わない。
 - 評価シートの金額は、歳出の答えに使わず、歳出の金額にも足さない。金額は SKILL.md の手順で歳出の tool から取る。示すときは評価シートの記載として区別する。
 - 評価シートと事業のつなぎ（`project_ids`）は風土記の判断。名前が似ているだけで同じ支出と断言しない。

@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.7.0'
+const VERSION = '0.8.0'
 
 const RELEASE_NOTES = [
+  '0.8.0: 値を英字のコードにした（科目の level は kan・kou・moku、内訳の breakdown は project・setsu・other、cofog_status の out_of_scope、歳入の区分、評価の outlook は code と grade だけ）。get_revenue を list_revenues にし、get_jurisdiction と count_evaluation_sheets を足した。行の取得の内訳（details）は配列、印字の位置は name・amount の入れ子、会議録の発言は page_token で頁を送る。',
   '0.7.0: 説明を MCP の tool から組み立てるようにした。歳入と議会の会議録・議員の tool を説明に足し、外した予算案の施策の記述を消した。',
   '0.6.0: 予算案のプレス発表の施策のtool（get_budget_proposal・search_budget_measures）を外した。新しく始めた・やめた事業は get_project・search_projects の始めた年度・終えた年度で引く。評価シートは project_ids で事業につながる。',
   '0.5.1: get_project が評価シートと施策を返さなくなったので、references/evaluation.md に detail_id で search_evaluation_sheets・search_budget_measures から引く手順を足した。',
