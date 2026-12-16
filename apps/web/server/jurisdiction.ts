@@ -1,7 +1,7 @@
 import { type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type Setsu } from '../jurisdiction/types'
 import { cofogFlowOf } from '../jurisdiction/cofog-flow'
 import type { Env } from './env'
-import { apiCall, FudokiApiError, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, cofogCodeOf, FudokiApiError, pageOf, pathOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { jurisdictionPath } from '../jurisdiction/path'
 import { loadPopulations } from './population'
 
@@ -31,9 +31,10 @@ export interface CatalogEntry {
 
 const amount = (n: { amount_yen: number | null }) => ({ yen: n.amount_yen ?? 0, ...(n.amount_yen === null ? { amountMissing: true as const } : {}) })
 type OriginUrls = Map<string, string>
-const srcOf = (n: { origin_id: string; source_page?: number | null }, origins?: OriginUrls) => {
+const srcOf = (n: { origin_id: string; location: Parameters<typeof pageOf>[0] }, origins?: OriginUrls) => {
   const url = origins?.get(n.origin_id)
-  return url ? { src: n.source_page ? `${url}#page=${n.source_page}` : url } : {}
+  const page = pageOf(n.location)
+  return url ? { src: page ? `${url}#page=${page}` : url } : {}
 }
 const line = (n: ApiSubject, origins?: OriginUrls): Line => ({ id: n.subject_id, name: n.name, ...amount(n), ...srcOf(n, origins) })
 
@@ -147,11 +148,15 @@ const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown.
 export async function loadProjectIdsByDetail(env: Env, code: string, year: number, kind: DocumentKind, detailIds: string[]): Promise<Record<string, string>> {
   const column = kind === 'initial' ? 'initial_expenditure_detail_id' : 'settlement_expenditure_detail_id'
   const chunks = Array.from({ length: Math.ceil(detailIds.length / 50) }, (_, i) => detailIds.slice(i * 50, (i + 1) * 50))
-  const pages = await Promise.allSettled(chunks.map((ids) => apiCall(env)('search_projects', { fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, [column]: { eq: ids } }, page_size: ids.length })))
+  const pages = await Promise.allSettled(chunks.map((ids) => apiCall(env)('search_project_years', { fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, [column]: { eq: ids } }, page_size: ids.length })))
   const done = pages.flatMap((p) => (p.status === 'fulfilled' ? [p.value] : []))
   if (!done.length) throw (pages[0] as PromiseRejectedResult).reason
   const out: Record<string, string> = {}
-  for (const r of done) for (const y of r.project_years) if (y[column]) out[y[column]] = y.project_id
+  for (const r of done)
+    for (const y of r.project_years) {
+      const line = kind === 'initial' ? (y.kind === 'settlement' ? undefined : y.initial) : y.kind === 'initial' ? undefined : y.settlement
+      if (line) out[line.detail_id] = y.project_id
+    }
   return out
 }
 
@@ -169,10 +174,10 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
     const groups = new Map<string, Record<string, ApiDetail[]>>()
     for (const n of rows) {
       const byBreakdown = groups.get(n.subject_id) ?? {}
-      ;(byBreakdown[n.breakdown] ??= []).push(n)
+      ;(byBreakdown[n.breakdown.kind] ??= []).push(n)
       groups.set(n.subject_id, byBreakdown)
     }
-    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.expenditure_setsu_id ? { setsuId: n.expenditure_setsu_id } : {}), ...(n.breakdown === 'project' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
+    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.breakdown.kind === 'setsu' && n.breakdown.expenditure_setsu_id ? { setsuId: n.breakdown.expenditure_setsu_id } : {}), ...(n.breakdown.kind === 'project' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
     for (const [moku, byBreakdown] of groups) {
       const picked = pickBreakdown(byBreakdown)
       setsuByMoku.set(moku, [...picked].sort(byAmount).map(toSetsu))
@@ -198,7 +203,7 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
   }
   const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === 'moku').map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
   const placed = new Set<string>()
-  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(m.subject_id) ?? [], path, cofog: m.cofog_code ?? null })
+  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(m.subject_id) ?? [], path, cofog: cofogCodeOf(m) })
   const drills = subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: line(kan, origins),
     kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
@@ -206,7 +211,7 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
       moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((moku) => (placed.add(moku.subject_id), mokuOf(moku, [kan.name, kou.name]))),
     })),
   }))
-  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, [m.kan_name ?? null, m.kou_name ?? null]))
+  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, pathOf(m)))
   return { drills, loose }
 }
 
@@ -269,7 +274,7 @@ const partial = (lines: { amountMissing?: true }[]) => (lines.some((l) => l.amou
 export async function loadCofogFlow(env: Env, code: string, year: number, depth: FlowDepth = 'kou', kind: DocumentKind = 'settlement', account: string = ACCOUNT): Promise<Drill[]> {
   const moku = await searchAll(env, 'subjects', code, year, { level: { eq: ['moku'] } }, kind, account)
   const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
-  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: [m.kan_name ?? null, m.kou_name ?? null], cofog: m.cofog_code ?? null })), depth !== 'kou')
+  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: pathOf(m), cofog: cofogCodeOf(m) })), depth !== 'kou')
 }
 
 export async function loadAccountTotals(env: Env, code: string, year: number, kind: DocumentKind, accounts: string[]): Promise<{ name: string; yen: number; amountMissing?: true }[]> {

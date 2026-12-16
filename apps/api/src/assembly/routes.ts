@@ -17,7 +17,6 @@ import {
   MeetingId,
   meetingFilters,
 } from './usecase'
-import { MemberRow, PublicMeeting } from './repository'
 
 const listRoute = createRoute({
   method: 'get',
@@ -36,7 +35,7 @@ const getRoute = createRoute({
   summary: '議会の会議',
   description: t.getMeeting.description,
   request: { params: z.strictObject({ meeting_id: MeetingId }), query: z.strictObject({}) },
-  responses: { ...ok(PublicMeeting), ...getErrors },
+  responses: { ...ok(t.getMeeting.output), ...getErrors },
 })
 
 const speechesRoute = createRoute({
@@ -62,7 +61,7 @@ const memberRoute = createRoute({
   summary: '議員',
   description: t.getMember.description,
   request: { params: z.strictObject({ member_id: MemberId }), query: z.strictObject({}) },
-  responses: { ...ok(MemberRow), ...getErrors },
+  responses: { ...ok(t.getMember.output), ...getErrors },
 })
 
 const membersRoute = createRoute({

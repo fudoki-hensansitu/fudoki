@@ -6,7 +6,7 @@ import { reiwa } from '../../jurisdiction/types'
 import { yearTabPath } from '../app-data'
 import type { Env } from '../env'
 import { loadCatalogEntry } from '../jurisdiction'
-import { apiCall, FudokiApiError, type WebOpInput, type WebOpOutput } from '../fudoki-api'
+import { apiCall, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from '../fudoki-api'
 import { logError } from '../log'
 import { toModelOutput, viewError, viewResult } from './result'
 
@@ -33,9 +33,10 @@ const DOC_LABEL = { settlement: '決算', initial: '当初予算' } as const
 const yenText = (yen: number | null) => (yen == null ? '金額なし' : `${yen.toLocaleString('ja-JP')}円`)
 const nameOf = (code: string) => NAMES[code]?.name ?? code
 
-function urlOf(origins: Origins, n: { origin_id: string; source_page: number | null }) {
+function urlOf(origins: Origins, n: { origin_id: string; location: Parameters<typeof pageOf>[0] }) {
   const url = origins.find((o) => o.origin_id === n.origin_id)?.url
-  return url ? (n.source_page ? `${url}#page=${n.source_page}` : url) : null
+  const page = pageOf(n.location)
+  return url ? (page ? `${url}#page=${page}` : url) : null
 }
 
 function scope(rows: (Subject | Detail)[]) {
@@ -50,7 +51,7 @@ function subjectRows(rows: Subject[], origins: Origins, where: (r: Subject) => s
   return rows.map((r) => ({
     name: r.name,
     level: LEVEL_LABELS[r.level],
-    under: r.level === 'kan' ? null : r.level === 'kou' ? r.kan_name : [r.kan_name, r.kou_name].filter(Boolean).join(' › '),
+    under: r.level === 'kan' ? null : r.level === 'kou' ? r.kan.name : [r.kan.name, r.kou?.name].filter(Boolean).join(' › '),
     department: null,
     yen: r.amount_yen,
     url: urlOf(origins, r),
@@ -60,13 +61,14 @@ function subjectRows(rows: Subject[], origins: Origins, where: (r: Subject) => s
 
 function detailGroups(rows: Detail[], origins: Origins, where: (r: Detail) => string | null) {
   const names = new Map(rows.map((r) => [r.detail_id, r.name]))
-  const groups = new Map<Detail['breakdown'], Row[]>()
+  const groups = new Map<Detail['breakdown']['kind'], Row[]>()
   for (const r of rows) {
-    const list = groups.get(r.breakdown) ?? groups.set(r.breakdown, []).get(r.breakdown)!
+    const kind = r.breakdown.kind
+    const list = groups.get(kind) ?? groups.set(kind, []).get(kind)!
     list.push({
       name: r.name,
       level: null,
-      under: (r.parent_detail_id ? names.get(r.parent_detail_id) : undefined) ?? r.moku_name ?? r.kou_name ?? r.kan_name,
+      under: (r.parent_detail_id ? names.get(r.parent_detail_id) : undefined) ?? r.moku?.name ?? r.kou?.name ?? r.kan.name,
       department: r.department && !r.name.includes(r.department) ? r.department : null,
       yen: r.amount_yen,
       url: urlOf(origins, r),

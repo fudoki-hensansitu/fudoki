@@ -1,7 +1,13 @@
 import { expect, test } from 'bun:test'
 import { createApp, tools } from './app'
 import { insertJurisdiction, testAssemblyDb, testDb } from './testing'
-import { assistantTools, callAssistantTool, callWebOp } from './web-ops'
+import { assemblyTools } from './assembly/usecase'
+import { evaluationTools } from './evaluation/usecase'
+import { expenditureTools } from './expenditure/usecase'
+import { jurisdictionTools } from './jurisdiction/usecase'
+import { projectTools } from './project/usecase'
+import { revenueTools } from './revenue/usecase'
+import { assistantTools, callAssistantTool, callWebOp, WEB_OPS } from './web-ops'
 
 const rpcBody = async (res: Response) => {
   const text = await res.text()
@@ -21,6 +27,13 @@ test('web の内部の口は自治体を引ける', async () => {
   expect(list.ok && (list.value as { jurisdictions: { name: string }[] }).jurisdictions.map((j) => j.name)).toEqual(['品川区'])
   const one = await callWebOp(env, 'get_jurisdiction', { jurisdiction_code: '131091' })
   expect(one.ok && (one.value as { name: string }).name).toBe('品川区')
+})
+
+test('web の内部の口の操作は公開の tool を名前で引いたもの', () => {
+  const all = [jurisdictionTools, expenditureTools, revenueTools, evaluationTools, projectTools, assemblyTools].flatMap((g) => Object.values(g))
+  for (const t of all) expect(Object.getOwnPropertyDescriptor(WEB_OPS, t.name)?.value).toBe(t)
+  expect(Object.keys(WEB_OPS)).toHaveLength(all.length)
+  expect(Object.values<unknown>(WEB_OPS)).toEqual(tools)
 })
 
 test('無い操作・形の違う入力・収録の無い自治体は投げずに公開の REST と同じ status で返す', async () => {
@@ -58,4 +71,5 @@ test('アシスタントの tool は結果を返し、公開の tool に無い�
   expect(await callAssistantTool(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callAssistantTool(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400 })
   expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404 })
+  expect(await callWebOp(env, 'get_expenditure_subject', { subject_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })

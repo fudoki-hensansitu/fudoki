@@ -1,7 +1,7 @@
 import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
 import type { DocumentKind } from './jurisdiction'
 import type { Env } from './env'
-import { apiCall, type WebOpInput } from './fudoki-api'
+import { apiCall, cofogCodeOf, type WebOpInput } from './fudoki-api'
 
 export type FieldTotals = { total: number; fields: Record<string, number> }
 
@@ -26,8 +26,9 @@ export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind
       ...(token ? { page_token: token } : {}),
     } as WebOpInput<'search_expenditure_subjects'>)
     for (const s of r.subjects) {
-      if (!s.amount_yen || !s.cofog_code || !totals.has(s.jurisdiction_code)) continue
-      const id = (frameOf(s.cofog_code.split('.')[0]!) ?? OTHER_FRAME).id
+      const cofog = cofogCodeOf(s)
+      if (!s.amount_yen || !cofog || !totals.has(s.jurisdiction_code)) continue
+      const id = (frameOf(cofog.split('.')[0]!) ?? OTHER_FRAME).id
       const f = fields.get(s.jurisdiction_code) ?? {}
       f[id] = (f[id] ?? 0) + s.amount_yen
       fields.set(s.jurisdiction_code, f)

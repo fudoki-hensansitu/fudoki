@@ -18,6 +18,14 @@ export class FudokiApiError extends Error {
   }
 }
 
+type ApiSubject = WebOpOutput<'get_expenditure_subject'>
+type PrintLocation = { format: 'pdf'; name: { page: number | null } } | { format: 'csv' }
+
+export const pageOf = (l: PrintLocation) => (l.format === 'pdf' ? l.name.page : null)
+export const cofogCodeOf = (s: ApiSubject) => (s.level === 'moku' && 'code' in s.cofog ? s.cofog.code : null)
+export const pathOf = (s: { level: 'kan'; name: string } | { level: 'kou'; name: string; kan: { name: string } } | { level: 'moku'; kan: { name: string }; kou: { name: string } | null }): [string, string | null] =>
+  s.level === 'kan' ? [s.name, null] : s.level === 'kou' ? [s.kan.name, s.name] : [s.kan.name, s.kou?.name ?? null]
+
 export type ApiCall = <N extends WebOpName>(name: N, input: WebOpInput<N>) => Promise<WebOpOutput<N>>
 
 let warned = false
@@ -44,52 +52,54 @@ export function apiCall(env: Pick<Env, 'WEB' | 'API_RELAY'>): ApiCall {
   }
 }
 
+const REST: Record<WebOpName, readonly ['GET' | 'POST', string]> = {
+  list_jurisdictions: ['GET', '/v1/jurisdictions'],
+  get_jurisdiction: ['GET', '/v1/jurisdictions/{jurisdiction_code}'],
+  list_expenditures: ['GET', '/v1/expenditures'],
+  get_expenditure: ['GET', '/v1/expenditures/{expenditure_id}'],
+  list_expenditure_subjects: ['GET', '/v1/expenditures/{expenditure_id}/subjects'],
+  get_expenditure_subject: ['GET', '/v1/expenditure-subjects/{subject_id}'],
+  list_expenditure_details: ['GET', '/v1/expenditure-subjects/{subject_id}/details'],
+  get_expenditure_detail: ['GET', '/v1/expenditure-details/{detail_id}'],
+  search_expenditure_subjects: ['POST', '/v1/expenditure-subjects:search'],
+  search_expenditure_details: ['POST', '/v1/expenditure-details:search'],
+  list_revenues: ['GET', '/v1/revenues'],
+  get_revenue: ['GET', '/v1/revenues/{revenue_id}'],
+  list_revenue_subjects: ['GET', '/v1/revenues/{revenue_id}/subjects'],
+  get_revenue_subject: ['GET', '/v1/revenue-subjects/{subject_id}'],
+  list_revenue_details: ['GET', '/v1/revenue-subjects/{subject_id}/details'],
+  get_revenue_detail: ['GET', '/v1/revenue-details/{detail_id}'],
+  search_revenue_subjects: ['POST', '/v1/revenue-subjects:search'],
+  search_revenue_details: ['POST', '/v1/revenue-details:search'],
+  list_evaluations: ['GET', '/v1/evaluations'],
+  get_evaluation: ['GET', '/v1/evaluations/{evaluation_id}'],
+  list_evaluation_sheets: ['GET', '/v1/evaluations/{evaluation_id}/sheets'],
+  get_evaluation_sheet: ['GET', '/v1/evaluation-sheets/{sheet_id}'],
+  search_evaluation_sheets: ['POST', '/v1/evaluation-sheets:search'],
+  count_evaluation_sheets: ['POST', '/v1/evaluation-sheets:count'],
+  get_project: ['GET', '/v1/projects/{project_id}'],
+  list_project_years: ['GET', '/v1/projects/{project_id}/years'],
+  search_project_years: ['POST', '/v1/project-years:search'],
+  list_assembly_meetings: ['GET', '/v1/assembly-meetings'],
+  get_assembly_meeting: ['GET', '/v1/assembly-meetings/{meeting_id}'],
+  list_assembly_speeches: ['GET', '/v1/assembly-meetings/{meeting_id}/speeches'],
+  list_assembly_members: ['GET', '/v1/assembly-members'],
+  get_assembly_member: ['GET', '/v1/assembly-members/{member_id}'],
+}
+
 function restRequest(name: WebOpName, input: Record<string, unknown>): Request | null {
-  const post = (path: string) => new Request(`${API_ORIGIN}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) })
-  const id = (key: string) => encodeURIComponent(String(input[key]))
-  switch (name) {
-    case 'list_jurisdictions': {
-      const url = new URL('/v1/jurisdictions', API_ORIGIN)
-      for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
-      return new Request(url)
-    }
-    case 'list_expenditures':
-    case 'list_evaluations': {
-      const url = new URL(name === 'list_expenditures' ? '/v1/expenditures' : '/v1/evaluations', API_ORIGIN)
-      for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
-      return new Request(url)
-    }
-    case 'get_jurisdiction':
-      return new Request(`${API_ORIGIN}/v1/jurisdictions/${id('jurisdiction_code')}`)
-    case 'get_project':
-      return new Request(`${API_ORIGIN}/v1/projects/${id('project_id')}`)
-    case 'search_expenditure_subjects':
-      return post('/v1/expenditures/subjects:search')
-    case 'search_expenditure_details':
-      return post('/v1/expenditures/details:search')
-    case 'search_revenue_subjects':
-      return post('/v1/revenues/subjects:search')
-    case 'search_revenue_details':
-      return post('/v1/revenues/details:search')
-    case 'get_expenditure_line': {
-      const url = new URL(`/v1/expenditures/lines/${id('line_id')}`, API_ORIGIN)
-      if (input.page_size !== undefined) url.searchParams.set('page_size', String(input.page_size))
-      return new Request(url)
-    }
-    case 'search_evaluation_sheets':
-      return post('/v1/evaluations/sheets:search')
-    case 'count_evaluation_sheets':
-      return post('/v1/evaluations/sheets:count')
-    case 'search_projects':
-      return post('/v1/projects:search')
-    case 'list_revenues': {
-      const url = new URL('/v1/revenues', API_ORIGIN)
-      for (const [k, v] of Object.entries(input)) if (v !== undefined) url.searchParams.set(k, String(v))
-      return new Request(url)
-    }
-    default:
-      return null
-  }
+  if (!Object.hasOwn(REST, name)) return null
+  const [method, template] = REST[name]
+  const rest = { ...input }
+  const path = template.replace(/\{(\w+)\}/g, (_, key: string) => {
+    const v = rest[key]
+    delete rest[key]
+    return encodeURIComponent(String(v))
+  })
+  if (method === 'POST') return new Request(`${API_ORIGIN}${path}`, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(rest) })
+  const url = new URL(path, API_ORIGIN)
+  for (const [k, v] of Object.entries(rest)) if (v !== undefined) url.searchParams.set(k, String(v))
+  return new Request(url)
 }
 
 export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRpc {

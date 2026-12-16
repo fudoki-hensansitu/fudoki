@@ -9,7 +9,6 @@ export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（�
 export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const Id = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what}（64桁の16進数）`)
-export const RowId = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what} (64 lowercase hexadecimal characters).`)
 
 const NAMED_ENUMS: { name: string; values: readonly string[]; description: string }[] = []
 
@@ -58,54 +57,6 @@ export type ErrorCode = (typeof ERROR_CODES)[number]
 export const Box = z
   .strictObject({ x0: z.number().nullable(), y0: z.number(), x1: z.number().nullable(), y1: z.number() })
   .meta({ id: 'Box', description: '印字の枠。頁の左上を原点とする pt。x0・x1 は自治体により無いことがある。名称が次の頁へ続く項目は y0 が y1 より大きいことがある。' })
-
-const Print = z.strictObject({
-  page: z.int().min(1).nullable().describe('PDF の1始まりの頁。紙面の頁番号ではなく、origin_id が指すファイルの中での番号。CSV では null。'),
-  line: z.int().min(1).nullable().describe('CSV の行番号。PDF では null。'),
-  box: Box.nullable().describe('PDF の印字の枠。取り込みの表に値が無ければ null。'),
-})
-
-export const LegacyLocation = z
-  .strictObject({
-    origin_id: z.string(),
-    line_id: z.string().describe('kind が subject なら subject_id、detail なら detail_id。'),
-    kind: z.enum(['subject', 'detail']),
-    name: Print.describe('項目の名前の印字の位置。'),
-    amount: Print.describe('金額の印字の位置。'),
-  })
-  .meta({ id: 'LegacyLocation', description: '行が印字された出典の位置。' })
-export type LegacyLocation = z.infer<typeof LegacyLocation>
-
-export type LocationColumns = {
-  line_id: string
-  origin_id: string
-  source_page: number | null
-  source_x0: number | null
-  source_y0: number | null
-  source_x1: number | null
-  source_y1: number | null
-  amount_source_page: number | null
-  amount_source_x0: number | null
-  amount_source_y0: number | null
-  amount_source_x1: number | null
-  amount_source_y1: number | null
-  source_line?: number | null
-  amount_source_line?: number | null
-}
-
-const printOf = (page: number | null, line: number | null | undefined, x0: number | null, y0: number | null, x1: number | null, y1: number | null) => ({
-  page,
-  line: line ?? null,
-  box: y0 === null || y1 === null ? null : { x0, y0, x1, y1 },
-})
-
-export const locationOf = (r: LocationColumns, kind: LegacyLocation['kind']): LegacyLocation => ({
-  origin_id: r.origin_id,
-  line_id: r.line_id,
-  kind,
-  name: printOf(r.source_page, r.source_line, r.source_x0, r.source_y0, r.source_x1, r.source_y1),
-  amount: printOf(r.amount_source_page, r.amount_source_line, r.amount_source_x0, r.amount_source_y0, r.amount_source_x1, r.amount_source_y1),
-})
 
 export const Printed = z
   .strictObject({ code: z.string().nullable().describe('印字された番号。無ければ null。'), name: z.string().describe('印字された名前') })

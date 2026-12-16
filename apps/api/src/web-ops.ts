@@ -1,39 +1,13 @@
 import { z } from 'zod'
 import type { Env } from './env'
-import { evaluationTools } from './evaluation/usecase'
-import { evaluationWebOps } from './evaluation/web'
-import { expenditureTools } from './expenditure/usecase'
-import { expenditureWebOps } from './expenditure/web'
-import { jurisdictionTools } from './jurisdiction/usecase'
-import { projectWebOps } from './project/web'
-import { revenueWebOps } from './revenue/web'
 import { ApiError } from './shared/domain'
 import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
 import { jurisdictionNames, suggestionsFor } from './suggestions'
-import { tools } from './tools'
+import { TOOLS, tools } from './tools'
 import type { Suggestion } from '../../../packages/fiscal/suggestions'
 
-const op = <I extends z.ZodObject, O extends z.ZodType>(input: I, output: O, run: (ctx: Ctx, input: z.output<I>) => Promise<unknown>) => ({ input, output, run })
-const ofTool = <T extends { input: z.ZodObject; output: z.ZodType; run(ctx: Ctx, input: never): Promise<unknown> }>(t: T) =>
-  op(t.input as T['input'], t.output as T['output'], (ctx, input) => (t.run as (ctx: Ctx, input: unknown) => Promise<unknown>)(ctx, input))
-
-export const WEB_OPS = {
-  list_jurisdictions: ofTool(jurisdictionTools.list),
-  get_jurisdiction: ofTool(jurisdictionTools.get),
-  list_expenditures: ofTool(expenditureTools.list),
-  search_expenditure_subjects: ofTool(expenditureWebOps.searchSubjects),
-  search_expenditure_details: ofTool(expenditureWebOps.searchDetails),
-  get_expenditure_line: ofTool(expenditureWebOps.getLine),
-  list_revenues: ofTool(revenueWebOps.list),
-  search_revenue_subjects: ofTool(revenueWebOps.searchSubjects),
-  search_revenue_details: ofTool(revenueWebOps.searchDetails),
-  list_evaluations: ofTool(evaluationTools.list),
-  search_evaluation_sheets: ofTool(evaluationWebOps.searchSheets),
-  count_evaluation_sheets: ofTool(evaluationTools.countSheets),
-  get_project: ofTool(projectWebOps.get),
-  search_projects: ofTool(projectWebOps.search),
-}
+export const WEB_OPS = TOOLS
 
 export type WebOpName = keyof typeof WEB_OPS
 export type WebOpInput<N extends WebOpName> = z.input<(typeof WEB_OPS)[N]['input']>

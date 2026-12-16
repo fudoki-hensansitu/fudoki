@@ -99,7 +99,7 @@ export async function projectSitemapResponse(env: Env, code: string): Promise<Re
     const entry = await loadCatalogEntry(env, code)
     const latest = entry && entry.settlementYears.length > 0 ? appYears(entry)[0] : undefined
     if (!entry || !latest) return new Response('Not Found\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
-    const r = await apiCall(env)('search_projects', {
+    const r = await apiCall(env)('search_project_years', {
       fiscal_year: { min: latest.year, max: latest.year },
       where: { jurisdiction_code: { eq: [code] } },
       order_by: [{ column: latest.kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }],

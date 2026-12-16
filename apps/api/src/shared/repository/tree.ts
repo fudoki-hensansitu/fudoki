@@ -1,5 +1,5 @@
 import { ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
-import { ORIGIN_TABLE, selectList, toRow, type FiscalTable, type Row } from './columns'
+import { ORIGIN_TABLE, toRow, type FiscalTable, type Row } from './columns'
 import type { Ctx } from './db'
 import { decodeToken, nextToken } from './paging'
 import { searchRows, type Condition, type SearchQuery } from './search'
@@ -29,11 +29,6 @@ export interface Tree {
   location: string
   subjectOrder: string
   detailOrder: string
-}
-
-export const omitColumns = (t: FiscalTable, names: string[]): FiscalTable => {
-  const columns = t.columns.filter((c) => !names.includes(c.name))
-  return { ...t, columns, types: new Map(columns.map((c) => [c.name, c.type])), selectList: selectList(columns) }
 }
 
 const located = (t: FiscalTable, location: string): FiscalTable => ({

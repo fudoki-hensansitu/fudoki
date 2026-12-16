@@ -1,5 +1,5 @@
 import { DIRECTION_LABELS } from '@fudoki/fiscal/codes'
-import type { ApiCall, WebOpInput, WebOpOutput } from '../../server/fudoki-api'
+import { cofogCodeOf, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../../server/fudoki-api'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'
 
@@ -8,9 +8,19 @@ export const FIRST_PAGE = 10
 const NEXT_PAGE = 30
 
 export type Kind = 'initial' | 'settlement'
-type SearchBody = WebOpInput<'search_projects'>
-type SearchResult = WebOpOutput<'search_projects'>
+type SearchBody = WebOpInput<'search_project_years'>
+type SearchResult = WebOpOutput<'search_project_years'>
 type YearRow = SearchResult['project_years'][number]
+type Project = WebOpOutput<'get_project'>
+type Line = { detail_id: string; subject_id: string; amount_yen: number | null }
+
+const initialOf = (y: YearRow): Line | null => (y.kind === 'settlement' ? null : y.initial)
+const settlementOf = (y: YearRow): Line | null => (y.kind === 'initial' ? null : y.settlement)
+const lineOf = (y: YearRow, kind: Kind) => (kind === 'initial' ? initialOf(y) : settlementOf(y))
+const amountOf = (y: YearRow, kind: Kind) => lineOf(y, kind)?.amount_yen ?? null
+const subjectOf = (y: YearRow, kind: Kind) => (lineOf(y, kind) ?? initialOf(y) ?? settlementOf(y))?.subject_id ?? null
+const startedOf = (p: Project | undefined) => (p?.first_year.kind === 'confirmed' ? p.first_year.fiscal_year : null)
+const endedOf = (p: Project | undefined) => (p?.last_year.kind === 'confirmed' ? p.last_year.fiscal_year : null)
 
 export type ProjRow = {
   id: string
@@ -52,27 +62,27 @@ const BRACKET_DEPT = /\[([^[\]0-9０-９]*(?:課|部|局|室|所|係|センタ�
 const clean = (name: string) => name.replace(/【[^】]*】/g, '').replace(BRACKET_DEPT, '').trim()
 const deptOf = (name: string) => name.match(/【([^】]+)】[^【】]*$/)?.[1] ?? name.match(BRACKET_DEPT)?.[1] ?? null
 
-type ProjectOf = SearchResult['projects'][number]
-
-function toRow(y: YearRow, kind: Kind, p: ProjectOf | undefined): ProjRow {
+function toRow(y: YearRow, kind: Kind, p: Project | undefined): ProjRow {
   return {
     id: y.project_id,
     fy: y.fiscal_year,
     name: clean(y.name),
     dept: deptOf(y.name),
     path: [y.kan_name, y.kou_name, y.moku_name],
-    subject: (kind === 'initial' ? y.initial_expenditure_subject_id : y.settlement_expenditure_subject_id) ?? y.initial_expenditure_subject_id ?? y.settlement_expenditure_subject_id,
-    yen: kind === 'initial' ? y.budget_yen : y.settled_yen,
-    started: p?.first_year_kind === 'confirmed' ? p.first_year : null,
-    ended: p?.last_year_kind === 'confirmed' ? p.last_year : null,
-    details: [y.initial_expenditure_detail_id, y.settlement_expenditure_detail_id].filter((x): x is string => !!x),
+    subject: subjectOf(y, kind),
+    yen: amountOf(y, kind),
+    started: startedOf(p),
+    ended: endedOf(p),
+    details: [initialOf(y)?.detail_id, settlementOf(y)?.detail_id].filter((x): x is string => !!x),
   }
 }
 
-const searchYears = (call: ApiCall, json: SearchBody) => call('search_projects', json)
+const searchYears = (call: ApiCall, json: SearchBody) => call('search_project_years', json)
 
-const rowsOf = (r: SearchResult, kind: Kind) => {
-  const projects = new Map(r.projects.map((p) => [p.project_id, p]))
+const rowsOf = async (call: ApiCall, r: SearchResult, kind: Kind) => {
+  const ids = [...new Set(r.project_years.map((y) => y.project_id))]
+  const found = await Promise.all(ids.map((id) => call('get_project', { project_id: id }).catch(() => undefined)))
+  const projects = new Map(ids.map((id, i) => [id, found[i]]))
   return r.project_years.map((y) => toRow(y, kind, projects.get(y.project_id)))
 }
 
@@ -101,7 +111,7 @@ export async function readListPage(call: ApiCall, q: ListQuery, token?: string):
   if (q.subjects && !q.subjects.length) return { rows: [], next: null }
   const { body, kind } = bodyOf(q, token ? NEXT_PAGE : FIRST_PAGE, token)
   const r = await searchYears(call, body)
-  const rows = await withGrades(call, rowsOf(r, kind))
+  const rows = await withGrades(call, await rowsOf(call, r, kind))
   return { rows, next: r.next_page_token ?? null }
 }
 
@@ -126,7 +136,7 @@ export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['
   dc: s.outlook?.code ?? null,
   dl: s.outlook ? DIRECTION_LABELS[s.outlook.code] : null,
   div: s.division,
-  acct: s.account_name ?? '',
+  acct: s.budget_subject.account_name ?? '',
   b: s.budget_yen,
   s: s.settled_yen,
   projects: s.project_ids,
@@ -171,35 +181,41 @@ export type ProjectFull = {
   src?: Record<string, { b?: string; s?: string }>
 }
 
+async function yearsOf(call: ApiCall, id: string): Promise<YearRow[]> {
+  const out: YearRow[] = []
+  let token: string | undefined
+  do {
+    const r = await call('list_project_years', { project_id: id, page_size: 1000, ...(token ? { page_token: token } : {}) })
+    out.push(...r.project_years)
+    token = r.next_page_token ?? undefined
+  } while (token)
+  return out
+}
+
 export async function readProjectFull(call: ApiCall, id: string, at?: { year: number; kind: Kind }): Promise<ProjectFull> {
-  const p = await call('get_project', { project_id: id })
-  const latest = p.years.at(-1)
+  const [p, years] = await Promise.all([call('get_project', { project_id: id }), yearsOf(call, id)])
+  const latest = years.at(-1)
   const year = at?.year ?? latest?.fiscal_year ?? new Date().getFullYear()
-  const kind: Kind = at?.kind ?? (latest?.settled_yen != null ? 'settlement' : 'initial')
-  const first = p.years[0]?.fiscal_year ?? year
+  const kind: Kind = at?.kind ?? (latest && settlementOf(latest)?.amount_yen != null ? 'settlement' : 'initial')
+  const first = years[0]?.fiscal_year ?? year
   const span = at ? { min: year, max: year } : { min: Math.max(first, year - (MAX_SHEET_YEARS - 1)), max: year }
   const kids = await searchYears(call, { fiscal_year: span, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)
   const sheets = at ? await readSheetsOfProjects(call, span, [id, ...kids.project_years.map((k) => k.project_id)]) : []
-  const here = p.years.find((y) => y.fiscal_year === year) ?? latest
-  const subject = here ? (kind === 'initial' ? here.initial_expenditure_subject_id : here.settlement_expenditure_subject_id) ?? here.initial_expenditure_subject_id ?? here.settlement_expenditure_subject_id : null
+  const here = years.find((y) => y.fiscal_year === year) ?? latest
+  const subject = here ? subjectOf(here, kind) : null
   const [cofog, src, ancestors, graded] = at
     ? [undefined, undefined, undefined, undefined]
-    : await Promise.all([
-        subject ? subjectCofog(call, subject, here!, year) : null,
-        sourcesOf(call, p.years),
-        ancestorsOf(call, p.project.parent_project_id),
-        gradesOf(call, span, id),
-      ])
+    : await Promise.all([subject ? subjectCofog(call, subject) : null, sourcesOf(call, years), ancestorsOf(call, p.parent_project_id), gradesOf(call, span, id)])
   return {
     id,
-    code: p.project.jurisdiction_code,
-    name: clean(p.project.name),
-    dept: deptOf(latest?.name ?? p.project.name),
+    code: p.jurisdiction_code,
+    name: clean(p.name),
+    dept: deptOf(latest?.name ?? p.name),
     path: latest ? [latest.kan_name, latest.kou_name, latest.moku_name] : [],
-    started: p.project.first_year_kind === 'confirmed' ? p.project.first_year : null,
-    ended: p.project.last_year_kind === 'confirmed' ? p.project.last_year : null,
-    y: Object.fromEntries(p.years.map((y) => [String(y.fiscal_year), { b: y.budget_yen, s: y.settled_yen }])),
-    kids: at ? kids.project_years.map((k) => ({ name: clean(k.name), yen: kind === 'initial' ? k.budget_yen : k.settled_yen })) : latestKids(kids.project_years),
+    started: startedOf(p),
+    ended: endedOf(p),
+    y: Object.fromEntries(years.map((y) => [String(y.fiscal_year), { b: amountOf(y, 'initial'), s: amountOf(y, 'settlement') }])),
+    kids: at ? kids.project_years.map((k) => ({ name: clean(k.name), yen: amountOf(k, kind) })) : latestKids(kids.project_years),
     subject,
     sheets,
     ...(at ? {} : { year, kind, cofog, src, ancestors, grades: graded?.grades, gradeSrc: graded?.gradeSrc }),
@@ -224,21 +240,23 @@ async function ancestorsOf(call: ApiCall, parentId: string | null): Promise<NonN
   for (let id = parentId; id && out.length < 8; ) {
     const x = await call('get_project', { project_id: id }).catch(() => null)
     if (!x) break
-    out.unshift({ id, name: clean(x.project.name) })
-    id = x.project.parent_project_id
+    out.unshift({ id, name: clean(x.name) })
+    id = x.parent_project_id
   }
   return out
 }
 
-async function sourcesOf(call: ApiCall, years: { fiscal_year: number; initial_expenditure_detail_id: string | null; settlement_expenditure_detail_id: string | null }[]): Promise<NonNullable<ProjectFull['src']>> {
-  const lines = years.flatMap((y) => [['b', y.fiscal_year, y.initial_expenditure_detail_id], ['s', y.fiscal_year, y.settlement_expenditure_detail_id]] as const).filter((x): x is readonly ['b' | 's', number, string] => !!x[2])
+async function sourcesOf(call: ApiCall, years: YearRow[]): Promise<NonNullable<ProjectFull['src']>> {
+  const lines = years.flatMap((y) => [['b', y.fiscal_year, initialOf(y)?.detail_id], ['s', y.fiscal_year, settlementOf(y)?.detail_id]] as const).filter((x): x is readonly ['b' | 's', number, string] => !!x[2])
+  const roots = new Map<string, Promise<WebOpOutput<'get_expenditure'>>>()
+  const rootOf = (id: string) => roots.get(id) ?? roots.set(id, call('get_expenditure', { expenditure_id: id })).get(id)!
   const found = await Promise.all(
     lines.map(async ([k, fy, id]) => {
       try {
-        const r = await call('get_expenditure_line', { line_id: id, page_size: 1 } as WebOpInput<'get_expenditure_line'>)
-        const at = r.locations.find((l) => l.line_id === id && l.name.page != null)
-        const origin = r.origins.find((o) => o.origin_id === (at?.origin_id ?? r.line.origin_id))
-        return origin ? ([k, fy, at ? `${origin.url}#page=${at.name.page}` : origin.url] as const) : null
+        const d = await call('get_expenditure_detail', { detail_id: id })
+        const origin = (await rootOf(d.expenditure_id)).origins.find((o) => o.origin_id === d.origin_id)
+        const page = pageOf(d.location)
+        return origin ? ([k, fy, page != null ? `${origin.url}#page=${page}` : origin.url] as const) : null
       } catch {
         return null
       }
@@ -254,25 +272,20 @@ function latestKids(rows: SearchResult['project_years']): ProjectFull['kids'] {
   for (const y of rows) if ((last.get(y.project_id)?.fiscal_year ?? 0) < y.fiscal_year) last.set(y.project_id, y)
   return [...last.values()]
     .map((y) => {
-      const kind: Kind = y.settled_yen != null ? 'settlement' : 'initial'
-      return { id: y.project_id, name: clean(y.name), yen: kind === 'settlement' ? y.settled_yen : y.budget_yen, fy: y.fiscal_year, kind }
+      const kind: Kind = amountOf(y, 'settlement') != null ? 'settlement' : 'initial'
+      return { id: y.project_id, name: clean(y.name), yen: amountOf(y, kind), fy: y.fiscal_year, kind }
     })
     .sort((a, b) => (b.yen ?? -1) - (a.yen ?? -1))
 }
 
-async function subjectCofog(call: ApiCall, subject: string, y: { initial_expenditure_subject_id: string | null; jurisdiction_code: string; fiscal_year: number }, year: number): Promise<string | null> {
-  const r = await call('search_expenditure_subjects', {
-    document_kind: subject === y.initial_expenditure_subject_id ? 'initial' : 'settlement',
-    fiscal_year: { min: year, max: year },
-    where: { jurisdiction_code: { eq: [y.jurisdiction_code] }, subject_id: { eq: [subject] } },
-    page_size: 1,
-  } as WebOpInput<'search_expenditure_subjects'>)
-  return r.subjects[0]?.cofog_code ?? null
+async function subjectCofog(call: ApiCall, subject: string): Promise<string | null> {
+  const r = await call('get_expenditure_subject', { subject_id: subject }).catch(() => null)
+  return r ? cofogCodeOf(r) : null
 }
 
 export async function readProjectOfId(call: ApiCall, id: string, year: number, kind: Kind): Promise<ProjRow | null> {
   const r = await searchYears(call, { fiscal_year: { min: year, max: year }, where: { project_id: { eq: [id] } }, page_size: 1 } as SearchBody)
-  return rowsOf(r, kind)[0] ?? null
+  return (await rowsOf(call, r, kind))[0] ?? null
 }
 
 async function webApi<T>(path: string, init?: RequestInit): Promise<T> {

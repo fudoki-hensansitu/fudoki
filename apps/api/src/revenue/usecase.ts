@@ -3,8 +3,7 @@ import { DocumentKind, FiscalOrigin, FiscalYear, JurisdictionCode, SubjectLevel 
 import { getDetail, getRoot, getSubject, listDetails, listRoots, listSubjects, searchLines, type LocatedRow } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, Id, MAX_EXPENDITURE_PAGE_SIZE } from '../expenditure/domain'
-import { Revenue, RevenueDetail, RevenueSubject, toRevenue, toRevenueDetail, toRevenueSubject } from './domain'
-import { REVENUE } from './repository'
+import { REVENUE, Revenue, RevenueDetail, RevenueSubject, toRevenue, toRevenueDetail, toRevenueSubject } from './repository'
 
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
 const COVERAGE =

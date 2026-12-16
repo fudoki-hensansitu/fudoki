@@ -104,7 +104,6 @@ const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
       ['kou_name', 'string', '所属する項の出典の名称（項では自分）。款と、款の直下の目では NULL。', true],
       ['moku_code', 'string', '所属する出典の目番号（目では自分）。款・項では NULL。', true],
       ['moku_name', 'string', '所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。', true],
-      ['source_page', 'integer', '名前が印字された出典の頁（origin_id の PDF の中で1から数える）。URL に #page=<頁> を付けるとその頁が開く。CSV の出典と、位置の分からない行では NULL。', true],
     ] as const
   ).map(([name, type, description, nullable]) => [name, { name, type, description, nullable }])
 )
@@ -139,7 +138,6 @@ export function searchView(kind: FiscalTable['kind'], table: string, order: read
 }
 
 export const ORIGIN_TABLE = 'fiscal_origin'
-export const ORIGIN_SELECT_LIST = selectList(SYNCED_TABLES[ORIGIN_TABLE]!.columns)
 
 export type Row = Record<string, string | number | boolean | null>
 
@@ -151,11 +149,6 @@ export function toRow(columns: ColumnSpec[], raw: Record<string, unknown>): Row 
   }
   return row
 }
-
-export const zodOf = (type: ColumnType) =>
-  type === 'string' ? z.string() : type === 'boolean' ? z.boolean() : z.number()
-
-export const nullableIf = (schema: z.ZodType, c: ColumnSpec) => (c.nullable === false ? schema : schema.nullable())
 
 export const selectListOf = (table: string) => selectList(SYNCED_TABLES[table]!.columns)
 export const columnsOf = (table: string) => (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns

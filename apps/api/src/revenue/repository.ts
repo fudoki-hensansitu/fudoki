@@ -1,13 +1,115 @@
 import { z } from 'zod'
-import { ApiError, DEFAULT_PAGE_SIZE, DocumentKind, SubjectLevel } from '../shared/domain'
-import { DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, SYNCED_TABLES, toRow, type ColumnSpec } from '../shared/repository/columns'
-import type { Ctx } from '../shared/repository/db'
-import type { OriginRow as FiscalOriginRow } from '../shared/repository/origin'
-import { decodeToken, nextToken } from '../shared/repository/paging'
-import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { RevenueCategory } from './domain'
-import type { LegacyRevenue as Revenue } from './web'
-import type { Tree } from '../shared/repository/tree'
+import { DocumentKind, FiscalOrigin, Id, FiscalYear, JurisdictionCode, PdfLocation, Printed, RevenueCategory, Yen } from '../shared/domain'
+import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
+import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
+
+const root = {
+  jurisdiction_code: JurisdictionCode,
+  fiscal_year: FiscalYear,
+  document_kind: DocumentKind,
+  account_name: z.string().describe('出典の会計名'),
+  account_kind: z.string().describe('自治体をまたいで揃えた会計の種類'),
+}
+
+export const Revenue = z
+  .strictObject({
+    revenue_id: Id('歳入の ID'),
+    ...root,
+    total_yen: Yen.describe('総額。款の金額の和（会計の合計）。'),
+    origins: z.array(FiscalOrigin).describe('この資料・会計の出典'),
+  })
+  .meta({ id: 'Revenue', description: '歳入。自治体・年度・資料区分・会計ごとの1つ。科目は list_revenue_subjects で引く。' })
+export type Revenue = z.infer<typeof Revenue>
+
+const line = {
+  ...described('revenue_detail', { node_key: z.string() }),
+  revenue_id: Id('歳入の ID'),
+  ...root,
+  ...described('revenue_detail', { code: z.string().nullable(), name: z.string() }),
+  origin_id: z.string().describe('印字された出典（Revenue.origins の origin_id）'),
+  location: PdfLocation,
+}
+
+const subject = {
+  subject_id: Id('科目の ID'),
+  ...line,
+  amount_yen: Yen.describe('資料区分の額。決算は収入済額、当初予算は予算額。'),
+  is_leaf: z.boolean().describe('子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。'),
+}
+
+const parent = Id('親の科目の ID')
+const category = RevenueCategory.nullable().describe('所属する款の歳入の区分（風土記の判断）。市区町村の一般会計の款だけに付く。')
+
+export const RevenueSubject = z
+  .discriminatedUnion('level', [
+    z.strictObject({ level: z.literal('kan'), ...subject, parent_subject_id: z.null(), category }),
+    z.strictObject({ level: z.literal('kou'), ...subject, parent_subject_id: parent, kan: Printed, category }),
+    z.strictObject({ level: z.literal('moku'), ...subject, parent_subject_id: parent, kan: Printed, kou: Printed.nullable().describe('款の直下の目なら null'), category }),
+  ])
+  .meta({ id: 'RevenueSubject', description: '歳入の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。' })
+export type RevenueSubject = z.infer<typeof RevenueSubject>
+
+const detail = {
+  detail_id: Id('内訳の ID'),
+  subject_id: Id('内訳が属する科目の ID'),
+  ...line,
+  kan: Printed,
+  kou: Printed.nullable(),
+  moku: Printed.nullable().describe('目の無い科目の内訳なら null'),
+  ...described('revenue_detail', { source_heading: z.string(), node_kind: z.string() }),
+  amount_yen: Yen.nullable().describe('資料区分の額。金額が印字されていなければ null。'),
+  is_leaf: z.boolean().describe('子の内訳を持たないか'),
+}
+
+export const RevenueDetail = z
+  .union([
+    z.strictObject({ depth: z.literal(1), ...detail, parent_detail_id: z.null() }),
+    z.strictObject({ depth: z.int().min(2), ...detail, parent_detail_id: Id('親の内訳の ID') }),
+  ])
+  .meta({ id: 'RevenueDetail', description: '歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。' })
+export type RevenueDetail = z.infer<typeof RevenueDetail>
+
+export const toRevenue = (r: RootRow): Revenue => r as unknown as Revenue
+
+const printed = (code: unknown, name: unknown) => (name === null ? null : { code: code as string | null, name: name as string })
+
+const lineOf = (r: LocatedRow) => ({
+  node_key: r.node_key,
+  revenue_id: r.revenue_id,
+  jurisdiction_code: r.jurisdiction_code,
+  fiscal_year: r.fiscal_year,
+  document_kind: r.document_kind,
+  account_name: r.account_name,
+  account_kind: r.account_kind,
+  code: r.code,
+  name: r.name,
+  amount_yen: r.amount_yen,
+  is_leaf: r.is_leaf,
+  origin_id: r.origin_id,
+  location: r.location,
+})
+
+export function toRevenueSubject(r: LocatedRow): RevenueSubject {
+  const base = { subject_id: r.subject_id, ...lineOf(r), category: r.category }
+  const kan = printed(r.kan_code, r.kan_name)!
+  if (r.level === 'kan') return { level: 'kan', ...base, parent_subject_id: null } as RevenueSubject
+  if (r.level === 'kou') return { level: 'kou', ...base, parent_subject_id: r.parent_subject_id, kan } as RevenueSubject
+  return { level: 'moku', ...base, parent_subject_id: r.parent_subject_id, kan, kou: printed(r.kou_code, r.kou_name) } as RevenueSubject
+}
+
+export function toRevenueDetail(r: LocatedRow): RevenueDetail {
+  const base = {
+    detail_id: r.detail_id,
+    subject_id: r.subject_id,
+    ...lineOf(r),
+    kan: printed(r.kan_code, r.kan_name)!,
+    kou: printed(r.kou_code, r.kou_name),
+    moku: printed(r.moku_code, r.moku_name),
+    source_heading: r.source_heading,
+    node_kind: r.node_kind,
+  }
+  return (r.depth === 1 ? { depth: 1, ...base, parent_detail_id: null } : { depth: r.depth, ...base, parent_detail_id: r.parent_detail_id }) as RevenueDetail
+}
 
 const REVENUE_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -23,8 +125,7 @@ const REVENUE_CATEGORY: ColumnSpec = {
 }
 const revenuePath = pathExprs('x')
 
-const isMunicipalGeneralAccount = (root: 'e' | 'r') =>
-  `${root}."account_kind" = '一般会計' AND substr(${root}."jurisdiction_code", 3, 3) <> '000'`
+const isMunicipalGeneralAccount = `e."account_kind" = '一般会計' AND substr(e."jurisdiction_code", 3, 3) <> '000'`
 
 export const REVENUE_SUBJECT_TABLE = searchView(
   'revenue_subjects',
@@ -35,7 +136,7 @@ export const REVENUE_SUBJECT_TABLE = searchView(
     ...revenuePath,
     is_leaf: `NOT EXISTS (SELECT 1 FROM revenue_subject c WHERE c."parent_subject_id" = x."subject_id")`,
     category: `(SELECT k."category" FROM fiscal_revenue_category k WHERE k."kan_name" = ${revenuePath.kan_name} ` +
-      `AND ${isMunicipalGeneralAccount('e')})`,
+      `AND ${isMunicipalGeneralAccount})`,
   },
   `revenue_subject x JOIN revenue e ON e."revenue_id" = x."revenue_id" ` +
     `LEFT JOIN revenue_subject p ON p."subject_id" = x."parent_subject_id" LEFT JOIN revenue_subject g ON g."subject_id" = p."parent_subject_id"`,
@@ -57,8 +158,7 @@ export const REVENUE_DETAIL_TABLE = searchView(
   { is_leaf: DETAIL_LEAF },
   'revenue'
 )
-export const REVENUE_LOCATION_TABLE = 'revenue_location'
-export const REVENUE_LOCATION_SELECT_LIST = selectListOf(REVENUE_LOCATION_TABLE)
+const REVENUE_LOCATION_TABLE = 'revenue_location'
 
 const order = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
 
@@ -71,154 +171,4 @@ export const REVENUE: Tree = {
   location: `(SELECT *, 'pdf' AS "format", NULL AS "source_line", NULL AS "amount_source_line" FROM ${REVENUE_LOCATION_TABLE})`,
   subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
   detailOrder: `"depth", ${order('code')}, "detail_id"`,
-}
-
-export const revenueSubjectShape = described(REVENUE_SUBJECT_TABLE.columns, {
-  subject_id: z.string(),
-  node_key: z.string(),
-  parent_subject_id: z.string().nullable(),
-  revenue_id: z.string(),
-  jurisdiction_code: z.string(),
-  fiscal_year: z.int(),
-  document_kind: DocumentKind,
-  account_name: z.string(),
-  account_kind: z.string(),
-  level: SubjectLevel,
-  code: z.string().nullable(),
-  name: z.string(),
-  kan_code: z.string().nullable(),
-  kan_name: z.string(),
-  kou_code: z.string().nullable(),
-  kou_name: z.string().nullable(),
-  moku_code: z.string().nullable(),
-  moku_name: z.string().nullable(),
-  amount_yen: z.int(),
-  is_leaf: z.boolean(),
-  category: RevenueCategory.nullable(),
-  origin_id: z.string(),
-})
-export const RevenueSubjectRow = z.strictObject(revenueSubjectShape).meta({ id: 'RevenueSubjectRow', description: '歳入の科目（款・項・目）。' })
-
-export const revenueDetailShape = described(REVENUE_DETAIL_TABLE.columns, {
-  detail_id: z.string(),
-  node_key: z.string(),
-  parent_detail_id: z.string().nullable(),
-  subject_id: z.string(),
-  revenue_id: z.string(),
-  jurisdiction_code: z.string(),
-  fiscal_year: z.int(),
-  document_kind: DocumentKind,
-  account_name: z.string(),
-  account_kind: z.string(),
-  kan_code: z.string().nullable(),
-  kan_name: z.string(),
-  kou_code: z.string().nullable(),
-  kou_name: z.string().nullable(),
-  moku_code: z.string().nullable(),
-  moku_name: z.string().nullable(),
-  source_heading: z.string(),
-  node_kind: z.string(),
-  depth: z.int(),
-  code: z.string().nullable(),
-  name: z.string(),
-  amount_yen: z.int().nullable(),
-  is_leaf: z.boolean(),
-  origin_id: z.string(),
-})
-export const RevenueDetailRow = z.strictObject(revenueDetailShape).meta({ id: 'RevenueDetailRow', description: '歳入の内訳（科目の下の節と、その下の印字）。' })
-
-export const RevenueLocationRow = z
-  .strictObject(
-    described('revenue_location', {
-      line_id: z.string(),
-      origin_id: z.string(),
-      source_page: z.int().nullable(),
-      source_x0: z.number().nullable(),
-      source_y0: z.number().nullable(),
-      source_x1: z.number().nullable(),
-      source_y1: z.number().nullable(),
-      amount_source_page: z.int().nullable(),
-      amount_source_x0: z.number().nullable(),
-      amount_source_y0: z.number().nullable(),
-      amount_source_x1: z.number().nullable(),
-      amount_source_y1: z.number().nullable(),
-    })
-  )
-  .meta({ id: 'RevenueLocationRow', description: '歳入の科目が印字された出典の位置（頁と枠）。line_id は subject_id。' })
-
-export type RevenueSubjectRow = z.infer<typeof RevenueSubjectRow>
-export type RevenueDetailRow = z.infer<typeof RevenueDetailRow>
-export type RevenueLocationRow = z.infer<typeof RevenueLocationRow>
-
-export interface RevenueListQuery {
-  jurisdiction_code?: string
-  fiscal_year?: number
-  document_kind?: string
-  account_name?: string
-  page_size: number
-  page_token?: string
-}
-
-type SearchResult<K extends string, R> = { [k in K]: R[] } & { next_page_token: string | null; origins: FiscalOriginRow[] }
-
-const REVENUE_ROOT_COLUMNS = ['revenue_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'total_yen']
-
-type Root = Omit<Revenue, 'kan' | 'origins'>
-type Kan = Revenue['kan'][number] & { revenue_id: string }
-type OriginRow = Revenue['origins'][number] & { revenue_id: string } & Record<string, unknown>
-
-const LIST_FILTERS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const
-
-export async function listRevenues(ctx: Ctx, input: RevenueListQuery): Promise<{ revenues: Revenue[]; next_page_token: string | null }> {
-  const { db } = ctx
-  const filters = LIST_FILTERS.filter((k) => input[k] !== undefined)
-  const where = filters.length ? filters.map((k) => `r."${k}" = ?`).join(' AND ') : '1 = 1'
-  const fp = ['revenues', ...filters.map((k) => [k, input[k]])]
-  const offset = await decodeToken(input.page_token, fp)
-  const ordered = (columns: string) =>
-    `SELECT ${columns} FROM revenue r WHERE ${where} ` +
-    `ORDER BY r."jurisdiction_code", r."fiscal_year", r."document_kind", r."account_kind" <> '一般会計', r."account_name", r."revenue_id" LIMIT ? OFFSET ?`
-  const page = ordered('r."revenue_id"')
-  const params = [...filters.map((k) => input[k]!), input.page_size + 1, offset]
-  const originColumns = ORIGIN_SELECT_LIST.split(', ').map((c) => `o.${c}`).join(', ')
-  const [roots, kan, origins] = await db.batch([
-    db.prepare(ordered(REVENUE_ROOT_COLUMNS.map((c) => `r."${c}"`).join(', '))).bind(...params),
-    db.prepare(
-      `SELECT s."revenue_id", s."subject_id", s."code", s."name", s."amount_yen", c."category", l."source_page" AS "page", l."origin_id" ` +
-        `FROM (${page}) p JOIN revenue_subject s ON s."revenue_id" = p."revenue_id" JOIN revenue r ON r."revenue_id" = s."revenue_id" ` +
-        `LEFT JOIN fiscal_revenue_category c ON c."kan_name" = s."name" AND ${isMunicipalGeneralAccount('r')} ` +
-        `LEFT JOIN revenue_location l ON l."line_id" = s."subject_id" ` +
-        `WHERE s."level" = 'kan' ORDER BY s."revenue_id", CAST(s."code" AS INTEGER), s."code", s."subject_id"`
-    ).bind(...params),
-    db.prepare(
-      `SELECT k."revenue_id", ${originColumns} FROM (${page}) p JOIN revenue_origin_link k ON k."revenue_id" = p."revenue_id" ` +
-        `JOIN ${ORIGIN_TABLE} o ON o."origin_id" = k."origin_id" ORDER BY k."revenue_id", o."origin_id"`
-    ).bind(...params),
-  ])
-  const kanOf = new Map<string, Kan[]>()
-  for (const k of kan!.results as Kan[]) (kanOf.get(k.revenue_id) ?? kanOf.set(k.revenue_id, []).get(k.revenue_id)!).push(k)
-  const originsOf = new Map<string, OriginRow[]>()
-  for (const o of origins!.results as OriginRow[]) (originsOf.get(o.revenue_id) ?? originsOf.set(o.revenue_id, []).get(o.revenue_id)!).push(o)
-  const all = roots!.results as Root[]
-  const more = all.length > input.page_size
-  return {
-    revenues: all.slice(0, input.page_size).map((root) => ({
-      ...root,
-      kan: (kanOf.get(root.revenue_id) ?? []).map(({ revenue_id: _, ...k }) => k),
-      origins: (originsOf.get(root.revenue_id) ?? []).map(({ origin_id, title, url, sha256, format }) => ({ origin_id, title, url, sha256, format })),
-    })),
-    next_page_token: more ? await nextToken(offset + input.page_size, fp) : null,
-  }
-}
-
-const REVENUE_ORIGIN = { table: ORIGIN_TABLE, selectList: ORIGIN_SELECT_LIST }
-
-export async function searchRevenueSubjects(ctx: Ctx, input: SearchQuery): Promise<SearchResult<'subjects', RevenueSubjectRow>> {
-  const { rows, ...rest } = await searchRows(REVENUE_SUBJECT_TABLE, REVENUE_ORIGIN, ctx, input)
-  return { subjects: rows, ...rest } as SearchResult<'subjects', RevenueSubjectRow>
-}
-
-export async function searchRevenueDetails(ctx: Ctx, input: SearchQuery): Promise<SearchResult<'details', RevenueDetailRow>> {
-  const { rows, ...rest } = await searchRows(REVENUE_DETAIL_TABLE, REVENUE_ORIGIN, ctx, input)
-  return { details: rows, ...rest } as SearchResult<'details', RevenueDetailRow>
 }

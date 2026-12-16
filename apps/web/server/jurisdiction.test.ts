@@ -34,7 +34,13 @@ const CHILDREN: Record<string, Record<string, Row[]>> = {
 }
 
 const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, subject_id: node_id, parent_subject_id: parent_node_id, level: ({ 款: 'kan', 項: 'kou', 目: 'moku' } as Record<string, string>)[String(node_kind)] ?? node_kind })
-const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : axis, depth: 1 })
+const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : 'other', depth: 1 })
+const printed = (name: unknown) => ({ code: null, name: String(name ?? '') })
+const locationOf = ({ source_page, amount_source_page, ...rest }: Record<string, unknown>) => ({ ...rest, location: { format: 'pdf', name: { page: source_page, box: null }, amount: { page: amount_source_page, box: null } } })
+const subjectOut = ({ kan_name, kou_name, cofog_code, ...n }: Record<string, unknown>) =>
+  locationOf({ ...n, ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name), cofog: cofog_code ? { status: 'assigned', code: cofog_code } : { status: 'unclassifiable' } } : {}) })
+const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unknown>) =>
+  locationOf({ ...n, kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: null } : { kind: breakdown } })
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
 const detailSearch = searchInputFor(DETAIL_TABLE)
 
@@ -65,7 +71,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
       const j = jurisdictions.find((x) => x.jurisdiction_code === one[1])
       return j ? Response.json(j) : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
     }
-    const kind = url.pathname === '/v1/expenditures/subjects:search' ? 'subjects' : url.pathname === '/v1/expenditures/details:search' ? 'details' : undefined
+    const kind = url.pathname === '/v1/expenditure-subjects:search' ? 'subjects' : url.pathname === '/v1/expenditure-details:search' ? 'details' : undefined
     if (kind) {
       const parsed = (kind === 'subjects' ? subjectSearch : detailSearch).safeParse(await req.json())
       if (!parsed.success) return Response.json({ error: parsed.error.message }, { status: 400 })
@@ -75,11 +81,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
         return eq === undefined || (Array.isArray(eq) ? eq.includes(n[key]) : eq === n[key])
       })).sort((a, b) => Number(b.amount_yen ?? 0) - Number(a.amount_yen ?? 0))
       const offset = Number(body.page_token?.slice(8) ?? 0)
-      return Response.json({ [kind]: matches.slice(offset, offset + body.page_size), next_page_token: offset + body.page_size < matches.length ? `fixture_${offset + body.page_size}` : null, origins: [{ origin_id: 'o1', title: '令和7年度決算書' }] })
-    }
-    const m = url.pathname.match(/^\/v1\/expenditures\/lines\/([0-9a-f]{64})$/)
-    if (m) {
-      return Response.json({ line: { kind: 'subject', ...subjects.find((n) => n.subject_id === m[1]) }, child_subjects: subjects.filter((n) => n.parent_subject_id === m[1]), details: details.filter((d) => d.subject_id === m[1]), next_page_token: null })
+      return Response.json({ [kind]: matches.slice(offset, offset + body.page_size).map(kind === 'subjects' ? subjectOut : detailOut), next_page_token: offset + body.page_size < matches.length ? `fixture_${offset + body.page_size}` : null, origins: [{ origin_id: 'o1', title: '令和7年度決算書' }] })
     }
     return new Response('nf', { status: 404 })
   } }
@@ -178,14 +180,14 @@ describe('事業の読み込み（/api/projects）', () => {
   test('内部の RPC で読み、引数の形が違えば 400、流量の binding が無ければ 503', async () => {
     const seen: unknown[] = []
     const WEB: Env['WEB'] = {
-      call: async (name, input) => (seen.push([name, input]), { ok: true, value: { project_years: [], projects: [], next_page_token: null } as never }),
+      call: async (name, input) => (seen.push([name, input]), { ok: true, value: { project_years: [], next_page_token: null } as never }),
       tools: async () => [],
       runTool: async () => ({ ok: false, status: 404, code: 'NOT_FOUND', message: '' }),
     }
     const ok = await post({ query }, { ...env, WEB })
     expect(ok.status).toBe(200)
     expect(await ok.json()).toEqual({ rows: [], next: null })
-    expect(seen.map((s) => (s as [string])[0])).toEqual(['search_projects'])
+    expect(seen.map((s) => (s as [string])[0])).toEqual(['search_project_years'])
     expect((await post({ query: { ...query, code: 'nakano' } })).status).toBe(400)
     expect((await post({ query: { ...query, subjects: ['x'] } })).status).toBe(400)
     expect((await post({ query, token: 'a'.repeat(513) })).status).toBe(400)
