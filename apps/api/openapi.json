@@ -555,10 +555,6 @@
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
-              "is_leaf": {
-                "type": "boolean",
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。"
-              },
               "interfund_transfer": {
                 "type": [
                   "object",
@@ -590,6 +586,13 @@
                 "type": "integer",
                 "description": "資料区分の額。決算は支出済額、当初予算は予算額。"
               },
+              "is_leaf": {
+                "type": "boolean",
+                "enum": [
+                  false
+                ],
+                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。款は必ず子を持つ。"
+              },
               "parent_subject_id": {
                 "type": "null"
               }
@@ -606,11 +609,11 @@
               "account_kind",
               "code",
               "name",
-              "is_leaf",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
+              "is_leaf",
               "parent_subject_id"
             ],
             "additionalProperties": false
@@ -671,10 +674,6 @@
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
-              "is_leaf": {
-                "type": "boolean",
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。"
-              },
               "interfund_transfer": {
                 "type": [
                   "object",
@@ -706,6 +705,10 @@
                 "type": "integer",
                 "description": "資料区分の額。決算は支出済額、当初予算は予算額。"
               },
+              "is_leaf": {
+                "type": "boolean",
+                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。目の無い項だけが true。"
+              },
               "parent_subject_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
@@ -727,11 +730,11 @@
               "account_kind",
               "code",
               "name",
-              "is_leaf",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
+              "is_leaf",
               "parent_subject_id",
               "kan"
             ],
@@ -793,10 +796,6 @@
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
-              "is_leaf": {
-                "type": "boolean",
-                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。"
-              },
               "interfund_transfer": {
                 "type": [
                   "object",
@@ -827,6 +826,13 @@
               "amount_yen": {
                 "type": "integer",
                 "description": "資料区分の額。決算は支出済額、当初予算は予算額。"
+              },
+              "is_leaf": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ],
+                "description": "子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
               },
               "parent_subject_id": {
                 "type": "string",
@@ -863,11 +869,11 @@
               "account_kind",
               "code",
               "name",
-              "is_leaf",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
+              "is_leaf",
               "parent_subject_id",
               "kan",
               "kou",
@@ -1139,15 +1145,14 @@
         "description": "目の COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定は code を持つ。unclassifiable 分類できない・out_of_scope 対象外。"
       },
       "ExpenditureDetail": {
-        "anyOf": [
+        "oneOf": [
           {
             "type": "object",
             "properties": {
               "depth": {
-                "type": "number",
-                "enum": [
-                  1
-                ]
+                "type": "integer",
+                "const": 1,
+                "description": "内訳の深さ。1 が科目の直下。"
               },
               "detail_id": {
                 "type": "string",
@@ -1324,7 +1329,8 @@
             "properties": {
               "depth": {
                 "type": "integer",
-                "minimum": 2
+                "minimum": 2,
+                "description": "内訳の深さ。2 以上は内訳の内訳。"
               },
               "detail_id": {
                 "type": "string",
@@ -2757,7 +2763,10 @@
               },
               "is_leaf": {
                 "type": "boolean",
-                "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。"
+                "enum": [
+                  true
+                ],
+                "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
               },
               "parent_subject_id": {
                 "type": "string",
@@ -2817,15 +2826,14 @@
         "description": "歳入の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。"
       },
       "RevenueDetail": {
-        "anyOf": [
+        "oneOf": [
           {
             "type": "object",
             "properties": {
               "depth": {
-                "type": "number",
-                "enum": [
-                  1
-                ]
+                "type": "integer",
+                "const": 1,
+                "description": "内訳の深さ。1 が科目の直下。"
               },
               "detail_id": {
                 "type": "string",
@@ -2964,7 +2972,8 @@
             "properties": {
               "depth": {
                 "type": "integer",
-                "minimum": 2
+                "minimum": 2,
+                "description": "内訳の深さ。2 以上は内訳の内訳。"
               },
               "detail_id": {
                 "type": "string",

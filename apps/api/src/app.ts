@@ -10,7 +10,7 @@ import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rpc'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
-import { callerKey, MAX_BODY_BYTES, validationHook, withNamedEnums, type AppEnv } from './shared/http'
+import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
 import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
@@ -80,7 +80,7 @@ export const OPENAPI_CONFIG = {
   security: [{ apiKey: [] }],
 }
 
-export const openApiDocument = (app: Pick<OpenAPIHono, 'getOpenAPI31Document'>) => withNamedEnums(app.getOpenAPI31Document(OPENAPI_CONFIG))
+export const openApiDocument = (app: Pick<OpenAPIHono, 'getOpenAPI31Document'>) => withExclusiveUnions(withNamedEnums(app.getOpenAPI31Document(OPENAPI_CONFIG)))
 
 preloadSchemas()
 

@@ -67,6 +67,7 @@ describe('公開の MCP の tool', () => {
     insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'a'.repeat(64) })
     const subjectId = 'b'.repeat(64)
     insertSubject(sqlite, { subject_id: subjectId, name: '総務費', level: 'kan', amount_yen: 123456, origin_id: 'o1' })
+    insertSubject(sqlite, { subject_id: 'c'.repeat(64), parent_subject_id: subjectId, name: '総務管理費', level: 'moku', cofog_status: 'unclassifiable', amount_yen: 123456, origin_id: 'o1' })
     const search = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } })).result
     expect(search.isError).toBeUndefined()
     const text = JSON.parse(search.content[0].text)
@@ -81,6 +82,7 @@ describe('公開の MCP の tool', () => {
   test('次の質問の候補を出す tool は、結果の自治体コードに対応する自治体名を _meta にだけ載せる', async () => {
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
     insertSubject(sqlite, { subject_id: hexId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })
+    insertSubject(sqlite, { subject_id: hexId('n1m'), parent_subject_id: hexId('n1'), name: '庁舎管理費', level: 'moku', cofog_status: 'unclassifiable', amount_yen: 100 })
     const res = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } })).result
     expect(res._meta.jurisdictionNames).toEqual({ '132039': '武蔵野市' })
     expect(JSON.stringify(res.structuredContent)).not.toContain('武蔵野市')

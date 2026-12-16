@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, Id, FiscalOrigin, FiscalYear, JurisdictionCode, Location, Printed, PrintedOrNull, Yen } from '../shared/domain'
+import { DocumentKind, exclusiveUnion, Id, FiscalOrigin, FiscalYear, IntLiteral, JurisdictionCode, Location, Printed, PrintedOrNull, Yen } from '../shared/domain'
 import { Cofog, DetailBreakdown, InterfundTransfer } from './domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
@@ -33,20 +33,22 @@ const line = {
   location: Location,
 }
 
+const { is_leaf: _, ...lineWithoutLeaf } = line
+
 const subject = {
   subject_id: Id('科目の ID'),
-  ...line,
+  ...lineWithoutLeaf,
   amount_yen: Yen.describe('資料区分の額。決算は支出済額、当初予算は予算額。'),
-  is_leaf: z.boolean().describe('子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。'),
 }
 
+const LEAF = '子の科目を持たないか（目と、目の無い項）。同じ資料の is_leaf の科目の和が総額。'
 const parent = Id('親の科目の ID')
 
 export const ExpenditureSubject = z
   .discriminatedUnion('level', [
-    z.strictObject({ level: z.literal('kan'), ...subject, parent_subject_id: z.null() }),
-    z.strictObject({ level: z.literal('kou'), ...subject, parent_subject_id: parent, kan: Printed }),
-    z.strictObject({ level: z.literal('moku'), ...subject, parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), cofog: Cofog }),
+    z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.literal(false).describe(`${LEAF}款は必ず子を持つ。`), parent_subject_id: z.null() }),
+    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject_id: parent, kan: Printed }),
+    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject_id: parent, kan: Printed, kou: PrintedOrNull.describe('款の直下の目なら null'), cofog: Cofog }),
   ])
   .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。kan・kou は所属する款・項の印字。' })
 export type ExpenditureSubject = z.infer<typeof ExpenditureSubject>
@@ -64,17 +66,19 @@ const detail = {
   is_leaf: z.boolean().describe('子の内訳を持たないか'),
 }
 
-export const ExpenditureDetail = z
-  .union([
+export const ExpenditureDetail = exclusiveUnion(
+  'ExpenditureDetail',
+  [
     z.strictObject({
-      depth: z.literal(1),
+      depth: IntLiteral(1).describe('内訳の深さ。1 が科目の直下。'),
       ...detail,
       parent_detail_id: z.null(),
       is_subject_remainder: z.boolean().describe('子の科目を持つ科目の直下で、子の科目と並んで科目の額の一部になる枝か。'),
     }),
-    z.strictObject({ depth: z.int().min(2), ...detail, parent_detail_id: Id('親の内訳の ID') }),
-  ])
-  .meta({ id: 'ExpenditureDetail', description: '歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。' })
+    z.strictObject({ depth: z.int().min(2).describe('内訳の深さ。2 以上は内訳の内訳。'), ...detail, parent_detail_id: Id('親の内訳の ID') }),
+  ],
+  '歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。'
+)
 export type ExpenditureDetail = z.infer<typeof ExpenditureDetail>
 
 export const toExpenditure = (r: RootRow): Expenditure => r as unknown as Expenditure

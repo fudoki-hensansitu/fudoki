@@ -5,6 +5,12 @@ union all
 select 'expenditure_subject.interfund', subject_id from {{ ref('expenditure_subject') }}
 where interfund_transfer_to is not null and not coalesce(is_interfund_transfer, false)
 union all
+select 'expenditure_subject.kan_leaf', k.subject_id from {{ ref('expenditure_subject') }} k
+where k.level = 'kan' and not exists (select 1 from {{ ref('expenditure_subject') }} c where c.parent_subject_id = k.subject_id)
+union all
+select 'expenditure_subject.moku_leaf', m.subject_id from {{ ref('expenditure_subject') }} m
+where m.level = 'moku' and exists (select 1 from {{ ref('expenditure_subject') }} c where c.parent_subject_id = m.subject_id)
+union all
 select 'expenditure_detail.depth', detail_id from {{ ref('expenditure_detail') }}
 where (depth = 1) <> (parent_detail_id is null)
 union all
@@ -16,6 +22,9 @@ where interfund_transfer_to is not null and not coalesce(is_interfund_transfer, 
 union all
 select 'revenue_subject.level', subject_id from {{ ref('revenue_subject') }}
 where (level = 'kan') <> (parent_subject_id is null)
+union all
+select 'revenue_subject.moku_leaf', m.subject_id from {{ ref('revenue_subject') }} m
+where m.level = 'moku' and exists (select 1 from {{ ref('revenue_subject') }} c where c.parent_subject_id = m.subject_id)
 union all
 select 'revenue_detail.depth', detail_id from {{ ref('revenue_detail') }}
 where (depth = 1) <> (parent_detail_id is null)

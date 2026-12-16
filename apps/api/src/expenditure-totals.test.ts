@@ -35,7 +35,8 @@ describe('歳出の根の額（list_expenditures）', () => {
   test('資料の会計すべてを、一般会計を先に、総額と出典つきで返し、款の和が総額', async () => {
     insertSubject(sqlite, { subject_id: hexId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'kan', code: '2', name: '総務費', amount_yen: 50_000, origin_id: 'o1' })
     insertSubject(sqlite, { subject_id: hexId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'kan', code: '1', name: '議会費', amount_yen: 20_000, origin_id: 'o1' })
-    insertSubject(sqlite, { subject_id: hexId('m1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '議会費', amount_yen: 20_000 })
+    insertSubject(sqlite, { subject_id: hexId('m1'), parent_subject_id: hexId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '議会費', amount_yen: 20_000 })
+    insertSubject(sqlite, { subject_id: hexId('m2'), parent_subject_id: hexId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '総務管理費', amount_yen: 50_000 })
     const o1 = { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64), format: 'pdf' }
     const v = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement' }
     const { expenditures = [] } = await call('list_expenditures', v)

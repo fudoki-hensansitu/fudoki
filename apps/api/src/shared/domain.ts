@@ -36,6 +36,17 @@ export const MeetingKind = named('MeetingKind', ['plenary', 'budget', 'settlemen
 
 export const namedEnums = () => NAMED_ENUMS
 
+export const IntLiteral = <const N extends number>(n: N) => z.literal(n).meta({ type: 'integer', const: n })
+
+const EXCLUSIVE_UNIONS = new Set<string>()
+
+export function exclusiveUnion<const T extends readonly [z.ZodObject, z.ZodObject, ...z.ZodObject[]]>(id: string, options: T, description: string) {
+  EXCLUSIVE_UNIONS.add(id)
+  return z.xor(options).meta({ id, description })
+}
+
+export const exclusiveUnions = () => EXCLUSIVE_UNIONS
+
 export const Origin = z.strictObject({
   origin_id: z.string(),
   title: z.string().describe('資料名'),

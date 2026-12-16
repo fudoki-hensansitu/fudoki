@@ -1,5 +1,5 @@
 import { OpenAPIHono, z } from '@hono/zod-openapi'
-import { DEFAULT_PAGE_SIZE, ERROR_CODES, errorBody, MAX_PAGE_SIZE, namedEnums } from './domain'
+import { DEFAULT_PAGE_SIZE, ERROR_CODES, errorBody, exclusiveUnions, MAX_PAGE_SIZE, namedEnums } from './domain'
 import { pageSizeDescription, type Ctx } from './usecase'
 
 export type AppEnv = { Variables: { ctx: Ctx; json: unknown } }
@@ -82,6 +82,17 @@ export function withNamedEnums<T extends { components?: { schemas?: Record<strin
   const schemas = { ...out.components?.schemas }
   for (const e of namedEnums()) schemas[e.name] = { type: 'string', enum: [...e.values], description: e.description }
   return { ...out, components: { ...out.components, schemas } }
+}
+
+export function withExclusiveUnions<T extends { components?: { schemas?: Record<string, unknown> } }>(doc: T): T {
+  const schemas = { ...doc.components?.schemas }
+  for (const id of exclusiveUnions()) {
+    const schema = schemas[id] as Node | undefined
+    if (!schema || !Array.isArray(schema.anyOf)) throw new Error(`${id} が anyOf の component になっていない`)
+    const { anyOf, ...rest } = schema
+    schemas[id] = { oneOf: anyOf, ...rest }
+  }
+  return { ...doc, components: { ...doc.components, schemas } }
 }
 
 function ipv6Groups(ip: string): string[] | null {
