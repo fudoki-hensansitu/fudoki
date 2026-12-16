@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { DocumentKind, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
-import type { ColumnSpec, FiscalTable } from './repository/columns'
+import { COFOG_CODE_COLUMNS, type ColumnSpec, type FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
@@ -99,8 +99,30 @@ export const conditionOf = (type: ColumnSpec['type'], values?: ColumnSpec['value
 
 const DOCUMENT_KIND_INPUT = DocumentKind.describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
 
+const SORT_KEY_IDS: Record<FiscalTable['kind'], string> = {
+  subjects: 'ExpenditureSubjectSortKey',
+  details: 'ExpenditureDetailSortKey',
+  revenue_subjects: 'RevenueSubjectSortKey',
+  revenue_details: 'RevenueDetailSortKey',
+  evaluation_sheets: 'EvaluationSheetSortKey',
+  project_years: 'ProjectYearSortKey',
+}
+
+const FILTER_ONLY = new Set(['document_kind', ...COFOG_CODE_COLUMNS.map((c) => c.name)])
+
+type SortKey = z.ZodEnum<Record<string, string>>
+
+const sortKeys = new Map<FiscalTable['kind'], SortKey>()
+const sortKeyOf = (t: FiscalTable): SortKey => {
+  const found = sortKeys.get(t.kind)
+  if (found) return found
+  const names = t.columns.filter((c) => c.type !== 'boolean' && !FILTER_ONLY.has(c.name)).map((c) => c.name) as [string, ...string[]]
+  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans and filter-only codes.` })
+  sortKeys.set(t.kind, key)
+  return key
+}
+
 function searchShape(t: FiscalTable) {
-  const columnNames = t.columns.map((c) => c.name).filter((n) => n !== 'document_kind') as [string, ...string[]]
   const whereSchema = z.strictObject(
     Object.fromEntries(
       t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type, c.values).optional()])
@@ -117,7 +139,7 @@ function searchShape(t: FiscalTable) {
     order_by: z
       .array(
         z.strictObject({
-          column: z.enum(columnNames),
+          column: sortKeyOf(t),
           desc: z.boolean().optional(),
         })
       )
