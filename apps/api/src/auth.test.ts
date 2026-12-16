@@ -101,6 +101,14 @@ describe('REST の API キー', () => {
     expect((await app.request('/v1/jurisdictions', { headers: { 'CF-Connecting-IP': '198.51.100.1', ...bearer(TEST_API_KEY) } }, env)).status).toBe(200)
   })
 
+  test('IPv6 は /64 ごとに失敗を数え、同じ /64 の別の送信元も止める', async () => {
+    env.API_KEY_FAILURES = limiter(FAILURES_PER_MINUTE)
+    const from = (ip: string, key: string) => app.request('/v1/jurisdictions', { headers: { 'CF-Connecting-IP': ip, ...bearer(key) } }, env)
+    for (let i = 0; i < FAILURES_PER_MINUTE; i++) expect((await from(`2001:db8:1:2::${i + 1}`, `sk_bad_${i}`)).status).toBe(401)
+    expect((await from('2001:db8:1:2:ffff::9', 'sk_bad_x')).status).toBe(429)
+    expect((await from('2001:db8:1:3::1', TEST_API_KEY)).status).toBe(200)
+  })
+
   test('利用者ごとに1分 60 回まで。超えたら RateLimit の header つきで 429', async () => {
     env.API_CALLER_LIMIT = limiter(60)
     for (let i = 0; i < 60; i++) expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)

@@ -1,4 +1,5 @@
 import type { Context, Next } from 'hono'
+import { callerKey } from './free-tier'
 import { errorBody } from './shared/domain'
 
 export const API_KEY_PERMISSION = 'fudoki:read'
@@ -138,7 +139,7 @@ export function apiKeyAuth(deps: AuthDeps) {
     if (!key)
       return c.json(errorBody('UNAUTHENTICATED', 'Authorization: Bearer <API キー> の header が要ります。キーは https://platform.fudoki.dev で発行できます'), 401, challenge(false))
 
-    const ip = c.req.header('cf-connecting-ip') ?? 'unknown'
+    const ip = callerKey(c.req.header('cf-connecting-ip') ?? '')
     const tooMany = () => c.json(errorBody('RESOURCE_EXHAUSTED', 'API キーの確認に続けて失敗しました。60秒おいて試してください'), 429, { 'Retry-After': '60' })
     let verdict: Verdict | 'blocked'
     try {
