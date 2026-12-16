@@ -36,8 +36,8 @@ const getRoute = createRoute({
   request: {
     params: z.strictObject({ meeting_id: MeetingId }),
     query: z.strictObject({
-      from_seq: z.coerce.number().int().min(1).default(1).describe(t.getMeeting.input.shape.from_seq.description ?? ''),
       page_size: queryPageSize(MAX_SPEECH_PAGE_SIZE, DEFAULT_SPEECH_PAGE_SIZE, 'speeches'),
+      page_token: pageTokenOf('meeting_id'),
     }),
   },
   responses: { ...ok(GetAssemblyMeetingOutput), ...getErrors },

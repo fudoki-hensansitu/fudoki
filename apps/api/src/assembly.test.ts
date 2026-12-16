@@ -46,15 +46,18 @@ test('会議の一覧はページで辿れる', async () => {
   expect((await get(`/v1/assembly-meetings?jurisdiction_code=${C}&kind=plenary&page_size=2&page_token=${first.next_page_token}`)).status).toBe(400)
 })
 
-test('会議の発言を seq の順に、続きの seq で辿れる', async () => {
+test('会議の発言を seq の順に、page_token で辿れる', async () => {
   const first = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2`)).json())
   expect(first.meeting.title).toBe('会議 a')
   expect(first.speeches.map((s) => s.seq)).toEqual([1, 2])
   expect(first.speeches[1]).toEqual({ seq: 2, speaker_label: '区長（山本泰人君）', speaker_kind: 'official', speaker_role: '区長', speaker_name: '山本泰人', member_name: null, body: '発言 2' })
-  expect(first.next_from_seq).toBe(3)
-  const last = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?from_seq=5&page_size=2`)).json())
+  const second = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2&page_token=${first.next_page_token}`)).json())
+  expect(second.speeches.map((s) => s.seq)).toEqual([3, 4])
+  const last = GetAssemblyMeetingOutput.parse(await (await get(`/v1/assembly-meetings/${C}:a?page_size=2&page_token=${second.next_page_token}`)).json())
   expect(last.speeches.map((s) => s.seq)).toEqual([5])
-  expect(last.next_from_seq).toBeNull()
+  expect(last.next_page_token).toBeNull()
+  expect((await get(`/v1/assembly-meetings/${C}:b?page_size=2&page_token=${first.next_page_token}`)).status).toBe(400)
+  expect((await get(`/v1/assembly-meetings/${C}:a?from_seq=3`)).status).toBe(400)
   expect((await get(`/v1/assembly-meetings/${C}:none`)).status).toBe(404)
   expect((await get('/v1/assembly-meetings/not-an-id')).status).toBe(400)
 })

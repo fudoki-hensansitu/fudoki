@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ApiError, JurisdictionCode } from '../shared/domain'
+import { decodeToken, nextToken } from '../shared/repository/paging'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
 import { MEETING_KINDS } from './domain'
 import { getMeetingRow, listMeetingRows, listMemberRows, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage } from './repository'
@@ -33,14 +34,15 @@ export const ListAssemblyMeetingsOutput = z.strictObject({
 })
 export type ListAssemblyMeetingsOutput = z.infer<typeof ListAssemblyMeetingsOutput>
 
-export const speechPage = {
-  from_seq: z.int().min(1).default(1).describe('Return speeches from this seq (1-based order in the meeting). Pass next_from_seq from the previous response to read on.'),
-}
-export const GetAssemblyMeetingInput = z.strictObject({ meeting_id: MeetingId, ...speechPage, page_size: pageSize(MAX_SPEECH_PAGE_SIZE, DEFAULT_SPEECH_PAGE_SIZE, 'speeches') })
+export const GetAssemblyMeetingInput = z.strictObject({
+  meeting_id: MeetingId,
+  page_size: pageSize(MAX_SPEECH_PAGE_SIZE, DEFAULT_SPEECH_PAGE_SIZE, 'speeches'),
+  page_token: pageTokenOf('meeting_id'),
+})
 export const GetAssemblyMeetingOutput = z.strictObject({
   meeting: PublicMeeting,
-  speeches: z.array(PublicSpeech).describe('発言を seq の順に、from_seq から'),
-  next_from_seq: z.int().nullable().describe('続きの発言の seq。無ければ null'),
+  speeches: z.array(PublicSpeech).describe('発言を seq の順に'),
+  next_page_token: nextPageToken.describe('続きの発言の頁の token。無ければ null。'),
 })
 export type GetAssemblyMeetingOutput = z.infer<typeof GetAssemblyMeetingOutput>
 
@@ -55,9 +57,12 @@ export const ListAssemblyMembersOutput = z.strictObject({
 })
 
 async function getMeeting(ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>): Promise<GetAssemblyMeetingOutput> {
-  const [meeting, speeches] = await Promise.all([getMeetingRow(ctx, input.meeting_id), readSpeechPage(ctx, input.meeting_id, input.from_seq, input.page_size + 1)])
+  const parts = ['get_assembly_meeting', input.meeting_id]
+  const fromSeq = await decodeToken(input.page_token, parts)
+  const [meeting, speeches] = await Promise.all([getMeetingRow(ctx, input.meeting_id), readSpeechPage(ctx, input.meeting_id, fromSeq, input.page_size + 1)])
   if (!meeting) throw new ApiError(404, 'NOT_FOUND', `会議が見つかりません: ${input.meeting_id}`)
-  return { meeting, speeches: speeches.slice(0, input.page_size), next_from_seq: speeches[input.page_size]?.seq ?? null }
+  const next = speeches[input.page_size]
+  return { meeting, speeches: speeches.slice(0, input.page_size), next_page_token: next ? await nextToken(next.seq, parts) : null }
 }
 
 const MINUTES =
@@ -79,7 +84,7 @@ export const assemblyTools = {
     name: 'get_assembly_meeting',
     title: 'Council meeting',
     description:
-      'Return one council meeting with its speeches in order, a page at a time (follow next_from_seq). ' + MINUTES +
+      'Return one council meeting with its speeches in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
       'speaker_kind tells council members (member), the chair (chair), the executive side (official) and others apart; member_name is the member\'s full name only when the minutes settle it. ' +
       'For the executive side, speaker_role and speaker_name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker_name is null when the minutes print the post alone.',
     input: GetAssemblyMeetingInput,
