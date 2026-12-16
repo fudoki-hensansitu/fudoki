@@ -77,6 +77,7 @@ export const OPENAPI_CONFIG = {
   openapi: '3.1.0',
   info: { title: '風土記', version: '1.0.0', description: '自治体の歳出の予算・決算を、事業の単位まで収録範囲と出典つきで検索する。' },
   servers: [{ url: 'https://api.fudoki.dev' }],
+  security: [{ apiKey: [] }],
 }
 
 preloadSchemas()
@@ -162,6 +163,12 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     await next()
     c.res.headers.set('Cache-Control', 'no-store')
     c.res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  })
+
+  app.openAPIRegistry.registerComponent('securitySchemes', 'apiKey', {
+    type: 'http',
+    scheme: 'bearer',
+    description: 'platform.fudoki.dev で発行した API キー（fudoki:read）を Authorization: Bearer <API キー> で送る。query に付けた要求は 400',
   })
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
