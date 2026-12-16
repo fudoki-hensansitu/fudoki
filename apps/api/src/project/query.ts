@@ -13,9 +13,12 @@ const PROJECT_YEAR_JOINED: ColumnSpec[] = [
   joined('jurisdiction_code', 'string', '全国地方公共団体コード（6桁）。事業（project）から引く。', false),
   joined('name', 'string', 'この年度の事業の名前（当初予算の表記を優先）。指した内訳の名前。', false),
   joined('account_name', 'string', '会計の名前。指した内訳の会計。', false),
-  joined('kan_name', 'string', '款の名前。'),
-  joined('kou_name', 'string', '項の名前。'),
-  joined('moku_name', 'string', '目の名前。目の無い項の下の事業は NULL。'),
+  joined('kan_code', 'string', '事業の行が載る款の出典の番号。当初予算の行を優先。印字が無ければ NULL。'),
+  joined('kan_name', 'string', '事業の行が載る款の出典の名称。当初予算の行を優先。', false),
+  joined('kou_code', 'string', '項の出典の番号。款の直下の目の下の事業と、印字が無ければ NULL。'),
+  joined('kou_name', 'string', '項の出典の名称。款の直下の目の下の事業は NULL。'),
+  joined('moku_code', 'string', '目の出典の番号。目の無い項の下の事業と、印字が無ければ NULL。'),
+  joined('moku_name', 'string', '目の出典の名称。目の無い項の下の事業は NULL。'),
   joined('initial_expenditure_subject_id', 'string', '当初予算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。当初予算に無い年度は NULL。科目の分野（COFOG）はこの ID で科目から引く。'),
   joined('settlement_expenditure_subject_id', 'string', '決算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。決算に無い年度は NULL。'),
   joined('budget_yen', 'integer', '当初予算額（円）。当初予算書の事業の行の金額。'),
@@ -32,7 +35,7 @@ const ordered = (table: string, joinedCols: ColumnSpec[], order: string[]) =>
   order.map((n) => joinedCols.find((c) => c.name === n) ?? columnOf(table, n))
 
 export const PROJECT_YEAR_COLUMNS = ordered(PROJECT_YEAR_BASE, PROJECT_YEAR_JOINED, [
-  'project_year_id', 'project_id', 'jurisdiction_code', 'fiscal_year', 'name', 'account_name', 'kan_name', 'kou_name', 'moku_name',
+  'project_year_id', 'project_id', 'jurisdiction_code', 'fiscal_year', 'name', 'account_name', 'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
   'initial_expenditure_detail_id', 'settlement_expenditure_detail_id', 'initial_expenditure_subject_id', 'settlement_expenditure_subject_id',
   'budget_yen', 'settled_yen',
 ])
@@ -52,12 +55,14 @@ LEFT JOIN expenditure_subject ${a}p ON ${a}p."subject_id" = ${a}k."parent_subjec
 LEFT JOIN expenditure_subject ${a}g ON ${a}g."subject_id" = ${a}p."parent_subject_id"`,
     name: `${a}."name"`,
     account_name: `${a}e."account_name"`,
-    kan_name: path.kan_name,
-    kou_name: path.kou_name,
-    moku_name: path.moku_name,
+    path,
   }
 }
 const lines = () => ({ i: lineOf('i', 'y."initial_expenditure_detail_id"'), s: lineOf('s', 'y."settlement_expenditure_detail_id"') })
+
+const PATH_FIELDS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name'] as const
+const pathSelect = (i: ReturnType<typeof lineOf>, s: ReturnType<typeof lineOf>) =>
+  PATH_FIELDS.map((f) => `CASE WHEN i."detail_id" IS NOT NULL THEN ${i.path[f]} ELSE ${s.path[f]} END AS "${f}"`).join(', ')
 
 const withoutIndex = (column: string) => `+${column}`
 
@@ -67,7 +72,7 @@ const projectYearSelect = (extra = '', join: ProjectYearJoin = 'project-first') 
   const fiscalYear = join === 'year-first' ? withoutIndex('y."fiscal_year"') : 'y."fiscal_year"'
   return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${fiscalYear} AS "fiscal_year",
   COALESCE(${i.name}, ${s.name}) AS "name", COALESCE(${i.account_name}, ${s.account_name}) AS "account_name",
-  COALESCE(${i.kan_name}, ${s.kan_name}) AS "kan_name", COALESCE(${i.kou_name}, ${s.kou_name}) AS "kou_name", COALESCE(${i.moku_name}, ${s.moku_name}) AS "moku_name",
+  ${pathSelect(i, s)},
   y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
   i."subject_id" AS "initial_expenditure_subject_id", s."subject_id" AS "settlement_expenditure_subject_id",
   i."amount_yen" AS "budget_yen", s."amount_yen" AS "settled_yen"${extra}

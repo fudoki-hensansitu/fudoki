@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FiscalYear, Id, JurisdictionCode, Yen } from '../shared/domain'
+import { FiscalYear, Id, JurisdictionCode, Printed, PrintedOrNull, Yen } from '../shared/domain'
 
 export const FirstYear = z
   .strictObject({
@@ -46,9 +46,9 @@ const year = {
   fiscal_year: FiscalYear,
   name: z.string().describe('この年度の事業の名前（当初予算の表記を優先）'),
   account_name: z.string().describe('この年度の会計の名前'),
-  kan_name: z.string().describe('款の名前'),
-  kou_name: z.string().nullable().describe('項の名前'),
-  moku_name: z.string().nullable().describe('目の名前。目の無い項の下の事業は null。'),
+  kan: Printed.describe('事業の行が載る款。当初予算の行を優先。'),
+  kou: PrintedOrNull.describe('項。款の直下の目の下の事業は null。'),
+  moku: PrintedOrNull.describe('目。目の無い項の下の事業は null。'),
 }
 
 export const ProjectYear = z
@@ -72,6 +72,8 @@ export function toProject(r: Record<string, unknown>): Project {
   } as Project
 }
 
+const printed = (code: unknown, name: unknown) => (name === null || name === undefined ? null : { code: (code ?? null) as string | null, name: name as string })
+
 export function toProjectYear(r: Record<string, unknown>): ProjectYear {
   const base = {
     project_year_id: r.project_year_id,
@@ -80,9 +82,9 @@ export function toProjectYear(r: Record<string, unknown>): ProjectYear {
     fiscal_year: r.fiscal_year,
     name: r.name,
     account_name: r.account_name,
-    kan_name: r.kan_name,
-    kou_name: r.kou_name,
-    moku_name: r.moku_name,
+    kan: printed(r.kan_code, r.kan_name),
+    kou: printed(r.kou_code, r.kou_name),
+    moku: printed(r.moku_code, r.moku_name),
   }
   const initial = r.initial_expenditure_detail_id ? { detail_id: r.initial_expenditure_detail_id, subject_id: r.initial_expenditure_subject_id, amount_yen: r.budget_yen } : null
   const settlement = r.settlement_expenditure_detail_id ? { detail_id: r.settlement_expenditure_detail_id, subject_id: r.settlement_expenditure_subject_id, amount_yen: r.settled_yen } : null

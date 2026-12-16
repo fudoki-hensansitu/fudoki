@@ -2284,23 +2284,49 @@
                 "type": "string",
                 "description": "この年度の会計の名前"
               },
-              "kan_name": {
-                "type": "string",
-                "description": "款の名前"
-              },
-              "kou_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kan": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "印字された番号。無ければ null。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "印字された名前"
+                  }
+                },
+                "required": [
+                  "code",
+                  "name"
                 ],
-                "description": "項の名前"
+                "additionalProperties": false,
+                "description": "事業の行が載る款。当初予算の行を優先。"
               },
-              "moku_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kou": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
                 ],
-                "description": "目の名前。目の無い項の下の事業は null。"
+                "description": "項。款の直下の目の下の事業は null。"
+              },
+              "moku": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "目。目の無い項の下の事業は null。"
               },
               "initial": {
                 "$ref": "#/components/schemas/ProjectLine"
@@ -2317,9 +2343,9 @@
               "fiscal_year",
               "name",
               "account_name",
-              "kan_name",
-              "kou_name",
-              "moku_name",
+              "kan",
+              "kou",
+              "moku",
               "initial",
               "settlement"
             ],
@@ -2363,23 +2389,49 @@
                 "type": "string",
                 "description": "この年度の会計の名前"
               },
-              "kan_name": {
-                "type": "string",
-                "description": "款の名前"
-              },
-              "kou_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kan": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "印字された番号。無ければ null。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "印字された名前"
+                  }
+                },
+                "required": [
+                  "code",
+                  "name"
                 ],
-                "description": "項の名前"
+                "additionalProperties": false,
+                "description": "事業の行が載る款。当初予算の行を優先。"
               },
-              "moku_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kou": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
                 ],
-                "description": "目の名前。目の無い項の下の事業は null。"
+                "description": "項。款の直下の目の下の事業は null。"
+              },
+              "moku": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "目。目の無い項の下の事業は null。"
               },
               "initial": {
                 "$ref": "#/components/schemas/ProjectLine"
@@ -2393,9 +2445,9 @@
               "fiscal_year",
               "name",
               "account_name",
-              "kan_name",
-              "kou_name",
-              "moku_name",
+              "kan",
+              "kou",
+              "moku",
               "initial"
             ],
             "additionalProperties": false
@@ -2438,23 +2490,49 @@
                 "type": "string",
                 "description": "この年度の会計の名前"
               },
-              "kan_name": {
-                "type": "string",
-                "description": "款の名前"
-              },
-              "kou_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kan": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "印字された番号。無ければ null。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "印字された名前"
+                  }
+                },
+                "required": [
+                  "code",
+                  "name"
                 ],
-                "description": "項の名前"
+                "additionalProperties": false,
+                "description": "事業の行が載る款。当初予算の行を優先。"
               },
-              "moku_name": {
-                "type": [
-                  "string",
-                  "null"
+              "kou": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
                 ],
-                "description": "目の名前。目の無い項の下の事業は null。"
+                "description": "項。款の直下の目の下の事業は null。"
+              },
+              "moku": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Printed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "目。目の無い項の下の事業は null。"
               },
               "settlement": {
                 "$ref": "#/components/schemas/ProjectLine"
@@ -2468,9 +2546,9 @@
               "fiscal_year",
               "name",
               "account_name",
-              "kan_name",
-              "kou_name",
-              "moku_name",
+              "kan",
+              "kou",
+              "moku",
               "settlement"
             ],
             "additionalProperties": false
@@ -2516,8 +2594,11 @@
           "fiscal_year",
           "name",
           "account_name",
+          "kan_code",
           "kan_name",
+          "kou_code",
           "kou_name",
+          "moku_code",
           "moku_name",
           "initial_expenditure_detail_id",
           "settlement_expenditure_detail_id",
@@ -7284,10 +7365,19 @@
                       "account_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
+                      "kan_code": {
+                        "$ref": "#/components/schemas/StringCondition"
+                      },
                       "kan_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
+                      "kou_code": {
+                        "$ref": "#/components/schemas/StringCondition"
+                      },
                       "kou_name": {
+                        "$ref": "#/components/schemas/StringCondition"
+                      },
+                      "moku_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "moku_name": {

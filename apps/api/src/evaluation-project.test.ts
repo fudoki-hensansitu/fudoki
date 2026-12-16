@@ -157,6 +157,12 @@ describe('事業', () => {
       ['both', 2024, '子育て支援費', [DETAIL('d-old'), SUBJECT('initial', 2024), 1000], [DETAIL('d-settled'), SUBJECT('settlement', 2024), 900]],
       ['initial', 2026, '子育て支援事業費', [DETAIL('d-initial'), SUBJECT('initial', 2026), 1100], null],
     ])
+    expect(years.project_years.map((y) => [y.kan, y.kou, y.moku])[0]).toEqual([{ code: '1', name: '民生費' }, { code: '1', name: '児童福祉費' }, { code: '1', name: '児童福祉総務費' }])
+    sqlite.query(`UPDATE expenditure_subject SET "code" = '3', "name" = '民生費（決算）' WHERE "subject_id" = 'k-settlement-2024'`).run()
+    const preferInitial = ProjectYearList.parse(await (await get(`/v1/projects/${P}/years`)).json())
+    expect(preferInitial.project_years[0]!.kan).toEqual({ code: '1', name: '民生費' })
+    const settledOnly = ProjectYearList.parse(await (await get(`/v1/projects/${CHILD}/years`)).json())
+    expect(settledOnly.project_years[0]!.kan).toEqual({ code: '3', name: '民生費（決算）' })
     const childYears = ProjectYearList.parse(await (await get(`/v1/projects/${CHILD}/years`)).json())
     expect(childYears.project_years.map((y) => [y.kind, y.fiscal_year])).toEqual([['settlement', 2024], ['initial', 2026]])
     const firstPage = ProjectYearList.parse(await (await get(`/v1/projects/${P}/years?page_size=1`)).json())
