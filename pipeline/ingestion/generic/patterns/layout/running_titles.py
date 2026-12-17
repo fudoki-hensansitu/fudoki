@@ -514,24 +514,34 @@ def carried_names(logical: layout.Logical) -> list[Glyph]:
         if not rows:
             continue
         rows = sorted(rows, key=lambda line: min(g.y0 for g in line))
-        first = rows[0]
-        top, bottom = min(g.y0 for g in first), max(g.y1 for g in first)
-        middle = (top + bottom) / 2
-        priced_row = any(is_amount(w.text) and w.y0 <= middle <= w.y1 for band in logical.bands
-                         if band.kind == 'amount' for w in band.words if w.page == page)
-        shown = normalize(''.join(g.text for g in first))
-        wrapped = len(rows) > 1 and normalize(''.join(g.text for g in rows[1]))
-        if priced_row:
-            continue
-        if not CARRIED.match(shown) and (across := document_quirk('carried_names_across_rules')) is not None:
-            rest = across.module.tail(first, logical.bands, page)
-            if rest and CARRIED.match(shown + normalize(''.join(g.text for g in rest))):
-                found.extend(first + rest)
-                continue
-        if CARRIED.match(shown):
-            found.extend(first)
-        elif wrapped and CARRIED.match(shown + wrapped) and not re.search(r'[)）]', shown):
-            found.extend(first + rows[1])
+        breakdown_axes = {band.header[0] for band in logical.bands
+                          if band.kind == 'label' and band.header and not layout._subject(band)}
+        index = 0
+        while index < len(rows):
+            first = rows[index]
+            top, bottom = min(g.y0 for g in first), max(g.y1 for g in first)
+            middle = (top + bottom) / 2
+            priced_row = any(is_amount(w.text) and w.y0 <= middle <= w.y1 for band in logical.bands
+                             if band.kind == 'amount' and band.header and band.header[0] not in breakdown_axes
+                             for w in band.words if w.page == page)
+            if priced_row:
+                break
+            shown = normalize(''.join(g.text for g in first))
+            wrapped = index + 1 < len(rows) and normalize(''.join(g.text for g in rows[index + 1]))
+            if not CARRIED.match(shown) and (across := document_quirk('carried_names_across_rules')) is not None:
+                rest = across.module.tail(first, logical.bands, page)
+                if rest and CARRIED.match(shown + normalize(''.join(g.text for g in rest))):
+                    found.extend(first + rest)
+                    index += 1
+                    continue
+            if CARRIED.match(shown):
+                found.extend(first)
+                index += 1
+            elif wrapped and CARRIED.match(shown + wrapped) and not re.search(r'[)）]', shown):
+                found.extend(first + rows[index + 1])
+                index += 2
+            else:
+                break
     return found
 
 

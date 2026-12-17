@@ -307,6 +307,21 @@ class ManifestWorkflowTest(ManifestFixture):
             'def check(path):\n    with open(path) as stream:\n        return stream.read() == ""\n')
         self.assertNotIn('lib/tree_checks.py', manifest.dependencies(conversion))
 
+    def test_check_module_is_refused_whichever_importer_is_read_first(self):
+        conversion = self.document['conversions'][0]
+        code = self.code/'fiscal/layouts/csv/convert.py'
+        original = code.read_text()
+        (self.code/'generic').mkdir(exist_ok=True)
+        (self.code/'generic/build.py').write_text('from ingestion.lib.tree_checks import check_tree\n')
+        (self.code/'lib/node_tables.py').write_text('from ingestion.lib import tree_checks\n')
+        (self.code/'lib/tree_checks.py').write_text('def write_tables(rows):\n    return rows\n')
+        lines = ['from ingestion.generic import build\n', 'from ingestion.lib import node_tables\n']
+        for order in (lines, lines[::-1]):
+            with self.subTest(order=order):
+                code.write_text(original + '\n' + ''.join(order))
+                with self.assertRaisesRegex(ValueError, 'tree_checks.py must not produce tables'):
+                    manifest.dependencies(conversion)
+
     def test_saved_table_keys_ownership_completeness_and_empty_outputs(self):
         result = convert(self.path, self.files, self.root/'candidate')
         candidate = json.loads(Path(result['candidate']).read_text())

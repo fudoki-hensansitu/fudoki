@@ -230,7 +230,7 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 
 手元で使う secret は root の `fnox.toml` に age で暗号化して commit する（[fnox](https://fnox.jdx.dev/)、mise で入る）。鍵は fudoki 専用で、各自の秘密鍵は OS の keychain（service `fnox-fudoki`、account `age-key`）に置く。鍵の作り方・メンバーや cloud agent の追加と削除・値の登録と rotate は home repo（`fudoki-hensansitu/home`）の `secrets` skill に従う。
 
-- 中身は `TYPESAFE_API_KEY`（パイプラインの Jev の聞き直し。fudoki 用に発行した key）と `ESTAT_APP_ID`（e-Stat API の appId。agent が統計表を API で引くときに使う）。どちらも今は yuito のアカウントのもので、`TYPESAFE_API_KEY` はメンバーが使うと yuito の課金になる
+- 中身は `TYPESAFE_API_KEY`（パイプラインの Jev の聞き直し。fudoki 用に発行した key）と `ESTAT_APP_ID`（e-Stat API の appId。agent が統計表を API で引くときに使う）、`CF_ACCESS_CLIENT_ID`・`CF_ACCESS_CLIENT_SECRET`（agent が PR の preview を開く Access の service token。`apps/web/access/previews.json`）。前の2つは今は yuito のアカウントのもので、`TYPESAFE_API_KEY` はメンバーが使うと yuito の課金になる
 - 使うときは `fnox exec --if-missing error -- <command>` で、その command にだけ env を渡す（例: `fnox exec --if-missing error -- bun run --cwd pipeline ingestion:convert ...`）。値を画面や log に出さない
 - `CLOUDFLARE_ACCOUNT_ID` は secret ではないので `mise.toml` の `[env]` に平文で置く。CI・deploy の secret は GitHub secret、本番の Worker の secret は Cloudflare に置き、`fnox.toml` には入れない。CI からは fnox を使わない
 

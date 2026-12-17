@@ -66,12 +66,6 @@ class Sheet:
     indicators: list = field(default_factory=list)
 
 
-def modules() -> list[Path]:
-    from ingestion.lib import ocr_ink
-
-    return [Path(__file__), Path(__file__).with_name('ocr.py'), Path(ocr_ink.__file__)]
-
-
 def norm(text: str) -> str:
     text = unicodedata.normalize('NFKC', text)
     return '\n'.join(re.sub(r'[ \t　]+', ' ', line).strip() for line in text.splitlines())

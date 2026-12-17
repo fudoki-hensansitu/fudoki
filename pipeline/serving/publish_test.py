@@ -1,6 +1,6 @@
 import unittest
 
-from serving.publish import build_modules, classify, seed_codes
+from serving.publish import build_modules, classify, reading_modules, registry_codes, seed_codes
 
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
@@ -9,11 +9,14 @@ SEEDS = {
 }
 
 
-BUILD = {'pipeline/ingestion/fiscal/manifest.py', 'pipeline/ingestion/lib/node_tables.py', 'pipeline/ingestion/project/run.py'}
+BUILD = {'pipeline/ingestion/fiscal/manifest.py', 'pipeline/ingestion/lib/node_tables.py', 'pipeline/ingestion/project/run.py',
+         'pipeline/staging/__init__.py', 'pipeline/serving/sync_d1.py'}
+READING = {'pipeline/ingestion/project/layouts/shinagawa_sheet.py': {'131091'},
+           'pipeline/ingestion/project/sheet/ocr_words.py': {'131059', '132055'}}
 
 
 def scope(*paths: str) -> dict:
-    return classify(list(paths), SEEDS.__getitem__, BUILD)
+    return classify(list(paths), SEEDS.__getitem__, BUILD, READING)
 
 
 class ClassifyTest(unittest.TestCase):
@@ -70,7 +73,27 @@ class ClassifyTest(unittest.TestCase):
         ), {'mode': 'full', 'jurisdictions': ['131016'], 'reason': 'pipeline/dbt/seeds/cofog/cofog_master.csv'})
 
     def test_unknown_input_falls_to_full(self):
-        self.assertEqual(scope('pipeline/something_new/thing.py')['mode'], 'full')
+        self.assertEqual(scope('pipeline/something_new/thing.toml')['mode'], 'full')
+
+    def test_python_the_build_does_not_import_does_nothing(self):
+        self.assertEqual(scope(
+            'pipeline/serving/minutes_d1.py',
+            'pipeline/ingestion/project/baseline.py',
+            'pipeline/something_new/thing.py',
+            'pipeline/package.json',
+        ), {'mode': 'none', 'jurisdictions': []})
+
+    def test_reading_code_is_scoped_to_the_jurisdictions_that_read_with_it(self):
+        self.assertEqual(scope('pipeline/ingestion/project/layouts/shinagawa_sheet.py'),
+                         {'mode': 'jurisdictions', 'jurisdictions': ['131091']})
+        self.assertEqual(scope('pipeline/ingestion/project/sheet/ocr_words.py', 'pipeline/ingestion/project/run.py'),
+                         {'mode': 'full', 'jurisdictions': ['131059', '132055'], 'reason': 'pipeline/ingestion/project/run.py'})
+
+    def test_registry_changes_are_scoped_to_the_changed_codes(self):
+        self.assertEqual(classify(['packages/jurisdictions/jurisdictions.json'], lambda path: {'131016'}, BUILD, READING),
+                         {'mode': 'jurisdictions', 'jurisdictions': ['131016']})
+        self.assertEqual(classify(['packages/jurisdictions/jurisdictions.json'], lambda path: None, BUILD, READING)['mode'],
+                         'full')
 
     def test_outside_inputs_and_ignored_do_nothing(self):
         self.assertEqual(scope(
@@ -90,29 +113,56 @@ class BuildModulesTest(unittest.TestCase):
         build = build_modules()
         for path in ('pipeline/dbt/scripts/prepare.py', 'pipeline/ingestion/fiscal/manifest.py',
                      'pipeline/ingestion/lib/table_columns.py', 'pipeline/ingestion/generic/page_words.py',
-                     'pipeline/ingestion/generic/layout_settings.py', 'pipeline/ingestion/project/link_projects.py'):
+                     'pipeline/ingestion/generic/layout_settings.py', 'pipeline/ingestion/project/link_projects.py',
+                     'pipeline/ingestion/project/sheet/__init__.py', 'pipeline/staging/__init__.py',
+                     'pipeline/shared/amount.py'):
             with self.subTest(path=path):
                 self.assertIn(path, build)
         for path in ('pipeline/ingestion/generic/tree.py', 'pipeline/ingestion/generic/convert.py',
                      'pipeline/ingestion/fiscal/layouts/generic_scan/convert.py', 'pipeline/ingestion/fiscal/store.py',
                      'pipeline/ingestion/lib/node_tables.py', 'pipeline/ingestion/lib/coverage_checks.py',
-                     'pipeline/ingestion/lib/tree_checks.py', 'pipeline/ingestion/lib/scan_ocr.py'):
+                     'pipeline/ingestion/lib/tree_checks.py', 'pipeline/ingestion/lib/scan_ocr.py',
+                     'pipeline/ingestion/generic/observe.py', 'pipeline/ingestion/project/sheet/ocr.py',
+                     'pipeline/ingestion/project/sheet/ocr_words.py', 'pipeline/ingestion/project/layouts/shinagawa_sheet.py',
+                     'pipeline/source_text/layout.py'):
             with self.subTest(path=path):
                 self.assertNotIn(path, build)
 
+    def test_reading_code_maps_to_the_jurisdictions_that_read_with_it(self):
+        reading = reading_modules()
+        self.assertEqual(reading['pipeline/ingestion/project/layouts/shinagawa_sheet.py'], {'131091'})
+        self.assertLess(len(reading['pipeline/ingestion/project/sheet/ocr_words.py']), 10)
+        self.assertGreater(len(reading['pipeline/source_text/layout.py']), 40)
 
     def test_relative_imports_are_followed(self):
-        import ast
         from pathlib import Path
         from unittest import mock
-        from serving import publish
+        from ingestion.lib import imports
 
-        source = 'from .lib import a\nfrom ..x.y import b\nfrom . import c\n'
-        with mock.patch.object(Path, 'read_text', return_value=source):
-            names = publish.imported(publish.PIPELINE / 'ingestion/fiscal/storage.py')
+        source = b'from .lib import a\nfrom ..x.y import b\nfrom . import c\n'
+        with mock.patch.object(Path, 'read_bytes', return_value=source):
+            names = [n for group in imports.references(imports.PIPELINE / 'ingestion/fiscal/storage.py') for n in group]
         self.assertIn('ingestion.fiscal.lib.a', names)
         self.assertIn('ingestion.x.y.b', names)
         self.assertIn('ingestion.fiscal.c', names)
+
+
+class RegistryCodesTest(unittest.TestCase):
+    def registry(self, jurisdictions: dict, **rest) -> str:
+        import json
+        return json.dumps({'note': 'n', 'generatedAt': '2026-08-10', **rest, 'jurisdictions': jurisdictions})
+
+    def test_changed_and_added_codes(self):
+        before = self.registry({'131016': {'name': '千代田区'}, '131024': {'name': '中央区'}})
+        after = self.registry({'131016': {'name': '千代田区', 'slug': 'chiyoda'}, '131024': {'name': '中央区'},
+                               '131032': {'name': '港区'}}, generatedAt='2026-12-16')
+        self.assertEqual(registry_codes(before, after), {'131016', '131032'})
+
+    def test_removed_code_or_other_keys_are_full(self):
+        before = self.registry({'131016': {'name': '千代田区'}, '131024': {'name': '中央区'}})
+        self.assertIsNone(registry_codes(before, self.registry({'131016': {'name': '千代田区'}})))
+        self.assertIsNone(registry_codes(before, self.registry({'131016': {'name': '千代田区'}, '131024': {'name': '中央区'}},
+                                                               note='m')))
 
 
 class SeedCodesTest(unittest.TestCase):
