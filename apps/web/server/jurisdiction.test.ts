@@ -34,13 +34,13 @@ const CHILDREN: Record<string, Record<string, Row[]>> = {
 }
 
 const expenditureId = (code: unknown, fy: unknown, kind: unknown) => `${code}${fy}${kind === 'settlement' ? 1 : 0}`.padStart(64, '0')
-const expenditureOf = (r: Row) => `jurisdictions/${r.jurisdiction_code}/expenditures/${expenditureId(r.jurisdiction_code, r.fiscal_year, r.document_kind)}`
+const expenditureOf = (r: Record<string, unknown>) => `jurisdictions/${r.jurisdiction_code}/expenditures/${expenditureId(r.jurisdiction_code, r.fiscal_year, r.document_kind)}`
 const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, expenditure_id: expenditureId(rest.jurisdiction_code, rest.fiscal_year, rest.document_kind), subject_id: node_id, parent_subject_id: parent_node_id, level: ({ 款: 'kan', 項: 'kou', 目: 'moku' } as Record<string, string>)[String(node_kind)] ?? node_kind })
 const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, expenditure_id: expenditureId(rest.jurisdiction_code, rest.fiscal_year, rest.document_kind), detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : 'other', depth: 1 })
 const printed = (name: unknown) => ({ code: null, name: String(name ?? '') })
 const locationOf = ({ source_page, amount_source_page, ...rest }: Record<string, unknown>) => ({ ...rest, location: { format: 'pdf', name: { page: source_page, box: null }, amount: { page: amount_source_page, box: null } } })
 const named = ({ jurisdiction_code, fiscal_year, document_kind, account_name: _, expenditure_id: __, subject_id, parent_subject_id, detail_id, parent_detail_id: ___, name, ...n }: Record<string, unknown>) => {
-  const root = expenditureOf({ jurisdiction_code, fiscal_year, document_kind } as Row)
+  const root = expenditureOf({ jurisdiction_code, fiscal_year, document_kind })
   const subject = (sid: unknown) => (sid ? `${root}/subjects/${sid}` : null)
   return detail_id ? { ...n, name: `${root}/details/${detail_id}`, display_name: name, subject: subject(subject_id), parent_detail: null } : { ...n, name: subject(subject_id), display_name: name, parent_subject: subject(parent_subject_id) }
 }

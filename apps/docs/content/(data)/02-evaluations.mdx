@@ -5,7 +5,7 @@ sidebar:
   icon: /icons/file-text.svg
 ---
 
-事業評価シートは、資料から読み取った表で返します。収録している年度と ID は `list_evaluations`（REST は `GET /v1/jurisdictions/{jurisdiction_code}/evaluations`。`-` ですべての自治体）で引けます。
+事業評価シートは、資料から読み取った表で返します。収録している年度と `name`（`jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}`）は `list_evaluations`（REST は `GET /v1/jurisdictions/{jurisdiction_code}/evaluations`。`-` ですべての自治体）で引けます。評価シートの `name` は事業評価の `name` の下（`…/sheets/{sheet_id}`）で、事業評価の年度は親の `get_evaluation` が持ちます。
 
 <Prompt description="品川区の2024年度の事業評価で、評価がCの事業を一覧して" actions={["copy"]}>品川区の2024年度の事業評価で、評価がCの事業を一覧して</Prompt>
 
@@ -13,11 +13,11 @@ sidebar:
 
 | tool | REST | 返すもの |
 | --- | --- | --- |
-| `get_evaluation` | `GET /v1/evaluations/{evaluation_id}` | 1 つの自治体・年度の事業評価と、その出典 |
-| `list_evaluation_sheets` | `GET /v1/evaluations/{evaluation_id}/sheets` | 事業評価の評価シートの一覧（冊・頁の順、ページ送り） |
-| `get_evaluation_sheet` | `GET /v1/evaluation-sheets/{sheet_id}` | 評価シート 1 枚と、その指標・指標の値 |
-| `search_evaluation_sheets` | `POST /v1/evaluation-sheets:search` | 評価シートを年度・自治体・事業名・方向性の区分（`direction_code`）などで絞って一覧する |
-| `count_evaluation_sheets` | `POST /v1/evaluation-sheets:count` | `search_evaluation_sheets` と同じ `fiscal_year`・`where` で、当たるシートを方向性の区分（`outlook`）ごとに数える |
+| `get_evaluation` | `GET /v1/{name}`（`jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}`） | 1 つの自治体・年度の事業評価と、その出典 |
+| `list_evaluation_sheets` | `GET /v1/{parent}/sheets`（parent は事業評価の `name`） | 事業評価の評価シートの一覧（冊・頁の順、ページ送り） |
+| `get_evaluation_sheet` | `GET /v1/{name}`（`…/evaluations/{evaluation_id}/sheets/{sheet_id}`） | 評価シート 1 枚と、その指標・指標の値 |
+| `search_evaluation_sheets` | `POST /v1/jurisdictions/-/evaluations/-/sheets:search` | 評価シートを年度・自治体・事業名・方向性の区分（`direction_code`）などで絞って一覧する |
+| `count_evaluation_sheets` | `POST /v1/jurisdictions/-/evaluations/-/sheets:count` | `search_evaluation_sheets` と同じ `fiscal_year`・`where` で、当たるシートを方向性の区分（`outlook`）ごとに数える |
 
 ## 事業
 
@@ -26,13 +26,13 @@ sidebar:
 | tool | REST | 返すもの |
 | --- | --- | --- |
 | `list_projects` | `GET /v1/jurisdictions/{jurisdiction_code}/projects` | 1 つの自治体の事業の一覧（ページ送り） |
-| `get_project` | `GET /v1/projects/{project_id}` | 事業 1 つの名前・会計・親の事業・始めた年度・終えた年度 |
-| `list_project_years` | `GET /v1/projects/{project_id}/years` | 事業の年度ごとの当初予算・決算の行（内訳の ID・科目の ID・金額） |
-| `search_project_years` | `POST /v1/project-years:search` | 事業の年度を年度・自治体・名前・款項目などで絞って一覧する（直下の事業は `where` の `parent_project_id` で引く） |
+| `get_project` | `GET /v1/{name}`（`jurisdictions/{jurisdiction_code}/projects/{project_id}`） | 事業 1 つの名前・会計・親の事業・始めた年度・終えた年度 |
+| `list_project_years` | `GET /v1/{parent}/years`（parent は事業の `name`） | 事業の年度ごとの当初予算・決算の行（内訳と科目の `name`・金額）。行の `name` は `…/projects/{project_id}/years/{fiscal_year}` |
+| `search_project_years` | `POST /v1/jurisdictions/-/projects/-/years:search` | 事業の年度を年度・自治体・名前・款項目などで絞って一覧する（直下の事業は `where` の `parent_project_id` で引く） |
 
-評価シートは事業と多対多でつながります（予算書は1つの事業を所管課ごとの行に分け、評価シートは小事業ごとに1枚あることがあるため）。シートの `project_ids` がつながった事業で、事業に付いた評価シートは `search_evaluation_sheets` の `where` に `project_id: { eq: [事業ID] }` を渡して引きます。
+評価シートは事業と多対多でつながります（予算書は1つの事業を所管課ごとの行に分け、評価シートは小事業ごとに1枚あることがあるため）。シートの `projects` がつながった事業の `name` で、事業に付いた評価シートは `search_evaluation_sheets` の `where` に `project_id: { eq: [事業の name の最後の ID] }` を渡して引きます。
 
-評価シートの `initial_expenditure_subject_id`・`settlement_expenditure_subject_id` は、シートの予算科目が当たった当初予算書・決算書の目です。つなぎ方は、シートの款・項・目の番号（無ければ名前）で目を決め、その目の下で事業名が当たる行を採ります。目が決まらないシートは、自治体・年度の中で事業名が1つの事業にだけ当たるときにつなぎます。つながらないシートは「評価されていない事業」を意味しません。
+評価シートの `initial_expenditure_subject`・`settlement_expenditure_subject` は、シートの予算科目が当たった当初予算書・決算書の目です。つなぎ方は、シートの款・項・目の番号（無ければ名前）で目を決め、その目の下で事業名が当たる行を採ります。目が決まらないシートは、自治体・年度の中で事業名が1つの事業にだけ当たるときにつなぎます。つながらないシートは「評価されていない事業」を意味しません。
 
 ## 気をつけること
 
@@ -40,5 +40,5 @@ sidebar:
 - 事業は予算書の入れ子のまま親子を持ち、子の事業の額は親の事業の額に含まれます。事業どうしを足しません。
 - 評価の区分の印字（`printed_grade`）と今後の方向性の印字（`direction`）は、自治体ごとに書き方が違います。`direction_code` はそれを共通の区分に当てたもの、`outlook.grade`（A 広げる・B 続ける・C 見直す・D 終える）はその区分を4つにまとめたもので、どちらも風土記の判断です。`outlook` は表の列ではないので `where` では絞れません。A〜D で絞るときは `direction_code` で絞ります（A は new・expand、B は keep・statutory・as_planned、C は improve・resize・reduce、D は merge・complete・end・consider_end）。
 - 評価は各自治体が自ら付けたものです。自治体どうしの順位付けには使いません。
-- 事業の年度の行は `origin_id` と `page` を持ちません。出典は `initial.detail_id`・`settlement.detail_id` を `get_expenditure_detail` に渡すと、印字の位置（`location`）と `origin_id` が分かります。資料名・URL は、その年度・資料区分で `search_expenditure_details` の `where` に `detail_id` を渡すと `origins` に入ります。
+- 事業の年度の行は `origin_id` と `page` を持ちません。出典は `initial.detail`・`settlement.detail` を `get_expenditure_detail` に渡すと、印字の位置（`location`）と `origin_id` が分かります。資料名・URL は、その `name` の親（歳出の `name`）を `get_expenditure` に渡すと `origins` に入ります。
 - ほかの行の `origin_id` と `page` が、出典の資料と物理頁（PDF の 1 から数えた頁）を指します。出典は応答の `origins` にあります。資料の著作権は各自治体にあります。
