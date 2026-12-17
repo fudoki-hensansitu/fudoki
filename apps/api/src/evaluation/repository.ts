@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { ANY_JURISDICTION, ApiError } from '../shared/domain'
+import { ANY_ID, ApiError } from '../shared/domain'
 import { columnsOf, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
-import type { Ctx, ParentCheck } from '../shared/repository/db'
+import type { Ctx, ParentCheck, Statement } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import { Indicator, IndicatorValue, Outlook, toSheet, type Evaluation, type EvaluationSheet } from './domain'
+import { Indicator, IndicatorValue, Outlook, toEvaluation, toSheet, type Evaluation, type EvaluationSheet } from './domain'
 
 export const EVALUATION_TABLE = 'evaluation'
 export const EVALUATION_ORIGIN_TABLE = 'evaluation_origin'
@@ -45,38 +45,43 @@ async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limi
     const key = evaluation_id as string
     byRoot.set(key, [...(byRoot.get(key) ?? []), o])
   }
-  return (roots!.results as Record<string, unknown>[]).map((r) => ({ ...r, origins: byRoot.get(r.evaluation_id as string) ?? [] }) as Evaluation)
+  return (roots!.results as Record<string, unknown>[]).map((r) => toEvaluation({ ...r, origins: byRoot.get(r.evaluation_id as string) ?? [] }))
 }
 
 export async function listEvaluationRoots(ctx: Ctx, input: { jurisdiction_code: string; page_size: number; page_token?: string }, parent: ParentCheck | null) {
   const code = input.jurisdiction_code
-  const any = code === ANY_JURISDICTION
+  const any = code === ANY_ID
   const fp = ['evaluations', code]
   const offset = await decodeToken(input.page_token, fp)
   const found = await evaluationsWhere(ctx, any ? '1 = 1' : 'e."jurisdiction_code" = ?', any ? [] : [code], input.page_size + 1, offset, parent ?? undefined)
   return { evaluations: found.slice(0, input.page_size), next_page_token: found.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null }
 }
 
-export async function getEvaluationRoot(ctx: Ctx, id: string) {
-  const [found] = await evaluationsWhere(ctx, 'e."evaluation_id" = ?', [id], 1, 0)
+export async function getEvaluationRoot(ctx: Ctx, jurisdiction: string, id: string) {
+  const [found] = await evaluationsWhere(ctx, 'e."evaluation_id" = ? AND e."jurisdiction_code" = ?', [id, jurisdiction], 1, 0)
   if (!found) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: ${id}`)
   return found
 }
 
-const ID_LIST = 'SELECT value FROM json_each(?)'
+export const ID_LIST = 'SELECT value FROM json_each(?)'
 
-export async function sheetsOf(ctx: Ctx, raw: Record<string, unknown>[]): Promise<EvaluationSheet[]> {
+export type SubjectExpenditures = (subjectIds: string) => Statement
+
+export async function sheetsOf(ctx: Ctx, raw: Record<string, unknown>[], subjectExpenditures: SubjectExpenditures): Promise<EvaluationSheet[]> {
   if (!raw.length) return []
   const ids = JSON.stringify(raw.map((r) => r.sheet_id))
+  const subjectIds = JSON.stringify([...new Set(raw.flatMap((r) => [r.initial_expenditure_subject_id, r.settlement_expenditure_subject_id]).filter((id) => id != null))])
   const I = EVALUATION_INDICATOR_TABLE
   const V = EVALUATION_INDICATOR_VALUE_TABLE
-  const [links, indicators, values] = await ctx.db.batch([
+  const [links, indicators, values, subjects] = await ctx.db.batch([
     ctx.db.prepare(`SELECT "sheet_id", "project_id" FROM ${L} WHERE "sheet_id" IN (${ID_LIST}) ORDER BY "sheet_id", "project_id"`).bind(ids),
     ctx.db.prepare(`SELECT ${selectListOf(I)} FROM ${I} WHERE "sheet_id" IN (${ID_LIST}) ORDER BY "sheet_id", "position", "indicator_id"`).bind(ids),
     ctx.db
       .prepare(`SELECT v."indicator_id", v."fiscal_year", v."target_text", v."actual_text" FROM ${V} v JOIN ${I} i ON i."indicator_id" = v."indicator_id" WHERE i."sheet_id" IN (${ID_LIST}) ORDER BY v."indicator_id", v."fiscal_year", v."value_id"`)
       .bind(ids),
+    subjectExpenditures(subjectIds),
   ])
+  const expenditureOf = new Map((subjects!.results as { subject_id: string; expenditure_id: string }[]).map((r) => [r.subject_id, r.expenditure_id]))
   const projects = projectsOf(links!.results)
   const valuesOf = new Map<string, z.infer<typeof IndicatorValue>[]>()
   for (const v of values!.results as Record<string, unknown>[]) {
@@ -88,7 +93,7 @@ export async function sheetsOf(ctx: Ctx, raw: Record<string, unknown>[]): Promis
     const key = i.sheet_id as string
     const indicator = {
       indicator_id: i.indicator_id as string,
-      name: i.name as string | null,
+      display_name: i.name as string | null,
       unit: i.unit as string | null,
       definition: i.definition as string | null,
       final_target: i.final_target_text as string | null,
@@ -97,27 +102,30 @@ export async function sheetsOf(ctx: Ctx, raw: Record<string, unknown>[]): Promis
     }
     indicatorsOf.set(key, [...(indicatorsOf.get(key) ?? []), indicator])
   }
-  return raw.map((r) => toSheet(r, projects.get(r.sheet_id as string) ?? [], indicatorsOf.get(r.sheet_id as string) ?? []))
+  return raw.map((r) => toSheet(r, projects.get(r.sheet_id as string) ?? [], indicatorsOf.get(r.sheet_id as string) ?? [], expenditureOf))
 }
 
-export async function listSheets(ctx: Ctx, evaluationId: string, input: { page_size: number; page_token?: string }) {
-  const fp = ['list_evaluation_sheets', evaluationId]
+export async function listSheets(ctx: Ctx, [jurisdiction, evaluationId]: readonly [string, string], input: { page_size: number; page_token?: string }, subjectExpenditures: SubjectExpenditures) {
+  const fp = ['list_evaluation_sheets', jurisdiction, evaluationId]
   const offset = await decodeToken(input.page_token, fp)
   const [root, sheets] = await ctx.db.batch([
-    ctx.db.prepare(`SELECT 1 FROM ${EVALUATION_TABLE} WHERE "evaluation_id" = ?`).bind(evaluationId),
+    ctx.db.prepare(`SELECT 1 FROM ${EVALUATION_TABLE} WHERE "evaluation_id" = ? AND "jurisdiction_code" = ?`).bind(evaluationId, jurisdiction),
     ctx.db.prepare(`SELECT ${S.selectList} FROM ${S.table} WHERE "evaluation_id" = ? ORDER BY "origin_id", "page", "sheet_id" LIMIT ? OFFSET ?`).bind(evaluationId, input.page_size + 1, offset),
   ])
-  if (!root!.results[0]) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: ${evaluationId}`)
+  if (!root!.results[0]) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: jurisdictions/${jurisdiction}/evaluations/${evaluationId}`)
   const found = rows(S.table, sheets!.results as Record<string, unknown>[])
   return {
-    sheets: await sheetsOf(ctx, found.slice(0, input.page_size)),
+    sheets: await sheetsOf(ctx, found.slice(0, input.page_size), subjectExpenditures),
     next_page_token: found.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null,
   }
 }
 
-export async function getSheetResource(ctx: Ctx, id: string) {
-  const r = await ctx.db.prepare(`SELECT ${S.selectList} FROM ${S.table} WHERE "sheet_id" = ?`).bind(id).first<Record<string, unknown>>()
-  if (!r) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: ${id}`)
-  const [sheet] = await sheetsOf(ctx, [toRow(S.columns, r)])
+export async function getSheetResource(ctx: Ctx, [jurisdiction, evaluationId, id]: readonly [string, string, string], subjectExpenditures: SubjectExpenditures) {
+  const r = await ctx.db
+    .prepare(`SELECT ${S.selectList} FROM ${S.table} WHERE "sheet_id" = ? AND "evaluation_id" = ? AND "jurisdiction_code" = ?`)
+    .bind(id, evaluationId, jurisdiction)
+    .first<Record<string, unknown>>()
+  if (!r) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: jurisdictions/${jurisdiction}/evaluations/${evaluationId}/sheets/${id}`)
+  const [sheet] = await sheetsOf(ctx, [toRow(S.columns, r)], subjectExpenditures)
   return sheet!
 }

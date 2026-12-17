@@ -13,15 +13,14 @@ export interface SubjectScope {
   account_name: string
 }
 
-export async function subjectScopes(ctx: Ctx, subjectIds: string[]): Promise<Record<string, SubjectScope>> {
-  if (!subjectIds.length) return {}
+export async function expenditureScopes(ctx: Ctx, expenditureIds: string[]): Promise<Record<string, SubjectScope>> {
+  if (!expenditureIds.length) return {}
   const { results } = await ctx.db
     .prepare(
-      `SELECT s."subject_id", e."jurisdiction_code", j."name" AS "jurisdiction_name", e."fiscal_year", e."document_kind", e."account_name" ` +
-        `FROM expenditure_subject s JOIN expenditure e ON e."expenditure_id" = s."expenditure_id" ` +
-        `LEFT JOIN ${JURISDICTION_TABLE} j ON j."jurisdiction_code" = e."jurisdiction_code" WHERE s."subject_id" IN (SELECT value FROM json_each(?))`
+      `SELECT e."expenditure_id", e."jurisdiction_code", j."name" AS "jurisdiction_name", e."fiscal_year", e."document_kind", e."account_name" ` +
+        `FROM expenditure e LEFT JOIN ${JURISDICTION_TABLE} j ON j."jurisdiction_code" = e."jurisdiction_code" WHERE e."expenditure_id" IN (SELECT value FROM json_each(?))`
     )
-    .bind(JSON.stringify([...new Set(subjectIds)]))
-    .all<SubjectScope & { subject_id: string }>()
-  return Object.fromEntries(results.map(({ subject_id, ...scope }) => [subject_id, scope]))
+    .bind(JSON.stringify([...new Set(expenditureIds)]))
+    .all<SubjectScope & { expenditure_id: string }>()
+  return Object.fromEntries(results.map(({ expenditure_id, ...scope }) => [expenditure_id, scope]))
 }

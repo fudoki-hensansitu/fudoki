@@ -9,6 +9,13 @@ export const queryPageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what
 
 export const MAX_BODY_BYTES = 16 * 1024
 
+const segment = (pattern: RegExp, description: string) => z.string().regex(pattern, `${description}の形が不正です`).describe(description)
+
+export const JurisdictionSegment = segment(/^\d{6}$/, '全国地方公共団体コード（6桁）')
+export const AnyJurisdictionSegment = segment(/^(?:\d{6}|-)$/, '全国地方公共団体コード（6桁）。- ならすべての自治体')
+export const IdSegment = (what: string) => segment(/^[0-9a-f]{64}$/, `${what}の ID（64桁の16進数）`)
+export const AnyIdSegment = (what: string) => segment(/^(?:[0-9a-f]{64}|-)$/, `${what}の ID（64桁の16進数）。- ならすべての${what}`)
+
 export const ErrorBody = z
   .object({
     error: z.object({

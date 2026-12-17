@@ -2,6 +2,7 @@ import { ApiError } from '../shared/domain'
 import { COFOG_CODE_COLUMNS, columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
+import { parentCondition } from '../shared/repository/tree'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { jurisdictionParent } from '../jurisdiction/repository'
@@ -11,7 +12,7 @@ const joined = (name: string, type: ColumnType, description: string, nullable = 
 
 const PROJECT_YEAR_JOINED: ColumnSpec[] = [
   joined('jurisdiction_code', 'string', '全国地方公共団体コード（6桁）。事業（project）から引く。', false),
-  joined('name', 'string', 'この年度の事業の名前（当初予算の表記を優先）。指した内訳の名前。', false),
+  joined('display_name', 'string', 'この年度の事業の名前（当初予算の表記を優先）。指した内訳の名前。', false),
   joined('account_name', 'string', '会計の名前。指した内訳の会計。', false),
   joined('kan_code', 'string', '事業の行が載る款の出典の番号。当初予算の行を優先。印字が無ければ NULL。'),
   joined('kan_name', 'string', '事業の行が載る款の出典の名称。当初予算の行を優先。', false),
@@ -21,12 +22,14 @@ const PROJECT_YEAR_JOINED: ColumnSpec[] = [
   joined('moku_name', 'string', '目の出典の名称。目の無い項の下の事業は NULL。'),
   joined('initial_expenditure_subject_id', 'string', '当初予算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。当初予算に無い年度は NULL。科目の分野（COFOG）はこの ID で科目から引く。'),
   joined('settlement_expenditure_subject_id', 'string', '決算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。決算に無い年度は NULL。'),
+  joined('initial_expenditure_id', 'string', '当初予算書の事業の行が載る歳出（expenditure の expenditure_id）。当初予算に無い年度は NULL。'),
+  joined('settlement_expenditure_id', 'string', '決算書の事業の行が載る歳出（expenditure の expenditure_id）。決算に無い年度は NULL。'),
   joined('budget_yen', 'integer', '当初予算額（円）。当初予算書の事業の行の金額。'),
   joined('settled_yen', 'integer', '支出済額（円）。決算書の事業の行の金額。'),
 ]
 
 const PROJECT_JOINED: ColumnSpec[] = [
-  joined('name', 'string', '最新の年度の事業の名前（当初予算の表記を優先。所管課の【】・[] を含む出典の表記のまま）。', false),
+  joined('display_name', 'string', '最新の年度の事業の名前（当初予算の表記を優先。所管課の【】・[] を含む出典の表記のまま）。', false),
   joined('account_name', 'string', '最新の年度の会計の名前。', false),
 ]
 
@@ -35,12 +38,12 @@ const ordered = (table: string, joinedCols: ColumnSpec[], order: string[]) =>
   order.map((n) => joinedCols.find((c) => c.name === n) ?? columnOf(table, n))
 
 export const PROJECT_YEAR_COLUMNS = ordered(PROJECT_YEAR_BASE, PROJECT_YEAR_JOINED, [
-  'project_year_id', 'project_id', 'jurisdiction_code', 'fiscal_year', 'name', 'account_name', 'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
+  'project_year_id', 'project_id', 'jurisdiction_code', 'fiscal_year', 'display_name', 'account_name', 'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
   'initial_expenditure_detail_id', 'settlement_expenditure_detail_id', 'initial_expenditure_subject_id', 'settlement_expenditure_subject_id',
-  'budget_yen', 'settled_yen',
+  'initial_expenditure_id', 'settlement_expenditure_id', 'budget_yen', 'settled_yen',
 ])
 export const PROJECT_COLUMNS = ordered(PROJECT_TABLE, PROJECT_JOINED, [
-  'project_id', 'jurisdiction_code', 'name', 'account_name', 'first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id',
+  'project_id', 'jurisdiction_code', 'display_name', 'account_name', 'first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id',
 ])
 
 export const PROJECT_FILTER_COLUMNS = ['first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id'] as const
@@ -71,10 +74,11 @@ const projectYearSelect = (extra = '', join: ProjectYearJoin = 'project-first') 
   const { i, s } = lines()
   const fiscalYear = join === 'year-first' ? withoutIndex('y."fiscal_year"') : 'y."fiscal_year"'
   return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${fiscalYear} AS "fiscal_year",
-  COALESCE(${i.name}, ${s.name}) AS "name", COALESCE(${i.account_name}, ${s.account_name}) AS "account_name",
+  COALESCE(${i.name}, ${s.name}) AS "display_name", COALESCE(${i.account_name}, ${s.account_name}) AS "account_name",
   ${pathSelect(i, s)},
   y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
   i."subject_id" AS "initial_expenditure_subject_id", s."subject_id" AS "settlement_expenditure_subject_id",
+  i."expenditure_id" AS "initial_expenditure_id", s."expenditure_id" AS "settlement_expenditure_id",
   i."amount_yen" AS "budget_yen", s."amount_yen" AS "settled_yen"${extra}
 FROM ${join === 'year-first' ? `${PROJECT_YEAR_BASE} y CROSS JOIN ${PROJECT_TABLE} p` : `${PROJECT_TABLE} p CROSS JOIN ${PROJECT_YEAR_BASE} y`} ON y."project_id" = p."project_id"
 ${i.join}
@@ -105,16 +109,17 @@ const latestOf = (field: 'name' | 'account_name') => {
 }
 
 export const PROJECT_VIEW = `(SELECT p."project_id", p."jurisdiction_code",
-  ${latestOf('name')} AS "name", ${latestOf('account_name')} AS "account_name",
+  ${latestOf('name')} AS "display_name", ${latestOf('account_name')} AS "account_name",
   p."first_year", p."first_year_kind", p."last_year", p."last_year_kind", p."parent_project_id"
 FROM ${PROJECT_TABLE} p)`
 export const PROJECT_SELECT_LIST = selectList(PROJECT_COLUMNS)
 
 const Y = PROJECT_YEAR_TABLE
 
-async function searchYears(ctx: Ctx, input: SearchQuery) {
+async function searchYears(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
   const byYearKey = PROJECT_YEAR_KEY_COLUMNS.some((c) => (input.where as Record<string, { eq?: unknown } | undefined> | undefined)?.[c]?.eq !== undefined)
-  const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true })
+  const extra = parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]])
+  const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true, extra })
   const yearIds = keys.map((k) => k.project_year_id as string)
   const { db } = ctx
   const yearRows = yearIds.length
@@ -125,9 +130,11 @@ async function searchYears(ctx: Ctx, input: SearchQuery) {
   return { years, next_page_token }
 }
 
-export async function getProjectResource(ctx: Ctx, id: string) {
-  const r = await ctx.db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ?`).bind(id).first<Record<string, unknown>>()
-  if (!r) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
+const projectNotFound = (jurisdiction: string, id: string) => new ApiError(404, 'NOT_FOUND', `事業が見つかりません: jurisdictions/${jurisdiction}/projects/${id}`)
+
+export async function getProjectResource(ctx: Ctx, [jurisdiction, id]: readonly [string, string]) {
+  const r = await ctx.db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ? AND "jurisdiction_code" = ?`).bind(id, jurisdiction).first<Record<string, unknown>>()
+  if (!r) throw projectNotFound(jurisdiction, id)
   return toProject(toRow(PROJECT_COLUMNS, r))
 }
 
@@ -152,14 +159,14 @@ export async function listProjects(ctx: Ctx, code: string, input: { page_size: n
   }
 }
 
-export async function listProjectYears(ctx: Ctx, id: string, input: { page_size: number; page_token?: string }) {
-  const fp = ['list_project_years', id]
+export async function listProjectYears(ctx: Ctx, [jurisdiction, id]: readonly [string, string], input: { page_size: number; page_token?: string }) {
+  const fp = ['list_project_years', jurisdiction, id]
   const offset = await decodeToken(input.page_token, fp)
   const [root, years] = await ctx.db.batch([
-    ctx.db.prepare(`SELECT 1 FROM ${PROJECT_TABLE} WHERE "project_id" = ?`).bind(id),
+    ctx.db.prepare(`SELECT 1 FROM ${PROJECT_TABLE} WHERE "project_id" = ? AND "jurisdiction_code" = ?`).bind(id, jurisdiction),
     ctx.db.prepare(`SELECT ${Y.selectList} FROM ${Y.table} WHERE "project_id" = ? ORDER BY "fiscal_year", "project_year_id" LIMIT ? OFFSET ?`).bind(id, input.page_size + 1, offset),
   ])
-  if (!root!.results[0]) throw new ApiError(404, 'NOT_FOUND', `事業が見つかりません: ${id}`)
+  if (!root!.results[0]) throw projectNotFound(jurisdiction, id)
   const found = years!.results as Record<string, unknown>[]
   return {
     project_years: found.slice(0, input.page_size).map((y) => toProjectYear(toRow(Y.columns, y))),
@@ -167,7 +174,7 @@ export async function listProjectYears(ctx: Ctx, id: string, input: { page_size:
   }
 }
 
-export async function searchProjectYears(ctx: Ctx, input: SearchQuery) {
-  const { years, next_page_token } = await searchYears(ctx, input)
+export async function searchProjectYears(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
+  const { years, next_page_token } = await searchYears(ctx, input, parent)
   return { project_years: years.map(toProjectYear), next_page_token }
 }

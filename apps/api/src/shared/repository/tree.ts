@@ -1,4 +1,4 @@
-import { ANY_JURISDICTION, ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
+import { ANY_ID, ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
 import { ORIGIN_TABLE, toRow, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
@@ -23,7 +23,6 @@ const LOCATION_COLUMNS = [
 export interface Tree {
   what: string
   root: { table: string; id: string; originLink: string }
-  subjectTable: string
   subjects: FiscalTable
   details: FiscalTable
   location: string
@@ -49,10 +48,10 @@ const toLocated = (t: FiscalTable, raw: Record<string, unknown>): LocatedRow => 
 const ORIGIN_COLUMNS = ['origin_id', 'title', 'url', 'format', 'sha256'] as const
 const originColumns = (alias: string) => ORIGIN_COLUMNS.map((c) => `${alias}."${c}"`).join(', ')
 
-async function childPage(ctx: Ctx, parent: { table: string; key: string; id: string; what: string }, t: FiscalTable, where: Condition, order: string, input: { page_size: number; page_token?: string }, fp: unknown[]) {
+async function childPage(ctx: Ctx, parent: { table: string; key: string; id: string; jurisdiction: string; what: string }, t: FiscalTable, where: Condition, order: string, input: { page_size: number; page_token?: string }, fp: unknown[]) {
   const offset = await decodeToken(input.page_token, fp)
   const [found, page] = await ctx.db.batch([
-    ctx.db.prepare(`SELECT 1 AS "found" FROM ${parent.table} WHERE "${parent.key}" = ? LIMIT 1`).bind(parent.id),
+    ctx.db.prepare(`SELECT 1 AS "found" FROM ${parent.table} WHERE "${parent.key}" = ? AND "jurisdiction_code" = ? LIMIT 1`).bind(parent.id, parent.jurisdiction),
     ctx.db.prepare(`SELECT ${t.selectList} FROM ${t.table} WHERE ${where.sql} ORDER BY ${order} LIMIT ? OFFSET ?`).bind(...where.params, input.page_size + 1, offset),
   ])
   if (found!.results.length === 0) throw new ApiError(404, 'NOT_FOUND', `${parent.what}が見つかりません: ${parent.id}`)
@@ -100,15 +99,15 @@ async function rootsWhere(ctx: Ctx, tree: Tree, where: string, params: (string |
 }
 
 export async function listRoots(ctx: Ctx, tree: Tree, input: RootQuery, parent: ParentCheck | null) {
-  const filters = ROOT_FILTERS.filter((k) => input[k] !== undefined && input[k] !== ANY_JURISDICTION)
+  const filters = ROOT_FILTERS.filter((k) => input[k] !== undefined && input[k] !== ANY_ID)
   const fp = [`list_${tree.root.table}s`, input.jurisdiction_code, ...filters.map((k) => [k, input[k]])]
   const offset = await decodeToken(input.page_token, fp)
   const rows = await rootsWhere(ctx, tree, filters.length ? filters.map((k) => `e."${k}" = ?`).join(' AND ') : '1 = 1', filters.map((k) => input[k]!), input.page_size + 1, offset, parent ?? undefined)
   return { rows: rows.slice(0, input.page_size), next_page_token: rows.length > input.page_size ? await nextToken(offset + input.page_size, fp) : null }
 }
 
-export async function getRoot(ctx: Ctx, tree: Tree, id: string) {
-  const [row] = await rootsWhere(ctx, tree, `e."${tree.root.id}" = ?`, [id], 1, 0)
+export async function getRoot(ctx: Ctx, tree: Tree, jurisdiction: string, id: string) {
+  const [row] = await rootsWhere(ctx, tree, `e."${tree.root.id}" = ? AND e."jurisdiction_code" = ?`, [id, jurisdiction], 1, 0)
   if (!row) throw new ApiError(404, 'NOT_FOUND', `${tree.what}が見つかりません: ${id}`)
   return row
 }
@@ -122,30 +121,40 @@ const filterOf = (base: Condition, filter: LineFilter): Condition => {
   return { sql: [base.sql, ...keys.map((k) => `"${k}" = ?`)].join(' AND '), params: [...base.params, ...keys.map((k) => filter[k]!)] }
 }
 
-export function listSubjects(ctx: Ctx, tree: Tree, rootId: string, filter: LineFilter, input: { page_size: number; page_token?: string }) {
+export function listSubjects(ctx: Ctx, tree: Tree, jurisdiction: string, rootId: string, filter: LineFilter, input: { page_size: number; page_token?: string }) {
   const t = located(tree.subjects, tree.location)
-  const parent = { table: tree.root.table, key: tree.root.id, id: rootId, what: tree.what }
-  return childPage(ctx, parent, t, filterOf({ sql: `"${tree.root.id}" = ?`, params: [rootId] }, filter), tree.subjectOrder, input, [`list_${tree.root.table}_subjects`, rootId, filter])
+  const parent = { table: tree.root.table, key: tree.root.id, id: rootId, jurisdiction, what: tree.what }
+  return childPage(ctx, parent, t, filterOf({ sql: `"${tree.root.id}" = ?`, params: [rootId] }, filter), tree.subjectOrder, input, [`list_${tree.root.table}_subjects`, jurisdiction, rootId, filter])
 }
 
-export function listDetails(ctx: Ctx, tree: Tree, subjectId: string, filter: LineFilter, input: { page_size: number; page_token?: string }) {
+export function listDetails(ctx: Ctx, tree: Tree, jurisdiction: string, rootId: string, filter: LineFilter, input: { page_size: number; page_token?: string }) {
   const t = located(tree.details, tree.location)
-  const parent = { table: tree.subjectTable, key: 'subject_id', id: subjectId, what: '科目' }
-  return childPage(ctx, parent, t, filterOf({ sql: '"subject_id" = ?', params: [subjectId] }, filter), tree.detailOrder, input, [`list_${tree.root.table}_details`, subjectId, filter])
+  const parent = { table: tree.root.table, key: tree.root.id, id: rootId, jurisdiction, what: tree.what }
+  return childPage(ctx, parent, t, filterOf({ sql: `"${tree.root.id}" = ?`, params: [rootId] }, filter), tree.detailOrder, input, [`list_${tree.root.table}_details`, jurisdiction, rootId, filter])
 }
 
-async function one(ctx: Ctx, t: FiscalTable, location: string, id: string, what: string) {
-  const l = located(t, location)
-  const raw = await ctx.db.prepare(`SELECT ${l.selectList} FROM ${l.table} WHERE "${t.primaryKey}" = ?`).bind(id).first<Record<string, unknown>>()
+async function one(ctx: Ctx, tree: Tree, t: FiscalTable, ids: readonly [string, string, string], what: string) {
+  const l = located(t, tree.location)
+  const [jurisdiction, rootId, id] = ids
+  const raw = await ctx.db
+    .prepare(`SELECT ${l.selectList} FROM ${l.table} WHERE "${t.primaryKey}" = ? AND "${tree.root.id}" = ? AND "jurisdiction_code" = ?`)
+    .bind(id, rootId, jurisdiction)
+    .first<Record<string, unknown>>()
   if (!raw) throw new ApiError(404, 'NOT_FOUND', `${what}が見つかりません: ${id}`)
   return toLocated(l, raw)
 }
 
-export const getSubject = (ctx: Ctx, tree: Tree, id: string) => one(ctx, tree.subjects, tree.location, id, '科目')
-export const getDetail = (ctx: Ctx, tree: Tree, id: string) => one(ctx, tree.details, tree.location, id, '内訳')
+export const getSubject = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.subjects, ids, '科目')
+export const getDetail = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.details, ids, '内訳')
 
-export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery) {
+export const parentCondition = (columns: readonly (readonly [string, string])[]): Condition | undefined => {
+  const bound = columns.filter(([, v]) => v !== ANY_ID)
+  return bound.length ? { sql: bound.map(([c]) => `"${c}" = ?`).join(' AND '), params: bound.map(([, v]) => v) } : undefined
+}
+
+export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery, parent: readonly [string, string]) {
   const t = located(tree[kind], tree.location)
-  const result = await searchRows(t, { table: ORIGIN_TABLE, selectList: originColumns(ORIGIN_TABLE) }, ctx, input, { raw: true })
+  const extra = parentCondition([['jurisdiction_code', parent[0]], [tree.root.id, parent[1]]])
+  const result = await searchRows(t, { table: ORIGIN_TABLE, selectList: originColumns(ORIGIN_TABLE) }, ctx, input, { raw: true, extra })
   return { rows: (result.rows as Record<string, unknown>[]).map((r) => toLocated(t, r)), next_page_token: result.next_page_token, origins: result.origins as FiscalOrigin[] }
 }

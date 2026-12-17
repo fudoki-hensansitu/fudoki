@@ -171,17 +171,17 @@ function checkSearch(v: ShapeValue, ctx: z.RefinementCtx) {
   }
 }
 
-export function searchInputFor(t: FiscalTable) {
-  return z.strictObject({ document_kind: DOCUMENT_KIND_INPUT, ...searchShape(t) }).superRefine(checkSearch)
+export function searchInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
+  return z.strictObject({ ...(extra as S), document_kind: DOCUMENT_KIND_INPUT, ...searchShape(t) }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
 
-export function yearSearchInputFor(t: FiscalTable) {
-  return z.strictObject(searchShape(t)).superRefine(checkSearch)
+export function yearSearchInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
+  return z.strictObject({ ...(extra as S), ...searchShape(t) }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
 
-export function yearCountInputFor(t: FiscalTable) {
+export function yearCountInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
   const { order_by: _order, page_size: _size, page_token: _token, ...shape } = searchShape(t)
-  return z.strictObject(shape).superRefine(checkSearch)
+  return z.strictObject({ ...(extra as S), ...shape }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
 
 export const INPUT_HELP =

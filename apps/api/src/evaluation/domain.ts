@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DirectionCode, FiscalYear, Id, Grade, JurisdictionCode, PrintedOrNull, Yen } from '../shared/domain'
+import { DirectionCode, FiscalYear, Id, Grade, nameOf, nameOrNull, PrintedOrNull, ResourceName, Yen } from '../shared/domain'
 
 export { DirectionCode, Grade } from '../shared/domain'
 
@@ -41,10 +41,12 @@ export const EvaluationOrigin = z
   })
   .meta({ id: 'EvaluationOrigin', description: '事業評価の出典（評価シートの冊）。' })
 
+export const EvaluationName = ResourceName('evaluation', '事業評価の name。自治体は jurisdictions/ の後ろ')
+export const EvaluationSheetName = ResourceName('evaluation_sheet', '評価シートの name。事業評価は親の name')
+
 export const Evaluation = z
   .strictObject({
-    evaluation_id: Id('事業評価の ID'),
-    jurisdiction_code: JurisdictionCode,
+    name: EvaluationName,
     fiscal_year: FiscalYear.describe('評価した事業を行った年度'),
     origins: z.array(EvaluationOrigin).describe('この年度の評価シートの冊'),
   })
@@ -62,7 +64,7 @@ export const IndicatorValue = z
 export const Indicator = z
   .strictObject({
     indicator_id: Id('指標の ID'),
-    name: z.string().nullable(),
+    display_name: z.string().nullable().describe('指標の名前（シートの表記のまま）'),
     unit: z.string().nullable(),
     definition: z.string().nullable(),
     final_target: z.string().nullable().describe('最終目標（シートの表記のまま）'),
@@ -73,9 +75,8 @@ export const Indicator = z
 
 export const EvaluationSheet = z
   .strictObject({
-    sheet_id: Id('評価シートの ID'),
-    evaluation_id: Id('シートが属する事業評価の ID'),
-    name: z.string().describe('事業の名前（シートの印字）'),
+    name: EvaluationSheetName,
+    display_name: z.string().describe('事業の名前（シートの印字）'),
     bureau: z.string().nullable().describe('シートに印字された所管の部'),
     department: z.string().nullable().describe('シートに印字された所管の課'),
     budget_subject: z
@@ -86,23 +87,27 @@ export const EvaluationSheet = z
     printed_grade: z.string().nullable().describe('シートに印字された評価の区分（自治体ごとの表記のまま）'),
     direction: z.string().nullable().describe('シートに印字された今後の方向性'),
     outlook: Outlook,
-    initial_expenditure_subject_id: Id('当初予算の目').nullable().describe('印字の予算科目に当たった当初予算の目（風土記の判断）。当たらなければ null。'),
-    settlement_expenditure_subject_id: Id('決算の目').nullable().describe('印字の予算科目に当たった決算の目（風土記の判断）。当たらなければ null。'),
-    project_ids: z.array(z.string()).describe('結び付いた事業（get_project の project_id。風土記の判断）。無ければ空。'),
+    initial_expenditure_subject: ResourceName('expenditure_subject', '当初予算の目の name').nullable().describe('印字の予算科目に当たった当初予算の目の name（風土記の判断）。当たらなければ null。'),
+    settlement_expenditure_subject: ResourceName('expenditure_subject', '決算の目の name').nullable().describe('印字の予算科目に当たった決算の目の name（風土記の判断）。当たらなければ null。'),
+    projects: z.array(ResourceName('project', '事業の name')).describe('結び付いた事業の name（get_project に渡す。風土記の判断）。無ければ空。'),
     indicators: z.array(Indicator).describe('シートの指標（印字の順）'),
     origin_id: z.string().describe('印字された冊（Evaluation.origins の origin_id）'),
     page: z.int().min(1).describe('冊の中の1始まりの頁'),
   })
-  .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。自治体と年度は evaluation_id の事業評価が持つ。' })
+  .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。name の親が事業評価で、自治体は name に、年度は事業評価が持つ。' })
 export type EvaluationSheet = z.infer<typeof EvaluationSheet>
 
 const printed = (code: unknown, name: unknown) => (name === null ? null : { code: (code ?? null) as string | null, name: name as string })
 
-export function toSheet(r: Record<string, unknown>, projects: string[], indicators: z.infer<typeof Indicator>[]): EvaluationSheet {
+export const toEvaluation = ({ evaluation_id, jurisdiction_code, ...r }: Record<string, unknown>): Evaluation =>
+  ({ name: nameOf('evaluation', String(jurisdiction_code), String(evaluation_id)), ...r }) as unknown as Evaluation
+
+export function toSheet(r: Record<string, unknown>, projects: string[], indicators: z.infer<typeof Indicator>[], expenditureOf: ReadonlyMap<string, string>): EvaluationSheet {
+  const j = String(r.jurisdiction_code)
+  const subject = (id: unknown) => (id == null ? null : nameOrNull('expenditure_subject', j, expenditureOf.get(String(id)) ?? null, String(id)))
   return {
-    sheet_id: r.sheet_id,
-    evaluation_id: r.evaluation_id,
-    name: r.name,
+    name: nameOf('evaluation_sheet', j, String(r.evaluation_id), String(r.sheet_id)),
+    display_name: r.name,
     bureau: r.department,
     department: r.division,
     budget_subject: {
@@ -117,9 +122,9 @@ export function toSheet(r: Record<string, unknown>, projects: string[], indicato
     printed_grade: r.grade_label,
     direction: r.direction,
     outlook: outlookOf((r.direction_code as string | null) ?? null),
-    initial_expenditure_subject_id: r.initial_expenditure_subject_id,
-    settlement_expenditure_subject_id: r.settlement_expenditure_subject_id,
-    project_ids: projects,
+    initial_expenditure_subject: subject(r.initial_expenditure_subject_id),
+    settlement_expenditure_subject: subject(r.settlement_expenditure_subject_id),
+    projects: projects.map((p) => nameOf('project', j, p)),
     indicators,
     origin_id: r.origin_id,
     page: r.page,

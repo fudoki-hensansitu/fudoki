@@ -1,17 +1,28 @@
 import { z } from 'zod'
 
 import { COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
+import {
+  ANY,
+  formatName,
+  PARENT_KINDS,
+  listParentPattern,
+  namePattern,
+  parseListParent,
+  parseName,
+  parseSearchParent,
+  searchParentPattern,
+  type ChildKind,
+  type NameIds,
+  type ParentKind,
+  type ResourceKind,
+} from '../../../../packages/fiscal/names'
 
 export { COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS }
 
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
 export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
-export const ANY_JURISDICTION = '-'
-export const JurisdictionParent = z
-  .string()
-  .regex(/^(?:\d{6}|-)$/, 'jurisdiction_code は6桁の数字か - です')
-  .describe('親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。')
+export const ANY_ID = ANY
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const Id = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what}（64桁の16進数）`)
 
@@ -148,6 +159,84 @@ export class ApiError extends Error {
 }
 
 export const invalid = (message: string, field?: string) => new ApiError(400, 'INVALID_ARGUMENT', message, field)
+
+export type { ResourceKind }
+export type Name<K extends ResourceKind> = string & z.$brand<K>
+
+const MAX_NAME_LENGTH = 300
+
+export const NAME_FORMS: Record<ResourceKind, string> = {
+  jurisdiction: 'jurisdictions/{jurisdiction_code}',
+  expenditure: 'jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}',
+  expenditure_subject: 'jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}',
+  expenditure_detail: 'jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}',
+  revenue: 'jurisdictions/{jurisdiction_code}/revenues/{revenue_id}',
+  revenue_subject: 'jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}',
+  revenue_detail: 'jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}',
+  evaluation: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}',
+  evaluation_sheet: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}',
+  project: 'jurisdictions/{jurisdiction_code}/projects/{project_id}',
+  project_year: 'jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}',
+  assembly_meeting: 'jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}',
+  assembly_speech: 'jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}/speeches/{seq}',
+  assembly_member: 'jurisdictions/{jurisdiction_code}/assembly-members/{member_id}',
+}
+
+const formOf = (kind: ResourceKind) => `${kind} の name（${NAME_FORMS[kind]}）`
+
+export const ResourceName = <K extends ResourceKind>(kind: K, description: string) =>
+  z
+    .string()
+    .max(MAX_NAME_LENGTH)
+    .regex(namePattern(kind), `${formOf(kind)}の形ではありません`)
+    .refine((v) => parseName(kind, v) !== null, `${formOf(kind)}の自治体コードが合いません`)
+    .brand<K>()
+    .describe(`${description}（${NAME_FORMS[kind]}）`)
+
+export const ListParent = <K extends ChildKind>(kind: K, anyJurisdiction: boolean, description: string) =>
+  z
+    .string()
+    .max(MAX_NAME_LENGTH)
+    .regex(listParentPattern(kind, anyJurisdiction), `parent が ${anyJurisdiction ? 'jurisdictions/{jurisdiction_code} か jurisdictions/-' : NAME_FORMS[PARENT_KINDS[kind]]} の形ではありません`)
+    .describe(description)
+
+
+export const SearchParent = (kind: 'expenditure' | 'revenue' | 'evaluation' | 'project', description: string) =>
+  z
+    .string()
+    .max(MAX_NAME_LENGTH)
+    .regex(searchParentPattern(kind), `parent が ${NAME_FORMS[kind]} の形ではありません（どの段も - でまたげる）`)
+    .default(formatName(kind, ANY, ANY))
+    .describe(description)
+
+export const nameOf = <K extends ResourceKind>(kind: K, ...ids: NameIds<K>): Name<K> => formatName(kind, ...ids) as Name<K>
+
+export const nameOrNull = <K extends ResourceKind>(kind: K, ...ids: (string | null)[]): Name<K> | null =>
+  ids.every((id) => id !== null) ? nameOf(kind, ...(ids as unknown as NameIds<K>)) : null
+
+export function idsOf<K extends ResourceKind>(kind: K, name: string, field = 'name'): NameIds<K> {
+  const ids = parseName(kind, name)
+  if (!ids) throw invalid(`${field} は ${formOf(kind)}にしてください: ${name}`, field)
+  return ids
+}
+
+export function listParentIds<K extends ChildKind>(kind: K, anyJurisdiction: boolean, parent: string): NameIds<ParentKind<K>> {
+  const ids = parseListParent(kind, anyJurisdiction, parent)
+  if (!ids) throw invalid(`parent の形が不正です: ${parent}`, 'parent')
+  return ids
+}
+
+export function searchParentIds<K extends 'expenditure' | 'revenue' | 'evaluation' | 'project'>(kind: K, parent: string): NameIds<K> {
+  const ids = parseSearchParent(kind, parent)
+  if (!ids) throw invalid(`parent の形が不正です: ${parent}`, 'parent')
+  return ids
+}
+
+export function childIdsOf<K extends ResourceKind>(kind: K, name: string, parent: readonly string[], field: string): NameIds<K> {
+  const ids = idsOf(kind, name, field)
+  if (parent.some((id, i) => (ids as readonly string[])[i] !== id)) throw invalid(`${field} は parent の下の name にしてください: ${name}`, field)
+  return ids
+}
 
 export const errorBody = (code: ErrorCode, message: string, field?: string) => ({ error: { code, message, ...(field ? { details: { field } } : {}) } })
 

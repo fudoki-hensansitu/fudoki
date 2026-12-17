@@ -264,7 +264,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     const origin = new URL(c.req.url).origin
     return c.json({
       name: '風土記',
-      rest: `${origin}/v1/expenditure-subjects:search`,
+      rest: `${origin}/v1/jurisdictions/-/expenditures/-/subjects:search`,
       jurisdictions: `${origin}/v1/jurisdictions`,
       openapi: `${origin}/openapi.json`,
       health: `${origin}/health`,

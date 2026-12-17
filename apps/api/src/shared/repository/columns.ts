@@ -100,6 +100,8 @@ export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTab
   }
 }
 
+export const API_COLUMN_SOURCES: Record<string, string> = { display_name: 'name' }
+
 export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind'] as const
 
 const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
@@ -128,11 +130,15 @@ export const pathExprs = (subject: string, parent = 'p', grandparent = 'g') => (
 export function searchView(kind: FiscalTable['kind'], table: string, order: readonly string[], exprs: Record<string, string>, from: string, extra: Record<string, ColumnSpec>, rootTable: string): FiscalTable {
   const own = SYNCED_TABLES[table]!
   const root = SYNCED_TABLES[rootTable]!.columns
-  const specOf = (name: string): ColumnSpec =>
-    extra[name] ?? DERIVED_COLUMNS[name] ?? own.columns.find((c) => c.name === name) ?? root.find((c) => c.name === name) ?? (() => { throw new Error(`${table}.${name} の列の定義が無い`) })()
+  const source = (name: string) => API_COLUMN_SOURCES[name] ?? name
+  const specOf = (name: string): ColumnSpec => {
+    const found = extra[name] ?? DERIVED_COLUMNS[name] ?? own.columns.find((c) => c.name === source(name)) ?? root.find((c) => c.name === name)
+    if (!found) throw new Error(`${table}.${name} の列の定義が無い`)
+    return { ...found, name }
+  }
   const columns = order.map(specOf)
   const exprOf = (name: string) =>
-    exprs[name] ?? ((ROOT_COLUMNS as readonly string[]).includes(name) ? `e."${name}"` : own.columns.some((c) => c.name === name) ? `x."${name}"` : (() => { throw new Error(`${table}.${name} の式が無い`) })())
+    exprs[name] ?? ((ROOT_COLUMNS as readonly string[]).includes(name) ? `e."${name}"` : own.columns.some((c) => c.name === source(name)) ? `x."${source(name)}"` : (() => { throw new Error(`${table}.${name} の式が無い`) })())
   return {
     kind,
     table: `(SELECT ${order.map((n) => `${exprOf(n)} AS "${n}"`).join(', ')} FROM ${from})`,
