@@ -45,7 +45,17 @@ for (const want of declared.service_tokens) {
     continue
   }
   const days = (Date.parse(cur.expires_at) - Date.now()) / 86_400_000
-  if (!cur.enabled) diffs.push(`service token ${want.name} が無効になっている`)
+  if (!cur.enabled) {
+    diffs.push(`service token ${want.name} が無効になっている`)
+    if (apply) {
+      try {
+        cf(['zero-trust', 'access', 'service-tokens', 'update', cur.id], { name: cur.name, enabled: true })
+      } catch (e) {
+        throw new Error(`service token ${want.name} を有効にできない。漏洩で無効になった token は消して --apply で作り直す: ${(e as Error).message}`)
+      }
+      console.log(`service token ${want.name} を有効にした`)
+    }
+  }
   if (days < RENEW_DAYS) {
     diffs.push(`service token ${want.name} の期限が近い（${cur.expires_at}）`)
     if (apply) {

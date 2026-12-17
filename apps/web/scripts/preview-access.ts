@@ -16,24 +16,25 @@ const secret = process.env.CF_ACCESS_CLIENT_SECRET
 if (!id || !secret) throw new Error('CF_ACCESS_CLIENT_ID・CF_ACCESS_CLIENT_SECRET が無い。fnox exec --if-missing error -- の下で動かす')
 
 const url = new URL(/^\d+$/.test(target) ? `https://pr-${target}.fudoki.dev/` : target)
-if (!/^pr-\d+\.fudoki\.dev$/.test(url.hostname)) throw new Error(`${url.hostname} は preview のホストではない。token を preview 以外へ送らない`)
+if (url.protocol !== 'https:' || !/^pr-\d+\.fudoki\.dev$/.test(url.hostname)) throw new Error(`${url.origin} は https の preview ではない。token を preview 以外へ送らない`)
 
 const run = (cmd: string[], opts: { quiet?: boolean } = {}) => {
   const res = Bun.spawnSync(cmd, { stdout: opts.quiet ? 'pipe' : 'inherit', stderr: 'inherit' })
-  if (res.exitCode !== 0) process.exit(res.exitCode ?? 1)
+  if (res.exitCode !== 0) throw new Error(`${cmd[0]} ${cmd[1] ?? ''} が終了コード ${res.exitCode} で失敗`)
   return res.stdout?.toString() ?? ''
 }
 
 if (mode === 'curl') {
   const dir = mkdtempSync(join(tmpdir(), 'preview-access-'))
+  let code: number | null
   try {
     const headers = join(dir, 'headers')
     writeFileSync(headers, `CF-Access-Client-Id: ${id}\nCF-Access-Client-Secret: ${secret}\n`, { mode: 0o600 })
-    run(['curl', '-H', `@${headers}`, ...rest, url.href])
+    code = Bun.spawnSync(['curl', '-H', `@${headers}`, ...rest, url.href], { stdout: 'inherit', stderr: 'inherit' }).exitCode
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
-  process.exit(0)
+  process.exit(code ?? 1)
 }
 
 const res = await fetch(url, { headers: { 'CF-Access-Client-Id': id, 'CF-Access-Client-Secret': secret }, redirect: 'manual' })
