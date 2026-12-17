@@ -522,7 +522,7 @@ def carried_names(logical: layout.Logical) -> list[Glyph]:
             top, bottom = min(g.y0 for g in first), max(g.y1 for g in first)
             middle = (top + bottom) / 2
             priced_row = any(is_amount(w.text) and w.y0 <= middle <= w.y1 for band in logical.bands
-                             if band.kind == 'amount' and band.header[0] not in breakdown_axes
+                             if band.kind == 'amount' and band.header and band.header[0] not in breakdown_axes
                              for w in band.words if w.page == page)
             if priced_row:
                 break
