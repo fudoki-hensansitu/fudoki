@@ -4,11 +4,9 @@ Queria の公開データセット `fudoki` へ、Queria 用の marts（`pipelin
 
 ## 手順
 
-`F="uvx --from fdl-cli --with queria fdl"`（`--with queria` は push の認証の helper が要る）。
+全自治体の build は手元では回さない（`prepare.py` が止める）。`.github/workflows/queria.yml` を workflow_dispatch で回す。`publish` を外すと build と `queria validate` まで、付けると続けて commit と push まで行う。push には repo の secret `FDL_TOKEN` が要る。
 
-1. `mkdir -p pipeline/.build/queria` のあと、そこで `$F checkout https://data.queria.io/datasets/wwwyo/fudoki/ .fdl/work.sqlite`
-2. repo 直下で `bun run --cwd pipeline dbt:build -- --remote`（`--jurisdiction` なしの全件）、続けて `bun run --cwd pipeline serving:queria`。公開する版は全自治体で作る（`--jurisdiction` は試し用）
-3. `pipeline/.build/queria` で `FDL_WORKING=.fdl/work.sqlite uvx queria validate` → `$F commit .fdl/work.sqlite -m "…" --author <名前>` → `$F push .fdl/work.sqlite`（`queria login` か `FDL_TOKEN` が要る）
+手元で試すときは `--jurisdiction` で自治体を絞って `dbt:build`・`serving:queria` を流す（公開しない）。作業用カタログの checkout と validate は `queria.yml` の手順と同じ。
 
 ## 決まり
 

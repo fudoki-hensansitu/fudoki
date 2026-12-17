@@ -1,6 +1,6 @@
 # C. dbt
 
-`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `bun run --cwd pipeline dbt:build`。
+`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `bun run --cwd pipeline dbt:build`。手元では `--jurisdiction` を付けた build だけを回す。全件の build と `--full-refresh` は CI 以外では `prepare.py` と dbt の on-run-start が止める。
 
 ## 入力
 
