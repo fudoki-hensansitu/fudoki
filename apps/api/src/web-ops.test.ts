@@ -23,10 +23,10 @@ const setup = () => {
 
 test('web の内部の口は自治体を引ける', async () => {
   const { env } = setup()
-  const list = await callWebOp(env, 'list_jurisdictions', { name: '品川' })
-  expect(list.ok && (list.value as { jurisdictions: { name: string }[] }).jurisdictions.map((j) => j.name)).toEqual(['品川区'])
-  const one = await callWebOp(env, 'get_jurisdiction', { jurisdiction_code: '131091' })
-  expect(one.ok && (one.value as { name: string }).name).toBe('品川区')
+  const list = await callWebOp(env, 'list_jurisdictions', { display_name: '品川' })
+  expect(list.ok && (list.value as { jurisdictions: { display_name: string }[] }).jurisdictions.map((j) => j.display_name)).toEqual(['品川区'])
+  const one = await callWebOp(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })
+  expect(one.ok && (one.value as { name: string; display_name: string })).toMatchObject({ name: 'jurisdictions/131091', display_name: '品川区' })
 })
 
 test('web の内部の口の操作は公開の tool を名前で引いたもの', () => {
@@ -41,7 +41,7 @@ test('無い操作・形の違う入力・収録の無い自治体は投げず�
   expect(await callWebOp(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callWebOp(env, '__proto__', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callWebOp(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400, code: 'INVALID_ARGUMENT' })
-  expect(await callWebOp(env, 'get_jurisdiction', { jurisdiction_code: '131016' })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callWebOp(env, 'get_jurisdiction', { name: 'jurisdictions/131016' })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })
 
 test('kill switch が off なら内部の口も止める', async () => {
@@ -65,11 +65,11 @@ test('アシスタントの tool は公開の /mcp の tool と同じ名前・�
 
 test('アシスタントの tool は結果を返し、公開の tool に無い名前は 404', async () => {
   const { env } = setup()
-  const r = await callAssistantTool(env, 'list_jurisdictions', { name: '品川' })
-  expect(r.ok && (r.value.value as { jurisdictions: { name: string }[] }).jurisdictions.map((j) => j.name)).toEqual(['品川区'])
-  expect(await callAssistantTool(env, 'get_jurisdiction', { jurisdiction_code: '131091' })).toMatchObject({ ok: true })
+  const r = await callAssistantTool(env, 'list_jurisdictions', { display_name: '品川' })
+  expect(r.ok && (r.value.value as { jurisdictions: { display_name: string }[] }).jurisdictions.map((j) => j.display_name)).toEqual(['品川区'])
+  expect(await callAssistantTool(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })).toMatchObject({ ok: true })
   expect(await callAssistantTool(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callAssistantTool(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400 })
   expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404 })
-  expect(await callWebOp(env, 'get_expenditure_subject', { subject_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${'b'.repeat(64)}/subjects/${'a'.repeat(64)}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })

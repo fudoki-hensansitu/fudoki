@@ -20,14 +20,18 @@ const qs = (query: Record<string, string | number | undefined>) => {
   const entries = Object.entries(query).filter(([, v]) => v !== undefined) as [string, string][]
   return entries.length ? `?${new URLSearchParams(entries.map(([k, v]) => [k, String(v)]))}` : ''
 }
+const RN = (revenueId: string, j = '131091') => `jurisdictions/${j}/revenues/${revenueId}`
+const SN = (revenueId: string, subjectId: string, j = '131091') => `${RN(revenueId, j)}/subjects/${subjectId}`
+const DN = (revenueId: string, detailId: string, j = '131091') => `${RN(revenueId, j)}/details/${detailId}`
+const last = (name: string) => name.slice(name.lastIndexOf('/') + 1)
 const listRevenues = async ({ jurisdiction_code = '-', ...query }: Record<string, string | number | undefined>) => okOf(t.list.output, await request(`/v1/jurisdictions/${jurisdiction_code}/revenues${qs(query)}`))
-const getRevenue = async (id: string) => okOf(t.get.output, await request(`/v1/revenues/${id}`))
-const listSubjects = async (id: string, query: Record<string, string | number | undefined> = {}) => okOf(t.listSubjects.output, await request(`/v1/revenues/${id}/subjects${qs(query)}`))
-const getSubject = async (id: string) => okOf(t.getSubject.output, await request(`/v1/revenue-subjects/${id}`))
-const listDetails = async (id: string, query: Record<string, string | number | undefined> = {}) => okOf(t.listDetails.output, await request(`/v1/revenue-subjects/${id}/details${qs(query)}`))
-const getDetail = async (id: string) => okOf(t.getDetail.output, await request(`/v1/revenue-details/${id}`))
-const searchSubjects = async (body: unknown) => okOf(t.searchSubjects.output, await request('/v1/revenue-subjects:search', body))
-const searchDetails = async (body: unknown) => okOf(t.searchDetails.output, await request('/v1/revenue-details:search', body))
+const getRevenue = async (name: string) => okOf(t.get.output, await request(`/v1/${name}`))
+const listSubjects = async (name: string, query: Record<string, string | number | undefined> = {}) => okOf(t.listSubjects.output, await request(`/v1/${name}/subjects${qs(query)}`))
+const getSubject = async (name: string) => okOf(t.getSubject.output, await request(`/v1/${name}`))
+const listDetails = async (name: string, query: Record<string, string | number | undefined> = {}) => okOf(t.listDetails.output, await request(`/v1/${name}/details${qs(query)}`))
+const getDetail = async (name: string) => okOf(t.getDetail.output, await request(`/v1/${name}`))
+const searchSubjects = async (body: unknown, parent = 'jurisdictions/-/revenues/-') => okOf(t.searchSubjects.output, await request(`/v1/${parent}/subjects:search`, body))
+const searchDetails = async (body: unknown, parent = 'jurisdictions/-/revenues/-') => okOf(t.searchDetails.output, await request(`/v1/${parent}/details:search`, body))
 
 const insert = (table: string, row: Record<string, unknown>) =>
   sqlite.query(`INSERT INTO ${table} (${Object.keys(row).join(',')}) VALUES (${Object.keys(row).map(() => '?').join(',')})`).run(...(Object.values(row) as never[]))
@@ -107,62 +111,63 @@ beforeEach(() => {
 describe('歳入（list_revenues・get_revenue）', () => {
   test('自治体コード・年度・資料区分の順に、一般会計を先に、総額と出典つきで返す', async () => {
     const { revenues } = await listRevenues({ jurisdiction_code: '131091' })
-    expect(revenues.map((r) => [r.revenue_id, r.fiscal_year, r.document_kind, r.account_name])).toEqual([
-      [R('2025-settlement'), 2025, 'settlement', '一般会計'],
-      [R('2026-initial'), 2026, 'initial', '一般会計'],
-      [R('2026-nh'), 2026, 'initial', '国民健康保険事業会計'],
+    expect(revenues.map((r) => [r.name, r.fiscal_year, r.document_kind, r.account_name])).toEqual([
+      [RN(R('2025-settlement')), 2025, 'settlement', '一般会計'],
+      [RN(R('2026-initial')), 2026, 'initial', '一般会計'],
+      [RN(R('2026-nh')), 2026, 'initial', '国民健康保険事業会計'],
     ])
-    expect(revenues[1]).toEqual({ revenue_id: R('2026-initial'), jurisdiction_code: '131091', fiscal_year: 2026, document_kind: 'initial', account_name: '一般会計', account_kind: '一般会計', total_yen: 600, origins: [O_INITIAL] })
+    expect(revenues[1]).toEqual({ name: RN(R('2026-initial')), fiscal_year: 2026, document_kind: 'initial', account_name: '一般会計', account_kind: '一般会計', total_yen: 600, origins: [O_INITIAL] })
   })
 
   test('年度・資料区分・会計の名前で絞る。収録の無い自治体は空', async () => {
     const { revenues } = await listRevenues({ jurisdiction_code: '131091', document_kind: 'settlement', account_name: '一般会計' })
-    expect(revenues.map((r) => r.revenue_id)).toEqual([R('2025-settlement')])
-    expect((await listRevenues({ jurisdiction_code: '131091', fiscal_year: 2026 })).revenues.map((r) => r.revenue_id)).toEqual([R('2026-initial'), R('2026-nh')])
+    expect(revenues.map((r) => r.name)).toEqual([RN(R('2025-settlement'))])
+    expect((await listRevenues({ jurisdiction_code: '131091', fiscal_year: 2026 })).revenues.map((r) => r.name)).toEqual([RN(R('2026-initial')), RN(R('2026-nh'))])
     expect((await listRevenues({ jurisdiction_code: '132039' })).revenues).toEqual([])
   })
 
   test('自治体を - にすると全自治体を返し、page_size と page_token で頁を送る。条件を変えた page_token は 400、無い自治体は 404', async () => {
     root('other', 2025, 'initial', '一般会計', 1, [], '132039')
     const first = await listRevenues({ page_size: 2 })
-    expect(first.revenues.map((r) => r.revenue_id)).toEqual([R('2025-settlement'), R('2026-initial')])
+    expect(first.revenues.map((r) => last(r.name))).toEqual([R('2025-settlement'), R('2026-initial')])
     expect(first.next_page_token).toBeString()
     const second = await listRevenues({ page_size: 2, page_token: first.next_page_token! })
-    expect(second.revenues.map((r) => r.revenue_id)).toEqual([R('2026-nh'), R('other')])
+    expect(second.revenues.map((r) => r.name)).toEqual([RN(R('2026-nh')), RN(R('other'), '132039')])
     expect(second.next_page_token).toBeNull()
     expect((await request(`/v1/jurisdictions/-/revenues${qs({ page_size: 2, page_token: first.next_page_token!, fiscal_year: 2026 })}`)).status).toBe(400)
     expect((await request('/v1/jurisdictions/999999/revenues')).status).toBe(404)
   })
 
-  test('ID で1つ返す。無い ID は 404、64桁の16進数でない ID は 400', async () => {
-    expect(await getRevenue(R('2026-initial'))).toEqual((await listRevenues({ jurisdiction_code: '131091', fiscal_year: 2026 })).revenues[0]!)
-    expect((await request(`/v1/revenues/${MISSING}`)).status).toBe(404)
-    expect((await request('/v1/revenues/r-2026-initial')).status).toBe(400)
+  test('name で1つ返す。無い ID・別の自治体の下は 404、64桁の16進数でない ID は 400', async () => {
+    expect(await getRevenue(RN(R('2026-initial')))).toEqual((await listRevenues({ jurisdiction_code: '131091', fiscal_year: 2026 })).revenues[0]!)
+    expect((await request(`/v1/${RN(MISSING)}`)).status).toBe(404)
+    expect((await request(`/v1/${RN(R('2026-initial'), '132039')}`)).status).toBe(404)
+    expect((await request(`/v1/${RN('r-2026-initial')}`)).status).toBe(400)
   })
 })
 
 describe('歳入の科目（list_revenue_subjects・get_revenue_subject）', () => {
   test('款を印字の番号の順に返し、款の和が総額。印字の頁と冊を返す', async () => {
-    const revenue = await getRevenue(R('2026-initial'))
-    const { subjects } = await listSubjects(revenue.revenue_id, { level: 'kan' })
+    const revenue = await getRevenue(RN(R('2026-initial')))
+    const { subjects } = await listSubjects(revenue.name, { level: 'kan' })
     expect(subjects.map((s) => [s.code, s.location.name.page, s.location.amount.page, s.origin_id])).toEqual([
       ['1', 11, 11, 'o-initial'],
       ['2', 12, 12, 'o-initial'],
       ['10', 20, 20, 'o-initial'],
     ])
     expect(subjects.reduce((s, k) => s + k.amount_yen, 0)).toBe(revenue.total_yen)
-    expect(subjects.every((s) => s.parent_subject_id === null && s.revenue_id === revenue.revenue_id)).toBe(true)
+    expect(subjects.every((s) => s.parent_subject === null && s.name.startsWith(`${revenue.name}/subjects/`))).toBe(true)
   })
 
   test('区分は款の名前で辞書を引き、辞書に無い款は null。項・目も所属する款の区分を持つ', async () => {
-    const general = await listSubjects(R('2026-initial'), { level: 'kan' })
-    expect(general.subjects.map((s) => [s.name, s.category])).toEqual([
+    const general = await listSubjects(RN(R('2026-initial')), { level: 'kan' })
+    expect(general.subjects.map((s) => [s.display_name, s.category])).toEqual([
       ['特別区税', 'local_tax'],
       ['特別区交付金', 'general_grant'],
       ['国庫支出金', 'specific_grant'],
     ])
-    expect((await listSubjects(R('2026-initial'), { parent_subject_id: S('2026-initial', '1') })).subjects.map((s) => [s.level, s.name, s.category])).toEqual([['kou', '特別区税の項', 'local_tax']])
-    expect((await listSubjects(R('2026-nh'), { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
+    expect((await listSubjects(RN(R('2026-initial')), { parent_subject: SN(R('2026-initial'), S('2026-initial', '1')) })).subjects.map((s) => [s.level, s.display_name, s.category])).toEqual([['kou', '特別区税の項', 'local_tax']])
+    expect((await listSubjects(RN(R('2026-nh')), { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
   })
 
   test('辞書にある款の名前でも、特別会計と都道府県の款は区分が null（list_revenue_subjects・search_revenue_subjects とも）', async () => {
@@ -170,33 +175,35 @@ describe('歳入の科目（list_revenue_subjects・get_revenue_subject）', () 
     const pref = R('pref')
     insert('revenue', { revenue_id: pref, jurisdiction_code: '130001', fiscal_year: 2026, document_kind: 'initial', amendment_number: null, account_name: '一般会計', account_kind: '一般会計', total_yen: 10 })
     subject({ id: S('pref', '1'), parent: null, revenue: pref, level: 'kan', code: '1', name: '特別区税', yen: 10, origin: 'o-initial', page: 1 })
-    expect((await listSubjects(special, { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
-    expect((await listSubjects(pref, { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
+    expect((await listSubjects(RN(special), { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
+    expect((await listSubjects(RN(pref, '130001'), { level: 'kan' })).subjects.map((s) => s.category)).toEqual([null])
     const res = await searchSubjects({ document_kind: 'initial', fiscal_year: { min: 2026, max: 2026 }, where: { level: { eq: ['kan'] }, kan_name: { eq: ['特別区税'] } }, page_size: 100 })
-    expect(res.subjects.map((s) => [s.revenue_id, s.category]).sort()).toEqual(
+    expect(res.subjects.map((s) => [s.name.split('/subjects/')[0], s.category]).sort()).toEqual(
       [
-        [R('2026-initial'), 'local_tax'],
-        [special, null],
-        [pref, null],
+        [RN(R('2026-initial')), 'local_tax'],
+        [RN(special), null],
+        [RN(pref, '130001'), null],
       ].sort()
     )
+    const tokyo = await searchSubjects({ document_kind: 'initial', fiscal_year: { min: 2026, max: 2026 }, where: { level: { eq: ['kan'] }, kan_name: { eq: ['特別区税'] } } }, 'jurisdictions/130001/revenues/-')
+    expect(tokyo.subjects.map((s) => s.name)).toEqual([SN(pref, S('pref', '1'), '130001')])
   })
 
   test('科目の頁を page_token で送り、条件を変えた page_token は 400。無い歳入は 404', async () => {
-    const id = R('2026-initial')
+    const id = RN(R('2026-initial'))
     const first = await listSubjects(id, { page_size: 4 })
-    expect(first.subjects.map((s) => [s.level, s.name])).toEqual([
+    expect(first.subjects.map((s) => [s.level, s.display_name])).toEqual([
       ['kan', '特別区税'],
       ['kou', '特別区税の項'],
       ['kan', '特別区交付金'],
       ['kou', '特別区交付金の項'],
     ])
     const second = await listSubjects(id, { page_size: 4, page_token: first.next_page_token! })
-    expect(second.subjects.map((s) => s.name)).toEqual(['国庫支出金', '国庫支出金の項'])
+    expect(second.subjects.map((s) => s.display_name)).toEqual(['国庫支出金', '国庫支出金の項'])
     expect(second.next_page_token).toBeNull()
-    expect((await request(`/v1/revenues/${id}/subjects${qs({ page_size: 4, page_token: first.next_page_token!, level: 'kan' })}`)).status).toBe(400)
-    expect((await request(`/v1/revenues/${MISSING}/subjects`)).status).toBe(404)
-    expect((await request('/v1/revenues/r-2026-initial/subjects')).status).toBe(400)
+    expect((await request(`/v1/${id}/subjects${qs({ page_size: 4, page_token: first.next_page_token!, level: 'kan' })}`)).status).toBe(400)
+    expect((await request(`/v1/${RN(MISSING)}/subjects`)).status).toBe(404)
+    expect((await request(`/v1/${RN('r-2026-initial')}/subjects`)).status).toBe(400)
   })
 })
 
@@ -218,68 +225,70 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
     detail({ id: D3, parent: D1, subject: MOKU, revenue: REV(), depth: 2, code: null, name: '現年度分', yen: 20, page: 42 })
   })
 
-  test('目を、親の歳入・科目の ID と区分・印字の頁と枠つきで返す。無い ID は 404、形の違う ID は 400', async () => {
-    expect(await getSubject(MOKU)).toEqual({
+  test('目を、親の科目の name と区分・印字の頁と枠つきで返す。無い ID は 404、形の違う ID は 400', async () => {
+    expect(await getSubject(SN(REV(), MOKU))).toEqual({
       level: 'moku',
-      subject_id: MOKU,
-      revenue_id: REV(),
+      name: SN(REV(), MOKU),
       node_key: MOKU,
       code: '1',
-      name: '普通交付金',
+      display_name: '普通交付金',
       origin_id: 'o-settlement',
       location: { format: 'pdf', name: { page: 40, box: { x0: 10, y0: 20, x1: 110, y1: 30 } }, amount: { page: 40, box: { x0: 110, y0: 20, x1: 210, y1: 30 } } },
       amount_yen: 30,
       is_leaf: true,
-      parent_subject_id: KOU,
+      parent_subject: SN(REV(), KOU),
       category: 'general_grant',
     })
-    const kou = await getSubject(KOU)
-    expect([kou.level, kou.is_leaf, kou.parent_subject_id]).toEqual(['kou', false, KAN])
-    expect((await listSubjects(REV(), { parent_subject_id: KOU })).subjects.map((s) => s.subject_id)).toEqual([MOKU])
-    expect((await request(`/v1/revenue-subjects/${MISSING}`)).status).toBe(404)
-    expect((await request(`/v1/revenue-subjects/${MOKU.toUpperCase()}`)).status).toBe(400)
+    const kou = await getSubject(SN(REV(), KOU))
+    expect([kou.level, kou.is_leaf, kou.parent_subject]).toEqual(['kou', false, SN(REV(), KAN)])
+    expect((await listSubjects(RN(REV()), { parent_subject: SN(REV(), KOU) })).subjects.map((s) => s.name)).toEqual([SN(REV(), MOKU)])
+    expect((await request(`/v1/${SN(REV(), MISSING)}`)).status).toBe(404)
+    expect((await request(`/v1/${SN(R('2026-initial'), MOKU)}`)).status).toBe(404)
+    expect((await request(`/v1/${SN(REV(), MOKU.toUpperCase())}`)).status).toBe(400)
   })
 
   test('目の内訳を深さ・印字の番号の順に頁で返し、depth = 1 の和が目の額。条件を変えた page_token は 400', async () => {
-    const moku = await getSubject(MOKU)
-    const top = await listDetails(MOKU, { depth: 1 })
-    expect(top.details.map((d) => [d.detail_id, d.code, d.amount_yen, d.parent_detail_id, d.is_leaf])).toEqual([
+    const moku = await getSubject(SN(REV(), MOKU))
+    const under = { subject: SN(REV(), MOKU) }
+    const top = await listDetails(RN(REV()), { ...under, depth: 1 })
+    expect(top.details.map((d) => [last(d.name), d.code, d.amount_yen, d.parent_detail, d.is_leaf])).toEqual([
       [D1, '2', 20, null, false],
       [D2, '10', 10, null, true],
     ])
     expect(top.details.reduce((s, d) => s + (d.amount_yen ?? 0), 0)).toBe(moku.amount_yen)
-    const first = await listDetails(MOKU, { page_size: 2 })
-    expect(first.details.map((d) => d.detail_id)).toEqual([D1, D2])
-    const second = await listDetails(MOKU, { page_size: 2, page_token: first.next_page_token! })
-    expect(second.details.map((d) => d.detail_id)).toEqual([D3])
+    const first = await listDetails(RN(REV()), { ...under, page_size: 2 })
+    expect(first.details.map((d) => last(d.name))).toEqual([D1, D2])
+    const second = await listDetails(RN(REV()), { ...under, page_size: 2, page_token: first.next_page_token! })
+    expect(second.details.map((d) => last(d.name))).toEqual([D3])
     expect(second.next_page_token).toBeNull()
-    expect((await request(`/v1/revenue-subjects/${MOKU}/details${qs({ page_size: 2, page_token: first.next_page_token!, depth: 1 })}`)).status).toBe(400)
-    expect((await listDetails(MOKU, { parent_detail_id: D1 })).details.map((d) => d.name)).toEqual(['現年度分'])
-    expect((await request(`/v1/revenue-subjects/${MISSING}/details`)).status).toBe(404)
+    expect((await request(`/v1/${RN(REV())}/details${qs({ ...under, page_size: 2, page_token: first.next_page_token!, depth: 1 })}`)).status).toBe(400)
+    expect((await listDetails(RN(REV()), { parent_detail: DN(REV(), D1) })).details.map((d) => d.display_name)).toEqual(['現年度分'])
+    expect((await listDetails(RN(REV()))).details.map((d) => last(d.name))).toEqual([D1, D2, D3])
+    expect((await request(`/v1/${RN(MISSING)}/details`)).status).toBe(404)
   })
 
-  test('内訳を、親の科目・内訳の ID と印字の頁つきで返し、科目の経路は写さない。無い ID は 404、形の違う ID は 400', async () => {
-    const d3 = await getDetail(D3)
-    for (const key of ['revenue_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(d3).not.toHaveProperty(key)
-    expect([d3.depth, d3.parent_detail_id, d3.subject_id, d3.amount_yen, d3.is_leaf, d3.location.name.page, d3.origin_id]).toEqual([
+  test('内訳を、科目・親の内訳の name と印字の頁つきで返し、科目の経路は写さない。無い ID は 404、形の違う ID は 400', async () => {
+    const d3 = await getDetail(DN(REV(), D3))
+    for (const key of ['revenue_id', 'subject_id', 'detail_id', 'parent_detail_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(d3).not.toHaveProperty(key)
+    expect([d3.depth, d3.parent_detail, d3.subject, d3.amount_yen, d3.is_leaf, d3.location.name.page, d3.origin_id]).toEqual([
       2,
-      D1,
-      MOKU,
+      DN(REV(), D1),
+      SN(REV(), MOKU),
       20,
       true,
       42,
       'o-settlement',
     ])
-    expect((await request(`/v1/revenue-details/${MISSING}`)).status).toBe(404)
-    expect((await request('/v1/revenue-details/d1')).status).toBe(400)
+    expect((await request(`/v1/${DN(REV(), MISSING)}`)).status).toBe(404)
+    expect((await request(`/v1/${DN(REV(), 'd1')}`)).status).toBe(400)
   })
 
   test('search_revenue_subjects は所属する款の名前で絞れ、行は親の ID・区分・子の有無を返し、出典を添える', async () => {
     const res = await searchSubjects({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 }, where: { kan_name: { eq: ['特別区交付金'] } }, order_by: [{ column: 'code' }] })
-    expect(res.subjects.map((s) => [s.level, s.name, s.parent_subject_id, s.revenue_id, s.category, s.is_leaf])).toEqual([
-      ['kou', '特別区財政調整交付金', KAN, REV(), 'general_grant', false],
-      ['moku', '普通交付金', KOU, REV(), 'general_grant', true],
-      ['kan', '特別区交付金', null, REV(), 'general_grant', false],
+    expect(res.subjects.map((s) => [s.level, s.display_name, s.parent_subject, s.name, s.category, s.is_leaf])).toEqual([
+      ['kou', '特別区財政調整交付金', SN(REV(), KAN), SN(REV(), KOU), 'general_grant', false],
+      ['moku', '普通交付金', SN(REV(), KOU), SN(REV(), MOKU), 'general_grant', true],
+      ['kan', '特別区交付金', null, SN(REV(), KAN), 'general_grant', false],
     ])
     expect(res.origins.map((o) => o.origin_id)).toEqual(['o-settlement'])
   })
@@ -292,10 +301,11 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
 
   test('search_revenue_details は目の下の節を、所属する目の名前と自治体で絞り、親の科目の ID つきで返す。depth = 1 の和が目の額', async () => {
     const res = await searchDetails({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 }, where: { jurisdiction_code: { eq: ['131091'] }, moku_name: { eq: ['普通交付金'] }, depth: { eq: [1] } }, order_by: [{ column: 'amount_yen', desc: true }] })
-    expect(res.details.map((d) => [d.name, d.amount_yen, d.subject_id, d.is_leaf])).toEqual([
-      ['普通交付金', 20, MOKU, false],
-      ['特別交付金', 10, MOKU, true],
+    expect(res.details.map((d) => [d.display_name, d.amount_yen, d.subject, d.name, d.is_leaf])).toEqual([
+      ['普通交付金', 20, SN(REV(), MOKU), DN(REV(), D1), false],
+      ['特別交付金', 10, SN(REV(), MOKU), DN(REV(), D2), true],
     ])
+    expect((await searchDetails({ document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 } }, 'jurisdictions/132039/revenues/-')).details).toEqual([])
     expect(res.details.reduce((s, d) => s + (d.amount_yen ?? 0), 0)).toBe(30)
     expect(res.origins.map((o) => o.origin_id)).toEqual(['o-settlement'])
   })

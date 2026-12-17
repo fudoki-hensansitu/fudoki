@@ -32,11 +32,13 @@
       "Jurisdiction": {
         "type": "object",
         "properties": {
-          "jurisdiction_code": {
-            "type": "string",
-            "description": "全国地方公共団体コード（6桁、末尾は検査数字）。科目の表・fiscal_origin の jurisdiction_code と同じ値。検査数字を除いた先頭5桁でも一意に決まる。"
-          },
           "name": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})$",
+            "description": "自治体の name。jurisdictions/ の後ろが6桁の自治体コード（jurisdictions/{jurisdiction_code}）"
+          },
+          "display_name": {
             "type": "string",
             "description": "自治体の名称（例：武蔵野市）。全国では一意でない（府中市は東京都と広島県にある）ので、都道府県と合わせて区別する。"
           },
@@ -61,8 +63,8 @@
           }
         },
         "required": [
-          "jurisdiction_code",
           "name",
+          "display_name",
           "prefecture_code",
           "prefecture_name",
           "ocd_id",
@@ -176,13 +178,11 @@
       "AssemblyMeeting": {
         "type": "object",
         "properties": {
-          "meeting_id": {
+          "name": {
             "type": "string",
-            "description": "会議の ID。自治体コードと、会議録のシステムが会議に付けた ID をつないだもの（例 131024:r08_yosan20260305）。"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "description": "全国地方公共団体コード（6桁）。"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assembly-meetings\\/(\\d{6}:[A-Za-z0-9_.\\-]{1,190})$",
+            "description": "議会の会議の name。会議の段は「自治体コード:会議録の ID」（例: jurisdictions/131024/assembly-meetings/131024:r08_yosan20260305）（jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}）"
           },
           "title": {
             "type": "string",
@@ -210,8 +210,7 @@
           }
         },
         "required": [
-          "meeting_id",
-          "jurisdiction_code",
+          "name",
           "title",
           "kind",
           "body_name",
@@ -225,13 +224,11 @@
       "AssemblySpeech": {
         "type": "object",
         "properties": {
-          "meeting_id": {
+          "name": {
             "type": "string",
-            "description": "発言のあった会議（get_assembly_meeting の meeting_id）。"
-          },
-          "seq": {
-            "type": "integer",
-            "description": "会議の中での発言の順番（1から）。"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assembly-meetings\\/(\\d{6}:[A-Za-z0-9_.\\-]{1,190})\\/speeches\\/([1-9]\\d{0,8})$",
+            "description": "発言の name。会議は親の name、最後の段が会議の中の順番（1から）（jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}/speeches/{seq}）"
           },
           "speaker": {
             "$ref": "#/components/schemas/AssemblySpeaker"
@@ -242,13 +239,12 @@
           }
         },
         "required": [
-          "meeting_id",
-          "seq",
+          "name",
           "speaker",
           "body"
         ],
         "additionalProperties": false,
-        "description": "会議の発言。会議録の「○」で区切った1つ。"
+        "description": "会議の発言。会議録の「○」で区切った1つ。name の親が会議で、最後の段が会議の中の順番。"
       },
       "AssemblySpeaker": {
         "oneOf": [
@@ -266,20 +262,20 @@
                 "type": "string",
                 "description": "会議録の「○」の後ろの印字のまま。"
               },
-              "member_id": {
+              "member": {
                 "type": [
                   "string",
                   "null"
                 ],
-                "maxLength": 200,
-                "pattern": "^\\d{6}:.+$",
-                "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/assembly-members\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
+                "description": "話し手の議員の name（get_assembly_member に渡す）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
               }
             },
             "required": [
               "kind",
               "label",
-              "member_id"
+              "member"
             ],
             "additionalProperties": false
           },
@@ -297,20 +293,20 @@
                 "type": "string",
                 "description": "会議録の「○」の後ろの印字のまま。"
               },
-              "member_id": {
+              "member": {
                 "type": [
                   "string",
                   "null"
                 ],
-                "maxLength": 200,
-                "pattern": "^\\d{6}:.+$",
-                "description": "話し手の議員（list_assembly_members の member_id）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/assembly-members\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
+                "description": "話し手の議員の name（get_assembly_member に渡す）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
               }
             },
             "required": [
               "kind",
               "label",
-              "member_id"
+              "member"
             ],
             "additionalProperties": false
           },
@@ -375,17 +371,13 @@
       "AssemblyMember": {
         "type": "object",
         "properties": {
-          "member_id": {
-            "type": "string",
-            "maxLength": 200,
-            "pattern": "^\\d{6}:.+$",
-            "description": "議員の ID。自治体コードと議員のフルネームから作る（例: \"131024:山田太郎\"）。"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "description": "全国地方公共団体コード（6桁）。"
-          },
           "name": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assembly-members\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
+            "description": "議員の name。議員の段は「自治体コード:フルネーム」（例: jurisdictions/131024/assembly-members/131024:山田太郎）（jurisdictions/{jurisdiction_code}/assembly-members/{member_id}）"
+          },
+          "display_name": {
             "type": "string",
             "description": "議員のフルネーム。"
           },
@@ -399,9 +391,8 @@
           }
         },
         "required": [
-          "member_id",
-          "jurisdiction_code",
           "name",
+          "display_name",
           "surname",
           "given"
         ],
@@ -411,15 +402,11 @@
       "Expenditure": {
         "type": "object",
         "properties": {
-          "expenditure_id": {
+          "name": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "歳出の ID（64桁の16進数）"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "pattern": "^\\d{6}$",
-            "description": "全国地方公共団体コード（6桁）"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})$",
+            "description": "歳出の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}）"
           },
           "fiscal_year": {
             "type": "integer",
@@ -451,8 +438,7 @@
           }
         },
         "required": [
-          "expenditure_id",
-          "jurisdiction_code",
+          "name",
           "fiscal_year",
           "document_kind",
           "account_name",
@@ -508,15 +494,11 @@
                   "kan"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "expenditure_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳出の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -529,7 +511,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がない段はNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
@@ -568,23 +550,22 @@
                 "type": "boolean",
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。項の無い款だけが true。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "null"
               }
             },
             "required": [
               "level",
-              "subject_id",
-              "expenditure_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id"
+              "parent_subject"
             ],
             "additionalProperties": false
           },
@@ -597,15 +578,11 @@
                   "kou"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "expenditure_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳出の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -618,7 +595,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がない段はNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
@@ -657,25 +634,25 @@
                 "type": "boolean",
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目の無い項だけが true。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "親の科目の name"
               }
             },
             "required": [
               "level",
-              "subject_id",
-              "expenditure_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id"
+              "parent_subject"
             ],
             "additionalProperties": false
           },
@@ -688,15 +665,11 @@
                   "moku"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "expenditure_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳出の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -709,7 +682,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がない段はNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
@@ -751,10 +724,11 @@
                 ],
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "親の科目の name"
               },
               "cofog": {
                 "$ref": "#/components/schemas/Cofog"
@@ -762,23 +736,22 @@
             },
             "required": [
               "level",
-              "subject_id",
-              "expenditure_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "interfund_transfer",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id",
+              "parent_subject",
               "cofog"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳出の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は expenditure_id の歳出が、所属する款・項は parent_subject_id の科目が持つ。"
+        "description": "歳出の科目。level が kan 款・kou 項・moku 目。name の親が歳出で、自治体・年度・資料区分・会計は歳出が、所属する款・項は parent_subject の科目が持つ。"
       },
       "Location": {
         "oneOf": [
@@ -1028,15 +1001,17 @@
                 "const": 1,
                 "description": "内訳の深さ。1 が科目の直下。"
               },
-              "detail_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "歳出の内訳の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
               },
-              "subject_id": {
+              "subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳が属する科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "内訳が載る科目の name"
               },
               "node_key": {
                 "type": "string",
@@ -1049,7 +1024,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がない段はNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
@@ -1109,7 +1084,7 @@
                 ],
                 "description": "資料区分の額。金額が印字されていなければ null。"
               },
-              "parent_detail_id": {
+              "parent_detail": {
                 "type": "null"
               },
               "is_subject_remainder": {
@@ -1119,11 +1094,11 @@
             },
             "required": [
               "depth",
-              "detail_id",
-              "subject_id",
+              "name",
+              "subject",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "is_leaf",
               "interfund_transfer",
               "origin_id",
@@ -1133,7 +1108,7 @@
               "node_kind",
               "department",
               "amount_yen",
-              "parent_detail_id",
+              "parent_detail",
               "is_subject_remainder"
             ],
             "additionalProperties": false
@@ -1146,15 +1121,17 @@
                 "minimum": 2,
                 "description": "内訳の深さ。2 以上は内訳の内訳。"
               },
-              "detail_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "歳出の内訳の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
               },
-              "subject_id": {
+              "subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳が属する科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "内訳が載る科目の name"
               },
               "node_key": {
                 "type": "string",
@@ -1167,7 +1144,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がない段はNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。英単語間の空白は保持。"
               },
@@ -1227,19 +1204,20 @@
                 ],
                 "description": "資料区分の額。金額が印字されていなければ null。"
               },
-              "parent_detail_id": {
+              "parent_detail": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "親の内訳の name"
               }
             },
             "required": [
               "depth",
-              "detail_id",
-              "subject_id",
+              "name",
+              "subject",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "is_leaf",
               "interfund_transfer",
               "origin_id",
@@ -1249,12 +1227,12 @@
               "node_kind",
               "department",
               "amount_yen",
-              "parent_detail_id"
+              "parent_detail"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。歳出・款・項・目は subject_id の科目から辿る。"
+        "description": "歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。name の親が歳出で、款・項・目は subject の科目から辿る。"
       },
       "DetailBreakdown": {
         "oneOf": [
@@ -1425,7 +1403,7 @@
           "account_kind",
           "level",
           "code",
-          "name",
+          "display_name",
           "kan_code",
           "kan_name",
           "kou_code",
@@ -1463,7 +1441,7 @@
           "node_kind",
           "depth",
           "code",
-          "name",
+          "display_name",
           "department",
           "amount_yen",
           "expenditure_setsu_id",
@@ -1475,15 +1453,11 @@
       "Evaluation": {
         "type": "object",
         "properties": {
-          "evaluation_id": {
+          "name": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "事業評価の ID（64桁の16進数）"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "pattern": "^\\d{6}$",
-            "description": "全国地方公共団体コード（6桁）"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{64})$",
+            "description": "事業評価の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}）"
           },
           "fiscal_year": {
             "type": "integer",
@@ -1500,8 +1474,7 @@
           }
         },
         "required": [
-          "evaluation_id",
-          "jurisdiction_code",
+          "name",
           "fiscal_year",
           "origins"
         ],
@@ -1553,17 +1526,13 @@
       "EvaluationSheet": {
         "type": "object",
         "properties": {
-          "sheet_id": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "評価シートの ID（64桁の16進数）"
-          },
-          "evaluation_id": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "シートが属する事業評価の ID（64桁の16進数）"
-          },
           "name": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{64})\\/sheets\\/([0-9a-f]{64})$",
+            "description": "評価シートの name。事業評価は親の name（jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}）"
+          },
+          "display_name": {
             "type": "string",
             "description": "事業の名前（シートの印字）"
           },
@@ -1688,28 +1657,33 @@
             "additionalProperties": false,
             "description": "今後の方向性の区分と、それを4つにまとめた区分（風土記の判断）。区分が当たらないシートは空"
           },
-          "initial_expenditure_subject_id": {
+          "initial_expenditure_subject": {
             "type": [
               "string",
               "null"
             ],
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "印字の予算科目に当たった当初予算の目（風土記の判断）。当たらなければ null。"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "description": "印字の予算科目に当たった当初予算の目の name（風土記の判断）。当たらなければ null。"
           },
-          "settlement_expenditure_subject_id": {
+          "settlement_expenditure_subject": {
             "type": [
               "string",
               "null"
             ],
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "印字の予算科目に当たった決算の目（風土記の判断）。当たらなければ null。"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "description": "印字の予算科目に当たった決算の目の name（風土記の判断）。当たらなければ null。"
           },
-          "project_ids": {
+          "projects": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
+              "description": "事業の name（jurisdictions/{jurisdiction_code}/projects/{project_id}）"
             },
-            "description": "結び付いた事業（get_project の project_id。風土記の判断）。無ければ空。"
+            "description": "結び付いた事業の name（get_project に渡す。風土記の判断）。無ければ空。"
           },
           "indicators": {
             "type": "array",
@@ -1729,9 +1703,8 @@
           }
         },
         "required": [
-          "sheet_id",
-          "evaluation_id",
           "name",
+          "display_name",
           "bureau",
           "department",
           "budget_subject",
@@ -1740,15 +1713,15 @@
           "printed_grade",
           "direction",
           "outlook",
-          "initial_expenditure_subject_id",
-          "settlement_expenditure_subject_id",
-          "project_ids",
+          "initial_expenditure_subject",
+          "settlement_expenditure_subject",
+          "projects",
           "indicators",
           "origin_id",
           "page"
         ],
         "additionalProperties": false,
-        "description": "評価シート。1枚が事業（品川は小事業）の1年度。自治体と年度は evaluation_id の事業評価が持つ。"
+        "description": "評価シート。1枚が事業（品川は小事業）の1年度。name の親が事業評価で、自治体は name に、年度は事業評価が持つ。"
       },
       "Printed": {
         "type": "object",
@@ -1780,11 +1753,12 @@
             "pattern": "^[0-9a-f]{64}$",
             "description": "指標の ID（64桁の16進数）"
           },
-          "name": {
+          "display_name": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "指標の名前（シートの表記のまま）"
           },
           "unit": {
             "type": [
@@ -1822,7 +1796,7 @@
         },
         "required": [
           "indicator_id",
-          "name",
+          "display_name",
           "unit",
           "definition",
           "final_target",
@@ -1873,7 +1847,7 @@
           "jurisdiction_code",
           "fiscal_year",
           "page",
-          "name",
+          "display_name",
           "account_name",
           "kan_name",
           "kou_name",
@@ -1897,17 +1871,13 @@
       "Project": {
         "type": "object",
         "properties": {
-          "project_id": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "事業の ID。一度振ったら変えない（64桁の16進数）"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "pattern": "^\\d{6}$",
-            "description": "全国地方公共団体コード（6桁）"
-          },
           "name": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
+            "description": "事業の name。自治体は jurisdictions/ の後ろ。ID は一度振ったら変えない（jurisdictions/{jurisdiction_code}/projects/{project_id}）"
+          },
+          "display_name": {
             "type": "string",
             "description": "最新の年度の事業の名前（当初予算の表記を優先。所管課の【】・[] を含む出典の表記のまま）"
           },
@@ -1915,12 +1885,13 @@
             "type": "string",
             "description": "最新の年度の会計の名前"
           },
-          "parent_project_id": {
+          "parent_project": {
             "type": [
               "string",
               "null"
             ],
-            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
             "description": "予算書の入れ子の1つ上の事業。目の直下の事業は null。子の額は親の額に含まれる。"
           },
           "first_year": {
@@ -1931,11 +1902,10 @@
           }
         },
         "required": [
-          "project_id",
-          "jurisdiction_code",
           "name",
+          "display_name",
           "account_name",
-          "parent_project_id",
+          "parent_project",
           "first_year",
           "last_year"
         ],
@@ -2019,23 +1989,13 @@
                   "both"
                 ]
               },
-              "project_year_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の年度の ID（64桁の16進数）"
-              },
-              "project_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "年度が属する事業の ID（64桁の16進数）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
               "name": {
+                "type": "string",
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
+              },
+              "display_name": {
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
               },
@@ -2048,10 +2008,8 @@
             },
             "required": [
               "kind",
-              "project_year_id",
-              "project_id",
-              "fiscal_year",
               "name",
+              "display_name",
               "initial",
               "settlement"
             ],
@@ -2066,23 +2024,13 @@
                   "initial"
                 ]
               },
-              "project_year_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の年度の ID（64桁の16進数）"
-              },
-              "project_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "年度が属する事業の ID（64桁の16進数）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
               "name": {
+                "type": "string",
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
+              },
+              "display_name": {
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
               },
@@ -2092,10 +2040,8 @@
             },
             "required": [
               "kind",
-              "project_year_id",
-              "project_id",
-              "fiscal_year",
               "name",
+              "display_name",
               "initial"
             ],
             "additionalProperties": false
@@ -2109,23 +2055,13 @@
                   "settlement"
                 ]
               },
-              "project_year_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "事業の年度の ID（64桁の16進数）"
-              },
-              "project_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "年度が属する事業の ID（64桁の16進数）"
-              },
-              "fiscal_year": {
-                "type": "integer",
-                "minimum": 1900,
-                "maximum": 2200,
-                "description": "会計年度（西暦。R7年度 = 2025）"
-              },
               "name": {
+                "type": "string",
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
+              },
+              "display_name": {
                 "type": "string",
                 "description": "この年度の事業の名前（当初予算の表記を優先）"
               },
@@ -2135,29 +2071,29 @@
             },
             "required": [
               "kind",
-              "project_year_id",
-              "project_id",
-              "fiscal_year",
               "name",
+              "display_name",
               "settlement"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。自治体は project_id の事業が、会計・款・項・目は行の subject_id の科目が持つ。"
+        "description": "事業の1年度。kind は当初予算・決算のどちらに行があるか（both 両方・initial 当初予算だけ・settlement 決算だけ）。年度と事業と自治体は name に、会計・款・項・目は行の subject の科目が持つ。"
       },
       "ProjectLine": {
         "type": "object",
         "properties": {
-          "detail_id": {
+          "detail": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "歳出の内訳の ID（64桁の16進数）"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+            "description": "歳出の内訳の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
           },
-          "subject_id": {
+          "subject": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "内訳が載る科目（目。目の無い項の下は項）の ID（64桁の16進数）"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "description": "内訳が載る科目（目。目の無い項の下は項）の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
           },
           "amount_yen": {
             "type": [
@@ -2168,8 +2104,8 @@
           }
         },
         "required": [
-          "detail_id",
-          "subject_id",
+          "detail",
+          "subject",
           "amount_yen"
         ],
         "additionalProperties": false,
@@ -2182,7 +2118,7 @@
           "project_id",
           "jurisdiction_code",
           "fiscal_year",
-          "name",
+          "display_name",
           "account_name",
           "kan_code",
           "kan_name",
@@ -2194,6 +2130,8 @@
           "settlement_expenditure_detail_id",
           "initial_expenditure_subject_id",
           "settlement_expenditure_subject_id",
+          "initial_expenditure_id",
+          "settlement_expenditure_id",
           "budget_yen",
           "settled_yen",
           "first_year",
@@ -2207,15 +2145,11 @@
       "Revenue": {
         "type": "object",
         "properties": {
-          "revenue_id": {
+          "name": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "歳入の ID（64桁の16進数）"
-          },
-          "jurisdiction_code": {
-            "type": "string",
-            "pattern": "^\\d{6}$",
-            "description": "全国地方公共団体コード（6桁）"
+            "maxLength": 300,
+            "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})$",
+            "description": "歳入の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}）"
           },
           "fiscal_year": {
             "type": "integer",
@@ -2247,8 +2181,7 @@
           }
         },
         "required": [
-          "revenue_id",
-          "jurisdiction_code",
+          "name",
           "fiscal_year",
           "document_kind",
           "account_name",
@@ -2270,15 +2203,11 @@
                   "kan"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "revenue_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳入の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -2291,7 +2220,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がなければNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。"
               },
@@ -2310,7 +2239,7 @@
                 "type": "boolean",
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "null"
               },
               "category": {
@@ -2327,16 +2256,15 @@
             },
             "required": [
               "level",
-              "subject_id",
-              "revenue_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id",
+              "parent_subject",
               "category"
             ],
             "additionalProperties": false
@@ -2350,15 +2278,11 @@
                   "kou"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "revenue_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳入の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -2371,7 +2295,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がなければNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。"
               },
@@ -2390,10 +2314,11 @@
                 "type": "boolean",
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "親の科目の name"
               },
               "category": {
                 "anyOf": [
@@ -2409,16 +2334,15 @@
             },
             "required": [
               "level",
-              "subject_id",
-              "revenue_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id",
+              "parent_subject",
               "category"
             ],
             "additionalProperties": false
@@ -2432,15 +2356,11 @@
                   "moku"
                 ]
               },
-              "subject_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目の ID（64桁の16進数）"
-              },
-              "revenue_id": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "科目が属する歳入の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
                 "type": "string",
@@ -2453,7 +2373,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がなければNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。"
               },
@@ -2475,10 +2395,11 @@
                 ],
                 "description": "子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。目は必ず末端。"
               },
-              "parent_subject_id": {
+              "parent_subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "親の科目の name"
               },
               "category": {
                 "anyOf": [
@@ -2494,22 +2415,21 @@
             },
             "required": [
               "level",
-              "subject_id",
-              "revenue_id",
+              "name",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "origin_id",
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject_id",
+              "parent_subject",
               "category"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳入の科目。level が kan 款・kou 項・moku 目。自治体・年度・資料区分・会計は revenue_id の歳入が、所属する款・項は parent_subject_id の科目が持つ。"
+        "description": "歳入の科目。level が kan 款・kou 項・moku 目。name の親が歳入で、自治体・年度・資料区分・会計は歳入が、所属する款・項は parent_subject の科目が持つ。"
       },
       "RevenueDetail": {
         "oneOf": [
@@ -2521,15 +2441,17 @@
                 "const": 1,
                 "description": "内訳の深さ。1 が科目の直下。"
               },
-              "detail_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "歳入の内訳の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}）"
               },
-              "subject_id": {
+              "subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳が属する科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "内訳が載る科目の name"
               },
               "node_key": {
                 "type": "string",
@@ -2542,7 +2464,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がなければNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。"
               },
@@ -2572,24 +2494,24 @@
                 "type": "boolean",
                 "description": "子の内訳を持たないか"
               },
-              "parent_detail_id": {
+              "parent_detail": {
                 "type": "null"
               }
             },
             "required": [
               "depth",
-              "detail_id",
-              "subject_id",
+              "name",
+              "subject",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "origin_id",
               "location",
               "source_heading",
               "node_kind",
               "amount_yen",
               "is_leaf",
-              "parent_detail_id"
+              "parent_detail"
             ],
             "additionalProperties": false
           },
@@ -2601,15 +2523,17 @@
                 "minimum": 2,
                 "description": "内訳の深さ。2 以上は内訳の内訳。"
               },
-              "detail_id": {
+              "name": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "歳入の内訳の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}）"
               },
-              "subject_id": {
+              "subject": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "内訳が属する科目の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "description": "内訳が載る科目の name"
               },
               "node_key": {
                 "type": "string",
@@ -2622,7 +2546,7 @@
                 ],
                 "description": "出典の番号をNFKC・前後trimした値。番号がなければNULL。"
               },
-              "name": {
+              "display_name": {
                 "type": "string",
                 "description": "出典の名称をNFKC・前後trimし、日本語の字間空白と折り返し改行を除いた値。"
               },
@@ -2652,31 +2576,32 @@
                 "type": "boolean",
                 "description": "子の内訳を持たないか"
               },
-              "parent_detail_id": {
+              "parent_detail": {
                 "type": "string",
-                "pattern": "^[0-9a-f]{64}$",
-                "description": "親の内訳の ID（64桁の16進数）"
+                "maxLength": 300,
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "description": "親の内訳の name"
               }
             },
             "required": [
               "depth",
-              "detail_id",
-              "subject_id",
+              "name",
+              "subject",
               "node_key",
               "code",
-              "name",
+              "display_name",
               "origin_id",
               "location",
               "source_heading",
               "node_kind",
               "amount_yen",
               "is_leaf",
-              "parent_detail_id"
+              "parent_detail"
             ],
             "additionalProperties": false
           }
         ],
-        "description": "歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。歳入・款・項・目は subject_id の科目から辿る。"
+        "description": "歳入の内訳（科目の下の節と、その下の印字）。歳入の節は収入の種類で、歳出の節とは別。depth 1 の和が科目の額。name の親が歳入で、款・項・目は subject の科目から辿る。"
       },
       "RevenueSubjectSortKey": {
         "type": "string",
@@ -2691,7 +2616,7 @@
           "account_kind",
           "level",
           "code",
-          "name",
+          "display_name",
           "kan_code",
           "kan_name",
           "kou_code",
@@ -2726,7 +2651,7 @@
           "node_kind",
           "depth",
           "code",
-          "name",
+          "display_name",
           "amount_yen",
           "origin_id"
         ],
@@ -2852,18 +2777,18 @@
       "get": {
         "operationId": "list_jurisdictions",
         "summary": "自治体の一覧",
-        "description": "List municipality names, six-digit jurisdiction codes and prefectures. Use it to resolve a municipality name or a five-digit code to the six-digit jurisdiction_code that every other tool takes. It does not say what Fudoki covers: use list_expenditures for the covered fiscal years, document kinds and accounts of expenditure, and list_evaluations for project evaluation years. Filter by partial municipality name, a five- or six-digit code, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.",
+        "description": "List municipalities with their resource name (jurisdictions/{jurisdiction_code}, six digits), display name and prefecture. Use it to resolve a municipality name or a five-digit code to the jurisdiction name that every other tool takes as parent (e.g. parent \"jurisdictions/132039\" for list_expenditures). It does not say what Fudoki covers: use list_expenditures for the covered fiscal years, document kinds and accounts of expenditure, and list_evaluations for project evaluation years. Filter by partial municipality name (display_name), a five- or six-digit code, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "maxLength": 50,
               "pattern": "^[^\\u0000-\\u001f\\u007f]*$",
-              "description": "Partial municipality name (e.g. \"武蔵野市\", \"府中\"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. \"東京\" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and jurisdiction_code."
+              "description": "Partial municipality name (e.g. \"武蔵野市\", \"府中\"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. \"東京\" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and name."
             },
             "required": false,
-            "description": "Partial municipality name (e.g. \"武蔵野市\", \"府中\"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. \"東京\" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and jurisdiction_code.",
-            "name": "name",
+            "description": "Partial municipality name (e.g. \"武蔵野市\", \"府中\"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. \"東京\" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and name.",
+            "name": "display_name",
             "in": "query"
           },
           {
@@ -2893,10 +2818,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep name, code and prefecture_code unchanged."
+              "description": "next_page_token from the previous response. Keep display_name, code and prefecture_code unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep name, code and prefecture_code unchanged.",
+            "description": "next_page_token from the previous response. Keep display_name, code and prefecture_code unchanged.",
             "name": "page_token",
             "in": "query"
           },
@@ -3008,11 +2933,11 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}": {
+    "/v1/jurisdictions/{jurisdiction}": {
       "get": {
         "operationId": "get_jurisdiction",
         "summary": "自治体を取得する",
-        "description": "Return one municipality by its six-digit code.",
+        "description": "Return one municipality by name (jurisdictions/{jurisdiction_code}, six digits).",
         "parameters": [
           {
             "schema": {
@@ -3022,7 +2947,7 @@
             },
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
-            "name": "jurisdiction_code",
+            "name": "jurisdiction",
             "in": "path"
           }
         ],
@@ -3100,11 +3025,11 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/assembly-meetings": {
+    "/v1/jurisdictions/{jurisdiction}/assembly-meetings": {
       "get": {
         "operationId": "list_assembly_meetings",
         "summary": "議会の会議の一覧",
-        "description": "List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND), newest first. Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Filter by date range and kind; pass meeting_id to list_assembly_speeches for the speeches.",
+        "description": "List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality (parent = jurisdictions/{jurisdiction_code}; an unknown municipality is NOT_FOUND), newest first. Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Filter by date range and kind; pass a meeting's name as parent to list_assembly_speeches for the speeches.",
         "parameters": [
           {
             "schema": {
@@ -3114,7 +3039,7 @@
             },
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
-            "name": "jurisdiction_code",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -3154,10 +3079,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code, held_on_from, held_on_to and kind unchanged."
+              "description": "next_page_token from the previous response. Keep parent, held_on_from, held_on_to and kind unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code, held_on_from, held_on_to and kind unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, held_on_from, held_on_to and kind unchanged.",
             "name": "page_token",
             "in": "query"
           },
@@ -3269,22 +3194,32 @@
         }
       }
     },
-    "/v1/assembly-meetings/{meeting_id}": {
+    "/v1/jurisdictions/{jurisdiction}/assembly-meetings/{meeting}": {
       "get": {
         "operationId": "get_assembly_meeting",
         "summary": "議会の会議",
-        "description": "Return one council meeting (title, kind, body, date, agenda, source_url). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Its speeches come from list_assembly_speeches.",
+        "description": "Return one council meeting by name (jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}): title, kind, body, date, agenda, source_url. Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. Its speeches come from list_assembly_speeches with the name as parent.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "maxLength": 200,
-              "pattern": "^\\d{6}:[A-Za-z0-9_.\\-]+$",
-              "description": "Meeting ID from list_assembly_meetings: the six-digit jurisdiction code and the minutes system's own ID (e.g. \"131024:r08_yosan20260305\")."
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "Meeting ID from list_assembly_meetings: the six-digit jurisdiction code and the minutes system's own ID (e.g. \"131024:r08_yosan20260305\").",
-            "name": "meeting_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "会議の段（「自治体コード:会議録の ID」）"
+            },
+            "required": true,
+            "description": "会議の段（「自治体コード:会議録の ID」）",
+            "name": "meeting",
             "in": "path"
           }
         ],
@@ -3362,22 +3297,32 @@
         }
       }
     },
-    "/v1/assembly-meetings/{meeting_id}/speeches": {
+    "/v1/jurisdictions/{jurisdiction}/assembly-meetings/{meeting}/speeches": {
       "get": {
         "operationId": "list_assembly_speeches",
         "summary": "会議の発言の一覧",
-        "description": "List the speeches of one council meeting in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member_id points to get_assembly_member, only when the minutes settle who it is. For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.",
+        "description": "List the speeches of one council meeting (parent = the meeting name) in order, a page at a time (pass next_page_token as page_token to read on). Council minutes are published by each municipal council and returned as printed: speaker labels are kept as printed, and nothing that could only be inferred (which answer replies to which question) is added. Only some municipalities are covered; an empty list means none were ingested for that municipality. Cite source_url when quoting. speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member is the member's name for get_assembly_member, only when the minutes settle who it is. For the executive side, speaker.role and speaker.name split the printed label into the post (区長, 財政課長) and the name as printed (often the surname only); speaker.name is null when the minutes print the post alone.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "maxLength": 200,
-              "pattern": "^\\d{6}:[A-Za-z0-9_.\\-]+$",
-              "description": "Meeting ID from list_assembly_meetings: the six-digit jurisdiction code and the minutes system's own ID (e.g. \"131024:r08_yosan20260305\")."
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "Meeting ID from list_assembly_meetings: the six-digit jurisdiction code and the minutes system's own ID (e.g. \"131024:r08_yosan20260305\").",
-            "name": "meeting_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "会議の段（「自治体コード:会議録の ID」）"
+            },
+            "required": true,
+            "description": "会議の段（「自治体コード:会議録の ID」）",
+            "name": "meeting",
             "in": "path"
           },
           {
@@ -3397,10 +3342,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep meeting_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep meeting_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -3418,7 +3363,7 @@
                       "items": {
                         "$ref": "#/components/schemas/AssemblySpeech"
                       },
-                      "description": "発言を seq の順に"
+                      "description": "発言を会議の中の順番に"
                     },
                     "next_page_token": {
                       "type": [
@@ -3500,11 +3445,11 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/assembly-members": {
+    "/v1/jurisdictions/{jurisdiction}/assembly-members": {
       "get": {
         "operationId": "list_assembly_members",
         "summary": "議員の一覧",
-        "description": "List the council members of a municipality (jurisdiction_code; an unknown municipality is NOT_FOUND) whose names the minutes settle (printed name, roster or attendance), in name order. member_id matches speaker.member_id on the speeches of list_assembly_speeches. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
+        "description": "List the council members of a municipality (parent = jurisdictions/{jurisdiction_code}; an unknown municipality is NOT_FOUND) whose names the minutes settle (printed name, roster or attendance), in name order. A member's name matches speaker.member on the speeches of list_assembly_speeches. It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.",
         "parameters": [
           {
             "schema": {
@@ -3514,7 +3459,7 @@
             },
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
-            "name": "jurisdiction_code",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -3534,10 +3479,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -3637,22 +3582,32 @@
         }
       }
     },
-    "/v1/assembly-members/{member_id}": {
+    "/v1/jurisdictions/{jurisdiction}/assembly-members/{member}": {
       "get": {
         "operationId": "get_assembly_member",
         "summary": "議員",
-        "description": "Return one council member by member_id (from list_assembly_members or speaker.member_id on a speech).",
+        "description": "Return one council member by name (jurisdictions/{jurisdiction_code}/assembly-members/{member_id}, from list_assembly_members or speaker.member on a speech).",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "maxLength": 200,
-              "pattern": "^\\d{6}:.+$",
-              "description": "議員の ID。自治体コードと議員のフルネームから作る（例: \"131024:山田太郎\"）。"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "議員の ID。自治体コードと議員のフルネームから作る（例: \"131024:山田太郎\"）。",
-            "name": "member_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "議員の段（「自治体コード:フルネーム」）"
+            },
+            "required": true,
+            "description": "議員の段（「自治体コード:フルネーム」）",
+            "name": "member",
             "in": "path"
           }
         ],
@@ -3730,21 +3685,21 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/expenditures": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures": {
       "get": {
         "operationId": "list_expenditures",
         "summary": "歳出（資料×会計）の一覧",
-        "description": "List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no expenditure has none covered; when a wanted year is not covered, say so and do not treat it as zero. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_expenditure_subjects with expenditure_id to read its kan, kou and moku.",
+        "description": "List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. Before searching expenditure, use this tool to check whether the years, document kinds and accounts you want to compare are covered. A municipality with no expenditure has none covered; when a wanted year is not covered, say so and do not treat it as zero. parent is required: \"jurisdictions/{jurisdiction_code}\" (six digits; resolve names with list_jurisdictions), or \"jurisdictions/-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Each expenditure has a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}); pass it as parent to list_expenditure_subjects to read its kan, kou and moku.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^(?:\\d{6}|-)$",
-              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
             },
             "required": true,
-            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
-            "name": "jurisdiction_code",
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -3793,10 +3748,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code, fiscal_year, document_kind and account_name unchanged."
+              "description": "next_page_token from the previous response. Keep parent, fiscal_year, document_kind and account_name unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code, fiscal_year, document_kind and account_name unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, fiscal_year, document_kind and account_name unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -3896,21 +3851,32 @@
         }
       }
     },
-    "/v1/expenditures/{expenditure_id}": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}": {
       "get": {
         "operationId": "get_expenditure",
         "summary": "歳出を取得する",
-        "description": "Return one expenditure by expenditure_id: its municipality, fiscal year, document kind, account, total and sources.",
+        "description": "Return one expenditure by name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}): its fiscal year, document kind, account, total and sources. The municipality is the jurisdiction in the name.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（list_expenditures の expenditure_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "歳出の ID（list_expenditures の expenditure_id）（64桁の16進数）",
-            "name": "expenditure_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳出の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）",
+            "name": "expenditure",
             "in": "path"
           }
         ],
@@ -3988,21 +3954,32 @@
         }
       }
     },
-    "/v1/expenditures/{expenditure_id}/subjects": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/subjects": {
       "get": {
         "operationId": "list_expenditure_subjects",
         "summary": "歳出の科目（款・項・目）の一覧",
-        "description": "List the subjects of one expenditure: 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject_id for the children of one subject. Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Each moku carries its COFOG assignment (cofog). Use list_expenditure_details with subject_id for the projects and setsu below a subject.",
+        "description": "List the subjects of one expenditure (parent = the expenditure name): 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject (a subject name) for the children of one subject. Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Each moku carries its COFOG assignment (cofog). Use list_expenditure_details with the same parent and subject for the projects and setsu below a subject.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（list_expenditures の expenditure_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "歳出の ID（list_expenditures の expenditure_id）（64桁の16進数）",
-            "name": "expenditure_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳出の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）",
+            "name": "expenditure",
             "in": "path"
           },
           {
@@ -4018,12 +3995,13 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "この科目の子だけを返す"
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "description": "この科目（name）の子だけを返す"
             },
             "required": false,
-            "description": "この科目の子だけを返す",
-            "name": "parent_subject_id",
+            "description": "この科目（name）の子だけを返す",
+            "name": "parent_subject",
             "in": "query"
           },
           {
@@ -4043,10 +4021,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep expenditure_id, level and parent_subject_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent, level and parent_subject unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep expenditure_id, level and parent_subject_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, level and parent_subject unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -4146,21 +4124,43 @@
         }
       }
     },
-    "/v1/expenditure-subjects/{subject_id}": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/subjects/{subject}": {
       "get": {
         "operationId": "get_expenditure_subject",
         "summary": "歳出の科目を取得する",
-        "description": "Return one expenditure subject (款・項・目) by subject_id, with its expenditure_id, parent_subject_id, print location and origin_id.",
+        "description": "Return one expenditure subject (款・項・目) by name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}), with parent_subject, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（subject_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "科目の ID（subject_id）（64桁の16進数）",
-            "name": "subject_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳出の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）",
+            "name": "expenditure",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "科目の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "科目の ID（64桁の16進数）",
+            "name": "subject",
             "in": "path"
           }
         ],
@@ -4238,22 +4238,45 @@
         }
       }
     },
-    "/v1/expenditure-subjects/{subject_id}/details": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/details": {
       "get": {
         "operationId": "list_expenditure_details",
         "summary": "歳出の内訳（事業・節）の一覧",
-        "description": "List the details printed below one subject (mostly a 目): projects (breakdown \"project\"), statutory setsu (\"setsu\") or other source breakdowns (\"other\"), ordered by breakdown, depth and printed number. Filter breakdown and depth 1 for one way of splitting the subject; details of one breakdown with depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths. Filter parent_detail_id for the children of one detail.",
+        "description": "List the details of one expenditure (parent = the expenditure name), mostly printed below a 目: projects (breakdown \"project\"), statutory setsu (\"setsu\") or other source breakdowns (\"other\"). Filter subject (a subject name) for the details below one subject; rows are ordered by subject, breakdown, depth and printed number. Filter subject, breakdown and depth 1 for one way of splitting the subject; details of one breakdown with depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths. Filter parent_detail (a detail name) for the children of one detail.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（subject_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "科目の ID（subject_id）（64桁の16進数）",
-            "name": "subject_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳出の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）",
+            "name": "expenditure",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "description": "この科目（name）の下の内訳だけを返す"
+            },
+            "required": false,
+            "description": "この科目（name）の下の内訳だけを返す",
+            "name": "subject",
+            "in": "query"
           },
           {
             "schema": {
@@ -4276,12 +4299,13 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "この内訳の子だけを返す"
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+              "description": "この内訳（name）の子だけを返す"
             },
             "required": false,
-            "description": "この内訳の子だけを返す",
-            "name": "parent_detail_id",
+            "description": "この内訳（name）の子だけを返す",
+            "name": "parent_detail",
             "in": "query"
           },
           {
@@ -4301,10 +4325,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep subject_id, breakdown, depth and parent_detail_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent, subject, breakdown, depth and parent_detail unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep subject_id, breakdown, depth and parent_detail_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, subject, breakdown, depth and parent_detail unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -4322,7 +4346,7 @@
                       "items": {
                         "$ref": "#/components/schemas/ExpenditureDetail"
                       },
-                      "description": "分け方・深さ・番号の順"
+                      "description": "科目・分け方・深さ・番号の順"
                     },
                     "next_page_token": {
                       "type": [
@@ -4404,21 +4428,43 @@
         }
       }
     },
-    "/v1/expenditure-details/{detail_id}": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/details/{detail}": {
       "get": {
         "operationId": "get_expenditure_detail",
         "summary": "歳出の内訳を取得する",
-        "description": "Return one expenditure detail by detail_id, with the subject_id it sits under, its print location and origin_id.",
+        "description": "Return one expenditure detail by name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}), with the subject it sits under, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "内訳の ID（detail_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "内訳の ID（detail_id）（64桁の16進数）",
-            "name": "detail_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳出の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）",
+            "name": "expenditure",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "内訳の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "内訳の ID（64桁の16進数）",
+            "name": "detail",
             "in": "path"
           }
         ],
@@ -4496,11 +4542,35 @@
         }
       }
     },
-    "/v1/expenditure-subjects:search": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/subjects:search": {
       "post": {
         "operationId": "search_expenditure_subjects",
         "summary": "歳出の科目（款・項・目）を検索する",
-        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). For comparisons across municipalities or years, filter level to \"moku\" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (name, kan_name, kou_name, moku_name). Rows carry only their own values and the id of their parent (expenditure_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_expenditure, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. \"10\") belongs to no group, so do not include it in \"10.2*\". The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.",
+        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality. For comparisons across municipalities or years, filter level to \"moku\" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (display_name, kan_name, kou_name, moku_name). Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. \"10\") belongs to no group, so do not include it in \"10.2*\". The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "歳出の ID（64桁の16進数）。- ならすべての歳出"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）。- ならすべての歳出",
+            "name": "expenditure",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4612,7 +4682,7 @@
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "kan_code": {
@@ -4847,11 +4917,35 @@
         }
       }
     },
-    "/v1/expenditure-details:search": {
+    "/v1/jurisdictions/{jurisdiction}/expenditures/{expenditure}/details:search": {
       "post": {
         "operationId": "search_expenditure_details",
         "summary": "歳出の内訳（事業・節）を検索する",
-        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division printed at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Narrow by jurisdiction_code when searching names to keep scans small. Rows carry only their own values and the id of their parent (expenditure_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_expenditure, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject_id, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
+        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality; narrow by municipality when searching names to keep scans small. Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division printed at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "歳出の ID（64桁の16進数）。- ならすべての歳出"
+            },
+            "required": true,
+            "description": "歳出の ID（64桁の16進数）。- ならすべての歳出",
+            "name": "expenditure",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4863,11 +4957,6 @@
                   "max": 2025
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
                   "breakdown": {
                     "eq": [
                       "project"
@@ -4878,7 +4967,7 @@
                       1
                     ]
                   },
-                  "name": {
+                  "display_name": {
                     "contains": "子ども"
                   }
                 },
@@ -5003,7 +5092,7 @@
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "department": {
@@ -5198,21 +5287,21 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/evaluations": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations": {
       "get": {
         "operationId": "list_evaluations",
         "summary": "事業評価（自治体×年度）の一覧",
-        "description": "List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Pass evaluation_id to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.",
+        "description": "List the project evaluation years Fudoki covers: one row per municipality and fiscal year of the evaluated projects. parent is required: \"jurisdictions/{jurisdiction_code}\" (six digits; resolve names with list_jurisdictions), or \"jurisdictions/-\" for every municipality; an unknown municipality is NOT_FOUND. Pass an evaluation's name as parent to list_evaluation_sheets, or search sheets across years with search_evaluation_sheets. A municipality with no rows has no evaluation covered.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^(?:\\d{6}|-)$",
-              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
             },
             "required": true,
-            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
-            "name": "jurisdiction_code",
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -5232,10 +5321,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -5335,21 +5424,32 @@
         }
       }
     },
-    "/v1/evaluations/{evaluation_id}": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations/{evaluation}": {
       "get": {
         "operationId": "get_evaluation",
         "summary": "事業評価を取得する",
-        "description": "Return one project evaluation year of a municipality by evaluation_id, with its sources. Use list_evaluation_sheets for its sheets.",
+        "description": "Return one project evaluation year of a municipality by name (jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}), with its sources. Pass the name as parent to list_evaluation_sheets for its sheets.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業評価の ID（list_evaluations の evaluation_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "事業評価の ID（list_evaluations の evaluation_id）（64桁の16進数）",
-            "name": "evaluation_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "事業評価の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "事業評価の ID（64桁の16進数）",
+            "name": "evaluation",
             "in": "path"
           }
         ],
@@ -5427,21 +5527,32 @@
         }
       }
     },
-    "/v1/evaluations/{evaluation_id}/sheets": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations/{evaluation}/sheets": {
       "get": {
         "operationId": "list_evaluation_sheets",
         "summary": "事業評価の評価シートの一覧",
-        "description": "List the evaluation sheets of one project evaluation year, in printed order (paged with page_size and page_token). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
+        "description": "List the evaluation sheets of one project evaluation year (parent = the evaluation name), in printed order (paged with page_size and page_token). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業評価の ID（list_evaluations の evaluation_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "事業評価の ID（list_evaluations の evaluation_id）（64桁の16進数）",
-            "name": "evaluation_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "事業評価の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "事業評価の ID（64桁の16進数）",
+            "name": "evaluation",
             "in": "path"
           },
           {
@@ -5461,10 +5572,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep evaluation_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep evaluation_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -5564,21 +5675,43 @@
         }
       }
     },
-    "/v1/evaluation-sheets/{sheet_id}": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations/{evaluation}/sheets/{sheet}": {
       "get": {
         "operationId": "get_evaluation_sheet",
         "summary": "評価シートを取得する",
-        "description": "Return one evaluation sheet by sheet_id with its indicators and the target and actual value per fiscal year, as printed on the sheet (text, not numbers). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
+        "description": "Return one evaluation sheet by name (jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}) with its indicators and the target and actual value per fiscal year, as printed on the sheet (text, not numbers). Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. ",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "評価シートの ID（sheet_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "評価シートの ID（sheet_id）（64桁の16進数）",
-            "name": "sheet_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "事業評価の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "事業評価の ID（64桁の16進数）",
+            "name": "evaluation",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "評価シートの ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "評価シートの ID（64桁の16進数）",
+            "name": "sheet",
             "in": "path"
           }
         ],
@@ -5656,11 +5789,35 @@
         }
       }
     },
-    "/v1/evaluation-sheets:search": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations/{evaluation}/sheets:search": {
       "post": {
         "operationId": "search_evaluation_sheets",
         "summary": "評価シートを検索する",
-        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. Narrow by jurisdiction_code when searching names. Each sheet carries evaluation_id; its municipality and fiscal year are on the evaluation (get_evaluation), while where can still filter by jurisdiction_code. project_ids on each sheet are the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project (eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject_id and settlement_expenditure_subject_id are the budget and settlement subjects (目) the sheet's printed budget subject matched. where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. parent narrows the search: \"jurisdictions/-/evaluations/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/evaluations/-\" one municipality; narrow by municipality when searching names. Each sheet has a name (jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}) that tells its municipality and evaluation; the fiscal year is on the evaluation (get_evaluation with the parent name), while where can still filter by jurisdiction_code, evaluation_id and fiscal_year. projects on each sheet are the names of the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project id (the last segment of a project name; eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject and settlement_expenditure_subject are the names of the budget and settlement subjects (目) the sheet's printed budget subject matched, and where filters them by id (initial_expenditure_subject_id, settlement_expenditure_subject_id). where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価"
+            },
+            "required": true,
+            "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価",
+            "name": "evaluation",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -5671,12 +5828,7 @@
                   "max": 2024
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
-                  "name": {
+                  "display_name": {
                     "contains": "子ども"
                   }
                 },
@@ -5730,7 +5882,7 @@
                       "page": {
                         "$ref": "#/components/schemas/IntegerCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "account_name": {
@@ -5985,11 +6137,35 @@
         }
       }
     },
-    "/v1/evaluation-sheets:count": {
+    "/v1/jurisdictions/{jurisdiction}/evaluations/{evaluation}/sheets:count": {
       "post": {
         "operationId": "count_evaluation_sheets",
         "summary": "評価シートを方向性の区分ごとに数える",
-        "description": "Count evaluation sheets matching the same fiscal_year and where as search_evaluation_sheets. Rows are grouped by direction_code; each row's outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. Use it for \"how many projects were judged to end or be reviewed\" style questions instead of paging through search results.",
+        "description": "Count evaluation sheets matching the same parent, fiscal_year and where as search_evaluation_sheets. Rows are grouped by direction_code; each row's outlook carries grade A (expand) / B (continue) / C (review) / D (end), so add the size of every row that shares a grade to count a grade (D, for example, spans merge, complete, end and consider_end). A row with a null outlook collects sheets whose direction does not map. Use it for \"how many projects were judged to end or be reviewed\" style questions instead of paging through search results.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価"
+            },
+            "required": true,
+            "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価",
+            "name": "evaluation",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -6000,12 +6176,7 @@
                   "max": 2024
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
-                  "name": {
+                  "display_name": {
                     "contains": "子ども"
                   }
                 }
@@ -6052,7 +6223,7 @@
                       "page": {
                         "$ref": "#/components/schemas/IntegerCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "account_name": {
@@ -6294,11 +6465,11 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/projects": {
+    "/v1/jurisdictions/{jurisdiction}/projects": {
       "get": {
         "operationId": "list_projects",
         "summary": "事業の一覧",
-        "description": "List the projects of one municipality (jurisdiction_code; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "List the projects of one municipality (parent = jurisdictions/{jurisdiction_code}; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
@@ -6308,7 +6479,7 @@
             },
             "required": true,
             "description": "全国地方公共団体コード（6桁）",
-            "name": "jurisdiction_code",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -6328,10 +6499,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -6349,7 +6520,7 @@
                       "items": {
                         "$ref": "#/components/schemas/Project"
                       },
-                      "description": "project_id の順（並びに意味は無い）"
+                      "description": "事業の ID の順（並びに意味は無い）"
                     },
                     "next_page_token": {
                       "type": [
@@ -6431,21 +6602,32 @@
         }
       }
     },
-    "/v1/projects/{project_id}": {
+    "/v1/jurisdictions/{jurisdiction}/projects/{project}": {
       "get": {
         "operationId": "get_project",
         "summary": "事業を取得する",
-        "description": "Return one project by project_id: its latest name, parent, and first and last fiscal year with how certain each is. Use list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [this project_id]. Evaluation sheets: search_evaluation_sheets with where project_id eq [this project_id]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "Return one project by name (jurisdictions/{jurisdiction_code}/projects/{project_id}): its latest name, parent, and first and last fiscal year with how certain each is. Pass the name as parent to list_project_years for its years. Child projects: search_project_years with where parent_project_id eq [the project_id segment]. Evaluation sheets: search_evaluation_sheets with where project_id eq [the project_id segment]. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業の ID（project_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "事業の ID（project_id）（64桁の16進数）",
-            "name": "project_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "事業の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "事業の ID（64桁の16進数）",
+            "name": "project",
             "in": "path"
           }
         ],
@@ -6523,21 +6705,32 @@
         }
       }
     },
-    "/v1/projects/{project_id}/years": {
+    "/v1/jurisdictions/{jurisdiction}/projects/{project}/years": {
       "get": {
         "operationId": "list_project_years",
         "summary": "事業の年度の一覧",
-        "description": "List the fiscal years of one project, in year order. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "List the fiscal years of one project (parent = the project name), in year order. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業の ID（project_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "事業の ID（project_id）（64桁の16進数）",
-            "name": "project_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "事業の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "事業の ID（64桁の16進数）",
+            "name": "project",
             "in": "path"
           },
           {
@@ -6557,10 +6750,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep project_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep project_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -6660,11 +6853,35 @@
         }
       }
     },
-    "/v1/project-years:search": {
+    "/v1/jurisdictions/{jurisdiction}/projects/{project}/years:search": {
       "post": {
         "operationId": "search_project_years",
         "summary": "事業の年度を検索する",
-        "description": "Search project years (one per project and fiscal year) across municipalities. Filter columns are flat: initial.detail_id → initial_expenditure_detail_id, initial.subject_id → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen). where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail_id, subject_id, amount_yen); open it with get_expenditure_detail for its print location and source. A project year carries only its own values and project_id: the municipality is on the project (get_project), and the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with subject_id). Projects nest like the budget book (parent_project_id): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
+        "description": "Search project years (one per project and fiscal year) across municipalities. parent narrows the search: \"jurisdictions/-/projects/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/projects/-\" one municipality, \"jurisdictions/{jurisdiction_code}/projects/{project_id}\" the years of one project. Filter columns are flat and take ids (the last segment of a name): initial.detail → initial_expenditure_detail_id, initial.subject → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen); display_name is the year's project name. where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "事業の ID（64桁の16進数）。- ならすべての事業"
+            },
+            "required": true,
+            "description": "事業の ID（64桁の16進数）。- ならすべての事業",
+            "name": "project",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -6675,12 +6892,7 @@
                   "max": 2026
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
-                  "name": {
+                  "display_name": {
                     "contains": "子ども"
                   }
                 },
@@ -6728,7 +6940,7 @@
                       "jurisdiction_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "account_name": {
@@ -6762,6 +6974,12 @@
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "settlement_expenditure_subject_id": {
+                        "$ref": "#/components/schemas/StringCondition"
+                      },
+                      "initial_expenditure_id": {
+                        "$ref": "#/components/schemas/StringCondition"
+                      },
+                      "settlement_expenditure_id": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "budget_yen": {
@@ -7000,21 +7218,21 @@
         }
       }
     },
-    "/v1/jurisdictions/{jurisdiction_code}/revenues": {
+    "/v1/jurisdictions/{jurisdiction}/revenues": {
       "get": {
         "operationId": "list_revenues",
         "summary": "歳入（資料×会計）の一覧",
-        "description": "List what Fudoki covers for revenue (歳入): one revenue per municipality, fiscal year, document kind and account, with its total and sources. jurisdiction_code is required: the municipality (six digits; resolve names with list_jurisdictions), or \"-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Use list_revenue_subjects with revenue_id to read its kan, kou and moku. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "List what Fudoki covers for revenue (歳入): one revenue per municipality, fiscal year, document kind and account, with its total and sources. parent is required: \"jurisdictions/{jurisdiction_code}\" (six digits; resolve names with list_jurisdictions), or \"jurisdictions/-\" for every municipality; an unknown municipality is NOT_FOUND. Filter further by fiscal_year, document_kind and account_name; all filters are combined with AND. Pages default to 100 (maximum 1000). Each revenue has a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}); pass it as parent to list_revenue_subjects to read its kan, kou and moku. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^(?:\\d{6}|-)$",
-              "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。"
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
             },
             "required": true,
-            "description": "親の自治体の全国地方公共団体コード（6桁）。- ならすべての自治体をまたいで返す。",
-            "name": "jurisdiction_code",
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
             "in": "path"
           },
           {
@@ -7063,10 +7281,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep jurisdiction_code, fiscal_year, document_kind and account_name unchanged."
+              "description": "next_page_token from the previous response. Keep parent, fiscal_year, document_kind and account_name unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep jurisdiction_code, fiscal_year, document_kind and account_name unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, fiscal_year, document_kind and account_name unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -7166,21 +7384,32 @@
         }
       }
     },
-    "/v1/revenues/{revenue_id}": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}": {
       "get": {
         "operationId": "get_revenue",
         "summary": "歳入を取得する",
-        "description": "Return one revenue by revenue_id: its municipality, fiscal year, document kind, account, total and sources.",
+        "description": "Return one revenue by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}): its fiscal year, document kind, account, total and sources. The municipality is the jurisdiction in the name.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（list_revenues の revenue_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "歳入の ID（list_revenues の revenue_id）（64桁の16進数）",
-            "name": "revenue_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳入の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）",
+            "name": "revenue",
             "in": "path"
           }
         ],
@@ -7258,21 +7487,32 @@
         }
       }
     },
-    "/v1/revenues/{revenue_id}/subjects": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/subjects": {
       "get": {
         "operationId": "list_revenue_subjects",
         "summary": "歳入の科目（款・項・目）の一覧",
-        "description": "List the subjects of one revenue: 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject_id for the children of one subject. Kan add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Use list_revenue_details with subject_id for the 節 below a subject.",
+        "description": "List the subjects of one revenue (parent = the revenue name): 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject (a subject name) for the children of one subject. Kan add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Use list_revenue_details with the same parent and subject for the 節 below a subject.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（list_revenues の revenue_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "歳入の ID（list_revenues の revenue_id）（64桁の16進数）",
-            "name": "revenue_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳入の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）",
+            "name": "revenue",
             "in": "path"
           },
           {
@@ -7288,12 +7528,13 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "この科目の子だけを返す"
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "description": "この科目（name）の子だけを返す"
             },
             "required": false,
-            "description": "この科目の子だけを返す",
-            "name": "parent_subject_id",
+            "description": "この科目（name）の子だけを返す",
+            "name": "parent_subject",
             "in": "query"
           },
           {
@@ -7313,10 +7554,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep revenue_id, level and parent_subject_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent, level and parent_subject unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep revenue_id, level and parent_subject_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, level and parent_subject unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -7416,21 +7657,43 @@
         }
       }
     },
-    "/v1/revenue-subjects/{subject_id}": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/subjects/{subject}": {
       "get": {
         "operationId": "get_revenue_subject",
         "summary": "歳入の科目を取得する",
-        "description": "Return one revenue subject (款・項・目) by subject_id, with its revenue_id, parent_subject_id, print location and origin_id.",
+        "description": "Return one revenue subject (款・項・目) by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}), with parent_subject, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（subject_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "科目の ID（subject_id）（64桁の16進数）",
-            "name": "subject_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳入の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）",
+            "name": "revenue",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "科目の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "科目の ID（64桁の16進数）",
+            "name": "subject",
             "in": "path"
           }
         ],
@@ -7508,22 +7771,45 @@
         }
       }
     },
-    "/v1/revenue-subjects/{subject_id}/details": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/details": {
       "get": {
         "operationId": "list_revenue_details",
         "summary": "歳入の内訳（節）の一覧",
-        "description": "List the details printed below one revenue subject: 節 (e.g. 現年課税分・滞納繰越分 under a tax 目) and the lines printed below them, ordered by depth and printed number. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. Details with depth 1 add up to the subject amount (except rows without a printed amount). Never mix depths. Filter parent_detail_id for the children of one detail.",
+        "description": "List the details of one revenue (parent = the revenue name): 節 (e.g. 現年課税分・滞納繰越分 under a tax 目) and the lines printed below them. Filter subject (a subject name) for the details below one subject; rows are ordered by subject, depth and printed number. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. Details with depth 1 add up to the subject amount (except rows without a printed amount). Never mix depths. Filter parent_detail (a detail name) for the children of one detail.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（subject_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "科目の ID（subject_id）（64桁の16進数）",
-            "name": "subject_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳入の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）",
+            "name": "revenue",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "description": "この科目（name）の下の内訳だけを返す"
+            },
+            "required": false,
+            "description": "この科目（name）の下の内訳だけを返す",
+            "name": "subject",
+            "in": "query"
           },
           {
             "schema": {
@@ -7536,12 +7822,13 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "この内訳の子だけを返す"
+              "maxLength": 300,
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+              "description": "この内訳（name）の子だけを返す"
             },
             "required": false,
-            "description": "この内訳の子だけを返す",
-            "name": "parent_detail_id",
+            "description": "この内訳（name）の子だけを返す",
+            "name": "parent_detail",
             "in": "query"
           },
           {
@@ -7561,10 +7848,10 @@
               "type": "string",
               "maxLength": 512,
               "pattern": "^[A-Za-z0-9_-]*$",
-              "description": "next_page_token from the previous response. Keep subject_id, depth and parent_detail_id unchanged."
+              "description": "next_page_token from the previous response. Keep parent, subject, depth and parent_detail unchanged."
             },
             "required": false,
-            "description": "next_page_token from the previous response. Keep subject_id, depth and parent_detail_id unchanged.",
+            "description": "next_page_token from the previous response. Keep parent, subject, depth and parent_detail unchanged.",
             "name": "page_token",
             "in": "query"
           }
@@ -7582,7 +7869,7 @@
                       "items": {
                         "$ref": "#/components/schemas/RevenueDetail"
                       },
-                      "description": "深さ・番号の順"
+                      "description": "科目・深さ・番号の順"
                     },
                     "next_page_token": {
                       "type": [
@@ -7664,21 +7951,43 @@
         }
       }
     },
-    "/v1/revenue-details/{detail_id}": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/details/{detail}": {
       "get": {
         "operationId": "get_revenue_detail",
         "summary": "歳入の内訳を取得する",
-        "description": "Return one revenue detail by detail_id, with the subject_id it sits under, its print location and origin_id.",
+        "description": "Return one revenue detail by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}), with the subject it sits under, its print location and origin_id.",
         "parameters": [
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "内訳の ID（detail_id）（64桁の16進数）"
+              "pattern": "^\\d{6}$",
+              "description": "全国地方公共団体コード（6桁）"
             },
             "required": true,
-            "description": "内訳の ID（detail_id）（64桁の16進数）",
-            "name": "detail_id",
+            "description": "全国地方公共団体コード（6桁）",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "歳入の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）",
+            "name": "revenue",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "内訳の ID（64桁の16進数）"
+            },
+            "required": true,
+            "description": "内訳の ID（64桁の16進数）",
+            "name": "detail",
             "in": "path"
           }
         ],
@@ -7756,11 +8065,35 @@
         }
       }
     },
-    "/v1/revenue-subjects:search": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/subjects:search": {
       "post": {
         "operationId": "search_revenue_subjects",
         "summary": "歳入の科目（款・項・目）を検索する",
-        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. Text filters match printed names (name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Rows carry only their own values and the id of their parent (revenue_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_revenue, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. parent narrows the search: \"jurisdictions/-/revenues/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/revenues/-\" one municipality. Text filters match printed names (display_name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "歳入の ID（64桁の16進数）。- ならすべての歳入"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）。- ならすべての歳入",
+            "name": "revenue",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -7772,11 +8105,6 @@
                   "max": 2026
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
                   "kan_name": {
                     "eq": [
                       "特別区税"
@@ -7879,7 +8207,7 @@
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "kan_code": {
@@ -8105,11 +8433,35 @@
         }
       }
     },
-    "/v1/revenue-details:search": {
+    "/v1/jurisdictions/{jurisdiction}/revenues/{revenue}/details:search": {
       "post": {
         "operationId": "search_revenue_details",
         "summary": "歳入の内訳（節）を検索する",
-        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. Rows carry only their own values and the id of their parent (revenue_id on a subject, subject_id on a detail); read the municipality, fiscal year, document kind and account from get_revenue, and the kan and kou a row belongs to from its parent subjects. where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. parent narrows the search as in search_revenue_subjects. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{6}|-)$",
+              "description": "全国地方公共団体コード（6桁）。- ならすべての自治体"
+            },
+            "required": true,
+            "description": "全国地方公共団体コード（6桁）。- ならすべての自治体",
+            "name": "jurisdiction",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{64}|-)$",
+              "description": "歳入の ID（64桁の16進数）。- ならすべての歳入"
+            },
+            "required": true,
+            "description": "歳入の ID（64桁の16進数）。- ならすべての歳入",
+            "name": "revenue",
+            "in": "path"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -8121,11 +8473,6 @@
                   "max": 2026
                 },
                 "where": {
-                  "jurisdiction_code": {
-                    "eq": [
-                      "131091"
-                    ]
-                  },
                   "kan_name": {
                     "eq": [
                       "特別区税"
@@ -8230,7 +8577,7 @@
                       "code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "name": {
+                      "display_name": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "amount_yen": {

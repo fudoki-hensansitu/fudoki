@@ -27,15 +27,21 @@ const post = (path: string, body: unknown, headers: Record<string, string> = {})
     { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) },
     { DB: db }
   )
-const SEARCH = '/v1/expenditure-subjects:search'
-const DETAIL_SEARCH = '/v1/expenditure-details:search'
-const EXPENDITURE = (expenditureId: string) => `/v1/expenditures/${expenditureId}`
-const SUBJECTS = (expenditureId: string) => `/v1/expenditures/${expenditureId}/subjects`
-const SUBJECT = (subjectId: string) => `/v1/expenditure-subjects/${subjectId}`
-const DETAILS = (subjectId: string) => `/v1/expenditure-subjects/${subjectId}/details`
-const DETAIL = (detailId: string) => `/v1/expenditure-details/${detailId}`
+const J = '132039'
+const SEARCH = '/v1/jurisdictions/-/expenditures/-/subjects:search'
+const DETAIL_SEARCH = '/v1/jurisdictions/-/expenditures/-/details:search'
+const ROOT_OF: Record<string, string> = { [K1]: E, [M1]: E, [M2]: E, [S1]: E, [K1I]: EI, [OLD]: E19 }
+const ROOT = (expenditureId: string) => `jurisdictions/${J}/expenditures/${expenditureId}`
+const SUBJECT_NAME = (subjectId: string, expenditureId = ROOT_OF[subjectId] ?? E) => `${ROOT(expenditureId)}/subjects/${subjectId}`
+const DETAIL_NAME = (detailId: string, expenditureId = ROOT_OF[detailId] ?? E) => `${ROOT(expenditureId)}/details/${detailId}`
+const EXPENDITURE = (expenditureId: string) => `/v1/${ROOT(expenditureId)}`
+const SUBJECTS = (expenditureId: string) => `/v1/${ROOT(expenditureId)}/subjects`
+const SUBJECT = (subjectId: string, expenditureId?: string) => `/v1/${SUBJECT_NAME(subjectId, expenditureId)}`
+const DETAILS = (expenditureId: string) => `/v1/${ROOT(expenditureId)}/details`
+const DETAIL = (detailId: string, expenditureId?: string) => `/v1/${DETAIL_NAME(detailId, expenditureId)}`
 const search = (body: Record<string, unknown>) => post(SEARCH, { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, ...body })
-const ids = (body: { subjects: { subject_id: string }[] }) => body.subjects.map((n) => n.subject_id)
+const last = (name: string) => name.slice(name.lastIndexOf('/') + 1)
+const ids = (body: { subjects: { name: string }[] }) => body.subjects.map((n) => last(n.name))
 const originIds = (body: { origins: { origin_id: string }[] }) => body.origins.map((o) => o.origin_id)
 
 const insertRoot = (s: Database, row: { expenditure_id: string; fiscal_year: number; document_kind: string; total_yen: number; origins: string[] }) => {
@@ -139,9 +145,9 @@ describe('search', () => {
     const body = await res.json()
     expect(ids(body)).toEqual([M1, M2])
     expect(body.subjects[0].is_leaf).toBe(true)
-    expect(body.subjects[0].parent_subject_id).toBe(K1)
+    expect(body.subjects[0].parent_subject).toBe(SUBJECT_NAME(K1))
     expect(body.subjects[0].cofog).toEqual({ status: 'assigned', code: '01.3' })
-    expect(body.subjects[0].expenditure_id).toBe(E)
+    expect(body.subjects[0].name).toBe(SUBJECT_NAME(M1))
     expect(body.next_page_token).toBeNull()
     expect(originIds(body)).toEqual(['o1'])
   })
@@ -149,8 +155,8 @@ describe('search', () => {
   test('document_kind で行を絞り、決算と当初予算は node_key で対応する', async () => {
     const body = await (await post(SEARCH, { document_kind: 'initial', fiscal_year: { min: 2024, max: 2024 } })).json()
     expect(ids(body)).toEqual([K1I])
-    for (const key of ['document_kind', 'jurisdiction_code', 'fiscal_year', 'account_name', 'account_kind', 'amount_phase']) expect(body.subjects[0]).not.toHaveProperty(key)
-    expect(body.subjects[0].expenditure_id).toBe(EI)
+    for (const key of ['document_kind', 'jurisdiction_code', 'expenditure_id', 'subject_id', 'fiscal_year', 'account_name', 'account_kind', 'amount_phase']) expect(body.subjects[0]).not.toHaveProperty(key)
+    expect(body.subjects[0].name).toBe(SUBJECT_NAME(K1I))
     expect(body.subjects[0].node_key).toBe(K1)
     expect(body.subjects[0].amount_yen).toBe(950)
   })
@@ -159,10 +165,23 @@ describe('search', () => {
     const res = await post(DETAIL_SEARCH, { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { breakdown: { eq: ['setsu'] } } })
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body.details.map((d: { detail_id: string }) => d.detail_id)).toEqual([S1])
-    expect(body.details[0].subject_id).toBe(M1)
+    expect(body.details.map((d: { name: string }) => d.name)).toEqual([DETAIL_NAME(S1)])
+    expect(body.details[0].subject).toBe(SUBJECT_NAME(M1))
     expect(body.details[0].breakdown).toEqual({ kind: 'setsu', expenditure_setsu_id: null })
     expect(originIds(body)).toEqual(['o2'])
+  })
+
+  test('path の自治体・歳出で検索を絞り、- はまたぐ。MCP は parent で同じ', async () => {
+    const under = (parent: string, body: Record<string, unknown> = {}) => post(`/v1/${parent}/subjects:search`, { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, ...body })
+    expect(ids(await (await under(ROOT(E))).json())).toEqual([K1, M1, M2])
+    expect(ids(await (await under(`jurisdictions/${J}/expenditures/-`)).json())).toEqual([K1, M1, M2])
+    expect(ids(await (await under(ROOT(E19))).json())).toEqual([])
+    expect(ids(await (await under('jurisdictions/131016/expenditures/-')).json())).toEqual([])
+    expect((await under('jurisdictions/1310/expenditures/-')).status).toBe(400)
+    expect((await under(ROOT(E), { parent: ROOT(E19) })).status).toBe(400)
+    const op = operations.find((o) => o.name === 'search_expenditure_subjects')!
+    const mcp = (await op.run({ db, assembly: testAssemblyDb().db }, op.input.parse({ document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, parent: `jurisdictions/131016/expenditures/-` }) as never)) as { subjects: unknown[] }
+    expect(mcp.subjects).toEqual([])
   })
 
   test('列挙の列に知らない値を渡すと 0 件ではなく 400 で正しいコードを返す', async () => {
@@ -179,9 +198,9 @@ describe('search', () => {
   test('GLOB の特殊文字は escape される', async () => {
     insertSubject(sqlite, { expenditure_id: E, subject_id: id('f1'), name: 'a*b[c]?', cofog_status: 'unclassifiable', origin_id: 'o1' })
     insertSubject(sqlite, { expenditure_id: E, subject_id: id('f2'), name: 'axb', cofog_status: 'unclassifiable', origin_id: 'o1' })
-    const body = await (await search({ where: { name: { prefix: 'a*b' } } })).json()
+    const body = await (await search({ where: { display_name: { prefix: 'a*b' } } })).json()
     expect(ids(body)).toEqual([id('f1')])
-    expect(ids(await (await search({ where: { name: { contains: '[c]?' } } })).json())).toEqual([id('f1')])
+    expect(ids(await (await search({ where: { display_name: { contains: '[c]?' } } })).json())).toEqual([id('f1')])
   })
 
   test('ページングは order_by の末尾に subject_id を足して順序を決める', async () => {
@@ -218,16 +237,18 @@ describe('search', () => {
     ['where の未知の列', { where: { row_hash: { eq: ['x'] } } }],
     ['where の fiscal_year', { where: { fiscal_year: { min: 1 } } }],
     ['where の document_kind', { where: { document_kind: { eq: ['initial'] } } }],
-    ['条件のキーが空', { where: { name: {} } }],
-    ['条件の未知のキー', { where: { name: { like: 'x' } } }],
+    ['条件のキーが空', { where: { display_name: {} } }],
+    ['条件の未知のキー', { where: { display_name: { like: 'x' } } }],
     ['型違いの条件', { where: { amount_yen: { prefix: 'x' } } }],
-    ['eq が空', { where: { name: { eq: [] } } }],
-    ['eq が 101 個', { where: { name: { eq: Array.from({ length: 101 }, (_, i) => String(i)) } } }],
-    ['文字列が 201 文字', { where: { name: { prefix: 'a'.repeat(201) } } }],
-    ['bind が多すぎる', { where: { name: { eq: Array.from({ length: 50 }, (_, i) => `a${i}`) }, code: { eq: Array.from({ length: 41 }, (_, i) => `b${i}`) } } }],
+    ['eq が空', { where: { display_name: { eq: [] } } }],
+    ['eq が 101 個', { where: { display_name: { eq: Array.from({ length: 101 }, (_, i) => String(i)) } } }],
+    ['文字列が 201 文字', { where: { display_name: { prefix: 'a'.repeat(201) } } }],
+    ['bind が多すぎる', { where: { display_name: { eq: Array.from({ length: 50 }, (_, i) => `a${i}`) }, code: { eq: Array.from({ length: 41 }, (_, i) => `b${i}`) } } }],
     ['order_by が許可列でない', { order_by: [{ column: 'row_hash' }] }],
-    ['order_by が 6 個', { order_by: Array.from({ length: 6 }, () => ({ column: 'name' })) }],
-    ['order_by が同じ列', { order_by: [{ column: 'name' }, { column: 'name', desc: true }] }],
+    ['order_by が 6 個', { order_by: Array.from({ length: 6 }, () => ({ column: 'display_name' })) }],
+    ['order_by が同じ列', { order_by: [{ column: 'display_name' }, { column: 'display_name', desc: true }] }],
+    ['parent の形が違う', { parent: 'jurisdictions/132039' }],
+    ['parent の自治体が - でも数字でもない', { parent: 'jurisdictions/x/expenditures/-' }],
     ['page_size が 0', { page_size: 0 }],
     ['page_size が小数', { page_size: 1.5 }],
     ['filter 文字列は受けない', { filter: 'document_kind = "settlement"' }],
@@ -259,8 +280,8 @@ describe('search', () => {
 
   test('bind がちょうど上限なら通る', async () => {
     const eq = Array.from({ length: 88 }, (_, i) => `n${i}`)
-    expect((await search({ where: { name: { eq } } })).status).toBe(200)
-    expect((await search({ where: { name: { eq: [...eq, 'x'] } } })).status).toBe(400)
+    expect((await search({ where: { display_name: { eq } } })).status).toBe(200)
+    expect((await search({ where: { display_name: { eq: [...eq, 'x'] } } })).status).toBe(400)
   })
 
   test('JSON でない body・大きすぎる body', async () => {
@@ -272,7 +293,7 @@ describe('search', () => {
   })
 
   test('SQL インジェクションの値は bind される', async () => {
-    const body = await (await search({ where: { name: { eq: [`x' OR 1=1 --`], prefix: `"; DROP TABLE control; --` } } })).json()
+    const body = await (await search({ where: { display_name: { eq: [`x' OR 1=1 --`], prefix: `"; DROP TABLE control; --` } } })).json()
     expect(body.subjects).toEqual([])
     expect(sqlite.query('SELECT count(*) AS n FROM control').get()).toEqual({ n: 1 })
   })
@@ -284,16 +305,16 @@ describe('get と list', () => {
     const res = await get(EXPENDITURE(E))
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body.expenditure_id).toBe(E)
+    expect(body.name).toBe(ROOT(E))
     expect(body.document_kind).toBe('settlement')
     expect(body.total_yen).toBe(900)
     expect(originIds(body)).toEqual(['o1', 'o2'])
-    expect(Object.keys(body).sort()).toEqual(['account_kind', 'account_name', 'document_kind', 'expenditure_id', 'fiscal_year', 'jurisdiction_code', 'origins', 'total_yen'])
+    expect(Object.keys(body).sort()).toEqual(['account_kind', 'account_name', 'document_kind', 'fiscal_year', 'name', 'origins', 'total_yen'])
   })
 
   test('list_expenditures は資料区分と年度で絞る', async () => {
     const body = await (await get('/v1/jurisdictions/-/expenditures?fiscal_year=2024&document_kind=initial')).json()
-    expect(body.expenditures.map((e: { expenditure_id: string }) => e.expenditure_id)).toEqual([EI])
+    expect(body.expenditures.map((e: { name: string }) => e.name)).toEqual([ROOT(EI)])
     expect(body.next_page_token).toBeNull()
   })
 
@@ -301,10 +322,9 @@ describe('get と list', () => {
     const res = await get(SUBJECT(K1))
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body.subject_id).toBe(K1)
+    expect(body.name).toBe(SUBJECT_NAME(K1))
     expect(body.level).toBe('kan')
-    expect(body.parent_subject_id).toBeNull()
-    expect(body.expenditure_id).toBe(E)
+    expect(body.parent_subject).toBeNull()
     expect(body.origin_id).toBe('o1')
     expect(body.is_leaf).toBe(false)
     for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'amount_phase', 'cofog', 'kan']) expect(body).not.toHaveProperty(key)
@@ -313,15 +333,14 @@ describe('get と list', () => {
   test('目は親の科目の ID と COFOG を持ち、款・項の印字は写さない', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.level).toBe('moku')
-    expect(body.parent_subject_id).toBe(K1)
-    expect(body.expenditure_id).toBe(E)
-    for (const key of ['kan', 'kou', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind']) expect(body).not.toHaveProperty(key)
+    expect(body.parent_subject).toBe(SUBJECT_NAME(K1))
+    for (const key of ['kan', 'kou', 'jurisdiction_code', 'expenditure_id', 'parent_subject_id', 'fiscal_year', 'document_kind', 'account_name', 'account_kind']) expect(body).not.toHaveProperty(key)
     expect(body.cofog).toEqual({ status: 'assigned', code: '01.3' })
     expect((await (await get(SUBJECT(OLD))).json()).cofog).toEqual({ status: 'out_of_scope' })
   })
 
-  test('子の科目は親の下の list で、level と parent_subject_id で絞る', async () => {
-    const children = await (await get(`${SUBJECTS(E)}?parent_subject_id=${K1}`)).json()
+  test('子の科目は親の下の list で、level と parent_subject で絞る', async () => {
+    const children = await (await get(`${SUBJECTS(E)}?parent_subject=${encodeURIComponent(SUBJECT_NAME(K1))}`)).json()
     expect(ids(children)).toEqual([M1, M2])
     expect(children.next_page_token).toBeNull()
     expect(ids(await (await get(`${SUBJECTS(E)}?level=kan`)).json())).toEqual([K1])
@@ -332,26 +351,31 @@ describe('get と list', () => {
     expect((await get(`${SUBJECTS(E)}?level=kan&page_size=1&page_token=${paged.next_page_token}`)).status).toBe(400)
   })
 
-  test('内訳は科目の下の list で返し、款の list に目の内訳を含めない', async () => {
-    const body = await (await get(DETAILS(M1))).json()
-    expect(body.details.map((d: { detail_id: string; breakdown: { kind: string } }) => [d.breakdown.kind, d.detail_id])).toEqual([['setsu', S1]])
+  test('内訳は歳出の下の list で返し、subject で科目の下に絞る。款で絞ると目の内訳を含めない', async () => {
+    const under = (subjectId: string, query = '') => get(`${DETAILS(E)}?subject=${encodeURIComponent(SUBJECT_NAME(subjectId))}${query}`)
+    const body = await (await under(M1)).json()
+    expect(body.details.map((d: { name: string; breakdown: { kind: string } }) => [d.breakdown.kind, d.name])).toEqual([['setsu', DETAIL_NAME(S1)]])
     expect(body.next_page_token).toBeNull()
-    expect((await (await get(DETAILS(K1))).json()).details).toEqual([])
-    expect((await (await get(`${DETAILS(M1)}?breakdown=project`)).json()).details).toEqual([])
-    expect((await (await get(`${DETAILS(M1)}?depth=2`)).json()).details).toEqual([])
+    expect((await (await get(DETAILS(E))).json()).details.map((d: { name: string }) => d.name)).toEqual([DETAIL_NAME(S1)])
+    expect((await (await under(K1)).json()).details).toEqual([])
+    expect((await (await under(M1, '&breakdown=project')).json()).details).toEqual([])
+    expect((await (await under(M1, '&depth=2')).json()).details).toEqual([])
+    const elsewhere = await get(`${DETAILS(EI)}?subject=${encodeURIComponent(SUBJECT_NAME(M1))}`)
+    expect(elsewhere.status).toBe(400)
+    expect((await elsewhere.json()).error.details.field).toBe('subject')
   })
 
-  test('get_expenditure_detail は内訳だけを返し、親は subject_id で指す', async () => {
+  test('get_expenditure_detail は内訳だけを返し、科目は subject の name で指す', async () => {
     const res = await get(DETAIL(S1))
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body.detail_id).toBe(S1)
-    expect(body.subject_id).toBe(M1)
+    expect(body.name).toBe(DETAIL_NAME(S1))
+    expect(body.subject).toBe(SUBJECT_NAME(M1))
     expect(body.depth).toBe(1)
-    expect(body.parent_detail_id).toBeNull()
+    expect(body.parent_detail).toBeNull()
     expect(body.is_subject_remainder).toBe(false)
     expect(body.origin_id).toBe('o2')
-    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(body).not.toHaveProperty(key)
+    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'expenditure_id', 'detail_id', 'subject_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(body).not.toHaveProperty(key)
   })
 
   test('印字の位置は format で分け、PDF は名前・金額の頁と枠、CSV は行番号を返す', async () => {
@@ -368,9 +392,10 @@ describe('get と list', () => {
     expect((await (await get(SUBJECT(M1))).json()).location).toEqual({ format: 'csv', name: { line: 7 }, amount: { line: 8 } })
   })
 
-  test('資料区分ごとに別の ID、無ければ 404、不正な ID は 400', async () => {
+  test('資料区分ごとに別の ID、無ければ 404、親の違う name も 404、不正な ID は 400', async () => {
     expect((await (await get(SUBJECT(K1I))).json()).amount_yen).toBe(950)
-    for (const path of [EXPENDITURE(id('ff')), SUBJECTS(id('ff')), SUBJECT(id('ff')), DETAILS(id('ff')), DETAIL(id('ff'))]) {
+    const wrongJurisdiction = `/v1/jurisdictions/131016/expenditures/${E}`
+    for (const path of [EXPENDITURE(id('ff')), SUBJECTS(id('ff')), SUBJECT(id('ff')), DETAILS(id('ff')), DETAIL(id('ff')), SUBJECT(K1, EI), DETAIL(S1, EI), wrongJurisdiction, `${wrongJurisdiction}/subjects/${K1}`]) {
       const missing = await get(path)
       expect(missing.status, path).toBe(404)
       expect((await missing.json()).error.code).toBe('NOT_FOUND')
@@ -382,8 +407,9 @@ describe('get と list', () => {
         expect((await res.json()).error.code).toBe('INVALID_ARGUMENT')
       }
     }
-    expect((await get(`${SUBJECTS(E)}?parent_subject_id=k1`)).status).toBe(400)
-    expect((await get(`${DETAILS(M1)}?parent_detail_id=k1`)).status).toBe(400)
+    expect((await get(`/v1/jurisdictions/13203/expenditures/${E}`)).status).toBe(400)
+    expect((await get(`${SUBJECTS(E)}?parent_subject=k1`)).status).toBe(400)
+    expect((await get(`${DETAILS(E)}?parent_detail=k1`)).status).toBe(400)
   })
 })
 
@@ -457,17 +483,17 @@ describe('MCP', () => {
     const failed = bad.body.error !== undefined || bad.body.result.isError === true
     expect(failed).toBe(true)
     for (const [name, args] of [
-      ['get_expenditure', { expenditure_id: id('ff') }],
-      ['get_expenditure_subject', { subject_id: id('ff') }],
-      ['get_expenditure_detail', { detail_id: id('ff') }],
-      ['list_expenditure_subjects', { expenditure_id: id('ff') }],
-      ['list_expenditure_details', { subject_id: id('ff') }],
+      ['get_expenditure', { name: ROOT(id('ff')) }],
+      ['get_expenditure_subject', { name: SUBJECT_NAME(id('ff')) }],
+      ['get_expenditure_detail', { name: DETAIL_NAME(id('ff')) }],
+      ['list_expenditure_subjects', { parent: ROOT(id('ff')) }],
+      ['list_expenditure_details', { parent: ROOT(id('ff')) }],
     ] as const) {
       const missing = await call(name, args)
       expect(missing.body.result.isError, name).toBe(true)
       expect(JSON.parse(missing.body.result.content[0].text).error.code).toBe('NOT_FOUND')
     }
-    const malformed = await call('get_expenditure_subject', { subject_id: 'k1' })
+    const malformed = await call('get_expenditure_subject', { name: 'k1' })
     expect(malformed.body.error !== undefined || malformed.body.result.isError === true).toBe(true)
   })
 
@@ -560,8 +586,8 @@ describe('REST の入口の検査', () => {
 
   test.each([
     ['最上位', '{"__proto__":{"a":1},"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024}}'],
-    ['where の中', '{"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024},"where":{"name":{"__proto__":1}}}'],
-    ['配列の中', '{"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024},"where":{"name":{"eq":[{"__proto__":1}]}}}'],
+    ['where の中', '{"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024},"where":{"display_name":{"__proto__":1}}}'],
+    ['配列の中', '{"document_kind":"settlement","fiscal_year":{"min":2024,"max":2024},"where":{"display_name":{"eq":[{"__proto__":1}]}}}'],
   ])('__proto__ は %s でも 400', async (_, body) => {
     const res = await post(SEARCH, body)
     expect(res.status).toBe(400)
@@ -579,7 +605,7 @@ describe('REST の入口の検査', () => {
   })
 
   test('List の query と path は strict', async () => {
-    for (const list of [SUBJECTS(E), DETAILS(M1), '/v1/jurisdictions/-/expenditures']) {
+    for (const list of [SUBJECTS(E), DETAILS(E), '/v1/jurisdictions/-/expenditures']) {
       expect((await get(`${list}?foo=1`)).status, list).toBe(400)
       expect((await get(`${list}?page_size=abc`)).status, list).toBe(400)
       expect((await get(`${list}?page_size=0`)).status, list).toBe(400)
@@ -588,10 +614,10 @@ describe('REST の入口の検査', () => {
       expect((await get(`${list}?page_token=!!`)).status, list).toBe(400)
     }
     expect((await get(`${SUBJECTS(E)}?level=目`)).status).toBe(400)
-    expect((await get(`${DETAILS(M1)}?breakdown=事業`)).status).toBe(400)
-    expect((await get(`${DETAILS(M1)}?depth=abc`)).status).toBe(400)
-    expect((await get(`${DETAILS(M1)}?depth=0`)).status).toBe(400)
-    expect((await get(`${DETAILS(M1)}?depth=1.5`)).status).toBe(400)
+    expect((await get(`${DETAILS(E)}?breakdown=事業`)).status).toBe(400)
+    expect((await get(`${DETAILS(E)}?depth=abc`)).status).toBe(400)
+    expect((await get(`${DETAILS(E)}?depth=0`)).status).toBe(400)
+    expect((await get(`${DETAILS(E)}?depth=1.5`)).status).toBe(400)
     expect((await get(`/v1/jurisdictions/-/expenditures?fiscal_year=1e20`)).status).toBe(400)
   })
 
@@ -607,11 +633,11 @@ describe('応答のヘッダー', () => {
       await get(SUBJECT('k1')),
       await get(EXPENDITURE(E)),
       await get(SUBJECTS(E)),
-      await get(DETAILS(M1)),
+      await get(DETAILS(E)),
       await get(DETAIL(S1)),
       await get('/nope'),
       await search({}),
-      await search({ where: { name: {} } }),
+      await search({ where: { display_name: {} } }),
       await post(SEARCH, '{bad'),
       await mcp(toolCall(valid)),
       await mcp('{bad'),
@@ -624,20 +650,20 @@ describe('応答のヘッダー', () => {
 describe('入力の文字と位置', () => {
   test('NUL を含む制御文字は文字列入力で 400', async () => {
     for (const bad of ['a\u0000b', 'a\u001fb', 'a\u007fb', '\u0000']) {
-      for (const where of [{ name: { eq: [bad] } }, { name: { not_eq: [bad] } }, { name: { prefix: bad } }, { name: { suffix: bad } }, { name: { contains: bad } }]) {
+      for (const where of [{ display_name: { eq: [bad] } }, { display_name: { not_eq: [bad] } }, { display_name: { prefix: bad } }, { display_name: { suffix: bad } }, { display_name: { contains: bad } }]) {
         const res = await search({ where })
         expect(res.status, JSON.stringify(where)).toBe(400)
       }
     }
-    expect((await search({ where: { name: { eq: ['タブ\u0009'] } } })).status).toBe(400)
-    expect((await search({ where: { name: { eq: ['通常 の 文字'] } } })).status).toBe(200)
+    expect((await search({ where: { display_name: { eq: ['タブ\u0009'] } } })).status).toBe(400)
+    expect((await search({ where: { display_name: { eq: ['通常 の 文字'] } } })).status).toBe(200)
   })
 
   test('GLOB のパターンが 50 バイトを超えると 400', async () => {
-    const res = await search({ where: { name: { prefix: 'a'.repeat(50) } } })
+    const res = await search({ where: { display_name: { prefix: 'a'.repeat(50) } } })
     expect(res.status).toBe(400)
     expect((await res.json()).error.message).toContain('50 バイト')
-    expect((await search({ where: { name: { prefix: 'a'.repeat(49) } } })).status).toBe(200)
+    expect((await search({ where: { display_name: { prefix: 'a'.repeat(49) } } })).status).toBe(200)
   })
 
   test('page_token の位置は 100,000 まで', async () => {
@@ -669,7 +695,7 @@ describe('行と出典は1つの往復で読む', () => {
     expect(await reads(SUBJECT(K1))).toEqual({ prepared: 1, batches: [] })
     expect(await reads(DETAIL(S1))).toEqual({ prepared: 1, batches: [] })
     expect(await reads(SUBJECTS(E))).toEqual({ prepared: 2, batches: [2] })
-    expect(await reads(DETAILS(M1))).toEqual({ prepared: 2, batches: [2] })
+    expect(await reads(DETAILS(E))).toEqual({ prepared: 2, batches: [2] })
   })
 })
 
@@ -773,20 +799,22 @@ describe('operation の応答は output の schema に合う', () => {
   const calls = (document_kind: 'settlement' | 'initial'): [string, Record<string, unknown>][] => {
     const { R, P, Q, C, D, D2 } = IDS[document_kind]
     return [
-      ['list_expenditures', { jurisdiction_code: '-', fiscal_year: 2023, document_kind }],
-      ['get_expenditure', { expenditure_id: R }],
-      ['list_expenditure_subjects', { expenditure_id: R }],
-      ['list_expenditure_subjects', { expenditure_id: R, page_size: 1 }],
-      ['get_expenditure_subject', { subject_id: P }],
-      ['get_expenditure_subject', { subject_id: Q }],
-      ['get_expenditure_subject', { subject_id: C }],
-      ['list_expenditure_details', { subject_id: C }],
-      ['list_expenditure_details', { subject_id: P }],
-      ['get_expenditure_detail', { detail_id: D }],
-      ['get_expenditure_detail', { detail_id: D2 }],
+      ['list_expenditures', { parent: 'jurisdictions/-', fiscal_year: 2023, document_kind }],
+      ['get_expenditure', { name: ROOT(R) }],
+      ['list_expenditure_subjects', { parent: ROOT(R) }],
+      ['list_expenditure_subjects', { parent: ROOT(R), page_size: 1 }],
+      ['get_expenditure_subject', { name: SUBJECT_NAME(P, R) }],
+      ['get_expenditure_subject', { name: SUBJECT_NAME(Q, R) }],
+      ['get_expenditure_subject', { name: SUBJECT_NAME(C, R) }],
+      ['list_expenditure_details', { parent: ROOT(R), subject: SUBJECT_NAME(C, R) }],
+      ['list_expenditure_details', { parent: ROOT(R), subject: SUBJECT_NAME(P, R) }],
+      ['list_expenditure_details', { parent: ROOT(R) }],
+      ['get_expenditure_detail', { name: DETAIL_NAME(D, R) }],
+      ['get_expenditure_detail', { name: DETAIL_NAME(D2, R) }],
+      ['search_expenditure_details', { parent: ROOT(R), document_kind, fiscal_year: year }],
       ['search_expenditure_subjects', { document_kind, fiscal_year: year }],
       ['search_expenditure_subjects', { document_kind, fiscal_year: year, page_size: 1 }],
-      ['search_expenditure_subjects', { document_kind, fiscal_year: year, where: { name: { eq: ['存在しない'] } } }],
+      ['search_expenditure_subjects', { document_kind, fiscal_year: year, where: { display_name: { eq: ['存在しない'] } } }],
       ['search_expenditure_details', { document_kind, fiscal_year: year }],
     ]
   }
@@ -807,7 +835,8 @@ describe('operation の応答は output の schema に合う', () => {
       expect(subjects.subjects.map((s) => s.level).sort()).toEqual(['kan', 'kou', 'moku'])
       expect(subjects.subjects[0]!.location.format).toBe(document_kind === 'settlement' ? 'pdf' : 'csv')
       expect(subjects.origins).toHaveLength(1)
-      const details = (await run('list_expenditure_details', { subject_id: IDS[document_kind].C })) as { details: { depth: number }[] }
+      const { R, C } = IDS[document_kind]
+      const details = (await run('list_expenditure_details', { parent: ROOT(R), subject: SUBJECT_NAME(C, R) })) as { details: { depth: number }[] }
       expect(details.details.map((d) => d.depth)).toEqual([1, 2])
       const paged = (await run('search_expenditure_subjects', { document_kind, fiscal_year: year, page_size: 1 })) as { next_page_token: string | null }
       expect(paged.next_page_token).toBeString()
@@ -834,29 +863,30 @@ describe('operation の応答は output の schema に合う', () => {
       return (value: unknown) => validator({ result: value }).valid
     }
     const subject = wrapped('get_expenditure_subject')
-    const kan = (await call('get_expenditure_subject', { subject_id: IDS.settlement.P })).result
-    const moku = (await call('get_expenditure_subject', { subject_id: IDS.settlement.C })).result
+    const kan = (await call('get_expenditure_subject', { name: SUBJECT_NAME(IDS.settlement.P, IDS.settlement.R) })).result
+    const moku = (await call('get_expenditure_subject', { name: SUBJECT_NAME(IDS.settlement.C, IDS.settlement.R) })).result
     expect(kan.level).toBe('kan')
     expect(subject(kan)).toBe(true)
     expect(subject({ ...kan, extra: 1 })).toBe(false)
     expect(subject({ ...kan, level: '節' })).toBe(false)
     expect(subject({ ...kan, level: 'moku' })).toBe(false)
-    expect(subject({ ...kan, parent_subject_id: IDS.settlement.P })).toBe(false)
+    expect(subject({ ...kan, parent_subject: SUBJECT_NAME(IDS.settlement.P, IDS.settlement.R) })).toBe(false)
+    expect(subject({ ...kan, name: 'jurisdictions/132039/expenditures/x/subjects/y' })).toBe(false)
     expect(subject({ ...moku, cofog: { status: 'unclassifiable', code: '01.1' } })).toBe(false)
     expect(subject({ ...moku, cofog: { status: 'assigned' } })).toBe(false)
     const detail = wrapped('get_expenditure_detail')
-    const d1 = (await call('get_expenditure_detail', { detail_id: IDS.settlement.D })).result
-    const d2 = (await call('get_expenditure_detail', { detail_id: IDS.settlement.D2 })).result
+    const d1 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D, IDS.settlement.R) })).result
+    const d2 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D2, IDS.settlement.R) })).result
     expect([d1.depth, d2.depth]).toEqual([1, 2])
     expect(detail(d1)).toBe(true)
     expect(detail(d2)).toBe(true)
     expect(detail({ ...d1, extra: 1 })).toBe(false)
-    expect(detail({ ...d1, parent_detail_id: IDS.settlement.D })).toBe(false)
-    expect(detail({ ...d2, parent_detail_id: null })).toBe(false)
+    expect(detail({ ...d1, parent_detail: DETAIL_NAME(IDS.settlement.D, IDS.settlement.R) })).toBe(false)
+    expect(detail({ ...d2, parent_detail: null })).toBe(false)
     expect(detail({ ...d2, breakdown: { kind: 'project', expenditure_setsu_id: null } })).toBe(false)
     expect(detail({ ...d1, location: { format: 'csv', name: { page: 1, box: null }, amount: { line: 1 } } })).toBe(false)
     const expenditure = validators.getValidator(schemaOf('get_expenditure'))
-    const root = await call('get_expenditure', { expenditure_id: IDS.settlement.R })
+    const root = await call('get_expenditure', { name: ROOT(IDS.settlement.R) })
     expect(expenditure(root).valid).toBe(true)
     expect(expenditure({ ...root, extra: 1 }).valid).toBe(false)
   })

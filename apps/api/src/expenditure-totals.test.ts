@@ -39,14 +39,15 @@ describe('歳出の根の額（list_expenditures）', () => {
     insertSubject(sqlite, { subject_id: hexId('m2'), parent_subject_id: hexId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '総務管理費', amount_yen: 50_000 })
     const o1 = { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64), format: 'pdf' }
     const v = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement' }
-    const { expenditures = [] } = await call('list_expenditures', v)
-    const id = (account: string) => hexId(v.jurisdiction_code, v.fiscal_year, v.document_kind, account)
+    const { expenditures = [] } = await call('list_expenditures', { parent: `jurisdictions/${v.jurisdiction_code}`, fiscal_year: v.fiscal_year, document_kind: v.document_kind })
+    const name = (account: string) => `jurisdictions/${v.jurisdiction_code}/expenditures/${hexId(v.jurisdiction_code, v.fiscal_year, v.document_kind, account)}`
+    const { fiscal_year, document_kind } = v
     expect(expenditures).toEqual([
-      { expenditure_id: id('一般会計'), ...v, account_name: '一般会計', account_kind: '一般会計', total_yen: 70_000, origins: [o1] },
-      { expenditure_id: id('国民健康保険事業会計'), ...v, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', total_yen: 0, origins: [o1] },
+      { name: name('一般会計'), fiscal_year, document_kind, account_name: '一般会計', account_kind: '一般会計', total_yen: 70_000, origins: [o1] },
+      { name: name('国民健康保険事業会計'), fiscal_year, document_kind, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', total_yen: 0, origins: [o1] },
     ])
-    const { subjects = [] } = await call('list_expenditure_subjects', { expenditure_id: id('一般会計'), level: 'kan' })
-    expect(subjects.map((s) => [s.code, s.name, s.amount_yen])).toEqual([['1', '議会費', 20_000], ['2', '総務費', 50_000]])
+    const { subjects = [] } = await call('list_expenditure_subjects', { parent: name('一般会計'), level: 'kan' })
+    expect(subjects.map((s) => [s.code, s.display_name, s.amount_yen])).toEqual([['1', '議会費', 20_000], ['2', '総務費', 50_000]])
     expect(subjects.reduce((sum, s) => sum + (s.amount_yen as number), 0)).toBe(expenditures[0]!.total_yen as number)
   })
 })

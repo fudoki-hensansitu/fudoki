@@ -59,8 +59,10 @@ function describeColumn(schema: z.ZodType): { type: string; nullable: boolean; v
 
 test('自治体の schema と表の列', () => {
   const shape = shapeOf((shapeOf(JurisdictionList).jurisdictions as unknown as z.ZodArray).element as z.ZodType)
+  expect(shape.name).toBeDefined()
   for (const c of columnsOfTable('jurisdiction')) {
-    const got = describeColumn(shape[c.name]!)
+    if (c.name === 'jurisdiction_code') continue
+    const got = describeColumn(shape[c.name === 'name' ? 'display_name' : c.name]!)
     expect({ column: c.name, ...got }).toEqual({
       column: c.name,
       type: c.type,
@@ -77,8 +79,9 @@ describe('会議録の行の schema と表の列', () => {
     ['assembly_member', shapeOf(MemberRow)],
   ] as const)('%s', (table, shape) => {
     const columns = columnsOfTable(table)
-    for (const [name, schema] of Object.entries(shape)) {
-      if (name === 'member_id') continue
+    for (const [field, schema] of Object.entries(shape)) {
+      if (field === 'name') continue
+      const name = field === 'display_name' ? 'name' : field
       const c = columns.find((x) => x.name === name)
       expect(c, `${table}.${name}`).toBeDefined()
       const got = describeColumn(schema)

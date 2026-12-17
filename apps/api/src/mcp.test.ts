@@ -72,17 +72,19 @@ describe('公開の MCP の tool', () => {
     expect(search.isError).toBeUndefined()
     const text = JSON.parse(search.content[0].text)
     expect(text).toEqual(search.structuredContent)
-    expect(text.subjects[0]).toMatchObject({ name: '総務費', amount_yen: 123456, origin_id: 'o1' })
+    expect(text.subjects[0]).toMatchObject({ display_name: '総務費', amount_yen: 123456, origin_id: 'o1' })
     expect(text.origins).toContainEqual(expect.objectContaining({ title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'a'.repeat(64) }))
-    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { subject_id: subjectId } })).result
+    const name = `jurisdictions/132039/expenditures/${hexId('132039', 2024, 'settlement', '一般会計')}/subjects/${subjectId}`
+    expect(text.subjects[0].name).toBe(name)
+    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { name } })).result
     expect(one.isError).toBeUndefined()
-    expect(JSON.parse(one.content[0].text)).toMatchObject({ subject_id: subjectId, name: '総務費', amount_yen: 123456, origin_id: 'o1' })
+    expect(JSON.parse(one.content[0].text)).toMatchObject({ name, display_name: '総務費', amount_yen: 123456, origin_id: 'o1' })
   })
 
   test('項の無い款も get_expenditure_subject の出力の型を通る（取り込みで項が無い款がある）', async () => {
     const subjectId = hexId('leaf-kan')
     insertSubject(sqlite, { subject_id: subjectId, name: '消防費', level: 'kan', amount_yen: 100, origin_id: 'o1' })
-    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { subject_id: subjectId } })).result
+    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { name: `jurisdictions/132039/expenditures/${hexId('132039', 2024, 'settlement', '一般会計')}/subjects/${subjectId}` } })).result
     expect(one.isError).toBeUndefined()
     expect(JSON.parse(one.content[0].text)).toMatchObject({ level: 'kan', is_leaf: true })
   })
