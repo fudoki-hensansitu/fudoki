@@ -8,6 +8,8 @@
     "build:brand": "uv run --no-project --exclude-newer 2026-09-26 --with fonttools==4.66.0 --with brotli==1.2.0 python brand/build.py",
     "deploy": "bun run build && cf deploy --prebuilt",
     "zaraz": "bun scripts/zaraz.ts",
+    "access": "bun scripts/access.ts",
+    "preview:access": "fnox exec --if-missing error -- bun scripts/preview-access.ts",
     "preview": "CLOUDFLARE_PREVIEW_BUILD=true bun run build && cf previews deploy --prebuilt",
     "dev": "NODE_USE_ENV_PROXY=1 vite dev",
     "fetch:boundaries": "uv run python map/build.py",
