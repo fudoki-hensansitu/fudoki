@@ -33,14 +33,21 @@ const CHILDREN: Record<string, Record<string, Row[]>> = {
   [id(11)]: { 節: [node({ node_id: id(30), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '扶助費', amount_yen: 250, fiscal_year: 2025 }), node({ node_id: id(31), parent_node_id: id(11), axis: '節', is_subject: false, node_kind: '節', name: '委託料', amount_yen: 50, fiscal_year: 2025 })] },
 }
 
-const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, subject_id: node_id, parent_subject_id: parent_node_id, level: ({ 款: 'kan', 項: 'kou', 目: 'moku' } as Record<string, string>)[String(node_kind)] ?? node_kind })
-const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : 'other', depth: 1 })
+const expenditureId = (code: unknown, fy: unknown, kind: unknown) => `${code}${fy}${kind === 'settlement' ? 1 : 0}`.padStart(64, '0')
+const expenditureOf = (r: Row) => `jurisdictions/${r.jurisdiction_code}/expenditures/${expenditureId(r.jurisdiction_code, r.fiscal_year, r.document_kind)}`
+const toSubject = ({ node_id, parent_node_id, node_kind, axis: _, is_subject: __, ...rest }: Row) => ({ ...rest, expenditure_id: expenditureId(rest.jurisdiction_code, rest.fiscal_year, rest.document_kind), subject_id: node_id, parent_subject_id: parent_node_id, level: ({ 款: 'kan', 項: 'kou', 目: 'moku' } as Record<string, string>)[String(node_kind)] ?? node_kind })
+const toDetail = ({ node_id, parent_node_id, axis, is_subject: _, ...rest }: Row) => ({ ...rest, expenditure_id: expenditureId(rest.jurisdiction_code, rest.fiscal_year, rest.document_kind), detail_id: node_id, parent_detail_id: null, subject_id: parent_node_id, breakdown: axis === '備考' ? 'project' : axis === '節' ? 'setsu' : 'other', depth: 1 })
 const printed = (name: unknown) => ({ code: null, name: String(name ?? '') })
 const locationOf = ({ source_page, amount_source_page, ...rest }: Record<string, unknown>) => ({ ...rest, location: { format: 'pdf', name: { page: source_page, box: null }, amount: { page: amount_source_page, box: null } } })
+const named = ({ jurisdiction_code, fiscal_year, document_kind, account_name: _, expenditure_id: __, subject_id, parent_subject_id, detail_id, parent_detail_id: ___, name, ...n }: Record<string, unknown>) => {
+  const root = expenditureOf({ jurisdiction_code, fiscal_year, document_kind } as Row)
+  const subject = (sid: unknown) => (sid ? `${root}/subjects/${sid}` : null)
+  return detail_id ? { ...n, name: `${root}/details/${detail_id}`, display_name: name, subject: subject(subject_id), parent_detail: null } : { ...n, name: subject(subject_id), display_name: name, parent_subject: subject(parent_subject_id) }
+}
 const subjectOut = ({ kan_name, kou_name, cofog_code, ...n }: Record<string, unknown>) =>
-  locationOf({ ...n, ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name), cofog: cofog_code ? { status: 'assigned', code: cofog_code } : { status: 'unclassifiable' } } : {}) })
+  locationOf({ ...named(n), ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name), cofog: cofog_code ? { status: 'assigned', code: cofog_code } : { status: 'unclassifiable' } } : {}) })
 const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unknown>) =>
-  locationOf({ ...n, kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: null } : { kind: breakdown } })
+  locationOf({ ...named(n), kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: null } : { kind: breakdown } })
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
 const detailSearch = searchInputFor(DETAIL_TABLE)
 
@@ -51,11 +58,11 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
   return { fetch: async (req: Request) => {
     const url = new URL(req.url)
     const jurisdictions = [
-      { jurisdiction_code: code, name, prefecture_name: '東京都', official_url: null },
-      { jurisdiction_code: '131016', name: '千代田区', prefecture_name: '東京都', official_url: null },
-      { jurisdiction_code: '130001', name: '東京都', prefecture_name: '東京都', official_url: null },
+      { name: `jurisdictions/${code}`, display_name: name, prefecture_name: '東京都', official_url: null },
+      { name: 'jurisdictions/131016', display_name: '千代田区', prefecture_name: '東京都', official_url: null },
+      { name: 'jurisdictions/130001', display_name: '東京都', prefecture_name: '東京都', official_url: null },
     ]
-    const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ jurisdiction_code: code, fiscal_year, document_kind, account_name: '一般会計' })))
+    const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ name: `jurisdictions/${code}/expenditures/${expenditureId(code, fiscal_year, document_kind)}`, fiscal_year, document_kind, account_name: '一般会計' })))
     const q = url.searchParams
     const page = <T,>(key: string, hits: T[]) => {
       const size = Number(q.get('page_size') ?? 100)
@@ -63,21 +70,23 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
       return Response.json({ [key]: hits.slice(at, at + size), next_page_token: at + size < hits.length ? `p${at + size}` : null })
     }
     if (url.pathname === '/v1/jurisdictions')
-      return page('jurisdictions', jurisdictions.filter((j) => (!q.get('code') || j.jurisdiction_code === q.get('code')) && (!q.get('prefecture_code') || j.jurisdiction_code.startsWith(q.get('prefecture_code')!))))
+      return page('jurisdictions', jurisdictions.filter((j) => !q.get('prefecture_code') || j.name.slice('jurisdictions/'.length).startsWith(q.get('prefecture_code')!)))
     const under = /^\/v1\/jurisdictions\/([^/]+)\/(expenditures|evaluations)$/.exec(url.pathname)
-    if (under?.[2] === 'expenditures') return page('expenditures', expenditures.filter((e) => under[1] === '-' || e.jurisdiction_code === under[1]))
+    if (under?.[2] === 'expenditures') return page('expenditures', expenditures.filter((e) => under[1] === '-' || e.name.startsWith(`jurisdictions/${under[1]}/`)))
     if (under?.[2] === 'evaluations') return page('evaluations', [])
     const one = url.pathname.match(/^\/v1\/jurisdictions\/(\d{6})$/)
     if (one) {
-      const j = jurisdictions.find((x) => x.jurisdiction_code === one[1])
+      const j = jurisdictions.find((x) => x.name === `jurisdictions/${one[1]}`)
       return j ? Response.json(j) : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
     }
-    const kind = url.pathname === '/v1/expenditure-subjects:search' ? 'subjects' : url.pathname === '/v1/expenditure-details:search' ? 'details' : undefined
-    if (kind) {
+    const searched = /^\/v1\/jurisdictions\/([^/]+)\/expenditures\/([^/]+)\/(subjects|details):search$/.exec(url.pathname)
+    const kind = searched?.[3] as 'subjects' | 'details' | undefined
+    if (searched && kind) {
+      const [, j, e] = searched
       const parsed = (kind === 'subjects' ? subjectSearch : detailSearch).safeParse(await req.json())
       if (!parsed.success) return Response.json({ error: parsed.error.message }, { status: 400 })
       const body = parsed.data
-      const matches = (kind === 'subjects' ? subjects : details).filter((n) => Number(n.fiscal_year) >= body.fiscal_year.min && Number(n.fiscal_year) <= body.fiscal_year.max && Object.entries(body.where ?? {}).every(([key, cond]) => {
+      const matches = (kind === 'subjects' ? subjects : details).filter((n) => (j === '-' || n.jurisdiction_code === j) && (e === '-' || n.expenditure_id === e) && Number(n.fiscal_year) >= body.fiscal_year.min && Number(n.fiscal_year) <= body.fiscal_year.max && Object.entries(body.where ?? {}).every(([key, cond]) => {
         const eq = (cond as { eq?: unknown } | undefined)?.eq
         return eq === undefined || (Array.isArray(eq) ? eq.includes(n[key]) : eq === n[key])
       })).sort((a, b) => Number(b.amount_yen ?? 0) - Number(a.amount_yen ?? 0))

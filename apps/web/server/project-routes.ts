@@ -7,6 +7,11 @@ import { VIEW_RATE_LIMIT } from './limits'
 const MAX_BODY_BYTES = 16 * 1024
 const MAX_TEXT = 512
 const ID = /^[0-9a-f]{64}$/
+const CODE = /^\d{6}$/
+const codeOf = (v: unknown) => {
+  if (typeof v !== 'string' || !CODE.test(v)) throw invalid('自治体コードの形が違います')
+  return v
+}
 const KINDS: readonly Kind[] = ['initial', 'settlement']
 const FILTERS: readonly ListQuery['filter'][] = ['all', 'new', 'ended']
 
@@ -27,14 +32,15 @@ const kindOf = (v: unknown) => {
 
 function listQueryOf(v: unknown): ListQuery {
   const q = (v ?? {}) as Record<string, unknown>
-  if (typeof q !== 'object' || typeof q.code !== 'string' || !/^\d{6}$/.test(q.code)) throw invalid('自治体コードの形が違います')
+  if (typeof q !== 'object') throw invalid('自治体コードの形が違います')
+  const code = codeOf(q.code)
   if (!FILTERS.includes(q.filter as ListQuery['filter'])) throw invalid('filter の形が違います')
   if (q.prevKind !== undefined && !isKind(q.prevKind)) throw invalid('prevKind の形が違います')
   if (q.subjects !== undefined && !(Array.isArray(q.subjects) && q.subjects.length <= 100 && q.subjects.every((s) => typeof s === 'string' && ID.test(s)))) throw invalid('科目の ID の形が違います')
   if (q.cofog !== undefined && !isCofogList(q.cofog)) throw invalid('COFOG のコードの形が違います')
   if (q.q !== undefined && !(typeof q.q === 'string' && q.q.length <= MAX_TEXT)) throw invalid('探す語の形が違います')
   return {
-    code: q.code,
+    code,
     year: yearOf(q.year),
     kind: kindOf(q.kind),
     filter: q.filter as ListQuery['filter'],
@@ -70,7 +76,7 @@ export function projectOfIdResponse(env: Env, request: Request): Promise<Respons
     const p = new URL(request.url).searchParams
     const project = p.get('project') ?? ''
     if (!ID.test(project)) throw invalid('事業の ID の形が違います')
-    return readProjectOfId(apiCall(env), project, yearOf(p.get('year')), kindOf(p.get('kind')))
+    return readProjectOfId(apiCall(env), codeOf(p.get('code')), project, yearOf(p.get('year')), kindOf(p.get('kind')))
   })
 }
 
@@ -79,6 +85,6 @@ export function projectResponse(env: Env, request: Request, id: string): Promise
     if (!ID.test(id)) throw invalid('事業の ID の形が違います')
     const p = new URL(request.url).searchParams
     const year = p.get('year')
-    return readProjectFull(apiCall(env), id, year === null ? undefined : { year: yearOf(year), kind: kindOf(p.get('kind')) })
+    return readProjectFull(apiCall(env), codeOf(p.get('code')), id, year === null ? undefined : { year: yearOf(year), kind: kindOf(p.get('kind')) })
   })
 }

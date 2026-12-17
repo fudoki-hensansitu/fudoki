@@ -3,6 +3,7 @@ import { cofogFlowOf } from '../jurisdiction/cofog-flow'
 import type { Env } from './env'
 import { apiCall, cofogCodeOf, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { namesOf, pathsIn } from './subject-path'
+import { idOf, jurisdictionCodeOf } from '../../../packages/fiscal/names'
 import { jurisdictionPath } from '../jurisdiction/path'
 import { loadPopulations } from './population'
 
@@ -37,7 +38,7 @@ const srcOf = (n: { origin_id: string; location: Parameters<typeof pageOf>[0] },
   const page = pageOf(n.location)
   return url ? { src: page ? `${url}#page=${page}` : url } : {}
 }
-const line = (n: ApiSubject, origins?: OriginUrls): Line => ({ id: n.subject_id, name: n.name, ...amount(n), ...srcOf(n, origins) })
+const line = (n: ApiSubject, origins?: OriginUrls): Line => ({ id: idOf(n.name), name: n.display_name, ...amount(n), ...srcOf(n, origins) })
 
 type ApiJurisdiction = WebOpOutput<'list_jurisdictions'>['jurisdictions'][number]
 type ApiExpenditure = WebOpOutput<'list_expenditures'>['expenditures'][number]
@@ -60,20 +61,23 @@ const readJurisdictions = (env: Env, prefectureCode?: string) =>
   )
 const readExpenditures = (env: Env, code?: string) =>
   readAll((token) =>
-    apiCall(env)('list_expenditures', { jurisdiction_code: code ?? '-', page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
+    apiCall(env)('list_expenditures', { parent: `jurisdictions/${code ?? '-'}`, page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
   )
 const readEvaluations = (env: Env, code?: string) =>
   readAll((token) =>
-    apiCall(env)('list_evaluations', { jurisdiction_code: code ?? '-', page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.evaluations, next_page_token: r.next_page_token }))
+    apiCall(env)('list_evaluations', { parent: `jurisdictions/${code ?? '-'}`, page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.evaluations, next_page_token: r.next_page_token }))
   )
 
-const groupBy = <T extends { jurisdiction_code: string }>(rows: T[]) => {
+const groupBy = <T extends { name: string }>(rows: T[]) => {
   const out = new Map<string, T[]>()
-  for (const r of rows) out.set(r.jurisdiction_code, [...(out.get(r.jurisdiction_code) ?? []), r])
+  for (const r of rows) {
+    const code = jurisdictionCodeOf(r.name)
+    out.set(code, [...(out.get(code) ?? []), r])
+  }
   return out
 }
 
-function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 'prefecture_name' | 'official_url'>, expenditures: ApiExpenditure[], evaluations: ApiEvaluation[], populations: Population[]): CatalogEntry {
+function toCatalogEntry(j: Pick<ApiJurisdiction, 'name' | 'display_name' | 'prefecture_name' | 'official_url'>, expenditures: ApiExpenditure[], evaluations: ApiEvaluation[], populations: Population[]): CatalogEntry {
   const general = (kind: DocumentKind) => [...new Set(expenditures.filter((e) => e.document_kind === kind && e.account_name === ACCOUNT).map((e) => e.fiscal_year))].sort((a, b) => a - b)
   const accountsOf = (kind: DocumentKind) => {
     const out: Record<string, string[]> = {}
@@ -81,8 +85,8 @@ function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 
     return out
   }
   return {
-    code: j.jurisdiction_code,
-    name: j.name,
+    code: jurisdictionCodeOf(j.name),
+    name: j.display_name,
     prefecture: j.prefecture_name,
     settlementYears: general('settlement'),
     initialYears: general('initial'),
@@ -96,19 +100,20 @@ function toCatalogEntry(j: Pick<ApiJurisdiction, 'jurisdiction_code' | 'name' | 
 
 export async function loadCatalog(env: Env): Promise<CatalogEntry[]> {
   const [rows, expenditures, evaluations] = await Promise.all([readJurisdictions(env), readExpenditures(env), readEvaluations(env)])
-  const populations = await loadPopulations(env, rows.map((j) => j.jurisdiction_code))
+  const codes = rows.map((j) => jurisdictionCodeOf(j.name))
+  const populations = await loadPopulations(env, codes)
   const exp = groupBy(expenditures)
   const evals = groupBy(evaluations)
-  return rows.map((j) => toCatalogEntry(j, exp.get(j.jurisdiction_code) ?? [], evals.get(j.jurisdiction_code) ?? [], populations.get(j.jurisdiction_code) ?? []))
+  return rows.map((j, i) => toCatalogEntry(j, exp.get(codes[i]!) ?? [], evals.get(codes[i]!) ?? [], populations.get(codes[i]!) ?? []))
 }
 
 export async function loadPrefectureJurisdictions(env: Env, prefectureCode: string): Promise<{ code: string; name: string }[]> {
-  return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: j.jurisdiction_code, name: j.name }))
+  return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: jurisdictionCodeOf(j.name), name: j.display_name }))
 }
 
 export async function loadCatalogEntry(env: Env, code: string): Promise<CatalogEntry | null> {
   const [j, expenditures, evaluations, populations] = await Promise.all([
-    apiCall(env)('get_jurisdiction', { jurisdiction_code: code }).catch((e) => {
+    apiCall(env)('get_jurisdiction', { name: `jurisdictions/${code}` }).catch((e) => {
       if (e instanceof FudokiApiError && e.status === 404) return null
       throw e
     }),
@@ -127,9 +132,10 @@ async function searchAll<K extends 'subjects' | 'details'>(env: Env, table: K, c
   let token: string | undefined
   do {
     const body: SearchBody = {
+      parent: `jurisdictions/${code}/expenditures/-`,
       document_kind: documentKind,
       fiscal_year: { min: year, max: year },
-      where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [account] }, ...where } as Where,
+      where: { account_name: { eq: [account] }, ...where } as Where,
       order_by: [{ column: 'amount_yen', desc: true }],
       page_size: 1000,
       ...(token ? { page_token: token } : {}),
@@ -142,7 +148,7 @@ async function searchAll<K extends 'subjects' | 'details'>(env: Env, table: K, c
   return out as (K extends 'subjects' ? ApiSubject : ApiDetail)[]
 }
 
-const kanKouOf = (paths: ReturnType<typeof pathsIn>, id: string): [string | null, string | null] => namesOf(paths.get(id)).slice(0, 2) as [string | null, string | null]
+const kanKouOf = (paths: ReturnType<typeof pathsIn>, name: string): [string | null, string | null] => namesOf(paths.get(name)).slice(0, 2) as [string | null, string | null]
 
 const byAmount = (a: { amount_yen: number | null }, b: { amount_yen: number | null }) => (b.amount_yen ?? 0) - (a.amount_yen ?? 0)
 
@@ -151,14 +157,14 @@ const pickBreakdown = (byBreakdown: Record<string, ApiDetail[]>) => byBreakdown.
 export async function loadProjectIdsByDetail(env: Env, code: string, year: number, kind: DocumentKind, detailIds: string[]): Promise<Record<string, string>> {
   const column = kind === 'initial' ? 'initial_expenditure_detail_id' : 'settlement_expenditure_detail_id'
   const chunks = Array.from({ length: Math.ceil(detailIds.length / 50) }, (_, i) => detailIds.slice(i * 50, (i + 1) * 50))
-  const pages = await Promise.allSettled(chunks.map((ids) => apiCall(env)('search_project_years', { fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, [column]: { eq: ids } }, page_size: ids.length })))
+  const pages = await Promise.allSettled(chunks.map((ids) => apiCall(env)('search_project_years', { parent: `jurisdictions/${code}/projects/-`, fiscal_year: { min: year, max: year }, where: { [column]: { eq: ids } }, page_size: ids.length })))
   const done = pages.flatMap((p) => (p.status === 'fulfilled' ? [p.value] : []))
   if (!done.length) throw (pages[0] as PromiseRejectedResult).reason
   const out: Record<string, string> = {}
   for (const r of done)
     for (const y of r.project_years) {
       const line = kind === 'initial' ? (y.kind === 'settlement' ? undefined : y.initial) : y.kind === 'initial' ? undefined : y.settlement
-      if (line) out[line.detail_id] = y.project_id
+      if (line) out[idOf(line.detail)] = idOf(y.name.slice(0, y.name.lastIndexOf('/years/')))
     }
   return out
 }
@@ -176,11 +182,12 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
   for (const rows of pages) {
     const groups = new Map<string, Record<string, ApiDetail[]>>()
     for (const n of rows) {
-      const byBreakdown = groups.get(n.subject_id) ?? {}
+      const subject = idOf(n.subject)
+      const byBreakdown = groups.get(subject) ?? {}
       ;(byBreakdown[n.breakdown.kind] ??= []).push(n)
-      groups.set(n.subject_id, byBreakdown)
+      groups.set(subject, byBreakdown)
     }
-    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.name, ...amount(n), ...(n.breakdown.kind === 'setsu' && n.breakdown.expenditure_setsu_id ? { setsuId: n.breakdown.expenditure_setsu_id } : {}), ...(n.breakdown.kind === 'project' ? { detailId: n.detail_id } : {}), ...srcOf(n, origins) })
+    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.display_name, ...amount(n), ...(n.breakdown.kind === 'setsu' && n.breakdown.expenditure_setsu_id ? { setsuId: n.breakdown.expenditure_setsu_id } : {}), ...(n.breakdown.kind === 'project' ? { detailId: idOf(n.name) } : {}), ...srcOf(n, origins) })
     for (const [moku, byBreakdown] of groups) {
       const picked = pickBreakdown(byBreakdown)
       setsuByMoku.set(moku, [...picked].sort(byAmount).map(toSetsu))
@@ -199,23 +206,23 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
   const subjects = await searchAll(env, 'subjects', code, year, { level: { eq: depth === 'kou' ? ['kan', 'kou'] : ['kan', 'kou', 'moku'] } }, kind, account, origins)
   const byParent = new Map<string, ApiSubject[]>()
   for (const n of subjects) {
-    if (!n.parent_subject_id) continue
-    const siblings = byParent.get(n.parent_subject_id) ?? []
+    if (!n.parent_subject) continue
+    const siblings = byParent.get(n.parent_subject) ?? []
     siblings.push(n)
-    byParent.set(n.parent_subject_id, siblings)
+    byParent.set(n.parent_subject, siblings)
   }
-  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === 'moku').map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
+  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === 'moku').map((n) => idOf(n.name)), kind, account) : new Map<string, Setsu[]>()
   const placed = new Set<string>()
-  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(m.subject_id) ?? [], path, cofog: cofogCodeOf(m) })
+  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(idOf(m.name)) ?? [], path, cofog: cofogCodeOf(m) })
   const drills = subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: line(kan, origins),
-    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
+    kou: (byParent.get(kan.name) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
       ...line(kou, origins),
-      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((moku) => (placed.add(moku.subject_id), mokuOf(moku, [kan.name, kou.name]))),
+      moku: (byParent.get(kou.name) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((moku) => (placed.add(moku.name), mokuOf(moku, [kan.display_name, kou.display_name]))),
     })),
   }))
   const paths = pathsIn(subjects)
-  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.subject_id)).sort(byAmount).map((m) => mokuOf(m, kanKouOf(paths, m.subject_id)))
+  const loose = subjects.filter((n) => n.level === 'moku' && !placed.has(n.name)).sort(byAmount).map((m) => mokuOf(m, kanKouOf(paths, m.name)))
   return { drills, loose }
 }
 
@@ -227,9 +234,10 @@ export async function loadRevenueSetsuByMoku(env: Env, code: string, year: numbe
     let token: string | undefined
     do {
       const r = await apiCall(env)('search_revenue_details', {
+        parent: `jurisdictions/${code}/revenues/-`,
         document_kind: kind,
         fiscal_year: { min: year, max: year },
-        where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [ACCOUNT] }, depth: { eq: [1] }, subject_id: { eq: ids } } as WebOpInput<'search_revenue_details'>['where'],
+        where: { account_name: { eq: [ACCOUNT] }, depth: { eq: [1] }, subject_id: { eq: ids } } as WebOpInput<'search_revenue_details'>['where'],
         order_by: [{ column: 'amount_yen', desc: true }],
         page_size: 1000,
         ...(token ? { page_token: token } : {}),
@@ -239,7 +247,10 @@ export async function loadRevenueSetsuByMoku(env: Env, code: string, year: numbe
     } while (token)
     return rows
   }))
-  for (const n of pages.flat()) (setsuByMoku.get(n.subject_id) ?? setsuByMoku.set(n.subject_id, []).get(n.subject_id)!).push({ name: n.name, ...amount(n) })
+  for (const n of pages.flat()) {
+    const subject = idOf(n.subject)
+    ;(setsuByMoku.get(subject) ?? setsuByMoku.set(subject, []).get(subject)!).push({ name: n.display_name, ...amount(n) })
+  }
   return setsuByMoku
 }
 type RevenueDetail = WebOpOutput<'search_revenue_details'>['details'][number]
@@ -249,9 +260,10 @@ export async function loadRevenueFlow(env: Env, code: string, year: number, kind
   let token: string | undefined
   do {
     const r = await apiCall(env)('search_revenue_subjects', {
+      parent: `jurisdictions/${code}/revenues/-`,
       document_kind: kind,
       fiscal_year: { min: year, max: year },
-      where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [ACCOUNT] } },
+      where: { account_name: { eq: [ACCOUNT] } },
       order_by: [{ column: 'amount_yen', desc: true }],
       page_size: 1000,
       ...(token ? { page_token: token } : {}),
@@ -260,13 +272,13 @@ export async function loadRevenueFlow(env: Env, code: string, year: number, kind
     token = r.next_page_token ?? undefined
   } while (token)
   const byParent = new Map<string, RevenueSubject[]>()
-  for (const n of subjects) if (n.parent_subject_id) (byParent.get(n.parent_subject_id) ?? byParent.set(n.parent_subject_id, []).get(n.parent_subject_id)!).push(n)
-  const lineOf = (n: RevenueSubject): Line => ({ id: n.subject_id, name: n.name, ...amount(n) })
+  for (const n of subjects) if (n.parent_subject) (byParent.get(n.parent_subject) ?? byParent.set(n.parent_subject, []).get(n.parent_subject)!).push(n)
+  const lineOf = (n: RevenueSubject): Line => ({ id: idOf(n.name), name: n.display_name, ...amount(n) })
   return subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: lineOf(kan),
-    kou: (byParent.get(kan.subject_id) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
+    kou: (byParent.get(kan.name) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
       ...lineOf(kou),
-      moku: (byParent.get(kou.subject_id) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((m) => ({ ...lineOf(m), setsu: [] })),
+      moku: (byParent.get(kou.name) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((m) => ({ ...lineOf(m), setsu: [] })),
     })),
   }))
 }
@@ -279,12 +291,12 @@ export async function loadCofogFlow(env: Env, code: string, year: number, depth:
   const subjects = await searchAll(env, 'subjects', code, year, {}, kind, account)
   const paths = pathsIn(subjects)
   const moku = subjects.filter((n) => n.level === 'moku')
-  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => n.subject_id), kind, account) : new Map<string, Setsu[]>()
-  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(m.subject_id) ?? [], path: kanKouOf(paths, m.subject_id), cofog: cofogCodeOf(m) })), depth !== 'kou')
+  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => idOf(n.name)), kind, account) : new Map<string, Setsu[]>()
+  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(idOf(m.name)) ?? [], path: kanKouOf(paths, m.name), cofog: cofogCodeOf(m) })), depth !== 'kou')
 }
 
 export async function loadAccountTotals(env: Env, code: string, year: number, kind: DocumentKind, accounts: string[]): Promise<{ name: string; yen: number; amountMissing?: true }[]> {
-  const expenditures = (await apiCall(env)('list_expenditures', { jurisdiction_code: code, fiscal_year: year, document_kind: kind, page_size: 1000 })).expenditures
+  const expenditures = (await apiCall(env)('list_expenditures', { parent: `jurisdictions/${code}`, fiscal_year: year, document_kind: kind, page_size: 1000 })).expenditures
   const totals = accounts.map((account) => ({ name: account, yen: expenditures.filter((e) => e.account_name === account).reduce((sum, e) => sum + e.total_yen, 0) }))
   return totals.filter((t) => t.yen > 0).sort((a, b) => Number(b.name === ACCOUNT) - Number(a.name === ACCOUNT) || b.yen - a.yen)
 }

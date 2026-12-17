@@ -3,7 +3,7 @@ import { listKey, type ListPage, type ListQuery, type ProjRow, type ProjectFull 
 
 export type { ProjRow as Proj } from './api'
 export type DirectionCode = 'new' | 'expand' | 'keep' | 'statutory' | 'as_planned' | 'improve' | 'resize' | 'reduce' | 'merge' | 'complete' | 'end' | 'consider_end'
-export type Sheet = { id: string; fy: number; name: string; grade: 'A' | 'B' | 'C' | 'D' | null; dir: string | null; dc: DirectionCode | null; dl: string | null; div: string | null; acct: string; b: number | null; s: number | null; projects: string[]; url: string; origin: string; page: number }
+export type Sheet = { id: string; resource: string; fy: number; name: string; grade: 'A' | 'B' | 'C' | 'D' | null; dir: string | null; dc: DirectionCode | null; dl: string | null; div: string | null; acct: string; b: number | null; s: number | null; projects: string[]; url: string; origin: string; page: number }
 export type Kan = { name: string; yen: number; kou: { name: string; yen: number; moku: { id: string; name: string; yen: number; field: string; cofog: string | null }[] }[] }
 export type YearData = {
   kind: 'initial' | 'settlement'

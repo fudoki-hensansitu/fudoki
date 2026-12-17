@@ -2,6 +2,7 @@ import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
 import type { DocumentKind } from './jurisdiction'
 import type { Env } from './env'
 import { apiCall, cofogCodeOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { idOf, jurisdictionCodeOf, parentOf } from '../../../packages/fiscal/names'
 
 const MAX_EQ_VALUES = 80
 
@@ -12,19 +13,18 @@ const ACCOUNT = '一般会計'
 export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind = 'settlement'): Promise<Map<string, FieldTotals>> {
   const call = apiCall(env)
   const totals = new Map<string, number>()
-  const codeOf = new Map<string, string>()
+  const ids: string[] = []
   let token: string | undefined
   do {
-    const r = await call('list_expenditures', { jurisdiction_code: '-', fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
+    const r = await call('list_expenditures', { parent: 'jurisdictions/-', fiscal_year: year, document_kind: kind, account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) })
     for (const e of r.expenditures) {
       if (e.total_yen <= 0) continue
-      totals.set(e.jurisdiction_code, e.total_yen)
-      codeOf.set(e.expenditure_id, e.jurisdiction_code)
+      totals.set(jurisdictionCodeOf(e.name), e.total_yen)
+      ids.push(idOf(e.name))
     }
     token = r.next_page_token ?? undefined
   } while (token)
   const fields = new Map<string, Record<string, number>>()
-  const ids = [...codeOf.keys()]
   const chunks = Array.from({ length: Math.ceil(ids.length / MAX_EQ_VALUES) }, (_, i) => ids.slice(i * MAX_EQ_VALUES, (i + 1) * MAX_EQ_VALUES))
   const pages = await Promise.all(
     chunks.map(async (chunk) => {
@@ -46,8 +46,8 @@ export async function loadFieldTotals(env: Env, year: number, kind: DocumentKind
   )
   for (const s of pages.flat()) {
     const cofog = cofogCodeOf(s)
-    const code = codeOf.get(s.expenditure_id)
-    if (!s.amount_yen || !cofog || !code) continue
+    const code = jurisdictionCodeOf(parentOf(s.name))
+    if (!s.amount_yen || !cofog || !totals.has(code)) continue
     const id = (frameOf(cofog.split('.')[0]!) ?? OTHER_FRAME).id
     const f = fields.get(code) ?? {}
     f[id] = (f[id] ?? 0) + s.amount_yen

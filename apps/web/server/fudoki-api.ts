@@ -1,4 +1,5 @@
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
+import { restPath } from '../../../packages/fiscal/names'
 import { readSuggestions } from '../../../packages/fiscal/suggestions'
 import { API_ORIGIN } from './api-origin'
 import type { Env } from './env'
@@ -50,50 +51,55 @@ export function apiCall(env: Pick<Env, 'WEB' | 'API_RELAY'>): ApiCall {
   }
 }
 
-const REST: Record<WebOpName, readonly ['GET' | 'POST', string]> = {
+const ANY_EXPENDITURE = 'jurisdictions/-/expenditures/-'
+const ANY_REVENUE = 'jurisdictions/-/revenues/-'
+const ANY_EVALUATION = 'jurisdictions/-/evaluations/-'
+
+const REST: Record<WebOpName, readonly ['GET' | 'POST', string, string?]> = {
   list_jurisdictions: ['GET', '/v1/jurisdictions'],
-  get_jurisdiction: ['GET', '/v1/jurisdictions/{jurisdiction_code}'],
-  list_expenditures: ['GET', '/v1/jurisdictions/{jurisdiction_code}/expenditures'],
-  get_expenditure: ['GET', '/v1/expenditures/{expenditure_id}'],
-  list_expenditure_subjects: ['GET', '/v1/expenditures/{expenditure_id}/subjects'],
-  get_expenditure_subject: ['GET', '/v1/expenditure-subjects/{subject_id}'],
-  list_expenditure_details: ['GET', '/v1/expenditure-subjects/{subject_id}/details'],
-  get_expenditure_detail: ['GET', '/v1/expenditure-details/{detail_id}'],
-  search_expenditure_subjects: ['POST', '/v1/expenditure-subjects:search'],
-  search_expenditure_details: ['POST', '/v1/expenditure-details:search'],
-  list_revenues: ['GET', '/v1/jurisdictions/{jurisdiction_code}/revenues'],
-  get_revenue: ['GET', '/v1/revenues/{revenue_id}'],
-  list_revenue_subjects: ['GET', '/v1/revenues/{revenue_id}/subjects'],
-  get_revenue_subject: ['GET', '/v1/revenue-subjects/{subject_id}'],
-  list_revenue_details: ['GET', '/v1/revenue-subjects/{subject_id}/details'],
-  get_revenue_detail: ['GET', '/v1/revenue-details/{detail_id}'],
-  search_revenue_subjects: ['POST', '/v1/revenue-subjects:search'],
-  search_revenue_details: ['POST', '/v1/revenue-details:search'],
-  list_evaluations: ['GET', '/v1/jurisdictions/{jurisdiction_code}/evaluations'],
-  get_evaluation: ['GET', '/v1/evaluations/{evaluation_id}'],
-  list_evaluation_sheets: ['GET', '/v1/evaluations/{evaluation_id}/sheets'],
-  get_evaluation_sheet: ['GET', '/v1/evaluation-sheets/{sheet_id}'],
-  search_evaluation_sheets: ['POST', '/v1/evaluation-sheets:search'],
-  count_evaluation_sheets: ['POST', '/v1/evaluation-sheets:count'],
-  list_projects: ['GET', '/v1/jurisdictions/{jurisdiction_code}/projects'],
-  get_project: ['GET', '/v1/projects/{project_id}'],
-  list_project_years: ['GET', '/v1/projects/{project_id}/years'],
-  search_project_years: ['POST', '/v1/project-years:search'],
-  list_assembly_meetings: ['GET', '/v1/jurisdictions/{jurisdiction_code}/assembly-meetings'],
-  get_assembly_meeting: ['GET', '/v1/assembly-meetings/{meeting_id}'],
-  list_assembly_speeches: ['GET', '/v1/assembly-meetings/{meeting_id}/speeches'],
-  list_assembly_members: ['GET', '/v1/jurisdictions/{jurisdiction_code}/assembly-members'],
-  get_assembly_member: ['GET', '/v1/assembly-members/{member_id}'],
+  get_jurisdiction: ['GET', '/v1/{name}'],
+  list_expenditures: ['GET', '/v1/{parent}/expenditures'],
+  get_expenditure: ['GET', '/v1/{name}'],
+  list_expenditure_subjects: ['GET', '/v1/{parent}/subjects'],
+  get_expenditure_subject: ['GET', '/v1/{name}'],
+  list_expenditure_details: ['GET', '/v1/{parent}/details'],
+  get_expenditure_detail: ['GET', '/v1/{name}'],
+  search_expenditure_subjects: ['POST', '/v1/{parent}/subjects:search', ANY_EXPENDITURE],
+  search_expenditure_details: ['POST', '/v1/{parent}/details:search', ANY_EXPENDITURE],
+  list_revenues: ['GET', '/v1/{parent}/revenues'],
+  get_revenue: ['GET', '/v1/{name}'],
+  list_revenue_subjects: ['GET', '/v1/{parent}/subjects'],
+  get_revenue_subject: ['GET', '/v1/{name}'],
+  list_revenue_details: ['GET', '/v1/{parent}/details'],
+  get_revenue_detail: ['GET', '/v1/{name}'],
+  search_revenue_subjects: ['POST', '/v1/{parent}/subjects:search', ANY_REVENUE],
+  search_revenue_details: ['POST', '/v1/{parent}/details:search', ANY_REVENUE],
+  list_evaluations: ['GET', '/v1/{parent}/evaluations'],
+  get_evaluation: ['GET', '/v1/{name}'],
+  list_evaluation_sheets: ['GET', '/v1/{parent}/sheets'],
+  get_evaluation_sheet: ['GET', '/v1/{name}'],
+  search_evaluation_sheets: ['POST', '/v1/{parent}/sheets:search', ANY_EVALUATION],
+  count_evaluation_sheets: ['POST', '/v1/{parent}/sheets:count', ANY_EVALUATION],
+  list_projects: ['GET', '/v1/{parent}/projects'],
+  get_project: ['GET', '/v1/{name}'],
+  list_project_years: ['GET', '/v1/{parent}/years'],
+  search_project_years: ['POST', '/v1/{parent}/years:search', 'jurisdictions/-/projects/-'],
+  list_assembly_meetings: ['GET', '/v1/{parent}/assembly-meetings'],
+  get_assembly_meeting: ['GET', '/v1/{name}'],
+  list_assembly_speeches: ['GET', '/v1/{parent}/speeches'],
+  list_assembly_members: ['GET', '/v1/{parent}/assembly-members'],
+  get_assembly_member: ['GET', '/v1/{name}'],
 }
 
 function restRequest(name: WebOpName, input: Record<string, unknown>): Request | null {
   if (!Object.hasOwn(REST, name)) return null
-  const [method, template] = REST[name]
-  const rest = { ...input }
-  const path = template.replace(/\{(\w+)\}/g, (_, key: string) => {
+  const [method, template, anyParent] = REST[name]
+  const rest: Record<string, unknown> = { ...input }
+  rest.parent ??= anyParent
+  const path = template.replace(/\{(name|parent)\}/g, (_, key: string) => {
     const v = rest[key]
     delete rest[key]
-    return encodeURIComponent(String(v))
+    return restPath(String(v))
   })
   if (method === 'POST') return new Request(`${API_ORIGIN}${path}`, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(rest) })
   const url = new URL(path, API_ORIGIN)

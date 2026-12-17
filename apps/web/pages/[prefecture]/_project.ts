@@ -3,7 +3,6 @@ import type { Context } from 'hono'
 import { readProjectFull } from '../../jurisdiction/app/api'
 import { prefectureCodeOf } from '../../jurisdiction/emblems'
 import { codeOfPath, jurisdictionPath } from '../../jurisdiction/path'
-import { TAB_SLUGS } from '../../jurisdiction/types'
 import type { ProjectProps } from '../../jurisdiction/project/page'
 import type { Env } from '../../server/env'
 import { apiCall, FudokiApiError } from '../../server/fudoki-api'
@@ -33,20 +32,18 @@ export async function projectProps(c: Context, path: string, segment: string): P
   if (!PROJECT_SEGMENT.test(id)) throw new HTTPException(404, { res: notFound() })
   const call = apiCall(c.env as unknown as Env)
   const [town, project] = await Promise.all([
-    call('get_jurisdiction', { jurisdiction_code: code }).catch((e: unknown) => {
+    call('get_jurisdiction', { name: `jurisdictions/${code}` }).catch((e: unknown) => {
       throw new HTTPException(isMissing(e) ? 404 : 502, { res: isMissing(e) ? notFound() : unavailable() })
     }),
-    within(readProjectFull(call, id), PROJECT_WAIT_MS).catch((e: unknown) => {
+    within(readProjectFull(call, code, id), PROJECT_WAIT_MS).catch((e: unknown) => {
       if (isMissing(e)) throw new HTTPException(404, { res: notFound() })
       return undefined
     }),
   ])
-  if (project && project.code !== code)
-    throw new HTTPException(301, { res: new Response(null, { status: 301, headers: { Location: `${jurisdictionPath(project.code)}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}` } }) })
   c.header('Cache-Control', project ? PAGE_CACHE : 'no-store')
   const prefectureCode = prefectureCodeOf(code)
   return {
-    town: { code, name: town.name, path: jurisdictionPath(code), prefecture: town.prefecture_name, prefecturePath: prefectureCode === code ? null : jurisdictionPath(prefectureCode) },
+    town: { code, name: town.display_name, path: jurisdictionPath(code), prefecture: town.prefecture_name, prefecturePath: prefectureCode === code ? null : jurisdictionPath(prefectureCode) },
     id,
     ...(project ? { project } : {}),
     sitekey: siteKey(c),

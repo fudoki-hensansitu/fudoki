@@ -6,10 +6,10 @@ import { logError } from './log'
 export async function loadRevenue(env: Env, code: string): Promise<RevenueDoc[]> {
   try {
     const call = apiCall(env)
-    const { revenues } = await call('list_revenues', { jurisdiction_code: code, account_name: '一般会計', page_size: 1000 })
+    const { revenues } = await call('list_revenues', { parent: `jurisdictions/${code}`, account_name: '一般会計', page_size: 1000 })
     return await Promise.all(
       revenues.map(async (r) => {
-        const { subjects: kan } = await call('list_revenue_subjects', { revenue_id: r.revenue_id, level: 'kan', page_size: 1000 })
+        const { subjects: kan } = await call('list_revenue_subjects', { parent: r.name, level: 'kan', page_size: 1000 })
         const at = kan.find((k) => k.location.name.page != null)
         const page = at?.location.name.page ?? null
         const origin = r.origins.find((o) => o.origin_id === at?.origin_id) ?? r.origins[0]
@@ -17,7 +17,7 @@ export async function loadRevenue(env: Env, code: string): Promise<RevenueDoc[]>
           year: r.fiscal_year,
           kind: r.document_kind,
           total: r.total_yen,
-          kan: kan.map((k) => ({ name: k.name, yen: k.amount_yen, category: k.category, page: k.location.name.page })),
+          kan: kan.map((k) => ({ name: k.display_name, yen: k.amount_yen, category: k.category, page: k.location.name.page })),
           origin: origin ? { title: origin.title, url: page && origin.origin_id === at?.origin_id ? `${origin.url}#page=${page}` : origin.url } : null,
         }
       }),

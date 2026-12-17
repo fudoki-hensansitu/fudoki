@@ -8,6 +8,7 @@ import type { Env } from '../env'
 import { loadCatalogEntry } from '../jurisdiction'
 import { apiCall, FudokiApiError, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../fudoki-api'
 import { fetchExpenditures, fetchPaths, type Expenditure, type SubjectPath } from '../subject-path'
+import { jurisdictionCodeOf, parentOf } from '../../../../packages/fiscal/names'
 import { logError } from '../log'
 import { toModelOutput, viewError, viewResult } from './result'
 
@@ -41,36 +42,37 @@ function urlOf(origins: Origins, n: { origin_id: string; location: Parameters<ty
 }
 
 type Kind = 'settlement' | 'initial'
-type Resolved = { paths: Map<string, SubjectPath & { expenditure_id: string }>; expenditures: Map<string, Expenditure> }
+type Resolved = { paths: Map<string, SubjectPath>; expenditures: Map<string, Expenditure> }
+
+const subjectOf = (r: Subject | Detail) => ('subject' in r ? r.subject : r.name)
 
 async function resolve(call: ApiCall, rows: (Subject | Detail)[], kind: Kind, years: { min: number; max: number }): Promise<Resolved> {
-  const paths = await fetchPaths(call, rows.map((r) => ({ subject_id: r.subject_id, document_kind: kind, fiscal_year: years })))
-  const expenditures = await fetchExpenditures(call, [...paths.values()].map((p) => p.expenditure_id))
+  const [paths, expenditures] = await Promise.all([
+    fetchPaths(call, rows.map((r) => ({ subject: subjectOf(r), document_kind: kind, fiscal_year: years }))),
+    fetchExpenditures(call, rows.map((r) => parentOf(r.name))),
+  ])
   return { paths, expenditures }
 }
 
-const rootOf = (x: Resolved, r: Subject | Detail) => {
-  const id = x.paths.get(r.subject_id)?.expenditure_id
-  return id ? x.expenditures.get(id) : undefined
-}
+const rootOf = (x: Resolved, r: Subject | Detail) => x.expenditures.get(parentOf(r.name))
 
 function scope(rows: (Subject | Detail)[], x: Resolved) {
   const roots = rows.map((r) => rootOf(x, r))
-  const places = new Set(roots.map((e) => e?.jurisdiction_code))
+  const places = new Set(rows.map((r) => jurisdictionCodeOf(r.name)))
   const years = new Set(roots.map((e) => e?.fiscal_year))
   const mixed = places.size > 1 || years.size > 1
   const where = (r: Subject | Detail) => {
     const e = rootOf(x, r)
-    return mixed && e ? `${nameOf(e.jurisdiction_code)} ${reiwa(e.fiscal_year)}` : null
+    return mixed && e ? `${nameOf(jurisdictionCodeOf(r.name))} ${reiwa(e.fiscal_year)}` : null
   }
   return { mixed, single: !mixed ? roots[0] : undefined, where }
 }
 
 function subjectRows(rows: Subject[], origins: Origins, paths: Resolved['paths'], where: (r: Subject) => string | null): Row[] {
   return rows.map((r) => {
-    const p = paths.get(r.subject_id)
+    const p = paths.get(r.name)
     return {
-      name: r.name,
+      name: r.display_name,
       level: LEVEL_LABELS[r.level],
       under: r.level === 'kan' ? null : r.level === 'kou' ? (p?.kan.name ?? null) : [p?.kan.name, p?.kou?.name].filter(Boolean).join(' › ') || null,
       department: null,
@@ -82,17 +84,17 @@ function subjectRows(rows: Subject[], origins: Origins, paths: Resolved['paths']
 }
 
 function detailGroups(rows: Detail[], origins: Origins, paths: Resolved['paths'], where: (r: Detail) => string | null) {
-  const names = new Map(rows.map((r) => [r.detail_id, r.name]))
+  const names = new Map(rows.map((r) => [r.name, r.display_name]))
   const groups = new Map<Detail['breakdown']['kind'], Row[]>()
   for (const r of rows) {
     const kind = r.breakdown.kind
     const list = groups.get(kind) ?? groups.set(kind, []).get(kind)!
-    const p = paths.get(r.subject_id)
+    const p = paths.get(r.subject)
     list.push({
-      name: r.name,
+      name: r.display_name,
       level: null,
-      under: (r.parent_detail_id ? names.get(r.parent_detail_id) : undefined) ?? p?.moku?.name ?? p?.kou?.name ?? p?.kan.name ?? null,
-      department: r.department && !r.name.includes(r.department) ? r.department : null,
+      under: (r.parent_detail ? names.get(r.parent_detail) : undefined) ?? p?.moku?.name ?? p?.kou?.name ?? p?.kan.name ?? null,
+      department: r.department && !r.display_name.includes(r.department) ? r.department : null,
       yen: r.amount_yen,
       url: urlOf(origins, r),
       where: where(r),
@@ -102,7 +104,7 @@ function detailGroups(rows: Detail[], origins: Origins, paths: Resolved['paths']
 }
 
 async function pagePath(env: Env, e: Expenditure) {
-  const entry = await loadCatalogEntry(env, e.jurisdiction_code).catch((err) => {
+  const entry = await loadCatalogEntry(env, jurisdictionCodeOf(e.name)).catch((err) => {
     logError(err)
     return null
   })
@@ -116,7 +118,7 @@ export function showExpenditureTableTool(env: Env) {
       type: 'object',
       properties: {
         tool: { type: 'string', enum: ['search_expenditure_subjects', 'search_expenditure_details'] },
-        arguments: { type: 'object', description: '検索の tool に渡す引数（document_kind・fiscal_year・where・order_by・page_token）' },
+        arguments: { type: 'object', description: '検索の tool に渡す引数（parent・document_kind・fiscal_year・where・order_by・page_token）' },
       },
       required: ['tool', 'arguments'],
       additionalProperties: false,
@@ -137,7 +139,7 @@ export function showExpenditureTableTool(env: Env) {
         const s = scope(rows, resolved)
         const groups = r.kind === 'subjects' ? [{ heading: null, rows: subjectRows(r.subjects, r.origins, resolved.paths, s.where) }] : detailGroups(r.details, r.origins, resolved.paths, s.where)
         const what = r.kind === 'subjects' ? '科目' : '内訳'
-        const title = s.single ? `${nameOf(s.single.jurisdiction_code)} ${reiwa(s.single.fiscal_year)} ${DOC_LABEL[docKind]}の${what}` : `${what}（${DOC_LABEL[docKind]}）`
+        const title = s.single ? `${nameOf(jurisdictionCodeOf(s.single.name))} ${reiwa(s.single.fiscal_year)} ${DOC_LABEL[docKind]}の${what}` : `${what}（${DOC_LABEL[docKind]}）`
         const hasMore = !!r.next_page_token
         const message = [
           `利用者の画面に表（${rows.length}行${hasMore ? '、続きあり' : ''}）を描きました。表の行を文で繰り返さず、問いへの答えと要点だけを短く書いてください。` +
