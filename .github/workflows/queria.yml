@@ -1,5 +1,7 @@
 name: queria
 on:
+  push:
+    branches: [wwwyo/local-full-build-guard]
   workflow_dispatch:
     inputs:
       publish:
