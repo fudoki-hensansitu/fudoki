@@ -16,7 +16,7 @@ concurrency:
   group: queria
   cancel-in-progress: false
 env:
-  FDL: uvx --from fdl-cli==0.47.0 --with queria==0.67.0 fdl
+  FDL: uvx --from fdl-cli==0.45.1 --with queria==0.67.0 fdl
 jobs:
   queria:
     runs-on: ubuntu-latest
