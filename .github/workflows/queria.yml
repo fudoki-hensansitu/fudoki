@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: commit のあと push する（push した時点で公開される）。外すと build と commit（宣言の検査）まで
+        description: Queria の版から作って push する（push した時点で公開される）。外すと空の手元の dataset に build と commit（宣言の検査）まで
         type: boolean
         default: false
       message:
@@ -29,7 +29,7 @@ jobs:
           FDL_TOKEN: ${{ secrets.FDL_TOKEN }}
         run: |
           if [ -z "$FDL_TOKEN" ]; then
-            echo "::error::publish には repo の secret FDL_TOKEN が要る"
+            echo "::error::publish には repo の secret FDL_TOKEN が要る（Queria の dataset の clone と push に使う）"
             exit 1
           fi
       - uses: actions/checkout@v7
@@ -53,7 +53,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: mkdir -p pipeline/.build/queria
       - working-directory: pipeline/.build/queria
-        run: $FDL clone https://data.queria.io/datasets/wwwyo/fudoki/ .fdl/work.sqlite
+        env:
+          FDL_TOKEN: ${{ secrets.FDL_TOKEN }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = true ]; then
+            $FDL clone https://data.queria.io/datasets/wwwyo/fudoki/ .fdl/work.sqlite
+          else
+            $FDL init "$RUNNER_TEMP/queria-dry"
+            $FDL clone "$RUNNER_TEMP/queria-dry" .fdl/work.sqlite
+          fi
       - run: bun run --cwd pipeline dbt:build -- --remote
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -63,6 +72,7 @@ jobs:
         env:
           MESSAGE: ${{ inputs.message || format('fudoki {0}', github.sha) }}
           AUTHOR: ${{ github.actor }}
+          FDL_TOKEN: ${{ secrets.FDL_TOKEN }}
         run: $FDL commit .fdl/work.sqlite -m "$MESSAGE" --author "$AUTHOR"
       - if: inputs.publish
         working-directory: pipeline/.build/queria
