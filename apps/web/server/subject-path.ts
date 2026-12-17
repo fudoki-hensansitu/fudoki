@@ -7,7 +7,7 @@ type Node = { subject_id: string; parent_subject_id: string | null; level: Level
 type Kind = 'initial' | 'settlement'
 export type SubjectRef = { subject_id: string; document_kind: Kind; fiscal_year: { min: number; max: number } }
 
-const MAX_EQ_VALUES = 100
+const MAX_EQ_VALUES = 80
 
 export function pathsIn(nodes: Iterable<Node>): Map<string, SubjectPath> {
   const byId = new Map([...nodes].map((n) => [n.subject_id, n]))
