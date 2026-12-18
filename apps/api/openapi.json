@@ -181,8 +181,8 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/(\\d{6}:[A-Za-z0-9_.\\-]{1,190})$",
-            "description": "議会の会議の name。会議の段は「自治体コード:会議録の ID」（例: jurisdictions/131024/assemblyMeetings/131024:r08_yosan20260305）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}）"
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([A-Za-z0-9_.\\-]{1,190})$",
+            "description": "議会の会議の name。会議の段は会議録のシステムが会議に付けた ID（例: jurisdictions/131024/assemblyMeetings/r08_yosan20260305）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}）"
           },
           "title": {
             "type": "string",
@@ -227,7 +227,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/(\\d{6}:[A-Za-z0-9_.\\-]{1,190})\\/speeches\\/([1-9]\\d{0,8})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([A-Za-z0-9_.\\-]{1,190})\\/speeches\\/([1-9]\\d{0,8})$",
             "description": "発言の name。会議は親の name、最後の段が会議の中の順番（1から）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}/speeches/{seq}）"
           },
           "speaker": {
@@ -268,7 +268,7 @@
                   "null"
                 ],
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "話し手の議員の name（get_assembly_member に渡す）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
               }
             },
@@ -299,7 +299,7 @@
                   "null"
                 ],
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "話し手の議員の name（get_assembly_member に渡す）。印字・名簿・出席者の欄で1人に決まったときだけ入れ、決まらなければ NULL。"
               }
             },
@@ -374,8 +374,8 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/(\\d{6}:[^/\\u0000-\\u001f\\u007f]{1,190})$",
-            "description": "議員の name。議員の段は「自治体コード:フルネーム」（例: jurisdictions/131024/assemblyMembers/131024:山田太郎）（jurisdictions/{jurisdiction_code}/assemblyMembers/{member_id}）"
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMembers\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+            "description": "議員の name。議員の段は自治体コードとフルネームから決まる UUID（例: jurisdictions/131024/assemblyMembers/7f105b4b-95a3-53f4-a208-13d9b1094e65）（jurisdictions/{jurisdiction_code}/assemblyMembers/{member_id}）"
           },
           "display_name": {
             "type": "string",
@@ -3215,10 +3215,10 @@
             "schema": {
               "type": "string",
               "maxLength": 200,
-              "description": "会議の段（「自治体コード:会議録の ID」）"
+              "description": "会議の段（会議録のシステムが会議に付けた ID）"
             },
             "required": true,
-            "description": "会議の段（「自治体コード:会議録の ID」）",
+            "description": "会議の段（会議録のシステムが会議に付けた ID）",
             "name": "meeting",
             "in": "path"
           }
@@ -3318,10 +3318,10 @@
             "schema": {
               "type": "string",
               "maxLength": 200,
-              "description": "会議の段（「自治体コード:会議録の ID」）"
+              "description": "会議の段（会議録のシステムが会議に付けた ID）"
             },
             "required": true,
-            "description": "会議の段（「自治体コード:会議録の ID」）",
+            "description": "会議の段（会議録のシステムが会議に付けた ID）",
             "name": "meeting",
             "in": "path"
           },
@@ -3603,10 +3603,10 @@
             "schema": {
               "type": "string",
               "maxLength": 200,
-              "description": "議員の段（「自治体コード:フルネーム」）"
+              "description": "議員の段（自治体コードとフルネームから決まる UUID）"
             },
             "required": true,
-            "description": "議員の段（「自治体コード:フルネーム」）",
+            "description": "議員の段（自治体コードとフルネームから決まる UUID）",
             "name": "member",
             "in": "path"
           }

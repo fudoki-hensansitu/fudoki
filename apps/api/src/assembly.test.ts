@@ -15,8 +15,9 @@ const insert = (table: string, row: Record<string, string | number | null>) => {
   sqlite.query(`INSERT INTO ${table} (${keys.map((k) => `"${k}"`).join(', ')}) VALUES (${keys.map(() => '?').join(', ')})`).run(...Object.values(row))
 }
 const C = '131024'
-const AOKI = `jurisdictions/${C}/assemblyMembers/${C}:青木一郎`
-const MEETING = (id: string, j = C) => `jurisdictions/${j}/assemblyMeetings/${j}:${id}`
+const AOKI_ID = '7f105b4b-95a3-53f4-a208-13d9b1094e65'
+const AOKI = `jurisdictions/${C}/assemblyMembers/${AOKI_ID}`
+const MEETING = (id: string, j = C) => `jurisdictions/${j}/assemblyMeetings/${id}`
 const last = (name: string) => name.slice(name.lastIndexOf('/') + 1)
 const speeches = async (path: string) => ListAssemblySpeechesOutput.parse(await (await get(path)).json())
 
@@ -31,7 +32,7 @@ beforeEach(() => {
   insert('assembly_meeting', { meeting_id: '131016:x', jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })
   for (let seq = 1; seq <= 5; seq++)
     insert('assembly_speech', { meeting_id: `${C}:a`, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', speaker_role: seq % 2 ? null : '区長', speaker_name: seq % 2 ? null : '山本泰人', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
-  insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', surname: '青木', given: '一郎' })
+  insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', surname: '青木', given: '一郎', member_id: AOKI_ID })
 })
 
 test('会議は自治体ごとに新しい開催日から並び、日付と種類で絞れる', async () => {
@@ -55,13 +56,15 @@ test('会議の一覧はページで辿れる', async () => {
   expect((await get('/v1/jurisdictions/-/assemblyMeetings')).status).toBe(400)
 })
 
-test('会議の取得は会議だけを返し、問い合わせの項目は受け付けない。会議の段の自治体は親と同じ', async () => {
+test('会議の取得は会議だけを返し、問い合わせの項目は受け付けない。会議の段に自治体コードを付けない', async () => {
   const meeting = PublicMeeting.parse(await (await get(`/v1/${MEETING('a')}`)).json())
   expect([meeting.name, meeting.title, meeting.kind]).toEqual([MEETING('a'), '会議 a', 'plenary'])
   expect((await get(`/v1/${MEETING('a')}?page_size=2`)).status).toBe(400)
   expect((await get(`/v1/${MEETING('none')}`)).status).toBe(404)
-  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/not-an-id`)).status).toBe(400)
-  expect((await get(`/v1/jurisdictions/131016/assemblyMeetings/${C}:a`)).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/not:an-id`)).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/${C}:a`)).status).toBe(400)
+  expect((await get(`/v1/${MEETING('a', '131016')}`)).status).toBe(404)
+  expect((await get(`/v1/${MEETING('x', '131016')}`)).status).toBe(200)
 })
 
 test('会議の発言は会議の下の一覧で、順番に page_token で辿れる', async () => {
@@ -78,7 +81,8 @@ test('会議の発言は会議の下の一覧で、順番に page_token で辿�
   expect((await get(`/v1/${MEETING('a')}/speeches?from_seq=3`)).status).toBe(400)
   expect((await speeches(`/v1/${MEETING('b')}/speeches`)).speeches).toEqual([])
   expect((await get(`/v1/${MEETING('none')}/speeches`)).status).toBe(404)
-  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/not-an-id/speeches`)).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/not:an-id/speeches`)).status).toBe(400)
+  expect((await get(`/v1/${MEETING('a', '131016')}/speeches`)).status).toBe(404)
 })
 
 test('議員は自治体ごとに名前の順で、発言の member から引ける', async () => {
@@ -92,8 +96,21 @@ test('議員は自治体ごとに名前の順で、発言の member から引け
   const path = (name: string) => `/v1/${name.split('/').map(encodeURIComponent).join('/')}`
   expect(MemberRow.parse(await (await get(path(member!))).json())).toEqual(aoki)
   expect((await get(`${path(AOKI)}?page_size=1`)).status).toBe(400)
-  expect((await get(path(`jurisdictions/${C}/assemblyMembers/${C}:山田太郎`))).status).toBe(404)
-  expect((await get(path(`jurisdictions/131016/assemblyMembers/131016:青木一郎`))).status).toBe(404)
-  expect((await get(path(`jurisdictions/131016/assemblyMembers/${C}:青木一郎`))).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMembers/48418109-54c0-5db1-b209-101ecb2ddbba`)).status).toBe(404)
+  expect((await get(`/v1/jurisdictions/131016/assemblyMembers/${AOKI_ID}`)).status).toBe(404)
+  expect((await get(path(`jurisdictions/${C}/assemblyMembers/${C}:青木一郎`))).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMembers/${AOKI_ID.toUpperCase()}`)).status).toBe(400)
   expect((await get(`/v1/jurisdictions/${C}/assemblyMembers/not-an-id`)).status).toBe(400)
+})
+
+test('発言の議員は会議の自治体の議員で、ID の無い議員は一覧と発言に出さない', async () => {
+  const other = 'f6e09258-88d2-5d91-b914-b232c75308b7'
+  insert('assembly_member', { jurisdiction_code: '131016', name: '青木一郎', surname: '青木', given: '一郎', member_id: other })
+  insert('assembly_member', { jurisdiction_code: '131016', name: '佐藤次郎', surname: '佐藤', given: '次郎', member_id: null })
+  for (const [seq, name] of [[1, '青木一郎'], [2, '佐藤次郎']] as const)
+    insert('assembly_speech', { meeting_id: '131016:x', seq, speaker_label: `${name}議長`, speaker_kind: 'chair', speaker_role: null, speaker_name: null, member_name: name, body: '発言' })
+  const out = await speeches(`/v1/${MEETING('x', '131016')}/speeches`)
+  expect(out.speeches.map((s) => (s.speaker.kind === 'chair' ? s.speaker.member : undefined))).toEqual([`jurisdictions/131016/assemblyMembers/${other}`, null])
+  const members = ListAssemblyMembersOutput.parse(await (await get('/v1/jurisdictions/131016/assemblyMembers')).json()).members
+  expect(members.map((m) => m.name)).toEqual([`jurisdictions/131016/assemblyMembers/${other}`])
 })

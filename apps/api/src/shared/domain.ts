@@ -189,7 +189,6 @@ export const ResourceName = <K extends ResourceKind>(kind: K, description: strin
     .string()
     .max(MAX_NAME_LENGTH)
     .regex(namePattern(kind), `${formOf(kind)}の形ではありません`)
-    .refine((v) => parseName(kind, v) !== null, `${formOf(kind)}の自治体コードが合いません`)
     .brand<K>()
     .describe(`${description}（${NAME_FORMS[kind]}）`)
 

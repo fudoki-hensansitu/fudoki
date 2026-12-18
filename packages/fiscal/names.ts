@@ -2,8 +2,8 @@ const JURISDICTION = '\\d{6}'
 const HEX = '[0-9a-f]{64}'
 const YEAR = '\\d{4}'
 const SEQ = '[1-9]\\d{0,8}'
-const MEETING = `${JURISDICTION}:[A-Za-z0-9_.\\-]{1,190}`
-const MEMBER = `${JURISDICTION}:[^/\\u0000-\\u001f\\u007f]{1,190}`
+const MEETING = '[A-Za-z0-9_.\\-]{1,190}'
+const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 
 const RESOURCES = {
   jurisdiction: [['jurisdictions', JURISDICTION]],
@@ -19,7 +19,7 @@ const RESOURCES = {
   project_year: [['jurisdictions', JURISDICTION], ['projects', HEX], ['years', YEAR]],
   assembly_meeting: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING]],
   assembly_speech: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING], ['speeches', SEQ]],
-  assembly_member: [['jurisdictions', JURISDICTION], ['assemblyMembers', MEMBER]],
+  assembly_member: [['jurisdictions', JURISDICTION], ['assemblyMembers', UUID]],
 } as const satisfies Record<string, readonly (readonly [string, string])[]>
 
 export type ResourceKind = keyof typeof RESOURCES
@@ -61,13 +61,9 @@ export const searchParentPattern = (kind: ResourceKind): RegExp => regexOf(`sear
 export const listParentPattern = (kind: ChildKind, anyJurisdiction: boolean): RegExp =>
   anyJurisdiction && PARENT_KINDS[kind] === 'jurisdiction' ? regexOf(`list-any:${kind}`, segments('jurisdiction', true)) : namePattern(PARENT_KINDS[kind])
 
-const scopedOk = (ids: readonly string[]) => ids.slice(1).every((id) => !/^\d{6}:/.test(id) || id === ANY || ids[0] === ANY || id.startsWith(`${ids[0]}:`))
-
 function match(re: RegExp, name: string): string[] | null {
   const m = re.exec(name)
-  if (!m) return null
-  const ids = m.slice(1).map((s) => s!)
-  return scopedOk(ids) ? ids : null
+  return m ? m.slice(1).map((s) => s!) : null
 }
 
 export function parseName<K extends ResourceKind>(kind: K, name: string): NameIds<K> | null {

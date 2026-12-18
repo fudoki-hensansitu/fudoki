@@ -14,8 +14,8 @@ import {
   meetingFilters,
 } from './usecase'
 
-const meeting = z.string().max(200).describe('会議の段（「自治体コード:会議録の ID」）')
-const member = z.string().max(200).describe('議員の段（「自治体コード:フルネーム」）')
+const meeting = z.string().max(200).describe('会議の段（会議録のシステムが会議に付けた ID）')
+const member = z.string().max(200).describe('議員の段（自治体コードとフルネームから決まる UUID）')
 const MEETING = '/v1/jurisdictions/{jurisdiction}/assemblyMeetings/{meeting}'
 const meetingOf = (p: { jurisdiction: string; meeting: string }) => `jurisdictions/${p.jurisdiction}/assemblyMeetings/${p.meeting}`
 
