@@ -26,6 +26,7 @@
     "serving:sync": "uv run python -m serving.sync_d1",
     "publish": "uv run python -m serving.publish",
     "minutes:ingest": "uv run python -m ingestion.minutes.ingest",
+    "minutes:member-ids": "uv run python -m ingestion.minutes.member_ids",
     "serving:queria": "uv run python -m serving.queria"
   },
   "dependencies": {

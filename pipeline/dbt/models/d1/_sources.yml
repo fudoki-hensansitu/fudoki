@@ -71,7 +71,7 @@ sources:
     columns:
     - name: meeting_id
       data_type: varchar
-      description: 会議の ID。自治体コードと、会議録のシステムが会議に付けた ID をつないだもの（例 131024:r08_yosan20260305）。
+      description: 会議の ID。自治体コードと、会議録のシステムが会議に付けた ID をつないだもの（例 131024:r08_yosan20260305）。API の name には後ろの会議録の ID だけを載せる。
       data_tests: [not_null]
     - name: jurisdiction_code
       data_type: varchar
@@ -170,3 +170,7 @@ sources:
       data_type: varchar
       description: 名。
       data_tests: [not_null]
+    - name: member_id
+      data_type: varchar
+      description: 議員の ID。自治体コードとフルネームを「:」でつないだ文字列の UUIDv5（名前空間は https://fudoki.dev/assemblyMembers の URL の UUIDv5）。pipeline/ingestion/minutes/common.py の member_id が作る。
+      data_tests: [not_null, unique]
