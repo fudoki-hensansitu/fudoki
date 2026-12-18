@@ -177,9 +177,9 @@ export const NAME_FORMS: Record<ResourceKind, string> = {
   evaluation_sheet: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}',
   project: 'jurisdictions/{jurisdiction_code}/projects/{project_id}',
   project_year: 'jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}',
-  assembly_meeting: 'jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}',
-  assembly_speech: 'jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}/speeches/{seq}',
-  assembly_member: 'jurisdictions/{jurisdiction_code}/assembly-members/{member_id}',
+  assembly_meeting: 'jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}',
+  assembly_speech: 'jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}/speeches/{seq}',
+  assembly_member: 'jurisdictions/{jurisdiction_code}/assemblyMembers/{member_id}',
 }
 
 const formOf = (kind: ResourceKind) => `${kind} の name（${NAME_FORMS[kind]}）`

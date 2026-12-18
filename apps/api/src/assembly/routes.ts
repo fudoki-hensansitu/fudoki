@@ -16,12 +16,12 @@ import {
 
 const meeting = z.string().max(200).describe('会議の段（「自治体コード:会議録の ID」）')
 const member = z.string().max(200).describe('議員の段（「自治体コード:フルネーム」）')
-const MEETING = '/v1/jurisdictions/{jurisdiction}/assembly-meetings/{meeting}'
-const meetingOf = (p: { jurisdiction: string; meeting: string }) => `jurisdictions/${p.jurisdiction}/assembly-meetings/${p.meeting}`
+const MEETING = '/v1/jurisdictions/{jurisdiction}/assemblyMeetings/{meeting}'
+const meetingOf = (p: { jurisdiction: string; meeting: string }) => `jurisdictions/${p.jurisdiction}/assemblyMeetings/${p.meeting}`
 
 const listRoute = createRoute({
   method: 'get',
-  path: '/v1/jurisdictions/{jurisdiction}/assembly-meetings',
+  path: '/v1/jurisdictions/{jurisdiction}/assemblyMeetings',
   operationId: t.listMeetings.name,
   summary: '議会の会議の一覧',
   description: t.listMeetings.description,
@@ -60,7 +60,7 @@ const speechesRoute = createRoute({
 
 const memberRoute = createRoute({
   method: 'get',
-  path: '/v1/jurisdictions/{jurisdiction}/assembly-members/{member}',
+  path: '/v1/jurisdictions/{jurisdiction}/assemblyMembers/{member}',
   operationId: t.getMember.name,
   summary: '議員',
   description: t.getMember.description,
@@ -70,7 +70,7 @@ const memberRoute = createRoute({
 
 const membersRoute = createRoute({
   method: 'get',
-  path: '/v1/jurisdictions/{jurisdiction}/assembly-members',
+  path: '/v1/jurisdictions/{jurisdiction}/assemblyMembers',
   operationId: t.listMembers.name,
   summary: '議員の一覧',
   description: t.listMembers.description,
@@ -93,5 +93,5 @@ export const assemblyRoutes = routes()
   .openapi(membersRoute, async (c) => c.json(await t.listMembers.run(c.get('ctx'), { parent: jurisdictionOf(c.req.valid('param')), ...c.req.valid('query') } as never), 200))
   .openapi(memberRoute, async (c) => {
     const p = c.req.valid('param')
-    return c.json(await t.getMember.run(c.get('ctx'), { name: `jurisdictions/${p.jurisdiction}/assembly-members/${p.member}` } as never), 200)
+    return c.json(await t.getMember.run(c.get('ctx'), { name: `jurisdictions/${p.jurisdiction}/assemblyMembers/${p.member}` } as never), 200)
   })

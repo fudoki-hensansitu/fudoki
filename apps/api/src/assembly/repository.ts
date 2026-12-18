@@ -8,8 +8,8 @@ export const MEETING_TABLE = 'assembly_meeting'
 export const SPEECH_TABLE = 'assembly_speech'
 export const MEMBER_TABLE = 'assembly_member'
 
-export const MeetingName = ResourceName('assembly_meeting', '議会の会議の name。会議の段は「自治体コード:会議録の ID」（例: jurisdictions/131024/assembly-meetings/131024:r08_yosan20260305）')
-export const MemberName = ResourceName('assembly_member', '議員の name。議員の段は「自治体コード:フルネーム」（例: jurisdictions/131024/assembly-members/131024:山田太郎）')
+export const MeetingName = ResourceName('assembly_meeting', '議会の会議の name。会議の段は「自治体コード:会議録の ID」（例: jurisdictions/131024/assemblyMeetings/131024:r08_yosan20260305）')
+export const MemberName = ResourceName('assembly_member', '議員の name。議員の段は「自治体コード:フルネーム」（例: jurisdictions/131024/assemblyMembers/131024:山田太郎）')
 export const SpeechName = ResourceName('assembly_speech', '発言の name。会議は親の name、最後の段が会議の中の順番（1から）')
 
 export const PublicMeeting = z

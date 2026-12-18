@@ -17,9 +17,9 @@ const RESOURCES = {
   evaluation_sheet: [['jurisdictions', JURISDICTION], ['evaluations', HEX], ['sheets', HEX]],
   project: [['jurisdictions', JURISDICTION], ['projects', HEX]],
   project_year: [['jurisdictions', JURISDICTION], ['projects', HEX], ['years', YEAR]],
-  assembly_meeting: [['jurisdictions', JURISDICTION], ['assembly-meetings', MEETING]],
-  assembly_speech: [['jurisdictions', JURISDICTION], ['assembly-meetings', MEETING], ['speeches', SEQ]],
-  assembly_member: [['jurisdictions', JURISDICTION], ['assembly-members', MEMBER]],
+  assembly_meeting: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING]],
+  assembly_speech: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING], ['speeches', SEQ]],
+  assembly_member: [['jurisdictions', JURISDICTION], ['assemblyMembers', MEMBER]],
 } as const satisfies Record<string, readonly (readonly [string, string])[]>
 
 export type ResourceKind = keyof typeof RESOURCES

@@ -33,7 +33,7 @@ export type ListAssemblyMeetingsOutput = z.infer<typeof ListAssemblyMeetingsOutp
 export const GetAssemblyMeetingInput = z.strictObject({ name: MeetingName })
 
 export const ListAssemblySpeechesInput = z.strictObject({
-  parent: ListParent('assembly_speech', false, 'Required parent: the name of the meeting (jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}).'),
+  parent: ListParent('assembly_speech', false, 'Required parent: the name of the meeting (jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}).'),
   page_size: pageSize(MAX_SPEECH_PAGE_SIZE, DEFAULT_SPEECH_PAGE_SIZE, 'speeches'),
   page_token: pageTokenOf('parent'),
 })
@@ -95,7 +95,7 @@ export const assemblyTools = {
   getMeeting: {
     name: 'get_assembly_meeting',
     title: 'Get council meeting',
-    description: 'Return one council meeting by name (jurisdictions/{jurisdiction_code}/assembly-meetings/{meeting_id}): title, kind, body, date, agenda, source_url. ' + MINUTES + 'Its speeches come from list_assembly_speeches with the name as parent.',
+    description: 'Return one council meeting by name (jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}): title, kind, body, date, agenda, source_url. ' + MINUTES + 'Its speeches come from list_assembly_speeches with the name as parent.',
     input: GetAssemblyMeetingInput,
     output: PublicMeeting,
     run: (ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>) => getMeeting(ctx, input),
@@ -124,7 +124,7 @@ export const assemblyTools = {
   getMember: {
     name: 'get_assembly_member',
     title: 'Get council member',
-    description: 'Return one council member by name (jurisdictions/{jurisdiction_code}/assembly-members/{member_id}, from list_assembly_members or speaker.member on a speech).',
+    description: 'Return one council member by name (jurisdictions/{jurisdiction_code}/assemblyMembers/{member_id}, from list_assembly_members or speaker.member on a speech).',
     input: GetAssemblyMemberInput,
     output: MemberRow,
     run: (ctx: Ctx, input: z.output<typeof GetAssemblyMemberInput>) => getMember(ctx, input),

@@ -84,10 +84,10 @@ const REST: Record<WebOpName, readonly ['GET' | 'POST', string, string?]> = {
   get_project: ['GET', '/v1/{name}'],
   list_project_years: ['GET', '/v1/{parent}/years'],
   search_project_years: ['POST', '/v1/{parent}/years:search', 'jurisdictions/-/projects/-'],
-  list_assembly_meetings: ['GET', '/v1/{parent}/assembly-meetings'],
+  list_assembly_meetings: ['GET', '/v1/{parent}/assemblyMeetings'],
   get_assembly_meeting: ['GET', '/v1/{name}'],
   list_assembly_speeches: ['GET', '/v1/{parent}/speeches'],
-  list_assembly_members: ['GET', '/v1/{parent}/assembly-members'],
+  list_assembly_members: ['GET', '/v1/{parent}/assemblyMembers'],
   get_assembly_member: ['GET', '/v1/{name}'],
 }
 
