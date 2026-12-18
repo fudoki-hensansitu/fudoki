@@ -61,7 +61,10 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "under": "事業名"
+                }
               },
               "節説明": {
                 "pattern": "indent",
