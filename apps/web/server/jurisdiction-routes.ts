@@ -12,6 +12,7 @@ import { yearView } from '../jurisdiction/app/data'
 import { perHeadParts } from '../home/per-head'
 import { appYears, loadFieldSubjects, loadYearSnapshot } from './app-data'
 import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, type CatalogEntry } from './jurisdiction'
+import { idOf, parentOf } from '../../../packages/fiscal/names'
 import { apiCall, FudokiApiError } from './fudoki-api'
 import { TAB_SLUGS } from '../jurisdiction/types'
 
@@ -99,14 +100,14 @@ export async function projectSitemapResponse(env: Env, code: string): Promise<Re
     const entry = await loadCatalogEntry(env, code)
     const latest = entry && entry.settlementYears.length > 0 ? appYears(entry)[0] : undefined
     if (!entry || !latest) return new Response('Not Found\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
-    const r = await apiCall(env)('search_projects', {
+    const r = await apiCall(env)('search_project_years', {
+      parent: `jurisdictions/${code}/projects/-`,
       fiscal_year: { min: latest.year, max: latest.year },
-      where: { jurisdiction_code: { eq: [code] } },
       order_by: [{ column: latest.kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }],
       page_size: PROJECT_SITEMAP_SIZE,
     })
     const base = `https://fudoki.dev${jurisdictionPath(code)}/${TAB_SLUGS.projects}/`
-    const ids = [...new Set(r.project_years.map((y) => y.project_id))]
+    const ids = [...new Set(r.project_years.map((y) => idOf(parentOf(y.name))))]
     const body = ids.map((id) => `<url><loc>${xmlEscape(base + encodeURIComponent(id))}</loc></url>`).join('')
     return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>\n`, { headers: XML_HEADERS })
   } catch {

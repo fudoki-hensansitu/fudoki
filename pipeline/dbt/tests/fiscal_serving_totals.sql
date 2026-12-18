@@ -17,7 +17,7 @@ with settlement_nodes as (
     group by all
 ), doc as (
     select e.jurisdiction_code, e.fiscal_year, e.document_kind, e.account_name,
-        sum(s.amount_yen) filter (where s.level = '款') as kan_sum,
+        sum(s.amount_yen) filter (where s.level = 'kan') as kan_sum,
         sum(s.amount_yen) filter (where sp.is_leaf) as leaf_sum
     from {{ ref('expenditure_subject') }} s
     join {{ ref('expenditure') }} e using (expenditure_id)

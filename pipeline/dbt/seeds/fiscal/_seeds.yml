@@ -237,10 +237,11 @@ seeds:
       - name: category
         data_type: varchar
         description: |
-          風土記が自治体の頁で使う歳入の区分。**fudoki の判断。** まちの税・国・都道府県から配られるお金
-          （譲与税・交付金・地方交付税など、使い道を決めずに配られるお金）・国・都道府県の支出金・借入れ・その他。
+          風土記が自治体の頁で使う歳入の区分。**fudoki の判断。** local_tax（まちの税）・general_grant（国・都道府県から配られるお金。
+          譲与税・交付金・地方交付税など、使い道を決めずに配られるお金）・specific_grant（国・都道府県の支出金）・borrowing（借入れ）・other（その他）。
+          表示名は packages/fiscal が持つ。
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['まちの税', '国・都道府県から配られるお金', '国・都道府県の支出金', '借入れ', 'その他']
+                values: ['local_tax', 'general_grant', 'specific_grant', 'borrowing', 'other']

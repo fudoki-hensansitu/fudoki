@@ -38,7 +38,7 @@ export function incomeFlowOf({ doc, revenue, phase, expTotal, fields, pop }: {
   const rest = doc.total - expTotal
   if (rest > 0) outgoing.push({ id: 'rest', label: '翌年度へ繰り越すお金など', yen: rest, tone: 'rest' })
   const resident = residentTax(revenue)
-  const tax = kan.reduce((s, k) => s + (k.category === 'まちの税' ? k.yen : 0), 0)
+  const tax = kan.reduce((s, k) => s + (k.category === 'local_tax' ? k.yen : 0), 0)
   const perIn = !pop ? null : resident && resident > 0 ? { label: '1人あたりの住民税', yen: resident / pop } : tax > 0 ? { label: '1人あたりの税金', yen: tax / pop } : null
   return { words, revenue: doc.total, expenditure: expTotal, incoming, outgoing, perIn, perOut: pop ? { label: '1人あたり', yen: expTotal / pop } : null }
 }

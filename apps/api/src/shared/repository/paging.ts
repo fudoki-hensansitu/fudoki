@@ -13,8 +13,8 @@ async function encodeToken(offset: number, parts: unknown[]): Promise<string> {
   return b64(JSON.stringify({ o: offset, h: await fingerprint(parts) }))
 }
 
-export async function nextToken(offset: number, parts: unknown[]): Promise<string | null> {
-  return offset > MAX_PAGE_OFFSET ? null : encodeToken(offset, parts)
+export async function nextToken(offset: number, parts: unknown[]): Promise<string> {
+  return encodeToken(offset, parts)
 }
 
 export async function decodeToken(token: string | undefined, parts: unknown[]): Promise<number> {

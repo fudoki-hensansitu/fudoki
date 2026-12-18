@@ -29,7 +29,7 @@ export const POPULATION_TOOL = 'get_population'
 
 const DESCRIPTION =
   '自治体の住民基本台帳人口（総務省の集計の総計。毎年1月1日時点）を、基準日ごとに返す。' +
-  '1人あたりの金額を出すとき、人口を聞かれたときに使う。codes には6桁の自治体コード（list_jurisdictions の jurisdiction_code）を渡す。' +
+  '1人あたりの金額を出すとき、人口を聞かれたときに使う。codes には6桁の自治体コード（list_jurisdictions の name の jurisdictions/ の後ろ）を渡す。' +
   'N 年度の金額と比べるときは、N+1 年1月1日の人口を使い、まだ無ければいちばん新しい基準日の人口を使って、そのことを添える。'
 
 export function populationTool(env: Env) {

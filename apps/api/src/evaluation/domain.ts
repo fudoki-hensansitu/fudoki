@@ -1,86 +1,132 @@
 import { z } from 'zod'
-import { FiscalYear, JurisdictionCode, PagedOrigin, Yen } from '../shared/domain'
+import { DirectionCode, FiscalYear, Id, Grade, nameOf, nameOrNull, PrintedOrNull, ResourceName, Yen } from '../shared/domain'
 
-export const Grade = z.enum(['A', 'B', 'C', 'D'])
-export const DirectionCode = z.enum(['new', 'expand', 'keep', 'statutory', 'as_planned', 'improve', 'resize', 'reduce', 'merge', 'complete', 'end', 'consider_end'])
+export { DirectionCode, Grade } from '../shared/domain'
 
-export const DIRECTIONS: Record<z.infer<typeof DirectionCode>, { label: string; grade: z.infer<typeof Grade> }> = {
-  new: { label: '新しい取り組みを始める', grade: 'A' },
-  expand: { label: '拡大・拡充する', grade: 'A' },
-  keep: { label: '今のまま続ける', grade: 'B' },
-  statutory: { label: '法令で決まっている', grade: 'B' },
-  as_planned: { label: '計画どおり続ける', grade: 'B' },
-  improve: { label: 'やり方を見直す', grade: 'C' },
-  resize: { label: '対象・規模を見直す', grade: 'C' },
-  reduce: { label: '縮小・一部をやめる', grade: 'C' },
-  merge: { label: 'ほかの事業へ統合', grade: 'D' },
-  complete: { label: '完了した', grade: 'D' },
-  end: { label: 'やめた', grade: 'D' },
-  consider_end: { label: 'やめるか検討中', grade: 'D' },
+export const DIRECTION_GRADES: Record<z.infer<typeof DirectionCode>, z.infer<typeof Grade>> = {
+  new: 'A',
+  expand: 'A',
+  keep: 'B',
+  statutory: 'B',
+  as_planned: 'B',
+  improve: 'C',
+  resize: 'C',
+  reduce: 'C',
+  merge: 'D',
+  complete: 'D',
+  end: 'D',
+  consider_end: 'D',
 }
-export const GRADE_LABELS: Record<z.infer<typeof Grade>, string> = { A: '広げる', B: '続ける', C: '見直す', D: '終える' }
 
 export const Outlook = z
   .strictObject({
     code: DirectionCode.describe('今後の方向性の区分（direction_code）'),
-    label: z.string().describe('区分の言い方'),
     grade: Grade.describe('区分を4つにまとめたもの（A 広げる・B 続ける・C 見直す・D 終える）'),
-    grade_label: z.string().describe('4区分の言い方'),
   })
   .nullable()
   .describe('今後の方向性の区分と、それを4つにまとめた区分（風土記の判断）。区分が当たらないシートは空')
 
 export function outlookOf(code: string | null): z.infer<typeof Outlook> {
-  const d = code ? DIRECTIONS[code as z.infer<typeof DirectionCode>] : undefined
-  return d ? { code: code as z.infer<typeof DirectionCode>, label: d.label, grade: d.grade, grade_label: GRADE_LABELS[d.grade] } : null
+  const grade = code ? DIRECTION_GRADES[code as z.infer<typeof DirectionCode>] : undefined
+  return grade ? { code: code as z.infer<typeof DirectionCode>, grade } : null
 }
 
-export const IndicatorYear = z.strictObject({
-  fiscal_year: FiscalYear,
-  target: z.string().nullable().describe('シートの表記のまま'),
-  actual: z.string().nullable().describe('シートの表記のまま'),
-})
+export const EvaluationOrigin = z
+  .strictObject({
+    origin_id: z.string(),
+    title: z.string().nullable().describe('冊の名前。印字が無ければ null。'),
+    url: z.url().describe('公式サイトの公開 URL（ファイルそのもの）'),
+    landing_url: z.url().nullable().describe('ファイルを載せた頁の URL'),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/).describe('風土記が保存したファイルの SHA-256'),
+  })
+  .meta({ id: 'EvaluationOrigin', description: '事業評価の出典（評価シートの冊）。' })
 
-export const Indicator = z.strictObject({
-  indicator_id: z.string(),
-  name: z.string(),
-  unit: z.string().nullable(),
-  definition: z.string().nullable(),
-  final_target: z.string().nullable().describe('シートの表記のまま'),
-  final_target_year: z.string().nullable().describe('シートの表記のまま（例: 令和8年度）'),
-  years: z.array(IndicatorYear),
-})
+export const EvaluationName = ResourceName('evaluation', '事業評価の name。自治体は jurisdictions/ の後ろ')
+export const EvaluationSheetName = ResourceName('evaluation_sheet', '評価シートの name。事業評価は親の name')
 
-export const BudgetSubject = z.strictObject({
-  account: z.string().nullable(),
-  kan: z.string().nullable(),
-  kou: z.string().nullable(),
-  moku: z.string().nullable(),
-  jigyo: z.string().nullable(),
-})
-
-export const EvaluationSheet = z.strictObject({
-  sheet_id: z.string(),
-  name: z.string().describe('事業（品川は小事業）の名前。資料のまま'),
-  budget_subject: BudgetSubject,
-  department: z.string().nullable(),
-  division: z.string().nullable(),
-  budget_yen: Yen.nullable().describe('シートの事業の額。歳出の行とは足さない'),
-  settled_yen: Yen.nullable(),
-  grade_label: z.string().nullable().describe('シートの表記。読めない欄は空'),
-  direction: z.string().nullable().describe('今後の方向。シートの表記。読めない欄は空'),
-  outlook: Outlook,
-  project_ids: z.array(z.string()).describe('つないだ事業（事業の集約の ID。風土記の判断）。所管課ごとの複数の事業につながることがある'),
-  indicators: z.array(Indicator),
-  origin: PagedOrigin,
-})
-export type EvaluationSheet = z.infer<typeof EvaluationSheet>
-
-export const Evaluation = z.strictObject({
-  evaluation_id: z.string(),
-  jurisdiction_code: JurisdictionCode,
-  fiscal_year: FiscalYear.describe('評価した事業を行った年度'),
-  sheets: z.array(EvaluationSheet),
-})
+export const Evaluation = z
+  .strictObject({
+    name: EvaluationName,
+    fiscal_year: FiscalYear.describe('評価した事業を行った年度'),
+    origins: z.array(EvaluationOrigin).describe('この年度の評価シートの冊'),
+  })
+  .meta({ id: 'Evaluation', description: '事業評価。自治体 × 評価した事業を行った年度ごとの1つ。シートは list_evaluation_sheets で引く。' })
 export type Evaluation = z.infer<typeof Evaluation>
 
+export const IndicatorValue = z
+  .strictObject({
+    fiscal_year: FiscalYear,
+    target: z.string().nullable().describe('目標（シートの表記のまま）'),
+    actual: z.string().nullable().describe('実績（シートの表記のまま）'),
+  })
+  .meta({ id: 'IndicatorValue', description: '指標の1年度の目標と実績。' })
+
+export const Indicator = z
+  .strictObject({
+    indicator_id: Id('指標の ID'),
+    display_name: z.string().nullable().describe('指標の名前（シートの表記のまま）'),
+    unit: z.string().nullable(),
+    definition: z.string().nullable(),
+    final_target: z.string().nullable().describe('最終目標（シートの表記のまま）'),
+    final_target_year: z.string().nullable().describe('最終目標の年度（シートの表記のまま）'),
+    values: z.array(IndicatorValue).describe('年度の順'),
+  })
+  .meta({ id: 'Indicator', description: '評価シートの指標（シートの表記のまま。数ではない）。' })
+
+export const EvaluationSheet = z
+  .strictObject({
+    name: EvaluationSheetName,
+    display_name: z.string().describe('事業の名前（シートの印字）'),
+    bureau: z.string().nullable().describe('シートに印字された所管の部'),
+    department: z.string().nullable().describe('シートに印字された所管の課'),
+    budget_subject: z
+      .strictObject({ account_name: z.string().nullable(), kan: PrintedOrNull, kou: PrintedOrNull, moku: PrintedOrNull, project_name: z.string().nullable().describe('予算科目の事業の印字') })
+      .describe('シートに印字された予算科目。印字が無い段は null。'),
+    budget_yen: Yen.nullable().describe('シートに印字された予算額。歳出の額と足さない。'),
+    settled_yen: Yen.nullable().describe('シートに印字された決算額。歳出の額と足さない。'),
+    printed_grade: z.string().nullable().describe('シートに印字された評価の区分（自治体ごとの表記のまま）'),
+    direction: z.string().nullable().describe('シートに印字された今後の方向性'),
+    outlook: Outlook,
+    initial_expenditure_subject: ResourceName('expenditure_subject', '当初予算の目の name').nullable().describe('印字の予算科目に当たった当初予算の目の name（風土記の判断）。当たらなければ null。'),
+    settlement_expenditure_subject: ResourceName('expenditure_subject', '決算の目の name').nullable().describe('印字の予算科目に当たった決算の目の name（風土記の判断）。当たらなければ null。'),
+    projects: z.array(ResourceName('project', '事業の name')).describe('結び付いた事業の name（get_project に渡す。風土記の判断）。無ければ空。'),
+    indicators: z.array(Indicator).describe('シートの指標（印字の順）'),
+    origin_id: z.string().describe('印字された冊（Evaluation.origins の origin_id）'),
+    page: z.int().min(1).describe('冊の中の1始まりの頁'),
+  })
+  .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。name の親が事業評価で、自治体は name に、年度は事業評価が持つ。' })
+export type EvaluationSheet = z.infer<typeof EvaluationSheet>
+
+const printed = (code: unknown, name: unknown) => (name === null ? null : { code: (code ?? null) as string | null, name: name as string })
+
+export const toEvaluation = ({ evaluation_id, jurisdiction_code, ...r }: Record<string, unknown>): Evaluation =>
+  ({ name: nameOf('evaluation', String(jurisdiction_code), String(evaluation_id)), ...r }) as unknown as Evaluation
+
+export function toSheet(r: Record<string, unknown>, projects: string[], indicators: z.infer<typeof Indicator>[], expenditureOf: ReadonlyMap<string, string>): EvaluationSheet {
+  const j = String(r.jurisdiction_code)
+  const subject = (id: unknown) => (id == null ? null : nameOrNull('expenditure_subject', j, expenditureOf.get(String(id)) ?? null, String(id)))
+  return {
+    name: nameOf('evaluation_sheet', j, String(r.evaluation_id), String(r.sheet_id)),
+    display_name: r.name,
+    bureau: r.department,
+    department: r.division,
+    budget_subject: {
+      account_name: r.account_name,
+      kan: printed(r.kan_code, r.kan_name),
+      kou: printed(r.kou_code, r.kou_name),
+      moku: printed(r.moku_code, r.moku_name),
+      project_name: r.jigyo_name,
+    },
+    budget_yen: r.budget_yen,
+    settled_yen: r.settled_yen,
+    printed_grade: r.grade_label,
+    direction: r.direction,
+    outlook: outlookOf((r.direction_code as string | null) ?? null),
+    initial_expenditure_subject: subject(r.initial_expenditure_subject_id),
+    settlement_expenditure_subject: subject(r.settlement_expenditure_subject_id),
+    projects: projects.map((p) => nameOf('project', j, p)),
+    indicators,
+    origin_id: r.origin_id,
+    page: r.page,
+  } as EvaluationSheet
+}

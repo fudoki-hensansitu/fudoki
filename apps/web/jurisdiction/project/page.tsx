@@ -42,13 +42,13 @@ export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
           <Separator className="absolute inset-x-0 bottom-0 data-horizontal:w-auto" />
           <div className="relative z-10 flex h-[52px] min-w-0 items-center">
             <ClientSuspense key={id} fallback={<ProjectCrumbs base={town.path} close={close} open={open} ancestors={[]} />} ready={ready}>
-              <ProjectBack res={res} id={id} base={town.path} close={close} open={open} />
+              <ProjectBack res={res} code={town.code} id={id} base={town.path} close={close} open={open} />
             </ClientSuspense>
           </div>
         </div>
         <div key={id} className="pt-6">
           <ClientSuspense fallback={<RowsSkeleton n={4} />} ready={ready}>
-            <ProjectPageBody res={res} id={id} base={town.path} open={open} />
+            <ProjectPageBody res={res} code={town.code} id={id} base={town.path} open={open} />
           </ClientSuspense>
         </div>
       </div>
@@ -62,9 +62,9 @@ export function describeProject(p: Loaded<ProjectFull> | undefined, at?: { year:
   const year = at?.year ?? p.year
   const kind = at?.kind ?? p.kind
   const now = year === undefined ? null : ((kind === 'initial' ? p.y[String(year)]?.b : p.y[String(year)]?.s) ?? null)
-  const source = (label: string, x: { id: string; fy: number; origin: string; page: number }, name: string) => `${label}: ${r(x.fy)}「${name}」（origin_id ${x.origin}、${x.page}頁、sheet_id ${x.id}）`
+  const source = (label: string, x: { resource: string; fy: number; origin: string; page: number }, name: string) => `${label}: ${r(x.fy)}「${name}」（origin_id ${x.origin}、${x.page}頁、name ${x.resource}）`
   return [
-    `開いている事業: ${p.name}（${[p.path.filter(Boolean).join(' > '), p.dept].filter(Boolean).join('、')}）${year === undefined ? '' : now != null ? `、${r(year)}の${kind === 'initial' ? '当初予算' : '決算'} ${yenText(now)}` : `、${r(year)}`}（project_id ${p.id}）`,
+    `開いている事業: ${p.name}（${[p.path.filter(Boolean).join(' > '), p.dept].filter(Boolean).join('、')}）${year === undefined ? '' : now != null ? `、${r(year)}の${kind === 'initial' ? '当初予算' : '決算'} ${yenText(now)}` : `、${r(year)}`}（name jurisdictions/${p.code}/projects/${p.id}）`,
     ...p.sheets.map((s) => source(`この事業の評価シート（${r(s.fy)}に行った事業の評価）`, s, s.name)).slice(0, DETAIL_SOURCES),
   ].join('\n')
 }
@@ -89,8 +89,8 @@ function ProjectTitle({ p, mark }: { p: Pick<ProjectFull, 'name'>; mark: 'new' |
 
 const projectLatestKey = (id: string) => `project-latest:${id}`
 
-function ProjectBack({ res, id, base, close, open }: { res: Resources; id: string; base: string; close: () => void; open: (id: string) => void }) {
-  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(id)))
+function ProjectBack({ res, code, id, base, close, open }: { res: Resources; code: string; id: string; base: string; close: () => void; open: (id: string) => void }) {
+  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(code, id)))
   return <ProjectCrumbs base={base} close={close} open={open} ancestors={p === FAILED ? [] : (p.ancestors ?? [])} />
 }
 function ProjectCrumbs({ base, close, open, ancestors }: { base: string; close: () => void; open: (id: string) => void; ancestors: NonNullable<ProjectFull['ancestors']> }) {
@@ -134,8 +134,8 @@ function SourceAmt({ yen, href, label }: { yen: number | null | undefined; href?
   )
 }
 
-function ProjectPageBody({ res, id, base, open }: { res: Resources; id: string; base: string; open: (id: string) => void }) {
-  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(id)))
+function ProjectPageBody({ res, code, id, base, open }: { res: Resources; code: string; id: string; base: string; open: (id: string) => void }) {
+  const p = React.use(res.get(projectLatestKey(id), () => projectLatest(code, id)))
   if (p === FAILED || p.year === undefined || !p.kind) return <LoadFailed />
   const year = p.year
   const frame = (p.cofog ? frameOf(p.cofog) : undefined) ?? OTHER_FRAME
