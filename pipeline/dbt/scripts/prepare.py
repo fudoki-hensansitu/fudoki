@@ -318,12 +318,16 @@ def main() -> None:
     parser.add_argument('--jurisdiction', action='append', metavar='CODE',
                         help='Load only these jurisdictions\' fiscal tables (repeatable), for serving:sync --jurisdiction')
     args = parser.parse_args()
+    if args.build and not args.jurisdiction and os.environ.get('CI') != 'true':
+        raise SystemExit('手元では全件の build を回さない（メモリが足りず Mac が固まる）。'
+                         '手元で確かめるのは --jurisdiction <自治体コード> を付けた build だけ。'
+                         '全件は CI の sync-d1.yml、Queria 用は queria.yml を workflow_dispatch で回す')
     profile = yaml.safe_load((DBT / 'profiles.yml').read_text())['fudoki']['outputs']['dev']
     warehouse = (DBT / profile['path']).resolve()
     candidate = args.candidate_dir.resolve() if args.candidate_dir else None
     result = prepare(warehouse, candidate, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
     if args.build:
-        subprocess.run(['dbt', 'build', '--full-refresh', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
+        subprocess.run(['dbt', 'build', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
                         '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
                         'cofog_master', 'evaluation_settled_exception', '+marts.evaluation', '+marts.project', '+marts.source',
                         *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],

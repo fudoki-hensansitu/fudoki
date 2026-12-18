@@ -1,8 +1,8 @@
 """Queria 用の marts（`dbt/models/marts/queria/`）を Queria の公開データセット fudoki（FDL 形式の DuckLake）に写す。
 
 表は marts と同名・同列のまま写す（モデル名 queria_<スキーマ>__<テーブル> → <スキーマ>.<テーブル>）。
-`fdl checkout` で作った作業用カタログに表を書き、作業ディレクトリに `dataset.yml`・`tables/<スキーマ>.<テーブル>.table.yml`・`README.md` を書く。
-宣言の説明・主キー・キーは marts の `_models.yml` から引く。公開（`queria validate` → `uvx --from fdl-cli fdl commit` → `fdl push`）は手で流す。手順は .agents/skills/pipeline/references/queria.md。
+`fdl clone` で作った作業用カタログに表を書き、作業ディレクトリに `dataset.yml`・`tables/<スキーマ>.<テーブル>.table.yml`・`README.md` を書く。
+宣言の説明・主キー・キーは marts の `_models.yml` から引く。今の fdl では公開できない（#1256）。全件の build と書き出しは CI の queria.yml で流す。手順は .agents/skills/pipeline/references/queria.md。
 
     bun run --cwd pipeline serving:queria                          # 全自治体
     bun run --cwd pipeline serving:queria -- --jurisdiction 131091  # 試しに一部の自治体だけ
@@ -176,11 +176,11 @@ def main() -> int:
     parser.add_argument('--jurisdiction', action='append', default=[], help='試しに載せる自治体コード（6桁）。公開する版は省略して全自治体で作る')
     parser.add_argument('--workdir', type=Path, default=WORKDIR, help='宣言ファイルを書く作業ディレクトリ')
     parser.add_argument('--ducklake', type=Path, default=None,
-                        help='作業用カタログ（fdl checkout の出力）。省略すると $FDL_WORKING か <workdir>/.fdl/work.sqlite')
+                        help='作業用カタログ（fdl clone の出力）。省略すると $FDL_WORKING か <workdir>/.fdl/work.sqlite')
     args = parser.parse_args()
     working = args.ducklake or Path(os.environ.get('FDL_WORKING') or args.workdir / '.fdl/work.sqlite')
     if not working.exists():
-        raise SystemExit(f'{working} が無い。先に fdl checkout で作る（pipeline/AGENTS.md の配信）')
+        raise SystemExit(f'{working} が無い。先に fdl clone で作る（pipeline/AGENTS.md の配信）')
     specs = models()
     written = write_tables(working.resolve(), args.jurisdiction, specs)
     write_declarations(args.workdir, specs, written)
