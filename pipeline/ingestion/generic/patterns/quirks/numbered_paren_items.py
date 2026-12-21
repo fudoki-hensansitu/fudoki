@@ -12,5 +12,9 @@ def numbered(raw: str) -> bool:
 
 
 def tighten(item) -> None:
-    first = item.lines[0][0]
-    item.lines[0] = [replace(first, text=re.sub(r'\s+', '', first.text)), *item.lines[0][1:]]
+    line = list(item.lines[0])
+    for index, glyph in enumerate(line):
+        line[index] = replace(glyph, text=re.sub(r'\s+', '', glyph.text))
+        if re.search(r'[)）]', glyph.text):
+            break
+    item.lines[0] = line
