@@ -1750,6 +1750,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     levels: dict[str, list[float]] = {}
     nodes, amounts, unowned, notes = [], [], [], []
     placed: list[Item] = []
+    departments: dict[tuple, str | None] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
     marked_subjects = quirk(document, 'marked_subjects')
@@ -2364,7 +2365,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             if item.group.subject and item.code is None and item.name:
                 item.name = SUBJECT_MARK.sub('', item.name) or item.name
             if not item.group.subject and (column := quirk((layout or {}).get(item.group.axis), 'department_column')) is not None:
-                item.name = column.module.named(item, logical, column.value)
+                department_owner = (item.group.axis, id(stack[-1]) if stack else None)
+                found_department = column.module.printed(item, logical, column.module.column_of(column.value))
+                if found_department is None and column.module.carries(column.value):
+                    found_department = departments.get(department_owner)
+                departments[department_owner] = found_department
+                item.name = column.module.named(item, found_department)
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
