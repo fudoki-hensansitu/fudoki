@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sqlite3
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -17,16 +18,18 @@ def old(*material: object) -> str:
 
 class SqliteD1:
     def __init__(self) -> None:
-        self.con = sqlite3.connect(':memory:')
+        self.con = sqlite3.connect(':memory:', check_same_thread=False)
+        self.lock = threading.Lock()
         for path in sorted(MIGRATIONS.glob('*.sql')):
             self.con.executescript(path.read_text())
         self.con.execute('create table if not exists "sync_state" ("key" text primary key, "value" text not null)')
         self.calls = 0
 
     def batch(self, statements: list[dict]) -> list[dict]:
-        self.calls += 1
-        return [{'success': True, 'results': {'rows': [list(r) for r in self.con.execute(s['sql']).fetchall()]}}
-                for s in statements]
+        with self.lock:
+            self.calls += 1
+            return [{'success': True, 'results': {'rows': [list(r) for r in self.con.execute(s['sql']).fetchall()]}}
+                    for s in statements]
 
     def insert(self, table: str, **row: object) -> None:
         self.con.execute(f'insert into "{table}" ({", ".join(row)}) values ({", ".join("?" * len(row))})', list(row.values()))

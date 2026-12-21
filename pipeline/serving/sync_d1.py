@@ -288,16 +288,17 @@ def run_until_json(command: list[str], timeout: float = 300) -> tuple[int | None
 
 class D1:
 
-    def __init__(self, database_id: str, local: bool, persist_to: Path):
+    def __init__(self, database_id: str, local: bool, persist_to: Path, pause: float = REMOTE_PAUSE_SECONDS):
         self.command = ['cf', 'd1', 'raw', database_id]
         self.local = local
+        self.pause = pause
         if local:
             self.command += ['--local', '--persist-to', str(persist_to)]
         self.calls = 0
 
     def batch(self, statements: list[dict], retries: int = 5) -> list[dict]:
-        if not self.local and self.calls:
-            time.sleep(REMOTE_PAUSE_SECONDS)
+        if not self.local and self.calls and self.pause:
+            time.sleep(self.pause)
         self.calls += 1
         with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8') as file:
             json.dump(statements, file, ensure_ascii=False)

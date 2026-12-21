@@ -8,7 +8,7 @@
 - 材料に別の ID を含む ID（project_year_id と link_id）は、書き換えた後の ID から dbt と同じ式で作る。
 - 64桁の16進でない値は書き換えない。途中で止まっても流し直せば続きから書く。
 - 書き終えたら sync_state の印を消す。次の同期は D1 を読んで warehouse と比べる。
-- 書き換えの間は新旧の ID が混ざるので、control の serving が on のときは書かずに止まる。
+- 書き換えの間は新旧の ID が混ざるので、control の serving が on のときは書かずに止まる。API を止めているので、cf の呼び出しの間を空けず、1頁の書き込みを4本並べて流す。
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Iterator
 
@@ -24,6 +25,7 @@ from shared.ids import content_id, uuid_of
 
 HEX = re.compile(r'[0-9a-f]{64}')
 READ_ROWS = 4000
+WRITERS = 4
 
 Row = dict[str, object]
 
@@ -126,16 +128,16 @@ def reid(d1: D1, dry_run: bool, log: Callable[[str], None] = lambda m: print(m, 
         raise SystemExit("API が提供中（control の serving が on）。書き換えの間は新旧の ID が混ざるので、"
                          "serving を off にしてから流す")
     total = 0
-    for table in TABLES:
-        count = 0
-        for rows in pages(d1, table):
-            statements = list(update_statements(table, rows))
-            count += sum(renamed(table, r) != r for r in rows)
-            if not dry_run:
-                for batch in pack(iter(statements)):
-                    d1.batch(batch)
-        log(f'{table}: {count} 行')
-        total += count
+    with ThreadPoolExecutor(WRITERS) as pool:
+        for table in TABLES:
+            count = 0
+            for rows in pages(d1, table):
+                count += sum(renamed(table, r) != r for r in rows)
+                if not dry_run:
+                    for future in [pool.submit(d1.batch, b) for b in pack(update_statements(table, rows))]:
+                        future.result()
+            log(f'{table}: {count} 行')
+            total += count
     if not dry_run:
         invalidate(d1)
     return total
@@ -149,7 +151,7 @@ def main() -> int:
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
     parser.add_argument('--dry-run', action='store_true', help='書かずに、書き換える行の数だけ出す')
     args = parser.parse_args()
-    d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
+    d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to, pause=0)
     total = reid(d1, args.dry_run)
     print(f'{"書き換える" if args.dry_run else "書き換えた"}行 {total} / cf {d1.calls} 回')
     return 0
