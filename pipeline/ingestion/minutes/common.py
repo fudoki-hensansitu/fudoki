@@ -9,6 +9,7 @@ import time
 import urllib.parse
 import urllib.error
 import urllib.request
+import uuid
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -18,6 +19,7 @@ FETCH_INTERVAL_SECONDS = 3.0
 USER_AGENT = 'fudoki-assembly-ingest'
 RETRIES = 4
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+MEMBER_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://fudoki.dev/assemblyMembers')
 
 
 class Unreadable(Exception):
@@ -66,6 +68,10 @@ class State:
     meetings: dict[str, str] = field(default_factory=dict)
     members: dict[str, Member] = field(default_factory=dict)
     roles: set[str] = field(default_factory=set)
+
+
+def member_id(code: str, name: str) -> str:
+    return str(uuid.uuid5(MEMBER_NAMESPACE, f'{code}:{name}'))
 
 
 def sha(text: str) -> str:

@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from typing import Iterator
 
-from ingestion.minutes.common import Meeting, Member, Speech, State
+from ingestion.minutes.common import Meeting, Member, Speech, State, member_id
 from serving import contract
 from serving.sync_d1 import D1, literal, pack
 
@@ -13,7 +13,7 @@ READ_MEETINGS_PER_STATEMENT = 100
 MEETING = 'assembly_meeting'
 SPEECH = 'assembly_speech'
 MEMBER = 'assembly_member'
-MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'surname', 'given')
+MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'surname', 'given', 'member_id')
 COLUMNS = {MEETING: Meeting.COLUMNS, SPEECH: Speech.COLUMNS, MEMBER: MEMBER_COLUMNS}
 
 LOCAL_DATABASE_ID = 'b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea'
@@ -75,7 +75,15 @@ def row(table: str, values: object, verb: str = 'insert') -> str:
 
 
 def member_statement(code: str, name: str, member: Member) -> str:
-    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'surname': member.surname, 'given': member.given}, 'insert or ignore')
+    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'surname': member.surname, 'given': member.given,
+                        'member_id': member_id(code, name)}, 'insert or ignore')
+
+
+def member_id_statements(d1: D1) -> list[str]:
+    result = d1.batch([{'sql': f'select "jurisdiction_code", "name" from "{MEMBER}" where "member_id" is null'}])
+    return [f'update "{MEMBER}" set "member_id" = {literal(member_id(code, name))}'
+            f' where "jurisdiction_code" = {literal(code)} and "name" = {literal(name)}'
+            for code, name in result[0]['results']['rows']]
 
 
 def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) -> Iterator[str]:

@@ -8,6 +8,8 @@ import { routes } from './shared/http'
 
 export const apiRoutes = routes().route('/', jurisdictionRoutes).route('/', assemblyRoutes).route('/', expenditureRoutes).route('/', evaluationRoutes).route('/', projectRoutes).route('/', revenueRoutes)
 
+apiRoutes.openAPIRegistry.registerComponent('securitySchemes', 'bearer', { type: 'http', scheme: 'bearer', description: 'API key (sk_...) sent as Authorization: Bearer' })
+
 export type AppType = typeof apiRoutes
 
 export type { AssistantTool, AssistantToolResult, WebOpInput, WebOpName, WebOpOutput, WebResult, WebRpc } from './web-ops'

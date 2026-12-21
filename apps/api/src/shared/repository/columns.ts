@@ -69,7 +69,12 @@ export const PRIVATE_TABLES: Record<string, string> = Object.fromEntries(
 
 export const selectList = (columns: ColumnSpec[]) => columns.map((c) => `"${c.name}"`).join(', ')
 
-export const DOCUMENT_KINDS = ['settlement', 'initial'] as const
+
+export interface LinkedColumn {
+  name: string
+  table: string
+  key: string
+}
 
 export interface FiscalTable {
   kind: 'subjects' | 'details' | 'revenue_subjects' | 'revenue_details' | 'evaluation_sheets' | 'project_years'
@@ -79,6 +84,7 @@ export interface FiscalTable {
   columns: ColumnSpec[]
   types: ReadonlyMap<string, ColumnType>
   selectList: string
+  links?: LinkedColumn[]
 }
 
 export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTable => {
@@ -94,41 +100,45 @@ export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTab
   }
 }
 
-export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
+export const API_COLUMN_SOURCES: Record<string, string> = { display_name: 'name' }
+
+export const ROOT_COLUMNS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind'] as const
 
 const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
   (
     [
-      ['amount_phase', 'string', '金額の段階（executed 決算・執行実績、approved 当初予算）。document_kind と1対1。', false, ['executed', 'approved']],
-      ['kan_code', 'string', '所属する出典の款番号（款では自分）。科目の親を辿って求める。', false],
+      ['kan_code', 'string', '所属する出典の款番号（款では自分）。科目の親を辿って求める。印字が無ければ NULL。', true],
       ['kan_name', 'string', '所属する款の出典の名称（款では自分）。款の番号は自治体ごとに違うので、比較の絞り込みはこの列で行う。', false],
       ['kou_code', 'string', '所属する出典の項番号（項では自分）。款と、款の直下の目では NULL。', true],
       ['kou_name', 'string', '所属する項の出典の名称（項では自分）。款と、款の直下の目では NULL。', true],
       ['moku_code', 'string', '所属する出典の目番号（目では自分）。款・項では NULL。', true],
       ['moku_name', 'string', '所属する目の名称（目では自分）。款・項（内訳では項の直下の内訳）では NULL。', true],
-      ['source_page', 'integer', '名前が印字された出典の頁（origin_id の PDF の中で1から数える）。URL に #page=<頁> を付けるとその頁が開く。CSV の出典と、位置の分からない行では NULL。', true],
     ] as const
-  ).map(([name, type, description, nullable, values]) => [name, { name, type, description, nullable, ...(values ? { values: [...values] } : {}) }])
+  ).map(([name, type, description, nullable]) => [name, { name, type, description, nullable }])
 )
 export const DETAIL_LEAF: ColumnSpec = { name: 'is_leaf', type: 'boolean', nullable: false, description: '内訳の子を持たないか。' }
 
 export const pathExprs = (subject: string, parent = 'p', grandparent = 'g') => ({
-  kan_code: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."code" WHEN ${parent}."level" = '款' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
-  kan_name: `CASE WHEN ${subject}."level" = '款' THEN ${subject}."name" WHEN ${parent}."level" = '款' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
-  kou_code: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."code" WHEN ${parent}."level" = '項' THEN ${parent}."code" END`,
-  kou_name: `CASE WHEN ${subject}."level" = '項' THEN ${subject}."name" WHEN ${parent}."level" = '項' THEN ${parent}."name" END`,
-  moku_code: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."code" END`,
-  moku_name: `CASE WHEN ${subject}."level" = '目' THEN ${subject}."name" END`,
+  kan_code: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."code" WHEN ${parent}."level" = 'kan' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
+  kan_name: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."name" WHEN ${parent}."level" = 'kan' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
+  kou_code: `CASE WHEN ${subject}."level" = 'kou' THEN ${subject}."code" WHEN ${parent}."level" = 'kou' THEN ${parent}."code" END`,
+  kou_name: `CASE WHEN ${subject}."level" = 'kou' THEN ${subject}."name" WHEN ${parent}."level" = 'kou' THEN ${parent}."name" END`,
+  moku_code: `CASE WHEN ${subject}."level" = 'moku' THEN ${subject}."code" END`,
+  moku_name: `CASE WHEN ${subject}."level" = 'moku' THEN ${subject}."name" END`,
 })
 
 export function searchView(kind: FiscalTable['kind'], table: string, order: readonly string[], exprs: Record<string, string>, from: string, extra: Record<string, ColumnSpec>, rootTable: string): FiscalTable {
   const own = SYNCED_TABLES[table]!
   const root = SYNCED_TABLES[rootTable]!.columns
-  const specOf = (name: string): ColumnSpec =>
-    extra[name] ?? DERIVED_COLUMNS[name] ?? own.columns.find((c) => c.name === name) ?? root.find((c) => c.name === name) ?? (() => { throw new Error(`${table}.${name} の列の定義が無い`) })()
+  const source = (name: string) => API_COLUMN_SOURCES[name] ?? name
+  const specOf = (name: string): ColumnSpec => {
+    const found = extra[name] ?? DERIVED_COLUMNS[name] ?? own.columns.find((c) => c.name === source(name)) ?? root.find((c) => c.name === name)
+    if (!found) throw new Error(`${table}.${name} の列の定義が無い`)
+    return { ...found, name }
+  }
   const columns = order.map(specOf)
   const exprOf = (name: string) =>
-    exprs[name] ?? ((ROOT_COLUMNS as readonly string[]).includes(name) ? `e."${name}"` : own.columns.some((c) => c.name === name) ? `x."${name}"` : (() => { throw new Error(`${table}.${name} の式が無い`) })())
+    exprs[name] ?? ((ROOT_COLUMNS as readonly string[]).includes(name) ? `e."${name}"` : own.columns.some((c) => c.name === source(name)) ? `x."${source(name)}"` : (() => { throw new Error(`${table}.${name} の式が無い`) })())
   return {
     kind,
     table: `(SELECT ${order.map((n) => `${exprOf(n)} AS "${n}"`).join(', ')} FROM ${from})`,
@@ -140,10 +150,7 @@ export function searchView(kind: FiscalTable['kind'], table: string, order: read
   }
 }
 
-export const AMOUNT_PHASE = `CASE e."document_kind" WHEN 'settlement' THEN 'executed' ELSE 'approved' END`
-
 export const ORIGIN_TABLE = 'fiscal_origin'
-export const ORIGIN_SELECT_LIST = selectList(SYNCED_TABLES[ORIGIN_TABLE]!.columns)
 
 export type Row = Record<string, string | number | boolean | null>
 
@@ -155,11 +162,6 @@ export function toRow(columns: ColumnSpec[], raw: Record<string, unknown>): Row 
   }
   return row
 }
-
-export const zodOf = (type: ColumnType) =>
-  type === 'string' ? z.string() : type === 'boolean' ? z.boolean() : z.number()
-
-export const nullableIf = (schema: z.ZodType, c: ColumnSpec) => (c.nullable === false ? schema : schema.nullable())
 
 export const selectListOf = (table: string) => selectList(SYNCED_TABLES[table]!.columns)
 export const columnsOf = (table: string) => (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns

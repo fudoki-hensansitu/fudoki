@@ -8,7 +8,7 @@ def model(dbt, session):
     sheets = sheets_of(dbt.ref('int_evaluation__sheets').project(SHEET_COLUMNS).fetchall())
     subject_rows = dbt.ref('expenditure_subject').join(dbt.ref('int_fiscal__subject_path'), 'subject_id').join(dbt.ref('expenditure'), 'expenditure_id')
     subjects = [Subject(*r) for r in subject_rows.filter(
-        "level = '目' and amendment_number is null and document_kind in ('initial', 'settlement')").project(
+        "level = 'moku' and amendment_number is null and document_kind in ('initial', 'settlement')").project(
         'subject_id, jurisdiction_code, fiscal_year, document_kind, account_name, account_kind, '
         'kan_code, kou_code, moku_code, kan_name, kou_name, moku_name').fetchall()]
     rows = [(sheet_id, kinds.get('initial', (None, None))[0], kinds.get('settlement', (None, None))[0],

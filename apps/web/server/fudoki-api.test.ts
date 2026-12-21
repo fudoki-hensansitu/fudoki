@@ -12,8 +12,8 @@ test('操作は内部の RPC で呼び、失敗は status つきで投げる', a
     },
   })
   expect(await apiCall({ WEB })('list_jurisdictions', {})).toEqual({ jurisdictions: [] } as never)
-  const err = await apiCall({ WEB })('get_jurisdiction', { jurisdiction_code: '131148' }).catch((e) => e)
+  const err = await apiCall({ WEB })('get_jurisdiction', { name: 'jurisdictions/131148' }).catch((e) => e)
   expect(err).toBeInstanceOf(FudokiApiError)
   expect(err.status).toBe(404)
-  expect(calls).toEqual([['list_jurisdictions', {}], ['get_jurisdiction', { jurisdiction_code: '131148' }]])
+  expect(calls).toEqual([['list_jurisdictions', {}], ['get_jurisdiction', { name: 'jurisdictions/131148' }]])
 })

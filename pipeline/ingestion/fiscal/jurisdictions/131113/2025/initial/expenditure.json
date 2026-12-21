@@ -45,12 +45,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -75,15 +69,213 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "name_readings": [
+          {
+            "id": "p173-r93-quantity",
+            "page": 173,
+            "box": [
+              298.9,
+              669.0,
+              345.7,
+              680.3
+            ],
+            "name": "117,076m²",
+            "reason": "原典の画像で、頁173の説明の欄に「117,076m²」と印字されている。除草の面積で、金額ではなく数量。"
+          },
+          {
+            "id": "p173-r98-quantity",
+            "page": 173,
+            "box": [
+              429.7,
+              693.9,
+              457.0,
+              706.2
+            ],
+            "name": "170m²",
+            "reason": "原典の画像で、頁173の説明の欄に「170m²」と印字されている。害虫駆除の株物の面積で、金額ではなく数量。"
+          },
+          {
+            "id": "p183-r99-quantity",
+            "page": 183,
+            "box": [
+              364.7,
+              708.3,
+              405.7,
+              717.7
+            ],
+            "name": "691.56m²",
+            "reason": "原典の画像で、頁183の説明の欄に「691.56m²」と印字されている。三本松児童公園の用地の面積で、金額ではなく数量。"
+          },
+          {
+            "id": "p183-r102-quantity",
+            "page": 183,
+            "box": [
+              364.7,
+              732.8,
+              405.9,
+              743.6
+            ],
+            "name": "429.22m²",
+            "reason": "原典の画像で、頁183の説明の欄に「429.22m²」と印字されている。中央五丁目公園の用地の面積で、金額ではなく数量。"
+          },
+          {
+            "id": "p185-r7-quantity",
+            "page": 185,
+            "box": [
+              364.4,
+              109.9,
+              406.2,
+              120.5
+            ],
+            "name": "208.00m²",
+            "reason": "原典の画像で、頁185の説明の欄に「208.00m²」と印字されている。若竹児童公園の用地の面積で、金額ではなく数量。"
+          },
+          {
+            "id": "p185-r12-quantity",
+            "page": 185,
+            "box": [
+              364.4,
+              159.8,
+              406.9,
+              172.0
+            ],
+            "name": "167.90m²",
+            "reason": "原典の画像で、頁185の説明の欄に「167.90m²」と印字されている。かにくぼ公園の用地の面積で、金額ではなく数量。"
+          }
+        ],
+        "dropped_readings": [
+          {
+            "id": "p173-r93-quantity",
+            "page": 173,
+            "observation_id": "p173:full-page:a0:result0:r93",
+            "observed": "117,076",
+            "reason": "原典の画像で、頁173の説明の欄に「117,076m²」と印字されている。除草の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          },
+          {
+            "id": "p173-r98-quantity",
+            "page": 173,
+            "observation_id": "p173:full-page:a0:result0:r98",
+            "observed": "170",
+            "reason": "原典の画像で、頁173の説明の欄に「170m²」と印字されている。害虫駆除の株物の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          },
+          {
+            "id": "p183-r99-quantity",
+            "page": 183,
+            "observation_id": "p183:full-page:a0:result0:r99",
+            "observed": "691.56",
+            "reason": "原典の画像で、頁183の説明の欄に「691.56m²」と印字されている。三本松児童公園の用地の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          },
+          {
+            "id": "p183-r102-quantity",
+            "page": 183,
+            "observation_id": "p183:full-page:a0:result0:r102",
+            "observed": "429.22",
+            "reason": "原典の画像で、頁183の説明の欄に「429.22m²」と印字されている。中央五丁目公園の用地の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          },
+          {
+            "id": "p185-r7-quantity",
+            "page": 185,
+            "observation_id": "p185:full-page:a0:result0:r7",
+            "observed": "208.00",
+            "reason": "原典の画像で、頁185の説明の欄に「208.00m²」と印字されている。若竹児童公園の用地の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          },
+          {
+            "id": "p185-r12-quantity",
+            "page": 185,
+            "observation_id": "p185:full-page:a0:result0:r12",
+            "observed": "167.90",
+            "reason": "原典の画像で、頁185の説明の欄に「167.90m²」と印字されている。かにくぼ公園の用地の面積で、OCR が単位を読まず、数を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          }
+        ],
+        "name_corrections": [
+          {
+            "id": "p67-kojiya",
+            "page": 67,
+            "observation_id": "p67:full-page:a0:result0:r79",
+            "observed_name": "5 糍谷·羽田地域庁舎 (福祉部)",
+            "corrected_name": "5 糀谷·羽田地域庁舎 (福祉部)",
+            "reason": "原典の画像で、頁67の説明の欄に「5 糀谷·羽田地域庁舎 (福祉部)」と印字されている。OCR が「糀」を「糍」と読んだ。"
+          },
+          {
+            "id": "p63-y543-name",
+            "page": 63,
+            "observed_name": "情報公開・情報セキュリテイ対策事務(総務部)",
+            "corrected_name": "情報公開・情報セキュリティ対策事務(総務部)",
+            "reason": "原典の画像で、頁63に「情報公開・情報セキュリティ対策事務(総務部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 542.8,
+            "code": "13"
+          },
+          {
+            "id": "p85-y580-name",
+            "page": 85,
+            "observed_name": "こどもS0Sの家事業",
+            "corrected_name": "こどもSOSの家事業",
+            "reason": "原典の画像で、頁85に「こどもSOSの家事業」と印字されている。OCR が「O」を数字の「0」と読んだ。",
+            "y": 580.4,
+            "code": "7"
+          },
+          {
+            "id": "p95-y276-name",
+            "page": 95,
+            "observed_name": "大田区民示一ル等管理運営費(地域未来創造部)",
+            "corrected_name": "大田区民ホール等管理運営費(地域未来創造部)",
+            "reason": "原典の画像で、頁95に「大田区民ホール等管理運営費(地域未来創造部)」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 275.5,
+            "code": "12"
+          },
+          {
+            "id": "p197-y542-name",
+            "page": 197,
+            "observed_name": "脱炭素ライフスタイルヘの転換(資源環境部)",
+            "corrected_name": "脱炭素ライフスタイルへの転換(資源環境部)",
+            "reason": "原典の画像で、頁197に「脱炭素ライフスタイルへの転換(資源環境部)」と印字されている。OCR がひらがなの「へ」をカタカナの「ヘ」と読んだ。",
+            "y": 542.3,
+            "code": "1"
+          },
+          {
+            "id": "p203-y390-name",
+            "page": 203,
+            "observed_name": "食品口ス削減への取組(資源環境部)",
+            "corrected_name": "食品ロス削減への取組(資源環境部)",
+            "reason": "原典の画像で、頁203に「食品ロス削減への取組(資源環境部)」と印字されている。OCR が「ロ」を漢字の「口」と読んだ。",
+            "y": 389.9,
+            "code": "1"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -643,12 +835,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -673,13 +859,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         }
       },
@@ -829,12 +1040,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -859,13 +1064,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         }
       },
@@ -965,12 +1195,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -995,13 +1219,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         }
       },

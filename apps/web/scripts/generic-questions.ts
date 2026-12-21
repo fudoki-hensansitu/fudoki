@@ -176,12 +176,12 @@ async function build(code: string): Promise<QuestionFeed | null> {
       "SELECT subject_id, level, name, amount_yen, parent_subject_id FROM expenditure_subject WHERE expenditure_id = ? AND name LIKE '%選挙%'",
       [initial.get(yi)!.expenditure_id],
     )
-    const kou = subjects.filter((s) => s.level === '項' && s.name === '選挙費')
-    const head = kou.length ? kou : subjects.filter((s) => s.level === '目' && s.name.endsWith('選挙費') && !subjects.some((k) => k.subject_id === s.parent_subject_id))
+    const kou = subjects.filter((s) => s.level === 'kou' && s.name === '選挙費')
+    const head = kou.length ? kou : subjects.filter((s) => s.level === 'moku' && s.name.endsWith('選挙費') && !subjects.some((k) => k.subject_id === s.parent_subject_id))
     const total = head.reduce((n, s) => n + s.amount_yen, 0)
     if (total > 0) {
       const heads = new Set(head.map((s) => s.subject_id))
-      const moku = subjects.filter((s) => s.level === '目' && s.parent_subject_id && heads.has(s.parent_subject_id) && s.amount_yen > 0)
+      const moku = subjects.filter((s) => s.level === 'moku' && s.parent_subject_id && heads.has(s.parent_subject_id) && s.amount_yen > 0)
       const people = (
         await query<{ population: number }>(WEB_DB, 'SELECT population FROM population WHERE jurisdiction_code = ? ORDER BY reference_date DESC LIMIT 1', [code])
       )[0]?.population
@@ -190,7 +190,7 @@ async function build(code: string): Promise<QuestionFeed | null> {
         ? await query<Row>(
             API_DB,
             `SELECT py.project_id, d.name, d.amount_yen AS yen FROM expenditure_detail d CROSS JOIN project_year py ON py.initial_expenditure_detail_id = d.detail_id
-             WHERE d.subject_id IN (SELECT value FROM json_each(?)) AND d.depth = 1 AND d.breakdown = '事業' ORDER BY d.amount_yen DESC LIMIT 5`,
+             WHERE d.subject_id IN (SELECT value FROM json_each(?)) AND d.depth = 1 AND d.breakdown = 'project' ORDER BY d.amount_yen DESC LIMIT 5`,
             [JSON.stringify(moku.map((m) => m.subject_id))],
           )
         : []

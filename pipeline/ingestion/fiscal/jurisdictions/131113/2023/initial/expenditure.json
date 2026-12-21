@@ -27,6 +27,69 @@
             "reason": "原画の頁202は「教育センター費」。OCR が長音「ー」を漢数字の「一」に読んだ。",
             "y": 695.3,
             "code": "4"
+          },
+          {
+            "id": "p67-y203-name",
+            "page": 67,
+            "observed_name": "情報公開・情報セキュリテイ対策事務(総務部)",
+            "corrected_name": "情報公開・情報セキュリティ対策事務(総務部)",
+            "reason": "原典の画像で、頁67に「情報公開・情報セキュリティ対策事務(総務部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 202.8,
+            "code": "20"
+          },
+          {
+            "id": "p69-y465-name",
+            "page": 69,
+            "observed_name": "谷・羽田地域庁舎(福祉部)",
+            "corrected_name": "糀谷・羽田地域庁舎(福祉部)",
+            "reason": "原典の画像で、頁69に「糀谷・羽田地域庁舎(福祉部)」と印字されている。OCR が「糀」を読まなかった。",
+            "y": 464.6,
+            "code": "5"
+          },
+          {
+            "id": "p87-y404-name",
+            "page": 87,
+            "observed_name": "ライフコミュニテイ西馬込管理運営費(地域力推進部)",
+            "corrected_name": "ライフコミュニティ西馬込管理運営費(地域力推進部)",
+            "reason": "原典の画像で、頁87に「ライフコミュニティ西馬込管理運営費(地域力推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 404.1,
+            "code": "3"
+          },
+          {
+            "id": "p87-y585-name",
+            "page": 87,
+            "observed_name": "コミュニテイセンター羽田旭管理運営費(地域力推進部)",
+            "corrected_name": "コミュニティセンター羽田旭管理運営費(地域力推進部)",
+            "reason": "原典の画像で、頁87に「コミュニティセンター羽田旭管理運営費(地域力推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 585.3,
+            "code": "12"
+          },
+          {
+            "id": "p95-y595-name",
+            "page": 95,
+            "observed_name": "大田区民示一ル等施設管理",
+            "corrected_name": "大田区民ホール等施設管理",
+            "reason": "原典の画像で、頁95に「大田区民ホール等施設管理」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 595.2,
+            "code": "1"
+          },
+          {
+            "id": "p129-y493-name",
+            "page": 129,
+            "observed_name": "特別養護老人示一ム等保健医療協力委託(福祉部)",
+            "corrected_name": "特別養護老人ホーム等保健医療協力委託(福祉部)",
+            "reason": "原典の画像で、頁129に「特別養護老人ホーム等保健医療協力委託(福祉部)」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 493.4,
+            "code": "2"
+          },
+          {
+            "id": "p177-y402-name",
+            "page": 177,
+            "observed_name": "コミュニテイバスの運行支援事業(まちづくり推進部)",
+            "corrected_name": "コミュニティバスの運行支援事業(まちづくり推進部)",
+            "reason": "原典の画像で、頁177に「コミュニティバスの運行支援事業(まちづくり推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 402.0,
+            "code": "15"
           }
         ],
         "workflow": {
@@ -56,12 +119,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -86,15 +143,63 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "name_readings": [
+          {
+            "id": "p173-r90-lot-number",
+            "page": 173,
+            "box": [
+              254.3,
+              625.7,
+              376.0,
+              635.3
+            ],
+            "name": "大森東三丁目6492番13、16",
+            "reason": "原典の画像で、頁173の説明の欄に「大森東三丁目6492番13、16」と印字されている。貴船堀公園の用地の地番で、末尾の16は地番で、金額ではない。"
+          }
+        ],
+        "dropped_readings": [
+          {
+            "id": "p173-r90-lot-number",
+            "page": 173,
+            "observation_id": "p173:full-page:a0:result0:r90",
+            "observed": "大森東三丁目6492番13、16",
+            "reason": "原典の画像で、頁173の説明の欄に「大森東三丁目6492番13、16」と印字されている。貴船堀公園の用地の地番で、行末の「16」を金額として読んだ。この読みは使わず、印字のまま名前の続きとして宣言する。"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -602,12 +707,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -632,15 +731,51 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p45-y196-name",
+            "page": 45,
+            "observed_name": "償還金、利子及び割引子料",
+            "corrected_name": "償還金、利子及び割引料",
+            "reason": "原典の画像で、頁45に「償還金、利子及び割引料」と印字されている。OCR が同じ「子」を二度読んだ。",
+            "y": 196.1,
+            "code": "22"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -788,12 +923,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -818,15 +947,51 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p23-y212-name",
+            "page": 23,
+            "observed_name": "償還金、利及び割引子料",
+            "corrected_name": "償還金、利子及び割引料",
+            "reason": "原典の画像で、頁23に「償還金、利子及び割引料」と印字されている。OCR が「子」を行の別の位置に読んだ。",
+            "y": 211.7,
+            "code": "22"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -924,12 +1089,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -954,15 +1113,75 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "code_readings": [
+          {
+            "id": "p25-silverpia",
+            "page": 25,
+            "box": [
+              218.5,
+              244.6,
+              224.5,
+              254.2
+            ],
+            "code": "2",
+            "reason": "原典の画像で、頁25の説明の欄に「2 シルバーピア生活協力員設置（福祉部） 4,304」と印字されている。"
+          },
+          {
+            "id": "p25-ninchisho",
+            "page": 25,
+            "box": [
+              218.5,
+              254.6,
+              224.5,
+              264.6
+            ],
+            "code": "3",
+            "reason": "原典の画像で、頁25の説明の欄に「3 認知症対応型共同生活介護事業所の家賃等助成事業（福祉部） 504」と印字されている。"
+          }
+        ],
+        "dropped_readings": [
+          {
+            "id": "p25-stacked-codes",
+            "page": 25,
+            "observation_id": "p25:full-page:a0:result0:r17",
+            "observed": "23",
+            "reason": "原典の画像で、頁25の説明の欄の事業の番号「2」（シルバーピア生活協力員設置）と「3」（認知症対応型共同生活介護事業所の家賃等助成事業）が上下に並んでいる。OCR が2つの番号を縦に1語の「23」と読んだ。この読みは使わず、番号をそれぞれの位置で読む。"
+          }
+        ]
       },
       "ocr_inputs": [
         {
