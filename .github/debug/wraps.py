@@ -14,7 +14,7 @@ from ingestion.lib import node_tables
 
 manifest_path, conversion_id, pages_arg, work = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4])
 pattern = re.compile(sys.argv[5]) if len(sys.argv) > 5 else None
-CONTEXT = 7
+CONTEXT = 5
 
 
 def around(lines: list[str]) -> list[str]:

@@ -16,15 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         target:
-          - '132250/2023/initial general 160,161 利用料'
-          - '132284/2024/settlement general-settlement 125 伊奈福生'
-          - '132209/2025/initial general-initial-3 4 地域支援事業繰出金'
-          - '132209/2025/settlement general-settlement 79,80 事業費|地域福祉課'
-          - '132101/2025/settlement settlement-4 18,19 GHP'
-          - '132101/2025/settlement settlement-15 46,47 シュレッダー'
-          - '132101/2023/settlement kaigo 9 通所型'
-          - '132101/2023/settlement general-10 43 ビジネスフォン'
-          - '132101/2024/settlement general-10 43 ビジネスフォン'
+          - '132209/2025/settlement general-settlement 79,80 住民税|定額減税'
+          - '132101/2023/settlement general-10 33 学校給食関係備品'
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
