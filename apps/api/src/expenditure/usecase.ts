@@ -101,7 +101,7 @@ const searchSubjectsDescription =
 
 const searchDetailsDescription =
   'Search expenditure details: items printed below a subject (mostly 目), such as projects (breakdown "事業"), statutory setsu (breakdown "節") or other source breakdowns ("その他"). ' +
-  'Filter breakdown "事業" with depth 1 to list projects of a 目; department holds the responsible division printed at the end of the name. ' +
+  'Filter breakdown "事業" with depth 1 to list projects of a 目; department holds the responsible division, printed in its own column or line, or at the end of the name. ' +
   'Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Narrow by jurisdiction_code when searching names to keep scans small. ' +
   INPUT_HELP +
   ' Adding amounts: rows with the same subject_id, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: 事業 and 節 split the same spending in different ways. Use get_expenditure_line to see deeper items.'

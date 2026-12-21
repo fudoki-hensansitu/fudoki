@@ -48,7 +48,7 @@
               "type": "array",
               "items": {
                 "type": "object", "additionalProperties": false, "required": ["code", "name"],
-                "properties": {"code": {"type": "string", "pattern": "^[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "children": {"type": "integer", "minimum": 1}}
+                "properties": {"code": {"type": "string", "pattern": "^[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "children": {"type": "integer", "minimum": 1}, "department": {"type": "string", "minLength": 1, "description": "The department the volume before reads for this row (所管課), so the head row identifies with it."}}
               }
             }
           }
