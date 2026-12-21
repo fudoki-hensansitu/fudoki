@@ -911,7 +911,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (department is not None and department.module.continues(
             previous, label, money, code, left_slack))
         wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
-        wrapped = wrapped or (not marked and closes_bracket(previous, label, money, code, left_slack))
+        wrapped = wrapped or (not marked and closes_bracket(previous, label, money, code, left_slack)
+                              and not beside(label)
+                              and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
+                              and not (headings is not None and headings.module.indented_under(label, previous))
+                              and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         if wrapped:
             previous.lines.append(label)
             previous.name += normalize(text(label))
