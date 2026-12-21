@@ -3,9 +3,9 @@ import { createApp } from './app'
 import { FAILURES_PER_MINUTE } from './auth'
 import type { Db } from './shared/repository/db'
 import { callWebOp } from './web-ops'
-import { authEnv, limiter, memoryCache, platformStub, TEST_API_KEY, TEST_SECRET, testAssemblyDb, testDb } from './testing'
+import { authEnv, limiter, memoryCache, platformStub, TEST_API_KEY, testAssemblyDb, testDb } from './testing'
 
-const READ_ONLY = { user_id: 'user_other', organization_id: 'org_other', permissions: ['subsidy:read'] }
+const READ_ONLY = { userId: 'user_other', organizationId: 'org_other', permissions: ['subsidy:read'] }
 
 describe('REST の API キー', () => {
   let db: Db
@@ -57,14 +57,9 @@ describe('REST の API キー', () => {
     expect(touched).toEqual([])
   })
 
-  test('正しいキーは通し、platform には決めた形で聞く', async () => {
-    let seen: Request | undefined
-    env.PLATFORM = { fetch: async (r: Request) => ((seen = r.clone()), platform.fetch(r)) }
+  test('正しいキーは通し、platform には RPC でキーだけを渡す', async () => {
     expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
-    expect(seen!.method).toBe('POST')
-    expect(seen!.url).toBe('https://platform/internal/api-keys/verify')
-    expect(seen!.headers.get('x-internal-secret')).toBe(TEST_SECRET)
-    expect(await seen!.json()).toEqual({ key: TEST_API_KEY })
+    expect(platform.calls).toEqual([TEST_API_KEY])
   })
 
   test('確かめた結果はキーの hash を鍵に置き、5分のあいだ platform を呼ばない', async () => {
@@ -76,14 +71,15 @@ describe('REST の API キー', () => {
     expect(keys.every((k) => /\/api-key\/[0-9a-f]{64}$/.test(k))).toBe(true)
   })
 
-  test('platform に繋がらない・secret が違うときは 503 で、結果を置かない', async () => {
+  test('platform に繋がらない・確かめられない・答えが読めないときは 503 で、結果を置かない', async () => {
     const errors = spyOn(console, 'error').mockImplementation(() => {})
-    env.PLATFORM = { fetch: async () => Promise.reject(new Error('down')) }
+    env.PLATFORM = { verify: async () => Promise.reject(new Error('down')) }
     expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(503)
-    env.PLATFORM_INTERNAL_SECRET = 'wrong'
-    env.PLATFORM = platform
+    env.PLATFORM = { verify: async () => ({ kind: 'unavailable' }) }
     expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(503)
-    env.PLATFORM = { fetch: async () => Response.json({ user_id: 1 }) }
+    env.PLATFORM = { verify: async () => ({ kind: 'ok', userId: 1 }) }
+    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(503)
+    env.PLATFORM = undefined
     expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(503)
     errors.mockRestore()
     expect(cache.store.size).toBe(0)

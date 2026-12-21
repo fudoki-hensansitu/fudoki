@@ -119,7 +119,6 @@ export function insertCoverage(
 
 export const TEST_API_KEY = 'sk_test_valid'
 export const TEST_USER_ID = 'user_test'
-export const TEST_SECRET = 'internal-secret'
 
 export function memoryCache() {
   const store = new Map<string, string>()
@@ -130,19 +129,17 @@ export function memoryCache() {
   }
 }
 
-type StubKey = { user_id: string; organization_id: string; permissions: string[] }
+type StubKey = { userId: string; organizationId: string; permissions: string[] }
 
 export function platformStub(keys: Record<string, StubKey> = {}) {
   const calls: string[] = []
-  const all: Record<string, StubKey> = { [TEST_API_KEY]: { user_id: TEST_USER_ID, organization_id: 'org_test', permissions: ['fudoki:read'] }, ...keys }
-  const fetch = async (req: Request) => {
-    if (req.headers.get('x-internal-secret') !== TEST_SECRET) return new Response('', { status: 404 })
-    const { key } = (await req.json()) as { key: string }
+  const all: Record<string, StubKey> = { [TEST_API_KEY]: { userId: TEST_USER_ID, organizationId: 'org_test', permissions: ['fudoki:read'] }, ...keys }
+  const verify = async (key: string) => {
     calls.push(key)
     const found = all[key]
-    return found ? Response.json(found) : Response.json({ error: 'invalid_key' }, { status: 401 })
+    return found ? { kind: 'ok', ...found } : { kind: 'invalid' }
   }
-  return { fetch, calls }
+  return { verify, calls }
 }
 
 export function limiter(limit = Infinity) {
@@ -159,7 +156,6 @@ export function limiter(limit = Infinity) {
 
 export const authEnv = (platform = platformStub()) => ({
   PLATFORM: platform,
-  PLATFORM_INTERNAL_SECRET: TEST_SECRET,
   API_KEY_FAILURES: limiter(),
   API_CALLER_LIMIT: limiter(),
 })
