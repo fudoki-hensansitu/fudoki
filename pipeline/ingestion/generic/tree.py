@@ -29,6 +29,18 @@ TRANSFER = re.compile(r'(流用|充用|充当|予備費支出|予備費充当|�
 ENDED_TRANSFER = re.compile(r'(?:流用|充用)$')
 
 
+def unclosed(name: str) -> bool:
+    return name.count('(') + name.count('（') > name.count(')') + name.count('）')
+
+
+def closes_bracket(previous: Item | None, label: list, money: list, code: str | None, left_slack: float) -> bool:
+    if previous is None or code is not None or not label or money or not unclosed(previous.name):
+        return False
+    first, last = previous.lines[0][0], previous.lines[-1][0]
+    return (label[0].page == last.page and label[0].x0 >= first.x0 - left_slack
+            and 0 <= label[0].y0 - last.y1 <= .8 * (first.y1 - first.y0))
+
+
 def ends_transfer(name: str) -> bool:
     while name[-1:] in (')', '）'):
         depth = 0
@@ -898,6 +910,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (department is not None and department.module.continues(
             previous, label, money, code, left_slack))
         wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
+        wrapped = wrapped or (not marked and closes_bracket(previous, label, money, code, left_slack))
         if wrapped:
             previous.lines.append(label)
             previous.name += normalize(text(label))

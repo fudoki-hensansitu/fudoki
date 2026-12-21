@@ -73,12 +73,30 @@ for item in conversion.get('ocr_inputs', []):
                 text = obs.get('text') or obs.get('observed_text') or obs.get('observed_amount') or ''
                 out.append(f"{box} | {text}")
         emit(f'ocr {tag} p{number}', around(out))
+from ingestion.generic import tree as _tree
+_logged = []
+_original = _tree.entries_of
+
+
+def _entries_of(*args, **kwargs):
+    found = _original(*args, **kwargs)
+    for label, money, code, name in found:
+        anchor = label[0] if label else (money[0][0] if money else None)
+        if anchor is None or anchor.page not in pages:
+            continue
+        shown = _tree.text(label) if label else ''
+        _logged.append(f"p{anchor.page} {anchor.y0:.0f} {anchor.x0:.0f} code={code} name={name} label={shown} money={[_tree.text(r) for r in money]}")
+    return found
+
+
+_tree.entries_of = _entries_of
 candidate = work / 'candidate'
 Path(manifest_path).write_text(json.dumps({**document, 'conversions': [conversion]}, ensure_ascii=False))
 try:
     convert(Path(manifest_path), files, candidate, remote=True, record=False)
 except Exception as error:
     emit(f'convert {tag} failed', [repr(error)[:4000]])
+emit(f'entries {tag}', around(_logged))
 nodes = list(candidate.rglob('*nodes*.parquet'))
 amounts = list(candidate.rglob('*amounts*.parquet'))
 for node_file in nodes:
