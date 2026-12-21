@@ -901,7 +901,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped:
+        if wrapped and not (pending_department is not None and pending_department[0] == index):
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
