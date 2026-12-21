@@ -138,6 +138,7 @@
     "department_line": "ingestion.generic.patterns.quirks.department_line",
     "numbered_paren_items": "ingestion.generic.patterns.quirks.numbered_paren_items",
     "flush_headings": "ingestion.generic.patterns.quirks.flush_headings",
+    "amount_first_wraps": "ingestion.generic.patterns.quirks.amount_first_wraps",
     "bracket_heading_amount_below": "ingestion.generic.patterns.quirks.bracket_heading_amount_below",
     "digit_set_codes": "ingestion.generic.patterns.quirks.digit_set_codes",
     "explained_projects": "ingestion.generic.patterns.quirks.explained_projects",

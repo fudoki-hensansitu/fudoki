@@ -36,7 +36,8 @@
               "説明": {
                 "pattern": "indent",
                 "quirks": {
-                  "headings": true
+                  "headings": true,
+                  "amount_first_wraps": true
                 }
               }
             }
@@ -76,7 +77,10 @@
                 "pattern": "indent"
               },
               "説明": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "amount_first_wraps": true
+                }
               }
             }
           }

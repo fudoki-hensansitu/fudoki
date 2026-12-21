@@ -683,6 +683,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     name_column = quirk(settings, 'name_column')
     transfers = document_quirk('account_code_transfers')
     code_line = quirk(settings, 'department_below')
+    amount_first = quirk(settings, 'amount_first_wraps')
     above = quirk(settings, 'department_above')
     pending_department: tuple[int, str] | None = None
     last_at: dict[int, int] = {}
@@ -850,6 +851,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             continue
         if (previous is not None and label and not money and previous.code is None and previous.amounts
                 and transfers is not None and transfers.module.below(previous, label_text)):
+            previous.lines.append(label)
+            previous.name += label_text
+            continue
+        if (amount_first is not None and amount_first.module.continues(
+                previous, label, money, code, entries[index + 1][0] if index + 1 < len(entries) else None)):
             previous.lines.append(label)
             previous.name += label_text
             continue
