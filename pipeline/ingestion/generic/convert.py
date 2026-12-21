@@ -15,7 +15,7 @@ from ingestion.generic.runtime import run_pages
 from ingestion.generic.tree import Built
 from ingestion.generic.workflow import effective_settings
 from ingestion.generic.headers import canonical
-from ingestion.generic.layout import Glyph, is_amount, lines, normalize
+from ingestion.generic.layout import SUBJECT_LEVELS, Glyph, is_amount, lines, normalize
 from ingestion.generic.notes import kind_of
 from ingestion.lib import imports
 from ingestion.lib.table_columns import node_columns, node_rows
@@ -554,6 +554,9 @@ def correct_parents(nodes: list[dict], rules: list[dict] | None) -> list[str]:
         child = one(rule['page'], rule['code'], rule['name'], 'item', rule.get('axis'))
         parent = one(rule['parent_page'], rule['parent_code'], rule['parent_name'], 'parent', rule.get('parent_axis'))
         child['parent_node_key'] = parent['node_key']
+        if parent.get('level_header') in SUBJECT_LEVELS[:-1] and child.get('level_header') in SUBJECT_LEVELS:
+            child['level_header'] = SUBJECT_LEVELS[SUBJECT_LEVELS.index(parent['level_header']) + 1]
+            child['depth'] = parent['depth'] + 1
         notes.append(f'{rule["page"]}頁 {rule["code"] or ""}{rule["name"]}→{rule["parent_code"] or ""}{rule["parent_name"]}の下')
     return notes
 
