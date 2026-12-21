@@ -29,6 +29,19 @@ TRANSFER = re.compile(r'(流用|充用|充当|予備費支出|予備費充当|�
 ENDED_TRANSFER = re.compile(r'(?:流用|充用)$')
 
 
+def unclosed(name: str) -> bool:
+    return name.count('(') + name.count('（') > name.count(')') + name.count('）')
+
+
+def closes_bracket(previous: Item | None, label: list, money: list, code: str | None, left_slack: float) -> bool:
+    if (previous is None or code is not None or not label or money or not unclosed(previous.name)
+            or normalize(text(label)).startswith(('(', '（'))):
+        return False
+    first, last = previous.lines[0][0], previous.lines[-1][0]
+    return (label[0].page == last.page and label[0].x0 >= first.x0 - left_slack
+            and 0 <= label[0].y0 - last.y1 <= .8 * (first.y1 - first.y0))
+
+
 def ends_transfer(name: str) -> bool:
     while name[-1:] in (')', '）'):
         depth = 0
@@ -558,7 +571,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
                 and not spaced):
             code, name = None, line_text
         if code is not None and not name and money:
-            code = None
+            code, name = None, line_text
         if (code is not None and not name and not money and under_name is not None
                 and under_name.module.amount(group, label, line_text, entries[-1] if entries else None)):
             label, money, code, name = [], [label], None, ''
@@ -899,6 +912,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (department is not None and department.module.continues(
             previous, label, money, code, left_slack))
         wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
+        wrapped = wrapped or (not marked and closes_bracket(previous, label, money, code, left_slack)
+                              and not beside(label)
+                              and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
+                              and not (headings is not None and headings.module.indented_under(label, previous))
+                              and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         if wrapped and not (pending_department is not None and pending_department[0] == index):

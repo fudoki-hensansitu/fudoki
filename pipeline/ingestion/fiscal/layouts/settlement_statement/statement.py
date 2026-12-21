@@ -847,6 +847,8 @@ def remark_line(builder: Builder, column: Column, line: Line, levels: list[float
     continues = continues or (open_item and previous[1].name.endswith(('•', '・', '･', '·')))
     code, rest = parse_code(text)
     continues = continues or (open_item and code is not None and not rest)
+    continues = continues or (open_item and code is not None
+                              and (unclosed(previous[1].name) or previous[1].name.endswith('その')))
     if CARRY.match(name):
         depth, indented, continues = 1, False, False
     if previous is not None and (indented or continues):
