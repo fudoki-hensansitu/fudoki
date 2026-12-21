@@ -5,7 +5,7 @@ from pathlib import Path
 
 shard, total, output = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
 paths = sorted(str(p) for p in Path('ingestion/fiscal/jurisdictions').glob('*/*/*/*.json')
-               if p.name in ('expenditure.json', 'revenue.json'))
+               if p.name in ('expenditure.json', 'revenue.json') and p.parts[-3] != 'layouts')
 mine = [p for i, p in enumerate(paths) if i % total == shard]
 command = ['uv', 'run', 'python', '-m', 'ingestion.fiscal.run', 'refresh', '--remote', '--dry-run',
            '--output', str(output)]
@@ -30,20 +30,13 @@ for item in report['manifests']:
     statuses[item['status']] = statuses.get(item['status'], 0) + 1
     if item['status'] not in ('different', 'blocked', 'error'):
         continue
-    lines.append(f"## {item['manifest']} {item['status']} {item.get('reason', '')[:300]}")
+    parts = []
     for table in item.get('tables', []):
         if table.get('status') == 'same':
             continue
-        for kind, part in table.get('diff', {}).get('content', {}).items():
-            if part.get('same', True):
-                continue
-            lines.append(f"- {table['table_id']} {kind} -{part.get('removed')} +{part.get('added')} ~{part.get('changed')}")
-            examples = part.get('examples', {})
-            for label in ('removed', 'added'):
-                for row in examples.get(label, [])[:4]:
-                    lines.append(f"  {label}: p{row.get('physical_page')} {row.get('code_text') or ''} {row.get('name_text') or row.get('header_path')} {row.get('amount_text') or ''}")
-            for row in examples.get('changed', [])[:3]:
-                lines.append(f"  changed: {json.dumps(row['columns'], ensure_ascii=False, default=str)[:300]}")
-emit(f'shard {shard} summary', json.dumps(statuses, ensure_ascii=False) + f" manifests={len(mine)}")
-if lines:
-    emit(f'shard {shard} diffs', '\n'.join(lines))
+        nodes = table.get('diff', {}).get('content', {}).get('nodes', {})
+        added = [str(r.get('name_text'))[:40] for r in nodes.get('examples', {}).get('added', [])[:2]]
+        parts.append(f"{table['table_id']}:-{nodes.get('removed')}+{nodes.get('added')}~{nodes.get('changed')} {added}")
+    name = item['manifest'].replace('ingestion/fiscal/jurisdictions/', '').replace('/expenditure.json', '')
+    lines.append(f"{name} {item['status']} {item.get('reason', '')[:120]} {' | '.join(parts)[:700]}")
+emit(f'shard {shard} {sys.argv[4]}', json.dumps(statuses) + '\n' + '\n'.join(lines))
