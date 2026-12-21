@@ -99,6 +99,7 @@ class Item:
     title_depth: int = 1
     unnumbered_shift: int = 0
     level_start: float | None = None
+    department: str | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -926,9 +927,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                     item.amounts.append((header, run))
                 result.append(item)
             continue
-        if pending_department is not None and pending_department[0] == index:
-            name = f'{name}【{pending_department[1]}】'
         item = Item(group, label[0].page, [label], code, name, 0)
+        if pending_department is not None and pending_department[0] == index:
+            item.department = pending_department[1]
         for run in money:
             item.amounts.append((header, run))
         measure(item, label, code)
@@ -2405,6 +2406,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
                 item.name = column.module.named(item, found_department)
+            if item.department:
+                item.name = f'{item.name}【{item.department}】'
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
