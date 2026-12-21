@@ -2363,6 +2363,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     unowned.append({'kind': 'no subject parent', 'page': item.page, 'text': item.name})
             if item.group.subject and item.code is None and item.name:
                 item.name = SUBJECT_MARK.sub('', item.name) or item.name
+            if not item.group.subject and (column := quirk((layout or {}).get(item.group.axis), 'department_column')) is not None:
+                item.name = column.module.named(item, logical, column.value)
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)

@@ -24,10 +24,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -44,7 +41,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
@@ -80,10 +80,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -100,7 +97,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
@@ -156,10 +156,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -176,7 +173,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
@@ -212,10 +212,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -232,7 +229,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
@@ -268,10 +268,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -288,7 +285,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
@@ -324,10 +324,7 @@
             "options": {
               "columns": {
                 "所属名": {
-                  "excluded": {
-                    "kind": "本文",
-                    "reason": "所属名の列を取り込まない。事業を担当する課の名前で、金額でも支出の目的の木の段でもない。"
-                  }
+                  "kind": "ignore"
                 },
                 "金額(千円)": {
                   "heading": "本年度予算額"
@@ -344,7 +341,10 @@
             },
             "breakdown": {
               "事業名": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_column": "所属名"
+                }
               }
             }
           },
