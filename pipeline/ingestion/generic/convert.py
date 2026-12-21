@@ -491,7 +491,8 @@ def continue_volume(nodes: list[dict], spec: dict) -> str:
         box = (0.0, top - 0.01 * (len(spec['rows']) - index), 0.0, top)
         rows.append({'node_key': node_key(first, box, axis), 'parent_node_key': parent, 'axis_header': axis,
                      'depth': index + 1, 'level_header': None, 'code_text': row['code'], 'name_text': row['name'],
-                     'physical_page': first, 'x0': box[0], 'y0': box[1], 'x1': box[2], 'y1': box[3]})
+                     'physical_page': first, 'x0': box[0], 'y0': box[1], 'x1': box[2], 'y1': box[3],
+                     'department_text': row.get('department')})
         parent = rows[-1]['node_key']
     by_parent: dict[str, list[dict]] = {}
     for n in nodes:
