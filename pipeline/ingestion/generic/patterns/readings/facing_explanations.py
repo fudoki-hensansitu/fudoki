@@ -342,7 +342,7 @@ class Reader(Reading):
         report['amounts'] = len(amounts)
         if not nodes or not amounts:
             raise ValueError(f'{table_id}: nothing read')
-        notes = self.NOTES or [
+        notes = [
             '款・項・目は左頁の科目の欄から、それぞれの行の本年度・前年度・比較の金額とともに読んだ。印字の見出し「本年度」「前年度」'
             '「比較増(△)減」は共有辞書の「本年度予算額」「前年度予算額」「比較」とした。節は節の欄から目ごとに読んだ。',
             '向かいの頁の説明（節の内訳を文と小さな表で言い直したもの）は取り込んでいない。',
@@ -357,6 +357,7 @@ class Reader(Reading):
             '金額は見出し「説明」とした' + ''.join(f'。右の欄の{h}は同じ行の項目の金額とした' for h, _ in self.RIGHT_COLUMNS)
             + '。文中の数（人数・回数など）は取り込んでいない。',
         ]
+        notes = self.NOTES or notes
         return {'nodes': nodes, 'amounts': amounts, 'words': words, 'excluded': excluded,
                 'amount_columns': [{'header': header, 'x_range': x} for (_, header), x in amount_columns.items()],
                 'notes': notes, 'report': report}
@@ -364,12 +365,14 @@ class Reader(Reading):
     def drop_repeated(self, pages, repeated, report):
         by_number = {p.number: p for p in pages}
         shown = lambda p: sorted((round(w.x0), round(w.y0), w.text) for w in p.words if w.y1 < p.height * .92)
+        dropped = {entry['page'] for entry in repeated}
         for entry in repeated:
+            if entry['page'] == entry['of'] or entry['of'] in dropped:
+                raise ValueError(f'A repeated page must name an original that is read: {entry}')
             copy, original = by_number.get(entry['page']), by_number.get(entry['of'])
             if copy is None or original is None or shown(copy) != shown(original):
                 raise ValueError(f'A repeated page must print the same words as its original: {entry}')
             report['repeated pages'] += 1
-        dropped = {entry['page'] for entry in repeated}
         return [p for p in pages if p.number not in dropped]
 
     def halves(self, page):
