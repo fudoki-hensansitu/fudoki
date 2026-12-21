@@ -23,4 +23,4 @@ def _unmarked_head(label: list, following: list) -> bool:
     head = following[0]
     size = head.y1 - head.y0
     return (not BULLET.match(head.text) and abs(head.x0 - label[0].x0) <= 1.5 * size
-            and 0 < head.y0 - label[-1].y1 <= size)
+            and head.page == label[-1].page and 0 < head.y0 - label[-1].y1 <= 3 * size)
