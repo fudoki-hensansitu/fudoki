@@ -1,0 +1,36 @@
+name: zz-refresh-shards
+on:
+  push:
+    branches: [claude/project-thread-ijl41n]
+    paths:
+      - .github/debug/shard_refresh.py
+      - .github/workflows/zz-refresh-shards.yml
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          version: 2026.8.6
+      - run: |
+          for wait in 30 60 0; do
+            uv sync --frozen && exit 0
+            sleep "$wait"
+          done
+          exit 1
+      - run: mise install conda:mupdf@1.28.6
+      - run: bun run --cwd pipeline ingestion:bundle restore tables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: refresh
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: cd pipeline && uv run python ../.github/debug/shard_refresh.py ${{ matrix.shard }} 20 "$RUNNER_TEMP/refresh/report.json"
