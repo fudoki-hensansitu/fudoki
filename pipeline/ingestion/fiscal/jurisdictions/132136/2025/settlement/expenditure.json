@@ -33,7 +33,7 @@
               "備考": {
                 "pattern": "indent",
                 "quirks": {
-                  "code_department_line": true
+                  "department_below": true
                 }
               },
               "節": {
@@ -78,7 +78,7 @@
               "備考": {
                 "pattern": "indent",
                 "quirks": {
-                  "code_department_line": true
+                  "department_below": true
                 }
               },
               "節": {
@@ -123,7 +123,7 @@
               "備考": {
                 "pattern": "indent",
                 "quirks": {
-                  "code_department_line": true
+                  "department_below": true
                 }
               },
               "節": {
@@ -168,7 +168,7 @@
               "備考": {
                 "pattern": "indent",
                 "quirks": {
-                  "code_department_line": true
+                  "department_below": true
                 }
               },
               "節": {

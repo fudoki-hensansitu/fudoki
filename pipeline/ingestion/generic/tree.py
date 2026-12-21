@@ -682,7 +682,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     stops = quirk(settings, 'glued_number_stops')
     name_column = quirk(settings, 'name_column')
     transfers = document_quirk('account_code_transfers')
-    code_line = quirk(settings, 'code_department_line')
+    code_line = quirk(settings, 'department_below')
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
