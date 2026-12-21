@@ -1,4 +1,5 @@
 import { Database } from 'bun:sqlite'
+import { createApp } from './app'
 import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
@@ -49,36 +50,39 @@ function insertRow(sqlite: Database, table: string, defaults: Record<string, unk
   sqlite.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`).run(...(Object.values(full) as never[]))
 }
 
+export const hexId = (...parts: unknown[]) => new Bun.CryptoHasher('sha256').update(JSON.stringify(parts)).digest('hex')
+
 const ROOT_KEYS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
 
 function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   if (typeof row.expenditure_id === 'string' && sqlite.query('SELECT 1 FROM expenditure WHERE expenditure_id = ?').get(row.expenditure_id)) return row.expenditure_id
   const root = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', amendment_number: null, account_name: '一般会計', ...Object.fromEntries(ROOT_KEYS.filter((k) => k in row).map((k) => [k, row[k]])) }
   const full = { account_kind: root.account_name, ...root }
-  const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
+  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   sqlite
-    .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')})`)
+    .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}, total_yen) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')}, 0)`)
     .run(id, ...(ROOT_KEYS.map((k) => full[k as keyof typeof full] ?? null) as never[]))
   return id
 }
 
 function insertOwnLocation(sqlite: Database, rowId: unknown, originId: unknown) {
-  if (originId !== undefined && originId !== null) insertLocation(sqlite, { line_id: rowId as string, origin_id: originId as string })
+  if (!sqlite.query('SELECT 1 FROM expenditure_location WHERE line_id = ?').get(rowId as string)) insertLocation(sqlite, { line_id: rowId as string, origin_id: (originId as string | null | undefined) ?? 'x' })
 }
 
 export function insertSubject(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.subject_id ?? row.node_key ?? crypto.randomUUID()
-  insertRow(sqlite, 'expenditure_subject', { subject_id: id, node_key: id, level: '目', code: '1' }, { ...row, expenditure_id: rootOf(sqlite, row) })
+  insertRow(sqlite, 'expenditure_subject', { subject_id: id, node_key: id, level: 'moku', code: '1' }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 
 export function insertDetail(sqlite: Database, row: Record<string, string | number | null>) {
   const id = row.detail_id ?? row.node_key ?? crypto.randomUUID()
-  insertRow(sqlite, 'expenditure_detail', { detail_id: id, node_key: id, breakdown: '事業', source_heading: '備考', node_kind: '内訳1', depth: 1 }, { ...row, expenditure_id: rootOf(sqlite, row) })
+  insertRow(sqlite, 'expenditure_detail', { detail_id: id, node_key: id, breakdown: 'project', source_heading: '備考', node_kind: '内訳1', depth: 1 }, { ...row, expenditure_id: rootOf(sqlite, row) })
   insertOwnLocation(sqlite, id, row.origin_id)
 }
 
 export function insertLocation(sqlite: Database, row: Record<string, string | number | null>) {
+  sqlite.query('DELETE FROM expenditure_location WHERE line_id = ?').run(row.line_id as string)
   insertRow(sqlite, 'expenditure_location', { kind: 'pdf' }, row)
 }
 
@@ -101,8 +105,9 @@ export function insertCoverage(
   sqlite: Database,
   row: { jurisdiction_code: string; fiscal_year: number; document_kind: string; account_name: string; account_kind?: string; origin_id: string; amounts?: Record<string, number> }
 ) {
-  const { amounts = {}, ...full } = { account_kind: row.account_name, ...row }
-  const id = JSON.stringify([full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name])
+  const { amounts: given = {}, ...full } = { account_kind: row.account_name, ...row }
+  const amounts = { total_yen: 0, ...given }
+  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   const columns = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', ...Object.keys(amounts)]
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`)
@@ -110,4 +115,65 @@ export function insertCoverage(
   sqlite
     .query('INSERT INTO expenditure_origin_link (link_id, expenditure_id, origin_id) VALUES (?, ?, ?)')
     .run(JSON.stringify([id, full.origin_id]), id, full.origin_id)
+}
+
+export const TEST_API_KEY = 'sk_test_valid'
+export const TEST_USER_ID = 'user_test'
+export const TEST_SECRET = 'internal-secret'
+
+export function memoryCache() {
+  const store = new Map<string, string>()
+  return {
+    store,
+    match: async (req: Request) => (store.has(req.url) ? new Response(store.get(req.url)) : undefined),
+    put: async (req: Request, res: Response) => void store.set(req.url, await res.text()),
+  }
+}
+
+type StubKey = { user_id: string; organization_id: string; permissions: string[] }
+
+export function platformStub(keys: Record<string, StubKey> = {}) {
+  const calls: string[] = []
+  const all: Record<string, StubKey> = { [TEST_API_KEY]: { user_id: TEST_USER_ID, organization_id: 'org_test', permissions: ['fudoki:read'] }, ...keys }
+  const fetch = async (req: Request) => {
+    if (req.headers.get('x-internal-secret') !== TEST_SECRET) return new Response('', { status: 404 })
+    const { key } = (await req.json()) as { key: string }
+    calls.push(key)
+    const found = all[key]
+    return found ? Response.json(found) : Response.json({ error: 'invalid_key' }, { status: 401 })
+  }
+  return { fetch, calls }
+}
+
+export function limiter(limit = Infinity) {
+  const counts = new Map<string, number>()
+  return {
+    counts,
+    limit: async ({ key }: { key: string }) => {
+      const n = (counts.get(key) ?? 0) + 1
+      counts.set(key, n)
+      return { success: n <= limit }
+    },
+  }
+}
+
+export const authEnv = (platform = platformStub()) => ({
+  PLATFORM: platform,
+  PLATFORM_INTERNAL_SECRET: TEST_SECRET,
+  API_KEY_FAILURES: limiter(),
+  API_CALLER_LIMIT: limiter(),
+})
+
+export function authedApp() {
+  const cache = memoryCache()
+  const app = createApp({ cache: () => cache })
+  const withKey = (init: RequestInit = {}) => {
+    const headers = new Headers(init.headers)
+    if (!headers.has('authorization')) headers.set('authorization', `Bearer ${TEST_API_KEY}`)
+    return { ...init, headers }
+  }
+  return {
+    request: (path: string, init?: RequestInit, env: object = {}, executionCtx?: object) => app.request(path, withKey(init), { ...authEnv(), ...env }, executionCtx as never),
+    fetch: (req: Request, env: object = {}) => app.fetch(new Request(req, withKey({ headers: req.headers })), { ...authEnv(), ...env }),
+  }
 }

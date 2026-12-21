@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
-import { DOCUMENT_KINDS, type ColumnSpec, type FiscalTable } from './repository/columns'
+import { DocumentKind, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
+import { COFOG_CODE_COLUMNS, type ColumnSpec, type FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
@@ -16,7 +16,7 @@ export interface Tool {
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
 }
 
-export const NEXT_PAGE_TOKEN_HELP = `次のページの token。無ければ null。位置は ${MAX_PAGE_OFFSET} 件目までで、それ以上は null になるので、条件を絞って問い合わせる。`
+export const NEXT_PAGE_TOKEN_HELP = `次のページの token。最後のページなら null。${MAX_PAGE_OFFSET} 件目より先の token を渡すと INVALID_ARGUMENT になるので、条件を絞って問い合わせる。`
 
 export const nextPageToken = z.string().nullable().describe(NEXT_PAGE_TOKEN_HELP)
 
@@ -28,9 +28,9 @@ export const pageTokenOf = (keep: string) =>
     .optional()
     .describe(`next_page_token from the previous response. Keep ${keep} unchanged.`)
 
-export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (1–${max}; default ${def}).`
+export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (default ${def}). Values above ${max} are treated as ${max}.`
 export const pageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.int().min(1).max(max).default(def).describe(pageSizeDescription(max, def, what))
+  z.int().min(1).default(def).transform((v) => Math.min(v, max)).describe(pageSizeDescription(max, def, what))
 
 const oneOrMore = (o: object) => Object.values(o).some((v) => v !== undefined)
 const KEYS_MESSAGE = '条件のキーが1つ以上必要です'
@@ -75,8 +75,21 @@ const numberCondition = z
 
 const booleanCondition = z.strictObject({ eq: z.boolean() }).meta({ id: 'BooleanCondition' })
 
-export const conditionOf = (type: ColumnSpec['type']) =>
-  type === 'string'
+const codeCondition = (values: [string, ...string[]]) => {
+  const codes = z.array(z.enum(values)).min(1).max(MAX_EQ_VALUES)
+  return z
+    .strictObject({
+      eq: codes.optional().describe('Equal to any code (OR)'),
+      not_eq: codes.optional().describe('Not equal to any listed code'),
+      is_null: z.boolean().optional().describe('true matches NULL; false matches non-NULL'),
+    })
+    .refine(oneOrMore, KEYS_MESSAGE)
+}
+
+export const conditionOf = (type: ColumnSpec['type'], values?: ColumnSpec['values']) =>
+  type === 'string' && values?.length
+    ? codeCondition(values.map(String) as [string, ...string[]])
+    : type === 'string'
     ? stringCondition
     : type === 'integer'
       ? integerCondition
@@ -84,15 +97,38 @@ export const conditionOf = (type: ColumnSpec['type']) =>
         ? numberCondition
         : booleanCondition
 
-const DOCUMENT_KIND_INPUT = z
-  .enum(DOCUMENT_KINDS)
-  .describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
+const DOCUMENT_KIND_INPUT = DocumentKind.describe('Required document kind: settlement (executed expenditure) or initial (initial budget). One query never mixes amounts with different meanings.')
+
+const SORT_KEY_IDS: Record<FiscalTable['kind'], string> = {
+  subjects: 'ExpenditureSubjectSortKey',
+  details: 'ExpenditureDetailSortKey',
+  revenue_subjects: 'RevenueSubjectSortKey',
+  revenue_details: 'RevenueDetailSortKey',
+  evaluation_sheets: 'EvaluationSheetSortKey',
+  project_years: 'ProjectYearSortKey',
+}
+
+const FILTER_ONLY = new Set(['document_kind', ...COFOG_CODE_COLUMNS.map((c) => c.name)])
+
+type SortKey = z.ZodEnum<Record<string, string>>
+
+const sortKeys = new Map<FiscalTable['kind'], SortKey>()
+const sortKeyOf = (t: FiscalTable): SortKey => {
+  const found = sortKeys.get(t.kind)
+  if (found) return found
+  const names = t.columns.filter((c) => c.type !== 'boolean' && !FILTER_ONLY.has(c.name)).map((c) => c.name) as [string, ...string[]]
+  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans and filter-only codes.` })
+  sortKeys.set(t.kind, key)
+  return key
+}
 
 function searchShape(t: FiscalTable) {
-  const columnNames = t.columns.map((c) => c.name).filter((n) => n !== 'document_kind') as [string, ...string[]]
   const whereSchema = z.strictObject(
     Object.fromEntries(
-      t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type).optional()])
+      [
+        ...t.columns.filter((c) => !REQUIRED_COLUMNS.has(c.name)).map((c) => [c.name, conditionOf(c.type, c.values)] as const),
+        ...(t.links ?? []).map((l) => [l.name, stringCondition] as const),
+      ].map(([name, condition]) => [name, condition.optional()])
     )
   )
   return {
@@ -106,14 +142,14 @@ function searchShape(t: FiscalTable) {
     order_by: z
       .array(
         z.strictObject({
-          column: z.enum(columnNames),
+          column: sortKeyOf(t),
           desc: z.boolean().optional(),
         })
       )
       .max(MAX_ORDER_KEYS)
       .optional()
       .describe(`Sort order; ${t.primaryKey} is appended as a tie breaker.`),
-    page_size: z.int().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE).describe('Number of results per page.'),
+    page_size: pageSize(),
     page_token: z.string().max(512).regex(/^[A-Za-z0-9_-]*$/, 'page_token の形式が不正です').optional().describe('next_page_token from the previous response. Keep all input except page_size unchanged.'),
   }
 }
@@ -135,21 +171,20 @@ function checkSearch(v: ShapeValue, ctx: z.RefinementCtx) {
   }
 }
 
-export function searchInputFor(t: FiscalTable) {
-  return z.strictObject({ document_kind: DOCUMENT_KIND_INPUT, ...searchShape(t) }).superRefine(checkSearch)
+export function searchInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
+  return z.strictObject({ ...(extra as S), document_kind: DOCUMENT_KIND_INPUT, ...searchShape(t) }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
 
-export function yearSearchInputFor(t: FiscalTable) {
-  return z.strictObject(searchShape(t)).superRefine(checkSearch)
+export function yearSearchInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
+  return z.strictObject({ ...(extra as S), ...searchShape(t) }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
 
-export function yearSearchInputWith<E extends z.ZodRawShape>(t: FiscalTable, extra: E) {
-  return z.strictObject({ ...searchShape(t), ...extra }).superRefine((v, ctx) => checkSearch(v as ShapeValue, ctx))
+export function yearCountInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, extra?: S) {
+  const { order_by: _order, page_size: _size, page_token: _token, ...shape } = searchShape(t)
+  return z.strictObject({ ...(extra as S), ...shape }).superRefine(checkSearch as (v: unknown, ctx: z.RefinementCtx) => void)
 }
-
-export type SearchInput = z.output<ReturnType<typeof yearSearchInputFor>> & { document_kind?: string }
 
 export const INPUT_HELP =
   `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
   `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_SEARCH_BINDS} in total. Column meanings are in the output schema descriptions.`

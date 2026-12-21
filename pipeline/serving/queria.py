@@ -140,7 +140,7 @@ def readme(specs: list[dict], written: dict) -> str:
     lines += ['', '## 使い方', '', '```sql',
               '-- 一般会計の決算の、款ごとの支出済額',
               'SELECT local_government_code, fiscal_year, kan_name, amount_yen FROM fudoki.expenditure.subject',
-              "WHERE document_kind = 'settlement' AND account_kind = '一般会計' AND level = '款'",
+              "WHERE document_kind = 'settlement' AND account_kind = '一般会計' AND level = 'kan'",
               'ORDER BY local_government_code, fiscal_year, kan_code;', '```', '',
               '## 注意', '',
               '- 決算（`document_kind = settlement`）と当初予算（`initial`）の金額は意味が違うので、必ずどちらかに絞ってください。',

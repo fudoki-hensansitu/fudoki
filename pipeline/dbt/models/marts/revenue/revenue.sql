@@ -8,5 +8,5 @@ with roots as (
 )
 select r.*,
     (select sum(s.amount_yen) from {{ ref('revenue_subject') }} s
-     where s.revenue_id = r.revenue_id and s.level = '款')::bigint as total_yen
+     where s.revenue_id = r.revenue_id and s.level = 'kan')::bigint as total_yen
 from roots r

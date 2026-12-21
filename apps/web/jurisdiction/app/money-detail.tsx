@@ -5,11 +5,11 @@ import { Title, titleVariants } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { XIcon } from '@phosphor-icons/react'
 import { DOMAIN_FRAMES, OTHER_FRAME, frameOf } from '../domains'
-import { setsuGroupOf, setsuLabelOf, unknownOf, UNKNOWN_SETSU, type SetsuGroup } from '../setsu-groups'
+import { setsuLabelOf } from '../setsu-groups'
 import type { Moku } from '../types'
 import { Amt } from './amount'
 
-export type MoneyDetailKey = { kind: 'field'; id: string } | { kind: 'setsu'; id: string } | { kind: 'setsuItem'; id: string }
+export type MoneyDetailKey = { kind: 'field'; id: string } | { kind: 'setsuItem'; id: string }
 
 type Row = { key: string; name: string; sub?: string; yen: number }
 
@@ -20,29 +20,6 @@ const pathOf = (m: Moku) => (m.path ?? []).filter((x): x is string => !!x).join(
 function fieldRows(moku: Moku[], id: string): Row[] {
   const inField = (m: Moku) => (m.cofog ? frameOf(m.cofog)?.id ?? OTHER_FRAME.id : OTHER_FRAME.id) === id
   return moku.filter((m) => inField(m) && m.yen > 0).sort((a, b) => b.yen - a.yen).map((m) => ({ key: m.id, name: m.name, sub: pathOf(m), yen: m.yen }))
-}
-
-function setsuRows(moku: Moku[], id: string): { setsu: Row[]; moku: Row[] } {
-  const bySetsu = new Map<string, number>()
-  const byMoku: Row[] = []
-  for (const m of moku) {
-    let yen = 0
-    for (const s of m.setsu) {
-      if (!s.setsuId || setsuGroupOf(s.setsuId) !== id) continue
-      const label = setsuLabelOf(s.setsuId) ?? s.name
-      bySetsu.set(label, (bySetsu.get(label) ?? 0) + s.yen)
-      yen += s.yen
-    }
-    if (yen > 0) byMoku.push({ key: m.id, name: m.name, sub: pathOf(m), yen })
-  }
-  return {
-    setsu: [...bySetsu].filter(([, yen]) => yen > 0).sort((a, b) => b[1] - a[1]).map(([name, yen]) => ({ key: name, name, yen })),
-    moku: byMoku.sort((a, b) => b.yen - a.yen),
-  }
-}
-
-function unknownRows(units: Moku[]): Row[] {
-  return units.map((m) => ({ key: m.id, name: m.name, sub: pathOf(m), yen: unknownOf(m) })).filter((r) => r.yen > 0).sort((a, b) => b.yen - a.yen)
 }
 
 function setsuItemRows(moku: Moku[], setsuId: string): Row[] {
@@ -85,14 +62,12 @@ function Rows({ title, rows, total }: { title: string; rows: Row[]; total: numbe
   )
 }
 
-export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, onProjects }: {
+export function MoneyDetail({ open, onClose, wide, moku, fields, onProjects }: {
   open: MoneyDetailKey | undefined
   onClose: () => void
   wide: boolean
   moku: Moku[]
-  units: Moku[]
   fields: { id: string; name: string; yen: number }[]
-  groups: SetsuGroup[]
   onProjects: (field: string) => void
 }) {
   const [last, setLast] = React.useState(open)
@@ -101,20 +76,15 @@ export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, 
   }, [open])
   const key = open ?? last
   const field = key?.kind === 'field' ? fields.find((f) => f.id === key.id) : undefined
-  const group = key?.kind === 'setsu' ? groups.find((g) => g.id === key.id) : undefined
   const frame = field ? [...DOMAIN_FRAMES, OTHER_FRAME].find((f) => f.id === field.id) : undefined
   const body = React.useMemo(() => {
     if (!key) return undefined
     if (key.kind === 'field') return { kind: 'field' as const, rows: fieldRows(moku, key.id) }
-    if (key.kind === 'setsuItem') return { kind: 'setsuItem' as const, rows: setsuItemRows(moku, key.id) }
-    if (key.id === UNKNOWN_SETSU) return { kind: 'unknown' as const, rows: unknownRows(units) }
-    return { kind: 'setsu' as const, ...setsuRows(moku, key.id) }
-  }, [key, moku, units])
+    return { kind: 'setsuItem' as const, rows: setsuItemRows(moku, key.id) }
+  }, [key, moku])
   const item = key?.kind === 'setsuItem' && body?.kind === 'setsuItem' ? { name: setsuLabelOf(key.id) ?? '節', yen: body.rows.reduce((a, r) => a + r.yen, 0) } : undefined
-  const head = field ?? group ?? item
-  const desc = key?.kind === 'field'
-    ? frame?.examples ? `${frame.examples}など。` : undefined
-    : key?.kind === 'setsu' && key.id === UNKNOWN_SETSU ? '予算書・決算書の内訳が節で分かれていない科目の分です。' : undefined
+  const head = field ?? item
+  const desc = key?.kind === 'field' && frame?.examples ? `${frame.examples}など。` : undefined
 
   return (
     <Drawer open={!!open} onOpenChange={(o) => { if (!o) onClose() }} swipeDirection={wide ? 'right' : 'down'}>
@@ -132,13 +102,7 @@ export function MoneyDetail({ open, onClose, wide, moku, units, fields, groups, 
           </Button>
         </DrawerHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-4">
-          {head && (body?.kind === 'field' || body?.kind === 'setsuItem' || body?.kind === 'unknown') ? <Rows title="科目（目）" rows={body.rows} total={head.yen} /> : null}
-          {head && body?.kind === 'setsu' ? (
-            <>
-              <Rows title="節" rows={body.setsu} total={head.yen} />
-              <Rows title="多く出している科目（目）" rows={body.moku} total={head.yen} />
-            </>
-          ) : null}
+          {head && body ? <Rows title="科目（目）" rows={body.rows} total={head.yen} /> : null}
         </div>
         {field ? (
           <div className="border-t border-border px-5 py-4">

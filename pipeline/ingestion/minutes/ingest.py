@@ -13,6 +13,7 @@
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
   表は予算・決算の D1（fudoki-api）と分けた会議録の D1（fudoki-assembly）に置く。表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations-assembly` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
 - 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる。
+- 議員の ID（member_id）は自治体コードとフルネームの UUIDv5（common.py の member_id）。member_id が空の議員が D1 にあれば止まるので、先に `minutes:member-ids` で埋める。
 - 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`jurisdictions/<自治体コード>.json` の `speakers`、分け方は `speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。
@@ -29,7 +30,8 @@ from ingestion.minutes import ledger
 from ingestion.minutes.common import Meeting, Member, Speech, State, Unreadable, reiwa
 from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
-from serving.minutes_d1 import LOCAL_DATABASE_ID, check_tables, member_statement, meeting_statements, read_speakers, read_state, speaker_statement, write
+from serving.minutes_d1 import (LOCAL_DATABASE_ID, check_tables, member_id_statements, member_statement, meeting_statements, read_speakers,
+                                read_state, speaker_statement, write)
 from serving.sync_d1 import D1, LOCAL_PERSIST_TO
 
 PIPELINE = Path(__file__).resolve().parents[2]
@@ -156,6 +158,8 @@ def main() -> int:
     target_name = 'ローカルの D1' if args.local else '本番の D1'
 
     check_tables(d1)
+    if member_id_statements(d1):
+        parser.error(f'{target_name}に member_id が空の議員がいる。先に minutes:member-ids を流す')
     state = read_state(d1, source.code)
     listed = source.list_ids(reiwa(since))
     if args.reparse:

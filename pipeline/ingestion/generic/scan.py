@@ -1240,6 +1240,9 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
     if report.unit['stopped'] and stop:
         raise ValueError(f'Unit check failed: {report.unit}')
     kept, notes, amounts, unresolved, codes = split_notes(built)
+    if (vowels := document_quirk('katakana_misreads')) is not None:
+        built.notes.extend({'kind': 'katakana misread', 'text': text}
+                           for text in vowels.module.correct([*built.nodes, *notes]))
     built.notes.extend({'kind': 'name correction', 'text': text} for text in correct_names([*built.nodes, *notes], by_node))
     built.notes.extend({'kind': 'variant characters', 'text': text} for text in variants)
     built.notes.extend({'kind': 'parent correction', 'text': text}

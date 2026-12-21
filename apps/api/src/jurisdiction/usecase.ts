@@ -1,8 +1,10 @@
 import { z } from 'zod'
-import { JurisdictionCode } from '../shared/domain'
+import { idsOf } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
 import { DEFAULT_JURISDICTION_PAGE_SIZE, MAX_JURISDICTION_PAGE_SIZE } from './domain'
-import { getJurisdiction, JurisdictionRow, listJurisdictions } from './repository'
+import { getJurisdiction, JurisdictionName, JurisdictionRow, listJurisdictions } from './repository'
+
+export { JurisdictionName }
 
 export const JurisdictionList = z.strictObject({
   jurisdictions: z.array(JurisdictionRow).describe('自治体コードの昇順。名前で絞るときは、名前がその語で始まる自治体が先。'),
@@ -13,12 +15,12 @@ export type JurisdictionList = z.infer<typeof JurisdictionList>
 const MAX_NAME = 50
 
 export const filters = {
-  name: z
+  display_name: z
     .string()
     .max(MAX_NAME)
     .regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません')
     .optional()
-    .describe('Partial municipality name (e.g. "武蔵野市", "府中"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. "東京" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and jurisdiction_code.'),
+    .describe('Partial municipality name (e.g. "武蔵野市", "府中"), compared after NFKC normalization. Also matches every municipality whose prefecture name starts with it (e.g. "東京" returns Tokyo and its municipalities). All matching municipalities are returned; distinguish them using prefecture_name and name.'),
   code: z
     .string()
     .regex(/^[0-9]{5,6}$/, 'code は5桁か6桁の数字です')
@@ -29,15 +31,15 @@ export const filters = {
     .regex(/^[0-9]{2}$/, 'prefecture_code は2桁の数字です')
     .optional()
     .describe('Two-digit prefecture code (e.g. "13" for Tokyo). Returns the prefecture itself and its municipalities.'),
-  page_token: pageTokenOf('name, code and prefecture_code'),
+  page_token: pageTokenOf('display_name, code and prefecture_code'),
 }
 
 export const ListInputSchema = z.strictObject({ ...filters, page_size: pageSize(MAX_JURISDICTION_PAGE_SIZE, DEFAULT_JURISDICTION_PAGE_SIZE, 'municipalities') })
 
 const listDescription =
-  'List municipality names, six-digit jurisdiction codes and prefectures. Use it to resolve a municipality name or a five-digit code to the six-digit jurisdiction_code that every other tool takes. ' +
+  'List municipalities with their resource name (jurisdictions/{jurisdiction_code}, six digits), display name and prefecture. Use it to resolve a municipality name or a five-digit code to the jurisdiction name that every other tool takes as parent (e.g. parent "jurisdictions/132039" for list_expenditures). ' +
   'It does not say what Fudoki covers: use list_expenditures for the covered fiscal years, document kinds and accounts of expenditure, and list_evaluations for project evaluation years. ' +
-  'Filter by partial municipality name, a five- or six-digit code, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.'
+  'Filter by partial municipality name (display_name), a five- or six-digit code, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.'
 
 export const jurisdictionTools = {
   list: {
@@ -51,9 +53,9 @@ export const jurisdictionTools = {
   get: {
     name: 'get_jurisdiction',
     title: 'Get municipality',
-    description: 'Return one municipality by its six-digit code.',
-    input: z.strictObject({ jurisdiction_code: JurisdictionCode }),
+    description: 'Return one municipality by name (jurisdictions/{jurisdiction_code}, six digits).',
+    input: z.strictObject({ name: JurisdictionName }),
     output: JurisdictionRow,
-    run: (ctx: Ctx, input: { jurisdiction_code: string }) => getJurisdiction(ctx, input.jurisdiction_code),
+    run: (ctx: Ctx, input: { name: string }) => getJurisdiction(ctx, idsOf('jurisdiction', input.name)[0]),
   },
 } satisfies Record<string, Tool>

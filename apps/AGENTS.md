@@ -18,13 +18,14 @@
 ## api（`@fudoki/api`）
 
 - Cloudflare Workers + D1。集約ごとの dir（`src/jurisdiction/`・`src/expenditure/` など）に層を切る: ドメインの型とロジック（`domain.ts`）・D1 の SQL と表の行の型（`repository.ts`）・操作の入出力と処理（`usecase.ts`、MCP の tool・REST・内部の RPC が呼ぶ）・REST の route（`routes.ts`、`@hono/zod-openapi`）。依存は下向きだけで、routes は repository を呼ばず、集約の間は domain だけを import する。共通の部品は `src/shared/` の同じ名前の層（`domain.ts`・`repository/`・`usecase.ts`・`http.ts`）。境界は `bun run --cwd apps/api lint`（oxlint の `lint/layers.js`）が見る
-- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。REST は `/v1/jurisdictions*`・`/v1/expenditures/*`・`/v1/evaluations/*`・`/v1/projects*`・`/v1/assembly-meetings*`・`/v1/assembly-members`（会議録を印字のまま配る。会議録は別の D1 `ASSEMBLY_DB` に置き、表は `migrations-assembly/` が作り、行は pipeline の script が直接書く）
+- `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。公開の形は `apps/api/openapi.json` に置き、`src/contract.test.ts` が生成した文書と一致を見る。形を変えたら `bun run --cwd apps/api openapi openapi.json` で書き直し、差を PR で見せる。REST は `/v1/jurisdictions*` だけで、資源はどれも自治体の下の AIP-122 の name（形は `packages/fiscal/names.ts`、get は `GET /v1/{name}`、list は `GET /v1/{parent}/{collection}`、自治体をまたぐ検索は `-`）を持つ（議会は会議録を印字のまま配る。会議録は別の D1 `ASSEMBLY_DB` に置き、表は `migrations-assembly/` が作り、行は pipeline の script が直接書く）
 - `src/rpc.ts` が型 `AppType` と、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う
 - 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く
 - api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
-- 無料枠: REST（`/v1/*`）と MCP の `tools/call` を、呼び出し元（IP、IPv6 は /64）ごとに日本時間の1日で Durable Object（`src/free-tier.ts`）が数え、超えたら理由と相談先を載せて断る（REST は 429、MCP は isError の tool の結果）。数えられないときは通す。瞬間的な連打は WAF（ゾーンの Rate limiting rule）が止める
-- 呼び出しは GA4（web と同じ property）に Measurement Protocol で送る（`src/api-analytics.ts`）。IP は送らず、呼び出し元は Worker の secret `API_CALLER_KEY` を鍵にした HMAC にする。鍵は Google に渡る `GA_API_SECRET` とは別の値にし、どちらかが無ければ送らない
+- 認証: REST（`/v1/*`）は `Authorization: Bearer` の API キーだけで受け、platform の Worker に Service Binding（`PLATFORM`、secret `PLATFORM_INTERNAL_SECRET`）で確かめる（`src/auth.ts`）。`fudoki:read` の無いキーは 403、query に付けた資格情報は 400、CORS は付けない。確かめた結果はキーの SHA-256 を鍵に Cache API に5分置く。確かめるのに失敗した IP は 10回/60秒、利用者は 60回/60秒まで（Rate Limiting binding）。MCP（`/mcp`）と web の内部の RPC はキーを求めない
+- 無料枠: REST は WorkOS の利用者ごと、MCP の `tools/call` は呼び出し元（IP、IPv6 は /64）ごとに、日本時間の1日で Durable Object（`src/free-tier.ts`）が数え、超えたら理由と相談先を載せて断る（REST は 429、MCP は isError の tool の結果）。呼ぶ前に残りを確かめ、REST の 2xx と isError でない `tools/call` だけを後で足す。日が替わると利用者の回数を D1 の `api_usage_daily`（請求の正本。IP の回数は置かない）に書き、書けたのを確かめてから消す。数えられないときは通す。瞬間的な連打は WAF（ゾーンの Rate limiting rule）が止める
+- 呼び出しは GA4（web と同じ property）に Measurement Protocol で送る（`src/api-analytics.ts`）。IP は送らず、呼び出し元（REST は WorkOS の利用者 ID、MCP は IP）は Worker の secret `API_CALLER_KEY` を鍵にした HMAC にする。鍵は Google に渡る `GA_API_SECRET` とは別の値にし、どちらかが無ければ送らない
 - 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。列の契約は dbt の yml（`pipeline/dbt` の marts の `_models.yml`・seed・`models/d1/_sources.yml`）だけが持ち、`src/shared/repository/columns.ts` が build のときにそのまま import する（bun は yml を読め、Worker の build は `vite.config.ts` の plugin が読む）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く。D1 の表と索引の形は `migrations/`（予算・決算の D1 `DB`）と `migrations-assembly/`（会議録の D1 `ASSEMBLY_DB`）だけが決め、deploy-api が deploy の前に当てる
 - MCP は tool だけを出し、UI（MCP Apps の View）は持たない
 - 歳出の根を丸ごと返す get は作らない（1つの根の内訳が最大約9,300行ある）。子が多い get はページにし、Worker の CPU と D1 の行数の上限に収める
@@ -82,7 +83,7 @@ ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の�
 ## 配信
 
 - web は `https://fudoki.dev/`（`web/void.config.ts`）。samples は `https://fudoki.dev/<name>`（web が渡す）。公開 web の絶対 URL（`canonical`・`og:image`）はこのドメインを指す
-- main に入ると GitHub Actions がデプロイする（`deploy-web.yml`・`deploy-api.yml`・`deploy-docs.yml`、パスで対象を分ける）。手元の `deploy:*` は手動で出し直すときだけ使う。web の D1 の migration は deploy-web・deploy-preview-web が deploy の前に当てる。api の D1 の migration は自動では流さない
+- main に入ると GitHub Actions がデプロイする（`deploy-web.yml`・`deploy-api.yml`・`deploy-docs.yml`、パスで対象を分ける）。手元の `deploy:*` は手動で出し直すときだけ使う。web の D1 の migration は deploy-web・deploy-preview-web が deploy の前に当てる。api の D1 の migration は deploy-api が deploy の前に当てる
 - web を変える PR は `deploy-preview-web.yml` が Worker Previews で `pr-<番号>.fudoki.dev` に出す（binding・var は `void.config.ts` の `preview` の分岐。PR を閉じたら消す。fork の PR は出さない）。preview は Cloudflare Access の「fudoki previews」（宣言は `web/access/previews.json`）の背後に置き（宛先は Worker 単位の `preview_worker`）、noindex は付けない。agent は `bun run --cwd apps/web preview:access <PR番号> curl|cookie` で service token を使って開く
 - build・deploy は公開 app のコードだけを扱い、dbt・出典の全量生成は実行しない
 - 公開 app は `pipeline/` を import しない（`pipeline/verify/boundaries.ts`）

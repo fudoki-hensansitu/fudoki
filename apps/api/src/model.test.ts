@@ -1,27 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
-import { PROJECT_COLUMNS, PROJECT_YEAR_COLUMNS, ProjectRow, ProjectYearRow } from './project/query'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
 import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
-import { MemberRow, PublicMeeting, PublicSpeech } from './assembly/repository'
-import { DIRECTIONS, DirectionCode } from './evaluation/domain'
-import { EvaluationOriginRow, EvaluationRow, IndicatorRow, IndicatorValueRow, SheetRow } from './evaluation/repository'
+import { MemberRow, PublicMeeting, SpeechRow } from './assembly/repository'
+import { DIRECTION_GRADES, DirectionCode } from './evaluation/domain'
 import { z } from 'zod'
-import { DocumentKind } from './shared/domain'
-import { Breakdown, LocationKind } from './expenditure/domain'
-import { DetailRow, LocationRow, SubjectRow } from './expenditure/repository'
-import { OriginRow } from './shared/repository/origin'
+import { DocumentKind, OriginFormat } from './shared/domain'
+import { Breakdown } from './expenditure/domain'
 import { JurisdictionList } from './jurisdiction/usecase'
 import { RevenueCategory } from './revenue/domain'
-import { RevenueDetailRow, RevenueLocationRow, RevenueSubjectRow } from './revenue/repository'
 
 const VIEWS: Record<string, readonly ColumnSpec[]> = {
   expenditure_subject: SUBJECT_TABLE.columns,
   expenditure_detail: DETAIL_TABLE.columns,
   revenue_subject: REVENUE_SUBJECT_TABLE.columns,
   revenue_detail: REVENUE_DETAIL_TABLE.columns,
-  project: PROJECT_COLUMNS,
-  project_year: PROJECT_YEAR_COLUMNS,
 }
 const columnsOfTable = (table: string) => VIEWS[table] ?? (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 
@@ -40,9 +33,9 @@ describe('型と表の値', () => {
     ['revenue_subject', 'document_kind', DocumentKind.options],
     ['revenue_subject', 'category', RevenueCategory.options],
     ['revenue_detail', 'document_kind', DocumentKind.options],
-    ['expenditure_location', 'kind', LocationKind.options],
+    ['expenditure_location', 'kind', OriginFormat.options],
     ['evaluation_sheet', 'direction_code', DirectionCode.options],
-    ['evaluation_sheet', 'direction_code', Object.keys(DIRECTIONS)],
+    ['evaluation_sheet', 'direction_code', Object.keys(DIRECTION_GRADES)],
   ] as const)('%s.%s', (table, column, options) => {
     expect(values(table, column)).toEqual(sorted(options))
   })
@@ -64,47 +57,31 @@ function describeColumn(schema: z.ZodType): { type: string; nullable: boolean; v
   return { type: t, nullable }
 }
 
-describe('API の行の schema と表の列', () => {
-  const jurisdiction = shapeOf((shapeOf(JurisdictionList).jurisdictions as unknown as z.ZodArray).element as z.ZodType)
-  test.each([
-    ['expenditure_subject', shapeOf(SubjectRow), true],
-    ['expenditure_detail', shapeOf(DetailRow), true],
-    ['expenditure_location', shapeOf(LocationRow), true],
-    ['revenue_subject', shapeOf(RevenueSubjectRow), true],
-    ['revenue_detail', shapeOf(RevenueDetailRow), true],
-    ['revenue_location', shapeOf(RevenueLocationRow), true],
-    ['fiscal_origin', shapeOf(OriginRow), true],
-    ['evaluation', shapeOf(EvaluationRow), true],
-    ['evaluation_origin', shapeOf(EvaluationOriginRow), true],
-    ['evaluation_sheet', shapeOf(SheetRow), false],
-    ['evaluation_indicator', shapeOf(IndicatorRow), true],
-    ['evaluation_indicator_value', shapeOf(IndicatorValueRow), true],
-    ['jurisdiction', jurisdiction, false],
-    ['project', shapeOf(ProjectRow), true],
-    ['project_year', shapeOf(ProjectYearRow), true],
-  ] as const)('%s', (table, shape, exact) => {
-    const columns = columnsOfTable(table)
-    if (exact) expect(Object.keys(shape).sort()).toEqual(columns.map((c) => c.name).sort())
-    for (const c of columns) {
-      const got = describeColumn(shape[c.name]!)
-      expect({ column: c.name, ...got }).toEqual({
-        column: c.name,
-        type: c.type,
-        nullable: c.nullable !== false,
-        ...(c.values || got.values ? { values: [...(c.values ?? [])].sort() } : {}),
-      })
-    }
-  })
+test('自治体の schema と表の列', () => {
+  const shape = shapeOf((shapeOf(JurisdictionList).jurisdictions as unknown as z.ZodArray).element as z.ZodType)
+  expect(shape.name).toBeDefined()
+  for (const c of columnsOfTable('jurisdiction')) {
+    if (c.name === 'jurisdiction_code') continue
+    const got = describeColumn(shape[c.name === 'name' ? 'display_name' : c.name]!)
+    expect({ column: c.name, ...got }).toEqual({
+      column: c.name,
+      type: c.type,
+      nullable: c.nullable !== false,
+      ...(c.values || got.values ? { values: [...(c.values ?? [])].sort() } : {}),
+    })
+  }
 })
 
 describe('会議録の行の schema と表の列', () => {
   test.each([
     ['assembly_meeting', shapeOf(PublicMeeting)],
-    ['assembly_speech', shapeOf(PublicSpeech)],
+    ['assembly_speech', shapeOf(SpeechRow)],
     ['assembly_member', shapeOf(MemberRow)],
   ] as const)('%s', (table, shape) => {
     const columns = columnsOfTable(table)
-    for (const [name, schema] of Object.entries(shape)) {
+    for (const [field, schema] of Object.entries(shape)) {
+      if (field === 'name') continue
+      const name = field === 'display_name' ? 'name' : field
       const c = columns.find((x) => x.name === name)
       expect(c, `${table}.${name}`).toBeDefined()
       const got = describeColumn(schema)

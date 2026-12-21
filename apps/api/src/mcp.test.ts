@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { createApp } from './app'
 import type { Db } from './shared/repository/db'
 import type { Database } from 'bun:sqlite'
-import { insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
+import { hexId, insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
 import { tools as operations } from './app'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
 
@@ -50,13 +50,9 @@ describe('公開の MCP の tool', () => {
 
   test('Directory exposes stable tool names with English capability descriptions', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; title: string; description: string; inputSchema: { properties: Record<string, { enum?: string[] }> } }[]
-    expect(tools.map((t) => t.name).sort()).toEqual([
-      'get_assembly_meeting', 'get_evaluation', 'get_evaluation_sheet', 'get_expenditure_line', 'get_project', 'get_revenue', 'get_revenue_line', 'list_assembly_meetings', 'list_assembly_members', 'list_evaluations', 'list_expenditures', 'list_jurisdictions',
-      'search_evaluation_sheets', 'search_expenditure_details', 'search_expenditure_subjects',
-      'search_projects',
-      'search_revenue_details',
-      'search_revenue_subjects',
-    ])
+    expect(tools.map((t) => t.name).sort()).toEqual(operations.map((t) => t.name).sort())
+    expect(tools.map((t) => t.name)).toContain('list_expenditure_subjects')
+    expect(tools.map((t) => t.name)).not.toContain('get_expenditure_line')
     for (const t of tools) {
       expect(t.title).toMatch(/[A-Za-z]+ [A-Za-z]+/)
       expect(t.description).toMatch(/^[A-Z][a-z]+ /)
@@ -68,27 +64,35 @@ describe('公開の MCP の tool', () => {
     const init = (await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'text-only', version: '1' } })).result
     expect(init.instructions).not.toContain('Answer with')
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
-    insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'abc123' })
-    const subjectId = 'a'.repeat(64)
-    insertSubject(sqlite, { subject_id: subjectId, name: '総務費', level: '款', amount_yen: 123456, origin_id: 'o1' })
-    const calls = [
-      { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } },
-      { name: 'get_expenditure_line', arguments: { line_id: subjectId } },
-    ]
-    for (const call of calls) {
-      const direct = (await rpc('tools/call', call)).result
-      expect(direct.isError).toBeUndefined()
-      const text = JSON.parse(direct.content[0].text)
-      expect(text).toEqual(direct.structuredContent)
-      const node = text.line ?? text.subjects[0]
-      expect(node).toMatchObject({ name: '総務費', amount_yen: 123456, fiscal_year: 2024, document_kind: 'settlement', origin_id: 'o1' })
-      expect(text.origins).toContainEqual(expect.objectContaining({ title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'abc123' }))
-    }
+    insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'a'.repeat(64) })
+    const subjectId = 'b'.repeat(64)
+    insertSubject(sqlite, { subject_id: subjectId, name: '総務費', level: 'kan', amount_yen: 123456, origin_id: 'o1' })
+    insertSubject(sqlite, { subject_id: 'c'.repeat(64), parent_subject_id: subjectId, name: '総務管理費', level: 'moku', cofog_status: 'unclassifiable', amount_yen: 123456, origin_id: 'o1' })
+    const search = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } })).result
+    expect(search.isError).toBeUndefined()
+    const text = JSON.parse(search.content[0].text)
+    expect(text).toEqual(search.structuredContent)
+    expect(text.subjects[0]).toMatchObject({ display_name: '総務費', amount_yen: 123456, origin_id: 'o1' })
+    expect(text.origins).toContainEqual(expect.objectContaining({ title: '決算書', url: 'https://example.test/settlement.pdf', sha256: 'a'.repeat(64) }))
+    const name = `jurisdictions/132039/expenditures/${hexId('132039', 2024, 'settlement', '一般会計')}/subjects/${subjectId}`
+    expect(text.subjects[0].name).toBe(name)
+    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { name } })).result
+    expect(one.isError).toBeUndefined()
+    expect(JSON.parse(one.content[0].text)).toMatchObject({ name, display_name: '総務費', amount_yen: 123456, origin_id: 'o1' })
+  })
+
+  test('項の無い款も get_expenditure_subject の出力の型を通る（取り込みで項が無い款がある）', async () => {
+    const subjectId = hexId('leaf-kan')
+    insertSubject(sqlite, { subject_id: subjectId, name: '消防費', level: 'kan', amount_yen: 100, origin_id: 'o1' })
+    const one = (await rpc('tools/call', { name: 'get_expenditure_subject', arguments: { name: `jurisdictions/132039/expenditures/${hexId('132039', 2024, 'settlement', '一般会計')}/subjects/${subjectId}` } })).result
+    expect(one.isError).toBeUndefined()
+    expect(JSON.parse(one.content[0].text)).toMatchObject({ level: 'kan', is_leaf: true })
   })
 
   test('次の質問の候補を出す tool は、結果の自治体コードに対応する自治体名を _meta にだけ載せる', async () => {
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
-    insertSubject(sqlite, { subject_id: 'n1', name: '総務費', level: '款', amount_yen: 100 })
+    insertSubject(sqlite, { subject_id: hexId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })
+    insertSubject(sqlite, { subject_id: hexId('n1m'), parent_subject_id: hexId('n1'), name: '庁舎管理費', level: 'moku', cofog_status: 'unclassifiable', amount_yen: 100 })
     const res = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } })).result
     expect(res._meta.jurisdictionNames).toEqual({ '132039': '武蔵野市' })
     expect(JSON.stringify(res.structuredContent)).not.toContain('武蔵野市')
@@ -96,11 +100,11 @@ describe('公開の MCP の tool', () => {
 
   test('結果の _meta に次の質問の候補を載せ、text と structuredContent には載せない', async () => {
     insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
-    insertSubject(sqlite, { subject_id: 'n1', name: '総務費', level: '款', amount_yen: 100 })
-    insertSubject(sqlite, { subject_id: 'n2', name: '民生費', level: '款', amount_yen: 900 })
-    insertSubject(sqlite, { subject_id: 'n1m', parent_subject_id: 'n1', name: '庁舎管理費', level: '目', amount_yen: 100 })
-    insertSubject(sqlite, { subject_id: 'n2m', parent_subject_id: 'n2', name: '社会福祉費', level: '目', amount_yen: 900 })
-    const args = { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { level: { eq: ['款'] } } }
+    insertSubject(sqlite, { subject_id: hexId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })
+    insertSubject(sqlite, { subject_id: hexId('n2'), name: '民生費', level: 'kan', amount_yen: 900 })
+    insertSubject(sqlite, { subject_id: hexId('n1m'), parent_subject_id: hexId('n1'), name: '庁舎管理費', level: 'moku', amount_yen: 100 })
+    insertSubject(sqlite, { subject_id: hexId('n2m'), parent_subject_id: hexId('n2'), name: '社会福祉費', level: 'moku', amount_yen: 900 })
+    const args = { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { level: { eq: ['kan'] } } }
     const res = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: args })).result
     expect(res._meta[SUGGESTIONS_META_KEY]).toEqual([
       { label: '「民生費」の内訳を見る', prompt: '武蔵野市の2024年度決算（一般会計）の「民生費」の内訳を見せて' },
