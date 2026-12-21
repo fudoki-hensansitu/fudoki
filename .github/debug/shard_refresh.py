@@ -7,6 +7,9 @@ shard, total, output = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
 paths = sorted(str(p) for p in Path('ingestion/fiscal/jurisdictions').glob('*/*/*/*.json')
                if p.name in ('expenditure.json', 'revenue.json') and p.parts[-3] != 'layouts')
 mine = [p for i, p in enumerate(paths) if i % total == shard]
+import os
+if os.environ.get('ONLY'):
+    mine = [p for p in paths if os.environ['ONLY'] in p]
 command = ['uv', 'run', 'python', '-m', 'ingestion.fiscal.run', 'refresh', '--remote', '--dry-run',
            '--output', str(output)]
 for p in mine:
@@ -28,7 +31,7 @@ statuses = {}
 lines = []
 for item in report['manifests']:
     statuses[item['status']] = statuses.get(item['status'], 0) + 1
-    if item['status'] not in ('different', 'blocked', 'error'):
+    if item['status'] not in ('different', 'blocked', 'error') and not os.environ.get('ONLY'):
         continue
     parts = []
     for table in item.get('tables', []):

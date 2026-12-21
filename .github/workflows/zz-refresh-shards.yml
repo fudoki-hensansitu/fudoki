@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
-        variant: [branch, main]
+        shard: [0]
+        variant: [branch]
     steps:
       - uses: actions/checkout@v7
       - if: matrix.variant == 'main'
@@ -38,4 +38,5 @@ jobs:
       - name: refresh
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ONLY: 132209/2024/initial
         run: cd pipeline && uv run python ../.github/debug/shard_refresh.py ${{ matrix.shard }} 20 "$RUNNER_TEMP/refresh/report.json" ${{ matrix.variant }}
