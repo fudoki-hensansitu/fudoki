@@ -4,6 +4,7 @@ export const FREE_TIER_PER_DAY = 200
 export const FREE_TIER_GUIDE = 'https://docs.fudoki.dev/limits'
 export const FREE_TIER_CONTACT = 'support@fudoki.dev'
 export const LEDGER_RETRY_MS = 10 * 60_000
+export const HOLD_MS = 60_000
 
 const DAY_MS = 86_400_000
 const JST_MS = 9 * 3_600_000
@@ -33,11 +34,13 @@ export interface Take {
   used: number
   limit: number
   resetAt: number
+  hold?: string
 }
 
 export interface FreeTier {
-  check(caller: Caller): Promise<Take>
-  commit(caller: Caller): Promise<void>
+  reserve(caller: Caller): Promise<Take>
+  commit(caller: Caller, hold: string | undefined): Promise<void>
+  release(caller: Caller, hold: string): Promise<void>
 }
 
 export interface CounterNamespace {
@@ -50,7 +53,7 @@ const count = (n: unknown): n is number => typeof n === 'number' && Number.isSaf
 
 export function freeTierOf(namespace: CounterNamespace | undefined, limit = FREE_TIER_PER_DAY): FreeTier | undefined {
   if (!namespace) return undefined
-  const call = async (caller: Caller, path: 'check' | 'commit', body: unknown) => {
+  const call = async (caller: Caller, path: 'reserve' | 'commit' | 'release', body: unknown) => {
     const response = await namespace.get(namespace.idFromName(counterName(caller))).fetch(
       new Request(`https://free-tier.internal/${path}`, { method: 'POST', body: JSON.stringify(body) })
     )
@@ -58,13 +61,17 @@ export function freeTierOf(namespace: CounterNamespace | undefined, limit = FREE
     return response.json() as Promise<Partial<Take>>
   }
   return {
-    async check(caller) {
-      const body = await call(caller, 'check', { limit })
-      if (typeof body.ok === 'boolean' && count(body.used) && positive(body.limit) && positive(body.resetAt)) return body as Take
+    async reserve(caller) {
+      const body = await call(caller, 'reserve', { limit })
+      if (typeof body.ok === 'boolean' && count(body.used) && positive(body.limit) && positive(body.resetAt) && (!body.ok || typeof body.hold === 'string'))
+        return body as Take
       throw new Error('無料枠の記録の応答が不正')
     },
-    async commit(caller) {
-      await call(caller, 'commit', { ledger: ledgerOf(caller) })
+    async commit(caller, hold) {
+      await call(caller, 'commit', { ledger: ledgerOf(caller), hold })
+    },
+    async release(caller, hold) {
+      await call(caller, 'release', { hold })
     },
   }
 }
@@ -102,6 +109,8 @@ export async function writeLedger(db: Db, entry: DayCount & { ledger: Ledger }):
 }
 
 export class FreeTierCounter {
+  private readonly holds = new Map<string, number>()
+
   constructor(
     private readonly state: State,
     private readonly env: { DB?: Db } = {},
@@ -109,18 +118,32 @@ export class FreeTierCounter {
   ) {}
 
   async fetch(request: Request): Promise<Response> {
-    const input = (await request.json().catch(() => null)) as { limit?: unknown; ledger?: unknown } | null
+    const input = (await request.json().catch(() => null)) as { limit?: unknown; ledger?: unknown; hold?: unknown } | null
     const path = new URL(request.url).pathname
-    if (path === '/check') {
-      if (!positive(input?.limit)) return Response.json({ error: '上限が不正です' }, { status: 400 })
-      const { day, resetAt } = jstDay(this.now())
-      const used = await this.usedOn(day)
-      return Response.json({ ok: used < input.limit, used, limit: input.limit, resetAt } satisfies Take)
+    const hold = typeof input?.hold === 'string' ? input.hold : undefined
+    if (path === '/reserve') {
+      const limit = input?.limit
+      if (!positive(limit)) return Response.json({ error: '上限が不正です' }, { status: 400 })
+      return this.state.blockConcurrencyWhile(async () => {
+        const now = this.now()
+        const { day, resetAt } = jstDay(now)
+        for (const [key, until] of this.holds) if (until <= now) this.holds.delete(key)
+        const used = (await this.usedOn(day)) + this.holds.size
+        if (used >= limit) return Response.json({ ok: false, used, limit, resetAt } satisfies Take)
+        const id = crypto.randomUUID()
+        this.holds.set(id, now + HOLD_MS)
+        return Response.json({ ok: true, used, limit, resetAt, hold: id } satisfies Take)
+      })
+    }
+    if (path === '/release') {
+      if (hold) this.holds.delete(hold)
+      return Response.json({})
     }
     if (path === '/commit') {
       const ledger = input?.ledger ?? null
       if (!isLedger(ledger)) return Response.json({ error: '台帳の宛先が不正です' }, { status: 400 })
       return this.state.blockConcurrencyWhile(async () => {
+        if (hold) this.holds.delete(hold)
         const { day, resetAt } = jstDay(this.now())
         const key = `${COUNT_PREFIX}${day}:${ledger?.surface ?? 'ip'}`
         const count = ((await this.state.storage.get<DayCount>(key))?.count ?? 0) + 1

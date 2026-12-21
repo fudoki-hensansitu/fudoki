@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { gaPayload, sendApiCall } from './api-analytics'
-import { FreeTierCounter, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
+import { FreeTierCounter, HOLD_MS, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
 import { callerKey } from './shared/http'
 import type { Db } from './shared/repository/db'
 import { authedApp, testDb, TEST_USER_ID } from './testing'
@@ -37,10 +37,16 @@ function fakeState() {
 }
 
 const post = (counter: FreeTierCounter, path: string, body: unknown) =>
-  counter.fetch(new Request(`https://free-tier.internal/${path}`, { method: 'POST', body: JSON.stringify(body) })).then((r) => r.json() as Promise<{ ok: boolean; used: number }>)
-const check = (counter: FreeTierCounter, limit: number) => post(counter, 'check', { limit })
+  counter.fetch(new Request(`https://free-tier.internal/${path}`, { method: 'POST', body: JSON.stringify(body) })).then((r) => r.json() as Promise<{ ok: boolean; used: number; hold?: string }>)
+const reserve = (counter: FreeTierCounter, limit: number) => post(counter, 'reserve', { limit })
+const release = (counter: FreeTierCounter, hold: string | undefined) => post(counter, 'release', { hold })
+const check = async (counter: FreeTierCounter, limit: number) => {
+  const take = await reserve(counter, limit)
+  if (take.hold) await release(counter, take.hold)
+  return take
+}
 const USER_LEDGER = { user_id: 'user_a', surface: 'rest' }
-const commit = (counter: FreeTierCounter, ledger: unknown = USER_LEDGER) => post(counter, 'commit', { ledger })
+const commit = (counter: FreeTierCounter, ledger: unknown = USER_LEDGER, hold?: string) => post(counter, 'commit', { ledger, hold })
 
 describe('数える単位と日', () => {
   test('日は日本時間の0時で替わる', () => {
@@ -59,18 +65,43 @@ describe('数える単位と日', () => {
 })
 
 describe('FreeTierCounter', () => {
-  test('check は数えず、commit だけが数える。上限に達したら check が断り、日が替われば戻る', async () => {
+  test('reserve は枠を押さえ、commit で数え、release で返す。上限に達したら断り、日が替われば戻る', async () => {
     const s = fakeState()
     const clock = { t: Date.UTC(2026, 11, 8, 3, 0, 0) }
     const counter = new FreeTierCounter(s.state, {}, () => clock.t)
-    expect(await check(counter, 2)).toMatchObject({ ok: true, used: 0 })
-    expect(await check(counter, 2)).toMatchObject({ ok: true, used: 0 })
-    await commit(counter)
-    expect(await check(counter, 2)).toMatchObject({ ok: true, used: 1 })
-    await commit(counter)
-    expect(await check(counter, 2)).toMatchObject({ ok: false, used: 2 })
+    const first = await reserve(counter, 2)
+    expect(first).toMatchObject({ ok: true, used: 0 })
+    const second = await reserve(counter, 2)
+    expect(second).toMatchObject({ ok: true, used: 1 })
+    expect(await reserve(counter, 2)).toMatchObject({ ok: false, used: 2 })
+    await release(counter, second.hold)
+    const third = await reserve(counter, 2)
+    expect(third).toMatchObject({ ok: true, used: 1 })
+    await commit(counter, USER_LEDGER, first.hold)
+    await commit(counter, USER_LEDGER, third.hold)
+    expect(await reserve(counter, 2)).toMatchObject({ ok: false, used: 2 })
     clock.t = jstDay(clock.t).resetAt
     expect(await check(counter, 2)).toMatchObject({ ok: true, used: 0 })
+  })
+
+  test('同時の reserve は残りの回数までしか通さない', async () => {
+    const s = fakeState()
+    const counter = new FreeTierCounter(s.state)
+    for (let i = 0; i < 195; i++) await commit(counter)
+    const takes = await Promise.all(Array.from({ length: 60 }, () => reserve(counter, 200)))
+    expect(takes.filter((t) => t.ok)).toHaveLength(5)
+    await Promise.all(takes.filter((t) => t.ok).map((t) => commit(counter, USER_LEDGER, t.hold)))
+    expect(await reserve(counter, 200)).toMatchObject({ ok: false, used: 200 })
+  })
+
+  test('commit も release も来ない押さえは時間が経てば返る', async () => {
+    const s = fakeState()
+    const clock = { t: Date.UTC(2026, 11, 8, 3, 0, 0) }
+    const counter = new FreeTierCounter(s.state, {}, () => clock.t)
+    expect(await reserve(counter, 1)).toMatchObject({ ok: true })
+    expect(await reserve(counter, 1)).toMatchObject({ ok: false })
+    clock.t += HOLD_MS
+    expect(await reserve(counter, 1)).toMatchObject({ ok: true, used: 0 })
   })
 
   test('同時の commit を取りこぼさない', async () => {

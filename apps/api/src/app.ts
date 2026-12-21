@@ -217,14 +217,14 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     const tier = counted ? freeTierOf(c.env.FREE_TIER) : undefined
     let take: Take | undefined
     try {
-      take = await tier?.check(caller)
+      take = await tier?.reserve(caller)
     } catch (e) {
       console.error(e)
     }
     let billed = false
     const bill = () => {
       billed = true
-      if (tier) waitUntil(c, tier.commit(caller).catch((e) => console.error(e)))
+      if (tier) waitUntil(c, tier.commit(caller, take?.hold).catch((e) => console.error(e)))
     }
     if (take && !take.ok) {
       const limited = exceededBody(take, now, caller)
@@ -235,6 +235,8 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
       if (isMcp && counted) c.set('onToolResult', (isError) => void (isError || bill()))
       await next()
       if (!isMcp && c.res.status >= 200 && c.res.status < 300) bill()
+      const hold = take?.hold
+      if (tier && hold && !billed) waitUntil(c, tier.release(caller, hold).catch((e) => console.error(e)))
     }
     if (take) for (const [name, value] of Object.entries(freeTierHeaders(billed || (isMcp && take.ok) ? { ...take, used: take.used + 1 } : take, now))) c.res.headers.set(name, value)
     const route = isMcp ? null : routePath(c, -1)
