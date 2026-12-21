@@ -1,4 +1,4 @@
-{{ config(severity='error') }}
+{{ config(severity='error', store_failures=true) }}
 select 'expenditure_subject.level' as rule, subject_id as id from {{ ref('expenditure_subject') }}
 where (level = 'kan') <> (parent_subject_id is null)
 union all
