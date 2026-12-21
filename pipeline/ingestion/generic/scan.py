@@ -1181,7 +1181,7 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
     if explained and continued is not None:
         subject = next(n['axis_header'] for n in built.nodes if n.get('level_header') in ('款', '項', '目'))
         problems = explained_projects.continue_rows(built, observed, continued, levels, subject, explained['rows_axis'],
-                                                    explained)
+                                                    explained, split=(source.get('direction') or 'expenditure') == 'expenditure')
         built.unowned.extend({'kind': 'continued rows', 'detail': p} for p in problems)
     elif continued is not None:
         from ingestion.generic.convert import continue_volume
@@ -1210,6 +1210,9 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
         built.unowned.extend({'kind': 'explained item', 'detail': p} for p in explained_projects.attach(
             built, items, explained, declared=options.get('explained_names')))
         built.unowned.extend({'kind': 'explained note', 'detail': p} for p in explained_projects.notes(built, taken))
+        if (source.get('direction') or 'expenditure') == 'expenditure':
+            built.unowned.extend({'kind': 'explained department', 'detail': p}
+                                 for p in explained_projects.departments(built, levels, explained['rows_axis']))
         for node in built.nodes:
             node.pop('continued', None)
     declared_unread(built, logical, columns, observation)

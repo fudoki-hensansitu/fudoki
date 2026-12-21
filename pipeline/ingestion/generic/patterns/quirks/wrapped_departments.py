@@ -74,3 +74,13 @@ def join(entries: list) -> tuple[list, list[int]]:
                               re.sub(re.escape(dropped) + '$', '', tail_name) if tail_name else tail_name)
         index += 1
     return out, origin
+
+
+def split(item) -> tuple[str, str] | None:
+    last = item.lines[0][-1].text if item.lines and item.lines[0] else ''
+    if not (last.startswith('[') and last.endswith(']') and DEPARTMENT.fullmatch(normalize(last[1:-1]))):
+        return None
+    name = item.name.rstrip()
+    if not name.endswith(last) or name == last:
+        return None
+    return name[:-len(last)].rstrip(), last[1:-1]
