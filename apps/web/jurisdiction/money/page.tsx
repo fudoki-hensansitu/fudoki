@@ -7,13 +7,11 @@ import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '@/comp
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { RequestTown } from '../../nav/request-town'
 import { Flow } from '../flow'
 import { FlowTable, type FlowQuery } from '../flow-table'
 import { useDock } from '../dock'
-import { setsuGroups, type SetsuGroup } from '../setsu-groups'
 import { appPageYears, hasDocument, reiwa, TAB_LABELS, TAB_SLUGS, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow, type YearTotal } from '../types'
 import { Amt } from '../app/amount'
 import { projectLinks } from '../app/api'
@@ -83,27 +81,6 @@ export function MoneyScreen({ data, year, phase, snapshot, flow, setsu, sitekey 
 
 const GENERAL = '一般会計'
 
-function FieldRow({ f, i, max, total, onClick, grow = true }: { f: { name: string; yen: number }; i: number; max: number; total: number; onClick?: () => void; grow?: boolean }) {
-  const pct = (f.yen / total) * 100
-  const Row = onClick ? 'button' : 'div'
-  return (
-    <Row {...(onClick ? { type: 'button' as const, onClick } : {})} className={cn('grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 rounded-lg px-3 py-3 text-left sm:grid-cols-[10rem_minmax(0,1fr)_5.5rem]', onClick && 'transition-colors hover:bg-card')}>
-      <span className="col-start-1 row-start-1 min-w-0 text-base font-medium sm:col-start-auto sm:row-start-auto">{f.name}</span>
-      <span className="col-span-2 col-start-1 row-start-2 block h-1.5 overflow-hidden rounded-full bg-secondary sm:col-span-1 sm:col-start-auto sm:row-start-auto">
-        <span className={cn(grow && 'app-grow', 'block h-full rounded-full bg-primary')} style={{ width: `${Math.max(1, (f.yen / max) * 100)}%`, animationDelay: `${i * 30}ms` }} />
-      </span>
-      <span className="col-start-2 row-start-1 text-right sm:col-start-auto sm:row-start-auto">
-        <span className="block text-base tabular-nums">
-          {pct.toFixed(1)}
-          <small className="text-xs text-muted-foreground">%</small>
-        </span>
-        <Amt yen={f.yen} plainUnit className="block text-xs text-muted-foreground" />
-      </span>
-    </Row>
-  )
-}
-
-
 function AccountCards({ accounts, account, setAccount }: { accounts: AccountTotal[]; account: string; setAccount: (a: string) => void }) {
   if (accounts.length <= 1) return null
   return (
@@ -161,15 +138,6 @@ function MoneyBody({ phase, v, d, res, page, flow, flowFailed, pickAccount, sets
   const drills = current?.drills
   const flows = current?.drills
   const allMoku = React.useMemo(() => (current ? [...current.drills.flatMap((k) => k.kou.flatMap((o) => o.moku)), ...current.loose] : []), [current])
-  const units = React.useMemo(() => (current ? [
-    ...current.drills.flatMap((k): Moku[] => (k.kou.length ? k.kou.flatMap((o): Moku[] => (o.moku.length ? o.moku : o.amountMissing ? [] : [{ id: o.id, name: o.name, yen: o.yen, setsu: [], path: [k.kan.name, null] }])) : k.kan.amountMissing ? [] : [{ id: k.kan.id, name: k.kan.name, yen: k.kan.yen, setsu: [] }])),
-    ...current.loose,
-  ] : []), [current])
-  const setsuView = React.useMemo(() => {
-    if (!byMoku || byMoku === FAILED) return undefined
-    const { groups, known, total } = setsuGroups(units)
-    return total > 0 && known >= total * 0.5 ? { groups, total } : undefined
-  }, [units, byMoku])
   const [detail, setDetail] = React.useState<MoneyDetailKey>()
   const wide = useMedia('(min-width: 768px)')
   const projectLink = React.useMemo(() => ({ href: (id: string) => projectHref(page.path, id), open: openProject, load: (detailIds: string[]) => projectLinks(d.code, v.year, phase, detailIds) }), [page.path, openProject, d.code, v.year, phase])
@@ -202,7 +170,6 @@ function MoneyBody({ phase, v, d, res, page, flow, flowFailed, pickAccount, sets
   return (
     <div className="flex flex-col gap-3">
       {total && revenueDoc ? <IncomeFlow doc={revenueDoc} revenue={current?.revenue} phase={phase} expTotal={total.yen} fields={v.fields} pop={d.pop} openField={openFieldDetail} /> : null}
-      {total && setsuView ? <SetsuSection phase={phase} account={account} view={setsuView} onOpen={(id) => setDetail({ kind: 'setsu', id })} /> : total && shown && byMoku === undefined ? <SetsuSection phase={phase} account={account} /> : null}
       {total ? (
         <div className="flex items-center justify-between gap-3">
           <Title size="h3" as="h2">お金の流れ</Title>
@@ -242,27 +209,11 @@ function MoneyBody({ phase, v, d, res, page, flow, flowFailed, pickAccount, sets
         </Empty>
       )}
       {byMoku === FAILED ? <p className="text-xs text-muted-foreground">目の内訳（節）を読み込めませんでした。少し待ってから開き直してください。</p> : null}
-      <MoneyDetail open={detail} onClose={() => setDetail(undefined)} wide={wide} moku={allMoku} units={units} fields={v.fields} groups={setsuView?.groups ?? []} onProjects={(f) => { setDetail(undefined); openField(f) }} />
+      <MoneyDetail open={detail} onClose={() => setDetail(undefined)} wide={wide} moku={allMoku} fields={v.fields} onProjects={(f) => { setDetail(undefined); openField(f) }} />
     </div>
   )
 }
 
-
-function SetsuSection({ phase, account, view, onOpen }: { phase: Phase; account: string; view?: { groups: SetsuGroup[]; total: number }; onOpen?: (id: string) => void }) {
-  const max = view ? Math.max(...view.groups.map((g) => g.yen)) : 0
-  const n = view?.groups.length ?? SETSU_SKELETON.length
-  return (
-    <section className="mb-5">
-      <Title size="h3" as="h2" className="mb-3">
-        {phase === 'initial' ? '何に使う？' : '何に使った？'}
-      </Title>
-      <p className="mb-3 text-base leading-(--line-height-body) text-muted-foreground">{account}の歳出を、人件費・委託料・工事など、お金の出し方で分けています。予算書・決算書の「節」をまとめたものです。</p>
-      <div className="grid gap-x-8 @3xl:grid-flow-col @3xl:grid-cols-2 @3xl:grid-rows-(--rows)" style={{ '--rows': `repeat(${Math.ceil(n / 2)}, auto)` } as React.CSSProperties}>
-        {view ? view.groups.map((g, i) => <FieldRow key={g.id} f={g} i={i} max={max} total={view.total} onClick={onOpen && (() => onOpen(g.id))} />) : SETSU_SKELETON.map((w, i) => <FieldRowSkeleton key={i} width={w} />)}
-      </div>
-    </section>
-  )
-}
 
 function FlowSkeleton() {
   return (
@@ -280,20 +231,3 @@ function FlowSkeleton() {
     </div>
   )
 }
-
-const SETSU_SKELETON = [100, 72, 55, 40, 30, 22, 15, 10, 6]
-function FieldRowSkeleton({ width }: { width: number }) {
-  return (
-    <div aria-hidden="true" className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-3 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_5.5rem]">
-      <Skeleton className="col-start-1 row-start-1 h-5 w-20 sm:col-start-auto sm:row-start-auto" />
-      <span className="col-span-2 col-start-1 row-start-2 block h-1.5 sm:col-span-1 sm:col-start-auto sm:row-start-auto">
-        <Skeleton className="h-full rounded-full" style={{ width: `${width}%` }} />
-      </span>
-      <span className="col-start-2 row-start-1 flex flex-col items-end gap-1 sm:col-start-auto sm:row-start-auto">
-        <Skeleton className="h-5 w-12" />
-        <Skeleton className="h-3 w-16" />
-      </span>
-    </div>
-  )
-}
-
