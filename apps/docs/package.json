@@ -15,7 +15,7 @@
     "@cloudflare/config": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
     "@types/bun": "catalog:",
-    "blume": "2.2.7",
+    "blume": "2.3.0",
     "typescript": "catalog:",
     "vite": "catalog:"
   }
