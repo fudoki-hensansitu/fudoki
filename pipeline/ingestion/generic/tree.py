@@ -570,7 +570,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
                 and not spaced):
             code, name = None, line_text
         if code is not None and not name and money:
-            code = None
+            code, name = None, line_text
         if (code is not None and not name and not money and under_name is not None
                 and under_name.module.amount(group, label, line_text, entries[-1] if entries else None)):
             label, money, code, name = [], [label], None, ''
@@ -900,7 +900,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                    and not (headings is not None and headings.module.indented_under(label, previous))
                    and (not money or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
-                                         or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
+                                         or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0))
+                                         or abs(label[0].x0 - _printed_name_start(previous)) <= 3)))
                    and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
@@ -981,6 +982,21 @@ def closes_parts(entries: list[tuple], index: int, previous: Item, right_aligned
 
 def line_of(label: list[Glyph], money: list[list[Glyph]]) -> list[Glyph]:
     return sorted(label + [g for run in money for g in run], key=lambda g: g.x0)
+
+
+def _printed_name_start(item: Item) -> float:
+    if item.code is None:
+        return item.indent
+    label = item.lines[0]
+    found = CODE.match(normalize(''.join(g.text for g in label)))
+    length = code_length(label, found.end() if found else 0)
+    consumed = 0
+    for glyph in label:
+        if consumed + len(glyph.text) > length:
+            units = [.5 if c.isascii() else 1 for c in glyph.text]
+            return glyph.x0 + sum(units[:length - consumed]) * (glyph.x1 - glyph.x0) / sum(units)
+        consumed += len(glyph.text)
+    return item.indent
 
 
 def _name_start(item: Item) -> float:
