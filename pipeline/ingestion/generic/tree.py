@@ -34,7 +34,8 @@ def unclosed(name: str) -> bool:
 
 
 def closes_bracket(previous: Item | None, label: list, money: list, code: str | None, left_slack: float) -> bool:
-    if previous is None or code is not None or not label or money or not unclosed(previous.name):
+    if (previous is None or code is not None or not label or money or not unclosed(previous.name)
+            or normalize(text(label)).startswith(('(', '（'))):
         return False
     first, last = previous.lines[0][0], previous.lines[-1][0]
     return (label[0].page == last.page and label[0].x0 >= first.x0 - left_slack
@@ -993,8 +994,8 @@ def _printed_name_start(item: Item) -> float:
     consumed = 0
     for glyph in label:
         if consumed + len(glyph.text) > length:
-            units = [.5 if c.isascii() else 1 for c in glyph.text]
-            return glyph.x0 + sum(units[:length - consumed]) * (glyph.x1 - glyph.x0) / sum(units)
+            height = glyph.y1 - glyph.y0
+            return glyph.x0 + sum(height / 2 if c.isascii() else height for c in glyph.text[:length - consumed])
         consumed += len(glyph.text)
     return item.indent
 
