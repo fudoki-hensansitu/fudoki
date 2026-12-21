@@ -391,6 +391,7 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
     principal_axis = next((c['header_path'][0] for c, p in specs if p is not None
                            and any(r.get(p + '名称') is not None or r.get(p + '番号') is not None for r in rows)), None)
     runs = {}
+    departments, carried = {}, {}
     nodes, amounts, seen, amount_seen = [], [], {}, {}
     issues = []
     unread = unresolved = 0
@@ -439,6 +440,13 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
             pos = _position(row, prefix)
             if pos['physical_page'] is None and len(context['grain_columns']) and prefix not in ('款_', '項_', '目_'):
                 pos = _position(row, '')
+            if axis != '節' and context.get('semantic_role') != 'setsu' and prefix + '所属' in row:
+                if key not in departments:
+                    printed = _department(row.get(prefix + '所属'))
+                    departments[key] = printed or carried.get((prefix, parent))
+                    carried[(prefix, parent)] = departments[key]
+                if departments[key] and name is not None:
+                    name = f'{name}【{departments[key]}】'
             depth = 1 if parent is None or seen[parent]['axis_header'] != axis else seen[parent]['depth'] + 1
             level = path[-1] if len(path) > 1 else None
             if path[-1].isdigit():
@@ -498,6 +506,13 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
     if unused:
         issues.append(f'金額の所属・見出しを解決できない列: {unused}')
     return NodeTables(nodes, amounts, len(unread_seen), unresolved, sorted(set(issues)))
+
+
+def _department(value: str | None) -> str | None:
+    if not value:
+        return None
+    parts = [re.sub(r'\s+', '', part).strip('［］[]') for part in value.splitlines()]
+    return '・'.join(part for part in parts if part) or None
 
 
 def _add_amount(amounts, seen, unread, key, header, text, unit, pos, issues):

@@ -66,6 +66,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -185,6 +188,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -419,6 +425,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -683,6 +692,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -862,6 +874,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -961,6 +976,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1060,6 +1078,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1158,6 +1179,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1311,6 +1335,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1422,6 +1449,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1636,6 +1666,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1723,6 +1756,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1805,6 +1841,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }
@@ -1907,6 +1946,9 @@
                   "note_kinds": {
                     "(": "内訳"
                   }
+                },
+                "quirks": {
+                  "numbered_paren_items": true
                 }
               }
             }

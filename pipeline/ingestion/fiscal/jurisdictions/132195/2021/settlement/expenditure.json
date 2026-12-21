@@ -57,11 +57,18 @@
                   "rows_from": {
                     "name": "主管課",
                     "amount": "決算額"
+                  },
+                  "department_column": {
+                    "column": "主管課",
+                    "carry": true
                   }
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "under": "事業名"
+                }
               },
               "節説明": {
                 "pattern": "indent",

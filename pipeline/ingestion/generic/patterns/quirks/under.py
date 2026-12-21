@@ -14,9 +14,10 @@ def nest(nodes: list[dict], placed: list, axis: str, under: str) -> None:
                  and _cell(band(h), item.anchor) == _cell(band(h), h.anchor)]
         if not found and not any(h.parent is item.parent and h.page == item.page and h.anchor < item.anchor
                                  for h in hosts):
-            before = [h for h in hosts if h.parent is item.parent and h.page == item.page - 1]
-            if not before and not any(h.page == item.page - 1 for h in hosts):
-                before = [h for h in hosts if h.parent is item.parent and h.page == item.page - 2]
+            page = item.page - 1
+            while page > 0 and not any(h.page == page for h in hosts):
+                page -= 1
+            before = [h for h in hosts if h.parent is item.parent and h.page == page]
             found = [max(before, key=lambda h: h.anchor)] if before else []
         if len(found) != 1:
             continue

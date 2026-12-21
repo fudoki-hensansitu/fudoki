@@ -99,6 +99,7 @@ class Item:
     title_depth: int = 1
     unnumbered_shift: int = 0
     level_start: float | None = None
+    department: str | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -682,6 +683,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     stops = quirk(settings, 'glued_number_stops')
     name_column = quirk(settings, 'name_column')
     transfers = document_quirk('account_code_transfers')
+    code_line = quirk(settings, 'department_below')
+    amount_first = quirk(settings, 'amount_first_wraps')
+    above = quirk(settings, 'department_above')
+    pending_department: tuple[int, str] | None = None
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
@@ -831,6 +836,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         whole = normalize(text(line_of(label, money)))
+        if (above is not None and code is None and label and not money
+                and (heading_department := above.module.heads(entries, index, whole)) is not None):
+            pending_department = (index + 1, heading_department)
+            continue
         if (previous is not None and code is None and whole[:1] in '(（' and whole[-1:] in ')）'
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
                 and not (bracket_heading is not None and not money and bracket_heading.module.heads(entries, index))
@@ -839,8 +848,15 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.name += whole
             continue
         label_text = normalize(text(label))
+        if label and code_line is not None and code_line.module.attach(previous, label, money, label_text):
+            continue
         if (previous is not None and label and not money and previous.code is None and previous.amounts
                 and transfers is not None and transfers.module.below(previous, label_text)):
+            previous.lines.append(label)
+            previous.name += label_text
+            continue
+        if (amount_first is not None and amount_first.module.continues(
+                previous, label, money, code, entries[index + 1][0] if index + 1 < len(entries) else None)):
             previous.lines.append(label)
             previous.name += label_text
             continue
@@ -912,6 +928,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 result.append(item)
             continue
         item = Item(group, label[0].page, [label], code, name, 0)
+        if pending_department is not None and pending_department[0] == index:
+            item.department = pending_department[1]
         for run in money:
             item.amounts.append((header, run))
         measure(item, label, code)
@@ -1607,6 +1625,9 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             dots.module.shift(item)
         raw = normalize(text(item.lines[0]))
         note = (raw.startswith(prefixes) and not raw.startswith('(仮称)')) or raw in whole_names
+        if note and (paren := quirk(settings, 'numbered_paren_items')) is not None and paren.module.numbered(raw):
+            note = False
+            paren.module.tighten(item)
         if tables is not None and (tabled := tables.module.within(raw, item, tabled, tables.value)) and not note:
             note, item.hint = True, tables.module.KIND
         if not note and highlights is not None and highlights.module.listed(item) and id(item) not in column_amount_items:
@@ -1750,6 +1771,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     levels: dict[str, list[float]] = {}
     nodes, amounts, unowned, notes = [], [], [], []
     placed: list[Item] = []
+    departments: dict[tuple, str | None] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
     marked_subjects = quirk(document, 'marked_subjects')
@@ -1780,6 +1802,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     uncounted = document_quirk('uncounted_subject_lines')
     open_headings: dict[str, tuple[int, float]] = {}
     summing: dict[str, list] = {}
+    flushing: dict[str, tuple] = {}
+    flush_heads: dict[int, bool] = {}
     for logical in logicals:
         if scanned:
             margins, edges, limits = (scan_margins, scan_edges, scan_limits) if logical.ocr else text_taught
@@ -1839,6 +1863,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     item.role = 'total'
                 elif item.code is None and not item.amounts and not group.subject:
                     item.heading = heads_items(layout, group_items, position)
+                    if (flush := quirk((layout or {}).get(group.axis), 'flush_headings')) is not None and flush.module.declared(item, flush.value):
+                        item.heading = flush_heads[id(item)] = True
                     item.role = 'node' if item.heading else 'note'
                 elif (item.code is None and item.amounts and not group.subject and not item.kinds
                       and not is_plain_name(layout, item)
@@ -2274,6 +2300,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 branch.clear()
                 open_headings.clear()
                 summing.clear()
+                flushing.clear()
                 row = (item, *subject_row(item, logical))
             else:
                 first_on_page = item.group.axis not in page_axes
@@ -2341,6 +2368,15 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         depth += 1
                     else:
                         del summing[axis]
+                for other in [a for a in flushing if a != axis]:
+                    del flushing[other]
+                if id(item) in flush_heads:
+                    flushing[axis] = (depth, id(item.group))
+                elif axis in flushing:
+                    if flushing[axis][1] == id(item.group) and depth >= flushing[axis][0]:
+                        depth += 1
+                    else:
+                        del flushing[axis]
                 if id(item) in closing_headings:
                     first = item.lines[0][0]
                     open_headings[axis] = (depth, first.x0 - heading_slack(first))
@@ -2363,6 +2399,15 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     unowned.append({'kind': 'no subject parent', 'page': item.page, 'text': item.name})
             if item.group.subject and item.code is None and item.name:
                 item.name = SUBJECT_MARK.sub('', item.name) or item.name
+            if not item.group.subject and (column := quirk((layout or {}).get(item.group.axis), 'department_column')) is not None:
+                department_owner = (item.group.axis, id(stack[-1]) if stack else None)
+                found_department = column.module.printed(item, logical, column.module.column_of(column.value))
+                if found_department is None and column.module.carries(column.value):
+                    found_department = departments.get(department_owner)
+                departments[department_owner] = found_department
+                item.name = column.module.named(item, found_department)
+            if item.department:
+                item.name = f'{item.name}【{item.department}】'
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)

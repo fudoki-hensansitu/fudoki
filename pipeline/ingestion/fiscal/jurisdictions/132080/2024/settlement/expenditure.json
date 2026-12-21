@@ -74,6 +74,9 @@
                   "note_kinds": {
                     "体育施設費・工事請負費から報償費へ": "流用"
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -146,6 +149,9 @@
                   "note_kinds": {
                     "体育施設費・工事請負費から報償費へ": "流用"
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -220,6 +226,9 @@
                   "note_kinds": {
                     "体育施設費・工事請負費から報償費へ": "流用"
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -282,6 +291,9 @@
                   "note_kinds": {
                     "体育施設費・工事請負費から報償費へ": "流用"
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -341,6 +353,9 @@
                   "note_kinds": {
                     "体育施設費・工事請負費から報償費へ": "流用"
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }

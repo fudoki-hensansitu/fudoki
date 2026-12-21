@@ -31,7 +31,10 @@
             },
             "breakdown": {
               "備考": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_below": true
+                }
               },
               "節": {
                 "pattern": "indent"
@@ -73,7 +76,10 @@
             },
             "breakdown": {
               "備考": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_below": true
+                }
               },
               "節": {
                 "pattern": "indent"
@@ -115,7 +121,10 @@
             },
             "breakdown": {
               "備考": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_below": true
+                }
               },
               "節": {
                 "pattern": "indent"
@@ -157,7 +166,10 @@
             },
             "breakdown": {
               "備考": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "department_below": true
+                }
               },
               "節": {
                 "pattern": "indent"
