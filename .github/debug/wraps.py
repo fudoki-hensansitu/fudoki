@@ -13,14 +13,26 @@ from ingestion.fiscal.storage import fetch_ocr
 from ingestion.lib import node_tables
 
 manifest_path, conversion_id, pages_arg, work = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4])
+pattern = re.compile(sys.argv[5]) if len(sys.argv) > 5 else None
+CONTEXT = 7
+
+
+def around(lines: list[str]) -> list[str]:
+    if pattern is None:
+        return lines
+    keep = set()
+    for i, line in enumerate(lines):
+        if pattern.search(line.replace(' ', '')):
+            keep.update(range(i - CONTEXT, i + CONTEXT + 1))
+    return [lines[i] for i in sorted(keep) if 0 <= i < len(lines)]
 pages = {int(p) for p in pages_arg.split(',')}
 tag = f'{Path(manifest_path).parts[-4]}/{Path(manifest_path).parts[-3]}/{Path(manifest_path).parts[-2]} {conversion_id}'
 
 
 def emit(title: str, lines: list[str]) -> None:
     body = '\n'.join(lines)
-    for start in range(0, max(len(body), 1), 60000):
-        part = body[start:start + 60000].replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+    for start in range(0, max(len(body), 1), 1200):
+        part = body[start:start + 1200].replace('%', '%25').replace('\r', '').replace('\n', '%0A')
         print(f'::notice title={title}::{part}', flush=True)
 
 
@@ -39,11 +51,11 @@ for sha in shas:
         out = []
         for line in re.findall(r'<line xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</line>', done.stdout, re.S):
             words = re.findall(r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>', line[4])
-            text = ' '.join(f'{w[2]}@{float(w[0]):.0f}' for w in words)
+            text = ''.join(w[2] for w in words)
             out.append(f'{float(line[1]):7.1f} {float(line[0]):6.1f}-{float(line[2]):6.1f} | {text}')
         out.sort(key=lambda s: (float(s.split()[0]), float(s.split()[1].split('-')[0])))
         if out:
-            emit(f'pdf {tag} p{page}', out)
+            emit(f'pdf {tag} p{page}', around(out))
 for item in conversion.get('ocr_inputs', []):
     try:
         data = json.loads(gzip.decompress(fetch_ocr(document, item, remote=True).read_bytes()))
@@ -60,10 +72,11 @@ for item in conversion.get('ocr_inputs', []):
                 box = obs.get('bbox') or obs.get('box') or []
                 text = obs.get('text') or obs.get('observed_text') or obs.get('observed_amount') or ''
                 out.append(f"{box} | {text}")
-        emit(f'ocr {tag} p{number}', out[:900])
+        emit(f'ocr {tag} p{number}', around(out))
 candidate = work / 'candidate'
+Path(manifest_path).write_text(json.dumps({**document, 'conversions': [conversion]}, ensure_ascii=False))
 try:
-    convert(Path(manifest_path), files, candidate, remote=True, record=False, conversion_ids=[conversion_id])
+    convert(Path(manifest_path), files, candidate, remote=True, record=False)
 except Exception as error:
     emit(f'convert {tag} failed', [repr(error)[:4000]])
 nodes = list(candidate.rglob('*nodes*.parquet'))
@@ -77,6 +90,6 @@ for node_file in nodes:
             money.setdefault(a['node_key'], []).append(f"{a['header_path']}={a['amount_text']}")
     out = []
     for r in sorted((r for r in rows if r['physical_page'] in pages), key=lambda r: (r['physical_page'], r['y0'], r['x0'])):
-        out.append(f"p{r['physical_page']} {r['y0']:7.1f} {r['x0']:6.1f} d{r['depth']} {r['axis_header']}/{r['level_header']} [{r['code_text'] or ''}] {r['name_text']} {money.get(r['node_key'], [])}")
+        out.append(f"p{r['physical_page']} {r['y0']:.0f} {r['x0']:.0f} d{r['depth']} {r['axis_header']} [{r['code_text'] or ''}] {r['name_text']} {','.join(money.get(r['node_key'], []))}")
     if out:
-        emit(f'nodes {tag} {node_file.name}', out)
+        emit(f'nodes {tag} {node_file.name}', around(out))

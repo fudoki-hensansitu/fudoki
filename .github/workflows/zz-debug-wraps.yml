@@ -16,14 +16,14 @@ jobs:
       fail-fast: false
       matrix:
         target:
-          - '132250/2023/initial general 160,161'
-          - '132284/2023/settlement general-settlement 125'
-          - '133051/2023/settlement general-settlement 104'
-          - '132209/2023/initial general-initial-3 4'
-          - '132209/2025/settlement general-settlement 79,80'
-          - '132101/2025/settlement settlement-4 18,19'
-          - '132101/2023/settlement general-10 43'
-          - '132101/2023/settlement kaigo 9'
+          - '132250/2023/initial general 160,161 利用料'
+          - '132284/2023/settlement general-settlement 125 伊奈福生'
+          - '133051/2023/settlement general-settlement 104 \]費|\|費'
+          - '132209/2023/initial general-initial-3 4 地域支援事業繰出金'
+          - '132209/2025/settlement general-settlement 79,80 事業費|地域福祉課'
+          - '132101/2025/settlement settlement-4 18,19 GHP'
+          - '132101/2023/settlement general-10 43 ビジネスフォン'
+          - '132101/2023/settlement kaigo 9 通所型'
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -41,6 +41,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TARGET: ${{ matrix.target }}
         run: |
-          set -- $TARGET
+          set -f; set -- $TARGET
           cd pipeline
-          uv run python ../.github/debug/wraps.py "ingestion/fiscal/jurisdictions/$1/expenditure.json" "$2" "$3" "$RUNNER_TEMP/work"
+          uv run python ../.github/debug/wraps.py "ingestion/fiscal/jurisdictions/$1/expenditure.json" "$2" "$3" "$RUNNER_TEMP/work" "$4"
