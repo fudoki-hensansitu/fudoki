@@ -836,11 +836,6 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         whole = normalize(text(line_of(label, money)))
-        if above is not None and __import__('os').environ.get('FUDOKI_DEBUG_DEPT') and re.search(r'課[)）]$', whole):
-            following_ = entries[index + 1] if index + 1 < len(entries) else None
-            print('DEBUGDEPT', label[0].page if label else None, repr(whole), 'code', code, 'money', [normalize(text(r)) for r in money],
-                  'next', repr(normalize(text(following_[0]))[:20]) if following_ and following_[0] else None,
-                  'nextfirst', repr(following_[0][0].text[:3]) if following_ and following_[0] else None, flush=True)
         if (above is not None and code is None and label and not money
                 and (heading_department := above.module.heads(entries, index, whole)) is not None):
             pending_department = (index + 1, heading_department)
