@@ -30,8 +30,3 @@ def printed(item, logical, header: str) -> str | None:
             words.append(glyph)
     return ''.join(g.text for g in words).replace(' ', '').replace('\u3000', '') or None
 
-
-def named(item, department: str | None) -> str:
-    if not department or not item.name or department in item.name:
-        return item.name
-    return f'{item.name}【{department}】'

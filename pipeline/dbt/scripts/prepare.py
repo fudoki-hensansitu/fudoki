@@ -16,7 +16,7 @@ import yaml
 from ingestion.fiscal import manifest
 from ingestion.fiscal import storage
 from ingestion.fiscal.storage import fetch, verify
-from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS
+from ingestion.lib.table_columns import AMOUNT_COLUMNS, DEPARTMENT_COLUMN, NODE_COLUMNS
 from ingestion.lib.source_inconsistencies import declared_for
 from ingestion.project import run as project
 
@@ -82,9 +82,9 @@ def inspect(con, path: Path, reference: dict, kind: str, amount_column: str | No
             if required not in columns:
                 raise ValueError(f'Missing CSV column {required}: {path}')
     else:
-        expected = NODE_COLUMNS if kind == 'nodes' else AMOUNT_COLUMNS
+        expected = [NODE_COLUMNS, NODE_COLUMNS + (DEPARTMENT_COLUMN,)] if kind == 'nodes' else [AMOUNT_COLUMNS]
         columns = con.execute('describe select * from read_parquet(?)', [str(path)]).fetchall()
-        if [(row[0], row[1]) for row in columns] != [(col.name, col.type) for col in expected]:
+        if [(row[0], row[1]) for row in columns] not in [[(col.name, col.type) for col in cols] for cols in expected]:
             raise ValueError(f'Unexpected {kind} columns/types: {path}')
     count = con.execute('select count(*) from read_parquet(?)', [str(path)]).fetchone()[0]
     if count != reference['row_count']:
@@ -232,6 +232,8 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             path = input_path(document, table, kind, candidate, remote=remote)
             inspect(con, path, table[kind], kind)
             con.execute(f'create or replace table ingestion.{identifier(declared["name"])} as select * from read_parquet(?)', [str(path)])
+            if kind == 'nodes':
+                con.execute(f'alter table ingestion.{identifier(declared["name"])} add column if not exists department_text varchar')
             if kind == 'nodes':
                 source_key = manifest.object_key(document, table['table_id']).removesuffix('.parquet')
                 for entry in declared_for(document, table['table_id']):

@@ -2405,9 +2405,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if found_department is None and column.module.carries(column.value):
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
-                item.name = column.module.named(item, found_department)
-            if item.department:
-                item.name = f'{item.name}【{item.department}】'
+                item.department = found_department
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
@@ -2417,7 +2415,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                                                if item.group.mode in ('bands', 'names') else None)
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
-                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1})
+                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:
