@@ -683,6 +683,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     name_column = quirk(settings, 'name_column')
     transfers = document_quirk('account_code_transfers')
     code_line = quirk(settings, 'department_below')
+    above = quirk(settings, 'department_above')
+    pending_department: tuple[int, str] | None = None
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
@@ -832,6 +834,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         whole = normalize(text(line_of(label, money)))
+        if (above is not None and code is None and label and not money
+                and (heading_department := above.module.heads(entries, index, whole)) is not None):
+            pending_department = (index + 1, heading_department)
+            continue
         if (previous is not None and code is None and whole[:1] in '(（' and whole[-1:] in ')）'
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
                 and not (bracket_heading is not None and not money and bracket_heading.module.heads(entries, index))
@@ -914,6 +920,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                     item.amounts.append((header, run))
                 result.append(item)
             continue
+        if pending_department is not None and pending_department[0] == index:
+            name = f'{name}【{pending_department[1]}】'
         item = Item(group, label[0].page, [label], code, name, 0)
         for run in money:
             item.amounts.append((header, run))

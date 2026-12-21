@@ -132,6 +132,7 @@
     "abolished_marks": "ingestion.generic.patterns.quirks.abolished_marks",
     "codeless_priced_moku": "ingestion.generic.patterns.quirks.codeless_priced_moku",
     "department_heading_slack": "ingestion.generic.patterns.quirks.department_heading_slack",
+    "department_above": "ingestion.generic.patterns.quirks.department_above",
     "department_below": "ingestion.generic.patterns.quirks.department_below",
     "department_column": "ingestion.generic.patterns.quirks.department_column",
     "department_line": "ingestion.generic.patterns.quirks.department_line",
