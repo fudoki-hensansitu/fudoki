@@ -56,6 +56,7 @@ class ReidTest(unittest.TestCase):
         d1.insert('project_year', project_year_id=old('project_year', self.project, 2024), project_id=self.project,
                   fiscal_year=2024, initial_expenditure_detail_id=self.details[0])
         d1.insert('sync_state', key='snapshot', value='token')
+        d1.con.execute("update control set value = 'off' where key = 'serving'")
         self.addCleanup(d1.con.close)
 
     def test_every_id_becomes_the_uuid5_of_its_old_value(self) -> None:
@@ -74,6 +75,12 @@ class ReidTest(unittest.TestCase):
                           uuid_of(self.details[0])))
         self.assertIsNone(d1.one('select value from sync_state'))
         self.assertEqual(reid_d1.reid(self.d1, False, log=lambda _: None), 0)
+
+    def test_refuses_to_write_while_serving(self) -> None:
+        self.d1.con.execute("update control set value = 'on' where key = 'serving'")
+        with self.assertRaises(SystemExit):
+            reid_d1.reid(self.d1, False, log=lambda _: None)
+        self.assertEqual(self.d1.one('select expenditure_id from expenditure'), (self.expenditure,))
 
     def test_dry_run_writes_nothing(self) -> None:
         self.assertEqual(reid_d1.reid(self.d1, True, log=lambda _: None), 12)

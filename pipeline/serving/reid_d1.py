@@ -8,6 +8,7 @@
 - 材料に別の ID を含む ID（project_year_id と link_id）は、書き換えた後の ID から dbt と同じ式で作る。
 - 64桁の16進でない値は書き換えない。途中で止まっても流し直せば続きから書く。
 - 書き終えたら sync_state の印を消す。次の同期は D1 を読んで warehouse と比べる。
+- 書き換えの間は新旧の ID が混ざるので、control の serving が on のときは書かずに止まる。
 """
 from __future__ import annotations
 
@@ -115,7 +116,15 @@ def pages(d1: D1, table: str) -> Iterator[list[Row]]:
         last = str(rows[-1][key])
 
 
+def serving(d1: D1) -> str | None:
+    rows = d1.batch([{'sql': "select value from control where key = 'serving'"}])[0]['results']['rows']
+    return rows[0][0] if rows else None
+
+
 def reid(d1: D1, dry_run: bool, log: Callable[[str], None] = lambda m: print(m, flush=True)) -> int:
+    if not dry_run and serving(d1) == 'on':
+        raise SystemExit("API が提供中（control の serving が on）。書き換えの間は新旧の ID が混ざるので、"
+                         "serving を off にしてから流す")
     total = 0
     for table in TABLES:
         count = 0
