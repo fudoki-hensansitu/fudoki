@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+50.5億円",
         "note": "学校改築事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [学校改築事業費](/tokyo/kita/projects/2673adcbefbfd9cb95e497f2273bd0aa80e59f23ee1ae037d959267766b4dc23) で、1.4億円 から **51.9億円** になりました。増えた額の大きい順に3つです。\n\n- [学校改築事業費](/tokyo/kita/projects/2673adcbefbfd9cb95e497f2273bd0aa80e59f23ee1ae037d959267766b4dc23) 1.4億円 → 51.9億円（+50.5億円）\n- [学校リノベーション事業費](/tokyo/kita/projects/59d2b3d0433ccfe341b7223153d069f1031de0df5727a102cc7fced0430f96c8) 9.1億円 → 58.1億円（+49億円）\n- [私立保育所委託費](/tokyo/kita/projects/e6795a6fe1940f0416c576ca05522ab8896b4ad9b93fc1c1f6d62f99b89b22a0) 79.1億円 → 105億円（+25.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [学校改築事業費](/tokyo/kita/projects/76af515d-f768-5659-813c-06bc11e228eb) で、1.4億円 から **51.9億円** になりました。増えた額の大きい順に3つです。\n\n- [学校改築事業費](/tokyo/kita/projects/76af515d-f768-5659-813c-06bc11e228eb) 1.4億円 → 51.9億円（+50.5億円）\n- [学校リノベーション事業費](/tokyo/kita/projects/58145d45-0d94-5f7f-9713-54d45bc0d458) 9.1億円 → 58.1億円（+49億円）\n- [私立保育所委託費](/tokyo/kita/projects/502031b9-7ae6-521d-837f-9727ea0f4c3c) 79.1億円 → 105億円（+25.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "50件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**50件**載りました。金額の大きい順に6つです。\n\n- [北区土地開発公社運営補助経費](/tokyo/kita/projects/ac13febee5a3e01bd3bbfdad3816ece8f64253cea5c6c152141638edf2f94839) 15億円\n- [区営シルバーピア栄町建設費](/tokyo/kita/projects/bb82da1a1f0ae1944b36b86dc11426249e18d238f8145a30f7d5147bf617a301) 14.3億円\n- [学校給食食材等管理費](/tokyo/kita/projects/e4fef7c5f7e4b4b6b2bdefb0fe7abd8ca8cad027c7b43962df7ac5d7e5a779c4) 11.9億円\n- [北とびあ管理費](/tokyo/kita/projects/1700d1923615c79ffd93cb366926ce361a9331ddb498dea0597d7ee150b16334) 9.8億円\n- [北区デジタル地域通貨事業費](/tokyo/kita/projects/59e50fb00036dc82920b8c262a84f31b1c89f0e16a7aafe5954c2f6f171b245c) 6.9億円\n- [学校給食食材等管理費](/tokyo/kita/projects/e15ccd62a56558b8d5f5c09938da9e0e12aef7a04cb16fa629f4313ed8724cdf) 4.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**50件**載りました。金額の大きい順に6つです。\n\n- [北区土地開発公社運営補助経費](/tokyo/kita/projects/83c67104-1859-56bc-94b8-88177c89cf6a) 15億円\n- [区営シルバーピア栄町建設費](/tokyo/kita/projects/40810577-2949-53fc-94d3-7b77aff6f7c6) 14.3億円\n- [学校給食食材等管理費](/tokyo/kita/projects/ade5ff36-7c93-5cb3-a832-621b023b9238) 11.9億円\n- [北とびあ管理費](/tokyo/kita/projects/31f60edb-c313-5661-bf06-0c1f3a091457) 9.8億円\n- [北区デジタル地域通貨事業費](/tokyo/kita/projects/05eb82cc-e2a6-534a-8b0c-3d27255a7195) 6.9億円\n- [学校給食食材等管理費](/tokyo/kita/projects/e8e2246e-9863-53ad-b57d-a9226e4041f6) 4.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "9,662万円",
         "note": "区民1人あたり 約260円"
       },
-      "answer": "R8年度の当初予算の選挙費は **9,662万円** です。区民1人あたりにすると**約260円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員給与費(6人)](/tokyo/kita/projects/ffe8702c6a8279780e7a32cb3fdeec3f3f3d0de1b219e59939031ae13f5c94d0) 6,159万円\n- [委員会運営費](/tokyo/kita/projects/3bd5f2017990851aacf1ffce0ba1eda450d71cb39bfb4ec39e53beb79c76e99c) 1,331万円\n- [区議会議員、区長選挙費(廃目)(廃目)](/tokyo/kita/projects/5d3767b7918036a83d5af9359faeaac27c80e75e98cdc7ff5cc11342ce6171e7) 1,273万円\n- [事務局運営費](/tokyo/kita/projects/69fea247401da75f7d95259b2cd6effa47726a27ab4a5ed6d74cd671f9d056aa) 628万円\n- [公職選挙法に基づく選挙に関する周知等の事業に要する経費を計上(選挙管理委員会事務局)明るい選挙推進事業費](/tokyo/kita/projects/ccab4f068475dbe0e10dbadf6f794750fec34eeca1210da9f526bd45a042f4d7) 263万円",
+      "answer": "R8年度の当初予算の選挙費は **9,662万円** です。区民1人あたりにすると**約260円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員給与費(6人)](/tokyo/kita/projects/fba0526c-95ab-5964-bf1a-d7cdf0030077) 6,159万円\n- [委員会運営費](/tokyo/kita/projects/6cf1004e-5f87-575f-9ae7-5fae71dc19ff) 1,331万円\n- [区議会議員、区長選挙費(廃目)(廃目)](/tokyo/kita/projects/05356632-e894-5c25-9dd3-a554418acf37) 1,273万円\n- [事務局運営費](/tokyo/kita/projects/ff77c56e-ee5c-55d5-ad83-59aeb2d98067) 628万円\n- [公職選挙法に基づく選挙に関する周知等の事業に要する経費を計上(選挙管理委員会事務局)明るい選挙推進事業費](/tokyo/kita/projects/e635797e-9d28-53d3-9b66-0de9c1e85efd) 263万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

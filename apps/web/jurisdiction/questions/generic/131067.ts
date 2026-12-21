@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+22億円",
         "note": "職員費〔人事課〕（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [職員費〔人事課〕](/tokyo/taito/projects/3765c27b2b070e4880a61de687b5014840a1bdcdab107a31c431a5b58492d3ac) で、4.6億円 から **26.6億円** になりました。増えた額の大きい順に3つです。\n\n- [職員費〔人事課〕](/tokyo/taito/projects/3765c27b2b070e4880a61de687b5014840a1bdcdab107a31c431a5b58492d3ac) 4.6億円 → 26.6億円（+22億円）\n- [障害福祉サービス〔障害福祉課〕](/tokyo/taito/projects/87f63bda69baa2a3ffcb432837d65377637e060bbe145cfbbb2f2c830d73a8b8) 32.8億円 → 45.5億円（+12.7億円）\n- [職員費〔人事課〕](/tokyo/taito/projects/9d9dedfccedecc6a215d3fdce21f6701ec880d19712de9b237fe1bbebe440a7e) 40億円 → 52.5億円（+12.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [職員費〔人事課〕](/tokyo/taito/projects/54b5271f-c7a4-581b-ae0f-bf3a1a5dd136) で、4.6億円 から **26.6億円** になりました。増えた額の大きい順に3つです。\n\n- [職員費〔人事課〕](/tokyo/taito/projects/54b5271f-c7a4-581b-ae0f-bf3a1a5dd136) 4.6億円 → 26.6億円（+22億円）\n- [障害福祉サービス〔障害福祉課〕](/tokyo/taito/projects/cb19452f-da4f-520b-91cf-d8a0d4e39cb8) 32.8億円 → 45.5億円（+12.7億円）\n- [職員費〔人事課〕](/tokyo/taito/projects/3c4777f6-5345-5d7b-937f-fac43ed93dc5) 40億円 → 52.5億円（+12.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "152件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**152件**載りました。金額の大きい順に6つです。\n\n- [保育委託〔行政計画〕〔保育課〕](/tokyo/taito/projects/1a6b7510dfca97cce106f69fd558b1533d283d0a8ff8ea904317d66be0785b1c) 66.7億円\n- [(仮称)北上野二丁目福祉施設整備〔行政計画〕〔こども政策課ほか〕](/tokyo/taito/projects/012955d1ceb4085114e80936528da3e00c7f33b4d41abde929d70024df2255b8) 37.4億円\n- [児童手当〔子育て支援課〕](/tokyo/taito/projects/3857f2efd505ae96aa551ffe88c40d33e259c49097bfa496f51c9db3f3c19bd9) 30.9億円\n- [保育所運営](/tokyo/taito/projects/0cdfd7ec078fb47be62d9b02373d0f9efcddfb45aedb1b0f2023ac0513375599) 12.8億円\n- [こどもクラブ運営〔行政計画〕〔児童・青少年育成課〕](/tokyo/taito/projects/60412870104402f16e1c137ed0b4b43614db6edea55ce8c0839c881e2c6050a1) 11.2億円\n- [総合自転車対策](/tokyo/taito/projects/b4283ecdc1760243e60db86d4110b697eeaa77c42a5dc284e8dd5a94270b49eb) 11.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**152件**載りました。金額の大きい順に6つです。\n\n- [保育委託〔行政計画〕〔保育課〕](/tokyo/taito/projects/a24be217-425d-5515-932e-3ffb6794ad96) 66.7億円\n- [(仮称)北上野二丁目福祉施設整備〔行政計画〕〔こども政策課ほか〕](/tokyo/taito/projects/75c4ef37-4276-53b2-9b01-45800b8d6163) 37.4億円\n- [児童手当〔子育て支援課〕](/tokyo/taito/projects/537d4273-611f-556f-a06b-525b2d16b0ef) 30.9億円\n- [保育所運営](/tokyo/taito/projects/6844a361-0dda-585a-b35c-25282947e2a0) 12.8億円\n- [こどもクラブ運営〔行政計画〕〔児童・青少年育成課〕](/tokyo/taito/projects/30e26b58-3e34-58dc-97fe-44c801991d63) 11.2億円\n- [総合自転車対策](/tokyo/taito/projects/76ab6b20-ed44-5496-b380-93b843246638) 11.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "2,444万円",
         "note": "区民1人あたり 約110円"
       },
-      "answer": "R8年度の当初予算の選挙費は **2,444万円** です。区民1人あたりにすると**約110円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員の報酬](/tokyo/taito/projects/0151e7c2bacd0ea6104b2c7b1196f718cfeaeb315376e1aa7b624bd45cecfa64) 1,238万円\n- [区長選挙及び区議会議員選挙準備](/tokyo/taito/projects/b6a731ca4f6c1c865dc072d9e5de2f77f5aa8890582d018d5957cae0d9ce2a59) 655万円\n- [選挙一般啓発](/tokyo/taito/projects/a8525bf423d7cfdfd35cc46df547cf74166304bb4a433762e4b2bba9a2a0ff75) 258万円\n- [事務費](/tokyo/taito/projects/93103504af96600ec4294077ec49de8c832f91da3be2089461ca52ccefcc759b) 202万円\n- [明るい選挙推進協議会](/tokyo/taito/projects/3a7981309b93d2a944fe3817723066d1e79cbd95365306f32d8969acd9a04192) 91万円",
+      "answer": "R8年度の当初予算の選挙費は **2,444万円** です。区民1人あたりにすると**約110円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員の報酬](/tokyo/taito/projects/f3e43b63-5189-5c6a-9aaa-97288c90fa6c) 1,238万円\n- [区長選挙及び区議会議員選挙準備](/tokyo/taito/projects/9d661c3a-a31e-5fc5-932f-81e1c4c5e9fc) 655万円\n- [選挙一般啓発](/tokyo/taito/projects/59f54a1f-1b27-5c30-ab7f-5ced0f6a100c) 258万円\n- [事務費](/tokyo/taito/projects/46835849-912e-545d-b2a6-358f3df3a836) 202万円\n- [明るい選挙推進協議会](/tokyo/taito/projects/6081f504-7619-5532-9231-ab93779596f5) 91万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

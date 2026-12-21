@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+99.3億円",
         "note": "校舎建設費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [校舎建設費](/tokyo/nerima/projects/622448d12267a1cc48296765ec845b67b4b1f030b47d864423cb079a8a6ab056) で、22.7億円 から **122億円** になりました。増えた額の大きい順に3つです。\n\n- [校舎建設費](/tokyo/nerima/projects/622448d12267a1cc48296765ec845b67b4b1f030b47d864423cb079a8a6ab056) 22.7億円 → 122億円（+99.3億円）\n- [私立保育所運営経費(148園)](/tokyo/nerima/projects/9078018eb054cc430f822895151fe2625b3751330131f78922b51e8661f5467b) 275億円 → 327億円（+51.5億円）\n- [各種手当費](/tokyo/nerima/projects/999b820cc603e8aab1c5a9dd554e08a10a8840b19d7086c2207ecbdb1907f861) 124億円 → 171億円（+47.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [校舎建設費](/tokyo/nerima/projects/8ce99408-fc56-5088-aa15-7be1eef11028) で、22.7億円 から **122億円** になりました。増えた額の大きい順に3つです。\n\n- [校舎建設費](/tokyo/nerima/projects/8ce99408-fc56-5088-aa15-7be1eef11028) 22.7億円 → 122億円（+99.3億円）\n- [私立保育所運営経費(148園)](/tokyo/nerima/projects/95332bbc-b138-55fe-850a-cc8515366579) 275億円 → 327億円（+51.5億円）\n- [各種手当費](/tokyo/nerima/projects/c76431eb-b25f-542e-b65d-cd6c7192f3f5) 124億円 → 171億円（+47.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "24件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**24件**載りました。金額の大きい順に6つです。\n\n- [稅務事務費](/tokyo/nerima/projects/5a2344651ad017f9b59519ae807faa59a77128d2c402ad6f0f702d6bd08ab9d2) 3.7億円\n- [綠化啓発施設運営経費](/tokyo/nerima/projects/74cf98b311029d3e41eff72c6a80f90847c4385366f4753873e3e5a8cff08583) 2.8億円\n- [区長選挙執行費](/tokyo/nerima/projects/b9d6727c7ace4e9ec2b0fd62751bc32474d601d932da82feba6111c2b2cd2a5f) 2.7億円\n- [民間学童クラブ経費](/tokyo/nerima/projects/3474267c26982b1f07728bd7bf965299900436547672eec803805c8e739fa997) 2.6億円\n- [維持管理費](/tokyo/nerima/projects/3445e8d2271dfa702b8f97202117bd2c552a57c113a1e2d2590227a04cad1434) 2.1億円\n- [不登校対策経費](/tokyo/nerima/projects/b9c50a58238d7ed6d8469961e1176457ac0ef1092afdb84043b73a0cea3d8d76) 1.3億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**24件**載りました。金額の大きい順に6つです。\n\n- [稅務事務費](/tokyo/nerima/projects/d777cfc3-a818-5df9-931a-33f328b52ccb) 3.7億円\n- [綠化啓発施設運営経費](/tokyo/nerima/projects/08380cb6-2079-5107-92d1-0b524d1de822) 2.8億円\n- [区長選挙執行費](/tokyo/nerima/projects/f3f6951b-3946-52f2-876b-c95f1906d7dc) 2.7億円\n- [民間学童クラブ経費](/tokyo/nerima/projects/e4f9fd79-937c-55e5-99f8-db721b705149) 2.6億円\n- [維持管理費](/tokyo/nerima/projects/c0ee2cf6-79b3-5add-900a-ba5900b6ecac) 2.1億円\n- [不登校対策経費](/tokyo/nerima/projects/ad545115-056d-5acd-b1bc-ddbcd979215d) 1.3億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "4.3億円",
         "note": "区民1人あたり 約580円"
       },
-      "answer": "R8年度の当初予算の選挙費は **4.3億円** です。区民1人あたりにすると**約580円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [区長選挙執行費](/tokyo/nerima/projects/b9d6727c7ace4e9ec2b0fd62751bc32474d601d932da82feba6111c2b2cd2a5f) 2.7億円\n- [職員人件費](/tokyo/nerima/projects/20754fecbe289e562e0931097a055af2ca43484815a2d9afd4b6d0dc62c82fa6) 1.1億円\n- [区議会議員選挙執行準備費](/tokyo/nerima/projects/a08d4a8ad4b91c16ba749ee9b83c5cca456e1d07cc0e1a2daf33129ba63fbc45) 2,175万円\n- [選挙事務費](/tokyo/nerima/projects/68cd5b5d78778347882dbab2a6178e830ca84ef9e93aa9d89f93a18d8e571228) 1,968万円\n- [委員報酬および費用弁償](/tokyo/nerima/projects/6c5f83072b52a1c5cbe199835a2d38fdd6f281b1fe10c5cc997f68dbe5472d20) 1,379万円",
+      "answer": "R8年度の当初予算の選挙費は **4.3億円** です。区民1人あたりにすると**約580円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [区長選挙執行費](/tokyo/nerima/projects/f3f6951b-3946-52f2-876b-c95f1906d7dc) 2.7億円\n- [職員人件費](/tokyo/nerima/projects/4973bb67-cce8-5f32-9e7c-bcbf192faf1d) 1.1億円\n- [区議会議員選挙執行準備費](/tokyo/nerima/projects/e31f8ad1-be3e-5973-b6ce-7ca1d610db47) 2,175万円\n- [選挙事務費](/tokyo/nerima/projects/1842d93b-5b79-56b3-8225-5a30b7eae837) 1,968万円\n- [委員報酬および費用弁償](/tokyo/nerima/projects/ba64c02b-bd41-5806-8b51-a339e0aa9771) 1,379万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

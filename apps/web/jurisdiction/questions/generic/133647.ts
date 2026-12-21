@@ -14,7 +14,7 @@ export const feed: QuestionFeed = {
         "value": "807万円",
         "note": "村民1人あたり 約4,720円"
       },
-      "answer": "R4年度の当初予算の選挙費は **807万円** です。村民1人あたりにすると**約4,720円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [村長選挙費](/tokyo/kozushima/projects/7ed8ae8aae14d445d8f69532f70c85304225e290cb293f6d245f339ac4d7a8d5) 465万円\n- [参議院議員選挙費](/tokyo/kozushima/projects/7a9797c572e3cbb9049c6e7f0e344013b30bbc0799cc40d488d0f9d93670d680) 328万円\n- [選挙管理委員会費](/tokyo/kozushima/projects/d42410e975b346a3bd36bb18642ddcdba8c9097d73d6fae56da0db5c597b0236) 12万円\n- [明るい選挙推進費](/tokyo/kozushima/projects/156ab0f3e1431174a29d9bdca9a1e91a8ccefefb9bada90d920220a9d2fbdbff) 2万円",
+      "answer": "R4年度の当初予算の選挙費は **807万円** です。村民1人あたりにすると**約4,720円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [村長選挙費](/tokyo/kozushima/projects/0aad06ea-7743-57b1-ac97-162c98b09782) 465万円\n- [参議院議員選挙費](/tokyo/kozushima/projects/ee4aa749-70de-5bbb-ae5b-0d92db9e9fa9) 328万円\n- [選挙管理委員会費](/tokyo/kozushima/projects/7029300b-d0e0-53ad-a7f7-c96ae17a0cc3) 12万円\n- [明るい選挙推進費](/tokyo/kozushima/projects/16eed31c-1e36-5007-bcf2-6ecf5b9a1f52) 2万円",
       "source": "R4年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

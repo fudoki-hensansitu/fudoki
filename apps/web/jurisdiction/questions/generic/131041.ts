@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "60%",
         "note": "予算のうち使われなかった割合（建築物等耐震化支援事業）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [建築物等耐震化支援事業](/tokyo/shinjuku/projects/1434e274ae88eaae566aa4cce4e7cc8d696239f4e2c7bd4a9321184efa8f2365) 60%が使われず（当初予算 9.4億円 → 決算 3.8億円）\n- [区営住宅1,058戸](/tokyo/shinjuku/projects/8caf298b4c9a44e68a1ef9cca6376681b2bbaeec392688da1df37c162404009d) 22%が使われず（当初予算 12.2億円 → 決算 9.5億円）\n- [計画修繕](/tokyo/shinjuku/projects/54e64392c79259c9158907e78e75fffa3bdb436eb6aa4ed33fe652600928148b) 22%が使われず（当初予算 9.4億円 → 決算 7.3億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [建築物等耐震化支援事業](/tokyo/shinjuku/projects/cd9e1800-46a2-5329-a448-24bdcd304b41) 60%が使われず（当初予算 9.4億円 → 決算 3.8億円）\n- [区営住宅1,058戸](/tokyo/shinjuku/projects/64dd0eb6-5a65-50c9-9e2d-571036485324) 22%が使われず（当初予算 12.2億円 → 決算 9.5億円）\n- [計画修繕](/tokyo/shinjuku/projects/14c6b437-0a38-575b-8c22-1e2ede152742) 22%が使われず（当初予算 9.4億円 → 決算 7.3億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+22.3億円",
         "note": "児童手当（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [児童手当](/tokyo/shinjuku/projects/d949062ed26ce5738a6f41871e1b617bcf0b98bf7e185f7086466933a536513e) で、25.7億円 から **48億円** になりました。増えた額の大きい順に3つです。\n\n- [児童手当](/tokyo/shinjuku/projects/d949062ed26ce5738a6f41871e1b617bcf0b98bf7e185f7086466933a536513e) 25.7億円 → 48億円（+22.3億円）\n- [職員費](/tokyo/shinjuku/projects/2ac3b897590b7b2f2c9cb6838b30e008ae7a87c18ab57e5394a277fa59c45f59) 30.2億円 → 47.6億円（+17.4億円）\n- [保護費](/tokyo/shinjuku/projects/4c1c3abc3966d9bfd13e66e3c4700b5bad06c46f76db0025d88addfc99258266) 215億円 → 230億円（+14.7億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [児童手当](/tokyo/shinjuku/projects/d1f84b87-7b2a-5742-8cb1-35a7ea409c24) で、25.7億円 から **48億円** になりました。増えた額の大きい順に3つです。\n\n- [児童手当](/tokyo/shinjuku/projects/d1f84b87-7b2a-5742-8cb1-35a7ea409c24) 25.7億円 → 48億円（+22.3億円）\n- [職員費](/tokyo/shinjuku/projects/e086b1df-b419-52c6-b23b-03a97c6d1a54) 30.2億円 → 47.6億円（+17.4億円）\n- [保護費](/tokyo/shinjuku/projects/7f9a71ff-585a-51f3-bf46-ed49cc502fc3) 215億円 → 230億円（+14.7億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "103件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**103件**載りました。金額の大きい順に6つです。\n\n- [保育所への保育委託等](/tokyo/shinjuku/projects/55c0536d97a3e41be6311ef493fdec371853fb19b4032b26ad9c3346c6013ac6) 98.6億円\n- [庁舎整備基金積立金](/tokyo/shinjuku/projects/566d145ecbe1bef97dcd1de2fb818d4a4b992875643bb72d283bcd750ce21a3b) 15.9億円\n- [道路の維持補修等](/tokyo/shinjuku/projects/be343a1ef6ffc1f981ae403ea7a4c49e42b96d6e5a5b504aaec6800bbb78bb77) 7.9億円\n- [ふるさと納税管理事務](/tokyo/shinjuku/projects/53cce097041cebc1b0baac5e16e386265469d0cbcda160aa48bdcaa2cd493359) 7.9億円\n- [職員費72人](/tokyo/shinjuku/projects/a4aa26e36e5898db3488dd3922ade9360acfdc8e56839f183387901e4f73a9ca) 6.6億円\n- [職員費54人(再任用短時間職員1人含む)](/tokyo/shinjuku/projects/59dd687a871af3a7b96e6af016ab083bf588cdb952e07ebafea73b48d6a30973) 4.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**103件**載りました。金額の大きい順に6つです。\n\n- [保育所への保育委託等](/tokyo/shinjuku/projects/2d20be5a-4134-5640-9cad-75ca31e1128e) 98.6億円\n- [庁舎整備基金積立金](/tokyo/shinjuku/projects/df1f8bd4-bed4-521d-94b8-fbc5551c7117) 15.9億円\n- [道路の維持補修等](/tokyo/shinjuku/projects/9075e447-0c85-5533-89c0-2638a8a5f74a) 7.9億円\n- [ふるさと納税管理事務](/tokyo/shinjuku/projects/fb3dc22d-c592-5eb0-a255-83234cad84e6) 7.9億円\n- [職員費72人](/tokyo/shinjuku/projects/4456755e-602b-55dc-a745-b3ee058f715c) 6.6億円\n- [職員費54人(再任用短時間職員1人含む)](/tokyo/shinjuku/projects/d8f378ed-3790-51e9-8a1f-522aef2e5a4b) 4.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "3.1億円",
         "note": "区民1人あたり 約870円"
       },
-      "answer": "R8年度の当初予算の選挙費は **3.1億円** です。区民1人あたりにすると**約870円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [投票事務](/tokyo/shinjuku/projects/0621ea89380afa3519f99a82ca01eb3e798630f47119d3f749bc103f9e6e6da2) 9,970万円\n- [一般事務費](/tokyo/shinjuku/projects/a9933d5bf4486ab9bc060b0d52c07dc8ce96843a7e30a3c86d7e047c67665ab4) 1,657万円\n- [期日前投票及び不在者投票事務](/tokyo/shinjuku/projects/3bfab963401f256313a31a4e5618cbac16e5a385f904819cc4325ae7572fa36e) 1,578万円\n- [ポスター掲示場設置等](/tokyo/shinjuku/projects/504657f22ce4a14e66e3e02335bc753434935c5bf718db118961523b90ac3a1b) 1,427万円\n- [選挙時啓発](/tokyo/shinjuku/projects/4f6bfdfaa076d00b393807412516b8853e7f827cae6286f742a986185c6a9bd5) 1,352万円",
+      "answer": "R8年度の当初予算の選挙費は **3.1億円** です。区民1人あたりにすると**約870円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [投票事務](/tokyo/shinjuku/projects/d66acf6e-2ef7-5c85-8438-1190b2919473) 9,970万円\n- [一般事務費](/tokyo/shinjuku/projects/4d6128b6-6a22-5a35-a19b-e2039f5a8238) 1,657万円\n- [期日前投票及び不在者投票事務](/tokyo/shinjuku/projects/d135ea46-fb4f-5950-97a3-421f5e01a411) 1,578万円\n- [ポスター掲示場設置等](/tokyo/shinjuku/projects/d6cb50de-1e3e-5b6f-be10-98c5b0165551) 1,427万円\n- [選挙時啓発](/tokyo/shinjuku/projects/95278e4f-e0d1-5e37-89df-bcfae117eb33) 1,352万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

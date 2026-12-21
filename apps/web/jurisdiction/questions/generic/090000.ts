@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+83.8億円",
         "note": "地方消費税交付金（R6年度 → R8年度）"
       },
-      "answer": "R6年度とR8年度の当初予算を比べると、いちばん増えたのは [地方消費税交付金](/tochigi/projects/ce10f5b215c858431c22e1bbdbc61bdfd86391856b588650217a8e198725884c) で、515億円 から **599億円** になりました。増えた額の大きい順に3つです。\n\n- [地方消費税交付金](/tochigi/projects/ce10f5b215c858431c22e1bbdbc61bdfd86391856b588650217a8e198725884c) 515億円 → 599億円（+83.8億円）\n- [地方消費税清算金](/tochigi/projects/8367d7cd94dc2b2c3eebd81692d99292a38f98e1844db9b1daa65490e1e46253) 414億円 → 469億円（+54.9億円）\n- [小学校職員費](/tochigi/projects/e9f97f913c0888764dcccf38fa77d0664649f04d23cc7ce27d8963ba2db196fe) 598億円 → 645億円（+47.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R6年度とR8年度の当初予算を比べると、いちばん増えたのは [地方消費税交付金](/tochigi/projects/f77f658c-dd01-57a7-bed4-1849fe1a2c9b) で、515億円 から **599億円** になりました。増えた額の大きい順に3つです。\n\n- [地方消費税交付金](/tochigi/projects/f77f658c-dd01-57a7-bed4-1849fe1a2c9b) 515億円 → 599億円（+83.8億円）\n- [地方消費税清算金](/tochigi/projects/46eaee00-2da4-56e6-93db-233cf1285fce) 414億円 → 469億円（+54.9億円）\n- [小学校職員費](/tochigi/projects/181d9b33-28d2-5d2d-b585-87329cb8d4cf) 598億円 → 645億円（+47.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R6年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "17件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**17件**載りました。金額の大きい順に6つです。\n\n- [被災者生活再建支援基金拠出金](/tochigi/projects/016771ed4c69490ec70fca4dda9653bd8d493362a49ec40acff7b3701ae82be3) 6.3億円\n- [世界に誇るものづくり県強靱化プロジェクト事業費](/tochigi/projects/552c08b894d506b3fa62c5fc54fefbaccc8f9ed380235bc3b2f2bef05c53b2f5) 4億円\n- [河川改良費](/tochigi/projects/2b95a86d306d64237eb9c0f895c2384659c499b56051dbea8ff5dd6188eab6be) 3.4億円\n- [県議会議員選挙費](/tochigi/projects/64f3ac162221e31b32807786fc5175eeb322ed89135005d9fee17bcdf2f01eba) 2.8億円\n- [地域資源活用価値創出対策事業費](/tochigi/projects/93b2679fa9fbc83c544b2636c462eb44e4a5571c4c3d78cf7fec57241c1540bc) 1.1億円\n- [県庁舎周辺道路整備調査費](/tochigi/projects/357c912450be4503e2c2171ddcb7b0543146da20618bd5971dbed26b314d2929) 5,000万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**17件**載りました。金額の大きい順に6つです。\n\n- [被災者生活再建支援基金拠出金](/tochigi/projects/05b4a5cb-3115-54d1-91e8-c2399efa17e1) 6.3億円\n- [世界に誇るものづくり県強靱化プロジェクト事業費](/tochigi/projects/6795eb64-904d-5d4d-a556-a4f80f46d686) 4億円\n- [河川改良費](/tochigi/projects/2f21c84d-c67d-50c9-aaa3-2460938e4823) 3.4億円\n- [県議会議員選挙費](/tochigi/projects/0d33230b-2c0a-55a3-8cf0-1a2bbbd124af) 2.8億円\n- [地域資源活用価値創出対策事業費](/tochigi/projects/5ae68907-5dec-5921-8e98-26f237f72069) 1.1億円\n- [県庁舎周辺道路整備調査費](/tochigi/projects/bc378571-2d74-5362-bd3d-aa46ce49ee43) 5,000万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "3.2億円",
         "note": "県民1人あたり 約170円"
       },
-      "answer": "R8年度の当初予算の選挙費は **3.2億円** です。県民1人あたりにすると**約170円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [県議会議員選挙費](/tochigi/projects/64f3ac162221e31b32807786fc5175eeb322ed89135005d9fee17bcdf2f01eba) 2.8億円\n- [職員費](/tochigi/projects/a4996c9819f753294552da2ece98aef41f08b9a8b8d9594c2006cd8ae4cd5bd0) 2,045万円\n- [選挙管理委員会運営調整費](/tochigi/projects/df15534818086893f6a7d0c04c4fb44e074f45eef121df059baca687f508e1a4) 872万円\n- [選挙啓発費](/tochigi/projects/e60819e0daacf109543f0de40c9944cb4e6d000c280a9c8994eabd027c017b8e) 376万円",
+      "answer": "R8年度の当初予算の選挙費は **3.2億円** です。県民1人あたりにすると**約170円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [県議会議員選挙費](/tochigi/projects/0d33230b-2c0a-55a3-8cf0-1a2bbbd124af) 2.8億円\n- [職員費](/tochigi/projects/c60c58e4-e729-56aa-8173-ba46d6fe109e) 2,045万円\n- [選挙管理委員会運営調整費](/tochigi/projects/328644e7-6982-5acf-a9b7-567ec4bc7117) 872万円\n- [選挙啓発費](/tochigi/projects/d34f731e-0eb3-5c02-9aeb-1240f98145a8) 376万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

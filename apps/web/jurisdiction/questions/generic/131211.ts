@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "28%",
         "note": "予算のうち使われなかった割合（電子計算事務）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [電子計算事務](/tokyo/adachi/projects/58a90c0eeb19062da8f8de8b9efc0de51050f3e0f76d807592dcc332aef23cb7) 28%が使われず（当初予算 81.8億円 → 決算 59.3億円）\n- [国民健康保険特別会計繰出金](/tokyo/adachi/projects/5a3e150356a93e84b3e4e93ed4c09787040e291c57dd692dfeac33de1c6c24dd) 29%が使われず（当初予算 58億円 → 決算 41.1億円）\n- [資金調達支援事業](/tokyo/adachi/projects/408ef65b4016eb6861a82a6d872eeff205b2fb3e9a9056daf0a6dab67e64520f) 48%が使われず（当初予算 25.1億円 → 決算 13.1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [電子計算事務](/tokyo/adachi/projects/8a1fee5d-32fc-5215-a96f-d957ea037981) 28%が使われず（当初予算 81.8億円 → 決算 59.3億円）\n- [国民健康保険特別会計繰出金](/tokyo/adachi/projects/da51bb04-ec72-59d6-97cf-4181a9264f7f) 29%が使われず（当初予算 58億円 → 決算 41.1億円）\n- [資金調達支援事業](/tokyo/adachi/projects/a198ffd7-ce3c-5874-8aec-63d2e6a61ed5) 48%が使われず（当初予算 25.1億円 → 決算 13.1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R6年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+49.4億円",
         "note": "給与事務(総務部)（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [給与事務(総務部)](/tokyo/adachi/projects/6c51d6988af33daa33f6de55a44f54bac8df6cd944d88ac63c69bc53885c99f9) で、77億円 から **126億円** になりました。増えた額の大きい順に3つです。\n\n- [給与事務(総務部)](/tokyo/adachi/projects/6c51d6988af33daa33f6de55a44f54bac8df6cd944d88ac63c69bc53885c99f9) 77億円 → 126億円（+49.4億円）\n- [学校ICT推進事業(教育指導部)](/tokyo/adachi/projects/cc7c183ecf8b4e145806ad0c2ab76e40a34903cd7dc489f1564c3ba4b1c66136) 3.9億円 → 51億円（+47.1億円）\n- [障がい者自立支援給付費支給事業](/tokyo/adachi/projects/5df123dd54f2aa87ef19a3c1d1a0e05b938cffc14eb9a7a4923207332ce19089) 191億円 → 235億円（+44億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [給与事務(総務部)](/tokyo/adachi/projects/07b402fa-9a86-5d30-982d-edf54f7e77fe) で、77億円 から **126億円** になりました。増えた額の大きい順に3つです。\n\n- [給与事務(総務部)](/tokyo/adachi/projects/07b402fa-9a86-5d30-982d-edf54f7e77fe) 77億円 → 126億円（+49.4億円）\n- [学校ICT推進事業(教育指導部)](/tokyo/adachi/projects/9f3e4c91-de23-5fcb-a794-a46947f26753) 3.9億円 → 51億円（+47.1億円）\n- [障がい者自立支援給付費支給事業](/tokyo/adachi/projects/8e9791d7-4c21-54a9-8d4a-606ff3a2c68f) 191億円 → 235億円（+44億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "30件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**30件**載りました。金額の大きい順に6つです。\n\n- [保育園の運営事務](/tokyo/adachi/projects/689e09254f289297a0ad01c22bced73bb18f6e0a933ded15d94f4abf2c510a7d) 43.9億円\n- [中学校施設改修事業](/tokyo/adachi/projects/f78408f9eb16c1c74d76ff9a67ca4e9ffc53c48480dbf5736d4b1ac00558c6f8) 35.6億円\n- [重層的支援体制整備事業の介護関連事業(福祉部)](/tokyo/adachi/projects/5b3b1d46c911f9535096821ff89991ade8538fda3a901c8c1eddef890388decb) 11.2億円\n- [小・中学校児童・生徒保護者負担軽減事業(学校運営部)](/tokyo/adachi/projects/0c359d1bb0c0f7f37c12c6fa9d26797a4b1635cff61f562b9d5c14c5dd2f3e68) 10.5億円\n- [学校図書館利活用推進事業(教育指導部)](/tokyo/adachi/projects/91de26050897136a6d678b9f5cfb12c0e70c9ce51ab46ed6b50182e465d330f7) 4.5億円\n- [区立認可外保育室の管理運営委託事業](/tokyo/adachi/projects/1092bd278f8dbaabd419db790667aa241879ba4da30057f249379f923e9d764c) 2.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**30件**載りました。金額の大きい順に6つです。\n\n- [保育園の運営事務](/tokyo/adachi/projects/dca30c81-57da-5317-a78b-209272e05cbf) 43.9億円\n- [中学校施設改修事業](/tokyo/adachi/projects/aa7341ec-4ada-521c-835c-f0adf6e59323) 35.6億円\n- [重層的支援体制整備事業の介護関連事業(福祉部)](/tokyo/adachi/projects/ee63789f-03eb-533d-93aa-a2128e61c163) 11.2億円\n- [小・中学校児童・生徒保護者負担軽減事業(学校運営部)](/tokyo/adachi/projects/24d6ffb6-f89a-5710-a67c-0b9525e90764) 10.5億円\n- [学校図書館利活用推進事業(教育指導部)](/tokyo/adachi/projects/25cae46a-cb10-5f5a-8097-401e755c92f6) 4.5億円\n- [区立認可外保育室の管理運営委託事業](/tokyo/adachi/projects/4bcb6399-08fd-5abe-a62c-3d7ebca607b2) 2.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "1.3億円",
         "note": "区民1人あたり 約180円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.3億円** です。区民1人あたりにすると**約180円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会運営事務](/tokyo/adachi/projects/f7b7aff5503d70cd750df0c7d5b2c02501cc37e1cc5eff7af9f8e10765cc195a) 1,340万円\n- [足立区議会議員・足立区長選挙事務](/tokyo/adachi/projects/27c9050d003f5e1e61b88a3f7366f3be1f6f3a017fb8f9c688721c566cc3e8bf) 949万円\n- [明るい選挙推進のための常時啓発事務](/tokyo/adachi/projects/b5a130cd8a2ea9f71e66b0fee009f7088470455cedb28033e526714e2a3a47d0) 215万円",
+      "answer": "R8年度の当初予算の選挙費は **1.3億円** です。区民1人あたりにすると**約180円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会運営事務](/tokyo/adachi/projects/d31ab4ab-9ece-53a2-a7f3-0ad46997ea7b) 1,340万円\n- [足立区議会議員・足立区長選挙事務](/tokyo/adachi/projects/f638d3d1-95c6-5c55-ad9d-607fc445d4e6) 949万円\n- [明るい選挙推進のための常時啓発事務](/tokyo/adachi/projects/15f1d4ce-2bee-5cef-a4f6-061e65257265) 215万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

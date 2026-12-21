@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "41%",
         "note": "予算のうち使われなかった割合（都市計画道路3・4・11号線整備事業費(道路課)）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [都市計画道路3・4・11号線整備事業費(道路課)](/tokyo/nishitokyo/projects/92f2310cbfddff6e1a415e444d0ddacda32f3dddc2cbbf77ea380ed11018f017) 41%が使われず（当初予算 11.1億円 → 決算 6.5億円）\n- [情報教育推進事業費(教育指導課)](/tokyo/nishitokyo/projects/e5aaf17266e7682b25b8733556233d0f65a11001f47114ba9bb672ae5eeb91d4) 24%が使われず（当初予算 11.3億円 → 決算 8.5億円）\n- [都市計画道路3・4・24号線整備事業費(道路課)](/tokyo/nishitokyo/projects/4941d73dc2120d28c327842a4d2fca2848222c3181efd28e355ab767e8e5bd80) 20%が使われず（当初予算 7.1億円 → 決算 5.6億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [都市計画道路3・4・11号線整備事業費(道路課)](/tokyo/nishitokyo/projects/93f2a347-0f1e-5256-bb33-5e3858ae4511) 41%が使われず（当初予算 11.1億円 → 決算 6.5億円）\n- [情報教育推進事業費(教育指導課)](/tokyo/nishitokyo/projects/9253d0be-221c-58a2-985c-f4f3e0c29946) 24%が使われず（当初予算 11.3億円 → 決算 8.5億円）\n- [都市計画道路3・4・24号線整備事業費(道路課)](/tokyo/nishitokyo/projects/3258c05a-cbdf-51fc-8597-a3a397e057cc) 20%が使われず（当初予算 7.1億円 → 決算 5.6億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+14.8億円",
         "note": "施設型給付事業費(幼児教育・保育課)（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [施設型給付事業費(幼児教育・保育課)](/tokyo/nishitokyo/projects/55d95f7d85fd8f140a7e1e7f5b9058277cb0be84fe2426987de2dde60e57af13) で、49.9億円 から **64.7億円** になりました。増えた額の大きい順に3つです。\n\n- [施設型給付事業費(幼児教育・保育課)](/tokyo/nishitokyo/projects/55d95f7d85fd8f140a7e1e7f5b9058277cb0be84fe2426987de2dde60e57af13) 49.9億円 → 64.7億円（+14.8億円）\n- [小学校給食事業費(学務課)](/tokyo/nishitokyo/projects/c2a780b5c6919912234444c86aadea3a28b46f0534349f2f5b499684d5215bc5) 6.3億円 → 19億円（+12.6億円）\n- [自立支援介護給付・訓練等給付費(障害福祉課)](/tokyo/nishitokyo/projects/ddf0b886bb4276b8d1924d1321624e722535b0543abe72feac5f46bdc6fa06e8) 50.7億円 → 60.9億円（+10.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [施設型給付事業費(幼児教育・保育課)](/tokyo/nishitokyo/projects/14ca2685-6535-5466-a5af-e37a4334844b) で、49.9億円 から **64.7億円** になりました。増えた額の大きい順に3つです。\n\n- [施設型給付事業費(幼児教育・保育課)](/tokyo/nishitokyo/projects/14ca2685-6535-5466-a5af-e37a4334844b) 49.9億円 → 64.7億円（+14.8億円）\n- [小学校給食事業費(学務課)](/tokyo/nishitokyo/projects/14dd87d4-00b2-542a-9f8d-99ad0c4ba6df) 6.3億円 → 19億円（+12.6億円）\n- [自立支援介護給付・訓練等給付費(障害福祉課)](/tokyo/nishitokyo/projects/e9b563fe-29e8-5997-922a-dcef78f431ec) 50.7億円 → 60.9億円（+10.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "97件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**97件**載りました。金額の大きい順に6つです。\n\n- [児童手当等支給事業費(子ども若者応援課)](/tokyo/nishitokyo/projects/3a5670104a667d88dcd791baea320e5cdcb76e164b879bd2e4f54d51f9ed0c5d) 41.3億円\n- [資源循環等負担金(資源循環推進課)](/tokyo/nishitokyo/projects/6efb0be05be309bd18e16a8082a408127ea5fc2f88a9be4ca5cee26db7b27e52) 13.6億円\n- [小学校維持管理費(学務課)](/tokyo/nishitokyo/projects/122633eb7b81dadfabc0a4b295d3e2ec69b9e9163f1550ddd75bf7e87abbcfb1) 11.5億円\n- [リサイクル推進事業費(資源循環推進課)](/tokyo/nishitokyo/projects/4010c89c1243d5763ff1aa5de39e72910180d9a3e835aafe17949dcad94b836f) 11.3億円\n- [塵芥収集事業費(資源循環推進課)](/tokyo/nishitokyo/projects/c8a7c10d314b278be90b9dc39535018cbbc9439aa6dedc7eae158bb4beab7948) 10.4億円\n- [LGWAN・標準準拠システム等整備事業費(情報システム課)](/tokyo/nishitokyo/projects/ecb3a22908b420fa678ad2dcb642a424ee128b63fae8cc080b4b959dc8f0067b) 9億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**97件**載りました。金額の大きい順に6つです。\n\n- [児童手当等支給事業費(子ども若者応援課)](/tokyo/nishitokyo/projects/60e878b6-d432-598d-ba31-1cb6f426c3c4) 41.3億円\n- [資源循環等負担金(資源循環推進課)](/tokyo/nishitokyo/projects/699e78cc-f8d5-52ea-9353-9c832f04da16) 13.6億円\n- [小学校維持管理費(学務課)](/tokyo/nishitokyo/projects/6904e17c-a078-5e6e-a6c2-78645617809c) 11.5億円\n- [リサイクル推進事業費(資源循環推進課)](/tokyo/nishitokyo/projects/f15fbc50-89c4-5f48-8750-fe300f481da5) 11.3億円\n- [塵芥収集事業費(資源循環推進課)](/tokyo/nishitokyo/projects/b491afda-740b-5f28-afcb-00f088b0a1ee) 10.4億円\n- [LGWAN・標準準拠システム等整備事業費(情報システム課)](/tokyo/nishitokyo/projects/d4697259-2bb6-5093-8484-080a2a4e7165) 9億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "1.6億円",
         "note": "市民1人あたり 約780円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。市民1人あたりにすると**約780円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市議会議員選挙執行費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/9ce38aa8d752173b56ac29dc5c6960922074251342674474c5a1b05bb665285c) 1.1億円\n- [職員人件費(職員課)](/tokyo/nishitokyo/projects/323fa178ea21788203d7001b203edcb1086f63eae835f126883914a3d0553214) 4,570万円\n- [選挙管理委員会費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/15fcbf1e6ba037903ec16ab486e6bd61a91d2cfb4a1c27a6d9c50e96659514b5) 634万円\n- [選挙啓発事業費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/3846163c79615186b639bcf9fdc1e3884bac82b2413fc0119136c4f752d53a72) 41万円",
+      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。市民1人あたりにすると**約780円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市議会議員選挙執行費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/308b6d22-daf8-58bd-8be5-ee2547f685ce) 1.1億円\n- [職員人件費(職員課)](/tokyo/nishitokyo/projects/8613b8fb-f727-507e-a377-66a93f3b2432) 4,570万円\n- [選挙管理委員会費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/25ba87fd-bf38-5259-99f3-9d290c644c85) 634万円\n- [選挙啓発事業費(選挙管理委員会事務局)](/tokyo/nishitokyo/projects/ae24149e-7aa9-5231-a3a4-b05d90dec345) 41万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

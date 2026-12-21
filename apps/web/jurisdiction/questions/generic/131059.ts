@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+41.6億円",
         "note": "柳町小学校・柳町こどもの森等改築（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [柳町小学校・柳町こどもの森等改築](/tokyo/bunkyo/projects/3c8cbd0e096a7c4945030a1d84ad166295314b08d50cd82904499dfad078951f) で、6億円 から **47.6億円** になりました。増えた額の大きい順に3つです。\n\n- [柳町小学校・柳町こどもの森等改築](/tokyo/bunkyo/projects/3c8cbd0e096a7c4945030a1d84ad166295314b08d50cd82904499dfad078951f) 6億円 → 47.6億円（+41.6億円）\n- [学校施設快適性向上](/tokyo/bunkyo/projects/70f782aac19157745ff03f154181237835a340b71efbb56551d06bee6578256c) 2.7億円 → 36.3億円（+33.7億円）\n- [児童手当・児童育成手当の支給](/tokyo/bunkyo/projects/7cdc00746da82eca43ed6beb25d96784665ba6afb00fcf54d7f8af1165733b81) 23億円 → 51億円（+28億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [柳町小学校・柳町こどもの森等改築](/tokyo/bunkyo/projects/72ee1106-095d-5bf5-bdc2-4a4a12c9391b) で、6億円 から **47.6億円** になりました。増えた額の大きい順に3つです。\n\n- [柳町小学校・柳町こどもの森等改築](/tokyo/bunkyo/projects/72ee1106-095d-5bf5-bdc2-4a4a12c9391b) 6億円 → 47.6億円（+41.6億円）\n- [学校施設快適性向上](/tokyo/bunkyo/projects/8b8ac260-e9f9-576e-b5b1-d1404f8d6ad0) 2.7億円 → 36.3億円（+33.7億円）\n- [児童手当・児童育成手当の支給](/tokyo/bunkyo/projects/ef2d285d-f14d-5a9d-8316-66b0ce82ba1c) 23億円 → 51億円（+28億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "65件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**65件**載りました。金額の大きい順に6つです。\n\n- [最高裁判所本駒込宿舎跡地高齢者施設等整備](/tokyo/bunkyo/projects/87500ccedc0c12b8a36b771fb48489a8d12838f000cfae25499ce520b2e50dd2) 15.7億円\n- [こども医療費助成](/tokyo/bunkyo/projects/ce375962232ac6dec86583cf9189d2147a9283c67878e44ab18ad9f6ce20070e) 15.6億円\n- [校園舎等維持管理費](/tokyo/bunkyo/projects/e7f8ef1ccee0426b5585a0437a4fbba3477065774597da5fd44b128535bdb9a6) 14.6億円\n- [大塚四丁目高齢者施設整備](/tokyo/bunkyo/projects/f68fe77d6e3cad7cd8c20428a7e4eee6a13ed514b93a479f3f12dd5d188473fb) 12億円\n- [学校施設照明器具LED化工事](/tokyo/bunkyo/projects/624c0491f31be309a7b60000f516fcc0b0d7e3349fa26c6fcb37e57d84b92906) 6.9億円\n- [区立保育園園舎建替関係経費](/tokyo/bunkyo/projects/5027c6c9947922640d3a4c712fe8c9d9bb844acd70739a24767b0da289e80af5) 5.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**65件**載りました。金額の大きい順に6つです。\n\n- [最高裁判所本駒込宿舎跡地高齢者施設等整備](/tokyo/bunkyo/projects/0bc6e5ef-dcd8-5cf1-b2fc-3a8112df2e84) 15.7億円\n- [こども医療費助成](/tokyo/bunkyo/projects/86d0dad7-0dd0-5dbf-856c-62333e91779f) 15.6億円\n- [校園舎等維持管理費](/tokyo/bunkyo/projects/0d5e7615-8a25-516c-ab99-c86b817a87b4) 14.6億円\n- [大塚四丁目高齢者施設整備](/tokyo/bunkyo/projects/20c78864-f71d-590f-a570-087011ed72ba) 12億円\n- [学校施設照明器具LED化工事](/tokyo/bunkyo/projects/239f43e0-0f79-5ed7-8e1c-4d5c59c609a3) 6.9億円\n- [区立保育園園舎建替関係経費](/tokyo/bunkyo/projects/1fa91359-1a98-540f-b7f3-62026af1e907) 5.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1.1億円",
         "note": "区民1人あたり 約470円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.1億円** です。区民1人あたりにすると**約470円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員給与費](/tokyo/bunkyo/projects/8849030d6f67bfdf5cee0ebfbcd32a48b09eba402520398800f903f7ebbab758) 6,230万円\n- [区議会議員・区長選挙準備経費](/tokyo/bunkyo/projects/cce3b1e155e292496f3719f6703c5a16bae8e8168d1d0fa35b75417712a0f6d9) 2,484万円\n- [委員報酬](/tokyo/bunkyo/projects/479303a11ecbc03783503b99c9a4c96f9b6bb706cb2c5c78448ae4cfc33236ab) 1,275万円\n- [選挙人名簿調製](/tokyo/bunkyo/projects/a329ebc5ea7f26a88e6c07336fb733a6d103ebd7d0187b6f135d1facac1e5fd7) 569万円\n- [明るい選挙啓発事業](/tokyo/bunkyo/projects/eeab9ab972f66427cb3b5a0dedc17c44f242069bace6c184c3697884c4274c5b) 439万円",
+      "answer": "R8年度の当初予算の選挙費は **1.1億円** です。区民1人あたりにすると**約470円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員給与費](/tokyo/bunkyo/projects/ff7477b9-3a20-5637-97e8-a2111e098550) 6,230万円\n- [区議会議員・区長選挙準備経費](/tokyo/bunkyo/projects/9eac4c5f-9781-5765-9c8b-3da61ed6fea8) 2,484万円\n- [委員報酬](/tokyo/bunkyo/projects/80f05a6f-ff25-56a0-8682-5862a141cc80) 1,275万円\n- [選挙人名簿調製](/tokyo/bunkyo/projects/e0721406-6b01-5e22-8ec6-59fecef4fed3) 569万円\n- [明るい選挙啓発事業](/tokyo/bunkyo/projects/a3dad87f-93a0-59b8-bc76-00314f515873) 439万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

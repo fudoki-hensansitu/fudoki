@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+15.1億円",
         "note": "電子計算管理【情報政策課】（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [電子計算管理【情報政策課】](/tokyo/meguro/projects/674bc5b76223d15bfe04f6185bb34a0789f40c436e5005183e67a94997cc4f24) で、23.1億円 から **38.2億円** になりました。増えた額の大きい順に3つです。\n\n- [電子計算管理【情報政策課】](/tokyo/meguro/projects/674bc5b76223d15bfe04f6185bb34a0789f40c436e5005183e67a94997cc4f24) 23.1億円 → 38.2億円（+15.1億円）\n- [小学校給食運営【学校運営課】](/tokyo/meguro/projects/34a1f60747bd0f62996f0638305ecbec320ba41fc3ac0d3e8040254801c1c3a1) 7.2億円 → 15.8億円（+8.6億円）\n- [施設整備基金積立【財政課】](/tokyo/meguro/projects/efa494da80bb5cb7c0aa7f64dd433359d42698f7a299168e81c9e5b46aac2b07) 11億円 → 18.6億円（+7.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [電子計算管理【情報政策課】](/tokyo/meguro/projects/4ddfa833-a3c8-56bc-8964-aea3ebc9efa5) で、23.1億円 から **38.2億円** になりました。増えた額の大きい順に3つです。\n\n- [電子計算管理【情報政策課】](/tokyo/meguro/projects/4ddfa833-a3c8-56bc-8964-aea3ebc9efa5) 23.1億円 → 38.2億円（+15.1億円）\n- [小学校給食運営【学校運営課】](/tokyo/meguro/projects/cacf41df-e77c-5843-8343-88994109be7f) 7.2億円 → 15.8億円（+8.6億円）\n- [施設整備基金積立【財政課】](/tokyo/meguro/projects/b1b6f4f8-1332-579e-8b50-5f89abd5f3af) 11億円 → 18.6億円（+7.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "18件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**18件**載りました。金額の大きい順に6つです。\n\n- [常設仮校舎の管理【施設管理課、学校運営課、教育指導課、生涯学習課】](/tokyo/meguro/projects/1cc9abd2239c07a7e89ada97e5c047c4e228822479edf0a90c5b46b9fd9f6694) 16.4億円\n- [下水道受託事業【道路公園課】](/tokyo/meguro/projects/f5da9d2c1930863a634899ea32d26072e389dda31a36d53abdb975ef4a1b0676) 3.5億円\n- [減債基金積立【財政課】](/tokyo/meguro/projects/4be52695db32288dd5b0398c37b02f647452d78efeff85cf357c67faf9d11bf7) 2.7億円\n- [がん対策【健康推進課】](/tokyo/meguro/projects/f9994c8d4942a230bf5bc58a411aa08afbe03f3214ea09e030870da38c7f64d6) 4,460万円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/meguro/projects/15d3b91d3b571d7b52f538b998568bac26bc5b006cdd2d21de42ae279638f989) 3,177万円\n- [道路の改良【道路公園課】](/tokyo/meguro/projects/86db096c91752a031e5751a573fb0ffe0d027a3317cdc76256b1e300e389e163) 2,501万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**18件**載りました。金額の大きい順に6つです。\n\n- [常設仮校舎の管理【施設管理課、学校運営課、教育指導課、生涯学習課】](/tokyo/meguro/projects/1907c145-2079-5564-8fb8-4e8ac25d0379) 16.4億円\n- [下水道受託事業【道路公園課】](/tokyo/meguro/projects/30e65cdf-de69-5bdd-ba52-79865878b6d0) 3.5億円\n- [減債基金積立【財政課】](/tokyo/meguro/projects/cf2934ce-ff1d-55aa-b20a-f20a6b1f3eee) 2.7億円\n- [がん対策【健康推進課】](/tokyo/meguro/projects/0bd17e33-bcca-5786-a98a-0e9aa0805313) 4,460万円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/meguro/projects/8665cb1e-bdb3-5d66-a3b3-668861a98040) 3,177万円\n- [道路の改良【道路公園課】](/tokyo/meguro/projects/022ad1ca-8726-5632-81ef-f4c80b762cad) 2,501万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1.6億円",
         "note": "区民1人あたり 約560円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。区民1人あたりにすると**約560円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会事務局人件費【人事課、選挙管理委員会事務局】](/tokyo/meguro/projects/278322870efc92e1b2fac947f2b29cccc2e70319184cd9b68f9382ffc74381d5) 9,289万円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/meguro/projects/15d3b91d3b571d7b52f538b998568bac26bc5b006cdd2d21de42ae279638f989) 3,177万円\n- [選挙管理事務【選挙管理委員会事務局】](/tokyo/meguro/projects/752fff3197a8156eaa374b50aa0ca02681d35684e45f96218f3abffccb0a0fcc) 1,740万円\n- [選挙管理委員会の運営【選挙管理委員会事務局】](/tokyo/meguro/projects/be34f435364c006fa41ec526ff809afd3730d0826596735db872b28f151181ab) 1,324万円\n- [選挙の常時啓発【選挙管理委員会事務局】](/tokyo/meguro/projects/1714a7d0ea189580d8730bc970ff5483223bdb6740cb79ec601f9fee2b48b2a3) 231万円",
+      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。区民1人あたりにすると**約560円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会事務局人件費【人事課、選挙管理委員会事務局】](/tokyo/meguro/projects/f7ef8aad-2599-5c43-8bb2-9528bcae72b7) 9,289万円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/meguro/projects/8665cb1e-bdb3-5d66-a3b3-668861a98040) 3,177万円\n- [選挙管理事務【選挙管理委員会事務局】](/tokyo/meguro/projects/671e2c08-3407-5641-a27a-1da7ff1e7f78) 1,740万円\n- [選挙管理委員会の運営【選挙管理委員会事務局】](/tokyo/meguro/projects/f3e566cc-0e03-57b3-a38b-eb8564b5d049) 1,324万円\n- [選挙の常時啓発【選挙管理委員会事務局】](/tokyo/meguro/projects/94655cc7-1382-5875-a937-c1c158e6844d) 231万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

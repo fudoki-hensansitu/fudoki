@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+39.3億円",
         "note": "南池袋二丁目C地区市街地再開発事業経費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [南池袋二丁目C地区市街地再開発事業経費](/tokyo/toshima/projects/048309915caeb6caf79d586ce6d46d07eb9e2989bfad7333c70833b19f13228b) で、25億円 から **64.3億円** になりました。増えた額の大きい順に3つです。\n\n- [南池袋二丁目C地区市街地再開発事業経費](/tokyo/toshima/projects/048309915caeb6caf79d586ce6d46d07eb9e2989bfad7333c70833b19f13228b) 25億円 → 64.3億円（+39.3億円）\n- [義務教育施設整備基金積立金](/tokyo/toshima/projects/c22d795785fac011f94bd0e7fc983bab7b7a2c70df2a09003a6abc7bab191d2e) 15.6億円 → 50.2億円（+34.5億円）\n- [公共施設再構築基金積立金](/tokyo/toshima/projects/d21b092efecc9f41a8e177573c2c0e868b6e0a2d2ac23f96932b0fe7ea294d29) 7.4億円 → 40億円（+32.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [南池袋二丁目C地区市街地再開発事業経費](/tokyo/toshima/projects/f1e31187-bc76-5611-9b20-3596c1d3a9f5) で、25億円 から **64.3億円** になりました。増えた額の大きい順に3つです。\n\n- [南池袋二丁目C地区市街地再開発事業経費](/tokyo/toshima/projects/f1e31187-bc76-5611-9b20-3596c1d3a9f5) 25億円 → 64.3億円（+39.3億円）\n- [義務教育施設整備基金積立金](/tokyo/toshima/projects/0ad5a9d4-6642-5284-a553-3b4af5996e6e) 15.6億円 → 50.2億円（+34.5億円）\n- [公共施設再構築基金積立金](/tokyo/toshima/projects/309a67f2-67e3-57c4-83e4-c99f274ecd03) 7.4億円 → 40億円（+32.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "171件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**171件**載りました。金額の大きい順に6つです。\n\n- [池袋駅西口地区市街地再開発事業経費〔新規〕](/tokyo/toshima/projects/ba35e90c69aa73f2e0edebde7d5fb6a8dcf851501db534bae45ef79ef235b74f) 13.3億円\n- [不燃化推進事業経費](/tokyo/toshima/projects/cc49c10f92796b1de535a561fa967eac18a6ca68a47767f4c1a9f9b08f97f901) 11.7億円\n- [地域区民ひろば施設整備経費](/tokyo/toshima/projects/b129df3dd8b2f3a2d0ff2590489224abcc6c17a614e6a262cb4c25cfcc9ba9e6) 10億円\n- [自転車駐車場管理運営事業経費](/tokyo/toshima/projects/8c7684b4666e49a3d13890371940fbf848a0dd5e23d6a6fb2a8cdcd01cde1ec5) 5.2億円\n- [障害者福祉施設改修経費](/tokyo/toshima/projects/f922c31f20faa95b7efc5e3d8b6c20b8af33d45d351380379bd8c15d299648ae) 5.1億円\n- [地域包括支援センター運営事業経費](/tokyo/toshima/projects/71390d47b4290dd451c674f6f24372f12207c48be0d93a6372743772089fe4cd) 4.2億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**171件**載りました。金額の大きい順に6つです。\n\n- [池袋駅西口地区市街地再開発事業経費〔新規〕](/tokyo/toshima/projects/d6d887db-5926-5a6c-917d-8f222954c26d) 13.3億円\n- [不燃化推進事業経費](/tokyo/toshima/projects/6574fb67-6643-5755-8cda-7411bae3a17c) 11.7億円\n- [地域区民ひろば施設整備経費](/tokyo/toshima/projects/8a7424f1-36d0-5083-913d-c170358820f5) 10億円\n- [自転車駐車場管理運営事業経費](/tokyo/toshima/projects/2dcb647c-dac0-56dd-87bf-2906a5b8ad00) 5.2億円\n- [障害者福祉施設改修経費](/tokyo/toshima/projects/e66bf658-1823-5f8f-bdcd-2d72d41a7659) 5.1億円\n- [地域包括支援センター運営事業経費](/tokyo/toshima/projects/03d392f5-fe66-5a32-bc85-453ee834164b) 4.2億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1.1億円",
         "note": "区民1人あたり 約380円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.1億円** です。区民1人あたりにすると**約380円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員関係経費[6人分]](/tokyo/toshima/projects/6966762200c48975abca40ac9ec5cbbccf6245936ee03572a7265a8e92ca17ca) 6,533万円\n- [一般事務経費](/tokyo/toshima/projects/d7949b054da3c00f605e402d281a29b472dc06da733bfa562158801152052e6b) 1,921万円\n- [区議会・区長選挙準備経費](/tokyo/toshima/projects/62a00a40c242c7b764fcbbaf33393c05b4469c03e9ad23ecc42bd8a679955634) 1,269万円\n- [選挙管理委員会費](/tokyo/toshima/projects/4d5291a890b7fcef3a291e18205b8df2dbc23d92ecad637ae2dc6729dd69eac5) 1,247万円\n- [選挙啓発経費](/tokyo/toshima/projects/07d27a75ec5b552a5722cf90bc8b7da8ca136c87ff0c429a295b68153ee4ddaa) 173万円",
+      "answer": "R8年度の当初予算の選挙費は **1.1億円** です。区民1人あたりにすると**約380円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員関係経費[6人分]](/tokyo/toshima/projects/7c2549f3-2d60-5bbd-b93e-618ae1523638) 6,533万円\n- [一般事務経費](/tokyo/toshima/projects/67dcd4d9-ef49-5686-8abe-6a0751ca6a54) 1,921万円\n- [区議会・区長選挙準備経費](/tokyo/toshima/projects/820e3171-e77f-5293-9015-36ca22e89f8d) 1,269万円\n- [選挙管理委員会費](/tokyo/toshima/projects/c71d4e77-a038-551b-8053-7dfd5575af51) 1,247万円\n- [選挙啓発経費](/tokyo/toshima/projects/e2a3792b-092e-5b6e-b795-b157148c1cb5) 173万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

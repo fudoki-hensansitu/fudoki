@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createApp, tools } from './app'
-import { insertJurisdiction, testAssemblyDb, testDb } from './testing'
+import { charId, insertJurisdiction, testAssemblyDb, testDb } from './testing'
 import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
@@ -70,6 +70,6 @@ test('アシスタントの tool は結果を返し、公開の tool に無い�
   expect(await callAssistantTool(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })).toMatchObject({ ok: true })
   expect(await callAssistantTool(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callAssistantTool(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400 })
-  expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404 })
-  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${'b'.repeat(64)}/subjects/${'a'.repeat(64)}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: charId('a') })).toMatchObject({ ok: false, status: 404 })
+  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${charId('b')}/subjects/${charId('a')}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })

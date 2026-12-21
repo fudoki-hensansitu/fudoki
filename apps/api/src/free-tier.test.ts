@@ -4,7 +4,7 @@ import { gaPayload, sendApiCall } from './api-analytics'
 import { FreeTierCounter, HOLD_MS, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
 import { callerKey } from './shared/http'
 import type { Db } from './shared/repository/db'
-import { authedApp, testDb, TEST_USER_ID } from './testing'
+import { authedApp, charId, TEST_USER_ID, testDb } from './testing'
 
 function fakeState() {
   const map = new Map<string, unknown>()
@@ -269,7 +269,7 @@ describe('API の無料枠', () => {
   })
 
   test('REST は 2xx だけを数え、4xx は数えない', async () => {
-    expect((await rest(`/v1/expenditures/lines/${'f'.repeat(64)}`)).status).toBe(404)
+    expect((await rest(`/v1/expenditures/lines/${charId('f')}`)).status).toBe(404)
     expect((await rest('/v1/jurisdictions?prefecture_code=x')).status).toBe(400)
     expect((await rest('/v1/no-such-path')).status).toBe(404)
     expect(used()).toBe(0)
@@ -294,7 +294,7 @@ describe('API の無料枠', () => {
   test('MCP は匿名のまま IP ごとに数え、isError でない tools/call だけを数える', async () => {
     expect((await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })).status).toBe(200)
     expect(names).toEqual([])
-    const bad = await call('get_expenditure_subject', { subject_id: 'f'.repeat(64) })
+    const bad = await call('get_expenditure_subject', { subject_id: charId('f') })
     expect(bad.body.result.isError).toBe(true)
     expect(used()).toBe(0)
     const ok = await call('list_jurisdictions', {})

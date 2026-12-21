@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+21.3億円",
         "note": "(仮称)四番町公共施設整備(子ども部)（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [(仮称)四番町公共施設整備(子ども部)](/tokyo/chiyoda/projects/09c36221388edecb5b250057ece58e06709ea5d4d0bc20f82ff310e6210030fd) で、5.1億円 から **26.3億円** になりました。増えた額の大きい順に3つです。\n\n- [(仮称)四番町公共施設整備(子ども部)](/tokyo/chiyoda/projects/09c36221388edecb5b250057ece58e06709ea5d4d0bc20f82ff310e6210030fd) 5.1億円 → 26.3億円（+21.3億円）\n- [(仮称)神田錦町三丁目施設の整備(保健福祉部)](/tokyo/chiyoda/projects/8ab724f8a3f851adb8ae1e7ec5325f994cf2bdc862b61abcfb90f84361f7358e) 1.3億円 → 18.1億円（+16.8億円）\n- [(仮称)神田錦町三丁目施設の整備(保健福祉部)](/tokyo/chiyoda/projects/3c697d60215bb8a4f9dbaac5f72a743628938ef0e41efb005c917da962f15572) 1.3億円 → 18.1億円（+16.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [(仮称)四番町公共施設整備(子ども部)](/tokyo/chiyoda/projects/ab7ed22a-faf4-506b-ba93-01785c75df15) で、5.1億円 から **26.3億円** になりました。増えた額の大きい順に3つです。\n\n- [(仮称)四番町公共施設整備(子ども部)](/tokyo/chiyoda/projects/ab7ed22a-faf4-506b-ba93-01785c75df15) 5.1億円 → 26.3億円（+21.3億円）\n- [(仮称)神田錦町三丁目施設の整備(保健福祉部)](/tokyo/chiyoda/projects/11367c11-b48a-55d7-b6f9-f7dfd2ff2e43) 1.3億円 → 18.1億円（+16.8億円）\n- [(仮称)神田錦町三丁目施設の整備(保健福祉部)](/tokyo/chiyoda/projects/f11f7c31-cc6a-5a9f-a8e0-eed0d93518b5) 1.3億円 → 18.1億円（+16.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "107件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**107件**載りました。金額の大きい順に6つです。\n\n- [私立保育所等運営補助(子ども部)](/tokyo/chiyoda/projects/3a0981fae625b321d6b68ee1cdcb30f3002aa0a7e8fe611b1a17f5215324562f) 48.8億円\n- [(仮称)四番町公共施設整備(環境まちづくり部)](/tokyo/chiyoda/projects/5588fbcb50e51572294b734ffb6a2f12255a5d037e046d709bfc7580ebc6d49d) 21.8億円\n- [児童手当(子ども部)](/tokyo/chiyoda/projects/f110abc08d4ac8877e90c82a8837ad63ea5cff0832e38dc4543ccba746287e13) 16.3億円\n- [清掃一部事務組合分担金(環境まちづくり部)](/tokyo/chiyoda/projects/9abb7158c88d1d9756f1539712c8dd370edf508dbd3fa8f872aa0606bd347127) 11.3億円\n- [市街地再開発事業の推進(環境まちづくり部)](/tokyo/chiyoda/projects/4c430eacb393bf4ede78c8a75938b830cb81ae304441469b9a357a942db603d5) 10.6億円\n- [図書館・図書文化館事業運営(地域振興部)](/tokyo/chiyoda/projects/8878f0f49854fcba4457922f6a840f69d1e23f090fd9e61c704c72aa7a757ba3) 10.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**107件**載りました。金額の大きい順に6つです。\n\n- [私立保育所等運営補助(子ども部)](/tokyo/chiyoda/projects/4a988523-1b51-5ba2-891f-e3db6fbc6b7c) 48.8億円\n- [(仮称)四番町公共施設整備(環境まちづくり部)](/tokyo/chiyoda/projects/7a8241e7-3a56-5181-90b8-2dd8a772c558) 21.8億円\n- [児童手当(子ども部)](/tokyo/chiyoda/projects/57448c2f-17ea-56f1-aab9-021a3d63528e) 16.3億円\n- [清掃一部事務組合分担金(環境まちづくり部)](/tokyo/chiyoda/projects/6e01c18b-4019-5d50-b2ba-0a23a0ca35dc) 11.3億円\n- [市街地再開発事業の推進(環境まちづくり部)](/tokyo/chiyoda/projects/ee46c47f-ccf7-505a-acf0-9d288f9e9919) 10.6億円\n- [図書館・図書文化館事業運営(地域振興部)](/tokyo/chiyoda/projects/2b67bb11-da16-5eb7-b7ef-7d1398d464c5) 10.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1,324万円",
         "note": "区民1人あたり 約190円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1,324万円** です。区民1人あたりにすると**約190円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [千代田区議会議員選挙(選挙管理委員会事務局)](/tokyo/chiyoda/projects/6ec1f385c1344a6a867fb68f03b7766cc60bd54000b445206258511d1e62f00e) 565万円\n- [委員報酬(選挙管理委員会事務局)](/tokyo/chiyoda/projects/50712eb93023d7998a1189a18c5e82f707a807b302e802e99d8eb578e71746d4) 465万円\n- [委員会運営(選挙管理委員会事務局)](/tokyo/chiyoda/projects/510953e94cbe4495342195bf8128161b2844f30e390a15f5c94f0693f56378b1) 129万円\n- [選挙啓発宣伝活動(選挙管理委員会事務局)](/tokyo/chiyoda/projects/16041bff1c36446a13a7d4bd4d6235d5c4e531a9b4f59cf4d51279891724c552) 66万円\n- [一般事務費(選挙管理委員会事務局)](/tokyo/chiyoda/projects/e07ce9548f9c23d97ddc60d08387eb1ccd8ed1c5652d5d58bffc37ab0422c3c5) 53万円",
+      "answer": "R8年度の当初予算の選挙費は **1,324万円** です。区民1人あたりにすると**約190円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [千代田区議会議員選挙(選挙管理委員会事務局)](/tokyo/chiyoda/projects/de581191-9bee-56bc-b3fc-d655686fe5c1) 565万円\n- [委員報酬(選挙管理委員会事務局)](/tokyo/chiyoda/projects/b5c95219-90d2-500a-8690-5554fe585704) 465万円\n- [委員会運営(選挙管理委員会事務局)](/tokyo/chiyoda/projects/c3ee4cc3-2045-523b-9cce-0da6ba73f4ff) 129万円\n- [選挙啓発宣伝活動(選挙管理委員会事務局)](/tokyo/chiyoda/projects/bfb63038-f7ed-551e-aaa3-bf6b5d1b61c8) 66万円\n- [一般事務費(選挙管理委員会事務局)](/tokyo/chiyoda/projects/d5263f43-82a6-50c0-9b32-e9f1157e5409) 53万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

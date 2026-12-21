@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+18.8億円",
         "note": "特定教育・保育施設に要する経費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [特定教育・保育施設に要する経費](/tokyo/kokubunji/projects/2fe54481eaca366674e561d74117bbb66598f7f6cc50cb4387943c68233db127) で、64.6億円 から **83.4億円** になりました。増えた額の大きい順に3つです。\n\n- [特定教育・保育施設に要する経費](/tokyo/kokubunji/projects/2fe54481eaca366674e561d74117bbb66598f7f6cc50cb4387943c68233db127) 64.6億円 → 83.4億円（+18.8億円）\n- [0130960子ども子育て支援課児童手当支給に要する経費](/tokyo/kokubunji/projects/1076219c552afa0bcf769b8c0e247436fc8dee6d36c19c4de7f998a614fabdc5) 16.2億円 → 26.9億円（+10.7億円）\n- [0141850環境対策課(仮称)リサイクルセンター施設整備に要する経費](/tokyo/kokubunji/projects/31d192281c39afa7d951d132279cebdb1823d3a362837e95e65f0b38fa564a4f) 1.3億円 → 7.8億円（+6.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [特定教育・保育施設に要する経費](/tokyo/kokubunji/projects/b29993a2-b483-5398-bccc-019fb968cc79) で、64.6億円 から **83.4億円** になりました。増えた額の大きい順に3つです。\n\n- [特定教育・保育施設に要する経費](/tokyo/kokubunji/projects/b29993a2-b483-5398-bccc-019fb968cc79) 64.6億円 → 83.4億円（+18.8億円）\n- [0130960子ども子育て支援課児童手当支給に要する経費](/tokyo/kokubunji/projects/2e313185-d593-54ac-905c-6ba083710ef6) 16.2億円 → 26.9億円（+10.7億円）\n- [0141850環境対策課(仮称)リサイクルセンター施設整備に要する経費](/tokyo/kokubunji/projects/273df8d5-04bd-5ec3-95f2-c02533e4caa1) 1.3億円 → 7.8億円（+6.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "58件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**58件**載りました。金額の大きい順に6つです。\n\n- [0135700生活福祉課生活保護扶助に要する経費](/tokyo/kokubunji/projects/587e512e132e660a8a71a025dff1ba73a935f3c74a26feff242b785077dbf9a7) 26.5億円\n- [0162200O財政課借入金償還費](/tokyo/kokubunji/projects/3930d0686b5e937e8727ac0ce5c4e52aebc454456d3ac98afa52e61f796558b8) 21.6億円\n- [0147550下水道課下水道事業会計負担金及び補助金](/tokyo/kokubunji/projects/7b23f83fca4e5e2f3b37d1887ea928f88b36c36c3940c38d14aa2c3402c0b39c) 6.7億円\n- [0146800職員課職員人件費その他](/tokyo/kokubunji/projects/dd473d7e1eeeb648d51510c27037917bd2dee9faf711f24a60c24418eeb399ce) 5.3億円\n- [0135400○職員課職員人件費その他](/tokyo/kokubunji/projects/9593ef26935ff31be2b58026b2d7c833e27e8574a6487f95b1730ac31fc25e3d) 1.9億円\n- [0144600○職員課職員人件費その他](/tokyo/kokubunji/projects/8d1cfa8986e2f573aa76d02cbff25bd85a85ec8f90f3541926fd273be42d61ee) 1.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**58件**載りました。金額の大きい順に6つです。\n\n- [0135700生活福祉課生活保護扶助に要する経費](/tokyo/kokubunji/projects/0f6b15fa-2655-5ee9-ba3a-952860952830) 26.5億円\n- [0162200O財政課借入金償還費](/tokyo/kokubunji/projects/dd676df1-9aa5-5119-ad7c-e0062c348cc8) 21.6億円\n- [0147550下水道課下水道事業会計負担金及び補助金](/tokyo/kokubunji/projects/46e51ffb-a891-58cc-b04d-e7a9cf6fd2c0) 6.7億円\n- [0146800職員課職員人件費その他](/tokyo/kokubunji/projects/ae857854-42d2-5b64-b14d-1a7286429863) 5.3億円\n- [0135400○職員課職員人件費その他](/tokyo/kokubunji/projects/75c617ae-bc59-5502-b6ce-a1755db956db) 1.9億円\n- [0144600○職員課職員人件費その他](/tokyo/kokubunji/projects/2795a0e3-4ea0-54b9-981a-c62bb7d2bd9d) 1.7億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "5,908万円",
         "note": "市民1人あたり 約450円"
       },
-      "answer": "R8年度の当初予算の選挙費は **5,908万円** です。市民1人あたりにすると**約450円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [0113600職員課職員人件費その他](/tokyo/kokubunji/projects/c87404e8615171d7204c97fe4fffc46bdff32624013cd50e070c49de50f0a499) 4,520万円\n- [0114200選挙管理委員会事務局市議会議員選挙に要する経費](/tokyo/kokubunji/projects/bd96f7a6c10fcb53f3dc717b4da6ddab8eed13157135ab73504e302b63808b6c) 707万円\n- [0113300選挙管理委員会事務局選挙管理委員会に要する経費](/tokyo/kokubunji/projects/3d419b464471943f0f9cb96f0a2a94bb33ba50d9c09a9d68166803436c0a08f5) 353万円\n- [0113700選挙管理委員会事務局選挙常時啓発に要する経費](/tokyo/kokubunji/projects/bd8bc13ee9dce0bb24e2a725bab0e9ae08f9a454b645f6efbef65be7e95f5319) 170万円\n- [0113400選挙管理委員会事務局選挙関係の一般事務に要する経費](/tokyo/kokubunji/projects/8394583153512913e9e3fc6186a80892e7cf2ce039032dc7d5babac4588a4278) 159万円",
+      "answer": "R8年度の当初予算の選挙費は **5,908万円** です。市民1人あたりにすると**約450円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [0113600職員課職員人件費その他](/tokyo/kokubunji/projects/f23f49de-7019-5f45-83ad-f2e0dd3179b3) 4,520万円\n- [0114200選挙管理委員会事務局市議会議員選挙に要する経費](/tokyo/kokubunji/projects/cf6102a3-6bdc-531b-8f14-99bfddd7352e) 707万円\n- [0113300選挙管理委員会事務局選挙管理委員会に要する経費](/tokyo/kokubunji/projects/97aba81e-3b62-5784-b3b5-57c12bed7607) 353万円\n- [0113700選挙管理委員会事務局選挙常時啓発に要する経費](/tokyo/kokubunji/projects/2ac0dc58-e2c4-535f-af6d-bbe5592b439d) 170万円\n- [0113400選挙管理委員会事務局選挙関係の一般事務に要する経費](/tokyo/kokubunji/projects/3131743b-94cc-5d07-9665-32177c8102d1) 159万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

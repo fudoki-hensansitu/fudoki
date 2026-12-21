@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "37%",
         "note": "予算のうち使われなかった割合（学校施設整備事業費(教育総務課)）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [学校施設整備事業費(教育総務課)](/tokyo/akishima/projects/4f6dcb299832089f6fccbf40d4ef8cbae4618ab19b0e5c11976e77b08e21dfdd) 37%が使われず（当初予算 4.4億円 → 決算 2.8億円）\n- [市民総合交流拠点施設整備事業費(市民総合交流拠点施設建設担当)](/tokyo/akishima/projects/d5c71b800c10614a8bf0bdd078318ebfd90b22f07aa967facfeb48b49481ab73) 22%が使われず（当初予算 7.3億円 → 決算 5.7億円）\n- [学校給食施設整備事業費(学校給食課)](/tokyo/akishima/projects/77c72dc8fb08411ada4c8b0a9da1c7941d5478a8de9983e5303d5361850b6487) 31%が使われず（当初予算 1.6億円 → 決算 1.1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [学校施設整備事業費(教育総務課)](/tokyo/akishima/projects/91bc48d1-56ed-57af-b576-6c984bef2f34) 37%が使われず（当初予算 4.4億円 → 決算 2.8億円）\n- [市民総合交流拠点施設整備事業費(市民総合交流拠点施設建設担当)](/tokyo/akishima/projects/9c7837a9-5a0b-513d-864b-c0cb86187057) 22%が使われず（当初予算 7.3億円 → 決算 5.7億円）\n- [学校給食施設整備事業費(学校給食課)](/tokyo/akishima/projects/c9691360-6e1b-5a16-a74c-24796054562d) 31%が使われず（当初予算 1.6億円 → 決算 1.1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R6年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+6.9億円",
         "note": "職員人件費(職員課)（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [職員人件費(職員課)](/tokyo/akishima/projects/694c3251bc0b6e79a2a45ddce190847bafe5fd1f43811caf08281964323b45e6) で、12億円 から **18.9億円** になりました。増えた額の大きい順に3つです。\n\n- [職員人件費(職員課)](/tokyo/akishima/projects/694c3251bc0b6e79a2a45ddce190847bafe5fd1f43811caf08281964323b45e6) 12億円 → 18.9億円（+6.9億円）\n- [生活保護法に基づく扶助費(生活福祉課)](/tokyo/akishima/projects/7110924f9d56d0259f7fbb518892e97023fab7a59812ee2d3b50e265a8ae805b) 43.6億円 → 49.3億円（+5.7億円）\n- [市民会館管理運営費(市民会館・公民館)](/tokyo/akishima/projects/3c5b07439019aaef4722e5dc7e018aa0e13ed57dae3f20b25a490ddb83acc578) 1.6億円 → 6.2億円（+4.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [職員人件費(職員課)](/tokyo/akishima/projects/aee27ba4-d5f0-5371-846f-efffcacdf46d) で、12億円 から **18.9億円** になりました。増えた額の大きい順に3つです。\n\n- [職員人件費(職員課)](/tokyo/akishima/projects/aee27ba4-d5f0-5371-846f-efffcacdf46d) 12億円 → 18.9億円（+6.9億円）\n- [生活保護法に基づく扶助費(生活福祉課)](/tokyo/akishima/projects/839732d8-fb41-5906-9d8c-b4de8dbf610b) 43.6億円 → 49.3億円（+5.7億円）\n- [市民会館管理運営費(市民会館・公民館)](/tokyo/akishima/projects/0a244d96-8444-5dbb-810d-514205e285cc) 1.6億円 → 6.2億円（+4.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "86件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**86件**載りました。金額の大きい順に6つです。\n\n- [物価高騰緊急対策事業費(企画政策課)](/tokyo/akishima/projects/661b7c0accbf02b89e7fe3c356490e780fbec58ed55540f3e35b0f10291b9c76) 7.7億円\n- [保健福祉センタ一整備事業費(健康課ほか3課)](/tokyo/akishima/projects/555d77a0893005969e31a1eacadbe42ebf6698a6809940448ffe66efdd2dc69a) 6.5億円\n- [庁舎等維持管理経費(行政経営担当、総務課)](/tokyo/akishima/projects/12fa29cb9c2519cf2fac50b23830360d260c460d3632f3898e8b5930cb9a9fd1) 4.2億円\n- [市道舗装改修等事業費(建設課)](/tokyo/akishima/projects/9af3b14044a9faefb925bd89c22f2c75cecb55421e8cbaa217f26336b17186f6) 3億円\n- [職員人件費(職員課)](/tokyo/akishima/projects/af4d4b4563a3044e1f745c0f10d49d7480896018f1e3b7c488c075239f0ca6b4) 1.8億円\n- [道路維持管理経費(管理課ほか2課)](/tokyo/akishima/projects/508fe8e9dcbd6624e95f8f2605b2cd92ac67aa45e920dff5f3b39b483d974464) 1.6億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**86件**載りました。金額の大きい順に6つです。\n\n- [物価高騰緊急対策事業費(企画政策課)](/tokyo/akishima/projects/afab5033-4af7-5b21-8d9b-03d9107db5d0) 7.7億円\n- [保健福祉センタ一整備事業費(健康課ほか3課)](/tokyo/akishima/projects/1181f3ab-eb24-590a-8f29-9d11c5c7b497) 6.5億円\n- [庁舎等維持管理経費(行政経営担当、総務課)](/tokyo/akishima/projects/2f1f5268-82eb-5f71-a94a-a22173588e93) 4.2億円\n- [市道舗装改修等事業費(建設課)](/tokyo/akishima/projects/be7b4c90-a187-5847-9ee2-848257a928cd) 3億円\n- [職員人件費(職員課)](/tokyo/akishima/projects/cd723357-3f80-5153-b0aa-9ab68400cf41) 1.8億円\n- [道路維持管理経費(管理課ほか2課)](/tokyo/akishima/projects/05ae5bc0-26d2-57e9-b1e1-98fc140b70e7) 1.6億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "6,812万円",
         "note": "市民1人あたり 約590円"
       },
-      "answer": "R8年度の当初予算の選挙費は **6,812万円** です。市民1人あたりにすると**約590円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(職員課)](/tokyo/akishima/projects/877e15270412b5dd130ba42809e282f4981d655ae91a33ef54b4f508c3c16ac9) 5,582万円\n- [選挙管理委員会運営費(選挙管理委員会事務局)](/tokyo/akishima/projects/8e5c80498b2c89ff152ae66790763185199b44f6a7dfaff7a9fc159489d1bde9) 714万円\n- [市議会議員選挙経費(選挙管理委員会事務局)](/tokyo/akishima/projects/435a793c482a62c97ce439b7a1ab2ff478ea68adf6e639322115f9d62e8b7924) 482万円\n- [選挙啓発事業費(選挙管理委員会事務局)](/tokyo/akishima/projects/3f443e8ad5502363bb385bfdf7343f761245d0b73436bd03515fda349b9cb57b) 34万円",
+      "answer": "R8年度の当初予算の選挙費は **6,812万円** です。市民1人あたりにすると**約590円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(職員課)](/tokyo/akishima/projects/08941d23-9c20-53ec-8c16-2458147ffdac) 5,582万円\n- [選挙管理委員会運営費(選挙管理委員会事務局)](/tokyo/akishima/projects/f8c1160d-70a9-5437-a212-2bccfa03d9ee) 714万円\n- [市議会議員選挙経費(選挙管理委員会事務局)](/tokyo/akishima/projects/305d4859-f7b4-59bd-82c5-d3e17e38789e) 482万円\n- [選挙啓発事業費(選挙管理委員会事務局)](/tokyo/akishima/projects/0746e737-56ba-5d96-9831-de66816fd2f0) 34万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

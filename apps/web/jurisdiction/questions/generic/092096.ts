@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+6.6億円",
         "note": "施設管理費（R7年度 → R8年度）"
       },
-      "answer": "R7年度とR8年度の当初予算を比べると、いちばん増えたのは [施設管理費](/tochigi/moka/projects/bda999c977238d499dd35c85b4a5c58a8843300e902713ac7d205592252a6432) で、2.6億円 から **9.1億円** になりました。増えた額の大きい順に3つです。\n\n- [施設管理費](/tochigi/moka/projects/bda999c977238d499dd35c85b4a5c58a8843300e902713ac7d205592252a6432) 2.6億円 → 9.1億円（+6.6億円）\n- [障がい福祉サービス事業費](/tochigi/moka/projects/c5e3c28313d02d2b0f6e521088130b650b2d7921da1dd714e545fd6735b41d22) 22.2億円 → 24.9億円（+2.7億円）\n- [認定こども園費](/tochigi/moka/projects/4136588d4fbba0dce004ff9b8db958e2c84cac59fe1ebd6bf0472211f92d2fc9) 13.7億円 → 15.4億円（+1.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R7年度とR8年度の当初予算を比べると、いちばん増えたのは [施設管理費](/tochigi/moka/projects/cd555a31-9374-53bc-90c1-f2bf74c6060c) で、2.6億円 から **9.1億円** になりました。増えた額の大きい順に3つです。\n\n- [施設管理費](/tochigi/moka/projects/cd555a31-9374-53bc-90c1-f2bf74c6060c) 2.6億円 → 9.1億円（+6.6億円）\n- [障がい福祉サービス事業費](/tochigi/moka/projects/646b7e40-94f6-596f-93af-d7e0143ce67d) 22.2億円 → 24.9億円（+2.7億円）\n- [認定こども園費](/tochigi/moka/projects/1e472ae5-6c4f-5af7-8f8d-dd57c285b18b) 13.7億円 → 15.4億円（+1.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "8つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**8つ**載りました。金額の大きい順に6つです。\n\n- [ICT教育推進事業費](/tochigi/moka/projects/0f159137125bd3fb984bfd401e70ab0d5d94673a23446f7c828ae410c78ad43d) 7.7億円\n- [担い手総合支援事業費](/tochigi/moka/projects/742861e3af68511a2c28cd7bcb6bbd78caf338c9cf5b44940b78d4f2a5327179) 7,500万円\n- [妊婦支援給付金支給事業費](/tochigi/moka/projects/3482b98e6669440784703b1aa4bd68157822e8100f01c82f06e877f4694f08d7) 5,130万円\n- [総合福祉保健センター複合化施設管理費](/tochigi/moka/projects/fba4c059ef8255c8f276ca8b62d1a758ebf0a34f0be82de60f6dc3d86b987176) 1,729万円\n- [地域介護・福祉空間整備推進事業費](/tochigi/moka/projects/8e4940f9dbef595f92289711c5a4b91de432e95c3c318aad25cd3d21975ee614) 1,546万円\n- [県議会議員選挙費](/tochigi/moka/projects/c05c15ed42ab18ddea1c3c082b58783dde8ef6570f8cc99864391b62a9921643) 654万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**8つ**載りました。金額の大きい順に6つです。\n\n- [ICT教育推進事業費](/tochigi/moka/projects/c9908481-034f-558d-8626-b5b0232b41cb) 7.7億円\n- [担い手総合支援事業費](/tochigi/moka/projects/1f4403b3-e7eb-567c-b7b9-d7e879c8f124) 7,500万円\n- [妊婦支援給付金支給事業費](/tochigi/moka/projects/41379f30-c54a-5fc6-868f-506366f59e9a) 5,130万円\n- [総合福祉保健センター複合化施設管理費](/tochigi/moka/projects/fddc6928-8c13-5f71-af89-6f177625004e) 1,729万円\n- [地域介護・福祉空間整備推進事業費](/tochigi/moka/projects/b8623d09-3ee5-5ea9-99db-c2e86542dfd4) 1,546万円\n- [県議会議員選挙費](/tochigi/moka/projects/33c575c4-99a0-50cd-ae8e-6a9f46522130) 654万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "2,572万円",
         "note": "市民1人あたり 約330円"
       },
-      "answer": "R8年度の当初予算の選挙費は **2,572万円** です。市民1人あたりにすると**約330円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員費](/tochigi/moka/projects/93f472c4844b36eef2bf55a44db5ea90a205a3a81423f17e1826a860a5423bc2) 1,351万円\n- [県議会議員選挙費](/tochigi/moka/projects/c05c15ed42ab18ddea1c3c082b58783dde8ef6570f8cc99864391b62a9921643) 654万円\n- [選挙管理委員会費](/tochigi/moka/projects/30cb541b3db94694818c72fd9248438350c3220353000aa430a2b68990fb3d9a) 515万円\n- [選挙啓発費](/tochigi/moka/projects/d75160b4d30410f3ee7dedb40ed52f39cc24094fe1b727b336b0877f044a1e72) 50万円\n- [市議会議員選挙費](/tochigi/moka/projects/95cc98a48f162f0878785581f56893cc9992db6afb808625044c842372c18acd) 2万円",
+      "answer": "R8年度の当初予算の選挙費は **2,572万円** です。市民1人あたりにすると**約330円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員費](/tochigi/moka/projects/43c5f256-5b18-577b-8001-7bcb3d4db0f6) 1,351万円\n- [県議会議員選挙費](/tochigi/moka/projects/33c575c4-99a0-50cd-ae8e-6a9f46522130) 654万円\n- [選挙管理委員会費](/tochigi/moka/projects/e490e286-3320-5824-9cf7-17f426fef7f3) 515万円\n- [選挙啓発費](/tochigi/moka/projects/392e692a-0aed-5795-9b11-6e9c87249bad) 50万円\n- [市議会議員選挙費](/tochigi/moka/projects/a0efd997-8cb5-52a8-94ce-4147e0d03d30) 2万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

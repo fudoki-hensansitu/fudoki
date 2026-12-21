@@ -6,7 +6,7 @@ import { VIEW_RATE_LIMIT } from './limits'
 
 const MAX_BODY_BYTES = 16 * 1024
 const MAX_TEXT = 512
-const ID = /^[0-9a-f]{64}$/
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const CODE = /^\d{6}$/
 const codeOf = (v: unknown) => {
   if (typeof v !== 'string' || !CODE.test(v)) throw invalid('自治体コードの形が違います')

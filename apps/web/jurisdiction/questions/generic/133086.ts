@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+7.7億円",
         "note": "庁舎建設整備事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [庁舎建設整備事業費](/tokyo/okutama/projects/e76ef67493bacfe3d13b2c7e8f9203a9dccee703ab0362ed6a84970cd9272dbb) で、5億円 から **12.7億円** になりました。増えた額の大きい順に3つです。\n\n- [庁舎建設整備事業費](/tokyo/okutama/projects/e76ef67493bacfe3d13b2c7e8f9203a9dccee703ab0362ed6a84970cd9272dbb) 5億円 → 12.7億円（+7.7億円）\n- [若者定住推進事業費](/tokyo/okutama/projects/9a69911e121cd00fcf7586f3d41724301c9f987c480fdcff6f50c357a6dc9e7b) 9,575万円 → 3.6億円（+2.6億円）\n- [電子計算開発費](/tokyo/okutama/projects/b421cf5ab7e60ec1c25de4baa94df996f3ea3f644d4ec214b4730c4ae08f6c75) 2,673万円 → 1.5億円（+1.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [庁舎建設整備事業費](/tokyo/okutama/projects/10903581-0480-57dd-8806-e617ac6c2195) で、5億円 から **12.7億円** になりました。増えた額の大きい順に3つです。\n\n- [庁舎建設整備事業費](/tokyo/okutama/projects/10903581-0480-57dd-8806-e617ac6c2195) 5億円 → 12.7億円（+7.7億円）\n- [若者定住推進事業費](/tokyo/okutama/projects/c330225c-fb88-5b77-be7f-33eb8d1bf023) 9,575万円 → 3.6億円（+2.6億円）\n- [電子計算開発費](/tokyo/okutama/projects/1cc6c51e-deaf-54f5-ac92-4e1313cab783) 2,673万円 → 1.5億円（+1.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "9つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**9つ**載りました。金額の大きい順に6つです。\n\n- [物価高騰対応地域応援券事業費](/tokyo/okutama/projects/fc780d06a77e12ab0797f78c077e9c41c907df4dd0924cf7b2f772adb3b31fb7) 7,425万円\n- [こども応援事業費](/tokyo/okutama/projects/d8511dfd96c84fa963b68e4ff721d049ce7874c1f108b69c7908f5b7f44878ce) 4,436万円\n- [妊婦等包括相談支援事業費](/tokyo/okutama/projects/1aac4d86ce31fc61e922edf8c2b8506d04c5ecf6be6448051ce81d59df6767c4) 358万円\n- [高齢者スマートフォン教室事業費](/tokyo/okutama/projects/5a4d811e6a91cc87896e947c594d647a5908407583834fecfd332ac553644707) 60万円\n- [経済センサス統計調査費](/tokyo/okutama/projects/cc33432a909202dcae5fb5cf25f92d50906b4fc37f26ec70879c56a5e01c035b) 56万円\n- [3・4か月児健康診査事業費](/tokyo/okutama/projects/3e5f04c022bbbe221c1c5e61cdf9e23aac9c735abb66d96d7e975141cabacc76) 21万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**9つ**載りました。金額の大きい順に6つです。\n\n- [物価高騰対応地域応援券事業費](/tokyo/okutama/projects/26d7b609-3d28-5745-8bf6-29398fedad6f) 7,425万円\n- [こども応援事業費](/tokyo/okutama/projects/71fda91f-49ae-5875-9770-07cfc7cb655c) 4,436万円\n- [妊婦等包括相談支援事業費](/tokyo/okutama/projects/f8c50a1d-c1f6-5f83-a9be-ac7329dbc8d8) 358万円\n- [高齢者スマートフォン教室事業費](/tokyo/okutama/projects/c1307051-8d7e-5438-ba3e-21caaf7cb906) 60万円\n- [経済センサス統計調査費](/tokyo/okutama/projects/778ae615-e26a-5ce3-856e-ad0e9d8b6ae3) 56万円\n- [3・4か月児健康診査事業費](/tokyo/okutama/projects/94d7e258-0a56-5c03-a398-57834a43f445) 21万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "877万円",
         "note": "町民1人あたり 約2,010円"
       },
-      "answer": "R8年度の当初予算の選挙費は **877万円** です。町民1人あたりにすると**約2,010円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会費](/tokyo/okutama/projects/400e92164ac51a15f413ed9c251d44ca958439384bd944f0f2acaee5c40a9b4f) 855万円\n- [選挙啓発費](/tokyo/okutama/projects/bb30c16aabb3cd65b1b905330e14e0a30f9d74855010d83ce9ab1e7973f95f98) 22万円",
+      "answer": "R8年度の当初予算の選挙費は **877万円** です。町民1人あたりにすると**約2,010円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会費](/tokyo/okutama/projects/6bb1c015-cbdd-561e-97e8-815cbb2a9543) 855万円\n- [選挙啓発費](/tokyo/okutama/projects/cad69e79-e1f9-5aba-b6f7-fc2aa7511dd9) 22万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",
