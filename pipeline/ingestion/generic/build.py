@@ -8,7 +8,8 @@ from pathlib import Path
 from ingestion.generic.discovery import dictionary_header, closure, choose_pattern, check
 from ingestion.generic.runtime import page_titles, image_rules, run_pages
 from ingestion.generic.tree import Built
-from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS
+from ingestion.lib.node_tables import AMOUNT_COLUMNS
+from ingestion.lib.table_columns import node_columns, node_rows
 from ingestion.lib.parquet import write_parquet
 
 
@@ -52,7 +53,7 @@ def main() -> None:
     result = check(built, args.kind)
     for kind in ('nodes', 'amounts'):
         (args.out / f'{args.table}-{kind}.parquet').unlink(missing_ok=True)
-    write_parquet(args.out / f'{args.table}-nodes.parquet', built.nodes, columns=NODE_COLUMNS)
+    write_parquet(args.out / f'{args.table}-nodes.parquet', node_rows(built.nodes), columns=node_columns(built.nodes))
     write_parquet(args.out / f'{args.table}-amounts.parquet', built.amounts, columns=AMOUNT_COLUMNS)
     report = {'nodes': len(built.nodes), 'amounts': len(built.amounts),
               'unowned': dict(Counter(u['kind'] for u in built.unowned)),
