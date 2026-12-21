@@ -48,8 +48,22 @@ function fitSearch(q: string): string {
 }
 
 const BRACKET_DEPT = /\[([^[\]0-9０-９]*(?:課|部|局|室|所|係|センター|委員会|館))\]\s*$/
-const clean = (name: string) => name.replace(/【[^】]*】/g, '').replace(BRACKET_DEPT, '').trim()
-const deptOf = (name: string) => name.match(/【([^】]+)】[^【】]*$/)?.[1] ?? name.match(BRACKET_DEPT)?.[1] ?? null
+const PAREN_DEPT = /[(（]([^()（）0-9０-９]+)[)）]\s*$/
+function parenDept(name: string): RegExpMatchArray | null {
+  const found = name.match(PAREN_DEPT)
+  const parts = found?.[1]?.split(/[、・,，]/) ?? []
+  const ok = parts.length > 0
+    && parts.every((p) => Array.from(p).length >= 3 && /(?:課|部|局|室|所|係|担当|センター|委員会|館)(?:〔[^〔〕]+〕)?$/.test(p) && !/(?:東|西|南|北|上)部$/.test(p))
+    && parts.some((p) => /(?:課|部|局|担当)(?:〔[^〔〕]+〕)?$/.test(p))
+  return ok ? found : null
+}
+const clean = (name: string) => {
+  const text = name.replace(/【[^】]*】/g, '').replace(BRACKET_DEPT, '').trim()
+  if (text !== name.trim()) return text
+  const found = parenDept(text)
+  return found && text.slice(0, found.index).trim() ? text.slice(0, found.index).trim() : text
+}
+const deptOf = (name: string) => name.match(/【([^】]+)】[^【】]*$/)?.[1] ?? name.match(BRACKET_DEPT)?.[1] ?? parenDept(name)?.[1] ?? null
 
 type ProjectOf = SearchResult['projects'][number]
 
