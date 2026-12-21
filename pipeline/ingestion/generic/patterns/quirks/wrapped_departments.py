@@ -77,10 +77,16 @@ def join(entries: list) -> tuple[list, list[int]]:
 
 
 def split(item) -> tuple[str, str] | None:
-    last = item.lines[0][-1].text if item.lines and item.lines[0] else ''
-    if not (last.startswith('[') and last.endswith(']') and DEPARTMENT.fullmatch(normalize(last[1:-1]))):
+    line = item.lines[0] if item.lines else []
+    start = _column(line)
+    tail = normalize(''.join(g.text for g in line[start:])) if start is not None else ''
+    if not (tail.startswith('[') and tail.endswith(']')):
+        tail = normalize(line[-1].text) if line else ''
+    if not (tail.startswith('[') and tail.endswith(']') and DEPARTMENT.fullmatch(tail[1:-1])):
         return None
     name = item.name.rstrip()
-    if not name.endswith(last) or name == last:
+    if not name.endswith(tail):
+        name = normalize(name)
+    if not name.endswith(tail) or name == tail:
         return None
-    return name[:-len(last)].rstrip(), last[1:-1]
+    return name[:-len(tail)].rstrip(), tail[1:-1]
