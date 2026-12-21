@@ -683,7 +683,8 @@
                       "shift": -9.4,
                       "reason": "原画は「◎体育施設整備費」。OCR が前の欄の金額と1語に読み、◎を落として名前の始まりを1字右に置いた。ほかの事業の名前と同じく◎の位置から始まる。"
                     }
-                  ]
+                  ],
+                  "department_above": true
                 }
               }
             }
@@ -865,6 +866,9 @@
                   "marks": {
                     "◎": 1
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -1000,6 +1004,9 @@
                   "marks": {
                     "◎": 1
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -1122,6 +1129,9 @@
                   "marks": {
                     "◎": 1
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }
@@ -1244,6 +1254,9 @@
                   "marks": {
                     "◎": 1
                   }
+                },
+                "quirks": {
+                  "department_above": true
                 }
               }
             }

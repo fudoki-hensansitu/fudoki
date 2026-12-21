@@ -66,6 +66,13 @@ jobs:
           name: refresh-report
           path: ${{ runner.temp }}/refresh/report.json
           if-no-files-found: ignore
+      - if: ${{ always() && github.ref != 'refs/heads/main' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: refresh-candidates
+          path: ${{ runner.temp }}/refresh/candidates
+          retention-days: 7
+          if-no-files-found: ignore
       - if: always()
         name: 結果を表示
         run: |

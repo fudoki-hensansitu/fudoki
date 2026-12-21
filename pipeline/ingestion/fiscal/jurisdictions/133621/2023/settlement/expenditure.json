@@ -34,7 +34,10 @@
                 "pattern": "indent"
               },
               "備考": {
-                "pattern": "shape"
+                "pattern": "shape",
+                "quirks": {
+                  "amount_first_wraps": true
+                }
               }
             }
           }

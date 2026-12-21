@@ -191,7 +191,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "names_end_with_kind_words": true
+                  "names_end_with_kind_words": true,
+                  "department_below": true
                 }
               }
             }

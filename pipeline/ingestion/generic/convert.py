@@ -517,14 +517,21 @@ def continue_volume(nodes: list[dict], spec: dict) -> str:
         len(chain), len(rows), len(heads))
 
 
+def _department_tail(name: str, base: str) -> str | None:
+    if name == base:
+        return ''
+    tail = name[len(base):] if name.startswith(base) else None
+    return tail if tail and re.fullmatch(r'【[^【】]+】', tail) else None
+
+
 def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
     notes = []
     for rule in rules or ():
-        at = lambda n, name: n['physical_page'] == rule['page'] and n['name_text'] == name \
+        at = lambda n, name: n['physical_page'] == rule['page'] and _department_tail(n['name_text'], name) is not None \
             and n['code_text'] == rule.get('code') and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
         found = [n for n in nodes if at(n, rule['observed_name'])]
         done = lambda n: at(n, rule['corrected_name']) if 'corrected_code' not in rule else \
-            n['physical_page'] == rule['page'] and n['name_text'] == rule['corrected_name'] \
+            n['physical_page'] == rule['page'] and _department_tail(n['name_text'], rule['corrected_name']) is not None \
             and n['code_text'] == rule['corrected_code'] and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
         if not found and len([n for n in nodes if done(n)]) == 1:
             notes.append(f'{rule["observed_name"]}→{rule["corrected_name"]}（' + ('字形表' if 'corrected_code' not in rule else '読み')
@@ -532,7 +539,7 @@ def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
             continue
         if len(found) != 1:
             raise ValueError(f'A name correction must find one node: {rule["id"]} ({len(found)})')
-        found[0]['name_text'] = rule['corrected_name']
+        found[0]['name_text'] = rule['corrected_name'] + _department_tail(found[0]['name_text'], rule['observed_name'])
         if 'corrected_code' in rule:
             found[0]['code_text'] = rule['corrected_code']
         code = rule['corrected_code'] if 'corrected_code' in rule else rule.get('code')
