@@ -1618,6 +1618,9 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             dots.module.shift(item)
         raw = normalize(text(item.lines[0]))
         note = (raw.startswith(prefixes) and not raw.startswith('(仮称)')) or raw in whole_names
+        if note and (paren := quirk(settings, 'numbered_paren_items')) is not None and paren.module.numbered(raw):
+            note = False
+            paren.module.tighten(item)
         if tables is not None and (tabled := tables.module.within(raw, item, tabled, tables.value)) and not note:
             note, item.hint = True, tables.module.KIND
         if not note and highlights is not None and highlights.module.listed(item) and id(item) not in column_amount_items:
@@ -1792,6 +1795,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     uncounted = document_quirk('uncounted_subject_lines')
     open_headings: dict[str, tuple[int, float]] = {}
     summing: dict[str, list] = {}
+    flushing: dict[str, tuple] = {}
+    flush_heads: dict[int, bool] = {}
     for logical in logicals:
         if scanned:
             margins, edges, limits = (scan_margins, scan_edges, scan_limits) if logical.ocr else text_taught
@@ -1851,6 +1856,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     item.role = 'total'
                 elif item.code is None and not item.amounts and not group.subject:
                     item.heading = heads_items(layout, group_items, position)
+                    if (flush := quirk((layout or {}).get(group.axis), 'flush_headings')) is not None and flush.module.declared(item, flush.value):
+                        item.heading = flush_heads[id(item)] = True
                     item.role = 'node' if item.heading else 'note'
                 elif (item.code is None and item.amounts and not group.subject and not item.kinds
                       and not is_plain_name(layout, item)
@@ -2286,6 +2293,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 branch.clear()
                 open_headings.clear()
                 summing.clear()
+                flushing.clear()
                 row = (item, *subject_row(item, logical))
             else:
                 first_on_page = item.group.axis not in page_axes
@@ -2353,6 +2361,15 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         depth += 1
                     else:
                         del summing[axis]
+                for other in [a for a in flushing if a != axis]:
+                    del flushing[other]
+                if id(item) in flush_heads:
+                    flushing[axis] = (depth, id(item.group))
+                elif axis in flushing:
+                    if flushing[axis][1] == id(item.group) and depth >= flushing[axis][0]:
+                        depth += 1
+                    else:
+                        del flushing[axis]
                 if id(item) in closing_headings:
                     first = item.lines[0][0]
                     open_headings[axis] = (depth, first.x0 - heading_slack(first))
