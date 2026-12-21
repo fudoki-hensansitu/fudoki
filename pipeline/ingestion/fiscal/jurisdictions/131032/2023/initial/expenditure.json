@@ -45,12 +45,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -75,6 +69,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -152,12 +168,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -183,6 +193,28 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
@@ -202,6 +234,91 @@
             "reason": "原画の頁21は「徴税費」。OCR が似た字に読んだ。",
             "y": 190.3,
             "code": "2"
+          },
+          {
+            "id": "p14-bullet-saiken",
+            "page": 14,
+            "observation_id": "p14:full-page:a0:result0:r61",
+            "observed_name": "債権管理の適正化推進",
+            "corrected_name": "・債権管理の適正化推進",
+            "reason": "原典の画像では行頭に「・」が印字されている。OCR が「・」を読まなかったので、施策 (1) と同じ段に読まれる。"
+          }
+        ],
+        "dropped_readings": [
+          {
+            "id": "p12-ink-r3",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r3",
+            "observed": "と",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r6",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r6",
+            "observed": "を本",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r8",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r8",
+            "observed": "るる",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r9",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r9",
+            "observed": "会",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r10",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r10",
+            "observed": "高輪地区区",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r12",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r12",
+            "observed": "と",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          },
+          {
+            "id": "p12-ink-r13",
+            "page": 12,
+            "observation_id": "p12:ink-20:a20:result0:r13",
+            "observed": "区政",
+            "reason": "墨の読み直しが、説明の欄の赤坂・高輪地区区長と区政を語る会の2行を切れ切れの語に読んだ。この読みは使わず、2行の名前を印字のまま宣言する。"
+          }
+        ],
+        "name_readings": [
+          {
+            "id": "p12-akasaka-kuchou",
+            "page": 12,
+            "box": [
+              224.0,
+              637.5,
+              352.0,
+              643.0
+            ],
+            "name": "・赤坂地区区長と区政を語る会",
+            "reason": "原典の画像で、頁12の説明の欄に「・赤坂地区区長と区政を語る会」と印字されている。頁の読みはこの行の額 (5) だけを読んだ。"
+          },
+          {
+            "id": "p12-takanawa-kuchou",
+            "page": 12,
+            "box": [
+              224.0,
+              643.5,
+              352.0,
+              650.5
+            ],
+            "name": "・高輪地区区長と区政を語る会",
+            "reason": "原典の画像で、頁12の説明の欄に「・高輪地区区長と区政を語る会」と印字されている。頁の読みはこの行の額 (13) だけを読んだ。"
           }
         ]
       },
@@ -349,12 +466,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -379,6 +490,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -461,12 +594,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -491,6 +618,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -621,12 +770,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -651,6 +794,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -733,12 +898,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -763,6 +922,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -841,12 +1022,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -871,6 +1046,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -1001,12 +1198,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1031,6 +1222,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -1172,12 +1385,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1202,6 +1409,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -1284,12 +1513,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1314,6 +1537,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -1472,12 +1717,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1502,6 +1741,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
@@ -1604,12 +1865,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1634,6 +1889,28 @@
                 "pattern": "numbered",
                 "quirks": {
                   "amounts_beside_names": true
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
                 }
               }
             }
