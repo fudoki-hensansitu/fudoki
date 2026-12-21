@@ -74,3 +74,18 @@ def join(entries: list) -> tuple[list, list[int]]:
                               re.sub(re.escape(dropped) + '$', '', tail_name) if tail_name else tail_name)
         index += 1
     return out, origin
+
+
+def split(item) -> tuple[str, str] | None:
+    name = item.name.rstrip()
+    for line in item.lines:
+        start = _column(line)
+        tails = [normalize(''.join(g.text for g in line[start:]))] if start is not None else []
+        tails += [normalize(line[-1].text)] if line else []
+        for tail in tails:
+            if not (tail.startswith('[') and tail.endswith(']') and DEPARTMENT.fullmatch(tail[1:-1])):
+                continue
+            whole = name if name.endswith(tail) else normalize(name)
+            if whole.endswith(tail) and whole != tail:
+                return whole[:-len(tail)].rstrip(), tail[1:-1]
+    return None

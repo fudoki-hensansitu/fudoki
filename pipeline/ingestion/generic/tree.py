@@ -919,7 +919,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped:
+        if wrapped and not (pending_department is not None and pending_department[0] == index):
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -2443,9 +2443,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if found_department is None and column.module.carries(column.value):
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
-                item.name = column.module.named(item, found_department)
-            if item.department:
-                item.name = f'{item.name}【{item.department}】'
+                item.department = found_department
+            if not item.group.subject and item.name and (
+                    wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
+                    and (split := wrapped.module.split(item)) is not None:
+                item.name, item.department = split
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
@@ -2455,7 +2457,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                                                if item.group.mode in ('bands', 'names') else None)
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
-                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1})
+                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:

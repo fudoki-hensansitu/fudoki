@@ -18,7 +18,8 @@ from ingestion.generic.headers import canonical
 from ingestion.generic.layout import Glyph, is_amount, lines, normalize
 from ingestion.generic.notes import kind_of
 from ingestion.lib import imports
-from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, coverage_regions, phase_dictionary, write_coverage_words
+from ingestion.lib.table_columns import node_columns, node_rows
+from ingestion.lib.node_tables import AMOUNT_COLUMNS, coverage_regions, phase_dictionary, write_coverage_words
 from ingestion.lib.parquet import write_parquet
 from ingestion.paths import CACHE
 
@@ -490,7 +491,8 @@ def continue_volume(nodes: list[dict], spec: dict) -> str:
         box = (0.0, top - 0.01 * (len(spec['rows']) - index), 0.0, top)
         rows.append({'node_key': node_key(first, box, axis), 'parent_node_key': parent, 'axis_header': axis,
                      'depth': index + 1, 'level_header': None, 'code_text': row['code'], 'name_text': row['name'],
-                     'physical_page': first, 'x0': box[0], 'y0': box[1], 'x1': box[2], 'y1': box[3]})
+                     'physical_page': first, 'x0': box[0], 'y0': box[1], 'x1': box[2], 'y1': box[3],
+                     'department_text': row.get('department')})
         parent = rows[-1]['node_key']
     by_parent: dict[str, list[dict]] = {}
     for n in nodes:
@@ -517,21 +519,14 @@ def continue_volume(nodes: list[dict], spec: dict) -> str:
         len(chain), len(rows), len(heads))
 
 
-def _department_tail(name: str, base: str) -> str | None:
-    if name == base:
-        return ''
-    tail = name[len(base):] if name.startswith(base) else None
-    return tail if tail and re.fullmatch(r'【[^【】]+】', tail) else None
-
-
 def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
     notes = []
     for rule in rules or ():
-        at = lambda n, name: n['physical_page'] == rule['page'] and _department_tail(n['name_text'], name) is not None \
+        at = lambda n, name: n['physical_page'] == rule['page'] and n['name_text'] == name \
             and n['code_text'] == rule.get('code') and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
         found = [n for n in nodes if at(n, rule['observed_name'])]
         done = lambda n: at(n, rule['corrected_name']) if 'corrected_code' not in rule else \
-            n['physical_page'] == rule['page'] and _department_tail(n['name_text'], rule['corrected_name']) is not None \
+            n['physical_page'] == rule['page'] and n['name_text'] == rule['corrected_name'] \
             and n['code_text'] == rule['corrected_code'] and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
         if not found and len([n for n in nodes if done(n)]) == 1:
             notes.append(f'{rule["observed_name"]}→{rule["corrected_name"]}（' + ('字形表' if 'corrected_code' not in rule else '読み')
@@ -539,7 +534,7 @@ def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
             continue
         if len(found) != 1:
             raise ValueError(f'A name correction must find one node: {rule["id"]} ({len(found)})')
-        found[0]['name_text'] = rule['corrected_name'] + _department_tail(found[0]['name_text'], rule['observed_name'])
+        found[0]['name_text'] = rule['corrected_name']
         if 'corrected_code' in rule:
             found[0]['code_text'] = rule['corrected_code']
         code = rule['corrected_code'] if 'corrected_code' in rule else rule.get('code')
@@ -596,7 +591,7 @@ def write_files(destination: Path, table_id: str, table: Table) -> dict:
     nodes_path = destination / f'{table_id}-nodes.parquet'
     amounts_path = destination / f'{table_id}-amounts.parquet'
     pick = lambda columns, rows: [{c.name: row[c.name] for c in columns} for row in rows]
-    write_parquet(nodes_path, pick(NODE_COLUMNS, table.nodes), columns=NODE_COLUMNS)
+    write_parquet(nodes_path, node_rows(table.nodes), columns=node_columns(table.nodes))
     write_parquet(amounts_path, pick(AMOUNT_COLUMNS, table.amounts), columns=AMOUNT_COLUMNS)
     write_coverage_words(destination / f'{table_id}.parquet', frame_words(table.observed, table.logicals),
                          amount_columns=amount_columns(table.logicals), excluded_regions=table.excluded,

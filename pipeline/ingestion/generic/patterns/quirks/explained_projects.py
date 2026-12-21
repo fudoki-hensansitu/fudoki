@@ -70,6 +70,7 @@ ITEM_LEVELS = (re.compile(rf'^[{KANA}]$'), re.compile(rf'^\([{KANA}]\)$'), re.co
 ITEM = re.compile(rf'^(?:[{KANA}]|[(（][{KANA}][)）]|[a-zA-Z]|[(（][a-zA-Z][)）])$')
 SUB_PROJECT = re.compile(r'^[(（][0-9]+[)）]')
 DEPARTMENT = re.compile(r'^[(（][^()（）]+[)）]$')
+DEPARTMENT_TAIL = re.compile(r'^(.+?)[(（]([^()（）]+)[)）]$')
 CARRIED = re.compile(r'^[(（](令和[0-9]+年度(?:繰越明許費|事故繰越し)分)\s*(△?[0-9]{1,3}(?:,[0-9]{3})*)\s*円[)）]$')
 AMOUNT = re.compile(r'^△?[0-9]{1,3}(?:,[0-9]{3})*円?$')
 STEP = 12.0
@@ -555,7 +556,7 @@ def _level(row: dict) -> int:
 
 
 def continue_rows(built, pages: list[Page], continued: list[dict], levels: dict[tuple[int, int], int],
-                  subject_axis: str, axis: str, setting: dict) -> list[str]:
+                  subject_axis: str, axis: str, setting: dict, split: bool = True) -> list[str]:
     spaced = bool(setting.get('spaced_header_codes'))
     first = min((p for p in pages if _running_header(p, spaced)), key=lambda p: p.number, default=None)
     if first is None:
@@ -574,12 +575,12 @@ def continue_rows(built, pages: list[Page], continued: list[dict], levels: dict[
     box = header[-1][2]
     rows = []
     for index, row in enumerate(continued):
-        name = row['name'] + (f'({row["department"]})' if 'department' in row else '')
+        name = row['name'] + (f'({row["department"]})' if 'department' in row and not split else '')
         key = 'n-' + node_key(first.number, (box[0] + index + 1, box[1], box[2], box[3]), axis)[2:]
         rows.append({'node_key': key, 'parent_node_key': (rows[-1] if rows else chain[-1])['node_key'], 'axis_header': axis,
                      'depth': index + 1, 'level_header': None, 'code_text': row['code'].strip('()（）'), 'name_text': name,
                      'physical_page': first.number, 'x0': box[0], 'y0': box[1], 'x1': box[2], 'y1': box[3],
-                     'continued': True})
+                     'department_text': row.get('department') if split else None, 'continued': True})
     by_level = {'款': None, '項': chain[0], '目': chain[1]}
     for node in built.nodes:
         if node['parent_node_key'] is not None:
@@ -625,6 +626,22 @@ def continue_rows(built, pages: list[Page], continued: list[dict], levels: dict[
     built.unowned[:] = [u for u in built.unowned if not (u['kind'] in ('no subject parent', 'subject depth gap')
                                                          and (u.get('page'), u.get('text')) in placed)]
     return []
+
+
+def departments(built, levels: dict[tuple[int, int], int], axis: str) -> list[str]:
+    problems = []
+    for node in built.nodes:
+        if node['axis_header'] != axis or node.get('continued') or node.get('department_text'):
+            continue
+        level = next((v for (page, y), v in levels.items() if page == node['physical_page'] and abs(y - node['y0']) < 3), None)
+        if level != 1:
+            continue
+        found = DEPARTMENT_TAIL.match(node['name_text'] or '')
+        if found is None:
+            problems.append(f'担当部課の行の名前に部課が無い: {node["physical_page"]}頁 {node["name_text"]!r}')
+            continue
+        node['name_text'], node['department_text'] = found.group(1), found.group(2)
+    return problems
 
 
 def notes(built, moved: list[Moved], unit: str = '円') -> list[str]:

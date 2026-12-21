@@ -108,7 +108,7 @@ const searchSubjectsDescription =
 const searchDetailsDescription =
   'Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown "project", 事業), statutory setsu ("setsu", 節) or other source breakdowns ("other"). ' +
   'parent narrows the search: "jurisdictions/-/expenditures/-" (the default) searches everything, "jurisdictions/{jurisdiction_code}/expenditures/-" one municipality; narrow by municipality when searching names to keep scans small. ' +
-  'Filter breakdown "project" with depth 1 to list projects; department holds the responsible division printed at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. ' +
+  'Filter breakdown "project" with depth 1 to list projects; department holds the responsible division, printed in its own column or line, or at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. ' +
   FILTER_NAMES +
   INPUT_HELP +
   ' Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.'

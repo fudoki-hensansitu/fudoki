@@ -15,7 +15,7 @@ select r.row_id as detail_id,
     r.depth,
     r.code,
     r.name,
-    nullif(trim(coalesce(nullif(regexp_extract(r.name, '【([^】]+)】[^【】]*$', 1), ''),
+    nullif(trim(coalesce(r.department, nullif(regexp_extract(r.name, '【([^】]+)】[^【】]*$', 1), ''),
         nullif(regexp_extract(r.name, '\[([^\[\]0-9０-９]*(課|部|局|室|所|係|センター|委員会|館))\]\s*$', 1), ''),
         case when list_bool_and(list_transform(r.paren_parts, lambda p: length(p) >= 3
                 and regexp_matches(p, '(課|部|局|室|所|係|担当|センター|委員会|館)(〔[^〔〕]+〕)?$')
