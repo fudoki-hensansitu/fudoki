@@ -12,7 +12,6 @@ def attach(previous, label, money, label_text: str) -> bool:
         return False
     shown = label_text.replace(' ', '').replace('\u3000', '')
     if (found := CODED.match(shown)) is not None and previous.code is None:
-        previous.code = found.group(1)
         department = found.group(2)
     elif (found := BARE.match(shown)) is not None and previous.code is not None and previous.amounts \
             and not previous.name.endswith('】'):
