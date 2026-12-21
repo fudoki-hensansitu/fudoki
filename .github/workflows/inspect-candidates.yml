@@ -29,7 +29,8 @@ jobs:
           bun run --cwd pipeline ingestion:refresh --remote --dry-run --all --output "$RUNNER_TEMP/refresh/report.json" \
             --manifest $j/132080/2023/initial/expenditure.json --manifest $j/132080/2024/initial/expenditure.json \
             --manifest $j/132080/2025/initial/expenditure.json --manifest $j/132080/2026/initial/expenditure.json \
-            --manifest $j/131024/2024/initial/expenditure.json || true
+            --manifest $j/132080/2023/settlement/expenditure.json --manifest $j/132080/2024/settlement/expenditure.json \
+            --manifest $j/131024/2024/initial/expenditure.json --manifest $j/131211/2024/settlement/expenditure.json || true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: |
