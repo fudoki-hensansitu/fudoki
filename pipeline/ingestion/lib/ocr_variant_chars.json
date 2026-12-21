@@ -223,6 +223,96 @@
       "observed_char": "收",
       "corrected_char": "収",
       "reason": "貸付金元利収入・受託収入などの収。日本の科目名では 收 を正字として使わない（大田区 R5 決算の歳入で Paddle が 收 と読んだ）。"
+    },
+    {
+      "id": "variant-37",
+      "observed_char": "带",
+      "corrected_char": "帯",
+      "reason": "世帯・帯の帯。日本の科目名・事業名では 带 を正字として使わない。"
+    },
+    {
+      "id": "variant-38",
+      "observed_char": "弹",
+      "corrected_char": "弾",
+      "reason": "原子爆弾などの弾。日本の科目名・事業名では 弹 を正字として使わない。"
+    },
+    {
+      "id": "variant-39",
+      "observed_char": "强",
+      "corrected_char": "強",
+      "reason": "強化などの強。日本の科目名・事業名では 强 を正字として使わない。"
+    },
+    {
+      "id": "variant-40",
+      "observed_char": "揭",
+      "corrected_char": "掲",
+      "reason": "掲示・掲載の掲。日本の科目名・事業名では 揭 を正字として使わない。"
+    },
+    {
+      "id": "variant-41",
+      "observed_char": "剂",
+      "corrected_char": "剤",
+      "reason": "薬剤師などの剤。日本の科目名・事業名では 剂 を正字として使わない。"
+    },
+    {
+      "id": "variant-42",
+      "observed_char": "劳",
+      "corrected_char": "労",
+      "reason": "労働などの労。日本の科目名・事業名では 劳 を正字として使わない。"
+    },
+    {
+      "id": "variant-43",
+      "observed_char": "协",
+      "corrected_char": "協",
+      "reason": "協議・協会の協。日本の科目名・事業名では 协 を正字として使わない。"
+    },
+    {
+      "id": "variant-44",
+      "observed_char": "歲",
+      "corrected_char": "歳",
+      "reason": "歳児・歳以上の歳。日本の科目名・事業名では 歲 を正字として使わない。"
+    },
+    {
+      "id": "variant-45",
+      "observed_char": "测",
+      "corrected_char": "測",
+      "reason": "測量の測。日本の科目名・事業名では 测 を正字として使わない。"
+    },
+    {
+      "id": "variant-46",
+      "observed_char": "级",
+      "corrected_char": "級",
+      "reason": "等級・級の級。日本の科目名・事業名では 级 を正字として使わない。"
+    },
+    {
+      "id": "variant-47",
+      "observed_char": "营",
+      "corrected_char": "営",
+      "reason": "運営・経営の営。日本の科目名・事業名では 营 を正字として使わない。"
+    },
+    {
+      "id": "variant-48",
+      "observed_char": "压",
+      "corrected_char": "圧",
+      "reason": "血圧・圧の圧。日本の科目名・事業名では 压 を正字として使わない。"
+    },
+    {
+      "id": "variant-49",
+      "observed_char": "赁",
+      "corrected_char": "賃",
+      "reason": "家賃・賃金の賃。日本の科目名・事業名では 赁 を正字として使わない。"
+    },
+    {
+      "id": "variant-50",
+      "observed_char": "负",
+      "corrected_char": "負",
+      "reason": "負担金の負。日本の科目名・事業名では 负 を正字として使わない。"
+    },
+    {
+      "id": "variant-51",
+      "observed_char": "赔",
+      "corrected_char": "賠",
+      "reason": "賠償金の賠。日本の科目名・事業名では 赔 を正字として使わない。"
     }
   ]
 }

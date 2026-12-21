@@ -45,12 +45,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -76,13 +70,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         },
         "dropped_readings": [
@@ -91,14 +110,16 @@
             "page": 69,
             "observation_id": "p69:ink-10:a10:result0:r0",
             "observed": "600,77517社会を明るくする運動経費（総務部）",
-            "reason": "墨の読み直しが委託料の金額600,775と説明の行を1語に読み、欄の罫線で切るときに金額を60,077と切った。この読みは使わず、金額をその数字の位置で読む（説明の欄は取り込まない）。"
+            "reason": "墨の読み直しが委託料の金額600,775と説明の行「17 社会を明るくする運動経費（総務部）」を1語に読んだ。この読みは使わず、頁の読みの金額と説明の行に戻す。",
+            "restores": true
           },
           {
             "id": "p119-ink-reread",
             "page": 119,
             "observation_id": "p119:ink-17:a17:result0:r2",
             "observed": "4,9981 原子爆弹被爆者見舞金支給（福祉部）",
-            "reason": "墨の読み直しが報酬の金額4,998と説明の行を1語に読み、欄の罫線で切るときに金額を499と切った。この読みは使わず、金額をその数字の位置で読む（説明の欄は取り込まない）。"
+            "reason": "墨の読み直しが報酬の金額4,998と説明の行「1 原子爆弾被爆者見舞金支給（福祉部）」を1語に読んだ。この読みは使わず、頁の読みの金額と説明の行に戻す。",
+            "restores": true
           },
           {
             "id": "p118-rule-ink",
@@ -113,6 +134,27 @@
             "observation_id": "p119:digit-2:r0",
             "observed": "1",
             "reason": "節の欄の罫線の脇の墨を「1」と読んだ。印字は無く、名前の無い節ができるので、この読みは使わない。"
+          },
+          {
+            "id": "p167-ink24",
+            "page": 167,
+            "observation_id": "p167:ink-24:a24:result0:r0",
+            "observed": "違反看板、不法広",
+            "reason": "墨の読み直しが説明の欄の「4 違反看板、不法広告物除去事業（都市基盤整備部）」の前半だけを重ねて読んだ。同じ行を読んだ別の読み直しを使う。"
+          },
+          {
+            "id": "p167-ink25",
+            "page": 167,
+            "observation_id": "p167:ink-25:a25:result0:r0",
+            "observed": "基盤整備部",
+            "reason": "墨の読み直しが説明の欄の「4 違反看板、不法広告物除去事業（都市基盤整備部）」の後半だけを重ねて読んだ。同じ行を読んだ別の読み直しを使う。"
+          },
+          {
+            "id": "p167-ink29",
+            "page": 167,
+            "observation_id": "p167:ink-29:a29:result0:r0",
+            "observed": "(都市基",
+            "reason": "墨の読み直しが説明の欄の「5 道路橋梁管理事務費（都市基盤整備部）」の途中だけを重ねて読んだ。同じ行を読んだ別の読み直しを使う。"
           }
         ],
         "amount_corrections": [
@@ -125,34 +167,213 @@
             "reason": "原典の画像で、頁167の道路橋梁総務費の報償費は5と印字されている。Paddle は5のあとの罫線の墨をOと読んだ。"
           }
         ],
-        "amount_readings": [
+        "code_readings": [
           {
-            "id": "p69-ink-reread",
-            "page": 69,
-            "boxes": [
-              [
-                169.2,
-                141.1,
-                206.6,
-                152.8
-              ]
+            "id": "p85-heiwa-no-mori",
+            "page": 85,
+            "box": [
+              218.5,
+              212.5,
+              224.5,
+              221.0
             ],
-            "amount": "600,775",
-            "reason": "原典の画像で、頁69の一般管理費の委託料は600,775と印字されている。墨の読み直しを使わないので、数字の位置で読む。"
+            "code": "2",
+            "reason": "原典の画像で、頁85の説明の欄に「2 平和の森会館管理運営費（地域力推進部） 35,821」と印字されている。墨の読み直しが番号の「2」を読まなかった。"
+          }
+        ],
+        "name_corrections": [
+          {
+            "id": "p89-kumin-katsudo",
+            "page": 89,
+            "observation_id": "p89:full-page:a0:result0:r20",
+            "observed_name": "7区民活動の育成と基盤づくり)(地域力推進部)",
+            "corrected_name": "7区民活動の育成と基盤づくり(地域力推進部)",
+            "reason": "原典の画像で、頁89の説明の欄に「7区民活動の育成と基盤づくり(地域力推進部)」と印字されている。OCR が「り」のあとに無い「)」を読んだ。"
           },
           {
-            "id": "p119-ink-reread",
-            "page": 119,
-            "boxes": [
-              [
-                180.0,
-                183.1,
-                209.0,
-                196.1
-              ]
-            ],
-            "amount": "4,998",
-            "reason": "原典の画像で、頁119の障害福祉総務費の報酬は4,998と印字されている。墨の読み直しを使わないので、数字の位置で読む。"
+            "id": "p145-kakaritsuke",
+            "page": 145,
+            "observation_id": "p145:full-page:a0:result0:r125",
+            "observed_name": "15かかり)つけ薬局定着促進等補助事業（健康政策部)",
+            "corrected_name": "15かかりつけ薬局定着促進等補助事業（健康政策部)",
+            "reason": "原典の画像で、頁145の説明の欄に「15かかりつけ薬局定着促進等補助事業（健康政策部)」と印字されている。OCR が「り」のあとに無い「)」を読んだ。"
+          },
+          {
+            "id": "p163-escalator",
+            "page": 163,
+            "observation_id": "p163:full-page:a0:result0:r18",
+            "observed_name": "2鉄道駅工スカレータ一維持管理（都市基盤整備部）",
+            "corrected_name": "2鉄道駅エスカレーター維持管理（都市基盤整備部）",
+            "reason": "原典の画像で、頁163の説明の欄に「2鉄道駅エスカレーター維持管理（都市基盤整備部）」と印字されている。OCR が「エ」を「工」、長音「ー」を「一」と読んだ。"
+          },
+          {
+            "id": "p167-ihan-kanban",
+            "page": 167,
+            "observation_id": "p167:ink-26:a26:result0:r0",
+            "observed_name": "違反看板、不法広告物除去事業（都市基",
+            "corrected_name": "違反看板、不法広告物除去事業（都市基盤整備部）",
+            "reason": "原典の画像で、頁167の説明の欄に「違反看板、不法広告物除去事業（都市基盤整備部）」と印字されている。墨の読み直しが行の途中で切れた。"
+          },
+          {
+            "id": "p169-kyoryo-taishin",
+            "page": 169,
+            "observation_id": "p169:full-page:a0:result0:r70",
+            "observed_name": "1橋梁の耐震整備（",
+            "corrected_name": "1橋梁の耐震整備",
+            "reason": "原典の画像で、頁169の説明の欄に「1橋梁の耐震整備」と印字されている。OCR が名前と所管の括弧を重ねて読み、開き括弧を二度読んだ。所管の「(都市基盤整備部)」は隣の読みにある。"
+          },
+          {
+            "id": "p69-y241-name",
+            "page": 69,
+            "observed_name": "情報公開・情報セキュリテイ対策事務(総務部)",
+            "corrected_name": "情報公開・情報セキュリティ対策事務(総務部)",
+            "reason": "原典の画像で、頁69に「情報公開・情報セキュリティ対策事務(総務部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 241.4,
+            "code": "21"
+          },
+          {
+            "id": "p71-y461-name",
+            "page": 71,
+            "observed_name": "谷・羽田地域庁舎(福祉部)",
+            "corrected_name": "糀谷・羽田地域庁舎(福祉部)",
+            "reason": "原典の画像で、頁71に「糀谷・羽田地域庁舎(福祉部)」と印字されている。OCR が「糀」を読まなかった。",
+            "y": 461.1,
+            "code": "5"
+          },
+          {
+            "id": "p89-y422-name",
+            "page": 89,
+            "observed_name": "ライフコミュニテイ西馬込管理運営費(地域力推進部)",
+            "corrected_name": "ライフコミュニティ西馬込管理運営費(地域力推進部)",
+            "reason": "原典の画像で、頁89に「ライフコミュニティ西馬込管理運営費(地域力推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 421.6,
+            "code": "3"
+          },
+          {
+            "id": "p89-y612-name",
+            "page": 89,
+            "observed_name": "コミュニテイセンター羽田旭管理運営費(地域力推進部)",
+            "corrected_name": "コミュニティセンター羽田旭管理運営費(地域力推進部)",
+            "reason": "原典の画像で、頁89に「コミュニティセンター羽田旭管理運営費(地域力推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 611.6,
+            "code": "12"
+          },
+          {
+            "id": "p92-y506-name",
+            "page": 92,
+            "observed_name": "スポーツ振興費M240Vm",
+            "corrected_name": "スポーツ振興費",
+            "reason": "原典の画像で、頁92に「スポーツ振興費」と印字されている。OCR が目の名前の後ろの罫の墨を文字「M240Vm」と読んだ。",
+            "y": 505.9,
+            "code": "2"
+          },
+          {
+            "id": "p95-y223-name",
+            "page": 95,
+            "observed_name": "OTAウオーキング",
+            "corrected_name": "OTAウォーキング",
+            "reason": "原典の画像で、頁95に「OTAウォーキング」と印字されている。OCR が小さい「ォ」を大きい「オ」と読んだ。",
+            "y": 223.4,
+            "code": "1"
+          },
+          {
+            "id": "p99-y142-name",
+            "page": 99,
+            "observed_name": "大田区民示一ル等施設管理",
+            "corrected_name": "大田区民ホール等施設管理",
+            "reason": "原典の画像で、頁99に「大田区民ホール等施設管理」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 142.1,
+            "code": "1"
+          },
+          {
+            "id": "p121-y622-name",
+            "page": 121,
+            "observed_name": "福祉タクー及び自動車燃料費助成",
+            "corrected_name": "福祉タクシー及び自動車燃料費助成",
+            "reason": "原典の画像で、頁121に「福祉タクシー及び自動車燃料費助成」と印字されている。OCR が「シ」を読まなかった。",
+            "y": 621.8,
+            "code": "1"
+          },
+          {
+            "id": "p121-y642-name",
+            "page": 121,
+            "observed_name": "重度身体障害者等救急代理通報ステム事業(福祉部)",
+            "corrected_name": "重度身体障害者等救急代理通報システム事業(福祉部)",
+            "reason": "原典の画像で、頁121に「重度身体障害者等救急代理通報システム事業(福祉部)」と印字されている。OCR が「シ」を読まなかった。",
+            "y": 642.0,
+            "code": "11"
+          },
+          {
+            "id": "p127-y539-name",
+            "page": 127,
+            "observed_name": "後期高齢者医療特別会計~の繰出金(区民部)",
+            "corrected_name": "後期高齢者医療特別会計への繰出金(区民部)",
+            "reason": "原典の画像で、頁127に「後期高齢者医療特別会計への繰出金(区民部)」と印字されている。OCR が「へ」を「~」と読んだ。",
+            "y": 539.0,
+            "code": "11"
+          },
+          {
+            "id": "p129-y636-name",
+            "page": 129,
+            "observed_name": "特別養護老人示一ム入所事務(福祉部)",
+            "corrected_name": "特別養護老人ホーム入所事務(福祉部)",
+            "reason": "原典の画像で、頁129に「特別養護老人ホーム入所事務(福祉部)」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 636.1,
+            "code": "14"
+          },
+          {
+            "id": "p131-y140-name",
+            "page": 131,
+            "observed_name": "介護保険サービス利用者負担額怪減事業",
+            "corrected_name": "介護保険サービス利用者負担額軽減事業",
+            "reason": "原典の画像で、頁131に「介護保険サービス利用者負担額軽減事業」と印字されている。OCR が「軽」を「怪」と読んだ。",
+            "y": 140.1,
+            "code": "2"
+          },
+          {
+            "id": "p131-y481-name",
+            "page": 131,
+            "observed_name": "特別養護老人示一ム等保健医療協力委託(福祉部)",
+            "corrected_name": "特別養護老人ホーム等保健医療協力委託(福祉部)",
+            "reason": "原典の画像で、頁131に「特別養護老人ホーム等保健医療協力委託(福祉部)」と印字されている。OCR が「ホー」を「示一」と読んだ。",
+            "y": 481.1,
+            "code": "2"
+          },
+          {
+            "id": "p141-y272-name",
+            "page": 141,
+            "observed_name": "東谷保育園の改築",
+            "corrected_name": "東糀谷保育園の改築",
+            "reason": "原典の画像で、頁141に「東糀谷保育園の改築」と印字されている。OCR が「糀」を読まなかった。",
+            "y": 272.2,
+            "code": "1"
+          },
+          {
+            "id": "p181-y389-name",
+            "page": 181,
+            "observed_name": "コミュニテイバスの運行支援事業(まちづくり推進部)",
+            "corrected_name": "コミュニティバスの運行支援事業(まちづくり推進部)",
+            "reason": "原典の画像で、頁181に「コミュニティバスの運行支援事業(まちづくり推進部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 389.3,
+            "code": "16"
+          },
+          {
+            "id": "p203-y370-name",
+            "page": 203,
+            "observed_name": "コミュニテイ・スクールの設置(教育総務部)",
+            "corrected_name": "コミュニティ・スクールの設置(教育総務部)",
+            "reason": "原典の画像で、頁203に「コミュニティ・スクールの設置(教育総務部)」と印字されている。OCR が小さい「ィ」を大きい「イ」と読んだ。",
+            "y": 369.6,
+            "code": "16"
+          },
+          {
+            "id": "p207-y512-name",
+            "page": 207,
+            "observed_name": "私立幼稚園等保護者負担怪減事業(教育総務部)",
+            "corrected_name": "私立幼稚園等保護者負担軽減事業(教育総務部)",
+            "reason": "原典の画像で、頁207に「私立幼稚園等保護者負担軽減事業(教育総務部)」と印字されている。OCR が「軽」を「怪」と読んだ。",
+            "y": 511.7,
+            "code": "3"
           }
         ]
       },
@@ -662,12 +883,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -693,13 +908,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         }
       },
@@ -849,12 +1089,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -880,13 +1114,38 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
         }
       },
@@ -986,12 +1245,6 @@
                     "kind": "財源内訳",
                     "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類（国庫支出金・都支出金など）と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
                   }
-                },
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明の欄は今回取り込まない。事業・施策の行と括弧の小計、・の内訳、円で印字する月額などの積算が1つの欄に並び、事業の木をまだ組めないため。目の和は節の金額で確かめる。"
-                  }
                 }
               },
               "rules": {
@@ -1017,15 +1270,60 @@
                 "quirks": {
                   "amounts_beside_names": true
                 }
+              },
+              "説明": {
+                "pattern": "shape",
+                "quirks": {
+                  "wrapped_names_over_pages": true,
+                  "wrapped_line_overlap": 0.3,
+                  "indented_counts": 12,
+                  "bracket_tails": true
+                },
+                "options": {
+                  "amount_brackets": true,
+                  "bare_amounts": true,
+                  "yen_marked": true,
+                  "yen_notes": true,
+                  "wrap": "amount_on_last_line",
+                  "name_start_slack": 10,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2,
+                    "・": 3,
+                    "•": 3,
+                    ":": 3
+                  }
+                }
               }
             }
           },
           "quirks": {
             "specks": true,
             "revision_history": true,
-            "rule_ink": true
+            "rule_ink": true,
+            "katakana_misreads": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p22-y202-name",
+            "page": 22,
+            "observed_name": "介護予防。生活支援サービス事業費",
+            "corrected_name": "介護予防・生活支援サービス事業費",
+            "reason": "原典の画像で、頁22に「介護予防・生活支援サービス事業費」と印字されている。OCR が中黒「・」を「。」と読んだ。",
+            "y": 201.6,
+            "code": "1"
+          },
+          {
+            "id": "p33-y199-name",
+            "page": 33,
+            "observed_name": "償還金、利及び割引字料",
+            "corrected_name": "償還金、利子及び割引料",
+            "reason": "原典の画像で、頁33に「償還金、利子及び割引料」と印字されている。OCR が「子」を「字」と読み、別の位置に置いた。",
+            "y": 199.1,
+            "code": "22"
+          }
+        ]
       },
       "ocr_inputs": [
         {
