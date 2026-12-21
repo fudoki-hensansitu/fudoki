@@ -93,7 +93,7 @@ models:
           to: ref('fiscal_origin')
           field: origin_id
 - name: expenditure_detail
-  description: 歳出の内訳の表。科目の下の印字（事業・節・その他の分け方の枝）。同じ科目・同じ breakdown の depth = 1 の行を足すと科目の額になる。分け方・深さを混ぜて足さない。根の値・所属する款・項・目・子の有無は持たない。
+  description: 歳出の内訳の表。科目の下の印字（事業・節・その他）。同じ科目・同じ breakdown の depth = 1 の行を足すと科目の額になる。種類・深さを混ぜて足さない。根の値・所属する款・項・目・子の有無は持たない。
   config:
     meta: {d1: {primary_key: detail_id}}
   columns:
@@ -135,7 +135,7 @@ models:
           field: expenditure_id
   - name: breakdown
     data_type: varchar
-    description: 風土記の判断。枝の分け方。project（事業）・setsu（節）・other（その他）。枝の根の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、子孫へ継ぐ。同じ科目・同じ分け方の depth = 1 の和が科目の額。分け方を混ぜて足さない。
+    description: 風土記の判断。行の種類。project（事業）・setsu（節）・other（その他）。行の見出しに出典ごとの宣言（seed fiscal_detail_breakdown）を当て、宣言の無い見出しは親の種類を継ぐ。見出しが「節」の欄は既定で setsu。同じ科目・同じ種類の depth = 1 の和が科目の額。種類を混ぜて足さない。
     data_tests:
     - not_null
     - accepted_values:
@@ -171,7 +171,7 @@ models:
     description: 資料区分の金額（円）。決算（根の document_kind = settlement）は支出済額、当初予算（initial）は当初予算額。出典の金額を円換算し、見出しの対応を適用する。立川の繰越内訳は支出済額＋本年度支出額。当初予算 CSV の親は子の和の集計で印字ではない。印字がない段は NULL。 金額を欠く行があると depth = 1 の和は科目の額と閉じない。
   - name: expenditure_setsu_id
     data_type: varchar
-    description: 節の軸のノードの法定の節の ID（setsu-master の expenditure_setsu_id。年度に合う定義を選ぶ）。節以外の軸は NULL。備考・事業説明の中の節の見出しは軸が違うため今回の範囲外とした。
+    description: 種類が setsu の行の法定の節の ID（setsu-master の expenditure_setsu_id。年度に合う定義を選ぶ）。ほかの種類は NULL。備考・事業説明の中の節の見出しは軸が違うため今回の範囲外とした。
     data_tests:
     - relationships:
         arguments:

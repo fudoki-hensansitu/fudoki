@@ -17,7 +17,7 @@ with recursive business as (
         select line_id, min(origin_id) as origin_id, min(source_page) as source_page, min(source_y0) as source_y0, min(source_line) as source_line
         from {{ ref('expenditure_location') }} group by line_id
     ) l on l.line_id = d.detail_id
-    where d.breakdown = 'project' and '節' not in (d.source_heading, d.node_kind) and e.amendment_number is null
+    where d.breakdown = 'project' and e.amendment_number is null
 ),
 labeled as (
     select *, name || case when ordinal > 1 then '#' || ordinal else '' end as label from business

@@ -14,7 +14,7 @@ select r.row_id as detail_id,
     nullif(trim(coalesce(nullif(regexp_extract(r.name, '【([^】]+)】[^【】]*$', 1), ''),
         regexp_extract(r.name, '\[([^\[\]0-9０-９]*(課|部|局|室|所|係|センター|委員会|館))\]\s*$', 1))), '') as department,
     r.amount_yen,
-    r.expenditure_setsu_id,
+    case when r.breakdown = '節' then r.expenditure_setsu_id end as expenditure_setsu_id,
     r.is_interfund_transfer,
     r.interfund_transfer_to,
     r.origin_id

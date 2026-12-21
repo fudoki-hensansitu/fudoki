@@ -27,4 +27,4 @@ export const DetailBreakdown = z
     z.strictObject({ kind: z.literal('project') }),
     z.strictObject({ kind: z.literal('other') }),
   ])
-  .meta({ id: 'DetailBreakdown', description: '内訳の分け方（風土記の判断）。setsu 節・project 事業・other その他。分け方の違う内訳を足さない。' })
+  .meta({ id: 'DetailBreakdown', description: '内訳の行の種類（風土記の判断）。setsu 節・project 事業・other その他。事業の下の節は setsu。科目の直下（depth = 1）の同じ種類の行だけを足す。' })
