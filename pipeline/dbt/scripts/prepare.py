@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -57,6 +58,14 @@ def input_path(document: dict, table: dict, kind: str, candidate: Path | None,
     path = root / f'{table["table_id"]}-{kind}.parquet'
     verify(path, reference)
     return path
+
+
+DIRECT = os.environ.get('MEASURE_DIRECT') == '1'
+
+
+def load_table(con, name, path):
+    kind = 'view' if DIRECT else 'table'
+    con.execute(f"create or replace {kind} ingestion.{identifier(name)} as select * from read_parquet('{path}')")
 
 
 UNIT_YEN = {'円': 1, '千円': 1000}
@@ -190,6 +199,10 @@ def only_jurisdictions(declarations: list[dict], jurisdictions: set[str]) -> lis
     return declarations
 
 
+def inconsistent(document, table):
+    return bool(declared_for(document, table['table_id']))
+
+
 def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = False,
             jurisdictions: set[str] | None = None) -> dict:
     declarations = fiscal_inputs.declarations()
@@ -207,6 +220,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
     csv_sources = [s for s in declarations if s['name'] == 'fiscal_csv']
     sources = pdf_sources[0]
     documents, origins, tables, csv_tables, inconsistencies = {}, {}, [], [], []
+    paths, copying, began = {}, 0.0, time.time()
     warehouse.parent.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(warehouse)) as con:
         con.begin()
@@ -231,7 +245,14 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             kind = spec['kind']
             path = input_path(document, table, kind, candidate, remote=remote)
             inspect(con, path, table[kind], kind)
-            con.execute(f'create or replace table ingestion.{identifier(declared["name"])} as select * from read_parquet(?)', [str(path)])
+            started = time.time()
+            if DIRECT:
+                paths.setdefault(declared['name'].removesuffix('_' + kind), {})[kind] = str(path)
+                if inconsistent(document, table):
+                    load_table(con, declared['name'], path)
+            else:
+                load_table(con, declared['name'], path)
+            copying += time.time() - started
             if kind == 'nodes':
                 source_key = manifest.object_key(document, table['table_id']).removesuffix('.parquet')
                 for entry in declared_for(document, table['table_id']):
@@ -259,7 +280,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                 origin_id = track_origin(origins, target, spec['direction'], original, document)
                 path = input_path(document, table, 'csv', candidate, remote=remote)
                 inspect(con, path, table, 'csv', spec['amount_column'])
-                con.execute(f'create or replace table ingestion.{identifier(declared["name"])} as select * from read_parquet(?)', [str(path)])
+                load_table(con, declared['name'], path)
                 columns = {row[0] for row in con.execute(f'describe ingestion.{identifier(declared["name"])}').fetchall()}
                 account_column = next((c for c in ('01会計', '会計名称') if c in columns), None)
                 if account_column is None:
@@ -277,6 +298,11 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                                    spec['amount_column'], spec['amount_unit']))
         con.execute('create or replace table ingestion.tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, account_name varchar, division varchar, origin_id varchar, notes varchar, nodes_row_count bigint, amounts_row_count bigint)')
         con.executemany('insert into ingestion.tables values (?,?,?,?,?,?,?,?,?,?,?,?,?)', tables)
+        con.execute('create or replace table ingestion.paths (relation_prefix varchar, nodes varchar, amounts varchar)')
+        if paths:
+            con.executemany('insert into ingestion.paths values (?,?,?)', [(k, v['nodes'], v['amounts']) for k, v in paths.items()])
+        print('MEASURE_PREPARE fiscal', round(time.time() - began), 's, copying', round(copying), 's', file=sys.stderr)
+        began = time.time()
         con.execute('create or replace table ingestion.csv_tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, origin_id varchar, row_count bigint, amount_column varchar, amount_unit varchar)')
         if csv_tables:
             con.executemany('insert into ingestion.csv_tables values (?,?,?,?,?,?,?,?,?,?,?)', csv_tables)
@@ -293,6 +319,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         con.executemany('insert into ingestion.jurisdiction values (?,?,?,?)', registry)
         project_tables = project.load(remote=remote, jurisdictions=jurisdictions or None)
         project.write(con, project_tables)
+        print('MEASURE_PREPARE evaluation', round(time.time() - began), 's', file=sys.stderr)
         used = {root / 'manifest.json' for document in documents.values()
                 if (root := candidate_root(candidate, document['target'], document['direction'])) is not None}
         if provided - used:

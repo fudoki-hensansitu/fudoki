@@ -7,12 +7,27 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3]
-        limit: [12GB]
+        include:
+          - {name: copy-full, direct: 0, batch: 0, limit: 12GB, run: 4}
+          - {name: copy-full, direct: 0, batch: 0, limit: 4GB, run: 1}
+          - {name: direct-full, direct: 1, batch: 0, limit: 12GB, run: 1}
+          - {name: direct-full, direct: 1, batch: 0, limit: 12GB, run: 2}
+          - {name: direct-full, direct: 1, batch: 0, limit: 12GB, run: 3}
+          - {name: direct-full, direct: 1, batch: 0, limit: 4GB, run: 1}
+          - {name: copy-batch8, direct: 0, batch: 1300, limit: 12GB, run: 1}
+          - {name: copy-batch8, direct: 0, batch: 1300, limit: 4GB, run: 1}
+          - {name: copy-batch8, direct: 0, batch: 1300, limit: 4GB, run: 2}
+          - {name: copy-batch8, direct: 0, batch: 1300, limit: 4GB, run: 3}
+          - {name: direct-batch8, direct: 1, batch: 1300, limit: 4GB, run: 1}
+          - {name: direct-batch8, direct: 1, batch: 1300, limit: 4GB, run: 2}
+          - {name: direct-batch8, direct: 1, batch: 1300, limit: 4GB, run: 3}
+          - {name: copy-each, direct: 0, batch: 1, limit: 4GB, run: 1}
+          - {name: direct-each, direct: 1, batch: 1, limit: 4GB, run: 1}
+    name: ${{ matrix.name }} ${{ matrix.limit }} ${{ matrix.run }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +51,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           FUDOKI_DUCKDB_MEMORY_LIMIT: ${{ matrix.limit }}
+          MEASURE_DIRECT: ${{ matrix.direct }}
+          MEASURE_BATCH: ${{ matrix.batch }}
       - run: |
           df -h /
           uv run python .github/measure/digest.py $(ls pipeline/.build/batches/*.duckdb 2>/dev/null || echo pipeline/.build/warehouse.duckdb)
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/d1-snapshot
+          key: d1-snapshot-${{ github.run_id }}
+          restore-keys: d1-snapshot-
+      - run: uv run python .github/measure/diff.py "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb" $(ls pipeline/.build/batches/*.duckdb 2>/dev/null || echo pipeline/.build/warehouse.duckdb)

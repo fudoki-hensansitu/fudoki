@@ -186,6 +186,31 @@ def run(*command: str) -> None:
     subprocess.run(command, cwd=ROOT / 'pipeline', check=True)
 
 
+def measure_batches(size: int) -> None:
+    import collections
+    import math
+    import shutil
+    import time
+    spec = importlib.util.spec_from_file_location('fiscal_inputs', PIPELINE / 'dbt/scripts/fiscal_inputs.py')
+    fiscal_inputs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fiscal_inputs)
+    weight = collections.Counter(e['meta']['jurisdiction'] for e in fiscal_inputs.collect())
+    batches = [[0, []] for _ in range(len(weight) if size == 1 else math.ceil(sum(weight.values()) / size))]
+    for code, n in sorted(weight.items(), key=lambda x: (-x[1], x[0])):
+        light = min(batches, key=lambda b: b[0])
+        light[0] += n
+        light[1].append(code)
+    out = PIPELINE / '.build/batches'
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    for i, (n, codes) in enumerate(batches):
+        started = time.time()
+        run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote',
+            *[a for c in sorted(codes) for a in ('--jurisdiction', c)])
+        shutil.move(PIPELINE / '.build/warehouse.duckdb', out / f'{i:02}.duckdb')
+        print('MEASURE_BATCH', i, 'jurisdictions', len(codes), 'relations', n, 'seconds', round(time.time() - started), flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     target = parser.add_mutually_exclusive_group()
@@ -218,6 +243,8 @@ def main() -> None:
         return
     if found['mode'] == 'none':
         return
+    if size := int(__import__('os').environ.get('MEASURE_BATCH', '0')):
+        return measure_batches(size)
     scoped = [a for code in found['jurisdictions'] for a in ('--jurisdiction', code)] if found['mode'] == 'jurisdictions' else []
     dirty = bool(git('status', '--porcelain', '--', *RELATIONS).strip())
     try:
