@@ -708,7 +708,19 @@
             "titles_on_one_line": true,
             "codes_across_level_rules": 5
           }
-        }
+        },
+        "parent_corrections": [
+          {
+            "id": "p10-sale-kou",
+            "page": 10,
+            "code": "10",
+            "name": "財産売払収入",
+            "parent_page": 10,
+            "parent_code": "5",
+            "parent_name": "財産収入",
+            "reason": "物理10頁、款5 財産収入の項「10 財産売払収入」は2桁の番号が款の欄の罫まで掛かり、目の段に読まれた。原典の描画で項の欄（番号の右端が項の「5」と同じ位置）と確かめ、款5 の項に置く。下の目「5 不動産売払収入」はこの項の目になる。"
+          }
+        ]
       },
       "expected_tables": [
         {
