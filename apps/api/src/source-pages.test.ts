@@ -71,6 +71,7 @@ const PRIVATE_READERS: Record<string, string[]> = {
   source_page_text: ['source-pages.ts'],
   control: ['shared/repository/serving.ts'],
   sync_state: [],
+  api_usage_daily: ['free-tier.ts'],
 }
 
 test('出さない表を読むのは決めたモジュールだけで、表の全部をなめるコードも無い', () => {

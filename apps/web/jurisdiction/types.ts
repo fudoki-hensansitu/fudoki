@@ -1,3 +1,4 @@
+import type { RevenueCategory } from '@fudoki/fiscal/codes'
 import type { Vision } from './visions'
 
 export interface Line {
@@ -122,7 +123,7 @@ export interface PageData {
   revenue?: RevenueDoc[]
 }
 
-export type RevenueCategory = 'まちの税' | '国・都道府県から配られるお金' | '国・都道府県の支出金' | '借入れ' | 'その他'
+export type { RevenueCategory }
 
 export interface RevenueDoc {
   year: number

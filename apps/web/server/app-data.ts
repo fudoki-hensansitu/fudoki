@@ -2,7 +2,9 @@ import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
 import { listQuery, type Kan, type YearData, type Snapshot } from '../jurisdiction/app/data'
 import { listKey, readListPage } from '../jurisdiction/app/api'
 import type { Env } from './env'
-import { apiCall, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, cofogCodeOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { pathsIn, type SubjectPath } from './subject-path'
+import { idOf } from '../../../packages/fiscal/names'
 import { loadAccountTotals, shownSettlementYears, type CatalogEntry } from './jurisdiction'
 import { appPageYears, type PageTab } from '../jurisdiction/types'
 import { jurisdictionPath } from '../jurisdiction/path'
@@ -13,10 +15,13 @@ type SubjectBody = WebOpInput<'search_expenditure_subjects'>
 
 type Kind = 'initial' | 'settlement'
 
-type CodedSubject = { kan_code: string | null; kou_code: string | null; moku_code: string | null }
-const codeNumber = (c: string | null) => (c != null && c !== '' && Number.isFinite(Number(c)) ? Number(c) : Number.MAX_SAFE_INTEGER)
-const bySubjectCode = (a: CodedSubject, b: CodedSubject) =>
-  codeNumber(a.kan_code) - codeNumber(b.kan_code) || codeNumber(a.kou_code) - codeNumber(b.kou_code) || codeNumber(a.moku_code) - codeNumber(b.moku_code)
+type TreeSubject = WebOpOutput<'search_expenditure_subjects'>['subjects'][number]
+const codeNumber = (c: string | null | undefined) => (c != null && c !== '' && Number.isFinite(Number(c)) ? Number(c) : Number.MAX_SAFE_INTEGER)
+const bySubjectCode = (paths: Map<string, SubjectPath>) => (a: TreeSubject, b: TreeSubject) => {
+  const x = paths.get(a.name)
+  const y = paths.get(b.name)
+  return codeNumber(x?.kan.code) - codeNumber(y?.kan.code) || codeNumber(x?.kou?.code) - codeNumber(y?.kou?.code) || codeNumber(x?.moku?.code) - codeNumber(y?.moku?.code)
+}
 
 async function all<R extends { next_page_token?: string | null }, T>(page: (token?: string) => Promise<R>, rows: (r: R) => T[]): Promise<{ rows: T[]; last: R | undefined }> {
   const out: T[] = []
@@ -33,7 +38,7 @@ async function all<R extends { next_page_token?: string | null }, T>(page: (toke
 export async function subjectsOf(env: Env, code: string, year: number, kind: Kind) {
   const origins: WebOpOutput<'search_expenditure_subjects'>['origins'] = []
   const { rows } = await all(
-    (token) => apiCall(env)('search_expenditure_subjects', { document_kind: kind, fiscal_year: { min: year, max: year }, where: { jurisdiction_code: { eq: [code] }, account_name: { eq: [ACCOUNT] } }, page_size: 1000, ...(token ? { page_token: token } : {}) } as SubjectBody),
+    (token) => apiCall(env)('search_expenditure_subjects', { parent: `jurisdictions/${code}/expenditures/-`, document_kind: kind, fiscal_year: { min: year, max: year }, where: { account_name: { eq: [ACCOUNT] } }, page_size: 1000, ...(token ? { page_token: token } : {}) } as SubjectBody),
     (r) => {
       origins.push(...r.origins)
       return r.subjects
@@ -59,34 +64,34 @@ export function appYears(entry: Pick<CatalogEntry, 'initialYears' | 'settlementY
   return years.map((year) => ({ year, kind: year > last ? 'initial' : 'settlement' }))
 }
 
-type TreeSubject = CodedSubject & { subject_id: string; parent_subject_id: string | null; level: string; name: string; amount_yen: number | null; is_leaf: boolean; cofog_code?: string | null }
 export function subjectTree(subjects: readonly TreeSubject[]) {
-  const rows = [...subjects].sort(bySubjectCode)
+  const rows = [...subjects].sort(bySubjectCode(pathsIn(subjects)))
   const kan: Kan[] = []
   const fields: Record<string, number> = {}
   const fieldSubjects: Record<string, string[]> = {}
   const looseMoku: YearData['looseMoku'] = []
   const kanById = new Map<string, Kan>()
   const kouById = new Map<string, Kan['kou'][number]>()
-  for (const r of (['款', '項', '目'] as const).flatMap((level) => rows.filter((x) => x.level === level))) {
-    const yen = r.amount_yen ?? 0
-    if (r.is_leaf) (fieldSubjects[fieldOf(r.cofog_code)] ??= []).push(r.subject_id)
-    if (r.level === '款') {
-      const k: Kan = { name: r.name, yen, kou: [] }
+  for (const r of (['kan', 'kou', 'moku'] as const).flatMap((level) => rows.filter((x) => x.level === level))) {
+    const yen = r.amount_yen
+    const cofog = cofogCodeOf(r)
+    if (r.is_leaf) (fieldSubjects[fieldOf(cofog)] ??= []).push(idOf(r.name))
+    if (r.level === 'kan') {
+      const k: Kan = { name: r.display_name, yen, kou: [] }
       kan.push(k)
-      kanById.set(r.subject_id, k)
-    } else if (r.level === '項') {
-      const o = { name: r.name, yen, moku: [] }
-      kanById.get(r.parent_subject_id ?? '')?.kou.push(o)
-      kouById.set(r.subject_id, o)
+      kanById.set(r.name, k)
+    } else if (r.level === 'kou') {
+      const o = { name: r.display_name, yen, moku: [] }
+      kanById.get(r.parent_subject)?.kou.push(o)
+      kouById.set(r.name, o)
       if (r.is_leaf) {
-        const field = fieldOf(r.cofog_code)
+        const field = fieldOf(cofog)
         fields[field] = (fields[field] ?? 0) + yen
       }
-    } else if (r.level === '目') {
-      const field = fieldOf(r.cofog_code)
-      const kou = kouById.get(r.parent_subject_id ?? '')
-      ;(kou?.moku ?? looseMoku).push({ id: r.subject_id, name: r.name, yen, field, cofog: r.cofog_code ?? null })
+    } else if (r.level === 'moku') {
+      const field = fieldOf(cofog)
+      const kou = kouById.get(r.parent_subject)
+      ;(kou?.moku ?? looseMoku).push({ id: idOf(r.name), name: r.display_name, yen, field, cofog })
       fields[field] = (fields[field] ?? 0) + yen
     }
   }
@@ -147,6 +152,6 @@ export async function loadYearSnapshot(env: Env, entry: CatalogEntry, year: numb
 export async function loadFieldSubjects(env: Env, code: string, year: number, kind: Kind): Promise<YearData['fieldSubjects']> {
   const r = await subjectsOf(env, code, year, kind)
   const out: YearData['fieldSubjects'] = {}
-  for (const s of r.rows) if (s.is_leaf) (out[fieldOf(s.cofog_code)] ??= []).push(s.subject_id)
+  for (const s of r.rows) if (s.is_leaf) (out[fieldOf(cofogCodeOf(s))] ??= []).push(idOf(s.name))
   return out
 }

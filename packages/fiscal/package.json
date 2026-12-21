@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./codes": "./codes.ts",
     "./cofog-master": "./cofog-master.ts",
     "./cofog-words": "./cofog-words.ts",
     "./compare": "./compare.ts",
     "./domains": "./domains.ts",
+    "./names": "./names.ts",
     "./setsu-master": "./setsu-master.ts"
   },
   "scripts": {

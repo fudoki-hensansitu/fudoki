@@ -1,11 +1,127 @@
 import { z } from 'zod'
-import { ApiError, DEFAULT_PAGE_SIZE, DocumentKind, Yen } from '../shared/domain'
-import { AMOUNT_PHASE, DETAIL_LEAF, described, ORIGIN_SELECT_LIST, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, selectListOf, toRow, type ColumnSpec, type Row } from '../shared/repository/columns'
-import type { Ctx } from '../shared/repository/db'
-import type { OriginRow } from '../shared/repository/origin'
-import { decodeToken, nextToken } from '../shared/repository/paging'
-import { searchRows, type SearchQuery } from '../shared/repository/search'
-import { Breakdown, COFOG_DIVISIONS, LocationKind } from './domain'
+import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, Yen } from '../shared/domain'
+import { Cofog, DetailBreakdown, InterfundTransfer } from './domain'
+import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, type ColumnSpec } from '../shared/repository/columns'
+import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
+
+export const ExpenditureName = ResourceName('expenditure', '歳出の name。自治体は jurisdictions/ の後ろ')
+export const ExpenditureSubjectName = ResourceName('expenditure_subject', '歳出の科目の name。歳出は親の name')
+export const ExpenditureDetailName = ResourceName('expenditure_detail', '歳出の内訳の name。歳出は親の name')
+
+const root = {
+  fiscal_year: FiscalYear,
+  document_kind: DocumentKind,
+  account_name: z.string().describe('出典の会計名'),
+  account_kind: z.string().describe('自治体をまたいで揃えた会計の種類'),
+}
+
+export const Expenditure = z
+  .strictObject({
+    name: ExpenditureName,
+    ...root,
+    total_yen: Yen.describe('総額。款の金額の和（会計の合計）。'),
+    origins: z.array(FiscalOrigin).describe('この資料・会計の出典'),
+  })
+  .meta({ id: 'Expenditure', description: '歳出。自治体・年度・資料区分・会計ごとの1つ。科目は list_expenditure_subjects で引く。' })
+export type Expenditure = z.infer<typeof Expenditure>
+
+const line = {
+  ...described('expenditure_detail', { node_key: z.string() }),
+  ...described('expenditure_detail', { code: z.string().nullable() }),
+  display_name: described('expenditure_detail', { name: z.string() }).name,
+  is_leaf: z.boolean(),
+  interfund_transfer: InterfundTransfer.nullable().describe('他の会計への繰出しなら値がある。'),
+  origin_id: z.string().describe('印字された出典（Expenditure.origins の origin_id）'),
+  location: Location,
+}
+
+const { is_leaf: _, ...lineWithoutLeaf } = line
+
+const subject = {
+  name: ExpenditureSubjectName,
+  ...lineWithoutLeaf,
+  amount_yen: Yen.describe('資料区分の額。決算は支出済額、当初予算は予算額。'),
+}
+
+const LEAF = '子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。'
+const parent = ExpenditureSubjectName.describe('親の科目の name')
+
+export const ExpenditureSubject = z
+  .discriminatedUnion('level', [
+    z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.boolean().describe(`${LEAF}項の無い款だけが true。`), parent_subject: z.null() }),
+    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject: parent }),
+    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject: parent, cofog: Cofog }),
+  ])
+  .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。name の親が歳出で、自治体・年度・資料区分・会計は歳出が、所属する款・項は parent_subject の科目が持つ。' })
+export type ExpenditureSubject = z.infer<typeof ExpenditureSubject>
+
+const detail = {
+  name: ExpenditureDetailName,
+  subject: ExpenditureSubjectName.describe('内訳が載る科目の name'),
+  ...line,
+  breakdown: DetailBreakdown,
+  ...described('expenditure_detail', { source_heading: z.string(), node_kind: z.string(), department: z.string().nullable() }),
+  amount_yen: Yen.nullable().describe('資料区分の額。金額が印字されていなければ null。'),
+  is_leaf: z.boolean().describe('子の内訳を持たないか'),
+}
+
+export const ExpenditureDetail = exclusiveUnion(
+  'ExpenditureDetail',
+  [
+    z.strictObject({
+      depth: IntLiteral(1).describe('内訳の深さ。1 が科目の直下。'),
+      ...detail,
+      parent_detail: z.null(),
+      is_subject_remainder: z.boolean().describe('子の科目を持つ科目の直下で、子の科目と並んで科目の額の一部になる枝か。'),
+    }),
+    z.strictObject({ depth: z.int().min(2).describe('内訳の深さ。2 以上は内訳の内訳。'), ...detail, parent_detail: ExpenditureDetailName.describe('親の内訳の name') }),
+  ],
+  '歳出の内訳（科目の下の事業・節など）。depth が 1 なら科目の直下。同じ科目・同じ分け方の depth 1 の和が科目の額。name の親が歳出で、款・項・目は subject の科目から辿る。'
+)
+export type ExpenditureDetail = z.infer<typeof ExpenditureDetail>
+
+export const toExpenditure = ({ expenditure_id, jurisdiction_code, ...r }: RootRow): Expenditure =>
+  ({ name: nameOf('expenditure', String(jurisdiction_code), String(expenditure_id)), ...r }) as unknown as Expenditure
+
+const jeOf = (r: LocatedRow) => [r.jurisdiction_code as string, r.expenditure_id as string] as const
+
+const lineOf = (r: LocatedRow) => ({
+  node_key: r.node_key,
+  code: r.code,
+  display_name: r.display_name,
+  amount_yen: r.amount_yen,
+  is_leaf: r.is_leaf,
+  interfund_transfer: r.is_interfund_transfer ? { to: r.interfund_transfer_to } : null,
+  origin_id: r.origin_id,
+  location: r.location,
+})
+
+export function toSubject(r: LocatedRow): ExpenditureSubject {
+  const [j, e] = jeOf(r)
+  const base = { name: nameOf('expenditure_subject', j, e, r.subject_id as string), ...lineOf(r) }
+  const parent_subject = nameOrNull('expenditure_subject', j, e, r.parent_subject_id as string | null)
+  if (r.level === 'kan') return { level: 'kan', ...base, parent_subject: null } as ExpenditureSubject
+  if (r.level === 'kou') return { level: 'kou', ...base, parent_subject } as ExpenditureSubject
+  const cofog = r.cofog_status === 'assigned' || r.cofog_status === 'tentative' ? { status: r.cofog_status, code: r.cofog_code } : { status: r.cofog_status }
+  return { level: 'moku', ...base, parent_subject, cofog } as ExpenditureSubject
+}
+
+export function toDetail(r: LocatedRow): ExpenditureDetail {
+  const breakdown = r.breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: r.expenditure_setsu_id } : { kind: r.breakdown }
+  const [j, e] = jeOf(r)
+  const base = {
+    name: nameOf('expenditure_detail', j, e, r.detail_id as string),
+    subject: nameOf('expenditure_subject', j, e, r.subject_id as string),
+    ...lineOf(r),
+    breakdown,
+    source_heading: r.source_heading,
+    node_kind: r.node_kind,
+    department: r.department,
+  }
+  return (r.depth === 1
+    ? { depth: 1, ...base, parent_detail: null, is_subject_remainder: r.is_subject_remainder }
+    : { depth: r.depth, ...base, parent_detail: nameOf('expenditure_detail', j, e, r.parent_detail_id as string) }) as ExpenditureDetail
+}
 
 const SUBJECT_LEAF: ColumnSpec = {
   name: 'is_leaf',
@@ -22,8 +138,6 @@ const SUBJECT_REMAINDER: ColumnSpec = {
     '末端でない科目（目を持つ項など）の直下の枝の根か。子の科目と並んで科目の額の一部を構成する（神戸市の福祉局の冊が目を立てずに印字した項の分）。神戸市の2025年度一般会計は、科目の is_leaf の和にこの行を足しても款の和に 38,000円足りない（冊をまたいで足せない節がノードに無い）。depth = 1 の和の規則の外。',
 }
 
-const sourcePage = (id: 'subject_id' | 'detail_id') => `(SELECT l."source_page" FROM expenditure_location l WHERE l."line_id" = x."${id}")`
-
 const rootAndPath = (subject: 'x' | 's') =>
   `JOIN expenditure e ON e."expenditure_id" = x."expenditure_id" ` +
   `LEFT JOIN expenditure_subject p ON p."subject_id" = ${subject}."parent_subject_id" LEFT JOIN expenditure_subject g ON g."subject_id" = p."parent_subject_id"`
@@ -31,13 +145,11 @@ const rootAndPath = (subject: 'x' | 's') =>
 export const SUBJECT_TABLE = searchView(
   'subjects',
   'expenditure_subject',
-  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4), 'level', 'code', 'name',
+  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS, 'level', 'code', 'display_name',
     'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf',
-    'cofog_status', 'cofog_code', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
+    'cofog_status', 'cofog_code', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
   {
     ...pathExprs('x'),
-    source_page: sourcePage('subject_id'),
-    amount_phase: AMOUNT_PHASE,
     is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
   },
   `expenditure_subject x ${rootAndPath('x')}`,
@@ -48,14 +160,12 @@ export const SUBJECT_TABLE = searchView(
 export const DETAIL_TABLE = searchView(
   'details',
   'expenditure_detail',
-  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS.slice(0, 4), 'amount_phase', ...ROOT_COLUMNS.slice(4),
+  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS,
     'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
-    'breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
-    'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id', 'source_page'],
+    'breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'display_name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
+    'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
   {
     ...pathExprs('s'),
-    source_page: sourcePage('detail_id'),
-    amount_phase: AMOUNT_PHASE,
     is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_detail c WHERE c."parent_detail_id" = x."detail_id")`,
     is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
   },
@@ -64,212 +174,17 @@ export const DETAIL_TABLE = searchView(
   'expenditure'
 )
 
-export const LOCATION_TABLE = 'expenditure_location'
-export const LOCATION_SELECT_LIST = selectListOf(LOCATION_TABLE)
+const LOCATION_TABLE = 'expenditure_location'
 
-export const COVERAGE_TABLE = 'expenditure'
+const order = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
 
-const amountPhase = z.enum(['executed', 'approved'])
-const level = z.enum(['款', '項', '目'])
-const docKind = z.enum(['settlement', 'initial'])
-
-const lineCommon = {
-  expenditure_id: z.string(),
-  jurisdiction_code: z.string(),
-  fiscal_year: z.int(),
-  document_kind: docKind,
-  amendment_number: z.int().nullable(),
-  amount_phase: amountPhase,
-  account_name: z.string(),
-  account_kind: z.string(),
-  kan_code: z.string(),
-  kan_name: z.string(),
-  kou_code: z.string().nullable(),
-  kou_name: z.string().nullable(),
-  moku_code: z.string().nullable(),
-  moku_name: z.string().nullable(),
+export const EXPENDITURE: Tree = {
+  what: '歳出',
+  root: { table: 'expenditure', id: 'expenditure_id', originLink: 'expenditure_origin_link' },
+  subjects: SUBJECT_TABLE,
+  details: DETAIL_TABLE,
+  location: `(SELECT *, "kind" AS "format" FROM ${LOCATION_TABLE})`,
+  subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
+  detailOrder: `"subject_id", "breakdown", "depth", ${order('code')}, "detail_id"`,
 }
 
-export const LocationRow = z
-  .strictObject(
-    described('expenditure_location', {
-      line_id: z.string(),
-      origin_id: z.string(),
-      kind: LocationKind,
-      source_page: z.int().nullable(),
-      source_x0: z.number().nullable(),
-      source_y0: z.number().nullable(),
-      source_x1: z.number().nullable(),
-      source_y1: z.number().nullable(),
-      amount_source_page: z.int().nullable(),
-      amount_source_x0: z.number().nullable(),
-      amount_source_y0: z.number().nullable(),
-      amount_source_x1: z.number().nullable(),
-      amount_source_y1: z.number().nullable(),
-      source_line: z.int().nullable(),
-      amount_source_line: z.int().nullable(),
-    })
-  )
-  .meta({ id: 'LocationRow', description: '行が印字された出典の位置。line_id は subject_id か detail_id。kind が pdf なら頁と枠、csv なら行番号。' })
-
-export const subjectShape = described(SUBJECT_TABLE.columns, {
-  subject_id: z.string(),
-  node_key: z.string(),
-  parent_subject_id: z.string().nullable(),
-  ...lineCommon,
-  level,
-  code: z.string().nullable(),
-  name: z.string(),
-  amount_yen: z.int(),
-  is_leaf: z.boolean(),
-  cofog_status: z.string().nullable(),
-  cofog_code: z.string().nullable(),
-  is_interfund_transfer: z.boolean(),
-  interfund_transfer_to: z.string().nullable(),
-  origin_id: z.string(),
-  source_page: z.int().nullable(),
-})
-export const SubjectRow = z.strictObject(subjectShape).meta({ id: 'SubjectRow', description: '歳出の科目（款・項・目）。' })
-
-export const detailShape = described(DETAIL_TABLE.columns, {
-  detail_id: z.string(),
-  node_key: z.string(),
-  parent_detail_id: z.string().nullable(),
-  subject_id: z.string(),
-  ...lineCommon,
-  breakdown: Breakdown,
-  source_heading: z.string(),
-  node_kind: z.string(),
-  depth: z.int(),
-  code: z.string().nullable(),
-  name: z.string(),
-  department: z.string().nullable(),
-  amount_yen: z.int().nullable(),
-  is_leaf: z.boolean(),
-  is_subject_remainder: z.boolean(),
-  expenditure_setsu_id: z.string().nullable(),
-  is_interfund_transfer: z.boolean(),
-  interfund_transfer_to: z.string().nullable(),
-  origin_id: z.string(),
-  source_page: z.int().nullable(),
-})
-export const DetailRow = z.strictObject(detailShape).meta({ id: 'DetailRow', description: '歳出の内訳（科目の下の事業・節など）。' })
-
-export type SubjectRow = z.infer<typeof SubjectRow>
-export type DetailRow = z.infer<typeof DetailRow>
-export type LocationRow = z.infer<typeof LocationRow>
-
-export const AMOUNT_COLUMNS = ['total_yen', ...COFOG_DIVISIONS.map((d) => `cofog_${d}_yen` as const), 'cofog_unclassified_yen'] as const
-
-export const ExpenditureTotals = z
-  .strictObject(
-    described('expenditure', {
-      expenditure_id: z.string(),
-      jurisdiction_code: z.string(),
-      fiscal_year: z.int(),
-      document_kind: DocumentKind,
-      amendment_number: z.int().nullable(),
-      account_name: z.string(),
-      account_kind: z.string(),
-      ...(Object.fromEntries(AMOUNT_COLUMNS.map((c) => [c, Yen.nullable()])) as Record<(typeof AMOUNT_COLUMNS)[number], z.ZodNullable<typeof Yen>>),
-    })
-  )
-  .meta({ id: 'Expenditure', description: '歳出の根（自治体・年度・資料・会計ごとの1行）と、その総額・分野の額。' })
-export type ExpenditureTotals = z.infer<typeof ExpenditureTotals>
-
-type SearchResult<K extends string, R> = { [k in K]: R[] } & { next_page_token: string | null; origins: OriginRow[] }
-type Line = ({ kind: 'subject' } & SubjectRow) | ({ kind: 'detail' } & DetailRow)
-type LineResult = { line: Line; child_subjects: SubjectRow[]; details: Record<string, DetailRow[]>; next_page_token: string | null; locations: LocationRow[]; origins: OriginRow[] }
-
-const EXPENDITURE_ORIGIN = { table: ORIGIN_TABLE, selectList: ORIGIN_SELECT_LIST }
-
-export async function searchSubjects(ctx: Ctx, input: SearchQuery): Promise<SearchResult<'subjects', SubjectRow>> {
-  const { rows, ...rest } = await searchRows(SUBJECT_TABLE, EXPENDITURE_ORIGIN, ctx, input)
-  return { subjects: rows, ...rest } as SearchResult<'subjects', SubjectRow>
-}
-
-export async function searchDetails(ctx: Ctx, input: SearchQuery): Promise<SearchResult<'details', DetailRow>> {
-  const { rows, ...rest } = await searchRows(DETAIL_TABLE, EXPENDITURE_ORIGIN, ctx, input)
-  return { details: rows, ...rest } as SearchResult<'details', DetailRow>
-}
-
-const locationsOf = (ctx: Ctx, ids: string) =>
-  ctx.db.prepare(`SELECT ${LOCATION_SELECT_LIST} FROM ${LOCATION_TABLE} WHERE line_id IN (${ids}) ORDER BY line_id`)
-const originsOf = (ctx: Ctx, ids: string) =>
-  ctx.db.prepare(
-    `SELECT ${ORIGIN_SELECT_LIST} FROM ${ORIGIN_TABLE} WHERE origin_id IN (SELECT origin_id FROM ${LOCATION_TABLE} WHERE line_id IN (${ids})) ORDER BY origin_id`
-  )
-
-const MAX_CHILD_SUBJECTS = 1000
-
-const groupByBreakdown = (rows: Row[]) => {
-  const out: Record<string, Row[]> = {}
-  for (const r of rows) (out[String(r.breakdown)] ??= []).push(r)
-  return out
-}
-
-export interface LineInput {
-  line_id: string
-  page_size?: number
-  page_token?: string
-}
-
-export async function getLine(ctx: Ctx, input: LineInput): Promise<LineResult> {
-  const { db } = ctx
-  const id = input.line_id
-  const limit = input.page_size ?? DEFAULT_PAGE_SIZE
-  const fp = ['get_expenditure_line', id]
-  const offset = await decodeToken(input.page_token, fp)
-  const s = SUBJECT_TABLE
-  const d = DETAIL_TABLE
-  const childDetailsWhere = `("parent_detail_id" = ? OR ("subject_id" = ? AND "depth" = 1))`
-  const childDetailIds = `SELECT "detail_id" FROM ${d.table} WHERE ${childDetailsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`
-  const childSubjectIds = `SELECT "subject_id" FROM ${s.table} WHERE "parent_subject_id" = ? ORDER BY "code", "subject_id" LIMIT ?`
-  const ids = `SELECT ? UNION ALL SELECT * FROM (${childSubjectIds}) UNION ALL SELECT * FROM (${childDetailIds})`
-  const idParams = [id, id, MAX_CHILD_SUBJECTS, id, id, limit, offset]
-  const [subject, detail, childSubjects, childDetails, locations, origins] = await db.batch([
-    db.prepare(`SELECT ${s.selectList} FROM ${s.table} WHERE "subject_id" = ?`).bind(id),
-    db.prepare(`SELECT ${d.selectList} FROM ${d.table} WHERE "detail_id" = ?`).bind(id),
-    db.prepare(`SELECT ${s.selectList} FROM ${s.table} WHERE "parent_subject_id" = ? ORDER BY "code", "subject_id" LIMIT ?`).bind(id, MAX_CHILD_SUBJECTS),
-    db.prepare(`SELECT ${d.selectList} FROM ${d.table} WHERE ${childDetailsWhere} ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`).bind(id, id, limit + 1, offset),
-    locationsOf(ctx, ids).bind(...idParams),
-    originsOf(ctx, ids).bind(...idParams),
-  ])
-  const subjectRow = subject!.results[0]
-  const detailRow = detail!.results[0]
-  if (!subjectRow && !detailRow) throw new ApiError(404, 'NOT_FOUND', `歳出の行が見つかりません: ${id}`)
-  const line = subjectRow ? { kind: 'subject' as const, ...toRow(s.columns, subjectRow) } : { kind: 'detail' as const, ...toRow(d.columns, detailRow!) }
-  const more = childDetails!.results.length > limit
-  return {
-    line,
-    child_subjects: childSubjects!.results.map((r) => toRow(s.columns, r)),
-    details: groupByBreakdown(childDetails!.results.slice(0, limit).map((r) => toRow(d.columns, r))),
-    next_page_token: more ? await nextToken(offset + limit, fp) : null,
-    locations: locations!.results,
-    origins: origins!.results,
-  } as LineResult
-}
-
-const TOTALS_SELECT = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind', ...AMOUNT_COLUMNS].map((c) => `"${c}"`).join(', ')
-
-export interface ExpenditureListQuery {
-  jurisdiction_code?: string
-  fiscal_year?: number
-  document_kind?: string
-  account_name?: string
-  page_size: number
-  page_token?: string
-}
-
-export async function listExpenditures(ctx: Ctx, input: ExpenditureListQuery): Promise<{ expenditures: ExpenditureTotals[]; next_page_token: string | null }> {
-  const filters = (['jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name'] as const).filter((k) => input[k] !== undefined)
-  const where = filters.length ? filters.map((k) => `"${k}" = ?`).join(' AND ') : '1 = 1'
-  const fp = ['expenditures', ...filters.map((k) => [k, input[k]])]
-  const offset = await decodeToken(input.page_token, fp)
-  const sql =
-    `SELECT ${TOTALS_SELECT} FROM ${COVERAGE_TABLE} WHERE ${where} ` +
-    `ORDER BY "jurisdiction_code", "fiscal_year", "document_kind", "amendment_number", "account_kind" <> '一般会計', "account_name", "expenditure_id" LIMIT ? OFFSET ?`
-  const { results } = await ctx.db.prepare(sql).bind(...filters.map((k) => input[k]!), input.page_size + 1, offset).all<ExpenditureTotals>()
-  const more = results.length > input.page_size
-  return { expenditures: results.slice(0, input.page_size), next_page_token: more ? await nextToken(offset + input.page_size, fp) : null }
-}

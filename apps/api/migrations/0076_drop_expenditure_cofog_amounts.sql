@@ -1,0 +1,11 @@
+alter table "expenditure" drop column "cofog_01_yen";
+alter table "expenditure" drop column "cofog_02_yen";
+alter table "expenditure" drop column "cofog_03_yen";
+alter table "expenditure" drop column "cofog_04_yen";
+alter table "expenditure" drop column "cofog_05_yen";
+alter table "expenditure" drop column "cofog_06_yen";
+alter table "expenditure" drop column "cofog_07_yen";
+alter table "expenditure" drop column "cofog_08_yen";
+alter table "expenditure" drop column "cofog_09_yen";
+alter table "expenditure" drop column "cofog_10_yen";
+alter table "expenditure" drop column "cofog_unclassified_yen";

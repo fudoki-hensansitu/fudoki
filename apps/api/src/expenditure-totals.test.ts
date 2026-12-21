@@ -1,19 +1,16 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import type { Db } from './shared/repository/db'
-import { insertCoverage, insertJurisdiction, insertOrigin, testDb } from './testing'
-import { callWebOp } from './web-ops'
+import { hexId, insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb } from './testing'
+import { tools } from './tools'
 
-const AMOUNT_KEYS = ['total_yen', ...['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'].map((d) => `cofog_${d}_yen`), 'cofog_unclassified_yen']
-const amounts = (total: number, c10: number, c09: number, rest: number) => ({ ...Object.fromEntries(AMOUNT_KEYS.map((k) => [k, 0])), total_yen: total, cofog_10_yen: c10, cofog_09_yen: c09, cofog_unclassified_yen: rest })
-const NO_AMOUNTS = Object.fromEntries(AMOUNT_KEYS.map((k) => [k, null]))
+const amounts = (total: number) => ({ total_yen: total })
 
 let db: Db
 let sqlite: Database
 const call = async (name: string, input: Record<string, unknown>) => {
-  const res = await callWebOp({ DB: db } as never, name, input)
-  expect(res.ok).toBe(true)
-  return (res as { value: Record<string, Record<string, unknown>[]> }).value
+  const tool = tools.find((t) => t.name === name)!
+  return tool.output.parse(await tool.run({ db, assembly: db }, tool.input.parse(input))) as Record<string, Record<string, unknown>[]>
 }
 
 beforeEach(() => {
@@ -23,25 +20,34 @@ beforeEach(() => {
   insertJurisdiction(sqlite, { jurisdiction_code: '132063', name: '府中市' })
   insertJurisdiction(sqlite, { jurisdiction_code: '342076', name: '府中市', prefecture_name: '広島県' })
   insertJurisdiction(sqlite, { jurisdiction_code: '130001', name: '東京都' })
-  insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a' })
-  insertOrigin(sqlite, { origin_id: 'o3', title: '予算書', url: 'https://example.test/o3.pdf', document_kind: 'initial', sha256: 'c' })
+  insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64) })
+  insertOrigin(sqlite, { origin_id: 'o3', title: '予算書', url: 'https://example.test/o3.pdf', document_kind: 'initial', sha256: 'c'.repeat(64) })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '国民健康保険事業会計', account_kind: '国民健康保険', origin_id: 'o1' })
-  insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000, 40_000, 20_000, 10_000) })
+  insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000) })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'initial', account_name: '一般会計', origin_id: 'o3' })
-  insertCoverage(sqlite, { jurisdiction_code: '131016', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(700_000, 400_000, 200_000, 100_000) })
-  insertCoverage(sqlite, { jurisdiction_code: '342076', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(10_000, 0, 10_000, 0) })
+  insertCoverage(sqlite, { jurisdiction_code: '131016', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(700_000) })
+  insertCoverage(sqlite, { jurisdiction_code: '342076', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(10_000) })
   insertCoverage(sqlite, { jurisdiction_code: '132063', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1' })
-  insertCoverage(sqlite, { jurisdiction_code: '130001', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000, 40_000, 20_000, 10_000) })
+  insertCoverage(sqlite, { jurisdiction_code: '130001', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000) })
 })
 
 describe('歳出の根の額（list_expenditures）', () => {
-  test('資料の会計すべてを、一般会計を先に、総額と分野ごとの額つきで返す', async () => {
+  test('資料の会計すべてを、一般会計を先に、総額と出典つきで返し、款の和が総額', async () => {
+    insertSubject(sqlite, { subject_id: hexId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'kan', code: '2', name: '総務費', amount_yen: 50_000, origin_id: 'o1' })
+    insertSubject(sqlite, { subject_id: hexId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'kan', code: '1', name: '議会費', amount_yen: 20_000, origin_id: 'o1' })
+    insertSubject(sqlite, { subject_id: hexId('m1'), parent_subject_id: hexId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '議会費', amount_yen: 20_000 })
+    insertSubject(sqlite, { subject_id: hexId('m2'), parent_subject_id: hexId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '総務管理費', amount_yen: 50_000 })
+    const o1 = { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64), format: 'pdf' }
     const v = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement' }
-    const { expenditures } = await call('list_expenditures', v)
-    const id = (account: string) => JSON.stringify([v.jurisdiction_code, v.fiscal_year, v.document_kind, account])
+    const { expenditures = [] } = await call('list_expenditures', { parent: `jurisdictions/${v.jurisdiction_code}`, fiscal_year: v.fiscal_year, document_kind: v.document_kind })
+    const name = (account: string) => `jurisdictions/${v.jurisdiction_code}/expenditures/${hexId(v.jurisdiction_code, v.fiscal_year, v.document_kind, account)}`
+    const { fiscal_year, document_kind } = v
     expect(expenditures).toEqual([
-      { expenditure_id: id('一般会計'), ...v, amendment_number: null, account_name: '一般会計', account_kind: '一般会計', ...amounts(70_000, 40_000, 20_000, 10_000) },
-      { expenditure_id: id('国民健康保険事業会計'), ...v, amendment_number: null, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', ...NO_AMOUNTS },
+      { name: name('一般会計'), fiscal_year, document_kind, account_name: '一般会計', account_kind: '一般会計', total_yen: 70_000, origins: [o1] },
+      { name: name('国民健康保険事業会計'), fiscal_year, document_kind, account_name: '国民健康保険事業会計', account_kind: '国民健康保険', total_yen: 0, origins: [o1] },
     ])
+    const { subjects = [] } = await call('list_expenditure_subjects', { parent: name('一般会計'), level: 'kan' })
+    expect(subjects.map((s) => [s.code, s.display_name, s.amount_yen])).toEqual([['1', '議会費', 20_000], ['2', '総務費', 50_000]])
+    expect(subjects.reduce((sum, s) => sum + (s.amount_yen as number), 0)).toBe(expenditures[0]!.total_yen as number)
   })
 })
