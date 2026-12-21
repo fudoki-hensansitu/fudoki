@@ -12,12 +12,14 @@ from pathlib import Path
 from ingestion.fiscal.manifest import sha_file
 from ingestion.generic.observe import Page, Word, observe
 from ingestion.generic.reading import Reading
-from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, write_coverage_words
+from ingestion.lib.node_tables import AMOUNT_COLUMNS, write_coverage_words
+from ingestion.lib.table_columns import node_columns, node_rows
 from ingestion.lib.parquet import write_parquet
 
 AMOUNT = re.compile(r'^[△▲]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)$')
 CODE = re.compile(r'^([0-9]+)(.*)$')
 DIGIT = re.compile(r'[0-9０-９]')
+BOX = re.compile(r'[\u2500-\u257f]')
 LINE = 2.5
 JOIN = 1.5
 EDGE = 2.0
@@ -62,7 +64,8 @@ def hidden_copies(pdf: Path, page: Page, report: dict) -> Page:
         glyphs, _ = _glyphs(document, page.number)
     finally:
         document.close()
-    glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height]
+    glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height
+              and not BOX.match(g[1])]
     clipped_away = sum(1 for g in glyphs if not g[2])
     glyphs = [(b, c) for b, c, visible in glyphs if visible]
     by_line: dict[tuple, list[int]] = defaultdict(list)
@@ -166,13 +169,17 @@ class Reader(Reading):
         self.SETSU = tuple(left['setsu']) if 'setsu' in left else None
         self.SETSU_AMOUNT = (left['setsu_amount']['header'], tuple(left['setsu_amount']['x'])) \
             if 'setsu_amount' in left else None
+        self.OPEN_RIGHT = bool(left.get('open_right'))
+        self.REPEATED_CODES = bool(left.get('repeated_codes'))
         right = profile['right']
         self.RIGHT_WIDTH = right['width']
         self.RIGHT_COLUMNS = [(c['header'], tuple(c['x'])) for c in right.get('columns', [])]
         self.EXPLANATION_RIGHT = self.RIGHT_COLUMNS[0][1][0] if self.RIGHT_COLUMNS else self.RIGHT_WIDTH
         self.ITEMS = [{'pattern': re.compile(i['pattern']), 'x': tuple(i['x']), 'amount': i['amount'],
-                       'bullet': i.get('bullet'), 'code': re.compile(i['code']) if 'code' in i else CODE}
+                       'bullet': i.get('bullet'), 'code': re.compile(i['code']) if 'code' in i else CODE,
+                       'department': bool(i.get('department'))}
                       for i in right['items']]
+        self.FUNDING_ROWS = bool(right.get('funding_rows'))
         self.AMOUNT_LEFT = right['amount_left']
         self.PROSE_INDENT = right['prose_indent']
         self.ASIDE = re.compile(right['aside_heading'])
@@ -181,12 +188,16 @@ class Reader(Reading):
         self.ABOLISHED = profile['abolished_mark']
         self.DIVIDER = profile['divider_text']
         self.EXPLANATION_EXCLUDED = profile.get('explanation_excluded')
+        self.NOTES = profile.get('notes')
+        self.FRAME_HEIGHT = profile.get('frame_height', .4)
+        self.SPREAD_WIDTH = profile.get('spread_width')
+        self.CODELESS_LEVELS = [(name, tuple(x)) for name, x in left.get('codeless_levels', [])]
 
     def frame(self, page):
-        long = sorted({round(r.x0, 1) for r in page.rules if r.vertical and r.y1 - r.y0 > page.height * .4})
+        long = sorted({round(r.x0, 1) for r in page.rules if r.vertical and r.y1 - r.y0 > page.height * self.FRAME_HEIGHT})
         for kind, width in (('left', self.WIDTH), ('right', self.RIGHT_WIDTH)):
             for x0 in long:
-                if not any(abs(x - x0 - width) <= EDGE for x in long):
+                if not any(abs(x - x0 - width) <= EDGE for x in long) and not (kind == 'left' and self.OPEN_RIGHT):
                     continue
                 inner = [x for x in long if x0 + EDGE < x < x0 + width - EDGE]
                 if kind == 'left':
@@ -194,7 +205,8 @@ class Reader(Reading):
                         self.FUNDING, self.SETSU, self.SETSU_AMOUNT and self.SETSU_AMOUNT[1]) if r]
                     if not all(any(abs(x - x0 - e) <= EDGE for x in inner) for e in edges[:4]):
                         continue
-                elif not self.EXPLANATION_EXCLUDED and not self.right_rules(inner, x0):
+                elif (not self.EXPLANATION_EXCLUDED and not (self.FUNDING_ROWS and not self.RIGHT_COLUMNS)
+                      and not self.right_rules(inner, x0)):
                     continue
                 full = sorted(r.y0 for r in page.rules if not r.vertical and r.x0 <= x0 + EDGE and r.x1 >= x0 + width - EDGE)
                 if len(full) < 3:
@@ -230,12 +242,13 @@ class Reader(Reading):
         pdf = Path(source['path'])
         observed = [hidden_copies(pdf, Page(p.number, p.width, p.height, [w for w in p.words if w.text.strip()], p.rules), report)
                     for p in observe(pdf, numbers_)]
+        observed = self.drop_repeated(observed, options.get('repeated_pages', ()), report)
         folder = Path(destination)
         table_id = options['table_id']
         built = self.build(observed, table_id, report)
         nodes_path = folder / f'{table_id}-nodes.parquet'
         amounts_path = folder / f'{table_id}-amounts.parquet'
-        write_parquet(nodes_path, [{c.name: n[c.name] for c in NODE_COLUMNS} for n in built['nodes']], columns=NODE_COLUMNS)
+        write_parquet(nodes_path, node_rows(built['nodes']), columns=node_columns(built['nodes']))
         write_parquet(amounts_path, [{c.name: a[c.name] for c in AMOUNT_COLUMNS} for a in built['amounts']],
                       columns=AMOUNT_COLUMNS)
         write_coverage_words(folder / f'{table_id}.parquet', built['words'], amount_columns=built['amount_columns'],
@@ -278,10 +291,10 @@ class Reader(Reading):
         pending_left = []
         printed = {}
         last_right = None
-        for page in pages:
+        for page in [half for whole in pages for half in self.halves(whole)]:
             frame = self.frame(page)
             if (frame is None and last_right is not None and spread is not None and spread['page'] == page.number - 1
-                    and not any(r.vertical and r.y1 - r.y0 > page.height * .4 for r in page.rules)):
+                    and not any(r.vertical and r.y1 - r.y0 > page.height * self.FRAME_HEIGHT for r in page.rules)):
                 frame = last_right
                 report['explanation pages without a drawn frame'] += 1
             if frame is not None and frame[0] == 'right':
@@ -305,7 +318,7 @@ class Reader(Reading):
                 for header, x_range in [*self.SUBJECT_AMOUNTS, *([self.SETSU_AMOUNT] if self.SETSU_AMOUNT else [])]:
                     amount_columns.setdefault(('left', header), [x0 + x_range[0], x0 + x_range[1]])
                 continue
-            if spread is None or spread['page'] != page.number - 1:
+            if spread is None or page.number - spread['page'] not in (0, 1):
                 raise ValueError(f'Page {page.number}: an explanation page with no left page before it')
             unit = self.unit(page, top)
             for args in pending_left:
@@ -329,7 +342,7 @@ class Reader(Reading):
         report['amounts'] = len(amounts)
         if not nodes or not amounts:
             raise ValueError(f'{table_id}: nothing read')
-        notes = [
+        notes = self.NOTES or [
             '款・項・目は左頁の科目の欄から、それぞれの行の本年度・前年度・比較の金額とともに読んだ。印字の見出し「本年度」「前年度」'
             '「比較増(△)減」は共有辞書の「本年度予算額」「前年度予算額」「比較」とした。節は節の欄から目ごとに読んだ。',
             '向かいの頁の説明（節の内訳を文と小さな表で言い直したもの）は取り込んでいない。',
@@ -347,6 +360,26 @@ class Reader(Reading):
         return {'nodes': nodes, 'amounts': amounts, 'words': words, 'excluded': excluded,
                 'amount_columns': [{'header': header, 'x_range': x} for (_, header), x in amount_columns.items()],
                 'notes': notes, 'report': report}
+
+    def drop_repeated(self, pages, repeated, report):
+        by_number = {p.number: p for p in pages}
+        shown = lambda p: sorted((round(w.x0), round(w.y0), w.text) for w in p.words if w.y1 < p.height * .92)
+        for entry in repeated:
+            copy, original = by_number.get(entry['page']), by_number.get(entry['of'])
+            if copy is None or original is None or shown(copy) != shown(original):
+                raise ValueError(f'A repeated page must print the same words as its original: {entry}')
+            report['repeated pages'] += 1
+        dropped = {entry['page'] for entry in repeated}
+        return [p for p in pages if p.number not in dropped]
+
+    def halves(self, page):
+        if self.SPREAD_WIDTH is None or page.width < self.SPREAD_WIDTH:
+            return [page]
+        middle = page.width / 2
+        return [Page(page.number, page.width, page.height, [w for w in page.words if (w.x0 + w.x1) / 2 < middle],
+                     [r for r in page.rules if (r.x0 + r.x1) / 2 < middle]),
+                Page(page.number, page.width, page.height, [w for w in page.words if (w.x0 + w.x1) / 2 >= middle],
+                     [r for r in page.rules if (r.x0 + r.x1) / 2 >= middle])]
 
     def unit(self, page, top):
         found = text_of(sorted((w for w in page.words if top - 25 < w.y0 < top), key=lambda w: w.x0))
@@ -371,6 +404,23 @@ class Reader(Reading):
         amounts_by_line = []
         for line in subject_lines:
             text = text_of(line)
+            leading = 0
+            while leading < len(line) and re.fullmatch(r'[0-9]+', line[leading].text):
+                leading += 1
+            priced = any(abs(mid(w) - mid(line[0])) <= LINE
+                         for _, x_range in self.SUBJECT_AMOUNTS for w in column(body, x0, x_range))
+            if self.REPEATED_CODES and not starts and leading >= 2 and (priced or continuing is not None):
+                kept = leading - 1 if priced else leading
+                report['repeated subject codes'] += 1
+                exclude('反復見出し', '頁の頭に再掲した上の段の款・項の番号、または頁をまたぐ目の番号。番号の付いた最初の行を項目にした。',
+                        page.number, line[:kept])
+                line = line[kept:]
+                if not priced:
+                    if line:
+                        repeat_text += text_of(line)
+                        repeat_lines.append(line)
+                    continue
+                text = text_of(line)
             found = CODE.match(text)
             row_amounts = []
             for header, x_range in self.SUBJECT_AMOUNTS:
@@ -382,9 +432,15 @@ class Reader(Reading):
                         raise ValueError(f'Page {page.number}: unread {header} {value!r}')
                     row_amounts.append((header, value, cell))
             level = self.level_of(line[0], x0)
-            abolished = text.startswith(self.ABOLISHED) and not found
+            marked = text.startswith(self.ABOLISHED) and not found
+            if bool(self.CODELESS_LEVELS) and not found and row_amounts:
+                level = next((name for name, (low, high) in self.CODELESS_LEVELS
+                              if low - EDGE <= line[0].x0 - x0 < high), None)
+            codeless = bool(self.CODELESS_LEVELS) and not found and bool(row_amounts) and level is not None
+            abolished = marked or codeless
             if (found and found.group(2)) or abolished:
-                code, name = (found.group(1), found.group(2)) if found else (None, text[len(self.ABOLISHED):])
+                code, name = (found.group(1), found.group(2)) if found else (
+                    None, text[len(self.ABOLISHED):] if marked else text)
                 if level is None:
                     raise ValueError(f'Page {page.number}: subject {text!r} starts in no level column')
                 depth = [n for n, _ in self.LEVELS].index(level) + 1
@@ -396,8 +452,10 @@ class Reader(Reading):
                         and open_node['name_text'] == name and open_node['parent_node_key'] == (parent or {}).get('node_key'):
                     raise ValueError(f'Page {page.number}: {level} {text!r} printed again')
                 node = add_node('科目', depth, level, code, name, page.number, line, parent)
-                if abolished:
+                if marked:
                     report['subjects with the abolished mark'] += 1
+                if codeless:
+                    report['subjects printed without a code'] += 1
                 open_[level] = node
                 for deeper, _ in self.LEVELS[depth:]:
                     open_[deeper] = None
@@ -492,14 +550,32 @@ class Reader(Reading):
             y = mid(line[0])
             owner = owner_at(y)
             text = text_of(line)
+            if self.FUNDING_ROWS and all(AMOUNT.fullmatch(w.text) for w in line):
+                exclude('財源内訳', '科目と事業の行ごとに印字する財源内訳の小表（国庫支出金・都支出金・地方債・その他・一般財源）は'
+                        '取り込まない。本年度の金額の財源の内訳で、別の切り口のため。', page.number, line)
+                report['funding rows'] += 1
+                continue
+            if owner is None and self.FUNDING_ROWS and not DIGIT.search(text):
+                report['funding headings'] += 1
+                continue
             if owner is None:
                 raise ValueError(f'Page {page.number}: explanation {text!r} beside a 款・項 row')
             if owner is not explained['moku']:
-                explained.update(moku=owner, stack=[], pending=None, aside=None, note=None)
+                explained.update(moku=owner, stack=[], pending=None, aside=None, note=None, department=None)
             stack = explained['stack']
             offset = line[0].x0 - x0
             item = next((i for i in self.ITEMS if i['x'][0] <= offset < i['x'][1] and i['pattern'].match(text)), None)
             tail = number_at_end(line, x0 + self.AMOUNT_LEFT)
+            if item is not None and item['department']:
+                found = item['code'].match(text)
+                if found is None or tail:
+                    raise ValueError(f'Page {page.number}: unread department {text!r}')
+                explained['department'] = found.group(2)
+                explained['pending'] = None
+                exclude('本文', '事業の上に印字する所管課の番号は金額ではない。課の名前は下の事業の所管課にした。',
+                        page.number, line)
+                report['department lines'] += 1
+                continue
             if item is not None:
                 rank = self.ITEMS.index(item)
                 while stack and stack[-1]['rank'] >= rank:
@@ -516,6 +592,8 @@ class Reader(Reading):
                         raise ValueError(f'Page {page.number}: no code in the item {name!r}')
                     code, name = found.group(1), found.group(2)
                 node = add_node('説明', depth, None, code, name, page.number, name_words, parent)
+                if depth == 1 and explained.get('department'):
+                    node['department_text'] = explained['department']
                 take_cells(line, node)
                 stack.append({'node': node, 'rank': rank})
                 explained['pending'] = None
