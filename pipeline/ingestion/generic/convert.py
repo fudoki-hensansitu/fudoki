@@ -18,7 +18,8 @@ from ingestion.generic.headers import canonical
 from ingestion.generic.layout import Glyph, is_amount, lines, normalize
 from ingestion.generic.notes import kind_of
 from ingestion.lib import imports
-from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, coverage_regions, phase_dictionary, write_coverage_words
+from ingestion.lib.table_columns import node_columns, node_rows
+from ingestion.lib.node_tables import AMOUNT_COLUMNS, coverage_regions, phase_dictionary, write_coverage_words
 from ingestion.lib.parquet import write_parquet
 from ingestion.paths import CACHE
 
