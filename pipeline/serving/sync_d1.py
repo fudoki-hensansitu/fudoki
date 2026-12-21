@@ -32,7 +32,7 @@ D1 では、親の値の集合を手元で作って列の索引で読み（`SCOP
 - 写す表と列は dbt の yml（`config.meta.d1` を持つ marts の model・seed、serving/contract.py）が正。warehouse と食い違えば止まる。D1 の表と索引は migration が作る。
 - D1 の上限（1文の SQL 100KB）を守るため、行は表ごとに流し、全行を一度にメモリへ載せない。
   値は SQL の literal に埋め込む（D1 の REST は params に NULL を渡せない）。boolean は 0/1。
-- 主キーの範囲は DuckDB と SQLite で同じ式（`>=`・`<` の文字列比較）で切る。主キーは sha の hex なので両者の順序は一致する。
+- 主キーの範囲は DuckDB と SQLite で同じ式（`>=`・`<` の文字列比較）で切る。主キーは ASCII の文字列（UUID・自治体コードなど）なので両者の順序は一致する。
   一致しない文字があっても、ある範囲で消して別の範囲で書くだけになるよう、全範囲の delete を先に流してから書く。
 - `cf d1 raw --local` は「Network connection lost」で散発的に失敗する（cf 1.0.0-beta の実測）ので3回まで再試行する。
   応答が失われただけで書き込みは済んでいた場合に備え、投入は `insert or replace`（流し直しても同じ結果）にし、最後の照合で重複や欠落を止める。

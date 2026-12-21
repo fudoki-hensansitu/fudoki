@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import cache
+
+from shared.ids import content_id
 
 DEPARTMENT_BRACKET = re.compile(r'\[[^\[\]0-9]*(?:課|部|局|室|所|係|センター|委員会|館)\]\s*$')
 KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan_name', 'kou_name', 'moku_name', 'path')
@@ -159,7 +160,7 @@ def project_id(line: Line, *salt: object) -> str:
     jurisdiction_code, _, _, *scope, path = line.key
     names = [normalize(name) for name in json.loads(path)]
     key = ['project', jurisdiction_code, *map(str, scope), names, *map(str, salt)]
-    return hashlib.sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
+    return content_id(json.dumps(key, ensure_ascii=False))
 
 
 def assign(years_by_year: dict[int, list[Year]]) -> None:

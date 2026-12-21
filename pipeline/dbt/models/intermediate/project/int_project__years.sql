@@ -3,7 +3,7 @@ with lines as (
     from {{ ref('int_project__line_ids') }} i
     join {{ ref('int_project__lines') }} l using (detail_id)
 )
-select sha256(to_json(['project_year', project_id, fiscal_year::varchar])) as project_year_id,
+select {{ content_id("['project_year', project_id, fiscal_year::varchar]") }} as project_year_id,
     project_id, any_value(jurisdiction_code) as jurisdiction_code, fiscal_year,
     coalesce(max(name) filter (where document_kind = 'initial'), max(name)) as name,
     coalesce(max(account_name) filter (where document_kind = 'initial'), max(account_name)) as account_name,
