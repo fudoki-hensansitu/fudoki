@@ -1,0 +1,41 @@
+name: inspect-candidates
+on:
+  push:
+    branches: [claude/project-thread-caisas]
+    paths: [.github/workflows/inspect-candidates.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: refresh-candidates
+          run-id: 50748085340
+          github-token: ${{ github.token }}
+          path: candidates
+      - run: pip install --quiet duckdb==1.4.3
+      - run: |
+          python3 - <<'PY'
+          import duckdb, glob, os
+          con = duckdb.connect()
+          for path in sorted(glob.glob('candidates/**/*.parquet', recursive=True)):
+              if 'node' not in os.path.basename(path):
+                  continue
+              cols = [r[0] for r in con.execute(f"describe select * from '{path}'").fetchall()]
+              total = con.execute(f"select count(*) from '{path}'").fetchone()[0]
+              tail = con.execute(f"select count(*) from '{path}' where name_text like '%]' or name_text like '%部)' or name_text like '%課)' or name_text like '%】'").fetchone()[0]
+              if 'department_text' in cols:
+                  dep = con.execute(f"select count(*) from '{path}' where department_text is not null").fetchone()[0]
+                  sample = con.execute(f"select code_text, name_text, department_text from '{path}' where department_text is not null limit 4").fetchall()
+              else:
+                  dep, sample = None, []
+              print(f"{path} total={total} department={dep} name_tail={tail}")
+              for row in sample:
+                  print('   ', row)
+              if tail:
+                  for row in con.execute(f"select code_text, name_text from '{path}' where name_text like '%]' or name_text like '%部)' or name_text like '%課)' or name_text like '%】' limit 3").fetchall():
+                      print('    tail', row)
+          PY
