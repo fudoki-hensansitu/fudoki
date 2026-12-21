@@ -90,6 +90,26 @@ def _entries_of(*args, **kwargs):
 
 
 _tree.entries_of = _entries_of
+_ends = _tree.ends_transfer
+_starts = _tree._printed_name_start
+
+
+def _ends_transfer(name):
+    if pattern is not None and pattern.search(name):
+        _logged.append(f'reaches name={name}')
+    return _ends(name)
+
+
+def _printed(item):
+    found = _starts(item)
+    if pattern is not None and pattern.search(item.name):
+        first = item.lines[0]
+        _logged.append(f'printed name={item.name} start={found:.1f} indent={item.indent:.1f} glyphs={[(g.text, round(g.x0,1), round(g.x1,1), round(g.y1-g.y0,1)) for g in first]}')
+    return found
+
+
+_tree.ends_transfer = _ends_transfer
+_tree._printed_name_start = _printed
 candidate = work / 'candidate'
 Path(manifest_path).write_text(json.dumps({**document, 'conversions': [conversion]}, ensure_ascii=False))
 try:
