@@ -12,10 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: main, ref: 5dca309a93f585d9e90cb1d2ff4b441372f4bca9, run: 1}
-          - {name: main, ref: 5dca309a93f585d9e90cb1d2ff4b441372f4bca9, run: 2}
-          - {name: head, ref: '', run: 1}
-          - {name: head, ref: '', run: 2}
+          - {name: batch, ref: '', run: 1}
+          - {name: batch, ref: '', run: 2}
+          - {name: batch, ref: '', run: 3}
     name: ${{ matrix.name }} ${{ matrix.run }}
     steps:
       - uses: actions/checkout@v7
