@@ -74,6 +74,11 @@ class TextConservationTests(unittest.TestCase):
                           corrections=[{'page': 1, 'observed_name': '総務管理賞', 'corrected_name': '総務管理費'}])
         self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
+    def test_halfwidth_kana_with_voiced_marks_match_the_composed_name(self):
+        chars = printed(((100, 100, 160, 110), 'ｶﾞｷﾞｸﾞ'))
+        result = conserve(chars, [node('ガギグ', (100, 100, 160, 110))], [], page_sizes=SIZES)
+        self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
+
 
 if __name__ == '__main__':
     unittest.main()

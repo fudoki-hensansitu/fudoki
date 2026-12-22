@@ -36,13 +36,22 @@ class Char:
     char: str
 
 
+MARKS = '\uff9e\uff9f\u3099\u309a'
+
+
 def chars_of(page: int, word_box, text: str) -> list[Char]:
     x0, y0, x1, y1 = word_box
-    raw = [c for c in str(text)]
+    raw = str(text)
     width = (x1 - x0) / max(len(raw), 1)
-    found = []
+    clusters: list[tuple[int, str]] = []
     for index, char in enumerate(raw):
-        for part in unicodedata.normalize('NFKC', char):
+        if clusters and (unicodedata.combining(char) or char in MARKS):
+            clusters[-1] = (clusters[-1][0], clusters[-1][1] + char)
+        else:
+            clusters.append((index, char))
+    found = []
+    for index, cluster in clusters:
+        for part in unicodedata.normalize('NFKC', cluster):
             if not part.isspace():
                 found.append(Char(page, x0 + (index + .5) * width, (y0 + y1) / 2, y1 - y0, part))
     return found
@@ -268,7 +277,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             'invented_examples': invented_examples, 'elapsed': time.perf_counter() - started}
 
 
-def printed_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
+def printed_chars(source: dict, options: dict, read_pages: list[int] | None = None) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
     from ingestion.generic import mixed
     from ingestion.generic.convert import observation_cache, scope_pages
     from ingestion.generic.observe import cropped, observe
@@ -277,7 +286,10 @@ def printed_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tu
     from ingestion.generic.runtime import page_titles
     from ingestion.generic.workflow import effective_settings
     with building(options.get('workflow')):
-        pages = scope_pages(source, options['account'], options.get('pages'))
+        pages = (scope_pages(source, options['account'], options.get('pages')) if 'account' in options
+                 else sorted(read_pages or ()))
+        if not pages:
+            raise ValueError('会計の無い変換は、読んだ頁が要る')
         workflow = options.get('workflow') or {}
         layout = effective_settings(source, options if 'reading' not in workflow else
                                     {k: v for k, v in options.items() if k != 'workflow'}, text_pdf=True) or {}

@@ -551,11 +551,13 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
     started = time.perf_counter()
     try:
-        if len(inputs) != 1 or 'account' not in conversion['options']:
-            raise ValueError('文字の検査は1つの出典と会計を持つ変換だけを見る')
+        if len(inputs) != 1:
+            raise ValueError('文字の検査は1つの出典の変換だけを見る')
         sidecar = node_tables.coverage_sidecar(file)
         scope = json.loads(sidecar.read_text()) if sidecar.exists() else {}
-        chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'])
+        read_pages = {row.get('physical_page') for row in [*tables.nodes, *tables.amounts]} - {None}
+        read_pages |= {word['page'] for word in scope.get('words', ()) if word.get('page') is not None}
+        chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'], sorted(read_pages))
         result = text_checks.conserve(
             chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
             corrections=conversion['options'].get('name_corrections', ()),
@@ -564,7 +566,10 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
     except Exception as error:
         result = {'error': f'{type(error).__name__}: {error}'}
     result['seconds'] = time.perf_counter() - started
-    target.write_text(json.dumps(result, ensure_ascii=False, default=str) + '\n')
+    try:
+        target.write_text(json.dumps(result, ensure_ascii=False, default=str) + '\n')
+    except OSError as error:
+        print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
 
 
 def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
