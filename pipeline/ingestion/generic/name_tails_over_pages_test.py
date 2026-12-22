@@ -11,21 +11,24 @@ def page(number: int, words: list[Word]) -> Page:
     return Page(number, 320, 500, head + words, rules)
 
 
-def built(tail: float):
+def built(tail: float, cut: str = '13使用料及', rest: str = 'び賃借料'):
     first = page(1, [Word('1', 20, 110, 24.5, 119), Word('総務費', 30, 121, 57, 130), Word('178,000', 260, 121, 295, 130),
-                     Word('13使用料及', 110, 380, 155, 389), Word('178,000', 260, 380, 295, 389)])
-    second = page(2, [Word('び賃借料', tail, 121, tail + 36, 130), Word('15原材料費', 110, 150, 155, 159), Word('20,000', 265, 150, 295, 159)])
+                     Word(cut, 110, 380, 155, 389), Word('178,000', 260, 380, 295, 389)])
+    second = page(2, [Word(rest, tail, 121, tail + 9 * len(rest), 130), Word('15原材料費', 110, 150, 155, 159), Word('20,000', 265, 150, 295, 159)])
     layout = {'節': {'quirks': {'name_tails_over_pages': True}}}
     return tree.build(logical_pages([first, second]), pattern='bands', detail='indent', layout=layout)
 
 
 class NameTailsOverPagesTest(unittest.TestCase):
-    def names(self, tail: float) -> list[str]:
-        return [node['name_text'] for node in built(tail).nodes if node['axis_header'] == '節']
+    def names(self, *page) -> list[str]:
+        return [node['name_text'] for node in built(*page).nodes if node['axis_header'] == '節']
 
     def test_a_tail_under_the_name_or_one_character_in_continues_the_name_of_the_last_page(self):
         self.assertEqual(self.names(119), ['使用料及び賃借料', '原材料費'])
         self.assertEqual(self.names(128), ['使用料及び賃借料', '原材料費'])
+
+    def test_a_number_in_brackets_run_into_the_name_does_not_move_where_the_name_starts(self):
+        self.assertEqual(self.names(124, '(４)印刷製本', '費')[0], '印刷製本費')
 
     def test_a_line_set_further_in_is_not_a_tail(self):
         self.assertEqual(self.names(150)[0], '使用料及')

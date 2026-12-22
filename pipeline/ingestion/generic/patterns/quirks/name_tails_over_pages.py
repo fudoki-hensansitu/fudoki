@@ -5,13 +5,16 @@ SCOPE = 'axis'
 OPTIONS = {'const': True}
 
 
+def halves(text: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(c) in 'FWA' else 1 for c in text)
+
+
 def name_start(previous) -> float:
     first = previous.lines[0][0]
-    glued = re.match(r'[0-9]+(?=[^\x00-\x7f])', first.text)
+    glued = re.match(r'[(（]?[0-9０-９]+[)）]?(?=[^\x00-\x7f])', first.text)
     if glued is None:
         return previous.indent
-    halves = sum(2 if unicodedata.east_asian_width(c) in 'FW' else 1 for c in first.text)
-    return first.x0 + (first.x1 - first.x0) * glued.end() / halves
+    return first.x0 + (first.x1 - first.x0) * halves(glued.group()) / halves(first.text)
 
 
 def runs_on(previous, first) -> bool:
