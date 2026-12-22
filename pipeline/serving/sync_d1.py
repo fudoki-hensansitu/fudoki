@@ -164,7 +164,7 @@ def attach_warehouses(con: duckdb.DuckDBPyConnection, paths: Sequence[Path], cat
     for name in names:
         parts = range(1) if name in SHARED else range(len(paths))
         con.execute(f'create view {catalog}.main."{name}" as '
-                    + ' union all '.join(f'select * from b{i}.main."{name}"' for i in parts))
+                    + ' union all by name '.join(f'select * from b{i}.main."{name}"' for i in parts))
 
 
 def open_warehouse(paths: Sequence[Path]) -> duckdb.DuckDBPyConnection:
