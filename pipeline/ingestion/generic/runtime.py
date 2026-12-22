@@ -40,6 +40,28 @@ def image_rules(pdf: Path, page: Page, staircase: bool = False, dark: int | None
     return Page(page.number, page.width, page.height, page.words, rules)
 
 
+def drop_words(pages: list, dropped: list[dict] | None) -> list:
+    if not dropped:
+        return pages
+    found = set()
+    result = []
+    for page in pages:
+        kept = []
+        for word in page.words:
+            hit = next((index for index, entry in enumerate(dropped) if entry['page'] == page.number
+                        and normalize(word.text) == normalize(entry['text'])
+                        and entry['box'][0] <= (word.x0 + word.x1) / 2 <= entry['box'][2]
+                        and entry['box'][1] <= (word.y0 + word.y1) / 2 <= entry['box'][3]), None)
+            if hit is None:
+                kept.append(word)
+            else:
+                found.add(hit)
+        result.append(Page(page.number, page.width, page.height, kept, page.rules))
+    if missing := [entry['id'] for index, entry in enumerate(dropped) if index not in found]:
+        raise ValueError(f'Dropped words matched no word: {missing}')
+    return result
+
+
 def run_pages(pdf: Path, pages: list[int], cache: Path | None = None, judge=None,
               document_kind: str = 'settlement', account: str | None = None, stop: bool = True,
               partial: bool = False, direction: str | None = None, layout: dict | None = None,
@@ -58,6 +80,7 @@ def run_pages(pdf: Path, pages: list[int], cache: Path | None = None, judge=None
         printed = [image_rules(pdf, page, staircase, rule_dark) if not page.rules else page for page in printed]
     unrepaired = [Page(page.number, page.width, page.height, list(page.words), page.rules) for page in printed]
     observed, report = repair(pdf, printed, repairs, bool((text_layer or {}).get('form_clips')), character_map)
+    observed = drop_words(observed, (text_layer or {}).get('dropped_words'))
     read, observation, variants = read_ocr(mixed.completing(mixed.learn_frames(observed, spread, staircase), spread, staircase)) if read_ocr else ([], None, [])
     origins = mixed.learn_origins(observed, spread, staircase)
     shifts = {page.number: mixed.shift(page, origins, spread, staircase) for page in read}
