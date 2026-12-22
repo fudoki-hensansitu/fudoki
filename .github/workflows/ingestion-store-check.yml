@@ -2,7 +2,13 @@ name: ingestion-store-check
 on:
   pull_request:
     paths:
-      - pipeline/ingestion/fiscal/jurisdictions/**/*.json
+      - pipeline/**
+      - packages/jurisdictions/**
+      - packages/fiscal/**
+      - uv.lock
+      - pyproject.toml
+      - mise.toml
+      - .github/workflows/ingestion-store-check.yml
   pull_request_target:
     types: [labeled]
     branches: [main]
@@ -90,13 +96,7 @@ jobs:
         with:
           path: pipeline/.cache/generic-observation
           key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-      - id: changed
-        run: |
-          codes=$(git diff --name-only ${{ steps.base.outputs.sha }} HEAD -- pipeline/ingestion/fiscal/jurisdictions \
-            | sed -nE 's#^pipeline/ingestion/fiscal/jurisdictions/([0-9]{6})/[0-9]{4}/.+\.json$#\1#p' | sort -u)
-          echo "args=$(for c in $codes; do printf -- '--jurisdiction %s ' "$c"; done)" >> "$GITHUB_OUTPUT"
-      - if: steps.changed.outputs.args != ''
-        run: bun run --cwd pipeline publish -- --dry-run ${{ steps.changed.outputs.args }}
+      - run: bun run --cwd pipeline publish -- --dry-run --since ${{ steps.base.outputs.sha }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           INGESTION_PENDING_RECEIPTS: ${{ github.workspace }}/pipeline/.build/pending-receipts.json
