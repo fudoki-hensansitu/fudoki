@@ -4,7 +4,7 @@
 `fdl checkout` で作った作業用カタログに表を書き、作業ディレクトリに `dataset.yml`・`tables/<スキーマ>.<テーブル>.table.yml`・`README.md` を書く。
 宣言の説明・主キー・キーは marts の `_models.yml` から引く。公開（`queria validate` → `uvx --from fdl-cli fdl commit` → `fdl push`）は手で流す。手順は .agents/skills/pipeline/references/queria.md。
 
-    bun run --cwd pipeline publish -- --dry-run --queria                          # build と書き出し（全自治体は CI だけ）
+    bun run --cwd pipeline publish -- --dry-run --all --queria                    # 全自治体（CI の queria.yml だけ）
     bun run --cwd pipeline publish -- --dry-run --queria --jurisdiction 131091  # 試しに一部の自治体だけ
 """
 from __future__ import annotations

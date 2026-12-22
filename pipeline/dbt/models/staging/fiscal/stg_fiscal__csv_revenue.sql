@@ -12,7 +12,7 @@ select t.source_table_key,
     "{{ item[2] }}" as amount_text, {{ staging_amount('"' ~ item[2] ~ '"') }} as amount,
     source_line_start::integer as source_line_start,
     source_line_end::integer as source_line_end
-from read_parquet('{{ item[1] }}')
+from read_parquet({{ parquet_files([item[1]]) }})
 cross join {{ csv_tables }} t
 where t.relation_prefix = '{{ item[0] }}'
 {% if not loop.last %}union all{% endif %}
