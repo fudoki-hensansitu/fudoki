@@ -1,7 +1,7 @@
 import type { Drill, RevenueDoc } from '../types'
 
 export type Tone = 'in' | 'out' | 'rest'
-export type Node = { id: string; label: string; yen: number; tone: Tone; base?: number; onClick?: () => void }
+export type Node = { id: string; label: string; yen: number; tone: Tone; base?: number }
 
 export type IncomeFlowData = {
   words: [string, string]
@@ -11,6 +11,13 @@ export type IncomeFlowData = {
   outgoing: Node[]
   perIn: { label: string; yen: number } | null
   perOut: { label: string; yen: number } | null
+}
+
+export function taxPerResident(revenue: Drill[] | undefined, tax: number, pop: number): { label: string; yen: number } | null {
+  if (!pop) return null
+  const resident = residentTax(revenue)
+  if (resident && resident > 0) return { label: '1人あたりの住民税', yen: resident / pop }
+  return tax > 0 ? { label: '1人あたりの税金', yen: tax / pop } : null
 }
 
 function residentTax(revenue: Drill[] | undefined): number | null {
@@ -37,8 +44,7 @@ export function incomeFlowOf({ doc, revenue, phase, expTotal, fields, pop }: {
   const outgoing: Node[] = fields.filter((f) => f.yen > 0).map((f) => ({ id: f.id, label: f.name, yen: f.yen, tone: 'out' as const, base: expTotal }))
   const rest = doc.total - expTotal
   if (rest > 0) outgoing.push({ id: 'rest', label: '翌年度へ繰り越すお金など', yen: rest, tone: 'rest' })
-  const resident = residentTax(revenue)
   const tax = kan.reduce((s, k) => s + (k.category === 'local_tax' ? k.yen : 0), 0)
-  const perIn = !pop ? null : resident && resident > 0 ? { label: '1人あたりの住民税', yen: resident / pop } : tax > 0 ? { label: '1人あたりの税金', yen: tax / pop } : null
+  const perIn = taxPerResident(revenue, tax, pop)
   return { words, revenue: doc.total, expenditure: expTotal, incoming, outgoing, perIn, perOut: pop ? { label: '1人あたり', yen: expTotal / pop } : null }
 }

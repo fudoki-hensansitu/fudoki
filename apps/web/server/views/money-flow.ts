@@ -6,13 +6,13 @@ import { subjectsOf, subjectTree, yearTabPath } from '../app-data'
 import type { Env } from '../env'
 import { loadCatalogEntry, loadRevenueFlow, loadRevenueSetsuByMoku } from '../jurisdiction'
 import { logError } from '../log'
-import { loadRevenue } from '../revenue'
+import { loadRevenueDocs } from '../revenue'
 import { SHOWN, toModelOutput, viewError, viewResult } from './result'
 
 export const SHOW_MONEY_FLOW_TOOL = 'show_money_flow'
 
 const DESCRIPTION =
-  '自治体の一般会計の1年度の「入る→使う」（歳入の款から一般会計を通って歳出の分野へ流れる図と、総額・1人あたり）を、自治体の頁の予算・決算タブと同じ図で利用者の画面に描く。' +
+  '自治体の一般会計の1年度の「入る→使う」（歳入の款から一般会計を通って歳出の分野へ流れる図と、総額・1人あたり）を、利用者の画面に描く。' +
   'まち全体のお金の出入り・何にいくら使っているかの全体像を聞かれ、図で見せる方が文より分かりやすいときに使う。' +
   'document_kind は initial（当初予算）か settlement（決算）。歳入を収録していない年度・資料は描けない。'
 
@@ -45,7 +45,7 @@ export function showMoneyFlowTool(env: Env) {
         const entry = await loadCatalogEntry(env, code)
         if (!entry) return viewError('収録していない自治体です')
         if (!(kind === 'initial' ? entry.initialYears : entry.settlementYears).includes(year)) return viewError(`${reiwa(year)}の${label}は収録していません`)
-        const [subjects, docs, revenue] = await Promise.all([subjectsOf(env, code, year, kind), loadRevenue(env, code), loadRevenueFlow(env, code, year, kind)])
+        const [subjects, docs, revenue] = await Promise.all([subjectsOf(env, code, year, kind), loadRevenueDocs(env, code), loadRevenueFlow(env, code, year, kind)])
         const doc = docs.find((d) => d.year === year && d.kind === kind && d.total > 0)
         if (!doc) return viewError(`${reiwa(year)}の${label}の歳入を収録していないので、入る→使うは描けません。使い道だけなら search_expenditure_subjects などで答えてください`)
         const tree = subjectTree(subjects.rows)

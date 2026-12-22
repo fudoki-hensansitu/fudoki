@@ -3,7 +3,7 @@ import type { Env } from './env'
 import { apiCall, pageOf } from './fudoki-api'
 import { logError } from './log'
 
-export async function loadRevenue(env: Env, code: string): Promise<RevenueDoc[]> {
+export async function loadRevenueDocs(env: Env, code: string): Promise<RevenueDoc[]> {
   try {
     const call = apiCall(env)
     const { revenues } = await call('list_revenues', { parent: `jurisdictions/${code}`, account_name: '一般会計', page_size: 1000 })

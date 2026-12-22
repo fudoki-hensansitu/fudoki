@@ -80,8 +80,8 @@ export function pageDescriptionOf(d: PageData, year: number, section?: Section, 
   if (section.tab === 'projects')
     return `${d.name}の${y}の事業を、金額の大きい順に並べています。新しく始める事業・やめた事業や事業評価も、出典の資料と並べて見られます。`
   if (section.tab === 'money')
-    return `${d.name}の${y}当初予算（一般会計）の歳出${budget ? `は約${formatYen(budget)}。その` : 'の'}お金の流れを、分野ごと・款項目ごとに図で見られます。予算書の頁と並べて確かめられます。`
-  return `${d.name}の${y}決算（一般会計）の歳出${settlement ? `は約${formatYen(settlement)}。` : '。'}何にいくら使ったかを、分野ごと・款項目ごとに図で見られます。決算書の頁と並べて確かめられます。`
+    return `${d.name}の${y}当初予算（一般会計）の歳出${budget ? `は約${formatYen(budget)}。` : '。'}歳入と歳出を、款・項・目ごとに図と表で見られます。予算書の頁と並べて確かめられます。`
+  return `${d.name}の${y}決算（一般会計）の歳出${settlement ? `は約${formatYen(settlement)}。` : '。'}歳入と歳出を、款・項・目ごとに図と表で見られます。決算書の頁と並べて確かめられます。`
 }
 
 export function yearHead(d: PageData, year: number, opened?: Opened): { description: string; name: string } {
