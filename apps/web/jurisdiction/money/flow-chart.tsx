@@ -9,9 +9,9 @@ const BAR = 8
 const NARROW = { width: 343, node: 183, slot: 44, chars: { revenue: 9, expenditure: 9 }, spare: 40 }
 const WIDE = { width: 1088, revenue: 240, middle: 510, expenditure: 780, slot: 26, chars: { revenue: 8, expenditure: 11 }, spare: 120 }
 
-// oxlint-disable-next-line design/color-opacity -- 帯の濃さは design/screens/money.elyx の値
+// oxlint-disable-next-line design/color-opacity -- 帯は濃さで選択中を示し、token の段に無い値を使う
 const BAND: Record<FlowSide, [string, string]> = { revenue: ['fill-(--kincha)/22', 'fill-(--kincha)/56'], expenditure: ['fill-primary/16', 'fill-primary/46'] }
-// oxlint-disable-next-line design/radius -- 帯の端の棒は幅 8px なので、角は design/screens/money.elyx の 2px にする
+// oxlint-disable-next-line design/radius -- 帯の端の棒は幅 8px なので、角は token の段より小さい 2px にする
 const BAR_SHAPE = 'absolute w-2 rounded-[2px]'
 const FILL: Record<FlowSide, string> = { revenue: 'bg-(--kincha)', expenditure: 'bg-primary' }
 
