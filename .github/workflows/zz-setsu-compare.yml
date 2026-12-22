@@ -11,15 +11,11 @@ permissions:
 jobs:
   target:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { shard: chuo-a, manifests: "--manifest ingestion/fiscal/jurisdictions/131024/2023/initial/expenditure.json --manifest ingestion/fiscal/jurisdictions/131024/2024/initial/expenditure.json" }
-          - { shard: chuo-b, manifests: "--manifest ingestion/fiscal/jurisdictions/131024/2025/initial/expenditure.json --manifest ingestion/fiscal/jurisdictions/131024/2026/initial/expenditure.json" }
-          - { shard: hino-a, manifests: "--manifest ingestion/fiscal/jurisdictions/132128/2023/initial/expenditure.json --manifest ingestion/fiscal/jurisdictions/132128/2024/initial/expenditure.json" }
-          - { shard: hino-b, manifests: "--manifest ingestion/fiscal/jurisdictions/132128/2025/initial/expenditure.json --manifest ingestion/fiscal/jurisdictions/132128/2026/initial/expenditure.json --manifest ingestion/fiscal/jurisdictions/132250/2023/initial/expenditure.json" }
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -33,18 +29,31 @@ jobs:
           restore-keys: uv-${{ runner.os }}-
       - run: uv sync --frozen
       - run: mise install conda:mupdf@1.28.6
+      - run: bun run --cwd pipeline ingestion:bundle restore tables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - uses: actions/cache/restore@v6
         with:
           path: pipeline/.cache/generic-observation
           key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
           restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
-      - run: bun run --cwd pipeline ingestion:refresh --remote --dry-run ${{ matrix.manifests }} --output "$RUNNER_TEMP/refresh/report.json" || true
+      - run: |
+          list=$(cd pipeline && uv run python - <<'PY'
+          from ingestion.fiscal import manifest, refresh
+          from ingestion.paths import PIPELINE
+          import os
+          groups = refresh.groups_of(manifest.paths())
+          print(' '.join('--manifest ' + str(p.resolve().relative_to(PIPELINE)) for i, g in enumerate(groups) if i % 12 == int(os.environ['SHARD']) for p in g))
+          PY
+          )
+          bun run --cwd pipeline ingestion:refresh --remote --dry-run $list --output "$RUNNER_TEMP/refresh/report.json" || true
         env:
+          SHARD: ${{ matrix.shard }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - env:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ runner.temp }}/refresh/report.json
-          NAME: target ${{ matrix.shard }}
+          NAME: shard ${{ matrix.shard }}
         run: |
           python3 - "$REPORT" > "$RUNNER_TEMP/out.txt" <<'PY' || true
           import json, sys
