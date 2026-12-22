@@ -7,7 +7,9 @@ import gzip
 from copy import deepcopy
 import importlib.util
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 import duckdb
@@ -16,7 +18,7 @@ from ingestion.fiscal import manifest, unit_checks
 from ingestion.fiscal.storage import attach, fetch, fetch_ocr, keep, save_ocr, cleanup, verify, write_ocr
 from ingestion.paths import BUILD
 from ingestion.generic.patterns import quirk
-from ingestion.lib import coverage_checks, digit_recheck, heavy_lock, node_tables, poppler, source_inconsistencies, tree_checks
+from ingestion.lib import coverage_checks, digit_recheck, heavy_lock, node_tables, poppler, source_inconsistencies, text_checks, tree_checks
 
 MATCH, MISMATCH, NOT_APPLICABLE = '一致', '不一致', '対象外'
 
@@ -250,6 +252,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     checked_pdf = []
     direct = {}
     direct_notes = {}
+    sourced = {}
     for conversion in document['conversions']:
         if conversion['id'] not in chosen:
             kept = [table for table in document['tables'] if table['conversion_id'] == conversion['id']]
@@ -285,6 +288,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             item['ocr'] = [{'id': ocr['id'], 'request': ocr['request'], 'sha256': ocr.get('sha256'),
                             'path': fetch_ocr(document, ocr, remote=remote)}
                            for ocr in conversion.get('ocr_inputs', []) if ocr['origin_sha256'] == item['sha256']]
+        sourced[conversion['id']] = inputs
         code = manifest.code_path(conversion['converter'])
         spec = importlib.util.spec_from_file_location('ingestion_converter_' + conversion['id'], code)
         module = importlib.util.module_from_spec(spec)
@@ -418,6 +422,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         migrated = adopted[ident]
         inputs = manifest.resolved_inputs(document, conversion, selection)
         text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
+        if text_only and conversion['converter'] in TEXT_CONSERVATION_CONVERTERS:
+            write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident])
         try:
             node_tables.check_table_coverage(file, peers[ident], require=text_only,
                                              control_tables=[adopted[ident]],
@@ -536,6 +542,58 @@ def candidate_locator(directory: Path):
             found[kind] = by_sha[reference['object']['sha256']]
         return found if 'nodes' in table else found[None]
     return locate
+
+
+TEXT_CONSERVATION_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py', 'fiscal/layouts/workflow_text/convert.py'})
+TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
+
+
+def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables) -> None:
+    target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
+    if len(inputs) != 1:
+        return
+    started = time.perf_counter()
+    try:
+        sidecar = node_tables.coverage_sidecar(file)
+        scope = json.loads(sidecar.read_text()) if sidecar.exists() else {}
+        read_pages = {row.get('physical_page') for row in [*tables.nodes, *tables.amounts]} - {None}
+        read_pages |= {word['page'] for word in scope.get('words', ()) if word.get('page') is not None}
+        chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'], sorted(read_pages))
+        result = text_checks.conserve(
+            chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
+            corrections=conversion['options'].get('name_corrections', ()),
+            headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())])
+        result['ocr_pages'] = ocr_pages
+    except Exception as error:
+        result = {'error': f'{type(error).__name__}: {error}'}
+    result['seconds'] = time.perf_counter() - started
+    try:
+        target.write_text(json.dumps(result, ensure_ascii=False, default=str) + '\n')
+    except OSError as error:
+        print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
+    warn_text_conservation(inputs[0].get('target', {}), Path(file).stem, result)
+
+
+def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:
+    name = f'{target.get("jurisdiction")}/{target.get("fiscal_year")} {table_id}'
+    if 'error' in result:
+        line = f'{name}: 数えられなかった（{result["error"][:200]}）'
+    else:
+        dropped, invented = result['totals']['dropped'], result['totals']['invented']
+        if not dropped and not invented:
+            return
+        examples = '、'.join(item['text'][:20] for item in result['dropped_examples'][:5])
+        line = f'{name}: 取りこぼし {dropped} 文字・作った {invented} 文字' + (f'（例: {examples}）' if examples else '')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f'::warning title=文字の検査::{line}', file=sys.stderr, flush=True)
+        if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+            try:
+                with open(summary, 'a') as stream:
+                    stream.write(f'- 文字の検査 {line}\n')
+            except OSError:
+                pass
+    else:
+        print(f'文字の検査 {line}', file=sys.stderr, flush=True)
 
 
 def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
