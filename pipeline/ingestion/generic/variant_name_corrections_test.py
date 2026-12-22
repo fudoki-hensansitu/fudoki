@@ -31,6 +31,12 @@ class NodeNameCorrectionTest(unittest.TestCase):
         correct_names(nodes, [rule])
         self.assertEqual([n['name_text'] for n in nodes], ['工事請負費', '工事請負費'])
 
+    def test_a_rule_names_a_node_that_has_no_name(self):
+        rule = {'id': 'p9-13', 'page': 9, 'code': '13', 'observed_name': None, 'corrected_name': '使用料及び賃借料'}
+        nodes = [node(9, '13', None)]
+        correct_names(nodes, [rule])
+        self.assertEqual(nodes[0]['name_text'], '使用料及び賃借料')
+
     def test_a_rule_that_matches_nothing_stops(self):
         rule = {'id': 'p9-14', 'page': 9, 'code': '14', 'observed_name': '備品購人費', 'corrected_name': '備品購入費'}
         with self.assertRaises(ValueError):
