@@ -259,7 +259,6 @@ def moku_sections(self, pages, parent, following, last):
                              and self.AMOUNT.fullmatch(w['text'])], key=lambda w: w['x'])
             if len(values) != 4 or not name_words:
                 raise ValueError(f'Incomplete section: page={page}, number={number["text"]}')
-            department = [w for w in words if 390 < w['x'] < 650 and abs(w['y'] - y) < 4.1]
             location = self.coordinates([number, *name_words, *values], page)
             records.append({**parent['parents'], '節_番号': number['text'],
                             '節_名称': '\n'.join(self.text(r) for r in self.rows(name_words)),
@@ -268,7 +267,6 @@ def moku_sections(self, pages, parent, following, last):
                             **{k2: v
                                for k, w in zip(['節_金額', '節_支出済額', '節_翌年度繰越額', '節_不用額'], values)
                                for k2, v in self.origin_position(k, page, [w]).items()},
-                            '節_所属': self.text(department) or None,
                             **{'節_' + key: value for key, value in location.items()}, **location})
     return records
 
