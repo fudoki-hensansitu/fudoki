@@ -189,18 +189,6 @@ _Avoid_: 議事録（利用者向けの表記として）
 **印字の位置（location）**:
 科目・内訳の行が出典に印字された頁と枠。PDF だけが枠を持つ。
 
-## ディレクトリ構造
-
-```
-.
-├── pipeline/         # source_selection、ingestion/fiscal、dbt（マスタと正規化macro）、ingestion/minutes（議会の会議録）
-├── packages/         # fiscal の純粋な型・名称、jurisdictions、ui
-├── apps/             # web（ホーム・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
-└── .agent/           # 個人メモ・試作（gitignore）
-```
-
-設計書・調査の文書は置かない。判断の理由は PR 本文と commit message、各 dir の構造・制約・手順はその dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。
-
 ## セットアップ
 
 ツールは mise で管理している。`cf` など mise で管理する tool は repo の中から実行する。
@@ -246,10 +234,10 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 
 ## Skills
 
-構造・判断・手順の詳細は各 dir の AGENTS.md と skill へ逃がしてある。この文書には書かない。
+各 dir の構造・制約・手順は、その dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、この文書には書かない。判断の理由は PR 本文と commit message、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。設計書・調査の文書は置かない。個人メモ・試作は gitignore 済みの `.agent/` に置く。
 
 - パイプラインの実装・script・技術スタックを触るとき → `pipeline/AGENTS.md`
-- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は PR 本文と commit message に残す
+- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない
 - データ源を調べるとき → `.agents/skills/pipeline/references/source-selection.md`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
 - 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から）。skillctrl で取得し、取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json` にある。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す
