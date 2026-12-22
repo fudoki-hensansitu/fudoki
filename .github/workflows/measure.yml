@@ -1,0 +1,54 @@
+name: measure
+on:
+  push:
+    branches: [wwwyo/measure-stack]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: main, ref: 5dca309a93f585d9e90cb1d2ff4b441372f4bca9, run: 1}
+          - {name: main, ref: 5dca309a93f585d9e90cb1d2ff4b441372f4bca9, run: 2}
+          - {name: head, ref: '', run: 1}
+          - {name: head, ref: '', run: 2}
+    name: ${{ matrix.name }} ${{ matrix.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          mkdir -p "$RUNNER_TEMP/m" && cp .github/measure/*.py "$RUNNER_TEMP/m/"
+          if [ -n "${{ matrix.ref }}" ]; then git checkout -q "${{ matrix.ref }}"; fi
+          git log --oneline -1
+      - uses: jdx/mise-action@v5
+        with:
+          version: 2026.8.6
+          cache_save: false
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: uv-${{ runner.os }}-
+      - run: uv sync --frozen
+      - run: bun run --cwd pipeline ingestion:bundle restore
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: python3 "$RUNNER_TEMP/m/peak.py" bun run --cwd pipeline publish -- --dry-run --all
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FUDOKI_DUCKDB_MEMORY_LIMIT: 12GB
+      - run: |
+          ls -la pipeline/.build/*.duckdb pipeline/.build/batches 2>/dev/null || true
+          uv run python "$RUNNER_TEMP/m/digest.py" $(ls pipeline/.build/batches/*.duckdb 2>/dev/null || echo pipeline/.build/warehouse.duckdb)
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/d1-snapshot
+          key: d1-snapshot-${{ github.run_id }}
+          restore-keys: d1-snapshot-
+      - run: uv run python "$RUNNER_TEMP/m/diff.py" "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb" $(ls pipeline/.build/batches/*.duckdb 2>/dev/null || echo pipeline/.build/warehouse.duckdb)
