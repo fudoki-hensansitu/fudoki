@@ -67,15 +67,17 @@ def select_sql(model: str, columns: list[str], codes: list[str]) -> tuple[str, l
     raise SystemExit(f'{model}: 自治体で絞る列が無い')
 
 
-def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: Path = WAREHOUSE) -> dict:
+def write_tables(working: Path, codes: list[str], specs: list[dict], warehouses: list[Path]) -> dict:
     import duckdb
+
+    from serving.sync_d1 import attach_warehouses
 
     def literal(path: Path) -> str:
         return str(path).replace("'", "''")
 
     con = duckdb.connect()
     con.execute('install ducklake; install sqlite; load ducklake; load sqlite')
-    con.execute(f"attach '{literal(warehouse)}' as w (read_only)")
+    attach_warehouses(con, warehouses, 'w')
     con.execute(f"attach 'ducklake:{literal(working)}' as q (data_path '{literal(working)}.data/', "
                 "override_data_path true, meta_type 'sqlite', data_inlining_row_limit 0)")
     rows, selects = {}, {}
@@ -175,6 +177,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--jurisdiction', action='append', default=[], help='試しに載せる自治体コード（6桁）。公開する版は省略して全自治体で作る')
     parser.add_argument('--workdir', type=Path, default=WORKDIR, help='宣言ファイルを書く作業ディレクトリ')
+    parser.add_argument('--warehouse', type=Path, action='append', help='build した warehouse（複数指定可）。省略は .build/warehouse.duckdb')
     parser.add_argument('--ducklake', type=Path, default=None,
                         help='作業用カタログ（fdl checkout の出力）。省略すると $FDL_WORKING か <workdir>/.fdl/work.sqlite')
     args = parser.parse_args()
@@ -182,7 +185,7 @@ def main() -> int:
     if not working.exists():
         raise SystemExit(f'{working} が無い。先に fdl checkout で作る（pipeline/AGENTS.md の配信）')
     specs = models()
-    written = write_tables(working.resolve(), args.jurisdiction, specs)
+    written = write_tables(working.resolve(), args.jurisdiction, specs, args.warehouse or [WAREHOUSE])
     write_declarations(args.workdir, specs, written)
     for spec in specs:
         schema, table = queria_name(spec['name'])
