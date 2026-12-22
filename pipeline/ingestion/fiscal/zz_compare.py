@@ -29,6 +29,15 @@ def compare(name, work, listed):
         return lines
     document = storage.attach(manifest.read(path), listed)
     folder = Path(result['candidate'])
+    for want, ident, pages in (('133621/2024/settlement', 'national-health-insurance-business-settlement', (180, 181, 182)),
+                               ('134015/2023/settlement', 'national-health-insurance-settlement', (30, 31, 32))):
+        if name == want:
+            from ingestion.generic.observe import observe
+            conversion = next(c for c in document['conversions'] if c['id'] == ident)
+            source = manifest.resolved_inputs(document, conversion, manifest.selection_for(document))[0]
+            originals = run.original_files(document, remote=True, conversion_ids={ident})
+            for page in observe(Path(originals[source['sha256']]), list(pages)):
+                lines += [f"WORDS p{page.number} " + ' '.join(f"{w.text}@{w.x0:.0f},{w.y0:.0f}" for w in sorted(page.words, key=lambda w: (w.y0, w.x0)) if w.y0 < 200 or w.y0 > page.height - 80)]
     if name == '132144/2025/initial':
         for side in folder.rglob('*.text-conservation.json'):
             found = json.loads(side.read_text())

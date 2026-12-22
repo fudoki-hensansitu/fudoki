@@ -179,6 +179,12 @@
                 "quirks": {
                   "name_tails_over_pages": true
                 }
+              },
+              "細節": {
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
