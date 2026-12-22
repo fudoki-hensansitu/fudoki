@@ -4,8 +4,8 @@ import unittest
 from ingestion.project.link_projects import link
 
 
-def row(detail_id, year, names, parent=None, kind='initial', order=0):
-    return (detail_id, parent, '131091', year, kind, '一般会計', '民生費', '児童福祉費', '保育園費',
+def row(detail_id, year, names, parent=None, kind='initial', order=0, moku='保育園費'):
+    return (detail_id, parent, '131091', year, kind, '一般会計', '民生費', '児童福祉費', moku,
             json.dumps(names, ensure_ascii=False), names[-1], order)
 
 
@@ -69,8 +69,53 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['a1'], ids['b1'])
         self.assertEqual(ids['a2'], ids['b2'])
 
+    def test_当初予算が課で分かれ決算が1行の事業は_予算どうし決算どうしで前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a1', 2024, ['人事管理[職員課]']), row('a2', 2024, ['人事管理[安全衛生課]'], order=1), row('s', 2024, ['人事管理'], kind='settlement'),
+            row('b1', 2025, ['人事管理[安全衛生課]']), row('b2', 2025, ['人事管理[職員課]'], order=1), row('t', 2025, ['人事管理'], kind='settlement'),
+        ])
+        self.assertEqual(ids['a1'], ids['b2'])
+        self.assertEqual(ids['a2'], ids['b1'])
+        self.assertEqual(ids['s'], ids['t'])
+        self.assertEqual(len(set(ids.values())), 3)
+
+    def test_同じ名前の課が両方入れ替わった事業は結ばない(self):
+        ids = self.ids([
+            row('a1', 2024, ['人事管理[職員課]']), row('a2', 2024, ['人事管理[安全衛生課]'], order=1),
+            row('b1', 2025, ['人事管理[人事課]']), row('b2', 2025, ['人事管理[健康課]'], order=1),
+        ])
+        self.assertEqual(len(set(ids.values())), 4)
+
+    def test_同じ名前の親が複数あっても_名前の並びが1つだけの内訳は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['母子保健']), row('a1', 2024, ['母子保健', '歯科検診'], 'a'), row('a2', 2024, ['母子保健', '消耗品費'], 'a'),
+            row('b', 2024, ['母子保健'], order=1), row('b2', 2024, ['母子保健', '消耗品費'], 'b'),
+            row('c', 2025, ['母子保健']), row('c2', 2025, ['母子保健', '消耗品費'], 'c'),
+            row('d', 2025, ['母子保健'], order=1), row('d1', 2025, ['母子保健', '歯科検診'], 'd'), row('d2', 2025, ['母子保健', '消耗品費'], 'd'),
+        ])
+        self.assertEqual(ids['a1'], ids['d1'])
+        self.assertFalse({ids['a2'], ids['b2']} & {ids['c2'], ids['d2']})
+
 
 class BuildYearsTest(unittest.TestCase):
+    def test_決算が目を印字しない事業は_同じ項に1つだけの同じ名前の予算と結ぶ(self):
+        ids = {d: p for d, p, _ in link([
+            row('a', 2025, ['給付経費']), row('a1', 2025, ['給付経費', '委託料'], 'a'),
+            row('s', 2025, ['給付経費'], kind='settlement', moku=''), row('s1', 2025, ['給付経費', '委託料'], 's', 'settlement', moku=''),
+        ])}
+        self.assertEqual(ids['a'], ids['s'])
+        self.assertEqual(ids['a1'], ids['s1'])
+
+    def test_同じ名前の予算が複数の目にあれば_目を印字しない決算とは結ばない(self):
+        ids = {d: p for d, p, _ in link([
+            row('a', 2025, ['給付経費']), row('b', 2025, ['給付経費'], moku='総務費'), row('s', 2025, ['給付経費'], kind='settlement', moku=''),
+        ])}
+        self.assertEqual(len(set(ids.values())), 3)
+
+    def test_目を印字した決算は_違う目の同じ名前の予算と結ばない(self):
+        ids = {d: p for d, p, _ in link([row('a', 2025, ['給付経費']), row('s', 2025, ['給付経費'], kind='settlement', moku='総務費')])}
+        self.assertNotEqual(ids['a'], ids['s'])
+
     def test_当初予算と決算で末尾の式が違う事業は同じ年度に結ぶ(self):
         ids = {d: p for d, p, _ in link([
             row('a', 2025, ['療養給付費']), row('a1', 2025, ['療養給付費', '7歳~69歳分16,026,551×0.7='], 'a'),

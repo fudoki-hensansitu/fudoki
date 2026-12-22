@@ -6,6 +6,8 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import cache
+from itertools import product
+from operator import attrgetter
 
 from shared.ids import content_id
 
@@ -49,6 +51,7 @@ class Line:
     key: tuple
     name: str
     print_order: int = 0
+    names: tuple = ()
 
     @property
     def scope(self) -> tuple:
@@ -82,17 +85,17 @@ def group_lines(rows) -> dict[str, dict[int, dict[str, list[Line]]]]:
     return out
 
 
-def name_paths(lines: list[Line]) -> dict[str, tuple]:
+def name_lines(lines: list[Line]) -> None:
     by_id = {x.detail_id: x for x in lines}
-    memo: dict[str, tuple] = {}
 
-    def path(x: Line) -> tuple:
-        if x.detail_id not in memo:
+    def names(x: Line) -> tuple:
+        if not x.names:
             parent = by_id.get(x.parent_detail_id) if x.parent_detail_id else None
-            memo[x.detail_id] = (path(parent) if parent else ()) + (normalize(x.name),)
-        return memo[x.detail_id]
+            x.names = (names(parent) if parent else ()) + (normalize(x.name),)
+        return x.names
 
-    return {x.detail_id: path(x) for x in lines}
+    for x in lines:
+        names(x)
 
 
 def pair_in_order(budget: list[Line], settled: list[Line]) -> list[Year]:
@@ -105,14 +108,28 @@ def loose(name: str) -> str:
     return TRAILING_NUMBERS.sub('', COUNT.sub('', name))
 
 
+def scopes_with_moku(initial: list[Line], settlement: list[Line]) -> dict[str, tuple]:
+    groups: dict[tuple, tuple[list[Line], list[Line]]] = defaultdict(lambda: ([], []))
+    for side, lines in enumerate((initial, settlement)):
+        for x in lines:
+            groups[(x.scope[:3], x.names)][side].append(x)
+    scopes = {x.detail_id: x.scope for x in initial + settlement}
+    for budget, settled in groups.values():
+        if len(budget) == len(settled) == 1 and '' in (budget[0].scope[3], settled[0].scope[3]):
+            scopes[settled[0].detail_id] = budget[0].scope
+    return scopes
+
+
 def build_years(docs: dict[str, list[Line]]) -> list[Year]:
     initial, settlement = docs.get('initial', []), docs.get('settlement', [])
-    paths = name_paths(initial) | name_paths(settlement)
+    name_lines(initial)
+    name_lines(settlement)
+    scopes = scopes_with_moku(initial, settlement)
     groups: dict[tuple, tuple[list[Line], list[Line]]] = defaultdict(lambda: ([], []))
     for x in initial:
-        groups[(x.scope, paths[x.detail_id])][0].append(x)
+        groups[(scopes[x.detail_id], x.names)][0].append(x)
     for x in settlement:
-        groups[(x.scope, paths[x.detail_id])][1].append(x)
+        groups[(scopes[x.detail_id], x.names)][1].append(x)
     years: list[Year] = []
     rest: list[Line] = []
     for budget, settled in groups.values():
@@ -121,12 +138,12 @@ def build_years(docs: dict[str, list[Line]]) -> list[Year]:
         else:
             rest += budget + settled
     owner = {x.detail_id: y for y in years for x in y.lines}
-    for depth in sorted({len(paths[x.detail_id]) for x in rest}):
+    for depth in sorted({len(x.names) for x in rest}):
         loose_groups: dict[tuple, tuple[list[Line], list[Line]]] = defaultdict(lambda: ([], []))
         for x in rest:
-            if len(paths[x.detail_id]) == depth:
+            if len(x.names) == depth:
                 parent = owner.get(x.parent_detail_id) if x.parent_detail_id else None
-                key = (x.scope, id(parent) if parent else None, loose(paths[x.detail_id][-1]))
+                key = (id(parent) if parent else x.scope, loose(x.names[-1]))
                 loose_groups[key][0 if x.key[2] == 'initial' else 1].append(x)
         for budget, settled in loose_groups.values():
             made = pair_in_order(budget, settled) if len(budget) == len(settled) else [Year(initial=b) for b in budget] + [Year(settlement=s) for s in settled]
@@ -154,23 +171,37 @@ def without_counts(name: str) -> str:
     return loose(normalize(name))
 
 
+def printed(name: str) -> str:
+    return re.sub(r'\s', '', unicodedata.normalize('NFKC', name))
+
+
+PASSES = (*product(('line', 'initial', 'settlement'), (normalize, without_counts)), ('line', printed))
+
+
 def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
     linked = []
-    for name in (normalize, without_counts):
+    for kind, name in PASSES:
+        line = attrgetter(kind)
         used = {id(y.previous) for y in current if y.previous}
-        rest, candidates = [y for y in current if not y.previous], [p for p in previous if id(p) not in used]
-        for y, p in unique_pairs(rest, candidates, lambda y: key(y, name(y.line.name))):
+        rest = [y for y in current if line(y) and not y.previous]
+        candidates = [p for p in previous if line(p) and id(p) not in used]
+        for y, p in unique_pairs(rest, candidates, lambda y: key(line(y), name(line(y).name))):
             y.previous = p
             linked.append(y)
     return linked
 
 
-def link_previous(current: list[Year], previous: list[Year]) -> None:
-    roots = [y for y in current if y.parent is None]
-    queue = pair(roots, [y for y in previous if y.parent is None], lambda y, name: (y.line.scope, name))
+def link_children(linked: list[Year]) -> None:
+    queue = list(linked)
     while queue:
         parent = queue.pop()
-        queue += pair(parent.children, parent.previous.children, lambda y, name: name)
+        queue += pair(parent.children, parent.previous.children, lambda x, name: name)
+
+
+def link_previous(current: list[Year], previous: list[Year]) -> None:
+    roots = [y for y in current if y.parent is None]
+    link_children(pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name)))
+    link_children(pair(current, previous, lambda x, name: (x.scope, x.names[:-1], name)))
 
 
 def project_id(line: Line, *salt: object) -> str:
