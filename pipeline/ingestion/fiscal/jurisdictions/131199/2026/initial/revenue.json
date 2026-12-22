@@ -156,7 +156,10 @@
                 "pattern": "indent"
               }
             }
-          }
+          },
+          "repairs": [
+            "misread_text"
+          ]
         }
       },
       "expected_tables": [
@@ -235,7 +238,10 @@
                 "pattern": "indent"
               }
             }
-          }
+          },
+          "repairs": [
+            "misread_text"
+          ]
         }
       },
       "expected_tables": [
@@ -399,7 +405,10 @@
                 "pattern": "indent"
               }
             }
-          }
+          },
+          "repairs": [
+            "misread_text"
+          ]
         },
         "pages": [
           [

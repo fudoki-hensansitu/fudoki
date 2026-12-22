@@ -47,6 +47,7 @@
   },
   "repairs": {
     "line_clips": "ingestion.generic.patterns.repairs.line_clips",
+    "misread_text": "ingestion.generic.patterns.repairs.misread_text",
     "opening_cell": "ingestion.generic.patterns.repairs.opening_cell",
     "overprint": "ingestion.generic.patterns.repairs.overprint",
     "spaced_codes": "ingestion.generic.patterns.repairs.spaced_codes",
