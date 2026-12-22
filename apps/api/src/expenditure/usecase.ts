@@ -1,11 +1,10 @@
 import { z } from 'zod'
 import { Breakdown, childIdsOf, DocumentKind, FiscalOrigin, FiscalYear, idsOf, ListParent, listParentIds, SearchParent, searchParentIds, SubjectLevel } from '../shared/domain'
-import { withoutCofog } from '../shared/repository/columns'
 import { getDetail, getRoot, getSubject, listDetails, listSubjects, searchLines } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
 import { listExpenditureRoots } from './query'
-import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, ExpenditureSubjectWithCofog, toDetail, toExpenditure, toSubject, toSubjectWithCofog } from './repository'
+import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, toDetail, toExpenditure, toSubject } from './repository'
 
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
 
@@ -113,10 +112,9 @@ const searchDetailsDescription =
 const subjects = (rows: Parameters<typeof toSubject>[0][]) => rows.map(toSubject)
 const details = (rows: Parameters<typeof toDetail>[0][]) => rows.map(toDetail)
 
-const PUBLIC_SUBJECTS = withoutCofog(EXPENDITURE.subjects)
-export const SubjectSearchInput = searchInputFor(PUBLIC_SUBJECTS, { parent: SearchParent('expenditure', SEARCH_PARENT) })
+export const SubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
 export const DetailSearchInput = searchInputFor(EXPENDITURE.details, { parent: SearchParent('expenditure', SEARCH_PARENT) })
-export const SubjectSearchBody = searchInputFor(PUBLIC_SUBJECTS)
+export const SubjectSearchBody = searchInputFor(EXPENDITURE.subjects)
 export const DetailSearchBody = searchInputFor(EXPENDITURE.details)
 export const SubjectSearchOutput = z.strictObject({ subjects: z.array(ExpenditureSubject), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 export const DetailSearchOutput = z.strictObject({ details: z.array(ExpenditureDetail), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
@@ -212,25 +210,6 @@ export const expenditureTools = {
     run: async (ctx: Ctx, input: z.output<typeof DetailSearchInput>) => {
       const r = await searchLines(ctx, EXPENDITURE, 'details', input, searchParentIds('expenditure', input.parent))
       return { details: details(r.rows), next_page_token: r.next_page_token, origins: r.origins }
-    },
-  },
-} satisfies Record<string, Tool>
-
-const WebSubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
-
-export const expenditureWebTools = {
-  getSubject: {
-    ...expenditureTools.getSubject,
-    output: ExpenditureSubjectWithCofog,
-    run: async (ctx: Ctx, input: { name: string }) => toSubjectWithCofog(await getSubject(ctx, EXPENDITURE, idsOf('expenditure_subject', input.name))),
-  },
-  searchSubjects: {
-    ...expenditureTools.searchSubjects,
-    input: WebSubjectSearchInput,
-    output: SubjectSearchOutput.extend({ subjects: z.array(ExpenditureSubjectWithCofog) }),
-    run: async (ctx: Ctx, input: z.output<typeof WebSubjectSearchInput>) => {
-      const r = await searchLines(ctx, EXPENDITURE, 'subjects', input, searchParentIds('expenditure', input.parent))
-      return { subjects: r.rows.map(toSubjectWithCofog), next_page_token: r.next_page_token, origins: r.origins }
     },
   },
 } satisfies Record<string, Tool>
