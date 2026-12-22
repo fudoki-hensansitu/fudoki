@@ -186,8 +186,8 @@ def _printed_on_next_page(by_page: dict, node: dict, text: str, claimed: set, pa
         height = page_sizes.get(page, (0., 0.))[1]
         top = [c for c in by_page.get(page, ()) if c not in claimed and c.y < height * NEXT_PAGE_TOP]
         lines = _lines(top)
-        under = [cell for line in lines for cell in _cells(line)
-                 if node['x0'] - cell[0].height <= cell[0].x and cell[-1].x <= node['x1'] + cell[0].height]
+        under = [run for line in lines
+                 if (run := [c for c in line if node['x0'] - 1 <= c.x <= node['x1'] + c.height])]
         for start in range(len(under)):
             run: list[Char] = []
             for cell in under[start:]:

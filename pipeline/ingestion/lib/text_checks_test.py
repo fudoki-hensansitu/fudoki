@@ -113,6 +113,8 @@ class TextConservationTests(unittest.TestCase):
         self.assertEqual(self.counts(chars, [node('負担金補助及び交付金', (370, 542, 409, 550), code='18')]), (0, 0))
         chars = printed(((451, 782, 466, 791), '8旅')) + printed(((460, 127, 469, 136), '費'), page=2)
         self.assertEqual(self.counts(chars, [node('旅費', (451, 782, 466, 791), code='8')]), (0, 0))
+        chars = printed(((422, 558, 479, 566), '18負担金、補助')) + printed(((415, 88, 419, 95), '1'), ((436, 88, 472, 95), '及び交付金'), page=2)
+        self.assertEqual(self.counts(chars, [node('負担金、補助及び交付金', (422, 558, 479, 566), code='18')])[1], 0)
         elsewhere = printed(((451, 782, 466, 791), '8旅')) + printed(((60, 127, 69, 136), '費'), page=2)
         self.assertEqual(self.counts(elsewhere, [node('旅費', (451, 782, 466, 791), code='8')]), (1, 1))
 
