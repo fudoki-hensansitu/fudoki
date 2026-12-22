@@ -138,6 +138,13 @@ class TextConservationTests(unittest.TestCase):
         nodes = [node('作成等委託', (100, 200, 160, 210))]
         self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (5, 0))
 
+    def test_an_explanation_naming_a_funding_source_does_not_make_a_funding_column(self):
+        chars = printed(((100, 100, 300, 110), '国庫支出金と地方債を活用して道路の整備を進める事業に要する経費'),
+                        ((100, 200, 160, 210), '道路費'), ((500, 200, 540, 210), '500'), ((180, 212, 280, 222), '街路樹の手入れ'))
+        nodes = [node('道路費', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))])[0],
+                         len('国庫支出金と地方債を活用して道路の整備を進める事業に要する経費街路樹の手入れ'))
+
     def test_an_explanation_running_into_the_funding_column_is_dropped_whole(self):
         chars = printed(((300, 100, 360, 110), '国庫支出金'), ((370, 100, 430, 110), '一般財源'), ((100, 200, 160, 210), '道路費'),
                         ((500, 200, 540, 210), '500'), ((180, 212, 320, 222), '市税の賦課徴収に要する経費'))

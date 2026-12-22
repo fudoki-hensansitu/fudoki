@@ -18,7 +18,8 @@ UNIT_CHARS = frozenset('千円')
 UNIT_WORDS = ('百万円', '千円', '円', '単位')
 TOTAL_WORDS = ('歳出合計', '歳入合計', '合計')
 FUNDING_HEADING = re.compile(r'財源内訳|特定財源|一般財源|地方債|[国都道府県]+(?:庫)?支出金')
-HEADING_SHARE = .8
+HEADING_SHARE = .85
+FUNDING_LINE_SHARE = .5
 CELL_GAP = 6.
 FUNDING_GAP = 2.
 ROW_GAP = 1.
@@ -121,8 +122,8 @@ def _residue(text: str, words, digits: bool = False) -> str:
     return ''.join(c for c in text if c not in SYMBOLS and c not in LEVEL_MARKS and not (digits and c.isdigit()))
 
 
-def _headed(text: str, words) -> bool:
-    return len(_residue(text, words)) <= (1 - HEADING_SHARE) * len(text)
+def _headed(text: str, words, share: float = HEADING_SHARE) -> bool:
+    return len(_residue(text, words)) <= (1 - share) * len(text)
 
 
 def _claim(candidates: list[Char], text: str, claimed: set) -> list[str]:
@@ -195,9 +196,9 @@ def _printed_on_next_page(by_page: dict, node: dict, text: str, claimed: set, pa
     return False
 
 
-def _funding_column(lines: list[list[Char]]) -> tuple[float, float] | None:
+def _funding_column(lines: list[list[Char]], words) -> tuple[float, float] | None:
     found = [(match.group(), line[match.start():match.end()]) for line in lines
-             for match in FUNDING_HEADING.finditer(''.join(c.char for c in line))]
+             if _headed(''.join(c.char for c in line), words, FUNDING_LINE_SHARE) for match in FUNDING_HEADING.finditer(''.join(c.char for c in line))]
     if len({text for text, _ in found}) < 2:
         return None
     chars = [c for _, run in found for c in run]
@@ -205,10 +206,10 @@ def _funding_column(lines: list[list[Char]]) -> tuple[float, float] | None:
     return min(c.x for c in chars) - slack, max(c.x for c in chars) + slack
 
 
-def _funding_columns(above: dict[int, list[list[Char]]], nodes: list[dict]) -> dict[int, tuple[float, float]]:
-    columns = {page: column for page, lines in above.items() if (column := _funding_column(lines))}
+def _funding_columns(above: dict[int, list[list[Char]]], nodes: list[dict], words) -> dict[int, tuple[float, float]]:
+    columns = {page: column for page, lines in above.items() if (column := _funding_column(lines, words))}
     read = [column for page, column in columns.items()
-            if any(node['physical_page'] == page and column[0] <= node['x0'] <= column[1] for node in nodes)]
+            if any(node['physical_page'] == page and node['x0'] < column[1] and node['x1'] > column[0] for node in nodes)]
     return {page: (left, right) for page, (left, right) in columns.items()
             if not any(min(right, b) - max(left, a) > .5 * min(right - left, b - a) for a, b in read)}
 
@@ -345,7 +346,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                             if normalized(part)}, key=len, reverse=True)
     above_lines = {page: [line for line in loose_lines[page] if page in first_row and line[0].y < first_row[page] - 1]
                    for page in by_page}
-    funding = _funding_columns(above_lines, placed)
+    funding = _funding_columns(above_lines, placed, heading_words)
     pages = {}
     dropped_examples = []
     rules = Counter()
@@ -390,6 +391,9 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 continue
             if (above or below) and not _residue(text, [*labels_through[page], *UNIT_WORDS], digits=True):
                 rules['反復見出し'] += len(line)
+                continue
+            if FUNDING_HEADING.search(text) and not _residue(FUNDING_HEADING.sub('', text), (), digits=True):
+                counts['by_kind']['財源内訳'] += len(line)
                 continue
             if QUANTITY.fullmatch(text):
                 counts['by_kind']['数量表'] += len(line)

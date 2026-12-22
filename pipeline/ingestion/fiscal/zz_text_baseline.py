@@ -30,8 +30,9 @@ def kind_of(line: str) -> str:
 
 def eligible(document: dict, conversion: dict, selection) -> bool:
     inputs = manifest.resolved_inputs(document, conversion, selection)
-    return (conversion['converter'] in run.TEXT_CONSERVATION_CONVERTERS and len(inputs) == 1
-            and all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs))
+    kind = 'scan' if conversion['converter'] == run.SCAN_CONSERVATION_CONVERTER else 'text'
+    return ((kind == 'scan' or conversion['converter'] in run.TEXT_CONSERVATION_CONVERTERS) and len(inputs) == 1
+            and all(item['format'] == 'pdf' and item.get('pdf_type') == kind for item in inputs))
 
 
 def summarize(result: dict, tables: node_tables.NodeTables) -> dict:
@@ -72,7 +73,8 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
         try:
             source = manifest.resolved_inputs(document, conversion, selection)[0]
             source.update(path=Path(originals[source['sha256']]), target=document['target'],
-                          direction=document['direction'], ocr=[{'request': ocr['request']} for ocr in conversion.get('ocr_inputs', [])
+                          direction=document['direction'], ocr=[{'id': ocr['id'], 'request': ocr['request'], 'sha256': ocr.get('sha256'),
+                                'path': run.fetch_ocr(document, ocr, remote=True) if source.get('pdf_type') == 'scan' else None} for ocr in conversion.get('ocr_inputs', [])
                                                                 if ocr['origin_sha256'] == source['sha256']])
             pooled = peers[identifiers[0]]
             pages = sorted({row.get('physical_page') for ident in identifiers
@@ -81,12 +83,14 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
         except Exception as error:
             errors[conversion['id']] = f'{type(error).__name__}: {error}'
             continue
+        rules = [r for r in conversion['options'].get('name_corrections', ())
+                 if source.get('pdf_type') != 'scan' or 'observation_id' not in r]
         result = text_checks.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes,
-                                      corrections=conversion['options'].get('name_corrections', ()), limit=10 ** 6)
+                                      corrections=rules, limit=10 ** 6)
         entry = summarize(result, pooled)
         before = zz_text_checks_old.conserve(
             [zz_text_checks_old.Char(c.page, c.x, c.y, c.height, c.char) for c in chars], pooled.nodes, pooled.amounts,
-            page_sizes=sizes, corrections=conversion['options'].get('name_corrections', ()), limit=10 ** 6)
+            page_sizes=sizes, corrections=rules, limit=10 ** 6)
         old = summarize(before, pooled)
         kept = Counter(item['text'] for item in result['dropped_examples'])
         gone = Counter(item['text'] for item in before['dropped_examples'] if kind_of(item['text']) == 'text')
@@ -97,20 +101,29 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
             counter.items(), key=lambda item: -len(item[0]) * item[1])[:14] if count > 0]
         entry.update(old_text=old['text'], old_invented=old['invented'], rules=result['totals']['rules'],
                      by_kind=result['totals']['by_kind'], gone=top(gone), fresh=top(fresh))
-        audit = {}
-        for rule, off in (('_funding_columns', lambda above, nodes: {}), ('_headed', lambda text, words: False),
-                          ('_printed_near', lambda *args: False)):
-            kept_rule = getattr(text_checks, rule)
-            setattr(text_checks, rule, off)
-            try:
-                without = text_checks.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes,
-                                               corrections=conversion['options'].get('name_corrections', ()), limit=10 ** 6)
-            finally:
-                setattr(text_checks, rule, kept_rule)
-            hidden = Counter(item['text'] for item in without['dropped_examples'] if kind_of(item['text']) in ('text', 'funding'))
-            hidden.subtract(kept)
-            audit[rule] = [[line, count] for line, count in sorted(hidden.items(), key=lambda i: -len(i[0]) * i[1])[:25] if count > 0]
+        cells = Counter()
+        original = text_checks._funding_chars
+
+        def spy(line, column):
+            found = original(line, column)
+            run = []
+            for char in [*line, None]:
+                if char in found and (not run or char.x - run[-1].x <= 2 * max(char.height, 4.)):
+                    run.append(char)
+                    continue
+                text = ''.join(c.char for c in run)
+                if text and kind_of(text) == 'text':
+                    cells[text] += 1
+                run = [char] if char in found else []
+            return found
+        text_checks._funding_chars = spy
+        try:
+            text_checks.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes, corrections=rules, limit=10 ** 6)
+        finally:
+            text_checks._funding_chars = original
+        audit = {'_funding_columns': [[line, count] for line, count in sorted(cells.items(), key=lambda i: -len(i[0]) * i[1])[:40]]}
         entry['audit'] = audit
+        entry['scan'] = source.get('pdf_type') == 'scan'
         counted[storage.receipt_id(document, ','.join(identifiers))] = entry
     return {'counted': counted, 'errors': errors}
 
