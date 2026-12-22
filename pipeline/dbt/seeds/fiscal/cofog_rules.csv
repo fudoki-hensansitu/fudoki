@@ -557,3 +557,5 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 967,kind-x-debt-transfer,,,公債費,繰出金,,,,,,out-of-scope,,retained,目,,公債費（特別会計）の繰出金は、借り入れた資金を他会計へ渡す金融取引で、COFOG の対象（経費・非金融資産への純投資）ではない（例: 132012 八王子市の借入金管理特別会計から一般会計・土地取得事業特別会計・下水道事業会計への繰出）。同じ会計の元金・利子は先の規則が取る。,false
 968,kind-x-single-parent-loan-bond,,,母子父子寡婦福祉資金貸付,,,,貸付金公債費,contains,,unclassifiable,,retained,目,,母子父子寡婦福祉資金の貸付金の公債費の目は、元金（対象外）と利子（01.7）が混ざり、目の名前だけでは分けられない（kind-x-debt-combined にならう。例: 281000 神戸市の母子福祉資金貸付金公債費）。,false
 969,kind-x-single-parent-loans,,,母子父子寡婦福祉資金貸付,,,,貸付金,contains,,out-of-scope,,retained,目,,母子父子寡婦福祉資金の貸付金の目は金融資産の取得で、COFOG の対象（経費・非金融資産への純投資）ではない。事務費の目は会計の種類の fallback（kind-fallback-single-parent-loan）が 10.4 に分類する（例: 281000 神戸市・132012 八王子市）。,false
+1713,nakano-nursery-kindergarten,131148,一般会計,,,,,保育園・幼稚園費,eq,,assigned,10.4,retained,目,,中野区 子ども費の項にある、保育園と幼稚園を併せた目。R8 当初予算の事業は私立施設給付が約9割で、ほかに区立保育園・保育入園などがあるので家族及び児童の社会保護に置く。幼稚園の分は資料から分けられない。名称と事業名からの判断。,true
+1714,machida-nursery-kindergarten,132098,一般会計,,,,,保育・幼稚園費,eq,,assigned,10.4,retained,目,,町田市 児童福祉費の項にある、保育所と幼稚園を併せた目。民間保育所運営費など保育の事業が大半なので家族及び児童の社会保護に置く。幼稚園の分は分けない。,true
