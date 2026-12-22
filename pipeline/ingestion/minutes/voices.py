@@ -128,7 +128,7 @@ class Voices:
             printed = '　'.join(fields[:take])
             label = re.sub(r'[\s　]', '', printed)
             rest = '　'.join(fields[take:])
-            speaker_kind, member_name = classify(label, attendance)
+            speaker_kind, member_name = classify(label, attendance, self.speakers.surname_only)
             group = re.fullmatch(r'(.+?)（(.+?)(委員|議員)）', label)
             if self.marks.get(mark) == 'member' and speaker_kind != 'member' and group:
                 name = group.group(2)

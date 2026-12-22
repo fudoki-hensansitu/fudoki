@@ -15,7 +15,7 @@ FIXED = {'chuo': Chuo, 'kozushima': Kozushima, 'toshima_mura': ToshimaMura, 'hac
 CONFIGURED = {'kensakusystem': Kensaku, 'voices': Voices}
 READERS = (*CONFIGURED, *FIXED)
 KEYS = {'reader', 'speakers', *CONFIGURED}
-SPEAKER_KEYS = {'plenary', 'committee', 'roles', 'head'}
+SPEAKER_KEYS = {'plenary', 'committee', 'roles', 'head', 'surname_only'}
 
 Reader = Chuo | Kensaku | Voices | Kozushima | ToshimaMura | Hachijo
 
@@ -35,8 +35,9 @@ def reader(code: str) -> Reader:
         raise ValueError(f'{code}: speakers が無い')
     if unknown := set(declared['speakers']) - SPEAKER_KEYS:
         raise ValueError(f'{code}: speakers の知らない項目: {", ".join(sorted(unknown))}（{", ".join(sorted(SPEAKER_KEYS))}）')
-    if not isinstance(declared['speakers'].get('head', True), bool):
-        raise ValueError(f'{code}: speakers.head は true か false で書く')
+    for key in ('head', 'surname_only'):
+        if not isinstance(declared['speakers'].get(key, False), bool):
+            raise ValueError(f'{code}: speakers.{key} は true か false で書く')
     speakers = Speakers(**{k: tuple(v) if isinstance(v, list) else v for k, v in declared['speakers'].items()})
     try:
         source = CONFIGURED[kind](code, speakers=speakers, **declared[kind]) if kind in CONFIGURED else FIXED[kind](speakers)
