@@ -4,8 +4,8 @@ import { Command, CommandDialog, CommandEmpty, CommandInput, CommandItem, Comman
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { MoreDots } from '@/components/more-dots'
 import type { MapEntry } from '../jurisdiction/index-table'
-import { useTownSearch } from '../home/towns'
-import { Emblem } from '../home/town-picker'
+import { useTownSearch } from '../kakeibo/towns'
+import { Emblem } from '../kakeibo/town-picker'
 
 const NARROW = '(max-width: 767px)'
 

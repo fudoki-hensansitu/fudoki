@@ -1,5 +1,5 @@
 import { reiwa } from '../jurisdiction/types'
-import { withUnits } from '../home/units'
+import { withUnits } from '../kakeibo/units'
 import { LOGO_G } from '../logo'
 import { OG_FONT, OG_HEIGHT, OG_WIDTH } from './og'
 

@@ -1,5 +1,5 @@
 import { defineHandler, defineHead } from 'void'
-import type { LandingProps } from '../landing/landing'
+import type { LandingProps } from '../home/landing'
 import { homeEntries } from '../server/jurisdiction-routes'
 import type { Env } from '../server/env'
 

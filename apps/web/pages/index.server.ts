@@ -1,5 +1,5 @@
 import { defineHandler, defineHead } from 'void'
-import type { HomeProps } from '../home/home'
+import type { HomeProps } from '../kakeibo/home'
 import { VISIONS } from '../jurisdiction/visions'
 import { catalog, homeEntries, pageYearsOf } from '../server/jurisdiction-routes'
 import { appYears } from '../server/app-data'

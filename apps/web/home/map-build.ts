@@ -146,4 +146,4 @@ const out = `export const JAPAN_MAP = ${JSON.stringify(japanMap)} as const
 export const TOKYO_MAP = ${JSON.stringify(tokyoMap)} as const
 `
 await Bun.write(new URL('./map.generated.ts', import.meta.url), out)
-console.log(`landing/map.generated.ts ${Math.round(out.length / 1024)} KiB`)
+console.log(`home/map.generated.ts ${Math.round(out.length / 1024)} KiB`)

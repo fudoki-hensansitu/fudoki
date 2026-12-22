@@ -7,7 +7,8 @@
   },
   "include": [
     "nav",
-    "landing",
+    "home",
+    "kakeibo",
     "jurisdiction",
     "routes",
     "server",
