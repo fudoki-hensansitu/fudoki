@@ -2370,12 +2370,6 @@
             "pattern": "ruled",
             "options": {
               "columns": {
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明欄。事業の説明と、その一部の金額（「1 経済調査企画等 61,371千円」「◎職員手当等の内訳 扶養手当 2,466,000円」）。局ごとに千円・円が混ざり、目の一部や節の内訳だけを挙げるので目・節の金額の内訳として閉じない。今回は取り込まない。"
-                  }
-                },
                 "予算現額／予備費支出及び流用増減": {
                   "kind": "amount"
                 },
@@ -2434,6 +2428,20 @@
                   "name_column": {
                     "line_reach": 1.5
                   }
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "options": {
+                  "bare_amounts": true,
+                  "marks": {
+                    "1": 1,
+                    "(1)": 2
+                  }
+                },
+                "quirks": {
+                  "unit_marked": "千円",
+                  "unnumbered_notes": true
                 }
               }
             }
@@ -3486,12 +3494,6 @@
             "pattern": "ruled",
             "options": {
               "columns": {
-                "説明": {
-                  "excluded": {
-                    "kind": "経費内訳",
-                    "reason": "説明欄。事業の説明と、その一部の金額（「1 経済調査企画等 61,371千円」「◎職員手当等の内訳 扶養手当 2,466,000円」）。局ごとに千円・円が混ざり、目の一部や節の内訳だけを挙げるので目・節の金額の内訳として閉じない。今回は取り込まない。"
-                  }
-                },
                 "予算現額／予備費支出及び流用増減": {
                   "kind": "amount"
                 },
@@ -3529,7 +3531,21 @@
               },
               "text_layer": {
                 "form_clips": true,
-                "image_rules": true
+                "image_rules": true,
+                "dropped_words": [
+                  {
+                    "id": "p15-bunka-shisetsu-misprint",
+                    "page": 15,
+                    "box": [
+                      2227,
+                      624,
+                      2308,
+                      638
+                    ],
+                    "text": "1.918,936千円",
+                    "reason": "物理15頁、市民文化費の説明「文化施設の管理運営」の額は「1.918,936千円」と、桁の区切りの1つを小数点で印字している。金額として読めないので読まず、「文化施設の管理運営」は金額の無い説明の文言として残る。目の支出済額との差は layout の source_inconsistencies に宣言する。"
+                  }
+                ]
               }
             }
           },
@@ -3550,6 +3566,17 @@
                   "name_column": {
                     "line_reach": 1.5
                   }
+                }
+              },
+              "説明": {
+                "pattern": "shape",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                },
+                "quirks": {
+                  "unit_marked": "千円",
+                  "blank_line_breaks": true
                 }
               }
             }
