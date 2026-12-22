@@ -22,7 +22,6 @@ export interface Moku extends Line {
   setsu: Setsu[]
   projects?: Setsu[]
   path?: [string | null, string | null]
-  cofog?: string | null
 }
 
 export interface MokuBreakdowns {
@@ -142,7 +141,7 @@ export interface RevenueDoc {
 }
 
 export interface Headline {
-  settlement?: { year: number; yen: number; areas: { name: string; yen: number; other: boolean }[] }
+  settlement?: { year: number; yen: number; kan: { name: string; yen: number }[] }
   budget?: { year: number; yen: number }
 }
 
@@ -201,3 +200,5 @@ export function jurisdictionKind(code: string, name: string): JurisdictionKind {
   if (name.endsWith('市')) return '市'
   return '町村'
 }
+
+export const largestFirst = (lines: { name: string; yen: number }[]) => lines.filter((l) => l.yen > 0).map((l) => ({ name: l.name, yen: l.yen })).sort((a, b) => b.yen - a.yen)

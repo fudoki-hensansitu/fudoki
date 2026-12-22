@@ -15,9 +15,6 @@ const codeOf = (v: unknown) => {
 const KINDS: readonly Kind[] = ['initial', 'settlement']
 const FILTERS: readonly ListQuery['filter'][] = ['all', 'new', 'ended']
 
-const COFOG = /^\d{2}(\.\d+){0,2}$/
-const isCofogList = (v: unknown) => Array.isArray(v) && v.length <= 100 && v.every((c) => typeof c === 'string' && COFOG.test(c))
-
 const invalid = (message: string) => new HttpError(400, 'INVALID_ARGUMENT', message)
 const isKind = (v: unknown): v is Kind => KINDS.includes(v as Kind)
 const yearOf = (v: unknown) => {
@@ -37,7 +34,6 @@ function listQueryOf(v: unknown): ListQuery {
   if (!FILTERS.includes(q.filter as ListQuery['filter'])) throw invalid('filter の形が違います')
   if (q.prevKind !== undefined && !isKind(q.prevKind)) throw invalid('prevKind の形が違います')
   if (q.subjects !== undefined && !(Array.isArray(q.subjects) && q.subjects.length <= 100 && q.subjects.every((s) => typeof s === 'string' && ID.test(s)))) throw invalid('科目の ID の形が違います')
-  if (q.cofog !== undefined && !isCofogList(q.cofog)) throw invalid('COFOG のコードの形が違います')
   if (q.q !== undefined && !(typeof q.q === 'string' && q.q.length <= MAX_TEXT)) throw invalid('探す語の形が違います')
   return {
     code,
@@ -46,7 +42,6 @@ function listQueryOf(v: unknown): ListQuery {
     filter: q.filter as ListQuery['filter'],
     ...(q.prevKind !== undefined ? { prevKind: q.prevKind as Kind } : {}),
     ...(q.subjects !== undefined ? { subjects: q.subjects as string[] } : {}),
-    ...(q.cofog !== undefined ? { cofog: q.cofog as string[] } : {}),
     ...(q.q !== undefined ? { q: q.q as string } : {}),
   }
 }

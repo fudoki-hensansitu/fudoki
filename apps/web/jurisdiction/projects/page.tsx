@@ -2,19 +2,17 @@ import * as React from 'react'
 import { useNavigation, useRouter } from '@void/react'
 import { ArrowDownIcon, CaretDownIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table'
 import { cn } from '@/lib/utils'
-import { COFOG_NAMES } from '@fudoki/fiscal/cofog-master'
-import { DOMAIN_FRAMES, OTHER_FRAME, frameOf } from '../domains'
 import { useDock } from '../dock'
 import { NewIcon, StopIcon } from '../fresh-icons'
 import { appPageYears, TAB_SLUGS, type PageData } from '../types'
-import { fieldSubjects, listKey, listPage, type ListPage, type ListQuery } from '../app/api'
+import { listKey, listPage, type ListPage, type ListQuery } from '../app/api'
 import { yearView, type Proj, type Snapshot, type YearView } from '../app/data'
-import { FieldIcon, Infinite, LoadFailed, Mark, ProjectLink, Rows, RowsSkeleton, projectHref, r, yenText } from '../app/parts'
+import { Infinite, LoadFailed, Mark, ProjectLink, Rows, RowsSkeleton, projectHref, r, yenText } from '../app/parts'
 import { ClientSuspense, FAILED, type Resources } from '../app/resource'
 import { filterTrigger, Reload, TownFrame, useTown } from '../app/town'
 import { leaveList } from '../project/trail'
@@ -31,10 +29,8 @@ export function ProjectsScreen({ data, year, snapshot, sitekey }: ProjectsProps)
   const router = useRouter()
   const idle = useNavigation().state === 'idle'
   const years = React.useMemo(() => appPageYears(data), [data])
-  const [fields, setFieldsState] = React.useState<string[]>([])
   const [filter, setFilterState] = React.useState('all')
   const [query, setQueryState] = React.useState('')
-  const setFields = (f: string[]) => React.startTransition(() => setFieldsState(f))
   const setFilter = (f: string) => React.startTransition(() => setFilterState(f))
   const setQuery = (x: string) => React.startTransition(() => setQueryState(x))
   React.useEffect(() => {
@@ -42,8 +38,6 @@ export function ProjectsScreen({ data, year, snapshot, sitekey }: ProjectsProps)
     const q = new URLSearchParams(location.search)
     const f = q.get('filter')
     if (f && ['all', 'new', 'ended'].includes(f)) setFilter(f)
-    const field = q.get('field')
-    if (field) setFields(field.split(','))
     if (q.has('q')) setQuery(q.get('q')!.trim())
   }, [idle])
   React.useEffect(() => {
@@ -52,25 +46,10 @@ export function ProjectsScreen({ data, year, snapshot, sitekey }: ProjectsProps)
     const set = (k: string, x: string) => (x ? q.set(k, x) : q.delete(k))
     set('q', query)
     set('filter', filter === 'all' ? '' : filter)
-    set('field', fields.join(','))
     const next = location.pathname + (q.size ? `?${q}` : '') + location.hash
     if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next)
-  }, [idle, query, filter, fields.join()])
-  const prev = snapshot?.prev
-  const prevKey = snapshot && prev ? `field-subjects:${snapshot.code}:${prev.year}` : ''
-  const [prevFields, setPrevFields] = React.useState<{ key: string; x: Record<string, string[]> }>()
-  React.useEffect(() => {
-    if (filter !== 'ended' || !snapshot || !prev) return
-    let live = true
-    void res.get(prevKey, () => fieldSubjects(snapshot.code, prev.year, prev.kind)).then((x) => {
-      if (live && x !== FAILED) setPrevFields({ key: prevKey, x })
-    })
-    return () => {
-      live = false
-    }
-  }, [filter, prevKey])
-  const prevFieldSubjects = prevFields?.key === prevKey ? prevFields.x : undefined
-  const v = React.useMemo(() => (snapshot?.years[year] ? yearView(snapshot, prevFieldSubjects) : undefined), [snapshot, year, prevFieldSubjects])
+  }, [idle, query, filter])
+  const v = React.useMemo(() => (snapshot?.years[year] ? yearView(snapshot) : undefined), [snapshot, year])
   if (!snapshot) return <Reload />
   const openProject = (id: string) => {
     const href = projectHref(data.path, id)
@@ -83,15 +62,13 @@ export function ProjectsScreen({ data, year, snapshot, sitekey }: ProjectsProps)
       {v ? (
         <List.Provider value={{ v, res, base: data.path, openProject }}>
           <div className="pt-6">
-            <ProjectsTab filter={filter} setFilter={setFilter} fields={fields} setFields={setFields} q={query} setQ={setQuery} />
+            <ProjectsTab filter={filter} setFilter={setFilter} q={query} setQ={setQuery} />
           </div>
         </List.Provider>
       ) : null}
     </TownFrame>
   )
 }
-
-const fieldName = (v: YearView, id: string) => v.fields.find((f) => f.id === id)?.name ?? 'その他'
 
 function Paged<T, P extends { rows: T[]; next: string | null }>({ k, first, next, head, render, list }: { k: string; first: () => Promise<P>; next: (token: string) => Promise<P>; head?: (page: P) => React.ReactNode; render?: (t: T, i: number) => React.ReactNode; list?: (rows: T[]) => React.ReactNode }) {
   const { res } = useList()
@@ -142,10 +119,6 @@ function ProjectNameCell({ p }: { p: Proj }) {
     </span>
   )
 }
-function ProjectFieldCell({ p }: { p: Proj }) {
-  const { v } = useList()
-  return <span className="inline-flex items-center gap-2"><FieldIcon id={v.fieldOf(p)} className="size-4 shrink-0 text-muted-foreground" />{fieldName(v, v.fieldOf(p))}</span>
-}
 
 function ProjectTable({ rows, ended }: { rows: Proj[]; ended?: boolean }) {
   const { v, openProject } = useList()
@@ -155,7 +128,6 @@ function ProjectTable({ rows, ended }: { rows: Proj[]; ended?: boolean }) {
   const columns = React.useMemo(() => projectColumn.columns([
     projectColumn.accessor('rank', { header: () => <span className="sr-only">順位</span>, cell: (c) => c.getValue(), meta: { className: 'w-8 pr-0 text-right tabular-nums' } }),
     projectColumn.display({ id: 'name', header: '事業名', cell: (c) => <ProjectNameCell p={c.row.original} />, meta: { className: 'whitespace-normal' } }),
-    projectColumn.display({ id: 'field', header: '分野', cell: (c) => <ProjectFieldCell p={c.row.original} />, meta: { className: '@max-3xl:hidden w-44' } }),
     projectColumn.accessor('yen', { header: () => <span className="inline-flex items-center gap-1">{amount}<ArrowDownIcon className="size-3.5" aria-label="多い順" /></span>, cell: (c) => (c.getValue() == null ? '—' : yenText(c.getValue()!)), meta: { className: 'w-40 text-right tabular-nums' } }),
     ...(graded ? [projectColumn.accessor('grade', { header: '評価', cell: (c) => c.getValue() ?? '', meta: { className: '@max-3xl:hidden w-16 text-center' } })] : []),
   ]), [amount, graded])
@@ -197,14 +169,6 @@ function ProjectTable({ rows, ended }: { rows: Proj[]; ended?: boolean }) {
 }
 
 
-const COFOG_CODES = Object.values(COFOG_NAMES).flatMap((names) => Object.keys(names))
-const cofogOf = (fields: string[]): { cofog?: string[] } => {
-  const frames = DOMAIN_FRAMES.filter((f) => fields.includes(f.id))
-  const cofog = COFOG_CODES.filter((c) => frames.some((f) => frameOf(c) === f))
-  return cofog.length ? { cofog } : {}
-}
-
-
 const KINDS = [
   { id: 'new', label: '新しく始める', icon: <NewIcon className="size-4 text-primary" /> },
   { id: 'ended', label: 'やめた', icon: <StopIcon className="size-4 text-primary" /> },
@@ -230,37 +194,8 @@ function KindMenu({ v, filter, setFilter }: { v: YearView; filter: string; setFi
     </DropdownMenu>
   )
 }
-function FieldMenu({ v, fields, setFields }: { v: YearView; fields: string[]; setFields: (f: string[]) => void }) {
-  const choices = v.fields.filter((f) => f.id !== OTHER_FRAME.id)
-  const [value, setValue] = React.useState(fields)
-  React.useEffect(() => setValue(fields), [fields.join()])
-  const set = (next: string[]) => {
-    const ordered = choices.map((f) => f.id).filter((id) => next.includes(id))
-    setValue(ordered)
-    setFields(ordered)
-  }
-  const label = !value.length ? 'すべての分野' : value.length === 1 ? fieldName(v, value[0]!) : `${fieldName(v, value[0]!)} ほか${value.length - 1}`
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger aria-label="分野で絞る" data-on={value.length > 0 || undefined} className={filterTrigger}>
-        {value.length === 1 ? <FieldIcon id={value[0]!} className="size-4 shrink-0" /> : null}
-        <span className="min-w-0 truncate">{label}</span>
-        <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-auto min-w-56">
-        <DropdownMenuCheckboxItem checked={!value.length} onCheckedChange={() => set([])}>すべての分野</DropdownMenuCheckboxItem>
-        <DropdownMenuSeparator />
-        {choices.map((f) => (
-          <DropdownMenuCheckboxItem key={f.id} checked={value.includes(f.id)} onCheckedChange={(on) => set(on ? [...value, f.id] : value.filter((x) => x !== f.id))}>
-            <FieldIcon id={f.id} />{f.name}
-          </DropdownMenuCheckboxItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
 
-function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter: string; setFilter: (f: string) => void; fields: string[]; setFields: (f: string[]) => void; q: string; setQ: (q: string) => void }) {
+function ProjectsTab({ filter, setFilter, q, setQ }: { filter: string; setFilter: (f: string) => void; q: string; setQ: (q: string) => void }) {
   const { v, res } = useList()
   const [text, setText] = React.useState(q)
   React.useEffect(() => setText((t) => (t.trim() === q ? t : q)), [q])
@@ -272,8 +207,8 @@ function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter
   }
   const head = () => (filter === 'new' ? <p className="px-3 text-xs text-muted-foreground">予算書で新しく現れた事業</p> : null)
   const body = (v: YearView) => {
-    const list = v.query(filter as ListQuery['filter'], { ...cofogOf(fields), ...(q ? { q } : {}) })
-    const moku = v.hasProjects !== false ? [] : v.mokuRows.filter((p) => (!fields.length || fields.includes(v.fieldOf(p))) && (!q || p.name.includes(q)))
+    const list = v.query(filter as ListQuery['filter'], q ? { q } : {})
+    const moku = v.hasProjects !== false ? [] : v.mokuRows.filter((p) => !q || p.name.includes(q))
     return !v.hasProjects ? (
       filter === 'all' ? (
         <>
@@ -295,7 +230,6 @@ function ProjectsTab({ filter, setFilter, fields, setFields, q, setQ }: { filter
       </div>
       <div className="flex min-w-0 items-center gap-2">
         <KindMenu v={v} filter={filter} setFilter={setFilter} />
-        <FieldMenu v={v} fields={fields} setFields={setFields} />
       </div>
       {v.hasProjects === undefined ? <RowsSkeleton /> : body(v)}
     </div>

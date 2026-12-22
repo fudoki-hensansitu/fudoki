@@ -1,4 +1,4 @@
-import type { Drill, RevenueDoc } from '../types'
+import { largestFirst, type Drill, type RevenueDoc } from '../types'
 
 export type Tone = 'in' | 'out' | 'rest'
 export type Node = { id: string; label: string; yen: number; tone: Tone; base?: number }
@@ -27,21 +27,25 @@ function residentTax(revenue: Drill[] | undefined): number | null {
   return personal.length ? personal.reduce((a, v) => a + v, 0) : kou.yen
 }
 
-export function incomeFlowOf({ doc, revenue, phase, expTotal, fields, pop }: {
+function topOf(lines: { name: string; yen: number }[], rest: string) {
+  const sorted = largestFirst(lines)
+  const shown = sorted.length > 8 ? sorted.slice(0, 7) : sorted
+  const others = sorted.slice(shown.length).reduce((s, l) => s + l.yen, 0)
+  return [...shown.map((l) => ({ id: l.name, label: l.name, yen: l.yen })), ...(others > 0 ? [{ id: 'others', label: rest, yen: others }] : [])]
+}
+
+export function incomeFlowOf({ doc, revenue, phase, expTotal, spending, pop }: {
   doc: RevenueDoc
   revenue?: Drill[]
   phase: 'initial' | 'settlement'
   expTotal: number
-  fields: { id: string; name: string; yen: number }[]
+  spending: { name: string; yen: number }[]
   pop: number
 }): IncomeFlowData {
   const words: [string, string] = phase === 'initial' ? ['入る', '使う'] : ['入った', '使った']
   const kan = doc.kan.filter((k): k is typeof k & { yen: number } => k.yen != null && k.yen > 0)
-  const sorted = [...kan].sort((a, b) => b.yen - a.yen)
-  const shown = sorted.length > 8 ? sorted.slice(0, 7) : sorted
-  const others = sorted.slice(shown.length).reduce((s, k) => s + k.yen, 0)
-  const incoming: Node[] = [...shown.map((k) => ({ id: k.name, label: k.name, yen: k.yen, tone: 'in' as const, base: doc.total })), ...(others > 0 ? [{ id: 'others', label: 'ほかの収入', yen: others, tone: 'in' as const, base: doc.total }] : [])]
-  const outgoing: Node[] = fields.filter((f) => f.yen > 0).map((f) => ({ id: f.id, label: f.name, yen: f.yen, tone: 'out' as const, base: expTotal }))
+  const incoming: Node[] = topOf(kan, 'ほかの収入').map((k) => ({ ...k, tone: 'in' as const, base: doc.total }))
+  const outgoing: Node[] = topOf(spending, 'ほかの支出').map((k) => ({ ...k, tone: 'out' as const, base: expTotal }))
   const rest = doc.total - expTotal
   if (rest > 0) outgoing.push({ id: 'rest', label: '翌年度へ繰り越すお金など', yen: rest, tone: 'rest' })
   const tax = kan.reduce((s, k) => s + (k.category === 'local_tax' ? k.yen : 0), 0)

@@ -3,9 +3,8 @@ import { changePct, formatYen, kanChanges, reiwa, type FlowDepth, type YearTotal
 import { fetchRoute } from './routes.testing'
 import { emptyHead, pageHead, type Head } from '../jurisdiction/html'
 import { homeEntries } from './jurisdiction-routes'
-import { loadCofogFlow, loadFlow, loadFlowParts } from './jurisdiction'
-import { cofogFlowOfDrills } from '../jurisdiction/cofog-flow'
-import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toField, toLatest, toYear, townPlace } from '../pages/[prefecture]/_loader'
+import { loadFlow, loadSettlementSummary } from './jurisdiction'
+import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toLatest, toProjects, toYear, townPlace } from '../pages/[prefecture]/_loader'
 import { Hono } from 'hono'
 import type { Context } from 'hono'
 import { DETAIL_TABLE, SUBJECT_TABLE } from '../../api/src/expenditure/repository'
@@ -143,24 +142,11 @@ describe('お金の流れ', () => {
       expect(flows.find((flow) => flow.kan.id === id(2))!.kou[0]!.yen).toBe(0)
     }
   })
-  test('機能分類の流れは COFOG の大分類・中分類で目を分け、印字のない目を含む分類に amountMissing を付ける', async () => {
-    const cofog: Env = { ...env, ...web(fixtureApi({ code: '132012', name: '八王子市', extraNodes: [
-      node({ node_id: id(30), parent_node_id: id(20), node_kind: '目', name: '児童手当費', amount_yen: null, fiscal_year: 2025, kan_name: '子ども教育費', kou_name: '子ども費', cofog_code: '10.4' }),
-      node({ node_id: id(31), parent_node_id: id(20), node_kind: '目', name: '学校費', amount_yen: 50, fiscal_year: 2025, kan_name: '子ども教育費', kou_name: '子ども費', cofog_code: '09.1' }),
-      node({ node_id: id(32), parent_node_id: id(20), node_kind: '目', name: '保育費', amount_yen: 70, fiscal_year: 2025, kan_name: '子ども教育費', kou_name: '子ども費', cofog_code: '10' }),
-    ] })) }
-    const flows = await loadCofogFlow(cofog, '132012', 2025, 'moku')
-    const shape = (fs: typeof flows) => fs.map((f) => [f.kan, f.kou.map((k) => [k.name, k.yen, k.moku.map((m) => m.name)])])
-    const parts = await loadFlowParts(cofog, '132012', 2025, 'moku')
-    expect(parts.loose.length).toBeGreaterThan(0)
-    expect(shape(cofogFlowOfDrills(parts.drills, parts.loose))).toEqual(shape(flows))
-    const social = flows.find((f) => f.kan.id === 'cofog-10')!
-    expect(social.kan).toMatchObject({ name: '福祉・子育て', yen: 70, amountMissing: true })
-    expect(social.kou.map((k) => k.name)).toEqual(['家族及び児童', '未分類'])
-    expect(social.kou[0]).toMatchObject({ yen: 0, amountMissing: true })
-    expect(flows.find((f) => f.kan.id === 'cofog-09')!.kou[0]).toMatchObject({ name: '就学前教育及び初等教育', yen: 50, moku: [{ name: '学校費' }] })
-    expect(flows.at(-1)!.kan.id).toBe('cofog-none')
-    expect(flows.at(-1)!.kan.amountMissing).toBeUndefined()
+  test('決算の要約は印字の款を金額の多い順に並べ、総額は款の和になる', async () => {
+    const summary = await loadSettlementSummary({ ...env, ...web(fixtureApi({ code: '132012', name: '八王子市' })) }, '132012', 2025)
+    expect(summary.kan.length).toBeGreaterThan(1)
+    expect(summary.kan.map((k) => k.yen)).toEqual(summary.kan.map((k) => k.yen).sort((a, b) => b - a))
+    expect(summary.yen).toBe(summary.kan.reduce((s, k) => s + k.yen, 0))
   })
 })
 
@@ -216,13 +202,6 @@ describe('事業の読み込み（/api/projects）', () => {
 })
 
 describe('最初の画面に要らない分', () => {
-  test('前の年度の分野の科目（/api/jurisdictions/:code/:year/field-subjects）は形・資料の種類が違えば 400、流量の binding が無ければ 503', async () => {
-    expect((await get('/api/jurisdictions/nakano/2025/field-subjects?kind=initial')).status).toBe(400)
-    expect((await get('/api/jurisdictions/131148/25/field-subjects?kind=initial')).status).toBe(400)
-    expect((await get('/api/jurisdictions/131148/2025/field-subjects')).status).toBe(400)
-    expect((await get('/api/jurisdictions/131148/2025/field-subjects?kind=other')).status).toBe(400)
-    expect((await get('/api/jurisdictions/131148/2025/field-subjects?kind=initial', web(API))).status).toBe(503)
-  })
   test('事業の行の事業の ID（/api/jurisdictions/:code/:year/project-links）は形・資料の種類・内訳の ID が違えば 400、流量の binding が無ければ 503', async () => {
     const id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
     expect((await get(`/api/jurisdictions/nakano/2025/project-links?kind=initial&detail=${id}`)).status).toBe(400)
@@ -245,8 +224,8 @@ describe('町の頁の URL の振り分け', () => {
     const place = placeOf(c)
     return place.year === undefined ? toLatest(c, place.path, 'projects') : ok(await projectsProps(c, place))
   })
-  town.get('/:prefecture/:name/fields/:field', (c) => toField(c, placeOf(c), c.req.param('field')))
-  town.get('/:prefecture/:name/:year/fields/:field', (c) => toField(c, placeOf(c), c.req.param('field')))
+  town.get('/:prefecture/:name/fields/:field', (c) => toProjects(c, placeOf(c)))
+  town.get('/:prefecture/:name/:year/fields/:field', (c) => toProjects(c, placeOf(c)))
   town.get('/:prefecture/:name/:year/finance', () => new Response(null, { status: 404 }))
   town.get('/:prefecture/:name/:year', (c) => toYear(c, placeOf(c)))
   town.get('/:prefecture/:name', async (c) => {
@@ -265,9 +244,8 @@ describe('町の頁の URL の振り分け', () => {
     ['/tokyo/nakano/projects', withBudget, '301 /tokyo/nakano/2025/projects'],
     ['/tokyo/nakano/2025', withBudget, '301 /tokyo/nakano/2025/budget'],
     ['/tokyo/nakano/2025', settledOnly, '301 /tokyo/nakano/2025/settlement'],
-    ['/tokyo/nakano/fields/other', withBudget, '301 /tokyo/nakano/2025/projects?field=other'],
-    ['/tokyo/nakano/2024/fields/other', withBudget, '301 /tokyo/nakano/2024/projects?field=other'],
-    ['/tokyo/nakano/fields/nope', withBudget, '404'],
+    ['/tokyo/nakano/fields/other', withBudget, '301 /tokyo/nakano/2025/projects'],
+    ['/tokyo/nakano/2024/fields/other', withBudget, '301 /tokyo/nakano/2024/projects'],
     ['/tokyo/nakano/2025/finance', withBudget, '404'],
     ['/tokyo/2025/finance', withBudget, '404'],
     ['/tokyo/nakano/1999', withBudget, '301 /tokyo/nakano/1999/settlement'],

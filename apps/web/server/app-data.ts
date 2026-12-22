@@ -1,8 +1,7 @@
-import { frameOf, OTHER_FRAME } from '../jurisdiction/domains'
 import { listQuery, type Kan, type YearData, type Snapshot } from '../jurisdiction/app/data'
 import { listKey, readListPage } from '../jurisdiction/app/api'
 import type { Env } from './env'
-import { apiCall, cofogCodeOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { pathsIn, type SubjectPath } from './subject-path'
 import { idOf } from '../../../packages/fiscal/names'
 import { loadAccountTotals, shownSettlementYears, type CatalogEntry } from './jurisdiction'
@@ -47,7 +46,6 @@ export async function subjectsOf(env: Env, code: string, year: number, kind: Kin
   return { rows, origins }
 }
 
-const fieldOf = (cofog: string | null | undefined) => ((cofog ? frameOf(cofog) : undefined) ?? OTHER_FRAME).id
 const short = (id: string) => id.slice(0, 12)
 
 export function yearTabPath(entry: CatalogEntry, year: number, kind: Kind): string | null {
@@ -64,18 +62,13 @@ export function appYears(entry: Pick<CatalogEntry, 'initialYears' | 'settlementY
   return years.map((year) => ({ year, kind: year > last ? 'initial' : 'settlement' }))
 }
 
-export function subjectTree(subjects: readonly TreeSubject[]) {
+export function kanTree(subjects: readonly TreeSubject[]): Kan[] {
   const rows = [...subjects].sort(bySubjectCode(pathsIn(subjects)))
   const kan: Kan[] = []
-  const fields: Record<string, number> = {}
-  const fieldSubjects: Record<string, string[]> = {}
-  const looseMoku: YearData['looseMoku'] = []
   const kanById = new Map<string, Kan>()
   const kouById = new Map<string, Kan['kou'][number]>()
   for (const r of (['kan', 'kou', 'moku'] as const).flatMap((level) => rows.filter((x) => x.level === level))) {
     const yen = r.amount_yen
-    const cofog = cofogCodeOf(r)
-    if (r.is_leaf) (fieldSubjects[fieldOf(cofog)] ??= []).push(idOf(r.name))
     if (r.level === 'kan') {
       const k: Kan = { name: r.display_name, yen, kou: [] }
       kan.push(k)
@@ -84,23 +77,16 @@ export function subjectTree(subjects: readonly TreeSubject[]) {
       const o = { name: r.display_name, yen, moku: [] }
       kanById.get(r.parent_subject)?.kou.push(o)
       kouById.set(r.name, o)
-      if (r.is_leaf) {
-        const field = fieldOf(cofog)
-        fields[field] = (fields[field] ?? 0) + yen
-      }
     } else if (r.level === 'moku') {
-      const field = fieldOf(cofog)
-      const kou = kouById.get(r.parent_subject)
-      ;(kou?.moku ?? looseMoku).push({ id: idOf(r.name), name: r.display_name, yen, field, cofog })
-      fields[field] = (fields[field] ?? 0) + yen
+      kouById.get(r.parent_subject)?.moku.push({ id: idOf(r.name), name: r.display_name, yen })
     }
   }
-  return { kan, fields, fieldSubjects, looseMoku }
+  return kan
 }
 
 function yearDataOf(rows0: { rows: SubjectRows; kind: Kind; origin: string | null; originTitle: string | null }): YearData {
-  const { kan, fields, fieldSubjects, looseMoku } = subjectTree(rows0.rows)
-  return { kind: rows0.kind, kan, total: kan.reduce((s, k) => s + k.yen, 0), fields, fieldSubjects, looseMoku, origin: rows0.origin, originTitle: rows0.originTitle }
+  const kan = kanTree(rows0.rows)
+  return { kind: rows0.kind, kan, total: kan.reduce((s, k) => s + k.yen, 0), origin: rows0.origin, originTitle: rows0.originTitle }
 }
 type SubjectRows = Awaited<ReturnType<typeof subjectsOf>>['rows']
 
@@ -147,11 +133,4 @@ export async function loadYearSnapshot(env: Env, entry: CatalogEntry, year: numb
     ...(allPage ? { hasProjects: allPage.rows.length > 0, lists: { [listKey(allQuery)]: allPage } } : { lists: {} }),
   }
   return snapshot
-}
-
-export async function loadFieldSubjects(env: Env, code: string, year: number, kind: Kind): Promise<YearData['fieldSubjects']> {
-  const r = await subjectsOf(env, code, year, kind)
-  const out: YearData['fieldSubjects'] = {}
-  for (const s of r.rows) if (s.is_leaf) (out[fieldOf(cofogCodeOf(s))] ??= []).push(idOf(s.name))
-  return out
 }
