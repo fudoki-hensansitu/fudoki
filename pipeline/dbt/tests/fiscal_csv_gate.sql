@@ -21,14 +21,14 @@ with declared as (
     group by 1
 ), revenue_printed as (
     select t.jurisdiction_code, t.fiscal_year, t.document_kind,
-        (sum(s.amount) * case t.amount_unit when '千円' then 1000 else 1 end)::bigint as amount_yen
+        sum(s.amount * case t.amount_unit when '千円' then 1000 else 1 end)::bigint as amount_yen
     from (
         select source_table_key, amount from {{ ref('stg_fiscal__csv_revenue') }}
         union all
         select source_table_key, amount from {{ ref('stg_fiscal__csv_named_revenue') }}
     ) s
     join {{ source('fiscal_metadata', 'csv_tables') }} t using (source_table_key)
-    group by t.jurisdiction_code, t.fiscal_year, t.document_kind, t.amount_unit
+    group by t.jurisdiction_code, t.fiscal_year, t.document_kind
 ), revenue_roots as (
     select r.*, (select sum(d.amount_yen) from {{ ref('revenue_detail') }} d where d.revenue_id = r.revenue_id and d.depth = 1) as detail_yen,
         (select sum(s.amount_yen) from {{ ref('expenditure') }} e join {{ ref('expenditure_subject') }} s using (expenditure_id)
