@@ -115,7 +115,8 @@ def write_relations(declarations: list[dict]) -> None:
     if len(csv) > 1:
         raise ValueError('Expected at most one fiscal_csv source declaration')
     write_macro('fiscal_csv_relations',
-                sorted(({'relation': t['name'], 'amount_column': t['meta']['amount_column']}
+                sorted(({'relation': t['name'], 'direction': t['meta']['direction'],
+                         'amount_column': t['meta']['amount_column']}
                         for t in csv[0]['tables']), key=lambda r: r['relation']) if csv else [])
 
 
