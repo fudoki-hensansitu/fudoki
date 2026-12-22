@@ -178,7 +178,7 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
       ) : null,
       meta: { className: 'w-0 pr-2 pl-1' },
     })] : []),
-  ]), [title, levels, depth, total, hasSrc, hasProjects, onSetsu, project, projectIdOf])
+  ]), [depth, total, hasSrc, selected, onSetsu, project, projectIdOf])
   const table = useTable({
     features,
     columns,
