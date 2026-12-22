@@ -16,9 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { shard: a, manifests: "132136/2023/settlement" }
           - { shard: b, manifests: "132136/2024/settlement" }
-          - { shard: c, manifests: "133621/2023/settlement:revenue 133621/2024/settlement:revenue" }
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5

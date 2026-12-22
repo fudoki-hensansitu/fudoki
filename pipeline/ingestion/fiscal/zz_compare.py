@@ -38,6 +38,12 @@ def compare(name, work, listed):
         originals = run.original_files(document, remote=True, conversion_ids={conversion['id']})
         for page in observe(Path(originals[source['sha256']]), [198, 200]):
             lines += [f"WORDS p{page.number} " + ' '.join(f"{w.text}@{w.x0:.0f},{w.y0:.0f}" for w in sorted(page.words, key=lambda w: (w.y0, w.x0)) if w.y0 < 230 or w.y0 > 700)]
+    from ingestion.generic.observe import observe
+    conversion = next(c for c in document['conversions'] if c['id'] == 'long-term-care-settlement')
+    source = manifest.resolved_inputs(document, conversion, manifest.selection_for(document))[0]
+    originals = run.original_files(document, remote=True, conversion_ids={conversion['id']})
+    for page in observe(Path(originals[source['sha256']]), [450, 452]):
+        lines += [f"WORDS p{page.number} " + ' '.join(f"{w.text}@{w.x0:.0f},{w.y0:.0f}" for w in sorted(page.words, key=lambda w: (w.y0, w.x0)) if w.y0 < 230 or w.y0 > 650)]
     locate = run.candidate_locator(folder)
     new_tables = {t['table_id']: t for t in json.loads((folder / 'manifest.json').read_text())['tables']}
     for table in document['tables']:
