@@ -50,6 +50,3 @@ export function scopesFor(ctx: Ctx, tool: string, out: unknown): Promise<Record<
   const drill = biggest(nodes.filter((n) => !n.is_leaf))
   return expenditureScopes(ctx, [focus, drill].flatMap((n) => (n ? [expenditureOf(n)] : [])))
 }
-
-export const jurisdictionNamesOf = (scopes: Record<string, SubjectScope>): Record<string, string> =>
-  Object.fromEntries(Object.values(scopes).flatMap((s) => (s.jurisdiction_name ? [[s.jurisdiction_code, s.jurisdiction_name]] : [])))

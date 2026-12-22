@@ -7,6 +7,9 @@ seed-paths: ["seeds", "../shared"]
 target-path: "../.build/dbt"
 clean-targets: ["target", "dbt_packages"]
 
+on-run-start:
+  - "{{ guard_local_full_refresh() }}"
+
 models:
   fudoki:
     staging:
@@ -15,6 +18,10 @@ models:
       +materialized: table
     marts:
       +materialized: table
+
+seeds:
+  fudoki:
+    +full_refresh: true
 
 data_tests:
   fudoki:
