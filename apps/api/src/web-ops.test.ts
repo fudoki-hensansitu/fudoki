@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createApp, tools } from './app'
-import { insertJurisdiction, testAssemblyDb, testDb } from './testing'
+import { authedApp, insertJurisdiction, insertSubject, testAssemblyDb, testDb } from './testing'
 import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
@@ -29,11 +29,54 @@ test('web の内部の口は自治体を引ける', async () => {
   expect(one.ok && (one.value as { name: string; display_name: string })).toMatchObject({ name: 'jurisdictions/131091', display_name: '品川区' })
 })
 
-test('web の内部の口の操作は公開の tool を名前で引いたもの', () => {
+test('web の内部の口の操作は公開の tool を名前で引いたもの。COFOG を足した3つだけが違う', () => {
   const all = [jurisdictionTools, expenditureTools, revenueTools, evaluationTools, projectTools, assemblyTools].flatMap((g) => Object.values(g))
-  for (const t of all) expect(Object.getOwnPropertyDescriptor(WEB_OPS, t.name)?.value).toBe(t)
-  expect(Object.keys(WEB_OPS)).toHaveLength(all.length)
-  expect(Object.values<unknown>(WEB_OPS)).toEqual(tools)
+  expect(Object.keys(WEB_OPS).sort()).toEqual(all.map((t) => t.name).sort())
+  expect(tools.map((t) => t.name)).toEqual(Object.keys(WEB_OPS))
+  expect(all.filter((t) => Object.getOwnPropertyDescriptor(WEB_OPS, t.name)?.value !== t).map((t) => t.name).sort()).toEqual(['get_expenditure_subject', 'search_expenditure_subjects', 'search_project_years'])
+})
+
+test('COFOG は web の内部の口だけが返し、絞れる。公開の REST・MCP・アシスタントの tool には出さず、絞り込みも断る', async () => {
+  const { env, sqlite } = setup()
+  const [E, K, M, N] = ['e', 'c', 'a', 'b'].map((c) => c.repeat(64)) as [string, string, string, string]
+  const root = { jurisdiction_code: '131091', fiscal_year: 2025, document_kind: 'settlement', account_name: '一般会計', account_kind: '一般会計', total_yen: 3 }
+  sqlite.query(`INSERT INTO expenditure (expenditure_id, ${Object.keys(root).join(', ')}) VALUES (?, ?, ?, ?, ?, ?, ?)`).run(E, ...Object.values(root))
+  insertSubject(sqlite, { expenditure_id: E, subject_id: K, level: 'kan', name: '民生費', amount_yen: 3, origin_id: 'o1' })
+  insertSubject(sqlite, { expenditure_id: E, subject_id: M, parent_subject_id: K, level: 'moku', name: '児童福祉総務費', amount_yen: 2, cofog_status: 'assigned', cofog_code: '10.4', origin_id: 'o1' })
+  insertSubject(sqlite, { expenditure_id: E, subject_id: N, parent_subject_id: K, level: 'moku', name: '諸費', amount_yen: 1, cofog_status: 'unclassifiable', origin_id: 'o1' })
+  const parent = `jurisdictions/131091/expenditures/${E}`
+  const query = { document_kind: 'settlement', fiscal_year: { min: 2025, max: 2025 } }
+  const classified = { ...query, where: { cofog_code: { is_null: false } } }
+
+  type Subject = { name: string; cofog?: unknown }
+  const cofogs = (r: Awaited<ReturnType<typeof callWebOp>>) => (r.ok ? (r.value as { subjects: Subject[] }).subjects.map((s) => s.cofog) : r)
+  expect(cofogs(await callWebOp(env, 'search_expenditure_subjects', { ...query, order_by: [{ column: 'amount_yen', desc: true }] }))).toEqual([undefined, { status: 'assigned', code: '10.4' }, { status: 'unclassifiable' }])
+  expect(cofogs(await callWebOp(env, 'search_expenditure_subjects', classified))).toEqual([{ status: 'assigned', code: '10.4' }])
+  const one = await callWebOp(env, 'get_expenditure_subject', { name: `${parent}/subjects/${M}` })
+  expect(one.ok && (one.value as Subject).cofog).toEqual({ status: 'assigned', code: '10.4' })
+
+  const app = authedApp()
+  const rest = (path: string, body?: unknown) => app.request(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}, env)
+  for (const res of [await rest(`/v1/${parent}/subjects/${M}`), await rest(`/v1/${parent}/subjects`), await rest(`/v1/${parent}/subjects:search`, query)]) {
+    expect(res.status).toBe(200)
+    expect(await res.text()).not.toContain('cofog')
+  }
+  expect((await rest(`/v1/${parent}/subjects:search`, classified)).status).toBe(400)
+  expect((await rest(`/v1/${parent}/subjects:search`, { ...query, order_by: [{ column: 'cofog_code' }] })).status).toBe(400)
+
+  const mcp = async (method: string, params: unknown) => {
+    const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18' }
+    return (await rpcBody(await app.request('/mcp', { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }, env))) as { result: { isError?: boolean; structuredContent?: { subjects: unknown[] } } }
+  }
+  expect(JSON.stringify(await mcp('tools/list', {}))).not.toMatch(/cofog/i)
+  const found = await mcp('tools/call', { name: 'search_expenditure_subjects', arguments: query })
+  expect(found.result.structuredContent?.subjects).toHaveLength(3)
+  expect(JSON.stringify(found)).not.toContain('cofog')
+  expect((await mcp('tools/call', { name: 'search_expenditure_subjects', arguments: classified })).result.isError).toBe(true)
+
+  expect(JSON.stringify(assistantTools())).not.toMatch(/cofog/i)
+  expect(JSON.stringify(await callAssistantTool(env, 'search_expenditure_subjects', query))).not.toContain('cofog')
+  expect(await callAssistantTool(env, 'search_expenditure_subjects', classified)).toMatchObject({ ok: false, status: 400 })
 })
 
 test('無い操作・形の違う入力・収録の無い自治体は投げずに公開の REST と同じ status で返す', async () => {

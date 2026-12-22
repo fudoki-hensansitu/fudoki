@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import type { Env } from './env'
+import { expenditureWebTools } from './expenditure/usecase'
+import { projectWebTools } from './project/usecase'
 import { ApiError } from './shared/domain'
 import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
@@ -7,7 +9,12 @@ import { scopesFor, suggestionsFor } from './suggestions'
 import { TOOLS, tools } from './tools'
 import type { Suggestion } from '../../../packages/fiscal/suggestions'
 
-export const WEB_OPS = TOOLS
+export const WEB_OPS = {
+  ...TOOLS,
+  get_expenditure_subject: expenditureWebTools.getSubject,
+  search_expenditure_subjects: expenditureWebTools.searchSubjects,
+  search_project_years: projectWebTools.search,
+}
 
 export type WebOpName = keyof typeof WEB_OPS
 export type WebOpInput<N extends WebOpName> = z.input<(typeof WEB_OPS)[N]['input']>

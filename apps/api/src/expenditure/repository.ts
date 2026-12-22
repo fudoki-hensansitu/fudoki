@@ -46,14 +46,17 @@ const subject = {
 const LEAF = '子の科目を持たないか（目と、目の無い項・款）。同じ資料の is_leaf の科目の和が総額。'
 const parent = ExpenditureSubjectName.describe('親の科目の name')
 
+const Kan = z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.boolean().describe(`${LEAF}項の無い款だけが true。`), parent_subject: z.null() })
+const Kou = z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject: parent })
+const Moku = z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject: parent })
+
 export const ExpenditureSubject = z
-  .discriminatedUnion('level', [
-    z.strictObject({ level: z.literal('kan'), ...subject, is_leaf: z.boolean().describe(`${LEAF}項の無い款だけが true。`), parent_subject: z.null() }),
-    z.strictObject({ level: z.literal('kou'), ...subject, is_leaf: z.boolean().describe(`${LEAF}目の無い項だけが true。`), parent_subject: parent }),
-    z.strictObject({ level: z.literal('moku'), ...subject, is_leaf: z.literal(true).describe(`${LEAF}目は必ず末端。`), parent_subject: parent, cofog: Cofog }),
-  ])
+  .discriminatedUnion('level', [Kan, Kou, Moku])
   .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。name の親が歳出で、自治体・年度・資料区分・会計は歳出が、所属する款・項は parent_subject の科目が持つ。' })
 export type ExpenditureSubject = z.infer<typeof ExpenditureSubject>
+
+export const ExpenditureSubjectWithCofog = z.discriminatedUnion('level', [Kan, Kou, Moku.extend({ cofog: Cofog })])
+export type ExpenditureSubjectWithCofog = z.infer<typeof ExpenditureSubjectWithCofog>
 
 const detail = {
   name: ExpenditureDetailName,
@@ -102,8 +105,14 @@ export function toSubject(r: LocatedRow): ExpenditureSubject {
   const parent_subject = nameOrNull('expenditure_subject', j, e, r.parent_subject_id as string | null)
   if (r.level === 'kan') return { level: 'kan', ...base, parent_subject: null } as ExpenditureSubject
   if (r.level === 'kou') return { level: 'kou', ...base, parent_subject } as ExpenditureSubject
+  return { level: 'moku', ...base, parent_subject } as ExpenditureSubject
+}
+
+export function toSubjectWithCofog(r: LocatedRow): ExpenditureSubjectWithCofog {
+  const s = toSubject(r)
+  if (s.level !== 'moku') return s
   const cofog = r.cofog_status === 'assigned' || r.cofog_status === 'tentative' ? { status: r.cofog_status, code: r.cofog_code } : { status: r.cofog_status }
-  return { level: 'moku', ...base, parent_subject, cofog } as ExpenditureSubject
+  return { ...s, cofog } as ExpenditureSubjectWithCofog
 }
 
 export function toDetail(r: LocatedRow): ExpenditureDetail {

@@ -729,9 +729,6 @@
                 "maxLength": 300,
                 "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
                 "description": "親の科目の name"
-              },
-              "cofog": {
-                "$ref": "#/components/schemas/Cofog"
               }
             },
             "required": [
@@ -745,8 +742,7 @@
               "location",
               "amount_yen",
               "is_leaf",
-              "parent_subject",
-              "cofog"
+              "parent_subject"
             ],
             "additionalProperties": false
           }
@@ -948,48 +944,6 @@
         ],
         "additionalProperties": false,
         "description": "CSV の出典（origin_id）の中で、行が書かれた行番号。"
-      },
-      "Cofog": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "status": {
-                "type": "string",
-                "enum": [
-                  "assigned",
-                  "tentative"
-                ]
-              },
-              "code": {
-                "type": "string",
-                "description": "COFOG の分類コード（例: 10.4）"
-              }
-            },
-            "required": [
-              "status",
-              "code"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "status": {
-                "type": "string",
-                "enum": [
-                  "unclassifiable",
-                  "out_of_scope"
-                ]
-              }
-            },
-            "required": [
-              "status"
-            ],
-            "additionalProperties": false
-          }
-        ],
-        "description": "目の COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定は code を持つ。unclassifiable 分類できない・out_of_scope 対象外。"
       },
       "ExpenditureDetail": {
         "oneOf": [
@@ -1411,12 +1365,10 @@
           "moku_code",
           "moku_name",
           "amount_yen",
-          "cofog_status",
-          "cofog_code",
           "interfund_transfer_to",
           "origin_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "ExpenditureDetailSortKey": {
         "type": "string",
@@ -1448,7 +1400,7 @@
           "interfund_transfer_to",
           "origin_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "Evaluation": {
         "type": "object",
@@ -1866,7 +1818,7 @@
           "initial_expenditure_subject_id",
           "settlement_expenditure_subject_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "Project": {
         "type": "object",
@@ -2140,7 +2092,7 @@
           "last_year_kind",
           "parent_project_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "Revenue": {
         "type": "object",
@@ -2627,7 +2579,7 @@
           "category",
           "origin_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "RevenueDetailSortKey": {
         "type": "string",
@@ -2655,7 +2607,7 @@
           "amount_yen",
           "origin_id"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans and filter-only codes."
+        "description": "Columns that order_by accepts: the where columns except booleans."
       },
       "OriginFormat": {
         "type": "string",
@@ -2690,16 +2642,6 @@
           "other"
         ],
         "description": "内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他"
-      },
-      "CofogStatus": {
-        "type": "string",
-        "enum": [
-          "assigned",
-          "tentative",
-          "unclassifiable",
-          "out_of_scope"
-        ],
-        "description": "COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定・unclassifiable 分類できない・out_of_scope 対象外"
       },
       "RevenueCategory": {
         "type": "string",
@@ -3958,7 +3900,7 @@
       "get": {
         "operationId": "list_expenditure_subjects",
         "summary": "歳出の科目（款・項・目）の一覧",
-        "description": "List the subjects of one expenditure (parent = the expenditure name): 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject (a subject name) for the children of one subject. Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Each moku carries its COFOG assignment (cofog). Use list_expenditure_details with the same parent and subject for the projects and setsu below a subject.",
+        "description": "List the subjects of one expenditure (parent = the expenditure name): 款 (level \"kan\"), 項 (\"kou\") and 目 (\"moku\"), in printed number order. Filter level \"kan\" for the top, or parent_subject (a subject name) for the children of one subject. Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Use list_expenditure_details with the same parent and subject for the projects and setsu below a subject.",
         "parameters": [
           {
             "schema": {
@@ -4546,7 +4488,7 @@
       "post": {
         "operationId": "search_expenditure_subjects",
         "summary": "歳出の科目（款・項・目）を検索する",
-        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality. For comparisons across municipalities or years, filter level to \"moku\" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (display_name, kan_name, kou_name, moku_name). Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. \"10\") belongs to no group, so do not include it in \"10.2*\". The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.",
+        "description": "Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality. For comparisons across municipalities or years, filter level to \"moku\", then use list_expenditure_details for the details below a 目. Text filters match printed names (display_name, kan_name, kou_name, moku_name). Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children.",
         "parameters": [
           {
             "schema": {
@@ -4587,8 +4529,8 @@
                       "moku"
                     ]
                   },
-                  "cofog_code": {
-                    "prefix": "10.4"
+                  "display_name": {
+                    "contains": "児童福祉"
                   }
                 },
                 "order_by": [
@@ -4708,37 +4650,6 @@
                       },
                       "is_leaf": {
                         "$ref": "#/components/schemas/BooleanCondition"
-                      },
-                      "cofog_status": {
-                        "type": "object",
-                        "properties": {
-                          "eq": {
-                            "type": "array",
-                            "items": {
-                              "$ref": "#/components/schemas/CofogStatus"
-                            },
-                            "minItems": 1,
-                            "maxItems": 100,
-                            "description": "Equal to any code (OR)"
-                          },
-                          "not_eq": {
-                            "type": "array",
-                            "items": {
-                              "$ref": "#/components/schemas/CofogStatus"
-                            },
-                            "minItems": 1,
-                            "maxItems": 100,
-                            "description": "Not equal to any listed code"
-                          },
-                          "is_null": {
-                            "type": "boolean",
-                            "description": "true matches NULL; false matches non-NULL"
-                          }
-                        },
-                        "additionalProperties": false
-                      },
-                      "cofog_code": {
-                        "$ref": "#/components/schemas/StringCondition"
                       },
                       "is_interfund_transfer": {
                         "$ref": "#/components/schemas/BooleanCondition"
@@ -4921,7 +4832,7 @@
       "post": {
         "operationId": "search_expenditure_details",
         "summary": "歳出の内訳（事業・節）を検索する",
-        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality; narrow by municipality when searching names to keep scans small. Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division, printed in its own column or line, or at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
+        "description": "Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown \"project\", 事業), statutory setsu (\"setsu\", 節) or other source breakdowns (\"other\"). parent narrows the search: \"jurisdictions/-/expenditures/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/expenditures/-\" one municipality; narrow by municipality when searching names to keep scans small. Filter breakdown \"project\" with depth 1 to list projects; department holds the responsible division, printed in its own column or line, or at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Other filter columns are flat: a nested field is filtered by its path joined with \"_\" (interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.",
         "parameters": [
           {
             "schema": {
@@ -5793,7 +5704,7 @@
       "post": {
         "operationId": "search_evaluation_sheets",
         "summary": "評価シートを検索する",
-        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. parent narrows the search: \"jurisdictions/-/evaluations/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/evaluations/-\" one municipality; narrow by municipality when searching names. Each sheet has a name (jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}) that tells its municipality and evaluation; the fiscal year is on the evaluation (get_evaluation with the parent name), while where can still filter by jurisdiction_code, evaluation_id and fiscal_year. projects on each sheet are the names of the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project id (the last segment of a project name; eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject and settlement_expenditure_subject are the names of the budget and settlement subjects (目) the sheet's printed budget subject matched, and where filters them by id (initial_expenditure_subject_id, settlement_expenditure_subject_id). where can also filter by the cofog_code of those subjects (initial_cofog_code, settlement_cofog_code). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
+        "description": "Search evaluation sheets (事務事業評価). bureau is the printed 部 and department the printed 課 in charge. Each sheet is one project (a small project in Shinagawa) in one fiscal year (the year the project ran). printed_grade and direction are printed on the sheet and worded differently by each municipality; direction_code maps them to a shared code (new, expand, keep, statutory, as_planned, improve, resize, reduce, merge, complete, end, consider_end), and outlook groups that code into A (expand: new, expand) / B (continue: keep, statutory, as_planned) / C (review: improve, resize, reduce) / D (end: merge, complete, end, consider_end). direction_code and outlook are Fudoki judgments; both are null when the printed text does not map. outlook is not a column, so filter by direction_code in where. The evaluation itself is each municipality's own; quote printed_grade and direction as printed when citing it, and do not rank projects or municipalities by it. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. parent narrows the search: \"jurisdictions/-/evaluations/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/evaluations/-\" one municipality; narrow by municipality when searching names. Each sheet has a name (jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}) that tells its municipality and evaluation; the fiscal year is on the evaluation (get_evaluation with the parent name), while where can still filter by jurisdiction_code, evaluation_id and fiscal_year. projects on each sheet are the names of the projects it was linked to (Fudoki's judgment); where.project_id matches the sheets linked to a matching project id (the last segment of a project name; eq: linked to any listed project; not_eq: linked to none of them; is_null true: linked to no project); initial_expenditure_subject and settlement_expenditure_subject are the names of the budget and settlement subjects (目) the sheet's printed budget subject matched, and where filters them by id (initial_expenditure_subject_id, settlement_expenditure_subject_id). budget_yen and settled_yen are the sheet's own amounts and are never added to expenditure lines. Each sheet carries its indicators with the target and actual value per fiscal year, as printed (text, not numbers).",
         "parameters": [
           {
             "schema": {
@@ -5959,12 +5870,6 @@
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "settlement_expenditure_subject_id": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
-                      "initial_cofog_code": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
-                      "settlement_cofog_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
                       "project_id": {
@@ -6302,12 +6207,6 @@
                       "settlement_expenditure_subject_id": {
                         "$ref": "#/components/schemas/StringCondition"
                       },
-                      "initial_cofog_code": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
-                      "settlement_cofog_code": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
                       "project_id": {
                         "$ref": "#/components/schemas/StringCondition"
                       }
@@ -6469,7 +6368,7 @@
       "get": {
         "operationId": "list_projects",
         "summary": "事業の一覧",
-        "description": "List the projects of one municipality (parent = jurisdictions/{jurisdiction_code}; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount, year or COFOG, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. ",
+        "description": "List the projects of one municipality (parent = jurisdictions/{jurisdiction_code}; resolve names with list_jurisdictions; an unknown municipality is NOT_FOUND), paged with page_size and page_token. Each project carries its latest name, parent and first and last fiscal year; open its years with list_project_years. To find projects by name, amount or year, use search_project_years. A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. ",
         "parameters": [
           {
             "schema": {
@@ -6857,7 +6756,7 @@
       "post": {
         "operationId": "search_project_years",
         "summary": "事業の年度を検索する",
-        "description": "Search project years (one per project and fiscal year) across municipalities. parent narrows the search: \"jurisdictions/-/projects/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/projects/-\" one municipality, \"jurisdictions/{jurisdiction_code}/projects/{project_id}\" the years of one project. Filter columns are flat and take ids (the last segment of a name): initial.detail → initial_expenditure_detail_id, initial.subject → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen); display_name is the year's project name. where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id), and by the cofog_code of the subject a line sits in (initial_cofog_code, settlement_cofog_code). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
+        "description": "Search project years (one per project and fiscal year) across municipalities. parent narrows the search: \"jurisdictions/-/projects/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/projects/-\" one municipality, \"jurisdictions/{jurisdiction_code}/projects/{project_id}\" the years of one project. Filter columns are flat and take ids (the last segment of a name): initial.detail → initial_expenditure_detail_id, initial.subject → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen); display_name is the year's project name. where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
         "parameters": [
           {
             "schema": {
@@ -7051,12 +6950,6 @@
                         "additionalProperties": false
                       },
                       "parent_project_id": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
-                      "initial_cofog_code": {
-                        "$ref": "#/components/schemas/StringCondition"
-                      },
-                      "settlement_cofog_code": {
                         "$ref": "#/components/schemas/StringCondition"
                       }
                     },
@@ -8069,7 +7962,7 @@
       "post": {
         "operationId": "search_revenue_subjects",
         "summary": "歳入の科目（款・項・目）を検索する",
-        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. parent narrows the search: \"jurisdictions/-/revenues/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/revenues/-\" one municipality. Text filters match printed names (display_name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: \"kan\", \"kou\" or \"moku\"), e.g. the 項 of a local-tax kan such as 特別区民税 or 市民税・固定資産税. parent narrows the search: \"jurisdictions/-/revenues/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/revenues/-\" one municipality. Text filters match printed names (display_name, kan_name, kou_name, moku_name). category is a Fudoki judgment that groups kan of municipal general accounts: local_tax (local taxes), general_grant (money distributed by the national and prefectural governments without a set purpose: shared taxes, grants and 地方交付税), specific_grant (national and prefectural disbursements for set purposes), borrowing and other. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: kan of one municipality, year, document kind and account add up to total revenue; so do subjects with is_leaf = true. Never mix parents and children. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "parameters": [
           {
             "schema": {
@@ -8437,7 +8330,7 @@
       "post": {
         "operationId": "search_revenue_details",
         "summary": "歳入の内訳（節）を検索する",
-        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. parent narrows the search as in search_revenue_subjects. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
+        "description": "Search revenue details across municipalities and years: items printed below a revenue subject (mostly 目), such as 節 and the lines printed below them. Revenue 節 classify kinds of income and are not the statutory expenditure setsu. parent narrows the search as in search_revenue_subjects. Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the revenue they belong to; read the fiscal year, document kind and account from get_revenue with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). where filters ids by the last segment of a name (revenue_id, subject_id, parent_subject_id, detail_id, parent_detail_id). Required: document_kind (\"settlement\" = executed amounts, \"initial\" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to 90 in total. Column meanings are in the output schema descriptions. Adding amounts: details with depth = 1 under one subject add up to the subject amount (except rows without a printed amount). Never mix depths. Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.",
         "parameters": [
           {
             "schema": {
