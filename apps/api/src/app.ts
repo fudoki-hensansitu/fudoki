@@ -292,7 +292,8 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
 
   app.route('/', apiRoutes)
 
-  app.get('/openapi.json', (c) => c.json(openApiDocument(app)))
+  let openApiJson: string | undefined
+  app.get('/openapi.json', (c) => c.body((openApiJson ??= JSON.stringify(openApiDocument(app))), 200, { 'Content-Type': 'application/json' }))
 
   app.all('/mcp', async (c) => {
     if (c.req.method !== 'POST')
