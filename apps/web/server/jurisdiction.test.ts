@@ -107,6 +107,21 @@ const view = async (path: string, e: Env = env) => {
 }
 const canonical = (h: Head) => h.link.find((l) => l.rel === 'canonical')?.href
 
+test('formatYen は1万円未満を円、1億円未満を万円、それ以上を億円で出す', () => {
+  const cases: [number, string][] = [
+    [0, '0円'],
+    [1_000, '1,000円'],
+    [9_999, '9,999円'],
+    [10_000, '1万円'],
+    [40_959_000, '4,096万円'],
+    [100_000_000, '1億円'],
+    [20_238_266_000, '202億円'],
+    [-3_000, '-3,000円'],
+    [-3_000_000, '-300万円'],
+  ]
+  expect(cases.map(([yen]) => formatYen(yen))).toEqual(cases.map(([, text]) => text))
+})
+
 describe('自治体の個別ページ', () => {
   test('API に繋がらないときは投げて（頁は 502）、sitemap は入口・紹介・まち比べだけで答える', async () => {
     const down: Env = web({ fetch: async () => new Response('x', { status: 500 }) })

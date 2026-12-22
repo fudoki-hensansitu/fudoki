@@ -166,7 +166,7 @@ export function yearName(year: number, now = new Date()): string {
 export const reiwa = (year: number) => (year >= 2019 ? `R${year - 2018}年度` : `${year}年度`)
 
 export function formatYen(yen: number): string {
-  if (yen === 0) return '0円'
+  if (Math.abs(yen) < 1e4) return `${Math.round(yen).toLocaleString('ja-JP')}円`
   if (yen >= 1e8) return `${(yen / 1e8).toLocaleString('ja-JP', { maximumFractionDigits: yen >= 1e10 ? 0 : 1 })}億円`
   return `${Math.round(yen / 1e4).toLocaleString('ja-JP')}万円`
 }
