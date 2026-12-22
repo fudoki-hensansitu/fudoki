@@ -25,7 +25,7 @@
         "reserve_table_id": "chuo-general-reserve-transfers",
         "lending_table_id": "chuo-general-lending-status",
         "personnel_breakdown": true,
-        "unexplained_section_detail": true,
+        "section_detail": true,
         "nonfinancial_breakdown": true,
         "row_tolerance": 4.6,
         "workflow": {
@@ -864,7 +864,7 @@
         "personnel_breakdown": true,
         "output_role": "detail",
         "table_id": "chuo-care-settlement",
-        "unexplained_section_detail": true,
+        "section_detail": true,
         "row_tolerance": 4.6,
         "workflow": {
           "reading": {
@@ -899,7 +899,7 @@
         ],
         "reserve_kan": "8",
         "personnel_breakdown": true,
-        "unexplained_section_detail": true,
+        "section_detail": true,
         "nonfinancial_breakdown": true,
         "remark_column": true,
         "output_role": "detail",
@@ -1008,7 +1008,7 @@
         "reserve_kan": "5",
         "personnel_breakdown": true,
         "nonfinancial_breakdown": true,
-        "unexplained_section_detail": true,
+        "section_detail": true,
         "remark_column": true,
         "remark_min_x": 1020,
         "output_role": "detail",
