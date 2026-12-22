@@ -17,7 +17,7 @@ jobs:
           REPORT: ${{ runner.temp }}/r/report.json
           NAME: refresh report
         run: |
-          gh run download 51020703460 -R "$GITHUB_REPOSITORY" -n refresh-report -D "$RUNNER_TEMP/r"
+          gh run download 50950317872 -R "$GITHUB_REPOSITORY" -n refresh-report -D "$RUNNER_TEMP/r"
           python3 - "$REPORT" > "$RUNNER_TEMP/out.txt" <<'PY' || true
           import json, sys
           from collections import Counter
