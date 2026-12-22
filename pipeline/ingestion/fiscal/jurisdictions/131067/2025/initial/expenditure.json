@@ -108,9 +108,15 @@
                     "200人うち再任用4人": "積算",
                     "3コース各18回": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },
@@ -186,9 +192,15 @@
                     "件": "積算",
                     "対象医療費": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },
@@ -263,9 +275,15 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },
@@ -340,9 +358,15 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },
@@ -417,9 +441,15 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },
@@ -494,9 +524,15 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
+          },
+          "quirks": {
+            "departments_below": true
           }
         }
       },

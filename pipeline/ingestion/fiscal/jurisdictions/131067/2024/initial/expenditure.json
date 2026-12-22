@@ -95,12 +95,16 @@
                     "197人うち再任用3人": "積算",
                     "単身世帯": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
@@ -176,12 +180,16 @@
                     "件": "積算",
                     "対象医療費": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
@@ -256,12 +264,16 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
@@ -336,12 +348,16 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
@@ -416,12 +432,16 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
@@ -496,12 +516,16 @@
                   "note_kinds": {
                     "件": "積算"
                   }
+                },
+                "quirks": {
+                  "wrapped_departments": true
                 }
               }
             }
           },
           "quirks": {
-            "stacked_tables_apart": true
+            "stacked_tables_apart": true,
+            "departments_below": true
           }
         }
       },
