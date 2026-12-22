@@ -516,6 +516,11 @@ def variant_chars() -> dict[str, str]:
     return load_variant_chars()
 
 
+def declared_forms(name: str) -> list[str]:
+    variant_free = correct_variant_chars(name, variant_chars())[0]
+    return [name] if variant_free == name else [name, variant_free]
+
+
 def apply_variant_chars(observation: dict) -> tuple[dict, list[str]]:
     result = json.loads(json.dumps(observation))
     hits: dict[tuple[str, str], list[str]] = {}
@@ -555,14 +560,16 @@ def apply_name_corrections(observation: dict, rules: list[dict] | None) -> dict:
         for p in result['pages']:
             for r in p['regions']:
                 for o in r['observations']:
-                    if p['page_number'] != rule['page'] or rule['observed_name'] not in o['raw_text'] \
-                            or rule['observation_id'] not in (o['id'], o.get('parent_id')):
+                    if p['page_number'] != rule['page'] or rule['observation_id'] not in (o['id'], o.get('parent_id')):
                         continue
-                    lost = corrected[:len(corrected) - len(observed)] if inserted and corrected.endswith(observed) else ''
-                    if lost and o['raw_text'].startswith(observed) and o.get('bbox_pdf_pt') \
+                    printed = next((form for form in declared_forms(observed) if form in o['raw_text']), None)
+                    if printed is None:
+                        continue
+                    lost = corrected[:len(corrected) - len(observed)] if inserted and corrected.endswith(printed) else ''
+                    if lost and o['raw_text'].startswith(printed) and o.get('bbox_pdf_pt') \
                             and (widened := document_quirk('lost_name_characters')) is not None:
                         o['bbox_pdf_pt'] = widened.module.box(o['bbox_pdf_pt'], lost)
-                    o['raw_text'] = o['raw_text'].replace(rule['observed_name'], rule['corrected_name'])
+                    o['raw_text'] = o['raw_text'].replace(printed, corrected)
                     hit += 1
         if not hit:
             raise ValueError(f'The declared misread is not in the observation: {rule["id"]}')
