@@ -291,7 +291,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             con.executemany('insert into ingestion.source_inconsistencies values (?,?,?,?,?,?,?,?,?,?)',
                             [(*key, *(None if value is None else value * factor for value in (printed, children)))
                              for key, printed, children, factor in
-                             ((key, printed, children, declared_factor(con, nodes, key))
+                             ((key, printed, children, None if printed is None else declared_factor(con, nodes, key))
                               for nodes, key, printed, children in inconsistencies)])
         con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, format varchar, sha256 varchar)')
         con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?)', list(origins.values()))

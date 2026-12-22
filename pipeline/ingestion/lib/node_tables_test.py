@@ -332,6 +332,8 @@ class NodeTablesTests(unittest.TestCase):
         larger=check_tree(nodes, [amount('p','100'), amount('a','80'), amount('b','30')], declared=excerpt)
         self.assertEqual((smaller['counts'], smaller['issues']), ({'抜粋': 1}, []))
         self.assertEqual(larger['counts'], {'不一致': 1})
+        equal=check_tree(nodes, [amount('p','100'), amount('a','60'), amount('b','40')], declared=excerpt)
+        self.assertEqual((equal['counts'], equal['issues']), ({'一致': 1}, []))
 
     def test_digit_coverage_covers_poppler_style_words_without_joining(self):
         nodes=[{**node('p'), 'x0': 1., 'y0': 1., 'x1': 40., 'y1': 9.}]
