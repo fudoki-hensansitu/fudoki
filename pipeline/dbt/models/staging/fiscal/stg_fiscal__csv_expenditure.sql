@@ -1,5 +1,6 @@
-{% set relations = fiscal_csv_layout_relations('numbered', 'expenditure') %}
-{% for item in relations %}{% set relation = item['relation'] %}
+{% set csv_tables = source('fiscal_metadata', 'csv_tables') %}
+{% set relations = fiscal_csv_inputs('numbered', 'expenditure') %}
+{% for item in relations %}
 select t.source_table_key,
     {{ trim_cell('"01会計"') }} as account_raw,
     {{ trim_cell('"02款"') }} as kan_raw,
@@ -8,12 +9,12 @@ select t.source_table_key,
     {{ trim_cell('"05事項"') }} as jika_raw,
     {{ trim_cell('"06節"') }} as setsu_raw,
     {{ trim_cell('"07細々節"') }} as saisai_raw,
-    "{{ item['amount_column'] }}" as amount_text, {{ staging_amount('"' ~ item['amount_column'] ~ '"') }} as amount,
+    "{{ item[2] }}" as amount_text, {{ staging_amount('"' ~ item[2] ~ '"') }} as amount,
     source_line_start::integer as source_line_start,
     source_line_end::integer as source_line_end
-from {{ ingestion_table(relation) }}
-cross join {{ source('fiscal_metadata', 'csv_tables') }} t
-where t.relation_prefix = '{{ relation }}'
+from read_parquet({{ parquet_files([item[1]]) }})
+cross join {{ csv_tables }} t
+where t.relation_prefix = '{{ item[0] }}'
 {% if not loop.last %}union all{% endif %}
 {% endfor %}
 {% if not relations %}

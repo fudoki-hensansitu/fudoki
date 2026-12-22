@@ -1,7 +1,7 @@
 """warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す。
 
-    bun run --cwd pipeline serving:sync -- --database-id <uuid> [--dry-run]
-    bun run --cwd pipeline serving:sync -- --local [--persist-to <dir>] [--dry-run]
+    uv run python -m serving.sync_d1 --database-id <uuid> [--dry-run]   # ふだんは publish から呼ぶ
+    uv run python -m serving.sync_d1 --local [--persist-to <dir>] [--dry-run]
     ... --jurisdiction 131202 [--jurisdiction ...]   # その自治体の行だけを差分で書く（他の自治体の行には触れない）
     ... --table source_page_text [--table ...]       # その表だけを同期する（ほかの表には触れない）
 
@@ -148,8 +148,51 @@ def pack(statements: Iterator[str]) -> Iterator[list[dict]]:
         yield batch
 
 
-def open_warehouse(path: Path) -> duckdb.DuckDBPyConnection:
-    return duckdb.connect(str(path), read_only=True, config={'memory_limit': MEMORY_LIMIT, 'threads': 2})
+SHARED = ('jurisdiction', 'fiscal_revenue_category')
+
+
+def attach_warehouses(con: duckdb.DuckDBPyConnection, paths: Sequence[Path], catalog: str) -> None:
+    if len(paths) == 1:
+        con.execute(f'attach {literal(str(paths[0]))} as {catalog} (read_only)')
+        return
+    if catalog != 'memory':
+        con.execute(f"attach ':memory:' as {catalog}")
+    for i, path in enumerate(paths):
+        con.execute(f'attach {literal(str(path))} as b{i} (read_only)')
+    names = [r[0] for r in con.execute(
+        "select table_name from duckdb_tables() where database_name = 'b0' and schema_name = 'main' order by 1").fetchall()]
+    for name in names:
+        parts = range(1) if name in SHARED else range(len(paths))
+        con.execute(f'create view {catalog}.main."{name}" as '
+                    + ' union all by name '.join(f'select * from b{i}.main."{name}"' for i in parts))
+
+
+def open_warehouse(paths: Sequence[Path]) -> duckdb.DuckDBPyConnection:
+    if len(paths) == 1:
+        return duckdb.connect(str(paths[0]), read_only=True, config={'memory_limit': MEMORY_LIMIT, 'threads': 2})
+    con = duckdb.connect(config={'memory_limit': MEMORY_LIMIT, 'threads': 2,
+                                 'temp_directory': str(WAREHOUSE.parent / 'duckdb-tmp')})
+    attach_warehouses(con, paths, 'memory')
+    return con
+
+
+def batch_problems(con: duckdb.DuckDBPyConnection, paths: Sequence[Path], tables: dict[str, Table]) -> list[str]:
+    problems = []
+    for name in SHARED:
+        if name not in tables:
+            continue
+        cols = ', '.join(f'"{c["name"]}"' for c in tables[name]['columns'])
+        for i in range(1, len(paths)):
+            differ = con.execute(f'select count(*) from ((select {cols} from b0.main."{name}" except all select {cols} from b{i}.main."{name}") '
+                                 f'union all (select {cols} from b{i}.main."{name}" except all select {cols} from b0.main."{name}"))').fetchone()[0]
+            if differ:
+                problems.append(f'{name}: 組 0 と組 {i} で {differ} 行が違う（全自治体に共通の表のはず）')
+    for name, spec in tables.items():
+        key = spec['primary_key']
+        duplicated = con.execute(f'select count(*) - count(distinct "{key}") from main."{name}"').fetchone()[0]
+        if duplicated:
+            problems.append(f'{name}: 主キー {key} が組をまたいで {duplicated} 行重なる（同じ出典を2つの自治体で宣言していないか）')
+    return problems
 
 
 PARENT_SCOPE = {
@@ -587,14 +630,14 @@ class Snapshot:
             return True
         return self.valid() and all(self.specs.get(n) == spec_json(s) for n, s in self.all_tables.items())
 
-    def save(self, warehouse: Path, synced: Sequence[str], jurisdictions: Sequence[str] | None) -> None:
+    def save(self, warehouses: Sequence[Path], synced: Sequence[str], jurisdictions: Sequence[str] | None) -> None:
         assert self.new_token
         self.path.parent.mkdir(parents=True, exist_ok=True)
         new = self.path.with_name(self.path.name + '.new')
         new.unlink(missing_ok=True)
         con = duckdb.connect(str(new), config={'memory_limit': MEMORY_LIMIT, 'threads': 2})
         try:
-            con.execute(f'attach {literal(str(warehouse))} as w (read_only)')
+            attach_warehouses(con, warehouses, 'w')
             if self.path.is_file():
                 con.execute(f'attach {literal(str(self.path))} as s (read_only)')
             for name in TABLE_ORDER:
@@ -646,15 +689,17 @@ def finish(d1: D1, snapshot: Snapshot | None, synced: Sequence[str], scoped: boo
                           f'values ({literal(SNAPSHOT_KEY)}, {literal(snapshot.new_token)})'}])
 
 
-def sync(d1: D1 | None, warehouse: Path, dry_run: bool, jurisdictions: Sequence[str] | None = None,
+def sync(d1: D1 | None, warehouses: Sequence[Path], dry_run: bool, jurisdictions: Sequence[str] | None = None,
          log: Callable[[str], None] = lambda m: print(m, flush=True), only: Sequence[str] | None = None,
          snapshot_path: Path | None = None, verify_all: bool = False) -> int:
     tables = contract.load()
-    con = open_warehouse(warehouse)
+    con = open_warehouse(warehouses)
     snapshot = Snapshot(snapshot_path, tables, verify_all) if snapshot_path and d1 and not dry_run else None
     try:
         if mismatches := contract.warehouse_mismatches(con, tables):
             raise SystemExit('dbt の yml（列・data_type）が warehouse と食い違う。marts の _models.yml を直す\n' + '\n'.join(mismatches))
+        if len(warehouses) > 1 and (problems := batch_problems(con, warehouses, tables)):
+            raise SystemExit('組に分けた build をまとめると食い違う。何も書かずに止める\n' + '\n'.join(problems))
         if only:
             unknown = sorted(set(only) - tables.keys())
             if unknown:
@@ -667,7 +712,7 @@ def sync(d1: D1 | None, warehouse: Path, dry_run: bool, jurisdictions: Sequence[
         con.close()
     if code == 0 and snapshot and snapshot.new_token:
         started = time.time()
-        snapshot.save(warehouse, list(tables), jurisdictions)
+        snapshot.save(warehouses, list(tables), jurisdictions)
         log(f'写しを書いた: {snapshot.path}（{time.time() - started:.0f} 秒）')
     return code
 
@@ -785,7 +830,8 @@ def main() -> int:
     parser.add_argument('--database-id', help='D1 の database id（--local なら省略可）')
     parser.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く。リモートには触れない')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
-    parser.add_argument('--warehouse', type=Path, default=WAREHOUSE)
+    parser.add_argument('--warehouse', type=Path, action='append',
+                        help='build した warehouse（複数指定可。組に分けた build を1つの表として読む）。省略は .build/warehouse.duckdb')
     parser.add_argument('--jurisdiction', action='append', metavar='自治体コード',
                         help='その自治体の行だけを差分で書く（複数指定可）。他の自治体の行には触れない。省略は全件')
     parser.add_argument('--dry-run', action='store_true', help='書かずに、書く予定の行数を出す（D1 を指定すれば D1 を読んで差分を数える）')
@@ -807,7 +853,7 @@ def main() -> int:
             d1.batch(statements)
         print('\n'.join(s['sql'] for s in statements) + ('\ndry-run: D1 には書いていない' if args.dry_run or not d1 else ''))
         return 0
-    return sync(d1, args.warehouse, args.dry_run, args.jurisdiction, only=args.table,
+    return sync(d1, args.warehouse or [WAREHOUSE], args.dry_run, args.jurisdiction, only=args.table,
                 snapshot_path=args.snapshot, verify_all=args.verify_all)
 
 

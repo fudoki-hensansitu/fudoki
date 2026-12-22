@@ -1,11 +1,11 @@
 # C. dbt
 
-`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `bun run --cwd pipeline dbt:build`。
+`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `publish`（build と配信で1本）。dbt は保存済みの表（parquet）を直接読み、build 用の DB に写さない。手元の build は自治体を絞ったものだけで、全件と `--full-refresh` は `publish` と dbt の on-run-start が止める。
 
 ## 入力
 
 - 管理 JSON と、SHA・行数を照合した保存済みの表だけを読む。入力の準備が会計・未読・所属未確認・scope を検査し、通らなければ止まる。
-- 表の一覧は管理 JSON から作る。手で表を足さない。共通のモデルで通らない表は、除外の理由をコードに宣言する。
+- 表の一覧は管理 JSON から作り、入力の準備が表の置き場所とあわせて build 用の DB の一覧の表に書く。手で表を足さない。共通のモデルで通らない表は、除外の理由をコードに宣言する。
 - 取り込みの検査はやり直さない。階層はノードの表の親子、単位と金額の見出しは金額の表、会計と注記は管理 JSON から取る。足りないものを推定値や空の表で補わない。
 
 ## モデル

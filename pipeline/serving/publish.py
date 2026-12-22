@@ -1,4 +1,4 @@
-"""変わったところだけを marts に build して、D1 へ差分で写す（serving:sync の入口。CI の sync-d1.yml もこれを呼ぶ）。
+"""変わったところだけを marts に build して、D1 へ差分で写す。build と配信の入口はこれ1本（手元も CI も）。
 
     bun run --cwd pipeline publish -- --database-id <uuid> [--since <commit>] [--dry-run]
     ... --dry-run（D1 を指定しない）             # build して、D1 を読まずに表ごとの行数だけ出す（PR の check）
@@ -6,6 +6,10 @@
     ... --jurisdiction 131016 [...]        # その自治体を指定して流す
     ... --local                            # ローカルの D1 に写す
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
+    ... --queria                           # build の後に Queria 用の作業用カタログへ書き出す
+
+build は自治体を組（表が約1300ずつ）に分けて順に流し、組ごとの warehouse を `.build/batches/` に置く。
+全部の組の build と検査が通ってから、組の warehouse をまとめて1つの表として読み、D1 へ1回だけ差分で書く。
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
 - 取り込みの宣言（評価シートの読み方を含む）・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行・
@@ -18,14 +22,19 @@
 - 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
 - marts の入力が変わっていない（web・docs だけ、文書・テストだけなど） → 何もしない
 自治体に絞れると分かるもの以外は全件に倒す（同期は D1 との差分しか書かないので、広く流しても書き込みは増えない）。
-自治体で絞った build は生成 macro `fiscal_*_relations.sql` を書き換えるので、終わったら元に戻す。
+全件の build は CI だけで流す。CI の外では `--jurisdiction` を付けるか、差分が自治体に絞れるときだけ build する。
 """
 import argparse
 import csv
 import importlib.util
 import json
+import math
+import os
 import re
+import shutil
 import subprocess
+import time
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -44,7 +53,6 @@ IGNORED = (
     re.compile(r'(^|/)[^/]*_test\.py$'),
     re.compile(r'\.test\.ts$'),
     re.compile(r'\.digit-recheck\.jsonl$'),
-    re.compile(r'^pipeline/dbt/macros/fiscal_(csv|pdf)_relations\.sql$'),
     re.compile(r'^pipeline/.+\.ts$'),
     re.compile(r'^pipeline/package\.json$'),
 )
@@ -170,15 +178,36 @@ def scope(base: str, head: str) -> dict:
     return classify(git('diff', '--name-only', base, head).splitlines(), rows, build_modules(), reading_modules())
 
 
-def declared_fiscal(codes: list[str]) -> list[str]:
+def fiscal_tables() -> Counter[str]:
     spec = importlib.util.spec_from_file_location('fiscal_inputs', PIPELINE / 'dbt/scripts/fiscal_inputs.py')
     assert spec is not None and spec.loader is not None
     fiscal_inputs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fiscal_inputs)
-    return sorted({e['meta']['jurisdiction'] for e in fiscal_inputs.collect()} & set(codes))
+    return Counter(e['meta']['jurisdiction'] for e in fiscal_inputs.collect())
 
 
-RELATIONS = ('pipeline/dbt/macros/fiscal_csv_relations.sql', 'pipeline/dbt/macros/fiscal_pdf_relations.sql')
+def declared_fiscal(codes: list[str]) -> list[str]:
+    return sorted(set(fiscal_tables()) & set(codes))
+
+
+TABLES_PER_BATCH = 1300
+WAREHOUSE = PIPELINE / '.build/warehouse.duckdb'
+BATCHES = PIPELINE / '.build/batches'
+
+
+def batches(codes: list[str], weight: Counter[str]) -> list[list[str]]:
+    count = max(1, math.ceil(sum(weight.get(c, 1) for c in codes) / TABLES_PER_BATCH))
+    groups: list[tuple[int, list[str]]] = [(0, []) for _ in range(count)]
+    for code in sorted(codes, key=lambda c: (-weight.get(c, 1), c)):
+        i = min(range(count), key=lambda j: groups[j][0])
+        groups[i] = (groups[i][0] + weight.get(code, 1), [*groups[i][1], code])
+    return [sorted(group) for _, group in groups if group]
+
+
+def all_jurisdictions(weight: Counter[str]) -> list[str]:
+    from ingestion.project import run as project
+
+    return sorted(set(weight) | {entry['jurisdiction'] for entry in project.origins()['sheets']})
 
 
 def run(*command: str) -> None:
@@ -199,6 +228,7 @@ def main() -> None:
                         help='D1 に書かない（build はする）。D1 を指定すれば D1 を読んで書く予定の行数を出し、指定しなければ D1 を読まない')
     parser.add_argument('--snapshot', help='前回の同期の写し（serving.sync_d1 の --snapshot）')
     parser.add_argument('--verify-all', action='store_true', help='写しがあっても D1 を全行読んで比べる')
+    parser.add_argument('--queria', action='store_true', help='build の後に Queria 用の marts を作業用カタログへ書き出す')
     args = parser.parse_args()
     if not (args.database_id or args.local or args.dry_run):
         parser.error('--database-id か --local が要る（--dry-run なら省略できる）')
@@ -218,17 +248,34 @@ def main() -> None:
         return
     if found['mode'] == 'none':
         return
+    if found['mode'] == 'full' and os.environ.get('CI') != 'true':
+        raise SystemExit('全件の build は CI だけで流す（手元ではメモリが足りない）。手元では --jurisdiction <自治体コード> を付ける')
+    weight = fiscal_tables()
+    codes = found['jurisdictions'] if found['mode'] == 'jurisdictions' else all_jurisdictions(weight)
+    warehouses = build(batches(codes, weight))
     scoped = [a for code in found['jurisdictions'] for a in ('--jurisdiction', code)] if found['mode'] == 'jurisdictions' else []
-    dirty = bool(git('status', '--porcelain', '--', *RELATIONS).strip())
-    try:
-        run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote', *scoped)
-        run('uv', 'run', 'python', '-m', 'serving.sync_d1',
-            *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
-            *scoped, *(['--dry-run'] if args.dry_run else []),
-            *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
-    finally:
-        if scoped and not dirty:
-            git('checkout', '--', *RELATIONS)
+    run('uv', 'run', 'python', '-m', 'serving.sync_d1', *warehouses,
+        *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
+        *scoped, *(['--dry-run'] if args.dry_run else []),
+        *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
+    if args.queria:
+        run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *scoped)
+
+
+def build(groups: list[list[str]]) -> list[str]:
+    shutil.rmtree(BATCHES, ignore_errors=True)
+    BATCHES.mkdir(parents=True)
+    out = []
+    for i, codes in enumerate(groups):
+        started = time.time()
+        print(f'組 {i + 1}/{len(groups)}: {len(codes)} 自治体', flush=True)
+        run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote',
+            *[a for code in codes for a in ('--jurisdiction', code)])
+        path = BATCHES / f'{i:02}.duckdb'
+        shutil.move(WAREHOUSE, path)
+        out += ['--warehouse', str(path)]
+        print(f'組 {i + 1}/{len(groups)}: {time.time() - started:.0f} 秒', flush=True)
+    return out
 
 
 if __name__ == '__main__':

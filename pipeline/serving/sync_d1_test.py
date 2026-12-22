@@ -427,7 +427,7 @@ class SnapshotSyncTest(SyncTest):
         code = sync_d1.run(self.d1, self.duck, self.tables, False, jurisdictions, messages.append, snapshot)
         self.duck.close()
         if code == 0 and snapshot.new_token:
-            snapshot.save(self.warehouse, list(self.tables), jurisdictions)
+            snapshot.save([self.warehouse], list(self.tables), jurisdictions)
         self.duck = duckdb.connect(str(self.warehouse))
         self.assertEqual(code, 0, messages)
         return messages
@@ -534,6 +534,47 @@ class SnapshotSyncTest(SyncTest):
         self.assertFalse([m for m in messages if '写しと比べた' in m], messages)
         self.assert_same()
         self.assert_snapshot_matches_d1()
+
+
+class BatchTest(unittest.TestCase):
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.tables = {'jurisdiction': {'primary_key': 'jurisdiction_code', 'columns': [{'name': 'jurisdiction_code'}, {'name': 'name'}]},
+                       'expenditure': {'primary_key': 'expenditure_id', 'columns': [{'name': 'expenditure_id'}, {'name': 'jurisdiction_code'}]}}
+
+    def batch(self, index, expenditures, jurisdictions=(('131016', '千代田区'), ('131024', '中央区'))):
+        import duckdb
+
+        path = self.root / f'{index:02}.duckdb'
+        with duckdb.connect(str(path)) as con:
+            con.execute('create table jurisdiction (jurisdiction_code varchar, name varchar)')
+            con.executemany('insert into jurisdiction values (?, ?)', list(jurisdictions))
+            con.execute('create table expenditure (expenditure_id varchar, jurisdiction_code varchar)')
+            con.executemany('insert into expenditure values (?, ?)', expenditures)
+        return path
+
+    def test_batches_read_as_one_with_the_shared_table_once(self):
+        paths = [self.batch(0, [('e1', '131016')]), self.batch(1, [('e2', '131024')])]
+        con = sync_d1.open_warehouse(paths)
+        self.addCleanup(con.close)
+        self.assertEqual(sync_d1.batch_problems(con, paths, self.tables), [])
+        self.assertEqual(con.execute('select count(*) from main.jurisdiction').fetchone(), (2,))
+        self.assertEqual(con.execute('select expenditure_id from main.expenditure order by 1').fetchall(), [('e1',), ('e2',)])
+
+    def test_a_key_in_two_batches_or_a_shared_table_that_differs_stops(self):
+        paths = [self.batch(0, [('e1', '131016')]), self.batch(1, [('e1', '131024')], (('131016', '千代田区'),))]
+        con = sync_d1.open_warehouse(paths)
+        self.addCleanup(con.close)
+        problems = sync_d1.batch_problems(con, paths, self.tables)
+        self.assertEqual(len(problems), 2, problems)
+        self.assertIn('jurisdiction:', problems[0])
+        self.assertIn('expenditure:', problems[1])
 
 
 class MainTest(unittest.TestCase):
