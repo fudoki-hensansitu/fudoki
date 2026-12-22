@@ -22,6 +22,5 @@ function DockHost({ slot }: { slot: { current: DockProps | null } }) {
   const props = slot.current
   if (!props) return null
   const detail = props.detail && (() => slot.current?.detail?.() ?? '')
-  const preset = props.preset && ((q: string) => slot.current?.preset?.(q))
-  return <AskDock key={props.code} {...props} detail={detail} preset={preset} />
+  return <AskDock key={props.code} {...props} detail={detail} />
 }
