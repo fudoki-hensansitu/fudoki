@@ -7,7 +7,7 @@ import traceback
 from pathlib import Path
 
 from ingestion.fiscal import manifest, refresh, run, storage
-from ingestion.lib import node_tables
+from ingestion.lib import node_tables, text_checks
 
 NAMES = ('name_text',)
 
@@ -24,17 +24,6 @@ def compare(name, work, listed):
     for entry in result.get('tables', []):
         if entry['status'] == refresh.BLOCKED:
             lines.append(f"BLOCKED {entry['table_id']} {entry.get('reason')}")
-    if result['status'] == refresh.BLOCKED:
-        document = storage.attach(manifest.read(path), listed)
-        originals = run.original_files(document, remote=True, conversion_ids=set(result['stale_conversions']))
-        for ident in result['stale_conversions']:
-            try:
-                run.convert(path, originals, work / ('one-' + ident), remote=False, conversion_ids=[ident], persist_answers=False,
-                            ask_answers=False, retained=[t for t in document['tables'] if t['conversion_id'] != ident])
-                lines.append(f'ONE {ident} ok')
-            except Exception:
-                lines.append(f'ONE {ident} ' + traceback.format_exc()[-900:])
-                folder = work / ('one-' + ident)
     if 'candidate' not in result or not (Path(result['candidate']) / 'manifest.json').exists():
         return lines
     document = storage.attach(manifest.read(path), listed)
@@ -71,6 +60,20 @@ def compare(name, work, listed):
                 if a[key] != b.get(key):
                     columns[key] = columns.get(key, 0) + 1
         lines.append(f'amount columns {columns}')
+        changed = [a['physical_page'] for a, b in zip(old['nodes'], new['nodes']) if a['name_text'] != b['name_text']]
+        if changed:
+            conversion = next(c for c in document['conversions'] if c['id'] == table['conversion_id'])
+            source = manifest.resolved_inputs(document, conversion, manifest.selection_for(document))[0]
+            if source.get('pdf_type') == 'text' and conversion['converter'].endswith('generic_text/convert.py'):
+                originals = run.original_files(document, remote=True, conversion_ids={conversion['id']})
+                source.update(path=Path(originals[source['sha256']]), target=document['target'], direction=document['direction'], ocr=[])
+                pages = sorted({r['physical_page'] for r in [*new['nodes'], *new['amounts']] if r.get('physical_page')})
+                chars, sizes, _ = text_checks.printed_chars(source, conversion['options'], pages)
+                for label, rows in (('before', old), ('after', new)):
+                    r = text_checks.conserve(chars, rows['nodes'], rows['amounts'], page_sizes=sizes, limit=10 ** 6)
+                    lines.append(f"CHECK {label} {r['totals']}")
+                    lines.append(f'CHECKPAGES {label} ' + ' '.join(f"p{p}:{r['pages'].get(p, {}).get('dropped')}/{r['pages'].get(p, {}).get('invented')}"
+                                                             for q in changed for p in (q, q + 1, q + 2)))
     return lines
 
 
