@@ -31,6 +31,13 @@ def compare(name, work, listed):
         return lines
     document = storage.attach(manifest.read(path), listed)
     folder = Path(result['candidate'])
+    if name == '133621/2024/settlement:revenue':
+        from ingestion.generic.observe import observe
+        conversion = next(c for c in document['conversions'] if c['id'] == 'national-health-insurance-clinic-settlement')
+        source = manifest.resolved_inputs(document, conversion, manifest.selection_for(document))[0]
+        originals = run.original_files(document, remote=True, conversion_ids={conversion['id']})
+        for page in observe(Path(originals[source['sha256']]), [198, 200]):
+            lines += [f"WORDS p{page.number} " + ' '.join(f"{w.text}@{w.x0:.0f},{w.y0:.0f}" for w in sorted(page.words, key=lambda w: (w.y0, w.x0)) if w.y0 < 230 or w.y0 > 700)]
     locate = run.candidate_locator(folder)
     new_tables = {t['table_id']: t for t in json.loads((folder / 'manifest.json').read_text())['tables']}
     for table in document['tables']:
@@ -65,6 +72,8 @@ def compare(name, work, listed):
                 if a[key] != b.get(key):
                     columns[key] = columns.get(key, 0) + 1
         lines.append(f'amount columns {columns}')
+        from collections import Counter as C
+        lines += [f'HEADER {k} x{c}' for k, c in C((a['header_path'], b['header_path']) for a, b in zip(old['amounts'], new['amounts']) if a['header_path'] != b['header_path']).items()]
         changed = [a['physical_page'] for a, b in zip(old['nodes'], new['nodes']) if a['name_text'] != b['name_text']]
         if changed:
             conversion = next(c for c in document['conversions'] if c['id'] == table['conversion_id'])
