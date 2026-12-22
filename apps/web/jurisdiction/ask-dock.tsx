@@ -2,7 +2,7 @@ import * as React from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowSquareOutIcon, ArrowUpIcon, NotePencilIcon, QuotesIcon, RobotIcon, XIcon } from '@phosphor-icons/react'
 import { Link } from '../nav/link'
-import { SessionVerifier, StartForm } from '../chat/start-form'
+import { StartForm } from '../chat/start-form'
 import type { StoredSession } from '../chat/store'
 import { QUOTE_PREFIX } from '../chat/history'
 import { Hint } from '@/components/hint'
@@ -72,14 +72,11 @@ function BackToTop({ hidden }: { hidden: boolean }) {
   )
 }
 
-export type PresetAnswer = { answer: string; follow: string[]; source: string }
 export interface AskHandle {
-  openPreset: (question: string) => void
-  openAsk: () => void
   describe: () => string
 }
 
-export function AskDock({ name, code, sitekey, year, section, detail, page, askLabel = `${name}について質問`, preset, handle, startOpen = true, launcher = true }: {
+export function AskDock({ name, code, sitekey, year, section, detail, page, askLabel = `${name}について質問`, handle, startOpen = true, launcher = true }: {
   name: string
   launcher?: boolean
   startOpen?: boolean
@@ -90,12 +87,10 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
   year?: number
   section?: string
   detail?: () => string
-  preset?: (question: string) => PresetAnswer | undefined
   handle?: React.RefObject<AskHandle | null>
 }) {
   const [open, setOpen] = React.useState(startOpen)
-  const [chat, setChat] = React.useState<{ id: string; key: string; session: StoredSession; live: boolean; title: string }>()
-  const connectRef = React.useRef<(() => Promise<{ id: string; session: StoredSession }>) | undefined>(undefined)
+  const [chat, setChat] = React.useState<{ id: string; session: StoredSession; title: string }>()
   const [drawer, setDrawer] = React.useState(false)
   const [quote, setQuote] = React.useState('')
   const dock = React.useRef<HTMLDivElement>(null)
@@ -274,41 +269,12 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
   }
 
   const start = (id: string, session: StoredSession) => {
-    setChat({ id, key: id, session, live: true, title: session.pending ?? name })
+    setChat({ id, session, title: session.pending ?? name })
     setDrawer(true)
     setOpen(false)
     setQuote('')
   }
-  React.useImperativeHandle(handle, () => ({
-    openPreset: (question) => {
-      const found = preset?.(question)
-      if (!found) return
-      const at = Date.now().toString(36)
-      const session: StoredSession = {
-        token: '',
-        expiresAt: 0,
-        entry: location.pathname,
-        messages: [
-          { id: `preset-q-${at}`, role: 'user', parts: [{ type: 'text', text: question }] },
-          { id: `preset-a-${at}`, role: 'assistant', parts: [{ type: 'text', text: found.answer }], metadata: { follow: found.follow, source: found.source } },
-        ],
-      }
-      void import('../chat/conversation').catch(() => {})
-      setChat({ id: `preset-${at}`, key: `preset-${at}`, session, live: false, title: question })
-      setDrawer(true)
-      setOpen(false)
-      setQuote('')
-    },
-    openAsk: () => restart(),
-    describe,
-  }))
-  const connect = async () => {
-    if (!connectRef.current) throw new Error('会話を始められませんでした')
-    const key = chat?.key
-    const made = await connectRef.current()
-    setChat((c) => (c && c.key === key ? { ...c, id: made.id, live: true } : c))
-    return made
-  }
+  React.useImperativeHandle(handle, () => ({ describe }))
 
   const restart = () => {
     setChat(undefined)
@@ -330,7 +296,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2" onPointerDown={(e) => e.stopPropagation()}>
         <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><RobotIcon className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="truncate">{chat.title}</span></span>
         <div className="flex items-center gap-1 text-muted-foreground">
-          {chat.live ? <Hint label="会話を別の頁で開く"><Link href={`/s/${chat.id}`} aria-label="会話を別の頁で開く" className="rounded-lg p-2 hover:bg-secondary hover:text-foreground"><ArrowSquareOutIcon className="size-4" /></Link></Hint> : null}
+          <Hint label="会話を別の頁で開く"><Link href={`/s/${chat.id}`} aria-label="会話を別の頁で開く" className="rounded-lg p-2 hover:bg-secondary hover:text-foreground"><ArrowSquareOutIcon className="size-4" /></Link></Hint>
           <Hint label="新しい会話"><button type="button" onClick={restart} aria-label="新しい会話" className="rounded-lg p-2 hover:bg-secondary hover:text-foreground"><NotePencilIcon className="size-4" /></button></Hint>
           <Hint label="閉じる（Esc）"><button type="button" onClick={hideDrawer} aria-label="閉じる" className="rounded-lg p-2 hover:bg-secondary hover:text-foreground"><XIcon className="size-4" /></button></Hint>
         </div>
@@ -387,7 +353,7 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
           >
             <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <React.Suspense fallback={<p className="p-6 text-sm text-muted-foreground">会話を開いています…</p>}>
-                <Conversation key={chat.key} id={chat.key} stored={chat.session} startAtTop={!chat.live} autoFocus={chat.live} connect={connect} preset={preset} header={header} scroller={scroller} context={describe} beforeComposer={<>{chat.live ? null : <SessionVerifier sitekey={sitekey} connectRef={connectRef} />}{chip}</>} onSend={() => setQuote('')} />
+                <Conversation key={chat.id} id={chat.id} stored={chat.session} header={header} scroller={scroller} context={describe} beforeComposer={chip} onSend={() => setQuote('')} />
               </React.Suspense>
             </div>
           </div>

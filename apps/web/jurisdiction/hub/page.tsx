@@ -8,32 +8,21 @@ import { Spinner } from '@/components/ui/spinner'
 import { Title, titleVariants } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
-import type { AskHandle, PresetAnswer } from '../ask-dock'
+import type { AskHandle } from '../ask-dock'
 import { AssistantPanel } from '../assistant-panel'
 import { useDock } from '../dock'
-import type { Question, QuestionFeed } from '../questions/types'
 import { appPageYears, FINANCE_SLUG, formatPeople, hasDocument, TAB_SLUGS, type PageData } from '../types'
 
-export type HubProps = { data: PageData; questions?: QuestionFeed; sitekey: string }
+export type HubProps = { data: PageData; sitekey: string }
 
 type Door = { key: string; label: string; sub: string; icon: Icon; href: string }
 
-export function HubScreen({ data, questions, sitekey }: HubProps) {
+export function HubScreen({ data, sitekey }: HubProps) {
   const ask = React.useRef<AskHandle>(null)
   const years = React.useMemo(() => appPageYears(data), [data])
   const latestOf = (doc: 'initial' | 'settlement') => years.find((y) => hasDocument(data, y, doc))
   const year = latestOf('initial') ?? latestOf('settlement') ?? years[0]
-  const preset = React.useMemo(() => {
-    if (!questions) return undefined
-    const byId = new Map(questions.questions.map((q) => [q.id, q]))
-    const byText = new Map(questions.questions.map((q) => [q.q, q]))
-    const follow = (q: Question) => q.follow.map((f) => byId.get(f)?.q ?? f)
-    return (text: string): PresetAnswer | undefined => {
-      const q = byText.get(text)
-      return q ? { answer: q.answer, follow: follow(q), source: q.source } : undefined
-    }
-  }, [questions])
-  useDock({ name: data.name, code: data.code, sitekey, year, preset, handle: ask, startOpen: false, launcher: false })
+  useDock({ name: data.name, code: data.code, sitekey, year, handle: ask, startOpen: false, launcher: false })
   const idle = useNavigation().state === 'idle'
   const [opening, setOpening] = React.useState<string | null>(null)
   React.useEffect(() => void (idle && setOpening(null)), [idle])
