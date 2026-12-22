@@ -8,6 +8,7 @@ on:
       - uv.lock
       - pyproject.toml
       - mise.toml
+      - .github/workflows/ingestion-store-check.yml
   pull_request_target:
     types: [labeled]
     branches: [main]
