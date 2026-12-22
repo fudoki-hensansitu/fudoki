@@ -4,7 +4,6 @@ import type { Db } from './shared/repository/db'
 import type { Database } from 'bun:sqlite'
 import { charId, insertJurisdiction, insertOrigin, insertSubject, testDb, testId } from './testing'
 import { tools as operations } from './app'
-import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
 
 let db: Db
 let sqlite: Database
@@ -89,31 +88,10 @@ describe('公開の MCP の tool', () => {
     expect(JSON.parse(one.content[0].text)).toMatchObject({ level: 'kan', is_leaf: true })
   })
 
-  test('次の質問の候補を出す tool は、結果の自治体コードに対応する自治体名を _meta にだけ載せる', async () => {
-    insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
+  test('tool の結果は text と structuredContent だけを持ち、_meta を付けない', async () => {
     insertSubject(sqlite, { subject_id: testId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })
-    insertSubject(sqlite, { subject_id: testId('n1m'), parent_subject_id: testId('n1'), name: '庁舎管理費', level: 'moku', cofog_status: 'unclassifiable', amount_yen: 100 })
     const res = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 } } })).result
-    expect(res._meta.jurisdictionNames).toEqual({ '132039': '武蔵野市' })
-    expect(JSON.stringify(res.structuredContent)).not.toContain('武蔵野市')
-  })
-
-  test('結果の _meta に次の質問の候補を載せ、text と structuredContent には載せない', async () => {
-    insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市' })
-    insertSubject(sqlite, { subject_id: testId('n1'), name: '総務費', level: 'kan', amount_yen: 100 })
-    insertSubject(sqlite, { subject_id: testId('n2'), name: '民生費', level: 'kan', amount_yen: 900 })
-    insertSubject(sqlite, { subject_id: testId('n1m'), parent_subject_id: testId('n1'), name: '庁舎管理費', level: 'moku', amount_yen: 100 })
-    insertSubject(sqlite, { subject_id: testId('n2m'), parent_subject_id: testId('n2'), name: '社会福祉費', level: 'moku', amount_yen: 900 })
-    const args = { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { level: { eq: ['kan'] } } }
-    const res = (await rpc('tools/call', { name: 'search_expenditure_subjects', arguments: args })).result
-    expect(res._meta[SUGGESTIONS_META_KEY]).toEqual([
-      { label: '「民生費」の内訳を見る', prompt: '武蔵野市の2024年度決算（一般会計）の「民生費」の内訳を見せて' },
-      { label: '「民生費」を他の年度と比べる', prompt: '武蔵野市の2024年度決算（一般会計）の「民生費」を他の年度と比べて' },
-      { label: '「民生費」を他の自治体と比べる', prompt: '武蔵野市の2024年度決算（一般会計）の「民生費」を他の自治体と比べて' },
-    ])
-    expect(JSON.stringify(res.structuredContent)).not.toContain('の内訳を見る')
-    expect(res.content[0].text).not.toContain('の内訳を見る')
-    const list = (await rpc('tools/call', { name: 'list_jurisdictions', arguments: {} })).result
-    expect(list._meta[SUGGESTIONS_META_KEY]).toBeUndefined()
+    expect(res.structuredContent.subjects).toHaveLength(1)
+    expect(res._meta).toBeUndefined()
   })
 })

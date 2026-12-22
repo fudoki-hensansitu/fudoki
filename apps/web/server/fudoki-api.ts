@@ -1,6 +1,5 @@
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
 import { restPath } from '../../../packages/fiscal/names'
-import { readSuggestions } from '../../../packages/fiscal/suggestions'
 import { API_ORIGIN } from './api-origin'
 import type { Env } from './env'
 
@@ -120,7 +119,7 @@ export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRp
       return result.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
     },
     async runTool(name, input) {
-      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown; _meta?: unknown }
+      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
       if (r.isError) {
         const raw = r.content?.[0]?.text ?? name
         let body: { error?: { code?: string; message?: string } } = {}
@@ -129,7 +128,7 @@ export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRp
         } catch {}
         return { ok: false, status: 400, code: body.error?.code ?? 'INVALID_ARGUMENT', message: body.error?.message ?? raw }
       }
-      return { ok: true, value: { value: r.structuredContent, suggestions: readSuggestions(r._meta) } }
+      return { ok: true, value: { value: r.structuredContent, suggestions: [] } }
     },
   }
 }
