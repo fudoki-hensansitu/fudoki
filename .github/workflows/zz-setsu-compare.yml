@@ -15,17 +15,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { shard: a, manifests: "092096/2023/settlement 092096/2024/settlement 092096/2025/settlement 092029/2026/initial" }
-          - { shard: b, manifests: "132136/2023/settlement 132136/2024/settlement 132136/2025/settlement" }
+          - { shard: a, manifests: "132187/2023/initial 132187/2024/initial 132187/2025/initial 132187/2026/initial" }
           - { shard: c, manifests: "132136/2023/initial 132136/2024/initial 132136/2025/initial 132136/2026/initial" }
-          - { shard: d, manifests: "132152/2023/initial 132152/2025/initial 132152/2026/initial" }
-          - { shard: e, manifests: "132217/2023/initial 132217/2024/initial 132217/2025/settlement" }
           - { shard: f, manifests: "133621/2023/settlement 133621/2024/settlement 133621/2025/settlement" }
-          - { shard: g, manifests: "134015/2023/settlement 134015/2025/settlement 134015/2023/initial 134015/2024/initial" }
-          - { shard: h, manifests: "092096/2025/initial" }
-          - { shard: i, manifests: "132144/2023/initial" }
+          - { shard: g, manifests: "134015/2023/settlement 134015/2025/settlement" }
           - { shard: j, manifests: "132144/2025/initial" }
-          - { shard: k, manifests: "132144/2026/initial" }
+          - { shard: r, manifests: "132187/2023/initial:revenue 132187/2024/initial:revenue 132187/2025/initial:revenue 132187/2026/initial:revenue 132136/2023/initial:revenue 132136/2024/initial:revenue 132136/2025/initial:revenue 132136/2026/initial:revenue" }
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5

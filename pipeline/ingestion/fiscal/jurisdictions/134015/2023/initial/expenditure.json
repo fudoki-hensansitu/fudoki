@@ -39,8 +39,7 @@
               "節": {
                 "pattern": "indent",
                 "quirks": {
-                  "name_line": true,
-                  "name_tails_over_pages": true
+                  "name_line": true
                 }
               },
               "説明": {

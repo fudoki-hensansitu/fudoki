@@ -1,5 +1,17 @@
+import re
+import unicodedata
+
 SCOPE = 'axis'
 OPTIONS = {'const': True}
+
+
+def name_start(previous) -> float:
+    first = previous.lines[0][0]
+    glued = re.match(r'[0-9]+(?=[^\x00-\x7f])', first.text)
+    if glued is None:
+        return previous.indent
+    halves = sum(2 if unicodedata.east_asian_width(c) in 'FW' else 1 for c in first.text)
+    return first.x0 + (first.x1 - first.x0) * glued.end() / halves
 
 
 def runs_on(previous, first) -> bool:
@@ -9,4 +21,4 @@ def runs_on(previous, first) -> bool:
         return False
     start = first.lines[0][0].x0 - first.lines[0][0].offset
     height = first.lines[0][0].y1 - first.lines[0][0].y0
-    return abs(start - (previous.indent - previous.lines[0][0].offset)) <= height / 2
+    return -.5 * height <= start - (name_start(previous) - previous.lines[0][0].offset) <= 1.5 * height

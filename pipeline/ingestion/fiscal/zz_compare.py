@@ -17,13 +17,24 @@ def short(n):
 
 
 def compare(name, work, listed):
-    path = Path('ingestion/fiscal/jurisdictions') / name / 'expenditure.json'
+    path = Path('ingestion/fiscal/jurisdictions') / name.split(':')[0] / f"{(name.split(':') + ['expenditure'])[1]}.json"
     lines = []
     result = refresh.refresh_manifest(path, remote=True, dry_run=True, work=work)
     lines.append(f"## {name} {result['status']} {result.get('stage', '')} {result.get('reason', '')} {result.get('elapsed_seconds')}s counts={result.get('counts')}")
     for entry in result.get('tables', []):
         if entry['status'] == refresh.BLOCKED:
             lines.append(f"BLOCKED {entry['table_id']} {entry.get('reason')}")
+    if result['status'] == refresh.BLOCKED:
+        document = storage.attach(manifest.read(path), listed)
+        originals = run.original_files(document, remote=True, conversion_ids=set(result['stale_conversions']))
+        for ident in result['stale_conversions']:
+            try:
+                run.convert(path, originals, work / ('one-' + ident), remote=False, conversion_ids=[ident], persist_answers=False,
+                            ask_answers=False, retained=[t for t in document['tables'] if t['conversion_id'] != ident])
+                lines.append(f'ONE {ident} ok')
+            except Exception:
+                lines.append(f'ONE {ident} ' + traceback.format_exc()[-900:])
+                folder = work / ('one-' + ident)
     if 'candidate' not in result or not (Path(result['candidate']) / 'manifest.json').exists():
         return lines
     document = storage.attach(manifest.read(path), listed)
@@ -44,6 +55,8 @@ def compare(name, work, listed):
                 for key in a:
                     if a[key] != b.get(key):
                         columns[key] = columns.get(key, 0) + 1
+                if any(a[k] != b.get(k) for k in ('node_key', 'y0', 'x1')) and a['name_text'] == b['name_text']:
+                    lines.append(f"MOVED {short(a)} {a['node_key']} => {short(b)} {b['node_key']}")
                 if a['name_text'] != b['name_text'] or a.get('department_text') != b.get('department_text'):
                     lines.append(f"NAME {short(a)} => {b['name_text']} [{b.get('y1') or 0:.0f}]")
             lines.append(f'columns {columns}')
