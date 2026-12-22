@@ -68,7 +68,6 @@ export type Origin = z.infer<typeof Origin>
 export const ERROR_CODES = [
   'INVALID_ARGUMENT',
   'UNAUTHENTICATED',
-  'PERMISSION_DENIED',
   'NOT_FOUND',
   'METHOD_NOT_ALLOWED',
   'NOT_ACCEPTABLE',

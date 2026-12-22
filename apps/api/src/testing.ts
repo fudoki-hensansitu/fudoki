@@ -131,11 +131,11 @@ export function memoryCache() {
   }
 }
 
-type StubKey = { userId: string; organizationId: string; permissions: string[] }
+type StubKey = { userId: string; organizationId: string }
 
 export function platformStub(keys: Record<string, StubKey> = {}) {
   const calls: string[] = []
-  const all: Record<string, StubKey> = { [TEST_API_KEY]: { userId: TEST_USER_ID, organizationId: 'org_test', permissions: ['fudoki:read'] }, ...keys }
+  const all: Record<string, StubKey> = { [TEST_API_KEY]: { userId: TEST_USER_ID, organizationId: 'org_test' }, ...keys }
   const verify = async (key: string) => {
     calls.push(key)
     const found = all[key]

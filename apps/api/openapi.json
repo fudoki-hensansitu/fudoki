@@ -20,7 +20,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "platform.fudoki.dev で発行した API キー（fudoki:read）を Authorization: Bearer <API キー> で送る。query に付けた要求は 400"
+        "description": "platform.fudoki.dev で発行した API キーを Authorization: Bearer <API キー> で送る。query に付けた要求は 400"
       },
       "bearer": {
         "type": "http",
@@ -84,7 +84,6 @@
                 "enum": [
                   "INVALID_ARGUMENT",
                   "UNAUTHENTICATED",
-                  "PERMISSION_DENIED",
                   "NOT_FOUND",
                   "METHOD_NOT_ALLOWED",
                   "NOT_ACCEPTABLE",
@@ -2832,16 +2831,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -2916,16 +2905,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -3093,16 +3072,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -3188,16 +3157,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -3344,16 +3303,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -3481,16 +3430,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -3576,16 +3515,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -3750,16 +3679,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -3845,16 +3764,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -4023,16 +3932,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -4129,16 +4028,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -4327,16 +4216,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -4433,16 +4312,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -4757,16 +4626,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -5135,16 +4994,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -5292,16 +5141,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -5387,16 +5226,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -5543,16 +5372,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -5649,16 +5468,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -5979,16 +5788,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -6301,16 +6100,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -6458,16 +6247,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -6553,16 +6332,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -6701,16 +6470,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -7048,16 +6807,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -7234,16 +6983,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -7329,16 +7068,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -7507,16 +7236,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -7613,16 +7332,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -7801,16 +7510,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -7907,16 +7606,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {
@@ -8263,16 +7952,6 @@
               }
             }
           },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
           "404": {
             "description": "見つからない",
             "content": {
@@ -8579,16 +8258,6 @@
           },
           "401": {
             "description": "API キーが無い・無効",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "API キーに fudoki:read の権限が無い",
             "content": {
               "application/json": {
                 "schema": {

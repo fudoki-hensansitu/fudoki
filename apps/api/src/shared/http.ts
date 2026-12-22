@@ -43,7 +43,6 @@ const json = <S extends z.ZodType>(schema: S) => ({ 'application/json': { schema
 export const getErrors = {
   400: { description: '入力が不正', content: json(ErrorBody) },
   401: { description: 'API キーが無い・無効', content: json(ErrorBody) },
-  403: { description: 'API キーに fudoki:read の権限が無い', content: json(ErrorBody) },
   404: { description: '見つからない', content: json(ErrorBody) },
   429: { description: '1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
   503: { description: '提供を止めている', content: json(ErrorBody) },
