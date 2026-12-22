@@ -1,25 +1,18 @@
 from __future__ import annotations
 
-from collections import Counter, defaultdict
-import csv
+from collections import defaultdict
 import ctypes
 from dataclasses import dataclass, field
-from functools import cache
 from pathlib import Path
 import re
-import unicodedata
 
 from ingestion.generic.patterns import document_quirk, load as load_pattern
 from ingestion.generic.observe import OPENING, Page, Rule, Word, merge_rules, rule_glyphs
 
-REPAIRS = Path(__file__).resolve().parents[1] / 'lib/text_repairs.csv'
-FINGERPRINT_RESOURCES = ['ingestion/lib/text_repairs.csv']
 NUMERIC = re.compile(r'^[0-9,△▲\-]+$')
 ROUND_GLUED_AMOUNT = re.compile(r'^(第[0-9０-９]+次補正)([△▲]?[0-9]{1,3}(?:,[0-9]{3})*円?)$')
 GLUED_AMOUNT = re.compile(r'^(.*[^0-9,０-９△▲\s])([△▲]?[0-9]{1,3}(?:,[0-9]{3})+円?)$')
 SIGN_INSIDE = re.compile(r'(?<=[^\s△▲(（\[「［])[△▲](?=[0-9])')
-CORE_HEADINGS = ('支出済額', '不用額', '予算現額', '当初予算額', '予算額', '決算額', '備考', '説明')
-MISREADINGS_PER_10K = 2.0
 REBUILD_SHARE = 0.2
 
 
@@ -37,26 +30,14 @@ class Report:
     joined_numbers: int = 0
     off_page_rules: int = 0
     cropped_words: int = 0
-    health: dict = field(default_factory=dict)
-    broken: bool = False
     skipped_pages: list = field(default_factory=list)
-    hits: Counter = field(default_factory=Counter)
-    examples: dict = field(default_factory=lambda: defaultdict(list))
 
     def as_dict(self) -> dict:
         return {'hidden_glyphs': self.hidden_glyphs, 'hidden_rules': self.hidden_rules,
                 'vertical_words': self.vertical_words, 'invisible_error': self.invisible_error, 'pattern': self.pattern, 'unit': self.unit, 'duplicate_words': self.duplicate_words,
                 'composite_glyphs': self.composite_glyphs, 'letterspaced_glyphs': self.letterspaced_glyphs, 'joined_numbers': self.joined_numbers,
                 'off_page_rules': self.off_page_rules, 'cropped_words': self.cropped_words,
-                'health': self.health, 'broken': self.broken, 'skipped_pages': self.skipped_pages, 'repairs': sum(self.hits.values()),
-                'hits': dict(self.hits.most_common()), 'examples': {k: v[:5] for k, v in self.examples.items()}}
-
-
-@cache
-def rules() -> tuple[tuple[str, str, re.Pattern | None], ...]:
-    with REPAIRS.open() as stream:
-        return tuple((row['wrong'], row['right'], re.compile(row['context']) if row['context'] else None)
-                     for row in csv.DictReader(stream))
+                'skipped_pages': self.skipped_pages}
 
 
 def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, character_map: dict[str, str] | None = None,
@@ -383,59 +364,6 @@ def _continues(previous: Word, word: Word) -> bool:
                 and -.5 * (word.x1 - word.x0) <= word.x0 - previous.x1 <= comma_gap)
 
 
-def _lines(page: Page) -> list[str]:
-    rows: list[list[Word]] = []
-    for word in sorted(page.words, key=lambda w: ((w.y0 + w.y1) / 2, w.x0)):
-        if rows and _same_line(rows[-1][-1], word):
-            rows[-1].append(word)
-        else:
-            rows.append([word])
-    return [''.join(w.text for w in sorted(row, key=lambda w: w.x0)) for row in rows]
-
-
-def health(pages: list[Page]) -> dict:
-    text = [re.sub(r'\s+', '', unicodedata.normalize('NFKC', line)) for page in pages for line in _lines(page)]
-    without = sum(1 for page in pages
-                  if not any(h in re.sub(r'\s+', '', ''.join(_lines(page))) for h in CORE_HEADINGS))
-    characters = sum(len(line) for line in text) or 1
-    misreadings = sum(line.count(wrong) for line in text for wrong, _, context in rules() if len(wrong) > 1 and not context)
-    return {'pages': len(pages), 'pages_without_headings': without,
-            'missing_headings_ratio': round(without / max(len(pages), 1), 3),
-            'misreadings': misreadings, 'misreadings_per_10k': round(misreadings * 10000 / characters, 2)}
-
-
-def is_broken(measure: dict) -> bool:
-    return measure['misreadings_per_10k'] >= MISREADINGS_PER_10K
-
-
-def apply_dictionary(page: Page, report: Report) -> None:
-    repaired = []
-    for word in page.words:
-        value = word.text
-        for wrong, right, context in rules():
-            if wrong not in value:
-                continue
-            if context is None:
-                count = value.count(wrong)
-                fixed = value.replace(wrong, right)
-            else:
-                spans = [m.span() for m in context.finditer(value)]
-                pieces, cursor, count = [], 0, 0
-                for found in re.finditer(re.escape(wrong), value):
-                    if any(a <= found.start() and found.end() <= b for a, b in spans):
-                        pieces.append(value[cursor:found.start()] + right)
-                        cursor = found.end(); count += 1
-                fixed = ''.join(pieces) + value[cursor:]
-            if count:
-                key = f'{wrong}→{right}'
-                report.hits[key] += count
-                if len(report.examples[key]) < 5:
-                    report.examples[key].append({'page': page.number, 'before': value, 'after': fixed})
-                value = fixed
-        repaired.append(Word(value, word.x0, word.y0, word.x1, word.y1) if value != word.text else word)
-    page.words = repaired
-
-
 def join_vertical(page: Page, report: Report, stacked_rows: bool = False, spaced_letters: bool = False) -> None:
     singles = [w for w in page.words if len(w.text) == 1 and not NUMERIC.match(w.text) and w.text.strip()]
     others = [w for w in page.words if w not in singles]
@@ -569,9 +497,6 @@ def repair(pdf_path: Path | None, pages: list[Page], repairs: frozenset = frozen
             load_pattern("repairs", "justified_names").join(page)
         if 'prior_year_rows' in repairs:
             load_pattern("repairs", "prior_year_rows").drop(page)
-    report.health = health(pages)
-    report.broken = is_broken(report.health)
-    if report.broken:
-        for page in pages:
-            apply_dictionary(page, report)
+        if 'misread_text' in repairs:
+            load_pattern("repairs", "misread_text").apply(page)
     return pages, report
