@@ -2229,7 +2229,7 @@
                 "description": "印字された出典（Revenue.origins の origin_id）"
               },
               "location": {
-                "$ref": "#/components/schemas/PdfLocation"
+                "$ref": "#/components/schemas/Location"
               },
               "amount_yen": {
                 "type": "integer",
@@ -2304,7 +2304,7 @@
                 "description": "印字された出典（Revenue.origins の origin_id）"
               },
               "location": {
-                "$ref": "#/components/schemas/PdfLocation"
+                "$ref": "#/components/schemas/Location"
               },
               "amount_yen": {
                 "type": "integer",
@@ -2382,7 +2382,7 @@
                 "description": "印字された出典（Revenue.origins の origin_id）"
               },
               "location": {
-                "$ref": "#/components/schemas/PdfLocation"
+                "$ref": "#/components/schemas/Location"
               },
               "amount_yen": {
                 "type": "integer",
@@ -2473,7 +2473,7 @@
                 "description": "印字された出典（Revenue.origins の origin_id）"
               },
               "location": {
-                "$ref": "#/components/schemas/PdfLocation"
+                "$ref": "#/components/schemas/Location"
               },
               "source_heading": {
                 "type": "string",
@@ -2555,7 +2555,7 @@
                 "description": "印字された出典（Revenue.origins の origin_id）"
               },
               "location": {
-                "$ref": "#/components/schemas/PdfLocation"
+                "$ref": "#/components/schemas/Location"
               },
               "source_heading": {
                 "type": "string",

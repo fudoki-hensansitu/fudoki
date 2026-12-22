@@ -19,8 +19,6 @@ class FiscalInputsTest(unittest.TestCase):
             for conversion in document['conversions']:
                 csv = conversion['converter'] == fiscal_inputs.CSV_CONVERTER
                 for table in conversion['expected_tables']:
-                    if direction == 'revenue' and csv:
-                        continue
                     entry = fiscal_inputs.relation_name(
                         jurisdiction, target['fiscal_year'], target['document_kind'], table['table_id'], direction)
                     collected = entry in names if csv else entry + '_nodes' in names

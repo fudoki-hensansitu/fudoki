@@ -1,4 +1,4 @@
-{% set relations = fiscal_csv_layout_relations('named') %}
+{% set relations = fiscal_csv_layout_relations('named', 'expenditure') %}
 {% for item in relations %}{% set relation = item['relation'] %}
 select t.source_table_key,
     {{ trim_cell('"会計名称"') }} as account_name,
