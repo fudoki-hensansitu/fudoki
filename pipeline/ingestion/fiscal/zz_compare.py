@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+
+from ingestion.fiscal import manifest, refresh, run, storage
+from ingestion.lib import node_tables
+
+NAMES = ('name_text',)
+
+
+def short(n):
+    return f"{n.get('axis_header')}/{n.get('code_text')}/{n.get('name_text')}@p{n.get('physical_page')} y{n.get('y0') or 0:.0f}-{n.get('y1') or 0:.0f}"
+
+
+def compare(name, work, listed):
+    path = Path('ingestion/fiscal/jurisdictions') / name / 'expenditure.json'
+    lines = []
+    result = refresh.refresh_manifest(path, remote=True, dry_run=True, work=work)
+    lines.append(f"## {name} {result['status']} {result.get('stage', '')} {result.get('reason', '')} {result.get('elapsed_seconds')}s counts={result.get('counts')}")
+    for entry in result.get('tables', []):
+        if entry['status'] == refresh.BLOCKED:
+            lines.append(f"BLOCKED {entry['table_id']} {entry.get('reason')}")
+    if 'candidate' not in result or not (Path(result['candidate']) / 'manifest.json').exists():
+        return lines
+    document = storage.attach(manifest.read(path), listed)
+    folder = Path(result['candidate'])
+    locate = run.candidate_locator(folder)
+    new_tables = {t['table_id']: t for t in json.loads((folder / 'manifest.json').read_text())['tables']}
+    for table in document['tables']:
+        if table['conversion_id'] not in result['stale_conversions'] or 'nodes' not in table:
+            continue
+        ident = table['table_id']
+        located = locate(new_tables[ident])
+        old = {k: node_tables.read_rows(storage.fetch(table[k]['object'], remote=True)) for k in ('nodes', 'amounts')}
+        new = {k: node_tables.read_rows(located[k]) for k in ('nodes', 'amounts')}
+        lines.append(f"# {table['conversion_id']} {ident} nodes {len(old['nodes'])}->{len(new['nodes'])} amounts {len(old['amounts'])}->{len(new['amounts'])}")
+        if len(old['nodes']) == len(new['nodes']):
+            columns = {}
+            for a, b in zip(old['nodes'], new['nodes']):
+                for key in a:
+                    if a[key] != b.get(key):
+                        columns[key] = columns.get(key, 0) + 1
+                if a['name_text'] != b['name_text'] or a.get('department_text') != b.get('department_text'):
+                    lines.append(f"NAME {short(a)} => {b['name_text']} [{b.get('y1') or 0:.0f}]")
+            lines.append(f'columns {columns}')
+        else:
+            keys = {(n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) for n in new['nodes']}
+            olds = {(n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) for n in old['nodes']}
+            lines += ['GONE ' + short(n) for n in old['nodes'] if (n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) not in keys]
+            lines += ['CAME ' + short(n) for n in new['nodes'] if (n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) not in olds]
+        columns = {}
+        for a, b in zip(old['amounts'], new['amounts']):
+            for key in a:
+                if a[key] != b.get(key):
+                    columns[key] = columns.get(key, 0) + 1
+        lines.append(f'amount columns {columns}')
+    return lines
+
+
+def main():
+    folder = Path(sys.argv[1])
+    folder.mkdir(parents=True, exist_ok=True)
+    listed = storage.read_receipts() or {}
+    text = []
+    with tempfile.TemporaryDirectory() as work:
+        for name in sys.argv[2].split():
+            try:
+                text += compare(name, Path(work), listed)
+            except Exception:
+                text.append(f'## {name}\n{traceback.format_exc()[-1500:]}')
+            joined = '\n'.join(text)
+            (folder / 'out.txt').write_text(joined.encode()[:64000].decode(errors='ignore'))
+
+
+if __name__ == '__main__':
+    main()

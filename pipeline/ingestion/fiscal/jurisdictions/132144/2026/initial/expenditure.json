@@ -596,7 +596,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat"
+                "pattern": "flat",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "position",
@@ -1453,7 +1456,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat"
+                "pattern": "flat",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "position",
@@ -2006,7 +2012,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat"
+                "pattern": "flat",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "position",

@@ -37,7 +37,10 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
@@ -172,7 +175,10 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
