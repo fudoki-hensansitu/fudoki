@@ -564,7 +564,8 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
         chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'], sorted(read_pages))
         result = text_checks.conserve(
             chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
-            corrections=conversion['options'].get('name_corrections', ()),
+            corrections=[rule for rule in conversion['options'].get('name_corrections', ())
+                         if inputs[0].get('pdf_type') != 'scan' or 'observation_id' not in rule],
             headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())])
         result['ocr_pages'] = ocr_pages
     except Exception as error:
