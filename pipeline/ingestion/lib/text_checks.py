@@ -143,7 +143,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                                           'printed': ''.join(c.char for c in candidates)})
         department = normalized(node.get('department_text'))
         if department:
-            near = [c for c in by_page[page] if c not in claimed and node['y0'] - 40 <= c.y <= node['y1'] + 40]
+            near = [c for c in by_page[page] if c not in claimed and node['y0'] - 60 <= c.y <= node['y1'] + 60]
             found = False
             lines = _lines(near)
             runs = [*lines, *_columns(near), *(a + b for a, b in zip(lines, lines[1:])),
@@ -178,9 +178,13 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         first_row[page] = min(first_row.get(page, item['y0']), item['y0'])
         last_row[page] = max(last_row.get(page, item['y1']), item['y1'])
     labels_on = defaultdict(set)
+    subjects = set()
     for node in placed:
         name = normalized(node.get('name_text'))
         labels_on[node['physical_page']].update(x for x in (normalized(node.get('code_text')) + name, name) if x)
+        if node.get('level_header') and name:
+            subjects.add(name)
+    subjects = sorted(subjects, key=len, reverse=True)
     labels_through, seen = {}, set()
     for page in sorted(by_page):
         seen |= labels_on[page]
@@ -203,9 +207,20 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         above_lines = [line for line in loose_lines[page] if page in first_row and line[0].y < first_row[page] - 1]
         block = ''.join(''.join(c.char for c in line) for line in above_lines)
         heading_block = bool(above_lines) and not _residue(block, [*heading_words, *labels_through[page]], digits=True)
-        for line in loose_lines[page]:
+        lines = loose_lines[page]
+        reprinted = set()
+        for index, line in enumerate(lines):
+            for joined in (lines[index:index + 1], lines[index:index + 2]):
+                text = ''.join(c.char for run in joined for c in run)
+                if subjects and any(name in text for name in subjects) and not _residue(text, subjects, digits=True):
+                    reprinted.update(id(run) for run in joined)
+                    break
+        for line in lines:
             text = ''.join(c.char for c in line)
             y = line[0].y
+            if id(line) in reprinted:
+                rules['反復見出し'] += len(line)
+                continue
             above = page in first_row and y < first_row[page] - 1
             below = page in last_row and y > last_row[page] + 1
             margin = (height and y < height * TOP_MARGIN) or y > bottom - height * BOTTOM_MARGIN

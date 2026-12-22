@@ -59,6 +59,15 @@ class TextConservationTests(unittest.TestCase):
         result = conserve(chars, nodes, amounts, page_sizes=SIZES)
         self.assertEqual(result['totals']['dropped'], 0)
 
+    def test_a_dropped_department_row_is_dropped_and_a_reprinted_subject_is_not(self):
+        chars = printed(((100, 100, 160, 110), '1055一般管理'), ((100, 112, 110, 122), '費'), ((100, 140, 200, 150), 'シティプロモーション課'),
+                        ((100, 160, 160, 170), '広報費'), ((300, 160, 360, 170), '900'))
+        chars += printed(((100, 60, 160, 70), '一般管理費'), page=2)
+        nodes = [{**node('広報費', (100, 160, 160, 170)), 'level_header': '目'},
+                 {**node('一般管理費', (100, 60, 160, 70), page=2), 'level_header': '目'}]
+        result = conserve(chars, nodes, [amount('900', (300, 160, 360, 170))], page_sizes=SIZES)
+        self.assertEqual(result['totals']['dropped'], len('シティプロモーション課'))
+
     def test_declared_name_correction_matches_the_printed_form(self):
         chars = printed(((100, 100, 160, 110), '総務管理賞'))
         result = conserve(chars, [node('総務管理費', (100, 100, 160, 110))], [], page_sizes=SIZES,
