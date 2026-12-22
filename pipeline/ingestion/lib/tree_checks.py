@@ -133,6 +133,14 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
 
     used = set()
     for index, entry in enumerate(declared or ()):
+        if entry.get('excerpt'):
+            for result in results:
+                if (result['status'] == '不一致' and result['axis_header'] == entry['axis']
+                        and 0 <= result['child_sum'] < result['parent_amount']):
+                    result['status'] = '抜粋'
+                    result['basis'] = entry['basis']
+                    used.add(index)
+            continue
         for result in results:
             node = by_key[result['parent_node_key']]
             if (result['status'] == '不一致' and result['axis_header'] == entry['axis']
@@ -145,7 +153,9 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
                 result['basis'] = entry['basis']
                 used.add(index)
     for index, entry in enumerate(declared or ()):
-        if index not in used:
+        if index not in used and entry.get('excerpt'):
+            issues.append(f'宣言した抜粋が現れない: {entry["axis"]}')
+        elif index not in used:
             issues.append(f'宣言したずれが現れない: p{entry["page"]} {entry["parent"]["name"]} '
                           f'{entry["printed"]} / {entry["children_sum"]}')
     counts = dict(Counter(r['status'] for r in results))

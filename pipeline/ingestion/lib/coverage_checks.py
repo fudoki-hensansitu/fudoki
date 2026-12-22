@@ -60,7 +60,7 @@ def _level_marks(code, level):
 
 
 def _amount_shaped(key):
-    return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|[△▲\-－―—][0-9]', key))
+    return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|(?<![0-9])[△▲\-－―—][0-9]', key))
 
 
 def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_baselines):

@@ -93,7 +93,7 @@ models:
           to: ref('fiscal_origin')
           field: origin_id
 - name: expenditure_detail
-  description: 歳出の内訳の表。科目の下の印字（事業・節・その他）。同じ科目・同じ breakdown の depth = 1 の行を足すと科目の額になる。種類・深さを混ぜて足さない。根の値・所属する款・項・目・子の有無は持たない。
+  description: 歳出の内訳の表。科目の下の印字（事業・節・その他）。同じ科目・同じ breakdown の depth = 1 の行を足すと科目の額になる。出典が主要な事業だけを印字する資料（八王子市の決算など）では、足しても科目の額より小さいことがある。種類・深さを混ぜて足さない。根の値・所属する款・項・目・子の有無は持たない。
   config:
     meta: {d1: {primary_key: detail_id}}
   columns:
