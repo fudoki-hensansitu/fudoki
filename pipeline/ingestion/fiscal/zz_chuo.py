@@ -104,7 +104,7 @@ def main():
                 found = json.loads(side.read_text())
                 lines.append(f"UNCOVERED {side.name} {found['counts']} {len(found['uncovered'])}")
                 lines += [f"  p{u['page']} {[round(v) for v in u['bbox']]} {u['text']}" for u in found['uncovered'][:150]]
-            for side in sorted(work.rglob('*.text-conservation.json')):
+            for side in []:
                 found = json.loads(side.read_text())
                 lines.append(f"TEXT {side.name} {found.get('totals')} {found.get('error')}")
                 lines += [f"  DROP p{d['page']} y{d['y']} {d['text']}" for d in found.get('dropped_examples', ())[:60]]
@@ -124,6 +124,8 @@ def main():
                     lines.append(f"# {table['table_id']} nodes {len(old['nodes'])}->{len(new['nodes'])} amounts {len(old['amounts'])}->{len(new['amounts'])} "
                                  f"gone={len(gone)} came={len(came)} came_axes={dict(Counter(p[0][0] for p, _ in came))} old_node_keys_gone={len(keys)}")
                     lines.append(f"TEXTBEFORE {before(table['table_id'], old)}")
+                    lines.append(f"TEXTAFTER {before(table['table_id'], new)}")
+                    lines += [f"KEPT setsu {sum(n['axis_header'] == '節' for n in old['nodes'])} -> {sum(n['axis_header'] == '節' for n in new['nodes'])} moku {sum(n['level_header'] == '目' for n in new['nodes'])} order {[n['node_key'] for n in new['nodes'] if n['node_key'] in {o['node_key'] for o in old['nodes']}] == [o['node_key'] for o in old['nodes']]}"]
                     lines += [f'GONE {p[0]} {v}' for p, v in gone[:40]]
                     names = Counter((p[0][2], (p[0][3] or '')) for p, _ in came if p[0][0] == '節')
                     lines += [f'NAME {c} {n!r} {k}' for (c, n), k in sorted(names.items(), key=lambda x: (int(x[0][0]), x[0][1]))]
