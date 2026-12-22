@@ -10,7 +10,6 @@ export const sourcePageInput = z.strictObject({
   origin: z.string().min(1).max(256).describe('出典の sha256（64桁の16進）か origin_id'),
   page: z.number().int().min(1).max(100_000).describe('PDF の物理頁（1始まり）'),
 })
-export type SourcePageInput = z.infer<typeof sourcePageInput>
 
 export type SourcePageResult =
   | { status: 'ok'; origin_sha256: string; title: string; url: string; page: number; page_count: number; text: string; truncated: boolean }

@@ -1,8 +1,6 @@
 import { z } from 'zod'
 import { DirectionCode, FiscalYear, Id, Grade, nameOf, nameOrNull, PrintedOrNull, ResourceName, Yen } from '../shared/domain'
 
-export { DirectionCode, Grade } from '../shared/domain'
-
 export const DIRECTION_GRADES: Record<z.infer<typeof DirectionCode>, z.infer<typeof Grade>> = {
   new: 'A',
   expand: 'A',

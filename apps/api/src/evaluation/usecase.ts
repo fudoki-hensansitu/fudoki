@@ -7,8 +7,6 @@ import { getEvaluationRoot } from './repository'
 
 const ORIGINS_HELP = '結果の行が指す出典。行の origin_id から引く。'
 
-export { EvaluationName, EvaluationSheetName }
-
 const SEARCH_PARENT =
   'Parent to search under: "jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}", where either segment may be "-" to search across municipalities or evaluations. Defaults to "jurisdictions/-/evaluations/-".'
 
@@ -21,7 +19,6 @@ export const SheetSearchOutput = z.strictObject({
   next_page_token: nextPageToken,
   origins: z.array(EvaluationOrigin).describe(ORIGINS_HELP),
 })
-export type SheetSearchOutput = z.infer<typeof SheetSearchOutput>
 
 export const SheetCountOutput = z.strictObject({
   counts: z.array(z.strictObject({ outlook: Outlook, size: z.int().min(0).describe('当たるシートの数') })).describe('方向性の区分ごとのシートの数。区分の当たらないシートは outlook が空の1行にまとめる'),
