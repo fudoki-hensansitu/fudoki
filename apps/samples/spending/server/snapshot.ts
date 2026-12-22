@@ -10,7 +10,7 @@ export async function loadSnapshot(env: Env, from: Headers, code: string, year?:
 
 export function pickSnapshot(d: Snapshot): Snapshot {
   const y = d.years[String(d.year)]
-  const moku = (m: Snapshot['years'][string]['looseMoku'][number]) => ({ id: m.id, name: m.name, yen: m.yen, field: m.field })
+  const moku = (m: Snapshot['years'][string]['kan'][number]['kou'][number]['moku'][number]) => ({ id: m.id, name: m.name, yen: m.yen })
   return {
     code: d.code,
     name: d.name,
@@ -22,9 +22,7 @@ export function pickSnapshot(d: Snapshot): Snapshot {
           [d.year]: {
             kind: y.kind,
             total: y.total,
-            fields: y.fields,
             kan: y.kan.map((k) => ({ name: k.name, yen: k.yen, kou: k.kou.map((o) => ({ name: o.name, yen: o.yen, moku: o.moku.map(moku) })) })),
-            looseMoku: y.looseMoku.map(moku),
           },
         }
       : {},

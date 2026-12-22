@@ -154,13 +154,9 @@ function Legend({ map, q, scale, selected, onPick }: { map: CompareMap; q: Quest
 
 const failedText = <p className="text-sm text-muted-foreground">今は読み込めません。少し時間をおいてやり直してください。</p>
 
-function SourceNote({ year, q }: { year: number | null; q?: Question }) {
+function SourceNote({ year }: { year: number | null }) {
   if (year == null) return null
-  const y = reiwa(year)
-  const finance = `総務省「市町村別決算状況調」${y}（普通会計）`
-  const fiscal = `各まちの${y}の決算（一般会計）`
-  const text = q == null ? `${finance}、${fiscal}` : q.source === 'finance' ? finance : fiscal
-  return <p className="mt-4 text-xs text-muted-foreground">出典：{text}</p>
+  return <p className="mt-4 text-xs text-muted-foreground">出典：総務省「市町村別決算状況調」{reiwa(year)}（普通会計）</p>
 }
 
 function extremes(towns: MapTown[], slug: string) {
@@ -243,7 +239,7 @@ export function CompareQuestion({ slug, map, failed }: { slug: string; map: Comp
           <div>
             <TileMap map={map} q={q} scale={scale} selected={code} onPick={pick} large />
             <Legend map={map} q={q} scale={scale} selected={code} onPick={pick} />
-            <SourceNote year={map.year} q={q} />
+            <SourceNote year={map.year} />
           </div>
           {t ? (
             <aside key={t.code} aria-live="polite" className="cmp-swap flex flex-col rounded-2xl border bg-background p-5">

@@ -15,7 +15,7 @@ export const loader = defineHandler<Props>(async (c) => {
 })
 
 const TITLE = 'まち比べ — 風土記'
-const DESCRIPTION = 'まちのお金を1人あたりの金額に直して、借金・貯金・分野ごとの使い方などを、東京都のまちどうしで比べられます。'
+const DESCRIPTION = 'まちのお金を1人あたりの金額に直して、借金・貯金・固定費の割合などを、東京都のまちどうしで比べられます。'
 const CANONICAL = `${FUDOKI_ORIGIN}${BASE}`
 
 export const head = defineHead(() => ({

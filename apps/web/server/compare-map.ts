@@ -1,7 +1,6 @@
 import { PREFECTURE_MAPS } from '../jurisdiction/map.generated'
 import { jurisdictionPath } from '../jurisdiction/path'
-import { FIELD_OF_QUESTION, QUESTIONS, type CompareMap, type MapTown } from '@fudoki/fiscal/compare'
-import { loadFieldTotals, type FieldTotals } from './compare'
+import type { CompareMap, MapTown } from '@fudoki/fiscal/compare'
 import type { Population } from '../jurisdiction/types'
 import type { Env } from './env'
 import { logError } from './log'
@@ -25,22 +24,7 @@ async function loadFinance(env: Env, codes: string[]): Promise<FinanceRow[] | nu
   }
 }
 
-async function loadFields(env: Env, codes: string[], year: number): Promise<{ totals: Map<string, FieldTotals>; failed: boolean }> {
-  try {
-    const all = await loadFieldTotals(env, year)
-    return { totals: new Map(codes.flatMap((c) => (all.has(c) ? [[c, all.get(c)!] as const] : []))), failed: false }
-  } catch (e) {
-    logError(e)
-    return { totals: new Map(), failed: true }
-  }
-}
-
 const per = (yen: number | null | undefined, pop: number | null) => (yen == null || !pop ? null : yen / pop)
-
-function share(t: FieldTotals | undefined, field: string): number | null {
-  if (!t || !t.total || Object.keys(t.fields).every((id) => id === 'other')) return null
-  return ((t.fields[field] ?? 0) / t.total) * 100
-}
 
 export async function loadCompareMap(env: Env): Promise<CompareMap> {
   const mainland = PREFECTURE.tiles.map((t) => ({ code: t.code, name: t.name, col: t.col, row: t.row }))
@@ -51,25 +35,22 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
   const populations = people ?? new Map<string, Population[]>()
   const finance = loaded ?? []
   const year = finance[0]?.fiscal_year ?? null
-  const { totals: fields, failed } = year ? await loadFields(env, codes, year) : { totals: new Map<string, FieldTotals>(), failed: false }
   const financeOf = new Map(finance.map((r) => [r.jurisdiction_code, r]))
   const asOf = year ? `${year + 1}-01-01` : ''
   const towns = tiles.map((t): MapTown => {
     const list = populations.get(t.code) ?? []
     const pop = (list.find((p) => p.asOf === asOf) ?? list.at(-1))?.people ?? null
     const f = financeOf.get(t.code)
-    const totals = fields.get(t.code)
-    const finance: Record<string, number | null> = {
+    const values: Record<string, number | null> = {
       'spending-per-person': per(f?.expenditure_total_yen, pop),
       'debt-per-person': per(f?.local_bond_balance_yen, pop),
       'savings-per-person': per(f?.fund_balance_yen, pop),
       'fixed-cost-ratio': f?.current_balance_ratio ?? null,
       'surplus-per-person': per(f?.real_balance_yen, pop),
     }
-    const values = Object.fromEntries(QUESTIONS.map((q) => [q.slug, q.source === 'fiscal' ? share(totals, FIELD_OF_QUESTION[q.slug]!) : (finance[q.slug] ?? null)]))
     return { ...t, path: jurisdictionPath(t.code), pop, values }
   })
-  return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null || failed }
+  return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null }
 }
 
 export async function compareMapResponse(env: Env): Promise<Response> {

@@ -2,8 +2,7 @@ import { HTTPException } from 'hono/http-exception'
 import { defer } from 'void'
 import type { Context } from 'hono'
 import { emptyHead, financeHead, pageHead, townHead, type Head } from '../../jurisdiction/html'
-import { appPageYears, hasDocument, TAB_SLUGS, type Headline, type PageData, type PageFlow, type YearTab } from '../../jurisdiction/types'
-import { DOMAIN_FRAMES, OTHER_FRAME } from '../../jurisdiction/domains'
+import { appPageYears, hasDocument, largestFirst, TAB_SLUGS, type Headline, type PageData, type PageFlow, type YearTab } from '../../jurisdiction/types'
 import { PREFECTURE_MAPS } from '../../jurisdiction/map.generated'
 import { codeOfPath, jurisdictionPath } from '../../jurisdiction/path'
 import { assetPath, EMBLEMS, emblemOf, prefectureCodeOf } from '../../jurisdiction/emblems'
@@ -93,22 +92,18 @@ export async function financeProps(c: Context, path: string): Promise<FinancePro
   return { data: view.data, year, sitekey: siteKey(c) }
 }
 
-const FIELD_IDS = new Set([...DOMAIN_FRAMES, OTHER_FRAME].map((f) => f.id))
-
-export async function toLatest(c: Context, path: string, tab: YearTab, query = ''): Promise<never> {
+export async function toLatest(c: Context, path: string, tab: YearTab): Promise<never> {
   const data = await pageOf(c, path)
   const years = appPageYears(data)
   const doc = tab === 'money' ? 'initial' : tab === 'settled' ? 'settlement' : undefined
   const latest = (doc ? years.find((y) => hasDocument(data, y, doc)) : undefined) ?? years[0]
   if (latest === undefined) throw fail(404)
-  throw moved(`${path}/${latest}/${TAB_SLUGS[tab]}${query}`)
+  throw moved(`${path}/${latest}/${TAB_SLUGS[tab]}`)
 }
 
-export async function toField(c: Context, place: Place, field: string): Promise<never> {
-  if (!FIELD_IDS.has(field)) throw fail(404)
-  const query = `?field=${field}`
-  if (place.year === undefined) return toLatest(c, place.path, 'projects', query)
-  throw moved(`${place.path}/${place.year}/${TAB_SLUGS.projects}${query}`)
+export async function toProjects(c: Context, place: Place): Promise<never> {
+  if (place.year === undefined) return toLatest(c, place.path, 'projects')
+  throw moved(`${place.path}/${place.year}/${TAB_SLUGS.projects}`)
 }
 
 export async function toYear(c: Context, place: Place): Promise<never> {
@@ -137,7 +132,7 @@ function headlineOf(data: PageData, year: number, summary: Headline['settlement'
   if (year !== appPageYears(data)[0]) return undefined
   const opened = snapshot?.years[String(year)]
   return {
-    ...(summary ? { settlement: summary } : opened && opened.kind === 'settlement' ? { settlement: { year, yen: opened.total, areas: areasOfFields(opened.fields) } } : {}),
+    ...(summary ? { settlement: summary } : opened && opened.kind === 'settlement' ? { settlement: { year, yen: opened.total, kan: largestFirst(opened.kan) } } : {}),
     ...(opened && opened.kind === 'initial' && opened.total > 0 ? { budget: { year, yen: opened.total } } : {}),
   }
 }
@@ -190,18 +185,12 @@ export async function projectsProps(c: Context, place: Place): Promise<ProjectsP
   return { data: withExtras(data, headlineOf(data, year, summary, snapshot)), year, ...(snapshot ? { snapshot } : {}), sitekey: siteKey(c) }
 }
 
-const areasOfFields = (fields: Record<string, number>) =>
-  [...DOMAIN_FRAMES, OTHER_FRAME]
-    .map((f) => ({ name: f.name, yen: fields[f.id] ?? 0, other: f.id === OTHER_FRAME.id }))
-    .filter((a) => a.yen > 0)
-    .sort((a, b) => Number(a.other) - Number(b.other) || b.yen - a.yen)
-
 export const hubHead = (p: HubProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : townHead(p.data))
 export const financeHeadOf = (p: FinanceProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : financeHead(p.data))
 
 export function yearHeadOf(p: { data: PageData; year: number; snapshot?: Snapshot }, tab: YearTab): Head {
   const opened = p.snapshot?.years[String(p.year)]
-  return pageHead(p.data, p.year, { tab }, opened ? { year: p.year, kind: opened.kind, yen: opened.total, originTitle: opened.originTitle, areas: areasOfFields(opened.fields) } : undefined)
+  return pageHead(p.data, p.year, { tab }, opened ? { year: p.year, kind: opened.kind, yen: opened.total, originTitle: opened.originTitle, kan: largestFirst(opened.kan) } : undefined)
 }
 
 const NEARBY_COUNT = 3

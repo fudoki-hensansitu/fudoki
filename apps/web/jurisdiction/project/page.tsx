@@ -7,11 +7,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { useDock } from '../dock'
-import { Chip } from '../chip'
-import { OTHER_FRAME, frameOf } from '../domains'
 import { projectLatest, type ProjectFull } from '../app/api'
 import { Amt } from '../app/amount'
-import { FieldIcon, Infinite, LoadFailed, Mark, ProjectLink, RowsSkeleton, projectHref, r, yenText } from '../app/parts'
+import { Infinite, LoadFailed, Mark, ProjectLink, RowsSkeleton, projectHref, r, yenText } from '../app/parts'
 import { ClientSuspense, FAILED, resourcesOf, type Loaded, type Resources } from '../app/resource'
 import { TAB_SLUGS } from '../types'
 import { backToList, listHref, stepInto } from './trail'
@@ -136,14 +134,10 @@ function ProjectPageBody({ res, code, id, base, open }: { res: Resources; code: 
   const p = React.use(res.get(projectLatestKey(id), () => projectLatest(code, id)))
   if (p === FAILED || p.year === undefined || !p.kind) return <LoadFailed />
   const year = p.year
-  const frame = (p.cofog ? frameOf(p.cofog) : undefined) ?? OTHER_FRAME
   const rows = Object.keys(p.y).map(Number).sort((a, b) => b - a)
   const graded = Object.keys(p.grades ?? {}).length > 0
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        <Chip><FieldIcon id={frame.id} />{frame.name}</Chip>
-      </div>
       <ProjectTitle p={p} mark={p.ended != null ? 'stop' : p.started === year ? 'new' : null} />
       <DetailSection icon={CalendarBlankIcon} title="年度ごと">
         <div className={cn('grid max-w-xl text-base', graded ? 'grid-cols-[auto_1fr_1fr_auto]' : 'grid-cols-[auto_1fr_1fr]')}>

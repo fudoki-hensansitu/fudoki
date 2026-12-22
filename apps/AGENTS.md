@@ -10,7 +10,7 @@
 - web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ）だけ
 - 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（出典の頁 `read_source_page`・人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。出典の頁の文字は AI にだけ渡し、画面と保存には出さない。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
 - 自治体の OG 画像は `/jurisdictions/<code>/og.png` を Worker が頁と同じデータから描く（`server/og-render.ts`）
-- 自治体の頁の loader は最初の画面に要る分だけを await し、評価シート・お金のかかる事業・流れの図の節は Void の `defer` で同じ応答の後ろに流し、画面は使う部分だけを Suspense と `use()` で待つ（defer の値の script に hash を付けられないので、CSP は inline の script を許す）。頁の中の操作で後から要るもの（やめた事業を分野で絞るときの前の年度の分野の科目など）だけ、ブラウザが `/api/jurisdictions/<code>/<year>/*` から読む
+- 自治体の頁の loader は最初の画面に要る分だけを await し、評価シート・お金のかかる事業・流れの図の節は Void の `defer` で同じ応答の後ろに流し、画面は使う部分だけを Suspense と `use()` で待つ（defer の値の script に hash を付けられないので、CSP は inline の script を許す）。頁の中の操作で後から要るもの（事業の行の事業の ID など）だけ、ブラウザが `/api/jurisdictions/<code>/<year>/*` から読む
 - brand・map の資産生成（`build:brand`・`fetch:boundaries`）はこの package の script
 - `web/server/availability.test.ts` が配るファイルと PWA の繋ぎを確かめる
 - DESIGN.md・自治体の頁の作り・都市像の集め方は `.agents/skills/web-app/`
@@ -19,11 +19,11 @@
 
 - Cloudflare Workers + D1。集約ごとの dir（`src/jurisdiction/`・`src/expenditure/` など）に層を切る: ドメインの型とロジック（`domain.ts`）・D1 の SQL と表の行の型（`repository.ts`）・操作の入出力と処理（`usecase.ts`、MCP の tool・REST・内部の RPC が呼ぶ）・REST の route（`routes.ts`、`@hono/zod-openapi`）。依存は下向きだけで、routes は repository を呼ばず、集約の間は domain だけを import する。共通の部品は `src/shared/` の同じ名前の層（`domain.ts`・`repository/`・`usecase.ts`・`http.ts`）。境界は `bun run --cwd apps/api lint`（oxlint の `lint/layers.js`）が見る
 - `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。公開の形は `apps/api/openapi.json` に置き、`src/contract.test.ts` が生成した文書と一致を見る。形を変えたら `bun run --cwd apps/api openapi openapi.json` で書き直し、差を PR で見せる。REST は `/v1/jurisdictions*` だけで、資源はどれも自治体の下の AIP-122 の name（形は `packages/fiscal/names.ts`、get は `GET /v1/{name}`、list は `GET /v1/{parent}/{collection}`、自治体をまたぐ検索は `-`）を持つ（議会は会議録を印字のまま配る。会議録は別の D1 `ASSEMBLY_DB` に置き、表は `migrations-assembly/` が作り、行は pipeline の script が直接書く）
-- `src/rpc.ts` が型 `AppType` と、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う。例外は `get_expenditure_subject`・`search_expenditure_subjects`・`search_project_years` の3つで、web の分野の表示のために、公開の契約に無い COFOG の値と絞り込みを足した形（`expenditureWebTools`・`projectWebTools`）に置き換える
+- `src/rpc.ts` が型 `AppType` と、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う。例外は `get_expenditure_subject`・`search_expenditure_subjects`・`search_project_years` の3つで、公開の契約に無い COFOG の値と絞り込みを足した形（`expenditureWebTools`・`projectWebTools`）に置き換える。web は COFOG を画面に出さず、この値も使わない
 - 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く
 - api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
-- 認証: REST（`/v1/*`）は `Authorization: Bearer` の API キーだけで受け、platform の Worker の RPC の入口（Service Binding `PLATFORM`、entrypoint `ApiKeys`）で確かめる（`src/auth.ts`）。`fudoki:read` の無いキーは 403、query に付けた資格情報は 400、CORS は付けない。確かめた結果はキーの SHA-256 を鍵に Cache API に5分置く。確かめるのに失敗した IP は 10回/60秒、利用者は 60回/60秒まで（Rate Limiting binding）。MCP（`/mcp`）と web の内部の RPC はキーを求めない
+- 認証: REST（`/v1/*`）は `Authorization: Bearer` の API キーだけで受け、platform の Worker の RPC の入口（Service Binding `PLATFORM`、entrypoint `ApiKeys`）で確かめる（`src/auth.ts`）。query に付けた資格情報は 400、CORS は付けない。確かめた結果はキーの SHA-256 を鍵に Cache API に5分置く。確かめるのに失敗した IP は 10回/60秒、利用者は 60回/60秒まで（Rate Limiting binding）。MCP（`/mcp`）と web の内部の RPC はキーを求めない
 - 無料枠: REST は WorkOS の利用者ごと、MCP の `tools/call` は呼び出し元（IP、IPv6 は /64）ごとに、日本時間の1日で Durable Object（`src/free-tier.ts`）が数え、超えたら理由と相談先を載せて断る（REST は 429、MCP は isError の tool の結果）。呼ぶ前に残りを確かめ、REST の 2xx と isError でない `tools/call` だけを後で足す。日が替わると利用者の回数を D1 の `api_usage_daily`（請求の正本。IP の回数は置かない）に書き、書けたのを確かめてから消す。数えられないときは通す。瞬間的な連打は WAF（ゾーンの Rate limiting rule）が止める
 - 呼び出しは GA4（web と同じ property）に Measurement Protocol で送る（`src/api-analytics.ts`）。IP は送らず、呼び出し元（REST は WorkOS の利用者 ID、MCP は IP）は Worker の secret `API_CALLER_KEY` を鍵にした HMAC にする。鍵は Google に渡る `GA_API_SECRET` とは別の値にし、どちらかが無ければ送らない
 - 検索の入力の schema は `src/shared/usecase.ts`、SQL の組み立ては `src/shared/repository/search.ts`。列の契約は dbt の yml（`pipeline/dbt` の marts の `_models.yml`・seed・`models/d1/_sources.yml`）だけが持ち、`src/shared/repository/columns.ts` が build のときにそのまま import する（bun は yml を読め、Worker の build は `vite.config.ts` の plugin が読む）。表の定義は持ち主の集約の `repository.ts`、集約をまたぐ読み取り（read model）は持ち主の集約の `query.ts` に置く。D1 の表と索引の形は `migrations/`（予算・決算の D1 `DB`）と `migrations-assembly/`（会議録の D1 `ASSEMBLY_DB`）だけが決め、deploy-api が deploy の前に当てる
@@ -59,13 +59,13 @@ ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の�
 - 自分の入口（custom domain・workers.dev）を持たない。web の `middleware/01.samples.ts` が `/<name>` と `/samples` の下を Service Binding（`void.config.ts` の services の `SAMPLES`）でそのまま渡す。Vite の資産は `build.assetsDir` で `/samples/assets` に置く。サンプルを足したら web の middleware の `PREFIXES` に path を足す
 - web に畳まず Worker を分けているのは、web の頁のキャッシュ（Workers Caching。キーに Worker の版を含む）が deploy のたびに空になるため。サンプルの deploy で本体の頁のキャッシュを捨てない（2026-11-23）
 - データ（D1・KV・R2）の binding を持たず、本体の Worker（`fudoki`、web）を Service Binding で読むだけにする。手元の `vite dev` は Service Binding の先が無いので公開の fudoki.dev を読む
-- 分野の並び・名前などの判断は `packages/` から import して web と共有し、写さない。他の app（`apps/web` など）からは import しない
+- 科目の名前などの判断は `packages/` から import して web と共有し、写さない。他の app（`apps/web` など）からは import しない
 - 依存は root の `catalog:` を使い、void・cf の版は web に揃える。void 1.10 の静的ファイル（`/samples/assets/*`）は `scripts/static-assets.ts` で Worker を通さないようにする
 - main に入ると `deploy-samples.yml` がデプロイする
 
 ### spending
 
-風土記のお金の切り口で、「私のお金はどこへ行った？」に絞ったサンプル（`fudoki.dev/spending`）。本体のコピーはお金を主語にせず、この見出しはお金の切り口（spending と1人あたりのレシートの共有画像）だけで使う。まちを選ぶと、最新の決算を住民1人あたりに割ったレシートが出る。月給（額面）を入れると、その人が払う住民税のうちそのまちの分を見積もり（`spending/lib/tax.ts`）、その額を分野に割って刷り直す。入れた額は保存・送信せず、URL・シェアにも載せない。
+風土記のお金の切り口で、「私のお金はどこへ行った？」に絞ったサンプル（`fudoki.dev/spending`）。本体のコピーはお金を主語にせず、この見出しはお金の切り口（spending と1人あたりのレシートの共有画像）だけで使う。まちを選ぶと、最新の決算を住民1人あたりに割ったレシートが出る。月給（額面）を入れると、その人が払う住民税のうちそのまちの分を見積もり（`spending/lib/tax.ts`）、その額を款に割って刷り直す。入れた額は保存・送信せず、URL・シェアにも載せない。
 
 - 頁: まちを選ぶ頁（`/spending`）とレシートの頁（`/spending/<自治体コード>?year=`）。path の頭は `spending/lib/fudoki.ts` の `BASE`。レシートの演出（数え上げ・紙送り・押し出された紙の three.js）は `spending/receipt/`
 - 画面は同じ origin の本体の `/api/jurisdictions*`・`/jurisdictions/<code>/emblem.svg`・`receipt.png` を呼ぶ。loader は Service Binding で本体から読み（`spending/server/snapshot.ts`）、手元の `vite dev` では middleware がこれらを公開の fudoki.dev へ中継する。web がこれらの path や応答の形を変えるときは spending も直す
@@ -73,10 +73,10 @@ ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の�
 
 ### compare
 
-まち比べ（`fudoki.dev/compare`）。東京都のまちを、1人あたりの借金・貯金や分野の割合などの問いごとにタイル地図で塗る。一覧（`/compare`）は問いごとの小さな地図のカード、問いの頁（`/compare/<問い>?town=`）は大きな地図と選んだまちの札。web のナビからは外し、web の頁として持っていたものを 2026-11-25 にサンプルへ移した（yuito「まち比べを sample に移して sidenav から消そう」）。URL は変えず、web の sitemap にはそのまま載せる
+まち比べ（`fudoki.dev/compare`）。東京都のまちを、1人あたりの借金・貯金や固定費の割合などの問いごとにタイル地図で塗る。一覧（`/compare`）は問いごとの小さな地図のカード、問いの頁（`/compare/<問い>?town=`）は大きな地図と選んだまちの札。web のナビからは外し、web の頁として持っていたものを 2026-11-25 にサンプルへ移した（yuito「まち比べを sample に移して sidenav から消そう」）。URL は変えず、web の sitemap にはそのまま載せる
 
 - 問い（並び・言葉・slug）と地図のデータの形は `packages/fiscal/compare.ts` を web と共有する（web の sitemap も問いを載せる）
-- 値は web が組んで `/data/compare-map.json` で返し（`apps/web/server/compare-map.ts`。決算状況調・人口は web の D1、分野の額は api の歳出の集約）、loader が Service Binding で読む（`compare/server/map.ts`）。web は `/api` の下でなく CDN に1時間置ける path にしている。手元の `vite dev` は公開の fudoki.dev を読むので、web の側を変えたときは deploy の後でないと手元に出ない
+- 値は web が組んで `/data/compare-map.json` で返し（`apps/web/server/compare-map.ts`。決算状況調・人口とも web の D1）、loader が Service Binding で読む（`compare/server/map.ts`）。web は `/api` の下でなく CDN に1時間置ける path にしている。手元の `vite dev` は公開の fudoki.dev を読むので、web の側を変えたときは deploy の後でないと手元に出ない
 - まちの札のボタンは本体のまちの頁（`https://fudoki.dev/tokyo/nakano`）へ繋ぐ
 - 色・字の token（地図の濃淡 `--shade-*` を含む）は `compare/styles/app.css` に web の `tokens.css` から写している
 

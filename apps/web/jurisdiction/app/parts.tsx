@@ -1,17 +1,4 @@
 import * as React from 'react'
-import {
-  BankIcon,
-  BasketballIcon,
-  DotsThreeCircleIcon,
-  FirstAidKitIcon,
-  HandHeartIcon,
-  HouseLineIcon,
-  LeafIcon,
-  ShieldCheckIcon,
-  StorefrontIcon,
-  StudentIcon,
-  type Icon,
-} from '@phosphor-icons/react'
 import { MoreDots } from '@/components/more-dots'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -19,10 +6,6 @@ import { CutIcon, DoneIcon, FixIcon, JoinIcon, KeepIcon, LawIcon, MaybeStopIcon,
 import { TAB_SLUGS } from '../types'
 import { yenParts } from './amount'
 
-const FIELD_ICON: Record<string, Icon> = {
-  bosai: ShieldCheckIcon, fukushi: HandHeartIcon, kyoiku: StudentIcon, iryo: FirstAidKitIcon, kurashi: HouseLineIcon,
-  sangyo: StorefrontIcon, kankyo: LeafIcon, bunka: BasketballIcon, gyosei: BankIcon, other: DotsThreeCircleIcon,
-}
 const MARK_ICON: Record<string, (p: { className?: string }) => React.ReactNode> = {
   new: NewIcon, up: UpIcon, keep: KeepIcon, law: LawIcon, plan: PlanIcon, fix: FixIcon, size: SizeIcon, cut: CutIcon, done: DoneIcon, join: JoinIcon, stop: StopIcon, maybe: MaybeStopIcon,
 }
@@ -31,10 +14,6 @@ export const yenText = (y: number) => yenParts(y).join('')
 export const r = (y: number) => `R${y - 2018}`
 export const projectHref = (base: string, id: string) => `${base}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}`
 
-export function FieldIcon({ id, className }: { id: string; className?: string }) {
-  const I = FIELD_ICON[id] ?? DotsThreeCircleIcon
-  return <I className={className} aria-hidden="true" />
-}
 export function Mark({ kind, label, className = 'size-6' }: { kind: string; label?: string; className?: string }) {
   const I = MARK_ICON[kind]
   if (!I) return null

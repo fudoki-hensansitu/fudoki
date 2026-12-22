@@ -1,4 +1,4 @@
 import { defineHandler } from 'void'
-import { placeOf, toField } from '../../../_loader'
+import { placeOf, toProjects } from '../../../_loader'
 
-export const loader = defineHandler<never>((c) => toField(c, placeOf(c), c.req.param('field') ?? ''))
+export const loader = defineHandler<never>((c) => toProjects(c, placeOf(c)))

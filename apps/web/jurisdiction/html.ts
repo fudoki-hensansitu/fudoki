@@ -3,7 +3,6 @@ import type { CatalogEntry } from '../server/jurisdiction'
 import { assetPath } from './assets'
 import { jurisdictionPath } from './path'
 import { appPageYears, FINANCE_SLUG, formatYen, hasDocument, TAB_SLUGS, type PageData, type YearTab } from './types'
-import { DOMAIN_FRAMES, OTHER_FRAME } from './domains'
 import { QUESTIONS } from '@fudoki/fiscal/compare'
 import type { ProjectFull } from './app/api'
 import type { Town } from './project/page'
@@ -11,7 +10,6 @@ import { EMBLEMS } from './emblems'
 
 const ORIGIN = 'https://fudoki.dev'
 const LICENSE_URL = 'https://docs.fudoki.dev/terms'
-const FIELDS = [...DOMAIN_FRAMES, OTHER_FRAME]
 const inlineJson = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
 
 export type Head = {
@@ -39,18 +37,18 @@ export const reiwaFull = (year: number) => (year < 2019 ? `${year}年度` : year
 const latestBudget = (d: PageData) => d.headline?.budget ?? null
 const latestSettledYear = (d: PageData) => d.settlementYears.at(-1)!
 
-export type Opened = { year: number; kind: 'settlement' | 'initial'; yen: number; originTitle: string | null; areas?: { name: string; yen: number; other: boolean }[] }
+export type Opened = { year: number; kind: 'settlement' | 'initial'; yen: number; originTitle: string | null; kan?: { name: string; yen: number }[] }
 
 export function pageDescription(d: PageData): string {
   const latest = d.headline?.settlement
   const budget = latestBudget(d)
   if (!latest) return yearHead(d, latestSettledYear(d)).description
-  const top = latest.areas.find((a) => !a.other)
+  const top = latest.kan[0]
   const topText = top ? `${top.name}（${formatYen(top.yen)}）` : '—'
   if (budget) {
-    return `${d.name}の${reiwaFull(budget.year)}当初予算の歳出は約${formatYen(budget.yen)}、${reiwaFull(latest.year)}決算（一般会計）の歳出は約${formatYen(latest.yen)}。決算でいちばん大きい分野は${topText}。予算書・決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`
+    return `${d.name}の${reiwaFull(budget.year)}当初予算の歳出は約${formatYen(budget.yen)}、${reiwaFull(latest.year)}決算（一般会計）の歳出は約${formatYen(latest.yen)}。決算でいちばん多く使ったのは${topText}。予算書・決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`
   }
-  return `${d.name}の${reiwaFull(latest.year)}決算（一般会計）の歳出は約${formatYen(latest.yen)}。いちばん大きい分野は${topText}。決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`
+  return `${d.name}の${reiwaFull(latest.year)}決算（一般会計）の歳出は約${formatYen(latest.yen)}。いちばん多く使ったのは${topText}。決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`
 }
 
 export type Section = { tab: YearTab }
@@ -89,10 +87,10 @@ export function yearHead(d: PageData, year: number, opened?: Opened): { descript
   const { budget, settlement } = amountsOf(d, year, opened)
   const y = reiwaFull(year)
   if (settlement) {
-    const areas = year !== latestSettledYear(d) ? undefined : opened?.year === year ? opened.areas : d.headline?.settlement?.areas
-    const top = areas?.find((a) => !a.other)
+    const kan = year !== latestSettledYear(d) ? undefined : opened?.year === year ? opened.kan : d.headline?.settlement?.kan
+    const top = kan?.[0]
     return {
-      description: `${d.name}の${y}決算（一般会計）の歳出は約${formatYen(settlement)}。${top ? `いちばん大きい分野は${top.name}（${formatYen(top.yen)}）。` : ''}決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`,
+      description: `${d.name}の${y}決算（一般会計）の歳出は約${formatYen(settlement)}。${top ? `いちばん多く使ったのは${top.name}（${formatYen(top.yen)}）。` : ''}決算書の歳出を事業の単位まで、出典の頁と並べて見られます。`,
       name: `${d.name}の歳出（${y}決算・一般会計）`,
     }
   }
@@ -147,7 +145,7 @@ export function pageHead(d: PageData, year?: number, section?: Section, opened?:
     '@type': 'BreadcrumbList',
     itemListElement: [{ name: '風土記', path: '/' }, { name: FISCAL.name, path: FISCAL.path }, ...parent, { name: d.name, path: jurisdictionPath(d.code) }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${ORIGIN}${c.path}` })),
   }
-  const own = !past && d.emblem && (d.headline?.settlement?.areas.length ?? 0) > 0
+  const own = !past && d.emblem && (d.headline?.settlement?.kan.length ?? 0) > 0
   const meta = own ? [{ property: 'og:image', content: `${ORIGIN}${assetPath(d.code, 'og.png')}` }] : []
   return head(title, description, canonical, { meta, script: [{ type: 'application/ld+json', innerHTML: inlineJson([ld, breadcrumb]) }] })
 }

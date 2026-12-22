@@ -19,11 +19,9 @@ export class FudokiApiError extends Error {
   }
 }
 
-type ApiSubject = WebOpOutput<'get_expenditure_subject'>
 type PrintLocation = { format: 'pdf'; name: { page: number | null } } | { format: 'csv' }
 
 export const pageOf = (l: PrintLocation) => (l.format === 'pdf' ? l.name.page : null)
-export const cofogCodeOf = (s: ApiSubject) => (s.level === 'moku' && 'code' in s.cofog ? s.cofog.code : null)
 
 export type ApiCall = <N extends WebOpName>(name: N, input: WebOpInput<N>) => Promise<WebOpOutput<N>>
 

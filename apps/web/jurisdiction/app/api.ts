@@ -1,5 +1,5 @@
 import { DIRECTION_LABELS } from '@fudoki/fiscal/codes'
-import { cofogCodeOf, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../../server/fudoki-api'
+import { pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../../server/fudoki-api'
 import { fetchPaths, namesOf, type SubjectPath } from '../../server/subject-path'
 import { idOf, jurisdictionCodeOf, parentOf } from '../../../../packages/fiscal/names'
 import type { Sheet } from './data'
@@ -54,12 +54,11 @@ export type ListQuery = {
   filter: 'all' | 'new' | 'ended'
   prevKind?: Kind
   subjects?: string[]
-  cofog?: string[]
   q?: string
 }
 export type ListPage = { rows: ProjRow[]; next: string | null }
 
-export const listKey = (q: ListQuery) => JSON.stringify([q.code, q.year, q.kind, q.filter, q.prevKind ?? null, q.subjects ?? null, q.cofog ?? null, q.q?.trim() || null])
+export const listKey = (q: ListQuery) => JSON.stringify([q.code, q.year, q.kind, q.filter, q.prevKind ?? null, q.subjects ?? null, q.q?.trim() || null])
 
 const GLOB_BYTES = 50
 function fitSearch(q: string): string {
@@ -131,7 +130,6 @@ function bodyOf(q: ListQuery, pageSize: number, token?: string): { body: SearchB
     ...(ended ? { last_year: { eq: [fy] }, last_year_kind: { eq: ['confirmed'] } } : { [amount]: { is_null: false } }),
     ...(q.filter === 'new' ? { first_year: { eq: [q.year] }, first_year_kind: { eq: ['confirmed'] } } : {}),
     ...(q.subjects ? { [`${kind}_expenditure_subject_id`]: { eq: q.subjects } } : {}),
-    ...(q.cofog ? { [`${kind}_cofog_code`]: { eq: q.cofog } } : {}),
     ...(q.q?.trim() ? { display_name: { contains: fitSearch(q.q.trim()) } } : {}),
   }
   return {
@@ -211,7 +209,6 @@ export type ProjectFull = {
   sheets: Sheet[]
   year?: number
   kind?: Kind
-  cofog?: string | null
   ancestors?: { id: string; name: string }[]
   grades?: Record<string, NonNullable<Sheet['grade']>>
   gradeSrc?: Record<string, string>
@@ -241,9 +238,7 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
   const sheets = at ? await readSheetsOfProjects(call, code, span, [id, ...kids.project_years.map(projectIdOf)]) : []
   const here = years.find((y) => fyOf(y) === year) ?? latest
   const subject = here ? subjectOf(here, kind) : null
-  const subjectName = here ? subjectNameOf(here, kind) : null
-  const [cofog, src, ancestors, graded, paths] = await Promise.all([
-    at || !subjectName ? null : subjectCofog(call, subjectName),
+  const [src, ancestors, graded, paths] = await Promise.all([
     at ? undefined : sourcesOf(call, years),
     at ? undefined : ancestorsOf(call, p.parent_project),
     at ? undefined : gradesOf(call, code, span, id),
@@ -261,7 +256,7 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
     kids: at ? kids.project_years.map((k) => ({ name: clean(k.display_name), yen: amountOf(k, kind) })) : latestKids(kids.project_years),
     subject,
     sheets,
-    ...(at ? {} : { year, kind, cofog, src, ancestors, grades: graded?.grades, gradeSrc: graded?.gradeSrc }),
+    ...(at ? {} : { year, kind, src, ancestors, grades: graded?.grades, gradeSrc: graded?.gradeSrc }),
   }
 }
 
@@ -324,11 +319,6 @@ function latestKids(rows: SearchResult['project_years']): ProjectFull['kids'] {
     .sort((a, b) => (b.yen ?? -1) - (a.yen ?? -1))
 }
 
-async function subjectCofog(call: ApiCall, subject: string): Promise<string | null> {
-  const r = await call('get_expenditure_subject', { name: subject }).catch(() => null)
-  return r ? cofogCodeOf(r) : null
-}
-
 export async function readProjectOfId(call: ApiCall, code: string, id: string, year: number, kind: Kind): Promise<ProjRow | null> {
   const r = await searchYears(call, { parent: projectsUnder(code), fiscal_year: { min: year, max: year }, where: { project_id: { eq: [id] } }, page_size: 1 } as SearchBody)
   return (await rowsOf(call, r, kind))[0] ?? null
@@ -344,8 +334,6 @@ export const listPage = (q: ListQuery, token?: string): Promise<ListPage> =>
   webApi('/api/projects', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: q, ...(token ? { token } : {}) }) })
 
 export const projectLatest = (code: string, id: string): Promise<ProjectFull> => webApi(`/api/projects/${encodeURIComponent(id)}?${new URLSearchParams({ code })}`)
-
-export const fieldSubjects = (code: string, year: number, kind: Kind): Promise<Record<string, string[]>> => webApi(`/api/jurisdictions/${code}/${year}/field-subjects?kind=${kind}`)
 
 export const projectLinks = (code: string, year: number, kind: Kind, detailIds: string[]): Promise<Record<string, string>> =>
   webApi(`/api/jurisdictions/${code}/${year}/project-links?${new URLSearchParams([['kind', kind], ...detailIds.map((id) => ['detail', id])])}`)

@@ -1,16 +1,5 @@
 import * as React from 'react'
-import { BankIcon, BasketballIcon, DotsThreeCircleIcon, FirstAidKitIcon, HandHeartIcon, HouseLineIcon, LeafIcon, ShieldCheckIcon, StorefrontIcon, StudentIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from '../lib/cn'
-
-const FIELD_ICON: Record<string, Icon> = {
-  bosai: ShieldCheckIcon, fukushi: HandHeartIcon, kyoiku: StudentIcon, iryo: FirstAidKitIcon, kurashi: HouseLineIcon,
-  sangyo: StorefrontIcon, kankyo: LeafIcon, bunka: BasketballIcon, gyosei: BankIcon, other: DotsThreeCircleIcon,
-}
-
-export function FieldIcon({ id, className }: { id: string; className?: string }) {
-  const I = FIELD_ICON[id] ?? DotsThreeCircleIcon
-  return <I className={className} aria-hidden="true" />
-}
 
 export function Emblem({ code, name, className = 'size-10' }: { code: string; name: string; className?: string }) {
   const [failed, setFailed] = React.useState(false)
