@@ -16,8 +16,18 @@ sidebar:
 | `get_evaluation` | `GET /v1/{name}`（`jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}`） | 1 つの自治体・年度の事業評価と、その出典 |
 | `list_evaluation_sheets` | `GET /v1/{parent}/sheets`（parent は事業評価の `name`） | 事業評価の評価シートの一覧（冊・頁の順、ページ送り） |
 | `get_evaluation_sheet` | `GET /v1/{name}`（`…/evaluations/{evaluation_id}/sheets/{sheet_id}`） | 評価シート 1 枚と、その指標・指標の値 |
+| `get_evaluation_page` | `GET /v1/{name}`（`…/evaluations/{evaluation_id}/origins/{origin_id}/pages/{page}`） | 評価シートが載った資料の 1 頁の文字と、その出典 |
 | `search_evaluation_sheets` | `POST /v1/jurisdictions/-/evaluations/-/sheets:search` | 評価シートを年度・自治体・事業名・方向性の区分（`direction_code`）などで絞って一覧する |
 | `count_evaluation_sheets` | `POST /v1/jurisdictions/-/evaluations/-/sheets:count` | `search_evaluation_sheets` と同じ `fiscal_year`・`where` で、当たるシートを方向性の区分（`outlook`）ごとに数える |
+
+### 資料の頁の文字を読む
+
+事業の目的や理由の文のように、評価シートの項目に無いことは `get_evaluation_page` で資料の頁を読みます。`name` は、事業評価の `name` に、評価シートの `origin_id` と `page` を続けて作ります。
+
+- 文字は PDF から機械で抜き出したものです。表の行と列の対応が崩れていることがあるので、指標の数字は `get_evaluation_sheet` から取ってください。
+- 読めるのは事業評価の資料だけです。予算書・決算書の頁は読めません。画像だけの PDF のように文字を抜き出せていない資料は 404（`NOT_FOUND`）を返します。
+- 1 頁が 12,000 字を超えるときは途中で切り、`truncated` が `true` になります。
+- 資料の著作権は各自治体にあります。引用するときは、`origin` の資料名・URL と頁を示してください。
 
 ## 事業
 

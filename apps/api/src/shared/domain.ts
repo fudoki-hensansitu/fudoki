@@ -173,6 +173,7 @@ export const NAME_FORMS: Record<ResourceKind, string> = {
   revenue_detail: 'jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}',
   evaluation: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}',
   evaluation_sheet: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}',
+  evaluation_page: 'jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/origins/{origin_id}/pages/{page}',
   project: 'jurisdictions/{jurisdiction_code}/projects/{project_id}',
   project_year: 'jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}',
   assembly_meeting: 'jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}',

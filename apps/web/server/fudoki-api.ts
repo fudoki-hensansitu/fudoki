@@ -76,6 +76,7 @@ const REST: Record<WebOpName, readonly ['GET' | 'POST', string, string?]> = {
   get_evaluation: ['GET', '/v1/{name}'],
   list_evaluation_sheets: ['GET', '/v1/{parent}/sheets'],
   get_evaluation_sheet: ['GET', '/v1/{name}'],
+  get_evaluation_page: ['GET', '/v1/{name}'],
   search_evaluation_sheets: ['POST', '/v1/{parent}/sheets:search', ANY_EVALUATION],
   count_evaluation_sheets: ['POST', '/v1/{parent}/sheets:count', ANY_EVALUATION],
   list_projects: ['GET', '/v1/{parent}/projects'],

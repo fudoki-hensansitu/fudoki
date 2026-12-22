@@ -19,7 +19,7 @@ user-invocable: false
 | A. source_selection — 出典の情報を埋め、1資料を選定・保存する。選べなければ理由を残す | [references/source-selection.md](references/source-selection.md) |
 | B. ingestion：保存済みCSV・text PDF・scan PDFから取り込みParquetを作り、形式別に検査する | [references/ingestion.md](references/ingestion.md) |
 | C. dbt：保存済みの取り込み表からstagingを定義し、構築する | [references/dbt.md](references/dbt.md) |
-| アシスタントが読む出典の頁の文字を作る・抜き出し方を変える（書く前に最初の数頁を目で確かめる） | [references/source-text.md](references/source-text.md) |
+| `get_evaluation_page` が返す出典の頁の文字を作る・抜き出し方を変える（書く前に最初の数頁を目で確かめる） | [references/source-text.md](references/source-text.md) |
 | Queria の公開データセットへ配布する | [references/queria.md](references/queria.md) |
 | 議会の会議録を取り込む・議会を足す | [references/assembly.md](references/assembly.md) |
 

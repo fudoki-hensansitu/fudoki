@@ -16,6 +16,9 @@ export const AnyJurisdictionSegment = segment(/^(?:\d{6}|-)$/, '全国地方公�
 export const IdSegment = (what: string) => segment(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, `${what}の ID（UUID）`)
 export const AnyIdSegment = (what: string) => segment(/^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$/, `${what}の ID（UUID）。- ならすべての${what}`)
 
+export const Sha256Segment = (what: string) => segment(/^[0-9a-f]{64}$/, `${what}（SHA-256）`)
+export const PageSegment = segment(/^[1-9]\d{0,8}$/, 'PDF の1始まりの頁')
+
 export const ErrorBody = z
   .object({
     error: z.object({

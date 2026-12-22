@@ -416,6 +416,7 @@ const TOOL_NAMES = [
   'get_assembly_meeting',
   'get_assembly_member',
   'get_evaluation',
+  'get_evaluation_page',
   'get_evaluation_sheet',
   'get_expenditure',
   'get_expenditure_detail',
