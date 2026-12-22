@@ -13,8 +13,6 @@ import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
 import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
 import { isServing } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
-import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
-import { jurisdictionNamesOf, scopesFor, suggestionsFor } from './suggestions'
 import { tools } from './tools'
 
 export { tools }
@@ -86,7 +84,7 @@ preloadSchemas()
 
 type ToolResultListener = (isError: boolean) => void
 
-function mcpServer(ctx: Ctx, apiOrigin: string, onToolResult?: ToolResultListener): McpServer {
+function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
   const server = new McpServer(
     {
       name: 'fudoki-api',
@@ -102,14 +100,8 @@ function mcpServer(ctx: Ctx, apiOrigin: string, onToolResult?: ToolResultListene
   const toolResult = async (op: Tool, args: Record<string, unknown>) => {
     try {
       const out = await op.run(ctx, args)
-      let meta: Record<string, unknown> = { apiOrigin }
-      if (op.suggests) {
-        const scopes = await scopesFor(ctx, op.name, out)
-        const suggestions = suggestionsFor(op.name, out, scopes)
-        meta = { apiOrigin, jurisdictionNames: jurisdictionNamesOf(scopes), ...(suggestions.length > 0 ? { [SUGGESTIONS_META_KEY]: suggestions } : {}) }
-      }
       onToolResult?.(false)
-      return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown>, _meta: meta }
+      return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown> }
     } catch (e) {
       onToolResult?.(true)
       if (!(e instanceof ApiError)) console.error(e)
@@ -134,12 +126,12 @@ function mcpServer(ctx: Ctx, apiOrigin: string, onToolResult?: ToolResultListene
   return server
 }
 
-export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, apiOrigin: string, onToolResult?: ToolResultListener): Promise<Response> {
+export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, onToolResult?: ToolResultListener): Promise<Response> {
   const json = (value: unknown, status: number) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } })
   if (Array.isArray(body)) return json(jsonRpcError(-32600, 'JSON-RPC の batch は受け付けません。要求を1つずつ送ってください'), 400)
   if ((body as { method?: unknown } | null)?.method === 'subscriptions/listen')
     return json({ ...jsonRpcError(-32601, 'subscriptions/listen は受け付けません'), id: (body as { id?: unknown }).id ?? null }, 400)
-  const handler = createMcpHandler(() => mcpServer(ctx, apiOrigin, onToolResult), {
+  const handler = createMcpHandler(() => mcpServer(ctx, onToolResult), {
     legacy: 'stateless',
     responseMode: 'auto',
     maxRequestBodySize: MAX_BODY_BYTES,
@@ -298,7 +290,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
   app.all('/mcp', async (c) => {
     if (c.req.method !== 'POST')
       return c.json(errorBody('METHOD_NOT_ALLOWED', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' })
-    return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), new URL(c.req.url).origin, c.get('onToolResult'))
+    return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), c.get('onToolResult'))
   })
 
   app.notFound((c) => c.json(errorBody('NOT_FOUND', '存在しないパスです'), 404))
