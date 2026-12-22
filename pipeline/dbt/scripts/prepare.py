@@ -65,9 +65,12 @@ UNIT_YEN = {'円': 1, '千円': 1000}
 def declared_factor(con, nodes: str, key: tuple) -> int:
     amounts = nodes.removesuffix('_nodes') + '_amounts'
     *_, axis, page, code, name = key
-    query = (f'select distinct a.unit_text from ingestion.{identifier(nodes)} n join ingestion.{identifier(amounts)} a'
-             ' using (node_key) where n.axis_header = ?')
-    units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [axis, page, name]).fetchall()}
+    joined = f'select distinct a.unit_text from ingestion.{identifier(nodes)} n join ingestion.{identifier(amounts)} a using (node_key)'
+    query = joined + ' where n.axis_header = ?'
+    units = {row[0] for row in con.execute(joined + ' where n.physical_page = ? and n.name_text = ? and n.code_text is not distinct from ?',
+                                           [page, name, code]).fetchall()}
+    if len(units) != 1:
+        units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [axis, page, name]).fetchall()}
     if not units:
         units = {row[0] for row in con.execute(query, [axis]).fetchall()}
     if len(units) != 1 or next(iter(units)) not in UNIT_YEN:
