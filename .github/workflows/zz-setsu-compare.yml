@@ -52,3 +52,4 @@ jobs:
           jq -n --arg name "compare ${{ matrix.shard }}" --arg sha "$GITHUB_SHA" --rawfile text "$RUNNER_TEMP/out/out.txt" \
             '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "compare", summary: "-", text: $text}}' \
             | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - > /dev/null
+# 2

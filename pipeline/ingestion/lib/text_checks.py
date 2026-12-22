@@ -182,12 +182,24 @@ def _texts(chars: list[Char]) -> list[str]:
 
 
 def _printed_on_next_page(by_page: dict, node: dict, text: str, claimed: set, page_sizes: dict) -> bool:
-    if len(text) < 2:
-        return False
     for page in range(node['physical_page'] + 1, node['physical_page'] + NEXT_PAGES + 1):
         height = page_sizes.get(page, (0., 0.))[1]
         top = [c for c in by_page.get(page, ()) if c not in claimed and c.y < height * NEXT_PAGE_TOP]
-        for line in _lines(top):
+        lines = _lines(top)
+        under = [cell for line in lines for cell in _cells(line)
+                 if node['x0'] - cell[0].height <= cell[0].x and cell[-1].x <= node['x1'] + cell[0].height]
+        for start in range(len(under)):
+            run: list[Char] = []
+            for cell in under[start:]:
+                run = [*run, *cell]
+                if not text.startswith(''.join(c.char for c in run)):
+                    break
+                if len(run) == len(text):
+                    claimed.update(run)
+                    return True
+        if len(text) < 2:
+            continue
+        for line in lines:
             if ''.join(c.char for c in line).startswith(text):
                 claimed.update(line[:len(text)])
                 return True

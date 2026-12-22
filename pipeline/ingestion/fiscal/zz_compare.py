@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import json
 import sys
 import tempfile
@@ -9,7 +10,7 @@ from pathlib import Path
 from ingestion.fiscal import manifest, refresh, run, storage
 from ingestion.lib import node_tables, text_checks
 
-NAMES = ('name_text',)
+text_checks.conserve = functools.partial(text_checks.conserve, limit=10 ** 6)
 
 
 def short(n):
@@ -28,6 +29,13 @@ def compare(name, work, listed):
         return lines
     document = storage.attach(manifest.read(path), listed)
     folder = Path(result['candidate'])
+    if name == '132144/2025/initial':
+        for side in folder.rglob('*.text-conservation.json'):
+            found = json.loads(side.read_text())
+            lines += [f"DROP {side.name} p{d['page']} y{d['y']} {d['text']}" for d in found.get('dropped_examples', ()) if 60 <= d['page'] <= 66]
+        for t in document['tables']:
+            lines += [f"NODE {t['table_id']} {short(n)} x{n['x0']}" for n in node_tables.read_rows(storage.fetch(t['nodes']['object'], remote=True))
+                      if 62 <= n['physical_page'] <= 64 and n['axis_header'] == '節' and t['conversion_id'].startswith('general')]
     locate = run.candidate_locator(folder)
     new_tables = {t['table_id']: t for t in json.loads((folder / 'manifest.json').read_text())['tables']}
     for table in document['tables']:
