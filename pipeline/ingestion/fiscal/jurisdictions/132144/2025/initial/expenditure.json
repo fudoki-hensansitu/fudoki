@@ -2774,10 +2774,7 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat",
-                "quirks": {
-                  "name_tails_over_pages": true
-                }
+                "pattern": "flat"
               },
               "説明": {
                 "pattern": "position",
