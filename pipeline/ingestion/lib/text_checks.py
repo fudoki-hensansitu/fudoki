@@ -22,6 +22,7 @@ HEADING_SHARE = .85
 FUNDING_LINE_SHARE = .5
 CELL_GAP = 6.
 FUNDING_GAP = 2.
+FUNDING_READ_SHARE = .2
 ROW_GAP = 1.
 AMOUNT_TEXT = re.compile(r'[0-9,.△▲()（）円千]+')
 NEXT_PAGES = 2
@@ -206,12 +207,20 @@ def _funding_column(lines: list[list[Char]], words) -> tuple[float, float] | Non
     return min(c.x for c in chars) - slack, max(c.x for c in chars) + slack
 
 
+def _overlap(a: tuple[float, float], b: tuple[float, float]) -> float:
+    return (min(a[1], b[1]) - max(a[0], b[0])) / max(min(a[1] - a[0], b[1] - b[0]), 1.)
+
+
 def _funding_columns(above: dict[int, list[list[Char]]], nodes: list[dict], words) -> dict[int, tuple[float, float]]:
     columns = {page: column for page, lines in above.items() if (column := _funding_column(lines, words))}
-    read = [column for page, column in columns.items()
-            if any(node['physical_page'] == page and node['x0'] < column[1] and node['x1'] > column[0] for node in nodes)]
-    return {page: (left, right) for page, (left, right) in columns.items()
-            if not any(min(right, b) - max(left, a) > .5 * min(right - left, b - a) for a, b in read)}
+    read = {node['physical_page'] for node in nodes if (column := columns.get(node['physical_page']))
+            and _overlap((node['x0'], node['x1']), column) > .5}
+    found = {}
+    for page, column in columns.items():
+        alike = {other for other, across in columns.items() if _overlap(column, across) > .5}
+        if page not in read and len(alike & read) <= FUNDING_READ_SHARE * len(alike):
+            found[page] = column
+    return found
 
 
 def _funding_chars(line: list[Char], column: tuple[float, float] | None) -> set[Char]:
