@@ -422,7 +422,9 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         migrated = adopted[ident]
         inputs = manifest.resolved_inputs(document, conversion, selection)
         text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
-        if text_only and conversion['converter'] in TEXT_CONSERVATION_CONVERTERS:
+        scanned = (conversion['converter'] == SCAN_CONSERVATION_CONVERTER
+                   and all(item['format'] == 'pdf' and item.get('pdf_type') == 'scan' for item in inputs))
+        if (text_only and conversion['converter'] in TEXT_CONSERVATION_CONVERTERS) or scanned:
             write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident])
         try:
             node_tables.check_table_coverage(file, peers[ident], require=text_only,
@@ -545,6 +547,7 @@ def candidate_locator(directory: Path):
 
 
 TEXT_CONSERVATION_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py', 'fiscal/layouts/workflow_text/convert.py'})
+SCAN_CONSERVATION_CONVERTER = 'fiscal/layouts/generic_scan/convert.py'
 TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
 
 
