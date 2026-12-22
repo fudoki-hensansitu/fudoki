@@ -3,6 +3,7 @@ from collections import defaultdict
 import re
 import subprocess
 import xml.etree.ElementTree as ET
+from ingestion.lib.node_tables import coverage_regions
 
 
 def annual_header(self, row):
@@ -439,7 +440,11 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
     for page in range(first, last + 1):
         words = pages[page]
         halves = [([w for w in words if w['x'] < 650], 0)]
-        if not self.statement_page(words):
+        if self.statement_page(words):
+            excluded.extend(coverage_regions(
+                [(page, (w['x'], w['y'], w['xe'], w['ye']), w['text']) for w in words if w['x'] >= 990],
+                **self.REMARK_EXCLUSION))
+        else:
             halves.append(([w for w in words if w['x'] >= 650], 646))
         for half_words, offset in halves:
             skip_until = 0

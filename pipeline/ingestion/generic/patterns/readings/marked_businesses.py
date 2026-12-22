@@ -25,6 +25,7 @@ class Reader(Reading):
         self.RESERVE_EXCLUSION = profile['reserve_exclusion']
         self.PERSONNEL_EXCLUSION = profile['personnel_exclusion']
         self.LENDING_EXCLUSION = profile['lending_exclusion']
+        self.REMARK_EXCLUSION = profile['remark_exclusion']
 
 
     def text(self, words):
