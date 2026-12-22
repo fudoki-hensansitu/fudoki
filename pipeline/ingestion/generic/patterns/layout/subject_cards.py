@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from ingestion.generic import layout
 from ingestion.generic.layout import Band, Glyph, Logical, is_amount
 from ingestion.generic.observe import Page, Rule, Word
+from ingestion.generic.patterns import document_quirk
 from ingestion.generic.patterns.layout import running_titles as rt
 
 FRAME_REACH = 3.0
@@ -494,6 +495,8 @@ def place_page(page: Page, columns: Columns | None):
                     if held:
                         left_out.append((box, held))
                 words = [w for w in words if not any(inside(w, box) for box in boxes)]
+                if (below := document_quirk('departments_below')) is not None:
+                    words = below.module.join(lines(words), lambda w: rt.priced([Glyph(w.text, 0, 0, 0, 0, 0, 0)]))
                 for line in lines(words):
                     text = norm(''.join(w.text for w in line))
                     if text.startswith('〔') and text.endswith('〕'):
