@@ -250,7 +250,7 @@ def moku_sections(self, pages, parent, following, last):
         lower = parent['原典yMax'] if page == start_page else 60
         upper = following['原典yMin'] if following and page == end_page else 790
         words = [w for w in pages[page] if lower < w['y'] < upper]
-        numbers = [w for w in words if 650 < w['x'] < 680 and re.fullmatch(r'[0-9]+', w['text'])]
+        numbers = [w for w in words if 650 < w['x'] < 680 and re.fullmatch(r'[0-9０-９]+', w['text'])]
         for number in numbers:
             y = number['y']
             name_words = [w for w in words if 680 < w['x'] < 735 and abs(w['y'] - y) < 11]
