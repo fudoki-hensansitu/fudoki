@@ -2,7 +2,7 @@ import { HouseIcon, SignpostIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Link } from '../nav/link'
-import { OtherTowns } from '../kakeibo/onboarding'
+import { OtherTowns } from '../fiscal/onboarding'
 import { titleVariants } from '@/components/ui/title'
 
 export default function NotFound() {

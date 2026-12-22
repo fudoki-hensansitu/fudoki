@@ -8,7 +8,7 @@
   "include": [
     "nav",
     "home",
-    "kakeibo",
+    "fiscal",
     "jurisdiction",
     "routes",
     "server",

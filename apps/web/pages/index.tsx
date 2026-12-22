@@ -1,4 +1,4 @@
-import { Home } from '../kakeibo/home'
+import { Home } from '../fiscal/home'
 import type { Props } from './index.server'
 
 export default function Index(props: Props) {
