@@ -20,6 +20,22 @@ class LinkPreviousTest(unittest.TestCase):
         ])
         self.assertEqual(ids['a1'], ids['b1'])
 
+    def test_名前の末尾の所管課が年度で変わる事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['公園管理経費(公園緑地課)']), row('b', 2025, ['公園管理経費(緑と公園課、建築課)']),
+            row('c', 2024, ['施設管理経費(中央図書館)']), row('d', 2025, ['施設管理経費(北部図書館)']),
+        ])
+        self.assertEqual(ids['a'], ids['b'])
+        self.assertNotEqual(ids['c'], ids['d'])
+
+    def test_所管課だけの名前の行は所管課で見分ける(self):
+        ids = self.ids([
+            row('a', 2024, ['一般事務費']), row('a1', 2024, ['一般事務費', '(健康課)'], 'a'), row('a2', 2024, ['一般事務費', '(学務課)'], 'a', order=1),
+            row('b', 2025, ['一般事務費']), row('b1', 2025, ['一般事務費', '(学務課)'], 'b'), row('b2', 2025, ['一般事務費', '(健康課)'], 'b', order=1),
+        ])
+        self.assertEqual(ids['a1'], ids['b2'])
+        self.assertEqual(ids['a2'], ids['b1'])
+
     def test_数を除くと同じ名前が複数あれば結ばない(self):
         ids = self.ids([
             row('a', 2024, ['職員費']), row('a1', 2024, ['職員費', '職員給与費17人'], 'a'), row('a2', 2024, ['職員費', '職員給与費9人'], 'a'),

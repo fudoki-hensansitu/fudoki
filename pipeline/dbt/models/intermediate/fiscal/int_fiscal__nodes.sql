@@ -50,5 +50,5 @@ select n.node_id, n.parent_node_id, n.jurisdiction_code, n.fiscal_year, n.docume
     n.x0 as source_x0, n.y0 as source_y0, n.x1 as source_x1, n.y1 as source_y1,
     n.amount_source_page,
     n.amount_source_x0, n.amount_source_y0, n.amount_source_x1, n.amount_source_y1, n.kan_name, n.kou_name,
-    n.amendment_yen
+    n.amendment_yen, n.department_text as department
 from applied n

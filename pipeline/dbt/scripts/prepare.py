@@ -16,7 +16,7 @@ import yaml
 from ingestion.fiscal import manifest
 from ingestion.fiscal import storage
 from ingestion.fiscal.storage import fetch, verify
-from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS
+from ingestion.lib.table_columns import AMOUNT_COLUMNS, DEPARTMENT_COLUMN, NODE_COLUMNS
 from ingestion.lib.source_inconsistencies import declared_for
 from ingestion.project import run as project
 
@@ -82,9 +82,9 @@ def inspect(con, path: Path, reference: dict, kind: str, amount_column: str | No
             if required not in columns:
                 raise ValueError(f'Missing CSV column {required}: {path}')
     else:
-        expected = NODE_COLUMNS if kind == 'nodes' else AMOUNT_COLUMNS
+        expected = [NODE_COLUMNS, NODE_COLUMNS + (DEPARTMENT_COLUMN,)] if kind == 'nodes' else [AMOUNT_COLUMNS]
         columns = con.execute('describe select * from read_parquet(?)', [str(path)]).fetchall()
-        if [(row[0], row[1]) for row in columns] != [(col.name, col.type) for col in expected]:
+        if [(row[0], row[1]) for row in columns] not in [[(col.name, col.type) for col in cols] for cols in expected]:
             raise ValueError(f'Unexpected {kind} columns/types: {path}')
     count = con.execute('select count(*) from read_parquet(?)', [str(path)]).fetchone()[0]
     if count != reference['row_count']:
@@ -233,6 +233,8 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             inspect(con, path, table[kind], kind)
             con.execute(f'create or replace table ingestion.{identifier(declared["name"])} as select * from read_parquet(?)', [str(path)])
             if kind == 'nodes':
+                con.execute(f'alter table ingestion.{identifier(declared["name"])} add column if not exists department_text varchar')
+            if kind == 'nodes':
                 source_key = manifest.object_key(document, table['table_id']).removesuffix('.parquet')
                 for entry in declared_for(document, table['table_id']):
                     inconsistencies.append((declared['name'], (target['jurisdiction'], target['fiscal_year'], target['document_kind'],
@@ -308,6 +310,21 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             'nodes': sum(t[-2] for t in tables), 'amounts': sum(t[-1] for t in tables)}
 
 
+def print_stored_failures(warehouse: Path, limit: int = 100) -> None:
+    try:
+        with duckdb.connect(str(warehouse), read_only=True) as con:
+            tables = con.execute(
+                "select table_schema, table_name from information_schema.tables where table_schema like '%dbt_test__audit' order by 1, 2"
+            ).fetchall()
+            for schema, table in tables:
+                rows = con.execute(f'select * from {identifier(schema)}.{identifier(table)} limit {limit}').fetchall()
+                print(f'dbt test failures {table}: {len(rows)} rows shown', file=sys.stderr)
+                for row in rows:
+                    print('  ', row, file=sys.stderr)
+    except Exception as error:
+        print(f'could not read stored dbt test failures: {error}', file=sys.stderr)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--candidate-dir', type=Path,
@@ -323,11 +340,14 @@ def main() -> None:
     candidate = args.candidate_dir.resolve() if args.candidate_dir else None
     result = prepare(warehouse, candidate, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
     if args.build:
-        subprocess.run(['dbt', 'build', '--full-refresh', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
-                        '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
-                        'cofog_master', 'evaluation_settled_exception', '+marts.evaluation', '+marts.project', '+marts.source',
-                        *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
-                       cwd=DBT, stdout=sys.stderr, check=True)
+        built = subprocess.run(['dbt', 'build', '--full-refresh', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
+                                '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
+                                'cofog_master', 'evaluation_settled_exception', '+marts.evaluation', '+marts.project', '+marts.source',
+                                *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
+                               cwd=DBT, stdout=sys.stderr, check=False)
+        if built.returncode:
+            print_stored_failures(warehouse)
+            raise subprocess.CalledProcessError(built.returncode, built.args)
         result['dbt_build'] = 'passed'
     print(json.dumps(result, ensure_ascii=False))
 

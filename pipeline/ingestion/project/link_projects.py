@@ -10,6 +10,11 @@ from functools import cache
 from shared.ids import content_id
 
 DEPARTMENT_BRACKET = re.compile(r'\[[^\[\]0-9]*(?:課|部|局|室|所|係|センター|委員会|館)\]\s*$')
+TRAILING_PAREN = re.compile(r'\(([^()0-9]*)\)\s*$')
+PAREN_SEPARATOR = re.compile(r'[、・,]')
+PAREN_PART = re.compile(r'(?:課|部|局|室|所|係|担当|センター|委員会|館)(?:〔[^〔〕]+〕)?$')
+PAREN_CORE = re.compile(r'(?:課|部|局|担当)(?:〔[^〔〕]+〕)?$')
+PAREN_PLACE = re.compile(r'(?:東|西|南|北|上)部$')
 KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan_name', 'kou_name', 'moku_name', 'path')
 
 
@@ -19,9 +24,21 @@ COUNT = re.compile(r'(?<![第0-9,.])(?:延べ?|約|定員)?[0-9][0-9,.]*(?:か�
 TRAILING_NUMBERS = re.compile(r'(?<![第0-9,.])[0-9][0-9,.×=\s]*$')
 
 
+def without_department_paren(text: str) -> str:
+    found = TRAILING_PAREN.search(text)
+    parts = PAREN_SEPARATOR.split(found.group(1)) if found and found.group(1) else []
+    if parts and all(len(p) >= 3 and PAREN_PART.search(p) and not PAREN_PLACE.search(p) for p in parts) \
+            and any(PAREN_CORE.search(p) for p in parts):
+        return text[:found.start()] if text[:found.start()].strip() else text
+    return text
+
+
 @cache
 def normalize(name: str) -> str:
-    text = DEPARTMENT_BRACKET.sub('', re.sub(r'【.*$', '', unicodedata.normalize('NFKC', name)))
+    printed = unicodedata.normalize('NFKC', name)
+    text = DEPARTMENT_BRACKET.sub('', re.sub(r'【.*$', '', printed))
+    if text == printed:
+        text = without_department_paren(text)
     return re.sub(r'\s', '', re.sub(r'\(うち[^)]*\)', '', text))
 
 

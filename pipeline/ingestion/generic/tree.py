@@ -29,6 +29,19 @@ TRANSFER = re.compile(r'(流用|充用|充当|予備費支出|予備費充当|�
 ENDED_TRANSFER = re.compile(r'(?:流用|充用)$')
 
 
+def unclosed(name: str) -> bool:
+    return name.count('(') + name.count('（') > name.count(')') + name.count('）')
+
+
+def closes_bracket(previous: Item | None, label: list, money: list, code: str | None, left_slack: float) -> bool:
+    if (previous is None or code is not None or not label or money or not unclosed(previous.name)
+            or normalize(text(label)).startswith(('(', '（'))):
+        return False
+    first, last = previous.lines[0][0], previous.lines[-1][0]
+    return (label[0].page == last.page and label[0].x0 >= first.x0 - left_slack
+            and 0 <= label[0].y0 - last.y1 <= .8 * (first.y1 - first.y0))
+
+
 def ends_transfer(name: str) -> bool:
     while name[-1:] in (')', '）'):
         depth = 0
@@ -558,7 +571,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
                 and not spaced):
             code, name = None, line_text
         if code is not None and not name and money:
-            code = None
+            code, name = None, line_text
         if (code is not None and not name and not money and under_name is not None
                 and under_name.module.amount(group, label, line_text, entries[-1] if entries else None)):
             label, money, code, name = [], [label], None, ''
@@ -677,6 +690,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     remainder = quirk(settings, 'bracketed_remainder')
     department = quirk(settings, 'department_line')
     short_wrapped = quirk(settings, 'short_wrapped_names')
+    tails = quirk(settings, 'bracket_tails')
     bracket_heading = quirk(settings, 'bracket_heading_amount_below')
     headings = quirk(settings, 'headings')
     glued = quirk(settings, 'glued_numbers')
@@ -898,7 +912,14 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (department is not None and department.module.continues(
             previous, label, money, code, left_slack))
         wrapped = wrapped or (short_wrapped is not None and short_wrapped.module.continues(previous, label, money, code))
-        if wrapped:
+        wrapped = wrapped or (not marked and closes_bracket(previous, label, money, code, left_slack)
+                              and not beside(label)
+                              and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
+                              and not (headings is not None and headings.module.indented_under(label, previous))
+                              and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+        wrapped = wrapped or (tails is not None and tails.module.continues(
+            previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
+        if wrapped and not (pending_department is not None and pending_department[0] == index):
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -1616,6 +1637,7 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
     dots = quirk(settings, 'dot_bullets')
     whole_names = {normalize(name): kind for name, kind in whole.value.items()} if whole is not None else {}
     tables, tabled = quirk(settings, 'rate_tables'), False
+    indented, numbered_x = quirk(settings, 'indented_counts'), None
     for item in items:
         if rows is not None:
             rows.module.unnumber(item)
@@ -1646,6 +1668,11 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             note, item.hint, item.role = False, counts.module.HINT, 'annotation'
         mark = next((m for m in ordered_marks
                      if (shape_of(item) == shapes[m] if m in shapes else raw.startswith(normalize(m)))), None)
+        if (not note and mark is not None and marks[mark] == 1 and indented is not None and item.role in ('node', 'note')
+                and indented.module.note(item, numbered_x, id(item) in column_amount_items, float(indented.value))):
+            note, item.hint = True, indented.module.KIND
+        elif not note and mark is not None and marks[mark] in (1, 2):
+            numbered_x = item.lines[0][0].x0
         if (not note and (bare := quirk(settings, 'unnumbered_notes')) is not None and item.role in ('node', 'note')
                 and id(item) not in column_amount_items and bare.module.note(item, mark, result[-1] if result else None)):
             note, item.hint = True, bare.module.KIND
@@ -2063,6 +2090,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 previous.lines += first.lines
                 previous.amounts += first.amounts
             elif (previous is not None and mine
+                  and (bracket := quirk((layout or {}).get(group.axis), 'bracket_tails')) is not None
+                  and bracket.module.runs_on(previous, mine[0])):
+                first = mine[0]
+                shown = normalize(text(first.lines[0]))
+                previous.name += shown
+                previous.lines.append(first.lines[0])
+                if len(first.lines) > 1 and first.name.startswith(shown):
+                    first.lines, first.name = first.lines[1:], first.name[len(shown):]
+                else:
+                    mine.pop(0)
+            elif (previous is not None and mine
                   and (headings := quirk((layout or {}).get(group.axis), 'headings')) is not None
                   and headings.module.heads_over_page(layout, previous, mine[0])):
                 previous.role = 'node'
@@ -2405,9 +2443,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if found_department is None and column.module.carries(column.value):
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
-                item.name = column.module.named(item, found_department)
-            if item.department:
-                item.name = f'{item.name}【{item.department}】'
+                item.department = found_department
+            if not item.group.subject and item.name and (
+                    wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
+                    and (split := wrapped.module.split(item)) is not None:
+                item.name, item.department = split
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
@@ -2417,7 +2457,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                                                if item.group.mode in ('bands', 'names') else None)
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
-                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1})
+                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:

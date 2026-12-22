@@ -131,7 +131,7 @@ selected_amounts as (
                        else to_json([source_table_key, parent_node_key])::varchar end as sibling_scope
         from hierarchy
     )
-    window sibling_group as (partition by sibling_scope, axis_header, node_kind, code_text, name),
+    window sibling_group as (partition by sibling_scope, axis_header, node_kind, code_text, name, department_text),
         sibling as (sibling_group order by origin_id, physical_page, y0, x0, node_key)
 ), keyed as (
     select n.*, case when k.jurisdiction_code is not null or n.kan_code is null then 'name:' || n.kan_name
@@ -153,8 +153,11 @@ selected_amounts as (
              then sha256(to_json({{ fiscal_subject_key('n.') }}))
              when n.axis_header = n.subject_axis and n.node_kind = '目' and n.moku_code is not null
              then sha256(to_json({{ fiscal_subject_key('n.') }}))
+             when n.department_text is null
+             then sha256(to_json([p.node_id, n.axis_header, n.node_kind, n.code_text, n.name,
+                 case when n.sibling_count > 1 then n.sibling_ordinal::varchar end]))
              else sha256(to_json([p.node_id, n.axis_header, n.node_kind, n.code_text, n.name,
-                 case when n.sibling_count > 1 then n.sibling_ordinal::varchar end])) end,
+                 case when n.sibling_count > 1 then n.sibling_ordinal::varchar end, n.department_text])) end,
         p.node_id
     from keyed n join identified p
       on n.source_table_key = p.source_table_key and n.parent_node_key = p.node_key
