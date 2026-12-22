@@ -13,25 +13,12 @@ import { forServer, MAX_CONTEXT, splitContext } from './history'
 import { Markdown } from './markdown'
 import { saveSession, type StoredSession } from './store'
 
-class LazyChatTransport extends DefaultChatTransport<ChatMessage> {
-  constructor(
-    options: ConstructorParameters<typeof DefaultChatTransport<ChatMessage>>[0],
-    private readonly ready: (signal?: AbortSignal) => Promise<void>,
-  ) {
-    super(options)
-  }
-  override async sendMessages(options: Parameters<DefaultChatTransport<ChatMessage>['sendMessages']>[0]) {
-    await this.ready(options.abortSignal)
-    return super.sendMessages(options)
-  }
-}
-
 export const ASK_COMPOSER = 'ask-composer'
 
 const FADE_EDGE_PX = 4
 const NEAR_BOTTOM_PX = 120
 
-type Metadata = { context?: string; follow?: string[]; source?: string }
+type Metadata = { context?: string }
 type ChatMessage = UIMessage<Metadata>
 
 const TOOL_LABELS: Record<string, string> = {
@@ -95,81 +82,34 @@ export function Conversation({
   stored,
   header,
   scroller,
-  autoFocus = true,
   context,
   beforeComposer,
   onSend,
-  startAtTop = false,
-  connect,
-  preset,
 }: {
   id: string
   stored: StoredSession
   header: React.ReactNode
   scroller?: React.RefObject<HTMLElement | null>
-  autoFocus?: boolean
   context?: () => string | undefined
   beforeComposer?: React.ReactNode
   onSend?: () => void
-  startAtTop?: boolean
-  connect?: () => Promise<{ id: string; session: StoredSession }>
-  preset?: (question: string) => { answer: string; follow: string[]; source: string } | undefined
 }) {
   const contextRef = React.useRef(context)
   contextRef.current = context
-  const live = React.useRef(stored.token ? { id, token: stored.token, expiresAt: stored.expiresAt } : undefined)
-  const connectRef = React.useRef(connect)
-  connectRef.current = connect
-  const connecting = React.useRef<Promise<void> | undefined>(undefined)
-  const saveOnNextSend = React.useRef(false)
-  const ensureLive = (signal?: AbortSignal) => {
-    if (live.current) return Promise.resolve()
-    if (!connectRef.current) return Promise.reject(new Error('会話を始められませんでした'))
-    connecting.current ??= connectRef.current().then(
-      (made) => {
-        live.current = { id: made.id, token: made.session.token, expiresAt: made.session.expiresAt }
-        saveOnNextSend.current = true
-      },
-      (e) => {
-        connecting.current = undefined
-        throw e
-      },
-    )
-    if (!signal) return connecting.current
-    return Promise.race([
-      connecting.current,
-      new Promise<never>((_, reject) => {
-        if (signal.aborted) reject(new DOMException('Aborted', 'AbortError'))
-        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true })
-      }),
-    ])
-  }
-  const ensureRef = React.useRef(ensureLive)
-  ensureRef.current = ensureLive
   const transport = React.useMemo(
     () =>
-      new LazyChatTransport(
-        {
-          api: '/api/chat',
-          prepareSendMessagesRequest: ({ messages }) => {
-            if (!live.current) throw new Error('会話を始められませんでした')
-            if (saveOnNextSend.current) {
-              saveOnNextSend.current = false
-              save(messages)
-            }
-            return {
-              headers: { Authorization: `Bearer ${live.current.token}` },
-              body: { id: live.current.id, messages: forServer(messages), ...(stored.entry ? { entry: stored.entry } : {}) },
-            }
-          },
-        },
-        (signal) => ensureRef.current(signal),
-      ),
-    [stored.entry],
+      new DefaultChatTransport<ChatMessage>({
+        api: '/api/chat',
+        headers: { Authorization: `Bearer ${stored.token}` },
+        prepareSendMessagesRequest: ({ messages }) => ({
+          body: { id, messages: forServer(messages), ...(stored.entry ? { entry: stored.entry } : {}) },
+        }),
+      }),
+    [id, stored.token, stored.entry],
   )
   const save = (messages: ChatMessage[]) =>
-    !live.current || saveSession(live.current.id, { token: live.current.token, expiresAt: live.current.expiresAt, messages, ...(stored.entry ? { entry: stored.entry } : {}) })
-  const { messages, sendMessage, setMessages, status, stop, error } = useChat<ChatMessage>({
+    saveSession(id, { token: stored.token, expiresAt: stored.expiresAt, messages, ...(stored.entry ? { entry: stored.entry } : {}) })
+  const { messages, sendMessage, status, stop, error } = useChat<ChatMessage>({
     id,
     messages: (stored.messages ?? []) as ChatMessage[],
     transport,
@@ -178,28 +118,11 @@ export function Conversation({
   const busy = status === 'submitted' || status === 'streaming'
   const onSendRef = React.useRef(onSend)
   onSendRef.current = onSend
-  const presetRef = React.useRef(preset)
-  presetRef.current = preset
   const send = React.useCallback((text: string, pageContext = contextRef.current?.()) => {
-    const found = presetRef.current?.(text)
-    if (found) {
-      const at = Date.now().toString(36)
-      setMessages((prev) => {
-        const next: ChatMessage[] = [
-          ...prev,
-          { id: `preset-q-${at}`, role: 'user', parts: [{ type: 'text', text }] },
-          { id: `preset-a-${at}`, role: 'assistant', parts: [{ type: 'text', text: found.answer }], metadata: { follow: found.follow, source: found.source } },
-        ]
-        save(next)
-        return next
-      })
-      onSendRef.current?.()
-      return
-    }
     const ctx = pageContext?.slice(0, MAX_CONTEXT)
     void sendMessage({ text, ...(ctx ? { metadata: { context: ctx } } : {}) })
     onSendRef.current?.()
-  }, [sendMessage, setMessages])
+  }, [sendMessage])
   const sent = React.useRef(false)
   React.useEffect(() => {
     if (sent.current || !stored.pending) return
@@ -208,7 +131,7 @@ export function Conversation({
     send(stored.pending, stored.pendingContext)
   }, [id, stored, send])
 
-  const pinned = React.useRef(!startAtTop)
+  const pinned = React.useRef(true)
   const lastTop = React.useRef(0)
   const [fade, setFade] = React.useState({ top: false, bottom: false })
   const box = React.useCallback(() => {
@@ -260,8 +183,7 @@ export function Conversation({
     measure()
   }, [measure, box])
 
-  const lastMessage = messages.at(-1)
-  const suggestions = busy ? [] : lastMessage?.metadata?.follow ? lastMessage.metadata.follow.map((q) => ({ label: q, prompt: q })) : suggestionsOf(lastMessage)
+  const suggestions = busy ? [] : suggestionsOf(messages.at(-1))
   const last = messages.at(-1)?.parts.at(-1)
   const thinking =
     status === 'submitted' ||
@@ -299,7 +221,6 @@ export function Conversation({
                       </React.Fragment>
                     )
                   })}
-                  {m.metadata?.source ? <p className="px-1 text-xs text-muted-foreground">作り置きの答え・出典: {m.metadata.source}</p> : null}
                 </MessageContent>
               </Message>
             </div>
@@ -336,7 +257,7 @@ export function Conversation({
         <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-full h-10 bg-gradient-to-t from-background to-transparent transition-opacity duration-200 ${fade.bottom ? 'opacity-100' : 'opacity-0'}`} />
         <div className={`mx-auto w-full max-w-3xl px-4 pt-2 ${scroller ? 'pb-[max(1rem,env(safe-area-inset-bottom))]' : 'pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-12'}`}>
           {beforeComposer}
-          <Composer onSubmit={send} onStop={stop} busy={busy} placeholder="続けて聞く" autoFocus={autoFocus} compact transitionName={scroller ? undefined : ASK_COMPOSER} />
+          <Composer onSubmit={send} onStop={stop} busy={busy} placeholder="続けて聞く" autoFocus compact transitionName={scroller ? undefined : ASK_COMPOSER} />
         </div>
       </div>
     </div>

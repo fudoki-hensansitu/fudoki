@@ -64,10 +64,13 @@ UNIT_YEN = {'円': 1, '千円': 1000}
 
 def declared_factor(con, paths: dict[str, str], key: tuple) -> int:
     *_, axis, page, code, name = key
-    query = ('select distinct a.unit_text from read_parquet(?) n join read_parquet(?) a'
-             ' using (node_key) where n.axis_header = ?')
     files = [paths['nodes'], paths['amounts']]
-    units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [*files, axis, page, name]).fetchall()}
+    joined = 'select distinct a.unit_text from read_parquet(?) n join read_parquet(?) a using (node_key)'
+    query = joined + ' where n.axis_header = ?'
+    units = {row[0] for row in con.execute(joined + ' where n.physical_page = ? and n.name_text = ? and n.code_text is not distinct from ?',
+                                           [*files, page, name, code]).fetchall()}
+    if len(units) != 1:
+        units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [*files, axis, page, name]).fetchall()}
     if not units:
         units = {row[0] for row in con.execute(query, [*files, axis]).fetchall()}
     if len(units) != 1 or next(iter(units)) not in UNIT_YEN:

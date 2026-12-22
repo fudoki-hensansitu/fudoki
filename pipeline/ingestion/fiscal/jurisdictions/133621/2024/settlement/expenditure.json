@@ -31,7 +31,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "備考": {
                 "pattern": "shape",
@@ -73,14 +76,27 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "備考": {
                 "pattern": "shape"
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p180-setsu-18",
+            "page": 180,
+            "code": "18",
+            "observed_name": "負担金補助及び交付",
+            "corrected_name": "負担金補助及び交付金",
+            "reason": "頁180の末尾の節「18 負担金補助及び交付」は名前が次の頁へ続き、頁182の頭に「金」と印字されている。頁182は続きの下がすぐ款の区切りなので、続きが欄の見出しに含まれて読まれる。"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -151,14 +167,27 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "備考": {
                 "pattern": "position"
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p240-setsu-29",
+            "page": 240,
+            "code": "29",
+            "observed_name": "予備",
+            "corrected_name": "予備費",
+            "reason": "頁240の末尾の節「29 予備」は名前が次の頁へ続き、頁242の頭に「費」と印字されている。頁242は続きの下がすぐ款の区切りなので、続きが欄の見出しに含まれて読まれる。"
+          }
+        ]
       },
       "expected_tables": [
         {

@@ -1,5 +1,11 @@
 with recursive rows as (
     select * from {{ ref('int_fiscal__rows') }}
+), units as (
+    select r.document_kind, r.node_id,
+        min(case a.unit_text when '千円' then 1000 else 1 end) as finest,
+        max(case a.unit_text when '千円' then 1000 else 1 end) as coarsest
+    from rows r join {{ ref('stg_fiscal__amounts') }} a using (source_table_key, node_key)
+    group by all
 ), scoped as (
     select '' as scope, n.node_id, n.parent_node_id, n.document_kind, n.axis, n.amount_yen,
         n.jurisdiction_code, n.fiscal_year, n.account_name, n.source_page, n.code, n.name, n.amendment_yen,
@@ -32,8 +38,10 @@ with recursive rows as (
         and c.axis = v.axis and c.document_kind = v.document_kind
     where v.amount_yen is null
 ), children as (
-    select scope, checked_node_id, document_kind, axis, sum(coalesce(amount_yen, 0)) as amount_yen
+    select v.scope, v.checked_node_id, v.document_kind, v.axis, sum(coalesce(v.amount_yen, 0)) as amount_yen,
+        count(v.amount_yen) as counted, count(u.node_id) as unit_counted, min(u.finest) as finest, max(u.coarsest) as coarsest
     from child_values v
+    left join units u on u.document_kind = v.document_kind and u.node_id = v.node_id and v.amount_yen is not null
     where v.amount_yen is not null or not v.has_axis_children
     group by 1,2,3,4
 ), printed_axes as (
@@ -44,7 +52,10 @@ from nodes p
 join children c on c.scope = p.scope and c.checked_node_id = p.node_id and c.document_kind = p.document_kind
 join printed_axes a on a.scope = c.scope and a.checked_node_id = c.checked_node_id
     and a.document_kind = c.document_kind and a.axis = c.axis
+left join units pu on pu.document_kind = p.document_kind and pu.node_id = p.node_id
 where p.amount_yen is not null and c.amount_yen <> p.amount_yen
+    and not (c.unit_counted = c.counted and c.finest = c.coarsest and c.finest > coalesce(pu.coarsest, 1)
+        and abs(c.amount_yen - p.amount_yen) * 2 <= c.counted * c.finest)
     and not (p.amendment_yen is not null and c.amount_yen = p.amount_yen - p.amendment_yen)
     and not exists (
         select 1 from {{ source('fiscal_metadata', 'source_inconsistencies') }} d

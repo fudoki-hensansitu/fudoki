@@ -533,7 +533,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "shape",
@@ -547,25 +550,7 @@
           "quirks": {
             "partial_headings": true
           }
-        },
-        "name_corrections": [
-          {
-            "id": "p303-futankin",
-            "page": 303,
-            "code": "18",
-            "observed_name": "負担金補助",
-            "corrected_name": "負担金補助及び交付金",
-            "reason": "頁303の節「18 負担金補助」は名前の2行目「及び交付金」を次の右頁（305）の頭に印字する。頁の境で切れた名前をつなぐ。"
-          },
-          {
-            "id": "p305-koukahi",
-            "page": 305,
-            "code": "26",
-            "observed_name": "及び交付金公課費",
-            "corrected_name": "公課費",
-            "reason": "頁305の頭の「及び交付金」は頁303の節「18 負担金補助」の名前の続きで、節「26 公課費」の名前ではない。"
-          }
-        ]
+        }
       },
       "expected_tables": [
         {

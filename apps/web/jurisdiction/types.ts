@@ -149,8 +149,8 @@ export interface Headline {
 export const appPageYears = (d: { settlementYears: number[]; budgetYears: number[] }) =>
   [...new Set([...d.settlementYears, ...d.budgetYears])].sort((a, b) => b - a).slice(0, 3)
 
-export type PageTab = 'questions' | 'overview' | 'projects' | 'money' | 'settled'
-export type YearTab = Exclude<PageTab, 'overview' | 'questions'>
+export type PageTab = 'overview' | 'projects' | 'money' | 'settled'
+export type YearTab = Exclude<PageTab, 'overview'>
 export const TAB_SLUGS = { projects: 'projects', money: 'budget', settled: 'settlement' } as const satisfies Record<YearTab, string>
 export const TAB_LABELS: Record<YearTab, string> = { projects: '事業', money: '予算', settled: '決算' }
 export const FINANCE_SLUG = 'finance'

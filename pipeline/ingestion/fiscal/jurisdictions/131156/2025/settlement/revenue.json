@@ -608,6 +608,9 @@
               }
             }
           },
+          "repairs": [
+            "misread_text"
+          ],
           "quirks": {
             "substituted_glyphs": true,
             "names_in_own_column": true

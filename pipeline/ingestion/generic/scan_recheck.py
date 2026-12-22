@@ -27,7 +27,7 @@ from ingestion.lib.paddle_ocr import recognize_crops
 from ingestion.lib import pdf_rules
 from ingestion.lib import vlm_ocr
 from ingestion.lib.scan_ocr import _cell
-from ingestion.lib.tree_checks import check_tree
+from ingestion.lib.tree_checks import MATCHED, check_tree
 from shared.amount import number
 
 SIGNED_PROMPT = ('日本の決算書の金額セルです。印字された金額を1つだけ、桁区切りと負号を含めて原文のまま答えてください。'
@@ -88,7 +88,7 @@ def amount_sources(table, source: dict, declared: list[dict], options: dict) -> 
 
 
 def score(amounts: list[dict], nodes: list[dict], kind: str) -> int:
-    return sum(r['status'] != '一致' for r in check_tree(nodes, amounts, kind)['results'])
+    return sum(r['status'] not in MATCHED for r in check_tree(nodes, amounts, kind)['results'])
 
 
 def problems(table, sources: dict, kind: str) -> int:
@@ -103,7 +103,7 @@ def related_cells(result, kind: str) -> set[tuple[str, str]]:
         children.setdefault((n['parent_node_key'], n['axis_header']), []).append(n['node_key'])
     selected = set()
     for comparison in check_tree(result.tables.nodes, result.tables.amounts, kind)['results']:
-        if comparison['status'] == '一致':
+        if comparison['status'] in MATCHED:
             continue
         pending, descendants = [comparison['parent_node_key']], set()
         while pending:
@@ -234,7 +234,7 @@ def recheck(document: dict, conversion: dict, pdf: Path, model: str = MODEL, lim
         temporary.replace(cache_path)
     kept, current = [], before
     identity = lambda r: (r['parent_node_key'], r['axis_header'], r['header_path'], r['unit_text'])
-    matched = lambda t: {identity(r) for r in check_tree(t.nodes, t.amounts, kind)['results'] if r['status'] == '一致'}
+    matched = lambda t: {identity(r) for r in check_tree(t.nodes, t.amounts, kind)['results'] if r['status'] in MATCHED}
     batches = [[p for p in proposals if p['id'] in local_rules],
                [p for p in proposals if p['id'] in digitless_rules - local_rules],
                [p for p in proposals if p['id'] not in digitless_rules | local_rules]]

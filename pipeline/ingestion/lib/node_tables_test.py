@@ -57,6 +57,15 @@ class NodeTablesTests(unittest.TestCase):
         self.assertEqual(len(children),2)
         self.assertTrue(check_tree(migrated.nodes,migrated.amounts)['passed'])
 
+    def test_children_in_thousand_yen_match_a_yen_parent_within_their_rounding(self):
+        for parent, status in (('2,875,364,255', '一致（子の単位で丸め）'), ('2,875,365,000', '一致（子の単位で丸め）'), ('2,875,365,001', '不一致')):
+            nodes = [node('p'), node('a', 'p', '説明'), node('b', 'p', '説明')]
+            amounts = [amount('p', parent), amount('a', '1,000,000', '説明', '千円'),
+                       amount('b', '1,875,364', '説明', '千円')]
+            result = check_tree(nodes, amounts)
+            self.assertEqual([r['status'] for r in result['results']], [status])
+            self.assertEqual(result['passed'], status != '不一致')
+
     def test_successive_explanation_axes_continue_the_branch_after_independent_setsu(self):
         contexts = [context('款',['科目','款']), context('節',['節']),
                     context('事業',['事業','事業']), context('内訳',['内訳','内訳'])]

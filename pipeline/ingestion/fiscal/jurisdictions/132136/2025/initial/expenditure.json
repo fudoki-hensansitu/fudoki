@@ -305,7 +305,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "shape",
@@ -320,41 +323,7 @@
             "partial_headings": true,
             "unnumbered_abolished_names": true
           }
-        },
-        "name_corrections": [
-          {
-            "id": "p141-setsu-13",
-            "page": 141,
-            "code": "13",
-            "observed_name": "使用料及び",
-            "corrected_name": "使用料及び賃借料",
-            "reason": "原典の画像で、頁141の末尾の節「13 使用料及び」は名前が次の頁へ続き、頁142の先頭に「賃借料」と印字されている。続きが頁142の最初の節「18 負担金補助及び交付金」の名前の頭に付いて読まれた。"
-          },
-          {
-            "id": "p142-setsu-18",
-            "page": 142,
-            "code": "18",
-            "observed_name": "賃借料負担金補助及び交付金",
-            "corrected_name": "負担金補助及び交付金",
-            "reason": "原典の画像で、頁141の末尾の節「13 使用料及び」は名前が次の頁へ続き、頁142の先頭に「賃借料」と印字されている。続きが頁142の最初の節「18 負担金補助及び交付金」の名前の頭に付いて読まれた。"
-          },
-          {
-            "id": "p60-setsu-18",
-            "page": 60,
-            "code": "18",
-            "observed_name": "負担金補助",
-            "corrected_name": "負担金補助及び交付金",
-            "reason": "原典の画像で、頁60の末尾の節「18 負担金補助」は名前が次の頁へ続き、頁61の先頭に「及び交付金」と印字されている。続きが頁61の最初の節「26 公課費」の名前の頭に付いて読まれた。"
-          },
-          {
-            "id": "p61-setsu-26",
-            "page": 61,
-            "code": "26",
-            "observed_name": "及び交付金公課費",
-            "corrected_name": "公課費",
-            "reason": "原典の画像で、頁60の末尾の節「18 負担金補助」は名前が次の頁へ続き、頁61の先頭に「及び交付金」と印字されている。続きが頁61の最初の節「26 公課費」の名前の頭に付いて読まれた。"
-          }
-        ]
+        }
       },
       "expected_tables": [
         {
