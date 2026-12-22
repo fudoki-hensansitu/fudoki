@@ -65,6 +65,12 @@ where p.amount_yen is not null and c.amount_yen <> p.amount_yen
             and d.parent_code is not distinct from p.code and d.parent_name = p.name
             and d.printed_yen = p.amount_yen and d.children_sum_yen = c.amount_yen
     )
+    and not exists (
+        select 1 from {{ source('fiscal_metadata', 'source_inconsistencies') }} d
+        where d.jurisdiction_code = p.jurisdiction_code and d.fiscal_year = p.fiscal_year
+            and d.document_kind = p.document_kind and d.account_name = p.account_name
+            and d.axis = c.axis and d.printed_yen is null and c.amount_yen < p.amount_yen
+    )
 union all
 select p.node_id, 'missing_child_amounts' as failure
 from nodes p

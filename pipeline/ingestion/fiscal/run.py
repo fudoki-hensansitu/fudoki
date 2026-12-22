@@ -423,7 +423,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         inputs = manifest.resolved_inputs(document, conversion, selection)
         text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
         if all(item['format'] == 'pdf' for item in inputs):
-            write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident])
+            write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident],
+                                    source_inconsistencies.declared_for(document, ident))
         try:
             node_tables.check_table_coverage(file, peers[ident], require=text_only,
                                              control_tables=[adopted[ident]],
@@ -559,7 +560,7 @@ def conservation_reading(converter: str, source: dict) -> str:
 TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
 
 
-def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables) -> None:
+def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> None:
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
     if len(inputs) != 1:
         return
@@ -575,7 +576,8 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
             chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
             corrections=[rule for rule in conversion['options'].get('name_corrections', ())
                          if reading == 'text' or 'observation_id' not in rule],
-            headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())])
+            headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())],
+            agreed={kind for entry in declared for kind in entry.get('unread_text', ())})
         result['ocr_pages'] = ocr_pages
         result['reading'] = reading
     except Exception as error:
