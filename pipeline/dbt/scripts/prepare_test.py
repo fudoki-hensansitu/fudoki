@@ -150,8 +150,10 @@ class PrepareTest(unittest.TestCase):
     def test_success_loads_original_and_metadata(self):
         result = self.load()
         self.assertEqual((result['tables'], result['origins'], result['nodes'], result['amounts']), (1, 1, 1, 1))
-        self.assertIn('return(["fixture"])', (self.dbt / 'macros/fiscal_pdf_relations.sql').read_text())
         with duckdb.connect(str(self.warehouse)) as con:
+            nodes, amounts = con.execute('select nodes_path, amounts_path from ingestion.tables').fetchone()
+            self.assertEqual(con.execute('select count(*) from read_parquet(?)', [nodes]).fetchone(), (1,))
+            self.assertEqual(con.execute('select count(*) from read_parquet(?)', [amounts]).fetchone(), (1,))
             self.assertEqual(con.execute('select title,sha256 from ingestion.origin').fetchone(), ('original', 'a' * 64))
             self.assertEqual(con.execute('select account_name from ingestion.tables').fetchone(), ('一般会計',))
             registry = json.loads(prepare.JURISDICTIONS.read_text())['jurisdictions']

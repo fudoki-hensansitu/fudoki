@@ -1,4 +1,4 @@
-"""変わったところだけを marts に build して、D1 へ差分で写す（serving:sync の入口。CI の sync-d1.yml もこれを呼ぶ）。
+"""変わったところだけを marts に build して、D1 へ差分で写す。build と配信の入口はこれ1本（手元も CI も）。
 
     bun run --cwd pipeline publish -- --database-id <uuid> [--since <commit>] [--dry-run]
     ... --dry-run（D1 を指定しない）             # build して、D1 を読まずに表ごとの行数だけ出す（PR の check）
@@ -6,6 +6,7 @@
     ... --jurisdiction 131016 [...]        # その自治体を指定して流す
     ... --local                            # ローカルの D1 に写す
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
+    ... --queria                           # build の後に Queria 用の作業用カタログへ書き出す
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
 - 取り込みの宣言（評価シートの読み方を含む）・出典の選定・自治体の列（1列目の jurisdiction_code か applies_to）を持つ seed の行・
@@ -18,12 +19,13 @@
 - 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
 - marts の入力が変わっていない（web・docs だけ、文書・テストだけなど） → 何もしない
 自治体に絞れると分かるもの以外は全件に倒す（同期は D1 との差分しか書かないので、広く流しても書き込みは増えない）。
-自治体で絞った build は生成 macro `fiscal_*_relations.sql` を書き換えるので、終わったら元に戻す。
+全件の build は CI だけで流す。CI の外では `--jurisdiction` を付けるか、差分が自治体に絞れるときだけ build する。
 """
 import argparse
 import csv
 import importlib.util
 import json
+import os
 import re
 import subprocess
 from collections.abc import Callable
@@ -44,7 +46,6 @@ IGNORED = (
     re.compile(r'(^|/)[^/]*_test\.py$'),
     re.compile(r'\.test\.ts$'),
     re.compile(r'\.digit-recheck\.jsonl$'),
-    re.compile(r'^pipeline/dbt/macros/fiscal_(csv|pdf)_relations\.sql$'),
     re.compile(r'^pipeline/.+\.ts$'),
     re.compile(r'^pipeline/package\.json$'),
 )
@@ -178,9 +179,6 @@ def declared_fiscal(codes: list[str]) -> list[str]:
     return sorted({e['meta']['jurisdiction'] for e in fiscal_inputs.collect()} & set(codes))
 
 
-RELATIONS = ('pipeline/dbt/macros/fiscal_csv_relations.sql', 'pipeline/dbt/macros/fiscal_pdf_relations.sql')
-
-
 def run(*command: str) -> None:
     print('$', ' '.join(command), flush=True)
     subprocess.run(command, cwd=ROOT / 'pipeline', check=True)
@@ -199,6 +197,7 @@ def main() -> None:
                         help='D1 に書かない（build はする）。D1 を指定すれば D1 を読んで書く予定の行数を出し、指定しなければ D1 を読まない')
     parser.add_argument('--snapshot', help='前回の同期の写し（serving.sync_d1 の --snapshot）')
     parser.add_argument('--verify-all', action='store_true', help='写しがあっても D1 を全行読んで比べる')
+    parser.add_argument('--queria', action='store_true', help='build の後に Queria 用の marts を作業用カタログへ書き出す')
     args = parser.parse_args()
     if not (args.database_id or args.local or args.dry_run):
         parser.error('--database-id か --local が要る（--dry-run なら省略できる）')
@@ -218,17 +217,16 @@ def main() -> None:
         return
     if found['mode'] == 'none':
         return
+    if found['mode'] == 'full' and os.environ.get('CI') != 'true':
+        raise SystemExit('全件の build は CI だけで流す（手元ではメモリが足りない）。手元では --jurisdiction <自治体コード> を付ける')
     scoped = [a for code in found['jurisdictions'] for a in ('--jurisdiction', code)] if found['mode'] == 'jurisdictions' else []
-    dirty = bool(git('status', '--porcelain', '--', *RELATIONS).strip())
-    try:
-        run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote', *scoped)
-        run('uv', 'run', 'python', '-m', 'serving.sync_d1',
-            *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
-            *scoped, *(['--dry-run'] if args.dry_run else []),
-            *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
-    finally:
-        if scoped and not dirty:
-            git('checkout', '--', *RELATIONS)
+    run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote', *scoped)
+    run('uv', 'run', 'python', '-m', 'serving.sync_d1',
+        *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
+        *scoped, *(['--dry-run'] if args.dry_run else []),
+        *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
+    if args.queria:
+        run('uv', 'run', 'python', '-m', 'serving.queria', *scoped)
 
 
 if __name__ == '__main__':

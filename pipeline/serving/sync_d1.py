@@ -1,7 +1,7 @@
 """warehouse の提供用データ（marts）の表を、同名・同列のまま D1 に写す。
 
-    bun run --cwd pipeline serving:sync -- --database-id <uuid> [--dry-run]
-    bun run --cwd pipeline serving:sync -- --local [--persist-to <dir>] [--dry-run]
+    uv run python -m serving.sync_d1 --database-id <uuid> [--dry-run]   # ふだんは publish から呼ぶ
+    uv run python -m serving.sync_d1 --local [--persist-to <dir>] [--dry-run]
     ... --jurisdiction 131202 [--jurisdiction ...]   # その自治体の行だけを差分で書く（他の自治体の行には触れない）
     ... --table source_page_text [--table ...]       # その表だけを同期する（ほかの表には触れない）
 

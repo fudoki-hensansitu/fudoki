@@ -4,8 +4,8 @@
 `fdl checkout` で作った作業用カタログに表を書き、作業ディレクトリに `dataset.yml`・`tables/<スキーマ>.<テーブル>.table.yml`・`README.md` を書く。
 宣言の説明・主キー・キーは marts の `_models.yml` から引く。公開（`queria validate` → `uvx --from fdl-cli fdl commit` → `fdl push`）は手で流す。手順は .agents/skills/pipeline/references/queria.md。
 
-    bun run --cwd pipeline serving:queria                          # 全自治体
-    bun run --cwd pipeline serving:queria -- --jurisdiction 131091  # 試しに一部の自治体だけ
+    bun run --cwd pipeline publish -- --dry-run --queria                          # build と書き出し（全自治体は CI だけ）
+    bun run --cwd pipeline publish -- --dry-run --queria --jurisdiction 131091  # 試しに一部の自治体だけ
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def write_tables(working: Path, codes: list[str], specs: list[dict], warehouse: 
             "select column_name from information_schema.columns where table_catalog = 'w' and table_schema = 'main' "
             'and table_name = ? order by ordinal_position', [model]).fetchall()]
         if not columns:
-            raise SystemExit(f'warehouse に {model} が無い（dbt:build を先に流す）')
+            raise SystemExit(f'warehouse に {model} が無い（publish で build を先に流す）')
         declared = [c['name'] for c in spec.get('columns', [])]
         if columns != declared:
             raise SystemExit(f'{model}: warehouse の列と _models.yml の列が食い違う\n  {columns}\n  {declared}')

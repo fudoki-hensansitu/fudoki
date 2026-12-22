@@ -1,5 +1,6 @@
-{% set relations = fiscal_csv_layout_relations('named', 'revenue') %}
-{% for item in relations %}{% set relation = item['relation'] %}
+{% set csv_tables = source('fiscal_metadata', 'csv_tables') %}
+{% set relations = fiscal_csv_inputs('named', 'revenue') %}
+{% for item in relations %}
 select t.source_table_key,
     {{ trim_cell('"会計名称"') }} as account_name,
     {{ trim_cell('"款"') }} as kan_code, {{ trim_cell('"款名称"') }} as kan_name,
@@ -7,12 +8,12 @@ select t.source_table_key,
     {{ trim_cell('"目"') }} as moku_code, {{ trim_cell('"目名称"') }} as moku_name,
     {{ trim_cell('"節"') }} as setsu_code, {{ trim_cell('"節名称"') }} as setsu_name,
     {{ trim_cell('"細節"') }} as saisetsu_code, {{ trim_cell('"細節名称"') }} as saisetsu_name,
-    "{{ item['amount_column'] }}" as amount_text, {{ staging_amount('"' ~ item['amount_column'] ~ '"') }} as amount,
+    "{{ item[2] }}" as amount_text, {{ staging_amount('"' ~ item[2] ~ '"') }} as amount,
     source_line_start::integer as source_line_start,
     source_line_end::integer as source_line_end
-from {{ ingestion_table(relation) }}
-cross join {{ source('fiscal_metadata', 'csv_tables') }} t
-where t.relation_prefix = '{{ relation }}'
+from read_parquet('{{ item[1] }}')
+cross join {{ csv_tables }} t
+where t.relation_prefix = '{{ item[0] }}'
 {% if not loop.last %}union all{% endif %}
 {% endfor %}
 {% if not relations %}
