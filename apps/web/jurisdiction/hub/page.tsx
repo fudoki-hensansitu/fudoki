@@ -11,17 +11,14 @@ import { Link } from '../../nav/link'
 import type { AskHandle, PresetAnswer } from '../ask-dock'
 import { AssistantPanel } from '../assistant-panel'
 import { useDock } from '../dock'
-import { MyTownBadge } from '../my-town-badge'
 import type { Question, QuestionFeed } from '../questions/types'
 import { appPageYears, FINANCE_SLUG, formatPeople, hasDocument, TAB_SLUGS, type PageData } from '../types'
-import { useTown } from '../app/town'
 
 export type HubProps = { data: PageData; questions?: QuestionFeed; sitekey: string }
 
 type Door = { key: string; label: string; sub: string; icon: Icon; href: string }
 
 export function HubScreen({ data, questions, sitekey }: HubProps) {
-  useTown(data)
   const ask = React.useRef<AskHandle>(null)
   const years = React.useMemo(() => appPageYears(data), [data])
   const latestOf = (doc: 'initial' | 'settlement') => years.find((y) => hasDocument(data, y, doc))
@@ -54,11 +51,8 @@ export function HubScreen({ data, questions, sitekey }: HubProps) {
     <div id="j-app" className="@container">
       <div className="mx-auto max-w-[1120px] px-4 pb-48">
         <section className="flex min-h-[50svh] flex-col items-center justify-center gap-6 py-10 text-center">
-          <div className="relative">
-            <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
-              {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
-            </div>
-            <div className="absolute bottom-0 left-1/2 w-max -translate-x-1/2 translate-y-1/2"><MyTownBadge code={data.code} /></div>
+          <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
+            {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
           </div>
           <div className="flex flex-col items-center gap-2">
             <Title size="h1" as="h1">{data.name}</Title>

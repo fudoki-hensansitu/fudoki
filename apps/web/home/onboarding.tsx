@@ -31,7 +31,7 @@ export function AskTown({ townListLoaded, onPick }: { townListLoaded: boolean; o
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-              <TownPicker onPick={onPick} placeholder="住んでいるまちの名前（例：品川区）" />
+              <TownPicker onPick={onPick} placeholder="まちの名前（例：品川区）" />
             </div>
             <button
               type="button"
@@ -122,13 +122,12 @@ const KNOWS = [
   { icon: WalletIcon, text: '何にいくら使うか' },
 ] as const
 
-export function Intro({ mode }: { mode: 'full' | 'hidden' }) {
+export function Intro() {
   const title = '役所の分厚い資料、読んでおきました。'
-  const shown = mode !== 'hidden'
   return (
-    <header className={shown ? 'ob-rise mb-7 sm:mb-8' : 'sr-only'}>
+    <header className="ob-rise mb-7 sm:mb-8">
       <div className="flex items-center gap-3 sm:gap-4">
-        {shown ? <Mark className="size-9 shrink-0 text-primary sm:size-11" /> : null}
+        <Mark className="size-9 shrink-0 text-primary sm:size-11" />
         <Title size="h1">{title}</Title>
       </div>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
