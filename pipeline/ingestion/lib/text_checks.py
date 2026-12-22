@@ -13,7 +13,9 @@ SYMBOLS = frozenset('〇○◎●◯・･…‥.．,，、。:：;；()（）[]
 TOP_MARGIN = .1
 BOTTOM_MARGIN = .08
 PAGE_NUMBER = re.compile(r'^[-‐－―(（]*[0-9]+[-‐－―)）]*(?:[-‐－―][0-9]+[-‐－―]*)?頁?$')
-FRAME_WORDS = re.compile(r'単位|予算|決算|明細書|説明書|会計|附属書|ページ|頁')
+FRAME_WORDS = re.compile(r'単位|予算|決算|明細書|説明書|会計|附属書|ページ|頁|歳出|歳入')
+QUANTITY = re.compile(r'.*[0-9][0-9,]*(?:人|名)|.*×.*')
+LEVEL_MARKS = frozenset('第款項目節')
 HEADING_WORDS = (
     '本年度予算額', '前年度予算額', '当初予算額', '補正予算額', '予算現額', '支出済額', '収入済額', '調定額', '不用額',
     '予算額', '決算額', '比較', '増減', '財源内訳', '特定財源', '一般財源', '国庫支出金', '都支出金', '道支出金',
@@ -83,7 +85,26 @@ def _region_kind(char: Char, regions: list[dict]) -> str | None:
 def _residue(text: str, words) -> str:
     for word in words:
         text = text.replace(word, '')
-    return ''.join(c for c in text if c not in SYMBOLS)
+    return ''.join(c for c in text if c not in SYMBOLS and c not in LEVEL_MARKS)
+
+
+def _claim(candidates: list[Char], text: str, claimed: set) -> int:
+    printed = ''.join(c.char for c in candidates)
+    matched = 0
+    for block in SequenceMatcher(None, printed, text, autojunk=False).get_matching_blocks():
+        claimed.update(candidates[block.a:block.a + block.size])
+        matched += block.size
+    return matched
+
+
+def _columns(chars: list[Char]) -> list[list[Char]]:
+    columns: list[list[Char]] = []
+    for char in sorted(chars, key=lambda c: (c.x, c.y)):
+        if columns and abs(columns[-1][0].x - char.x) <= max(char.height, 4.) * .6:
+            columns[-1].append(char)
+        else:
+            columns.append([char])
+    return [sorted(column, key=lambda c: c.y) for column in columns]
 
 
 def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_sizes: dict[int, tuple[float, float]],
@@ -97,39 +118,35 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     invented_examples = []
     corrected = {(rule.get('page'), normalized(rule.get('corrected_name'))): normalized(rule.get('observed_name'))
                  for rule in corrections if rule.get('corrected_name') is not None}
-    for amount in amounts:
-        if amount.get('physical_page') is None or amount.get('x0') is None:
-            continue
-        box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
-        claimed.update(c for c in by_page[amount['physical_page']] if _inside(c, box))
-    placed = [n for n in nodes if n.get('physical_page') is not None and n.get('x0') is not None]
+    placed = [n for n in nodes if n.get('physical_page') in by_page and n.get('x0') is not None]
+    amounts = [a for a in amounts if a.get('physical_page') in by_page and a.get('x0') is not None]
     for node in sorted(placed, key=lambda n: (n['physical_page'], n['y0'], n['x0'])):
         page = node['physical_page']
         name = normalized(node.get('name_text'))
         name = corrected.get((page, name), name)
-        label = normalized(node.get('code_text')) + name
-        if not label:
+        code = normalized(node.get('code_text'))
+        if not code and not name:
             continue
         box = (node['x0'], node['y0'], node['x1'], node['y1'])
         candidates = _reading_order([c for c in by_page[page] if _inside(c, box) and c not in claimed])
-        printed = ''.join(c.char for c in candidates)
-        matched = 0
-        for block in SequenceMatcher(None, printed, label, autojunk=False).get_matching_blocks():
-            claimed.update(candidates[block.a:block.a + block.size])
-            matched += block.size
-        if matched < len(label):
-            invented[page] += len(label) - matched
+        missing = 0
+        for part in (code, name):
+            if part:
+                missing += len(part) - _claim([c for c in candidates if c not in claimed], part, claimed)
+        if missing:
+            invented[page] += missing
             if len(invented_examples) < limit:
-                invented_examples.append({'page': page, 'y': round(node['y0'], 1), 'output': label, 'printed': printed})
+                invented_examples.append({'page': page, 'y': round(node['y0'], 1), 'output': code + name,
+                                          'printed': ''.join(c.char for c in candidates)})
         department = normalized(node.get('department_text'))
         if department:
             near = [c for c in by_page[page] if c not in claimed and node['y0'] - 40 <= c.y <= node['y1'] + 40]
             found = False
-            for line in _lines(near):
-                text = ''.join(c.char for c in line)
+            for run in [*_lines(near), *_columns(near)]:
+                text = ''.join(c.char for c in run)
                 at = text.find(department)
                 if at >= 0:
-                    claimed.update(line[at:at + len(department)])
+                    claimed.update(run[at:at + len(department)])
                     found = True
                     break
             if not found:
@@ -137,17 +154,29 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 if len(invented_examples) < limit:
                     invented_examples.append({'page': page, 'y': round(node['y0'], 1), 'output': department,
                                               'printed': None, 'field': 'department'})
-    labels_before = defaultdict(set)
-    first_row = {}
-    for node in placed:
-        label = normalized(node.get('code_text')) + normalized(node.get('name_text'))
-        for later in by_page:
-            if later > node['physical_page']:
-                labels_before[later].update(x for x in (label, normalized(node.get('name_text'))) if x)
-        first_row[node['physical_page']] = min(first_row.get(node['physical_page'], node['y0']), node['y0'])
     for amount in amounts:
-        if amount.get('physical_page') is not None and amount.get('y0') is not None:
-            first_row[amount['physical_page']] = min(first_row.get(amount['physical_page'], amount['y0']), amount['y0'])
+        box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
+        claimed.update(c for c in by_page[amount['physical_page']] if _inside(c, box))
+    first_row, last_row = {}, {}
+    for item in [*placed, *amounts]:
+        page = item['physical_page']
+        first_row[page] = min(first_row.get(page, item['y0']), item['y0'])
+        last_row[page] = max(last_row.get(page, item['y1']), item['y1'])
+    labels_on = defaultdict(set)
+    for node in placed:
+        name = normalized(node.get('name_text'))
+        labels_on[node['physical_page']].update(x for x in (normalized(node.get('code_text')) + name, name) if x)
+    labels_before, seen = {}, set()
+    for page in sorted(by_page):
+        labels_before[page] = sorted(seen, key=len, reverse=True)
+        seen |= labels_on[page]
+    loose_lines = {page: _lines([c for c in by_page[page] if c not in claimed]) for page in by_page}
+    outside = Counter()
+    for page, lines in loose_lines.items():
+        for line in lines:
+            y = line[0].y
+            if (page in first_row and y < first_row[page] - 1) or (page in last_row and y > last_row[page] + 1):
+                outside[(round(y / 4), ''.join(c.char for c in line))] += 1
     heading_words = sorted({normalized(part) for text in [*HEADING_WORDS, *headings] for part in re.split('[／/]', text)
                             if normalized(part)}, key=len, reverse=True)
     pages = {}
@@ -155,29 +184,35 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     rules = Counter()
     for page in sorted(by_page):
         width, height = page_sizes.get(page, (0., 0.))
-        counts = {'dropped': 0, 'invented': invented[page], 'by_kind': Counter()}
-        loose = [c for c in by_page[page] if c not in claimed]
-        for line in _lines(loose):
+        counts = {'dropped': 0, 'by_kind': Counter()}
+        for line in loose_lines[page]:
             text = ''.join(c.char for c in line)
             y = line[0].y
-            if height and (y < height * TOP_MARGIN or y > height * (1 - BOTTOM_MARGIN)) and (
-                    PAGE_NUMBER.fullmatch(text) or FRAME_WORDS.search(text)):
+            margin = height and (y < height * TOP_MARGIN or y > height * (1 - BOTTOM_MARGIN))
+            if margin and (PAGE_NUMBER.fullmatch(text) or FRAME_WORDS.search(text)
+                           or not ''.join(c for c in text if not c.isdigit() and c not in SYMBOLS)):
                 rules['頁の枠'] += len(line)
                 continue
             above = page in first_row and y < first_row[page] - 1
+            below = page in last_row and y > last_row[page] + 1
+            if (above or below) and outside[(round(y / 4), text)] >= 3:
+                rules['頁の枠'] += len(line)
+                continue
             if above and not _residue(text, heading_words):
                 rules['欄の見出し'] += len(line)
                 continue
-            earlier = sorted(labels_before.get(page, ()), key=len, reverse=True)
-            if above and earlier and not _residue(text, earlier):
+            if above and labels_before[page] and not _residue(text, labels_before[page]):
                 rules['反復見出し'] += len(line)
+                continue
+            if QUANTITY.fullmatch(text):
+                counts['by_kind']['数量表'] += len(line)
                 continue
             kept = []
             for char in line:
                 kind = _region_kind(char, regions)
                 if kind in AGREED_KINDS:
                     counts['by_kind'][kind] += 1
-                elif char.char in SYMBOLS:
+                elif char.char in SYMBOLS or char.char in LEVEL_MARKS:
                     rules['記号'] += 1
                 else:
                     kept.append((char, kind))
@@ -186,7 +221,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 if len(dropped_examples) < limit:
                     dropped_examples.append({'page': page, 'y': round(y, 1), 'text': ''.join(c.char for c, _ in kept),
                                              'kinds': sorted({k for _, k in kept if k})})
-        pages[page] = {'dropped': counts['dropped'], 'invented': counts['invented'], 'by_kind': dict(counts['by_kind'])}
+        pages[page] = {'dropped': counts['dropped'], 'invented': invented[page], 'by_kind': dict(counts['by_kind'])}
     totals = {'chars': len(chars), 'dropped': sum(p['dropped'] for p in pages.values()),
               'invented': sum(p['invented'] for p in pages.values()),
               'by_kind': dict(sum((Counter(p['by_kind']) for p in pages.values()), Counter())), 'rules': dict(rules)}
@@ -204,12 +239,14 @@ def printed_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tu
     from ingestion.generic.workflow import effective_settings
     with building(options.get('workflow')):
         pages = scope_pages(source, options['account'], options.get('pages'))
-        layout = effective_settings(source, options, text_pdf=True) or {}
+        workflow = options.get('workflow') or {}
+        layout = effective_settings(source, options if 'reading' not in workflow else
+                                    {k: v for k, v in options.items() if k != 'workflow'}, text_pdf=True) or {}
         ocr = mixed.numbers(source, pages)
         text_pages = [p for p in pages if p not in ocr]
         text_layer = layout.get('text_layer') or {}
         character_map = text_layer.get('character_map')
-        repairs = frozenset(layout.get('repairs', ()))
+        repairs = frozenset([*layout.get('repairs', ()), *workflow.get('repairs', ())])
         pdf = Path(source['path'])
         observed = observe(pdf, text_pages, observation_cache(source, text_pages), character_map)
         if text_layer.get('crop_box'):
