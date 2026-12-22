@@ -382,7 +382,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat"
+                "pattern": "flat",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "position",
@@ -1501,7 +1504,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "flat"
+                "pattern": "flat",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "説明": {
                 "pattern": "position",
@@ -2349,6 +2355,14 @@
             "observed_name": ".08旅費",
             "corrected_name": "08 旅費",
             "reason": "原画は節「08 旅費」。OCR が頭のしみを「.」と読み、節の番号として読めなくなった。"
+          },
+          {
+            "id": "p62-setsu-13",
+            "page": 62,
+            "code": "13",
+            "observed_name": "使用料及び",
+            "corrected_name": "使用料及び賃借料",
+            "reason": "頁62の末尾の節「13 使用料及び」は名前が次の頁へ続き、頁64の頭（節「15 原材料費」の上）に「賃借料」と印字されている。"
           }
         ]
       },

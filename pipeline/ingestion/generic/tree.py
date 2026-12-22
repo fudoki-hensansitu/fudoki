@@ -2107,9 +2107,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 previous.heading = True
             elif previous is not None and (tail := quirk((layout or {}).get(group.axis), 'name_tails_over_pages')) is not None:
                 while mine and tail.module.runs_on(previous, mine[0]):
-                    first = mine.pop(0)
-                    previous.name += first.name
-                    previous.lines += first.lines
+                    previous.name += mine.pop(0).name
             if mine:
                 tails[group.axis] = mine[-1]
     for axis, hints in (layout or {}).items():

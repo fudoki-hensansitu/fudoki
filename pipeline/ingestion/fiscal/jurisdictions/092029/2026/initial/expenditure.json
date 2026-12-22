@@ -79,7 +79,10 @@
             },
             "breakdown": {
               "節": {
-                "pattern": "shape"
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               },
               "細節": {
                 "pattern": "indent",

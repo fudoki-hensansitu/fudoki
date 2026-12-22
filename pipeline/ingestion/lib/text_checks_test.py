@@ -107,6 +107,17 @@ class TextConservationTests(unittest.TestCase):
         self.assertEqual(self.counts(chars, [node('使用料及び賃借料', (436, 740, 499, 750))]), (0, 0))
         self.assertEqual(self.counts(chars, [node('使用料及び', (436, 740, 499, 750))]), (3, 0))
 
+    def test_the_rest_of_a_name_in_two_lines_or_one_character_under_its_column_on_the_next_page_is_printed(self):
+        chars = printed(((370, 542, 409, 550), '18負担金補'))
+        chars += printed(((378, 100, 409, 108), '助及び交'), ((378, 111, 393, 119), '付金'), page=2)
+        self.assertEqual(self.counts(chars, [node('負担金補助及び交付金', (370, 542, 409, 550), code='18')]), (0, 0))
+        chars = printed(((451, 782, 466, 791), '8旅')) + printed(((460, 127, 469, 136), '費'), page=2)
+        self.assertEqual(self.counts(chars, [node('旅費', (451, 782, 466, 791), code='8')]), (0, 0))
+        chars = printed(((422, 558, 479, 566), '18負担金、補助')) + printed(((415, 88, 419, 95), '1'), ((436, 88, 472, 95), '及び交付金'), page=2)
+        self.assertEqual(self.counts(chars, [node('負担金、補助及び交付金', (422, 558, 479, 566), code='18')])[1], 0)
+        elsewhere = printed(((451, 782, 466, 791), '8旅')) + printed(((60, 127, 69, 136), '費'), page=2)
+        self.assertEqual(self.counts(elsewhere, [node('旅費', (451, 782, 466, 791), code='8')]), (1, 1))
+
     def test_text_shared_by_two_outputs_is_not_invented(self):
         chars = printed(((291, 417, 354, 426), '共済組合負担金'), ((300, 430, 390, 439), '（翌年度へ繰越明許費'), ((460, 430, 498, 439), '69,000）'))
         nodes = [node('（翌年度へ繰越明許費', (300, 430, 390, 439)), node('共済組合負担金（翌年度へ繰越明許費69,000）', (291, 417, 354, 426))]
