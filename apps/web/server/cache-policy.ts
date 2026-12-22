@@ -9,6 +9,7 @@ const rule = (path: string, fresh: number): CacheRule => ({ path, fresh, stale: 
 
 export const cachePolicy: CacheRule[] = [
   rule('/', HOUR),
+  rule('/fiscal', HOUR),
   ...Object.values(prefectures.slugs).flatMap((slug) => [rule(`/${slug}`, HOUR), rule(`/${slug}/*`, HOUR)]),
   rule('/data/compare-map.json', HOUR),
   rule('/sitemap.xml', HOUR),

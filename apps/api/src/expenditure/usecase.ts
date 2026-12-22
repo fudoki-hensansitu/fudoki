@@ -92,7 +92,7 @@ const getSubjectDescription = 'Return one expenditure subject (款・項・目) 
 
 const listDetailsDescription =
   'List the details of one expenditure (parent = the expenditure name), mostly printed below a 目: projects (breakdown "project"), statutory setsu ("setsu") or other source breakdowns ("other"). Filter subject (a subject name) for the details below one subject; rows are ordered by subject, breakdown, depth and printed number. ' +
-  'Filter subject, breakdown and depth 1 for one way of splitting the subject; details of one breakdown with depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths. Filter parent_detail (a detail name) for the children of one detail.'
+  'Filter subject, breakdown and depth 1 for one way of splitting the subject; details of one breakdown with depth 1 add up to the subject amount (not when the source omits an amount or prints only the main projects of a subject). Never mix breakdowns or depths. Filter parent_detail (a detail name) for the children of one detail.'
 
 const getDetailDescription = 'Return one expenditure detail by name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}), with the subject it sits under, its print location and origin_id.'
 
@@ -110,7 +110,7 @@ const searchDetailsDescription =
   'Filter breakdown "project" with depth 1 to list projects; department holds the responsible division, printed in its own column or line, or at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. ' +
   FILTER_NAMES +
   INPUT_HELP +
-  ' Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount). Never mix breakdowns or depths: project and setsu split the same spending in different ways.'
+  ' Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount or prints only the main projects of a subject). Never mix breakdowns or depths: project and setsu split the same spending in different ways.'
 
 const subjects = (rows: Parameters<typeof toSubject>[0][]) => rows.map(toSubject)
 const details = (rows: Parameters<typeof toDetail>[0][]) => rows.map(toDetail)

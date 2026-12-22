@@ -272,7 +272,8 @@ def _columns(chars: list[Char]) -> list[list[Char]]:
 
 
 def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_sizes: dict[int, tuple[float, float]],
-             regions: list[dict] = (), corrections: list[dict] = (), headings: list[str] = (), limit: int = 40) -> dict:
+             regions: list[dict] = (), corrections: list[dict] = (), headings: list[str] = (), agreed: set[str] = frozenset(),
+             limit: int = 40) -> dict:
     started = time.perf_counter()
     by_page = defaultdict(list)
     for char in chars:
@@ -427,7 +428,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             kept = []
             for char in line:
                 kind = _region_kind(char, regions) or ('財源内訳' if char in funded else None)
-                if kind in AGREED_KINDS:
+                if kind in AGREED_KINDS or kind in agreed:
                     counts['by_kind'][kind] += 1
                 elif char.char in SYMBOLS or char.char in LEVEL_MARKS:
                     rules['記号'] += 1

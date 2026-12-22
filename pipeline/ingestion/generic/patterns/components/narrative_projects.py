@@ -25,9 +25,12 @@ def parse_jigyo_heading(self, words, page):
     if not name_words:
         return None
     return {'番号': number, '名称': self.text_of(name_words),
-            '担当課': self.text_of(dept_words) if dept_words else None,
-            '予算現額': paren[0]['text'], '当年度決算額': decided[0]['text'],
-            '前年度決算額': None, '説明': None,
+            '所属': self.text_of(dept_words) if dept_words else None,
+            **self.amount_cells(['予算現額', '当年度決算額', '前年度決算額'],
+                                {'予算現額': paren[0]['text'], '当年度決算額': decided[0]['text']},
+                                {'予算現額': paren, '当年度決算額': decided}, page),
+            '_words': [(page, w) for w in words],
+            **self.node_x([*([words[0]] if number is not None else []), *name_words]),
             **self.position(page, words)}
 
 
@@ -38,7 +41,7 @@ def parse_jigyo_continuation(self, words):
     others = [w for w in words if w not in prev]
     if any(w['xMin'] < 230 for w in others):
         return None
-    return {'前年': self.squashed(prev),
+    return {'前年': self.squashed(prev), 'words': prev,
             '課': self.text_of([w for w in others if w['xMin'] < self.RIGHT_X]) if others else None,
             'annex': [w for w in others if w['xMin'] >= self.RIGHT_X]}
 

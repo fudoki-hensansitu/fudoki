@@ -65,9 +65,12 @@ UNIT_YEN = {'円': 1, '千円': 1000}
 def declared_factor(con, nodes: str, key: tuple) -> int:
     amounts = nodes.removesuffix('_nodes') + '_amounts'
     *_, axis, page, code, name = key
-    query = (f'select distinct a.unit_text from ingestion.{identifier(nodes)} n join ingestion.{identifier(amounts)} a'
-             ' using (node_key) where n.axis_header = ?')
-    units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [axis, page, name]).fetchall()}
+    joined = f'select distinct a.unit_text from ingestion.{identifier(nodes)} n join ingestion.{identifier(amounts)} a using (node_key)'
+    query = joined + ' where n.axis_header = ?'
+    units = {row[0] for row in con.execute(joined + ' where n.physical_page = ? and n.name_text = ? and n.code_text is not distinct from ?',
+                                           [page, name, code]).fetchall()}
+    if len(units) != 1:
+        units = {row[0] for row in con.execute(query + ' and n.physical_page = ? and n.name_text = ?', [axis, page, name]).fetchall()}
     if not units:
         units = {row[0] for row in con.execute(query, [axis]).fetchall()}
     if len(units) != 1 or next(iter(units)) not in UNIT_YEN:
@@ -239,8 +242,8 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                 source_key = manifest.object_key(document, table['table_id']).removesuffix('.parquet')
                 for entry in declared_for(document, table['table_id']):
                     inconsistencies.append((declared['name'], (target['jurisdiction'], target['fiscal_year'], target['document_kind'],
-                                            table['account'], entry['axis'], entry['page'], entry['parent']['code'],
-                                            entry['parent']['name']), entry['printed'], entry['children_sum']))
+                                            table['account'], entry['axis'], entry.get('page'), entry.get('parent', {}).get('code'),
+                                            entry.get('parent', {}).get('name')), entry.get('printed'), entry.get('children_sum')))
                 tables.append((source_key, declared['name'].removesuffix('_nodes'), target['jurisdiction'],
                                target['fiscal_year'], target['document_kind'], spec['direction'],
                                table['table_id'], table['account'], table.get('division'), origin_id,
@@ -286,8 +289,9 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         con.execute('create or replace table ingestion.source_inconsistencies (jurisdiction_code varchar, fiscal_year integer, document_kind varchar, account_name varchar, axis varchar, page integer, parent_code varchar, parent_name varchar, printed_yen bigint, children_sum_yen bigint)')
         if inconsistencies:
             con.executemany('insert into ingestion.source_inconsistencies values (?,?,?,?,?,?,?,?,?,?)',
-                            [(*key, printed * factor, children * factor) for key, printed, children, factor in
-                             ((key, printed, children, declared_factor(con, nodes, key))
+                            [(*key, *(None if value is None else value * factor for value in (printed, children)))
+                             for key, printed, children, factor in
+                             ((key, printed, children, None if printed is None else declared_factor(con, nodes, key))
                               for nodes, key, printed, children in inconsistencies)])
         con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, format varchar, sha256 varchar)')
         con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?)', list(origins.values()))

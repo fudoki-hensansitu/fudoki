@@ -1,7 +1,7 @@
 import { HTTPException } from 'hono/http-exception'
 import { defer } from 'void'
 import type { Context } from 'hono'
-import { emptyHead, financeHead, pageHead, questionsHead, type Head } from '../../jurisdiction/html'
+import { emptyHead, financeHead, pageHead, townHead, type Head } from '../../jurisdiction/html'
 import { appPageYears, hasDocument, TAB_SLUGS, type Headline, type PageData, type PageFlow, type YearTab } from '../../jurisdiction/types'
 import { DOMAIN_FRAMES, OTHER_FRAME } from '../../jurisdiction/domains'
 import { PREFECTURE_MAPS } from '../../jurisdiction/map.generated'
@@ -19,7 +19,6 @@ import type { MoneyProps } from '../../jurisdiction/money/page'
 import type { ProjectsProps } from '../../jurisdiction/projects/page'
 import { siteKey } from '../../server/site-key'
 import { loadLocalFinance } from '../../server/local-finance'
-import { loadQuestions } from '../../jurisdiction/questions'
 
 export const notFound = () => new Response('Not Found\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
 export const unavailable = () => new Response('風土記の API に繋がりませんでした。少し待ってからもう一度開いてください。\n', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } })
@@ -82,8 +81,7 @@ export async function hubProps(c: Context, path: string): Promise<HubProps | Emp
   const view = await townOf(c, path)
   generalOnly(c)
   if (view.kind !== 'page') return view
-  const questions = appPageYears(view.data).length ? await loadQuestions(view.data.code) : undefined
-  return { data: view.data, ...(questions ? { questions } : {}), sitekey: siteKey(c) }
+  return { data: view.data, sitekey: siteKey(c) }
 }
 
 export async function financeProps(c: Context, path: string): Promise<FinanceProps | EmptyProps> {
@@ -198,7 +196,7 @@ const areasOfFields = (fields: Record<string, number>) =>
     .filter((a) => a.yen > 0)
     .sort((a, b) => Number(a.other) - Number(b.other) || b.yen - a.yen)
 
-export const hubHead = (p: HubProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : questionsHead(p.data))
+export const hubHead = (p: HubProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : townHead(p.data))
 export const financeHeadOf = (p: FinanceProps | EmptyProps): Head => ('kind' in p ? emptyHead(p.entry) : financeHead(p.data))
 
 export function yearHeadOf(p: { data: PageData; year: number; snapshot?: Snapshot }, tab: YearTab): Head {

@@ -896,6 +896,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         left_slack = remainder.module.slack(label) if label and remainder is not None else 3
         wrapped = (previous is not None and code is None and label and not previous.amounts and not marked
                    and not ABOLISHED.fullmatch(label_text)
+                   and not (breaks is not None and breaks.module.apart(previous.lines[-1], label))
                    and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                    and not (beside(label) and any(beside(line) and not beside(line) & beside(label) for line in previous.lines))
                    and label[0].x0 >= previous.lines[0][0].x0 - left_slack
@@ -2460,9 +2461,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:
                     continue
+                suffixed = quirk((layout or {}).get(item.group.axis), 'unit_marked')
                 for header, run in item.amounts:
                     marked = (layout or {}).get(item.group.axis, {}).get('yen_marked') and yen_marked(logical, run)
-                    amounts.append(_amount(item.key, header, run, '円' if marked else logical.unit_of(header)))
+                    amounts.append(_amount(item.key, header, run, '円' if marked else suffixed.value
+                                           if suffixed is not None and suffixed.module.marks(logical, run, suffixed.value)
+                                           else logical.unit_of(header)))
                 for label, run, heading in item.kinds:
                     remarks.append({'kind': 'kind line', 'target': item, 'heading': heading, 'label': label,
                                     'runs': [run], 'unit': logical.unit})

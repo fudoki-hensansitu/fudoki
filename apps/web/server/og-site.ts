@@ -90,3 +90,33 @@ export function siteOgSvg(): string {
     '</svg>'
   )
 }
+
+const HOME_NODES: [string, string][] = [
+  ['議会', '会議録・発言'],
+  ['予算', '当初・補正'],
+  ['決算', '支出済額'],
+  ['事業評価', '指標・方向性'],
+]
+
+export function homeOgSvg(): string {
+  const logo = `<g transform="translate(${LEFT - 4} 72) scale(2.4)" color="${BRAND}">${LOGO_G.replace(/style="fill:var\(--shu, (#[0-9a-f]+)\)"/i, 'fill="$1"')}</g>`
+  const gap = 20
+  const w = (OG_WIDTH - LEFT * 2 - gap * (HOME_NODES.length - 1)) / HOME_NODES.length
+  const nodes = HOME_NODES.map(([name, sub], i) => {
+    const x = LEFT + i * (w + gap)
+    return (
+      `<rect x="${x}" y="448" width="${w}" height="112" rx="16" fill="${PAPER}" stroke="${RULE}" stroke-width="2"/>` +
+      text(name, 28, x + w / 2, 498, TEXT, 'middle') +
+      text(sub, 20, x + w / 2, 534, MUTED, 'middle')
+    )
+  }).join('')
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}" font-family="${OG_FONT}" font-weight="500">` +
+    `<rect width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="${ON_BRAND}"/>` +
+    logo +
+    text('自治体のデータを', 84, LEFT, 280, TEXT) +
+    text('AI に繋ぐ。', 84, LEFT, 388, BRAND) +
+    nodes +
+    '</svg>'
+  )
+}
