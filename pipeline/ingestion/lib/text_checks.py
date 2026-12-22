@@ -14,6 +14,7 @@ TOP_MARGIN = .1
 BOTTOM_MARGIN = .08
 PAGE_NUMBER = re.compile(r'^[-‐－―(（]*[0-9]+[-‐－―)）]*(?:[-‐－―][0-9]+[-‐－―]*)?頁?$')
 FRAME_WORDS = re.compile(r'単位|予算|決算|明細書|説明書|会計|附属書|ページ|頁|歳出|歳入')
+UNIT_CHARS = frozenset('千円')
 QUANTITY = re.compile(r'.*[0-9][0-9,]*(?:人|名)|.*×.*')
 LEVEL_MARKS = frozenset('第款項目節')
 HEADING_WORDS = (
@@ -21,7 +22,9 @@ HEADING_WORDS = (
     '予算額', '決算額', '比較', '増減', '財源内訳', '特定財源', '一般財源', '国庫支出金', '都支出金', '道支出金',
     '府支出金', '県支出金', '地方債', 'その他', '区分', '金額', '説明', '備考', '科目', '名称', '番号', '款', '項', '目',
     '節', '千円', '円', '本年度', '前年度', '繰越', '流用', '充用', '翌年度', '事業', '内容', '摘要', '所属', '課',
-    '支出負担行為額', '未済額', '執行率', '割合', '構成比')
+    '支出負担行為額', '未済額', '執行率', '割合', '構成比', '計上', '当初', '補正', '継続費', '予備費', '支出', '及び',
+    '繰越事業費', '繰越額', '現額', '逓次', '明許', '事故', '一部', '計', '歳出', '歳入', '予算', '流計', '比', '較', '減', '△',
+    '主管', '財源', '主', '管', '事業名', '所属名', '事業説明', '単位')
 
 
 @dataclass(frozen=True)
@@ -82,10 +85,10 @@ def _region_kind(char: Char, regions: list[dict]) -> str | None:
     return None
 
 
-def _residue(text: str, words) -> str:
+def _residue(text: str, words, digits: bool = False) -> str:
     for word in words:
         text = text.replace(word, '')
-    return ''.join(c for c in text if c not in SYMBOLS and c not in LEVEL_MARKS)
+    return ''.join(c for c in text if c not in SYMBOLS and c not in LEVEL_MARKS and not (digits and c.isdigit()))
 
 
 def _claim(candidates: list[Char], text: str, claimed: set) -> int:
@@ -142,12 +145,19 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         if department:
             near = [c for c in by_page[page] if c not in claimed and node['y0'] - 40 <= c.y <= node['y1'] + 40]
             found = False
-            for run in [*_lines(near), *_columns(near)]:
+            lines = _lines(near)
+            runs = [*lines, *_columns(near), *(a + b for a, b in zip(lines, lines[1:])),
+                    *(a + b + c for a, b, c in zip(lines, lines[1:], lines[2:]))]
+            bare = department.replace('・', '')
+            for run in runs:
                 text = ''.join(c.char for c in run)
-                at = text.find(department)
-                if at >= 0:
-                    claimed.update(run[at:at + len(department)])
-                    found = True
+                for wanted in dict.fromkeys((department, bare)):
+                    at = text.find(wanted)
+                    if at >= 0:
+                        claimed.update(run[at:at + len(wanted)])
+                        found = True
+                        break
+                if found:
                     break
             if not found:
                 invented[page] += len(department)
@@ -156,9 +166,14 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                                               'printed': None, 'field': 'department'})
     for amount in amounts:
         box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
-        claimed.update(c for c in by_page[amount['physical_page']] if _inside(c, box))
+        inside = [c for c in by_page[amount['physical_page']] if _inside(c, box)]
+        claimed.update(inside)
+        if inside:
+            step = max(c.height for c in inside)
+            claimed.update(c for c in by_page[amount['physical_page']]
+                           if c.char in UNIT_CHARS and box[2] - 1 <= c.x <= box[2] + 2.5 * step and box[1] - 2 <= c.y <= box[3] + 2)
     first_row, last_row = {}, {}
-    for item in [*placed, *amounts]:
+    for item in amounts:
         page = item['physical_page']
         first_row[page] = min(first_row.get(page, item['y0']), item['y0'])
         last_row[page] = max(last_row.get(page, item['y1']), item['y1'])
@@ -166,17 +181,16 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     for node in placed:
         name = normalized(node.get('name_text'))
         labels_on[node['physical_page']].update(x for x in (normalized(node.get('code_text')) + name, name) if x)
-    labels_before, seen = {}, set()
+    labels_through, seen = {}, set()
     for page in sorted(by_page):
-        labels_before[page] = sorted(seen, key=len, reverse=True)
         seen |= labels_on[page]
+        labels_through[page] = sorted(seen, key=len, reverse=True)
     loose_lines = {page: _lines([c for c in by_page[page] if c not in claimed]) for page in by_page}
-    outside = Counter()
+    repeated = Counter()
     for page, lines in loose_lines.items():
-        for line in lines:
-            y = line[0].y
-            if (page in first_row and y < first_row[page] - 1) or (page in last_row and y > last_row[page] + 1):
-                outside[(round(y / 4), ''.join(c.char for c in line))] += 1
+        for key in {(round(line[0].y / 4), ''.join(c.char for c in line)) for line in lines}:
+            repeated[key] += 1
+    often = max(3, .3 * len(by_page))
     heading_words = sorted({normalized(part) for text in [*HEADING_WORDS, *headings] for part in re.split('[／/]', text)
                             if normalized(part)}, key=len, reverse=True)
     pages = {}
@@ -185,23 +199,25 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     for page in sorted(by_page):
         width, height = page_sizes.get(page, (0., 0.))
         counts = {'dropped': 0, 'by_kind': Counter()}
+        bottom = max((c.y for c in by_page[page]), default=0.)
+        above_lines = [line for line in loose_lines[page] if page in first_row and line[0].y < first_row[page] - 1]
+        block = ''.join(''.join(c.char for c in line) for line in above_lines)
+        heading_block = bool(above_lines) and not _residue(block, [*heading_words, *labels_through[page]], digits=True)
         for line in loose_lines[page]:
             text = ''.join(c.char for c in line)
             y = line[0].y
-            margin = height and (y < height * TOP_MARGIN or y > height * (1 - BOTTOM_MARGIN))
-            if margin and (PAGE_NUMBER.fullmatch(text) or FRAME_WORDS.search(text)
-                           or not ''.join(c for c in text if not c.isdigit() and c not in SYMBOLS)):
-                rules['頁の枠'] += len(line)
-                continue
             above = page in first_row and y < first_row[page] - 1
             below = page in last_row and y > last_row[page] + 1
-            if (above or below) and outside[(round(y / 4), text)] >= 3:
+            margin = (height and y < height * TOP_MARGIN) or y > bottom - height * BOTTOM_MARGIN
+            plain_number = not ''.join(c for c in text if not c.isdigit() and c not in SYMBOLS)
+            if (margin or above or below) and (PAGE_NUMBER.fullmatch(text) or plain_number) \
+                    or margin and FRAME_WORDS.search(text) or repeated[(round(y / 4), text)] >= often:
                 rules['頁の枠'] += len(line)
                 continue
-            if above and not _residue(text, heading_words):
+            if not _residue(text, heading_words) or (above and heading_block):
                 rules['欄の見出し'] += len(line)
                 continue
-            if above and labels_before[page] and not _residue(text, labels_before[page]):
+            if (above or below) and not _residue(text, labels_through[page], digits=True):
                 rules['反復見出し'] += len(line)
                 continue
             if QUANTITY.fullmatch(text):

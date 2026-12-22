@@ -51,10 +51,12 @@ class TextConservationTests(unittest.TestCase):
         self.assertEqual(result['totals']['dropped'], 4)
 
     def test_headings_above_the_first_row_and_reprinted_parents_are_not_dropped(self):
-        chars = printed(((100, 90, 160, 98), '款'), ((300, 90, 360, 98), '本年度予算額'), ((100, 100, 160, 110), '総務費'))
-        chars += printed(((100, 90, 160, 98), '総務費'), ((100, 100, 160, 110), '総務管理費'), page=2)
+        chars = printed(((100, 90, 160, 98), '款'), ((300, 90, 360, 98), '本年度予算額'), ((100, 100, 160, 110), '総務費'),
+                        ((300, 100, 360, 110), '500'))
+        chars += printed(((100, 90, 160, 98), '総務費'), ((100, 100, 160, 110), '総務管理費'), ((300, 100, 360, 110), '500'), page=2)
         nodes = [node('総務費', (100, 100, 160, 110)), node('総務管理費', (100, 100, 160, 110), page=2)]
-        result = conserve(chars, nodes, [], page_sizes=SIZES)
+        amounts = [amount('500', (300, 100, 360, 110)), amount('500', (300, 100, 360, 110), page=2)]
+        result = conserve(chars, nodes, amounts, page_sizes=SIZES)
         self.assertEqual(result['totals']['dropped'], 0)
 
     def test_declared_name_correction_matches_the_printed_form(self):
