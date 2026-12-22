@@ -9,7 +9,7 @@ import time
 import unicodedata
 
 AGREED_KINDS = frozenset({'総括', '数量表', '歳入の説明', '財源内訳'})
-SYMBOLS = frozenset('〇○◎●◯・･…‥.．,，、。:：;；()（）[]［］【】「」『』〔〕<>＜＞-－―—‐_＿|｜/／~〜～*＊※#＃=＝"\'`')
+SYMBOLS = frozenset('〇○◎●◯・･…‥.．,，、。:：;；()（）[]［］【】「」『』〔〕<>＜＞-－―—‐−_＿|｜/／~〜～*＊※#＃=＝"\'`')
 TOP_MARGIN = .1
 BOTTOM_MARGIN = .08
 PAGE_NUMBER = re.compile(r'^[-‐－―(（]*[0-9]+[-‐－―)）]*(?:[-‐－―][0-9]+[-‐－―]*)?頁?$')
@@ -100,6 +100,18 @@ def _claim(candidates: list[Char], text: str, claimed: set) -> int:
     return matched
 
 
+def _contiguous(chars: list[Char], text: str, claimed: set) -> int:
+    lines = _lines(chars)
+    runs = [*lines, *_columns(chars), *(a + b for a, b in zip(lines, lines[1:])),
+            *(a + b + c for a, b, c in zip(lines, lines[1:], lines[2:]))]
+    for run in runs:
+        at = ''.join(c.char for c in run).find(text)
+        if at >= 0:
+            claimed.update(run[at:at + len(text)])
+            return len(text)
+    return 0
+
+
 def _columns(chars: list[Char]) -> list[list[Char]]:
     columns: list[list[Char]] = []
     for char in sorted(chars, key=lambda c: (c.x, c.y)):
@@ -134,8 +146,13 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         candidates = _reading_order([c for c in by_page[page] if _inside(c, box) and c not in claimed])
         missing = 0
         for part in (code, name):
-            if part:
-                missing += len(part) - _claim([c for c in candidates if c not in claimed], part, claimed)
+            if not part:
+                continue
+            found = _claim([c for c in candidates if c not in claimed], part, claimed)
+            if not found:
+                near = [c for c in by_page[page] if c not in claimed and node['y0'] - 60 <= c.y <= node['y1'] + 60]
+                found = _contiguous(near, part, claimed)
+            missing += len(part) - found
         if missing:
             invented[page] += missing
             if len(invented_examples) < limit:
@@ -144,21 +161,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         department = normalized(node.get('department_text'))
         if department:
             near = [c for c in by_page[page] if c not in claimed and node['y0'] - 60 <= c.y <= node['y1'] + 60]
-            found = False
-            lines = _lines(near)
-            runs = [*lines, *_columns(near), *(a + b for a, b in zip(lines, lines[1:])),
-                    *(a + b + c for a, b, c in zip(lines, lines[1:], lines[2:]))]
-            bare = department.replace('・', '')
-            for run in runs:
-                text = ''.join(c.char for c in run)
-                for wanted in dict.fromkeys((department, bare)):
-                    at = text.find(wanted)
-                    if at >= 0:
-                        claimed.update(run[at:at + len(wanted)])
-                        found = True
-                        break
-                if found:
-                    break
+            found = bool(_contiguous(near, department, claimed) or _contiguous(near, department.replace('・', ''), claimed))
             if not found:
                 invented[page] += len(department)
                 if len(invented_examples) < limit:
@@ -210,11 +213,16 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         lines = loose_lines[page]
         reprinted = set()
         for index, line in enumerate(lines):
-            for joined in (lines[index:index + 1], lines[index:index + 2]):
+            for joined in (lines[index:index + 1], lines[index:index + 2], lines[index:index + 3]):
                 text = ''.join(c.char for run in joined for c in run)
                 if subjects and any(name in text for name in subjects) and not _residue(text, subjects, digits=True):
                     reprinted.update(id(run) for run in joined)
                     break
+        for index, line in enumerate(lines):
+            if ''.join(c.char for c in line).isdigit() and any(
+                    id(other) in reprinted and abs(other[0].y - line[0].y) <= 2 * max(line[0].height, 4.)
+                    for other in lines[max(index - 2, 0):index + 3]):
+                reprinted.add(id(line))
         for line in lines:
             text = ''.join(c.char for c in line)
             y = line[0].y
