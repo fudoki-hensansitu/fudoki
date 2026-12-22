@@ -265,7 +265,7 @@ export Home = frame {
   }
 
   connect = frame {
-    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    doc: "「繋ぐときに一度ログインします」は、MCP の認証を公開してから出す。それまではこの一文を省く。MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
     width: 100%,
     layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
     fill: c.colors.background,
@@ -863,11 +863,11 @@ export HomeMobile = frame {
     }
 
     nodes = frame {
-      layout: {stack: {item-gap: 9px}},
+      layout: {stack: {item-gap: 5px}},
       children: [council, budget, settled, review],
 
       council = frame {
-        width: 79px,
+        width: 82px,
         layout: {
           stack: {direction: .column, align-items: .center, item-gap: 4px}
         },
@@ -895,14 +895,14 @@ export HomeMobile = frame {
         sub = text {
           fill: c.colors.muted-foreground,
           contents: "会議録・発言",
-          font-size: 10,
+          font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
         }
       }
 
       budget = frame {
-        width: 79px,
+        width: 82px,
         layout: {
           stack: {direction: .column, align-items: .center, item-gap: 4px}
         },
@@ -930,14 +930,14 @@ export HomeMobile = frame {
         sub = text {
           fill: c.colors.muted-foreground,
           contents: "当初・補正",
-          font-size: 10,
+          font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
         }
       }
 
       settled = frame {
-        width: 79px,
+        width: 82px,
         layout: {
           stack: {direction: .column, align-items: .center, item-gap: 4px}
         },
@@ -965,14 +965,14 @@ export HomeMobile = frame {
         sub = text {
           fill: c.colors.muted-foreground,
           contents: "支出済額",
-          font-size: 10,
+          font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
         }
       }
 
       review = frame {
-        width: 79px,
+        width: 82px,
         layout: {
           stack: {direction: .column, align-items: .center, item-gap: 4px}
         },
@@ -1000,7 +1000,7 @@ export HomeMobile = frame {
         sub = text {
           fill: c.colors.muted-foreground,
           contents: "指標・方向性",
-          font-size: 10,
+          font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
         }
@@ -1021,7 +1021,7 @@ export HomeMobile = frame {
       width: 343px,
       fill: c.colors.foreground,
       contents: "PDF ではなく AI に最適化したデータ",
-      font-size: 24,
+      font-size: 28,
       font-family: "Hiragino Sans",
       font-style: "W6",
       line-height: 1.4,
@@ -1041,7 +1041,7 @@ export HomeMobile = frame {
   }
 
   connect = frame {
-    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    doc: "「繋ぐときに一度ログインします」は、MCP の認証を公開してから出す。それまではこの一文を省く。MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
     width: 100%,
     layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
     fill: c.colors.background,
@@ -1265,7 +1265,7 @@ export KakeiboMobile = frame {
       width: 343px,
       fill: c.colors.foreground,
       contents: "役所の分厚い資料、読んでおきました。",
-      font-size: t.sizes.h2,
+      font-size: t.sizes.h1,
       font-family: "Hiragino Sans",
       font-style: "W6",
       line-height: 1.4

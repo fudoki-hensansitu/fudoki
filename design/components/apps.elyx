@@ -78,7 +78,7 @@ export homeHeaderMobile = frame {
   layout: {stack: {justify-content: .space-between, align-items: .center}},
   fill: c.colors.background,
   border: {color: c.colors.border, sides: .bottom},
-  padding: [0px, 16px],
+  padding: [0px, 4px, 0px, 16px],
   children: [mark, actions],
 
   mark = asset {
@@ -88,11 +88,11 @@ export homeHeaderMobile = frame {
   }
 
   actions = frame {
-    layout: {stack: {align-items: .center, item-gap: 16px}},
+    layout: {stack: {align-items: .center, item-gap: 4px}},
     children: [start, menu],
 
     start = frame {
-      height: 36px,
+      height: 44px,
       layout: {stack: {align-items: .center}},
       fill: c.colors.primary,
       corner-radius: l.lengths.radius-full,
@@ -108,11 +108,18 @@ export homeHeaderMobile = frame {
       }
     }
 
-    menu = asset {
-      width: 20px,
-      height: 20px,
-      fill: c.colors.muted-foreground,
-      contents: listIcon
+    menu = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      children: glyph,
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.colors.muted-foreground,
+        contents: listIcon
+      }
     }
   }
 }
