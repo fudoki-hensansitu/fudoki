@@ -448,8 +448,39 @@ def scanned_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tu
     return chars, {page.number: (page.width, page.height) for page in printed}, sorted(selected)
 
 
-def printed_chars(source: dict, options: dict, read_pages: list[int] | None = None) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
-    if source.get('pdf_type') == 'scan':
+def statement_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
+    import gzip
+    import json
+    from ingestion.fiscal.layouts.settlement_statement.convert import corrected, ocr_boxes
+    from ingestion.lib.pdf_rules import detect
+    pages = [p for first, last in source['scope'][0]['pages'] for p in range(first, last + 1)]
+    chars, sizes = [], {}
+    for ocr in source['ocr']:
+        observation = json.loads(gzip.decompress(Path(ocr['path']).read_bytes()))
+        observation, _, changed = corrected(observation, options.get('name_corrections', ()))
+        for page in observation['pages']:
+            number = page['page_number']
+            if number not in pages:
+                continue
+            rules = detect(source['path'], number)
+            sizes[number] = (rules.width, rules.height)
+            for box in ocr_boxes(observation, page, tuple(rule.position for rule in rules.vertical), changed):
+                for piece in box.parts or (box,):
+                    chars.extend(chars_of(number, (piece.x0, piece.y0, piece.x1, piece.y1), piece.text))
+    return chars, sizes, pages
+
+
+READINGS = ('text', 'ocr', 'statement')
+
+
+def printed_chars(source: dict, options: dict, read_pages: list[int] | None = None,
+                  reading: str | None = None) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
+    reading = reading or ('ocr' if source.get('pdf_type') == 'scan' else 'text')
+    if reading not in READINGS:
+        raise ValueError(f'読み方 {reading} は数えられない')
+    if reading == 'statement':
+        return statement_chars(source, options)
+    if reading == 'ocr':
         return scanned_chars(source, options)
     from ingestion.generic import mixed
     from ingestion.generic.convert import observation_cache, scope_pages
