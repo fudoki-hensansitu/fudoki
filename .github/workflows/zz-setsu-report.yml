@@ -1,0 +1,36 @@
+name: zz-setsu-report
+on:
+  push:
+    branches: [claude/setsu-name-second-line-aaegfa]
+    paths:
+      - .github/workflows/zz-setsu-report.yml
+permissions:
+  contents: read
+  actions: read
+  checks: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/r/report.json
+          NAME: refresh report
+        run: |
+          gh run download 51020703460 -R "$GITHUB_REPOSITORY" -n refresh-report -D "$RUNNER_TEMP/r"
+          python3 - "$REPORT" > "$RUNNER_TEMP/out.txt" <<'PY' || true
+          import json, sys
+          from collections import Counter
+          d = json.load(open(sys.argv[1]))
+          print(Counter(m['status'] for m in d['manifests']), d.get('elapsed_seconds'))
+          for m in d['manifests']:
+              if m['status'] in ('different', 'blocked', 'error'):
+                  print(m['status'], m['manifest'].split('jurisdictions/')[-1], str(m.get('reason', ''))[:160].replace(chr(10), ' '))
+                  for t in m.get('tables', []):
+                      if t.get('status') != 'same':
+                          diff = t.get('diff', {})
+                          print('  ', t['table_id'], t.get('status'), [r.get('field') for r in diff.get('receipt', [])][:4], json.dumps({k: [p.get('rows'), p.get('removed'), p.get('added'), p.get('changed'), Counter(c for e in p.get('examples', {}).get('changed', []) for c in e['columns']), [[v['saved'], v['candidate']] for e in p.get('examples', {}).get('changed', []) for c, v in e['columns'].items() if c == 'name_text'][:3]] for k, p in diff.get('content', {}).items() if not p.get('same', True)}, ensure_ascii=False, default=str)[:400])
+          PY
+          jq -n --arg name "$NAME" --arg sha "$GITHUB_SHA" --rawfile text "$RUNNER_TEMP/out.txt" \
+            '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "r", summary: "-", text: ($text[0:60000])}}' \
+            | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - > /dev/null
