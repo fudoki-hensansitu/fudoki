@@ -2,6 +2,7 @@
 
     bun run --cwd pipeline serving:reid -- --database-id <id> [--dry-run]
     bun run --cwd pipeline serving:reid -- --local [--persist-to <dir>] [--dry-run]
+    bun run --cwd pipeline serving:reid -- --database-id <id> --serving off   # 書き換えの前に API を止める（後で on）
 
 - dbt は ID を uuid5(NAMESPACE, 今までの sha256 の16進) で作る（pipeline/shared/ids.py、dbt/macros/content_id.sql）。
   D1 の SQL には SHA-1 が無いので migration では書けない。表を主キーの順に読み、手元で新しい値を計算して update で書く。
@@ -150,8 +151,13 @@ def main() -> int:
     target.add_argument('--local', action='store_true', help='ローカルの D1（miniflare）に書く')
     parser.add_argument('--persist-to', type=Path, default=LOCAL_PERSIST_TO, help='--local の状態の置き場')
     parser.add_argument('--dry-run', action='store_true', help='書かずに、書き換える行の数だけ出す')
+    parser.add_argument('--serving', choices=['on', 'off'], help='書き換えずに、API の提供（control の serving）を切り替えるだけにする')
     args = parser.parse_args()
     d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to, pause=0)
+    if args.serving:
+        d1.batch([{'sql': f"update control set value = {literal(args.serving)} where key = 'serving'"}])
+        print(f'serving: {serving(d1)}')
+        return 0
     total = reid(d1, args.dry_run)
     print(f'{"書き換える" if args.dry_run else "書き換えた"}行 {total} / cf {d1.calls} 回')
     return 0
