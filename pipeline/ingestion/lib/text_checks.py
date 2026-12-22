@@ -453,9 +453,9 @@ def printed_chars(source: dict, options: dict, read_pages: list[int] | None = No
         return scanned_chars(source, options)
     from ingestion.generic import mixed
     from ingestion.generic.convert import observation_cache, scope_pages
-    from ingestion.generic.observe import Page, cropped, observe
+    from ingestion.generic.observe import cropped, observe
     from ingestion.generic.patterns import building, document_quirk, load as load_pattern
-    from ingestion.generic.repair import Report, apply_dictionary, crop_to_box, drop_invisible, repair
+    from ingestion.generic.repair import Report, crop_to_box, drop_invisible
     from ingestion.generic.runtime import page_titles
     from ingestion.generic.layout_settings import load as load_layout
     from ingestion.generic.workflow import effective_settings
@@ -487,14 +487,6 @@ def printed_chars(source: dict, options: dict, read_pages: list[int] | None = No
         if direction and not (layout.get('header') or {}).get('section'):
             titles = page_titles(observed)
             skipped = {number for number, title in titles.items() if title not in (None, direction)}
-        copies = [Page(page.number, page.width, page.height, list(page.words), list(page.rules)) for page in observed]
-        broken = repair(None, copies, repairs)[1].broken
-        for page in observed:
-            for name in ('delta_minus', 'substituted_glyphs'):
-                if (quirk := document_quirk(name)) is not None:
-                    quirk.module.replace(page)
-            if broken:
-                apply_dictionary(page, report)
     chars = [char for page in observed if page.number not in skipped
              for word in page.words for char in chars_of(page.number, (word.x0, word.y0, word.x1, word.y1), word.text)]
     sizes = {page.number: (page.width, page.height) for page in observed}
