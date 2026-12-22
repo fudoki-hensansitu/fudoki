@@ -2,8 +2,8 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { AmountTip } from '../amount-tip'
 import { NameText, fit, layout, slotsFor, useFlowSeen, wrapName } from '../sankey'
-import { formatShare, type Drill, type RevenueDoc } from '../types'
-import { incomeFlowOf, type IncomeFlowData, type Node, type Tone } from './income-flow-data'
+import { formatShare } from '../types'
+import type { IncomeFlowData, Node, Tone } from './income-flow-data'
 import { Amt } from './amount'
 import { titleVariants } from '@/components/ui/title'
 import { Card, CardContent } from '@/components/ui/card'
@@ -40,7 +40,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
   return width
 }
 
-export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[]; outgoing: Node[]; heads: [string, string, string]; name?: string }) {
+function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[]; outgoing: Node[]; heads: [string, string, string]; name?: string }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const { seen, still } = useFlowSeen(ref, `${heads.join()}:${incoming.reduce((t, n) => t + n.yen, 0)}:${outgoing.reduce((t, n) => t + n.yen, 0)}`)
   const width = useWidth(ref)
@@ -69,7 +69,6 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
   let inOffset = 0
   let outOffset = 0
   const share = (n: Node) => (n.base ? (formatShare(n.yen, n.base) ?? '') : '')
-  const pick = (fn?: () => void) => (fn ? { role: 'button', tabIndex: 0, className: 'cursor-pointer outline-none [&:hover_text[data-name]]:underline [&:focus-visible_rect]:fill-ring', onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn() } } } : {})
   return (
     <div ref={ref} className="relative w-full" style={{ height: total + HEAD }}>
       {width ? (
@@ -99,7 +98,7 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
               const node = ins[i]!
               const h = Math.max(node.height, 2)
               return (
-                <AmountTip key={n.id} name={n.label} yen={n.yen} side="right" render={<g {...pick(n.onClick)} aria-label={n.label} />}>
+                <AmountTip key={n.id} name={n.label} yen={n.yen} side="right" render={<g aria-label={n.label} />}>
                   <rect x={0} y={node.top} width={x0 + BAR} height={node.size} className="fill-transparent" />
                   <rect x={x0} y={node.y} width={BAR} height={h} rx={2} className={BAR_FILL[n.tone]} />
                   <text x={x0 + BAR / 2} y={node.y - 3} textAnchor="middle" className={cn('font-semibold tabular-nums', SHARE_FILL[n.tone])} fontSize={narrow ? 10 : 11}>{share(n)}</text>
@@ -111,7 +110,7 @@ export function MoneyFlow({ incoming, outgoing, heads, name }: { incoming: Node[
               const node = outs[i]!
               const h = Math.max(node.height, 2)
               return (
-                <AmountTip key={n.id} name={n.label} yen={n.yen} side="left" render={<g {...pick(n.onClick)} aria-label={n.label} />}>
+                <AmountTip key={n.id} name={n.label} yen={n.yen} side="left" render={<g aria-label={n.label} />}>
                   <g className="flow-node" style={{ animationDelay: `${650 + Math.min(i * 12, 240)}ms` }}>
                     <rect x={x2} y={node.top} width={width - x2} height={node.size} className="fill-transparent" />
                     <rect x={x2} y={node.y} width={BAR} height={h} rx={2} className={BAR_FILL[n.tone]} />
@@ -162,23 +161,5 @@ export function IncomeFlowBody({ data }: { data: IncomeFlowData }) {
         <MoneyFlow incoming={data.incoming} outgoing={data.outgoing} heads={[data.words[0], '一般会計', data.words[1]]} />
       </div>
     </>
-  )
-}
-
-export function IncomeFlow({ doc, revenue, phase, expTotal, fields, pop, openField }: {
-  doc: RevenueDoc
-  revenue?: Drill[]
-  phase: 'initial' | 'settlement'
-  expTotal: number
-  fields: { id: string; name: string; yen: number }[]
-  pop: number
-  openField: (id: string) => void
-}) {
-  const data = incomeFlowOf({ doc, revenue, phase, expTotal, fields, pop })
-  const outgoing = data.outgoing.map((n) => (n.tone === 'out' ? { ...n, onClick: () => openField(n.id) } : n))
-  return (
-    <section className="mb-8">
-      <IncomeFlowBody data={{ ...data, outgoing }} />
-    </section>
   )
 }

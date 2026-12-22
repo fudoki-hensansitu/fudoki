@@ -1,127 +1,120 @@
 import * as React from 'react'
-import { useNavigation, useRouter } from '@void/react'
-import { ArrowRightIcon, ArrowsSplitIcon, FileDashedIcon, ReceiptIcon, TableIcon, WalletIcon } from '@phosphor-icons/react'
+import { Link as PlainLink, useNavigation, useRouter } from '@void/react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Empty } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Title } from '@/components/ui/title'
+import { toggleVariants } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Link } from '../../nav/link'
+import { cn } from '@/lib/utils'
 import { RequestTown } from '../../nav/request-town'
-import { Flow } from '../flow'
-import { FlowTable, type FlowQuery } from '../flow-table'
+import { FlowTable, openedAt, type Expanded, type Jump } from '../flow-table'
 import { useDock } from '../dock'
-import { appPageYears, hasDocument, reiwa, TAB_LABELS, TAB_SLUGS, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow, type YearTotal } from '../types'
-import { Amt } from '../app/amount'
+import { reiwaFull } from '../html'
+import { appPageYears, hasDocument, reiwa, TAB_LABELS, TAB_SLUGS, yearName, type Drill, type Moku, type MokuBreakdowns, type PageData, type PageFlow } from '../types'
 import { projectLinks } from '../app/api'
-import { yearView, type AccountTotal, type Snapshot, type YearView } from '../app/data'
-import { IncomeFlow } from '../app/income-flow'
-import { MoneyDetail, type MoneyDetailKey } from '../app/money-detail'
+import type { AccountTotal, Snapshot } from '../app/data'
+import { taxPerResident } from '../app/income-flow-data'
+import { MoneyDetail } from '../app/money-detail'
 import { projectHref } from '../app/parts'
 import { FAILED, type Resources } from '../app/resource'
-import { Reload, TownFrame, useMove, useMedia, useTown } from '../app/town'
+import { Reload, TownFrame, useMove, useMedia, useTown, YearMenu } from '../app/town'
 import { forgetList } from '../project/trail'
+import { NarrowFlow, WideFlow } from './flow-chart'
+import { expenditureNodes, revenueNodes, type FlowNode, type FlowSide } from './flow-layout'
+import { TotalSwitch, WideTotals, type Total } from './totals'
 
 type Phase = 'initial' | 'settlement'
 export type MoneyProps = { data: PageData; year: number; phase: Phase; snapshot?: Snapshot; flow?: PageFlow; setsu?: Promise<MokuBreakdowns>; sitekey: string }
 
 const TAB_OF = { initial: 'money', settlement: 'settled' } as const
+const PHASES: Phase[] = ['initial', 'settlement']
+const GENERAL = '一般会計'
+const SEGMENT = 'h-10 rounded-full bg-secondary p-1'
+const SEGMENT_ITEM = 'h-8 rounded-full! text-secondary-foreground'
 
 export function MoneyScreen({ data, year, phase, snapshot, flow, setsu, sitekey }: MoneyProps) {
-  const tab = TAB_OF[phase]
-  const label = TAB_LABELS[tab]
+  const label = TAB_LABELS[TAB_OF[phase]]
   useDock({ name: data.name, code: data.code, sitekey, year, section: label, askLabel: `${label}について質問` })
   const res = useTown(data, snapshot)
-  const router = useRouter()
   const navigation = useNavigation()
   const move = useMove()
   const years = React.useMemo(() => appPageYears(data), [data])
-  const v = React.useMemo(() => (snapshot?.years[year] ? yearView(snapshot) : undefined), [snapshot, year])
   if (!snapshot) return <Reload />
-  const yearHref = (y: number) => `${data.path}/${y}/${TAB_SLUGS[tab]}`
-  const setYear = (y: number) => {
-    if (y !== year) move(yearHref(y))
-  }
+  const hrefOf = (y: number, p = phase) => `${data.path}/${y}/${TAB_SLUGS[TAB_OF[p]]}`
+  const recorded = hasDocument(data, year, phase)
+  const nearby = recorded ? undefined : (phase === 'initial' ? data.initialYears : data.settlementYears).filter((y) => years.includes(y)).toSorted((a, b) => Math.abs(a - year) - Math.abs(b - year) || b - a)[0]
   const pickAccount = (account: string) => {
-    const now = new URLSearchParams(location.search)
-    const q = new URLSearchParams([...now].filter(([k]) => ['flow', 'exp_q', 'rev_q'].includes(k)))
+    const q = new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k === 'exp_q' || k === 'rev_q'))
     if (account !== GENERAL) q.set('account', account)
-    move(yearHref(year) + (q.size ? `?${q}` : ''))
+    move(hrefOf(year) + (q.size ? `?${q}` : ''))
   }
-  const openProject = (id: string) => {
-    forgetList()
-    void router.visit(projectHref(data.path, id))
-  }
-  const openField = (id: string) => void router.visit(`${data.path}/${year}/${TAB_SLUGS.projects}?field=${id}`)
-  const latestOf = (doc: Phase) => years.find((y) => hasDocument(data, y, doc)) ?? year
-  const other = phase === 'initial' ? { doc: 'settlement' as const, icon: ReceiptIcon, title: '決算を見る', sub: '実際に何に使ったか' } : { doc: 'initial' as const, icon: WalletIcon, title: '予算を見る', sub: '何に使う予定か' }
+  const short = reiwa(year).replace(/年度$/, '')
+  const named = yearName(year)
   return (
-    <TownFrame data={data} title={v ? label : undefined} year={{ years, current: year, hrefOf: yearHref }}>
-      {v ? (
-        <div className="pt-6">
-          <MoneyBody key={year} phase={phase} v={v} d={snapshot} res={res} page={data} flow={flow} flowFailed={!flow && navigation.state === 'idle'} pickAccount={pickAccount} setsu={setsu} openField={openField} openProject={openProject} setYear={setYear} yearHref={yearHref} />
-          <div className="pt-10">
-            <Card interactive render={<Link href={`${data.path}/${latestOf(other.doc)}/${TAB_SLUGS[TAB_OF[other.doc]]}`} />}>
-              <CardContent className="flex items-center gap-4">
-                <other.icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
-                <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  <CardTitle as="span">{other.title}</CardTitle>
-                  <span className="text-sm text-muted-foreground">{other.sub}</span>
-                </span>
-                <ArrowRightIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      ) : null}
+    <TownFrame
+      data={data}
+      title={<>{data.name}<span className="sr-only">の{label}</span></>}
+      actions={
+        <>
+          <nav aria-label="予算と決算" className={cn('flex items-center', SEGMENT)}>
+            {PHASES.map((p) => (
+              <PlainLink key={p} href={hrefOf(year, p)} aria-current={p === phase ? 'page' : undefined} className={cn(toggleVariants({ variant: 'pill', size: 'pill' }), p !== phase && 'text-secondary-foreground', 'no-underline md:px-4')}>{TAB_LABELS[TAB_OF[p]]}</PlainLink>
+            ))}
+          </nav>
+          <YearMenu years={years} current={year} onChange={(y) => { if (y !== year) move(hrefOf(y)) }} label={<><span className="md:hidden">{short}</span><span className="max-md:hidden">{named === reiwa(year) ? named : `${named}（${short}）`}</span></>} />
+        </>
+      }
+    >
+      <div className="pt-6">
+        {recorded ? (
+          <MoneyBody key={`${year}-${phase}`} phase={phase} year={year} snapshot={snapshot} res={res} page={data} flow={flow} flowFailed={!flow && navigation.state === 'idle'} pickAccount={pickAccount} setsu={setsu} />
+        ) : (
+          <Empty className="flex-none rounded-2xl border border-solid border-border px-4 py-12">
+            <p className="text-base font-semibold">{reiwaFull(year)}の{label}はまだ収録していません</p>
+            {phase === 'settlement' ? <p className="text-sm text-muted-foreground">決算は年度が終わったあとに公開されます</p> : null}
+            {nearby !== undefined ? (
+              <Button nativeButton={false} render={<PlainLink href={hrefOf(nearby)} />} className="h-11 rounded-full px-5 no-underline">{reiwaFull(nearby)}の{label}を見る</Button>
+            ) : null}
+            <RequestTown className="text-sm text-muted-foreground">{label}の収録をリクエストする</RequestTown>
+          </Empty>
+        )}
+      </div>
     </TownFrame>
   )
 }
 
-const GENERAL = '一般会計'
-
-function AccountCards({ accounts, account, setAccount }: { accounts: AccountTotal[]; account: string; setAccount: (a: string) => void }) {
+function AccountChips({ accounts, account, setAccount }: { accounts: AccountTotal[]; account: string; setAccount: (a: string) => void }) {
   if (accounts.length <= 1) return null
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2" role="radiogroup" aria-label="会計">
-      {accounts.map((x) => (
-        <Card key={x.name} size="sm" interactive render={<button type="button" role="radio" aria-checked={x.name === account} onClick={() => setAccount(x.name)} data-selected={x.name === account || undefined} />} className="min-w-0">
-          <CardContent className="flex flex-col items-start">
-            <span className="max-w-full text-xs text-muted-foreground [overflow-wrap:anywhere]">{x.name}</span>
-            <Amt yen={x.yen} className="text-base text-primary" />
-          </CardContent>
-        </Card>
-      ))}
+    <div className="-m-1 overflow-x-auto p-1 [scrollbar-width:none]">
+      <ToggleGroup aria-label="会計" variant="chip" size="chip" value={[account]} onValueChange={(v) => { if (v[0]) setAccount(v[0] as string) }} className="@4xl:w-full @4xl:flex-wrap">
+        {accounts.map((x) => (
+          <ToggleGroupItem key={x.name} value={x.name} className={cn('max-w-none', x.name !== account && 'border-secondary bg-secondary text-secondary-foreground hover:bg-accent')}>{x.name}</ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </div>
   )
 }
 
-
 const withSetsu = (flow: PageFlow, byMoku: MokuBreakdowns): PageFlow => {
   const moku = (m: Moku): Moku => ({ ...m, setsu: byMoku.setsu[m.id] ?? m.setsu, ...(byMoku.projects[m.id] ? { projects: byMoku.projects[m.id] } : {}) })
-  const drills = (ds: Drill[]) => ds.map((k) => ({ ...k, kou: k.kou.map((o) => ({ ...o, moku: o.moku.map(moku) })) }))
-  return { ...flow, drills: drills(flow.drills), loose: flow.loose.map(moku), ...(flow.revenue ? { revenue: drills(flow.revenue) } : {}) }
+  const drill = <D extends Drill>(k: D): D => ({ ...k, kou: k.kou.map((o) => ({ ...o, moku: o.moku.map(moku) })) })
+  return { ...flow, drills: flow.drills.map(drill), loose: flow.loose.map(moku), revenue: flow.revenue && { ...flow.revenue, drills: flow.revenue.drills.map(drill) } }
 }
 
+type BodyProps = { phase: Phase; year: number; snapshot: Snapshot; res: Resources; page: PageData; flow?: PageFlow; flowFailed: boolean; pickAccount: (account: string) => void; setsu?: Promise<MokuBreakdowns> }
 
-type BodyProps = { phase: Phase; v: YearView; d: Snapshot; res: Resources; page: PageData; flow?: PageFlow; flowFailed: boolean; pickAccount: (account: string) => void; setsu?: Promise<MokuBreakdowns>; openField: (id: string) => void; openProject: (id: string) => void; setYear: (y: number) => void; yearHref: (y: number) => string }
-
-function MoneyBody({ phase, v, d, res, page, flow, flowFailed, pickAccount, setsu: setsuProp, openField, openProject, setYear, yearHref }: BodyProps) {
-  const y = d.years[String(v.year)]
-  const total: YearTotal | undefined = y?.kind === phase ? { year: v.year, yen: y.total, kan: [] } : undefined
-  const recorded = hasDocument(page, v.year, phase)
-  const label = phase === 'initial' ? '当初予算' : '決算'
-  const nearby = recorded ? undefined : (phase === 'initial' ? page.initialYears : page.settlementYears).toSorted((a, b) => Math.abs(a - v.year) - Math.abs(b - v.year) || b - a)[0]
-  const revenueDoc = page.revenue?.find((r) => r.year === v.year && r.kind === phase && r.total > 0)
+function MoneyBody({ phase, year, snapshot, res, page, flow, flowFailed, pickAccount, setsu: setsuProp }: BodyProps) {
+  const router = useRouter()
   const [account, setAccountState] = React.useState(flow?.account ?? GENERAL)
   React.useEffect(() => setAccountState(flow?.account ?? GENERAL), [flow?.account])
   const setAccount = (a: string) => {
     setAccountState(a)
     pickAccount(a)
   }
-  const shown = flow && flow.year === v.year && flow.phase === phase && flow.account === account ? flow : undefined
-  const setsuKey = shown ? `setsu:${d.code}:${shown.year}:${shown.phase}:${shown.account}` : ''
+  const shown = flow && flow.year === year && flow.phase === phase && flow.account === account ? flow : undefined
+  const setsuKey = shown ? `setsu:${snapshot.code}:${shown.year}:${shown.phase}:${shown.account}` : ''
   const [setsu, setSetsu] = React.useState<{ key: string; byMoku: MokuBreakdowns | typeof FAILED }>()
   React.useEffect(() => {
     if (!shown) return
@@ -135,99 +128,131 @@ function MoneyBody({ phase, v, d, res, page, flow, flowFailed, pickAccount, sets
   }, [setsuKey, setsuProp])
   const byMoku = setsu?.key === setsuKey ? setsu.byMoku : undefined
   const current = React.useMemo(() => (shown && byMoku && byMoku !== FAILED ? withSetsu(shown, byMoku) : shown), [shown, byMoku])
-  const drills = current?.drills
-  const flows = current?.drills
-  const allMoku = React.useMemo(() => (current ? [...current.drills.flatMap((k) => k.kou.flatMap((o) => o.moku)), ...current.loose] : []), [current])
-  const [detail, setDetail] = React.useState<MoneyDetailKey>()
-  const wide = useMedia('(min-width: 768px)')
-  const projectLink = React.useMemo(() => ({ href: (id: string) => projectHref(page.path, id), open: openProject, load: (detailIds: string[]) => projectLinks(d.code, v.year, phase, detailIds) }), [page.path, openProject, d.code, v.year, phase])
-  const openFieldDetail = (id: string) => (current?.account === GENERAL ? setDetail({ kind: 'field', id }) : openField(id))
+  const accounts = snapshot.accounts ?? []
+  const generalTotal = snapshot.years[String(year)]?.total ?? 0
+  const total = account === GENERAL ? generalTotal : (accounts.find((x) => x.name === account)?.yen ?? 0)
+  return (
+    <div className="flex flex-col gap-6">
+      <AccountChips accounts={accounts} account={account} setAccount={setAccount} />
+      {current ? (
+        <Breakdown key={account} flow={current} total={total} pop={account === GENERAL ? snapshot.pop : 0} page={page} />
+      ) : flowFailed ? (
+        <div role="alert" className="flex flex-wrap items-center gap-2 py-6 text-sm text-destructive">
+          <p>歳入と歳出を読み込めませんでした。</p>
+          <Button variant="outline" onClick={() => void router.refresh({ preserveState: true, preserveScroll: true })}>もう一度読み込む</Button>
+        </div>
+      ) : (
+        <FlowSkeleton />
+      )}
+      {byMoku === FAILED ? <p className="text-xs text-muted-foreground">目の内訳（節）を読み込めませんでした。少し待ってから開き直してください。</p> : null}
+    </div>
+  )
+}
+
+const QUERY_KEY: Record<FlowSide, string> = { revenue: 'rev_q', expenditure: 'exp_q' }
+const TITLE: Record<FlowSide, string> = { revenue: '歳入', expenditure: '歳出' }
+
+function Breakdown({ flow, total, pop, page }: { flow: PageFlow; total: number; pop: number; page: PageData }) {
   const router = useRouter()
-  const accounts = d.accounts ?? []
-  const special = account === GENERAL || !total ? undefined : accounts.find((x) => x.name === account)
-  const picked: YearTotal | undefined = special ? { year: v.year, yen: special.yen, kan: [] } : total
-  const [view, setView] = React.useState<'sankey' | 'table'>('table')
-  const [flowQuery, setFlowQuery] = React.useState<FlowQuery>({ expenditure: '', revenue: '' })
+  const { revenue } = flow
+  const drills: Record<FlowSide, Drill[]> = { revenue: revenue?.drills ?? [], expenditure: flow.drills }
+  const [side, setSide] = React.useState<FlowSide>('expenditure')
+  const [selected, setSelected] = React.useState<Record<FlowSide, string | undefined>>({ revenue: drills.revenue[0]?.kan.id, expenditure: drills.expenditure[0]?.kan.id })
+  const [expanded, setExpanded] = React.useState<Record<FlowSide, Expanded>>({ revenue: openedAt(drills.revenue[0]), expenditure: openedAt(drills.expenditure[0]) })
+  const [jump, setJump] = React.useState<Jump>()
+  const [setsuId, setSetsuId] = React.useState<string>()
+  const wide = useMedia('(min-width: 768px)')
+
+  const [query, setQuery] = React.useState<Record<FlowSide, string>>({ revenue: '', expenditure: '' })
   const [urlRead, setUrlRead] = React.useState(false)
   React.useEffect(() => {
     const q = new URLSearchParams(location.search)
-    const found = { expenditure: q.get('exp_q') ?? '', revenue: q.get('rev_q') ?? '' }
-    setFlowQuery(found)
-    if (q.get('flow') === 'sankey' && !found.expenditure && !found.revenue) setView('sankey')
+    const found = { revenue: q.get('rev_q') ?? '', expenditure: q.get('exp_q') ?? '' }
+    setQuery(found)
+    if (revenue && found.revenue && !found.expenditure) setSide('revenue')
     setUrlRead(true)
   }, [])
   React.useEffect(() => {
     if (!urlRead) return
     const q = new URLSearchParams(location.search)
-    const set = (k: string, x: string) => (x ? q.set(k, x) : q.delete(k))
-    const table = view === 'table'
-    set('flow', table ? '' : 'sankey')
-    set('exp_q', table ? flowQuery.expenditure.trim() : '')
-    set('rev_q', table ? flowQuery.revenue.trim() : '')
+    for (const s of ['revenue', 'expenditure'] as const) {
+      const term = query[s].trim()
+      if (term) q.set(QUERY_KEY[s], term)
+      else q.delete(QUERY_KEY[s])
+    }
     const next = location.pathname + (q.size ? `?${q}` : '') + location.hash
     if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next)
-  }, [urlRead, view, flowQuery])
+  }, [urlRead, query])
+
+  const revenueSide = React.useMemo(() => revenueNodes(revenue?.drills ?? []), [revenue])
+  const expenditureSide = React.useMemo(() => expenditureNodes(flow.drills, revenue ? revenue.total - total : 0), [flow.drills, revenue, total])
+  const pick = (to: FlowSide, node: FlowNode) => {
+    const id = node.jump ?? node.id
+    setSide(to)
+    setSelected((s) => ({ ...s, [to]: node.id }))
+    setExpanded((e) => ({ ...e, [to]: node.jump ? {} : openedAt(drills[to].find((d) => d.kan.id === id)) }))
+    setQuery((q) => ({ ...q, [to]: '' }))
+    setJump({ id })
+  }
+  const localTax = (revenue?.drills ?? []).reduce((s, d) => s + (d.kan.category === 'local_tax' ? d.kan.yen : 0), 0)
+  const totals: { revenue: Total | null; expenditure: Total } = {
+    revenue: revenue && { yen: revenue.total, per: taxPerResident(revenue.drills, localTax, pop) },
+    expenditure: { yen: total, per: pop ? { label: '1人あたり', yen: total / pop } : null },
+  }
+  const allMoku = React.useMemo(() => [...flow.drills.flatMap((k) => k.kou.flatMap((o) => o.moku)), ...flow.loose], [flow])
+  const openProject = (id: string) => {
+    forgetList()
+    void router.visit(projectHref(page.path, id))
+  }
+  const project = React.useMemo(() => ({ href: (id: string) => projectHref(page.path, id), open: openProject, load: (detailIds: string[]) => projectLinks(page.code, flow.year, flow.phase, detailIds) }), [page.path, page.code, flow.year, flow.phase])
+  const active = selected[side]
+  const chart = { revenue: revenueSide, expenditure: expenditureSide, selected: active ? { side, id: active } : undefined, onPick: pick }
   return (
-    <div className="flex flex-col gap-3">
-      {total && revenueDoc ? <IncomeFlow doc={revenueDoc} revenue={current?.revenue} phase={phase} expTotal={total.yen} fields={v.fields} pop={d.pop} openField={openFieldDetail} /> : null}
-      {total ? (
-        <div className="flex items-center justify-between gap-3">
-          <Title size="h3" as="h2">お金の流れ</Title>
-          <ToggleGroup aria-label="お金の流れの見せ方" value={[view]} onValueChange={(v) => { if (v[0]) setView(v[0] as typeof view) }} spacing={0} className="grid shrink-0 grid-cols-2 rounded-full bg-secondary p-1">
-            <ToggleGroupItem value="table" className="w-full rounded-full! px-3">
-              <TableIcon aria-hidden="true" />テーブル
-            </ToggleGroupItem>
-            <ToggleGroupItem value="sankey" className="w-full rounded-full! px-3">
-              <ArrowsSplitIcon aria-hidden="true" className="-rotate-90" />サンキー
-            </ToggleGroupItem>
+    <>
+      <div className="flex flex-col gap-6 @4xl:hidden">
+        <TotalSwitch {...totals} side={side} onSide={setSide} />
+        <NarrowFlow {...chart} side={side} />
+      </div>
+      <div className="hidden flex-col gap-6 @4xl:flex">
+        <WideTotals {...totals} />
+        <WideFlow {...chart} />
+      </div>
+      <div className={cn('flex items-center justify-between gap-2', revenue && '@4xl:h-10')}>
+        <Title size="h3" as="h2"><span className={revenue ? '@4xl:sr-only' : undefined}>{TITLE[side]}の</span>内訳</Title>
+        {revenue ? (
+          <ToggleGroup aria-label="内訳の向き" value={[side]} onValueChange={(v) => { if (v[0]) setSide(v[0] as FlowSide) }} spacing={0} className={cn('hidden @4xl:flex', SEGMENT)}>
+            {(['revenue', 'expenditure'] as const).map((s) => <ToggleGroupItem key={s} value={s} className={cn(SEGMENT_ITEM, 'px-4!')}>{TITLE[s]}</ToggleGroupItem>)}
           </ToggleGroup>
-        </div>
-      ) : null}
-      {total ? <AccountCards accounts={accounts} account={account} setAccount={setAccount} /> : null}
-      {picked && view === 'table' ? (
-        <FlowTable key={`${v.year}-${phase}-${account}`} flows={flows} revenue={current?.revenue} total={picked.yen} query={flowQuery} onQuery={(k, x) => setFlowQuery((f) => ({ ...f, [k]: x }))} onSetsu={(id) => setDetail({ kind: 'setsuItem', id })} project={projectLink} onRetry={flowFailed && !drills ? () => void router.refresh({ preserveState: true, preserveScroll: true }) : undefined} />
-      ) : picked ? (
-        <Flow key={`${v.year}-${phase}-${account}`} flows={flows} revenue={current?.revenue} total={picked} onSetsu={(id) => setDetail({ kind: 'setsuItem', id })} onRetry={flowFailed && !drills ? () => void router.refresh({ preserveState: true, preserveScroll: true }) : undefined} bare natural className="scroll-mt-16 @4xl:scroll-mt-16" />
-      ) : recorded ? (
-        <FlowSkeleton />
-      ) : (
-        <Empty className="min-h-[320px] border border-border bg-card">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="size-11 rounded-full text-muted-foreground [&_svg:not([class*='size-'])]:size-6">
-              <FileDashedIcon aria-hidden="true" />
-            </EmptyMedia>
-            <EmptyTitle className="text-base">{reiwa(v.year)}の{label}はまだ収録していません</EmptyTitle>
-          </EmptyHeader>
-          <EmptyContent>
-            {nearby !== undefined ? (
-              <Button nativeButton={false} render={<a href={yearHref(nearby)} />} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); setYear(nearby) }} className="rounded-full px-4 no-underline">
-                {reiwa(nearby)}の{label}を見る
-              </Button>
-            ) : null}
-            <RequestTown className="text-sm text-muted-foreground">{label}の収録をリクエストする</RequestTown>
-          </EmptyContent>
-        </Empty>
-      )}
-      {byMoku === FAILED ? <p className="text-xs text-muted-foreground">目の内訳（節）を読み込めませんでした。少し待ってから開き直してください。</p> : null}
-      <MoneyDetail open={detail} onClose={() => setDetail(undefined)} wide={wide} moku={allMoku} fields={v.fields} onProjects={(f) => { setDetail(undefined); openField(f) }} />
-    </div>
+        ) : null}
+      </div>
+      <FlowTable
+        key={side}
+        title={TITLE[side]}
+        drills={drills[side]}
+        total={side === 'revenue' ? (revenue?.total ?? 0) : total}
+        query={query[side]}
+        onQuery={(x) => setQuery((q) => ({ ...q, [side]: x }))}
+        selected={active}
+        expanded={expanded[side]}
+        onExpanded={(x) => setExpanded((e) => ({ ...e, [side]: x }))}
+        jump={jump}
+        onSetsu={side === 'expenditure' ? setSetsuId : undefined}
+        project={side === 'expenditure' ? project : undefined}
+      />
+      <MoneyDetail setsuId={setsuId} onClose={() => setSetsuId(undefined)} wide={wide} moku={allMoku} />
+    </>
   )
 }
 
-
 function FlowSkeleton() {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex h-10 items-center"><Title size="h3" as="h2">お金の流れ</Title></div>
-      <div aria-hidden="true">
-      {[10, 7, 9, 6, 8, 5, 7, 6].map((w, i) => (
-        <div key={i} className="flex items-center gap-4 border-b border-border py-4">
-          <Skeleton className="h-5" style={{ width: `${w}em` }} />
-          <Skeleton className="ml-auto h-5 w-24" />
-          <Skeleton className="hidden h-5 w-12 sm:block" />
-        </div>
-      ))}
+    <div role="status" aria-label="歳入と歳出を読み込んでいます" className="flex flex-col gap-6">
+      <div className="flex justify-between gap-2">
+        <Skeleton className="h-24 w-40 rounded-lg" />
+        <Skeleton className="h-24 w-40 rounded-lg" />
       </div>
+      <Skeleton className="h-[540px] rounded-2xl" />
+      <Skeleton className="h-10 rounded-lg" />
     </div>
   )
 }
