@@ -41,13 +41,22 @@ export interface Drill {
 
 export type FlowDepth = 'kou' | 'moku' | 'setsu'
 
+export interface RevenueDrill extends Drill {
+  kan: Line & { category: RevenueCategory | null }
+}
+
+export interface RevenueFlow {
+  total: number
+  drills: RevenueDrill[]
+}
+
 export interface PageFlow {
   year: number
   phase: 'initial' | 'settlement'
   account: string
   drills: Drill[]
   loose: Moku[]
-  revenue?: Drill[]
+  revenue: RevenueFlow | null
 }
 
 export interface Project extends Line {
@@ -120,7 +129,6 @@ export interface PageData {
   headline?: Headline
   vision?: Vision | null
   finance?: LocalFinance[]
-  revenue?: RevenueDoc[]
 }
 
 export type { RevenueCategory }
@@ -181,7 +189,7 @@ export function formatShare(yen: number, base: number, missing?: boolean): strin
   const pct = (Math.max(0, yen) / base) * 100
   if (pct === 0) return '0%'
   if (pct < 0.1) return '<0.1%'
-  if (pct < 1) return `${pct.toFixed(1)}%`
+  if (pct < 0.95) return `${pct.toFixed(1)}%`
   return `${Math.round(pct)}%`
 }
 

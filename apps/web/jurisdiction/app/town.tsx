@@ -34,7 +34,7 @@ export function useTown(data: Pick<PageData, 'code'>, snapshot?: Snapshot) {
   return res
 }
 
-export function TownFrame({ data, title, year, children }: { data: Pick<PageData, 'name' | 'path'>; title?: string; year?: YearSwitch; children: React.ReactNode }) {
+export function TownFrame({ data, title, year, actions, children }: { data: Pick<PageData, 'name' | 'path'>; title?: React.ReactNode; year?: YearSwitch; actions?: React.ReactNode; children: React.ReactNode }) {
   const move = useMove()
   const pick = (y: number) => {
     if (year && y !== year.current) move(year.hrefOf(y))
@@ -44,7 +44,7 @@ export function TownFrame({ data, title, year, children }: { data: Pick<PageData
       <div className="mx-auto max-w-[1120px] px-4 pb-48">
         <div className="sticky top-(--site-header) z-20 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none mx-[calc(50%-50cqw)] px-[calc(50cqw-50%)] glass">
           <Separator className="absolute inset-x-0 bottom-0 data-horizontal:w-auto" />
-          <div className="relative z-10 flex h-[52px] min-w-0 items-center">
+          <div className={cn('relative z-10 flex min-w-0 items-center', actions ? 'h-14' : 'h-[52px]')}>
             {title !== undefined ? (
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <BackTitle href={data.path} town={data.name} title={title} />
@@ -54,6 +54,7 @@ export function TownFrame({ data, title, year, children }: { data: Pick<PageData
                     <div className="max-md:hidden"><YearPicker years={year.years} current={year.current} onChange={pick} hrefOf={year.hrefOf} /></div>
                   </div>
                 ) : null}
+                {actions ? <div className="ms-auto flex shrink-0 items-center gap-2 md:gap-3">{actions}</div> : null}
               </div>
             ) : (
               <Breadcrumb className="min-w-0">
@@ -72,11 +73,11 @@ export function TownFrame({ data, title, year, children }: { data: Pick<PageData
   )
 }
 
-function YearMenu({ years, current, onChange }: { years: number[]; current: number; onChange: (y: number) => void }) {
+export function YearMenu({ years, current, onChange, label = yearName(current) }: { years: number[]; current: number; onChange: (y: number) => void; label?: React.ReactNode }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger data-on className={filterTrigger}>
-        {yearName(current)}
+        {label}
         <CaretDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">
