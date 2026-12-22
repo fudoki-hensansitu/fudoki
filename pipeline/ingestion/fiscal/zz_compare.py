@@ -29,8 +29,7 @@ def compare(name, work, listed):
         return lines
     document = storage.attach(manifest.read(path), listed)
     folder = Path(result['candidate'])
-    for want, ident, pages in (('133621/2024/settlement', 'national-health-insurance-business-settlement', (180, 181, 182)),
-                               ('134015/2023/settlement', 'national-health-insurance-settlement', (30, 31, 32))):
+    for want, ident, pages in (('132136/2025/settlement', 'general-settlement', (170, 171, 172, 354, 356, 376, 377, 378)),):
         if name == want:
             from ingestion.generic.observe import observe
             conversion = next(c for c in document['conversions'] if c['id'] == ident)
