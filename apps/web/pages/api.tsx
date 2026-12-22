@@ -1,4 +1,4 @@
-import { Landing } from '../landing/landing'
+import { Landing } from '../home/landing'
 import type { Props } from './api.server'
 
 export default function Api(props: Props) {
