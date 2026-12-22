@@ -108,7 +108,7 @@ Settlement = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -1687,7 +1687,7 @@ SettlementMobile = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -2795,7 +2795,7 @@ SettlementMobileRevenue = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -3748,7 +3748,7 @@ SettlementRevenue = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -5335,7 +5335,7 @@ Budget = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -6941,7 +6941,7 @@ BudgetMobile = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -8085,7 +8085,7 @@ SpecialAccount = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -9161,7 +9161,7 @@ SpecialAccountMobile = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -9857,7 +9857,7 @@ NoRevenue = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -11077,7 +11077,7 @@ NoRevenueMobile = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: [accounts, totals, flow, listHead, search, rows],
 
     accounts = frame {
@@ -12158,7 +12158,7 @@ NotRecorded = frame {
   body = frame {
     width: 1280px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 96px, 120px],
+    padding: [24px, 96px, l.lengths.space-section],
     children: empty,
 
     empty = frame {
@@ -12323,7 +12323,7 @@ NotRecordedMobile = frame {
   body = frame {
     width: 375px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [24px, 16px, 120px],
+    padding: [24px, 16px, l.lengths.space-section],
     children: empty,
 
     empty = frame {

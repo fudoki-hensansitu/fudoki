@@ -30,6 +30,9 @@ export darkColors = tokens : base.colors {
   ai: rgb(43.5294%, 56.0784%, 75.2941%),
   sakura: rgb(72.549%, 56.0784%, 50.1961%),
   brand-foreground: rgb(92.549%, 90.1961%, 85.4902%),
+  brand-fill: rgb(100%, 100%, 100%, 8%),
+  brand-fill-hover: rgb(100%, 100%, 100%, 12%),
+  brand-fill-muted: rgb(95.2941%, 94.1176%, 91.7647%, 90%),
   brand-fill-foreground: rgb(95.2941%, 94.1176%, 91.7647%),
   emblem: rgb(90.1961%, 87.8431%, 83.1373%)
 }

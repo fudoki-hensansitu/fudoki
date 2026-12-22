@@ -16,6 +16,7 @@ export colors = tokens {
   muted-foreground: rgb(41.9608%, 39.6078%, 36.0784%),
   accent: rgb(91.3726%, 93.7255%, 91.3726%),
   accent-foreground: rgb(18.4314%, 36.4706%, 26.2745%),
+  destructive: rgb(90.5882%, 0%, 4.3137%),
   destructive-foreground: .white,
   border: rgb(86.6667%, 83.9216%, 78.4314%),
   input: rgb(86.6667%, 83.9216%, 78.4314%),
