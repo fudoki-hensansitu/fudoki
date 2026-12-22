@@ -18,7 +18,7 @@ export function Intro({ home = false }: { home?: boolean }) {
 export function Footer() {
   return (
     <footer className="mt-auto pt-16 text-sm text-muted-foreground">
-      <a href="https://fudoki.dev/" className="inline-flex items-center gap-2 hover:text-foreground">
+      <a href="https://fudoki.dev/fiscal" className="inline-flex items-center gap-2 hover:text-foreground">
         <Mark className="size-5 text-primary" />
         風土記
       </a>

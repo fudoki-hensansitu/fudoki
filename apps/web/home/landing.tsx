@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils'
 import { Link } from '../nav/link'
 import { Logo } from '../nav/brand'
 import { FEEDBACK } from '../nav/feedback'
-import { DOCS, START } from '../nav/links'
+import { DOCS, FISCAL, PLATFORM } from '../nav/links'
+import { SiteActions } from '../nav/site-header'
 import { THEME_EVENT } from '../nav/theme'
 import { useEffect, useRef } from 'react'
 import { CELL, LAST_PIECE, PITCH, WALL, pile } from './blocks'
@@ -19,7 +20,6 @@ export interface LandingProps {
   towns: { code: string; name: string; prefecture: string; path: string }[]
 }
 
-const GITHUB = 'https://github.com/fudoki-hensansitu'
 const WRAP = 'mx-auto w-full max-w-[1120px] px-6'
 const PILL = 'h-11 rounded-full px-6 text-base'
 
@@ -592,7 +592,7 @@ function CoverageMap({ towns }: LandingProps) {
           一部の市区町村
         </span>
       </div>
-      <Link href="/" className="inline-flex items-center gap-1 text-base text-primary underline-offset-4 hover:underline">
+      <Link href={FISCAL.path} className="inline-flex items-center gap-1 text-base text-primary underline-offset-4 hover:underline">
         収録している {towns.filter((t) => !isPrefecture(t.code)).length} 市区町村を見る
         <ArrowRightIcon aria-hidden="true" className="size-4" />
       </Link>
@@ -678,20 +678,25 @@ function useReveal() {
 
 function Connect() {
   const ways = [
-    ['MCP', 'Claude や ChatGPT に、MCP サーバーとして足す', `${DOCS}/mcp`],
-    ['REST', '自分のコードから、JSON で呼ぶ', `${DOCS}/rest`],
+    { name: 'MCP', sub: 'Claude や ChatGPT に、MCP サーバーとして足す。', links: [['繋ぎ方を見る', `${DOCS}/mcp`]] },
+    { name: 'REST', sub: '自分のコードから、JSON で呼ぶ。API キーが要ります。', links: [['API キーを発行', PLATFORM], ['呼び方を見る', `${DOCS}/rest`]] },
   ] as const
   return (
     <Sec id="connect" title="繋ぎ方は、2つ">
       <div className="grid w-full max-w-4xl gap-4 text-left md:grid-cols-2">
-        {ways.map(([name, sub, href]) => (
+        {ways.map(({ name, sub, links }) => (
           <div key={name} data-item>
-            <Card interactive render={<a href={href} />} className="h-full flex-row items-start justify-between gap-4 px-6 py-6">
-              <span className="min-w-0">
-                <CardTitle>{name}</CardTitle>
-                <span className="mt-2 block text-base text-muted-foreground">{sub}</span>
-              </span>
-              <ArrowRightIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+            <Card className="h-full gap-2 px-6 py-6">
+              <CardTitle>{name}</CardTitle>
+              <p className="text-base text-muted-foreground">{sub}</p>
+              <p className="mt-auto flex flex-wrap gap-x-6">
+                {links.map(([label, href], i) => (
+                  <a key={label} href={href} className={cn('inline-flex min-h-11 items-center gap-1 text-base underline-offset-4 hover:underline', i ? 'text-muted-foreground' : 'text-primary')}>
+                    {label}
+                    {i ? null : <ArrowRightIcon aria-hidden="true" className="size-4" />}
+                  </a>
+                ))}
+              </p>
             </Card>
           </div>
         ))}
@@ -748,7 +753,7 @@ function SankeyCover() {
 
 function Apps() {
   const apps = [
-    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: '/', cover: <SankeyCover /> },
+    { name: '風土記 町の家計簿', sub: 'まちの予算と決算を、事業の単位まで見る。', href: FISCAL.path, cover: <SankeyCover /> },
   ]
   return (
     <Sec id="apps" card title="風土記のアプリ" sub="同じデータから作ったアプリを、誰でも使えるように公開しています。">
@@ -792,7 +797,7 @@ function Cta() {
       <div className={`${WRAP} relative flex flex-col items-center pt-28 pb-80 text-center`}>
         <Title data-item size="section">AI とデータを繋ぎましょう</Title>
         <div data-item className="mt-10">
-          <Button nativeButton={false} render={<a href={START} />} className={cn(titleVariants({ size: 'h3' }), "h-16 gap-3 rounded-full px-12 [&_svg:not([class*='size-'])]:size-6")}>
+          <Button nativeButton={false} render={<a href={PLATFORM} />} className={cn(titleVariants({ size: 'h3' }), "h-16 gap-3 rounded-full px-12 [&_svg:not([class*='size-'])]:size-6")}>
             はじめる
             <ArrowRightIcon aria-hidden="true" />
           </Button>
@@ -807,7 +812,6 @@ function LandingFooter() {
     ['ドキュメント', DOCS],
     ['利用規約', `${DOCS}/terms`],
     ['プライバシーポリシー', `${DOCS}/privacy`],
-    ['GitHub', GITHUB],
     ['お問い合わせ', 'mailto:support@fudoki.dev'],
   ] as const
   return (
@@ -823,6 +827,9 @@ function LandingFooter() {
             <a key={label} href={href} className="hover:text-foreground">{label}</a>
           ))}
         </nav>
+        <span className="-mx-2 flex items-center gap-1">
+          <SiteActions />
+        </span>
       </div>
     </footer>
   )
