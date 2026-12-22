@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-import subprocess
+import re
 import sys
 import tempfile
 import traceback
@@ -9,9 +9,10 @@ from collections import Counter
 from pathlib import Path
 
 from ingestion.fiscal import manifest, refresh, run, storage
+from ingestion.generic.observe import observe
 from ingestion.lib import node_tables, text_checks, tree_checks
 
-WORDS = {2023: [96, 97, 98, 126, 177, 204, 226], 2024: [], 2025: []}
+WORDS = {2023: [102, 103, 104, 106], 2024: [101, 104], 2025: [102, 105]}
 
 
 LOG = []
@@ -87,8 +88,8 @@ def main():
     originals = run.original_files(document, remote=True)
     source = next(iter(originals.values()))
     for page in WORDS[year]:
-        text = subprocess.run(['pdftotext', '-f', str(page), '-l', str(page), '-layout', str(source), '-'], capture_output=True, text=True).stdout
-        words.append(f'=== p{page}\n{text}')
+        page_words = observe(Path(source), [page])[0].words
+        words.append(f'=== p{page} ' + ' '.join(f'{w.text}@{w.x0:.1f},{w.y0:.1f}-{w.y1:.1f}' for w in sorted(page_words, key=lambda w: (w.y0, w.x0)) if w.x0 > 630 or re.match('（[款項目]', w.text)))
     if words:
         (folder / 'words.txt').write_bytes('\n'.join(words).encode()[:64000])
     try:
