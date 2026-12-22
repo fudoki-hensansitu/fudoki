@@ -10,6 +10,7 @@ from ingestion.generic.runtime import page_titles, image_rules, run_pages
 from ingestion.generic.tree import Built
 from ingestion.lib.node_tables import AMOUNT_COLUMNS
 from ingestion.lib.table_columns import node_columns, node_rows
+from ingestion.lib.tree_checks import MATCHED
 from ingestion.lib.parquet import write_parquet
 
 
@@ -59,7 +60,7 @@ def main() -> None:
               'unowned': dict(Counter(u['kind'] for u in built.unowned)),
               'notes': dict(Counter(n['kind'] for n in built.notes)),
               'tree_check': {'passed': result['passed'], 'counts': result['counts'], 'issues': result['issues'][:20]},
-              'mismatches': [r for r in result['results'] if r['status'] != '一致'][:50],
+              'mismatches': [r for r in result['results'] if r['status'] not in MATCHED][:50],
               'unowned_examples': built.unowned[:50], 'repairs': repairs.as_dict()}
     if client is not None:
         report['jev'] = {'model': 'jev-1.13.0', 'requests': client.requests, 'input_tokens': client.input_tokens,

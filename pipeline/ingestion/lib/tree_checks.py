@@ -9,6 +9,8 @@ from ingestion.lib.node_tables import amount_phase
 
 UNDISTRIBUTED_PHASES = frozenset({'adjusted', '不用額'})
 SCALE = {'円': 1, '千円': 1_000, '百万円': 1_000_000}
+ROUNDED = '一致（子の単位で丸め）'
+MATCHED = frozenset({'一致', ROUNDED})
 
 
 def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'settlement',
@@ -114,8 +116,8 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
             if status == '不一致' and not exact and total == 0 and (rounded := coarser_sum(children, axis, label, unit)):
                 coarse, coarse_total = rounded
                 total = coarse_total * SCALE[coarse] // SCALE[unit]
-                if abs(expected * SCALE[unit] - coarse_total * SCALE[coarse]) * 2 <= (len(children) + 1) * SCALE[coarse]:
-                    status = '一致（子の単位で丸め）'
+                if abs(expected * SCALE[unit] - coarse_total * SCALE[coarse]) * 2 <= len(children) * SCALE[coarse]:
+                    status = ROUNDED
             if status == '不一致' and label in UNDISTRIBUTED_PHASES:
                 carried = sum(v for (header, u), v in values[parent].items()
                               if u == unit and '繰越事業費' in header)

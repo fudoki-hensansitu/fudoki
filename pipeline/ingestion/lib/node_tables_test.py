@@ -58,7 +58,7 @@ class NodeTablesTests(unittest.TestCase):
         self.assertTrue(check_tree(migrated.nodes,migrated.amounts)['passed'])
 
     def test_children_in_thousand_yen_match_a_yen_parent_within_their_rounding(self):
-        for parent, status in (('2,875,364,255', '一致（子の単位で丸め）'), ('2,875,366,255', '不一致')):
+        for parent, status in (('2,875,364,255', '一致（子の単位で丸め）'), ('2,875,365,000', '一致（子の単位で丸め）'), ('2,875,365,001', '不一致')):
             nodes = [node('p'), node('a', 'p', '説明'), node('b', 'p', '説明')]
             amounts = [amount('p', parent), amount('a', '1,000,000', '説明', '千円'),
                        amount('b', '1,875,364', '説明', '千円')]
