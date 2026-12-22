@@ -41,7 +41,7 @@ def compare(name, work, listed):
         old = {k: node_tables.read_rows(storage.fetch(table[k]['object'], remote=True)) for k in ('nodes', 'amounts')}
         new = {k: node_tables.read_rows(located[k]) for k in ('nodes', 'amounts')}
         lines.append(f"# {table['conversion_id']} {ident} nodes {len(old['nodes'])}->{len(new['nodes'])} amounts {len(old['amounts'])}->{len(new['amounts'])}")
-        if len(old['nodes']) == len(new['nodes']):
+        if len(old['nodes']) == len(new['nodes']) and not name.startswith('132136'):
             columns = {}
             for a, b in zip(old['nodes'], new['nodes']):
                 for key in a:
@@ -53,10 +53,12 @@ def compare(name, work, listed):
                     lines.append(f"NAME {short(a)} => {b['name_text']} [{b.get('y1') or 0:.0f}]")
             lines.append(f'columns {columns}')
         else:
-            keys = {(n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) for n in new['nodes']}
-            olds = {(n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) for n in old['nodes']}
-            lines += ['GONE ' + short(n) for n in old['nodes'] if (n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) not in keys]
-            lines += ['CAME ' + short(n) for n in new['nodes'] if (n['axis_header'], n['code_text'], n['name_text'], n['physical_page'], n['y0']) not in olds]
+            from collections import Counter
+            def key(n):
+                return (n['physical_page'], n['axis_header'], n['code_text'], n['name_text'], n.get('department_text'))
+            was, now = Counter(map(key, old['nodes'])), Counter(map(key, new['nodes']))
+            lines += [f'GONE {k} x{c}' for k, c in sorted((was - now).items(), key=str)]
+            lines += [f'CAME {k} x{c}' for k, c in sorted((now - was).items(), key=str)]
         columns = {}
         for a, b in zip(old['amounts'], new['amounts']):
             for key in a:

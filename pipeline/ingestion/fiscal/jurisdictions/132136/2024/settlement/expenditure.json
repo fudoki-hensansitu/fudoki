@@ -20,7 +20,14 @@
         "table_id": "national-health-insurance-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -66,7 +73,14 @@
         "table_id": "long-term-care-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -112,7 +126,14 @@
         "table_id": "elderly-medical-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -161,7 +182,14 @@
         "table_id": "general-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
