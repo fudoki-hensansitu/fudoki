@@ -52,6 +52,7 @@ def summarize(result: dict, tables: node_tables.NodeTables) -> dict:
 
 
 seen = Counter()
+WANTED = {'131172', '131130', '134015', '281000', '131156', '133078', '133086', '131059', '133621'}
 
 
 def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
@@ -90,15 +91,18 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
             continue
         plain = {label: [(c.page, c.x, c.y, c.char) for c in chars] for label, (_, chars, _) in versions.items()}
         seen['read'] += 1
-        if plain['main'] == plain['old'] == plain['new']:
+        if plain['main'] == plain['old']:
             continue
         rules = conversion['options'].get('name_corrections', ())
-        entry = {'differs': [plain['main'] != plain['new'], plain['old'] != plain['new']]}
-        for label, (module, chars, sizes) in versions.items():
+        entry = {'same_chars_as_main': plain['main'] == plain['new']}
+        runs = {'before_r5': (zz_text_checks_main, versions['old'][1], versions['old'][2]), 'after_r5': versions['old'],
+                'before': versions['main'], 'after': versions['new']}
+        for label, (module, chars, sizes) in runs.items():
+            chars = [module.Char(c.page, c.x, c.y, c.height, c.char, *([c.width] if hasattr(c, 'width') and module is not zz_text_checks_main else [])) for c in chars]
             result = module.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes, corrections=rules, limit=10 ** 6)
             found = summarize(result, pooled)
             entry[label] = [found['text'], found['invented']]
-            entry[label + '_lines'] = found['lines'][:4]
+            entry[label + '_lines'] = found['lines'][:3]
             entry[label + '_invented'] = [e['output'] + '<-' + str(e['printed']) for e in found['invented_examples'][:3]]
         counted[storage.receipt_id(document, ','.join(identifiers))] = entry
     return {'counted': counted, 'errors': errors}
@@ -129,7 +133,7 @@ def main() -> None:
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     index, total = map(int, args.shard.split('/'))
-    paths = [path for number, path in enumerate(sorted(p for p in manifest.paths() if p.stem == 'expenditure'))
+    paths = [path for number, path in enumerate(sorted(p for p in manifest.paths() if p.stem == 'expenditure' and p.parents[2].name in WANTED))
              if number % total == index]
     print(json.dumps(count(paths, args.output), ensure_ascii=False))
 
