@@ -284,6 +284,7 @@ def printed_chars(source: dict, options: dict, read_pages: list[int] | None = No
     from ingestion.generic.patterns import building, document_quirk, load as load_pattern
     from ingestion.generic.repair import Report, crop_to_box, drop_invisible
     from ingestion.generic.runtime import page_titles
+    from ingestion.generic.layout_settings import load as load_layout
     from ingestion.generic.workflow import effective_settings
     with building(options.get('workflow')):
         pages = (scope_pages(source, options['account'], options.get('pages')) if 'account' in options
@@ -291,8 +292,9 @@ def printed_chars(source: dict, options: dict, read_pages: list[int] | None = No
         if not pages:
             raise ValueError('会計の無い変換は、読んだ頁が要る')
         workflow = options.get('workflow') or {}
-        layout = effective_settings(source, options if 'reading' not in workflow else
-                                    {k: v for k, v in options.items() if k != 'workflow'}, text_pdf=True) or {}
+        settings = options if 'reading' not in workflow else {k: v for k, v in options.items() if k != 'workflow'}
+        layout = (effective_settings(source, settings, text_pdf=True) if 'account' in settings or 'workflow' in settings
+                  else load_layout(source['target'], source.get('direction', 'expenditure'))) or {}
         ocr = mixed.numbers(source, pages)
         text_pages = [p for p in pages if p not in ocr]
         text_layer = layout.get('text_layer') or {}
