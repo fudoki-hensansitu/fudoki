@@ -7,7 +7,7 @@ models:
   columns:
   - name: revenue_id
     data_type: varchar
-    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名と向き（revenue）から作る ID（sha256）。同じ会計の歳出の根 expenditure_id とは別の値。
+    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名と向き（revenue）から作る UUIDv5。同じ会計の歳出の根 expenditure_id とは別の値。
     data_tests:
     - not_null
     - unique
@@ -60,7 +60,7 @@ models:
   columns:
   - name: subject_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -126,7 +126,7 @@ models:
   columns:
   - name: detail_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -259,7 +259,7 @@ models:
   columns:
   - name: link_id
     data_type: varchar
-    description: 根と出典の組から作る ID（sha256）。
+    description: 根と出典の組から作る UUIDv5。
     data_tests:
     - not_null
     - unique

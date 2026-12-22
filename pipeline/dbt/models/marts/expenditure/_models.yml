@@ -7,7 +7,7 @@ models:
   columns:
   - name: subject_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -99,7 +99,7 @@ models:
   columns:
   - name: detail_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -266,7 +266,7 @@ models:
   columns:
   - name: expenditure_id
     data_type: varchar
-    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名から作る ID（sha256）。
+    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -319,7 +319,7 @@ models:
   columns:
   - name: link_id
     data_type: varchar
-    description: expenditure_id と origin_id から作る ID（sha256）。
+    description: expenditure_id と origin_id から作る UUIDv5。
     data_tests:
     - not_null
     - unique

@@ -6,15 +6,15 @@ import { EvaluationList, SheetCountOutput, SheetList, SheetSearchOutput } from '
 import { callWebOp } from './web-ops'
 import { Project, type ProjectYear } from './project/domain'
 import { ProjectList, ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
-import { hexId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { authedApp, charId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, testId } from './testing'
 
 let db: Db
 let sqlite: Database
 const app = authedApp()
-const H = (c: string) => c.repeat(64)
+const H = (c: string) => charId(c)
 const EV = H('e')
 const EV2 = H('d')
-const IND = hexId('indicator', 1)
+const IND = testId('indicator', 1)
 const get = (path: string) => app.request(path, {}, { DB: db })
 const post = (path: string, body: unknown) => app.request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, { DB: db })
 const J = '131091'
@@ -43,7 +43,7 @@ beforeEach(() => {
   insertJurisdiction(sqlite, { jurisdiction_code: '131091', name: '品川区' })
   insert('evaluation', { evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024 })
   insert('evaluation', { evaluation_id: EV2, jurisdiction_code: '131091', fiscal_year: 2025 })
-  insert('evaluation_origin', { origin_id: 's1', evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024, title: '評価シート', url: 'https://example.test/s1.pdf', landing_url: null, sha256: H('1') })
+  insert('evaluation_origin', { origin_id: 's1', evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024, title: '評価シート', url: 'https://example.test/s1.pdf', landing_url: null, sha256: '1'.repeat(64) })
   for (const [i, code] of ['expand', 'keep', 'improve'].entries()) sheet(H(String(i)), i + 1, `子ども事業${i}`, i + 1, code)
   insert('evaluation_indicator', { indicator_id: IND, sheet_id: H('0'), position: 1, name: '参加者数', unit: '人', definition: null, final_target_text: '100', final_target_year_text: '令和8年度' })
   insert('evaluation_indicator_value', { value_id: 'v1', indicator_id: IND, fiscal_year: 2024, target_text: '80', actual_text: '75' })
@@ -126,9 +126,9 @@ describe('事業評価の数（count_evaluation_sheets）', () => {
 describe('事業', () => {
   const P = H('a')
   const CHILD = H('c')
-  const SUBJECT = (kind: string, fy: number) => hexId('subject', kind, fy)
-  const DETAIL = (name: string) => hexId('detail', name)
-  const EXP = (kind: string, fy: number) => `jurisdictions/${J}/expenditures/${hexId(J, fy, kind, '一般会計')}`
+  const SUBJECT = (kind: string, fy: number) => testId('subject', kind, fy)
+  const DETAIL = (name: string) => testId('detail', name)
+  const EXP = (kind: string, fy: number) => `jurisdictions/${J}/expenditures/${testId(J, fy, kind, '一般会計')}`
   const fyOf = (y: ProjectYear) => Number(last(y.name))
   const projectOf = (y: ProjectYear) => y.name.split('/years/')[0]!
   const lineOf = (y: ProjectYear) => [

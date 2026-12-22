@@ -13,8 +13,8 @@ const segment = (pattern: RegExp, description: string) => z.string().regex(patte
 
 export const JurisdictionSegment = segment(/^\d{6}$/, '全国地方公共団体コード（6桁）')
 export const AnyJurisdictionSegment = segment(/^(?:\d{6}|-)$/, '全国地方公共団体コード（6桁）。- ならすべての自治体')
-export const IdSegment = (what: string) => segment(/^[0-9a-f]{64}$/, `${what}の ID（64桁の16進数）`)
-export const AnyIdSegment = (what: string) => segment(/^(?:[0-9a-f]{64}|-)$/, `${what}の ID（64桁の16進数）。- ならすべての${what}`)
+export const IdSegment = (what: string) => segment(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, `${what}の ID（UUID）`)
+export const AnyIdSegment = (what: string) => segment(/^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$/, `${what}の ID（UUID）。- ならすべての${what}`)
 
 export const ErrorBody = z
   .object({

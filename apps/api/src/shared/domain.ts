@@ -24,7 +24,7 @@ export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（�
 export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
 export const ANY_ID = ANY
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
-export const Id = (what: string) => z.string().regex(/^[0-9a-f]{64}$/).describe(`${what}（64桁の16進数）`)
+export const Id = (what: string) => z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/).describe(`${what}（UUID）`)
 
 const NAMED_ENUMS: { name: string; values: readonly string[]; description: string }[] = []
 

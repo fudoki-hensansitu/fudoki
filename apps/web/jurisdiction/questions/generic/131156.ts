@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "45%",
         "note": "予算のうち使われなかった割合（防災意識の高揚【防災課】）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [防災意識の高揚【防災課】](/tokyo/suginami/projects/2ed28d76ed2a63f1737eb7322bbf48c06ce9378940d515613d36dc92938b6b73) 45%が使われず（当初予算 14.1億円 → 決算 7.8億円）\n- [道路の路面改良【土木計画課】](/tokyo/suginami/projects/d2402d8bc0b4d08de379859facc14ad70387372e21e094af06eb75517abfb8e4) 30%が使われず（当初予算 20.5億円 → 決算 14.3億円）\n- [耐震化の促進【市街地整備課】](/tokyo/suginami/projects/4e3973661215b78f2740c3403dc28562116193e1191187a208506d009b696c86) 65%が使われず（当初予算 8.3億円 → 決算 2.9億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [防災意識の高揚【防災課】](/tokyo/suginami/projects/454ca2c9-ac1f-52e3-8b4b-db6fd19df470) 45%が使われず（当初予算 14.1億円 → 決算 7.8億円）\n- [道路の路面改良【土木計画課】](/tokyo/suginami/projects/d7e93d96-e2b3-5a03-9949-c66b53341b4e) 30%が使われず（当初予算 20.5億円 → 決算 14.3億円）\n- [耐震化の促進【市街地整備課】](/tokyo/suginami/projects/a60330cd-acf8-53b4-b08f-5dd6689349b1) 65%が使われず（当初予算 8.3億円 → 決算 2.9億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+48.3億円",
         "note": "私立認可保育所【保育課】（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [私立認可保育所【保育課】](/tokyo/suginami/projects/ad072e308f3ab2939b7747ec2b0e5a3fbc7ef4bd4aa6514407d3c09d4b13cbb0) で、272億円 から **320億円** になりました。増えた額の大きい順に3つです。\n\n- [私立認可保育所【保育課】](/tokyo/suginami/projects/ad072e308f3ab2939b7747ec2b0e5a3fbc7ef4bd4aa6514407d3c09d4b13cbb0) 272億円 → 320億円（+48.3億円）\n- [児童手当支給【子・管理課】](/tokyo/suginami/projects/b5193f5ff2ac1c9eafc715455e3848b36868f5d5833c9dafb38f062c3f90f8ee) 55.4億円 → 99億円（+43.6億円）\n- [学校給食の推進【学務課】](/tokyo/suginami/projects/574dcf4329e0e5e7f25c8dd8b5865a641502240adf3f6b23a02889d3ee6e5573) 17.6億円 → 46.2億円（+28.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [私立認可保育所【保育課】](/tokyo/suginami/projects/4a2fed0c-85b3-55e3-b757-7ababf97357a) で、272億円 から **320億円** になりました。増えた額の大きい順に3つです。\n\n- [私立認可保育所【保育課】](/tokyo/suginami/projects/4a2fed0c-85b3-55e3-b757-7ababf97357a) 272億円 → 320億円（+48.3億円）\n- [児童手当支給【子・管理課】](/tokyo/suginami/projects/40832a91-48e2-5c80-8df7-329b0ed409bd) 55.4億円 → 99億円（+43.6億円）\n- [学校給食の推進【学務課】](/tokyo/suginami/projects/345aab3f-16cc-5409-b72b-b71348f7100f) 17.6億円 → 46.2億円（+28.6億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "26件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**26件**載りました。金額の大きい順に6つです。\n\n- [障害児通所給付費等の支給【障害者施策課】](/tokyo/suginami/projects/5b09dc9b281f2c0e9ea68ed747f6f8d61766fe2226ebebf57f1f442f43957dd6) 23.9億円\n- [杉並区役所庁舎整備基金積立金【経理課】](/tokyo/suginami/projects/0e40a56c89d19f4b6b369121cc50a7749d19193c1248fd6e3f44c0c461b378d3) 21.4億円\n- [区施設の改修・改良工事等【営繕課】](/tokyo/suginami/projects/e41996b9edc2e135bf9b3fa22b75ea6d4aea17681ca8a82c87286fc925bbb8e6) 10.5億円\n- [児童相談所の運営【児童相談所設置準備課】](/tokyo/suginami/projects/f69ac69eade2db5bd0bba8fa56e2e17c62a7f1c0b73bddd149d2f36b600547b2) 9.6億円\n- [区長選挙・区議会議員補欠選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/715d3bf39af0b88c520e14d08f54c7da0ffbe72a2d9516e4e5959e969ebc3014) 3億円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/a311c72ef1f9fe9a3eea26a595f6d0dae95ec836e424cb3eb531c8f45db81adf) 1.8億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**26件**載りました。金額の大きい順に6つです。\n\n- [障害児通所給付費等の支給【障害者施策課】](/tokyo/suginami/projects/1af82d8f-7a68-5f99-9cae-4cb3c4a75f3c) 23.9億円\n- [杉並区役所庁舎整備基金積立金【経理課】](/tokyo/suginami/projects/7f1b3bc0-3a74-5e67-9f36-165114ebff82) 21.4億円\n- [区施設の改修・改良工事等【営繕課】](/tokyo/suginami/projects/2cb4a15a-48b7-58b5-9294-43edaa340862) 10.5億円\n- [児童相談所の運営【児童相談所設置準備課】](/tokyo/suginami/projects/11940a58-9c74-5713-a8c3-cfc0bc004b7a) 9.6億円\n- [区長選挙・区議会議員補欠選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/4da1e933-3858-56d8-8a74-afab7d2e4426) 3億円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/77b00aad-9559-51d5-8da5-c5a6484de848) 1.8億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "5.4億円",
         "note": "区民1人あたり 約920円"
       },
-      "answer": "R8年度の当初予算の選挙費は **5.4億円** です。区民1人あたりにすると**約920円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [区長選挙・区議会議員補欠選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/715d3bf39af0b88c520e14d08f54c7da0ffbe72a2d9516e4e5959e969ebc3014) 3億円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/a311c72ef1f9fe9a3eea26a595f6d0dae95ec836e424cb3eb531c8f45db81adf) 1.8億円\n- [選挙管理委員会の運営【選挙管理委員会事務局】](/tokyo/suginami/projects/77d66a7e06660ce4c1d158f7b654d14ba993200a899576884086c61190259136) 5,372万円\n- [選挙に関する常時啓発活動【選挙管理委員会事務局】](/tokyo/suginami/projects/2619878fb3fe8809a814353a19312fc88be1c427bfa4cd8c5e648b740849a0ca) 355万円",
+      "answer": "R8年度の当初予算の選挙費は **5.4億円** です。区民1人あたりにすると**約920円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [区長選挙・区議会議員補欠選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/4da1e933-3858-56d8-8a74-afab7d2e4426) 3億円\n- [区議会議員選挙【選挙管理委員会事務局】](/tokyo/suginami/projects/77b00aad-9559-51d5-8da5-c5a6484de848) 1.8億円\n- [選挙管理委員会の運営【選挙管理委員会事務局】](/tokyo/suginami/projects/6547aeae-5592-59a3-9312-9157f1f0963d) 5,372万円\n- [選挙に関する常時啓発活動【選挙管理委員会事務局】](/tokyo/suginami/projects/7e4fca10-a214-56bc-9754-7b02ae6622e7) 355万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

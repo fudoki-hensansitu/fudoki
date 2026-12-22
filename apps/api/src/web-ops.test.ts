@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createApp, tools } from './app'
-import { authedApp, insertJurisdiction, insertSubject, testAssemblyDb, testDb } from './testing'
+import { authedApp, charId, insertJurisdiction, insertSubject, testAssemblyDb, testDb } from './testing'
 import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
@@ -38,7 +38,7 @@ test('web の内部の口の操作は公開の tool を名前で引いたもの�
 
 test('COFOG は web の内部の口だけが返し、絞れる。公開の REST・MCP・アシスタントの tool には出さず、絞り込みも断る', async () => {
   const { env, sqlite } = setup()
-  const [E, K, M, N] = ['e', 'c', 'a', 'b'].map((c) => c.repeat(64)) as [string, string, string, string]
+  const [E, K, M, N] = ['e', 'c', 'a', 'b'].map((c) => charId(c)) as [string, string, string, string]
   const root = { jurisdiction_code: '131091', fiscal_year: 2025, document_kind: 'settlement', account_name: '一般会計', account_kind: '一般会計', total_yen: 3 }
   sqlite.query(`INSERT INTO expenditure (expenditure_id, ${Object.keys(root).join(', ')}) VALUES (?, ?, ?, ?, ?, ?, ?)`).run(E, ...Object.values(root))
   insertSubject(sqlite, { expenditure_id: E, subject_id: K, level: 'kan', name: '民生費', amount_yen: 3, origin_id: 'o1' })
@@ -113,6 +113,6 @@ test('アシスタントの tool は結果を返し、公開の tool に無い�
   expect(await callAssistantTool(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })).toMatchObject({ ok: true })
   expect(await callAssistantTool(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
   expect(await callAssistantTool(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400 })
-  expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: 'a'.repeat(64) })).toMatchObject({ ok: false, status: 404 })
-  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${'b'.repeat(64)}/subjects/${'a'.repeat(64)}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callAssistantTool(env, 'get_expenditure_line', { line_id: charId('a') })).toMatchObject({ ok: false, status: 404 })
+  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${charId('b')}/subjects/${charId('a')}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })

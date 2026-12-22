@@ -1,5 +1,4 @@
 const JURISDICTION = '\\d{6}'
-const HEX = '[0-9a-f]{64}'
 const YEAR = '\\d{4}'
 const SEQ = '[1-9]\\d{0,8}'
 const MEETING = '[A-Za-z0-9_.\\-]{1,190}'
@@ -7,16 +6,16 @@ const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 
 const RESOURCES = {
   jurisdiction: [['jurisdictions', JURISDICTION]],
-  expenditure: [['jurisdictions', JURISDICTION], ['expenditures', HEX]],
-  expenditure_subject: [['jurisdictions', JURISDICTION], ['expenditures', HEX], ['subjects', HEX]],
-  expenditure_detail: [['jurisdictions', JURISDICTION], ['expenditures', HEX], ['details', HEX]],
-  revenue: [['jurisdictions', JURISDICTION], ['revenues', HEX]],
-  revenue_subject: [['jurisdictions', JURISDICTION], ['revenues', HEX], ['subjects', HEX]],
-  revenue_detail: [['jurisdictions', JURISDICTION], ['revenues', HEX], ['details', HEX]],
-  evaluation: [['jurisdictions', JURISDICTION], ['evaluations', HEX]],
-  evaluation_sheet: [['jurisdictions', JURISDICTION], ['evaluations', HEX], ['sheets', HEX]],
-  project: [['jurisdictions', JURISDICTION], ['projects', HEX]],
-  project_year: [['jurisdictions', JURISDICTION], ['projects', HEX], ['years', YEAR]],
+  expenditure: [['jurisdictions', JURISDICTION], ['expenditures', UUID]],
+  expenditure_subject: [['jurisdictions', JURISDICTION], ['expenditures', UUID], ['subjects', UUID]],
+  expenditure_detail: [['jurisdictions', JURISDICTION], ['expenditures', UUID], ['details', UUID]],
+  revenue: [['jurisdictions', JURISDICTION], ['revenues', UUID]],
+  revenue_subject: [['jurisdictions', JURISDICTION], ['revenues', UUID], ['subjects', UUID]],
+  revenue_detail: [['jurisdictions', JURISDICTION], ['revenues', UUID], ['details', UUID]],
+  evaluation: [['jurisdictions', JURISDICTION], ['evaluations', UUID]],
+  evaluation_sheet: [['jurisdictions', JURISDICTION], ['evaluations', UUID], ['sheets', UUID]],
+  project: [['jurisdictions', JURISDICTION], ['projects', UUID]],
+  project_year: [['jurisdictions', JURISDICTION], ['projects', UUID], ['years', YEAR]],
   assembly_meeting: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING]],
   assembly_speech: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING], ['speeches', SEQ]],
   assembly_member: [['jurisdictions', JURISDICTION], ['assemblyMembers', UUID]],

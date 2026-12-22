@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+55.2億円",
         "note": "障害者自立支援[障害者福祉課]（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [障害者自立支援[障害者福祉課]](/tokyo/hachioji/projects/917627edbf8903f1fabb88fda7cf226d3123bd53c7f39316f2cbf929af0f8d3f) で、177億円 から **232億円** になりました。増えた額の大きい順に3つです。\n\n- [障害者自立支援[障害者福祉課]](/tokyo/hachioji/projects/917627edbf8903f1fabb88fda7cf226d3123bd53c7f39316f2cbf929af0f8d3f) 177億円 → 232億円（+55.2億円）\n- [保育サービスの推進[保育幼稚園課]](/tokyo/hachioji/projects/3667dfa8809334bf7a969e781389b38fd8d1930c277bd6ec980f00ce621f1e95) 213億円 → 265億円（+51.6億円）\n- [第二小学校・第四中学校改築[学校施設課]](/tokyo/hachioji/projects/0a8d8ff54631bb9873e94522222c0681e88e0b1edef4c37f7f1167594d526339) 2億円 → 35.7億円（+33.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [障害者自立支援[障害者福祉課]](/tokyo/hachioji/projects/b9690cea-59a4-5171-97d7-8ba26cb6212a) で、177億円 から **232億円** になりました。増えた額の大きい順に3つです。\n\n- [障害者自立支援[障害者福祉課]](/tokyo/hachioji/projects/b9690cea-59a4-5171-97d7-8ba26cb6212a) 177億円 → 232億円（+55.2億円）\n- [保育サービスの推進[保育幼稚園課]](/tokyo/hachioji/projects/11feed4e-43bb-5616-b8d1-7569c1a8f73a) 213億円 → 265億円（+51.6億円）\n- [第二小学校・第四中学校改築[学校施設課]](/tokyo/hachioji/projects/dc1b8665-ff2e-58fb-a5a0-006efe60ebb4) 2億円 → 35.7億円（+33.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "195件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**195件**載りました。金額の大きい順に6つです。\n\n- [子育て家庭の負担軽減[子育て支援課]](/tokyo/hachioji/projects/2571ce665370e9df0df8e8703ccecac3595fcca61b35b2c949c3bab29cf47b1f) 130億円\n- [ごみ等の焼却・選別処理[資源循環施設管理課]](/tokyo/hachioji/projects/2ef523b42fab2a6bf8434d0bc28bc0e574f80fea0735299779e3ba5cdce7f5a4) 18.3億円\n- [学校施設の管理・運営[学校施設課]](/tokyo/hachioji/projects/8435fdafc5523f4121ec40363f892889e2f26a1f4beef6706146d07ee0089ef8) 17.4億円\n- [ごみ等の最終処分[資源循環課]](/tokyo/hachioji/projects/fc6d8e920a1ac17c0b12a15195360631aa6b59c8e91b4215bf0b6f07e6a0c159) 14億円\n- [ごみ等の収集運搬[ごみ総合相談センター]](/tokyo/hachioji/projects/e428207f640aeecb5d25871ce45584d130e81e7e6eccbbe9458c16df7350342c) 13.9億円\n- [資源物の分別収集[ごみ総合相談センター]](/tokyo/hachioji/projects/7fd4f1ff84de22df000712fb5df84daa2e607e1312b6768806ef828934150986) 13.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**195件**載りました。金額の大きい順に6つです。\n\n- [子育て家庭の負担軽減[子育て支援課]](/tokyo/hachioji/projects/3b0058fd-66be-5700-8330-55966992d655) 130億円\n- [ごみ等の焼却・選別処理[資源循環施設管理課]](/tokyo/hachioji/projects/a975f2d8-7fc1-5490-b6ad-e2e943e1542d) 18.3億円\n- [学校施設の管理・運営[学校施設課]](/tokyo/hachioji/projects/834024c6-5296-5039-9425-4af2a902e819) 17.4億円\n- [ごみ等の最終処分[資源循環課]](/tokyo/hachioji/projects/912823ed-3004-5182-852e-eb557f70d752) 14億円\n- [ごみ等の収集運搬[ごみ総合相談センター]](/tokyo/hachioji/projects/ca45d509-ced9-5abb-87a4-aabdeba8866a) 13.9億円\n- [資源物の分別収集[ごみ総合相談センター]](/tokyo/hachioji/projects/a982b067-c4b6-529b-b4ab-61105d67cf93) 13.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1.4億円",
         "note": "市民1人あたり 約250円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.4億円** です。市民1人あたりにすると**約250円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員費一般職11人[労務課]](/tokyo/hachioji/projects/505ca2487fb8008d49e665f13ee4c548704eefa9bef340214e937dbb9760d56a) 9,921万円\n- [委員会の運営[選挙課]](/tokyo/hachioji/projects/c0f13400c8ce077f71d215e80a9f07b6a9f7de75c9762db3abb7a784d5a453c4) 2,463万円\n- [市議会議員選挙準備[選挙課]](/tokyo/hachioji/projects/4c27d371f543746d073b09e2bc5b94f2e67d4358b986d51d92a08a03e440d7a2) 1,783万円\n- [選挙の啓発[選挙課]](/tokyo/hachioji/projects/944b66ea3959dfb33659a5c0eaa9d5bd83deb915b3b081cdbd350fdfa8374c83) 46万円",
+      "answer": "R8年度の当初予算の選挙費は **1.4億円** です。市民1人あたりにすると**約250円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員費一般職11人[労務課]](/tokyo/hachioji/projects/69faa76f-1bb6-5975-8068-9f0b5c882598) 9,921万円\n- [委員会の運営[選挙課]](/tokyo/hachioji/projects/8882f520-e7c8-5d11-ae74-de558a3323a4) 2,463万円\n- [市議会議員選挙準備[選挙課]](/tokyo/hachioji/projects/5cd40ca8-356c-559d-9ea9-b92f7f4cb3ea) 1,783万円\n- [選挙の啓発[選挙課]](/tokyo/hachioji/projects/3dc37e94-7f4b-51c5-a8eb-689c0e81f359) 46万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

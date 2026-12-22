@@ -28,7 +28,7 @@ export const feed: QuestionFeed = {
         "value": "20件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**20件**載りました。金額の大きい順に6つです。\n\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/5ff708c73180d263c810f0452a05fb8f0320d01d2124078da2e6237bea394cde) 27.7億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/29d4939570319986ffc0e9013cccd68740328b0b1b05cb266b72c45e025bd770) 19.6億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/2ac77b256a9fd61a1194cce151713ff8bc804a3e0931553a6ab70989f71f7978) 18.3億円\n- [職員人件費](/tokyo/minato/projects/0d5e5ee1a531b684455b115ef0c99c5d219fa08bd825a34052fb7d73a2e505e2) 10.8億円\n- [快適な暮らしを支える交通まちづくりを進める](/tokyo/minato/projects/b657b3a26c70b04660543794a8da4eba6c4aeaf30e2ac9589e094a6e9edee7b2) 5.7億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/5522cf0f8639681c728f02d28f33d5cfc552bb938ddb96ec8e0b00bbb617127e) 4.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**20件**載りました。金額の大きい順に6つです。\n\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/002c6867-c932-5339-ba7f-8fcf5911d7e0) 27.7億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/a74e779b-b39a-5383-834a-74f5d488ebff) 19.6億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/870d8ea4-cbd8-564c-add2-ec92dc960750) 18.3億円\n- [職員人件費](/tokyo/minato/projects/f5c9a9f4-fad3-5ba5-82d0-3b1876282b2f) 10.8億円\n- [快適な暮らしを支える交通まちづくりを進める](/tokyo/minato/projects/7500871c-e0cc-569b-9fa8-54c7733701d4) 5.7億円\n- [世界に開かれた先駆的で活力あるまちの基盤を整備する](/tokyo/minato/projects/8d45db4b-fa1c-52f1-b191-78090ead2219) 4.5億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "世界に開かれた先駆的で活力あるまちの基盤を整備するでは何をする？"
@@ -42,7 +42,7 @@ export const feed: QuestionFeed = {
         "value": "2.1億円",
         "note": "区民1人あたり 約770円"
       },
-      "answer": "R8年度の当初予算の選挙費は **2.1億円** です。区民1人あたりにすると**約770円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/minato/projects/4eedd04bebadb53f31f70644d144a647412508eabd9083104f4ae9906b652340) 9,174万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/cea2726e5af73505087f99ab9cc8abe4276b22c4ddfdf2585d5dcac730947ce6) 7,371万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/91fd2fc55c8504b7c80efa3367e9d5aa871a8352fb9ad9d11dd15b7bc87740bf) 2,563万円\n- [委員人件費](/tokyo/minato/projects/5190ad8d04cf706e53be2e7688181d32db9c682cf2aac025144484fd77d82fef) 1,260万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/b374c6f470298c3706710deb500904318922e1e9c3adb1927eeab2b69d06dfaa) 473万円",
+      "answer": "R8年度の当初予算の選挙費は **2.1億円** です。区民1人あたりにすると**約770円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/minato/projects/bfafd4ec-6d6e-559a-8269-7254b2d922c7) 9,174万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/95ca8c07-9a4f-5d82-8b0d-f59d1a68afda) 7,371万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/faa15977-0088-54c5-b406-896a9a725c1d) 2,563万円\n- [委員人件費](/tokyo/minato/projects/e69cc485-25cc-596c-84db-f069192e77b8) 1,260万円\n- [行政資源を効果的・効率的に活用し、先駆的な施策を推進する](/tokyo/minato/projects/65cfe91b-ed66-5b50-9665-e00756f0710b) 473万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

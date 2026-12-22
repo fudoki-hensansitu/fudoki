@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+10億円",
         "note": "自立支援給付費等事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [自立支援給付費等事業費](/tokyo/higashiyamato/projects/a2be18fd318cd57903ec697aa94f5d661e2b1074295a33384b18fed427b32e8c) で、25.3億円 から **35.3億円** になりました。増えた額の大きい順に3つです。\n\n- [自立支援給付費等事業費](/tokyo/higashiyamato/projects/a2be18fd318cd57903ec697aa94f5d661e2b1074295a33384b18fed427b32e8c) 25.3億円 → 35.3億円（+10億円）\n- [保育園事業費](/tokyo/higashiyamato/projects/2c4b996a9986ed0d040681794413082407519246ca7fe0631bbb6475dcbce746) 30.1億円 → 38.2億円（+8.1億円）\n- [児童手当支給事業費](/tokyo/higashiyamato/projects/774477e2b3051c0b596b62bd4671fe26374b924b48a7ead260d351326fed3a1a) 12.1億円 → 18.3億円（+6.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [自立支援給付費等事業費](/tokyo/higashiyamato/projects/f316329f-08ce-535d-b797-39693b4e6a05) で、25.3億円 から **35.3億円** になりました。増えた額の大きい順に3つです。\n\n- [自立支援給付費等事業費](/tokyo/higashiyamato/projects/f316329f-08ce-535d-b797-39693b4e6a05) 25.3億円 → 35.3億円（+10億円）\n- [保育園事業費](/tokyo/higashiyamato/projects/5dde1aba-15e2-5a28-a987-e30c667a5888) 30.1億円 → 38.2億円（+8.1億円）\n- [児童手当支給事業費](/tokyo/higashiyamato/projects/42a7ef7a-14b7-5a21-a885-60ceb8e54ba2) 12.1億円 → 18.3億円（+6.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "53件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**53件**載りました。金額の大きい順に6つです。\n\n- [市内道路改良事業費](/tokyo/higashiyamato/projects/352156775183872d3f65925705cab6690598d825ef4fbd673e7c8232eeceff3f) 2.7億円\n- [乳児等通園支援事業費](/tokyo/higashiyamato/projects/a91fd91b4e4ecc51a7d5a168089411d3e879f02c400c1c2384a9e3fd816f00f3) 2.4億円\n- [生活保護費追加給付事業費](/tokyo/higashiyamato/projects/6337ffecd2c2278aea078dae8c688cff823264455718fbc76a3a28a27ad6558f) 2.4億円\n- [街路樹等管理費](/tokyo/higashiyamato/projects/b7f3477a645e5b6de72dd6b8070450933e7d93bee5592d35b86ed7319a342981) 1.1億円\n- [道路管理費](/tokyo/higashiyamato/projects/092572031f17ceea2c29a248cb934d9ccc37a47ebe9aef6d6888a4dc58d3b09c) 1億円\n- [私立幼稚園保護者に対する補助事業費](/tokyo/higashiyamato/projects/b72f241703360df2bd369c8a8b2e17bcf9f34f04b9ce6b2f05eeff4b8e2b4d17) 9,512万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**53件**載りました。金額の大きい順に6つです。\n\n- [市内道路改良事業費](/tokyo/higashiyamato/projects/f5a3219e-c866-53f2-a969-d20780dcfa74) 2.7億円\n- [乳児等通園支援事業費](/tokyo/higashiyamato/projects/5930cd79-5c39-5333-80d9-bd3b69ccba3e) 2.4億円\n- [生活保護費追加給付事業費](/tokyo/higashiyamato/projects/3cabe474-59d3-51ce-b7e4-233fc96965d4) 2.4億円\n- [街路樹等管理費](/tokyo/higashiyamato/projects/def2f8f2-dfe9-577b-b1b8-1560b9ec4cde) 1.1億円\n- [道路管理費](/tokyo/higashiyamato/projects/c6c25fd8-b0e4-51bc-9961-e802c0f1d8fd) 1億円\n- [私立幼稚園保護者に対する補助事業費](/tokyo/higashiyamato/projects/3df2f486-feb4-5006-9153-c523b45d5199) 9,512万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "5,481万円",
         "note": "市民1人あたり 約640円"
       },
-      "answer": "R8年度の当初予算の選挙費は **5,481万円** です。市民1人あたりにすると**約640円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/higashiyamato/projects/9a1b365f3656039537507036ef6f4c0b79858c45b7a8bd290954292542d5aa5f) 4,060万円\n- [市議会議員及び市長選挙費](/tokyo/higashiyamato/projects/f9bb09618286c0729987d5b86b8f31580d653c6d4cda274f12debd20c68f8325) 889万円\n- [選挙管理委員会運営費](/tokyo/higashiyamato/projects/26454c1d5920301aacd82f8da0a6667ad169d53ddfb94b75639b4f8e9ff2fb10) 514万円\n- [選挙常時啓発事業費](/tokyo/higashiyamato/projects/7723c61406e5e4beb5d992b4a053ac20e401e94c3760f454ab6a91e02f0dc5b4) 19万円",
+      "answer": "R8年度の当初予算の選挙費は **5,481万円** です。市民1人あたりにすると**約640円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/higashiyamato/projects/975560b1-d460-5495-821b-0969cafffa3d) 4,060万円\n- [市議会議員及び市長選挙費](/tokyo/higashiyamato/projects/4d033723-e599-526e-8fdf-ea398a4ad424) 889万円\n- [選挙管理委員会運営費](/tokyo/higashiyamato/projects/9b57e9fe-ba1a-55e5-965c-4771fcb71b35) 514万円\n- [選挙常時啓発事業費](/tokyo/higashiyamato/projects/0ed88054-23a4-5609-97d6-986aab3ef295) 19万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

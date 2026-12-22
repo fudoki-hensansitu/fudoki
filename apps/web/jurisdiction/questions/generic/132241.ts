@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+11億円",
         "note": "小学校施設整備事業（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小学校施設整備事業](/tokyo/tama/projects/1e3475a709520aaf02b3a2ba3349d1643e9b8a1f9cf0e3655e4bdeb5d667f1d5) で、2.8億円 から **13.8億円** になりました。増えた額の大きい順に3つです。\n\n- [小学校施設整備事業](/tokyo/tama/projects/1e3475a709520aaf02b3a2ba3349d1643e9b8a1f9cf0e3655e4bdeb5d667f1d5) 2.8億円 → 13.8億円（+11億円）\n- [障がい者自立支援推進事業](/tokyo/tama/projects/e7dd3bb1192d8c5c33bf6d414a0bbe5bd9c887fc3e2195d1cbe4802f52e9dfea) 47.2億円 → 57.5億円（+10.2億円）\n- [都市計画基金積立](/tokyo/tama/projects/3838c3e372ad90e14f0979317e442d58292a7459733b7286589e102c9943c3c1) 1億円 → 11.2億円（+10.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小学校施設整備事業](/tokyo/tama/projects/7c6bafee-ebd0-5584-84a3-6d64697bfe5a) で、2.8億円 から **13.8億円** になりました。増えた額の大きい順に3つです。\n\n- [小学校施設整備事業](/tokyo/tama/projects/7c6bafee-ebd0-5584-84a3-6d64697bfe5a) 2.8億円 → 13.8億円（+11億円）\n- [障がい者自立支援推進事業](/tokyo/tama/projects/793d9030-b52e-5d2c-8f9d-5cd35a7d5c3c) 47.2億円 → 57.5億円（+10.2億円）\n- [都市計画基金積立](/tokyo/tama/projects/641d9a85-82cd-5ce7-ad7b-5de1f988c395) 1億円 → 11.2億円（+10.2億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "22件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**22件**載りました。金額の大きい順に6つです。\n\n- [【資源循環推進課】塵芥収集事業](/tokyo/tama/projects/dc2d4515f91261daaaf4e43e75d932d16ee72fed97b6e4f717964d0f3aff1318) 10.6億円\n- [学校管理運営費](/tokyo/tama/projects/4d2038b33fd9179ff5245b8b8aeabca8682a0ffc4958d86fcce7ce1a05a29e4c) 4.3億円\n- [学校管理運営費](/tokyo/tama/projects/e866cffd1ddac8a668d27ebe6da297573a84731d21d25248b07adad876cb527b) 2.6億円\n- [【財政課】予備費](/tokyo/tama/projects/a59f7f24ec57e8fb2a97144ba9fe652738f5d900d2feb1d782fb5c6c2c0adab6) 6,259万円\n- [学校給食センター建替整備事業](/tokyo/tama/projects/e53b787910296a03409db8bf2ddfedaa8740cd1a5f8c8147972f6813d43eca20) 5,941万円\n- [【学校支援課】保健管理運営費](/tokyo/tama/projects/163e0299a7491baea50cbbb82eb48ca5dcd9352146a378127418918bf1283498) 4,712万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**22件**載りました。金額の大きい順に6つです。\n\n- [【資源循環推進課】塵芥収集事業](/tokyo/tama/projects/d9a30dc6-6841-5501-a4fc-e38e503f3417) 10.6億円\n- [学校管理運営費](/tokyo/tama/projects/23014faa-33ab-554c-a1d4-324657ae5086) 4.3億円\n- [学校管理運営費](/tokyo/tama/projects/25dca0bc-8c9a-52c4-9465-660643a89e11) 2.6億円\n- [【財政課】予備費](/tokyo/tama/projects/3455a428-78df-5b65-8f32-430b6ed4fff5) 6,259万円\n- [学校給食センター建替整備事業](/tokyo/tama/projects/483af2f6-d086-5fef-9638-470215b14e40) 5,941万円\n- [【学校支援課】保健管理運営費](/tokyo/tama/projects/0563e320-56a2-5f32-b187-d6aac593acb4) 4,712万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1.6億円",
         "note": "市民1人あたり 約1,050円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。市民1人あたりにすると**約1,050円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市長選挙執行経費](/tokyo/tama/projects/dcf03a404fd9402e756afd69469b559fca6affb50ed36b887f36600140eb6585) 7,796万円\n- [職員人件費等](/tokyo/tama/projects/fd7eeabeab49cbe8a776a909c63413042d1b684395af7be856b9f571f65c11d0) 3,784万円\n- [市議会議員補欠選挙執行経費](/tokyo/tama/projects/e9bcfe18a79e4cce8ad17e78561dc4f5bfbf823b6ca1fa63c08c3aec55a8e435) 2,365万円\n- [選挙管理委員会運営費](/tokyo/tama/projects/b913b310da00805efe70b564f65b0a3b1dad2151a1b913fff445c25f2c516fbb) 828万円\n- [市議会議員選挙執行経費](/tokyo/tama/projects/37dbfb679e3972d6d3898d040073fe7dfb2992c4b358dc0557d21328e937e677) 600万円",
+      "answer": "R8年度の当初予算の選挙費は **1.6億円** です。市民1人あたりにすると**約1,050円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市長選挙執行経費](/tokyo/tama/projects/a1775d08-11fa-59ea-8284-c667204b0d0e) 7,796万円\n- [職員人件費等](/tokyo/tama/projects/a43fcdd4-635b-5a08-b8f4-11c6aa92d26f) 3,784万円\n- [市議会議員補欠選挙執行経費](/tokyo/tama/projects/e6db2995-379c-55dc-9428-ed8b2acafc2e) 2,365万円\n- [選挙管理委員会運営費](/tokyo/tama/projects/2e1bc0cb-bbc1-52a2-800f-d539b8bbf223) 828万円\n- [市議会議員選挙執行経費](/tokyo/tama/projects/9f3d1fb3-af1d-555b-9af2-a58770538d9b) 600万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

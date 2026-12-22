@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "23%",
         "note": "予算のうち使われなかった割合（低所得者支援及び定額減税を補足する給付金給付事業費）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [低所得者支援及び定額減税を補足する給付金給付事業費](/tokyo/mitaka/projects/78c64b301826aca3b3909d7154c0df6bf52a1854a16ef4f3a2ca5e30fcd50e9c) 23%が使われず（当初予算 15.5億円 → 決算 11.9億円）\n- [橋梁架替事業費](/tokyo/mitaka/projects/7db9c39a9b0241451070a8e8a50fa8ba263311aaa6c73f394f59875b4b114c2b) 97%が使われず（当初予算 2.7億円 → 決算 848万円）\n- [学校給排水設備等整備事業費](/tokyo/mitaka/projects/3c275fb8462a6b3ff66bda6ffefd148416e67d96477e4162d7f8f8d1454fc486) 46%が使われず（当初予算 3億円 → 決算 1.6億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [低所得者支援及び定額減税を補足する給付金給付事業費](/tokyo/mitaka/projects/6c7c3223-da42-5d3f-af34-5110098dfb41) 23%が使われず（当初予算 15.5億円 → 決算 11.9億円）\n- [橋梁架替事業費](/tokyo/mitaka/projects/e21076e6-0cf3-5d11-98e5-a075dda9b5d5) 97%が使われず（当初予算 2.7億円 → 決算 848万円）\n- [学校給排水設備等整備事業費](/tokyo/mitaka/projects/16316d20-b761-5cbd-ac8b-09e49808369b) 46%が使われず（当初予算 3億円 → 決算 1.6億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R6年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+20億円",
         "note": "私立保育園運営事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [私立保育園運営事業費](/tokyo/mitaka/projects/63c107398d9b7ba716a4c44bdbae41ea747ee6893a992c912a1a713bd1552c24) で、58.8億円 から **78.8億円** になりました。増えた額の大きい順に3つです。\n\n- [私立保育園運営事業費](/tokyo/mitaka/projects/63c107398d9b7ba716a4c44bdbae41ea747ee6893a992c912a1a713bd1552c24) 58.8億円 → 78.8億円（+20億円）\n- [ファシリティ・マネジメント関係費](/tokyo/mitaka/projects/73c5f33e451012dc12fc57b7e0b7b1bd1895190c5f73343e01fe42138b6ca5c5) 2,035万円 → 6.2億円（+6億円）\n- [職員人件費その他](/tokyo/mitaka/projects/993fcc042146d2e77ccc3f14fd6339469adcdfcba41a6a5e161c77cd760cb57d) 19.4億円 → 24.7億円（+5.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [私立保育園運営事業費](/tokyo/mitaka/projects/0adb3359-6dc4-5c3c-b184-47fe4459df27) で、58.8億円 から **78.8億円** になりました。増えた額の大きい順に3つです。\n\n- [私立保育園運営事業費](/tokyo/mitaka/projects/0adb3359-6dc4-5c3c-b184-47fe4459df27) 58.8億円 → 78.8億円（+20億円）\n- [ファシリティ・マネジメント関係費](/tokyo/mitaka/projects/ca9f0b2f-dfbd-5997-91dc-c2ce5c022e42) 2,035万円 → 6.2億円（+6億円）\n- [職員人件費その他](/tokyo/mitaka/projects/16e57a86-0220-56ed-af52-dbc631a96eb1) 19.4億円 → 24.7億円（+5.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "58件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**58件**載りました。金額の大きい順に6つです。\n\n- [調布基地跡地福祉施設関係費](/tokyo/mitaka/projects/4ba728db14a5963d8de303a86a68282d5a627ac3a7413fd3e2b5e0c9812718d2) 4.9億円\n- [生活保護等追加給付事業費](/tokyo/mitaka/projects/4030a18ccf560e2a35dc936c07c2f66f4754bd33edff059d2c86adb228055eae) 3.1億円\n- [子ども誰でも通園事業関係費](/tokyo/mitaka/projects/a3c7002e862f6dc894852e2c0354e4686b57d341a1f02349e07782f8368cb1a3) 2.6億円\n- [コミュニティバス関係費](/tokyo/mitaka/projects/67de24ab7f1d28c3fb4046d288959c20952fb5074945583f8ce856794e6131b0) 2.6億円\n- [牟礼里山農園(仮称)整備事業費](/tokyo/mitaka/projects/964dd158722d700e865673a8cbaefe4aac5ac4974caebf08bfafe6576f97d4d3) 2億円\n- [自転車等駐車場管理運営費](/tokyo/mitaka/projects/0b36a7b14bacdce38d6e11f6195f9c976fe0dbbecff0c845580a3d00eeb9eb75) 1.9億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**58件**載りました。金額の大きい順に6つです。\n\n- [調布基地跡地福祉施設関係費](/tokyo/mitaka/projects/0a317918-769b-5e65-a79e-6f0abaa75721) 4.9億円\n- [生活保護等追加給付事業費](/tokyo/mitaka/projects/529ec316-9dd5-5bd4-ad37-3a6bed14c31a) 3.1億円\n- [子ども誰でも通園事業関係費](/tokyo/mitaka/projects/fad03cc4-be3c-5331-b552-7f670178af22) 2.6億円\n- [コミュニティバス関係費](/tokyo/mitaka/projects/f3f52ba8-2265-5e7f-8d99-9b9eed7f0408) 2.6億円\n- [牟礼里山農園(仮称)整備事業費](/tokyo/mitaka/projects/00e18cf4-4880-551c-87bc-f30506f7bf1c) 2億円\n- [自転車等駐車場管理運営費](/tokyo/mitaka/projects/ca8a9bb4-0d21-56dd-918d-2602541e6906) 1.9億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "7,345万円",
         "note": "市民1人あたり 約380円"
       },
-      "answer": "R8年度の当初予算の選挙費は **7,345万円** です。市民1人あたりにすると**約380円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費その他](/tokyo/mitaka/projects/1dfb77cd848eccc1e48a9f49eb1a49a2efbebbda629e9852d40c5c62a53a1cc8) 4,938万円\n- [市議会議員及び市長選挙執行費](/tokyo/mitaka/projects/76b861a7316a7c68fbcd26348b1c9b070202c682e3f3baaf667bdbff735943ed) 1,304万円\n- [選挙管理委員会事務局費](/tokyo/mitaka/projects/cfba0c380606a3a47b046d07f44d93ac754f9bff97ca50932ada04df01367dcc) 586万円\n- [選挙管理委員会費](/tokyo/mitaka/projects/a424fab6006f2a2ca9b96431f134c76b0da604442f77cf1591b0b324868a1d62) 372万円\n- [選挙啓発費](/tokyo/mitaka/projects/3061e66dc7cea6c7faf3ffd7db1e8bb17bbec317d304b50191827715fb0b4a47) 145万円",
+      "answer": "R8年度の当初予算の選挙費は **7,345万円** です。市民1人あたりにすると**約380円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費その他](/tokyo/mitaka/projects/7ddc3de3-4526-5303-a68b-64b156e58248) 4,938万円\n- [市議会議員及び市長選挙執行費](/tokyo/mitaka/projects/32d5db64-6f4b-5f63-bc07-af23ed773126) 1,304万円\n- [選挙管理委員会事務局費](/tokyo/mitaka/projects/b655e7b2-4ad0-51b9-bd27-acef96b06f55) 586万円\n- [選挙管理委員会費](/tokyo/mitaka/projects/bd8084f1-2a39-55a2-b23e-aa856742e763) 372万円\n- [選挙啓発費](/tokyo/mitaka/projects/f255b34b-7ab9-5660-ab6c-7bb4b01c642f) 145万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

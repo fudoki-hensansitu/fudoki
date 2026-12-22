@@ -50,7 +50,9 @@ function insertRow(sqlite: Database, table: string, defaults: Record<string, unk
   sqlite.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`).run(...(Object.values(full) as never[]))
 }
 
-export const hexId = (...parts: unknown[]) => new Bun.CryptoHasher('sha256').update(JSON.stringify(parts)).digest('hex')
+export const uuidOf = (hex: string) => [8, 4, 4, 4, 12].reduce<[string[], number]>(([out, at], n) => [[...out, hex.slice(at, at + n).padEnd(n, '0')], at + n], [[], 0])[0].join('-')
+export const charId = (c: string) => uuidOf(c.repeat(32))
+export const testId = (...parts: unknown[]) => uuidOf(new Bun.CryptoHasher('sha256').update(JSON.stringify(parts)).digest('hex'))
 
 const ROOT_KEYS = ['jurisdiction_code', 'fiscal_year', 'document_kind', 'amendment_number', 'account_name', 'account_kind'] as const
 
@@ -58,7 +60,7 @@ function rootOf(sqlite: Database, row: Record<string, unknown>): string {
   if (typeof row.expenditure_id === 'string' && sqlite.query('SELECT 1 FROM expenditure WHERE expenditure_id = ?').get(row.expenditure_id)) return row.expenditure_id
   const root = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', amendment_number: null, account_name: '一般会計', ...Object.fromEntries(ROOT_KEYS.filter((k) => k in row).map((k) => [k, row[k]])) }
   const full = { account_kind: root.account_name, ...root }
-  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
+  const id = testId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (expenditure_id, ${ROOT_KEYS.join(', ')}, total_yen) VALUES (?, ${ROOT_KEYS.map(() => '?').join(', ')}, 0)`)
     .run(id, ...(ROOT_KEYS.map((k) => full[k as keyof typeof full] ?? null) as never[]))
@@ -107,7 +109,7 @@ export function insertCoverage(
 ) {
   const { amounts: given = {}, ...full } = { account_kind: row.account_name, ...row }
   const amounts = { total_yen: 0, ...given }
-  const id = hexId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
+  const id = testId(full.jurisdiction_code, full.fiscal_year, full.document_kind, full.account_name)
   const columns = ['expenditure_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', ...Object.keys(amounts)]
   sqlite
     .query(`INSERT OR IGNORE INTO expenditure (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`)

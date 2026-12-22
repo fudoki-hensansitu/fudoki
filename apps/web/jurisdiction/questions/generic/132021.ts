@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "41%",
         "note": "予算のうち使われなかった割合（教育情報システム構築・運用事業【学務課】）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [教育情報システム構築・運用事業【学務課】](/tokyo/tachikawa/projects/30722c27f2d1894a572890ab927fc4ee82cd6c8470477636ecf9cad4d34044c7) 41%が使われず（当初予算 15億円 → 決算 8.8億円）\n- [下水道事業会計へ繰出【財政課】](/tokyo/tachikawa/projects/6e2c52b5790a5325f19e307d811c67196e6056ca391bc442c9cc8eee307a1c4c) 21%が使われず（当初予算 23.9億円 → 決算 18.9億円）\n- [基幹系システム構築・運用事業【情報推進課】](/tokyo/tachikawa/projects/ef0eaa0e3846e4b583055cba2c9bfb324cdff3c8ca65a8664e0262bb5351fc6b) 21%が使われず（当初予算 11.8億円 → 決算 9.3億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [教育情報システム構築・運用事業【学務課】](/tokyo/tachikawa/projects/e33c98bb-b3b1-5d1e-b60b-4ae42eea6676) 41%が使われず（当初予算 15億円 → 決算 8.8億円）\n- [下水道事業会計へ繰出【財政課】](/tokyo/tachikawa/projects/544f8d5e-c3ae-5671-ab74-d3c82373e667) 21%が使われず（当初予算 23.9億円 → 決算 18.9億円）\n- [基幹系システム構築・運用事業【情報推進課】](/tokyo/tachikawa/projects/579a1054-1d9e-5d2c-b414-89ecf8ac97d1) 21%が使われず（当初予算 11.8億円 → 決算 9.3億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+18.9億円",
         "note": "財政調整基金等運用管理【財政課】（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [財政調整基金等運用管理【財政課】](/tokyo/tachikawa/projects/9253d674dac5ba9f6e043d6aedb75fcdf701b8022d95f73322cff21a590a6fcb) で、3.3億円 から **22.3億円** になりました。増えた額の大きい順に3つです。\n\n- [財政調整基金等運用管理【財政課】](/tokyo/tachikawa/projects/9253d674dac5ba9f6e043d6aedb75fcdf701b8022d95f73322cff21a590a6fcb) 3.3億円 → 22.3億円（+18.9億円）\n- [人事管理【人事課】](/tokyo/tachikawa/projects/251e396c6fdc04747f60facec6ef10f98f779efe169a3bddef59bd40c6557caa) 17.4億円 → 30.3億円（+12.8億円）\n- [庁内情報基盤整備事業【情報システム課】](/tokyo/tachikawa/projects/5fe03e1484e18e4d6177e345d53c2d57a13f59b671d56a6b57c6548ee9e8aa75) 3億円 → 15.4億円（+12.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [財政調整基金等運用管理【財政課】](/tokyo/tachikawa/projects/60899b3f-ab52-5cff-bbad-729d2ab25016) で、3.3億円 から **22.3億円** になりました。増えた額の大きい順に3つです。\n\n- [財政調整基金等運用管理【財政課】](/tokyo/tachikawa/projects/60899b3f-ab52-5cff-bbad-729d2ab25016) 3.3億円 → 22.3億円（+18.9億円）\n- [人事管理【人事課】](/tokyo/tachikawa/projects/f87084e3-0983-565f-9b98-f6667113ef94) 17.4億円 → 30.3億円（+12.8億円）\n- [庁内情報基盤整備事業【情報システム課】](/tokyo/tachikawa/projects/d531946e-a6b2-59ec-96ea-c63b2b1680ff) 3億円 → 15.4億円（+12.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "31件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**31件**載りました。金額の大きい順に6つです。\n\n- [子ども等定期予防接種事業【健康推進課】](/tokyo/tachikawa/projects/d7d57bdea7dc24f64c6f3557ace07d8d2a183837c85e253ba4c38d565a25941f) 4.8億円\n- [市議会議員選挙執行事務【選挙管理委員会事務局・人事課】](/tokyo/tachikawa/projects/07cd870306129b631f428e5603e2721613a2af4d530ae0f80c5bb30a588cfa5e) 1.4億円\n- [バースデーサポート事業【子ども家庭センター】](/tokyo/tachikawa/projects/86555e300c96c4b404a1de70960bcbe8927a6bc2ee6c561bd249886bac18b32b) 8,776万円\n- [子育て支援・保健センター管理運営【健康推進課】](/tokyo/tachikawa/projects/96abb9076221cbd241edcfa698897cd73d0e577b19fd08ebc03bd2549e8738f7) 8,462万円\n- [保育園施設整備事業【保育課】](/tokyo/tachikawa/projects/1c1f57f5a12d57c6eae2a42175bf080a26a5289edaa347ed13ae7c60e9aad6b6) 7,889万円\n- [乳児等支援給付事務【保育課】](/tokyo/tachikawa/projects/4f944a9bff5a17a42b6cb59d7bc270d09f3a544f1e55e494b412e3d4eb8be6ab) 6,508万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**31件**載りました。金額の大きい順に6つです。\n\n- [子ども等定期予防接種事業【健康推進課】](/tokyo/tachikawa/projects/85ed5307-5a3c-5318-856f-0e8478b81d8e) 4.8億円\n- [市議会議員選挙執行事務【選挙管理委員会事務局・人事課】](/tokyo/tachikawa/projects/7e3cdff4-0c39-5c90-8c17-2977ba64d860) 1.4億円\n- [バースデーサポート事業【子ども家庭センター】](/tokyo/tachikawa/projects/1741b278-57f1-5025-b856-2e21ff0fa918) 8,776万円\n- [子育て支援・保健センター管理運営【健康推進課】](/tokyo/tachikawa/projects/a7878337-428c-504e-9a09-19ff321a6fbe) 8,462万円\n- [保育園施設整備事業【保育課】](/tokyo/tachikawa/projects/ab6407fa-4f6c-54e9-84b3-78da6531c0cb) 7,889万円\n- [乳児等支援給付事務【保育課】](/tokyo/tachikawa/projects/76228e66-6ab4-5e2c-881b-6eb88ff19a40) 6,508万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "2億円",
         "note": "市民1人あたり 約1,040円"
       },
-      "answer": "R8年度の当初予算の選挙費は **2億円** です。市民1人あたりにすると**約1,040円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市議会議員選挙執行事務【選挙管理委員会事務局・人事課】](/tokyo/tachikawa/projects/07cd870306129b631f428e5603e2721613a2af4d530ae0f80c5bb30a588cfa5e) 1.4億円\n- [人事管理【人事課】](/tokyo/tachikawa/projects/50d00a2c90181f56496c5508c7d6ef3c88bd43d3167fd29db8ec3f07cb04c78d) 5,082万円\n- [選挙管理委員会運営事務【選挙管理委員会事務局】](/tokyo/tachikawa/projects/c748091c76ff561067ca3bd5a1ef50e83332474548d8a049eb69d0c65be77f82) 379万円\n- [選挙啓発推進事業【選挙管理委員会事務局】](/tokyo/tachikawa/projects/24e73dd35d414912db297cb1256c67233c6402eeea36a81153420ff2d968b8a0) 91万円",
+      "answer": "R8年度の当初予算の選挙費は **2億円** です。市民1人あたりにすると**約1,040円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市議会議員選挙執行事務【選挙管理委員会事務局・人事課】](/tokyo/tachikawa/projects/7e3cdff4-0c39-5c90-8c17-2977ba64d860) 1.4億円\n- [人事管理【人事課】](/tokyo/tachikawa/projects/9e4f9aca-ebb1-53d4-bbf2-4b3876e8ed63) 5,082万円\n- [選挙管理委員会運営事務【選挙管理委員会事務局】](/tokyo/tachikawa/projects/5b1915b7-e95a-5662-8c58-7d528ae202c6) 379万円\n- [選挙啓発推進事業【選挙管理委員会事務局】](/tokyo/tachikawa/projects/53f1229e-906d-560b-ae48-bc2d405a8605) 91万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

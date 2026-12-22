@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+1,444億円",
         "note": "特別区財政調整会計（R6年度 → R8年度）"
       },
-      "answer": "R6年度とR8年度の当初予算を比べると、いちばん増えたのは [特別区財政調整会計](/tokyo/projects/1c7a7a374ce1d44fa59afcf43c68b0fe1014810ccd944bd1fab043007f259b6f) で、12,160億円 から **13,604億円** になりました。増えた額の大きい順に3つです。\n\n- [特別区財政調整会計](/tokyo/projects/1c7a7a374ce1d44fa59afcf43c68b0fe1014810ccd944bd1fab043007f259b6f) 12,160億円 → 13,604億円（+1,444億円）\n- [保育所等](/tokyo/projects/fb5daf0f510305de61444900944b69e78256b9839780277a5767e9232147ab8a) 1,786億円 → 2,702億円（+916億円）\n- [私立高等学校等就学支援金](/tokyo/projects/769b68d58d5b1fe24e7f867727a7d8e6c3ff822ed29e632eb3ea8e367290257e) 235億円 → 866億円（+631億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R6年度とR8年度の当初予算を比べると、いちばん増えたのは [特別区財政調整会計](/tokyo/projects/e0e4630a-2404-5751-a34a-6b4a7841329c) で、12,160億円 から **13,604億円** になりました。増えた額の大きい順に3つです。\n\n- [特別区財政調整会計](/tokyo/projects/e0e4630a-2404-5751-a34a-6b4a7841329c) 12,160億円 → 13,604億円（+1,444億円）\n- [保育所等](/tokyo/projects/649b4316-9a46-54f2-a02e-d3251bbc3c65) 1,786億円 → 2,702億円（+916億円）\n- [私立高等学校等就学支援金](/tokyo/projects/b5a1f024-bde5-5073-80bf-831c2a10e93e) 235億円 → 866億円（+631億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R6年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "63件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**63件**載りました。金額の大きい順に6つです。\n\n- [用地費72,862m](/tokyo/projects/6b44c16dd88451575fde9853f1745a319a3d45c9845015306d6c6a3a0cf4e826) 652億円\n- [無電柱化の推進58,049m](/tokyo/projects/fcf0ef6983572dc6deaa275dbdda37b32854693cc4b796a40f2fd0d8b8b050fb) 467億円\n- [医療費助成358疾病](/tokyo/projects/1e7a62f8ac74fe703f3e765d4657b108a25a5e3d2e7fababd0a5791a886c3db6) 375億円\n- [築造費60,662m157,400](/tokyo/projects/fe8d7ccccae3ad53b4e8b966686a08ce1e2b3db000a65f7867e13e2f66321453) 253億円\n- [路面補修1,235438m](/tokyo/projects/10b767d86f2d1de482ab55d8186141a902b04b2c068a6d1f54725cfdbe7ddb33) 252億円\n- [一般公園83公園21,027,0302](/tokyo/projects/b3c60decd5355d434262c297da8cf26af305f693ca3aaaf35393baeadff5fbf8) 175億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**63件**載りました。金額の大きい順に6つです。\n\n- [用地費72,862m](/tokyo/projects/d667f1f8-e5b9-5e8c-b50f-e8ca59856a2c) 652億円\n- [無電柱化の推進58,049m](/tokyo/projects/a23cbb66-c043-518d-ba63-4c94202e3771) 467億円\n- [医療費助成358疾病](/tokyo/projects/7f97532d-e68b-5b2e-8fa8-528c9f17dbab) 375億円\n- [築造費60,662m157,400](/tokyo/projects/0732dc77-c0ff-518f-acf9-a548b0ab26c0) 253億円\n- [路面補修1,235438m](/tokyo/projects/fe8e7e89-d852-59bf-bc07-82ebf7f7170f) 252億円\n- [一般公園83公園21,027,0302](/tokyo/projects/fdc21a65-8b74-5fea-a20f-baaeece4f1aa) 175億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",

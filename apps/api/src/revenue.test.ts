@@ -3,7 +3,7 @@ import type { Database } from 'bun:sqlite'
 import type { z } from 'zod'
 import type { Location } from './shared/domain'
 import type { Db } from './shared/repository/db'
-import { authedApp, hexId, insertJurisdiction, insertOrigin, testDb } from './testing'
+import { authedApp, charId, insertJurisdiction, insertOrigin, testDb, testId } from './testing'
 import { revenueTools as t } from './revenue/usecase'
 
 let db: Db
@@ -37,10 +37,10 @@ const searchDetails = async (body: unknown, parent = 'jurisdictions/-/revenues/-
 const insert = (table: string, row: Record<string, unknown>) =>
   sqlite.query(`INSERT INTO ${table} (${Object.keys(row).join(',')}) VALUES (${Object.keys(row).map(() => '?').join(',')})`).run(...(Object.values(row) as never[]))
 
-const R = (label: string) => hexId('revenue', label)
-const S = (...label: string[]) => hexId('subject', ...label)
-const D = (label: string) => hexId('detail', label)
-const MISSING = 'f'.repeat(64)
+const R = (label: string) => testId('revenue', label)
+const S = (...label: string[]) => testId('subject', ...label)
+const D = (label: string) => testId('detail', label)
+const MISSING = charId('f')
 
 function locate(lineId: string, originId: string, page: number, box?: [number, number, number, number]) {
   const [x0, y0, x1, y1] = box ?? [null, null, null, null]
