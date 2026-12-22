@@ -136,6 +136,7 @@
     "department_below": "ingestion.generic.patterns.quirks.department_below",
     "department_column": "ingestion.generic.patterns.quirks.department_column",
     "department_line": "ingestion.generic.patterns.quirks.department_line",
+    "departments_below": "ingestion.generic.patterns.quirks.departments_below",
     "numbered_paren_items": "ingestion.generic.patterns.quirks.numbered_paren_items",
     "flush_headings": "ingestion.generic.patterns.quirks.flush_headings",
     "amount_first_wraps": "ingestion.generic.patterns.quirks.amount_first_wraps",
