@@ -23,6 +23,7 @@ FUNDING_LINE_SHARE = .5
 CELL_GAP = 6.
 FUNDING_GAP = 2.
 FUNDING_READ_SHARE = .2
+PROSE_MARKS = frozenset('、。')
 ROW_GAP = 1.
 AMOUNT_TEXT = re.compile(r'[0-9,.△▲()（）円千]+')
 NEXT_PAGES = 2
@@ -198,8 +199,9 @@ def _printed_on_next_page(by_page: dict, node: dict, text: str, claimed: set, pa
 
 
 def _funding_column(lines: list[list[Char]], words) -> tuple[float, float] | None:
-    found = [(match.group(), line[match.start():match.end()]) for line in lines
-             if _headed(''.join(c.char for c in line), words, FUNDING_LINE_SHARE) for match in FUNDING_HEADING.finditer(''.join(c.char for c in line))]
+    texts = [(''.join(c.char for c in line), line) for line in lines]
+    found = [(match.group(), line[match.start():match.end()]) for text, line in texts
+             if _headed(text, words, FUNDING_LINE_SHARE) for match in FUNDING_HEADING.finditer(text)]
     if len({text for text, _ in found}) < 2:
         return None
     chars = [c for _, run in found for c in run]
@@ -366,6 +368,9 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         block = ''.join(''.join(c.char for c in line) for line in above_lines[page])
         heading_block = bool(above_lines[page]) and not _residue(block, [*heading_words, *labels_through[page]], digits=True)
         lines = loose_lines[page]
+        funded = {char for line in lines for char in _funding_chars(line, funding.get(page))}
+        if any(char.char in PROSE_MARKS for char in funded):
+            funded = set()
         reprinted = set()
         for index, line in enumerate(lines):
             for joined in (lines[index:index + 1], lines[index:index + 2], lines[index:index + 3]):
@@ -408,7 +413,6 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 counts['by_kind']['数量表'] += len(line)
                 continue
             kept = []
-            funded = _funding_chars(line, funding.get(page))
             for char in line:
                 kind = _region_kind(char, regions) or ('財源内訳' if char in funded else None)
                 if kind in AGREED_KINDS:

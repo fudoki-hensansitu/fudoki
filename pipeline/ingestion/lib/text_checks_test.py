@@ -145,6 +145,12 @@ class TextConservationTests(unittest.TestCase):
         result = conserve(chars, nodes, [amount('500', (500, 200, 540, 210))], page_sizes=SIZES)
         self.assertEqual((result['totals']['by_kind'], result['totals']['dropped']), ({'財源内訳': 7}, 0))
 
+    def test_sentences_printed_under_the_funding_heading_are_dropped(self):
+        chars = printed(((100, 100, 160, 110), '国庫支出金'), ((400, 100, 460, 110), '一般財源'), ((30, 200, 90, 210), '開発費'),
+                        ((500, 200, 540, 210), '500'), ((120, 312, 280, 322), 'まちの活動を支援するため、'), ((120, 324, 260, 334), '専門家の派遣を行う'))
+        nodes = [node('開発費', (30, 200, 90, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (21, 0))
+
     def test_an_explanation_naming_a_funding_source_does_not_make_a_funding_column(self):
         chars = printed(((100, 100, 300, 110), '国庫支出金と地方債を活用して道路の整備を進める事業に要する経費'),
                         ((100, 200, 160, 210), '道路費'), ((500, 200, 540, 210), '500'), ((180, 212, 280, 222), '街路樹の手入れ'))

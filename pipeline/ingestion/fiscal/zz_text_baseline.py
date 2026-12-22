@@ -101,7 +101,7 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
             counter.items(), key=lambda item: -len(item[0]) * item[1])[:14] if count > 0]
         entry.update(old_text=old['text'], old_invented=old['invented'], rules=result['totals']['rules'],
                      by_kind=result['totals']['by_kind'], gone=top(gone), fresh=top(fresh))
-        cells = Counter()
+        cells, by_page, prose = Counter(), {}, set()
         original = text_checks._funding_chars
 
         def spy(line, column):
@@ -113,14 +113,18 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
                     continue
                 text = ''.join(c.char for c in run)
                 if text and kind_of(text) == 'text':
-                    cells[text] += 1
+                    by_page.setdefault(run[0].page, Counter())[text] += 1
                 run = [char] if char in found else []
+            prose.update(c.page for c in found if c.char in '、。')
             return found
         text_checks._funding_chars = spy
         try:
             text_checks.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes, corrections=rules, limit=10 ** 6)
         finally:
             text_checks._funding_chars = original
+        for page, texts in by_page.items():
+            if page not in prose:
+                cells.update(texts)
         audit = {'_funding_columns': [[line, count] for line, count in sorted(cells.items(), key=lambda i: -len(i[0]) * i[1])[:40]]}
         entry['audit'] = audit
         entry['scan'] = source.get('pdf_type') == 'scan'
