@@ -7,7 +7,7 @@ import { loadFlow, loadSettlementSummary } from './jurisdiction'
 import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toLatest, toProjects, toYear, townPlace } from '../pages/[prefecture]/_loader'
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import { DETAIL_TABLE, SUBJECT_TABLE } from '../../api/src/expenditure/repository'
+import { EXPENDITURE } from '../../api/src/expenditure/repository'
 import { searchInputFor } from '../../api/src/shared/usecase'
 import type { Env } from './env'
 import prefectures from '../../../packages/jurisdictions/prefectures.json'
@@ -46,8 +46,8 @@ const subjectOut = ({ kan_name, kou_name, ...n }: Record<string, unknown>) =>
   locationOf({ ...named(n), ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name) } : {}) })
 const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unknown>) =>
   locationOf({ ...named(n), kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: null } : { kind: breakdown } })
-const subjectSearch = searchInputFor(SUBJECT_TABLE)
-const detailSearch = searchInputFor(DETAIL_TABLE)
+const subjectSearch = searchInputFor(EXPENDITURE.subjects)
+const detailSearch = searchInputFor(EXPENDITURE.details)
 
 const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
 const web = (call: (op: string, input: never) => { ok: true; value: unknown } | ReturnType<typeof fail>): Pick<Env, 'WEB'> => ({

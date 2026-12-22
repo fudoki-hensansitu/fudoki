@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, Yen } from '../shared/domain'
 import { DetailBreakdown, InterfundTransfer } from './domain'
-import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, type ColumnSpec } from '../shared/repository/columns'
-import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
+import { described, type ColumnSpec } from '../shared/repository/columns'
+import { lineTree, type LocatedRow, type RootRow } from '../shared/repository/tree'
 
 export const ExpenditureName = ResourceName('expenditure', '歳出の name。自治体は jurisdictions/ の後ろ')
 export const ExpenditureSubjectName = ResourceName('expenditure_subject', '歳出の科目の name。歳出は親の name')
@@ -137,53 +137,15 @@ const SUBJECT_REMAINDER: ColumnSpec = {
     '末端でない科目（目を持つ項など）の直下の枝の根か。子の科目と並んで科目の額の一部を構成する（神戸市の福祉局の冊が目を立てずに印字した項の分）。神戸市の2025年度一般会計は、科目の is_leaf の和にこの行を足しても款の和に 38,000円足りない（冊をまたいで足せない節がノードに無い）。depth = 1 の和の規則の外。',
 }
 
-const rootAndPath = (subject: 'x' | 's') =>
-  `JOIN expenditure e ON e."expenditure_id" = x."expenditure_id" ` +
-  `LEFT JOIN expenditure_subject p ON p."subject_id" = ${subject}."parent_subject_id" LEFT JOIN expenditure_subject g ON g."subject_id" = p."parent_subject_id"`
-
-export const SUBJECT_TABLE = searchView(
-  'subjects',
-  'expenditure_subject',
-  ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS, 'level', 'code', 'display_name',
-    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf',
-    'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
-  {
-    ...pathExprs('x'),
-    is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
-  },
-  `expenditure_subject x ${rootAndPath('x')}`,
-  { is_leaf: SUBJECT_LEAF },
-  'expenditure'
-)
-
-export const DETAIL_TABLE = searchView(
-  'details',
-  'expenditure_detail',
-  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'expenditure_id', ...ROOT_COLUMNS,
-    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
-    'breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'display_name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
-    'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
-  {
-    ...pathExprs('s'),
-    is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_detail c WHERE c."parent_detail_id" = x."detail_id")`,
-    is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
-  },
-  `expenditure_detail x JOIN expenditure_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`,
-  { is_leaf: DETAIL_LEAF, is_subject_remainder: SUBJECT_REMAINDER },
-  'expenditure'
-)
-
-const LOCATION_TABLE = 'expenditure_location'
-
-const order = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
-
-export const EXPENDITURE: Tree = {
+export const EXPENDITURE = lineTree('expenditure', {
   what: '歳出',
-  root: { table: 'expenditure', id: 'expenditure_id', originLink: 'expenditure_origin_link' },
-  subjects: SUBJECT_TABLE,
-  details: DETAIL_TABLE,
-  location: `(SELECT *, "kind" AS "format" FROM ${LOCATION_TABLE})`,
-  subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
-  detailOrder: `"subject_id", "breakdown", "depth", ${order('code')}, "detail_id"`,
-}
-
+  location: `(SELECT *, "kind" AS "format" FROM expenditure_location)`,
+  subjects: { columns: ['is_interfund_transfer', 'interfund_transfer_to'], specs: { is_leaf: SUBJECT_LEAF } },
+  details: {
+    columns: ['breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'display_name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
+      'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to'],
+    exprs: { is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")` },
+    specs: { is_subject_remainder: SUBJECT_REMAINDER },
+  },
+  detailOrder: ['subject_id', 'breakdown', 'depth'],
+})

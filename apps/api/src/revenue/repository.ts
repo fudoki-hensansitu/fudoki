@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, RevenueCategory, Yen } from '../shared/domain'
-import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
-import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
+import { described, pathExprs, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
+import { lineTree, type LocatedRow, type RootRow } from '../shared/repository/tree'
 
 export const RevenueName = ResourceName('revenue', '歳入の name。自治体は jurisdictions/ の後ろ')
 export const RevenueSubjectName = ResourceName('revenue_subject', '歳入の科目の name。歳入は親の name')
@@ -118,51 +118,18 @@ const REVENUE_CATEGORY: ColumnSpec = {
   description:
     '所属する款の歳入の区分（風土記の判断。款の名前で fiscal_revenue_category を引く）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他。辞書に無い款（一般会計以外・都道府県など）は NULL。',
 }
-const revenuePath = pathExprs('x')
-
 const isMunicipalGeneralAccount = `e."account_kind" = '一般会計' AND substr(e."jurisdiction_code", 3, 3) <> '000'`
 
-export const REVENUE_SUBJECT_TABLE = searchView(
-  'revenue_subjects',
-  'revenue_subject',
-  ['subject_id', 'node_key', 'parent_subject_id', 'revenue_id', ...ROOT_COLUMNS, 'level', 'code', 'display_name',
-    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf', 'category', 'origin_id'],
-  {
-    ...revenuePath,
-    is_leaf: `NOT EXISTS (SELECT 1 FROM revenue_subject c WHERE c."parent_subject_id" = x."subject_id")`,
-    category: `(SELECT k."category" FROM fiscal_revenue_category k WHERE k."kan_name" = ${revenuePath.kan_name} ` +
-      `AND ${isMunicipalGeneralAccount})`,
-  },
-  `revenue_subject x JOIN revenue e ON e."revenue_id" = x."revenue_id" ` +
-    `LEFT JOIN revenue_subject p ON p."subject_id" = x."parent_subject_id" LEFT JOIN revenue_subject g ON g."subject_id" = p."parent_subject_id"`,
-  { is_leaf: REVENUE_LEAF, category: REVENUE_CATEGORY },
-  'revenue'
-)
-export const REVENUE_DETAIL_TABLE = searchView(
-  'revenue_details',
-  'revenue_detail',
-  ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', 'revenue_id', ...ROOT_COLUMNS,
-    'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name',
-    'source_heading', 'node_kind', 'depth', 'code', 'display_name', 'amount_yen', 'is_leaf', 'origin_id'],
-  {
-    ...pathExprs('s'),
-    is_leaf: `NOT EXISTS (SELECT 1 FROM revenue_detail c WHERE c."parent_detail_id" = x."detail_id")`,
-  },
-  `revenue_detail x JOIN revenue_subject s ON s."subject_id" = x."subject_id" JOIN revenue e ON e."revenue_id" = x."revenue_id" ` +
-    `LEFT JOIN revenue_subject p ON p."subject_id" = s."parent_subject_id" LEFT JOIN revenue_subject g ON g."subject_id" = p."parent_subject_id"`,
-  { is_leaf: DETAIL_LEAF },
-  'revenue'
-)
-const REVENUE_LOCATION_TABLE = 'revenue_location'
-
-const order = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
-
-export const REVENUE: Tree = {
+export const REVENUE = lineTree('revenue', {
   what: '歳入',
-  root: { table: 'revenue', id: 'revenue_id', originLink: 'revenue_origin_link' },
-  subjects: REVENUE_SUBJECT_TABLE,
-  details: REVENUE_DETAIL_TABLE,
-  location: `(SELECT *, CASE WHEN "source_line" IS NULL THEN 'pdf' ELSE 'csv' END AS "format" FROM ${REVENUE_LOCATION_TABLE})`,
-  subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
-  detailOrder: `"subject_id", "depth", ${order('code')}, "detail_id"`,
-}
+  location: `(SELECT *, CASE WHEN "source_line" IS NULL THEN 'pdf' ELSE 'csv' END AS "format" FROM revenue_location)`,
+  subjects: {
+    columns: ['category'],
+    exprs: {
+      category: `(SELECT k."category" FROM fiscal_revenue_category k WHERE k."kan_name" = ${pathExprs('x').kan_name} AND ${isMunicipalGeneralAccount})`,
+    },
+    specs: { is_leaf: REVENUE_LEAF, category: REVENUE_CATEGORY },
+  },
+  details: { columns: ['source_heading', 'node_kind', 'depth', 'code', 'display_name', 'amount_yen', 'is_leaf'] },
+  detailOrder: ['subject_id', 'depth'],
+})

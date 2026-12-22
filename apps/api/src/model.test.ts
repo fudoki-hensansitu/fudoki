@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
-import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
+import { EXPENDITURE } from './expenditure/repository'
+import { REVENUE } from './revenue/repository'
 import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
 import { MemberRow, PublicMeeting, SpeechRow } from './assembly/repository'
 import { DIRECTION_GRADES } from './evaluation/domain'
@@ -9,10 +9,10 @@ import { Breakdown, DirectionCode, DocumentKind, OriginFormat, RevenueCategory }
 import { JurisdictionList } from './jurisdiction/usecase'
 
 const VIEWS: Record<string, readonly ColumnSpec[]> = {
-  expenditure_subject: SUBJECT_TABLE.columns,
-  expenditure_detail: DETAIL_TABLE.columns,
-  revenue_subject: REVENUE_SUBJECT_TABLE.columns,
-  revenue_detail: REVENUE_DETAIL_TABLE.columns,
+  expenditure_subject: EXPENDITURE.subjects.columns,
+  expenditure_detail: EXPENDITURE.details.columns,
+  revenue_subject: REVENUE.subjects.columns,
+  revenue_detail: REVENUE.details.columns,
 }
 const columnsOfTable = (table: string) => VIEWS[table] ?? (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 

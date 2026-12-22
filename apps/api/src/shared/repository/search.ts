@@ -3,7 +3,7 @@ import { toRow, type FiscalTable } from './columns'
 import type { Ctx } from './db'
 import { decodeToken, nextToken } from './paging'
 
-export interface SearchQuery {
+export type SearchQuery = {
   document_kind?: string
   fiscal_year: { min: number; max: number }
   where?: Record<string, Record<string, unknown> | undefined>

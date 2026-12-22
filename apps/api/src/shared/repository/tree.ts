@@ -1,5 +1,5 @@
 import { ANY_ID, ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
-import { ORIGIN_TABLE, toRow, type FiscalTable, type Row } from './columns'
+import { DETAIL_LEAF, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
 import { searchRows, type Condition, type SearchQuery } from './search'
@@ -28,6 +28,50 @@ export interface Tree {
   location: string
   subjectOrder: string
   detailOrder: string
+}
+
+interface Lines {
+  columns: readonly string[]
+  exprs?: Record<string, string>
+  specs?: Record<string, ColumnSpec>
+}
+
+const PATH_COLUMNS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name']
+const numbered = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
+const TABLE_KINDS = { expenditure: ['subjects', 'details'], revenue: ['revenue_subjects', 'revenue_details'] } as const
+
+export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; location: string; subjects: Lines; details: Lines; detailOrder: readonly string[] }): Tree {
+  const id = `${kind}_id`
+  const rootAndPath = (subject: 'x' | 's') =>
+    `JOIN ${kind} e ON e."${id}" = x."${id}" ` +
+    `LEFT JOIN ${kind}_subject p ON p."subject_id" = ${subject}."parent_subject_id" LEFT JOIN ${kind}_subject g ON g."subject_id" = p."parent_subject_id"`
+  const isLeaf = (table: string, parent: string, key: string) => `NOT EXISTS (SELECT 1 FROM ${table} c WHERE c."${parent}" = x."${key}")`
+  const [subjects, details] = TABLE_KINDS[kind]
+  return {
+    what: def.what,
+    root: { table: kind, id, originLink: `${kind}_origin_link` },
+    subjects: searchView(
+      subjects,
+      `${kind}_subject`,
+      ['subject_id', 'node_key', 'parent_subject_id', id, ...ROOT_COLUMNS, 'level', 'code', 'display_name', ...PATH_COLUMNS, 'amount_yen', 'is_leaf', ...def.subjects.columns, 'origin_id'],
+      { ...pathExprs('x'), is_leaf: isLeaf(`${kind}_subject`, 'parent_subject_id', 'subject_id'), ...def.subjects.exprs },
+      `${kind}_subject x ${rootAndPath('x')}`,
+      def.subjects.specs ?? {},
+      kind
+    ),
+    details: searchView(
+      details,
+      `${kind}_detail`,
+      ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', id, ...ROOT_COLUMNS, ...PATH_COLUMNS, ...def.details.columns, 'origin_id'],
+      { ...pathExprs('s'), is_leaf: isLeaf(`${kind}_detail`, 'parent_detail_id', 'detail_id'), ...def.details.exprs },
+      `${kind}_detail x JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`,
+      { is_leaf: DETAIL_LEAF, ...def.details.specs },
+      kind
+    ),
+    location: def.location,
+    subjectOrder: `${numbered('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
+    detailOrder: `${def.detailOrder.map((c) => `"${c}"`).join(', ')}, ${numbered('code')}, "detail_id"`,
+  }
 }
 
 const located = (t: FiscalTable, location: string): FiscalTable => ({
