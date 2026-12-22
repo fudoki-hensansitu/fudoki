@@ -1,4 +1,4 @@
-{% set relations = fiscal_csv_layout_relations('numbered') %}
+{% set relations = fiscal_csv_layout_relations('numbered', 'expenditure') %}
 {% for item in relations %}{% set relation = item['relation'] %}
 select t.source_table_key,
     {{ trim_cell('"01会計"') }} as account_raw,

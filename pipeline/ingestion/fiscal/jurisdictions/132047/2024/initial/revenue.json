@@ -17,7 +17,9 @@
       ],
       "options": {
         "encoding": "cp932",
-        "table_id": "csv-9ae9636703f90430"
+        "table_id": "csv-9ae9636703f90430",
+        "amount_column": "08予算額",
+        "amount_unit": "千円"
       },
       "expected_tables": [
         {

@@ -70,3 +70,10 @@ models:
     description: 原文CSVの物理行の開始。出典の位置の特定に使う。
   - name: source_line_end
     description: 原文CSVの物理行の終了。
+- name: stg_fiscal__csv_named_revenue
+  description: 歳入の原文のCSV行と1対1。番号と名称を別の列に持つ書式（会計名称・款・款名称・項・項名称・目・目名称・節・節名称・細節・細節名称、多摩市の当初予算）。金額の列名と単位は CSV の変換の宣言（amount_column・amount_unit）で決める。木への変換はintermediateで行う。
+- name: stg_fiscal__csv_revenue
+  description: 歳入の原文のCSV行と1対1（番号付きの書式）。会計/款/項/目/節/細節/細々節の7階層で、各セルは番号+名称（132047の当初予算・決算）。金額の列名と単位は CSV の変換の宣言（amount_column・amount_unit）で決める。木への変換はintermediateで行う。
+  columns:
+  - name: saisai_raw
+    description: 07細々節の原文（番号+名称）。0 だけの行は細々節が無い。2017年度決算に、番号の無い行が4行ある。

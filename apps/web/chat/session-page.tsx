@@ -3,7 +3,6 @@ import { Link } from '../nav/link'
 import { Button } from '@/components/ui/button'
 import { loadSession, takeHandoff, type StoredSession } from './store'
 import { loadConversation, loadedConversation } from './conversation-loader'
-import { myTownContext } from '../home/towns'
 
 const Conversation = React.lazy(() => loadConversation().then((C) => ({ default: C })))
 
@@ -37,7 +36,7 @@ export function SessionPage({ id }: { id: string }) {
       <noscript>会話には JavaScript を有効にしてください。</noscript>
       {stored === undefined ? null : stored ? (
         <React.Suspense fallback={<p className="p-6 text-sm text-muted-foreground">会話を開いています…</p>}>
-          <Ready key={id} id={id} stored={stored} header={header} context={myTownContext} />
+          <Ready key={id} id={id} stored={stored} header={header} />
         </React.Suspense>
       ) : (
         <Expired />

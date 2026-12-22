@@ -1,11 +1,7 @@
-import * as React from 'react'
 import { ArrowRightIcon } from '@phosphor-icons/react'
-import { Skeleton } from '@/components/ui/skeleton'
 import { Link } from '../nav/link'
 import { Footer } from '../nav/footer'
 import { Emblem } from './town-picker'
-import type { MapEntry } from '../jurisdiction/index-table'
-import { useMyTown } from './towns'
 import { useRouter } from '@void/react'
 import { OtherTowns, AskTown, Intro } from './onboarding'
 import { Title } from '@/components/ui/title'
@@ -22,10 +18,6 @@ export interface Featured {
 export interface HomeProps {
   townListLoaded: boolean
   featured: Featured[]
-}
-
-function Loading() {
-  return <Skeleton className="h-52 rounded-3xl" aria-busy="true" />
 }
 
 function FeaturedTowns({ featured, townListLoaded }: { featured: Featured[]; townListLoaded: boolean }) {
@@ -64,25 +56,15 @@ function TownList({ featured }: { featured: Featured[] }) {
 }
 
 export function Home({ townListLoaded, featured }: HomeProps) {
-  const { ready, town, set } = useMyTown()
-  const router = useRouter()
-  const leaving = ready && !!town
-  React.useEffect(() => {
-    if (leaving) void router.visit(town!.path, { replace: true })
-  }, [leaving])
-  const pick = (e: MapEntry) => set({ code: e.code, name: e.name, path: e.path })
+  const { visit } = useRouter()
   return (
     <main className="mx-auto flex min-h-[calc(100svh-56px)] w-full max-w-4xl flex-col px-4 pt-10 pb-28 sm:px-8 sm:pt-14 md:min-h-svh md:pb-10">
-      <Intro mode={!ready ? 'hidden' : 'full'} />
-      {!ready || leaving ? <Loading /> : (
-        <>
-          <section aria-labelledby="my-town">
-            <Title size="h3" as="h2" id="my-town" className="mb-3">住んでいるまちを選ぶ</Title>
-            <AskTown townListLoaded={townListLoaded} onPick={pick} />
-          </section>
-          <FeaturedTowns featured={featured} townListLoaded={townListLoaded} />
-        </>
-      )}
+      <Intro />
+      <section aria-labelledby="ask-town">
+        <Title size="h3" as="h2" id="ask-town" className="mb-3">まちを選ぶ</Title>
+        <AskTown townListLoaded={townListLoaded} onPick={(e) => void visit(e.path)} />
+      </section>
+      <FeaturedTowns featured={featured} townListLoaded={townListLoaded} />
       <Footer />
     </main>
   )

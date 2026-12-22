@@ -6,7 +6,6 @@ import { Separator } from '@/components/ui/separator'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Title } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
-import { rememberJurisdiction } from '../../home/recent'
 import { useDock } from '../dock'
 import { Chip } from '../chip'
 import { OTHER_FRAME, frameOf } from '../domains'
@@ -26,7 +25,6 @@ export function ProjectScreen({ town, id, project, sitekey }: ProjectProps) {
   const router = useRouter()
   const [res] = React.useState(() => resourcesOf(town.code))
   if (project && [undefined, FAILED].includes(res.peek(projectLatestKey(project.id)))) res.set(projectLatestKey(project.id), project)
-  React.useEffect(() => rememberJurisdiction({ code: town.code, name: town.name, path: town.path }), [town.code, town.name, town.path])
   useDock({ name: town.name, code: town.code, sitekey, year: project?.year, section: '事業', askLabel: '事業について質問', detail: () => describeProject(res.peek<Loaded<ProjectFull>>(projectLatestKey(id))) })
   const open = (next: string) => {
     const href = projectHref(town.path, next)

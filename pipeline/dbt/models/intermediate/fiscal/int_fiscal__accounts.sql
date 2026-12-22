@@ -4,6 +4,9 @@ with accounts as (
     union
     select distinct jurisdiction_code, fiscal_year, account_name
     from {{ ref('int_fiscal__csv_expenditure_nodes') }}
+    union
+    select distinct jurisdiction_code, fiscal_year, account_name
+    from {{ ref('int_fiscal__csv_revenue_nodes') }}
 ), matched as (
     select a.*,
         nullif(m.account_kind, '') as account_kind

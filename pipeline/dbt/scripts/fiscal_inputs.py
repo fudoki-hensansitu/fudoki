@@ -73,8 +73,6 @@ def collect() -> list[dict]:
                             'csv': conversion['converter'] == CSV_CONVERTER}
                            for conversion in document['conversions'] for table in conversion['expected_tables']]
         for table in declared_tables:
-            if direction == 'revenue' and table['csv']:
-                continue
             if direction == 'expenditure' and ((target['jurisdiction'], table['table_id']) in EXCLUDE or (
                     target['jurisdiction'], target['fiscal_year'], target['document_kind'], table['table_id']) in EXCLUDE_YEAR):
                 continue
@@ -89,9 +87,9 @@ def collect() -> list[dict]:
                                     'meta': {**meta, 'kind': kind}})
             else:
                 options = conversions[table['conversion_id']]['options']
-                if direction == 'expenditure' and not {'amount_column', 'amount_unit'} <= options.keys():
-                    raise ValueError(f"Expenditure CSV conversion must declare amount_column and amount_unit: {path}")
-                declared = {k: options[k] for k in ('amount_column', 'amount_unit') if k in options}
+                if not {'amount_column', 'amount_unit'} <= options.keys():
+                    raise ValueError(f"CSV conversion must declare amount_column and amount_unit: {path}")
+                declared = {k: options[k] for k in ('amount_column', 'amount_unit')}
                 entries.append({'name': prefix, 'source': 'fiscal_csv', 'meta': {**meta, **declared}})
     entries.sort(key=lambda e: e['name'])
     return entries

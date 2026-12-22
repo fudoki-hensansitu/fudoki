@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, nameOf, nameOrNull, PdfLocation, ResourceName, RevenueCategory, Yen } from '../shared/domain'
+import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, RevenueCategory, Yen } from '../shared/domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, SYNCED_TABLES, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
 
@@ -29,7 +29,7 @@ const line = {
   ...described('revenue_detail', { code: z.string().nullable() }),
   display_name: described('revenue_detail', { name: z.string() }).name,
   origin_id: z.string().describe('印字された出典（Revenue.origins の origin_id）'),
-  location: PdfLocation,
+  location: Location,
 }
 
 const subject = {
@@ -162,7 +162,7 @@ export const REVENUE: Tree = {
   root: { table: 'revenue', id: 'revenue_id', originLink: 'revenue_origin_link' },
   subjects: REVENUE_SUBJECT_TABLE,
   details: REVENUE_DETAIL_TABLE,
-  location: `(SELECT *, 'pdf' AS "format", NULL AS "source_line", NULL AS "amount_source_line" FROM ${REVENUE_LOCATION_TABLE})`,
+  location: `(SELECT *, CASE WHEN "source_line" IS NULL THEN 'pdf' ELSE 'csv' END AS "format" FROM ${REVENUE_LOCATION_TABLE})`,
   subjectOrder: `${order('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
   detailOrder: `"subject_id", "depth", ${order('code')}, "detail_id"`,
 }
