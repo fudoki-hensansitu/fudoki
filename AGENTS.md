@@ -234,7 +234,7 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 
 ## Skills
 
-各 dir の構造・制約・手順は、その dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、この文書には書かない。判断の理由は PR 本文と commit message、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。設計書・調査の文書は置かない。個人メモ・試作は gitignore 済みの `.agent/` に置く。
+各 dir の制約・手順は、その dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、この文書には書かない。判断の理由は PR 本文と commit message、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。設計書・調査の文書は置かない。個人メモ・試作は gitignore 済みの `.agent/` に置く。
 
 - パイプラインの実装・script・技術スタックを触るとき → `pipeline/AGENTS.md`
 - 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない

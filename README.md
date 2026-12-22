@@ -47,7 +47,7 @@ bun run lint
 bun run test
 ```
 
-いずれも終了コード 0 で終われば環境は整っている。パイプラインの工程と実行手順は [pipeline skill](.agents/skills/pipeline/SKILL.md)、用語は [AGENTS.md](AGENTS.md)、各 dir の構造は [pipeline](pipeline/AGENTS.md)・[apps](apps/AGENTS.md)・[packages](packages/AGENTS.md) の AGENTS.md にある。自治体を足すときは [pipeline/source_selection/](pipeline/source_selection/) から始める。
+いずれも終了コード 0 で終われば環境は整っている。パイプラインの工程と実行手順は [pipeline skill](.agents/skills/pipeline/SKILL.md)、用語は [AGENTS.md](AGENTS.md) にある。自治体を足すときは [pipeline/source_selection/](pipeline/source_selection/) から始める。
 
 ## License
 
