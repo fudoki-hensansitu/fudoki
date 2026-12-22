@@ -13,6 +13,31 @@ from ingestion.lib import node_tables, text_checks
 text_checks.conserve = functools.partial(text_checks.conserve, limit=10 ** 6)
 
 
+LOG = []
+from ingestion.generic import tree
+_items, _apply = tree.items, tree.apply_layout
+
+
+def show(it):
+    return f"{it.role}/{it.code}/{it.name}/lv{it.level}/am{len(it.amounts)}/" + ' '.join(f'{g.text}@{g.x0:.1f},{g.y0:.1f},{g.x1:.1f}' for l in it.lines for g in l)
+
+
+def spy(kind, original):
+    def wrapped(*args, **kwargs):
+        result = original(*args, **kwargs)
+        for i, it in enumerate(result):
+            if '通信運搬' in it.name and it.page in (146, 162):
+                LOG.append(f'SPY {kind} ' + ' || '.join(show(x) for x in result[max(0, i - 1):i + 3]))
+                if kind == 'items':
+                    group = args[0]
+                    LOG.append('SPYBANDS ' + ' || '.join(f'{b.header} {b.x0:.1f}-{b.x1:.1f} rows{[round(r, 1) for r in b.rows if it.y0 - 30 < r < it.y1 + 40]} ' + ' '.join(f'{w.text}@{w.x0:.1f},{w.y0:.1f}' for w in b.words if it.y0 - 5 < w.y0 < it.y1 + 25) for b in group.bands) + f" settings {kwargs.get('settings')} limit {kwargs.get('limit')}")
+        return result
+    return wrapped
+
+
+tree.items, tree.apply_layout = spy('items', _items), spy('layout', _apply)
+
+
 def short(n):
     return f"{n.get('axis_header')}/{n.get('code_text')}/{n.get('name_text')}@p{n.get('physical_page')} y{n.get('y0') or 0:.0f}-{n.get('y1') or 0:.0f}"
 
@@ -46,6 +71,7 @@ def compare(name, work, listed):
                       if 62 <= n['physical_page'] <= 64 and n['axis_header'] == '節' and t['conversion_id'].startswith('general')]
     locate = run.candidate_locator(folder)
     new_tables = {t['table_id']: t for t in json.loads((folder / 'manifest.json').read_text())['tables']}
+    lines += LOG
     for table in document['tables']:
         if table['conversion_id'] not in result['stale_conversions'] or 'nodes' not in table:
             continue
