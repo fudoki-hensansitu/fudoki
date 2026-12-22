@@ -79,6 +79,96 @@ class TextConservationTests(unittest.TestCase):
         result = conserve(chars, [node('ガギグ', (100, 100, 160, 110))], [], page_sizes=SIZES)
         self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
+    def counts(self, chars, nodes, amounts=(), **options):
+        totals = conserve(chars, nodes, list(amounts), page_sizes=SIZES, **options)['totals']
+        return totals['dropped'], totals['invented']
+
+    def test_two_tight_lines_of_one_name_are_read_line_by_line(self):
+        chars = printed(((411, 200, 460, 213), '負担金補助'), ((393, 205, 402, 218), '18'), ((411, 206, 460, 219), '及び交付金'))
+        name = node('負担金補助及び交付金', (393, 200, 460, 219), code='18')
+        self.assertEqual(self.counts(chars, [name]), (0, 0))
+        self.assertEqual(self.counts(chars, [node('負担金補助', (393, 200, 460, 219), code='18')]), (5, 0))
+
+    def test_a_line_of_the_name_just_outside_its_box_is_printed(self):
+        chars = printed(((470, 167.5, 537, 176.2), '負担金補助及び交'), ((461, 173.3, 470, 181.9), '18'),
+                        ((470, 179, 478, 187.6), '付'), ((529, 179, 537, 187.6), '金'))
+        self.assertEqual(self.counts(chars, [node('負担金補助及び交付金', (461, 173.1, 537, 187.4), code='18')]), (0, 0))
+
+    def test_letters_spread_past_the_box_belong_to_the_name(self):
+        chars = printed(*(((x, 391, x + 9, 401), c) for x, c in zip((108, 125, 142, 159, 176), '地域施設費')))
+        self.assertEqual(self.counts(chars, [node('地域施設費', (96, 391.2, 153, 401.1))]), (0, 0))
+
+    def test_an_unread_line_beside_or_under_the_name_stays_dropped(self):
+        chars = printed(((100, 100, 160, 110), '災害救助費'), ((100, 112, 180, 122), '消耗品等需用費'), ((180, 100, 240, 110), '指定管理料等'))
+        self.assertEqual(self.counts(chars, [node('災害救助費', (100, 100, 160, 110))]), (13, 0))
+
+    def test_a_name_ending_on_the_next_page_is_printed_and_a_cut_one_is_dropped(self):
+        chars = printed(((436, 740, 499, 750), '使用料及び')) + printed(((449, 135, 499, 145), '賃借料'), page=2)
+        self.assertEqual(self.counts(chars, [node('使用料及び賃借料', (436, 740, 499, 750))]), (0, 0))
+        self.assertEqual(self.counts(chars, [node('使用料及び', (436, 740, 499, 750))]), (3, 0))
+
+    def test_text_shared_by_two_outputs_is_not_invented(self):
+        chars = printed(((291, 417, 354, 426), '共済組合負担金'), ((300, 430, 390, 439), '（翌年度へ繰越明許費'), ((460, 430, 498, 439), '69,000）'))
+        nodes = [node('（翌年度へ繰越明許費', (300, 430, 390, 439)), node('共済組合負担金（翌年度へ繰越明許費69,000）', (291, 417, 354, 426))]
+        self.assertEqual(self.counts(chars, nodes, [amount('69,000', (460, 430, 498, 439))]), (0, 0))
+
+    def test_departments_printed_apart_or_on_an_earlier_page_are_printed(self):
+        chars = printed(((30, 100, 60, 110), '学務課'), ((30, 180, 80, 190), '学校施設課'))
+        chars += printed(((30, 300, 90, 310), '小学校管理'), page=2)
+        joined = node('小学校管理', (30, 300, 90, 310), department='学務課・学校施設課', page=2)
+        self.assertEqual(self.counts(chars, [joined])[1], 0)
+        self.assertEqual(self.counts(chars, [{**joined, 'department_text': '指導課'}])[1], 3)
+
+    def test_total_row_level_title_and_column_headings_are_the_frame_of_the_table(self):
+        chars = printed(((100, 100, 300, 110), '4衛生費16,917,459千円'), ((100, 120, 160, 130), '科'), ((200, 120, 260, 130), '本年度予算額'),
+                        ((100, 200, 160, 210), '衛生費'), ((200, 200, 260, 210), '500'), ((100, 400, 160, 410), '歳出合計'), ((200, 400, 260, 410), '9,000'))
+        nodes = [{**node('衛生費', (100, 200, 160, 210)), 'level_header': '款'}]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (200, 200, 260, 210))]), (0, 0))
+
+    def test_words_under_the_funding_heading_are_funding_and_the_explanation_is_not(self):
+        chars = printed(((300, 100, 360, 110), '国庫支出金'), ((370, 100, 430, 110), '一般財源'), ((500, 100, 560, 110), '説明'),
+                        ((100, 200, 160, 210), '道路費'), ((200, 200, 240, 210), '500'), ((300, 200, 360, 210), '使用料及び手'),
+                        ((300, 212, 330, 222), '数料'), ((500, 200, 560, 210), '指定管理料等'))
+        result = conserve(chars, [node('道路費', (100, 200, 160, 210))], [amount('500', (200, 200, 240, 210))], page_sizes=SIZES)
+        self.assertEqual((result['totals']['by_kind'], result['totals']['dropped']), ({'財源内訳': 8}, 6))
+
+    def test_an_explanation_printed_under_the_funding_heading_is_dropped(self):
+        chars = printed(((100, 100, 160, 110), '国庫支出金'), ((300, 100, 360, 110), '一般財源'), ((100, 200, 160, 210), '作成等委託'),
+                        ((500, 200, 540, 210), '500'), ((120, 212, 170, 222), '広報誌作成'))
+        nodes = [node('作成等委託', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (5, 0))
+
+    def test_a_project_name_running_into_the_funding_column_leaves_it_the_funding_column(self):
+        chars = printed(((240, 100, 300, 110), '国庫支出金'), ((370, 100, 430, 110), '一般財源'), ((30, 200, 250, 210), '町単独在宅心身障害者福祉手当給付事業費'),
+                        ((500, 200, 540, 210), '500'), ((300, 212, 380, 222), '都福祉費負担金'))
+        nodes = [node('町単独在宅心身障害者福祉手当給付事業費', (30, 200, 250, 210))]
+        result = conserve(chars, nodes, [amount('500', (500, 200, 540, 210))], page_sizes=SIZES)
+        self.assertEqual((result['totals']['by_kind'], result['totals']['dropped']), ({'財源内訳': 7}, 0))
+
+    def test_sentences_printed_under_the_funding_heading_are_dropped(self):
+        chars = printed(((100, 100, 160, 110), '国庫支出金'), ((400, 100, 460, 110), '一般財源'), ((30, 200, 90, 210), '開発費'),
+                        ((500, 200, 540, 210), '500'), ((120, 312, 280, 322), 'まちの活動を支援するため、'), ((120, 324, 260, 334), '専門家の派遣を行う'))
+        nodes = [node('開発費', (30, 200, 90, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (21, 0))
+
+    def test_a_name_repeating_its_own_printed_text_is_invented(self):
+        chars = printed(((100, 100, 130, 110), '道路費'), ((300, 100, 330, 110), '500'))
+        nodes = [node('道路費道路費', (100, 100, 130, 110))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (300, 100, 330, 110))]), (0, 3))
+
+    def test_an_explanation_naming_a_funding_source_does_not_make_a_funding_column(self):
+        chars = printed(((100, 100, 300, 110), '国庫支出金と地方債を活用して道路の整備を進める事業に要する経費'),
+                        ((100, 200, 160, 210), '道路費'), ((500, 200, 540, 210), '500'), ((180, 212, 280, 222), '街路樹の手入れ'))
+        nodes = [node('道路費', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))])[0],
+                         len('国庫支出金と地方債を活用して道路の整備を進める事業に要する経費街路樹の手入れ'))
+
+    def test_an_explanation_running_into_the_funding_column_is_dropped_whole(self):
+        chars = printed(((300, 100, 360, 110), '国庫支出金'), ((370, 100, 430, 110), '一般財源'), ((100, 200, 160, 210), '道路費'),
+                        ((500, 200, 540, 210), '500'), ((180, 212, 320, 222), '市税の賦課徴収に要する経費'))
+        nodes = [node('道路費', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (13, 0))
+
 
 if __name__ == '__main__':
     unittest.main()
