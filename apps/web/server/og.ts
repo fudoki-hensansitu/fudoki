@@ -7,7 +7,7 @@ const TAGLINE = '役所の分厚い資料、読んでおきました。'
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
 const LEFT = 80
-const TOP_AREAS = 6
+const TOP_KAN = 6
 const FLOW_TOP = 64
 const FLOW_BOTTOM = 566
 const LABEL_MIN = 58
@@ -30,14 +30,14 @@ function amount(yen: number, size: number, unitSize: number, x: number, baseline
   return `<text x="${x.toFixed(2)}" y="${baseline.toFixed(2)}"><tspan font-size="${size}" letter-spacing="${(size * tracking).toFixed(2)}">${escape(num)}</tspan><tspan font-size="${unitSize}" letter-spacing="${(unitSize * 0.02).toFixed(2)}" dx="${(unitSize * 0.15).toFixed(2)}">${escape(unit)}</tspan></text>`
 }
 
-export interface OgArea {
+export interface OgKan {
   name: string
   yen: number
 }
 
-function sankey(areas: OgArea[]): string {
-  const named = areas.filter((a) => a.name !== 'その他').slice(0, TOP_AREAS)
-  const total = areas.reduce((s, a) => s + a.yen, 0)
+function sankey(kan: OgKan[]): string {
+  const named = kan.slice(0, TOP_KAN)
+  const total = kan.reduce((s, a) => s + a.yen, 0)
   const rest = total - named.reduce((s, a) => s + a.yen, 0)
   const nodes = rest > 0 ? [...named, { name: 'ほか', yen: rest }] : named
   const room = FLOW_BOTTOM - FLOW_TOP
@@ -82,7 +82,7 @@ export interface OgInput {
   prefecture: string | null
   year: number
   total: number
-  areas: OgArea[]
+  kan: OgKan[]
   emblemSvg: string
   logoSvg: string
   credit?: string
@@ -103,7 +103,7 @@ export function ogSvg(o: OgInput): string {
     `<g fill="${TEXT}" fill-opacity="0.65">${text(`${reiwa(o.year)}に使ったお金`, 26, LEFT + 2, 352, 0.02)}</g>` +
     `<g fill="${INK}">${amount(o.total, 92, 36, LEFT - 2, 448)}</g>` +
     `<g fill="${TEXT}">${text(TAGLINE, 22, LEFT + 2, 548, 0.06)}</g>` +
-    sankey(o.areas) +
+    sankey(o.kan) +
     (o.credit ? `<g fill="${TEXT}" fill-opacity="0.5">${text(o.credit, 14, LEFT + 2, 600, 0.02)}</g>` : '') +
     '</svg>'
   )

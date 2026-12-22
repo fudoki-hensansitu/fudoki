@@ -11,19 +11,6 @@ export const COFOG_DIVISIONS: Record<string, string> = {
   '10': '社会保護',
 }
 
-export const COFOG_DIVISION_LABELS: Record<string, string> = {
-  '01': '行政・議会',
-  '02': '防衛',
-  '03': '防災・安全',
-  '04': '産業・交通',
-  '05': '環境',
-  '06': '住まい・まちづくり',
-  '07': '健康・医療',
-  '08': '文化・スポーツ',
-  '09': '教育',
-  '10': '福祉・子育て',
-}
-
 export const COFOG_GROUPS: Record<string, string> = {
   '01.1': '立法機関及び行政機関、財政・財務、対外関係',
   '01.3': '総合的サービス',

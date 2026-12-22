@@ -1,5 +1,3 @@
-import { DOMAIN_FRAMES, OTHER_FRAME } from '@fudoki/fiscal/domains'
-
 export type Kind = 'initial' | 'settlement'
 
 export type Snapshot = {
@@ -8,26 +6,24 @@ export type Snapshot = {
   pop: number
   year: number
   kinds: Record<string, Kind>
-  years: Record<string, { kind: Kind; total: number; fields: Record<string, number>; kan: Kan[]; looseMoku: Moku[] }>
+  years: Record<string, { kind: Kind; total: number; kan: Kan[] }>
 }
 
-export type Moku = { id: string; name: string; yen: number; field: string }
+export type Moku = { id: string; name: string; yen: number }
 export type Kan = { name: string; yen: number; kou: { name: string; yen: number; moku: Moku[] }[] }
 
 export type TownEntry = { code: string; name: string; prefecture: string; kind: string; path: string }
 
-const FRAMES = [...DOMAIN_FRAMES, OTHER_FRAME]
-
-export type Field = { id: string; name: string; examples: string; yen: number; items: { id: string; name: string; yen: number }[] }
+export type Row = { id: string; name: string; yen: number; items: { id: string; name: string; yen: number }[] }
 
 export function yearView(d: Snapshot) {
   const y = d.years[String(d.year)]!
-  const moku = [...y.kan.flatMap((k) => k.kou.flatMap((o) => o.moku)), ...y.looseMoku]
-  const itemsOf = (field: string) => moku.filter((m) => m.field === field && m.yen > 0).sort((a, b) => b.yen - a.yen).map((m) => ({ id: m.id, name: m.name, yen: m.yen }))
-  const fields: Field[] = FRAMES.map(({ id, name, examples }) => ({ id, name, examples, yen: y.fields[id] ?? 0, items: itemsOf(id) }))
-    .filter((f) => f.yen > 0)
-    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || b.yen - a.yen)
-  return { year: d.year, total: y.total, fields, word: y.kind === 'settlement' ? ('決算' as const) : ('予算' as const) }
+  const byYen = (a: { yen: number }, b: { yen: number }) => b.yen - a.yen
+  const rows: Row[] = y.kan
+    .map((k, i) => ({ id: String(i), name: k.name, yen: k.yen, items: k.kou.flatMap((o) => o.moku).filter((m) => m.yen > 0).sort(byYen) }))
+    .filter((k) => k.yen > 0)
+    .sort(byYen)
+  return { year: d.year, total: y.total, rows, word: y.kind === 'settlement' ? ('決算' as const) : ('予算' as const) }
 }
 export type YearView = ReturnType<typeof yearView>
 
@@ -46,9 +42,9 @@ export function apportion(weights: number[], sum: number) {
   return parts
 }
 
-export function perHeadParts(fields: { yen: number }[], total: number, pop: number) {
+export function perHeadParts(rows: { yen: number }[], total: number, pop: number) {
   const sum = Math.round(total / pop)
-  return { sum, parts: apportion(fields.map((f) => f.yen), sum) }
+  return { sum, parts: apportion(rows.map((r) => r.yen), sum) }
 }
 
 export function withUnits(yen: number): string {

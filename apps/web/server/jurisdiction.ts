@@ -1,7 +1,6 @@
-import { type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type RevenueDrill, type RevenueFlow, type Setsu } from '../jurisdiction/types'
-import { cofogFlowOf } from '../jurisdiction/cofog-flow'
+import { largestFirst, type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type RevenueDrill, type RevenueFlow, type Setsu } from '../jurisdiction/types'
 import type { Env } from './env'
-import { apiCall, cofogCodeOf, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { namesOf, pathsIn } from './subject-path'
 import { idOf, jurisdictionCodeOf } from '../../../packages/fiscal/names'
 import { jurisdictionPath } from '../jurisdiction/path'
@@ -213,7 +212,7 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
   }
   const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, subjects.filter((n) => n.level === 'moku').map((n) => idOf(n.name)), kind, account) : new Map<string, Setsu[]>()
   const placed = new Set<string>()
-  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(idOf(m.name)) ?? [], path, cofog: cofogCodeOf(m) })
+  const mokuOf = (m: ApiSubject, path: [string | null, string | null]): Moku => ({ ...line(m, origins), setsu: setsuByMoku.get(idOf(m.name)) ?? [], path })
   const drills = subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
     kan: line(kan, origins),
     kou: (byParent.get(kan.name) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
@@ -297,14 +296,6 @@ type RevenueSubject = WebOpOutput<'search_revenue_subjects'>['subjects'][number]
 const sumYen = (lines: { yen: number; amountMissing?: true }[]) => lines.reduce((s, l) => s + (l.amountMissing ? 0 : l.yen), 0)
 const partial = (lines: { amountMissing?: true }[]) => (lines.some((l) => l.amountMissing) ? { amountMissing: true as const } : {})
 
-export async function loadCofogFlow(env: Env, code: string, year: number, depth: FlowDepth = 'kou', kind: DocumentKind = 'settlement', account: string = ACCOUNT): Promise<Drill[]> {
-  const subjects = await searchAll(env, 'subjects', code, year, {}, kind, account)
-  const paths = pathsIn(subjects)
-  const moku = subjects.filter((n) => n.level === 'moku')
-  const setsuByMoku = depth === 'setsu' ? await loadSetsuByMoku(env, code, year, moku.map((n) => idOf(n.name)), kind, account) : new Map<string, Setsu[]>()
-  return cofogFlowOf(moku.map((m) => ({ ...line(m), setsu: setsuByMoku.get(idOf(m.name)) ?? [], path: kanKouOf(paths, m.name), cofog: cofogCodeOf(m) })), depth !== 'kou')
-}
-
 export async function loadAccountTotals(env: Env, code: string, year: number, kind: DocumentKind, accounts: string[]): Promise<{ name: string; yen: number; amountMissing?: true }[]> {
   const expenditures = (await apiCall(env)('list_expenditures', { parent: `jurisdictions/${code}`, fiscal_year: year, document_kind: kind, page_size: 1000 })).expenditures
   const totals = accounts.map((account) => ({ name: account, yen: expenditures.filter((e) => e.account_name === account).reduce((sum, e) => sum + e.total_yen, 0) }))
@@ -317,12 +308,10 @@ export async function loadBudgetTotal(env: Env, code: string, year: number): Pro
   return { year, yen: sumYen(lines), ...partial(lines) }
 }
 
-export async function loadSettlementSummary(env: Env, code: string, year: number): Promise<{ year: number; yen: number; areas: { name: string; yen: number; other: boolean }[] }> {
-  const [kan, flow] = await Promise.all([searchAll(env, 'subjects', code, year, { level: { eq: ['kan'] } }), loadCofogFlow(env, code, year)])
-  return { year, yen: sumYen(kan.map((n) => amount(n))), areas: areasOf(flow) }
+export async function loadSettlementSummary(env: Env, code: string, year: number): Promise<{ year: number; yen: number; kan: { name: string; yen: number }[] }> {
+  const kan = (await searchAll(env, 'subjects', code, year, { level: { eq: ['kan'] } })).map((n) => line(n))
+  return { year, yen: sumYen(kan), kan: largestFirst(kan) }
 }
-
-export const areasOf = (flow: Drill[]) => flow.filter((f) => f.kan.yen > 0).map((f) => ({ name: f.kan.name, yen: f.kan.yen, other: f.kan.id === 'cofog-none' }))
 
 export const shownSettlementYears = (settlementYears: number[]) => {
   const latest = settlementYears.at(-1)

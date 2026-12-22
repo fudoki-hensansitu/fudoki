@@ -1,7 +1,7 @@
 import { sitemapXml } from '../jurisdiction/html'
 import { jurisdictionPath } from '../jurisdiction/path'
 import type { MapEntry } from '../jurisdiction/index-table'
-import { jurisdictionKind, type PageData } from '../jurisdiction/types'
+import { jurisdictionKind, largestFirst, type PageData } from '../jurisdiction/types'
 import { assetPath, EMBLEMS } from '../jurisdiction/emblems'
 import { clientIp, errorResponse, HttpError, rateLimit } from './http'
 import { VIEW_RATE_LIMIT } from './limits'
@@ -10,7 +10,7 @@ import type { OgInput } from './og'
 import type { ReceiptOgInput } from './og-receipt'
 import { yearView } from '../jurisdiction/app/data'
 import { perHeadParts } from '../fiscal/per-head'
-import { appYears, loadFieldSubjects, loadYearSnapshot } from './app-data'
+import { appYears, loadYearSnapshot } from './app-data'
 import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, type CatalogEntry } from './jurisdiction'
 import { idOf, parentOf } from '../../../packages/fiscal/names'
 import { apiCall, FudokiApiError } from './fudoki-api'
@@ -41,8 +41,7 @@ export async function ogInput(env: Env, code: string, assets: Fetcher): Promise<
   const entry = await loadCatalogEntry(env, code)
   const latest = entry?.settlementYears.at(-1)
   const summary = entry && latest !== undefined ? await loadSettlementSummary(env, code, latest) : null
-  const areas = summary?.areas.map((a) => ({ name: a.name, yen: a.yen })) ?? []
-  if (!entry || !summary || areas.length === 0) return null
+  if (!entry || !summary || summary.kan.length === 0) return null
   const asset = async (path: string) => {
     const r = await assets.fetch(new Request(`https://fudoki.dev${path}`))
     if (!r.ok) throw new Error(`${path} が読めません（${r.status}）`)
@@ -54,7 +53,7 @@ export async function ogInput(env: Env, code: string, assets: Fetcher): Promise<
     prefecture: code.slice(2, 5) === '000' ? null : entry.prefecture,
     year: summary.year,
     total: summary.yen,
-    areas,
+    kan: summary.kan,
     emblemSvg,
     logoSvg,
     ...(emblem.author ? { credit: `紋章の SVG 化: ${emblem.author} / ${emblem.license}` } : {}),
@@ -69,8 +68,9 @@ export async function receiptOgInput(env: Env, code: string, year?: number): Pro
   const d = await loadYearSnapshot(env, entry, y)
   if (!d.pop || !d.years[String(y)]) return null
   const v = yearView(d)
-  const { sum, parts } = perHeadParts(v.fields, v.total, d.pop)
-  return { name: entry.name, year: y, settled: v.word === '決算', total: v.total, perHead: sum, rows: v.fields.map((f, i) => ({ name: f.name, yen: parts[i]! })) }
+  const kan = largestFirst(d.years[String(y)]!.kan)
+  const { sum, parts } = perHeadParts(kan, v.total, d.pop)
+  return { name: entry.name, year: y, settled: v.word === '決算', total: v.total, perHead: sum, rows: kan.map((k, i) => ({ name: k.name, yen: parts[i]! })) }
 }
 
 export async function sitemapResponse(env: Env): Promise<Response> {
@@ -164,18 +164,6 @@ export async function jurisdictionSnapshotResponse(env: Env, request: Request, c
     const year = yearParam === undefined ? appYears(entry)[0]?.year : Number(yearParam)
     if (year === undefined || !appYears(entry).some((y) => y.year === year)) throw new HttpError(404, 'NOT_FOUND', 'この年度は頁にありません')
     return new Response(JSON.stringify(await loadYearSnapshot(env, entry, year)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
-  } catch (e) {
-    if (e instanceof HttpError) return errorResponse(e)
-    return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))
-  }
-}
-
-export async function fieldSubjectsResponse(env: Env, request: Request, code: string, yearText: string): Promise<Response> {
-  try {
-    const kind = new URL(request.url).searchParams.get('kind')
-    if (!/^\d{6}$/.test(code) || !/^\d{4}$/.test(yearText) || (kind !== 'initial' && kind !== 'settlement')) throw new HttpError(400, 'INVALID_ARGUMENT', '自治体コード・年度・資料の形が違います')
-    await rateLimit(env.VIEW_RATE_LIMIT as RateLimiter | undefined, clientIp(request), VIEW_RATE_LIMIT.period)
-    return new Response(JSON.stringify(await loadFieldSubjects(env, code, Number(yearText), kind)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': BROWSER_CACHE } })
   } catch (e) {
     if (e instanceof HttpError) return errorResponse(e)
     return errorResponse(new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした'))

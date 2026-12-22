@@ -4,8 +4,7 @@ import { ArrowRightIcon, CaretDownIcon, CheckIcon, LinkIcon, XLogoIcon } from '@
 import { cn } from '../lib/cn'
 import { titleClass } from '../components/title'
 import { STANDARD, residentTax, type Household, type ResidentTax } from '../lib/tax'
-import { FUDOKI_ORIGIN, SITE_ORIGIN, apportion, perHeadParts, reiwa, withUnits, yearName, type Field, type YearView } from '../lib/fudoki'
-import { FieldIcon } from '../components/parts'
+import { FUDOKI_ORIGIN, SITE_ORIGIN, apportion, perHeadParts, reiwa, withUnits, yearName, type Row, type YearView } from '../lib/fudoki'
 import { BEAT, COUNT_MS, FOLLOW_MS, PRINT_MS, READ_MS, SCROLL_MS } from './motion'
 import './receipt.css'
 
@@ -141,7 +140,7 @@ const Yen = ({ n, className }: { n: number; className?: string }) => (
 
 const TOP_ITEMS = 5
 
-function FieldRow({ f, yen, base }: { f: Field; yen: number; base: string }) {
+function KanRow({ f, yen, href, word }: { f: Row; yen: number; href: string; word: string }) {
   const [open, setOpen] = React.useState(false)
   const shown = f.items.slice(0, TOP_ITEMS)
   const parts = apportion([...shown.map((m) => m.yen), Math.max(0, f.yen - shown.reduce((a, m) => a + m.yen, 0))], yen)
@@ -152,16 +151,14 @@ function FieldRow({ f, yen, base }: { f: Field; yen: number; base: string }) {
     <li>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="block w-full rounded-lg px-2 py-2 text-left transition-colors hover:bg-card">
         <span className="flex items-baseline gap-2 text-sm">
-          <FieldIcon id={f.id} className="size-[18px] shrink-0 self-center text-muted-foreground" />
           <span className="whitespace-nowrap">{f.name}</span>
           <span className="rc-lead" />
           <Yen n={yen} className="text-base" />
           <CaretDownIcon className={cn('size-3.5 shrink-0 self-center text-muted-foreground transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
         </span>
-        {f.examples && !open ? <span className="mt-1 block pl-7 text-xs text-muted-foreground">{f.examples}</span> : null}
       </button>
       {open ? (
-        <ul id={id} className="ob-swap mb-2 pr-[22px] pl-9">
+        <ul id={id} className="ob-swap mb-2 pr-[22px] pl-5">
           {top.map((m) => (
             <li key={m.id} className="flex items-baseline gap-2 py-1 text-xs">
               <span className="min-w-0">{m.name}</span>
@@ -177,8 +174,8 @@ function FieldRow({ f, yen, base }: { f: Field; yen: number; base: string }) {
             </li>
           ) : null}
           <li className="pt-1 text-xs">
-            <a href={`${FUDOKI_ORIGIN}${base}/projects?field=${f.id}`} className="inline-flex items-center gap-1 text-brand underline-offset-4 hover:underline">
-              {f.name}の事業を風土記で見る
+            <a href={href} className="inline-flex items-center gap-1 text-brand underline-offset-4 hover:underline">
+              {word}の内訳を風土記で見る
               <ArrowRightIcon className="size-3" aria-hidden="true" />
             </a>
           </li>
@@ -507,7 +504,7 @@ export function ReceiptMachine({ path, name, kind, v, year, pop, base, head, onP
     setPrinted(null)
   }
   const perTo = mine ?? (pop ? Math.round(v.total / pop) : 0)
-  const receipt = pop ? perHeadParts(v.fields, v.total, pop) : null
+  const receipt = pop ? perHeadParts(v.rows, v.total, pop) : null
   const card = React.useRef<HTMLElement>(null)
   const phase = usePhase(counted)
   React.useEffect(() => {
@@ -556,7 +553,7 @@ export function ReceiptMachine({ path, name, kind, v, year, pop, base, head, onP
     }
   }, [printing, phase, pop])
   const paper = (r: Printed) => {
-    const { parts, sum } = r.mine ? { parts: apportion(r.v.fields.map((f) => f.yen), r.mine), sum: r.mine } : perHeadParts(r.v.fields, r.v.total, r.pop)
+    const { parts, sum } = r.mine ? { parts: apportion(r.v.rows.map((f) => f.yen), r.mine), sum: r.mine } : perHeadParts(r.v.rows, r.v.total, r.pop)
     return (
     <div className="rc-paper">
       <p className="text-center text-base font-semibold tracking-[0.3em]">{name}</p>
@@ -564,8 +561,8 @@ export function ReceiptMachine({ path, name, kind, v, year, pop, base, head, onP
         {reiwa(r.year)} {r.v.word === '決算' ? '決算' : '当初予算'}・{r.mine ? 'あなたの住民税の分' : '1人あたり'}
       </p>
       <ul className="rc-rule mt-4 pt-2">
-        {r.v.fields.map((f, i) => (
-          <FieldRow key={f.id} f={f} yen={parts[i]!} base={r.base} />
+        {r.v.rows.map((f, i) => (
+          <KanRow key={f.id} f={f} yen={parts[i]!} word={r.v.word} href={`${FUDOKI_ORIGIN}${r.base}/${r.v.word === '決算' ? 'settlement' : 'budget'}`} />
         ))}
       </ul>
       <p className="rc-rule mt-2 flex items-center justify-between pt-3">
