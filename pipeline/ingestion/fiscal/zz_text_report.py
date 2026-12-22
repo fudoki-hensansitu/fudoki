@@ -46,3 +46,12 @@ write('tables', ['\t'.join(map(str, (ident, v['old_text'], v['text'], v['old_inv
 write('invented', [f"{ident}\t{v['invented']}\t" + ' | '.join(f"{e['output']}<-{e['printed']}" for e in v['invented_examples'])[:500]
                    for ident, v in sorted(counted.items(), key=lambda i: -i[1]['invented']) if v['invented']][:90])
 write('errors', [f'{k}\t{v[:300]}' for k, v in sorted(errors.items())])
+
+for rule in ('_funding_columns', '_headed', '_printed_near'):
+    hidden = defaultdict(Counter)
+    for ident, v in counted.items():
+        code, _, slot, _, _ = ident.split('/', 4)
+        for line, count in v['audit'][rule]:
+            hidden[f'{code} {slot}'][line[:45]] += count
+    write('audit' + rule, [f"{key}\t" + ' / '.join(f'{l}×{c}' for l, c in sorted(found.items(), key=lambda x: -len(x[0]) * x[1])[:16])
+                           for key, found in sorted(hidden.items(), key=lambda i: -sum(len(l) * c for l, c in i[1].items()))])

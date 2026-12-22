@@ -97,6 +97,20 @@ def count_manifest(path: Path, listed: dict[str, dict]) -> dict:
             counter.items(), key=lambda item: -len(item[0]) * item[1])[:14] if count > 0]
         entry.update(old_text=old['text'], old_invented=old['invented'], rules=result['totals']['rules'],
                      by_kind=result['totals']['by_kind'], gone=top(gone), fresh=top(fresh))
+        audit = {}
+        for rule, off in (('_funding_columns', lambda above, nodes: {}), ('_headed', lambda text, words: False),
+                          ('_printed_near', lambda *args: False)):
+            kept_rule = getattr(text_checks, rule)
+            setattr(text_checks, rule, off)
+            try:
+                without = text_checks.conserve(chars, pooled.nodes, pooled.amounts, page_sizes=sizes,
+                                               corrections=conversion['options'].get('name_corrections', ()), limit=10 ** 6)
+            finally:
+                setattr(text_checks, rule, kept_rule)
+            hidden = Counter(item['text'] for item in without['dropped_examples'] if kind_of(item['text']) in ('text', 'funding'))
+            hidden.subtract(kept)
+            audit[rule] = [[line, count] for line, count in sorted(hidden.items(), key=lambda i: -len(i[0]) * i[1])[:25] if count > 0]
+        entry['audit'] = audit
         counted[storage.receipt_id(document, ','.join(identifiers))] = entry
     return {'counted': counted, 'errors': errors}
 

@@ -132,6 +132,18 @@ class TextConservationTests(unittest.TestCase):
         result = conserve(chars, [node('道路費', (100, 200, 160, 210))], [amount('500', (200, 200, 240, 210))], page_sizes=SIZES)
         self.assertEqual((result['totals']['by_kind'], result['totals']['dropped']), ({'財源内訳': 8}, 6))
 
+    def test_an_explanation_printed_under_the_funding_heading_is_dropped(self):
+        chars = printed(((100, 100, 160, 110), '国庫支出金'), ((300, 100, 360, 110), '一般財源'), ((100, 200, 160, 210), '作成等委託'),
+                        ((500, 200, 540, 210), '500'), ((120, 212, 170, 222), '広報誌作成'))
+        nodes = [node('作成等委託', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (5, 0))
+
+    def test_an_explanation_running_into_the_funding_column_is_dropped_whole(self):
+        chars = printed(((300, 100, 360, 110), '国庫支出金'), ((370, 100, 430, 110), '一般財源'), ((100, 200, 160, 210), '道路費'),
+                        ((500, 200, 540, 210), '500'), ((180, 212, 320, 222), '市税の賦課徴収に要する経費'))
+        nodes = [node('道路費', (100, 200, 160, 210))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (13, 0))
+
 
 if __name__ == '__main__':
     unittest.main()

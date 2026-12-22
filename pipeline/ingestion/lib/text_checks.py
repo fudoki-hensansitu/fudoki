@@ -20,6 +20,7 @@ TOTAL_WORDS = ('歳出合計', '歳入合計', '合計')
 FUNDING_HEADING = re.compile(r'財源内訳|特定財源|一般財源|地方債|[国都道府県]+(?:庫)?支出金')
 HEADING_SHARE = .8
 CELL_GAP = 6.
+FUNDING_GAP = 2.
 ROW_GAP = 1.
 AMOUNT_TEXT = re.compile(r'[0-9,.△▲()（）円千]+')
 NEXT_PAGES = 2
@@ -194,15 +195,34 @@ def _printed_on_next_page(by_page: dict, node: dict, text: str, claimed: set, pa
     return False
 
 
-def _funding_columns(lines: list[list[Char]], page: int) -> list[dict]:
+def _funding_column(lines: list[list[Char]]) -> tuple[float, float] | None:
     found = [(match.group(), line[match.start():match.end()]) for line in lines
              for match in FUNDING_HEADING.finditer(''.join(c.char for c in line))]
     if len({text for text, _ in found}) < 2:
-        return []
+        return None
     chars = [c for _, run in found for c in run]
     slack = max(c.height for c in chars)
-    return [{'kind': '財源内訳', 'pages': [[page, page]],
-             'x_range': [min(c.x for c in chars) - slack, max(c.x for c in chars) + slack]}]
+    return min(c.x for c in chars) - slack, max(c.x for c in chars) + slack
+
+
+def _funding_columns(above: dict[int, list[list[Char]]], nodes: list[dict]) -> dict[int, tuple[float, float]]:
+    columns = {page: column for page, lines in above.items() if (column := _funding_column(lines))}
+    read = [column for page, column in columns.items()
+            if any(node['physical_page'] == page and column[0] <= node['x0'] <= column[1] for node in nodes)]
+    return {page: (left, right) for page, (left, right) in columns.items()
+            if not any(min(right, b) - max(left, a) > .5 * min(right - left, b - a) for a, b in read)}
+
+
+def _funding_chars(line: list[Char], column: tuple[float, float] | None) -> set[Char]:
+    if column is None:
+        return set()
+    cells: list[list[Char]] = []
+    for char in line:
+        if cells and char.x - cells[-1][-1].x <= FUNDING_GAP * max(char.height, 4.):
+            cells[-1].append(char)
+        else:
+            cells.append([char])
+    return {c for cell in cells if sum(column[0] <= c.x <= column[1] for c in cell) > .5 * len(cell) for c in cell}
 
 
 def _contiguous(chars: list[Char], text: str, claimed: set) -> int:
@@ -323,6 +343,9 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     often = max(3, .3 * len(by_page))
     heading_words = sorted({normalized(part) for text in [*HEADING_WORDS, *headings] for part in re.split('[／/]', text)
                             if normalized(part)}, key=len, reverse=True)
+    above_lines = {page: [line for line in loose_lines[page] if page in first_row and line[0].y < first_row[page] - 1]
+                   for page in by_page}
+    funding = _funding_columns(above_lines, placed)
     pages = {}
     dropped_examples = []
     rules = Counter()
@@ -330,10 +353,8 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         width, height = page_sizes.get(page, (0., 0.))
         counts = {'dropped': 0, 'by_kind': Counter()}
         bottom = max((c.y for c in by_page[page]), default=0.)
-        above_lines = [line for line in loose_lines[page] if page in first_row and line[0].y < first_row[page] - 1]
-        funding = _funding_columns(above_lines, page)
-        block = ''.join(''.join(c.char for c in line) for line in above_lines)
-        heading_block = bool(above_lines) and not _residue(block, [*heading_words, *labels_through[page]], digits=True)
+        block = ''.join(''.join(c.char for c in line) for line in above_lines[page])
+        heading_block = bool(above_lines[page]) and not _residue(block, [*heading_words, *labels_through[page]], digits=True)
         lines = loose_lines[page]
         reprinted = set()
         for index, line in enumerate(lines):
@@ -374,8 +395,9 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 counts['by_kind']['数量表'] += len(line)
                 continue
             kept = []
+            funded = _funding_chars(line, funding.get(page))
             for char in line:
-                kind = _region_kind(char, regions) or _region_kind(char, funding)
+                kind = _region_kind(char, regions) or ('財源内訳' if char in funded else None)
                 if kind in AGREED_KINDS:
                     counts['by_kind'][kind] += 1
                 elif char.char in SYMBOLS or char.char in LEVEL_MARKS:

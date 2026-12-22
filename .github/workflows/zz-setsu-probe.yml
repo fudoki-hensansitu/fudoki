@@ -1,0 +1,44 @@
+name: zz-setsu-probe
+on:
+  push:
+    branches: [claude/setsu-name-second-line-aaegfa]
+    paths:
+      - .github/workflows/zz-setsu-probe.yml
+permissions:
+  contents: read
+  checks: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { shard: a, manifests: "131172/2024/settlement 132110/2026/initial" }
+          - { shard: b, manifests: "131156/2024/settlement 131202/2025/initial 131024/2025/settlement" }
+          - { shard: c, manifests: "131130/2025/initial 132128/2025/initial 131016/2025/initial" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          version: 2026.8.6
+          cache_save: false
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: uv-${{ runner.os }}-
+      - run: uv sync --frozen
+      - run: mise install conda:mupdf@1.28.6
+      - run: cd pipeline && uv run python -m ingestion.fiscal.zz_probe "$RUNNER_TEMP/out" "${{ matrix.manifests }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in "$RUNNER_TEMP"/out/*.txt; do
+            jq -n --arg name "probe ${{ matrix.shard }} $(basename "$f" .txt)" --arg sha "$GITHUB_SHA" --rawfile text "$f" \
+              '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "probe", summary: "-", text: $text}}' \
+              | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - > /dev/null
+          done
