@@ -284,7 +284,7 @@ export function CompareQuestion({ slug, map, failed }: { slug: string; map: Comp
 export function Footer() {
   return (
     <footer className="mx-auto mt-auto w-full max-w-6xl px-4 pb-10 text-sm text-muted-foreground sm:px-8">
-      <a href={`${FUDOKI_ORIGIN}/`} className="no-underline hover:text-foreground">
+      <a href={`${FUDOKI_ORIGIN}/fiscal`} className="no-underline hover:text-foreground">
         風土記
       </a>
     </footer>

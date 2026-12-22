@@ -463,7 +463,7 @@ export Home = frame {
 }
 
 export Kakeibo = frame {
-  doc: "町の家計簿の入口（/kakeibo）。いまの / の中身を移す",
+  doc: "町の家計簿の入口（/fiscal）。いまの / の中身を移す",
   left: 1680px,
   top: 0px,
   width: 1280px,

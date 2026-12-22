@@ -1,6 +1,6 @@
-import { Home } from '../fiscal/home'
+import { Landing } from '../home/landing'
 import type { Props } from './index.server'
 
 export default function Index(props: Props) {
-  return <Home {...props} />
+  return <Landing {...props} />
 }

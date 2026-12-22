@@ -38,7 +38,7 @@ export default defineConfig({
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
-      { name: 'apple-mobile-web-app-title', content: '風土記' },
+      { name: 'apple-mobile-web-app-title', content: '町の家計簿' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: '風土記（fudoki）' },
       { property: 'og:locale', content: 'ja_JP' },

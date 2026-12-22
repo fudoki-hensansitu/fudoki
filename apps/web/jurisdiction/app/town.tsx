@@ -9,6 +9,7 @@ import { Title } from '@/components/ui/title'
 import { toggleVariants } from '@/components/ui/toggle'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
+import { FISCAL } from '../../nav/links'
 import { RequestTown } from '../../nav/request-town'
 import { BackTitle } from '../back-title'
 import { YearPicker } from '../year-picker'
@@ -138,7 +139,7 @@ export function EmptyTown({ entry, neighbors }: { entry: { name: string }; neigh
         <RequestTown />
       </p>
       <p>
-        <Link href="/">ホームでほかのまちを探す</Link>
+        <Link href={FISCAL.path}>ほかのまちを探す</Link>
       </p>
     </main>
   )
