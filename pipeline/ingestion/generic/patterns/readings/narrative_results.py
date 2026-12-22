@@ -10,6 +10,14 @@ from ingestion.lib.parquet import ParquetColumn
 from ingestion.generic.reading import Reading
 
 
+UNADOPTED = {
+    '本文': '事業の下に印字された説明の文章・注記。',
+    '数量表': '事業の下に印字された件数・実績などの表。',
+    '財源内訳': '事業の右の欄に印字された財源の内訳。',
+    '総括': '款の集計に印字された執行率。',
+}
+
+
 def assign_slots(cells: list, slots: list) -> dict | None:
     taken = {}
     for cell in cells:
@@ -52,10 +60,11 @@ class Reader(Reading):
         self.MARKER_ITEM = re.compile(r'^[（(]([0-9]{1,2})[)）]')
         self.MARKER_SUB = re.compile(r'^[ア-ン]$')
         self._MARKER_LEAD = re.compile(r'^[（(](?:[0-9]{1,2}|[ア-ン])[)）]')
-        self.COUNT_WORD = re.compile(r'^[0-9,]+[^\d,]+$')
+        self.COUNT_WORD = re.compile(r'^[0-9,]+(?:\.[0-9]+)?[^\d,.]+$')
         self.UNIT_SUFFIX = re.compile(r'(円|件|人|回|日|部|％|%|千円|万円|名|台|か所|箇所|世帯|戸|枚|本|席|時間|年度|年)$')
         self.AMOUNT_BAND = tuple(profile['amount_band'])
         self.DEPTH_STEP = profile['depth_step']
+        self.NEXT_LINE = profile['next_line']
         self.KAN_KEYS = profile['kan_keys']
         self.DEFAULT_FUNDS = profile['default_funds']
         self.DEPT_SUFFIX = re.compile(r'(課|部|室|局|館|所|係|会|場|園|校|庁|院|センター|棟|大学|組合|本部|事務所|ホール)$')
@@ -200,6 +209,32 @@ class Reader(Reading):
             result[-1].append(word)
         return [sorted(row, key=lambda w: w['xMin']) for row in result]
 
+    def titled(self, words):
+        return (len(words) >= 3 and self.is_amount(words[0]['text']) and words[0]['xMin'] < 70
+                and words[-1]['xMin'] - words[-2]['xMax'] > 6 and bool(self.DEPT_SUFFIX.search(words[-1]['text'])))
+
+    def rejoined(self, lines):
+        lines = list(lines)
+        for index, line in enumerate(lines):
+            if line[-1]['xMin'] >= self.RIGHT_X or not self.titled(line):
+                continue
+            moved = []
+            for near in range(index + 1, min(index + 6, len(lines))):
+                right = [w for w in lines[near] if w['xMin'] >= self.RIGHT_X - 6]
+                if not right:
+                    continue
+                kind = self.PREV_TEXT if moved else self.PAREN
+                if len(right) == len(lines[near]) or not kind.match(right[0]['text']):
+                    break
+                lines[near] = [w for w in lines[near] if w not in right]
+                moved.append(right)
+                if len(moved) == 2:
+                    break
+            if moved:
+                lines[index] = line + moved[0]
+                lines[index + 1:index + 1] = moved[1:]
+        return lines
+
     def text_of(self, words):
         value = ''
         previous = None
@@ -232,6 +267,18 @@ class Reader(Reading):
         return {'物理頁': page, '上端': min(w['yMin'] for w in words),
                 '下端': max(w['yMax'] for w in words)}
 
+    def printed(self, page, words, amount):
+        cell = next((w for w in reversed(words) if w['text'] == amount), None) if amount is not None else None
+        named = words[:words.index(cell)] if cell is not None and words[0] is not cell else words
+        return {**self.position(page, words), **self.node_x(named), '_words': [(page, w) for w in words],
+                '_amount': (page, [cell]) if cell is not None else None}
+
+    def amount_box(self, column, item):
+        if not item.get('_amount') or item.get('金額') is None:
+            return null_position_fields(column)
+        page, words = item['_amount']
+        return amount_position_fields(column, page, self.boxes(words))
+
     def num_or_none(self, text):
         m = re.sub(r'[^0-9-]', '', text) if text else ''
         return int(m) if m and m != '-' else None
@@ -243,6 +290,12 @@ class Reader(Reading):
         if text in (None, '－'):
             return None
         return int(re.sub(r'[^0-9-]', '', text))
+
+    def without_counts(self, words, keep):
+        if len(words) <= keep or not self.COUNT_WORD.match(words[-1]['text']):
+            return words, []
+        cut = next(n for n in range(int(keep), len(words)) if self.COUNT_WORD.match(words[n]['text']))
+        return words[:cut], words[cut:]
 
     def segments(self, words):
         count = 1
@@ -269,7 +322,8 @@ class Reader(Reading):
             self.kan_label_edges: list | None = None
             self.kan: dict | None = None
             self.kou: dict | None = None
-            self.moku = self.jigyo = None
+            self.moku = None
+            self.jigyo: dict | None = None
             self.item = None
             self.pending_sub = None
             self.last_sub = None
@@ -335,19 +389,23 @@ class Reader(Reading):
             if self.item:
                 row.update({'内訳_' + k: v for k, v in self.item.items() if not k.startswith('_')})
             owner = parent['node'] if parent is not None else sub
+            if self.item:
+                row.update(self.reader.amount_box('内訳_金額', self.item))
             if owner:
-                row.update({'細目_番号': owner.get('番号'), '細目_名称': owner.get('名称'),
-                            '細目_数量': owner.get('数量'), '細目_金額': owner.get('金額'),
-                            '細目_物理頁': owner['物理頁'], '細目_上端': owner['上端'],
-                            '細目_下端': owner['下端']})
+                row.update({'細目_番号': owner.get('番号'), '細目_名称': owner.get('名称'), '細目_金額': owner.get('金額'),
+                            **{'細目_' + k: owner[k] for k in ('物理頁', '上端', '下端', '左端', '右端')},
+                            **self.reader.amount_box('細目_金額', owner)})
             if parent is not None:
-                row.update({'細々目_名称': sub.get('名称'), '細々目_数量': sub.get('数量'),
-                            '細々目_金額': sub.get('金額'), '細々目_物理頁': sub['物理頁'],
-                            '細々目_上端': sub['上端'], '細々目_下端': sub['下端']})
+                row.update({'細々目_名称': sub.get('名称'), '細々目_金額': sub.get('金額'),
+                            **{'細々目_' + k: sub[k] for k in ('物理頁', '上端', '下端', '左端', '右端')},
+                            **self.reader.amount_box('細々目_金額', sub)})
+            row['_words'] = [w for part in (self.jigyo, self.item, owner, sub) if part for w in part.get('_words', ())]
             if self.jigyo:
                 self.jigyo['_leaf'] = True
             if self.item:
                 self.item['_leaf'] = True
+                if sub is not None:
+                    self.item.setdefault('_leaves', []).append((row, sub))
             self.detail.append(row)
             if sub is not None and parent is None:
                 self.last_sub = {'node': sub, 'row': row, 'children': False, 'item': self.item}
@@ -361,9 +419,11 @@ class Reader(Reading):
                     child = children[0]
                     if child.get('数量') is None:
                         sub['名称'] = (sub['名称'] or '') + '\n' + (child['名称'] or '')
+                        sub['右端'] = max(sub['右端'], child['右端'])
                     else:
                         sub['数量'] = ' '.join(t for t in [child['名称'], child['数量']] if t)
                     sub.update({'金額': child['金額'], '_right': child.get('_right'),
+                                '_amount': child['_amount'], '_words': sub['_words'] + child['_words'],
                                 '下端': max(sub['下端'], child['下端'])})
                 name = sub['名称'] or ''
                 if (re.search(r'(^|\s)[\d,]+(\s|$)', name)
@@ -373,23 +433,46 @@ class Reader(Reading):
                     for child in children:
                         self.emit_leaf(child, under=sub)
                     self.last_sub = None
-                else:
+                elif sub['金額'] is not None:
                     self.emit_leaf(sub)
 
         def absorb_into_sub(self, leaf, left):
             sub = self.pending_sub
-            if (sub is None or sub['金額'] is not None or leaf.get('金額') is None
-                    or left <= sub['words'][0]['xMin'] + 5):
+            if sub is None or sub['金額'] is not None or leaf.get('金額') is None:
+                return False
+            follows = (not sub.get('_children') and leaf['物理頁'] == sub['物理頁']
+                       and leaf['上端'] - sub['上端'] <= self.reader.NEXT_LINE)
+            if left <= sub['words'][0]['xMin'] + 5 and not follows:
                 return False
             sub.setdefault('_children', []).append(leaf)
             return True
 
         def close_item(self):
             self.flush_sub()
+            if self.item:
+                self.join_next_line()
             if self.item and not self.item.get('_leaf'):
-                self.emit_leaf()
+                if self.item['金額'] is None and self.jigyo is not None:
+                    self.item = None
+                else:
+                    self.emit_leaf()
             self.item = None
             self.last_sub = None
+
+        def join_next_line(self):
+            leaves = self.item.pop('_leaves', [])
+            if self.item['金額'] is not None or self.item.get('_heading') or len(leaves) != 1:
+                return
+            row, sub = leaves[0]
+            if (sub.get('_marker') or sub['物理頁'] != self.item['物理頁']
+                    or sub['上端'] - self.item['上端'] > self.reader.NEXT_LINE):
+                return
+            self.detail.remove(row)
+            if sub.get('数量') is None:
+                self.item['名称'] = (self.item['名称'] or '') + '\n' + (sub['名称'] or '')
+                self.item['右端'] = max(self.item['右端'], sub['右端'])
+            self.item.update({'金額': sub['金額'], '_amount': sub['_amount'], '_words': self.item['_words'] + sub['_words'],
+                              '下端': sub['下端'], '_leaf': False})
 
         def close_jigyo(self):
             self.close_item()
@@ -475,12 +558,21 @@ class Reader(Reading):
                     self.pending_leaf = None
                     leaf = {'番号': None, '名称': pl['名称'], '数量': None,
                             '金額': first['text'], '物理頁': pl['物理頁'],
-                            '上端': pl['上端'], '下端': first['yMax'], '_right': first['xMax']}
+                            '上端': pl['上端'], '下端': first['yMax'], '_right': first['xMax'],
+                            **self.reader.node_x(pl['words']), '_amount': (page, words),
+                            '_words': [*((pl['物理頁'], w) for w in pl['words']), (page, first)]}
                     if not self.absorb_into_sub(leaf, pl['words'][0]['xMin']):
                         self.emit_leaf(leaf)
                     return True
                 self.emit_annex(self.pending_leaf['物理頁'], self.pending_leaf['words'])
                 self.pending_leaf = None
+            if self.jigyo is not None and self.jigyo['番号'] is None and self.reader.titled(words):
+                self.close_item()
+                self.in_table = False
+                self.item = {'番号': first['text'], '名称': self.reader.text_of(words[1:-1]), '所属': words[-1]['text'],
+                             '金額': None, '_heading': True, '_right': float('inf'),
+                             **self.reader.printed(page, words, None), **self.reader.node_x(words[:-1])}
+                return True
             marker = self.reader.MARKER_ITEM.match(first['text'])
             if marker and first['xMin'] < 110 and self.jigyo is not None \
                     and not re.search(r'^・|[、。]$', first['text'][marker.end():]):
@@ -490,6 +582,7 @@ class Reader(Reading):
                     return False
                 self.in_table = False
                 right = self.reader.amount_right(words) if amount is not None else None
+                kept = [w for w in words if w is not prev and w not in funds]
                 last = self.last_sub
                 if (self.item is None and right is not None and last is not None and last['item'] is None
                         and not last['children'] and not last['node'].get('_marker')
@@ -500,7 +593,8 @@ class Reader(Reading):
                     self.last_sub = None
                     self.item = {'番号': None, '名称': heading['名称'], '金額': heading['金額'],
                                  '物理頁': heading['物理頁'], '上端': heading['上端'],
-                                 '下端': heading['下端'], '_heading': True, '_right': heading['_right']}
+                                 '下端': heading['下端'], '_heading': True, '_right': heading['_right'],
+                                 **{k: heading[k] for k in ('左端', '右端', '_amount', '_words')}}
                 if (self.item is not None and self.item.get('_heading') and right is not None
                         and right <= self.item['_right'] - self.reader.DEPTH_STEP):
                     self.flush_sub()
@@ -508,7 +602,7 @@ class Reader(Reading):
                     name = ' '.join(t for t in [head, self.reader.text_of(body)] if t)
                     self.emit_leaf({'番号': marker.group(0), '名称': name or None, '数量': None,
                                     '金額': amount, '_marker': True, '_right': right,
-                                    **self.reader.position(page, words)})
+                                    **self.reader.printed(page, kept, amount)})
                     return True
                 self.close_item()
                 parent = self.reader.num_or_none(self.jigyo['当年度決算額'])
@@ -518,17 +612,22 @@ class Reader(Reading):
                 if prev is not None:
                     if self.jigyo['前年度決算額'] is None:
                         self.jigyo['前年度決算額'] = prev['text']
+                        self.jigyo['_words'].append((page, prev))
+                        self.jigyo.update(amount_position_fields('前年度決算額', page, self.reader.boxes([prev])))
                     else:
                         self.emit_annex(page, [prev])
                 if funds:
                     self.right_extra.extend(funds)
                 head = first['text'][marker.end():] or None
+                if amount is not None:
+                    body, counts = self.reader.without_counts(body, head is None)
+                    kept = [w for w in kept if w not in counts]
                 name = ' '.join(t for t in [head, self.reader.text_of(body)] if t)
                 self.item = {'番号': marker.group(0), '名称': name or None,
-                             '金額': amount, **self.reader.position(page, words)}
+                             '金額': amount, **self.reader.printed(page, kept, amount)}
                 return True
             sub = self.reader.MARKER_SUB.match(first['text'])
-            if (sub and first['xMin'] < 120 and self.item is not None
+            if (sub and self.item is not None and self.item['左端'] < first['xMin'] < 120
                     and len(words) > 1 and len(words[1]['text']) >= 2):
                 body = words[1:]
                 body, amount, prev, funds = self.split_trailing(body)
@@ -538,19 +637,24 @@ class Reader(Reading):
                 if prev is not None:
                     if self.jigyo['前年度決算額'] is None:
                         self.jigyo['前年度決算額'] = prev['text']
+                        self.jigyo['_words'].append((page, prev))
+                        self.jigyo.update(amount_position_fields('前年度決算額', page, self.reader.boxes([prev])))
                     else:
                         self.emit_annex(page, [prev])
                 if funds:
                     self.right_extra.extend(funds)
+                kept = [w for w in words if w is not prev and w not in funds]
                 if body and (self.reader.COUNT_WORD.match(body[-1]['text'])
                              or re.match(r'^\d{1,4}$', body[-1]['text'])):
-                    count = body.pop()['text']
+                    counted = body.pop()
+                    count = counted['text']
+                    kept = [w for w in kept if w is not counted]
                 self.in_table = False
                 self.flush_sub()
                 self.pending_sub = {'番号': first['text'], '名称': self.reader.text_of(body),
                                     '数量': count, '金額': amount, 'words': words, '_marker': True,
                                     '_right': self.reader.amount_right(words) if amount is not None else None,
-                                    **self.reader.position(page, words)}
+                                    **self.reader.printed(page, kept, amount)}
                 if amount is not None:
                     self.flush_sub()
                 return True
@@ -569,12 +673,28 @@ class Reader(Reading):
                 if self.pending_sub and self.pending_sub['金額'] is None:
                     self.pending_sub['金額'] = first['text']
                     self.pending_sub['_right'] = first['xMax']
+                    self.pending_sub['_amount'] = (page, words)
+                    self.pending_sub['_words'].append((page, first))
                     self.pending_sub['下端'] = max(self.pending_sub['下端'], first['yMax'])
                     self.flush_sub()
                     return True
                 if self.item is not None and self.item['金額'] is None:
                     self.item['金額'] = first['text']
+                    self.item['_amount'] = (page, words)
+                    self.item['_words'].append((page, first))
                     self.item['下端'] = max(self.item['下端'], first['yMax'])
+                    return True
+            if len(words) >= 2 and self.reader.AMOUNT_FULL.match(words[-1]['text']) \
+                    and self.reader.AMOUNT_BAND[0] <= words[-1]['xMax'] <= self.reader.AMOUNT_BAND[1] + 8 \
+                    and any(self.reader.COUNT_WORD.match(w['text']) for w in words[:-1]):
+                owner = self.pending_sub or self.item
+                if (owner is not None and owner['金額'] is None and not owner.get('_children') and not owner.get('_leaf')
+                        and owner['物理頁'] == page and words[0]['yMin'] - owner['上端'] <= self.reader.NEXT_LINE
+                        and self.leaf_within_parent(self.reader.num_or_none(words[-1]['text']))):
+                    owner.update({'金額': words[-1]['text'], '_right': words[-1]['xMax'], '_amount': (page, [words[-1]]),
+                                  '下端': words[-1]['yMax']})
+                    owner['_words'].append((page, words[-1]))
+                    self.flush_sub()
                     return True
             if self.jigyo is not None and len(words) >= 2:
                 segs = self.reader.segments(words)
@@ -598,7 +718,7 @@ class Reader(Reading):
                             and self.leaf_within_parent(last)):
                         leaf = {'番号': None, '名称': name_text, '数量': qty,
                                 '金額': words[-1]['text'], '_right': words[-1]['xMax'],
-                                **self.reader.position(page, words)}
+                                **self.reader.printed(page, [*names, words[-1]], words[-1]['text'])}
                         if not self.absorb_into_sub(leaf, first['xMin']):
                             self.flush_sub()
                             self.emit_leaf(leaf)
@@ -715,15 +835,21 @@ class Reader(Reading):
         b = self.Builder(self)
         b.detail_cols = self.detail_columns(funds)
         b.declared_stats = bool(stat_titles)
-        unadopted_words = []
+        unadopted = {kind: [] for kind in UNADOPTED}
         def observe_unadopted(page, line):
-            unadopted_words.extend((page, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text'])
-                                   for w in line)
+            left = [w for w in line if w['xMin'] < self.RIGHT_X]
+            table = bool(left) and self.table_like(left)
+            for w in line:
+                kind = '数量表' if table else '本文' if w['xMin'] < self.RIGHT_X else '財源内訳'
+                unadopted[kind].append((page, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text']))
+
+        def observe_rate(page, words):
+            unadopted['総括'].extend((page, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text']) for w in words)
 
         label_state = None
         for page, words in pages:
             b.flush_funding()
-            stream = deque((page, line) for line in self.lines(words))
+            stream = deque((page, line) for line in self.rejoined(self.lines(words)))
             last = None
             while stream:
                 page, line = stream.popleft()
@@ -822,6 +948,7 @@ class Reader(Reading):
                     b.kan.update(self.amount_cells(amount_keys, {k: vals[k] for k in amount_keys},
                                                    {k: owners[k] for k in amount_keys if k in owners}, page))
                     b.kan['執行率'] = vals['執行率']
+                    observe_rate(page, owners.get('執行率', []))
                     b.obs_kan.append({'page': page, '番号': b.kan['番号'], '名称': b.kan['名称'], **vals,
                                       **self.position(page, line)})
                     b.capture_subject()
@@ -840,6 +967,7 @@ class Reader(Reading):
                                                   {k: vals[k] for k in amount_keys},
                                                   {k: owners[k] for k in amount_keys}, page))
                         b.kan['執行率'] = vals['執行率']
+                        observe_rate(page, owners['執行率'])
                         b.obs_kan.append({'page': page, '番号': b.kan['番号'], '名称': b.kan['名称'],
                                           **vals, **self.position(page, line)})
                         b.capture_subject()
@@ -944,16 +1072,18 @@ class Reader(Reading):
                     b.obs_jigyo.append({'page': page, '款': b.kan and b.kan['番号'],
                                         '項': b.kou and b.kou['番号'], '目': b.moku and b.moku['番号'],
                                         '番号': jigyo['番号'], '名称': jigyo['名称'],
-                                        '担当課': jigyo['担当課'], '予算現額': jigyo['予算現額'],
+                                        '担当課': jigyo['所属'], '予算現額': jigyo['予算現額'],
                                         '当年度決算額': jigyo['当年度決算額']})
                     continue
                 cont = self.rule('parse_jigyo_continuation')(line)
                 if cont and b.jigyo is not None and b.jigyo['前年度決算額'] is None and b.item is None:
                     observe_unadopted(page, line)
                     b.jigyo['前年度決算額'] = cont['前年']
+                    b.jigyo['_words'] += [(page, w) for w in line if w not in (cont['annex'] or [])]
+                    b.jigyo.update(amount_position_fields('前年度決算額', page, self.boxes(cont['words'])))
                     if cont['課']:
-                        b.jigyo['担当課'] = (b.jigyo['担当課'] + '\n' + cont['課']
-                                           if b.jigyo['担当課'] else cont['課'])
+                        b.jigyo['所属'] = (b.jigyo['所属'] + '\n' + cont['課']
+                                           if b.jigyo['所属'] else cont['課'])
                     if cont['annex']:
                         b.emit_annex(page, cont['annex'])
                     continue
@@ -962,12 +1092,9 @@ class Reader(Reading):
                 if b.left_line(left, page):
                     b.right_line(b.pop_right_extra() + [w for w in line if w['xMin'] >= self.RIGHT_X], page)
                     continue
-                if (left and self.segments(left) == 1 and b.jigyo is not None
-                        and b.item is None and not b.in_table
-                        and not self.TABLE_TITLE_TAIL.search(self.squashed(left))):
-                    text = self.text_of(left)
-                    b.jigyo['説明'] = (b.jigyo['説明'] + '\n' + text) if b.jigyo['説明'] else text
-                elif left:
+                if left and not (self.segments(left) == 1 and b.jigyo is not None
+                                 and b.item is None and not b.in_table
+                                 and not self.TABLE_TITLE_TAIL.search(self.squashed(left))):
                     b.emit_annex(page, left)
                     if self.table_start(left):
                         b.in_table = True
@@ -993,21 +1120,23 @@ class Reader(Reading):
         if 'detail' in emit:
             if not options.get('detail_table_id'):
                 raise ValueError('emit detail requires detail_table_id')
-            subject_columns = [c for c in b.detail_cols if c.startswith(('款_', '項_', '目_'))]
-            subject_rows = [{c: row.get(c) for c in subject_columns} for row in b.subject_rows]
+            rows = [{c: row.get(c) for c in b.detail_cols} for row in [*b.subject_rows, *b.detail]]
+            adopted = {(page, tuple(box)) for row in b.detail for page, word in row['_words']
+                       for box in self.boxes([word])}
             detail_path = destination / (options['detail_table_id'] + '.parquet')
             outputs[options['detail_table_id']] = {
                 'path': Path(write_conversion(detail_path,
-                             subject_rows, columns=cols(subject_columns),
+                             rows, columns=cols(b.detail_cols),
                              context=context(options['detail_table_id'])).path),
-                'metadata': self.detail_metadata(subject_columns, funds, options.get('scope_label'),
+                'metadata': self.detail_metadata(b.detail_cols, funds, options.get('scope_label'),
                                             options.get('stat_titles'))}
             write_coverage_words(detail_path,
                                  [(pg, (w['xMin'], w['yMin'], w['xMax'], w['yMax']), w['text'])
                                   for pg, words in pages for w in words if w['yMin'] < self.FOOTER_TOP],
-                                 excluded_regions=coverage_regions(
-                                     unadopted_words, kind='本文',
-                                     reason='主要施策の事業説明・内訳・財源・付表は観測用に読む。抜粋で目の決算額に閉じないため、採用する款項目の表に含めない。'))
+                                 excluded_regions=[region for kind, reason in UNADOPTED.items()
+                                                   for region in coverage_regions(
+                                                       [word for word in unadopted[kind] if (word[0], word[1]) not in adopted],
+                                                       kind=kind, reason=reason)])
         if 'funding' in emit:
             if not options.get('funding_table_id'):
                 raise ValueError('emit funding requires funding_table_id')
@@ -1043,16 +1172,15 @@ class Reader(Reading):
         amounts = [c for c in columns
                    if c.endswith(('決算額', '予算現額', '前年度決算額', '金額')) or c in kan_funds]
         contexts = [{'columns': [c for c in columns if c.startswith(level + '_')],
-                     'header_path': ['科目', level] if level != '事業' else ['事業', level],
+                     'header_path': ['科目' if level in ('款', '項', '目') else '事業', level],
                      'grain_columns': [level + '_物理頁', level + '_上端']}
-                    for level in ('款', '項', '目') if any(c.startswith(level + '_') for c in columns)]
+                    for level in ('款', '項', '目', '事業', '内訳', '細目', '細々目') if any(c.startswith(level + '_') for c in columns)]
         note = ('「主要な施策の成果・事務報告書」の歳出部（' + (scope_label or '物理148-464頁') + '）。'
                 '款・項・目の印字された名称・金額・位置を保持する。項の金額は印字されない場合がある。'
-                '目の下の事業は主要施策の抜粋であるため、この表には含めない。'
+                '目の下の事業と内訳は主要な施策の抜粋で、その和は目・事業の決算額より小さいことがある。'
                 '範囲番号の目は一つの目として保持する。款の財源内訳は別の金額欄である。'
                 '（予算現額）・<前年度決算額>は印字通りの文字列。'
-                '網羅検査の対象は処理した頁の文字層であり、採用表以外の事業説明・財源内訳・'
-                '内表・注記の数字は件数と例を報告する。')
+                '事業の説明の文章・財源内訳・件数の表は含めない。')
         if funds != self.DEFAULT_FUNDS:
             note += (f'款の資金分解{len(funds)}列は原典款見出しの印字どおり（' + '・'.join(funds) + '）で、'
                      '一般会計の分解（国庫支出金・都支出金・市債・その他・一般財源）とは列名が異なる。'

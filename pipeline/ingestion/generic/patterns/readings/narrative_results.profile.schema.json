@@ -10,6 +10,7 @@
     "name_right",
     "amount_band",
     "depth_step",
+    "next_line",
     "kan_keys",
     "default_funds",
     "detail_columns",
@@ -41,6 +42,9 @@
     "depth_step": {
       "type": "number"
     },
+    "next_line": {
+      "type": "number"
+    },
     "kan_keys": {
       "type": "array",
       "items": {
@@ -69,6 +73,35 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "excerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axis",
+        "basis"
+      ],
+      "description": "The source prints only part of what is under a parent on this axis: the children may add up to less than their parent, never to more.",
+      "properties": {
+        "axis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unread_text": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "本文"
+            ]
+          },
+          "description": "The coverage exclusion kinds the text check leaves out of its count: prose agreed not to be ingested."
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 10
+        }
       }
     }
   }
