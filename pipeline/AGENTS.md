@@ -2,24 +2,6 @@
 
 出典から提供用データを作る層。作業の進め方は `.agents/skills/pipeline/`、自治体固有の実測・出典の癖は `ingestion/fiscal/jurisdictions/<自治体コード>/README.md` にある。
 
-## 構造
-
-| dir | 持つもの |
-|---|---|
-| `source_selection/` | 出典の選定（自治体ごとの JSON、`schema.ts`）と、検査 `check.ts`・保存 `archive.ts` |
-| `ingestion/fiscal/` | 予算書・決算書の取り込み。管理 JSON（`jurisdictions/<自治体>/<年度>/<資料区分>/<方向>.json`、型は `manifest.schema.json`、対象間の制約は `manifest.py`）、書式別の変換器（`layouts/`）、自治体ごとの宣言（`jurisdictions/<自治体>/layouts/`） |
-| `ingestion/generic/` | 自治体の書式を書かない汎用の変換器。固定した読み方は管理 JSON の `options.workflow`、選べる実装は `patterns/` |
-| `ingestion/lib/` | 共通処理。木の検査・網羅の検査・OCR の入口（`scan_ocr.py`、[説明](ingestion/lib/scan_ocr.md)）・PDF の表の組み立て（`pdf_table.py`、[説明](ingestion/lib/pdf_table.md)） |
-| `ingestion/project/` | 事業評価の評価シートの取り込みと、事業・評価シートのつなぎの規則。様式ごとの読み方は `layouts/`、工程ごとのパターンは `sheet/` |
-| `ingestion/minutes/` | 議会の会議録の取り込み（`ingest.py`、読み方は会議録のシステムごとの module、どの読み方で読むかと話し手のルールは議会ごとの宣言 `jurisdictions/<自治体コード>.json`）。議会のサイトから手元で取り、発言に切って会議録の D1（fudoki-assembly、予算・決算の fudoki-api とは別）の `assembly_*` に差分で書く（D1 を読み書きするのは `serving/minutes_d1.py`）。区側の役職と名前は議会ごとに宣言した印字のルール（宣言の `speakers`、分け方は `speakers.py`）で分け、当たらない印字があれば止まる |
-| `shared/` | 取り込みと dbt を横断する辞書。取り込みは直接読み、dbt は seed として読む |
-| `dbt/` | 入力準備（`scripts/`）、staging・intermediate・marts、seeds、検査（`tests/`） |
-| `serving/` | marts を D1 へ写す同期（`sync_d1.py`）、会議録を D1 に書く部品（`minutes_d1.py`）、表の契約を dbt の yml から読む部品（`contract.py`）、配信の入口（`publish.py`）、Queria への配布 |
-| `source_text/` | アシスタントが読む出典の頁の文字の組み方 |
-| `verify/` | repo の決まりの検査（`bun run lint`） |
-
-script はこの package の `package.json` が持つ。使い方は各 script の `--help`。
-
 ## 決まり
 
 ### 全体
