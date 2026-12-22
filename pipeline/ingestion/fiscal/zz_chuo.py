@@ -12,7 +12,7 @@ from ingestion.fiscal import manifest, refresh, run, storage
 from ingestion.generic.observe import observe
 from ingestion.lib import node_tables, text_checks, tree_checks
 
-WORDS = {2023: [102, 103, 104, 106], 2024: [101, 104], 2025: [102, 105]}
+WORDS = {2023: [], 2024: [], 2025: []}
 
 
 LOG = []
