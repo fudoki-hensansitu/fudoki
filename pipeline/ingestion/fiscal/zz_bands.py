@@ -19,11 +19,9 @@ for year, pages in ((2023, (146, 147)), (2025, (150, 151, 152, 153))):
         with building(workflow):
             got, _ = repair.repair(pdf, observe(pdf, list(pages)), frozenset())
             for p in got[:2]:
-                out.append(f'## {year} {value} p{p.number} WORDS ' + ' '.join(f'{w.text}@{w.x0:.0f},{w.y0:.0f},{w.x1:.0f}' for w in p.words if w.y0 < 160 and w.x0 < 150))
-                out.append('RULES ' + ' '.join(f'{r.x0:.0f},{r.y0:.0f},{r.x1:.0f},{r.y1:.0f}' for r in p.rules if min(r.y0, r.y1) < 170 and r.x0 < 155))
+                out.append(f'## {year} {value} p{p.number}') if 1 else ( ' '.join(f'{w.text}@{w.x0:.0f},{w.y0:.0f},{w.x1:.0f}' for w in p.words if w.y0 < 160 and w.x0 < 150))
+                0 and out.append('RULES ' + ' '.join(f'{r.x0:.0f},{r.y0:.0f},{r.x1:.0f},{r.y1:.0f}' for r in p.rules if min(r.y0, r.y1) < 170 and r.x0 < 155))
             for logical in runtime.read_layout(got):
-                for a in (logical if isinstance(logical, list) else getattr(logical, 'groups', [])):
-                    for b in getattr(a, 'bands', []):
-                        if b.x1 < 210: out.append(f'BAND p{b.page} {b.x0:.0f}-{b.x1:.0f} {b.header} subj={getattr(a, "subject", None)} spans={b.spans} words={[w.text for w in b.words][:6]}')
-                if not hasattr(logical, 'groups') and not isinstance(logical, list): out.append(str(type(logical)) + str([k for k in vars(logical)])[:300])
+                for b in logical.bands:
+                    out.append(f'BAND p{b.page} {b.x0:.0f}-{b.x1:.0f} {b.kind} {b.header} rows={[round(r) for r in b.rows][:6]} words={[w.text for w in b.words][:5]}')
 Path(sys.argv[2]).write_text('\n'.join(out).encode()[:62000].decode(errors='ignore'))

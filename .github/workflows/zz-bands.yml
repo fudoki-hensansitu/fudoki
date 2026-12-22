@@ -46,3 +46,4 @@ jobs:
             '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "compare", summary: "-", text: $text}}' \
             | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - > /dev/null
 # 2
+# 2
