@@ -9,9 +9,53 @@ from collections import Counter
 from pathlib import Path
 
 from ingestion.fiscal import manifest, refresh, run, storage
-from ingestion.lib import node_tables
+from ingestion.lib import node_tables, text_checks, tree_checks
 
 WORDS = {2023: [96, 97, 98, 126, 177, 204, 226], 2024: [], 2025: []}
+
+
+LOG = []
+CHECKED = {}
+CALLS = {}
+real_tree, real_migrate, real_text, real_conserve = tree_checks.check_tree, node_tables.migrate_rows, run.write_text_conservation, text_checks.conserve
+
+
+def logged_tree(nodes, amounts, document_kind='settlement', declared=None):
+    result = real_tree(nodes, amounts, document_kind, declared)
+    by_key = {n['node_key']: n for n in nodes}
+    LOG.append(f"TREE {result['counts']} {result['issues'][:20]}")
+    for r in result['results']:
+        if r['status'] == '不一致':
+            LOG.append(f"  MISMATCH {short(by_key[r['parent_node_key']])} axis={r['axis_header']} {r['header_path']} parent={r['parent_amount']} sum={r['child_sum']} diff={r['difference']} children={r['children']}")
+    return result
+
+
+def logged_migrate(rows, metadata):
+    try:
+        result = real_migrate(rows, metadata)
+    except Exception as error:
+        LOG.append(f'MIGRATE {error}')
+        raise
+    if result.issues or result.unread_amount_count or result.unresolved_parent_count:
+        LOG.append(f'MIGRATE unread={result.unread_amount_count} unresolved={result.unresolved_parent_count} {result.issues[:20]}')
+    return result
+
+
+def logged_text(file, inputs, conversion, tables):
+    CALLS[Path(file).stem] = (file, inputs, conversion)
+    text_checks.conserve = lambda *a, **k: real_conserve(*a, **{**k, 'limit': 10 ** 6})
+    real_text(file, inputs, conversion, tables)
+    text_checks.conserve = real_conserve
+
+
+tree_checks.check_tree, node_tables.migrate_rows, run.write_text_conservation = logged_tree, logged_migrate, logged_text
+
+
+def before(ident, old):
+    file, inputs, conversion = CALLS[ident]
+    pages = sorted({r['physical_page'] for r in [*old['nodes'], *old['amounts']]} - {None})
+    chars, sizes, _ = text_checks.printed_chars(inputs[0], conversion['options'], pages)
+    return real_conserve(chars, old['nodes'], old['amounts'], page_sizes=sizes)['totals']
 
 
 def short(n):
@@ -52,6 +96,7 @@ def main():
             work = Path(tmp)
             result = refresh.refresh_manifest(path, remote=True, dry_run=True, work=work)
             lines.append(f"## {year} {result['status']} {result.get('stage', '')} {result.get('reason', '')} counts={result.get('counts')}")
+            lines += LOG
             for entry in result.get('tables', []):
                 lines.append(f"{entry['table_id']} {entry['status']} {entry.get('reason', '')}")
             for side in sorted(work.rglob('*.coverage-uncovered.json')):
@@ -60,7 +105,8 @@ def main():
                 lines += [f"  p{u['page']} {[round(v) for v in u['bbox']]} {u['text']}" for u in found['uncovered'][:150]]
             for side in sorted(work.rglob('*.text-conservation.json')):
                 found = json.loads(side.read_text())
-                lines.append(f"TEXT {side.name} {found['totals']}")
+                lines.append(f"TEXT {side.name} {found.get('totals')} {found.get('error')}")
+                lines += [f"  DROP p{d['page']} y{d['y']} {d['text']}" for d in found.get('dropped_examples', ())[:60]]
             candidate = Path(result['candidate']) if 'candidate' in result else None
             if candidate and (candidate / 'manifest.json').exists():
                 locate = run.candidate_locator(candidate)
@@ -76,6 +122,7 @@ def main():
                     keys = {n['node_key'] for n in old['nodes']} - {n['node_key'] for n in new['nodes']}
                     lines.append(f"# {table['table_id']} nodes {len(old['nodes'])}->{len(new['nodes'])} amounts {len(old['amounts'])}->{len(new['amounts'])} "
                                  f"gone={len(gone)} came={len(came)} came_axes={dict(Counter(p[0][0] for p, _ in came))} old_node_keys_gone={len(keys)}")
+                    lines.append(f"TEXTBEFORE {before(table['table_id'], old)}")
                     lines += [f'GONE {p[0]} {v}' for p, v in gone[:40]]
                     names = Counter((p[0][2], (p[0][3] or '')) for p, _ in came if p[0][0] == '節')
                     lines += [f'NAME {c} {n!r} {k}' for (c, n), k in sorted(names.items(), key=lambda x: (int(x[0][0]), x[0][1]))]
