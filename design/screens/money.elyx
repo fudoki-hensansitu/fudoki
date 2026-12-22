@@ -175,7 +175,7 @@ Settlement = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.ui,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -213,7 +213,7 @@ Settlement = frame {
     }
 
     flow = frame {
-      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ",
+      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ。ほかの収入は歳入の表の続きへ送る。翌年度への繰越などは押せない",
       width: 1088px,
       height: 540px,
       children: [
@@ -1759,7 +1759,7 @@ SettlementMobile = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -1802,7 +1802,7 @@ SettlementMobile = frame {
     flow = frame {
       doc: "片側だけを全幅で描く。帯の縮尺は歳入と歳出で同じ。押せる高さは44px以上",
       width: 343px,
-      height: 660px,
+      height: 612px,
       children: [
         ribbon47,
         ribbon48,
@@ -1830,16 +1830,14 @@ SettlementMobile = frame {
         bar70,
         label71,
         bar72,
-        label73,
-        bar74,
-        label75
+        label73
       ],
 
       ribbon47 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
-        height: 660px,
+        height: 612px,
         fill: opacity(c.colors.primary, 16%),
         contents: sSettlementMobile
       }
@@ -1848,16 +1846,16 @@ SettlementMobile = frame {
         left: 0px,
         top: 0px,
         width: 343px,
-        height: 660px,
+        height: 612px,
         fill: opacity(c.colors.primary, 46%),
         contents: sSettlementMobileSel
       }
 
       bar49 = frame {
         left: 0px,
-        top: 188.2px,
+        top: 168.3px,
         width: 8px,
-        height: 283.6px,
+        height: 275.4px,
         fill: c.colors.muted-foreground,
         corner-radius: 2px
       }
@@ -2276,41 +2274,6 @@ SettlementMobile = frame {
         amount = text {
           fill: c.colors.muted-foreground,
           contents: "8.3億円",
-          font-size: t.sizes.caption,
-          font-family: "Hiragino Sans",
-          font-style: "W3"
-        }
-      }
-
-      bar74 = frame {
-        left: 183px,
-        top: 633.9px,
-        width: 8px,
-        height: 8.3px,
-        fill: c.colors.muted-foreground,
-        corner-radius: 2px
-      }
-
-      label75 = frame {
-        left: 203px,
-        top: 616px,
-        width: 140px,
-        height: 44px,
-        layout: {stack: {direction: .column, justify-content: .center}},
-        children: [name, amount],
-
-        name = text {
-          width: 100%,
-          fill: c.colors.muted-foreground,
-          contents: "翌年度への繰越など",
-          font-size: t.sizes.ui,
-          font-family: "Hiragino Sans",
-          font-style: "W3"
-        }
-
-        amount = text {
-          fill: c.colors.muted-foreground,
-          contents: "60.2億円",
           font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -2882,7 +2845,7 @@ SettlementMobileRevenue = frame {
       incoming = frame {
         width: 184px,
         layout: {stack: {direction: .column, item-gap: 4px}},
-        border: {color: c.colors.kincha-ink, width: 2px, sides: .bottom},
+        border: {color: c.colors.primary, width: 2px, sides: .bottom},
         padding: [0px, 0px, 12px],
         children: [word, total, perHead],
 
@@ -2904,7 +2867,7 @@ SettlementMobileRevenue = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -2949,9 +2912,11 @@ SettlementMobileRevenue = frame {
       width: 343px,
       height: 420px,
       children: [
-        ribbon76,
-        ribbon77,
-        bar78,
+        ribbon74,
+        ribbon75,
+        bar76,
+        bar77,
+        label78,
         bar79,
         label80,
         bar81,
@@ -2965,12 +2930,10 @@ SettlementMobileRevenue = frame {
         bar89,
         label90,
         bar91,
-        label92,
-        bar93,
-        label94
+        label92
       ],
 
-      ribbon76 = asset {
+      ribbon74 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -2979,7 +2942,7 @@ SettlementMobileRevenue = frame {
         contents: sSettlementMobileRevenue
       }
 
-      ribbon77 = asset {
+      ribbon75 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -2988,7 +2951,7 @@ SettlementMobileRevenue = frame {
         contents: sSettlementMobileRevenueSel
       }
 
-      bar78 = frame {
+      bar76 = frame {
         left: 0px,
         top: 68.2px,
         width: 8px,
@@ -2997,7 +2960,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      bar79 = frame {
+      bar77 = frame {
         left: 183px,
         top: 0px,
         width: 8px,
@@ -3006,7 +2969,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label80 = frame {
+      label78 = frame {
         left: 203px,
         top: 0px,
         width: 140px,
@@ -3032,7 +2995,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar81 = frame {
+      bar79 = frame {
         left: 183px,
         top: 70.1px,
         width: 8px,
@@ -3041,7 +3004,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label82 = frame {
+      label80 = frame {
         left: 203px,
         top: 70.1px,
         width: 140px,
@@ -3067,7 +3030,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar83 = frame {
+      bar81 = frame {
         left: 183px,
         top: 131.8px,
         width: 8px,
@@ -3076,7 +3039,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label84 = frame {
+      label82 = frame {
         left: 203px,
         top: 131.8px,
         width: 140px,
@@ -3102,7 +3065,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar85 = frame {
+      bar83 = frame {
         left: 183px,
         top: 187.2px,
         width: 8px,
@@ -3111,7 +3074,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label86 = frame {
+      label84 = frame {
         left: 203px,
         top: 184.1px,
         width: 140px,
@@ -3137,7 +3100,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar87 = frame {
+      bar85 = frame {
         left: 183px,
         top: 238.5px,
         width: 8px,
@@ -3146,7 +3109,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label88 = frame {
+      label86 = frame {
         left: 203px,
         top: 232.1px,
         width: 140px,
@@ -3172,7 +3135,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar89 = frame {
+      bar87 = frame {
         left: 183px,
         top: 295.8px,
         width: 8px,
@@ -3181,7 +3144,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label90 = frame {
+      label88 = frame {
         left: 203px,
         top: 280.1px,
         width: 140px,
@@ -3207,7 +3170,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar91 = frame {
+      bar89 = frame {
         left: 183px,
         top: 344.7px,
         width: 8px,
@@ -3216,7 +3179,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label92 = frame {
+      label90 = frame {
         left: 203px,
         top: 328.1px,
         width: 140px,
@@ -3242,7 +3205,7 @@ SettlementMobileRevenue = frame {
         }
       }
 
-      bar93 = frame {
+      bar91 = frame {
         left: 183px,
         top: 388.7px,
         width: 8px,
@@ -3251,7 +3214,7 @@ SettlementMobileRevenue = frame {
         corner-radius: 2px
       }
 
-      label94 = frame {
+      label92 = frame {
         left: 203px,
         top: 376.1px,
         width: 140px,
@@ -3852,7 +3815,7 @@ SettlementRevenue = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.ui,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -3890,14 +3853,16 @@ SettlementRevenue = frame {
     }
 
     flow = frame {
-      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ",
+      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ。ほかの収入は歳入の表の続きへ送る。翌年度への繰越などは押せない",
       width: 1088px,
       height: 540px,
       children: [
+        ribbon93,
+        ribbon94,
         ribbon95,
-        ribbon96,
-        ribbon97,
-        bar98,
+        bar96,
+        bar97,
+        label98,
         bar99,
         label100,
         bar101,
@@ -3937,12 +3902,10 @@ SettlementRevenue = frame {
         bar135,
         label136,
         bar137,
-        label138,
-        bar139,
-        label140
+        label138
       ],
 
-      ribbon95 = asset {
+      ribbon93 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -3951,7 +3914,7 @@ SettlementRevenue = frame {
         contents: sSettlementRevenueIn
       }
 
-      ribbon96 = asset {
+      ribbon94 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -3960,7 +3923,7 @@ SettlementRevenue = frame {
         contents: sSettlementRevenueInsel
       }
 
-      ribbon97 = asset {
+      ribbon95 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -3969,7 +3932,7 @@ SettlementRevenue = frame {
         contents: sSettlementRevenueOut
       }
 
-      bar98 = frame {
+      bar96 = frame {
         left: 510px,
         top: 73.2px,
         width: 8px,
@@ -3978,7 +3941,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      bar99 = frame {
+      bar97 = frame {
         left: 240px,
         top: 49.4px,
         width: 8px,
@@ -3987,7 +3950,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label100 = frame {
+      label98 = frame {
         left: 0px,
         top: 49.4px,
         width: 228px,
@@ -4014,7 +3977,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar101 = frame {
+      bar99 = frame {
         left: 240px,
         top: 145.2px,
         width: 8px,
@@ -4023,7 +3986,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label102 = frame {
+      label100 = frame {
         left: 0px,
         top: 145.2px,
         width: 228px,
@@ -4050,7 +4013,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar103 = frame {
+      bar101 = frame {
         left: 240px,
         top: 229.3px,
         width: 8px,
@@ -4059,7 +4022,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label104 = frame {
+      label102 = frame {
         left: 0px,
         top: 229.3px,
         width: 228px,
@@ -4086,7 +4049,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar105 = frame {
+      bar103 = frame {
         left: 240px,
         top: 300.3px,
         width: 8px,
@@ -4095,7 +4058,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label106 = frame {
+      label104 = frame {
         left: 0px,
         top: 300.3px,
         width: 228px,
@@ -4122,7 +4085,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar107 = frame {
+      bar105 = frame {
         left: 240px,
         top: 356.9px,
         width: 8px,
@@ -4131,7 +4094,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label108 = frame {
+      label106 = frame {
         left: 0px,
         top: 356.9px,
         width: 228px,
@@ -4158,7 +4121,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar109 = frame {
+      bar107 = frame {
         left: 240px,
         top: 408.6px,
         width: 8px,
@@ -4167,7 +4130,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label110 = frame {
+      label108 = frame {
         left: 0px,
         top: 404.4px,
         width: 228px,
@@ -4194,7 +4157,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar111 = frame {
+      bar109 = frame {
         left: 240px,
         top: 439.9px,
         width: 8px,
@@ -4203,7 +4166,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label112 = frame {
+      label110 = frame {
         left: 0px,
         top: 434.4px,
         width: 228px,
@@ -4230,7 +4193,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar113 = frame {
+      bar111 = frame {
         left: 240px,
         top: 464.4px,
         width: 8px,
@@ -4239,7 +4202,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label114 = frame {
+      label112 = frame {
         left: 0px,
         top: 464.4px,
         width: 228px,
@@ -4266,7 +4229,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar115 = frame {
+      bar113 = frame {
         left: 780px,
         top: 0px,
         width: 8px,
@@ -4275,7 +4238,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label116 = frame {
+      label114 = frame {
         left: 800px,
         top: 0px,
         width: 288px,
@@ -4300,7 +4263,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar117 = frame {
+      bar115 = frame {
         left: 780px,
         top: 115.1px,
         width: 8px,
@@ -4309,7 +4272,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label118 = frame {
+      label116 = frame {
         left: 800px,
         top: 115.1px,
         width: 288px,
@@ -4334,7 +4297,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar119 = frame {
+      bar117 = frame {
         left: 780px,
         top: 185.7px,
         width: 8px,
@@ -4343,7 +4306,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label120 = frame {
+      label118 = frame {
         left: 800px,
         top: 185.7px,
         width: 288px,
@@ -4368,7 +4331,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar121 = frame {
+      bar119 = frame {
         left: 780px,
         top: 230.8px,
         width: 8px,
@@ -4377,7 +4340,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label122 = frame {
+      label120 = frame {
         left: 800px,
         top: 230.8px,
         width: 288px,
@@ -4402,7 +4365,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar123 = frame {
+      bar121 = frame {
         left: 780px,
         top: 267.9px,
         width: 8px,
@@ -4411,7 +4374,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label124 = frame {
+      label122 = frame {
         left: 800px,
         top: 267.9px,
         width: 288px,
@@ -4436,7 +4399,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar125 = frame {
+      bar123 = frame {
         left: 780px,
         top: 301.6px,
         width: 8px,
@@ -4445,7 +4408,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label126 = frame {
+      label124 = frame {
         left: 800px,
         top: 301.6px,
         width: 288px,
@@ -4470,7 +4433,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar127 = frame {
+      bar125 = frame {
         left: 780px,
         top: 337.3px,
         width: 8px,
@@ -4479,7 +4442,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label128 = frame {
+      label126 = frame {
         left: 800px,
         top: 334px,
         width: 288px,
@@ -4504,7 +4467,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar129 = frame {
+      bar127 = frame {
         left: 780px,
         top: 367.4px,
         width: 8px,
@@ -4513,7 +4476,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label130 = frame {
+      label128 = frame {
         left: 800px,
         top: 364px,
         width: 288px,
@@ -4538,7 +4501,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar131 = frame {
+      bar129 = frame {
         left: 780px,
         top: 397.7px,
         width: 8px,
@@ -4547,7 +4510,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label132 = frame {
+      label130 = frame {
         left: 800px,
         top: 394px,
         width: 288px,
@@ -4572,7 +4535,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar133 = frame {
+      bar131 = frame {
         left: 780px,
         top: 431.2px,
         width: 8px,
@@ -4581,7 +4544,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label134 = frame {
+      label132 = frame {
         left: 800px,
         top: 424px,
         width: 288px,
@@ -4606,7 +4569,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar135 = frame {
+      bar133 = frame {
         left: 780px,
         top: 466px,
         width: 8px,
@@ -4615,7 +4578,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label136 = frame {
+      label134 = frame {
         left: 800px,
         top: 454px,
         width: 288px,
@@ -4640,7 +4603,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar137 = frame {
+      bar135 = frame {
         left: 780px,
         top: 496px,
         width: 8px,
@@ -4649,7 +4612,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label138 = frame {
+      label136 = frame {
         left: 800px,
         top: 484px,
         width: 288px,
@@ -4674,7 +4637,7 @@ SettlementRevenue = frame {
         }
       }
 
-      bar139 = frame {
+      bar137 = frame {
         left: 780px,
         top: 521.3px,
         width: 8px,
@@ -4683,7 +4646,7 @@ SettlementRevenue = frame {
         corner-radius: 2px
       }
 
-      label140 = frame {
+      label138 = frame {
         left: 800px,
         top: 514px,
         width: 288px,
@@ -5078,7 +5041,7 @@ SettlementRevenue = frame {
         }
 
         share {
-          contents: "1.0%"
+          contents: "1%"
         }
       }
 
@@ -5439,7 +5402,7 @@ Budget = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.ui,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -5477,14 +5440,16 @@ Budget = frame {
     }
 
     flow = frame {
-      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ",
+      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ。ほかの収入は歳入の表の続きへ送る。翌年度への繰越などは押せない",
       width: 1088px,
       height: 540px,
       children: [
+        ribbon139,
+        ribbon140,
         ribbon141,
-        ribbon142,
-        ribbon143,
-        bar144,
+        bar142,
+        bar143,
+        label144,
         bar145,
         label146,
         bar147,
@@ -5524,12 +5489,10 @@ Budget = frame {
         bar181,
         label182,
         bar183,
-        label184,
-        bar185,
-        label186
+        label184
       ],
 
-      ribbon141 = asset {
+      ribbon139 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -5538,7 +5501,7 @@ Budget = frame {
         contents: sBudgetIn
       }
 
-      ribbon142 = asset {
+      ribbon140 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -5547,7 +5510,7 @@ Budget = frame {
         contents: sBudgetOut
       }
 
-      ribbon143 = asset {
+      ribbon141 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -5556,7 +5519,7 @@ Budget = frame {
         contents: sBudgetOutsel
       }
 
-      bar144 = frame {
+      bar142 = frame {
         left: 510px,
         top: 87.3px,
         width: 8px,
@@ -5565,7 +5528,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      bar145 = frame {
+      bar143 = frame {
         left: 240px,
         top: 68.9px,
         width: 8px,
@@ -5574,7 +5537,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label146 = frame {
+      label144 = frame {
         left: 0px,
         top: 68.9px,
         width: 228px,
@@ -5601,7 +5564,7 @@ Budget = frame {
         }
       }
 
-      bar147 = frame {
+      bar145 = frame {
         left: 240px,
         top: 162px,
         width: 8px,
@@ -5610,7 +5573,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label148 = frame {
+      label146 = frame {
         left: 0px,
         top: 162px,
         width: 228px,
@@ -5637,7 +5600,7 @@ Budget = frame {
         }
       }
 
-      bar149 = frame {
+      bar147 = frame {
         left: 240px,
         top: 238.6px,
         width: 8px,
@@ -5646,7 +5609,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label150 = frame {
+      label148 = frame {
         left: 0px,
         top: 238.6px,
         width: 228px,
@@ -5673,7 +5636,7 @@ Budget = frame {
         }
       }
 
-      bar151 = frame {
+      bar149 = frame {
         left: 240px,
         top: 302.8px,
         width: 8px,
@@ -5682,7 +5645,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label152 = frame {
+      label150 = frame {
         left: 0px,
         top: 302.8px,
         width: 228px,
@@ -5709,7 +5672,7 @@ Budget = frame {
         }
       }
 
-      bar153 = frame {
+      bar151 = frame {
         left: 240px,
         top: 344.1px,
         width: 8px,
@@ -5718,7 +5681,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label154 = frame {
+      label152 = frame {
         left: 0px,
         top: 344.1px,
         width: 228px,
@@ -5745,7 +5708,7 @@ Budget = frame {
         }
       }
 
-      bar155 = frame {
+      bar153 = frame {
         left: 240px,
         top: 380.7px,
         width: 8px,
@@ -5754,7 +5717,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label156 = frame {
+      label154 = frame {
         left: 0px,
         top: 380.7px,
         width: 228px,
@@ -5781,7 +5744,7 @@ Budget = frame {
         }
       }
 
-      bar157 = frame {
+      bar155 = frame {
         left: 240px,
         top: 415.1px,
         width: 8px,
@@ -5790,7 +5753,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label158 = frame {
+      label156 = frame {
         left: 0px,
         top: 410.7px,
         width: 228px,
@@ -5817,7 +5780,7 @@ Budget = frame {
         }
       }
 
-      bar159 = frame {
+      bar157 = frame {
         left: 240px,
         top: 440.7px,
         width: 8px,
@@ -5826,7 +5789,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label160 = frame {
+      label158 = frame {
         left: 0px,
         top: 440.7px,
         width: 228px,
@@ -5853,7 +5816,7 @@ Budget = frame {
         }
       }
 
-      bar161 = frame {
+      bar159 = frame {
         left: 780px,
         top: 0px,
         width: 8px,
@@ -5862,7 +5825,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label162 = frame {
+      label160 = frame {
         left: 800px,
         top: 0px,
         width: 288px,
@@ -5887,7 +5850,7 @@ Budget = frame {
         }
       }
 
-      bar163 = frame {
+      bar161 = frame {
         left: 780px,
         top: 115.2px,
         width: 8px,
@@ -5896,7 +5859,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label164 = frame {
+      label162 = frame {
         left: 800px,
         top: 115.2px,
         width: 288px,
@@ -5921,7 +5884,7 @@ Budget = frame {
         }
       }
 
-      bar165 = frame {
+      bar163 = frame {
         left: 780px,
         top: 182.5px,
         width: 8px,
@@ -5930,7 +5893,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label166 = frame {
+      label164 = frame {
         left: 800px,
         top: 182.5px,
         width: 288px,
@@ -5955,7 +5918,7 @@ Budget = frame {
         }
       }
 
-      bar167 = frame {
+      bar165 = frame {
         left: 780px,
         top: 229.3px,
         width: 8px,
@@ -5964,7 +5927,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label168 = frame {
+      label166 = frame {
         left: 800px,
         top: 229.3px,
         width: 288px,
@@ -5989,7 +5952,7 @@ Budget = frame {
         }
       }
 
-      bar169 = frame {
+      bar167 = frame {
         left: 780px,
         top: 273.9px,
         width: 8px,
@@ -5998,7 +5961,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label170 = frame {
+      label168 = frame {
         left: 800px,
         top: 273.9px,
         width: 288px,
@@ -6023,7 +5986,7 @@ Budget = frame {
         }
       }
 
-      bar171 = frame {
+      bar169 = frame {
         left: 780px,
         top: 306.4px,
         width: 8px,
@@ -6032,7 +5995,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label172 = frame {
+      label170 = frame {
         left: 800px,
         top: 304px,
         width: 288px,
@@ -6057,7 +6020,7 @@ Budget = frame {
         }
       }
 
-      bar173 = frame {
+      bar171 = frame {
         left: 780px,
         top: 336.9px,
         width: 8px,
@@ -6066,7 +6029,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label174 = frame {
+      label172 = frame {
         left: 800px,
         top: 334px,
         width: 288px,
@@ -6091,7 +6054,7 @@ Budget = frame {
         }
       }
 
-      bar175 = frame {
+      bar173 = frame {
         left: 780px,
         top: 368.4px,
         width: 8px,
@@ -6100,7 +6063,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label176 = frame {
+      label174 = frame {
         left: 800px,
         top: 364px,
         width: 288px,
@@ -6125,7 +6088,7 @@ Budget = frame {
         }
       }
 
-      bar177 = frame {
+      bar175 = frame {
         left: 780px,
         top: 401.1px,
         width: 8px,
@@ -6134,7 +6097,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label178 = frame {
+      label176 = frame {
         left: 800px,
         top: 394px,
         width: 288px,
@@ -6159,7 +6122,7 @@ Budget = frame {
         }
       }
 
-      bar179 = frame {
+      bar177 = frame {
         left: 780px,
         top: 433.3px,
         width: 8px,
@@ -6168,7 +6131,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label180 = frame {
+      label178 = frame {
         left: 800px,
         top: 424px,
         width: 288px,
@@ -6193,7 +6156,7 @@ Budget = frame {
         }
       }
 
-      bar181 = frame {
+      bar179 = frame {
         left: 780px,
         top: 466px,
         width: 8px,
@@ -6202,7 +6165,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label182 = frame {
+      label180 = frame {
         left: 800px,
         top: 454px,
         width: 288px,
@@ -6227,7 +6190,7 @@ Budget = frame {
         }
       }
 
-      bar183 = frame {
+      bar181 = frame {
         left: 780px,
         top: 496px,
         width: 8px,
@@ -6236,7 +6199,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label184 = frame {
+      label182 = frame {
         left: 800px,
         top: 484px,
         width: 288px,
@@ -6261,7 +6224,7 @@ Budget = frame {
         }
       }
 
-      bar185 = frame {
+      bar183 = frame {
         left: 780px,
         top: 526px,
         width: 8px,
@@ -6270,7 +6233,7 @@ Budget = frame {
         corner-radius: 2px
       }
 
-      label186 = frame {
+      label184 = frame {
         left: 800px,
         top: 514px,
         width: 288px,
@@ -7050,7 +7013,7 @@ BudgetMobile = frame {
 
         perHead = text {
           fill: c.colors.muted-foreground,
-          contents: "うち住民税 1人あたり12万円",
+          contents: "1人あたりの住民税 12万円",
           font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -7095,9 +7058,11 @@ BudgetMobile = frame {
       width: 343px,
       height: 660px,
       children: [
-        ribbon187,
-        ribbon188,
-        bar189,
+        ribbon185,
+        ribbon186,
+        bar187,
+        bar188,
+        label189,
         bar190,
         label191,
         bar192,
@@ -7121,12 +7086,10 @@ BudgetMobile = frame {
         bar210,
         label211,
         bar212,
-        label213,
-        bar214,
-        label215
+        label213
       ],
 
-      ribbon187 = asset {
+      ribbon185 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -7135,7 +7098,7 @@ BudgetMobile = frame {
         contents: sBudgetMobile
       }
 
-      ribbon188 = asset {
+      ribbon186 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -7144,7 +7107,7 @@ BudgetMobile = frame {
         contents: sBudgetMobileSel
       }
 
-      bar189 = frame {
+      bar187 = frame {
         left: 0px,
         top: 196px,
         width: 8px,
@@ -7153,7 +7116,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      bar190 = frame {
+      bar188 = frame {
         left: 183px,
         top: 0px,
         width: 8px,
@@ -7162,7 +7125,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label191 = frame {
+      label189 = frame {
         left: 203px,
         top: 0px,
         width: 140px,
@@ -7188,7 +7151,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar192 = frame {
+      bar190 = frame {
         left: 183px,
         top: 85.5px,
         width: 8px,
@@ -7197,7 +7160,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label193 = frame {
+      label191 = frame {
         left: 203px,
         top: 85.5px,
         width: 140px,
@@ -7223,7 +7186,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar194 = frame {
+      bar192 = frame {
         left: 183px,
         top: 142.3px,
         width: 8px,
@@ -7232,7 +7195,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label195 = frame {
+      label193 = frame {
         left: 203px,
         top: 136px,
         width: 140px,
@@ -7258,7 +7221,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar196 = frame {
+      bar194 = frame {
         left: 183px,
         top: 191.1px,
         width: 8px,
@@ -7267,7 +7230,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label197 = frame {
+      label195 = frame {
         left: 203px,
         top: 184px,
         width: 140px,
@@ -7293,7 +7256,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar198 = frame {
+      bar196 = frame {
         left: 183px,
         top: 244.4px,
         width: 8px,
@@ -7302,7 +7265,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label199 = frame {
+      label197 = frame {
         left: 203px,
         top: 232px,
         width: 140px,
@@ -7328,7 +7291,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar200 = frame {
+      bar198 = frame {
         left: 183px,
         top: 294.3px,
         width: 8px,
@@ -7337,7 +7300,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label201 = frame {
+      label199 = frame {
         left: 203px,
         top: 280px,
         width: 140px,
@@ -7363,7 +7326,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar202 = frame {
+      bar200 = frame {
         left: 183px,
         top: 342.6px,
         width: 8px,
@@ -7372,7 +7335,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label203 = frame {
+      label201 = frame {
         left: 203px,
         top: 328px,
         width: 140px,
@@ -7398,7 +7361,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar204 = frame {
+      bar202 = frame {
         left: 183px,
         top: 391.7px,
         width: 8px,
@@ -7407,7 +7370,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label205 = frame {
+      label203 = frame {
         left: 203px,
         top: 376px,
         width: 140px,
@@ -7433,7 +7396,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar206 = frame {
+      bar204 = frame {
         left: 183px,
         top: 441.7px,
         width: 8px,
@@ -7442,7 +7405,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label207 = frame {
+      label205 = frame {
         left: 203px,
         top: 424px,
         width: 140px,
@@ -7468,7 +7431,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar208 = frame {
+      bar206 = frame {
         left: 183px,
         top: 491.3px,
         width: 8px,
@@ -7477,7 +7440,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label209 = frame {
+      label207 = frame {
         left: 203px,
         top: 472px,
         width: 140px,
@@ -7503,7 +7466,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar210 = frame {
+      bar208 = frame {
         left: 183px,
         top: 541px,
         width: 8px,
@@ -7512,7 +7475,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label211 = frame {
+      label209 = frame {
         left: 203px,
         top: 520px,
         width: 140px,
@@ -7538,7 +7501,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar212 = frame {
+      bar210 = frame {
         left: 183px,
         top: 589px,
         width: 8px,
@@ -7547,7 +7510,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label213 = frame {
+      label211 = frame {
         left: 203px,
         top: 568px,
         width: 140px,
@@ -7573,7 +7536,7 @@ BudgetMobile = frame {
         }
       }
 
-      bar214 = frame {
+      bar212 = frame {
         left: 183px,
         top: 637px,
         width: 8px,
@@ -7582,7 +7545,7 @@ BudgetMobile = frame {
         corner-radius: 2px
       }
 
-      label215 = frame {
+      label213 = frame {
         left: 203px,
         top: 616px,
         width: 140px,
@@ -8211,14 +8174,16 @@ SpecialAccount = frame {
     }
 
     flow = frame {
-      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ",
+      doc: "帯の太さは金額。帯か名前を押すとその款を選ぶ。ほかの収入は歳入の表の続きへ送る。翌年度への繰越などは押せない",
       width: 1088px,
       height: 540px,
       children: [
+        ribbon214,
+        ribbon215,
         ribbon216,
-        ribbon217,
-        ribbon218,
-        bar219,
+        bar217,
+        bar218,
+        label219,
         bar220,
         label221,
         bar222,
@@ -8240,12 +8205,10 @@ SpecialAccount = frame {
         bar238,
         label239,
         bar240,
-        label241,
-        bar242,
-        label243
+        label241
       ],
 
-      ribbon216 = asset {
+      ribbon214 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -8254,7 +8217,7 @@ SpecialAccount = frame {
         contents: sSpecialAccountIn
       }
 
-      ribbon217 = asset {
+      ribbon215 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -8263,7 +8226,7 @@ SpecialAccount = frame {
         contents: sSpecialAccountOut
       }
 
-      ribbon218 = asset {
+      ribbon216 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -8272,7 +8235,7 @@ SpecialAccount = frame {
         contents: sSpecialAccountOutsel
       }
 
-      bar219 = frame {
+      bar217 = frame {
         left: 510px,
         top: 49.9px,
         width: 8px,
@@ -8281,7 +8244,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      bar220 = frame {
+      bar218 = frame {
         left: 240px,
         top: 3.6px,
         width: 8px,
@@ -8290,7 +8253,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label221 = frame {
+      label219 = frame {
         left: 0px,
         top: 3.6px,
         width: 228px,
@@ -8317,7 +8280,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar222 = frame {
+      bar220 = frame {
         left: 240px,
         top: 262.4px,
         width: 8px,
@@ -8326,7 +8289,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label223 = frame {
+      label221 = frame {
         left: 0px,
         top: 262.4px,
         width: 228px,
@@ -8353,7 +8316,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar224 = frame {
+      bar222 = frame {
         left: 240px,
         top: 391.7px,
         width: 8px,
@@ -8362,7 +8325,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label225 = frame {
+      label223 = frame {
         left: 0px,
         top: 391.7px,
         width: 228px,
@@ -8389,7 +8352,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar226 = frame {
+      bar224 = frame {
         left: 240px,
         top: 461.3px,
         width: 8px,
@@ -8398,7 +8361,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label227 = frame {
+      label225 = frame {
         left: 0px,
         top: 450.4px,
         width: 228px,
@@ -8425,7 +8388,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar228 = frame {
+      bar226 = frame {
         left: 240px,
         top: 492.4px,
         width: 8px,
@@ -8434,7 +8397,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label229 = frame {
+      label227 = frame {
         left: 0px,
         top: 480.4px,
         width: 228px,
@@ -8461,7 +8424,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar230 = frame {
+      bar228 = frame {
         left: 240px,
         top: 522.4px,
         width: 8px,
@@ -8470,7 +8433,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label231 = frame {
+      label229 = frame {
         left: 0px,
         top: 510.4px,
         width: 228px,
@@ -8497,7 +8460,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar232 = frame {
+      bar230 = frame {
         left: 780px,
         top: 0px,
         width: 8px,
@@ -8506,7 +8469,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label233 = frame {
+      label231 = frame {
         left: 800px,
         top: 0px,
         width: 288px,
@@ -8531,7 +8494,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar234 = frame {
+      bar232 = frame {
         left: 780px,
         top: 255.8px,
         width: 8px,
@@ -8540,7 +8503,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label235 = frame {
+      label233 = frame {
         left: 800px,
         top: 255.8px,
         width: 288px,
@@ -8565,7 +8528,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar236 = frame {
+      bar234 = frame {
         left: 780px,
         top: 430.6px,
         width: 8px,
@@ -8574,7 +8537,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label237 = frame {
+      label235 = frame {
         left: 800px,
         top: 424px,
         width: 288px,
@@ -8599,7 +8562,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar238 = frame {
+      bar236 = frame {
         left: 780px,
         top: 465.2px,
         width: 8px,
@@ -8608,7 +8571,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label239 = frame {
+      label237 = frame {
         left: 800px,
         top: 454px,
         width: 288px,
@@ -8633,7 +8596,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar240 = frame {
+      bar238 = frame {
         left: 780px,
         top: 495.2px,
         width: 8px,
@@ -8642,7 +8605,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label241 = frame {
+      label239 = frame {
         left: 800px,
         top: 484px,
         width: 288px,
@@ -8667,7 +8630,7 @@ SpecialAccount = frame {
         }
       }
 
-      bar242 = frame {
+      bar240 = frame {
         left: 780px,
         top: 525px,
         width: 8px,
@@ -8676,7 +8639,7 @@ SpecialAccount = frame {
         corner-radius: 2px
       }
 
-      label243 = frame {
+      label241 = frame {
         left: 800px,
         top: 514px,
         width: 288px,
@@ -9297,11 +9260,13 @@ SpecialAccountMobile = frame {
     flow = frame {
       doc: "片側だけを全幅で描く。帯の縮尺は歳入と歳出で同じ。押せる高さは44px以上",
       width: 343px,
-      height: 660px,
+      height: 612px,
       children: [
-        ribbon244,
-        ribbon245,
-        bar246,
+        ribbon242,
+        ribbon243,
+        bar244,
+        bar245,
+        label246,
         bar247,
         label248,
         bar249,
@@ -9309,41 +9274,37 @@ SpecialAccountMobile = frame {
         bar251,
         label252,
         bar253,
-        label254,
-        bar255,
-        label256,
-        bar257,
-        label258
+        label254
       ],
 
-      ribbon244 = asset {
+      ribbon242 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
-        height: 660px,
+        height: 612px,
         fill: opacity(c.colors.primary, 16%),
         contents: sSpecialAccountMobile
       }
 
-      ribbon245 = asset {
+      ribbon243 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
-        height: 660px,
+        height: 612px,
         fill: opacity(c.colors.primary, 46%),
         contents: sSpecialAccountMobileSel
       }
 
-      bar246 = frame {
+      bar244 = frame {
         left: 0px,
-        top: 84.5px,
+        top: 62.8px,
         width: 8px,
-        height: 491px,
+        height: 486.4px,
         fill: c.colors.muted-foreground,
         corner-radius: 2px
       }
 
-      bar247 = frame {
+      bar245 = frame {
         left: 183px,
         top: 0px,
         width: 8px,
@@ -9352,7 +9313,7 @@ SpecialAccountMobile = frame {
         corner-radius: 2px
       }
 
-      label248 = frame {
+      label246 = frame {
         left: 203px,
         top: 0px,
         width: 140px,
@@ -9378,7 +9339,7 @@ SpecialAccountMobile = frame {
         }
       }
 
-      bar249 = frame {
+      bar247 = frame {
         left: 183px,
         top: 284.8px,
         width: 8px,
@@ -9387,7 +9348,7 @@ SpecialAccountMobile = frame {
         corner-radius: 2px
       }
 
-      label250 = frame {
+      label248 = frame {
         left: 203px,
         top: 284.8px,
         width: 140px,
@@ -9413,7 +9374,7 @@ SpecialAccountMobile = frame {
         }
       }
 
-      bar251 = frame {
+      bar249 = frame {
         left: 183px,
         top: 486.8px,
         width: 8px,
@@ -9422,7 +9383,7 @@ SpecialAccountMobile = frame {
         corner-radius: 2px
       }
 
-      label252 = frame {
+      label250 = frame {
         left: 203px,
         top: 472px,
         width: 140px,
@@ -9448,7 +9409,7 @@ SpecialAccountMobile = frame {
         }
       }
 
-      bar253 = frame {
+      bar251 = frame {
         left: 183px,
         top: 539.9px,
         width: 8px,
@@ -9457,7 +9418,7 @@ SpecialAccountMobile = frame {
         corner-radius: 2px
       }
 
-      label254 = frame {
+      label252 = frame {
         left: 203px,
         top: 520px,
         width: 140px,
@@ -9483,7 +9444,7 @@ SpecialAccountMobile = frame {
         }
       }
 
-      bar255 = frame {
+      bar253 = frame {
         left: 183px,
         top: 588px,
         width: 8px,
@@ -9492,7 +9453,7 @@ SpecialAccountMobile = frame {
         corner-radius: 2px
       }
 
-      label256 = frame {
+      label254 = frame {
         left: 203px,
         top: 568px,
         width: 140px,
@@ -9512,41 +9473,6 @@ SpecialAccountMobile = frame {
         amount = text {
           fill: c.colors.muted-foreground,
           contents: "2.7億円",
-          font-size: t.sizes.caption,
-          font-family: "Hiragino Sans",
-          font-style: "W3"
-        }
-      }
-
-      bar257 = frame {
-        left: 183px,
-        top: 635.7px,
-        width: 8px,
-        height: 4.6px,
-        fill: c.colors.muted-foreground,
-        corner-radius: 2px
-      }
-
-      label258 = frame {
-        left: 203px,
-        top: 616px,
-        width: 140px,
-        height: 44px,
-        layout: {stack: {direction: .column, justify-content: .center}},
-        children: [name, amount],
-
-        name = text {
-          width: 100%,
-          fill: c.colors.muted-foreground,
-          contents: "翌年度への繰越など",
-          font-size: t.sizes.ui,
-          font-family: "Hiragino Sans",
-          font-style: "W3"
-        }
-
-        amount = text {
-          fill: c.colors.muted-foreground,
-          contents: "3.1億円",
           font-size: t.sizes.caption,
           font-family: "Hiragino Sans",
           font-style: "W3"
@@ -9974,11 +9900,32 @@ NoRevenue = frame {
     totals = frame {
       width: 1088px,
       layout: {stack: {justify-content: .space-between, item-gap: 8px}},
-      children: [outgoing, missing],
+      children: [incoming, outgoing],
 
-      outgoing = frame {
+      incoming = frame {
         layout: {stack: {direction: .column, item-gap: 4px}},
         children: [word, total],
+
+        word = text {
+          fill: c.colors.muted-foreground,
+          contents: "歳入",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        total = text {
+          fill: c.colors.muted-foreground,
+          contents: "未収録",
+          font-size: t.sizes.h1,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      outgoing = frame {
+        layout: {stack: {direction: .column, align-items: .end, item-gap: 4px}},
+        children: [word, total, perHead],
 
         word = text {
           fill: c.colors.muted-foreground,
@@ -9995,14 +9942,14 @@ NoRevenue = frame {
           font-family: "Hiragino Sans",
           font-style: "W6"
         }
-      }
 
-      missing = text {
-        fill: c.colors.muted-foreground,
-        contents: "この年度の歳入はまだ収録していません",
-        font-size: t.sizes.ui,
-        font-family: "Hiragino Sans",
-        font-style: "W3"
+        perHead = text {
+          fill: c.colors.muted-foreground,
+          contents: "1人あたり44万円",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
       }
     }
 
@@ -10011,9 +9958,13 @@ NoRevenue = frame {
       width: 1088px,
       height: 460px,
       children: [
-        ribbon259,
-        ribbon260,
-        bar261,
+        ribbon255,
+        ribbon256,
+        bar257,
+        bar258,
+        label259,
+        bar260,
+        label261,
         bar262,
         label263,
         bar264,
@@ -10031,14 +9982,10 @@ NoRevenue = frame {
         bar276,
         label277,
         bar278,
-        label279,
-        bar280,
-        label281,
-        bar282,
-        label283
+        label279
       ],
 
-      ribbon259 = asset {
+      ribbon255 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -10047,7 +9994,7 @@ NoRevenue = frame {
         contents: sNoRevenue
       }
 
-      ribbon260 = asset {
+      ribbon256 = asset {
         left: 0px,
         top: 0px,
         width: 1088px,
@@ -10056,7 +10003,7 @@ NoRevenue = frame {
         contents: sNoRevenueSel
       }
 
-      bar261 = frame {
+      bar257 = frame {
         left: 0px,
         top: 93.6px,
         width: 8px,
@@ -10065,7 +10012,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      bar262 = frame {
+      bar258 = frame {
         left: 780px,
         top: 0px,
         width: 8px,
@@ -10074,7 +10021,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label263 = frame {
+      label259 = frame {
         left: 800px,
         top: 0px,
         width: 288px,
@@ -10099,7 +10046,7 @@ NoRevenue = frame {
         }
       }
 
-      bar264 = frame {
+      bar260 = frame {
         left: 780px,
         top: 146.2px,
         width: 8px,
@@ -10108,7 +10055,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label265 = frame {
+      label261 = frame {
         left: 800px,
         top: 146.2px,
         width: 288px,
@@ -10133,7 +10080,7 @@ NoRevenue = frame {
         }
       }
 
-      bar266 = frame {
+      bar262 = frame {
         left: 780px,
         top: 187.9px,
         width: 8px,
@@ -10142,7 +10089,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label267 = frame {
+      label263 = frame {
         left: 800px,
         top: 187.9px,
         width: 288px,
@@ -10167,7 +10114,7 @@ NoRevenue = frame {
         }
       }
 
-      bar268 = frame {
+      bar264 = frame {
         left: 780px,
         top: 228.5px,
         width: 8px,
@@ -10176,7 +10123,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label269 = frame {
+      label265 = frame {
         left: 800px,
         top: 224px,
         width: 288px,
@@ -10201,7 +10148,7 @@ NoRevenue = frame {
         }
       }
 
-      bar270 = frame {
+      bar266 = frame {
         left: 780px,
         top: 258.7px,
         width: 8px,
@@ -10210,7 +10157,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label271 = frame {
+      label267 = frame {
         left: 800px,
         top: 254px,
         width: 288px,
@@ -10235,7 +10182,7 @@ NoRevenue = frame {
         }
       }
 
-      bar272 = frame {
+      bar268 = frame {
         left: 780px,
         top: 291.5px,
         width: 8px,
@@ -10244,7 +10191,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label273 = frame {
+      label269 = frame {
         left: 800px,
         top: 284px,
         width: 288px,
@@ -10269,7 +10216,7 @@ NoRevenue = frame {
         }
       }
 
-      bar274 = frame {
+      bar270 = frame {
         left: 780px,
         top: 323.3px,
         width: 8px,
@@ -10278,7 +10225,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label275 = frame {
+      label271 = frame {
         left: 800px,
         top: 314px,
         width: 288px,
@@ -10303,7 +10250,7 @@ NoRevenue = frame {
         }
       }
 
-      bar276 = frame {
+      bar272 = frame {
         left: 780px,
         top: 354.3px,
         width: 8px,
@@ -10312,7 +10259,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label277 = frame {
+      label273 = frame {
         left: 800px,
         top: 344px,
         width: 288px,
@@ -10337,7 +10284,7 @@ NoRevenue = frame {
         }
       }
 
-      bar278 = frame {
+      bar274 = frame {
         left: 780px,
         top: 386px,
         width: 8px,
@@ -10346,7 +10293,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label279 = frame {
+      label275 = frame {
         left: 800px,
         top: 374px,
         width: 288px,
@@ -10371,7 +10318,7 @@ NoRevenue = frame {
         }
       }
 
-      bar280 = frame {
+      bar276 = frame {
         left: 780px,
         top: 416px,
         width: 8px,
@@ -10380,7 +10327,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label281 = frame {
+      label277 = frame {
         left: 800px,
         top: 404px,
         width: 288px,
@@ -10405,7 +10352,7 @@ NoRevenue = frame {
         }
       }
 
-      bar282 = frame {
+      bar278 = frame {
         left: 780px,
         top: 446px,
         width: 8px,
@@ -10414,7 +10361,7 @@ NoRevenue = frame {
         corner-radius: 2px
       }
 
-      label283 = frame {
+      label279 = frame {
         left: 800px,
         top: 434px,
         width: 288px,
@@ -11206,7 +11153,7 @@ NoRevenueMobile = frame {
         layout: {stack: {direction: .column, item-gap: 4px}},
         border: {color: c.colors.primary, width: 2px, sides: .bottom},
         padding: [0px, 0px, 12px],
-        children: [word, total],
+        children: [word, total, perHead],
 
         word = text {
           fill: c.colors.foreground,
@@ -11223,6 +11170,14 @@ NoRevenueMobile = frame {
           font-family: "Hiragino Sans",
           font-style: "W6"
         }
+
+        perHead = text {
+          fill: c.colors.muted-foreground,
+          contents: "1人あたり44万円",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
       }
     }
 
@@ -11231,9 +11186,13 @@ NoRevenueMobile = frame {
       width: 343px,
       height: 660px,
       children: [
-        ribbon284,
-        ribbon285,
-        bar286,
+        ribbon280,
+        ribbon281,
+        bar282,
+        bar283,
+        label284,
+        bar285,
+        label286,
         bar287,
         label288,
         bar289,
@@ -11251,14 +11210,10 @@ NoRevenueMobile = frame {
         bar301,
         label302,
         bar303,
-        label304,
-        bar305,
-        label306,
-        bar307,
-        label308
+        label304
       ],
 
-      ribbon284 = asset {
+      ribbon280 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -11267,7 +11222,7 @@ NoRevenueMobile = frame {
         contents: sNoRevenueMobile
       }
 
-      ribbon285 = asset {
+      ribbon281 = asset {
         left: 0px,
         top: 0px,
         width: 343px,
@@ -11276,7 +11231,7 @@ NoRevenueMobile = frame {
         contents: sNoRevenueMobileSel
       }
 
-      bar286 = frame {
+      bar282 = frame {
         left: 0px,
         top: 160.1px,
         width: 8px,
@@ -11285,7 +11240,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      bar287 = frame {
+      bar283 = frame {
         left: 183px,
         top: 0px,
         width: 8px,
@@ -11294,7 +11249,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label288 = frame {
+      label284 = frame {
         left: 203px,
         top: 0px,
         width: 140px,
@@ -11320,7 +11275,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar289 = frame {
+      bar285 = frame {
         left: 183px,
         top: 181px,
         width: 8px,
@@ -11329,7 +11284,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label290 = frame {
+      label286 = frame {
         left: 203px,
         top: 181px,
         width: 140px,
@@ -11355,7 +11310,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar291 = frame {
+      bar287 = frame {
         left: 183px,
         top: 234px,
         width: 8px,
@@ -11364,7 +11319,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label292 = frame {
+      label288 = frame {
         left: 203px,
         top: 232px,
         width: 140px,
@@ -11390,7 +11345,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar293 = frame {
+      bar289 = frame {
         left: 183px,
         top: 291.4px,
         width: 8px,
@@ -11399,7 +11354,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label294 = frame {
+      label290 = frame {
         left: 203px,
         top: 280px,
         width: 140px,
@@ -11425,7 +11380,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar295 = frame {
+      bar291 = frame {
         left: 183px,
         top: 339.6px,
         width: 8px,
@@ -11434,7 +11389,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label296 = frame {
+      label292 = frame {
         left: 203px,
         top: 328px,
         width: 140px,
@@ -11460,7 +11415,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar297 = frame {
+      bar293 = frame {
         left: 183px,
         top: 391.2px,
         width: 8px,
@@ -11469,7 +11424,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label298 = frame {
+      label294 = frame {
         left: 203px,
         top: 376px,
         width: 140px,
@@ -11495,7 +11450,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar299 = frame {
+      bar295 = frame {
         left: 183px,
         top: 441.4px,
         width: 8px,
@@ -11504,7 +11459,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label300 = frame {
+      label296 = frame {
         left: 203px,
         top: 424px,
         width: 140px,
@@ -11530,7 +11485,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar301 = frame {
+      bar297 = frame {
         left: 183px,
         top: 490.7px,
         width: 8px,
@@ -11539,7 +11494,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label302 = frame {
+      label298 = frame {
         left: 203px,
         top: 472px,
         width: 140px,
@@ -11565,7 +11520,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar303 = frame {
+      bar299 = frame {
         left: 183px,
         top: 541px,
         width: 8px,
@@ -11574,7 +11529,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label304 = frame {
+      label300 = frame {
         left: 203px,
         top: 520px,
         width: 140px,
@@ -11600,7 +11555,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar305 = frame {
+      bar301 = frame {
         left: 183px,
         top: 589px,
         width: 8px,
@@ -11609,7 +11564,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label306 = frame {
+      label302 = frame {
         left: 203px,
         top: 568px,
         width: 140px,
@@ -11635,7 +11590,7 @@ NoRevenueMobile = frame {
         }
       }
 
-      bar307 = frame {
+      bar303 = frame {
         left: 183px,
         top: 637px,
         width: 8px,
@@ -11644,7 +11599,7 @@ NoRevenueMobile = frame {
         corner-radius: 2px
       }
 
-      label308 = frame {
+      label304 = frame {
         left: 203px,
         top: 616px,
         width: 140px,
