@@ -18,8 +18,11 @@ for name, spec in tables.items():
     use = range(1) if name in ('jurisdiction', 'fiscal_revenue_category') else range(len(files))
     con.execute(f'create view main."{name}" as ' + ' union all '.join(f'select {cols} from w{i}.main."{name}"' for i in use))
 con.execute(f"attach '{snap}' as snap (read_only)")
+specs = dict(con.execute('select table_name, spec from snap.main._snapshot').fetchall())
 total = rows = 0
 for name in sync_d1.ordered(tables):
+    if specs.get(name) != sync_d1.spec_json(tables[name]):
+        print('DIFF', name, 'skip: 写しの列が今の定義と違う（D1 を読んで比べる表）'); continue
     d = sync_d1.snapshot_diff(con, name, tables[name]); n = len(INDEX.get(name, ()))
     cost = sync_d1.rows_written(len(d.deletes), n) + 2 * sync_d1.rows_written(len(d.writes), n)
     dup = con.execute(f'select count(*) - count(distinct "{tables[name]["primary_key"]}") from main."{name}"').fetchone()[0]
