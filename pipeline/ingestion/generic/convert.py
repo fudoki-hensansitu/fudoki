@@ -524,11 +524,16 @@ def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
     for rule in rules or ():
         at = lambda n, name: n['physical_page'] == rule['page'] and n['name_text'] == name \
             and n['code_text'] == rule.get('code') and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
-        found = [n for n in nodes if at(n, rule['observed_name'])]
+        printed, *replaced = scan_module.declared_forms(rule['observed_name'])
+        found = [n for n in nodes if at(n, printed)]
+        covered = bool(replaced) and replaced[0] == rule['corrected_name'] and 'corrected_code' not in rule
+        if not found and replaced and not covered:
+            found = [n for n in nodes if at(n, replaced[0])]
         done = lambda n: at(n, rule['corrected_name']) if 'corrected_code' not in rule else \
             n['physical_page'] == rule['page'] and n['name_text'] == rule['corrected_name'] \
             and n['code_text'] == rule['corrected_code'] and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
-        if not found and len([n for n in nodes if done(n)]) == 1:
+        settled = len([n for n in nodes if done(n)])
+        if not found and (settled == 1 or (covered and settled)):
             notes.append(f'{rule["observed_name"]}→{rule["corrected_name"]}（' + ('字形表' if 'corrected_code' not in rule else '読み')
                          + 'で直っていた）')
             continue
