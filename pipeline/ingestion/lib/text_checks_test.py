@@ -151,6 +151,11 @@ class TextConservationTests(unittest.TestCase):
         nodes = [node('開発費', (30, 200, 90, 210))]
         self.assertEqual(self.counts(chars, nodes, [amount('500', (500, 200, 540, 210))]), (21, 0))
 
+    def test_a_name_repeating_its_own_printed_text_is_invented(self):
+        chars = printed(((100, 100, 130, 110), '道路費'), ((300, 100, 330, 110), '500'))
+        nodes = [node('道路費道路費', (100, 100, 130, 110))]
+        self.assertEqual(self.counts(chars, nodes, [amount('500', (300, 100, 330, 110))]), (0, 3))
+
     def test_an_explanation_naming_a_funding_source_does_not_make_a_funding_column(self):
         chars = printed(((100, 100, 300, 110), '国庫支出金と地方債を活用して道路の整備を進める事業に要する経費'),
                         ((100, 200, 160, 210), '道路費'), ((500, 200, 540, 210), '500'), ((180, 212, 280, 222), '街路樹の手入れ'))

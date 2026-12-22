@@ -150,7 +150,7 @@ def _cells(line: list[Char]) -> list[list[Char]]:
     return cells
 
 
-def _printed_near(chars: list[Char], node: dict, text: str, claimed: set) -> bool:
+def _printed_near(chars: list[Char], node: dict, text: str, claimed: set, own: set[Char]) -> bool:
     height = max(max((c.height for c in chars), default=0.), 4.)
     rows = [line for line in _lines(chars) if node['y0'] - 1.5 * height <= line[0].y <= node['y1'] + 2.5 * height]
     beside = [cell for line in rows for cell in _cells(line)
@@ -162,7 +162,7 @@ def _printed_near(chars: list[Char], node: dict, text: str, claimed: set) -> boo
             if at < 0:
                 continue
             if any(c in claimed for c in run[at:at + len(text)]):
-                shared = shared or len(text) > 1
+                shared = shared or len(text) > 1 and own.isdisjoint(run[at:at + len(text)])
                 break
             claimed.update(run[at:at + len(text)])
             return True
@@ -266,7 +266,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
     for char in chars:
         by_page[char.page].append(char)
     claimed: set[Char] = set()
-    unread: list[tuple[dict, str, list[str], str]] = []
+    unread: list[tuple[dict, str, list[str], str, set[Char]]] = []
     departments: list[tuple[dict, str]] = []
     invented = Counter()
     invented_examples = []
@@ -293,7 +293,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                 rest = [] if _contiguous(near, part, claimed) else rest
             left += rest
         if left:
-            unread.append((node, code + name, left, ''.join(c.char for c in candidates)))
+            unread.append((node, code + name, left, ''.join(c.char for c in candidates), {c for c in candidates if c in claimed}))
         department = normalized(node.get('department_text'))
         if department:
             departments.append((node, department))
@@ -305,9 +305,9 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             step = max(c.height for c in inside)
             claimed.update(c for c in by_page[amount['physical_page']]
                            if c.char in UNIT_CHARS and box[2] - 1 <= c.x <= box[2] + 2.5 * step and box[1] - 2 <= c.y <= box[3] + 2)
-    for node, output, left, printed in unread:
+    for node, output, left, printed, own in unread:
         page = node['physical_page']
-        missing = sum(len(text) for text in left if not _printed_near(by_page[page], node, text, claimed)
+        missing = sum(len(text) for text in left if not _printed_near(by_page[page], node, text, claimed, own)
                       and not _printed_on_next_page(by_page, node, text, claimed, page_sizes))
         if missing:
             invented[page] += missing
