@@ -1,0 +1,1623 @@
+import "tokens/colors.elyx" as c
+import "tokens/lengths.elyx" as l
+import "tokens/type.elyx" as t
+import "components/apps.elyx" as a
+import "images/logo.svg" as logo
+import "icons/arrow-right.svg" as arrowRight
+import "icons/wallet.svg" as wallet
+import "icons/chats-circle.svg" as chats
+import "icons/receipt.svg" as receipt
+import "icons/list-bullets.svg" as bullets
+import "components/money.elyx" as m
+import "icons/piggy-bank.svg" as piggy
+
+export Home = frame {
+  doc: "風土記の入口（/）。いまの /api を順番も変えずに移す",
+  left: 0px,
+  top: 0px,
+  width: 1280px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, hero, rest, connect, apps, start],
+
+  site = frame : a.homeHeader {
+    width: 1280px
+  }
+
+  hero = frame {
+    doc: "最初の画面。いまの /api と同じ。積み木の動きと AI の絵はここでは省いている",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 32px}},
+    fill: c.colors.background,
+    padding: [96px, 80px],
+    children: [beta, headline, pill, nodes],
+
+    beta = frame {
+      layout: {stack: {align-items: .center}},
+      border: c.colors.border,
+      corner-radius: l.lengths.radius-full,
+      padding: [4px, 12px],
+      children: label,
+
+      label = text {
+        fill: c.colors.muted-foreground,
+        contents: "ベータ版 · すべて無料",
+        font-size: t.sizes.caption,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+
+    headline = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [lineOne, lineTwo],
+
+      lineOne = text {
+        fill: c.colors.foreground,
+        contents: "自治体のデータを",
+        font-size: 78,
+        font-family: "Hiragino Sans",
+        font-style: "W6",
+        line-height: 1.18
+      }
+
+      lineTwo = text {
+        fill: c.colors.foreground,
+        contents: "AI に繋ぐ。",
+        font-size: 78,
+        font-family: "Hiragino Sans",
+        font-style: "W6",
+        line-height: 1.18
+      }
+    }
+
+    pill = frame {
+      layout: {stack: {align-items: .center}},
+      fill: c.colors.background,
+      border: {color: c.colors.primary, width: 2px},
+      corner-radius: l.lengths.radius-full,
+      padding: [8px, 20px],
+      children: mark,
+
+      mark = asset {
+        width: 97px,
+        height: 28px,
+        contents: logo
+      }
+    }
+
+    nodes = frame {
+      layout: {stack: {item-gap: 12px}},
+      children: [council, budget, settled, review],
+
+      council = frame {
+        width: 156px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: chats
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "議会",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "会議録・発言",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      budget = frame {
+        width: 156px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: wallet
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "予算",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "当初・補正",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      settled = frame {
+        width: 156px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: receipt
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "決算",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "支出済額",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      review = frame {
+        width: 156px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: bullets
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "事業評価",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "指標・方向性",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+    }
+  }
+
+  rest = frame {
+    doc: "いまの /api のまま。この下に変換の実例・料金・収録が続く",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [96px, 80px],
+    children: [title, lead],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "PDF ではなく AI に最適化したデータ",
+      font-size: 44,
+      font-family: "Hiragino Sans",
+      font-style: "W6",
+      line-height: 1.4,
+      align: .center
+    }
+
+    lead = text {
+      width: 672px,
+      fill: c.colors.muted-foreground,
+      contents: "人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8,
+      align: .center
+    }
+  }
+
+  connect = frame {
+    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [96px, 80px],
+    children: [title, ways],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "繋ぎ方は、2つ",
+      font-size: 44,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    ways = frame {
+      layout: {stack: {item-gap: 16px}},
+      children: [mcp, rest],
+
+      mcp = frame {
+        width: 440px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: 24px,
+        children: [name, sub, go],
+
+        name = text {
+          fill: c.colors.foreground,
+          contents: "MCP",
+          font-size: t.sizes.h3,
+          font-family: "Hiragino Sans",
+          font-style: "W6"
+        }
+
+        sub = text {
+          width: 100%,
+          fill: c.colors.muted-foreground,
+          contents: "Claude や ChatGPT に、MCP サーバーとして足す。",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W3",
+          line-height: 1.6
+        }
+
+        go = frame {
+          layout: {stack: {align-items: .center, item-gap: 4px}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.colors.primary,
+            contents: "繋ぎ方を見る",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+
+          arrow = asset {
+            width: 16px,
+            height: 16px,
+            fill: c.colors.primary,
+            contents: arrowRight
+          }
+        }
+      }
+
+      rest = frame {
+        width: 440px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: 24px,
+        children: [name, sub, go],
+
+        name = text {
+          fill: c.colors.foreground,
+          contents: "REST",
+          font-size: t.sizes.h3,
+          font-family: "Hiragino Sans",
+          font-style: "W6"
+        }
+
+        sub = text {
+          width: 100%,
+          fill: c.colors.muted-foreground,
+          contents: "自分のコードから、JSON で呼ぶ。API キーが要ります。",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W3",
+          line-height: 1.6
+        }
+
+        go = frame {
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [label, arrow, more],
+
+          label = text {
+            fill: c.colors.primary,
+            contents: "API キーを発行",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+
+          arrow = asset {
+            width: 16px,
+            height: 16px,
+            fill: c.colors.primary,
+            contents: arrowRight
+          }
+
+          more = text {
+            fill: c.colors.muted-foreground,
+            contents: "呼び方を見る",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+        }
+      }
+    }
+  }
+
+  apps = frame {
+    doc: "いまの /api と同じ位置と中身。開けるアプリだけを、データの使い方の例として見せる",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.accent,
+    border: {color: c.colors.border, sides: .top},
+    padding: [96px, 80px],
+    children: [title, lead, cards],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "風土記のアプリ",
+      font-size: 44,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    lead = text {
+      fill: c.colors.muted-foreground,
+      contents: "同じデータから作ったアプリを、誰でも使えるように公開しています。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8,
+      align: .center
+    }
+
+    cards = frame {
+      layout: {stack: {align-items: .stretch, item-gap: 32px}},
+      children: kakeibo,
+
+      kakeibo = frame : a.kakeiboCard {}
+    }
+  }
+
+  start = frame {
+    doc: "ヘッダーの「はじめる」と同じく platform.fudoki.dev へ。積み木の壁とフッターは省いている。フッターにはフィードバック・X・GitHub・テーマを足す",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 40px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [96px, 80px],
+    children: [title, button],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "AI とデータを繋ぎましょう",
+      font-size: 44,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    button = frame {
+      height: 64px,
+      layout: {stack: {align-items: .center}},
+      fill: c.colors.primary,
+      corner-radius: l.lengths.radius-full,
+      padding: [0px, 48px],
+      children: label,
+
+      label = text {
+        fill: c.colors.primary-foreground,
+        contents: "はじめる",
+        font-size: t.sizes.h3,
+        font-family: "Hiragino Sans",
+        font-style: "W6"
+      }
+    }
+  }
+}
+
+export Kakeibo = frame {
+  doc: "町の家計簿の入口（/kakeibo）。いまの / の中身を移す",
+  left: 1680px,
+  top: 0px,
+  width: 1280px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, body],
+
+  site = frame : m.siteHeader {
+    width: 1280px
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [56px, 224px],
+    children: [title, lead, pickTitle, pick, listTitle, towns, foot],
+
+    title = text {
+      width: 832px,
+      fill: c.colors.foreground,
+      contents: "役所の分厚い資料、読んでおきました。",
+      font-size: t.sizes.h1,
+      font-family: "Hiragino Sans",
+      font-style: "W6",
+      line-height: 1.4
+    }
+
+    lead = text {
+      width: 832px,
+      fill: c.colors.muted-foreground,
+      contents: "風土記は、まちの営みの記録です。自分のまちで、いま何が決まり、何が動いているのか。予算や事業を、出典まで辿れる形で読めます。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8
+    }
+
+    pickTitle = text {
+      fill: c.colors.foreground,
+      contents: "住んでいるまちを選ぶ",
+      font-size: t.sizes.h3,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    pick = frame : a.picker {}
+
+    listTitle = text {
+      fill: c.colors.foreground,
+      contents: "他のまちを見る",
+      font-size: t.sizes.h3,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    towns = frame {
+      width: 832px,
+      layout: {grid: {columns: [404px, 404px], column-gap: 24px}},
+      children: [chiyoda, chuo, minato, shinjuku, bunkyo, mooka],
+
+      chiyoda = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "千"
+          }
+        }
+
+        names {
+          town {
+            contents: "千代田区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      chuo = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "中"
+          }
+        }
+
+        names {
+          town {
+            contents: "中央区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      minato = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "港"
+          }
+        }
+
+        names {
+          town {
+            contents: "港区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      shinjuku = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "新"
+          }
+        }
+
+        names {
+          town {
+            contents: "新宿区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      bunkyo = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "文"
+          }
+        }
+
+        names {
+          town {
+            contents: "文京区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      mooka = frame : a.townRow {
+        width: 404px,
+
+        emblem {
+          initial {
+            contents: "真"
+          }
+        }
+
+        names {
+          town {
+            contents: "真岡市"
+          }
+
+          note {
+            contents: "栃木県"
+          }
+        }
+      }
+    }
+
+    foot = frame : a.footer {
+      width: 832px
+    }
+  }
+}
+
+export Town = frame {
+  doc: "まちの頁（/tokyo/chuo）。変わるのはヘッダーだけ。下に続く質問の欄は今のまま",
+  left: 3360px,
+  top: 0px,
+  width: 1280px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, body],
+
+  site = frame : m.siteHeader {
+    width: 1280px
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    padding: [40px, 16px],
+    children: [emblem, name, vision, doors],
+
+    emblem = frame {
+      width: 112px,
+      height: 112px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: c.colors.emblem,
+      border: c.colors.border,
+      corner-radius: l.lengths.radius-sheet,
+      children: initial,
+
+      initial = text {
+        fill: c.colors.foreground,
+        contents: "中",
+        font-size: 40,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+
+    name = text {
+      fill: c.colors.foreground,
+      contents: "中央区",
+      font-size: t.sizes.h1,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    vision = text {
+      width: 880px,
+      fill: c.colors.muted-foreground,
+      contents: "輝く未来へ橋をかける 人が集まる粋なまち",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      align: .center
+    }
+
+    doors = frame {
+      width: 880px,
+      layout: {
+        grid: {
+          columns: [211px, 211px, 211px, 211px],
+          column-gap: 12px,
+          row-gap: 12px
+        }
+      },
+      children: [budget, settled, projects, finance],
+
+      budget = frame : a.door {
+        width: 211px,
+
+        glyph {
+          contents: wallet
+        }
+
+        label {
+          contents: "予算"
+        }
+
+        sub {
+          contents: "何に使う予定か"
+        }
+      }
+
+      settled = frame : a.door {
+        width: 211px,
+
+        glyph {
+          contents: receipt
+        }
+
+        label {
+          contents: "決算"
+        }
+
+        sub {
+          contents: "何に使ったか"
+        }
+      }
+
+      projects = frame : a.door {
+        width: 211px,
+
+        glyph {
+          contents: bullets
+        }
+
+        label {
+          contents: "事業"
+        }
+
+        sub {
+          contents: "一つ一つの使い道"
+        }
+      }
+
+      finance = frame : a.door {
+        width: 211px,
+
+        glyph {
+          contents: piggy
+        }
+
+        label {
+          contents: "財政"
+        }
+
+        sub {
+          contents: "借金と貯金"
+        }
+      }
+    }
+  }
+}
+
+export HomeMobile = frame {
+  doc: "風土記の入口（/）のスマホ",
+  left: 0px,
+  top: 3200px,
+  width: 375px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, hero, rest, connect, apps, start],
+
+  site = frame : a.homeHeaderMobile {
+    width: 375px
+  }
+
+  hero = frame {
+    doc: "最初の画面。いまの /api と同じ。積み木の動きと AI の絵はここでは省いている",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 32px}},
+    fill: c.colors.background,
+    padding: [64px, 16px],
+    children: [beta, headline, pill, nodes],
+
+    beta = frame {
+      layout: {stack: {align-items: .center}},
+      border: c.colors.border,
+      corner-radius: l.lengths.radius-full,
+      padding: [4px, 12px],
+      children: label,
+
+      label = text {
+        fill: c.colors.muted-foreground,
+        contents: "ベータ版 · すべて無料",
+        font-size: t.sizes.caption,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+
+    headline = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [lineOne, lineTwo],
+
+      lineOne = text {
+        fill: c.colors.foreground,
+        contents: "自治体のデータを",
+        font-size: 40,
+        font-family: "Hiragino Sans",
+        font-style: "W6",
+        line-height: 1.18
+      }
+
+      lineTwo = text {
+        fill: c.colors.foreground,
+        contents: "AI に繋ぐ。",
+        font-size: 40,
+        font-family: "Hiragino Sans",
+        font-style: "W6",
+        line-height: 1.18
+      }
+    }
+
+    pill = frame {
+      layout: {stack: {align-items: .center}},
+      fill: c.colors.background,
+      border: {color: c.colors.primary, width: 2px},
+      corner-radius: l.lengths.radius-full,
+      padding: [8px, 20px],
+      children: mark,
+
+      mark = asset {
+        width: 97px,
+        height: 28px,
+        contents: logo
+      }
+    }
+
+    nodes = frame {
+      layout: {stack: {item-gap: 5px}},
+      children: [council, budget, settled, review],
+
+      council = frame {
+        width: 82px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: chats
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "議会",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "会議録・発言",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      budget = frame {
+        width: 82px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: wallet
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "予算",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "当初・補正",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      settled = frame {
+        width: 82px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: receipt
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "決算",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "支出済額",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+
+      review = frame {
+        width: 82px,
+        layout: {
+          stack: {direction: .column, align-items: .center, item-gap: 4px}
+        },
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: [12px, 4px],
+        children: [glyph, label, sub],
+
+        glyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.colors.muted-foreground,
+          contents: bullets
+        }
+
+        label = text {
+          fill: c.colors.foreground,
+          contents: "事業評価",
+          font-size: t.sizes.ui,
+          font-family: "Hiragino Sans",
+          font-style: "W5"
+        }
+
+        sub = text {
+          fill: c.colors.muted-foreground,
+          contents: "指標・方向性",
+          font-size: t.sizes.caption,
+          font-family: "Hiragino Sans",
+          font-style: "W3"
+        }
+      }
+    }
+  }
+
+  rest = frame {
+    doc: "いまの /api のまま。この下に変換の実例・料金・収録が続く",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [64px, 16px],
+    children: [title, lead],
+
+    title = text {
+      width: 343px,
+      fill: c.colors.foreground,
+      contents: "PDF ではなく AI に最適化したデータ",
+      font-size: 28,
+      font-family: "Hiragino Sans",
+      font-style: "W6",
+      line-height: 1.4,
+      align: .center
+    }
+
+    lead = text {
+      width: 343px,
+      fill: c.colors.muted-foreground,
+      contents: "人にも読みづらい PDF は、AI も読み違えます。風土記は自治体の資料を項目ごとに整えて、出典つきで渡します。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8,
+      align: .center
+    }
+  }
+
+  connect = frame {
+    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [64px, 16px],
+    children: [title, ways],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "繋ぎ方は、2つ",
+      font-size: 28,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    ways = frame {
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [mcp, rest],
+
+      mcp = frame {
+        width: 343px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: 24px,
+        children: [name, sub, go],
+
+        name = text {
+          fill: c.colors.foreground,
+          contents: "MCP",
+          font-size: t.sizes.h3,
+          font-family: "Hiragino Sans",
+          font-style: "W6"
+        }
+
+        sub = text {
+          width: 100%,
+          fill: c.colors.muted-foreground,
+          contents: "Claude や ChatGPT に、MCP サーバーとして足す。",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W3",
+          line-height: 1.6
+        }
+
+        go = frame {
+          layout: {stack: {align-items: .center, item-gap: 4px}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.colors.primary,
+            contents: "繋ぎ方を見る",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+
+          arrow = asset {
+            width: 16px,
+            height: 16px,
+            fill: c.colors.primary,
+            contents: arrowRight
+          }
+        }
+      }
+
+      rest = frame {
+        width: 343px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        fill: c.colors.background,
+        border: c.colors.border,
+        corner-radius: l.lengths.radius-card,
+        padding: 24px,
+        children: [name, sub, go],
+
+        name = text {
+          fill: c.colors.foreground,
+          contents: "REST",
+          font-size: t.sizes.h3,
+          font-family: "Hiragino Sans",
+          font-style: "W6"
+        }
+
+        sub = text {
+          width: 100%,
+          fill: c.colors.muted-foreground,
+          contents: "自分のコードから、JSON で呼ぶ。API キーが要ります。",
+          font-size: t.sizes.body,
+          font-family: "Hiragino Sans",
+          font-style: "W3",
+          line-height: 1.6
+        }
+
+        go = frame {
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [label, arrow, more],
+
+          label = text {
+            fill: c.colors.primary,
+            contents: "API キーを発行",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+
+          arrow = asset {
+            width: 16px,
+            height: 16px,
+            fill: c.colors.primary,
+            contents: arrowRight
+          }
+
+          more = text {
+            fill: c.colors.muted-foreground,
+            contents: "呼び方を見る",
+            font-size: t.sizes.ui,
+            font-family: "Hiragino Sans",
+            font-style: "W5"
+          }
+        }
+      }
+    }
+  }
+
+  apps = frame {
+    doc: "いまの /api と同じ位置と中身。開けるアプリだけを、データの使い方の例として見せる",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    fill: c.colors.accent,
+    border: {color: c.colors.border, sides: .top},
+    padding: [64px, 16px],
+    children: [title, lead, cards],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "風土記のアプリ",
+      font-size: 28,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    lead = text {
+      width: 343px,
+      fill: c.colors.muted-foreground,
+      contents: "同じデータから作ったアプリを、誰でも使えるように公開しています。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8,
+      align: .center
+    }
+
+    cards = frame {
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: kakeibo,
+
+      kakeibo = frame : a.kakeiboCard {
+        width: 343px
+      }
+    }
+  }
+
+  start = frame {
+    doc: "ヘッダーの「はじめる」と同じく platform.fudoki.dev へ。積み木の壁とフッターは省いている。フッターにはフィードバック・X・GitHub・テーマを足す",
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 40px}},
+    fill: c.colors.background,
+    border: {color: c.colors.border, sides: .top},
+    padding: [64px, 16px],
+    children: [title, button],
+
+    title = text {
+      fill: c.colors.foreground,
+      contents: "AI とデータを繋ぎましょう",
+      font-size: 28,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    button = frame {
+      height: 64px,
+      layout: {stack: {align-items: .center}},
+      fill: c.colors.primary,
+      corner-radius: l.lengths.radius-full,
+      padding: [0px, 48px],
+      children: label,
+
+      label = text {
+        fill: c.colors.primary-foreground,
+        contents: "はじめる",
+        font-size: t.sizes.h3,
+        font-family: "Hiragino Sans",
+        font-style: "W6"
+      }
+    }
+  }
+}
+
+export KakeiboMobile = frame {
+  doc: "町の家計簿の入口のスマホ",
+  left: 1680px,
+  top: 3200px,
+  width: 375px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, body],
+
+  site = frame : m.siteHeaderMobile {
+    width: 375px
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [40px, 16px],
+    children: [title, lead, pickTitle, pick, listTitle, towns, foot],
+
+    title = text {
+      width: 343px,
+      fill: c.colors.foreground,
+      contents: "役所の分厚い資料、読んでおきました。",
+      font-size: t.sizes.h1,
+      font-family: "Hiragino Sans",
+      font-style: "W6",
+      line-height: 1.4
+    }
+
+    lead = text {
+      width: 343px,
+      fill: c.colors.muted-foreground,
+      contents: "風土記は、まちの営みの記録です。自分のまちで、いま何が決まり、何が動いているのか。予算や事業を、出典まで辿れる形で読めます。",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      line-height: 1.8
+    }
+
+    pickTitle = text {
+      fill: c.colors.foreground,
+      contents: "住んでいるまちを選ぶ",
+      font-size: t.sizes.h3,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    pick = frame : a.picker {
+      width: 343px,
+      padding-top: 20px,
+      padding-left: 20px,
+      padding-bottom: 20px,
+      padding-right: 20px,
+
+      controls {
+        locate {
+          width: 100%
+        }
+
+        layout.stack.direction: .column,
+        layout.stack.item-gap: 12px,
+        layout.stack.align-items: .start
+      }
+    }
+
+    listTitle = text {
+      fill: c.colors.foreground,
+      contents: "他のまちを見る",
+      font-size: t.sizes.h3,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    towns = frame {
+      layout: {stack: {direction: .column}},
+      children: [chiyoda, chuo, minato, shinjuku, bunkyo, mooka],
+
+      chiyoda = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "千"
+          }
+        }
+
+        names {
+          town {
+            contents: "千代田区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      chuo = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "中"
+          }
+        }
+
+        names {
+          town {
+            contents: "中央区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      minato = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "港"
+          }
+        }
+
+        names {
+          town {
+            contents: "港区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      shinjuku = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "新"
+          }
+        }
+
+        names {
+          town {
+            contents: "新宿区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      bunkyo = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "文"
+          }
+        }
+
+        names {
+          town {
+            contents: "文京区"
+          }
+
+          note {
+            contents: "東京都"
+          }
+        }
+      }
+
+      mooka = frame : a.townRow {
+        width: 343px,
+
+        emblem {
+          initial {
+            contents: "真"
+          }
+        }
+
+        names {
+          town {
+            contents: "真岡市"
+          }
+
+          note {
+            contents: "栃木県"
+          }
+        }
+      }
+    }
+
+    foot = frame {
+      width: 343px,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [links, more, name],
+
+      links = text {
+        fill: c.colors.muted-foreground,
+        contents: "お問い合わせ",
+        font-size: t.sizes.caption,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+
+      more = text {
+        fill: c.colors.muted-foreground,
+        contents: "利用規約　プライバシーポリシー",
+        font-size: t.sizes.caption,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+
+      name = text {
+        fill: c.colors.muted-foreground,
+        contents: "© 2026 風土記",
+        font-size: t.sizes.caption,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+  }
+}
+
+export MenuOpen = frame {
+  doc: "スマホのメニューを開いた状態",
+  left: 2455px,
+  top: 3200px,
+  width: 375px,
+  height: 410px,
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, menu],
+
+  site = frame : m.siteHeaderMobile {
+    left: 0px,
+    top: 0px,
+    width: 375px
+  }
+
+  menu = frame : a.menu {
+    left: 127px,
+    top: 52px
+  }
+}
+
+export TownMobile = frame {
+  doc: "まちの頁のスマホ",
+  left: 3360px,
+  top: 3200px,
+  width: 375px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.background,
+  overflow: .clip,
+  children: [site, body],
+
+  site = frame : m.siteHeaderMobile {
+    width: 375px
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    padding: [40px, 16px],
+    children: [emblem, name, vision, doors],
+
+    emblem = frame {
+      width: 112px,
+      height: 112px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: c.colors.emblem,
+      border: c.colors.border,
+      corner-radius: l.lengths.radius-sheet,
+      children: initial,
+
+      initial = text {
+        fill: c.colors.foreground,
+        contents: "中",
+        font-size: 40,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+
+    name = text {
+      fill: c.colors.foreground,
+      contents: "中央区",
+      font-size: t.sizes.h1,
+      font-family: "Hiragino Sans",
+      font-style: "W6"
+    }
+
+    vision = text {
+      width: 343px,
+      fill: c.colors.muted-foreground,
+      contents: "輝く未来へ橋をかける 人が集まる粋なまち",
+      font-size: t.sizes.body,
+      font-family: "Hiragino Sans",
+      font-style: "W3",
+      align: .center
+    }
+
+    doors = frame {
+      width: 343px,
+      layout: {grid: {columns: [165px, 165px], column-gap: 13px, row-gap: 12px}},
+      children: [budget, settled, projects, finance],
+
+      budget = frame : a.door {
+        width: 165px,
+
+        glyph {
+          contents: wallet
+        }
+
+        label {
+          contents: "予算"
+        }
+
+        sub {
+          contents: "何に使う予定か"
+        }
+      }
+
+      settled = frame : a.door {
+        width: 165px,
+
+        glyph {
+          contents: receipt
+        }
+
+        label {
+          contents: "決算"
+        }
+
+        sub {
+          contents: "何に使ったか"
+        }
+      }
+
+      projects = frame : a.door {
+        width: 165px,
+
+        glyph {
+          contents: bullets
+        }
+
+        label {
+          contents: "事業"
+        }
+
+        sub {
+          contents: "一つ一つの使い道"
+        }
+      }
+
+      finance = frame : a.door {
+        width: 165px,
+
+        glyph {
+          contents: piggy
+        }
+
+        label {
+          contents: "財政"
+        }
+
+        sub {
+          contents: "借金と貯金"
+        }
+      }
+    }
+  }
+}

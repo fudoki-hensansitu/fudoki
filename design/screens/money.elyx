@@ -1600,16 +1600,8 @@ SettlementMobile = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
@@ -2708,16 +2700,8 @@ SettlementMobileRevenue = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
@@ -6856,16 +6840,8 @@ BudgetMobile = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
@@ -9074,16 +9050,8 @@ SpecialAccountMobile = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
@@ -10990,16 +10958,8 @@ NoRevenueMobile = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
@@ -12236,16 +12196,8 @@ NotRecordedMobile = frame {
   overflow: .clip,
   children: [site, bar, body, ask],
 
-  site = frame : m.siteHeader {
-    width: 375px,
-    padding-top: 0px,
-    padding-left: 16px,
-    padding-bottom: 0px,
-    padding-right: 16px,
-
-    find {
-      width: 180px
-    }
+  site = frame : m.siteHeaderMobile {
+    width: 375px
   }
 
   bar = frame {
