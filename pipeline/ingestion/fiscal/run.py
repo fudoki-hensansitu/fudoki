@@ -7,6 +7,7 @@ import gzip
 from copy import deepcopy
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -549,10 +550,10 @@ TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
 
 def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables) -> None:
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
+    if len(inputs) != 1:
+        return
     started = time.perf_counter()
     try:
-        if len(inputs) != 1:
-            raise ValueError('文字の検査は1つの出典の変換だけを見る')
         sidecar = node_tables.coverage_sidecar(file)
         scope = json.loads(sidecar.read_text()) if sidecar.exists() else {}
         read_pages = {row.get('physical_page') for row in [*tables.nodes, *tables.amounts]} - {None}
@@ -570,6 +571,29 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
         target.write_text(json.dumps(result, ensure_ascii=False, default=str) + '\n')
     except OSError as error:
         print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
+    warn_text_conservation(inputs[0].get('target', {}), Path(file).stem, result)
+
+
+def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:
+    name = f'{target.get("jurisdiction")}/{target.get("fiscal_year")} {table_id}'
+    if 'error' in result:
+        line = f'{name}: 数えられなかった（{result["error"][:200]}）'
+    else:
+        dropped, invented = result['totals']['dropped'], result['totals']['invented']
+        if not dropped and not invented:
+            return
+        examples = '、'.join(item['text'][:20] for item in result['dropped_examples'][:5])
+        line = f'{name}: 取りこぼし {dropped} 文字・作った {invented} 文字' + (f'（例: {examples}）' if examples else '')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f'::warning title=文字の検査::{line}', file=sys.stderr, flush=True)
+        if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+            try:
+                with open(summary, 'a') as stream:
+                    stream.write(f'- 文字の検査 {line}\n')
+            except OSError:
+                pass
+    else:
+        print(f'文字の検査 {line}', file=sys.stderr, flush=True)
 
 
 def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
