@@ -12,7 +12,7 @@ from ingestion.generic.reading import Reading
 
 
 class Reader(Reading):
-    REQUIRED_RULES = ['annual_header', 'annual_row', 'assemble', 'grid_lines', 'grid_table', 'inner_header', 'money', 'node_context', 'nonfinancial_facts', 'parent_event', 'table_cells', 'unexplained_sections']
+    REQUIRED_RULES = ['annual_header', 'annual_row', 'assemble', 'grid_lines', 'grid_table', 'inner_header', 'moku_sections', 'money', 'node_context', 'nonfinancial_facts', 'parent_event', 'table_cells']
 
     def __init__(self, profile, workflow):
         super().__init__(profile, workflow)
@@ -25,7 +25,6 @@ class Reader(Reading):
         self.RESERVE_EXCLUSION = profile['reserve_exclusion']
         self.PERSONNEL_EXCLUSION = profile['personnel_exclusion']
         self.LENDING_EXCLUSION = profile['lending_exclusion']
-        self.SECTION_EXCLUSION = profile['section_exclusion']
 
 
     def text(self, words):
@@ -56,6 +55,9 @@ class Reader(Reading):
         return {'原典物理頁': page, '原典xMin': min(w['x'] for w in words),
                 '原典yMin': min(w['y'] for w in words), '原典xMax': max(w['xe'] for w in words),
                 '原典yMax': max(w['ye'] for w in words)}
+
+    def statement_page(self, words):
+        return any('当初予算額' in self.compact(self.text(row)) for row in self.rows(words))
 
     def rowbox(self, row, page):
         return [page, [min(w['x'] for w in row), min(w['y'] for w in row),
@@ -204,7 +206,7 @@ class Reader(Reading):
             result['column_contexts'].append({'columns': section, 'header_path': ['節'],
                                              'grain_columns': ['目_原典物理頁', '目_原典yMin', '節_番号',
                                                                '節_原典物理頁', '節_原典yMin']})
-            result['notes'].append({'text': '事業説明の印字がない目だけは、原典の最細法定節行を保持。節の金額は予算現額、支出済額・翌年度繰越額・不用額は同じ節の印字額。事業説明を持つ他の目へ法定節を対応付けず、別軸の節一覧を事業葉行に重ねない。法定節がない予備費は目粒度を保持。', 'scope': {'kind': 'table'}})
+            result['notes'].append({'text': '目ごとに、右側の法定節の一覧の行を保持。節の金額は予算現額、支出済額・翌年度繰越額・不用額は同じ節の印字額。節は目の直下の別の軸で、事業の行に対応付けない。法定節がない予備費は目粒度を保持。', 'scope': {'kind': 'table'}})
         result['notes'].append({'text': ('予備費の「充用した科目（事業）及び金額」の説明。各充用先の金額を保持し、通常事業の支出済額とは異なる。' if reserve else
             '款・項・目の予算列・繰越・不用額・執行率は原典の親項目粒度で反復。事業・内訳金額と明細金額は支出済額の説明。施工概要は全印字年度と計の列を保持し、通常明細金額は空欄。施工概要の区分行を末端として改修親額を反復、計行は検算用観測へ保存。予備費は目粒度の印字0支出済額を保持。'),
                                  'scope': {'kind': 'table'}})
@@ -245,7 +247,7 @@ class Reader(Reading):
         records, reserve, lending, observations, excluded = self.rule('assemble')(pages, first, last, source=source['path'], destination=destination,
                                                           reserve_kan=options.get('reserve_kan', '11'),
                                                           personnel_breakdown=options.get('personnel_breakdown', False),
-                                                          unexplained_section_detail=options.get('unexplained_section_detail', False),
+                                                          section_detail=options.get('section_detail', False),
                                                           nonfinancial_breakdown=options.get('nonfinancial_breakdown', False),
                                                           remark_column=options.get('remark_column', False),
                                                           remark_min_x=options.get('remark_min_x', 1024),

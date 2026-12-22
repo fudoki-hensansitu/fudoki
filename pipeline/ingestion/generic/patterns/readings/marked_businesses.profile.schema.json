@@ -9,8 +9,7 @@
     "quantity_exclusion",
     "reserve_exclusion",
     "personnel_exclusion",
-    "lending_exclusion",
-    "section_exclusion"
+    "lending_exclusion"
   ],
   "properties": {
     "financial": {
@@ -44,9 +43,6 @@
       "type": "object"
     },
     "lending_exclusion": {
-      "type": "object"
-    },
-    "section_exclusion": {
       "type": "object"
     }
   }

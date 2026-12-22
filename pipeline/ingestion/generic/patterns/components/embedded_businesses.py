@@ -3,7 +3,6 @@ from collections import defaultdict
 import re
 import subprocess
 import xml.etree.ElementTree as ET
-from ingestion.lib.node_tables import coverage_regions
 
 
 def annual_header(self, row):
@@ -241,11 +240,13 @@ def node_context(self, node):
     return result
 
 
-def unexplained_sections(self, pages, parent, following, last):
+def moku_sections(self, pages, parent, following, last):
     records = []
     start_page = parent['原典物理頁']
     end_page = following['原典物理頁'] if following else last
     for page in range(start_page, end_page + 1):
+        if not self.statement_page(pages[page]):
+            continue
         lower = parent['原典yMax'] if page == start_page else 60
         upper = following['原典yMin'] if following and page == end_page else 790
         words = [w for w in pages[page] if lower < w['y'] < upper]
@@ -256,7 +257,7 @@ def unexplained_sections(self, pages, parent, following, last):
             values = sorted([w for w in words if 735 < w['x'] < 990 and abs(w['y'] - y) < 4.1
                              and self.AMOUNT.fullmatch(w['text'])], key=lambda w: w['x'])
             if len(values) != 4 or not name_words:
-                raise ValueError(f'Incomplete unexplained section: page={page}, number={number["text"]}')
+                raise ValueError(f'Incomplete section: page={page}, number={number["text"]}')
             department = [w for w in words if 390 < w['x'] < 650 and abs(w['y'] - y) < 4.1]
             location = self.coordinates([number, *name_words, *values], page)
             records.append({**parent['parents'], '節_番号': number['text'],
@@ -410,7 +411,7 @@ def nonfinancial_facts(self, pages, nodes, source, destination, grids, handled, 
 
 
 def assemble(self, pages, first, last, *, source, destination, reserve_kan='11', personnel_breakdown=False,
-             unexplained_section_detail=False, nonfinancial_breakdown=False, remark_column=False,
+             section_detail=False, nonfinancial_breakdown=False, remark_column=False,
              remark_min_x=1024, remark_merged_cells=False, row_tolerance=4.1, parent_row_tolerance=4.1, measured):
     parents = {}
     nodes = []
@@ -437,15 +438,8 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
 
     for page in range(first, last + 1):
         words = pages[page]
-        has_statement = any('当初予算額' in self.compact(self.text(row)) for row in self.rows(words))
         halves = [([w for w in words if w['x'] < 650], 0)]
-        if has_statement:
-            retained = {id(w) for w in halves[0][0]}
-            skipped = [w for w in words if id(w) not in retained]
-            excluded.extend(coverage_regions(
-                [(page, (w['x'], w['y'], w['xe'], w['ye']), w['text']) for w in skipped],
-                **self.SECTION_EXCLUSION))
-        else:
+        if not self.statement_page(words):
             halves.append(([w for w in words if w['x'] >= 650], 646))
         for half_words, offset in halves:
             skip_until = 0
@@ -762,13 +756,12 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
             records.append({**self.rule('node_context')(node), '明細金額': node['amount'], **node['location']})
     represented_moku = {(n['context']['目_原典物理頁'], n['context']['目_原典yMin']) for n in nodes}
     for index, parent in enumerate(all_parents):
-        if parent['level'] == '目' and (parent['原典物理頁'], parent['原典yMin']) not in represented_moku:
-            if unexplained_section_detail:
-                following = all_parents[index + 1] if index + 1 < len(all_parents) else None
-                sections = self.rule('unexplained_sections')(pages, parent, following, last)
-                if sections:
-                    records.extend(sections)
-                    continue
+        if parent['level'] != '目':
+            continue
+        following = all_parents[index + 1] if index + 1 < len(all_parents) else None
+        sections = self.rule('moku_sections')(pages, parent, following, last) if section_detail else []
+        records.extend(sections)
+        if not sections and (parent['原典物理頁'], parent['原典yMin']) not in represented_moku:
             records.append({**parent['parents'], **{k: parent[k] for k in self.coordinates_keys()}})
     for record in records:
         path = tuple(record.get(level + '_番号') for level in ('款', '項', '目'))
@@ -849,5 +842,5 @@ FUNCTIONS = {
     'node_context': node_context,
     'nonfinancial_facts': nonfinancial_facts,
     'table_cells': table_cells,
-    'unexplained_sections': unexplained_sections,
+    'moku_sections': moku_sections,
 }
