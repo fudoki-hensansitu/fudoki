@@ -1,7 +1,6 @@
 import { defineConfig } from 'void/config'
 import { SW_REGISTER } from './pwa'
 import { THEME_SCRIPT } from './nav/theme'
-import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import { API_RELAY_PATH } from './server/api-origin'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
@@ -55,7 +54,7 @@ export default defineConfig({
       { rel: 'manifest', href: '/manifest.webmanifest' },
       { rel: 'llms-txt', href: '/llms.txt' },
     ],
-    script: [{ innerHTML: HOME_REDIRECT_SCRIPT }, { innerHTML: THEME_SCRIPT }, { innerHTML: SW_REGISTER }],
+    script: [{ innerHTML: THEME_SCRIPT }, { innerHTML: SW_REGISTER }],
   },
   worker: {
     compatibility_date: '2026-08-23',

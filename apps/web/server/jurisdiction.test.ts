@@ -206,7 +206,7 @@ describe('事業の読み込み（/api/projects）', () => {
     expect((await get(`/api/projects?detail=${H}&year=20255&kind=initial`)).status).toBe(400)
     expect((await post({ query }, web(API))).status).toBe(503)
   })
-  test('うちのまちの札（/api/jurisdictions/:code）は形が違えば 400、未収録・頁に無い年度は 404、API に繋がらなければ 502', async () => {
+  test('まちの札（/api/jurisdictions/:code）は形が違えば 400、未収録・頁に無い年度は 404、API に繋がらなければ 502', async () => {
     expect((await get('/api/jurisdictions/nakano?year=2025')).status).toBe(400)
     expect((await get('/api/jurisdictions/131148?year=25')).status).toBe(400)
     expect((await get('/api/jurisdictions/131016')).status).toBe(404)
