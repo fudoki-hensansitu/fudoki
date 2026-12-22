@@ -234,17 +234,17 @@ describe('事業', () => {
     expect((await post(SHEETS_SEARCH, { fiscal_year: { min: 2024, max: 2026 }, projects: [PN(P)] })).status).toBe(400)
   })
 
-  test('事業の年度と評価シートは、科目の COFOG で絞れる（科目の ID を並べずに済む）', async () => {
+  test('web の事業の年度だけが科目の COFOG で絞れ、公開の事業・評価シートの検索は断る', async () => {
     sqlite.query(`UPDATE expenditure_subject SET "cofog_code" = '10.4' WHERE "subject_id" = ?`).run(SUBJECT('initial', 2026))
-    sqlite.query(`UPDATE evaluation_sheet SET "initial_expenditure_subject_id" = ? WHERE "sheet_id" = ?`).run(SUBJECT('initial', 2026), H('1'))
-    const year = { min: 2026, max: 2026 }
-    const hit = await searchYears({ initial_cofog_code: { eq: ['09', '10.4'] } }, year)
-    expect(hit.project_years.map((y) => y.name).sort()).toEqual([`${PN(P)}/years/2026`, `${PN(CHILD)}/years/2026`].sort())
-    expect((await searchYears({ initial_cofog_code: { eq: ['10'] } }, year)).project_years).toEqual([])
-    const sheets = SheetSearchOutput.parse(await (await post(SHEETS_SEARCH, { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })).json())
-    expect(sheets.sheets.map((s) => [s.name, s.initial_expenditure_subject])).toEqual([[SHN(H('1')), `${EXP('initial', 2026)}/subjects/${SUBJECT('initial', 2026)}`]])
-    const counted = await count({ fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })
-    expect(counted.ok ? (counted.value as SheetCountOutput).counts.map((c) => [c.outlook?.code, c.size]) : null).toEqual([['keep', 1]])
+    const fiscal_year = { min: 2026, max: 2026 }
+    const web = async (codes: string[]) => {
+      const r = await callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'search_project_years', { fiscal_year, where: { initial_cofog_code: { eq: codes } } })
+      return r.ok ? ProjectYearSearchOutput.parse(r.value).project_years.map((y) => y.name).sort() : r
+    }
+    expect(await web(['09', '10.4'])).toEqual([`${PN(P)}/years/2026`, `${PN(CHILD)}/years/2026`].sort())
+    expect(await web(['10'])).toEqual([])
+    for (const path of ['/v1/jurisdictions/-/projects/-/years:search', SHEETS_SEARCH, SHEETS_COUNT])
+      for (const column of ['initial_cofog_code', 'settlement_cofog_code']) expect((await post(path, { fiscal_year, where: { [column]: { eq: ['10.4'] } } })).status, `${path} ${column}`).toBe(400)
   })
 
   test('事業の年度の検索は年度が必須で、値は bind し、事業の最初と最後の年度で絞れる', async () => {

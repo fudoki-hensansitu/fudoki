@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { DocumentKind, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
-import { COFOG_CODE_COLUMNS, type ColumnSpec, type FiscalTable } from './repository/columns'
+import { COFOG_COLUMNS, type ColumnSpec, type FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
@@ -108,7 +108,7 @@ const SORT_KEY_IDS: Record<FiscalTable['kind'], string> = {
   project_years: 'ProjectYearSortKey',
 }
 
-const FILTER_ONLY = new Set(['document_kind', ...COFOG_CODE_COLUMNS.map((c) => c.name)])
+const FILTER_ONLY = new Set(['document_kind', ...COFOG_COLUMNS])
 
 type SortKey = z.ZodEnum<Record<string, string>>
 
@@ -117,7 +117,7 @@ const sortKeyOf = (t: FiscalTable): SortKey => {
   const found = sortKeys.get(t.kind)
   if (found) return found
   const names = t.columns.filter((c) => c.type !== 'boolean' && !FILTER_ONLY.has(c.name)).map((c) => c.name) as [string, ...string[]]
-  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans and filter-only codes.` })
+  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans.` })
   sortKeys.set(t.kind, key)
   return key
 }
@@ -186,5 +186,5 @@ export function yearCountInputFor<S extends z.ZodRawShape = {}>(t: FiscalTable, 
 
 export const INPUT_HELP =
   `Required: document_kind ("settlement" = executed amounts, "initial" = initial budget; never add the two) and fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, cofog_status, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values, eq is OR), prefix/suffix/contains, is_null; code columns (level, breakdown, category, amount_phase, direction_code…) eq/not_eq/is_null with the listed codes only; integers eq/not_eq/min/max/is_null; numbers min/max/is_null; booleans eq. ` +
   `There is no cross-column OR or NOT; run separate queries. Years plus condition values are limited to ${MAX_SEARCH_BINDS} in total. Column meanings are in the output schema descriptions.`

@@ -16,9 +16,6 @@ export const REVENUE_CATEGORY_LABELS: Record<RevenueCategory, string> = {
   other: 'その他',
 }
 
-export const COFOG_STATUSES = ['assigned', 'tentative', 'unclassifiable', 'out_of_scope'] as const
-export type CofogStatus = (typeof COFOG_STATUSES)[number]
-
 export const AMOUNT_PHASES = ['proposed', 'approved', 'adjusted', 'adjusted_before_transfer', 'executed'] as const
 export type AmountPhase = (typeof AMOUNT_PHASES)[number]
 

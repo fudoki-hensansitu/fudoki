@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
+import { DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS } from '../../../../packages/fiscal/codes'
 import {
   ANY,
   formatName,
@@ -17,7 +17,7 @@ import {
   type ResourceKind,
 } from '../../../../packages/fiscal/names'
 
-export { COFOG_STATUSES, DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS }
+export { DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS }
 
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
@@ -37,7 +37,6 @@ export const OriginFormat = named('OriginFormat', ['pdf', 'csv'], '出典のフ�
 export const DocumentKind = named('DocumentKind', ['initial', 'settlement'], '資料区分。initial 当初予算・settlement 決算')
 export const SubjectLevel = named('SubjectLevel', SUBJECT_LEVELS, '科目の段。kan 款・kou 項・moku 目')
 export const Breakdown = named('Breakdown', DETAIL_BREAKDOWNS, '内訳の分け方（風土記の判断）。project 事業・setsu 節・other その他')
-export const CofogStatus = named('CofogStatus', COFOG_STATUSES, 'COFOG の割り当て（風土記の判断）。assigned 割り当て済み・tentative 暫定・unclassifiable 分類できない・out_of_scope 対象外')
 export const RevenueCategory = named('RevenueCategory', REVENUE_CATEGORIES, '歳入の区分（風土記の判断）。local_tax まちの税・general_grant 国・都道府県から配られるお金・specific_grant 国・都道府県の支出金・borrowing 借入れ・other その他')
 export const DirectionCode = named('DirectionCode', DIRECTION_CODES, '事業評価の今後の方向性の区分')
 export const Grade = named('Grade', GRADES, '今後の方向性を4つにまとめたもの。A 広げる・B 続ける・C 見直す・D 終える')
