@@ -170,7 +170,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
   app.openAPIRegistry.registerComponent('securitySchemes', 'apiKey', {
     type: 'http',
     scheme: 'bearer',
-    description: 'platform.fudoki.dev で発行した API キー（fudoki:read）を Authorization: Bearer <API キー> で送る。query に付けた要求は 400',
+    description: 'platform.fudoki.dev で発行した API キーを Authorization: Bearer <API キー> で送る。query に付けた要求は 400',
   })
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))

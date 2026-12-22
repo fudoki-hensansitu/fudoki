@@ -5,7 +5,7 @@ import type { Db } from './shared/repository/db'
 import { callWebOp } from './web-ops'
 import { authEnv, limiter, memoryCache, platformStub, TEST_API_KEY, testAssemblyDb, testDb } from './testing'
 
-const READ_ONLY = { userId: 'user_other', organizationId: 'org_other', permissions: ['subsidy:read'] }
+const OTHER_SERVICE = { userId: 'user_other', organizationId: 'org_other' }
 
 describe('REST の API キー', () => {
   let db: Db
@@ -23,7 +23,7 @@ describe('REST の API キー', () => {
     touched = []
     db = { prepare: (sql) => (touched.push(sql), t.db.prepare(sql)), batch: (s) => t.db.batch(s) }
     cache = memoryCache()
-    platform = platformStub({ sk_read_only: READ_ONLY })
+    platform = platformStub({ sk_other_service: OTHER_SERVICE })
     env = { ...authEnv(platform), DB: db }
     app = createApp({ cache: () => cache })
   })
@@ -47,14 +47,12 @@ describe('REST の API キー', () => {
     expect(platform.calls).toEqual([])
   })
 
-  test('platform が知らないキーは 401 invalid_token、fudoki:read の無いキーは 403', async () => {
+  test('platform が知らないキーは 401 invalid_token、platform が有効と答えたキーは権限を問わず通す', async () => {
     const invalid = await get('/v1/jurisdictions', bearer('sk_unknown'))
     expect(invalid.status).toBe(401)
     expect(invalid.headers.get('WWW-Authenticate')).toBe('Bearer error="invalid_token"')
-    const denied = await get('/v1/jurisdictions', bearer('sk_read_only'))
-    expect(denied.status).toBe(403)
-    expect(((await denied.json()) as { error: { code: string } }).error.code).toBe('PERMISSION_DENIED')
     expect(touched).toEqual([])
+    expect((await get('/v1/jurisdictions', bearer('sk_other_service'))).status).toBe(200)
   })
 
   test('正しいキーは通し、platform には RPC でキーだけを渡す', async () => {

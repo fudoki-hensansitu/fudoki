@@ -2,7 +2,6 @@ import type { Context, Next } from 'hono'
 import { callerKey } from './shared/http'
 import { errorBody } from './shared/domain'
 
-export const API_KEY_PERMISSION = 'fudoki:read'
 export const MAX_KEY_LENGTH = 512
 export const CALLS_PER_MINUTE = 60
 export const FAILURES_PER_MINUTE = 10
@@ -17,7 +16,7 @@ export interface ApiUser {
   organizationId: string
 }
 
-export type Verdict = ({ kind: 'ok'; permissions: string[] } & ApiUser) | { kind: 'invalid' }
+export type Verdict = ({ kind: 'ok' } & ApiUser) | { kind: 'invalid' }
 
 export interface VerdictCache {
   match(request: Request): Promise<Response | undefined>
@@ -60,13 +59,11 @@ async function sha256Hex(value: string): Promise<string> {
 
 const cacheRequest = async (kind: string, value: string) => new Request(`https://auth-cache.api.fudoki.dev/${kind}/${await sha256Hex(value)}`)
 
-const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((p) => typeof p === 'string')
-
 export function parseVerdict(value: unknown): Verdict | null {
-  const v = value as { kind?: unknown; userId?: unknown; organizationId?: unknown; permissions?: unknown } | null
+  const v = value as { kind?: unknown; userId?: unknown; organizationId?: unknown } | null
   if (v?.kind === 'invalid') return { kind: 'invalid' }
-  if (v?.kind !== 'ok' || typeof v.userId !== 'string' || !v.userId || typeof v.organizationId !== 'string' || !isStringArray(v.permissions)) return null
-  return { kind: 'ok', userId: v.userId, organizationId: v.organizationId, permissions: v.permissions }
+  if (v?.kind !== 'ok' || typeof v.userId !== 'string' || !v.userId || typeof v.organizationId !== 'string') return null
+  return { kind: 'ok', userId: v.userId, organizationId: v.organizationId }
 }
 
 async function withTimeout<T>(work: Promise<T>): Promise<T> {
@@ -154,8 +151,6 @@ export function apiKeyAuth(deps: AuthDeps) {
       if (await recordFailure(deps, c.env, ip)) return tooMany()
       return c.json(errorBody('UNAUTHENTICATED', 'API キーが無効です'), 401, challenge(true))
     }
-    if (!verdict.permissions.includes(API_KEY_PERMISSION))
-      return c.json(errorBody('PERMISSION_DENIED', `この API キーには ${API_KEY_PERMISSION} の権限がありません`), 403)
     if (c.env.API_CALLER_LIMIT && !(await c.env.API_CALLER_LIMIT.limit({ key: verdict.userId })).success)
       return c.json(errorBody('RESOURCE_EXHAUSTED', `呼び出しは1人の利用者につき1分 ${CALLS_PER_MINUTE} 回までです。時間をおいて試してください`), 429, burstHeaders(0))
     c.set('user', { userId: verdict.userId, organizationId: verdict.organizationId })
