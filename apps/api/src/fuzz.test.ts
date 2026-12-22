@@ -2,12 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import { ApiError, MAX_SEARCH_BINDS } from './shared/domain'
 import { tools as operations } from './app'
 import { decodeToken } from './shared/repository/paging'
-import { SUBJECT_TABLE } from './expenditure/repository'
+import { SubjectSearchInput } from './expenditure/usecase'
 import { countBinds } from './shared/repository/search'
-import { searchInputFor } from './shared/usecase'
 import { authedApp, charId, insertSubject, testAssemblyDb, testDb } from './testing'
 
-const searchInput = searchInputFor(SUBJECT_TABLE)
+const searchInput = SubjectSearchInput
 
 function rng(seed: number) {
   let s = seed >>> 0
@@ -60,7 +59,7 @@ function validQuery(r: () => number): unknown {
   const int = (): Record<string, unknown> => ({ ...(r() < 0.4 && { eq: list(() => Math.floor(r() * 3000) - 5) }), ...(r() < 0.3 && { min: Math.floor(r() * 100) - 50 }), ...(r() < 0.3 && { max: Math.floor(r() * 100) }), ...(r() < 0.2 && { is_null: r() < 0.5 }) })
   const level = (): Record<string, unknown> => ({ ...(r() < 0.5 && { eq: list(() => pick(r, ['kan', 'kou', 'moku'])) }), ...(r() < 0.3 && { not_eq: list(() => pick(r, ['kan', 'kou', 'moku'])) }), ...(r() < 0.2 && { is_null: r() < 0.5 }) })
   const where: Record<string, unknown> = {}
-  for (const [col, make] of [['display_name', str], ['code', str], ['level', level], ['cofog_code', str], ['amount_yen', int]] as const) {
+  for (const [col, make] of [['display_name', str], ['code', str], ['level', level], ['kan_name', str], ['amount_yen', int]] as const) {
     const c = make()
     if (r() < 0.5 && Object.keys(c).length > 0) where[col] = c
   }

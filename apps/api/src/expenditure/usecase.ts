@@ -1,10 +1,11 @@
 import { z } from 'zod'
 import { Breakdown, childIdsOf, DocumentKind, FiscalOrigin, FiscalYear, idsOf, ListParent, listParentIds, SearchParent, searchParentIds, SubjectLevel } from '../shared/domain'
+import { withoutCofog } from '../shared/repository/columns'
 import { getDetail, getRoot, getSubject, listDetails, listSubjects, searchLines } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
 import { listExpenditureRoots } from './query'
-import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, toDetail, toExpenditure, toSubject } from './repository'
+import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, ExpenditureSubjectWithCofog, toDetail, toExpenditure, toSubject, toSubjectWithCofog } from './repository'
 
 export { ExpenditureDetailName, ExpenditureName, ExpenditureSubjectName }
 
@@ -56,7 +57,7 @@ const SEARCH_PARENT =
 export const SUBJECT_SEARCH_EXAMPLE = {
   document_kind: 'settlement',
   fiscal_year: { min: 2025, max: 2025 },
-  where: { level: { eq: ['moku'] }, cofog_code: { prefix: '10.4' } },
+  where: { level: { eq: ['moku'] }, display_name: { contains: '児童福祉' } },
   order_by: [{ column: 'amount_yen', desc: true }],
   page_size: 50,
 }
@@ -73,7 +74,7 @@ const FILTER_NAMES =
   'Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). ' +
   'where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). ' +
   'where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). ' +
-  'Other filter columns are flat: a nested field is filtered by its path joined with "_" (cofog.status → cofog_status, cofog.code → cofog_code, interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). '
+  'Other filter columns are flat: a nested field is filtered by its path joined with "_" (interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). '
 
 const listDescription =
   'List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. ' +
@@ -85,7 +86,7 @@ const getDescription = 'Return one expenditure by name (jurisdictions/{jurisdict
 
 const listSubjectsDescription =
   'List the subjects of one expenditure (parent = the expenditure name): 款 (level "kan"), 項 ("kou") and 目 ("moku"), in printed number order. Filter level "kan" for the top, or parent_subject (a subject name) for the children of one subject. ' +
-  'Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Each moku carries its COFOG assignment (cofog). Use list_expenditure_details with the same parent and subject for the projects and setsu below a subject.'
+  'Kan of one expenditure add up to total_yen; so do subjects with is_leaf true. Never mix parents and children. Use list_expenditure_details with the same parent and subject for the projects and setsu below a subject.'
 
 const getSubjectDescription = 'Return one expenditure subject (款・項・目) by name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}), with parent_subject, its print location and origin_id.'
 
@@ -98,12 +99,10 @@ const getDetailDescription = 'Return one expenditure detail by name (jurisdictio
 const searchSubjectsDescription =
   'Search expenditure subjects across municipalities and years: 款 (kan), 項 (kou) and 目 (moku) printed in budget and settlement documents (level: "kan", "kou" or "moku"). ' +
   'parent narrows the search: "jurisdictions/-/expenditures/-" (the default) searches everything, "jurisdictions/{jurisdiction_code}/expenditures/-" one municipality. ' +
-  'For comparisons across municipalities or years, filter level to "moku" (or use cofog_code), then use list_expenditure_details for the details below a 目. Text filters match printed names (display_name, kan_name, kou_name, moku_name). ' +
+  'For comparisons across municipalities or years, filter level to "moku", then use list_expenditure_details for the details below a 目. Text filters match printed names (display_name, kan_name, kou_name, moku_name). ' +
   FILTER_NAMES +
   INPUT_HELP +
-  ' Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children. ' +
-  'To compare by COFOG, add 目 by cofog_code prefix; an assigned 目 has exactly one code. A 目 with only a division code (e.g. "10") belongs to no group, so do not include it in "10.2*". ' +
-  'The sum of all COFOG divisions plus 目 with cofog_status unclassifiable or out_of_scope equals total expenditure.'
+  ' Adding amounts: kan of one municipality, year, document kind and account add up to total expenditure. Filtering to is_leaf = true usually gives the same total but can be smaller where the source prints children short of their parent; never mix parents and children.'
 
 const searchDetailsDescription =
   'Search expenditure details across municipalities and years: items printed below a subject (mostly 目), such as projects (breakdown "project", 事業), statutory setsu ("setsu", 節) or other source breakdowns ("other"). ' +
@@ -116,9 +115,10 @@ const searchDetailsDescription =
 const subjects = (rows: Parameters<typeof toSubject>[0][]) => rows.map(toSubject)
 const details = (rows: Parameters<typeof toDetail>[0][]) => rows.map(toDetail)
 
-export const SubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
+const PUBLIC_SUBJECTS = withoutCofog(EXPENDITURE.subjects)
+export const SubjectSearchInput = searchInputFor(PUBLIC_SUBJECTS, { parent: SearchParent('expenditure', SEARCH_PARENT) })
 export const DetailSearchInput = searchInputFor(EXPENDITURE.details, { parent: SearchParent('expenditure', SEARCH_PARENT) })
-export const SubjectSearchBody = searchInputFor(EXPENDITURE.subjects)
+export const SubjectSearchBody = searchInputFor(PUBLIC_SUBJECTS)
 export const DetailSearchBody = searchInputFor(EXPENDITURE.details)
 export const SubjectSearchOutput = z.strictObject({ subjects: z.array(ExpenditureSubject), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 export const DetailSearchOutput = z.strictObject({ details: z.array(ExpenditureDetail), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
@@ -214,6 +214,25 @@ export const expenditureTools = {
     run: async (ctx: Ctx, input: z.output<typeof DetailSearchInput>) => {
       const r = await searchLines(ctx, EXPENDITURE, 'details', input, searchParentIds('expenditure', input.parent))
       return { details: details(r.rows), next_page_token: r.next_page_token, origins: r.origins }
+    },
+  },
+} satisfies Record<string, Tool>
+
+const WebSubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
+
+export const expenditureWebTools = {
+  getSubject: {
+    ...expenditureTools.getSubject,
+    output: ExpenditureSubjectWithCofog,
+    run: async (ctx: Ctx, input: { name: string }) => toSubjectWithCofog(await getSubject(ctx, EXPENDITURE, idsOf('expenditure_subject', input.name))),
+  },
+  searchSubjects: {
+    ...expenditureTools.searchSubjects,
+    input: WebSubjectSearchInput,
+    output: SubjectSearchOutput.extend({ subjects: z.array(ExpenditureSubjectWithCofog) }),
+    run: async (ctx: Ctx, input: z.output<typeof WebSubjectSearchInput>) => {
+      const r = await searchLines(ctx, EXPENDITURE, 'subjects', input, searchParentIds('expenditure', input.parent))
+      return { subjects: r.rows.map(toSubjectWithCofog), next_page_token: r.next_page_token, origins: r.origins }
     },
   },
 } satisfies Record<string, Tool>

@@ -33,7 +33,7 @@ sidebar:
       -d '{
         "document_kind": "settlement",
         "fiscal_year": { "min": 2025, "max": 2025 },
-        "where": { "level": { "eq": ["moku"] }, "cofog_code": { "prefix": "10.4" } },
+        "where": { "level": { "eq": ["moku"] }, "display_name": { "contains": "児童福祉" } },
         "order_by": [{ "column": "amount_yen", "desc": true }],
         "page_size": 50
       }'

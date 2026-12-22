@@ -1,5 +1,5 @@
 import { ApiError } from '../shared/domain'
-import { COFOG_CODE_COLUMNS, columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
+import { columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchRows, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
@@ -20,7 +20,7 @@ const PROJECT_YEAR_JOINED: ColumnSpec[] = [
   joined('kou_name', 'string', '項の出典の名称。款の直下の目の下の事業は NULL。'),
   joined('moku_code', 'string', '目の出典の番号。目の無い項の下の事業と、印字が無ければ NULL。'),
   joined('moku_name', 'string', '目の出典の名称。目の無い項の下の事業は NULL。'),
-  joined('initial_expenditure_subject_id', 'string', '当初予算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。当初予算に無い年度は NULL。科目の分野（COFOG）はこの ID で科目から引く。'),
+  joined('initial_expenditure_subject_id', 'string', '当初予算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。当初予算に無い年度は NULL。'),
   joined('settlement_expenditure_subject_id', 'string', '決算書の事業の行が載る科目（目。目の無い項の下は項）。expenditure_subject の subject_id。決算に無い年度は NULL。'),
   joined('initial_expenditure_id', 'string', '当初予算書の事業の行が載る歳出（expenditure の expenditure_id）。当初予算に無い年度は NULL。'),
   joined('settlement_expenditure_id', 'string', '決算書の事業の行が載る歳出（expenditure の expenditure_id）。決算に無い年度は NULL。'),
@@ -45,6 +45,11 @@ export const PROJECT_YEAR_COLUMNS = ordered(PROJECT_YEAR_BASE, PROJECT_YEAR_JOIN
 export const PROJECT_COLUMNS = ordered(PROJECT_TABLE, PROJECT_JOINED, [
   'project_id', 'jurisdiction_code', 'display_name', 'account_name', 'first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id',
 ])
+
+const PROJECT_YEAR_COFOG: ColumnSpec[] = [
+  joined('initial_cofog_code', 'string', '当初予算の科目の cofog_code。分類の無い科目は NULL。'),
+  joined('settlement_cofog_code', 'string', '決算の科目の cofog_code。分類の無い科目は NULL。'),
+]
 
 export const PROJECT_FILTER_COLUMNS = ['first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id'] as const
 
@@ -90,7 +95,7 @@ const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year-first')})`
 export const PROJECT_YEAR_TABLE = viewOf('project_years', `(${projectYearSelect()})`, primaryKeyOf(PROJECT_YEAR_BASE), PROJECT_YEAR_COLUMNS)
 
 const projectYearSearch = (join: ProjectYearJoin): FiscalTable => {
-  const extra = [...PROJECT_FILTER_COLUMNS.map((n) => columnOf(PROJECT_TABLE, n)), ...COFOG_CODE_COLUMNS]
+  const extra = [...PROJECT_FILTER_COLUMNS.map((n) => columnOf(PROJECT_TABLE, n)), ...PROJECT_YEAR_COFOG]
   const columns = [...PROJECT_YEAR_COLUMNS, ...extra]
   const select = PROJECT_FILTER_COLUMNS.map((n) => `, p."${n}"`).join('') + `, ik."cofog_code" AS "initial_cofog_code", sk."cofog_code" AS "settlement_cofog_code"`
   return viewOf('project_years', `(${projectYearSelect(select, join)})`, primaryKeyOf(PROJECT_YEAR_BASE), columns)
