@@ -21,7 +21,7 @@ export default defineConfig({
       DB: bindings.d1({ name: 'fudoki-api', id: 'b9b6f209-083e-45b3-a896-1014a17a15f9' }),
       ASSEMBLY_DB: bindings.d1({ name: 'fudoki-assembly', id: 'b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea' }),
       FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
-      PLATFORM: bindings.worker({ worker: 'platform' }),
+      PLATFORM: bindings.worker({ worker: 'platform', exportName: 'ApiKeys' }),
       API_KEY_FAILURES: bindings.rateLimit({ namespace: '1004', simple: { limit: 10, period: 60 } }),
       API_CALLER_LIMIT: bindings.rateLimit({ namespace: '1005', simple: { limit: 60, period: 60 } }),
     },

@@ -7,7 +7,6 @@ export const MAX_KEY_LENGTH = 512
 export const CALLS_PER_MINUTE = 60
 export const FAILURES_PER_MINUTE = 10
 
-const PLATFORM_VERIFY_URL = 'https://platform/internal/api-keys/verify'
 const VERDICT_TTL_SECONDS = 300
 const BLOCK_SECONDS = 60
 const PLATFORM_TIMEOUT_MS = 5_000
@@ -25,8 +24,8 @@ export interface VerdictCache {
   put(request: Request, response: Response): Promise<void>
 }
 
-export interface Fetcher {
-  fetch(request: Request): Promise<Response>
+export interface ApiKeysRpc {
+  verify(key: string): Promise<unknown>
 }
 
 export interface RateLimiter {
@@ -34,8 +33,7 @@ export interface RateLimiter {
 }
 
 export interface AuthEnv {
-  PLATFORM?: Fetcher
-  PLATFORM_INTERNAL_SECRET?: string
+  PLATFORM?: ApiKeysRpc
   API_KEY_FAILURES?: RateLimiter
   API_CALLER_LIMIT?: RateLimiter
 }
@@ -64,39 +62,40 @@ const cacheRequest = async (kind: string, value: string) => new Request(`https:/
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((p) => typeof p === 'string')
 
-export function parseVerdict(body: unknown): Verdict | null {
-  const b = body as { user_id?: unknown; organization_id?: unknown; permissions?: unknown } | null
-  if (typeof b?.user_id !== 'string' || !b.user_id || typeof b.organization_id !== 'string' || !isStringArray(b.permissions)) return null
-  return { kind: 'ok', userId: b.user_id, organizationId: b.organization_id, permissions: b.permissions }
+export function parseVerdict(value: unknown): Verdict | null {
+  const v = value as { kind?: unknown; userId?: unknown; organizationId?: unknown; permissions?: unknown } | null
+  if (v?.kind === 'invalid') return { kind: 'invalid' }
+  if (v?.kind !== 'ok' || typeof v.userId !== 'string' || !v.userId || typeof v.organizationId !== 'string' || !isStringArray(v.permissions)) return null
+  return { kind: 'ok', userId: v.userId, organizationId: v.organizationId, permissions: v.permissions }
+}
+
+async function withTimeout<T>(work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), PLATFORM_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([work, expired])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function askPlatform(env: AuthEnv, key: string): Promise<Verdict> {
-  if (!env.PLATFORM || !env.PLATFORM_INTERNAL_SECRET) {
-    console.error('PLATFORM の binding か PLATFORM_INTERNAL_SECRET が無い')
+  if (!env.PLATFORM) {
+    console.error('PLATFORM の binding が無い')
     throw new AuthUnavailable()
   }
-  let res: Response
+  let answer: unknown
   try {
-    res = await env.PLATFORM.fetch(
-      new Request(PLATFORM_VERIFY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-internal-secret': env.PLATFORM_INTERNAL_SECRET },
-        body: JSON.stringify({ key }),
-        signal: AbortSignal.timeout(PLATFORM_TIMEOUT_MS),
-      })
-    )
+    answer = await withTimeout(env.PLATFORM.verify(key))
   } catch (e) {
     console.error('platform の API キーの確認に失敗', e instanceof Error ? e.name : 'unknown')
     throw new AuthUnavailable()
   }
-  if (res.status === 401) return { kind: 'invalid' }
-  if (!res.ok) {
-    console.error('platform の API キーの確認が', res.status, 'を返した')
-    throw new AuthUnavailable()
-  }
-  const verdict = parseVerdict(await res.json().catch(() => null))
+  const verdict = parseVerdict(answer)
   if (!verdict) {
-    console.error('platform の API キーの確認の応答を読めない')
+    console.error('platform が API キーを確かめられなかった')
     throw new AuthUnavailable()
   }
   return verdict
