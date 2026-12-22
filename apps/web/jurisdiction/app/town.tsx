@@ -10,7 +10,6 @@ import { toggleVariants } from '@/components/ui/toggle'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
 import { RequestTown } from '../../nav/request-town'
-import { rememberJurisdiction } from '../../home/recent'
 import { BackTitle } from '../back-title'
 import { YearPicker } from '../year-picker'
 import { useDock } from '../dock'
@@ -29,10 +28,9 @@ export function useMove() {
   return (href: string, { push = false } = {}) => void router.visit(href, { replace: !push, preserveState: true, preserveScroll: true })
 }
 
-export function useTown(data: Pick<PageData, 'code' | 'name' | 'path'>, snapshot?: Snapshot) {
+export function useTown(data: Pick<PageData, 'code'>, snapshot?: Snapshot) {
   const [res] = React.useState(() => resourcesOf(data.code))
   for (const [k, page] of Object.entries(snapshot?.lists ?? {})) if (!res.peek(k)) res.set(k, page)
-  React.useEffect(() => rememberJurisdiction({ code: data.code, name: data.name, path: data.path }), [data.code, data.name, data.path])
   return res
 }
 

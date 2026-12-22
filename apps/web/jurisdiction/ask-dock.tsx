@@ -7,7 +7,6 @@ import type { StoredSession } from '../chat/store'
 import { QUOTE_PREFIX } from '../chat/history'
 import { Hint } from '@/components/hint'
 import { reiwa } from './types'
-import { myTownContext } from '../home/towns'
 import { onPageScroll, pageScrollY, scrollPageTo, setSidePanel } from '../nav/page-scroll'
 const DOCK_CLOSE_SCROLL_PX = 80
 const FOCUS_SCROLL_GRACE_MS = 800
@@ -175,7 +174,6 @@ export function AskDock({ name, code, sitekey, year, section, detail, page, askL
       `${page ?? `${name}の頁`}（${location.pathname}）を見ている`,
       `自治体コード: ${code}`,
       year === undefined ? '' : `年度: ${reiwa(year)}（${year}年度）`,
-      myTownContext(),
       section ? `いま読んでいる節: ${section}` : '',
       detail?.() ?? '',
       quote ? `${QUOTE_PREFIX}「${quote}」` : '',
