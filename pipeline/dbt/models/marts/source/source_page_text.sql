@@ -3,7 +3,7 @@ with origin as (
     from {{ ref('evaluation_origin') }}
     group by sha256
 )
-select sha256(to_json(['source_page', t.sha256, t.page::varchar])) as page_id,
+select {{ content_id("['source_page', t.sha256, t.page::varchar]") }} as page_id,
     o.jurisdiction_code, t.sha256, t.page,
     left(t.text, 12000) as text,
     length(t.text) > 12000 as truncated

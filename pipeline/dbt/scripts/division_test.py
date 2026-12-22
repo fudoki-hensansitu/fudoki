@@ -26,7 +26,8 @@ class DivisionTest(unittest.TestCase):
             'expenditure' as direction, '一般会計' as account_name, '科目' as subject_axis, null::double as x0, null::double as y0,
             null::double as x1, null::double as y1, physical_page::integer as amount_source_page,
             1.0 as amount_source_x0, 2.0 as amount_source_y0, 3.0 as amount_source_x1, 4.0 as amount_source_y1,
-            null::varchar as kan_name, null::varchar as kou_name, false as is_amendment, null::bigint as proposed_yen
+            null::varchar as kan_name, null::varchar as kou_name, false as is_amendment, null::bigint as proposed_yen,
+            null::varchar as department_text
             from (values {', '.join(['(' + ', '.join(['?'] * len(COLUMNS)) + ')'] * len(rows))})
             t({', '.join(COLUMNS)})''', [v for row in rows for v in row])
         con.execute('''create table fiscal_metadata_tables as select *, 'fixture' as jurisdiction_code,

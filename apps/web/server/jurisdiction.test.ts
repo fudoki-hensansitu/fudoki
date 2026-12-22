@@ -184,7 +184,7 @@ describe('自治体の検索（/api/jurisdictions）', () => {
 })
 
 describe('事業の読み込み（/api/projects）', () => {
-  const H = 'a'.repeat(64)
+  const H = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
   const query = { code: '131148', year: 2025, kind: 'settlement', filter: 'all' }
   const post = (body: unknown, e: Env = env) => fetchRoute(new Request('https://fudoki.dev/api/projects', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }), e)
   test('内部の RPC で読み、引数の形が違えば 400、流量の binding が無ければ 503', async () => {
@@ -206,7 +206,7 @@ describe('事業の読み込み（/api/projects）', () => {
     expect((await get(`/api/projects?detail=${H}&year=20255&kind=initial`)).status).toBe(400)
     expect((await post({ query }, web(API))).status).toBe(503)
   })
-  test('うちのまちの札（/api/jurisdictions/:code）は形が違えば 400、未収録・頁に無い年度は 404、API に繋がらなければ 502', async () => {
+  test('まちの札（/api/jurisdictions/:code）は形が違えば 400、未収録・頁に無い年度は 404、API に繋がらなければ 502', async () => {
     expect((await get('/api/jurisdictions/nakano?year=2025')).status).toBe(400)
     expect((await get('/api/jurisdictions/131148?year=25')).status).toBe(400)
     expect((await get('/api/jurisdictions/131016')).status).toBe(404)
@@ -224,7 +224,7 @@ describe('最初の画面に要らない分', () => {
     expect((await get('/api/jurisdictions/131148/2025/field-subjects?kind=initial', web(API))).status).toBe(503)
   })
   test('事業の行の事業の ID（/api/jurisdictions/:code/:year/project-links）は形・資料の種類・内訳の ID が違えば 400、流量の binding が無ければ 503', async () => {
-    const id = 'a'.repeat(64)
+    const id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
     expect((await get(`/api/jurisdictions/nakano/2025/project-links?kind=initial&detail=${id}`)).status).toBe(400)
     expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=other&detail=${id}`)).status).toBe(400)
     expect((await get('/api/jurisdictions/131148/2025/project-links?kind=initial')).status).toBe(400)

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
 import type { Db } from './shared/repository/db'
-import { insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb, authedApp } from './testing'
+import { authedApp, charId, insertCoverage, insertJurisdiction, insertOrigin, insertSubject, testDb, uuidOf } from './testing'
 
 let db: Db
 let sqlite: Database
@@ -188,7 +188,7 @@ describe('歳出の資料（GET /v1/jurisdictions/{jurisdiction_code}/expenditur
   })
 
   test('返った name の下でそのまま明細を検索できる', async () => {
-    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: 'kan', origin_id: 'o2' })
+    insertSubject(sqlite, { document_kind: 'settlement', subject_id: charId('a'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '国民健康保険事業会計', level: 'kan', origin_id: 'o2' })
     const e = (await expenditures(`?document_kind=settlement&account_name=${encodeURIComponent('国民健康保険事業会計')}`, '132039')).expenditures[0]
     const res = await app.request(
       `/v1/${e.name}/subjects:search`,
@@ -200,13 +200,13 @@ describe('歳出の資料（GET /v1/jurisdictions/{jurisdiction_code}/expenditur
       { DB: db }
     )
     const subjects = (await res.json()).subjects
-    expect(subjects.map((s: { name: string }) => s.name)).toEqual([`${e.name}/subjects/${'a'.repeat(64)}`])
+    expect(subjects.map((s: { name: string }) => s.name)).toEqual([`${e.name}/subjects/${charId('a')}`])
   })
 })
 
 describe('事業評価の年度（GET /v1/jurisdictions/{jurisdiction_code}/evaluations・list_evaluations）', () => {
   test('自治体の下に、自治体コード・年度の順に返す。- はすべての自治体、無い自治体は 404', async () => {
-    const [e1, e2, e3] = ['e1', 'e2', 'e3'].map((p) => p.padEnd(64, '0'))
+    const [e1, e2, e3] = ['e1', 'e2', 'e3'].map(uuidOf)
     sqlite.exec(`INSERT INTO evaluation (evaluation_id, jurisdiction_code, fiscal_year) VALUES ('${e2}', '132039', 2025), ('${e1}', '132039', 2024), ('${e3}', '132063', 2024)`)
     const res = await get('/v1/jurisdictions/132039/evaluations')
     expect(res.status).toBe(200)

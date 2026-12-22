@@ -896,6 +896,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         left_slack = remainder.module.slack(label) if label and remainder is not None else 3
         wrapped = (previous is not None and code is None and label and not previous.amounts and not marked
                    and not ABOLISHED.fullmatch(label_text)
+                   and not (breaks is not None and breaks.module.apart(previous.lines[-1], label))
                    and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                    and not (beside(label) and any(beside(line) and not beside(line) & beside(label) for line in previous.lines))
                    and label[0].x0 >= previous.lines[0][0].x0 - left_slack
@@ -919,7 +920,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped:
+        if wrapped and not (pending_department is not None and pending_department[0] == index):
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -2107,9 +2108,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 previous.heading = True
             elif previous is not None and (tail := quirk((layout or {}).get(group.axis), 'name_tails_over_pages')) is not None:
                 while mine and tail.module.runs_on(previous, mine[0]):
-                    first = mine.pop(0)
-                    previous.name += first.name
-                    previous.lines += first.lines
+                    previous.name += mine.pop(0).name
             if mine:
                 tails[group.axis] = mine[-1]
     for axis, hints in (layout or {}).items():
@@ -2443,9 +2442,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if found_department is None and column.module.carries(column.value):
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
-                item.name = column.module.named(item, found_department)
-            if item.department:
-                item.name = f'{item.name}【{item.department}】'
+                item.department = found_department
+            if not item.group.subject and item.name and (
+                    wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
+                    and (split := wrapped.module.split(item)) is not None:
+                item.name, item.department = split
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
@@ -2455,14 +2456,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                                                if item.group.mode in ('bands', 'names') else None)
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
-                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1})
+                          'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:
                     continue
+                suffixed = quirk((layout or {}).get(item.group.axis), 'unit_marked')
                 for header, run in item.amounts:
                     marked = (layout or {}).get(item.group.axis, {}).get('yen_marked') and yen_marked(logical, run)
-                    amounts.append(_amount(item.key, header, run, '円' if marked else logical.unit_of(header)))
+                    amounts.append(_amount(item.key, header, run, '円' if marked else suffixed.value
+                                           if suffixed is not None and suffixed.module.marks(logical, run, suffixed.value)
+                                           else logical.unit_of(header)))
                 for label, run, heading in item.kinds:
                     remarks.append({'kind': 'kind line', 'target': item, 'heading': heading, 'label': label,
                                     'runs': [run], 'unit': logical.unit})

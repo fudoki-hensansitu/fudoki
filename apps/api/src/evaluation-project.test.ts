@@ -6,15 +6,15 @@ import { EvaluationList, SheetCountOutput, SheetList, SheetSearchOutput } from '
 import { callWebOp } from './web-ops'
 import { Project, type ProjectYear } from './project/domain'
 import { ProjectList, ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
-import { hexId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { authedApp, charId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, testId } from './testing'
 
 let db: Db
 let sqlite: Database
 const app = authedApp()
-const H = (c: string) => c.repeat(64)
+const H = (c: string) => charId(c)
 const EV = H('e')
 const EV2 = H('d')
-const IND = hexId('indicator', 1)
+const IND = testId('indicator', 1)
 const get = (path: string) => app.request(path, {}, { DB: db })
 const post = (path: string, body: unknown) => app.request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, { DB: db })
 const J = '131091'
@@ -43,7 +43,7 @@ beforeEach(() => {
   insertJurisdiction(sqlite, { jurisdiction_code: '131091', name: '品川区' })
   insert('evaluation', { evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024 })
   insert('evaluation', { evaluation_id: EV2, jurisdiction_code: '131091', fiscal_year: 2025 })
-  insert('evaluation_origin', { origin_id: 's1', evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024, title: '評価シート', url: 'https://example.test/s1.pdf', landing_url: null, sha256: H('1') })
+  insert('evaluation_origin', { origin_id: 's1', evaluation_id: EV, jurisdiction_code: '131091', fiscal_year: 2024, title: '評価シート', url: 'https://example.test/s1.pdf', landing_url: null, sha256: '1'.repeat(64) })
   for (const [i, code] of ['expand', 'keep', 'improve'].entries()) sheet(H(String(i)), i + 1, `子ども事業${i}`, i + 1, code)
   insert('evaluation_indicator', { indicator_id: IND, sheet_id: H('0'), position: 1, name: '参加者数', unit: '人', definition: null, final_target_text: '100', final_target_year_text: '令和8年度' })
   insert('evaluation_indicator_value', { value_id: 'v1', indicator_id: IND, fiscal_year: 2024, target_text: '80', actual_text: '75' })
@@ -126,9 +126,9 @@ describe('事業評価の数（count_evaluation_sheets）', () => {
 describe('事業', () => {
   const P = H('a')
   const CHILD = H('c')
-  const SUBJECT = (kind: string, fy: number) => hexId('subject', kind, fy)
-  const DETAIL = (name: string) => hexId('detail', name)
-  const EXP = (kind: string, fy: number) => `jurisdictions/${J}/expenditures/${hexId(J, fy, kind, '一般会計')}`
+  const SUBJECT = (kind: string, fy: number) => testId('subject', kind, fy)
+  const DETAIL = (name: string) => testId('detail', name)
+  const EXP = (kind: string, fy: number) => `jurisdictions/${J}/expenditures/${testId(J, fy, kind, '一般会計')}`
   const fyOf = (y: ProjectYear) => Number(last(y.name))
   const projectOf = (y: ProjectYear) => y.name.split('/years/')[0]!
   const lineOf = (y: ProjectYear) => [
@@ -234,17 +234,17 @@ describe('事業', () => {
     expect((await post(SHEETS_SEARCH, { fiscal_year: { min: 2024, max: 2026 }, projects: [PN(P)] })).status).toBe(400)
   })
 
-  test('事業の年度と評価シートは、科目の COFOG で絞れる（科目の ID を並べずに済む）', async () => {
+  test('web の事業の年度だけが科目の COFOG で絞れ、公開の事業・評価シートの検索は断る', async () => {
     sqlite.query(`UPDATE expenditure_subject SET "cofog_code" = '10.4' WHERE "subject_id" = ?`).run(SUBJECT('initial', 2026))
-    sqlite.query(`UPDATE evaluation_sheet SET "initial_expenditure_subject_id" = ? WHERE "sheet_id" = ?`).run(SUBJECT('initial', 2026), H('1'))
-    const year = { min: 2026, max: 2026 }
-    const hit = await searchYears({ initial_cofog_code: { eq: ['09', '10.4'] } }, year)
-    expect(hit.project_years.map((y) => y.name).sort()).toEqual([`${PN(P)}/years/2026`, `${PN(CHILD)}/years/2026`].sort())
-    expect((await searchYears({ initial_cofog_code: { eq: ['10'] } }, year)).project_years).toEqual([])
-    const sheets = SheetSearchOutput.parse(await (await post(SHEETS_SEARCH, { fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })).json())
-    expect(sheets.sheets.map((s) => [s.name, s.initial_expenditure_subject])).toEqual([[SHN(H('1')), `${EXP('initial', 2026)}/subjects/${SUBJECT('initial', 2026)}`]])
-    const counted = await count({ fiscal_year: { min: 2024, max: 2024 }, where: { initial_cofog_code: { eq: ['10.4'] } } })
-    expect(counted.ok ? (counted.value as SheetCountOutput).counts.map((c) => [c.outlook?.code, c.size]) : null).toEqual([['keep', 1]])
+    const fiscal_year = { min: 2026, max: 2026 }
+    const web = async (codes: string[]) => {
+      const r = await callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'search_project_years', { fiscal_year, where: { initial_cofog_code: { eq: codes } } })
+      return r.ok ? ProjectYearSearchOutput.parse(r.value).project_years.map((y) => y.name).sort() : r
+    }
+    expect(await web(['09', '10.4'])).toEqual([`${PN(P)}/years/2026`, `${PN(CHILD)}/years/2026`].sort())
+    expect(await web(['10'])).toEqual([])
+    for (const path of ['/v1/jurisdictions/-/projects/-/years:search', SHEETS_SEARCH, SHEETS_COUNT])
+      for (const column of ['initial_cofog_code', 'settlement_cofog_code']) expect((await post(path, { fiscal_year, where: { [column]: { eq: ['10.4'] } } })).status, `${path} ${column}`).toBe(400)
   })
 
   test('事業の年度の検索は年度が必須で、値は bind し、事業の最初と最後の年度で絞れる', async () => {

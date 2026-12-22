@@ -60,7 +60,7 @@ def _level_marks(code, level):
 
 
 def _amount_shaped(key):
-    return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|[△▲\-－―—][0-9]', key))
+    return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|(?<![0-9])[△▲\-－―—][0-9]', key))
 
 
 def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_baselines):
@@ -442,7 +442,7 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
             code = _word_key(str(node.get('code_text') or ''))
             printed = code + _word_key(str(node.get('name_text') or ''))
             key = word['key'].rstrip('.') or word['key']
-            if key and (key.removesuffix('件') + '件' in printed or not _amount_shaped(key) and (
+            if key and (key == code or key.removesuffix('件') + '件' in printed or not _amount_shaped(key) and (
                     key in printed or re.sub(r'[()（）]', '', key) in re.sub(r'[()（）]', '', printed)
                     or key in _level_marks(code, node.get('level_header')))):
                 word['covered'] = 'label'

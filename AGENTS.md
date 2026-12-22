@@ -73,7 +73,7 @@ _Avoid_: fudoki、fudoki（風土記）、fudoki API プラットフォーム、
 自治体の歳出科目の階層。款が最も粗く、項、目の順に細かくなる。
 
 **COFOG（cofog）**:
-政府支出の機能別分類。款・項・目とは別の体系で、自治体間の比較に使う。
+政府支出の機能別分類。款・項・目とは別の体系で、自治体間の比較に使う。モデル（dbt・D1）と web の分野の表示が使い、公開の API（REST・MCP）の契約には出さない。
 
 **経済分類（economic-classification）**:
 金額を人件費・物品購入・移転などの経済的な性質で分ける分類軸。
@@ -184,22 +184,10 @@ _Avoid_: 議事録（利用者向けの表記として）
 議会の議員。会議録の印字・名簿・出席者の欄から姓と名に分けられた人で、自治体コードとフルネームで区別する。発言は、話し手が1人の議員に決まったときだけ議員を指す。区長・部長などの答弁者は議員ではなく、発言者の印字のまま残す。
 
 **所管課（department）**:
-内訳の名称の最後の【】、または【】が無いときに末尾の [] に印字された、事業を担当する課の名前。[] は、中に数字を含まず、課・部・局・室・所・係・センター・委員会・館のどれかで終わるものだけを所管課とする。【】も [] も無いときは末尾の () を見て、中身を「、」「・」「,」で分けたどれもが数字を含まない3字以上で課・部・局・室・所・係・担当・センター・委員会・館で終わり（後ろに〔旧課名〕が続いてもよい。東部・地上部のような位置は除く）、少なくとも1つが課・部・局・担当で終わるものだけを所管課とする（(図書館)・(第一小学校)・(薬局) のような施設や相手先は取らない）。
+内訳の名称の最後の【】、または【】が無いときに末尾の [] に印字された、事業を担当する課の名前。[] は、中に数字を含まず、課・部・局・室・所・係・センター・委員会・館のどれかで終わるものだけを所管課とする。【】も [] も無いときは末尾の () を見て、中身を「、」「・」「,」で分けたどれもが数字を含まない3字以上で課・部・局・室・所・係・担当・センター・委員会・館で終わり（後ろに〔旧課名〕が続いてもよい。東部・地上部のような位置は除く）、少なくとも1つが課・部・局・担当で終わるものだけを所管課とする（(図書館)・(第一小学校)・(薬局) のような施設や相手先は取らない）。出典が課を名前とは別の欄や行に印字するときは、取り込みのノードの表の課の列（department_text）に入れ、名前には足さない。
 
 **印字の位置（location）**:
 科目・内訳の行が出典に印字された頁と枠。PDF だけが枠を持つ。
-
-## ディレクトリ構造
-
-```
-.
-├── pipeline/         # source_selection、ingestion/fiscal、dbt（マスタと正規化macro）、ingestion/minutes（議会の会議録）
-├── packages/         # fiscal の純粋な型・名称、jurisdictions、ui
-├── apps/             # web（ホーム・自治体の頁・AI との会話）、api、docs、samples（spending など小さなサンプルを1つの Worker で）
-└── .agent/           # 個人メモ・試作（gitignore）
-```
-
-設計書・調査の文書は置かない。判断の理由は PR 本文と commit message、各 dir の構造・制約・手順はその dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。
 
 ## セットアップ
 
@@ -246,10 +234,10 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 
 ## Skills
 
-構造・判断・手順の詳細は各 dir の AGENTS.md と skill へ逃がしてある。この文書には書かない。
+各 dir の制約・手順は、その dir の AGENTS.md（`pipeline/`・`apps/`・`packages/`）と skill に置き、この文書には書かない。判断の理由は PR 本文と commit message、repo をまたぐ理解は home repo（`fudoki-hensansitu/home`）の wiki に置く。設計書・調査の文書は置かない。個人メモ・試作は gitignore 済みの `.agent/` に置く。
 
 - パイプラインの実装・script・技術スタックを触るとき → `pipeline/AGENTS.md`
-- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない。決定の理由は PR 本文と commit message に残す
+- 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない
 - データ源を調べるとき → `.agents/skills/pipeline/references/source-selection.md`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
 - 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から）。skillctrl で取得し、取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json` にある。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す

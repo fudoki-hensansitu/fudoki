@@ -7,6 +7,8 @@ OPTIONS = {'const': True}
 GAP = 40
 DOTS = '･・'
 DEPARTMENT = re.compile(r'[^\[\]0-9]+(?:課|部|局|室|所|係|センター|委員会|館)')
+BRACKETED = re.compile(r'\[([^\[\]0-9]+(?:課|部|局|室|所|係|センター|委員会|館))\]'
+                       r'|〔([^〔〕0-9]+(?:課|部|局|室|所|係|担当|センター|委員会|館)(?:ほか)?)〕')
 
 
 def _column(label: list) -> int | None:
@@ -74,3 +76,18 @@ def join(entries: list) -> tuple[list, list[int]]:
                               re.sub(re.escape(dropped) + '$', '', tail_name) if tail_name else tail_name)
         index += 1
     return out, origin
+
+
+def split(item) -> tuple[str, str] | None:
+    name = item.name.rstrip()
+    for line in item.lines:
+        start = _column(line)
+        tails = [normalize(''.join(g.text for g in line[start:]))] if start is not None else []
+        tails += [normalize(line[-1].text)] if line else []
+        for tail in tails:
+            if BRACKETED.fullmatch(tail) is None:
+                continue
+            whole = name if name.endswith(tail) else normalize(name)
+            if whole.endswith(tail) and whole != tail:
+                return whole[:-len(tail)].rstrip(), tail[1:-1]
+    return None

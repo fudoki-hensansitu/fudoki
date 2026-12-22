@@ -1,10 +1,11 @@
 import { BACKGROUND_DARK, BACKGROUND_LIGHT } from './tokens'
 export const MANIFEST = JSON.stringify({
-  name: '風土記（fudoki）— 役所の分厚い資料、読んでおきました。',
-  short_name: '風土記',
-  description: '風土記は、まちが決めたことと進めている事業を記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
+  id: '/',
+  name: '町の家計簿 — 役所の分厚い資料、読んでおきました。｜風土記',
+  short_name: '町の家計簿',
+  description: '町の家計簿は、まちが決めたことと進めている事業を記録し、わかりやすく見せるサイトです。ほかのまちと同じ物差しで比べられ、出典の資料まで辿れます。',
   lang: 'ja',
-  start_url: '/',
+  start_url: '/fiscal',
   scope: '/',
   display: 'standalone',
   background_color: BACKGROUND_LIGHT,

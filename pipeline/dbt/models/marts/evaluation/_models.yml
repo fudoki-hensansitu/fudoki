@@ -52,7 +52,7 @@ models:
   columns:
   - name: sheet_id
     data_type: varchar
-    description: 行の ID。origin_id と頁（1頁に複数の事業を並べる様式は頁と頁の中の順）から作る（sha256）。
+    description: 行の ID。origin_id と頁（1頁に複数の事業を並べる様式は頁と頁の中の順）から作る UUIDv5。
     data_tests: [not_null, unique]
   - name: evaluation_id
     data_type: varchar
@@ -160,7 +160,7 @@ models:
   columns:
   - name: link_id
     data_type: varchar
-    description: 行の ID。シートと事業から作る（sha256）。
+    description: 行の ID。シートと事業から作る UUIDv5。
     data_tests: [not_null, unique]
   - name: sheet_id
     data_type: varchar
@@ -203,7 +203,7 @@ models:
   columns:
   - name: indicator_id
     data_type: varchar
-    description: 行の ID。シートと指標の順から作る（sha256）。
+    description: 行の ID。シートと指標の順から作る UUIDv5。
     data_tests: [not_null, unique]
   - name: sheet_id
     data_type: varchar
@@ -240,7 +240,7 @@ models:
   columns:
   - name: value_id
     data_type: varchar
-    description: 行の ID。指標と年度から作る（sha256）。
+    description: 行の ID。指標と年度から作る UUIDv5。
     data_tests: [not_null, unique]
   - name: indicator_id
     data_type: varchar
@@ -268,7 +268,7 @@ models:
   columns:
   - name: evaluation_id
     data_type: varchar
-    description: 自治体コードと年度から作る ID（sha256）。
+    description: 自治体コードと年度から作る UUIDv5。
     data_tests: [not_null, unique]
   - name: jurisdiction_code
     data_type: varchar

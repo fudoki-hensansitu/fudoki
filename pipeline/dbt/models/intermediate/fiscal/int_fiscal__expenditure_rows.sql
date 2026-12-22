@@ -3,7 +3,7 @@ with recursive nodes as (
         o.amendment_number,
         case n.document_kind when 'settlement' then 'executed' when 'initial' then 'approved' end as amount_phase,
         n.is_subject and n.node_kind in ('款', '項', '目') as is_subject_row,
-        sha256(to_json([n.document_kind, o.amendment_number::varchar, n.node_id])) as row_id
+        {{ content_id("[n.document_kind, o.amendment_number::varchar, n.node_id]") }} as row_id
     from {{ ref('int_fiscal__expenditure_nodes') }} n
     left join {{ source('fiscal_metadata', 'origin') }} o using (origin_id)
 ), heading as (

@@ -4,13 +4,13 @@ import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/valida
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
 import { SYNCED_TABLES } from './shared/repository/columns'
-import { insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { authedApp, insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb, uuidOf } from './testing'
 
 let db: Db
 let sqlite: Database
 const app = authedApp()
 
-const id = (prefix: string) => prefix.padEnd(64, '0')
+const id = (prefix: string) => uuidOf(prefix)
 const [K1, M1, M2, S1, OLD, K1I] = [id('a1'), id('b1'), id('b2'), id('c1'), id('d1'), id('a2')]
 const [E, EI, E19] = [id('e0'), id('e1'), id('e2')]
 
@@ -146,7 +146,7 @@ describe('search', () => {
     expect(ids(body)).toEqual([M1, M2])
     expect(body.subjects[0].is_leaf).toBe(true)
     expect(body.subjects[0].parent_subject).toBe(SUBJECT_NAME(K1))
-    expect(body.subjects[0].cofog).toEqual({ status: 'assigned', code: '01.3' })
+    expect(body.subjects[0]).not.toHaveProperty('cofog')
     expect(body.subjects[0].name).toBe(SUBJECT_NAME(M1))
     expect(body.next_page_token).toBeNull()
     expect(originIds(body)).toEqual(['o1'])
@@ -330,13 +330,11 @@ describe('get と list', () => {
     for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'amount_phase', 'cofog', 'kan']) expect(body).not.toHaveProperty(key)
   })
 
-  test('目は親の科目の ID と COFOG を持ち、款・項の印字は写さない', async () => {
+  test('目は親の科目の ID を持ち、款・項の印字は写さない', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.level).toBe('moku')
     expect(body.parent_subject).toBe(SUBJECT_NAME(K1))
-    for (const key of ['kan', 'kou', 'jurisdiction_code', 'expenditure_id', 'parent_subject_id', 'fiscal_year', 'document_kind', 'account_name', 'account_kind']) expect(body).not.toHaveProperty(key)
-    expect(body.cofog).toEqual({ status: 'assigned', code: '01.3' })
-    expect((await (await get(SUBJECT(OLD))).json()).cofog).toEqual({ status: 'out_of_scope' })
+    for (const key of ['kan', 'kou', 'jurisdiction_code', 'expenditure_id', 'parent_subject_id', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'cofog']) expect(body).not.toHaveProperty(key)
   })
 
   test('子の科目は親の下の list で、level と parent_subject で絞る', async () => {
@@ -872,8 +870,8 @@ describe('operation の応答は output の schema に合う', () => {
     expect(subject({ ...kan, level: 'moku' })).toBe(false)
     expect(subject({ ...kan, parent_subject: SUBJECT_NAME(IDS.settlement.P, IDS.settlement.R) })).toBe(false)
     expect(subject({ ...kan, name: 'jurisdictions/132039/expenditures/x/subjects/y' })).toBe(false)
-    expect(subject({ ...moku, cofog: { status: 'unclassifiable', code: '01.1' } })).toBe(false)
-    expect(subject({ ...moku, cofog: { status: 'assigned' } })).toBe(false)
+    expect(subject(moku)).toBe(true)
+    expect(subject({ ...moku, cofog: { status: 'assigned', code: '01.1' } })).toBe(false)
     const detail = wrapped('get_expenditure_detail')
     const d1 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D, IDS.settlement.R) })).result
     const d2 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D2, IDS.settlement.R) })).result

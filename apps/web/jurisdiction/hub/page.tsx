@@ -8,35 +8,21 @@ import { Spinner } from '@/components/ui/spinner'
 import { Title, titleVariants } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { Link } from '../../nav/link'
-import type { AskHandle, PresetAnswer } from '../ask-dock'
+import type { AskHandle } from '../ask-dock'
 import { AssistantPanel } from '../assistant-panel'
 import { useDock } from '../dock'
-import { MyTownBadge } from '../my-town-badge'
-import type { Question, QuestionFeed } from '../questions/types'
 import { appPageYears, FINANCE_SLUG, formatPeople, hasDocument, TAB_SLUGS, type PageData } from '../types'
-import { useTown } from '../app/town'
 
-export type HubProps = { data: PageData; questions?: QuestionFeed; sitekey: string }
+export type HubProps = { data: PageData; sitekey: string }
 
 type Door = { key: string; label: string; sub: string; icon: Icon; href: string }
 
-export function HubScreen({ data, questions, sitekey }: HubProps) {
-  useTown(data)
+export function HubScreen({ data, sitekey }: HubProps) {
   const ask = React.useRef<AskHandle>(null)
   const years = React.useMemo(() => appPageYears(data), [data])
   const latestOf = (doc: 'initial' | 'settlement') => years.find((y) => hasDocument(data, y, doc))
   const year = latestOf('initial') ?? latestOf('settlement') ?? years[0]
-  const preset = React.useMemo(() => {
-    if (!questions) return undefined
-    const byId = new Map(questions.questions.map((q) => [q.id, q]))
-    const byText = new Map(questions.questions.map((q) => [q.q, q]))
-    const follow = (q: Question) => q.follow.map((f) => byId.get(f)?.q ?? f)
-    return (text: string): PresetAnswer | undefined => {
-      const q = byText.get(text)
-      return q ? { answer: q.answer, follow: follow(q), source: q.source } : undefined
-    }
-  }, [questions])
-  useDock({ name: data.name, code: data.code, sitekey, year, preset, handle: ask, startOpen: false, launcher: false })
+  useDock({ name: data.name, code: data.code, sitekey, year, handle: ask, startOpen: false, launcher: false })
   const idle = useNavigation().state === 'idle'
   const [opening, setOpening] = React.useState<string | null>(null)
   React.useEffect(() => void (idle && setOpening(null)), [idle])
@@ -54,11 +40,8 @@ export function HubScreen({ data, questions, sitekey }: HubProps) {
     <div id="j-app" className="@container">
       <div className="mx-auto max-w-[1120px] px-4 pb-48">
         <section className="flex min-h-[50svh] flex-col items-center justify-center gap-6 py-10 text-center">
-          <div className="relative">
-            <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
-              {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
-            </div>
-            <div className="absolute bottom-0 left-1/2 w-max -translate-x-1/2 translate-y-1/2"><MyTownBadge code={data.code} /></div>
+          <div className="grid size-28 place-items-center rounded-2xl border bg-emblem p-4 sm:size-36 sm:rounded-3xl sm:p-5">
+            {emblem ? <img src={emblem} alt="" className="size-full min-h-0 min-w-0 object-contain" /> : <span className={cn(titleVariants({ size: 'display' }), 'font-normal text-foreground')}>{data.name[0]}</span>}
           </div>
           <div className="flex flex-col items-center gap-2">
             <Title size="h1" as="h1">{data.name}</Title>

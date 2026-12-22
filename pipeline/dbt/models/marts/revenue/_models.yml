@@ -7,7 +7,7 @@ models:
   columns:
   - name: revenue_id
     data_type: varchar
-    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名と向き（revenue）から作る ID（sha256）。同じ会計の歳出の根 expenditure_id とは別の値。
+    description: 自治体・年度・資料区分・補正号（無ければ空文字）・会計名と向き（revenue）から作る UUIDv5。同じ会計の歳出の根 expenditure_id とは別の値。
     data_tests:
     - not_null
     - unique
@@ -60,7 +60,7 @@ models:
   columns:
   - name: subject_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -126,7 +126,7 @@ models:
   columns:
   - name: detail_id
     data_type: varchar
-    description: 行の ID。資料区分・補正号・node_key から作る（sha256）。
+    description: 行の ID。資料区分・補正号・node_key から作る UUIDv5。
     data_tests:
     - not_null
     - unique
@@ -197,7 +197,7 @@ models:
           to: ref('fiscal_origin')
           field: origin_id
 - name: revenue_location
-  description: 歳入の科目の表・内訳の表の1行が印字された出典の位置（頁と枠、pt、頁の左上が原点）。歳入は PDF だけを読む。複数の印字を足した金額の金額の位置は NULL。
+  description: 歳入の科目の表・内訳の表の1行が印字された出典の位置（PDF は頁と枠、pt、頁の左上が原点。CSV は行番号）。複数の印字を足した金額の金額の位置は NULL。
   config:
     meta: {d1: {primary_key: line_id}}
   columns:
@@ -218,7 +218,7 @@ models:
           field: origin_id
   - name: source_page
     data_type: bigint
-    description: 名称を印字した頁（1始まり）。
+    description: 名称を印字した頁（1始まり）。CSV は NULL。
   - name: source_x0
     data_type: double
     description: 名称の枠の左端（pt）。
@@ -246,6 +246,12 @@ models:
   - name: amount_source_y1
     data_type: double
     description: 金額の枠の下端（pt）。
+  - name: source_line
+    data_type: bigint
+    description: CSV の行番号（1始まり）。CSV に行の無い款・項・目などは、その下の最初の行。PDF は NULL。
+  - name: amount_source_line
+    data_type: bigint
+    description: 金額を書いた CSV の行番号。複数の行を足した金額と PDF は NULL。
 - name: revenue_origin_link
   description: 歳入の根と出典（冊）を結ぶ表。1冊が複数の会計にまたがり、1つの会計が分冊になることもある。出典の表は歳出と共有の fiscal_origin。
   config:
@@ -253,7 +259,7 @@ models:
   columns:
   - name: link_id
     data_type: varchar
-    description: 根と出典の組から作る ID（sha256）。
+    description: 根と出典の組から作る UUIDv5。
     data_tests:
     - not_null
     - unique

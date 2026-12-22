@@ -1,48 +1,16 @@
 import * as React from 'react'
-import { CircleHalfIcon, ListIcon, DesktopIcon, GithubLogoIcon, MagnifyingGlassIcon, MoonIcon, PlugIcon, SunIcon, XLogoIcon, ChatIcon } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon, ChatIcon, GithubLogoIcon, ListIcon, MagnifyingGlassIcon, XLogoIcon } from '@phosphor-icons/react'
 import { useRouter } from '@void/react'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import { Link } from './link'
 import { Logo } from './brand'
 import { FEEDBACK } from './feedback'
-import { applyTheme, currentTheme, DEFAULT_THEME, type Theme } from './theme'
+import { FISCAL, GITHUB, PLATFORM, X } from './links'
+import { ThemeChoices, ThemeMenu } from './theme-menu'
 import { TownPalette } from './town-palette'
 import { onPageScroll, pageScroller, pageScrollY } from './page-scroll'
-import { useMyTown } from '../home/towns'
-
-import { DOCS, START } from './links'
-const MCP = `${DOCS}/mcp`
-const GITHUB = 'https://github.com/fudoki-hensansitu/fudoki'
-const X = 'https://x.com/fudokijp'
-
-const THEME_OPTIONS: { value: Theme; label: string; icon: React.ReactNode }[] = [
-  { value: 'system', label: '端末に合わせる', icon: <DesktopIcon /> },
-  { value: 'light', label: 'ライト', icon: <SunIcon /> },
-  { value: 'dark', label: 'ダーク', icon: <MoonIcon /> },
-]
-
-const ThemeChoices = ({ theme, onPick }: { theme: Theme; onPick: (t: Theme) => void }) => (
-  <DropdownMenuRadioGroup value={theme} onValueChange={(v) => onPick(v as Theme)}>
-    {THEME_OPTIONS.map((o) => (
-      <DropdownMenuRadioItem key={o.value} value={o.value} className="gap-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
-        {o.icon}
-        {o.label}
-      </DropdownMenuRadioItem>
-    ))}
-  </DropdownMenuRadioGroup>
-)
-
-function useTheme() {
-  const [theme, setTheme] = React.useState<Theme>(DEFAULT_THEME)
-  React.useEffect(() => setTheme(currentTheme()), [])
-  const pick = (t: Theme) => {
-    setTheme(t)
-    applyTheme(t)
-  }
-  return [theme, pick] as const
-}
 
 function useHideOnScroll() {
   const [hidden, setHidden] = React.useState(false)
@@ -85,10 +53,10 @@ function TownSearch() {
         aria-label="まちを探す"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
-        className="flex h-11 w-full max-w-56 min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-input bg-background px-4 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:h-9"
+        className="flex size-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:h-9 md:w-full md:max-w-56 md:min-w-0 md:shrink md:justify-start md:border md:border-input md:bg-background md:px-4"
       >
-        <MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden="true" />
-        <span className="min-w-0 flex-1 truncate text-left">まちを検索</span>
+        <MagnifyingGlassIcon className="size-5 shrink-0 md:size-4" aria-hidden="true" />
+        <span className="hidden min-w-0 flex-1 truncate text-left md:inline">まちを検索</span>
         <kbd className="hidden shrink-0 font-sans text-xs md:inline">⌘K</kbd>
       </button>
       <TownPalette open={open} onOpenChange={setOpen} />
@@ -98,71 +66,77 @@ function TownSearch() {
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 
-function WideActions({ theme, onPick, home }: { theme: Theme; onPick: (t: Theme) => void; home: boolean }) {
+const ACTIONS = [
+  { href: FEEDBACK, label: 'フィードバック', Icon: ChatIcon },
+  { href: X, label: 'X', Icon: XLogoIcon },
+  { href: GITHUB, label: 'GitHub', Icon: GithubLogoIcon },
+] as const
+
+type Place = 'entrance' | 'fiscal' | 'none'
+const placeOf = (path: string): Place => (path === '/' ? 'entrance' : path === '/404' || path === '/reset' ? 'none' : 'fiscal')
+
+function WideNav({ path, place }: { path: string; place: Place }) {
+  const inFiscal = place === 'fiscal'
   return (
-    <div className="hidden items-center gap-1 md:flex">
-      {home ? null : (
-        <>
-          <Separator orientation="vertical" className="mx-2 data-vertical:h-5 data-vertical:self-center" />
-          <Button variant="ghost" size="lg" nativeButton={false} render={<a href={MCP} {...EXTERNAL} />} className="text-muted-foreground">
-            <PlugIcon aria-hidden="true" />
-            MCP
-          </Button>
-        </>
-      )}
-      <Button variant="ghost" size="lg" nativeButton={false} render={<a href={FEEDBACK} {...EXTERNAL} />} className="text-muted-foreground">
-        <ChatIcon aria-hidden="true" />
-        フィードバック
+    <nav aria-label="風土記" className="hidden shrink-0 items-center md:flex">
+      <Separator orientation="vertical" className="me-1 data-vertical:h-5 data-vertical:self-center" />
+      <Button
+        variant="ghost"
+        size="lg"
+        nativeButton={false}
+        render={<Link href={FISCAL.path} aria-current={path === FISCAL.path ? 'page' : inFiscal ? 'true' : undefined} />}
+        className={inFiscal ? undefined : 'text-muted-foreground'}
+      >
+        {FISCAL.name}
       </Button>
-      {X ? (
-        <Button variant="ghost" size="icon-lg" nativeButton={false} render={<a href={X} aria-label="X" {...EXTERNAL} />} className="text-muted-foreground">
-          <XLogoIcon className="size-5" aria-hidden="true" />
-        </Button>
-      ) : null}
-      <Button variant="ghost" size="icon-lg" nativeButton={false} render={<a href={GITHUB} aria-label="GitHub" {...EXTERNAL} />} className="text-muted-foreground">
-        <GithubLogoIcon className="size-5" aria-hidden="true" />
+      <Button variant="ghost" size="lg" nativeButton={false} render={<a href={PLATFORM} />} className="text-muted-foreground">
+        プラットフォーム
       </Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label="テーマ" className="text-muted-foreground" />}>
-          <CircleHalfIcon className="size-5" aria-hidden="true" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-44">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>テーマ</DropdownMenuLabel>
-          </DropdownMenuGroup>
-          <ThemeChoices theme={theme} onPick={onPick} />
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+    </nav>
   )
 }
 
-function NarrowMenu({ theme, onPick, home }: { theme: Theme; onPick: (t: Theme) => void; home: boolean }) {
-  const links = [
-    ...(home ? [] : [{ href: MCP, label: 'MCP', icon: <PlugIcon /> }]),
-    { href: FEEDBACK, label: 'フィードバック', icon: <ChatIcon /> },
-    ...(X ? [{ href: X, label: 'X', icon: <XLogoIcon /> }] : []),
-    { href: GITHUB, label: 'GitHub', icon: <GithubLogoIcon /> },
-  ]
+export function SiteActions() {
+  return (
+    <>
+      {ACTIONS.map(({ href, label, Icon }) => (
+        <Button key={label} variant="ghost" size="icon-lg" nativeButton={false} render={<a href={href} aria-label={label} title={label} {...EXTERNAL} />} className="text-muted-foreground">
+          <Icon className="size-5" aria-hidden="true" />
+        </Button>
+      ))}
+      <ThemeMenu />
+    </>
+  )
+}
+
+function NarrowMenu({ path }: { path: string }) {
+  const item = 'min-h-11 gap-2 [&_svg]:size-4 [&_svg]:text-muted-foreground'
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label="メニュー" className="size-11 shrink-0 text-muted-foreground md:hidden" />}>
         <ListIcon className="size-5" aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-52">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-56">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>テーマ</DropdownMenuLabel>
+          <DropdownMenuItem render={<Link href={FISCAL.path} aria-current={path === FISCAL.path ? 'page' : undefined} />} className={item}>
+            {FISCAL.name}
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<a href={PLATFORM} />} className={item}>
+            プラットフォーム
+          </DropdownMenuItem>
         </DropdownMenuGroup>
-        <ThemeChoices theme={theme} onPick={onPick} />
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          {links.map((l) => (
-            <DropdownMenuItem key={l.label} render={<a href={l.href} {...EXTERNAL} />} className="gap-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
-              {l.icon}
-              {l.label}
+          {ACTIONS.map(({ href, label, Icon }) => (
+            <DropdownMenuItem key={label} render={<a href={href} {...EXTERNAL} />} className={item}>
+              <Icon />
+              {label}
+              <ArrowSquareOutIcon className="ms-auto" aria-hidden="true" />
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <ThemeChoices />
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -170,29 +144,40 @@ function NarrowMenu({ theme, onPick, home }: { theme: Theme; onPick: (t: Theme) 
 
 export function SiteHeader() {
   const { hidden, setHidden } = useHideOnScroll()
-  const [theme, pickTheme] = useTheme()
-  const { town } = useMyTown()
   const { path } = useRouter()
-  const home = path === '/api'
+  const place = placeOf(path)
+  const entrance = place === 'entrance'
   return (
     <header
-      data-hidden={(!home && hidden) || undefined}
+      data-hidden={(!entrance && hidden) || undefined}
       onFocus={() => setHidden(false)}
       className="site-header glass sticky top-0 z-30 pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-hidden:-translate-y-full"
     >
       <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-4">
-        <Link href={town ? town.path : '/'} aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
+        <Link href="/" aria-label="風土記 ホーム" className="flex h-11 shrink-0 items-center">
           <Logo className="block h-7 w-auto text-primary" />
         </Link>
+        <WideNav path={path} place={place} />
+        {place === 'fiscal' ? (
+          <Link href={FISCAL.path} className="flex h-11 min-w-0 items-center gap-3 text-sm font-medium text-foreground no-underline md:hidden">
+            <Separator orientation="vertical" className="data-vertical:h-5 data-vertical:self-center" />
+            <span className="truncate">{FISCAL.name}</span>
+          </Link>
+        ) : null}
         <div className="-me-2 flex min-w-0 flex-1 items-center justify-end gap-1">
-          {home ? null : <TownSearch />}
-          <WideActions theme={theme} onPick={pickTheme} home={home} />
-          {home ? (
-            <Button size="lg" nativeButton={false} render={<a href={START} />} className="ms-2 rounded-full px-4">
+          {entrance ? (
+            <Button size="lg" nativeButton={false} render={<a href={PLATFORM} />} className="h-11 rounded-full px-4 md:me-2 md:h-9">
               はじめる
             </Button>
-          ) : null}
-          <NarrowMenu theme={theme} onPick={pickTheme} home={home} />
+          ) : (
+            <>
+              <TownSearch />
+              <div className="hidden shrink-0 items-center gap-1 md:flex">
+                <SiteActions />
+              </div>
+            </>
+          )}
+          <NarrowMenu path={path} />
         </div>
       </div>
       <Separator />

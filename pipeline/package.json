@@ -24,6 +24,7 @@
     "dbt:build": "uv run python dbt/scripts/prepare.py --build",
     "source-text:preview": "uv run python -m source_text.layout",
     "serving:sync": "uv run python -m serving.sync_d1",
+    "serving:reid": "uv run python -m serving.reid_d1",
     "publish": "uv run python -m serving.publish",
     "minutes:ingest": "uv run python -m ingestion.minutes.ingest",
     "minutes:member-ids": "uv run python -m ingestion.minutes.member_ids",

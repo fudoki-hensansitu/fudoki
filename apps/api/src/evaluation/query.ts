@@ -1,6 +1,6 @@
 import type { z } from 'zod'
 import type { EvaluationOrigin } from './domain'
-import { COFOG_CODE_COLUMNS, selectList, type FiscalTable } from '../shared/repository/columns'
+import { selectList, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { buildWhere, searchRows, withExtra, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
@@ -8,17 +8,15 @@ import { outlookOf } from './domain'
 import { jurisdictionParentOrAny } from '../jurisdiction/repository'
 import { EVALUATION_SHEET_PROJECT_TABLE, EVALUATION_SHEET_TABLE, getSheetResource, ID_LIST, listEvaluationRoots, listSheets, ORIGIN, S, sheetsOf, type SheetCountResult, type SubjectExpenditures } from './repository'
 
-const cofogOf = (subjectId: string) => `(SELECT k."cofog_code" FROM expenditure_subject k WHERE k."subject_id" = ${subjectId})`
-
 const API_NAMES: Record<string, string> = { name: 'display_name', department: 'bureau', division: 'department', grade_label: 'printed_grade', jigyo_name: 'project_name' }
 const apiName = (column: string) => API_NAMES[column] ?? column
 
 export const EVALUATION_SHEET_SEARCH: FiscalTable = (() => {
-  const columns = [...EVALUATION_SHEET_TABLE.columns.map((c) => ({ ...c, name: apiName(c.name) })), ...COFOG_CODE_COLUMNS]
+  const columns = EVALUATION_SHEET_TABLE.columns.map((c) => ({ ...c, name: apiName(c.name) }))
   const own = EVALUATION_SHEET_TABLE.columns.map((c) => `x."${c.name}" AS "${apiName(c.name)}"`).join(', ')
   return {
     ...EVALUATION_SHEET_TABLE,
-    table: `(SELECT ${own}, ${cofogOf('x."initial_expenditure_subject_id"')} AS "initial_cofog_code", ${cofogOf('x."settlement_expenditure_subject_id"')} AS "settlement_cofog_code" FROM evaluation_sheet x)`,
+    table: `(SELECT ${own} FROM evaluation_sheet x)`,
     columns,
     types: new Map(columns.map((c) => [c.name, c.type])),
     selectList: selectList(columns),

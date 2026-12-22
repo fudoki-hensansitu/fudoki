@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.9.0'
+const VERSION = '0.10.0'
 
 const RELEASE_NOTES = [
+  '0.10.0: 歳出・歳入・科目・内訳・事業評価・事業などの ID を、中身から作る UUID（UUIDv5）にした（今までの64桁の16進とは別の値）。COFOG の分類を外した。目の cofog を返さず、検索の where の cofog_status・cofog_code・initial_cofog_code・settlement_cofog_code は受けない。',
   '0.9.0: 資源は AIP-122 の name を持ち、すべて自治体の下に置いた（jurisdictions/{j}/expenditures/{e}/subjects/{s} など）。get は name、list は parent（自治体の下の一覧は jurisdictions/{j}、歳出・歳入・事業評価は jurisdictions/- で自治体をまたぐ）、search は parent（既定はすべてを表す -）を受ける。科目と内訳はどちらも歳出・歳入の直下に置き、内訳は subject で科目を、親の内訳は parent_detail で指す。参照の列は参照先の name に、表示名は display_name にし、name から決まる自治体コード・親の ID と、親から決まる年度・資料区分・会計・款・項・目は返さない（検索の where では今までどおり絞り込める）。order_by の列は検索ごとの名前つきの enum にした。count_evaluation_sheets は order_by・page_size・page_token を受けない。評価シートの部は bureau、課は department、評価の区分の印字は printed_grade、予算科目の事業は budget_subject.project_name。行の取得（get_expenditure_line・get_revenue_line）を外し、科目・内訳は get_expenditure_subject・get_expenditure_detail で1つ、list_expenditure_subjects・list_expenditure_details で歳出の下を引く。get_evaluation は評価シートを返さず、list_evaluation_sheets で引く。印字の位置は各行の location。search_projects を外し、自治体の事業は list_projects、事業の年度は list_project_years（1事業）と search_project_years（年度・自治体をまたぐ）で引く。議会の会議は jurisdictions/{j}/assemblyMeetings/{会議録の ID}（段に自治体コードを付けない）、議員は jurisdictions/{j}/assemblyMembers/{UUID} で、発言の speaker.member は議員の name、議員の名前は display_name。get_assembly_meeting は会議だけを返し、発言は list_assembly_speeches で引く。議員1人を引く get_assembly_member、歳出・歳入1つを引く get_expenditure・get_revenue を足した。compare-expenditure の skill をこの形に書き直した。',
   '0.8.0: 値を英字のコードにした（科目の level は kan・kou・moku、内訳の breakdown は project・setsu・other、cofog_status の out_of_scope、歳入の区分、評価の outlook は code と grade だけ）。get_revenue を list_revenues にし、get_jurisdiction と count_evaluation_sheets を足した。行の取得の内訳（details）は配列、印字の位置は name・amount の入れ子、会議録の発言は page_token で頁を送る。',
   '0.7.0: 説明を MCP の tool から組み立てるようにした。歳入と議会の会議録・議員の tool を説明に足し、外した予算案の施策の記述を消した。',
@@ -45,8 +46,8 @@ const FEATURES: Feature[] = [
 ]
 
 const CAVEATS_EN =
-  "Check coverage and sources before comparing or aggregating amounts. Source documents remain the municipality's copyright. Only collected documents are available. COFOG classifications are Fudoki judgments and may be tentative. Individual transactions and writes are outside the supported scope."
-const CAVEATS_JA = '収録済み資料に限られ、COFOG分類は風土記の判断です。個々の取引・書込みには対応しません。'
+  "Check coverage and sources before comparing or aggregating amounts. Source documents remain the municipality's copyright. Only collected documents are available. Individual transactions and writes are outside the supported scope."
+const CAVEATS_JA = '収録済み資料に限られます。個々の取引・書込みには対応しません。'
 
 type TestCase = { description: string; prompt: string; tools_triggered: string; expected_behavior: string }
 
@@ -72,11 +73,11 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
       'parent=jurisdictions/131148/expenditures/- で document_kind=settlement、fiscal_year=2025、account_name=一般会計、level=moku、amount_yen降順で1件を検索する。返された科目の name の歳出を parent、科目の name を subject にして list_expenditure_details で内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。get_expenditure の origins から origin_id に対応する資料名・URL を、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
   },
   {
-    description: 'COFOG分類の集計。検索上限に達したら総額を断言しない。',
-    prompt: '中野区の2025年度決算一般会計について、COFOGの社会保護（10）の目を集計し、暫定分類と分類できない項目の扱いも説明して。',
+    description: '一つの款の下の目の集計。検索上限に達したら総額を断言しない。中野区2025年度決算一般会計の子ども教育費は2026-12-22に収録を確認。',
+    prompt: '中野区の2025年度決算一般会計について、子ども教育費の目を集計し、款の額と合うかも確かめて。',
     tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
     expected_behavior:
-      '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、cofog_code prefix=10で検索する。next_page_tokenを辿り、分類状態と欠損を示す。全件取得できなければ取得分の小計と明記する。',
+      '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、kan_name=子ども教育費で検索する。next_page_tokenを辿って目の額を足し、level=kanの子ども教育費の額と比べる。款と目の額を足し合わせない。全件取得できなければ取得分の小計と明記する。',
   },
   {
     description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、認証不要。',

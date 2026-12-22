@@ -14,10 +14,10 @@ def attach(previous, label, money, label_text: str) -> bool:
     if (found := CODED.match(shown)) is not None and previous.code is None:
         department = found.group(2)
     elif (found := BARE.match(shown)) is not None and previous.code is not None and previous.amounts \
-            and not previous.name.endswith('】'):
+            and previous.department is None:
         department = found.group(1)
     else:
         return False
-    previous.name += f'【{department}】'
+    previous.department = department
     previous.lines.append(label)
     return True

@@ -167,13 +167,9 @@ export const selectListOf = (table: string) => selectList(SYNCED_TABLES[table]!.
 export const columnsOf = (table: string) => (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 export const primaryKeyOf = (table: string) => SYNCED_TABLES[table]!.primary_key
 
-const cofogCode = (kind: 'initial' | 'settlement'): ColumnSpec => ({
-  name: `${kind}_cofog_code`,
-  type: 'string',
-  nullable: true,
-  description: `${kind === 'initial' ? '当初予算' : '決算'}の科目（${kind}_expenditure_subject_id）の cofog_code（例 '10.4'）。科目から引く。分類の無い科目は NULL。絞り込みだけに使い、行には返さない。`,
-})
-export const COFOG_CODE_COLUMNS = [cofogCode('initial'), cofogCode('settlement')]
+export const COFOG_COLUMNS: ReadonlySet<string> = new Set(['cofog_status', 'cofog_code', 'initial_cofog_code', 'settlement_cofog_code'])
+
+export const withoutCofog = (t: FiscalTable): FiscalTable => ({ ...t, columns: t.columns.filter((c) => !COFOG_COLUMNS.has(c.name)) })
 
 export const viewOf = (kind: FiscalTable['kind'], table: string, primaryKey: string, columns: ColumnSpec[]): FiscalTable => ({
   kind,

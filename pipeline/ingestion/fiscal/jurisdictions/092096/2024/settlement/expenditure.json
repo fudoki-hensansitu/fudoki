@@ -34,7 +34,10 @@
                 "pattern": "position"
               },
               "節": {
-                "pattern": "shape"
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
@@ -160,7 +163,10 @@
                 "pattern": "position"
               },
               "節": {
-                "pattern": "shape"
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },

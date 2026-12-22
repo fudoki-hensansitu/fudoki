@@ -20,7 +20,14 @@
         "table_id": "national-health-insurance-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -42,7 +49,8 @@
             }
           },
           "quirks": {
-            "account_code_transfers": true
+            "account_code_transfers": true,
+            "glyph_strokes": true
           }
         }
       },
@@ -65,7 +73,14 @@
         "table_id": "long-term-care-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -82,12 +97,16 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
           "quirks": {
-            "account_code_transfers": true
+            "account_code_transfers": true,
+            "glyph_strokes": true
           }
         }
       },
@@ -110,7 +129,14 @@
         "table_id": "elderly-medical-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -127,12 +153,16 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
           "quirks": {
-            "account_code_transfers": true
+            "account_code_transfers": true,
+            "glyph_strokes": true
           }
         }
       },
@@ -155,7 +185,14 @@
         "table_id": "general-expenditure",
         "workflow": {
           "layout": {
-            "pattern": "ruled"
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "款／項目": {
+                  "heading": "目"
+                }
+              }
+            }
           },
           "headers": {
             "pattern": "standard"
@@ -172,12 +209,16 @@
                 }
               },
               "節": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
               }
             }
           },
           "quirks": {
-            "account_code_transfers": true
+            "account_code_transfers": true,
+            "glyph_strokes": true
           }
         }
       },

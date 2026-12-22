@@ -1,0 +1,397 @@
+import "tokens/colors.elyx" as c
+import "tokens/lengths.elyx" as l
+import "tokens/type.elyx" as t
+import "icons/caret-right.svg" as caretRight
+import "icons/caret-down.svg" as caretDown
+import "icons/search.svg" as searchIcon
+import "icons/open.svg" as openIcon
+import "images/logo.svg" as logo
+import "icons/list.svg" as listIcon
+import "icons/chat.svg" as chatIcon
+import "icons/x-logo.svg" as xIcon
+import "icons/github-logo.svg" as githubIcon
+import "icons/circle-half.svg" as themeIcon
+
+export siteHeader = frame {
+  doc: "全てのアプリで同じヘッダー。ロゴは / へ。アプリは展開して並べ、いまいる所だけ濃くする",
+  width: 1280px,
+  height: 56px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.colors.background,
+  border: {color: c.colors.border, sides: .bottom},
+  padding: [0px, 96px],
+  children: [brand, tools],
+
+  brand = frame {
+    layout: {stack: {align-items: .center, item-gap: 16px}},
+    children: [mark, divider, kakeibo, platform],
+
+    mark = asset {
+      width: 97px,
+      height: 28px,
+      contents: logo
+    }
+
+    divider = frame {
+      width: 1px,
+      height: 20px,
+      fill: c.colors.border
+    }
+
+    kakeibo = text {
+      fill: c.colors.foreground,
+      contents: "町の家計簿",
+      font-size: t.sizes.ui,
+      font-family: "Hiragino Sans",
+      font-style: "W5"
+    }
+
+    platform = text {
+      doc: "platform.fudoki.dev へ。どの頁でもアプリの隣に置く",
+      fill: c.colors.muted-foreground,
+      contents: "プラットフォーム",
+      font-size: t.sizes.ui,
+      font-family: "Hiragino Sans",
+      font-style: "W5"
+    }
+  }
+
+  tools = frame {
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    children: [find, feedback, x, github, theme],
+
+    find = frame {
+      width: 224px,
+      height: 36px,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      border: c.colors.border,
+      corner-radius: l.lengths.radius,
+      padding: [0px, 12px],
+      children: [glass, hint],
+
+      glass = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.colors.muted-foreground,
+        contents: searchIcon
+      }
+
+      hint = text {
+        fill: c.colors.muted-foreground,
+        contents: "まちを検索",
+        font-size: t.sizes.ui,
+        font-family: "Hiragino Sans",
+        font-style: "W3"
+      }
+    }
+
+    feedback = asset {
+      doc: "フィードバック。アイコンだけにし、読み上げの名前と hover の説明を付ける",
+      width: 20px,
+      height: 20px,
+      fill: c.colors.muted-foreground,
+      contents: chatIcon
+    }
+
+    x = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.colors.muted-foreground,
+      contents: xIcon
+    }
+
+    github = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.colors.muted-foreground,
+      contents: githubIcon
+    }
+
+    theme = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.colors.muted-foreground,
+      contents: themeIcon
+    }
+  }
+}
+
+export siteHeaderMobile = frame {
+  doc: "全てのアプリで同じヘッダーのスマホ。まちの検索はアイコンに畳み、アプリ・プラットフォーム・フィードバック・X・GitHub・テーマはメニューに並べる",
+  left: 1380px,
+  width: 375px,
+  height: 56px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.colors.background,
+  border: {color: c.colors.border, sides: .bottom},
+  padding: [0px, 4px, 0px, 16px],
+  children: [brand, actions],
+
+  brand = frame {
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [mark, divider, appName],
+
+    mark = asset {
+      width: 97px,
+      height: 28px,
+      contents: logo
+    }
+
+    divider = frame {
+      width: 1px,
+      height: 20px,
+      fill: c.colors.border
+    }
+
+    appName = text {
+      fill: c.colors.foreground,
+      contents: "町の家計簿",
+      font-size: t.sizes.ui,
+      font-family: "Hiragino Sans",
+      font-style: "W5"
+    }
+  }
+
+  actions = frame {
+    layout: {stack: {align-items: .center}},
+    children: [findButton, menuButton],
+
+    findButton = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      children: glass,
+
+      glass = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.colors.muted-foreground,
+        contents: searchIcon
+      }
+    }
+
+    menuButton = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      children: bars,
+
+      bars = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.colors.muted-foreground,
+        contents: listIcon
+      }
+    }
+  }
+}
+
+export chip = frame {
+  top: 120px,
+  height: 36px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.secondary,
+  corner-radius: l.lengths.radius-full,
+  padding: [0px, 16px],
+  children: label,
+
+  label = text {
+    fill: c.colors.secondary-foreground,
+    contents: "介護保険特別会計",
+    font-size: t.sizes.ui,
+    font-family: "Hiragino Sans",
+    font-style: "W5"
+  }
+}
+
+export chipOn = frame {
+  top: 180px,
+  height: 36px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.primary,
+  corner-radius: l.lengths.radius-full,
+  padding: [0px, 16px],
+  children: label,
+
+  label = text {
+    fill: c.colors.primary-foreground,
+    contents: "一般会計",
+    font-size: t.sizes.ui,
+    font-family: "Hiragino Sans",
+    font-style: "W5"
+  }
+}
+
+export segment = frame {
+  doc: "地の上で選んでいる側だけを塗る。押すとその場で切り替わる",
+  top: 240px,
+  height: 40px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.secondary,
+  corner-radius: l.lengths.radius-full,
+  padding: 4px,
+  children: [on, off],
+
+  on = frame {
+    height: 32px,
+    layout: {stack: {align-items: .center}},
+    fill: c.colors.primary,
+    corner-radius: l.lengths.radius-full,
+    padding: [0px, 16px],
+    children: label,
+
+    label = text {
+      fill: c.colors.primary-foreground,
+      contents: "決算",
+      font-size: t.sizes.ui,
+      font-family: "Hiragino Sans",
+      font-style: "W5"
+    }
+  }
+
+  off = frame {
+    height: 32px,
+    layout: {stack: {align-items: .center}},
+    padding: [0px, 16px],
+    children: label,
+
+    label = text {
+      fill: c.colors.secondary-foreground,
+      contents: "予算",
+      font-size: t.sizes.ui,
+      font-family: "Hiragino Sans",
+      font-style: "W5"
+    }
+  }
+}
+
+export yearSelect = frame {
+  top: 300px,
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: c.colors.primary,
+  corner-radius: l.lengths.radius-full,
+  padding: [0px, 16px],
+  children: [label, caret],
+
+  label = text {
+    fill: c.colors.primary-foreground,
+    contents: "昨年度（R7）",
+    font-size: t.sizes.ui,
+    font-family: "Hiragino Sans",
+    font-style: "W5"
+  }
+
+  caret = asset {
+    width: 14px,
+    height: 14px,
+    fill: c.colors.primary-foreground,
+    contents: caretDown
+  }
+}
+
+export ask = frame {
+  top: 360px,
+  height: 44px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.background,
+  border: c.colors.border,
+  shadow: {
+    drop-shadow: {
+      color: opacity(c.colors.night, 10%),
+      offset: point(0px, 4px),
+      blur-radius: 16px
+    }
+  },
+  corner-radius: l.lengths.radius-full,
+  padding: [0px, 16px],
+  children: label,
+
+  label = text {
+    fill: c.colors.foreground,
+    contents: "決算について質問",
+    font-size: t.sizes.ui,
+    font-family: "Hiragino Sans",
+    font-style: "W5"
+  }
+}
+
+export searchField = frame {
+  top: 420px,
+  width: 1088px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  border: c.colors.border,
+  corner-radius: l.lengths.radius,
+  padding: [0px, 12px],
+  children: [glass, hint],
+
+  glass = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.colors.muted-foreground,
+    contents: searchIcon
+  }
+
+  hint = text {
+    fill: c.colors.muted-foreground,
+    contents: "名前で探す",
+    font-size: t.sizes.body,
+    font-family: "Hiragino Sans",
+    font-style: "W3"
+  }
+}
+
+export row = frame {
+  top: 480px,
+  width: 1088px,
+  height: .auto,
+  min-height: 48px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  border: {color: c.colors.border, sides: .bottom},
+  padding: 8px,
+  children: [caret, name, yen, share, source],
+
+  caret = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.colors.muted-foreground,
+    contents: caretRight
+  }
+
+  name = text {
+    width: 100%,
+    fill: c.colors.foreground,
+    contents: "子ども教育費",
+    font-size: t.sizes.body,
+    font-family: "Hiragino Sans",
+    font-style: "W3"
+  }
+
+  yen = text {
+    width: 96px,
+    fill: c.colors.foreground,
+    contents: "584億円",
+    font-size: t.sizes.body,
+    font-family: "Hiragino Sans",
+    font-style: "W3",
+    align: .right
+  }
+
+  share = text {
+    width: 56px,
+    fill: c.colors.muted-foreground,
+    contents: "29%",
+    font-size: t.sizes.body,
+    font-family: "Hiragino Sans",
+    font-style: "W3",
+    align: .right
+  }
+
+  source = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.colors.muted-foreground,
+    contents: openIcon
+  }
+}

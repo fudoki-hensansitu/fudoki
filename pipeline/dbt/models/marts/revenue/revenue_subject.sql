@@ -19,7 +19,7 @@ filled as (
     from kou_filled s
 )
 select r.row_id as subject_id,
-    r.node_id as node_key,
+    {{ uuid5('r.node_id') }} as node_key,
     p.row_id as parent_subject_id,
     {{ revenue_id('r.') }} as revenue_id,
     {{ subject_level('r.node_kind') }} as level,

@@ -1,7 +1,7 @@
 with rows as (select * from {{ ref('int_fiscal__revenue_rows') }}),
 subjects as (select * from {{ ref('revenue_subject') }})
 select r.row_id as detail_id,
-    r.node_id as node_key,
+    {{ uuid5('r.node_id') }} as node_key,
     case when r.depth > 1 then p.row_id end as parent_detail_id,
     r.subject_row_id as subject_id,
     {{ revenue_id('r.') }} as revenue_id,

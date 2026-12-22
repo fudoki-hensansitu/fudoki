@@ -49,24 +49,6 @@ function useSessionMaker(sitekey: string, onError: (message: string) => void) {
   return { widget, challenge, create, warm }
 }
 
-export function SessionVerifier({ sitekey, connectRef }: { sitekey: string; connectRef: React.RefObject<(() => Promise<{ id: string; session: StoredSession }>) | undefined> }) {
-  const [error, setError] = React.useState<string>()
-  const { widget, challenge, create } = useSessionMaker(sitekey, setError)
-  React.useEffect(() => {
-    connectRef.current = async () => {
-      const made = await create()
-      return { id: made.id, session: { token: made.token, expiresAt: made.expiresAt, entry: location.pathname } }
-    }
-    return () => void (connectRef.current = undefined)
-  }, [connectRef, create])
-  return (
-    <>
-      <div ref={widget} className={challenge ? 'mb-3 flex justify-center' : 'hidden'} />
-      {error ? <p role="alert" className="mb-3 text-sm text-destructive">{error}</p> : null}
-    </>
-  )
-}
-
 export function StartForm({
   sitekey,
   placeholder,

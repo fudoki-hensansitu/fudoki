@@ -57,6 +57,15 @@ class NodeTablesTests(unittest.TestCase):
         self.assertEqual(len(children),2)
         self.assertTrue(check_tree(migrated.nodes,migrated.amounts)['passed'])
 
+    def test_children_in_thousand_yen_match_a_yen_parent_within_their_rounding(self):
+        for parent, status in (('2,875,364,255', '一致（子の単位で丸め）'), ('2,875,365,000', '一致（子の単位で丸め）'), ('2,875,365,001', '不一致')):
+            nodes = [node('p'), node('a', 'p', '説明'), node('b', 'p', '説明')]
+            amounts = [amount('p', parent), amount('a', '1,000,000', '説明', '千円'),
+                       amount('b', '1,875,364', '説明', '千円')]
+            result = check_tree(nodes, amounts)
+            self.assertEqual([r['status'] for r in result['results']], [status])
+            self.assertEqual(result['passed'], status != '不一致')
+
     def test_successive_explanation_axes_continue_the_branch_after_independent_setsu(self):
         contexts = [context('款',['科目','款']), context('節',['節']),
                     context('事業',['事業','事業']), context('内訳',['内訳','内訳'])]
@@ -309,6 +318,22 @@ class NodeTablesTests(unittest.TestCase):
                          [{'page': 1, 'bbox': [70., 30., 110., 38.], 'text': '267,141,613'}])
         self.assertEqual(result['reported'],
                          [{'page': 1, 'bbox': [200., 30., 230., 38.], 'text': '99'}])
+
+    def test_digit_coverage_covers_a_hyphenated_number_inside_a_printed_name(self):
+        nodes=[{**node('a'), 'code_text': '（1）', 'name_text': '初沢（3-4）地区工事負担金',
+                'x0': 1., 'y0': 1., 'x1': 100., 'y1': 9.}]
+        words=[{'page': 1, 'bbox': [1., 1., 90., 9.], 'text': '（1）初沢（3-4）地区工事負担金'}]
+        self.assertEqual(check_digit_coverage(words, NodeTables(nodes, []))['counts'], {'label': 1})
+
+    def test_excerpt_allows_a_smaller_sum_and_never_a_larger_one(self):
+        nodes=[node('p'), node('a','p','事業'), node('b','p','事業')]
+        excerpt=[{'excerpt': True, 'axis': '事業', 'basis': '主な事業だけを印字する'}]
+        smaller=check_tree(nodes, [amount('p','100'), amount('a','40'), amount('b','30')], declared=excerpt)
+        larger=check_tree(nodes, [amount('p','100'), amount('a','80'), amount('b','30')], declared=excerpt)
+        self.assertEqual((smaller['counts'], smaller['issues']), ({'抜粋': 1}, []))
+        self.assertEqual(larger['counts'], {'不一致': 1})
+        equal=check_tree(nodes, [amount('p','100'), amount('a','60'), amount('b','40')], declared=excerpt)
+        self.assertEqual((equal['counts'], equal['issues']), ({'一致': 1}, []))
 
     def test_digit_coverage_covers_poppler_style_words_without_joining(self):
         nodes=[{**node('p'), 'x0': 1., 'y0': 1., 'x1': 40., 'y1': 9.}]

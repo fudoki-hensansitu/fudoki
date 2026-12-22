@@ -1,4 +1,4 @@
-import { type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type Setsu } from '../jurisdiction/types'
+import { type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type RevenueDrill, type RevenueFlow, type Setsu } from '../jurisdiction/types'
 import { cofogFlowOf } from '../jurisdiction/cofog-flow'
 import type { Env } from './env'
 import { apiCall, cofogCodeOf, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
@@ -226,8 +226,9 @@ export async function loadFlowParts(env: Env, code: string, year: number, depth:
   return { drills, loose }
 }
 
-export async function loadRevenueSetsuByMoku(env: Env, code: string, year: number, mokuIds: string[], kind: DocumentKind): Promise<Map<string, Setsu[]>> {
+export async function loadRevenueSetsuByMoku(env: Env, code: string, year: number, mokuIds: string[], kind: DocumentKind, account: string = ACCOUNT): Promise<Map<string, Setsu[]>> {
   const setsuByMoku = new Map<string, Setsu[]>()
+  const origins: OriginUrls = new Map()
   const chunks = Array.from({ length: Math.ceil(mokuIds.length / 50) }, (_, i) => mokuIds.slice(i * 50, (i + 1) * 50))
   const pages = await Promise.all(chunks.map(async (ids) => {
     const rows: RevenueDetail[] = []
@@ -237,45 +238,54 @@ export async function loadRevenueSetsuByMoku(env: Env, code: string, year: numbe
         parent: `jurisdictions/${code}/revenues/-`,
         document_kind: kind,
         fiscal_year: { min: year, max: year },
-        where: { account_name: { eq: [ACCOUNT] }, depth: { eq: [1] }, subject_id: { eq: ids } } as WebOpInput<'search_revenue_details'>['where'],
+        where: { account_name: { eq: [account] }, depth: { eq: [1] }, subject_id: { eq: ids } } as WebOpInput<'search_revenue_details'>['where'],
         order_by: [{ column: 'amount_yen', desc: true }],
         page_size: 1000,
         ...(token ? { page_token: token } : {}),
       })
       rows.push(...r.details)
+      for (const o of r.origins) origins.set(o.origin_id, o.url)
       token = r.next_page_token ?? undefined
     } while (token)
     return rows
   }))
   for (const n of pages.flat()) {
     const subject = idOf(n.subject)
-    ;(setsuByMoku.get(subject) ?? setsuByMoku.set(subject, []).get(subject)!).push({ name: n.display_name, ...amount(n) })
+    ;(setsuByMoku.get(subject) ?? setsuByMoku.set(subject, []).get(subject)!).push({ name: n.display_name, ...amount(n), ...srcOf(n, origins) })
   }
   return setsuByMoku
 }
 type RevenueDetail = WebOpOutput<'search_revenue_details'>['details'][number]
 
-export async function loadRevenueFlow(env: Env, code: string, year: number, kind: DocumentKind): Promise<Drill[]> {
+export async function loadRevenue(env: Env, code: string, year: number, kind: DocumentKind, account: string): Promise<RevenueFlow | null> {
+  const { revenues } = await apiCall(env)('list_revenues', { parent: `jurisdictions/${code}`, fiscal_year: year, document_kind: kind, account_name: account, page_size: 1 })
+  const total = revenues[0]?.total_yen ?? 0
+  return total > 0 ? { total, drills: await loadRevenueFlow(env, code, year, kind, account) } : null
+}
+
+export async function loadRevenueFlow(env: Env, code: string, year: number, kind: DocumentKind, account: string = ACCOUNT): Promise<RevenueDrill[]> {
   const subjects: RevenueSubject[] = []
+  const origins: OriginUrls = new Map()
   let token: string | undefined
   do {
     const r = await apiCall(env)('search_revenue_subjects', {
       parent: `jurisdictions/${code}/revenues/-`,
       document_kind: kind,
       fiscal_year: { min: year, max: year },
-      where: { account_name: { eq: [ACCOUNT] } },
+      where: { account_name: { eq: [account] } },
       order_by: [{ column: 'amount_yen', desc: true }],
       page_size: 1000,
       ...(token ? { page_token: token } : {}),
     })
     subjects.push(...r.subjects)
+    for (const o of r.origins) origins.set(o.origin_id, o.url)
     token = r.next_page_token ?? undefined
   } while (token)
   const byParent = new Map<string, RevenueSubject[]>()
   for (const n of subjects) if (n.parent_subject) (byParent.get(n.parent_subject) ?? byParent.set(n.parent_subject, []).get(n.parent_subject)!).push(n)
-  const lineOf = (n: RevenueSubject): Line => ({ id: idOf(n.name), name: n.display_name, ...amount(n) })
+  const lineOf = (n: RevenueSubject): Line => ({ id: idOf(n.name), name: n.display_name, ...amount(n), ...srcOf(n, origins) })
   return subjects.filter((n) => n.level === 'kan').sort(byAmount).map((kan) => ({
-    kan: lineOf(kan),
+    kan: { ...lineOf(kan), category: kan.category },
     kou: (byParent.get(kan.name) ?? []).filter((n) => n.level === 'kou').sort(byAmount).map((kou) => ({
       ...lineOf(kou),
       moku: (byParent.get(kou.name) ?? []).filter((n) => n.level === 'moku').sort(byAmount).map((m) => ({ ...lineOf(m), setsu: [] })),

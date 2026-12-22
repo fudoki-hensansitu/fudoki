@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import type { z } from 'zod'
+import type { Location } from './shared/domain'
 import type { Db } from './shared/repository/db'
-import { authedApp, hexId, insertJurisdiction, insertOrigin, testDb } from './testing'
+import { authedApp, charId, insertJurisdiction, insertOrigin, testDb, testId } from './testing'
 import { revenueTools as t } from './revenue/usecase'
 
 let db: Db
@@ -36,10 +37,10 @@ const searchDetails = async (body: unknown, parent = 'jurisdictions/-/revenues/-
 const insert = (table: string, row: Record<string, unknown>) =>
   sqlite.query(`INSERT INTO ${table} (${Object.keys(row).join(',')}) VALUES (${Object.keys(row).map(() => '?').join(',')})`).run(...(Object.values(row) as never[]))
 
-const R = (label: string) => hexId('revenue', label)
-const S = (...label: string[]) => hexId('subject', ...label)
-const D = (label: string) => hexId('detail', label)
-const MISSING = 'f'.repeat(64)
+const R = (label: string) => testId('revenue', label)
+const S = (...label: string[]) => testId('subject', ...label)
+const D = (label: string) => testId('detail', label)
+const MISSING = charId('f')
 
 function locate(lineId: string, originId: string, page: number, box?: [number, number, number, number]) {
   const [x0, y0, x1, y1] = box ?? [null, null, null, null]
@@ -108,6 +109,8 @@ beforeEach(() => {
   root('2025-settlement', 2025, 'settlement', '一般会計', 70, [['1', '特別区税', 70]])
 })
 
+const pagesOf = (l: Location) => (l.format === 'pdf' ? [l.name.page, l.amount.page] : null)
+
 describe('歳入（list_revenues・get_revenue）', () => {
   test('自治体コード・年度・資料区分の順に、一般会計を先に、総額と出典つきで返す', async () => {
     const { revenues } = await listRevenues({ jurisdiction_code: '131091' })
@@ -150,13 +153,20 @@ describe('歳入の科目（list_revenue_subjects・get_revenue_subject）', () 
   test('款を印字の番号の順に返し、款の和が総額。印字の頁と冊を返す', async () => {
     const revenue = await getRevenue(RN(R('2026-initial')))
     const { subjects } = await listSubjects(revenue.name, { level: 'kan' })
-    expect(subjects.map((s) => [s.code, s.location.name.page, s.location.amount.page, s.origin_id])).toEqual([
-      ['1', 11, 11, 'o-initial'],
-      ['2', 12, 12, 'o-initial'],
-      ['10', 20, 20, 'o-initial'],
+    expect(subjects.map((s) => [s.code, pagesOf(s.location), s.origin_id])).toEqual([
+      ['1', [11, 11], 'o-initial'],
+      ['2', [12, 12], 'o-initial'],
+      ['10', [20, 20], 'o-initial'],
     ])
     expect(subjects.reduce((s, k) => s + k.amount_yen, 0)).toBe(revenue.total_yen)
     expect(subjects.every((s) => s.parent_subject === null && s.name.startsWith(`${revenue.name}/subjects/`))).toBe(true)
+  })
+
+  test('CSV から読んだ行は、位置に CSV の行番号を返す', async () => {
+    const csv = root('csv', 2024, 'settlement', '一般会計', 5, [['01', '市税', 5]], '132047')
+    sqlite.query('UPDATE revenue_location SET source_page = NULL, amount_source_page = NULL, source_line = 2 WHERE line_id = ?').run(S('csv', '01'))
+    const { subjects } = await listSubjects(RN(csv, '132047'), { level: 'kan' })
+    expect(subjects.map((s) => s.location)).toEqual([{ format: 'csv', name: { line: 2 }, amount: { line: null } }])
   })
 
   test('区分は款の名前で辞書を引き、辞書に無い款は null。項・目も所属する款の区分を持つ', async () => {
@@ -270,13 +280,13 @@ describe('歳入の科目・内訳の深い段（get_revenue_subject・list_reve
   test('内訳を、科目・親の内訳の name と印字の頁つきで返し、科目の経路は写さない。無い ID は 404、形の違う ID は 400', async () => {
     const d3 = await getDetail(DN(REV(), D3))
     for (const key of ['revenue_id', 'subject_id', 'detail_id', 'parent_detail_id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'kan', 'kou', 'moku']) expect(d3).not.toHaveProperty(key)
-    expect([d3.depth, d3.parent_detail, d3.subject, d3.amount_yen, d3.is_leaf, d3.location.name.page, d3.origin_id]).toEqual([
+    expect([d3.depth, d3.parent_detail, d3.subject, d3.amount_yen, d3.is_leaf, pagesOf(d3.location), d3.origin_id]).toEqual([
       2,
       DN(REV(), D1),
       SN(REV(), MOKU),
       20,
       true,
-      42,
+      [42, 42],
       'o-settlement',
     ])
     expect((await request(`/v1/${DN(REV(), MISSING)}`)).status).toBe(404)

@@ -1,6 +1,6 @@
-{% macro fiscal_csv_layout_relations(layout) %}
+{% macro fiscal_csv_layout_relations(layout, direction) %}
     {% set found = [] %}
-    {% for item in fiscal_csv_relations() %}
+    {% for item in fiscal_csv_relations() if item['direction'] == direction %}
         {% set relation = ingestion_table(item['relation']) %}
         {% if execute %}
             {% set names = adapter.get_columns_in_relation(relation) | map(attribute='name') | list %}

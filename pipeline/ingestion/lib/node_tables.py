@@ -17,7 +17,7 @@ import duckdb
 
 from shared.amount import is_fiscal_year_notation, number, parse_amount
 from ingestion.lib.parquet import write_parquet
-from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS
+from ingestion.lib.table_columns import AMOUNT_COLUMNS, NODE_COLUMNS, node_columns, node_rows
 
 MIGRATION_NOTE = ('旧変換器は未読・所属未確認を数えていない。件数は移行時に検出できた原文の未読と親の未解決を数え、'
                   '0の根拠は段階を解決できる印字金額の親子について全段の子の和の一致である。原典の未抽出箇所が無いことの証明ではない。')
@@ -445,14 +445,13 @@ def migrate_rows(rows: list[dict], metadata: dict) -> NodeTables:
                     printed = _department(row.get(prefix + '所属'))
                     departments[key] = printed or carried.get((prefix, parent))
                     carried[(prefix, parent)] = departments[key]
-                if departments[key] and name is not None:
-                    name = f'{name}【{departments[key]}】'
             depth = 1 if parent is None or seen[parent]['axis_header'] != axis else seen[parent]['depth'] + 1
             level = path[-1] if len(path) > 1 else None
             if path[-1].isdigit():
                 level = None
             node = {'node_key': key, 'parent_node_key': parent, 'axis_header': axis,
-                    'depth': depth, 'level_header': level, 'code_text': code, 'name_text': name, **pos}
+                    'depth': depth, 'level_header': level, 'code_text': code, 'name_text': name, **pos,
+                    'department_text': departments.get(key)}
             if key in seen:
                 if any(seen[key][field] != node[field] for field in ('code_text', 'name_text')):
                     issues.append(f'反復した項目の名称・番号が一致しない: {key}')
@@ -565,7 +564,7 @@ def write_tables(directory: Path, table_id: str, tables: NodeTables, document_ki
                          f'unread={tables.unread_amount_count}; unresolved={tables.unresolved_parent_count}; '
                          f'{check["counts"]}; {check["issues"]}')
     paths = {kind: directory / f'{table_id}-{kind}.parquet' for kind in ('nodes', 'amounts')}
-    write_parquet(paths['nodes'], tables.nodes, columns=NODE_COLUMNS)
+    write_parquet(paths['nodes'], node_rows(tables.nodes), columns=node_columns(tables.nodes))
     try:
         write_parquet(paths['amounts'], tables.amounts, columns=AMOUNT_COLUMNS)
     except BaseException:

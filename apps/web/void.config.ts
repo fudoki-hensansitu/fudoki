@@ -1,7 +1,6 @@
 import { defineConfig } from 'void/config'
 import { SW_REGISTER } from './pwa'
 import { THEME_SCRIPT } from './nav/theme'
-import { HOME_REDIRECT_SCRIPT } from './home/redirect'
 import { API_RELAY_PATH } from './server/api-origin'
 
 const preview = process.env.CLOUDFLARE_PREVIEW_BUILD === 'true'
@@ -39,7 +38,7 @@ export default defineConfig({
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
-      { name: 'apple-mobile-web-app-title', content: '風土記' },
+      { name: 'apple-mobile-web-app-title', content: '町の家計簿' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: '風土記（fudoki）' },
       { property: 'og:locale', content: 'ja_JP' },
@@ -55,7 +54,7 @@ export default defineConfig({
       { rel: 'manifest', href: '/manifest.webmanifest' },
       { rel: 'llms-txt', href: '/llms.txt' },
     ],
-    script: [{ innerHTML: HOME_REDIRECT_SCRIPT }, { innerHTML: THEME_SCRIPT }, { innerHTML: SW_REGISTER }],
+    script: [{ innerHTML: THEME_SCRIPT }, { innerHTML: SW_REGISTER }],
   },
   worker: {
     compatibility_date: '2026-08-23',

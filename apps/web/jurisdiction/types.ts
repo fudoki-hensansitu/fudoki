@@ -41,13 +41,22 @@ export interface Drill {
 
 export type FlowDepth = 'kou' | 'moku' | 'setsu'
 
+export interface RevenueDrill extends Drill {
+  kan: Line & { category: RevenueCategory | null }
+}
+
+export interface RevenueFlow {
+  total: number
+  drills: RevenueDrill[]
+}
+
 export interface PageFlow {
   year: number
   phase: 'initial' | 'settlement'
   account: string
   drills: Drill[]
   loose: Moku[]
-  revenue?: Drill[]
+  revenue: RevenueFlow | null
 }
 
 export interface Project extends Line {
@@ -120,7 +129,6 @@ export interface PageData {
   headline?: Headline
   vision?: Vision | null
   finance?: LocalFinance[]
-  revenue?: RevenueDoc[]
 }
 
 export type { RevenueCategory }
@@ -141,8 +149,8 @@ export interface Headline {
 export const appPageYears = (d: { settlementYears: number[]; budgetYears: number[] }) =>
   [...new Set([...d.settlementYears, ...d.budgetYears])].sort((a, b) => b - a).slice(0, 3)
 
-export type PageTab = 'questions' | 'overview' | 'projects' | 'money' | 'settled'
-export type YearTab = Exclude<PageTab, 'overview' | 'questions'>
+export type PageTab = 'overview' | 'projects' | 'money' | 'settled'
+export type YearTab = Exclude<PageTab, 'overview'>
 export const TAB_SLUGS = { projects: 'projects', money: 'budget', settled: 'settlement' } as const satisfies Record<YearTab, string>
 export const TAB_LABELS: Record<YearTab, string> = { projects: '事業', money: '予算', settled: '決算' }
 export const FINANCE_SLUG = 'finance'
@@ -181,7 +189,7 @@ export function formatShare(yen: number, base: number, missing?: boolean): strin
   const pct = (Math.max(0, yen) / base) * 100
   if (pct === 0) return '0%'
   if (pct < 0.1) return '<0.1%'
-  if (pct < 1) return `${pct.toFixed(1)}%`
+  if (pct < 0.95) return `${pct.toFixed(1)}%`
   return `${Math.round(pct)}%`
 }
 

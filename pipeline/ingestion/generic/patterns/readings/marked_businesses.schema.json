@@ -38,7 +38,7 @@
     "nonfinancial_breakdown": {
       "type": "boolean"
     },
-    "unexplained_section_detail": {
+    "section_detail": {
       "type": "boolean"
     },
     "remark_column": {

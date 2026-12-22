@@ -438,17 +438,7 @@
             "codeless_priced_moku": true,
             "unnumbered_titles": true
           }
-        },
-        "name_corrections": [
-          {
-            "id": "kaigo-p21-05-care",
-            "page": 21,
-            "code": "05",
-            "observed_name": "認知症地域支援・ケア向工事業費",
-            "corrected_name": "認知症地域支援・ケア向上事業費",
-            "reason": "物理21頁の説明。文字層が崩れた冊に共有の誤読修復（text_repairs の上事→工事）が掛かり、「向上事業」を「向工事業」にした。原典の描画で「認知症地域支援・ケア向上事業費」の印字を確かめた。"
-          }
-        ]
+        }
       },
       "expected_tables": [
         {

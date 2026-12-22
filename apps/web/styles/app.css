@@ -5,7 +5,7 @@
 @source "../nav";
 @source "../jurisdiction";
 @source "../home";
-@source "../landing";
+@source "../fiscal";
 @source "../pages";
 
 @layer base {
@@ -31,14 +31,9 @@
   .flow-node { animation: 0.5s ease-out both fudoki-flow-node; }
   .flow-svg:not([data-seen]) :is(.flow-ribbon, .flow-node) { animation-play-state: paused; }
   .flow-svg[data-still] :is(.flow-ribbon, .flow-node) { animation: none; }
-  .flow-svg[data-mirror] .flow-ribbon { animation-name: fudoki-flow-in-rev; }
-  .flow-svg[data-mirror] .flow-node { animation-name: fudoki-flow-node-rev; }
-  .flow-ribbon.flow-rev { animation-name: fudoki-flow-in-rev; }
 }
 @keyframes fudoki-flow-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fudoki-flow-node { from { opacity: 0; transform: translateX(-6px); } }
-@keyframes fudoki-flow-in-rev { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes fudoki-flow-node-rev { from { opacity: 0; transform: translateX(6px); } }
 
 @keyframes app-dot { 0%, 100% { opacity: .3; transform: translateY(0) } 50% { opacity: 1; transform: translateY(-3px) } }
 .app-dot { animation: app-dot 1s ease-in-out infinite }

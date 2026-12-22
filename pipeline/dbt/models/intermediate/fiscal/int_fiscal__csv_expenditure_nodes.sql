@@ -139,5 +139,5 @@ select case node_kind
     null::double as amount_source_x0, null::double as amount_source_y0,
     null::double as amount_source_x1, null::double as amount_source_y1,
     kan_name, kou_name,
-    null::bigint as amendment_yen
+    null::bigint as amendment_yen, null::varchar as department
 from linked
