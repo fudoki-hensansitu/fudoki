@@ -30,7 +30,7 @@ export const feed: QuestionFeed = {
         "value": "80%",
         "note": "予算のうち使われなかった割合（定期予防接種事業）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [定期予防接種事業](/tokyo/kiyose/projects/54cbe028dc8a2bfdf7fe9af4fdd19e41727e247973cd6b1281b04b92d355a306) 80%が使われず（当初予算 3.8億円 → 決算 7,850万円）\n- [小学校給食事業](/tokyo/kiyose/projects/3287859851b11397169f55f4fff63d228a9735ef7b1e11e32d3dc282af57307d) 55%が使われず（当初予算 4億円 → 決算 1.8億円）\n- [公共施設整備基金積立事業](/tokyo/kiyose/projects/e4c81fac3d09508d5e473c615db81a9cfb285c003d85c4bacc40a429e982afba) 43%が使われず（当初予算 3.5億円 → 決算 2億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [定期予防接種事業](/tokyo/kiyose/projects/6424d303-d3b5-54a9-83ea-0271cc3ba289) 80%が使われず（当初予算 3.8億円 → 決算 7,850万円）\n- [小学校給食事業](/tokyo/kiyose/projects/98ea708c-5ed7-5d0d-a593-e748bb35c44f) 55%が使われず（当初予算 4億円 → 決算 1.8億円）\n- [公共施設整備基金積立事業](/tokyo/kiyose/projects/3e71eb11-4917-5b88-b70f-43a6c9ffe4db) 43%が使われず（当初予算 3.5億円 → 決算 2億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -44,7 +44,7 @@ export const feed: QuestionFeed = {
         "value": "15件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**15件**載りました。金額の大きい順に6つです。\n\n- [緑地整備事業](/tokyo/kiyose/projects/1a201b237f5e839fd2540482efc1616c26c9106f0cdced6ce8810955a102626e) 8.8億円\n- [児童センター事業](/tokyo/kiyose/projects/5538976ca9137358721c6d768407f51f7382a433205598dfc4d9c89c98d0962f) 2.5億円\n- [10乳児等通園支援事業](/tokyo/kiyose/projects/e892964a9e1d862c5147a2326918f104295bd38dbd9ffbea4cedabbd6c241b39) 1.5億円\n- [42妊婦等健康診査事業](/tokyo/kiyose/projects/e014ed64d69c85e99ac8bbedb2e3637cfacad55df8acd588d0d9d343256f57b3) 5,239万円\n- [職員人件費](/tokyo/kiyose/projects/8b18cfe18580cf04600969ed557aea95b462e11c9bd42bae586e9ac5853e254a) 2,890万円\n- [女性活躍推進事業](/tokyo/kiyose/projects/1b41d4888769e5d23c0744b1ab87f20db4f79346796ff1596755100219c4b9d3) 1,520万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**15件**載りました。金額の大きい順に6つです。\n\n- [緑地整備事業](/tokyo/kiyose/projects/a16e8387-914c-5d46-ab28-be9e61540df1) 8.8億円\n- [児童センター事業](/tokyo/kiyose/projects/310cc3a0-0cfe-5e6c-8db2-b8c4818ec0a3) 2.5億円\n- [10乳児等通園支援事業](/tokyo/kiyose/projects/5411601a-8780-522b-b0d0-f8a00dce66f8) 1.5億円\n- [42妊婦等健康診査事業](/tokyo/kiyose/projects/eaf5200a-4370-5288-bf60-029be42f5ada) 5,239万円\n- [職員人件費](/tokyo/kiyose/projects/dcb6d052-96d9-530a-bfde-f8b1f3285714) 2,890万円\n- [女性活躍推進事業](/tokyo/kiyose/projects/67b4d3e1-a3cc-5c84-b554-c04fe83ee51c) 1,520万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "緑地整備事業では何をする？"
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "4,036万円",
         "note": "市民1人あたり 約530円"
       },
-      "answer": "R8年度の当初予算の選挙費は **4,036万円** です。市民1人あたりにすると**約530円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/kiyose/projects/3e590d215fb6928594134e5e0586f85fd84d0c843844fc2572798614ce9e482c) 2,950万円\n- [清瀬市議会議員選挙費](/tokyo/kiyose/projects/0fc8cc99b21778a957757b30f0230d54093799d617212de75938fc34da6f0998) 384万円\n- [選挙管理委員会事務局運営事業](/tokyo/kiyose/projects/5bc8b590401fb50e5c97e5509554349c5dd6141c660e89e91a68d5a52d245bcb) 362万円\n- [選挙管理委員会活動事業](/tokyo/kiyose/projects/87f46f1d81c82a23ea6424285d354c74aa289bec289970d362e75de514bf88ac) 320万円\n- [選挙啓発事業](/tokyo/kiyose/projects/de19e35b6e908668350b7870e6524bcd8d536a7aa73e5fd32d53a63a504086b6) 20万円",
+      "answer": "R8年度の当初予算の選挙費は **4,036万円** です。市民1人あたりにすると**約530円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/kiyose/projects/fe759893-641c-5fcd-9ea1-12700cc79283) 2,950万円\n- [清瀬市議会議員選挙費](/tokyo/kiyose/projects/2048c171-cbf8-5c62-86a0-926a9831e71a) 384万円\n- [選挙管理委員会事務局運営事業](/tokyo/kiyose/projects/e8812f5f-e8b5-5e01-9972-04c9087876fd) 362万円\n- [選挙管理委員会活動事業](/tokyo/kiyose/projects/04c636fc-3c30-52df-a598-195297ede635) 320万円\n- [選挙啓発事業](/tokyo/kiyose/projects/8ea087e3-1e1a-5eb1-9bd9-3e47dfb92731) 20万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

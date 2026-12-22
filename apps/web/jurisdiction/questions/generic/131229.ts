@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+97.6億円",
         "note": "小中合築校舎建設経費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小中合築校舎建設経費](/tokyo/katsushika/projects/1c9daf60971dbcb0b84de3d57be5a036af03ab155792a01c036cf9bb65560f5c) で、12.3億円 から **110億円** になりました。増えた額の大きい順に3つです。\n\n- [小中合築校舎建設経費](/tokyo/katsushika/projects/1c9daf60971dbcb0b84de3d57be5a036af03ab155792a01c036cf9bb65560f5c) 12.3億円 → 110億円（+97.6億円）\n- [私立児童福祉施設措置等経費](/tokyo/katsushika/projects/6c4960feefc2d6407d637f731472922f21e3e94c56dcaf4e53441f3de234a61f) 202億円 → 277億円（+75.2億円）\n- [財政管理経費](/tokyo/katsushika/projects/3adbf302bd750a069a6917a8a756cd4dd19a1cfa103fd3ca1969366da84d5e42) 38.6億円 → 72.4億円（+33.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小中合築校舎建設経費](/tokyo/katsushika/projects/ccb1cb18-882f-5200-b353-ecf0f7e5ad85) で、12.3億円 から **110億円** になりました。増えた額の大きい順に3つです。\n\n- [小中合築校舎建設経費](/tokyo/katsushika/projects/ccb1cb18-882f-5200-b353-ecf0f7e5ad85) 12.3億円 → 110億円（+97.6億円）\n- [私立児童福祉施設措置等経費](/tokyo/katsushika/projects/12e09aec-b1f7-5fb8-ba07-696a294f9aa0) 202億円 → 277億円（+75.2億円）\n- [財政管理経費](/tokyo/katsushika/projects/309fdac9-2d2b-5cd6-aaec-d2177f205309) 38.6億円 → 72.4億円（+33.8億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "3つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**3つ**載りました。\n\n- [図書館建設経費](/tokyo/katsushika/projects/b8f717cd1f5f19913f65a95af8a8e7e55fc12862038515e2a14c6a35403a492e) 9,510万円\n- [地域コミュニティ施設建設経費](/tokyo/katsushika/projects/e578a5a96f23bda3d723950d42866e298eccee2fa93e5a890916e282903bade7) 4,200万円\n- [子ども会育成会連合会助成経費](/tokyo/katsushika/projects/cc8295a502107befc1c1b86172066f9fb84a0e11fb5429ca7a0c30c3aa4a7bfe) 200万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**3つ**載りました。\n\n- [図書館建設経費](/tokyo/katsushika/projects/52f0424f-421d-5c1f-9b64-ff86ca884458) 9,510万円\n- [地域コミュニティ施設建設経費](/tokyo/katsushika/projects/1c1255ad-da20-51c1-afd9-00344a7c590d) 4,200万円\n- [子ども会育成会連合会助成経費](/tokyo/katsushika/projects/46e35fa2-26f8-5409-a96d-3ff561429d04) 200万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "1,440万円",
         "note": "区民1人あたり 約30円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1,440万円** です。区民1人あたりにすると**約30円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会委員報酬](/tokyo/katsushika/projects/d1756893c22843fddc14ef7541c64a4291eff5b41149e48ab90e9d00e02df163) 1,138万円\n- [選挙啓発経費](/tokyo/katsushika/projects/c54a24c7b2e00e5fa754c31f698832765d589767b06d8dd84daa9a7513165773) 222万円\n- [事務局運営経費](/tokyo/katsushika/projects/d31e9ccccb29c97c6b2f4c4724a5259a1ac9355d71453d8d8bb47f9aab4a617e) 80万円",
+      "answer": "R8年度の当初予算の選挙費は **1,440万円** です。区民1人あたりにすると**約30円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会委員報酬](/tokyo/katsushika/projects/eb0f08c2-66b4-5b32-86fb-445faf2bac3d) 1,138万円\n- [選挙啓発経費](/tokyo/katsushika/projects/bce3c377-0cc8-583e-8252-9cc7c95b2b5b) 222万円\n- [事務局運営経費](/tokyo/katsushika/projects/74ae3975-03c1-5e45-b421-a37756c09353) 80万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

@@ -28,7 +28,7 @@ export const feed: QuestionFeed = {
         "value": "3つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**3つ**載りました。\n\n- [町立保育園運営費](/tokyo/mizuho/projects/cf803a9b2491bc9de56c41a9a2d69efb93cf7b68d122e6525013a9b86e38293f) 4.8億円\n- [住宅対策費](/tokyo/mizuho/projects/c3109a896613f25b81242c6c3cf3f0906694f93849fd65063d2e536898a8ab71) 849万円\n- [町議会議員選挙費](/tokyo/mizuho/projects/c3f5e0f7d47e5463dd64976f7564904291e7f7ce2e148c15189238562ca4a65e) 62万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**3つ**載りました。\n\n- [町立保育園運営費](/tokyo/mizuho/projects/dcb2b5d9-a44d-5c36-9bcb-d02e34c35027) 4.8億円\n- [住宅対策費](/tokyo/mizuho/projects/28c38579-f80d-5316-8b0f-0be150414356) 849万円\n- [町議会議員選挙費](/tokyo/mizuho/projects/aeca4cba-9fcc-54e8-b9fb-b96d7f4f7bce) 62万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "町立保育園運営費では何をする？"
@@ -42,7 +42,7 @@ export const feed: QuestionFeed = {
         "value": "367万円",
         "note": "町民1人あたり 約110円"
       },
-      "answer": "R8年度の当初予算の選挙費は **367万円** です。町民1人あたりにすると**約110円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会費](/tokyo/mizuho/projects/0a1310807f22aff0ff245c5cc7194124eba00bc1dd57a8c825d1108bc1c43459) 189万円\n- [選挙啓発費](/tokyo/mizuho/projects/6bcb2ce29f5dca93b10e083d112377e098e549dffcbe9cda3879e1d7892a1ec1) 116万円\n- [町議会議員選挙費](/tokyo/mizuho/projects/c3f5e0f7d47e5463dd64976f7564904291e7f7ce2e148c15189238562ca4a65e) 62万円",
+      "answer": "R8年度の当初予算の選挙費は **367万円** です。町民1人あたりにすると**約110円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会費](/tokyo/mizuho/projects/836132c0-8f84-5f8f-aefe-52c919563154) 189万円\n- [選挙啓発費](/tokyo/mizuho/projects/9c1ac2d3-380a-53f5-b3bb-333fb5928e11) 116万円\n- [町議会議員選挙費](/tokyo/mizuho/projects/aeca4cba-9fcc-54e8-b9fb-b96d7f4f7bce) 62万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

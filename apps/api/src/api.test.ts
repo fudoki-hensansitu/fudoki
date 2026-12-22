@@ -4,13 +4,13 @@ import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/valida
 import { tools as operations } from './app'
 import type { Db } from './shared/repository/db'
 import { SYNCED_TABLES } from './shared/repository/columns'
-import { insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { authedApp, insertDetail, insertOrigin, insertSubject, testAssemblyDb, testDb, uuidOf } from './testing'
 
 let db: Db
 let sqlite: Database
 const app = authedApp()
 
-const id = (prefix: string) => prefix.padEnd(64, '0')
+const id = (prefix: string) => uuidOf(prefix)
 const [K1, M1, M2, S1, OLD, K1I] = [id('a1'), id('b1'), id('b2'), id('c1'), id('d1'), id('a2')]
 const [E, EI, E19] = [id('e0'), id('e1'), id('e2')]
 

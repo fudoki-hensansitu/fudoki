@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+1.2億円",
         "note": "農業振興事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [農業振興事業費](/tokyo/ogasawara/projects/a6c9b15eafca745765bcb80564fce25e67bcdf2379352b5a8fad2e90ca1b4a87) で、2,098万円 から **1.4億円** になりました。増えた額の大きい順に3つです。\n\n- [農業振興事業費](/tokyo/ogasawara/projects/a6c9b15eafca745765bcb80564fce25e67bcdf2379352b5a8fad2e90ca1b4a87) 2,098万円 → 1.4億円（+1.2億円）\n- [塵芥処理事業費](/tokyo/ogasawara/projects/56b9ad1bed06124ffb446870be1decdde394817c7e71eff2e1cb2aac3d053c22) 2.9億円 → 3.9億円（+1.1億円）\n- [職員人件費](/tokyo/ogasawara/projects/c79cd13697a30e84615c999be9b194fa9afc42008797ef48a1d39a7d88688f4e) 5.3億円 → 6.3億円（+1億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [農業振興事業費](/tokyo/ogasawara/projects/62afb942-7d09-59eb-b200-95ac9f059f68) で、2,098万円 から **1.4億円** になりました。増えた額の大きい順に3つです。\n\n- [農業振興事業費](/tokyo/ogasawara/projects/62afb942-7d09-59eb-b200-95ac9f059f68) 2,098万円 → 1.4億円（+1.2億円）\n- [塵芥処理事業費](/tokyo/ogasawara/projects/12781aff-c5a8-5dc9-801c-5cce2896a5c3) 2.9億円 → 3.9億円（+1.1億円）\n- [職員人件費](/tokyo/ogasawara/projects/c3178bff-5e9e-555f-a67e-edef47e8fd9b) 5.3億円 → 6.3億円（+1億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "8つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**8つ**載りました。金額の大きい順に6つです。\n\n- [小笠原諸島振興開発事業費](/tokyo/ogasawara/projects/47c53c0815a688dd88e2412f1a01bdd2a84d0fb02f6d059ad4db00a34853fe75) 1.5億円\n- [診療所庁舎等管理費](/tokyo/ogasawara/projects/674ede0ea353d1fc26d9b10e2f96a17d2e7da1d82ef6c9b8f458fc59a8b88ea6) 5,800万円\n- [地球温暖化対策推進事業費](/tokyo/ogasawara/projects/6038c734d29f7d03f8615b0f1ecbd4b99f2106e1c45810b92b1a9d4a23f38c0b) 813万円\n- [村民交流促進事業費](/tokyo/ogasawara/projects/f5289438436325891322401813e8cd55b7da2e980fff20f5c83223296817a3ce) 740万円\n- [移住定住促進事業費](/tokyo/ogasawara/projects/26637a118aa8bc20b3c61f726a6ac6719213e7310d5a3a1fda721dd3f1a89bd5) 700万円\n- [減債基金積立金](/tokyo/ogasawara/projects/33ddbca7f6f33ce95c4e39cb9d1ca9be625678da36a046acc0bed057158b79f0) 575万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**8つ**載りました。金額の大きい順に6つです。\n\n- [小笠原諸島振興開発事業費](/tokyo/ogasawara/projects/13f9b883-e390-5a3c-a6c1-4135f8b5a809) 1.5億円\n- [診療所庁舎等管理費](/tokyo/ogasawara/projects/ac737d24-c824-5bf8-bc6a-7bdfea6a6971) 5,800万円\n- [地球温暖化対策推進事業費](/tokyo/ogasawara/projects/08fb0cd6-dadd-54df-aa11-0348cb1223e1) 813万円\n- [村民交流促進事業費](/tokyo/ogasawara/projects/b42954c9-966c-5521-8800-f17685d81fbf) 740万円\n- [移住定住促進事業費](/tokyo/ogasawara/projects/99901e78-ad93-5d5b-ba56-2d997b0800c8) 700万円\n- [減債基金積立金](/tokyo/ogasawara/projects/7101a2f6-7406-503f-95fd-6571468add39) 575万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "14万円",
         "note": "村民1人あたり 約60円"
       },
-      "answer": "R8年度の当初予算の選挙費は **14万円** です。村民1人あたりにすると**約60円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [委員報酬](/tokyo/ogasawara/projects/1a79aca9f28cfaaad8359a8f677e564571ba14a58d2c73031b0e168308c7c0aa) 8万円\n- [選挙管理委員会事務費](/tokyo/ogasawara/projects/fb168eed1bb4c0d65503830fe288ef22125ef6f474ba28a0450c0152457e0adf) 6万円",
+      "answer": "R8年度の当初予算の選挙費は **14万円** です。村民1人あたりにすると**約60円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [委員報酬](/tokyo/ogasawara/projects/fb46a84d-114a-5778-915b-846df7de718e) 8万円\n- [選挙管理委員会事務費](/tokyo/ogasawara/projects/b5f49250-f9cf-5ff1-8033-fa14bfd3deed) 6万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

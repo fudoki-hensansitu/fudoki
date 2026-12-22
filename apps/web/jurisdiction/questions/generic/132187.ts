@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+4.2億円",
         "note": "障害者サービス事業費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [障害者サービス事業費](/tokyo/fussa/projects/b23735bce084632097785acfe9865a4e38505a0eb6888debd23e05e054ce7db9) で、12.8億円 から **17億円** になりました。増えた額の大きい順に3つです。\n\n- [障害者サービス事業費](/tokyo/fussa/projects/b23735bce084632097785acfe9865a4e38505a0eb6888debd23e05e054ce7db9) 12.8億円 → 17億円（+4.2億円）\n- [災害対策費](/tokyo/fussa/projects/cfc61e37cc265f881ebb086f8ef6b1a78e4971f5d40745ea9dd0645421b8aa94) 4,214万円 → 4億円（+3.6億円）\n- [環境保全費](/tokyo/fussa/projects/8496721b87d65b56131ac0838199c512c52855a309fe638db2a3537b36c0ee5c) 4,638万円 → 3.9億円（+3.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [障害者サービス事業費](/tokyo/fussa/projects/d87ef5c5-a8b9-5fcd-a6ee-8c5e203a21e7) で、12.8億円 から **17億円** になりました。増えた額の大きい順に3つです。\n\n- [障害者サービス事業費](/tokyo/fussa/projects/d87ef5c5-a8b9-5fcd-a6ee-8c5e203a21e7) 12.8億円 → 17億円（+4.2億円）\n- [災害対策費](/tokyo/fussa/projects/ead0a8ed-0e25-5e0a-b664-6676755f9127) 4,214万円 → 4億円（+3.6億円）\n- [環境保全費](/tokyo/fussa/projects/37ceb9c8-0985-54d8-849f-0deed7c3fae9) 4,638万円 → 3.9億円（+3.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "1つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**1つ**載りました。\n\n- [公園整備費](/tokyo/fussa/projects/ca7036ad079b27d86ebc3991a517571f17667801c93db96b96c23ad46119ac70) 1,235万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**1つ**載りました。\n\n- [公園整備費](/tokyo/fussa/projects/19820042-7f27-5232-9a98-8f2ee8f0c8ae) 1,235万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "4,873万円",
         "note": "市民1人あたり 約860円"
       },
-      "answer": "R8年度の当初予算の選挙費は **4,873万円** です。市民1人あたりにすると**約860円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/fussa/projects/0edab00b679b090e5ba5d568f202bbdce9e6a6e401bae62d117bb030c537344c) 3,469万円\n- [選挙管理事務費](/tokyo/fussa/projects/ba29a8bb0d9e2e87f89c6a7d9aeab2755ebfd46d6124cc207a59935873d959c1) 584万円\n- [選挙管理委員会費](/tokyo/fussa/projects/dcdd6d7fb4a9a3cb84cab3a4fdf49a47bf3ba2b9145260106fa7e074cca09e6f) 538万円\n- [選挙費](/tokyo/fussa/projects/508652342a526c56d432017ba1fb47e811eb49140e80de615481faf80ade586e) 189万円\n- [常時啓発費](/tokyo/fussa/projects/5f52ac65940fd6f497bd665cc20e9ad69285fb1de2caf79d3d2581273c2dc5c3) 93万円",
+      "answer": "R8年度の当初予算の選挙費は **4,873万円** です。市民1人あたりにすると**約860円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/fussa/projects/3db68ea4-661e-5840-93db-ce67dcb48ce6) 3,469万円\n- [選挙管理事務費](/tokyo/fussa/projects/8cd8885b-95a5-5baa-87d8-a019cbeb6d67) 584万円\n- [選挙管理委員会費](/tokyo/fussa/projects/9f6005d8-dc91-52cb-bc2f-895b35a406a1) 538万円\n- [選挙費](/tokyo/fussa/projects/ba046e59-303f-5c56-b601-2a93fa77d18c) 189万円\n- [常時啓発費](/tokyo/fussa/projects/96a1e7a6-6015-57b8-9162-449c06d6d260) 93万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

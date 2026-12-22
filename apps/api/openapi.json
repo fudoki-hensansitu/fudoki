@@ -405,7 +405,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "歳出の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}）"
           },
           "fiscal_year": {
@@ -497,7 +497,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -581,7 +581,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -637,7 +637,7 @@
               "parent_subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の科目の name"
               }
             },
@@ -668,7 +668,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳出の科目の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -727,7 +727,7 @@
               "parent_subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の科目の name"
               }
             },
@@ -958,13 +958,13 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳出の内訳の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
               },
               "subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "内訳が載る科目の name"
               },
               "node_key": {
@@ -1078,13 +1078,13 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳出の内訳の name。歳出は親の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
               },
               "subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "内訳が載る科目の name"
               },
               "node_key": {
@@ -1161,7 +1161,7 @@
               "parent_detail": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の内訳の name"
               }
             },
@@ -1408,7 +1408,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "事業評価の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}）"
           },
           "fiscal_year": {
@@ -1481,7 +1481,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{64})\\/sheets\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/evaluations\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/sheets\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "評価シートの name。事業評価は親の name（jurisdictions/{jurisdiction_code}/evaluations/{evaluation_id}/sheets/{sheet_id}）"
           },
           "display_name": {
@@ -1615,7 +1615,7 @@
               "null"
             ],
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "印字の予算科目に当たった当初予算の目の name（風土記の判断）。当たらなければ null。"
           },
           "settlement_expenditure_subject": {
@@ -1624,7 +1624,7 @@
               "null"
             ],
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "印字の予算科目に当たった決算の目の name（風土記の判断）。当たらなければ null。"
           },
           "projects": {
@@ -1632,7 +1632,7 @@
             "items": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "事業の name（jurisdictions/{jurisdiction_code}/projects/{project_id}）"
             },
             "description": "結び付いた事業の name（get_project に渡す。風土記の判断）。無ければ空。"
@@ -1702,8 +1702,8 @@
         "properties": {
           "indicator_id": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "指標の ID（64桁の16進数）"
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "指標の ID（UUID）"
           },
           "display_name": {
             "type": [
@@ -1826,7 +1826,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "事業の name。自治体は jurisdictions/ の後ろ。ID は一度振ったら変えない（jurisdictions/{jurisdiction_code}/projects/{project_id}）"
           },
           "display_name": {
@@ -1843,7 +1843,7 @@
               "null"
             ],
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "予算書の入れ子の1つ上の事業。目の直下の事業は null。子の額は親の額に含まれる。"
           },
           "first_year": {
@@ -1944,7 +1944,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/years\\/(\\d{4})$",
                 "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
               },
               "display_name": {
@@ -1979,7 +1979,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/years\\/(\\d{4})$",
                 "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
               },
               "display_name": {
@@ -2010,7 +2010,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{64})\\/years\\/(\\d{4})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/projects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/years\\/(\\d{4})$",
                 "description": "事業の年度の name。事業は親の name、最後の段が年度（西暦）（jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}）"
               },
               "display_name": {
@@ -2038,13 +2038,13 @@
           "detail": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "歳出の内訳の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/details/{detail_id}）"
           },
           "subject": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "内訳が載る科目（目。目の無い項の下は項）の name（jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id}）"
           },
           "amount_yen": {
@@ -2100,7 +2100,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
             "description": "歳入の name。自治体は jurisdictions/ の後ろ（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}）"
           },
           "fiscal_year": {
@@ -2158,7 +2158,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -2233,7 +2233,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -2269,7 +2269,7 @@
               "parent_subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の科目の name"
               },
               "category": {
@@ -2311,7 +2311,7 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳入の科目の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}）"
               },
               "node_key": {
@@ -2350,7 +2350,7 @@
               "parent_subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の科目の name"
               },
               "category": {
@@ -2396,13 +2396,13 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳入の内訳の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}）"
               },
               "subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "内訳が載る科目の name"
               },
               "node_key": {
@@ -2478,13 +2478,13 @@
               "name": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "歳入の内訳の name。歳入は親の name（jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}）"
               },
               "subject": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "内訳が載る科目の name"
               },
               "node_key": {
@@ -2531,7 +2531,7 @@
               "parent_detail": {
                 "type": "string",
                 "maxLength": 300,
-                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+                "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
                 "description": "親の内訳の name"
               }
             },
@@ -3813,11 +3813,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳出の ID（UUID）"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）",
+            "description": "歳出の ID（UUID）",
             "name": "expenditure",
             "in": "path"
           }
@@ -3916,11 +3916,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳出の ID（UUID）"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）",
+            "description": "歳出の ID（UUID）",
             "name": "expenditure",
             "in": "path"
           },
@@ -3938,7 +3938,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この科目（name）の子だけを返す"
             },
             "required": false,
@@ -4086,22 +4086,22 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳出の ID（UUID）"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）",
+            "description": "歳出の ID（UUID）",
             "name": "expenditure",
             "in": "path"
           },
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "科目の ID（UUID）"
             },
             "required": true,
-            "description": "科目の ID（64桁の16進数）",
+            "description": "科目の ID（UUID）",
             "name": "subject",
             "in": "path"
           }
@@ -4200,11 +4200,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳出の ID（UUID）"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）",
+            "description": "歳出の ID（UUID）",
             "name": "expenditure",
             "in": "path"
           },
@@ -4212,7 +4212,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この科目（name）の下の内訳だけを返す"
             },
             "required": false,
@@ -4242,7 +4242,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/expenditures\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この内訳（name）の子だけを返す"
             },
             "required": false,
@@ -4390,22 +4390,22 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳出の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳出の ID（UUID）"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）",
+            "description": "歳出の ID（UUID）",
             "name": "expenditure",
             "in": "path"
           },
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "内訳の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "内訳の ID（UUID）"
             },
             "required": true,
-            "description": "内訳の ID（64桁の16進数）",
+            "description": "内訳の ID（UUID）",
             "name": "detail",
             "in": "path"
           }
@@ -4504,11 +4504,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "歳出の ID（64桁の16進数）。- ならすべての歳出"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "歳出の ID（UUID）。- ならすべての歳出"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）。- ならすべての歳出",
+            "description": "歳出の ID（UUID）。- ならすべての歳出",
             "name": "expenditure",
             "in": "path"
           }
@@ -4848,11 +4848,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "歳出の ID（64桁の16進数）。- ならすべての歳出"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "歳出の ID（UUID）。- ならすべての歳出"
             },
             "required": true,
-            "description": "歳出の ID（64桁の16進数）。- ならすべての歳出",
+            "description": "歳出の ID（UUID）。- ならすべての歳出",
             "name": "expenditure",
             "in": "path"
           }
@@ -5355,11 +5355,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業評価の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "事業評価の ID（UUID）"
             },
             "required": true,
-            "description": "事業評価の ID（64桁の16進数）",
+            "description": "事業評価の ID（UUID）",
             "name": "evaluation",
             "in": "path"
           }
@@ -5458,11 +5458,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業評価の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "事業評価の ID（UUID）"
             },
             "required": true,
-            "description": "事業評価の ID（64桁の16進数）",
+            "description": "事業評価の ID（UUID）",
             "name": "evaluation",
             "in": "path"
           },
@@ -5606,22 +5606,22 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業評価の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "事業評価の ID（UUID）"
             },
             "required": true,
-            "description": "事業評価の ID（64桁の16進数）",
+            "description": "事業評価の ID（UUID）",
             "name": "evaluation",
             "in": "path"
           },
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "評価シートの ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "評価シートの ID（UUID）"
             },
             "required": true,
-            "description": "評価シートの ID（64桁の16進数）",
+            "description": "評価シートの ID（UUID）",
             "name": "sheet",
             "in": "path"
           }
@@ -5720,11 +5720,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "事業評価の ID（UUID）。- ならすべての事業評価"
             },
             "required": true,
-            "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価",
+            "description": "事業評価の ID（UUID）。- ならすべての事業評価",
             "name": "evaluation",
             "in": "path"
           }
@@ -6062,11 +6062,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "事業評価の ID（UUID）。- ならすべての事業評価"
             },
             "required": true,
-            "description": "事業評価の ID（64桁の16進数）。- ならすべての事業評価",
+            "description": "事業評価の ID（UUID）。- ならすべての事業評価",
             "name": "evaluation",
             "in": "path"
           }
@@ -6521,11 +6521,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "事業の ID（UUID）"
             },
             "required": true,
-            "description": "事業の ID（64桁の16進数）",
+            "description": "事業の ID（UUID）",
             "name": "project",
             "in": "path"
           }
@@ -6624,11 +6624,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "事業の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "事業の ID（UUID）"
             },
             "required": true,
-            "description": "事業の ID（64桁の16進数）",
+            "description": "事業の ID（UUID）",
             "name": "project",
             "in": "path"
           },
@@ -6772,11 +6772,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "事業の ID（64桁の16進数）。- ならすべての事業"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "事業の ID（UUID）。- ならすべての事業"
             },
             "required": true,
-            "description": "事業の ID（64桁の16進数）。- ならすべての事業",
+            "description": "事業の ID（UUID）。- ならすべての事業",
             "name": "project",
             "in": "path"
           }
@@ -7297,11 +7297,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳入の ID（UUID）"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）",
+            "description": "歳入の ID（UUID）",
             "name": "revenue",
             "in": "path"
           }
@@ -7400,11 +7400,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳入の ID（UUID）"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）",
+            "description": "歳入の ID（UUID）",
             "name": "revenue",
             "in": "path"
           },
@@ -7422,7 +7422,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この科目（name）の子だけを返す"
             },
             "required": false,
@@ -7570,22 +7570,22 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳入の ID（UUID）"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）",
+            "description": "歳入の ID（UUID）",
             "name": "revenue",
             "in": "path"
           },
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "科目の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "科目の ID（UUID）"
             },
             "required": true,
-            "description": "科目の ID（64桁の16進数）",
+            "description": "科目の ID（UUID）",
             "name": "subject",
             "in": "path"
           }
@@ -7684,11 +7684,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳入の ID（UUID）"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）",
+            "description": "歳入の ID（UUID）",
             "name": "revenue",
             "in": "path"
           },
@@ -7696,7 +7696,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/subjects\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/subjects\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この科目（name）の下の内訳だけを返す"
             },
             "required": false,
@@ -7716,7 +7716,7 @@
             "schema": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{64})\\/details\\/([0-9a-f]{64})$",
+              "pattern": "^jurisdictions\\/(\\d{6})\\/revenues\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/details\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
               "description": "この内訳（name）の子だけを返す"
             },
             "required": false,
@@ -7864,22 +7864,22 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "歳入の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "歳入の ID（UUID）"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）",
+            "description": "歳入の ID（UUID）",
             "name": "revenue",
             "in": "path"
           },
           {
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$",
-              "description": "内訳の ID（64桁の16進数）"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "内訳の ID（UUID）"
             },
             "required": true,
-            "description": "内訳の ID（64桁の16進数）",
+            "description": "内訳の ID（UUID）",
             "name": "detail",
             "in": "path"
           }
@@ -7978,11 +7978,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "歳入の ID（64桁の16進数）。- ならすべての歳入"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "歳入の ID（UUID）。- ならすべての歳入"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）。- ならすべての歳入",
+            "description": "歳入の ID（UUID）。- ならすべての歳入",
             "name": "revenue",
             "in": "path"
           }
@@ -8346,11 +8346,11 @@
           {
             "schema": {
               "type": "string",
-              "pattern": "^(?:[0-9a-f]{64}|-)$",
-              "description": "歳入の ID（64桁の16進数）。- ならすべての歳入"
+              "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|-)$",
+              "description": "歳入の ID（UUID）。- ならすべての歳入"
             },
             "required": true,
-            "description": "歳入の ID（64桁の16進数）。- ならすべての歳入",
+            "description": "歳入の ID（UUID）。- ならすべての歳入",
             "name": "revenue",
             "in": "path"
           }

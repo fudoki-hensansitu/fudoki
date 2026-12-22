@@ -28,7 +28,7 @@ export const feed: QuestionFeed = {
         "value": "741件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**741件**載りました。金額の大きい順に6つです。\n\n- [生活保護法に基づく援護(福祉部)](/tokyo/ota/projects/fecee2df84946222e8b3636c3240b0835671e6ab52d316b0704860792a22d61b) 339億円\n- [保育園入所者運営費等(こども未来部)](/tokyo/ota/projects/baf37425fc22817bf85251914a000894f5df355cdecd8549b06ecdbce63c1cad) 275億円\n- [障害者自立支援給付費(福祉部)](/tokyo/ota/projects/469cbcfd9794a2f4e79ec465b63d256b0c1f463eb16cffcc7e680338ea2aad09) 160億円\n- [校舎の改築・改修及び屋内運動場等の整備(教育総](/tokyo/ota/projects/f76488c85bb1ad024ce8979d4fd87ef56a273f7f78fa83603cc8447ac52432ee) 131億円\n- [児童手当給付金(こども未来部)](/tokyo/ota/projects/323b32449c1f5692fd5570eff204e3d8634eed6aa8fd40e6b80b2892aa1a8a49) 129億円\n- [職員人件費(総務部,こども未来部)](/tokyo/ota/projects/50daf4ea2dfbc3ec3a7b2308a9c8620ed2049b23181859d157cd1cacd4f61083) 108億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**741件**載りました。金額の大きい順に6つです。\n\n- [生活保護法に基づく援護(福祉部)](/tokyo/ota/projects/0ca6d9a8-0525-50ed-ae3f-36978cd3702f) 339億円\n- [保育園入所者運営費等(こども未来部)](/tokyo/ota/projects/992e9119-acce-5dfb-9470-51133e6bd86a) 275億円\n- [障害者自立支援給付費(福祉部)](/tokyo/ota/projects/326dfae0-23e4-5ee3-aa5f-a1c3d945f7b5) 160億円\n- [校舎の改築・改修及び屋内運動場等の整備(教育総](/tokyo/ota/projects/a853d4c0-4670-5ded-a1b6-b34123aedc75) 131億円\n- [児童手当給付金(こども未来部)](/tokyo/ota/projects/0003363b-194d-5f19-bc19-6c76866047f3) 129億円\n- [職員人件費(総務部,こども未来部)](/tokyo/ota/projects/ee40babf-84fc-5b8e-81e4-053c8094b42b) 108億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "生活保護法に基づく援護(福祉部)では何をする？"
@@ -42,7 +42,7 @@ export const feed: QuestionFeed = {
         "value": "1.7億円",
         "note": "区民1人あたり 約230円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.7億円** です。区民1人あたりにすると**約230円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(総務部,選挙管理委員会事務局)](/tokyo/ota/projects/2a66fe1325a774124957f58726f21453ae6a4d25a78bf3f78f983d110718e714) 1.1億円\n- [大田区長・区議会議員選挙執行事務(選挙管理委員](/tokyo/ota/projects/3e09efd4bfa737fe154248dc9a7c38e4f8d6c6e67518bbce3f035db57813edbb) 3,013万円\n- [選挙管理委員会運営費(選挙管理委員会事務局)](/tokyo/ota/projects/700d6f3ba14516450a545a1ff61eac6d16c2d012c9c238774da9cf1b8d73922f) 1,424万円\n- [永久選挙人名簿調製事務(選挙管理委員会事務局)](/tokyo/ota/projects/411e12a421552e34446d53cbff62733ef2de7a22e6b269cbffe45a3978c0424f) 1,198万円\n- [啓発事務(選挙管理委員会事務局)](/tokyo/ota/projects/05fef63757f5afc27c4376b43b34dab6d0ac75f46d7ca758212082c49653de78) 275万円",
+      "answer": "R8年度の当初予算の選挙費は **1.7億円** です。区民1人あたりにすると**約230円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(総務部,選挙管理委員会事務局)](/tokyo/ota/projects/9ed396b8-e33f-53d8-b9d6-2622cefa3960) 1.1億円\n- [大田区長・区議会議員選挙執行事務(選挙管理委員](/tokyo/ota/projects/0544f8ef-f8f8-5f30-9255-5e8229b81ac2) 3,013万円\n- [選挙管理委員会運営費(選挙管理委員会事務局)](/tokyo/ota/projects/6c0370ed-af2e-5f98-86b9-97f9adc5f58c) 1,424万円\n- [永久選挙人名簿調製事務(選挙管理委員会事務局)](/tokyo/ota/projects/37d0852a-3d7c-5ded-8bf2-0ca2d2ee98ed) 1,198万円\n- [啓発事務(選挙管理委員会事務局)](/tokyo/ota/projects/8c33dd61-9083-54d9-ae9a-218621a6c872) 275万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

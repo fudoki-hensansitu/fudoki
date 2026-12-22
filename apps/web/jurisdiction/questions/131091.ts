@@ -88,7 +88,7 @@ export const feed: QuestionFeed = {
         "value": "93.5億円",
         "note": "R5〜R8 の当初予算に載った分"
       },
-      "answer": "[庁舎計画費](/tokyo/shinagawa/projects/5a59fb3227b035768b5c76e92c33dc522d83a957eeda3e59bfa8a033a1401442)として、R5年度から R8年度の当初予算に載った額を足すと **93.5億円** です。いちばん大きいのは R7年度の83.2億円で、そのうち整備工事等経費が72.1億円、実施設計経費が10.8億円でした。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 1億円 | 5.9億円 | 83.2億円 | 3.4億円 |\n\nR8年度は3.4億円で、整備工事等経費（2.7億円）と移転の計画・オフィスの整備の委託です。これは予算書の庁舎計画費の額で、ほかの事業に入る費用や将来の分は含みません。",
+      "answer": "[庁舎計画費](/tokyo/shinagawa/projects/3c3436a7-99d8-5265-b175-715adf7d179e)として、R5年度から R8年度の当初予算に載った額を足すと **93.5億円** です。いちばん大きいのは R7年度の83.2億円で、そのうち整備工事等経費が72.1億円、実施設計経費が10.8億円でした。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 1億円 | 5.9億円 | 83.2億円 | 3.4億円 |\n\nR8年度は3.4億円で、整備工事等経費（2.7億円）と移転の計画・オフィスの整備の委託です。これは予算書の庁舎計画費の額で、ほかの事業に入る費用や将来の分は含みません。",
       "source": "R5〜R8 当初予算書（一般会計・庁舎計画費）",
       "follow": [
         "school",
@@ -104,7 +104,7 @@ export const feed: QuestionFeed = {
         "value": "287万円",
         "note": "定員1人あたり（私立保育園 108園）"
       },
-      "answer": "[私立保育園費](/tokyo/shinagawa/projects/edf4a08136171c07b27b5d9650812c8bc665583c1880afd547ff459dfb7f9b6a)は **224億円** で、区の事業でいちばん大きな額です。区内108園の定員7,806人で割ると、**1人あたり約287万円**になります。\n\n中身は園の運営費（186億円）がほとんどで、ほかに開設後の家賃の助成（13.2億円）、保育士の宿舎の借り上げの支援（10.8億円）、保育士のキャリアアップの補助（7.8億円）などです。",
+      "answer": "[私立保育園費](/tokyo/shinagawa/projects/6e1b2b8e-6a2f-5f2c-83c6-d74c5c212fab)は **224億円** で、区の事業でいちばん大きな額です。区内108園の定員7,806人で割ると、**1人あたり約287万円**になります。\n\n中身は園の運営費（186億円）がほとんどで、ほかに開設後の家賃の助成（13.2億円）、保育士の宿舎の借り上げの支援（10.8億円）、保育士のキャリアアップの補助（7.8億円）などです。",
       "source": "R8 当初予算書（一般会計・私立保育園費）",
       "follow": [
         "school",
@@ -119,7 +119,7 @@ export const feed: QuestionFeed = {
         "value": "2.3億円",
         "note": "区民1人あたり 約550円"
       },
-      "answer": "R8年度の[区長選挙執行費](/tokyo/shinagawa/projects/90705a1ebdc590b0416a94fe0ef9d0af946a656da7205831805763392c6e0b50)は **2.3億円** です。区民1人あたりにすると**約550円**です。\n\n中身は選挙を行う費用（2.2億円）と、担当する職員の給与（1,200万円）です。R8年度には区議会議員選挙の準備の費用（5,068万円）も載っています。",
+      "answer": "R8年度の[区長選挙執行費](/tokyo/shinagawa/projects/539d0c2c-7297-53a3-b64d-98f29e88289d)は **2.3億円** です。区民1人あたりにすると**約550円**です。\n\n中身は選挙を行う費用（2.2億円）と、担当する職員の給与（1,200万円）です。R8年度には区議会議員選挙の準備の費用（5,068万円）も載っています。",
       "source": "R8 当初予算書（一般会計・選挙費）",
       "follow": [
         "投票率はどのくらい？"
@@ -147,7 +147,7 @@ export const feed: QuestionFeed = {
         "value": "+34.4億円",
         "note": "学校施設建設費（R5 82.7億円 → R8 117億円）"
       },
-      "answer": "R5年度と R8年度の当初予算を比べて、増えた額がいちばん大きいのは[学校施設建設費](/tokyo/shinagawa/projects/5980adc95492d25569d9c29ff1019c2b2729161aaa60662babf2b3ada4443b39)（学校の建て替え）で、**82.7億円 から 117億円** になりました。次が[基金積立金](/tokyo/shinagawa/projects/e21db73b6ee1b4b40878a9f3978730e8a581b7ee905d2d380430a7a123cb3ada)（貯金への積み立て）の 7,731万円 → 33.4億円、[各種手当事業](/tokyo/shinagawa/projects/c3f5fac4a3e08fdeee1010d420af9c8490660346caa437f030edbceac799e07b)（児童手当など）の 63.8億円 → 95.7億円、[高齢者福祉施設運営費](/tokyo/shinagawa/projects/cfcaabc0042d93324cdc31114c7e0c852b926818f34ebb31ca037abd09d73fb5)の 17.9億円 → 45.2億円 です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 82.7億円 | 50.9億円 | 79.7億円 | 117億円 |\n\n学校施設建設費は年によって上下し、R6年度は50.9億円でした。建て替える学校の工事の進み具合で額が変わります。",
+      "answer": "R5年度と R8年度の当初予算を比べて、増えた額がいちばん大きいのは[学校施設建設費](/tokyo/shinagawa/projects/595fc72d-4df6-54de-8719-8480c260c38b)（学校の建て替え）で、**82.7億円 から 117億円** になりました。次が[基金積立金](/tokyo/shinagawa/projects/e2341b05-6d40-5df4-b616-a150176c4eda)（貯金への積み立て）の 7,731万円 → 33.4億円、[各種手当事業](/tokyo/shinagawa/projects/ed90ab4d-54ea-5eff-9fcd-4f6d1e265503)（児童手当など）の 63.8億円 → 95.7億円、[高齢者福祉施設運営費](/tokyo/shinagawa/projects/960349df-680b-54f1-bb37-a4250797b493)の 17.9億円 → 45.2億円 です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 82.7億円 | 50.9億円 | 79.7億円 | 117億円 |\n\n学校施設建設費は年によって上下し、R6年度は50.9億円でした。建て替える学校の工事の進み具合で額が変わります。",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "chosha",
@@ -176,7 +176,7 @@ export const feed: QuestionFeed = {
         "value": "6つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**6つ**載りました。[乳児等通園支援事業費](/tokyo/shinagawa/projects/10bbdd3cf3e10d3109b8e7b569d24f94c05650536b4c6a02f1e001417eaae94c)（9.4億円）、[子育て応援事業](/tokyo/shinagawa/projects/a379e4d60539e2f2c373df3550c8150e4070333e549da772dcbf799c29379c8e)（7.3億円）、[子ども・若者活動拠点経費](/tokyo/shinagawa/projects/47db93edf56fe52a4a66d579bc3d7100fb22477bbb572bd9cbb56d7b73fedc07)（6.8億円）の3つは子どもに関わる事業です。[子ども・若者活動拠点経費](/tokyo/shinagawa/projects/47db93edf56fe52a4a66d579bc3d7100fb22477bbb572bd9cbb56d7b73fedc07)には南品川児童センターの改築工事が入っています。\n\n- [乳児等通園支援事業費](/tokyo/shinagawa/projects/10bbdd3cf3e10d3109b8e7b569d24f94c05650536b4c6a02f1e001417eaae94c) 9.4億円\n- [子育て応援事業](/tokyo/shinagawa/projects/a379e4d60539e2f2c373df3550c8150e4070333e549da772dcbf799c29379c8e) 7.3億円\n- [子ども・若者活動拠点経費](/tokyo/shinagawa/projects/47db93edf56fe52a4a66d579bc3d7100fb22477bbb572bd9cbb56d7b73fedc07) 6.8億円\n- [区長選挙執行費](/tokyo/shinagawa/projects/90705a1ebdc590b0416a94fe0ef9d0af946a656da7205831805763392c6e0b50) 2.3億円\n- [区議会議員選挙執行費(準備経費)](/tokyo/shinagawa/projects/6f392cd22f282e0ad182680bcaeef9697bc518372192fe99bbbd81d2118135a5) 5,068万円\n- [区制80周年記念事業](/tokyo/shinagawa/projects/34febd67aa9c7fc859aaf8d20444557f89c46e56a10647bb437822eb6623b017) 1,022万円\n\n認証保育所費など5つは、R7年度の事業の名前が変わったものとみられるので、ここに入れていません。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**6つ**載りました。[乳児等通園支援事業費](/tokyo/shinagawa/projects/818fd749-0bb6-5c5b-a996-f7c076f819d0)（9.4億円）、[子育て応援事業](/tokyo/shinagawa/projects/8f8f52f4-396e-5a95-8105-8be01fb8e92a)（7.3億円）、[子ども・若者活動拠点経費](/tokyo/shinagawa/projects/5834195b-f167-5c1c-95af-57171b4cecff)（6.8億円）の3つは子どもに関わる事業です。[子ども・若者活動拠点経費](/tokyo/shinagawa/projects/5834195b-f167-5c1c-95af-57171b4cecff)には南品川児童センターの改築工事が入っています。\n\n- [乳児等通園支援事業費](/tokyo/shinagawa/projects/818fd749-0bb6-5c5b-a996-f7c076f819d0) 9.4億円\n- [子育て応援事業](/tokyo/shinagawa/projects/8f8f52f4-396e-5a95-8105-8be01fb8e92a) 7.3億円\n- [子ども・若者活動拠点経費](/tokyo/shinagawa/projects/5834195b-f167-5c1c-95af-57171b4cecff) 6.8億円\n- [区長選挙執行費](/tokyo/shinagawa/projects/539d0c2c-7297-53a3-b64d-98f29e88289d) 2.3億円\n- [区議会議員選挙執行費(準備経費)](/tokyo/shinagawa/projects/d90c5b99-9c13-5fbd-8ceb-8b2afca080e9) 5,068万円\n- [区制80周年記念事業](/tokyo/shinagawa/projects/9a303205-d98c-51cb-a2fb-ea1efee99ecf) 1,022万円\n\n認証保育所費など5つは、R7年度の事業の名前が変わったものとみられるので、ここに入れていません。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "school",
@@ -192,7 +192,7 @@ export const feed: QuestionFeed = {
         "value": "117億円",
         "note": "学校施設建設費（R5〜R8 で 330億円）"
       },
-      "answer": "[学校施設建設費](/tokyo/shinagawa/projects/5980adc95492d25569d9c29ff1019c2b2729161aaa60662babf2b3ada4443b39)はR8年度に **117億円** で、R5年度から R8年度の当初予算を足すと **330億円** です。R8年度の内訳は学校改築推進経費が111億円、改築に合わせた備品の整備が5.8億円です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 82.7億円 | 50.9億円 | 79.7億円 | 117億円 |",
+      "answer": "[学校施設建設費](/tokyo/shinagawa/projects/595fc72d-4df6-54de-8719-8480c260c38b)はR8年度に **117億円** で、R5年度から R8年度の当初予算を足すと **330億円** です。R8年度の内訳は学校改築推進経費が111億円、改築に合わせた備品の整備が5.8億円です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 82.7億円 | 50.9億円 | 79.7億円 | 117億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "kyushoku",
@@ -208,7 +208,7 @@ export const feed: QuestionFeed = {
         "value": "1.8倍",
         "note": "各種手当事業（R5 → R7 の当初予算）"
       },
-      "answer": "児童手当などの[各種手当事業](/tokyo/shinagawa/projects/c3f5fac4a3e08fdeee1010d420af9c8490660346caa437f030edbceac799e07b)は、R5年度の 63.8億円 から R7年度に **118億円** まで増え、R8年度は 95.7億円 です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 63.8億円 | 92.2億円 | 118億円 | 95.7億円 |\n\n国の制度で、2024年10月から児童手当の所得の制限がなくなり、高校生の年代まで広がりました。R8年度の内訳では児童手当給付金が83億円で、R7年度の104億円から少なくなっています。",
+      "answer": "児童手当などの[各種手当事業](/tokyo/shinagawa/projects/ed90ab4d-54ea-5eff-9fcd-4f6d1e265503)は、R5年度の 63.8億円 から R7年度に **118億円** まで増え、R8年度は 95.7億円 です。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 63.8億円 | 92.2億円 | 118億円 | 95.7億円 |\n\n国の制度で、2024年10月から児童手当の所得の制限がなくなり、高校生の年代まで広がりました。R8年度の内訳では児童手当給付金が83億円で、R7年度の104億円から少なくなっています。",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "hoiku",
@@ -223,7 +223,7 @@ export const feed: QuestionFeed = {
         "value": "50%",
         "note": "予算のうち使われなかった割合（耐震化の支援）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [都市防災まちづくり事業費](/tokyo/shinagawa/projects/3d3534eb97d6ed594fb32daf2b0ef07e2bdda5f5a5d7f255cec8d0e724be2738) 43%が使われず（R7 当初予算 41.1億円 → 決算 23.3億円）\n- [住宅・建築物耐震化支援事業](/tokyo/shinagawa/projects/71260ba1811a533a0812e3046bab82b424ae38d82ac27f345050eea948a7e28a) 50%が使われず（R7 当初予算 7.8億円 → 決算 4億円）\n- [排水施設建設事業](/tokyo/shinagawa/projects/80cb436dbea037ff3561e4cdef5e83c82cd40ddd6ddcdbfed952d2b1f8f9a86f) 27%が使われず（R7 当初予算 15.2億円 → 決算 11億円）\n\n[都市防災まちづくり事業費](/tokyo/shinagawa/projects/3d3534eb97d6ed594fb32daf2b0ef07e2bdda5f5a5d7f255cec8d0e724be2738)は 41.1億円 の予算に対して、使ったのは 23.3億円 でした。使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [都市防災まちづくり事業費](/tokyo/shinagawa/projects/cbf68b0d-0767-597d-a26a-7bca5a0f3808) 43%が使われず（R7 当初予算 41.1億円 → 決算 23.3億円）\n- [住宅・建築物耐震化支援事業](/tokyo/shinagawa/projects/e81b387d-fe03-5352-ad0c-09bcce492fb9) 50%が使われず（R7 当初予算 7.8億円 → 決算 4億円）\n- [排水施設建設事業](/tokyo/shinagawa/projects/56f0c6a5-c648-5fa8-ab0b-fe7e875b5b23) 27%が使われず（R7 当初予算 15.2億円 → 決算 11億円）\n\n[都市防災まちづくり事業費](/tokyo/shinagawa/projects/cbf68b0d-0767-597d-a26a-7bca5a0f3808)は 41.1億円 の予算に対して、使ったのは 23.3億円 でした。使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -239,7 +239,7 @@ export const feed: QuestionFeed = {
         "value": "0.6%",
         "note": "一般会計のうち防災・安全の分野（14.7億円）"
       },
-      "answer": "防災・安全の分野（消防・防犯・交通安全）は **14.7億円** で、一般会計の0.6%です。いちばん大きいのは[応急活動対策費](/tokyo/shinagawa/projects/caec1340ae2bcecb8217617285f3dbfbc85993acf979b83fcc6d554df3fc8bb9)（8億円）です。\n\nただ、燃えにくいまちにする[都市防災まちづくり事業費](/tokyo/shinagawa/projects/3d3534eb97d6ed594fb32daf2b0ef07e2bdda5f5a5d7f255cec8d0e724be2738)（26.4億円）は住まい・まちづくりに、建物の[住宅・建築物耐震化支援事業](/tokyo/shinagawa/projects/71260ba1811a533a0812e3046bab82b424ae38d82ac27f345050eea948a7e28a)（7.9億円）は産業・交通に入ります。消防は23区では東京都が受け持つため、区の予算にはほとんど載りません。",
+      "answer": "防災・安全の分野（消防・防犯・交通安全）は **14.7億円** で、一般会計の0.6%です。いちばん大きいのは[応急活動対策費](/tokyo/shinagawa/projects/730dc161-0dcd-56e0-b0d9-7955fdb7a468)（8億円）です。\n\nただ、燃えにくいまちにする[都市防災まちづくり事業費](/tokyo/shinagawa/projects/cbf68b0d-0767-597d-a26a-7bca5a0f3808)（26.4億円）は住まい・まちづくりに、建物の[住宅・建築物耐震化支援事業](/tokyo/shinagawa/projects/e81b387d-fe03-5352-ad0c-09bcce492fb9)（7.9億円）は産業・交通に入ります。消防は23区では東京都が受け持つため、区の予算にはほとんど載りません。",
       "source": "R8 当初予算書（一般会計）",
       "follow": [
         "f-bosai",
@@ -254,7 +254,7 @@ export const feed: QuestionFeed = {
         "value": "114億円",
         "note": "区民1人あたり 27,400円"
       },
-      "answer": "[生活保護経費](/tokyo/shinagawa/projects/82de4bb54baeef9a818548eeb252233fcca46f1afc5b79b2f66df5c928d6e1a0)は **114億円** で、区民1人あたり27,400円です。ほとんどが生活保護費（112億円）で、ほかに事務の費用や自立の支援があります。\n\nR7年度の当初予算は 115億円、決算で使ったのは 109億円 でした。",
+      "answer": "[生活保護経費](/tokyo/shinagawa/projects/0052feba-8373-51a9-bbc3-40ce66b46778)は **114億円** で、区民1人あたり27,400円です。ほとんどが生活保護費（112億円）で、ほかに事務の費用や自立の支援があります。\n\nR7年度の当初予算は 115億円、決算で使ったのは 109億円 でした。",
       "source": "R7・R8 当初予算書・R7 決算書（一般会計）",
       "follow": [
         "hoiku",
@@ -269,7 +269,7 @@ export const feed: QuestionFeed = {
         "value": "2.6倍",
         "note": "高齢者福祉施設運営費（R7 → R8）"
       },
-      "answer": "[高齢者福祉施設運営費](/tokyo/shinagawa/projects/cfcaabc0042d93324cdc31114c7e0c852b926818f34ebb31ca037abd09d73fb5)は R5〜R7年度は13億〜18億円ほどでしたが、R8年度は **45.2億円** になりました。内訳の荏原特別養護老人ホーム等大規模改修工事が9.5億円から35.6億円になっています。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 17.9億円 | 13.5億円 | 17.1億円 | 45.2億円 |",
+      "answer": "[高齢者福祉施設運営費](/tokyo/shinagawa/projects/960349df-680b-54f1-bb37-a4250797b493)は R5〜R7年度は13億〜18億円ほどでしたが、R8年度は **45.2億円** になりました。内訳の荏原特別養護老人ホーム等大規模改修工事が9.5億円から35.6億円になっています。\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 17.9億円 | 13.5億円 | 17.1億円 | 45.2億円 |",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "seiho",
@@ -284,7 +284,7 @@ export const feed: QuestionFeed = {
         "value": "37.1億円",
         "note": "R7年度より 3.3億円多く"
       },
-      "answer": "[給食運営費](/tokyo/shinagawa/projects/df757503b493d7f7f69435c173299182c9e79eb3d041d2c13684fa5d64a4257a)は **37.1億円** です。いちばん大きいのは給食の食材費（有機農産物等の活用の分を含む）の19億円で、R7年度の17.1億円から増えました。次が調理の業務の委託（15.3億円）です。",
+      "answer": "[給食運営費](/tokyo/shinagawa/projects/8f9c96c6-b1af-5a02-94a7-7f00801c4efc)は **37.1億円** です。いちばん大きいのは給食の食材費（有機農産物等の活用の分を含む）の19億円で、R7年度の17.1億円から増えました。次が調理の業務の委託（15.3億円）です。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "school",
@@ -299,7 +299,7 @@ export const feed: QuestionFeed = {
         "value": "+7.1億円",
         "note": "保健所管理運営費"
       },
-      "answer": "[保健所管理運営費](/tokyo/shinagawa/projects/91cf88626f2b9aceff533303f0d61a9c819c3e9b9f120d41b312aa4ce6a8ec74)が 8.4億円 から **15.4億円** になりました。内訳の荏原保健センター管理運営費が7.4億円から14.5億円になっています。",
+      "answer": "[保健所管理運営費](/tokyo/shinagawa/projects/46b79f1c-900e-5e67-a4c3-6eaa97b5e252)が 8.4億円 から **15.4億円** になりました。内訳の荏原保健センター管理運営費が7.4億円から14.5億円になっています。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "f-iryo",
@@ -314,7 +314,7 @@ export const feed: QuestionFeed = {
         "value": "86億円",
         "note": "大崎駅周辺地区再開発事業"
       },
-      "answer": "[市街地整備事業費](/tokyo/shinagawa/projects/32d81c5751ad21202e17602263a4b9a8d19b6527ea297dbbb6b26ba97a02a4d5)の内訳の大崎駅周辺地区再開発事業は **86億円**で、R7年度の115億円から少なくなりました。市街地整備事業費の86.8億円のほとんどがこの事業です。\n\n大井町・戸越公園・武蔵小山などの駅のまわりのまちづくりの費用も、同じ事業に少しずつ載っています。",
+      "answer": "[市街地整備事業費](/tokyo/shinagawa/projects/776ff052-f6a3-5258-b005-0d541a04f5e1)の内訳の大崎駅周辺地区再開発事業は **86億円**で、R7年度の115億円から少なくなりました。市街地整備事業費の86.8億円のほとんどがこの事業です。\n\n大井町・戸越公園・武蔵小山などの駅のまわりのまちづくりの費用も、同じ事業に少しずつ載っています。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "f-kurashi",
@@ -329,7 +329,7 @@ export const feed: QuestionFeed = {
         "value": "6.3億円",
         "note": "共通商品券普及促進事業（R7 3.6億円）"
       },
-      "answer": "[商店街活性化事業費](/tokyo/shinagawa/projects/ac851af6d6286cb2f9521ece6db81489c127f2aa9d5461571eaeb7c7fdb525a2)の内訳の共通商品券普及促進事業は **6.3億円**で、R7年度の3.6億円から増えました。商店街活性化事業費は全体で9.2億円です。",
+      "answer": "[商店街活性化事業費](/tokyo/shinagawa/projects/7bacd10c-df3c-5107-8b19-1808c6a20471)の内訳の共通商品券普及促進事業は **6.3億円**で、R7年度の3.6億円から増えました。商店街活性化事業費は全体で9.2億円です。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "f-sangyo",
@@ -344,7 +344,7 @@ export const feed: QuestionFeed = {
         "value": "22,400円",
         "note": "1年に区民1人あたり（環境の分野）"
       },
-      "answer": "環境の分野は **93.3億円**、区民1人あたり22,400円で、ほとんどがごみの収集と処理です。\n\n- [東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/2f6d71417bb9f0a8125ba929a00f57c05f6eb59293b81e23610e7f0e5ebff744) 21.8億円\n- [品川区清掃事務所職員給与費246人](/tokyo/shinagawa/projects/7a5504baf9bcc00167cc2be9593f7d59705d239dbe04303fd0cebee03420a22b) 19.6億円\n- [資源回収・中間処理事業](/tokyo/shinagawa/projects/a26e308a0ecae5ebd327a2e8ce207bbbd23e5de2e85f46596870fae9e62ee372) 17.8億円\n\nいちばん大きい[東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/2f6d71417bb9f0a8125ba929a00f57c05f6eb59293b81e23610e7f0e5ebff744)は、23区が共同で清掃工場を動かすために出す分担金です。",
+      "answer": "環境の分野は **93.3億円**、区民1人あたり22,400円で、ほとんどがごみの収集と処理です。\n\n- [東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/bb64cba1-dd40-5ce3-9e6f-4cfe7393c279) 21.8億円\n- [品川区清掃事務所職員給与費246人](/tokyo/shinagawa/projects/7309939a-02b1-5984-af73-8ca83c16988d) 19.6億円\n- [資源回収・中間処理事業](/tokyo/shinagawa/projects/e0a4031d-3883-55b8-8ba2-ae8a24c98c5f) 17.8億円\n\nいちばん大きい[東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/bb64cba1-dd40-5ce3-9e6f-4cfe7393c279)は、23区が共同で清掃工場を動かすために出す分担金です。",
       "source": "R8 当初予算書（一般会計）",
       "follow": [
         "f-kankyo",
@@ -359,7 +359,7 @@ export const feed: QuestionFeed = {
         "value": "2.4億円",
         "note": "しながわ水族館運営費（R7 2.8億円）"
       },
-      "answer": "[公園・児童遊園費](/tokyo/shinagawa/projects/741c9013c917ed67eb6f40236eebfd87355fc1e8a54aa843157a884ca915a908)の内訳のしながわ水族館運営費は **2.4億円**で、R7年度の2.8億円から少なくなりました。\n\n公園・児童遊園費は全体で51.1億円で、公園の整備（28.4億円）と維持管理（20.3億円）がほとんどです。",
+      "answer": "[公園・児童遊園費](/tokyo/shinagawa/projects/f0964a31-a881-5753-a8f0-27656c0a9a3c)の内訳のしながわ水族館運営費は **2.4億円**で、R7年度の2.8億円から少なくなりました。\n\n公園・児童遊園費は全体で51.1億円で、公園の整備（28.4億円）と維持管理（20.3億円）がほとんどです。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "f-bunka",
@@ -374,7 +374,7 @@ export const feed: QuestionFeed = {
         "value": "2.1倍",
         "note": "7.5億円 → 16億円"
       },
-      "answer": "[退職手当](/tokyo/shinagawa/projects/9b49caaa262b114da80a2522a2314a2432eb991bd45de51441b32f2500ca4635)が 7.5億円 から **16億円** になりました。予算書の事業名に載る人数が、R7年度の115人から141人に増えています。",
+      "answer": "[退職手当](/tokyo/shinagawa/projects/cbb269c6-baa1-5439-a223-d63a8948df52)が 7.5億円 から **16億円** になりました。予算書の事業名に載る人数が、R7年度の115人から141人に増えています。",
       "source": "R7・R8 当初予算書（一般会計）",
       "follow": [
         "chosha",
@@ -390,7 +390,7 @@ export const feed: QuestionFeed = {
         "value": "288,700円",
         "note": "1年に区民1人あたり（全体で 1,201億円）"
       },
-      "answer": "R8年度の福祉・子育ての予算は **1,201億円**、区民1人あたり**288,700円**です。R7年度の 1,143億円 から57.7億円増えました。事業は99あり、大きいのは次の3つです。\n\n- [私立保育園費108園定員7,806人](/tokyo/shinagawa/projects/edf4a08136171c07b27b5d9650812c8bc665583c1880afd547ff459dfb7f9b6a) 224億円\n- [生活保護経費](/tokyo/shinagawa/projects/82de4bb54baeef9a818548eeb252233fcca46f1afc5b79b2f66df5c928d6e1a0) 114億円\n- [各種手当事業](/tokyo/shinagawa/projects/c3f5fac4a3e08fdeee1010d420af9c8490660346caa437f030edbceac799e07b) 95.7億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 957億円 | 1,042億円 | 1,143億円 | 1,201億円 |",
+      "answer": "R8年度の福祉・子育ての予算は **1,201億円**、区民1人あたり**288,700円**です。R7年度の 1,143億円 から57.7億円増えました。事業は99あり、大きいのは次の3つです。\n\n- [私立保育園費108園定員7,806人](/tokyo/shinagawa/projects/6e1b2b8e-6a2f-5f2c-83c6-d74c5c212fab) 224億円\n- [生活保護経費](/tokyo/shinagawa/projects/0052feba-8373-51a9-bbc3-40ce66b46778) 114億円\n- [各種手当事業](/tokyo/shinagawa/projects/ed90ab4d-54ea-5eff-9fcd-4f6d1e265503) 95.7億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 957億円 | 1,042億円 | 1,143億円 | 1,201億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "hoiku",
@@ -407,7 +407,7 @@ export const feed: QuestionFeed = {
         "value": "75,300円",
         "note": "1年に区民1人あたり（全体で 313億円）"
       },
-      "answer": "R8年度の教育の予算は **313億円**、区民1人あたり**75,300円**です。R7年度の 270億円 から43.3億円増えました。事業は43あり、大きいのは次の3つです。\n\n- [学校施設建設費](/tokyo/shinagawa/projects/5980adc95492d25569d9c29ff1019c2b2729161aaa60662babf2b3ada4443b39) 117億円\n- [給食運営費](/tokyo/shinagawa/projects/df757503b493d7f7f69435c173299182c9e79eb3d041d2c13684fa5d64a4257a) 37.1億円\n- [教材教具等経費](/tokyo/shinagawa/projects/08292246b2a873035371464e927e096770da81b6a5a150e12b2fce82ee25bd8a) 27.1億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 235億円 | 220億円 | 270億円 | 313億円 |",
+      "answer": "R8年度の教育の予算は **313億円**、区民1人あたり**75,300円**です。R7年度の 270億円 から43.3億円増えました。事業は43あり、大きいのは次の3つです。\n\n- [学校施設建設費](/tokyo/shinagawa/projects/595fc72d-4df6-54de-8719-8480c260c38b) 117億円\n- [給食運営費](/tokyo/shinagawa/projects/8f9c96c6-b1af-5a02-94a7-7f00801c4efc) 37.1億円\n- [教材教具等経費](/tokyo/shinagawa/projects/7c554e41-e4ff-5201-9513-7224ce81c7da) 27.1億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 235億円 | 220億円 | 270億円 | 313億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "gakko",
@@ -424,7 +424,7 @@ export const feed: QuestionFeed = {
         "value": "57,700円",
         "note": "1年に区民1人あたり（全体で 240億円）"
       },
-      "answer": "R8年度の行政・議会の予算は **240億円**、区民1人あたり**57,700円**です。R7年度の 327億円 から87.6億円減りました。事業は86あり、大きいのは次の3つです。\n\n- [情報システム運営費](/tokyo/shinagawa/projects/38613b69855b036c3b1e21d0ca7be47a7f82312679602ca2f642dbb75be8cc28) 50.9億円\n- [基金積立金](/tokyo/shinagawa/projects/e21db73b6ee1b4b40878a9f3978730e8a581b7ee905d2d380430a7a123cb3ada) 33.4億円\n- [退職手当141人](/tokyo/shinagawa/projects/9b49caaa262b114da80a2522a2314a2432eb991bd45de51441b32f2500ca4635) 16億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 188億円 | 215億円 | 327億円 | 240億円 |",
+      "answer": "R8年度の行政・議会の予算は **240億円**、区民1人あたり**57,700円**です。R7年度の 327億円 から87.6億円減りました。事業は86あり、大きいのは次の3つです。\n\n- [情報システム運営費](/tokyo/shinagawa/projects/6c669ee0-8c0a-58c6-a531-8850068e13f0) 50.9億円\n- [基金積立金](/tokyo/shinagawa/projects/e2341b05-6d40-5df4-b616-a150176c4eda) 33.4億円\n- [退職手当141人](/tokyo/shinagawa/projects/cbb269c6-baa1-5439-a223-d63a8948df52) 16億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 188億円 | 215億円 | 327億円 | 240億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "chosha",
@@ -441,7 +441,7 @@ export const feed: QuestionFeed = {
         "value": "36,600円",
         "note": "1年に区民1人あたり（全体で 152億円）"
       },
-      "answer": "R8年度の住まい・まちづくりの予算は **152億円**、区民1人あたり**36,600円**です。R7年度の 188億円 から35.7億円減りました。事業は21あり、大きいのは次の3つです。\n\n- [市街地整備事業費](/tokyo/shinagawa/projects/32d81c5751ad21202e17602263a4b9a8d19b6527ea297dbbb6b26ba97a02a4d5) 86.8億円\n- [都市防災まちづくり事業費](/tokyo/shinagawa/projects/3d3534eb97d6ed594fb32daf2b0ef07e2bdda5f5a5d7f255cec8d0e724be2738) 26.4億円\n- [連続立体交差化事業](/tokyo/shinagawa/projects/b8acfa41f5619c5cc1c5968e8fa4d61a8d5d2170a17b1b8b7db635f98dc59043) 20.3億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 125億円 | 126億円 | 188億円 | 152億円 |",
+      "answer": "R8年度の住まい・まちづくりの予算は **152億円**、区民1人あたり**36,600円**です。R7年度の 188億円 から35.7億円減りました。事業は21あり、大きいのは次の3つです。\n\n- [市街地整備事業費](/tokyo/shinagawa/projects/776ff052-f6a3-5258-b005-0d541a04f5e1) 86.8億円\n- [都市防災まちづくり事業費](/tokyo/shinagawa/projects/cbf68b0d-0767-597d-a26a-7bca5a0f3808) 26.4億円\n- [連続立体交差化事業](/tokyo/shinagawa/projects/2219853f-7a33-5dec-997e-351c4d853352) 20.3億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 125億円 | 126億円 | 188億円 | 152億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "osaki",
@@ -457,7 +457,7 @@ export const feed: QuestionFeed = {
         "value": "24,300円",
         "note": "1年に区民1人あたり（全体で 101億円）"
       },
-      "answer": "R8年度の産業・交通の予算は **101億円**、区民1人あたり**24,300円**です。R7年度の 93.8億円 から7.4億円増えました。事業は34あり、大きいのは次の3つです。\n\n- [中小企業活性化事業費](/tokyo/shinagawa/projects/dc61ac92dab0d2ab42d82179b645666dc7b837225ba8f1c6ac538658f826efc0) 15.4億円\n- [道路維持費](/tokyo/shinagawa/projects/aeb53c2172b17ad080a4beb97f719a414d67dc8f944754791918fceefc59fb10) 15.3億円\n- [商店街活性化事業費](/tokyo/shinagawa/projects/ac851af6d6286cb2f9521ece6db81489c127f2aa9d5461571eaeb7c7fdb525a2) 9.2億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 100億円 | 98.3億円 | 93.8億円 | 101億円 |",
+      "answer": "R8年度の産業・交通の予算は **101億円**、区民1人あたり**24,300円**です。R7年度の 93.8億円 から7.4億円増えました。事業は34あり、大きいのは次の3つです。\n\n- [中小企業活性化事業費](/tokyo/shinagawa/projects/d75bf9ba-7a18-5f08-977c-b3cb8101415f) 15.4億円\n- [道路維持費](/tokyo/shinagawa/projects/4f7c80bd-6f75-5769-805a-ace9a65c32da) 15.3億円\n- [商店街活性化事業費](/tokyo/shinagawa/projects/7bacd10c-df3c-5107-8b19-1808c6a20471) 9.2億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 100億円 | 98.3億円 | 93.8億円 | 101億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "shohinken",
@@ -473,7 +473,7 @@ export const feed: QuestionFeed = {
         "value": "23,400円",
         "note": "1年に区民1人あたり（全体で 97.3億円）"
       },
-      "answer": "R8年度の健康・医療の予算は **97.3億円**、区民1人あたり**23,400円**です。R7年度の 88.4億円 から8.9億円増えました。事業は29あり、大きいのは次の3つです。\n\n- [予防接種費](/tokyo/shinagawa/projects/3548a85b0eb60e948b9e301f1f1a67a6f919082ba865eefcb25bc73f77a3a736) 21.2億円\n- [保健所管理運営費](/tokyo/shinagawa/projects/91cf88626f2b9aceff533303f0d61a9c819c3e9b9f120d41b312aa4ce6a8ec74) 15.4億円\n- [職員給与費](/tokyo/shinagawa/projects/55ff61d3d0ee4a35f223c96786eef087d2bf4487ac2fee1cd7f2aaa71214cd22) 11.1億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 89.6億円 | 81億円 | 88.4億円 | 97.3億円 |",
+      "answer": "R8年度の健康・医療の予算は **97.3億円**、区民1人あたり**23,400円**です。R7年度の 88.4億円 から8.9億円増えました。事業は29あり、大きいのは次の3つです。\n\n- [予防接種費](/tokyo/shinagawa/projects/58a8a977-4b09-544f-844e-37d9183c2308) 21.2億円\n- [保健所管理運営費](/tokyo/shinagawa/projects/46b79f1c-900e-5e67-a4c3-6eaa97b5e252) 15.4億円\n- [職員給与費](/tokyo/shinagawa/projects/66b3ad8d-2cb8-552c-b5a6-c83b44b73e27) 11.1億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 89.6億円 | 81億円 | 88.4億円 | 97.3億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "hokenjo",
@@ -489,7 +489,7 @@ export const feed: QuestionFeed = {
         "value": "22,400円",
         "note": "1年に区民1人あたり（全体で 93.3億円）"
       },
-      "answer": "R8年度の環境の予算は **93.3億円**、区民1人あたり**22,400円**です。R7年度の 80.8億円 から12.6億円増えました。事業は11あり、大きいのは次の3つです。\n\n- [東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/2f6d71417bb9f0a8125ba929a00f57c05f6eb59293b81e23610e7f0e5ebff744) 21.8億円\n- [品川区清掃事務所職員給与費246人](/tokyo/shinagawa/projects/7a5504baf9bcc00167cc2be9593f7d59705d239dbe04303fd0cebee03420a22b) 19.6億円\n- [資源回収・中間処理事業](/tokyo/shinagawa/projects/a26e308a0ecae5ebd327a2e8ce207bbbd23e5de2e85f46596870fae9e62ee372) 17.8億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 76.1億円 | 78.4億円 | 80.8億円 | 93.3億円 |",
+      "answer": "R8年度の環境の予算は **93.3億円**、区民1人あたり**22,400円**です。R7年度の 80.8億円 から12.6億円増えました。事業は11あり、大きいのは次の3つです。\n\n- [東京二十三区清掃一部事務組合分担金等](/tokyo/shinagawa/projects/bb64cba1-dd40-5ce3-9e6f-4cfe7393c279) 21.8億円\n- [品川区清掃事務所職員給与費246人](/tokyo/shinagawa/projects/7309939a-02b1-5984-af73-8ca83c16988d) 19.6億円\n- [資源回収・中間処理事業](/tokyo/shinagawa/projects/e0a4031d-3883-55b8-8ba2-ae8a24c98c5f) 17.8億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 76.1億円 | 78.4億円 | 80.8億円 | 93.3億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "gomi",
@@ -505,7 +505,7 @@ export const feed: QuestionFeed = {
         "value": "21,500円",
         "note": "1年に区民1人あたり（全体で 89.2億円）"
       },
-      "answer": "R8年度の文化・スポーツの予算は **89.2億円**、区民1人あたり**21,500円**です。R7年度の 70.5億円 から18.8億円増えました。事業は15あり、大きいのは次の3つです。\n\n- [公園・児童遊園費](/tokyo/shinagawa/projects/741c9013c917ed67eb6f40236eebfd87355fc1e8a54aa843157a884ca915a908) 51.1億円\n- [図書館運営費](/tokyo/shinagawa/projects/b221932d7b8d2e91c1d68690340d35c065d908c45625af391da48892d84854a9) 16.6億円\n- [地域スポーツ等推進経費](/tokyo/shinagawa/projects/502e8070560277430ca51e0de9fcc35691c0bb891fa8367c2c1b0692449a5c57) 7.5億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 66.2億円 | 68.1億円 | 70.5億円 | 89.2億円 |",
+      "answer": "R8年度の文化・スポーツの予算は **89.2億円**、区民1人あたり**21,500円**です。R7年度の 70.5億円 から18.8億円増えました。事業は15あり、大きいのは次の3つです。\n\n- [公園・児童遊園費](/tokyo/shinagawa/projects/f0964a31-a881-5753-a8f0-27656c0a9a3c) 51.1億円\n- [図書館運営費](/tokyo/shinagawa/projects/fcde9718-102c-52c7-a972-f18cd68eefb4) 16.6億円\n- [地域スポーツ等推進経費](/tokyo/shinagawa/projects/c4ffcd23-ee85-5ebc-b2b6-114a8b25019e) 7.5億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 66.2億円 | 68.1億円 | 70.5億円 | 89.2億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "suizokukan",
@@ -521,7 +521,7 @@ export const feed: QuestionFeed = {
         "value": "3,500円",
         "note": "1年に区民1人あたり（全体で 14.7億円）"
       },
-      "answer": "R8年度の防災・安全の予算は **14.7億円**、区民1人あたり**3,500円**です。R7年度の 13.4億円 から1.4億円増えました。事業は7あり、大きいのは次の3つです。\n\n- [応急活動対策費](/tokyo/shinagawa/projects/caec1340ae2bcecb8217617285f3dbfbc85993acf979b83fcc6d554df3fc8bb9) 8億円\n- [防災課職員給与費45人](/tokyo/shinagawa/projects/67a923336935585bfd8c1cbc06e0ddcd7411652fb7b7c26a90512e44c50ba02d) 3.6億円\n- [防災関係組織経費](/tokyo/shinagawa/projects/16b94b1ddb57b8c05d48e8c64a5f2cb4d3977b1a05c34ba5b5390ead2da1a30d) 2.9億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 11.6億円 | 17.6億円 | 13.4億円 | 14.7億円 |",
+      "answer": "R8年度の防災・安全の予算は **14.7億円**、区民1人あたり**3,500円**です。R7年度の 13.4億円 から1.4億円増えました。事業は7あり、大きいのは次の3つです。\n\n- [応急活動対策費](/tokyo/shinagawa/projects/730dc161-0dcd-56e0-b0d9-7955fdb7a468) 8億円\n- [防災課職員給与費45人](/tokyo/shinagawa/projects/178f4378-5200-5344-9ede-72df4eab9137) 3.6億円\n- [防災関係組織経費](/tokyo/shinagawa/projects/e87fd71b-553e-5329-86b1-cf9917bc22fc) 2.9億円\n\n当初予算の推移:\n\n| R5 | R6 | R7 | R8 |\n| ---: | ---: | ---: | ---: |\n| 11.6億円 | 17.6億円 | 13.4億円 | 14.7億円 |",
       "source": "R5〜R8 当初予算書（一般会計）",
       "follow": [
         "shobo",

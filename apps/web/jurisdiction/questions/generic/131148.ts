@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+63.6億円",
         "note": "財政調整基金積立金（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [財政調整基金積立金](/tokyo/nakano/projects/508966a67b85097305c6a97884b964b3fd25ca8221d895dbbbc2f3291f82f303) で、19億円 から **82.7億円** になりました。増えた額の大きい順に3つです。\n\n- [財政調整基金積立金](/tokyo/nakano/projects/508966a67b85097305c6a97884b964b3fd25ca8221d895dbbbc2f3291f82f303) 19億円 → 82.7億円（+63.6億円）\n- [中野駅周辺まちづくり](/tokyo/nakano/projects/d48a056896149e78a827e23407dff6300ce9c0ce200b8de0bf804345c02a4190) 128億円 → 184億円（+55.4億円）\n- [特定目的基金積立金](/tokyo/nakano/projects/65279bf6588ce62ca0d18244c5710addf7c80c40e2c288c050acdce8aa620271) 101億円 → 135億円（+34.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [財政調整基金積立金](/tokyo/nakano/projects/e31461a0-1229-55cb-9d65-edd0cf61bc24) で、19億円 から **82.7億円** になりました。増えた額の大きい順に3つです。\n\n- [財政調整基金積立金](/tokyo/nakano/projects/e31461a0-1229-55cb-9d65-edd0cf61bc24) 19億円 → 82.7億円（+63.6億円）\n- [中野駅周辺まちづくり](/tokyo/nakano/projects/fbf6ac05-8dfc-5187-bda1-ec95d1a7984f) 128億円 → 184億円（+55.4億円）\n- [特定目的基金積立金](/tokyo/nakano/projects/8f8b18ef-5350-5241-863b-e599a9c354d6) 101億円 → 135億円（+34.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "18件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**18件**載りました。金額の大きい順に6つです。\n\n- [育成活動推進](/tokyo/nakano/projects/d35bcc4862571782fa608814be4e2ff28b63247fb46edee8bbb8f7c70028b339) 27億円\n- [行政DX推進](/tokyo/nakano/projects/60c390f3d03a665b09bad022107c5d5d1c54a9acde5b47b740422f3f4535dd75) 17.4億円\n- [公園維持](/tokyo/nakano/projects/f7e5cce1ac159e38ca0996fa0a51a731a539fbde592d67faf254275d51bf3cfb) 12.7億円\n- [学務調整](/tokyo/nakano/projects/db6ceb6ab5584cc37072c8bf6276c43e1ac0047ff74f33d91589a30ade8b8137) 9.3億円\n- [自転車対策](/tokyo/nakano/projects/21b33d2f96c8b8eb31cc45a7bf76adb20620442d8a5cd1f6912f400a8c930b18) 6.7億円\n- [公園建設](/tokyo/nakano/projects/f7d5f9dc8da19953961e9b1c23088241e4ec23105113d0b99349bd1e85a4f0db) 6.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**18件**載りました。金額の大きい順に6つです。\n\n- [育成活動推進](/tokyo/nakano/projects/57d16053-aefe-5ced-945d-7a08366ee626) 27億円\n- [行政DX推進](/tokyo/nakano/projects/c2f5f3dc-3f05-53a3-a60d-f582824ae719) 17.4億円\n- [公園維持](/tokyo/nakano/projects/71d4d6c2-da5e-564e-993b-afbb98c51e8d) 12.7億円\n- [学務調整](/tokyo/nakano/projects/35ad9846-9748-569b-99e5-dc58b16444de) 9.3億円\n- [自転車対策](/tokyo/nakano/projects/017ae4dd-d6f5-5c1e-8838-97d27897d718) 6.7億円\n- [公園建設](/tokyo/nakano/projects/77361096-1618-52dc-bd7e-22a4d841801a) 6.1億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "3.3億円",
         "note": "区民1人あたり 約950円"
       },
-      "answer": "R8年度の当初予算の選挙費は **3.3億円** です。区民1人あたりにすると**約950円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙執行](/tokyo/nakano/projects/c1f2b56637ea43ae094ddf28c80e237d1d43095872cb3e53c2dbbf6b60af2b8a) 2.2億円\n- [選挙関係人件費等](/tokyo/nakano/projects/d89724b60e051a9a7465941a666078947d8e33bc81b2f78bcb424988c0480c93) 8,808万円\n- [選挙](/tokyo/nakano/projects/f43cdcbf754d9ac52e9f3a2e1394ca92d9842d903e0dd72510c702b4c4676dfe) 2,229万円",
+      "answer": "R8年度の当初予算の選挙費は **3.3億円** です。区民1人あたりにすると**約950円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙執行](/tokyo/nakano/projects/308f8d1b-c12d-5cbe-accb-c10dd7f3e36e) 2.2億円\n- [選挙関係人件費等](/tokyo/nakano/projects/993da78c-4302-5f5e-a5a2-07e65edf6538) 8,808万円\n- [選挙](/tokyo/nakano/projects/607df026-3bcc-5307-8ecd-bd81efb89c89) 2,229万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "72%",
         "note": "予算のうち使われなかった割合（障害者福祉センター管理運営事業）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [障害者福祉センター管理運営事業](/tokyo/musashino/projects/0f7c1011d52ba0ad0dc2bab90dbf5106ad0e23d4f58a54349f7934dac6743029) 72%が使われず（当初予算 7億円 → 決算 1.9億円）\n- [住宅対策事業](/tokyo/musashino/projects/e5b8a0b801f40a599acbd9a2f9046a84050d1c3b8f78e5cab6b8d235230267c0) 80%が使われず（当初予算 5.7億円 → 決算 1.1億円）\n- [庁舎の維持管理](/tokyo/musashino/projects/b0f75bfbf457c20331dc1fbd2c0cba44be39501477319fb06af5ef89980e10c7) 23%が使われず（当初予算 13.9億円 → 決算 10.7億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [障害者福祉センター管理運営事業](/tokyo/musashino/projects/882c6418-06a2-5daf-9225-28be4ab88886) 72%が使われず（当初予算 7億円 → 決算 1.9億円）\n- [住宅対策事業](/tokyo/musashino/projects/173089a2-9eea-5eef-9a63-3d503395b227) 80%が使われず（当初予算 5.7億円 → 決算 1.1億円）\n- [庁舎の維持管理](/tokyo/musashino/projects/8f569a40-26c6-5859-ba8c-998bf50787a9) 23%が使われず（当初予算 13.9億円 → 決算 10.7億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+34億円",
         "note": "小学校改築事業（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小学校改築事業](/tokyo/musashino/projects/c396e5eb8c3a70b23922b2c7e177649674d78c406e45d35af5689e490aa0d227) で、1.8億円 から **35.8億円** になりました。増えた額の大きい順に3つです。\n\n- [小学校改築事業](/tokyo/musashino/projects/c396e5eb8c3a70b23922b2c7e177649674d78c406e45d35af5689e490aa0d227) 1.8億円 → 35.8億円（+34億円）\n- [武蔵野市ふるさと応援寄附](/tokyo/musashino/projects/224937ea8b78737b158c6b2f0dbcdcaad7510a946847a70f7d46dca1600f2981) 4,511万円 → 31億円（+30.5億円）\n- [保育所等運営委託・給付事業](/tokyo/musashino/projects/a9eed9e3a0d959cfb17f581af23724b22a7e29b23d9bf1ea310fd48762d8e169) 68.5億円 → 83億円（+14.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [小学校改築事業](/tokyo/musashino/projects/a6cf7209-8203-588f-bb45-0aca7952db1c) で、1.8億円 から **35.8億円** になりました。増えた額の大きい順に3つです。\n\n- [小学校改築事業](/tokyo/musashino/projects/a6cf7209-8203-588f-bb45-0aca7952db1c) 1.8億円 → 35.8億円（+34億円）\n- [武蔵野市ふるさと応援寄附](/tokyo/musashino/projects/7c1ff03c-0f1c-58c4-9e11-ded257d1a517) 4,511万円 → 31億円（+30.5億円）\n- [保育所等運営委託・給付事業](/tokyo/musashino/projects/c33f327a-ad52-59cc-a7cc-c71db34d5a86) 68.5億円 → 83億円（+14.5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "4つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**4つ**載りました。\n\n- [旧赤星鉄馬邸・濵家住宅西洋館保存活用事業](/tokyo/musashino/projects/ae5af7a466e70084107305a318e644ec70d098bf5e71ad8c83420740bc647022) 6,672万円\n- [子どもの権利擁護事業](/tokyo/musashino/projects/68c9f343b873cc1d5cee904c0dfa57a0194d05bc40553aa10128f432d3f3aaf1) 3,436万円\n- [経済センサス](/tokyo/musashino/projects/74c45d31fbbcdfd5f9876b00d097006fba35007d164c0ea815315802e78dfed0) 1,351万円\n- [市議会議員選挙](/tokyo/musashino/projects/03760f295b93380c7a0678ed49845c55e2a5cfb8aae58c21f514cd2fbb810d0d) 854万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**4つ**載りました。\n\n- [旧赤星鉄馬邸・濵家住宅西洋館保存活用事業](/tokyo/musashino/projects/9718c917-11c7-574f-9d4e-91ea353b7e31) 6,672万円\n- [子どもの権利擁護事業](/tokyo/musashino/projects/cb0e7686-01f2-5c43-a3d5-1c3e5e5affe9) 3,436万円\n- [経済センサス](/tokyo/musashino/projects/7f888752-98e8-5fd7-9fd4-4d472acd34d3) 1,351万円\n- [市議会議員選挙](/tokyo/musashino/projects/24d5d3d9-6372-5d7d-bf68-c7ac1441be7d) 854万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "6,144万円",
         "note": "市民1人あたり 約420円"
       },
-      "answer": "R8年度の当初予算の選挙費は **6,144万円** です。市民1人あたりにすると**約420円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会の運営](/tokyo/musashino/projects/e6d433da7a65c6b686dc81d0675af4327b78fcf4bda5f295fa10f5ea7854c3b3) 5,151万円\n- [市議会議員選挙](/tokyo/musashino/projects/03760f295b93380c7a0678ed49845c55e2a5cfb8aae58c21f514cd2fbb810d0d) 854万円\n- [明るい選挙常時啓発事業](/tokyo/musashino/projects/6104e81d58ae195a5fe89eb467a519a33178c504366998307665dce0e0c87f00) 139万円",
+      "answer": "R8年度の当初予算の選挙費は **6,144万円** です。市民1人あたりにすると**約420円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会の運営](/tokyo/musashino/projects/d7d1daf2-8c88-5aeb-85a1-6cf5224423c2) 5,151万円\n- [市議会議員選挙](/tokyo/musashino/projects/24d5d3d9-6372-5d7d-bf68-c7ac1441be7d) 854万円\n- [明るい選挙常時啓発事業](/tokyo/musashino/projects/f3c2cbba-b70d-55ec-abe0-c76a0cf84559) 139万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

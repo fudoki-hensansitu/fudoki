@@ -417,7 +417,23 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             'invented_examples': invented_examples, 'elapsed': time.perf_counter() - started}
 
 
+def scanned_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
+    from ingestion.generic.convert import scope_pages
+    from ingestion.generic.patterns import building
+    from ingestion.generic.scan import read_pages
+    from ingestion.generic.workflow import effective_settings
+    with building(options.get('workflow')):
+        selected = scope_pages(source, options['account'], options.get('pages'))
+        settings = effective_settings(source, options, text_pdf=False)
+        printed, _, _ = read_pages(source, options, settings, selected)
+    chars = [char for page in printed for word in page.words
+             for char in chars_of(page.number, (word.x0, word.y0, word.x1, word.y1), word.text)]
+    return chars, {page.number: (page.width, page.height) for page in printed}, sorted(selected)
+
+
 def printed_chars(source: dict, options: dict, read_pages: list[int] | None = None) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:
+    if source.get('pdf_type') == 'scan':
+        return scanned_chars(source, options)
     from ingestion.generic import mixed
     from ingestion.generic.convert import observation_cache, scope_pages
     from ingestion.generic.observe import cropped, observe

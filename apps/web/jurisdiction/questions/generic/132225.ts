@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "39%",
         "note": "予算のうち使われなかった割合（小学校改修事業(教育総務課)）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [小学校改修事業(教育総務課)](/tokyo/higashikurume/projects/1bf3740befc5098c97e860928581d1054b13fe329d099373d2a8e964e4d6a674) 39%が使われず（当初予算 13.5億円 → 決算 8.2億円）\n- [下水道事業会計繰出金(財政課)](/tokyo/higashikurume/projects/0efa618deb8fea256b3614df7c9654c1cdb2b4576a8538a7794ce71933eaa930) 31%が使われず（当初予算 7.1億円 → 決算 5億円）\n- [中学校改修事業(教育総務課)](/tokyo/higashikurume/projects/678cc78f74b79714efa30e913c022cc2ecd4398233446bc77d9b18bed7565699) 94%が使われず（当初予算 1.1億円 → 決算 660万円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R7年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [小学校改修事業(教育総務課)](/tokyo/higashikurume/projects/4b843897-79ee-5188-a029-85b30371a5d9) 39%が使われず（当初予算 13.5億円 → 決算 8.2億円）\n- [下水道事業会計繰出金(財政課)](/tokyo/higashikurume/projects/e17cdf23-2196-5679-8857-c9ba423ca504) 31%が使われず（当初予算 7.1億円 → 決算 5億円）\n- [中学校改修事業(教育総務課)](/tokyo/higashikurume/projects/26491ae6-fdfe-5216-8a29-eabf7975c164) 94%が使われず（当初予算 1.1億円 → 決算 660万円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R7年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+7.4億円",
         "note": "児童手当支給事業(児童青少年課)（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [児童手当支給事業(児童青少年課)](/tokyo/higashikurume/projects/18532d6eb59c2f9f1ebc76e8e5c24cddb26f2b3497a0340bb231b51300478027) で、16億円 から **23.4億円** になりました。増えた額の大きい順に3つです。\n\n- [児童手当支給事業(児童青少年課)](/tokyo/higashikurume/projects/18532d6eb59c2f9f1ebc76e8e5c24cddb26f2b3497a0340bb231b51300478027) 16億円 → 23.4億円（+7.4億円）\n- [自立支援給付事業(障害福祉課)](/tokyo/higashikurume/projects/9e00ebbfb2a1ca7d3e2c7f9c7338b7b9bb5bf2d8ba5640d04d34aea69fba52a1) 36.2億円 → 43.3億円（+7.1億円）\n- [庁内業務系システム運用保守事務(行政経営課)](/tokyo/higashikurume/projects/48c69f6803f260de447640ef6c5857984bf3330075502c6fa32fb14cf39833bb) 3.3億円 → 7.6億円（+4.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [児童手当支給事業(児童青少年課)](/tokyo/higashikurume/projects/e866e97d-df73-5dd2-acf9-3f543532e0f5) で、16億円 から **23.4億円** になりました。増えた額の大きい順に3つです。\n\n- [児童手当支給事業(児童青少年課)](/tokyo/higashikurume/projects/e866e97d-df73-5dd2-acf9-3f543532e0f5) 16億円 → 23.4億円（+7.4億円）\n- [自立支援給付事業(障害福祉課)](/tokyo/higashikurume/projects/ee858cf6-8fc2-56f7-b922-98be88fbba57) 36.2億円 → 43.3億円（+7.1億円）\n- [庁内業務系システム運用保守事務(行政経営課)](/tokyo/higashikurume/projects/cc2352cc-5241-5606-afff-fb457d38aab5) 3.3億円 → 7.6億円（+4.3億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "87件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**87件**載りました。金額の大きい順に6つです。\n\n- [私立保育園運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/13d6b0072e4fad2b45ccbdeff474e4259942a07b2909161d0cc9baf5db490a04) 42.9億円\n- [生活保護事業(生活福祉課)](/tokyo/higashikurume/projects/f11440983217b41986b0f68b96ffe833f64c10da4263f347187c43faf7493010) 41億円\n- [地域型保育事業運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/c3cad8aba780286148d02b6a44d3602778f09e275714614792ec29c2c782ce88) 8億円\n- [認定こども園・幼稚園運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/8f6839e796b606efa942c1fc8baae062cf1cd1eb9cc01ca02dfc7945cb94aca2) 5.8億円\n- [多様な他者との関わりの機会の創出事業(保育幼稚園課](/tokyo/higashikurume/projects/cacdb671fcbf714b76acd6e8eb6703a12379fbb991de314cc535d6f03395b55b) 3.9億円\n- [公立保育園運営事業(保育幼稚園課)](/tokyo/higashikurume/projects/5827616a963b211f38f1f7a22e2ae1f718b2fa44a7877a108f4e25c1abeb0416) 3.3億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**87件**載りました。金額の大きい順に6つです。\n\n- [私立保育園運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/48c9b039-c3ab-50d9-acff-6382c1c2696e) 42.9億円\n- [生活保護事業(生活福祉課)](/tokyo/higashikurume/projects/aa64f4a6-8509-56c0-aa60-64f65b6e051f) 41億円\n- [地域型保育事業運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/fe860440-0b80-5911-a561-fcfa1ffd0380) 8億円\n- [認定こども園・幼稚園運営支援事業(保育幼稚園課)](/tokyo/higashikurume/projects/0f1a5bb8-ec62-5ae9-8ba9-2a2cab72e2ad) 5.8億円\n- [多様な他者との関わりの機会の創出事業(保育幼稚園課](/tokyo/higashikurume/projects/99bb4c31-8f0b-5a02-90e6-51a89b94f22a) 3.9億円\n- [公立保育園運営事業(保育幼稚園課)](/tokyo/higashikurume/projects/1177f216-396d-5a11-a24d-9701f9e25006) 3.3億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "4,724万円",
         "note": "市民1人あたり 約410円"
       },
-      "answer": "R8年度の当初予算の選挙費は **4,724万円** です。市民1人あたりにすると**約410円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(職員課)](/tokyo/higashikurume/projects/782467a20aaf9ba84114c3bc353759137fa6d523d62d2872d5399ac5ab1ceff1) 3,202万円\n- [東久留米市議会議員選挙執行事業](/tokyo/higashikurume/projects/1ebcf7ad955b01b3e42e4964d6eb90d4d9707599bbd691396fa840bcaff32b75) 684万円\n- [一般管理事務費(選挙管理委員会事務局)](/tokyo/higashikurume/projects/71eb80d2de1614c20ddb3de6c81d7515b4af4715727cf797b1f8844d00c3753b) 520万円\n- [選挙管理委員会運営事業(選挙管理委員会事務局)](/tokyo/higashikurume/projects/d0eb008c61ad785ac08b85a78537e31c4f3203898843f23594687dff4624a2dd) 289万円\n- [明るい選挙啓発事業(選挙管理委員会事務局)](/tokyo/higashikurume/projects/3363a177999b82dc75f05816b9ce2536701d1b323954c8fbfb6009d61f98d5a8) 29万円",
+      "answer": "R8年度の当初予算の選挙費は **4,724万円** です。市民1人あたりにすると**約410円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費(職員課)](/tokyo/higashikurume/projects/2830e7f7-c8e1-5907-84b7-3ff7b6898394) 3,202万円\n- [東久留米市議会議員選挙執行事業](/tokyo/higashikurume/projects/b3083903-3154-593a-89bd-7e557b697eb6) 684万円\n- [一般管理事務費(選挙管理委員会事務局)](/tokyo/higashikurume/projects/5075d453-ed89-5671-bcb6-93b5cfedee64) 520万円\n- [選挙管理委員会運営事業(選挙管理委員会事務局)](/tokyo/higashikurume/projects/8d07f77b-7c47-5ee3-8237-9bb3ddfc6294) 289万円\n- [明るい選挙啓発事業(選挙管理委員会事務局)](/tokyo/higashikurume/projects/a06db3cd-0a57-5f5b-a5cb-fdb734b1470e) 29万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

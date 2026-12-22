@@ -29,7 +29,7 @@ export const feed: QuestionFeed = {
         "value": "+24.2億円",
         "note": "スポーツハウス管理運営費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [スポーツハウス管理運営費](/tokyo/arakawa/projects/939a3aa828d275ffa81b067183305d2af5619fbd1f8fbc63b3999e5395a431e5) で、2.4億円 から **26.6億円** になりました。増えた額の大きい順に3つです。\n\n- [スポーツハウス管理運営費](/tokyo/arakawa/projects/939a3aa828d275ffa81b067183305d2af5619fbd1f8fbc63b3999e5395a431e5) 2.4億円 → 26.6億円（+24.2億円）\n- [児童手当等支給事業費](/tokyo/arakawa/projects/e8151311e3baad6ad8639e72186cc8f6b992b25288737033547e25824b95016e) 30.5億円 → 48億円（+17.5億円）\n- [公園新設改良費](/tokyo/arakawa/projects/78f5a4f10e03edd950c4b4ae60a7dbaf6c61e89e3e3a96f794972dad4789b522) 3.7億円 → 20.1億円（+16.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [スポーツハウス管理運営費](/tokyo/arakawa/projects/b40eb65b-0daf-5e8e-bc7e-f297485a0716) で、2.4億円 から **26.6億円** になりました。増えた額の大きい順に3つです。\n\n- [スポーツハウス管理運営費](/tokyo/arakawa/projects/b40eb65b-0daf-5e8e-bc7e-f297485a0716) 2.4億円 → 26.6億円（+24.2億円）\n- [児童手当等支給事業費](/tokyo/arakawa/projects/2530e228-8182-56d7-ab14-eef66b7d1235) 30.5億円 → 48億円（+17.5億円）\n- [公園新設改良費](/tokyo/arakawa/projects/f3eada3d-6419-5676-8e3b-5edb8751b028) 3.7億円 → 20.1億円（+16.4億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -43,7 +43,7 @@ export const feed: QuestionFeed = {
         "value": "26件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**26件**載りました。金額の大きい順に6つです。\n\n- [放課後子ども総合プラン等事業費](/tokyo/arakawa/projects/2d6f7c240cf6a65123fce068dca254a0deba631ad405f5df380839063bf13199) 14.6億円\n- [荒川遊園事業費](/tokyo/arakawa/projects/acd8e28c3e664d56a4f7983c4f006ea0901414f4cbbfd59b30164c0998916b8c) 9億円\n- [学童クラブ運営費](/tokyo/arakawa/projects/0c233a87ce676565605b15d456264fc4a1b5d12f654dfd73a4de1a575bd48099) 4.6億円\n- [学校安全対策費](/tokyo/arakawa/projects/db07080a47ca9ee46c0b97f8b7289744f03844f6e544dc513a7c0929351695e8) 2.6億円\n- [荒川遊園管理費](/tokyo/arakawa/projects/6a40f68a922496386e55fbc0f91cdb383a1297a138a8ee6bded4b6df96ca08ad) 2.3億円\n- [包括的・継続的マネジメント事業費](/tokyo/arakawa/projects/ee48e9008729d6671a6ff83e344b15945f3002aafffacbba913379d226e17bc6) 1.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**26件**載りました。金額の大きい順に6つです。\n\n- [放課後子ども総合プラン等事業費](/tokyo/arakawa/projects/d08d30ca-670f-535d-95ce-ffe6f907e856) 14.6億円\n- [荒川遊園事業費](/tokyo/arakawa/projects/5d16af21-9e39-5837-884d-dfc403df370e) 9億円\n- [学童クラブ運営費](/tokyo/arakawa/projects/a79130d5-c62c-59ab-891b-512fe4111e5e) 4.6億円\n- [学校安全対策費](/tokyo/arakawa/projects/81046fdc-d5c6-59ae-80d5-c253440a26a8) 2.6億円\n- [荒川遊園管理費](/tokyo/arakawa/projects/0c7d3985-969d-5f65-9e6a-f7dd991d9925) 2.3億円\n- [包括的・継続的マネジメント事業費](/tokyo/arakawa/projects/e2d6ed22-dff5-5abc-ad20-33701933b3d3) 1.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -58,7 +58,7 @@ export const feed: QuestionFeed = {
         "value": "9,757万円",
         "note": "区民1人あたり 約430円"
       },
-      "answer": "R8年度の当初予算の選挙費は **9,757万円** です。区民1人あたりにすると**約430円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/arakawa/projects/b44a64f72eafb56863b1c5475cd42672f918356e84bbfe8556bf67c5d0716864) 5,646万円\n- [一般事務費](/tokyo/arakawa/projects/f8ea68b278ac8b67d5fb67cab327be7614d6260eb3828a451a88584070ed3e9a) 1,482万円\n- [委員報酬](/tokyo/arakawa/projects/f75e26dce9a0c18b07a25bd08959fdb4f5ec51731163029b6ee095cc91dd175d) 1,225万円\n- [荒川区議会議員選挙費](/tokyo/arakawa/projects/b533914b09581db0662c1e3b8ba3f0f3cf0dc84c814f6c0d2f83837c1d97c6d5) 1,072万円\n- [運営費](/tokyo/arakawa/projects/4edbaa287b094a0cf25e2b887b904d4ec6215413777abaceba7e5816d2d3b018) 103万円",
+      "answer": "R8年度の当初予算の選挙費は **9,757万円** です。区民1人あたりにすると**約430円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [職員人件費](/tokyo/arakawa/projects/98372395-fa1c-5c77-b421-73b67fc7c5cb) 5,646万円\n- [一般事務費](/tokyo/arakawa/projects/13e80b0b-5948-5d0b-8e72-b1741d1e20de) 1,482万円\n- [委員報酬](/tokyo/arakawa/projects/65e477ce-3c7f-5344-ba94-69bef24ac8de) 1,225万円\n- [荒川区議会議員選挙費](/tokyo/arakawa/projects/5092e58b-c95f-5248-bec2-2523156b77b7) 1,072万円\n- [運営費](/tokyo/arakawa/projects/c442ae63-cbce-559d-bb63-6f56512aec2f) 103万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

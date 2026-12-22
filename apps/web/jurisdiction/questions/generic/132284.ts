@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "63%",
         "note": "予算のうち使われなかった割合（未就園児の定期的な預かり事業経費）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [未就園児の定期的な預かり事業経費](/tokyo/akiruno/projects/bfa087657e00b3233d62f339bc4ecdd7ea9b96b4684da1b77dda69afbbd0f5cb) 63%が使われず（当初予算 1.5億円 → 決算 5,690万円）\n- [武蔵引田駅北口土地区画整理事業経費](/tokyo/akiruno/projects/8e28f7e8d9f1ce7de71b176a1b3b2494b20f8e2ba9bce6b5d136cc1a8fcb6dbd) 28%が使われず（当初予算 1.6億円 → 決算 1.2億円）\n- [乳幼児医療費助成事業経費](/tokyo/akiruno/projects/f3506be818af8e05af0dd518381a0db844722bdede81f79880fe20173e6c2d86) 20%が使われず（当初予算 1.3億円 → 決算 1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [未就園児の定期的な預かり事業経費](/tokyo/akiruno/projects/bb9b115d-f5a7-552a-b458-2be82be58c4a) 63%が使われず（当初予算 1.5億円 → 決算 5,690万円）\n- [武蔵引田駅北口土地区画整理事業経費](/tokyo/akiruno/projects/7b581f09-26f7-53ec-8bb4-733767021ff4) 28%が使われず（当初予算 1.6億円 → 決算 1.2億円）\n- [乳幼児医療費助成事業経費](/tokyo/akiruno/projects/41a5b9e5-6552-587d-b29a-fde3cdf09f2d) 20%が使われず（当初予算 1.3億円 → 決算 1億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R6年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+13.8億円",
         "note": "新学校給食センター共同整備事業経費（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [新学校給食センター共同整備事業経費](/tokyo/akiruno/projects/4f00d68ed2546840c4734d7849dc138134bdd6ee72be355a7273d20e17e6301f) で、2,557万円 から **14.1億円** になりました。増えた額の大きい順に3つです。\n\n- [新学校給食センター共同整備事業経費](/tokyo/akiruno/projects/4f00d68ed2546840c4734d7849dc138134bdd6ee72be355a7273d20e17e6301f) 2,557万円 → 14.1億円（+13.8億円）\n- [私立保育所運営事業経費](/tokyo/akiruno/projects/827f3d5b6950fd2d3c3919e0b1f84fa7adf60140802535eb0c84b603ef539f35) 26.4億円 → 31.6億円（+5.2億円）\n- [児童手当給付事業経費](/tokyo/akiruno/projects/2d6664352f3658011639577d43f76f9f105e212489ee4e417d811f038c632142) 10.8億円 → 15.7億円（+5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [新学校給食センター共同整備事業経費](/tokyo/akiruno/projects/30d5587e-2be0-5866-acde-86dabfaf1916) で、2,557万円 から **14.1億円** になりました。増えた額の大きい順に3つです。\n\n- [新学校給食センター共同整備事業経費](/tokyo/akiruno/projects/30d5587e-2be0-5866-acde-86dabfaf1916) 2,557万円 → 14.1億円（+13.8億円）\n- [私立保育所運営事業経費](/tokyo/akiruno/projects/3641aaa6-0205-5d60-ba6a-fa34efbf22cd) 26.4億円 → 31.6億円（+5.2億円）\n- [児童手当給付事業経費](/tokyo/akiruno/projects/041ebec2-8ab7-559b-94a0-aca7a89d7fd2) 10.8億円 → 15.7億円（+5億円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "16件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**16件**載りました。金額の大きい順に6つです。\n\n- [乳児等通園支援事業経費](/tokyo/akiruno/projects/460124560a5b1d560bf0ab79ae7bc0405c7a2b3e43716dfd75043f335494c190) 1.3億円\n- [地域包括支援センター運営管理経費](/tokyo/akiruno/projects/0e10ee477d7247a49ae1ab3de2212b492fd53cdd6973b8281054a587811baa26) 1億円\n- [市長選挙・市議会議員選挙執行経費](/tokyo/akiruno/projects/5c8619903127e542b880385086cda239b8524a964faadf430615c446b4de886e) 7,725万円\n- [生活支援体制整備事業経費](/tokyo/akiruno/projects/2e3832f690ed2f0810aa44424464ada976624265e70cd9cda3ef1c03c47c0daf) 1,929万円\n- [地域介護予防活動支援事業経費(地域イ](/tokyo/akiruno/projects/c02e3135001da31eba71cf5bb6fdf87612e9211ca1ef1e05c1ccd1621920f69c) 1,350万円\n- [地域学校協働活動推進事業経費](/tokyo/akiruno/projects/83e9d5290e83ec6a331aa7d13fcbefc3d4edb475f64cc363a9f9f5369db4799a) 1,306万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**16件**載りました。金額の大きい順に6つです。\n\n- [乳児等通園支援事業経費](/tokyo/akiruno/projects/c5128ce5-9fc5-52d1-bc4b-c2ae83be1eeb) 1.3億円\n- [地域包括支援センター運営管理経費](/tokyo/akiruno/projects/78a7a321-5b89-5965-97bb-658cb7402d6f) 1億円\n- [市長選挙・市議会議員選挙執行経費](/tokyo/akiruno/projects/5cd379de-7642-5986-ad00-3201a6a75fb3) 7,725万円\n- [生活支援体制整備事業経費](/tokyo/akiruno/projects/0d41bccc-1be1-5a8f-9cee-0afeaa100287) 1,929万円\n- [地域介護予防活動支援事業経費(地域イ](/tokyo/akiruno/projects/dd3a50b6-95be-5c5b-bd52-0bc7b67441ed) 1,350万円\n- [地域学校協働活動推進事業経費](/tokyo/akiruno/projects/46305060-f667-5940-b1a5-67e286bc4430) 1,306万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "1.2億円",
         "note": "市民1人あたり 約1,560円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.2億円** です。市民1人あたりにすると**約1,560円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市長選挙・市議会議員選挙執行経費](/tokyo/akiruno/projects/5c8619903127e542b880385086cda239b8524a964faadf430615c446b4de886e) 7,725万円\n- [一般職人事管理経費](/tokyo/akiruno/projects/5c149f34d02d39ec9760acb8d62bce1a08fb470264cedebc73d775af68a218f8) 3,769万円\n- [選挙管理委員会管理経費](/tokyo/akiruno/projects/368c8b5ecd1f5bb0a5c9dba6ad1a41b7086f0d75007e79ec2a8cd7a96e8aad89) 688万円",
+      "answer": "R8年度の当初予算の選挙費は **1.2億円** です。市民1人あたりにすると**約1,560円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [市長選挙・市議会議員選挙執行経費](/tokyo/akiruno/projects/5cd379de-7642-5986-ad00-3201a6a75fb3) 7,725万円\n- [一般職人事管理経費](/tokyo/akiruno/projects/2f682865-edf2-526e-825d-f36a5c286bad) 3,769万円\n- [選挙管理委員会管理経費](/tokyo/akiruno/projects/fccf0c76-538a-56d1-bcf4-2fab1facdbd5) 688万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

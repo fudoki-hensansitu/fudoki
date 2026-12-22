@@ -4,7 +4,7 @@ import { tools as operations } from './app'
 import { decodeToken } from './shared/repository/paging'
 import { SubjectSearchInput } from './expenditure/usecase'
 import { countBinds } from './shared/repository/search'
-import { insertSubject, testAssemblyDb, testDb, authedApp } from './testing'
+import { authedApp, charId, insertSubject, testAssemblyDb, testDb } from './testing'
 
 const searchInput = SubjectSearchInput
 
@@ -114,7 +114,7 @@ describe('schema の fuzz', () => {
 describe('handler の fuzz', () => {
   test('schema を通った入力は正常に終わるか ApiError だけ', async () => {
     const { db, sqlite } = testDb()
-    insertSubject(sqlite, { document_kind: 'settlement', subject_id: 'a'.repeat(64), level: 'moku', name: '庁舎', amount_yen: 5 })
+    insertSubject(sqlite, { document_kind: 'settlement', subject_id: charId('a'), level: 'moku', name: '庁舎', amount_yen: 5 })
     const r = rng(12)
     const started = performance.now()
     let ran = 0

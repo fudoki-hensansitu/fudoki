@@ -28,7 +28,7 @@ export const feed: QuestionFeed = {
         "value": "55件",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**55件**載りました。金額の大きい順に6つです。\n\n- [児童館管理運営委託等経費](/tokyo/sumida/projects/eff35668c134e7e5e32b7c1e79fa8d34964d60ec4c92bf03e3d4a6d9371ac958) 9.3億円\n- [修学旅行・宿泊行事補助事業費](/tokyo/sumida/projects/5a0ce83eeab33c323315a9b1af0333c7055bc91893e3714f6adf8f516128bd4d) 4億円\n- [文化観光基金積立金](/tokyo/sumida/projects/a7fd512f63aedc75820988c3cab01f30121a4ba814d76f98240924b87d3b4298) 3.9億円\n- [寄付キャンペーン経費](/tokyo/sumida/projects/6b55eeb9f95ea3e1219039697bb91906106b08b25390b60ec278f9a98338cd9d) 2.5億円\n- [耐震化促進事業費](/tokyo/sumida/projects/35048c7570b2fa25e9f0d478000af90d82417f0fc27a38a30da3c0f5e0c2e4d1) 2.1億円\n- [北斎基金積立金](/tokyo/sumida/projects/3564c9fdbd5148d9dccc484a8259f0cc90c91215765f58570a402878e1e90e48) 1.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**55件**載りました。金額の大きい順に6つです。\n\n- [児童館管理運営委託等経費](/tokyo/sumida/projects/3a971dac-f87a-5ef7-a53b-a3980acf4d80) 9.3億円\n- [修学旅行・宿泊行事補助事業費](/tokyo/sumida/projects/52068810-a25c-51c3-8b57-f9ec6952c7b6) 4億円\n- [文化観光基金積立金](/tokyo/sumida/projects/04c72b74-0239-52a5-86e5-716a26ff0270) 3.9億円\n- [寄付キャンペーン経費](/tokyo/sumida/projects/7cc7ee28-2b6d-5c61-bbe4-97289164d2ab) 2.5億円\n- [耐震化促進事業費](/tokyo/sumida/projects/f065d539-2541-5c86-99d3-7535c26f8b86) 2.1億円\n- [北斎基金積立金](/tokyo/sumida/projects/481fbbeb-79e5-5a25-bc4b-ca551fdcc6af) 1.4億円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "児童館管理運営委託等経費では何をする？"
@@ -42,7 +42,7 @@ export const feed: QuestionFeed = {
         "value": "1.2億円",
         "note": "区民1人あたり 約430円"
       },
-      "answer": "R8年度の当初予算の選挙費は **1.2億円** です。区民1人あたりにすると**約430円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [事務局職員の人件費(8人)](/tokyo/sumida/projects/27d7dc21b017ac1e5af330f970150d7d76ed71829d980af9fa30b5860921d25c) 7,562万円\n- [区議会議員及び区長選挙執行準備経費](/tokyo/sumida/projects/2463e4aed113e2f0014c09efeb7bf7243f09f45dc94be10c7d51b20d738ecf1e) 2,096万円\n- [委員報酬](/tokyo/sumida/projects/8fbc3a3d20cc3b205e9bc841da92c1af2ec4b757282530b7f00eb7e6b73ee1cc) 1,272万円\n- [委員会運営費](/tokyo/sumida/projects/5aecff1e796e5eb123444cc461b62d91bbe957c7463f601134b5e42e73462381) 1,168万円\n- [選挙啓発事業費](/tokyo/sumida/projects/ad23d339a981b6b2435b1fd9bfb14f79cb245b1bfd4e4c469580255cc4302bc9) 276万円",
+      "answer": "R8年度の当初予算の選挙費は **1.2億円** です。区民1人あたりにすると**約430円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [事務局職員の人件費(8人)](/tokyo/sumida/projects/3a172370-0c1e-51a0-921e-392913f17fa3) 7,562万円\n- [区議会議員及び区長選挙執行準備経費](/tokyo/sumida/projects/9a4c8d55-6526-5428-8c13-e8ea43b33696) 2,096万円\n- [委員報酬](/tokyo/sumida/projects/96915b04-82d5-5074-9d05-00c742499469) 1,272万円\n- [委員会運営費](/tokyo/sumida/projects/8c3c48a6-e530-5119-bdb9-1b905484f997) 1,168万円\n- [選挙啓発事業費](/tokyo/sumida/projects/e6a0d380-0bf6-5660-9acb-bccb88d82501) 276万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",

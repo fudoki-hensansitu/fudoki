@@ -15,6 +15,10 @@ on:
         description: 自治体コード（空白区切り）。空なら全件
         required: false
         default: ''
+      dry_run:
+        description: D1 に書かず、書く予定の行数だけ出す
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: write
@@ -171,6 +175,7 @@ jobs:
         run: echo "sha=$(sha256sum "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb" 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"
       - run: >-
           bun run --cwd pipeline publish -- --database-id b9b6f209-083e-45b3-a896-1014a17a15f9 ${{ needs.store.outputs.args }}
+          ${{ inputs.dry_run && '--dry-run' || '' }}
           --snapshot "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

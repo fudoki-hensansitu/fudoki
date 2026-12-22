@@ -31,7 +31,7 @@ export const feed: QuestionFeed = {
         "value": "34%",
         "note": "予算のうち使われなかった割合（複合型サテライトオフィス建設事業）"
       },
-      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [複合型サテライトオフィス建設事業](/tokyo/toshima-mura/projects/147f5065083df758b3d1c9f631d3f920fecb7bee47bfa8db9647f4bd94323db0) 34%が使われず（当初予算 3.2億円 → 決算 2.1億円）\n- [サステナブル・アイランド創造事業](/tokyo/toshima-mura/projects/9ab8bd206375d6deb48664c4da7af242e22af7f2c23a823e692a2c5a1aa9b019) 26%が使われず（当初予算 3億円 → 決算 2.2億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
+      "answer": "無駄かどうかは資料からは決められませんが、手がかりの一つは「予算を立てたのに使われなかったお金」です。R6年度で、当初予算と決算の差が大きかった事業は次のとおりです。\n\n- [複合型サテライトオフィス建設事業](/tokyo/toshima-mura/projects/2775e139-a4e2-5c7a-9b76-3b9bb49a4924) 34%が使われず（当初予算 3.2億円 → 決算 2.1億円）\n- [サステナブル・アイランド創造事業](/tokyo/toshima-mura/projects/1a402129-4939-50f1-892e-896951f32ae5) 26%が使われず（当初予算 3億円 → 決算 2.2億円）\n\n使われなかった理由は、工事の遅れ、申し込みが見込みより少ない、入札で安くなったなどさまざまで、予算書・決算書の数字だけではわかりません。",
       "source": "R6年度 当初予算書・決算書（一般会計）",
       "follow": [
         "left",
@@ -45,7 +45,7 @@ export const feed: QuestionFeed = {
         "value": "+1.3億円",
         "note": "無電柱化事業（R5年度 → R8年度）"
       },
-      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [無電柱化事業](/tokyo/toshima-mura/projects/417c6b24f659d468e54d0039ce1f82b14bd499fa12690a01e77e4a4d15cdf3fe) で、2,400万円 から **1.5億円** になりました。増えた額の大きい順に3つです。\n\n- [無電柱化事業](/tokyo/toshima-mura/projects/417c6b24f659d468e54d0039ce1f82b14bd499fa12690a01e77e4a4d15cdf3fe) 2,400万円 → 1.5億円（+1.3億円）\n- [学校管理経費](/tokyo/toshima-mura/projects/d6075e330e79000c5d93556c890a85182628c9199753c1d8ead04022c250c6fa) 2,486万円 → 7,705万円（+5,219万円）\n- [サステナブル・アイランド創造事業](/tokyo/toshima-mura/projects/9ab8bd206375d6deb48664c4da7af242e22af7f2c23a823e692a2c5a1aa9b019) 3,063万円 → 6,100万円（+3,038万円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
+      "answer": "R5年度とR8年度の当初予算を比べると、いちばん増えたのは [無電柱化事業](/tokyo/toshima-mura/projects/4628a4de-4072-5adf-8a96-248c40dd5f35) で、2,400万円 から **1.5億円** になりました。増えた額の大きい順に3つです。\n\n- [無電柱化事業](/tokyo/toshima-mura/projects/4628a4de-4072-5adf-8a96-248c40dd5f35) 2,400万円 → 1.5億円（+1.3億円）\n- [学校管理経費](/tokyo/toshima-mura/projects/9abd36c6-4519-5e1b-a813-5f8aa0fa08d6) 2,486万円 → 7,705万円（+5,219万円）\n- [サステナブル・アイランド創造事業](/tokyo/toshima-mura/projects/1a402129-4939-50f1-892e-896951f32ae5) 3,063万円 → 6,100万円（+3,038万円）\n\n増えた理由は予算書の数字だけではわかりません。工事の時期が重なった、制度が変わったなどが考えられます。",
       "source": "R5年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "new",
@@ -59,7 +59,7 @@ export const feed: QuestionFeed = {
         "value": "5つ",
         "note": "新しく予算書に載った事業"
       },
-      "answer": "R8年度の予算書には、前の年度に無かった事業が**5つ**載りました。\n\n- [社会教育総務費人件費](/tokyo/toshima-mura/projects/a6df6f97210f7effef53191bbccae92db01a060b0aebb0a73f24a1bff5ec9ba3) 1,618万円\n- [教育会計年度任用職員人件費](/tokyo/toshima-mura/projects/292055e2a0c8e30ca3336261e7151e34c866515b2d40622d4ff6ba4dbf6c8f53) 730万円\n- [まごとえんがわ管理経費](/tokyo/toshima-mura/projects/7eb5680160dc7cc6534d4985b8a9e5b151ea49f6e9f5c48cf318183a167745d2) 596万円\n- [保健衛生システム管理経費](/tokyo/toshima-mura/projects/4216a76053c944fcda7c4106443108e8dbf1dafbc7779dca1db1c601a87acc70) 509万円\n- [物価高対応子育て応援事業](/tokyo/toshima-mura/projects/cfb5114051ca82d23a4a17206d7efc0389d924a8f463c8e8c9880dbf55f81b7c) 2万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
+      "answer": "R8年度の予算書には、前の年度に無かった事業が**5つ**載りました。\n\n- [社会教育総務費人件費](/tokyo/toshima-mura/projects/262d07ee-c8bb-50f9-8e04-5320d4180d6e) 1,618万円\n- [教育会計年度任用職員人件費](/tokyo/toshima-mura/projects/ed219691-1a28-5939-b4c9-c3e469dddf7d) 730万円\n- [まごとえんがわ管理経費](/tokyo/toshima-mura/projects/a2ba3021-0e9a-5e05-b985-4b7bce03b00a) 596万円\n- [保健衛生システム管理経費](/tokyo/toshima-mura/projects/bc99ded8-76c5-515e-92a8-04a2ab29cdce) 509万円\n- [物価高対応子育て応援事業](/tokyo/toshima-mura/projects/dd4bd027-06b2-5383-8020-0915548c8b8f) 2万円\n\n前の年度の事業の名前が変わったものも、新しい事業として数えていることがあります。",
       "source": "R7年度・R8年度 当初予算書（一般会計）",
       "follow": [
         "grow",
@@ -74,7 +74,7 @@ export const feed: QuestionFeed = {
         "value": "11万円",
         "note": "村民1人あたり 約370円"
       },
-      "answer": "R8年度の当初予算の選挙費は **11万円** です。村民1人あたりにすると**約370円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会経費](/tokyo/toshima-mura/projects/d83801b9f6e0195c5fc167180917cce34df4cedfd9963720ff6994345e12cf07) 11万円",
+      "answer": "R8年度の当初予算の選挙費は **11万円** です。村民1人あたりにすると**約370円**です。選挙費には、選挙管理委員会の運営と、その年に行う選挙の費用が入ります。選挙の無い年は少なく、選挙のある年は多くなります。\n\n主な中身は次のとおりです。\n\n- [選挙管理委員会経費](/tokyo/toshima-mura/projects/58e8da99-cbe8-5da3-a098-e92c90a16d1a) 11万円",
       "source": "R8年度 当初予算書（一般会計・選挙費）",
       "follow": [
         "yosan",
