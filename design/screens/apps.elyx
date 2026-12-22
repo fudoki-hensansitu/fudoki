@@ -265,7 +265,7 @@ export Home = frame {
   }
 
   connect = frame {
-    doc: "「繋ぐときに一度ログインします」は、MCP の認証を公開してから出す。それまではこの一文を省く。MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
     width: 100%,
     layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
     fill: c.colors.background,
@@ -305,7 +305,7 @@ export Home = frame {
         sub = text {
           width: 100%,
           fill: c.colors.muted-foreground,
-          contents: "Claude や ChatGPT に、MCP サーバーとして足す。繋ぐときに一度ログインします。",
+          contents: "Claude や ChatGPT に、MCP サーバーとして足す。",
           font-size: t.sizes.body,
           font-family: "Hiragino Sans",
           font-style: "W3",
@@ -1041,7 +1041,7 @@ export HomeMobile = frame {
   }
 
   connect = frame {
-    doc: "「繋ぐときに一度ログインします」は、MCP の認証を公開してから出す。それまではこの一文を省く。MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
+    doc: "MCP は docs へ、REST の「API キーを発行」は platform.fudoki.dev へ、「呼び方を見る」は docs の REST の頁へ。",
     width: 100%,
     layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
     fill: c.colors.background,
@@ -1081,7 +1081,7 @@ export HomeMobile = frame {
         sub = text {
           width: 100%,
           fill: c.colors.muted-foreground,
-          contents: "Claude や ChatGPT に、MCP サーバーとして足す。繋ぐときに一度ログインします。",
+          contents: "Claude や ChatGPT に、MCP サーバーとして足す。",
           font-size: t.sizes.body,
           font-family: "Hiragino Sans",
           font-style: "W3",
