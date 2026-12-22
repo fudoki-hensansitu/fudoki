@@ -22,10 +22,9 @@ const SEARCH_PARENT =
   'Parent to search under: "jurisdictions/{jurisdiction_code}/projects/{project_id}", where either segment may be "-" to search across municipalities or projects. Defaults to "jurisdictions/-/projects/-".'
 
 export const ProjectSearchInput = yearSearchInputFor(PROJECT_YEAR_SEARCH, { parent: SearchParent('project', SEARCH_PARENT) })
-export const ProjectSearchBody = yearSearchInputFor(PROJECT_YEAR_SEARCH)
 export const ProjectYearSearchOutput = z.strictObject({ project_years: z.array(ProjectYear), next_page_token: nextPageToken })
 
-export const PROJECT_SEARCH_EXAMPLE = {
+const PROJECT_SEARCH_EXAMPLE = {
   fiscal_year: { min: 2026, max: 2026 },
   where: { display_name: { contains: '子ども' } },
   order_by: [{ column: 'budget_yen', desc: true }],
@@ -62,6 +61,7 @@ export const projectTools = {
   list: {
     name: 'list_projects',
     title: 'List projects',
+    summary: '事業の一覧',
     description: listDescription,
     input: ProjectListInput,
     output: ProjectList,
@@ -70,6 +70,7 @@ export const projectTools = {
   get: {
     name: 'get_project',
     title: 'Get project',
+    summary: '事業を取得する',
     description: getDescription,
     input: z.strictObject({ name: ProjectName }),
     output: Project,
@@ -78,6 +79,7 @@ export const projectTools = {
   listYears: {
     name: 'list_project_years',
     title: 'List project years',
+    summary: '事業の年度の一覧',
     description: listYearsDescription,
     input: ProjectYearListInput,
     output: ProjectYearList,
@@ -86,8 +88,10 @@ export const projectTools = {
   search: {
     name: 'search_project_years',
     title: 'Search project years',
+    summary: '事業の年度を検索する',
     description: searchDescription,
     input: ProjectSearchInput,
+    body: { schema: yearSearchInputFor(PROJECT_YEAR_SEARCH), example: PROJECT_SEARCH_EXAMPLE },
     output: ProjectYearSearchOutput,
     run: (ctx: Ctx, { parent, ...input }: z.output<typeof ProjectSearchInput>) => searchProjectYears(ctx, input, searchParentIds('project', parent)),
   },

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { fetchRoute } from './routes.testing'
 import type { Env, RateLimiter } from './env'
-import { restRpc } from './fudoki-api'
+import { mcpRpc } from './fudoki-api'
 import { CHAT_RATE_LIMIT, MAX_CHAT_BODY_BYTES, MAX_MESSAGES, MAX_USER_TEXT, VIEW_RATE_LIMIT } from './limits'
 import { QUOTE_HEADING, parseChat } from './chat'
 import { checkFetchUrl, fetchPageTool } from './fetch-page'
@@ -137,7 +137,7 @@ test('api から tool の定義を受け取れなければ 502', async () => {
   const s = await issueSession(SECRET)
   const API = { fetch: async () => new Response('<html>Bad Gateway</html>', { status: 502, headers: { 'Content-Type': 'text/html' } }) }
   const body = { id: s.id, messages: [{ id: 'a', role: 'user', parts: [{ type: 'text', text: 'a' }] }] }
-  const res = await call(post('/api/chat', body, { Authorization: `Bearer ${s.token}` }), env({ WEB: restRpc(API.fetch), CHAT_MODEL: 'm', AI: {} }))
+  const res = await call(post('/api/chat', body, { Authorization: `Bearer ${s.token}` }), env({ WEB: mcpRpc(API.fetch), CHAT_MODEL: 'm', AI: {} }))
   expect(res.status).toBe(502)
 })
 

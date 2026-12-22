@@ -12,8 +12,6 @@ const SEARCH_PARENT =
 
 export const SheetSearchInput = yearSearchInputFor(EVALUATION_SHEET_SEARCH, { parent: SearchParent('evaluation', SEARCH_PARENT) })
 export const SheetCountInput = yearCountInputFor(EVALUATION_SHEET_SEARCH, { parent: SearchParent('evaluation', SEARCH_PARENT) })
-export const SheetSearchBody = yearSearchInputFor(EVALUATION_SHEET_SEARCH)
-export const SheetCountBody = yearCountInputFor(EVALUATION_SHEET_SEARCH)
 export const SheetSearchOutput = z.strictObject({
   sheets: z.array(EvaluationSheet),
   next_page_token: nextPageToken,
@@ -25,14 +23,14 @@ export const SheetCountOutput = z.strictObject({
 })
 export type SheetCountOutput = z.infer<typeof SheetCountOutput>
 
-export const SHEET_SEARCH_EXAMPLE = {
+const SHEET_SEARCH_EXAMPLE = {
   fiscal_year: { min: 2024, max: 2024 },
   where: { display_name: { contains: '子ども' } },
   order_by: [{ column: 'settled_yen', desc: true }],
   page_size: 50,
 }
 
-export const SHEET_COUNT_EXAMPLE = {
+const SHEET_COUNT_EXAMPLE = {
   fiscal_year: { min: 2024, max: 2024 },
   where: { display_name: { contains: '子ども' } },
 }
@@ -85,6 +83,7 @@ export const evaluationTools = {
   list: {
     name: 'list_evaluations',
     title: 'List project evaluations',
+    summary: '事業評価（自治体×年度）の一覧',
     description: LIST_EVALUATIONS_DESCRIPTION,
     input: EvaluationListInput,
     output: EvaluationList,
@@ -93,6 +92,7 @@ export const evaluationTools = {
   get: {
     name: 'get_evaluation',
     title: 'Get project evaluation',
+    summary: '事業評価を取得する',
     description: getEvaluationDescription,
     input: z.strictObject({ name: EvaluationName }),
     output: Evaluation,
@@ -101,6 +101,7 @@ export const evaluationTools = {
   listSheets: {
     name: 'list_evaluation_sheets',
     title: 'List evaluation sheets',
+    summary: '事業評価の評価シートの一覧',
     description: listSheetsDescription,
     input: SheetListInput,
     output: SheetList,
@@ -109,6 +110,7 @@ export const evaluationTools = {
   getSheet: {
     name: 'get_evaluation_sheet',
     title: 'Get evaluation sheet',
+    summary: '評価シートを取得する',
     description: getSheetDescription,
     input: z.strictObject({ name: EvaluationSheetName }),
     output: EvaluationSheet,
@@ -117,16 +119,20 @@ export const evaluationTools = {
   searchSheets: {
     name: 'search_evaluation_sheets',
     title: 'Search evaluation sheets',
+    summary: '評価シートを検索する',
     description: searchSheetsDescription,
     input: SheetSearchInput,
+    body: { schema: yearSearchInputFor(EVALUATION_SHEET_SEARCH), example: SHEET_SEARCH_EXAMPLE },
     output: SheetSearchOutput,
     run: (ctx: Ctx, { parent, ...input }: z.output<typeof SheetSearchInput>) => searchSheetResources(ctx, input, searchParentIds('evaluation', parent)),
   },
   countSheets: {
     name: 'count_evaluation_sheets',
     title: 'Count evaluation sheets',
+    summary: '評価シートを方向性の区分ごとに数える',
     description: COUNT_SHEETS_DESCRIPTION,
     input: SheetCountInput,
+    body: { schema: yearCountInputFor(EVALUATION_SHEET_SEARCH), example: SHEET_COUNT_EXAMPLE },
     output: SheetCountOutput,
     run: (ctx: Ctx, { parent, ...input }: z.output<typeof SheetCountInput>) => countSheets(ctx, input, searchParentIds('evaluation', parent)),
   },

@@ -48,12 +48,10 @@ export const RevenueDetailList = z.strictObject({ details: z.array(RevenueDetail
 
 export const RevenueSubjectSearchInput = searchInputFor(REVENUE.subjects, { parent: SearchParent('revenue', SEARCH_PARENT) })
 export const RevenueDetailSearchInput = searchInputFor(REVENUE.details, { parent: SearchParent('revenue', SEARCH_PARENT) })
-export const RevenueSubjectSearchBody = searchInputFor(REVENUE.subjects)
-export const RevenueDetailSearchBody = searchInputFor(REVENUE.details)
 export const RevenueSubjectSearchOutput = z.strictObject({ subjects: z.array(RevenueSubject), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 export const RevenueDetailSearchOutput = z.strictObject({ details: z.array(RevenueDetail), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 
-export const REVENUE_SUBJECT_SEARCH_EXAMPLE = {
+const REVENUE_SUBJECT_SEARCH_EXAMPLE = {
   document_kind: 'initial',
   fiscal_year: { min: 2026, max: 2026 },
   where: { kan_name: { eq: ['特別区税'] }, level: { eq: ['kou'] } },
@@ -61,7 +59,7 @@ export const REVENUE_SUBJECT_SEARCH_EXAMPLE = {
   page_size: 50,
 }
 
-export const REVENUE_DETAIL_SEARCH_EXAMPLE = {
+const REVENUE_DETAIL_SEARCH_EXAMPLE = {
   document_kind: 'initial',
   fiscal_year: { min: 2026, max: 2026 },
   where: { kan_name: { eq: ['特別区税'] }, depth: { eq: [1] } },
@@ -118,6 +116,7 @@ export const revenueTools = {
   list: {
     name: 'list_revenues',
     title: 'List revenues',
+    summary: '歳入（資料×会計）の一覧',
     description: listDescription,
     input: RevenueListInput,
     output: RevenueList,
@@ -130,6 +129,7 @@ export const revenueTools = {
   get: {
     name: 'get_revenue',
     title: 'Get revenue',
+    summary: '歳入を取得する',
     description: 'Return one revenue by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}): its fiscal year, document kind, account, total and sources. The municipality is the jurisdiction in the name.',
     input: z.strictObject({ name: RevenueName }),
     output: Revenue,
@@ -141,6 +141,7 @@ export const revenueTools = {
   listSubjects: {
     name: 'list_revenue_subjects',
     title: 'List revenue subjects (kan, kou, moku)',
+    summary: '歳入の科目（款・項・目）の一覧',
     description: listSubjectsDescription,
     input: RevenueSubjectListInput,
     output: RevenueSubjectList,
@@ -154,6 +155,7 @@ export const revenueTools = {
   getSubject: {
     name: 'get_revenue_subject',
     title: 'Get revenue subject',
+    summary: '歳入の科目を取得する',
     description: 'Return one revenue subject (款・項・目) by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/subjects/{subject_id}), with parent_subject, its print location and origin_id.',
     input: z.strictObject({ name: RevenueSubjectName }),
     output: RevenueSubject,
@@ -162,6 +164,7 @@ export const revenueTools = {
   listDetails: {
     name: 'list_revenue_details',
     title: 'List revenue details (setsu)',
+    summary: '歳入の内訳（節）の一覧',
     description: listDetailsDescription,
     input: RevenueDetailListInput,
     output: RevenueDetailList,
@@ -176,6 +179,7 @@ export const revenueTools = {
   getDetail: {
     name: 'get_revenue_detail',
     title: 'Get revenue detail',
+    summary: '歳入の内訳を取得する',
     description: 'Return one revenue detail by name (jurisdictions/{jurisdiction_code}/revenues/{revenue_id}/details/{detail_id}), with the subject it sits under, its print location and origin_id.',
     input: z.strictObject({ name: RevenueDetailName }),
     output: RevenueDetail,
@@ -184,8 +188,10 @@ export const revenueTools = {
   searchSubjects: {
     name: 'search_revenue_subjects',
     title: 'Search revenue subjects (kan, kou, moku)',
+    summary: '歳入の科目（款・項・目）を検索する',
     description: searchSubjectsDescription,
     input: RevenueSubjectSearchInput,
+    body: { schema: searchInputFor(REVENUE.subjects), example: REVENUE_SUBJECT_SEARCH_EXAMPLE },
     output: RevenueSubjectSearchOutput,
     run: async (ctx: Ctx, input: z.output<typeof RevenueSubjectSearchInput>) => {
       const r = await searchLines(ctx, REVENUE, 'subjects', input, searchParentIds('revenue', input.parent))
@@ -195,8 +201,10 @@ export const revenueTools = {
   searchDetails: {
     name: 'search_revenue_details',
     title: 'Search revenue details (setsu)',
+    summary: '歳入の内訳（節）を検索する',
     description: searchDetailsDescription,
     input: RevenueDetailSearchInput,
+    body: { schema: searchInputFor(REVENUE.details), example: REVENUE_DETAIL_SEARCH_EXAMPLE },
     output: RevenueDetailSearchOutput,
     run: async (ctx: Ctx, input: z.output<typeof RevenueDetailSearchInput>) => {
       const r = await searchLines(ctx, REVENUE, 'details', input, searchParentIds('revenue', input.parent))

@@ -7,14 +7,14 @@ import { getMeetingRow, getMemberRow, MeetingName, MemberName, MemberRow, Public
 
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD の形です')
 
-export const MAX_MEETING_PAGE_SIZE = 200
-export const DEFAULT_MEETING_PAGE_SIZE = 50
-export const MAX_SPEECH_PAGE_SIZE = 50
-export const DEFAULT_SPEECH_PAGE_SIZE = 20
-export const MAX_MEMBER_PAGE_SIZE = 200
-export const DEFAULT_MEMBER_PAGE_SIZE = 100
+const MAX_MEETING_PAGE_SIZE = 200
+const DEFAULT_MEETING_PAGE_SIZE = 50
+const MAX_SPEECH_PAGE_SIZE = 50
+const DEFAULT_SPEECH_PAGE_SIZE = 20
+const MAX_MEMBER_PAGE_SIZE = 200
+const DEFAULT_MEMBER_PAGE_SIZE = 100
 
-export const meetingFilters = {
+const meetingFilters = {
   held_on_from: Day.optional().describe('Only meetings held on or after this day (YYYY-MM-DD).'),
   held_on_to: Day.optional().describe('Only meetings held on or before this day (YYYY-MM-DD).'),
   kind: MeetingKind.optional().describe('Only this kind of meeting.'),
@@ -82,6 +82,7 @@ export const assemblyTools = {
   listMeetings: {
     name: 'list_assembly_meetings',
     title: 'List council meetings',
+    summary: '議会の会議の一覧',
     description:
       'List the meetings (plenary sessions and committees) whose minutes Fudoki holds for a municipality (parent = jurisdictions/{jurisdiction_code}; an unknown municipality is NOT_FOUND), newest first. ' + MINUTES +
       'Filter by date range and kind; pass a meeting\'s name as parent to list_assembly_speeches for the speeches.',
@@ -92,6 +93,7 @@ export const assemblyTools = {
   getMeeting: {
     name: 'get_assembly_meeting',
     title: 'Get council meeting',
+    summary: '議会の会議',
     description: 'Return one council meeting by name (jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}): title, kind, body, date, agenda, source_url. ' + MINUTES + 'Its speeches come from list_assembly_speeches with the name as parent.',
     input: GetAssemblyMeetingInput,
     output: PublicMeeting,
@@ -100,6 +102,7 @@ export const assemblyTools = {
   listSpeeches: {
     name: 'list_assembly_speeches',
     title: 'List council meeting speeches',
+    summary: '会議の発言の一覧',
     description:
       'List the speeches of one council meeting (parent = the meeting name) in order, a page at a time (pass next_page_token as page_token to read on). ' + MINUTES +
       'speaker.kind tells council members (member), the chair (chair), the executive side (official) and others apart; for a member or the chair, speaker.member is the member\'s name for get_assembly_member, only when the minutes settle who it is. ' +
@@ -111,6 +114,7 @@ export const assemblyTools = {
   listMembers: {
     name: 'list_assembly_members',
     title: 'List council members',
+    summary: '議員の一覧',
     description:
       'List the council members of a municipality (parent = jurisdictions/{jurisdiction_code}; an unknown municipality is NOT_FOUND) whose names the minutes settle (printed name, roster or attendance), in name order. A member\'s name matches speaker.member on the speeches of list_assembly_speeches. ' +
       'It is not an official roster: members who never appear in the ingested minutes are missing, and past members stay.',
@@ -121,6 +125,7 @@ export const assemblyTools = {
   getMember: {
     name: 'get_assembly_member',
     title: 'Get council member',
+    summary: '議員',
     description: 'Return one council member by name (jurisdictions/{jurisdiction_code}/assemblyMembers/{member_id}, from list_assembly_members or speaker.member on a speech).',
     input: GetAssemblyMemberInput,
     output: MemberRow,

@@ -11,7 +11,7 @@ export const JurisdictionList = z.strictObject({
 
 const MAX_NAME = 50
 
-export const filters = {
+const filters = {
   display_name: z
     .string()
     .max(MAX_NAME)
@@ -42,6 +42,7 @@ export const jurisdictionTools = {
   list: {
     name: 'list_jurisdictions',
     title: 'List municipalities',
+    summary: '自治体の一覧',
     description: listDescription,
     input: ListInputSchema,
     output: JurisdictionList,
@@ -50,6 +51,7 @@ export const jurisdictionTools = {
   get: {
     name: 'get_jurisdiction',
     title: 'Get municipality',
+    summary: '自治体を取得する',
     description: 'Return one municipality by name (jurisdictions/{jurisdiction_code}, six digits).',
     input: z.strictObject({ name: JurisdictionName }),
     output: JurisdictionRow,

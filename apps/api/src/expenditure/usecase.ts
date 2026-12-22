@@ -51,7 +51,7 @@ export const DetailList = z.strictObject({
 
 const SEARCH_PARENT =
   'Parent to search under: "jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}", where either segment may be "-" to search across municipalities or expenditures. Defaults to "jurisdictions/-/expenditures/-".'
-export const SUBJECT_SEARCH_EXAMPLE = {
+const SUBJECT_SEARCH_EXAMPLE = {
   document_kind: 'settlement',
   fiscal_year: { min: 2025, max: 2025 },
   where: { level: { eq: ['moku'] }, display_name: { contains: '児童福祉' } },
@@ -59,7 +59,7 @@ export const SUBJECT_SEARCH_EXAMPLE = {
   page_size: 50,
 }
 
-export const DETAIL_SEARCH_EXAMPLE = {
+const DETAIL_SEARCH_EXAMPLE = {
   document_kind: 'settlement',
   fiscal_year: { min: 2025, max: 2025 },
   where: { breakdown: { eq: ['project'] }, depth: { eq: [1] }, display_name: { contains: '子ども' } },
@@ -114,8 +114,6 @@ const details = (rows: Parameters<typeof toDetail>[0][]) => rows.map(toDetail)
 
 export const SubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
 export const DetailSearchInput = searchInputFor(EXPENDITURE.details, { parent: SearchParent('expenditure', SEARCH_PARENT) })
-export const SubjectSearchBody = searchInputFor(EXPENDITURE.subjects)
-export const DetailSearchBody = searchInputFor(EXPENDITURE.details)
 export const SubjectSearchOutput = z.strictObject({ subjects: z.array(ExpenditureSubject), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 export const DetailSearchOutput = z.strictObject({ details: z.array(ExpenditureDetail), next_page_token: nextPageToken, origins: z.array(FiscalOrigin).describe(ORIGINS_HELP) })
 
@@ -123,6 +121,7 @@ export const expenditureTools = {
   list: {
     name: 'list_expenditures',
     title: 'List expenditures',
+    summary: '歳出（資料×会計）の一覧',
     description: listDescription,
     input: ExpenditureListInput,
     output: ExpenditureList,
@@ -135,6 +134,7 @@ export const expenditureTools = {
   get: {
     name: 'get_expenditure',
     title: 'Get expenditure',
+    summary: '歳出を取得する',
     description: getDescription,
     input: z.strictObject({ name: ExpenditureName }),
     output: Expenditure,
@@ -146,6 +146,7 @@ export const expenditureTools = {
   listSubjects: {
     name: 'list_expenditure_subjects',
     title: 'List expenditure subjects (kan, kou, moku)',
+    summary: '歳出の科目（款・項・目）の一覧',
     description: listSubjectsDescription,
     input: SubjectListInput,
     output: SubjectList,
@@ -160,6 +161,7 @@ export const expenditureTools = {
   getSubject: {
     name: 'get_expenditure_subject',
     title: 'Get expenditure subject',
+    summary: '歳出の科目を取得する',
     description: getSubjectDescription,
     input: z.strictObject({ name: ExpenditureSubjectName }),
     output: ExpenditureSubject,
@@ -168,6 +170,7 @@ export const expenditureTools = {
   listDetails: {
     name: 'list_expenditure_details',
     title: 'List expenditure details (projects, setsu)',
+    summary: '歳出の内訳（事業・節）の一覧',
     description: listDetailsDescription,
     input: DetailListInput,
     output: DetailList,
@@ -183,6 +186,7 @@ export const expenditureTools = {
   getDetail: {
     name: 'get_expenditure_detail',
     title: 'Get expenditure detail',
+    summary: '歳出の内訳を取得する',
     description: getDetailDescription,
     input: z.strictObject({ name: ExpenditureDetailName }),
     output: ExpenditureDetail,
@@ -191,8 +195,10 @@ export const expenditureTools = {
   searchSubjects: {
     name: 'search_expenditure_subjects',
     title: 'Search expenditure subjects (kan, kou, moku)',
+    summary: '歳出の科目（款・項・目）を検索する',
     description: searchSubjectsDescription,
     input: SubjectSearchInput,
+    body: { schema: searchInputFor(EXPENDITURE.subjects), example: SUBJECT_SEARCH_EXAMPLE },
     output: SubjectSearchOutput,
     suggests: true,
     run: async (ctx: Ctx, input: z.output<typeof SubjectSearchInput>) => {
@@ -203,8 +209,10 @@ export const expenditureTools = {
   searchDetails: {
     name: 'search_expenditure_details',
     title: 'Search expenditure details (projects, setsu)',
+    summary: '歳出の内訳（事業・節）を検索する',
     description: searchDetailsDescription,
     input: DetailSearchInput,
+    body: { schema: searchInputFor(EXPENDITURE.details), example: DETAIL_SEARCH_EXAMPLE },
     output: DetailSearchOutput,
     suggests: true,
     run: async (ctx: Ctx, input: z.output<typeof DetailSearchInput>) => {
