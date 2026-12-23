@@ -14,14 +14,6 @@
       "include": [{ "login_method": { "id": "6c457ad3-14f1-4b4e-afe7-06e510b164ce" } }]
     },
     {
-      "id": "5c9942d2-2cd8-4b20-b881-2cc202773ef8",
-      "name": "service-auth",
-      "reusable": true,
-      "decision": "non_identity",
-      "include": [{ "service_token": { "token_id": "11ce6b4c-886b-4619-bc61-f278d50d4cdb" } }],
-      "note": "platform previews と共有する policy。token は fudoki-claude-preview（2026-10-25 作成、期限なし）で、secret の持ち主は不明、last_seen は 2026-12-01。外すかはオーナーに確かめる。このスクリプトは条件を比べるだけで更新しない"
-    },
-    {
       "name": "fudoki-preview-agent",
       "decision": "non_identity",
       "include": [{ "service_token": { "name": "fudoki-preview-agent" } }]
