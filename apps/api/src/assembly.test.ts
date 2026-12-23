@@ -87,7 +87,7 @@ test('会議の発言は会議の下の一覧で、順番に page_token で辿�
 
 test('議員は自治体ごとに名前の順で、発言の member から引ける', async () => {
   const out = ListAssemblyMembersOutput.parse(await (await get(`/v1/jurisdictions/${C}/assemblyMembers`)).json())
-  const aoki = { name: AOKI, display_name: '青木一郎', surname: '青木', given: '一郎' }
+  const aoki = { name: AOKI, display_name: '青木一郎' }
   expect(out.members).toEqual([aoki])
   expect(ListAssemblyMembersOutput.parse(await (await get('/v1/jurisdictions/131016/assemblyMembers')).json()).members).toEqual([])
   expect((await get('/v1/jurisdictions/999999/assemblyMembers')).status).toBe(404)

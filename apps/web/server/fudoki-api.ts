@@ -1,6 +1,5 @@
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
 import { restPath } from '../../../packages/fiscal/names'
-import { readSuggestions } from '../../../packages/fiscal/suggestions'
 import { API_ORIGIN } from './api-origin'
 import type { Env } from './env'
 
@@ -76,7 +75,7 @@ const REST: Record<WebOpName, readonly ['GET' | 'POST', string, string?]> = {
   get_evaluation: ['GET', '/v1/{name}'],
   list_evaluation_sheets: ['GET', '/v1/{parent}/sheets'],
   get_evaluation_sheet: ['GET', '/v1/{name}'],
-  get_evaluation_page: ['GET', '/v1/{name}'],
+  get_evaluation_sheet_text: ['GET', '/v1/{name}/text'],
   search_evaluation_sheets: ['POST', '/v1/{parent}/sheets:search', ANY_EVALUATION],
   count_evaluation_sheets: ['POST', '/v1/{parent}/sheets:count', ANY_EVALUATION],
   list_projects: ['GET', '/v1/{parent}/projects'],
@@ -121,7 +120,7 @@ export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRp
       return result.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
     },
     async runTool(name, input) {
-      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown; _meta?: unknown }
+      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
       if (r.isError) {
         const raw = r.content?.[0]?.text ?? name
         let body: { error?: { code?: string; message?: string } } = {}
@@ -130,7 +129,7 @@ export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRp
         } catch {}
         return { ok: false, status: 400, code: body.error?.code ?? 'INVALID_ARGUMENT', message: body.error?.message ?? raw }
       }
-      return { ok: true, value: { value: r.structuredContent, suggestions: readSuggestions(r._meta) } }
+      return { ok: true, value: { value: r.structuredContent, suggestions: [] } }
     },
   }
 }

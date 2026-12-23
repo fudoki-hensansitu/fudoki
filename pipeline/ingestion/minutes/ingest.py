@@ -4,7 +4,7 @@
     bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の会議録の D1（fudoki-assembly）に、まだ無い会議を足す
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分と、台帳と D1 の食い違いだけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
-    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、区側の役職と名前の差だけ出す（--dry-run を外すと書く）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）の差だけ出す（--dry-run を外すと書く）
 
 - 取る議会と見始める年は `source_selection/<自治体コード>.json` の `minutes_selection`（selected のときだけ流せる、`since` の年から今年まで）。
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
@@ -115,20 +115,26 @@ def reparse(d1: D1, source, state: State, dry_run: bool) -> int:
     current = read_speakers(d1, [m.meeting_id for _, m, _, _ in parsed])
     statements: list[str] = []
     differ: list[str] = []
+    renamed: Counter[tuple[str | None, str | None]] = Counter()
     for local_id, meeting, speeches, _ in parsed:
         rows = current.get(meeting.meeting_id, [])
         if [(s.speaker_label, s.speaker_kind) for s in speeches] != [r[:2] for r in rows]:
             differ.append(local_id)
             continue
         for s, r in zip(speeches, rows):
-            if (s.speaker_role, s.speaker_name) != tuple(r[2:]):
+            if (s.speaker_role, s.speaker_name, s.member_name) != tuple(r[2:]):
                 statements.append(speaker_statement(s))
+                if s.member_name != r[4]:
+                    renamed[(r[4], s.member_name)] += 1
     print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}、サイトの一覧に無く写しも無い会議 {len(gone)}）。'
-          f'役職と名前を書き換える発言 {len(statements)}。'
+          f'書き換える発言 {len(statements)}（うち議員の名前が変わる発言 {sum(renamed.values())}）。'
           f'印字・区分・発言の数が D1 と違うので書かない会議 {len(differ)}', flush=True)
     for local_id in differ[:20]:
         print(f'  ≠ {local_id}（--refetch {local_id} で入れ替える）')
     if dry_run:
+        for (old, new), n in renamed.most_common():
+            shown = old if old is None or len(old) <= 20 else f'{old[:20]}…（{len(old)} 字）'
+            print(f'  議員の名前 {shown or "（空）"} → {new or "（空）"}  {n} 件')
         show_roles(parsed)
         return 0
     write(d1, statements)
@@ -145,7 +151,7 @@ def main() -> int:
     parser.add_argument('--jurisdiction', required=True, choices=CODES, help='自治体コード（131024 中央区など）')
     parser.add_argument('--refetch', action='append', default=[], help='入れ済みの会議を取り直す（例 r08_yosan20260305）')
     parser.add_argument('--reparse', action='store_true',
-                        help='入れ済みの会議を手元の写しから読み直し、区側の役職と名前だけを書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
+                        help='入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）だけを書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
     parser.add_argument('--dry-run', action='store_true', help='書き込みはせず、差分だけ出す（--reparse が無ければ会議録の取得もしない）')
     args = parser.parse_args()
 

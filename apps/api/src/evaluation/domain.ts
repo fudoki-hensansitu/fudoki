@@ -1,8 +1,6 @@
 import { z } from 'zod'
 import { DirectionCode, FiscalYear, Id, Grade, nameOf, nameOrNull, PrintedOrNull, ResourceName, Yen } from '../shared/domain'
 
-export { DirectionCode, Grade } from '../shared/domain'
-
 export const DIRECTION_GRADES: Record<z.infer<typeof DirectionCode>, z.infer<typeof Grade>> = {
   new: 'A',
   expand: 'A',
@@ -97,19 +95,17 @@ export const EvaluationSheet = z
   .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。name の親が事業評価で、自治体は name に、年度は事業評価が持つ。' })
 export type EvaluationSheet = z.infer<typeof EvaluationSheet>
 
-export const EvaluationPageName = ResourceName('evaluation_page', '事業評価の資料の頁の name。origin_id と page は評価シートにある')
-
-export const EvaluationPage = z
+export const EvaluationSheetText = z
   .strictObject({
-    name: EvaluationPageName,
-    page: z.int().min(1).describe('PDF の1始まりの頁'),
+    sheet: EvaluationSheetName,
+    page: z.int().min(1).describe('文字を返した頁（PDF の1始まり）'),
     page_count: z.int().min(1).describe('この資料の頁の数'),
     text: z.string().describe('頁の文字。PDF から機械で抜き出したもので、表の行と列の対応が崩れていることがある。文字の無い頁は空'),
     truncated: z.boolean().describe('長いため途中で切ったか'),
     origin: EvaluationOrigin.describe('この頁が載っている資料。引用するときは資料名・URL・頁を示す'),
   })
-  .meta({ id: 'EvaluationPage', description: '事業評価の資料の1頁の文字。著作権は自治体にある。' })
-export type EvaluationPage = z.infer<typeof EvaluationPage>
+  .meta({ id: 'EvaluationSheetText', description: '評価シートが載った資料の1頁の文字。著作権は自治体にある。' })
+export type EvaluationSheetText = z.infer<typeof EvaluationSheetText>
 
 const printed = (code: unknown, name: unknown) => (name === null ? null : { code: (code ?? null) as string | null, name: name as string })
 

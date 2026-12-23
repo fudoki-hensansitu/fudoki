@@ -100,14 +100,13 @@ export const MemberRow = z
   .strictObject({
     name: MemberName,
     display_name: described(MEMBER_TABLE, { name: z.string() }).name,
-    ...described(MEMBER_TABLE, { surname: z.string(), given: z.string() }),
   })
-  .meta({ id: 'AssemblyMember', description: '議員。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。' })
+  .meta({ id: 'AssemblyMember', description: '議員。会議録の印字・名簿・出席者の欄でフルネームが決まった人。' })
 export type MemberRow = z.infer<typeof MemberRow>
 
-const MEMBER_SELECT_LIST = `"jurisdiction_code", "member_id", "name", "surname", "given"`
-const toMember = ({ jurisdiction_code, member_id, name, ...r }: Record<string, unknown>): MemberRow =>
-  ({ name: nameOf('assembly_member', String(jurisdiction_code), String(member_id)), display_name: name, ...r }) as unknown as MemberRow
+const MEMBER_SELECT_LIST = `"jurisdiction_code", "member_id", "name"`
+const toMember = ({ jurisdiction_code, member_id, name }: Record<string, unknown>): MemberRow =>
+  ({ name: nameOf('assembly_member', String(jurisdiction_code), String(member_id)), display_name: String(name) })
 
 export async function getMemberRow(ctx: Ctx, code: string, memberId: string): Promise<MemberRow | null> {
   const r = await ctx.assembly

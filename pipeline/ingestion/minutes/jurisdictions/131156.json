@@ -1,6 +1,7 @@
 {
   "reader": "voices",
   "speakers": {
+    "surname_only": true,
     "plenary": [
       "role_paren_name"
     ],

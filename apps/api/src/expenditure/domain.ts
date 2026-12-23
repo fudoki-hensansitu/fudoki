@@ -1,14 +1,10 @@
 import { z } from 'zod'
 import { MAX_TEXT_LENGTH } from '../shared/domain'
 
-export { Breakdown, SubjectLevel } from '../shared/domain'
-
 export const MAX_EXPENDITURE_PAGE_SIZE = 1000
 export const DEFAULT_EXPENDITURE_PAGE_SIZE = 100
 
 export const AccountName = z.string().min(1).max(MAX_TEXT_LENGTH).regex(/^[^\u0000-\u001f\u007f]*$/, '制御文字は使えません').optional().describe('会計の名前（例: 一般会計）。完全一致。')
-
-export { Id } from '../shared/domain'
 
 export const InterfundTransfer = z
   .strictObject({ to: z.string().nullable().describe('受け手の会計の種類（account_kind と同じ値）。出典から特定できなければ null。') })

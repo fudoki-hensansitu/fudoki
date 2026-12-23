@@ -2,7 +2,13 @@ name: ingestion-store-check
 on:
   pull_request:
     paths:
-      - pipeline/ingestion/fiscal/jurisdictions/**/*.json
+      - pipeline/**
+      - packages/jurisdictions/**
+      - packages/fiscal/**
+      - uv.lock
+      - pyproject.toml
+      - mise.toml
+      - .github/workflows/ingestion-store-check.yml
   pull_request_target:
     types: [labeled]
     branches: [main]
@@ -22,7 +28,7 @@ jobs:
       group: ingestion-store-check-${{ github.event.pull_request.number }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - if: github.event_name == 'pull_request_target'
@@ -50,12 +56,12 @@ jobs:
           fi
           git diff --binary --no-renames "$base" "$head" | git apply --index
           git -c user.name=ci -c user.email=ci@invalid commit -q -m "PR #$PR の宣言"
-      - uses: jdx/mise-action@v5
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.8.6
           cache_save: ${{ github.event_name == 'pull_request' }}
       - run: bun install --frozen-lockfile
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/uv
           key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
@@ -70,7 +76,7 @@ jobs:
       - run: bun run --cwd pipeline ingestion:bundle restore
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: pipeline/.cache/generic-observation
           key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
@@ -86,17 +92,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: echo "files=$(find pipeline/.cache/generic-observation -type f -printf '%P %s\n' 2>/dev/null | sort | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
       - if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.observation-after.outputs.files != steps.observation-before.outputs.files }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: pipeline/.cache/generic-observation
           key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-      - id: changed
-        run: |
-          codes=$(git diff --name-only ${{ steps.base.outputs.sha }} HEAD -- pipeline/ingestion/fiscal/jurisdictions \
-            | sed -nE 's#^pipeline/ingestion/fiscal/jurisdictions/([0-9]{6})/[0-9]{4}/.+\.json$#\1#p' | sort -u)
-          echo "args=$(for c in $codes; do printf -- '--jurisdiction %s ' "$c"; done)" >> "$GITHUB_OUTPUT"
-      - if: steps.changed.outputs.args != ''
-        run: bun run --cwd pipeline publish -- --dry-run ${{ steps.changed.outputs.args }}
+      - run: bun run --cwd pipeline publish -- --dry-run --since ${{ steps.base.outputs.sha }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           INGESTION_PENDING_RECEIPTS: ${{ github.workspace }}/pipeline/.build/pending-receipts.json

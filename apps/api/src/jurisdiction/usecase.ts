@@ -4,13 +4,10 @@ import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../sh
 import { DEFAULT_JURISDICTION_PAGE_SIZE, MAX_JURISDICTION_PAGE_SIZE } from './domain'
 import { getJurisdiction, JurisdictionName, JurisdictionRow, listJurisdictions } from './repository'
 
-export { JurisdictionName }
-
 export const JurisdictionList = z.strictObject({
   jurisdictions: z.array(JurisdictionRow).describe('自治体コードの昇順。名前で絞るときは、名前がその語で始まる自治体が先。'),
   next_page_token: nextPageToken,
 })
-export type JurisdictionList = z.infer<typeof JurisdictionList>
 
 const MAX_NAME = 50
 

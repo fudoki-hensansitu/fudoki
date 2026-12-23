@@ -2,7 +2,6 @@ const JURISDICTION = '\\d{6}'
 const YEAR = '\\d{4}'
 const SEQ = '[1-9]\\d{0,8}'
 const MEETING = '[A-Za-z0-9_.\\-]{1,190}'
-const SHA256 = '[0-9a-f]{64}'
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 
 const RESOURCES = {
@@ -15,7 +14,6 @@ const RESOURCES = {
   revenue_detail: [['jurisdictions', JURISDICTION], ['revenues', UUID], ['details', UUID]],
   evaluation: [['jurisdictions', JURISDICTION], ['evaluations', UUID]],
   evaluation_sheet: [['jurisdictions', JURISDICTION], ['evaluations', UUID], ['sheets', UUID]],
-  evaluation_page: [['jurisdictions', JURISDICTION], ['evaluations', UUID], ['origins', SHA256], ['pages', SEQ]],
   project: [['jurisdictions', JURISDICTION], ['projects', UUID]],
   project_year: [['jurisdictions', JURISDICTION], ['projects', UUID], ['years', YEAR]],
   assembly_meeting: [['jurisdictions', JURISDICTION], ['assemblyMeetings', MEETING]],

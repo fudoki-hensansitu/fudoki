@@ -29,7 +29,7 @@ export const TOOLS = {
   get_evaluation: evaluationTools.get,
   list_evaluation_sheets: evaluationTools.listSheets,
   get_evaluation_sheet: evaluationTools.getSheet,
-  get_evaluation_page: evaluationTools.getPage,
+  get_evaluation_sheet_text: evaluationTools.getSheetText,
   search_evaluation_sheets: evaluationTools.searchSheets,
   count_evaluation_sheets: evaluationTools.countSheets,
   list_projects: projectTools.list,

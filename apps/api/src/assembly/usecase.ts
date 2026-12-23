@@ -5,8 +5,6 @@ import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../sh
 import { listMeetings, listMembers } from './query'
 import { getMeetingRow, getMemberRow, MeetingName, MemberName, MemberRow, PublicMeeting, PublicSpeech, readSpeechPage, type PublicMeetingRow } from './repository'
 
-export { MeetingName, MemberName }
-
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD の形です')
 
 export const MAX_MEETING_PAGE_SIZE = 200
@@ -28,7 +26,6 @@ export const ListAssemblyMeetingsOutput = z.strictObject({
   meetings: z.array(PublicMeeting).describe('新しい開催日から'),
   next_page_token: nextPageToken,
 })
-export type ListAssemblyMeetingsOutput = z.infer<typeof ListAssemblyMeetingsOutput>
 
 export const GetAssemblyMeetingInput = z.strictObject({ name: MeetingName })
 

@@ -90,7 +90,7 @@ class Kensaku:
         def flush() -> None:
             if label is None:
                 return
-            speaker_kind, member_name = classify(label, attendance)
+            speaker_kind, member_name = classify(label, attendance, self.speakers.surname_only)
             text = '\n'.join(l for l in body if not re.match(r'^([（〔].*[）〕]|〇.*)$', l))
             speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
 
@@ -118,7 +118,7 @@ def split_label(line: str) -> tuple[str, str, str]:
     return (re.sub(r'[\s　]', '', m.group(1)), m.group(2) or '', m.group(1)) if m else (line[1:], '', line[1:])
 
 
-def classify(label: str, attendance: str) -> tuple[str, str | None]:
+def classify(label: str, attendance: str, surname_only: bool = False) -> tuple[str, str | None]:
     surnames: dict[str, set[str | None]] = {}
     for s, h in re.findall(r'([^│├┤┼┬┴（）〈〉、。\d]+?)(?:（(.)）)?(?:副?委員長|委員|副?議長|副?会長)', attendance):
         surnames.setdefault(s, set()).add(h or None)
@@ -127,11 +127,12 @@ def classify(label: str, attendance: str) -> tuple[str, str | None]:
              if (n := re.match(r'[^\d０-９（）│├┤┼┬┴〈〉、。・]+', seg))}
 
     def known(name: str) -> str | None:
-        surname, hint = (m.group(1), m.group(2)) if (m := re.fullmatch(r'(.+?)（(.+?)）', name)) else (name, None)
-        fuller = {n for n in names if len(n) > len(surname) and n.startswith(surname)
-                  and (hint is None or hint in n[len(surname):])}
-        if name not in names and (hint or fuller):
-            return fuller.pop() if len(fuller) == 1 else None
+        if surname_only:
+            surname, hint = (m.group(1), m.group(2)) if (m := re.fullmatch(r'(.+?)（(.+?)）', name)) else (name, None)
+            fuller = {n for n in names if len(n) > len(surname) and n.startswith(surname)
+                      and (hint is None or hint in n[len(surname):])}
+            if name not in names and (hint or fuller):
+                return fuller.pop() if len(fuller) == 1 else None
         if len(name) < 2:
             return None
         if name in attendance and len(name) >= 3:
@@ -149,7 +150,7 @@ def classify(label: str, attendance: str) -> tuple[str, str | None]:
     label = re.sub(r'小委員長$', '小委員会委員長', label)
     m = re.match(rf'^(.+?)(年長|前|臨時|委員外)?{ROLE}$', label)
     if m and not re.search(r'監査|教育|選挙|農業', m.group(1)):
-        head = m.group(1)
+        head = re.sub(r'(第[\d０-９]+)?副?分科$', '', m.group(1))
         other_body = bool(re.search(r'委員会|分科会', head))
         kind = 'chair' if m.group(3) in ('議長', '副議長', '委員長', '会長') and not m.group(2) and not other_body else 'member'
         if m.group(3) == '理事' and not known(head):

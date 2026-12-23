@@ -18,5 +18,3 @@ export interface ParentCheck {
   found: Statement
   notFound: () => Error
 }
-
-export const D1_MAX_BINDS_PER_STATEMENT = 100

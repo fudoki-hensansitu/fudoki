@@ -1,5 +1,5 @@
 import { createRoute, z } from '@hono/zod-openapi'
-import { AnyIdSegment, AnyJurisdictionSegment, getErrors, IdSegment, JurisdictionSegment, ok, PageSegment, Sha256Segment, postErrors, queryPageSize, routes } from '../shared/http'
+import { AnyIdSegment, AnyJurisdictionSegment, getErrors, IdSegment, JurisdictionSegment, ok, postErrors, queryPageSize, routes } from '../shared/http'
 import { SHEET_COUNT_EXAMPLE, SHEET_SEARCH_EXAMPLE, SheetCountBody, SheetSearchBody, evaluationTools as t } from './usecase'
 
 const evaluation = IdSegment('事業評価')
@@ -53,14 +53,17 @@ const getSheetRoute = createRoute({
   responses: { ...ok(t.getSheet.output), ...getErrors },
 })
 
-const getPageRoute = createRoute({
+const getSheetTextRoute = createRoute({
   method: 'get',
-  path: `${ROOT}/origins/{origin}/pages/{page}`,
-  operationId: t.getPage.name,
-  summary: '事業評価の資料の1頁の文字を取得する',
-  description: t.getPage.description,
-  request: { params: z.strictObject({ jurisdiction: JurisdictionSegment, evaluation, origin: Sha256Segment('資料の origin_id'), page: PageSegment }), query: z.strictObject({}) },
-  responses: { ...ok(t.getPage.output), ...getErrors },
+  path: `${ROOT}/sheets/{sheet}/text`,
+  operationId: t.getSheetText.name,
+  summary: '評価シートが載った資料の1頁の文字を取得する',
+  description: t.getSheetText.description,
+  request: {
+    params: z.strictObject({ jurisdiction: JurisdictionSegment, evaluation, sheet: IdSegment('評価シート') }),
+    query: z.strictObject({ page: z.coerce.number().int().min(1).optional().describe('PDF の1始まりの頁。省くと評価シートの始まる頁') }),
+  },
+  responses: { ...ok(t.getSheetText.output), ...getErrors },
 })
 
 const searchSheetsRoute = createRoute({
@@ -91,9 +94,9 @@ export const evaluationRoutes = routes()
     const p = c.req.valid('param')
     return c.json(await t.getSheet.run(c.get('ctx'), { name: `${rootOf(p)}/sheets/${p.sheet}` }), 200)
   })
-  .openapi(getPageRoute, async (c) => {
+  .openapi(getSheetTextRoute, async (c) => {
     const p = c.req.valid('param')
-    return c.json(await t.getPage.run(c.get('ctx'), { name: `${rootOf(p)}/origins/${p.origin}/pages/${p.page}` }), 200)
+    return c.json(await t.getSheetText.run(c.get('ctx'), { name: `${rootOf(p)}/sheets/${p.sheet}`, ...c.req.valid('query') }), 200)
   })
   .openapi(searchSheetsRoute, async (c) => c.json(await t.searchSheets.run(c.get('ctx'), { ...c.req.valid('json'), parent: rootOf(c.req.valid('param')) } as never), 200))
   .openapi(countSheetsRoute, async (c) => c.json(await t.countSheets.run(c.get('ctx'), { ...c.req.valid('json'), parent: rootOf(c.req.valid('param')) } as never), 200))
