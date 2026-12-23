@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { authedApp, charId, testAssemblyDb, testDb } from './testing'
-import { callAssistantTool } from './web-ops'
+import { callWebOp } from './web-ops'
 
 const SHA = 'a'.repeat(64)
 const EVALUATION = charId('e')
@@ -32,8 +32,8 @@ test('評価シートの name で、シートの始まる頁の文字と出典�
   const next = { ...first, page: 3, text: '3頁の続き' }
   expect(await get(`${NAME}/text`)).toEqual({ status: 200, body: first })
   expect(await get(`${NAME}/text?page=3`)).toEqual({ status: 200, body: next })
-  expect(await callAssistantTool(env, 'get_evaluation_sheet_text', { name: NAME })).toMatchObject({ ok: true, value: { value: first } })
-  expect(await callAssistantTool(env, 'get_evaluation_sheet_text', { name: NAME, page: 3 })).toMatchObject({ ok: true, value: { value: next } })
+  expect(await callWebOp(env, 'get_evaluation_sheet_text', { name: NAME })).toMatchObject({ ok: true, value: first })
+  expect(await callWebOp(env, 'get_evaluation_sheet_text', { name: NAME, page: 3 })).toMatchObject({ ok: true, value: next })
 })
 
 test('別の自治体・評価の下のシートと、無いシートは 404', async () => {
