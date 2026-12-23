@@ -149,7 +149,7 @@ sources:
       data_type: varchar
       description: 区側の話し手の名前（印字のまま。姓だけのことがある）。印字に名前が無い（「（財政課長）」）か区側でなければ NULL。
   - name: assembly_member
-    description: 議員の名前。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人だけを持つ。
+    description: 議員。会議録の印字・名簿・出席者の欄でフルネームが決まった人だけを持つ。
     config:
       meta:
         d1: {primary_key: [jurisdiction_code, name]}
@@ -161,14 +161,6 @@ sources:
     - name: name
       data_type: varchar
       description: 議員のフルネーム。
-      data_tests: [not_null]
-    - name: surname
-      data_type: varchar
-      description: 姓。
-      data_tests: [not_null]
-    - name: given
-      data_type: varchar
-      description: 名。
       data_tests: [not_null]
     - name: member_id
       data_type: varchar

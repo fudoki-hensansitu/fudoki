@@ -15,8 +15,8 @@ function plan(fy: { min: number; max: number }, where: Parameters<typeof buildWh
 }
 
 describe('EXPLAIN QUERY PLAN', () => {
-  test('COFOG の絞り込みは、年度・資料区分で根を引いてから根の下の科目を引く', () => {
-    const p = plan({ min: 2021, max: 2025 }, { cofog_code: { prefix: '10.4' }, level: { eq: ['moku'] } })
+  test('索引の無い列の絞り込みは、年度・資料区分で根を引いてから根の下の科目を引く', () => {
+    const p = plan({ min: 2021, max: 2025 }, { code: { prefix: '10' }, level: { eq: ['moku'] } })
     expect(p).toMatch(/SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \(fiscal_year=\? AND document_kind=\?\)/)
     expect(p).toMatch(/SEARCH x USING INDEX expenditure_subject_expenditure_id_level \(expenditure_id=\? AND level=\?\)/)
   })

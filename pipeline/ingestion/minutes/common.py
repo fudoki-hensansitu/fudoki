@@ -27,12 +27,6 @@ class Unreadable(Exception):
 
 
 @dataclass
-class Member:
-    surname: str
-    given: str
-
-
-@dataclass
 class Meeting:
     meeting_id: str
     jurisdiction_code: str
@@ -66,8 +60,9 @@ class Speech:
 @dataclass
 class State:
     meetings: dict[str, str] = field(default_factory=dict)
-    members: dict[str, Member] = field(default_factory=dict)
+    members: set[str] = field(default_factory=set)
     roles: set[str] = field(default_factory=set)
+    unlisted: list[tuple[str, str]] = field(default_factory=list)
 
 
 def member_id(code: str, name: str) -> str:

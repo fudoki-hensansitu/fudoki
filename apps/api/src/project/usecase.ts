@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { withoutCofog } from '../shared/repository/columns'
 import { idsOf, ListParent, listParentIds, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS, SearchParent, searchParentIds } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
 import { Project, ProjectName, ProjectYear } from './domain'
@@ -22,9 +21,8 @@ export const ProjectYearList = z.strictObject({ project_years: z.array(ProjectYe
 const SEARCH_PARENT =
   'Parent to search under: "jurisdictions/{jurisdiction_code}/projects/{project_id}", where either segment may be "-" to search across municipalities or projects. Defaults to "jurisdictions/-/projects/-".'
 
-const PUBLIC_PROJECT_YEARS = withoutCofog(PROJECT_YEAR_SEARCH)
-export const ProjectSearchInput = yearSearchInputFor(PUBLIC_PROJECT_YEARS, { parent: SearchParent('project', SEARCH_PARENT) })
-export const ProjectSearchBody = yearSearchInputFor(PUBLIC_PROJECT_YEARS)
+export const ProjectSearchInput = yearSearchInputFor(PROJECT_YEAR_SEARCH, { parent: SearchParent('project', SEARCH_PARENT) })
+export const ProjectSearchBody = yearSearchInputFor(PROJECT_YEAR_SEARCH)
 export const ProjectYearSearchOutput = z.strictObject({ project_years: z.array(ProjectYear), next_page_token: nextPageToken })
 
 export const PROJECT_SEARCH_EXAMPLE = {
@@ -93,8 +91,4 @@ export const projectTools = {
     output: ProjectYearSearchOutput,
     run: (ctx: Ctx, { parent, ...input }: z.output<typeof ProjectSearchInput>) => searchProjectYears(ctx, input, searchParentIds('project', parent)),
   },
-} satisfies Record<string, Tool>
-
-export const projectWebTools = {
-  search: { ...projectTools.search, input: yearSearchInputFor(PROJECT_YEAR_SEARCH, { parent: SearchParent('project', SEARCH_PARENT) }) },
 } satisfies Record<string, Tool>

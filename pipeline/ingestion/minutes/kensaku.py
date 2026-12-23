@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ingestion.minutes.common import Meeting, Member, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
+from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
 from ingestion.minutes.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
@@ -63,10 +63,10 @@ class Kensaku:
         return http(f'{self.base}/cgi-bin3/GetPerson.exe',
                     {'Code': self.token(), 'fileName': local_id, 'downloadPos': positions}, ENCODING)
 
-    def roster(self, page: str) -> dict[str, Member]:
-        return {}
+    def roster(self, page: str) -> set[str]:
+        return set()
 
-    def parse(self, local_id: str, page: str, members: dict[str, Member]) -> tuple[Meeting, list[Speech]]:
+    def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
         lines = strip_tags(page)
         held = next(l for l in lines if l.startswith('開催日：'))
         title = re.sub(r'\s+', ' ', next(l for l in lines if l.startswith('会議名：')).removeprefix('会議名：')).strip()
