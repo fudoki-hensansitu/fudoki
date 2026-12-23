@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { EXPENDITURE } from './expenditure/repository'
-import { PROJECT_YEAR_SEARCH, projectYearSearchOf } from './project/query'
+import { LARGEST_PROJECT_YEARS, PROJECT_YEAR_SEARCH, projectYearSearchOf } from './project/query'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
@@ -64,6 +64,23 @@ describe('EXPLAIN QUERY PLAN', () => {
         )
       )
     expect(p.some((d) => /^(SCAN|SEARCH) (p|s) /.test(d))).toBe(false)
+  })
+
+  test('全国の額の大きい順は、額の索引を上から読む（全部を並べ替えない）', () => {
+    for (const [t, column] of [[EXPENDITURE.largestDetails!, 'amount_yen'], [LARGEST_PROJECT_YEARS.budget_yen, 'budget_yen'], [LARGEST_PROJECT_YEARS.settled_yen, 'settled_yen']] as const) {
+      const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, undefined)
+      const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "${t.primaryKey}" FROM ${t.table} WHERE ${w.sql} ORDER BY "${column}" DESC, "${t.primaryKey}" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
+      const p = rows.map((r) => r.detail)
+      expect(p[0]).toMatch(/^(SCAN|SEARCH) x USING INDEX expenditure_detail_amount_yen_expenditure_id_breakdown/)
+      expect(p).not.toContain('USE TEMP B-TREE FOR ORDER BY')
+    }
+  })
+
+  test('額の範囲だけで絞る検索も、年度・資料区分で根を引いてから内訳を引く', () => {
+    const t = EXPENDITURE.details
+    const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { amount_yen: { min: 1000 }, jurisdiction_code: { eq: ['132039'] } })
+    const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} ORDER BY "detail_id" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
+    expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH e USING INDEX .*\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown/)
   })
 
   test('自治体のページの収録範囲は jurisdiction_code の index で引く', () => {

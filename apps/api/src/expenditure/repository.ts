@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, Yen } from '../shared/domain'
 import { DetailBreakdown, InterfundTransfer } from './domain'
-import { described, type ColumnSpec } from '../shared/repository/columns'
-import { lineTree, type LocatedRow, type RootRow } from '../shared/repository/tree'
+import { described, type ColumnSpec, type FiscalTable } from '../shared/repository/columns'
+import { lineTree, type LocatedRow, type RootRow, type Tree } from '../shared/repository/tree'
 
 export const ExpenditureName = ResourceName('expenditure', '歳出の name。自治体は jurisdictions/ の後ろ')
 export const ExpenditureSubjectName = ResourceName('expenditure_subject', '歳出の科目の name。歳出は親の name')
@@ -137,7 +137,7 @@ const SUBJECT_REMAINDER: ColumnSpec = {
     '末端でない科目（目を持つ項など）の直下の枝の根か。子の科目と並んで科目の額の一部を構成する（神戸市の福祉局の冊が目を立てずに印字した項の分）。神戸市の2025年度一般会計は、科目の is_leaf の和にこの行を足しても款の和に 38,000円足りない（冊をまたいで足せない節がノードに無い）。depth = 1 の和の規則の外。',
 }
 
-export const EXPENDITURE = lineTree('expenditure', {
+const LINES = lineTree('expenditure', {
   what: '歳出',
   location: `(SELECT *, "kind" AS "format" FROM expenditure_location)`,
   subjects: { columns: ['is_interfund_transfer', 'interfund_transfer_to'], specs: { is_leaf: SUBJECT_LEAF } },
@@ -149,3 +149,10 @@ export const EXPENDITURE = lineTree('expenditure', {
   },
   detailOrder: ['subject_id', 'breakdown', 'depth'],
 })
+
+const LARGEST_DETAILS: FiscalTable = {
+  ...LINES.details,
+  table: `(SELECT x."detail_id", x."amount_yen", e."fiscal_year", e."document_kind" FROM expenditure_detail x CROSS JOIN expenditure e ON e."expenditure_id" = x."expenditure_id")`,
+}
+
+export const EXPENDITURE: Tree = { ...LINES, largestDetails: LARGEST_DETAILS }
