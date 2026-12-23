@@ -66,6 +66,14 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/verify/boundaries.ts',
         ), {'mode': 'none', 'jurisdictions': []})
 
+    def test_files_the_marts_do_not_read_do_nothing(self):
+        self.assertEqual(scope(
+            'packages/fiscal/names.ts',
+            'pipeline/dbt/models/d1/_sources.yml',
+            'pipeline/ingestion/minutes/jurisdictions/131105.json',
+            'pipeline/source_selection/minutes/131024.jsonl',
+        ), {'mode': 'none', 'jurisdictions': []})
+
     def test_full_keeps_the_scoped_jurisdictions(self):
         self.assertEqual(scope(
             'pipeline/ingestion/fiscal/jurisdictions/131016/2024/settlement/expenditure.json',

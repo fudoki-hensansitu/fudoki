@@ -4,7 +4,6 @@ on:
     paths:
       - pipeline/**
       - packages/jurisdictions/**
-      - packages/fiscal/**
       - uv.lock
       - pyproject.toml
       - mise.toml

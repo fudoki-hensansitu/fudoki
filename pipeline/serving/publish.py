@@ -18,8 +18,9 @@ build は自治体を組（表が約1300ずつ）に分けて順に流し、組�
 - 評価シートの読み取りだけが使うコード（様式ごとの読み方・OCR の語・頁の文字）→ それで読む自治体だけ
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
 - pipeline の Python のうち build が import しないもの（変換器・保存の検査・refresh・OCR の取得など）と変換器の宣言 → 見ない。
-  build は R2 に保存済みの表を読むので、変換器を変えても marts は変わらない。表が変わるときは管理 JSON の記録が変わる
+  build は R2 に保存済みの表を読むので、変換器を変えても marts は変わらない。表が置き換わったときは、置いた側（main の store と refresh-check の accept）が同期を流す
 - 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
+- 会議録の宣言と台帳、dbt の外で作る D1 の表の宣言（`dbt/models/d1/`） → 見ない
 - marts の入力が変わっていない（web・docs だけ、文書・テストだけなど） → 何もしない
 自治体に絞れると分かるもの以外は全件に倒す（同期は D1 との差分しか書かないので、広く流しても書き込みは増えない）。
 全件の build は CI だけで流す。CI の外では `--jurisdiction` を付けるか、差分が自治体に絞れるときだけ build する。
@@ -45,7 +46,7 @@ PIPELINE = ROOT / 'pipeline'
 
 INPUTS = (
     re.compile(r'^pipeline/'),
-    re.compile(r'^packages/(jurisdictions|fiscal)/'),
+    re.compile(r'^packages/jurisdictions/'),
     re.compile(r'^(uv\.lock|pyproject\.toml|mise\.toml)$'),
 )
 IGNORED = (
@@ -55,6 +56,8 @@ IGNORED = (
     re.compile(r'\.digit-recheck\.jsonl$'),
     re.compile(r'^pipeline/.+\.ts$'),
     re.compile(r'^pipeline/package\.json$'),
+    re.compile(r'^pipeline/dbt/models/d1/'),
+    re.compile(r'^pipeline/(ingestion|source_selection)/minutes/'),
 )
 BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
                  'serving/contract.py', 'staging/__init__.py')
