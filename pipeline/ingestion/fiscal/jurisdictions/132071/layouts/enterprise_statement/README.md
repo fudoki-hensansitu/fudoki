@@ -40,7 +40,6 @@ mise exec -- uv run python -m ingestion.fiscal.jurisdictions.132071.layouts.ente
   --manifest .cache/ingestion/candidate-new/manifest.json \
   --candidate .cache/ingestion/candidate-new \
   --out ../.agent/2025-text-pdf-ingestion/001-akishima-sewer-settlement/check-new
-mise exec -- uv run python -m unittest ingestion.fiscal.jurisdictions.132071.layouts.enterprise_statement.convert_test
 ```
 
 独立観測は `pdftohtml -xml` から文字ブロックを取得し、構築器や共通表組み立てmoduleをimportしない。検査は保存済みParquetのscalar列・出典文字・所属、反復親金額の一致と階層別合計を確認する。ノードの組を検査するときは保存済みの親リンクから比較用の行へ投影し、全ノードを照合したことも確認する。不一致・保留があれば非ゼロ終了し、全結果を `checks.json` に残す。2026-10-11の明細2表の候補検査では文字・所属1456セル、金額48比較が一致し、不一致・保留0。備考内訳がない57節と税込報告↔税抜明細2比較は検算不可。備考予算額18個は文字保持のみで、実績内訳から予算額を検算しない。

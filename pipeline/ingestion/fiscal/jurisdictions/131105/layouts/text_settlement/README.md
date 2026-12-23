@@ -23,37 +23,4 @@ bun run ingestion:convert \
 
 入力出典のSHAは`f519167e438c0ee25e1cfcae0d3c940e748002a02929c893cb727cb3fa8594fb`。通常CLIが出典SHA・scope・管理構造を検査する。変換器の`meguro-observations/parents.json`とbbox HTMLは再生成可能な構築観測であり、独立検査の合格根拠として扱わない。
 
-独立した出典観測と保存候補の内容照合・階層合計検査、最終判断は検査operatorが担当する。変換器はR2・管理JSONを更新しない。
-
-## 独立した出典観測と候補検査
-
-`pipeline/`をcwdにして実行する。`PDF`は保存済み出典、`CANDIDATE`は通常CLIが生成した候補ディレクトリ。各出力には未使用のディレクトリを指定する。
-
-```sh
-PDF=.cache/objects/fiscal/source-selection/131105/2025/settlement.pdf
-LAYOUT=ingestion/fiscal/jurisdictions/131105/layouts/text_settlement
-ORIGIN=.cache/meguro-origin-new
-REMARKS=.cache/meguro-remarks-new
-CANDIDATE=.cache/meguro-2025-settlement-candidate-new
-CHECKS=.cache/meguro-checks-new
-SMOKE=.cache/meguro-smoke-new
-
-uv run python "$LAYOUT/inspect_origin.py" \
-  --pdf "$PDF" --output "$ORIGIN"
-uv run python "$LAYOUT/inspect_remarks.py" \
-  --pdf "$PDF" --origin "$ORIGIN/origin.json" --output "$REMARKS"
-uv run python "$LAYOUT/validate_candidate.py" \
-  --pdf "$PDF" --origin "$ORIGIN/origin.json" \
-  --remarks-origin "$REMARKS/remarks.json" \
-  --candidate "$CANDIDATE" --output "$CHECKS"
-uv run python "$LAYOUT/validation_smoke.py" \
-  --pdf "$PDF" --origin "$ORIGIN/origin.json" \
-  --remarks-origin "$REMARKS/remarks.json" \
-  --candidate "$CANDIDATE" --output "$SMOKE"
-```
-
-検査コードは構築moduleを使用せず、出典から別の規則で観測する。金額は原表記文字列の完全一致、名称・備考は非空白文字の一致を検査し、画像罫線から備考の所属を確認する。
-
-同書式の介護保険特別会計には `inspect_origin.py --summary-pages 138 139 --detail-pages 150 159` を指定する。備考観測はこの独立観測の範囲を読み、`validate_candidate.py` と `validation_smoke.py` には `--table-id long-term-care-setsu` を渡す。国民健康保険特別会計は `--summary-pages 96 97 --detail-pages 107 115` と `--table-id national-health-insurance-setsu`、後期高齢者医療特別会計は `--summary-pages 119 119 --detail-pages 128 133` と `--table-id elderly-medical-setsu` を指定する。引数省略時の一般会計の範囲・表IDは維持する。保存した表の階層ごとの合計は `bun run --cwd pipeline ingestion:verify`（木の検査 `check_tree`）で確かめる。名称に含む全角数字（例「第１号被保険」）は金額行として除外しない。
-
-> 2026-10-14: 変換器は汎用（`fiscal/layouts/generic_text`＋同じ文書の `expenditure.layout.json`）へ移し、削除した。このディレクトリは独立検査の道具だけを残す。
+> 2026-10-14: 変換器は汎用（`fiscal/layouts/generic_text`＋同じ文書の `expenditure.layout.json`）へ移し、削除した。独立検査の道具も使われなくなったので削除した。作り直した候補は `ingestion:verify --candidate <候補dir>`、保存した表は `ingestion:verify` で確かめる。

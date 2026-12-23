@@ -271,14 +271,15 @@ class ManifestWorkflowTest(ManifestFixture):
         (self.code/'lib/shaping.py').write_text('VALUE = 2\n')
         self.assertNotEqual(manifest.fingerprint(self.document, conversion), before)
 
-    def test_check_module_whose_result_shapes_the_table_stays_in_the_fingerprint(self):
+    @patch.object(manifest, 'discovery_patterns', return_value={})
+    def test_check_module_whose_result_shapes_the_table_stays_in_the_fingerprint(self, _patterns):
         conversion = self.document['conversions'][0]
         code = self.code/'fiscal/layouts/csv/convert.py'
         (self.code/'generic').mkdir(exist_ok=True)
-        (self.code/'generic/build.py').write_text('from ingestion.lib.tree_checks import check_tree\n')
+        (self.code/'generic/discovery.py').write_text('from ingestion.lib.tree_checks import check_tree\n')
         (self.code/'lib/tree_checks.py').write_text('def check_tree(rows):\n    return bool(rows)\n')
-        code.write_text(code.read_text() + '\nfrom ingestion.generic import build\n')
-        self.assertIn('generic/build.py', manifest.dependencies(conversion))
+        code.write_text(code.read_text() + '\nfrom ingestion.generic import discovery\n')
+        self.assertIn('generic/discovery.py', manifest.dependencies(conversion))
         self.assertIn('lib/tree_checks.py', manifest.dependencies(conversion))
         before = manifest.fingerprint(self.document, conversion)
         (self.code/'lib/tree_checks.py').write_text('def check_tree(rows):\n    return len(rows) > 1\n')
@@ -306,15 +307,16 @@ class ManifestWorkflowTest(ManifestFixture):
             'def check(path):\n    with open(path) as stream:\n        return stream.read() == ""\n')
         self.assertNotIn('lib/tree_checks.py', manifest.dependencies(conversion))
 
-    def test_check_module_is_refused_whichever_importer_is_read_first(self):
+    @patch.object(manifest, 'discovery_patterns', return_value={})
+    def test_check_module_is_refused_whichever_importer_is_read_first(self, _patterns):
         conversion = self.document['conversions'][0]
         code = self.code/'fiscal/layouts/csv/convert.py'
         original = code.read_text()
         (self.code/'generic').mkdir(exist_ok=True)
-        (self.code/'generic/build.py').write_text('from ingestion.lib.tree_checks import check_tree\n')
+        (self.code/'generic/discovery.py').write_text('from ingestion.lib.tree_checks import check_tree\n')
         (self.code/'lib/node_tables.py').write_text('from ingestion.lib import tree_checks\n')
         (self.code/'lib/tree_checks.py').write_text('def write_tables(rows):\n    return rows\n')
-        lines = ['from ingestion.generic import build\n', 'from ingestion.lib import node_tables\n']
+        lines = ['from ingestion.generic import discovery\n', 'from ingestion.lib import node_tables\n']
         for order in (lines, lines[::-1]):
             with self.subTest(order=order):
                 code.write_text(original + '\n' + ''.join(order))

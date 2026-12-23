@@ -104,8 +104,7 @@ def discovery_patterns() -> dict[tuple[str, str], str]:
             for name, module in entries[kind].items()}
 
 CHECK_MODULE_SUFFIX = '_checks.py'
-RESULT_SHAPES_TABLE = frozenset({('generic/build.py', 'lib/tree_checks.py'),
-                                ('generic/discovery.py', 'lib/tree_checks.py')})
+RESULT_SHAPES_TABLE = frozenset({('generic/discovery.py', 'lib/tree_checks.py')})
 CHECK_FORBIDDEN_CALLS = frozenset({
     'write_parquet', 'write_tables', 'write_conversion', 'write_text', 'write_bytes', 'write', 'writelines',
     'write_table', 'to_parquet', 'dump', 'mkdir', 'makedirs', 'touch', 'unlink', 'rmtree', 'move',
