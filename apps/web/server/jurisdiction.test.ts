@@ -45,7 +45,7 @@ const named = ({ jurisdiction_code, fiscal_year, document_kind, account_name: _,
 const subjectOut = ({ kan_name, kou_name, ...n }: Record<string, unknown>) =>
   locationOf({ ...named(n), ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name) } : {}) })
 const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unknown>) =>
-  locationOf({ ...named(n), kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: null } : { kind: breakdown } })
+  locationOf({ ...named(n), kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', setsu: null } : { kind: breakdown } })
 const subjectSearch = searchInputFor(EXPENDITURE.subjects)
 const detailSearch = searchInputFor(EXPENDITURE.details)
 

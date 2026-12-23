@@ -27,10 +27,10 @@ const rpc = async (method: string, params: unknown = {}) =>
 
 beforeEach(() => {
   ;({ db, sqlite } = testDb())
-  insertJurisdiction(sqlite, { jurisdiction_code: '131016', name: '千代田区' })
-  insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市', official_url: 'https://www.city.musashino.lg.jp/' })
-  insertJurisdiction(sqlite, { jurisdiction_code: '132063', name: '府中市' })
-  insertJurisdiction(sqlite, { jurisdiction_code: '342076', name: '府中市', prefecture_name: '広島県' })
+  insertJurisdiction(sqlite, { jurisdiction_code: '131016', name: '千代田区', slug: 'chiyoda' })
+  insertJurisdiction(sqlite, { jurisdiction_code: '132039', name: '武蔵野市', slug: 'musashino', official_url: 'https://www.city.musashino.lg.jp/' })
+  insertJurisdiction(sqlite, { jurisdiction_code: '132063', name: '府中市', slug: 'fuchu' })
+  insertJurisdiction(sqlite, { jurisdiction_code: '342076', name: '府中市', slug: 'fuchu', prefecture_name: '広島県', prefecture_slug: 'hiroshima' })
   insertOrigin(sqlite, { origin_id: 'o1', title: '令和6年度決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64) })
   insertOrigin(sqlite, { origin_id: 'o2', title: '令和6年度決算書（特別会計）', url: 'https://example.test/o2.pdf', sha256: 'b'.repeat(64) })
   insertOrigin(sqlite, { origin_id: 'o3', title: '令和6年度予算', url: 'https://example.test/o3.csv', document_kind: 'initial', format: 'csv', sha256: 'c'.repeat(64) })
@@ -49,8 +49,10 @@ describe('自治体（GET /v1/jurisdictions・list_jurisdictions）', () => {
         {
           name: 'jurisdictions/132039',
           display_name: '武蔵野市',
+          slug: 'musashino',
           prefecture_code: '13',
           prefecture_name: '東京都',
+          prefecture_slug: 'tokyo',
           ocd_id: 'ocd-division/country:jp/prefecture:13/city:132039',
           official_url: 'https://www.city.musashino.lg.jp/',
         },
@@ -84,6 +86,12 @@ describe('自治体（GET /v1/jurisdictions・list_jurisdictions）', () => {
     expect(seen).toEqual(['131016', '132039', '132063', '342076'])
   })
 
+  test('slug で絞ると、同じ slug の自治体を全部返し、prefecture_slug で見分けられる', async () => {
+    const body: { jurisdictions: { name: string; prefecture_slug: string }[] } = await list('?slug=fuchu')
+    expect(body.jurisdictions.map((j) => [last(j.name), j.prefecture_slug])).toEqual([['132063', 'tokyo'], ['342076', 'hiroshima']])
+    expect(codesOf(await list('?slug=fuch'))).toEqual([])
+  })
+
   test('都道府県のコードで、その都道府県の自治体だけを返す', async () => {
     const codes = async (q: string) => codesOf(await list(q))
     expect(await codes('?prefecture_code=13')).toEqual(['131016', '132039', '132063'])
@@ -110,7 +118,7 @@ describe('自治体（GET /v1/jurisdictions・list_jurisdictions）', () => {
   })
 
   test('入力の誤りは 400', async () => {
-    for (const q of ['?code=1320', '?code=1320391', '?code=13203a', '?page_size=0', '?prefecture_code=1', '?prefecture_code=1a', '?document_kind=draft', `?display_name=${'a'.repeat(51)}`, '?name=1', '?extra=1'])
+    for (const q of ['?code=1320', '?code=1320391', '?code=13203a', '?page_size=0', '?prefecture_code=1', '?prefecture_code=1a', '?slug=Fuchu', '?document_kind=draft', `?display_name=${'a'.repeat(51)}`, '?name=1', '?extra=1'])
       expect((await get(`/v1/jurisdictions${q}`)).status, q).toBe(400)
   })
 

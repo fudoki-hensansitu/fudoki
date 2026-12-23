@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, Yen } from '../shared/domain'
+import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, SetsuName, Yen } from '../shared/domain'
 import { DetailBreakdown, InterfundTransfer } from './domain'
 import { described, type ColumnSpec, type FiscalTable } from '../shared/repository/columns'
 import { lineTree, type LocatedRow, type RootRow, type Tree } from '../shared/repository/tree'
@@ -106,7 +106,7 @@ export function toSubject(r: LocatedRow): ExpenditureSubject {
 }
 
 export function toDetail(r: LocatedRow): ExpenditureDetail {
-  const breakdown = r.breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: r.expenditure_setsu_id } : { kind: r.breakdown }
+  const breakdown = r.breakdown === 'setsu' ? { kind: 'setsu', setsu: r.setsu } : { kind: r.breakdown }
   const [j, e] = jeOf(r)
   const base = {
     name: nameOf('expenditure_detail', j, e, r.detail_id as string),
@@ -137,15 +137,26 @@ const SUBJECT_REMAINDER: ColumnSpec = {
     '末端でない科目（目を持つ項など）の直下の枝の根か。子の科目と並んで科目の額の一部を構成する（神戸市の福祉局の冊が目を立てずに印字した項の分）。神戸市の2025年度一般会計は、科目の is_leaf の和にこの行を足しても款の和に 38,000円足りない（冊をまたいで足せない節がノードに無い）。depth = 1 の和の規則の外。',
 }
 
+const SETSU: ColumnSpec = {
+  name: 'setsu',
+  type: 'string',
+  nullable: true,
+  description: '種類が setsu の行の法定の節の名称。ほかの種類と、法定の節が決まらない行は NULL。',
+  values: [...SetsuName.options],
+}
+
 const LINES = lineTree('expenditure', {
   what: '歳出',
   location: `(SELECT *, "kind" AS "format" FROM expenditure_location)`,
   subjects: { columns: ['is_interfund_transfer', 'interfund_transfer_to'], specs: { is_leaf: SUBJECT_LEAF } },
   details: {
     columns: ['breakdown', 'source_heading', 'node_kind', 'depth', 'code', 'display_name', 'department', 'amount_yen', 'is_leaf', 'is_subject_remainder',
-      'expenditure_setsu_id', 'is_interfund_transfer', 'interfund_transfer_to'],
-    exprs: { is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")` },
-    specs: { is_subject_remainder: SUBJECT_REMAINDER },
+      'setsu', 'is_interfund_transfer', 'interfund_transfer_to'],
+    exprs: {
+      is_subject_remainder: `x."depth" = 1 AND EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,
+      setsu: `(SELECT k."name" FROM expenditure_setsu k WHERE k."expenditure_setsu_id" = x."expenditure_setsu_id")`,
+    },
+    specs: { is_subject_remainder: SUBJECT_REMAINDER, setsu: SETSU },
   },
   detailOrder: ['subject_id', 'breakdown', 'depth'],
 })

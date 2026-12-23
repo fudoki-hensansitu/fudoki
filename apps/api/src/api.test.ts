@@ -167,8 +167,18 @@ describe('search', () => {
     const body = await res.json()
     expect(body.details.map((d: { name: string }) => d.name)).toEqual([DETAIL_NAME(S1)])
     expect(body.details[0].subject).toBe(SUBJECT_NAME(M1))
-    expect(body.details[0].breakdown).toEqual({ kind: 'setsu', expenditure_setsu_id: null })
+    expect(body.details[0].breakdown).toEqual({ kind: 'setsu', setsu: null })
     expect(originIds(body)).toEqual(['o2'])
+  })
+
+  test('節の名称で、番号の変わる前と後の年度をまとめて絞れる', async () => {
+    insertDetail(sqlite, { fiscal_year: 2019, detail_id: id('f3'), subject_id: M1, breakdown: 'setsu', name: '委託料', expenditure_setsu_id: 'setsu-13-2019', origin_id: 'o1' })
+    insertDetail(sqlite, { fiscal_year: 2020, detail_id: id('f4'), subject_id: M1, breakdown: 'setsu', name: '委託料', expenditure_setsu_id: 'setsu-12', origin_id: 'o1' })
+    insertDetail(sqlite, { fiscal_year: 2020, detail_id: id('f5'), subject_id: M1, breakdown: 'setsu', name: '旅費', expenditure_setsu_id: 'setsu-08', origin_id: 'o1' })
+    const search = (setsu: string) => post(DETAIL_SEARCH, { document_kind: 'settlement', fiscal_year: { min: 2019, max: 2020 }, where: { setsu: { eq: [setsu] } } })
+    const body = await (await search('委託料')).json()
+    expect(body.details.map((d: { breakdown: unknown }) => d.breakdown)).toEqual([{ kind: 'setsu', setsu: '委託料' }, { kind: 'setsu', setsu: '委託料' }])
+    expect((await search('委託')).status).toBe(400)
   })
 
   test('path の自治体・歳出で検索を絞り、- はまたぐ。MCP は parent で同じ', async () => {
@@ -882,7 +892,7 @@ describe('operation の応答は output の schema に合う', () => {
     expect(detail({ ...d1, extra: 1 })).toBe(false)
     expect(detail({ ...d1, parent_detail: DETAIL_NAME(IDS.settlement.D, IDS.settlement.R) })).toBe(false)
     expect(detail({ ...d2, parent_detail: null })).toBe(false)
-    expect(detail({ ...d2, breakdown: { kind: 'project', expenditure_setsu_id: null } })).toBe(false)
+    expect(detail({ ...d2, breakdown: { kind: 'project', setsu: null } })).toBe(false)
     expect(detail({ ...d1, location: { format: 'csv', name: { page: 1, box: null }, amount: { line: 1 } } })).toBe(false)
     const expenditure = validators.getValidator(schemaOf('get_expenditure'))
     const root = await call('get_expenditure', { name: ROOT(IDS.settlement.R) })

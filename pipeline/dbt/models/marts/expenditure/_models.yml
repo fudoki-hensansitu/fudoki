@@ -341,3 +341,19 @@ models:
         arguments:
           to: ref('fiscal_origin')
           field: origin_id
+- name: expenditure_setsu
+  description: 歳出の法定の節（地方自治法施行規則の区分）の ID と名称。2020年度に番号が変わったので、同じ名称に前後2つの ID がある。元は packages/fiscal/setsu-master.ts。
+  config:
+    meta: {d1: {primary_key: expenditure_setsu_id}}
+  columns:
+  - name: expenditure_setsu_id
+    data_type: varchar
+    description: 法定の節の ID。expenditure_detail の expenditure_setsu_id と同じ値。
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+    data_type: varchar
+    description: 法定の節の名称（例：委託料）。
+    data_tests:
+    - not_null

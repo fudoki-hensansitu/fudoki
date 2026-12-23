@@ -186,7 +186,7 @@ export async function loadMokuBreakdowns(env: Env, code: string, year: number, m
       ;(byBreakdown[n.breakdown.kind] ??= []).push(n)
       groups.set(subject, byBreakdown)
     }
-    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.display_name, ...amount(n), ...(n.breakdown.kind === 'setsu' && n.breakdown.expenditure_setsu_id ? { setsuId: n.breakdown.expenditure_setsu_id } : {}), ...(n.breakdown.kind === 'project' ? { detailId: idOf(n.name) } : {}), ...srcOf(n, origins) })
+    const toSetsu = (n: ApiDetail): Setsu => ({ name: n.display_name, ...amount(n), ...(n.breakdown.kind === 'setsu' && n.breakdown.setsu ? { legalSetsu: n.breakdown.setsu } : {}), ...(n.breakdown.kind === 'project' ? { detailId: idOf(n.name) } : {}), ...srcOf(n, origins) })
     for (const [moku, byBreakdown] of groups) {
       const picked = pickBreakdown(byBreakdown)
       setsuByMoku.set(moku, [...picked].sort(byAmount).map(toSetsu))

@@ -35,3 +35,13 @@ models:
   - name: official_url
     data_type: varchar
     description: 自治体の公式サイトの URL。出典の選定（pipeline/source_selection）に記録した値で、選定の無い自治体は NULL。
+  - name: slug
+    data_type: varchar
+    description: 自治体のローマ字（小文字。中野区は nakano、東京都は tokyo）。同じ都道府県の市区町村の中では一意。都道府県と市区町村（栃木県と栃木市）や別の都道府県の自治体とは重なる。fudoki.dev の自治体の頁は、市区町村が /{prefecture_slug}/{slug}、都道府県が /{prefecture_slug}。
+    data_tests:
+    - not_null
+  - name: prefecture_slug
+    data_type: varchar
+    description: 都道府県のローマ字（小文字。東京都は tokyo）。都道府県の行では slug と同じ。
+    data_tests:
+    - not_null

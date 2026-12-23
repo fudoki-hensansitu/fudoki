@@ -12,7 +12,7 @@ export interface Line {
 export interface Setsu {
   name: string
   yen: number
-  setsuId?: string
+  legalSetsu?: string
   src?: string
   detailId?: string
   amountMissing?: true
