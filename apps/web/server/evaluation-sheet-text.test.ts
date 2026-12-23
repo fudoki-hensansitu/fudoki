@@ -6,7 +6,7 @@ const def = { name: 'get_evaluation_sheet_text', description: '', inputSchema: {
 const origin = { origin_id: 'a'.repeat(64), sha256: 'a'.repeat(64), title: '評価シート', url: 'https://web.archive.org/web/2025id_/https://city.example.jp/a.pdf', landing_url: 'https://city.example.jp/a.html' }
 
 test('頁の文字は AI に渡す形にだけ入り、画面と会話の保存に流れる結果には入らない。示す URL は自治体の公式の頁', async () => {
-  const tool = evaluationSheetTextTool(def, { runTool: async () => ({ ok: true, value: { value: { sheet: 'n', page: 3, page_count: 9, text: SECRET, truncated: false, origin }, suggestions: [] } }) })
+  const tool = evaluationSheetTextTool(def, { call: async () => ({ ok: true, value: { sheet: 'n', page: 3, page_count: 9, text: SECRET, truncated: false, origin } as never }) })
   const output = await tool.execute!({ name: 'n' }, { toolCallId: 'c1', messages: [] } as never)
   expect(JSON.stringify(output)).not.toContain(SECRET)
   expect(JSON.stringify(output)).toContain('https://city.example.jp/a.html')

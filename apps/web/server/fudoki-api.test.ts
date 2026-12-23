@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { apiCall, FudokiApiError, type WebRpc } from './fudoki-api'
 
-const rpc = (patch: Partial<WebRpc>): WebRpc => ({ call: async () => ({ ok: true, value: {} as never }), tools: async () => [], runTool: async () => ({ ok: true, value: { value: {}, suggestions: [] } }), ...patch })
+const rpc = (patch: Partial<WebRpc>): WebRpc => ({ call: async () => ({ ok: true, value: {} as never }), tools: async () => [], ...patch })
 
 test('操作は内部の RPC で呼び、失敗は status つきで投げる', async () => {
   const calls: unknown[] = []

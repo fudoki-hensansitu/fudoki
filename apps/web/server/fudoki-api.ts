@@ -1,8 +1,22 @@
-import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
 import { API_ORIGIN } from './api-origin'
+import type { ApiOperations } from './api-types'
 import type { Env } from './env'
 
-export type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc }
+export type WebOpName = keyof ApiOperations
+export type WebOpInput<N extends WebOpName> = ApiOperations[N]['input']
+export type WebOpOutput<N extends WebOpName> = ApiOperations[N]['output']
+export type WebResult<T> = { ok: true; value: T } | { ok: false; status: number; code: string; message: string }
+
+export interface AssistantTool {
+  name: string
+  description: string
+  inputSchema: Record<string, unknown>
+}
+
+export interface WebRpc {
+  call<N extends WebOpName>(name: N, input: WebOpInput<N>): Promise<WebResult<WebOpOutput<N>>>
+  tools(): Promise<AssistantTool[]>
+}
 
 export { API_ORIGIN }
 export const MCP_URL = `${API_ORIGIN}/mcp`
@@ -50,26 +64,21 @@ export function apiCall(env: Pick<Env, 'WEB' | 'API_RELAY'>): ApiCall {
 const STATUS: Record<string, number> = { NOT_FOUND: 404, RESOURCE_EXHAUSTED: 429, INTERNAL: 500, UNAVAILABLE: 503 }
 
 export function mcpRpc(fetcher: (request: Request) => Promise<Response>): WebRpc {
-  const callTool: WebRpc['call'] = async (name, input) => {
-    const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
-    if (!r.isError) return { ok: true, value: r.structuredContent as never }
-    const raw = r.content?.[0]?.text ?? name
-    let error: { code?: string; message?: string } | undefined
-    try {
-      error = (JSON.parse(raw) as { error?: typeof error }).error
-    } catch {}
-    const code = error?.code ?? 'INVALID_ARGUMENT'
-    return { ok: false, status: STATUS[code] ?? 400, code, message: error?.message ?? raw }
-  }
   return {
-    call: callTool,
+    async call(name, input) {
+      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
+      if (!r.isError) return { ok: true, value: r.structuredContent as never }
+      const raw = r.content?.[0]?.text ?? name
+      let error: { code?: string; message?: string } | undefined
+      try {
+        error = (JSON.parse(raw) as { error?: typeof error }).error
+      } catch {}
+      const code = error?.code ?? 'INVALID_ARGUMENT'
+      return { ok: false, status: STATUS[code] ?? 400, code, message: error?.message ?? raw }
+    },
     async tools() {
       const result = (await mcpCall(fetcher, 'tools/list', {})) as { tools: AssistantTool[] }
       return result.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
-    },
-    async runTool(name, input) {
-      const r = await callTool(name as WebOpName, input as never)
-      return r.ok ? { ok: true, value: { value: r.value, suggestions: [] } } : r
     },
   }
 }
