@@ -172,11 +172,11 @@ def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool, add_me
             continue
         written.append(item)
         for s, r in zip(speeches, rows):
-            printed = same_page and (s.speaker_label, len(s.body)) != (r[0], r[5])
+            printed = same_page and (s.speaker_label, s.body) != (r[0], r[5])
             if printed or (s.speaker_role, s.speaker_name, s.member_name) != tuple(r[2:5]):
                 statements.append(speaker_statement(s, printed))
                 if printed:
-                    reprinted.append(f'{r[0]}（本文 {r[5]} 字）→ {s.speaker_label}（本文 {len(s.body)} 字）{s.body[:20]!r}')
+                    reprinted.append(f'{r[0]} {r[5][:20]!r} → {s.speaker_label} {s.body[:20]!r}（本文 {len(r[5])} → {len(s.body)} 字）')
                 if s.member_name != r[4]:
                     renamed[(r[4], s.member_name)] += 1
     print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}、サイトの一覧に無く写しも無い会議 {len(gone)}）。'

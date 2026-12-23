@@ -146,6 +146,9 @@ class MembersCompleteTest(unittest.TestCase):
         self.d1.con.execute("update assembly_meeting set content_hash = 'h'")
         self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
         self.assertEqual(self.stored_text(), [('委員', '本文')])
+        self.d1.con.execute("update assembly_speech set body = '文本'")
+        self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
+        self.assertEqual(self.stored_text(), [('委員', '本文')])
 
     def test_misprint_is_not_a_member(self):
         self.misprints = {'松嶋裕一郎': '松嶋祐一郎'}

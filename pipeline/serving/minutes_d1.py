@@ -8,7 +8,7 @@ from serving import contract
 from serving.sync_d1 import D1, literal, pack
 
 BATCH_INTERVAL_SECONDS = 2.0
-READ_MEETINGS_PER_STATEMENT = 100
+READ_MEETINGS_PER_STATEMENT = 10
 
 MEETING = 'assembly_meeting'
 SPEECH = 'assembly_speech'
@@ -62,7 +62,7 @@ def read_state(d1: D1, code: str, local_ids: dict[str, str]) -> State:
 
 
 def read_speakers(d1: D1, meeting_ids: list[str]) -> dict[str, list[tuple]]:
-    columns = '"speaker_role", "speaker_name", "member_name", length("body")'
+    columns = '"speaker_role", "speaker_name", "member_name", "body"'
     out: dict[str, list[tuple]] = {}
     for i in range(0, len(meeting_ids), READ_MEETINGS_PER_STATEMENT):
         chunk = ', '.join(literal(m) for m in meeting_ids[i:i + READ_MEETINGS_PER_STATEMENT])
