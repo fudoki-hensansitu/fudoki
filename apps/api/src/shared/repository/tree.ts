@@ -2,7 +2,7 @@ import { ANY_ID, ApiError, toLocation, type FiscalOrigin, type Location, type Lo
 import { DETAIL_LEAF, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
-import { searchPage, type Condition, type SearchQuery } from './search'
+import { isLargestFirst, searchPage, type Condition, type SearchQuery } from './search'
 
 const LOCATION_COLUMNS = [
   'format',
@@ -28,6 +28,7 @@ export interface Tree {
   location: string
   subjectOrder: string
   detailOrder: string
+  largestDetails?: FiscalTable
 }
 
 interface Lines {
@@ -199,6 +200,7 @@ export const parentCondition = (columns: readonly (readonly [string, string])[])
 export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery, parent: readonly [string, string]) {
   const view = located(tree[kind], tree.location)
   const extra = parentCondition([['jurisdiction_code', parent[0]], [tree.root.id, parent[1]]])
-  const { rows, next_page_token, origins } = await searchPage(tree[kind], { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }, ctx, input, { extra, view })
+  const keys = kind === 'details' && !extra && isLargestFirst(input, 'amount_yen') ? tree.largestDetails : undefined
+  const { rows, next_page_token, origins } = await searchPage(tree[kind], { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }, ctx, input, { extra, view, keys })
   return { rows: rows.map((r) => toLocated(view, r)), next_page_token, origins: origins as unknown as FiscalOrigin[] }
 }

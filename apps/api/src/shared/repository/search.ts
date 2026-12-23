@@ -153,6 +153,9 @@ async function pageOf(t: FiscalTable, input: SearchQuery, extra?: Condition) {
   }
 }
 
+export const isLargestFirst = (input: SearchQuery, column: string) =>
+  Object.values(input.where ?? {}).every((c) => c === undefined) && input.order_by?.length === 1 && input.order_by[0]!.column === column && input.order_by[0]!.desc === true
+
 export async function searchKeys(t: FiscalTable, ctx: Ctx, input: SearchQuery, extra?: Condition) {
   const page = await pageOf(t, input, extra)
   const { results } = await ctx.db.prepare(page.sql).bind(...page.params).all()
@@ -160,9 +163,9 @@ export async function searchKeys(t: FiscalTable, ctx: Ctx, input: SearchQuery, e
   return { keys: rows.map((r) => r[t.primaryKey] as string), next_page_token }
 }
 
-export async function searchPage(t: FiscalTable, origin: OriginSource, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; view?: FiscalTable } = {}) {
+export async function searchPage(t: FiscalTable, origin: OriginSource, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; view?: FiscalTable; keys?: FiscalTable } = {}) {
   const view = opts.view ?? t
-  const page = await pageOf(t, input, opts.extra)
+  const page = await pageOf(opts.keys ?? t, input, opts.extra)
   const { results } = await ctx.db
     .prepare(
       `SELECT ${view.selectList}, ${origin.columns.map((c) => `"origin_${c}"`).join(', ')} FROM ${view.table} ` +

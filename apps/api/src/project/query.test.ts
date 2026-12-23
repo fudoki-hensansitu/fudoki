@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import type { Ctx } from '../shared/repository/db'
 import { searchKeys, type SearchQuery } from '../shared/repository/search'
 import { insertDetail, insertSubject, testDb, testId } from '../testing'
-import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, projectYearSearchOf } from './query'
+import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, projectYearSearchOf, searchProjectYearKeys } from './query'
 
 const { db, sqlite } = testDb()
 const ctx = { db } as Ctx
@@ -59,11 +59,14 @@ const QUERIES: Partial<SearchQuery>[] = [
   { fiscal_year: { min: 2024, max: 2024 }, where: { last_year: { min: 2024 } }, order_by: [{ column: 'fiscal_year' }] },
 ]
 
-async function pages(t: typeof PROJECT_YEAR_SEARCH, query: Partial<SearchQuery>) {
+type Find = (input: SearchQuery) => Promise<{ keys: string[]; next_page_token: string | null }>
+const pages = (t: typeof PROJECT_YEAR_SEARCH, query: Partial<SearchQuery>) => pagesOf((input) => searchKeys(t, ctx, input), query)
+
+async function pagesOf(find: Find, query: Partial<SearchQuery>) {
   const keys: string[][] = []
   let page_token: string | undefined
   do {
-    const r = await searchKeys(t, ctx, { fiscal_year: { min: 2023, max: 2024 }, page_size: 17, page_token, ...query })
+    const r = await find({ fiscal_year: { min: 2023, max: 2024 }, page_size: 17, page_token, ...query })
     keys.push(r.keys)
     page_token = r.next_page_token ?? undefined
   } while (page_token)
@@ -92,4 +95,10 @@ describe('全国の事業の検索を、事業の行から始める', () => {
     for (const column of ['jurisdiction_code', 'project_id', 'parent_project_id']) expect(of({ [column]: { eq: ['x'] } })).toBe(PROJECT_YEAR_SEARCH)
     expect(of({ project_year_id: { eq: ['x'] } })).toBe(PROJECT_YEAR_SEARCH_BY_YEAR_KEY)
   })
+
+  for (const column of ['budget_yen', 'settled_yen'])
+    test(`${column} の大きい順は、額の無い行が続く最後の頁まで同じ順に返す`, async () => {
+      const q = { order_by: [{ column, desc: true }] }
+      expect(await pagesOf((input) => searchProjectYearKeys(ctx, input, ['-', '-']), q)).toEqual(await pages(PROJECT_YEAR_SEARCH, q))
+    })
 })

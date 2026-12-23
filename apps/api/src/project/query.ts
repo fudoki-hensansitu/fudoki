@@ -1,7 +1,7 @@
 import { ANY_ID, ApiError } from '../shared/domain'
 import { columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
-import { searchKeys, type SearchQuery } from '../shared/repository/search'
+import { isLargestFirst, searchKeys, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 import { decodeToken, nextToken } from '../shared/repository/paging'
@@ -133,6 +133,23 @@ export function projectYearSearchOf(input: SearchQuery, parent: readonly [string
   return PROJECT_YEAR_SEARCH_BY_LINE
 }
 
+const largestProjectYears = (kind: 'initial' | 'settlement', amount: 'budget_yen' | 'settled_yen'): FiscalTable => ({
+  ...PROJECT_YEAR_SEARCH,
+  table: `(SELECT y."project_year_id", e."fiscal_year", x."amount_yen" AS "${amount}"
+FROM expenditure_detail x
+CROSS JOIN expenditure e ON e."expenditure_id" = x."expenditure_id" AND e."document_kind" = '${kind}'
+CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."${kind}_expenditure_detail_id" = x."detail_id"
+WHERE x."breakdown" = 'project' AND x."amount_yen" IS NOT NULL)`,
+})
+export const LARGEST_PROJECT_YEARS = { budget_yen: largestProjectYears('initial', 'budget_yen'), settled_yen: largestProjectYears('settlement', 'settled_yen') }
+
+export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
+  const extra = parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]])
+  const amount = extra ? undefined : (['budget_yen', 'settled_yen'] as const).find((c) => isLargestFirst(input, c))
+  const largest = amount && (await searchKeys(LARGEST_PROJECT_YEARS[amount], ctx, input))
+  return largest?.next_page_token ? largest : searchKeys(projectYearSearchOf(input, parent), ctx, input, extra)
+}
+
 const latestOf = (field: 'name' | 'account_name') => {
   const { i, s } = lines()
   return `(SELECT COALESCE(${i[field]}, ${s[field]}) FROM ${PROJECT_YEAR_BASE} y
@@ -150,8 +167,7 @@ export const PROJECT_SELECT_LIST = selectList(PROJECT_COLUMNS)
 const Y = PROJECT_YEAR_TABLE
 
 async function searchYears(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
-  const extra = parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]])
-  const { keys: yearIds, next_page_token } = await searchKeys(projectYearSearchOf(input, parent), ctx, input, extra)
+  const { keys: yearIds, next_page_token } = await searchProjectYearKeys(ctx, input, parent)
   const { db } = ctx
   const yearRows = yearIds.length
     ? (await db.prepare(`SELECT ${Y.selectList} FROM ${PROJECT_YEAR_BY_ID} WHERE "project_year_id" IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(yearIds)).all()).results
