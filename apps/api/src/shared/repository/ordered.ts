@@ -11,7 +11,7 @@ export interface OrderedSearch {
   extra?: Condition
   all: FiscalTable
   byId: { rows: string; table: FiscalTable }
-  byAmount: Record<string, { expenditure: string; table: FiscalTable; lines?: string }>
+  byAmount: Record<string, { expenditure: string; table: FiscalTable; rows: string; lines?: string }>
   walks?: typeof WALKS | null
 }
 
@@ -61,14 +61,14 @@ function walkOf(input: SearchQuery, s: OrderedSearch, order: Order, key: PageKey
       within: { sql: `${id} ${to} COALESCE((SELECT ${id} FROM ${s.byId.rows} WHERE ${start.sql} ORDER BY ${directed([id], desc)} LIMIT 1 OFFSET ${rowsOf(walks.id)}), ${last})`, params: start.params },
     }
   }
-  const { table, lines = '1 = 1' } = s.byAmount[amount]!
+  const { table, rows, lines = '1 = 1' } = s.byAmount[amount]!
   const bound = input.where?.[amount]?.[desc ? 'max' : 'min'] as number | undefined
   const startAt = (yen: string, expenditure: string): Condition =>
     key ? { sql: `(${yen}, ${expenditure}) ${from} (?, ?)`, params: key.slice(0, 2) as (string | number)[] }
     : bound === undefined ? { sql: `${yen} IS NOT NULL`, params: [] }
     : { sql: `${yen} ${from} ?`, params: [bound] }
   const line = startAt('"amount_yen"', '"expenditure_id"')
-  const endOf = (column: string) => `(SELECT ${column} FROM expenditure_detail WHERE ${line.sql} AND "amount_yen" IS NOT NULL AND ${lines} ORDER BY ${directed(['"amount_yen"', '"expenditure_id"'], desc)} LIMIT 1 OFFSET ${rowsOf(walks.amount)})`
+  const endOf = (column: string) => `(SELECT ${column} FROM ${rows} WHERE ${line.sql} AND "amount_yen" IS NOT NULL AND ${lines} ORDER BY ${directed(['"amount_yen"', '"expenditure_id"'], desc)} LIMIT 1 OFFSET ${rowsOf(walks.amount)})`
   const [yen, expenditure] = quoted(order.columns)
   const start = startAt(yen!, expenditure!)
   return {

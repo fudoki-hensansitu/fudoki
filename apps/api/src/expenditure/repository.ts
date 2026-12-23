@@ -159,5 +159,5 @@ export const EXPENDITURE: Tree = lineTree('expenditure', {
     specs: { is_subject_remainder: SUBJECT_REMAINDER, setsu: SETSU },
   },
   detailOrder: ['subject_id', 'breakdown', 'depth'],
-  detailsInOrder: true,
+  detailsInOrder: { breakdowns: ['project', 'setsu', 'other'] },
 })

@@ -146,7 +146,7 @@ export const PROJECT_YEARS_BY_AMOUNT = {
   settled_yen: projectYearSearch('settled_yen'),
 }
 
-const PROJECT_LINES = `"breakdown" = 'project'`
+const PROJECT_LINES = { rows: 'expenditure_detail', lines: `"breakdown" = 'project'` }
 
 export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent: readonly [string, string], walks = WALKS) {
   const all = projectYearSearchOf(input, parent)
@@ -159,8 +159,8 @@ export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent
       all,
       byId: { rows: PROJECT_YEAR_BASE, table: PROJECT_YEAR_SEARCH_BY_YEAR_KEY },
       byAmount: {
-        budget_yen: { expenditure: 'initial_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.budget_yen, lines: PROJECT_LINES },
-        settled_yen: { expenditure: 'settlement_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.settled_yen, lines: PROJECT_LINES },
+        budget_yen: { expenditure: 'initial_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.budget_yen, ...PROJECT_LINES },
+        settled_yen: { expenditure: 'settlement_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.settled_yen, ...PROJECT_LINES },
       },
       walks: all === PROJECT_YEAR_SEARCH_BY_LINE ? walks : null,
     },
