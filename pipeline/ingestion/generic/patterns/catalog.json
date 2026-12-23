@@ -121,6 +121,7 @@
     "full_width_names": "ingestion.generic.patterns.quirks.full_width_names",
     "bracketed_numbers": "ingestion.generic.patterns.quirks.bracketed_numbers",
     "rate_tables": "ingestion.generic.patterns.quirks.rate_tables",
+  "ratio_bands": "ingestion.generic.patterns.quirks.ratio_bands",
     "spaced_digits": "ingestion.generic.patterns.quirks.spaced_digits",
     "spaced_ocr_codes": "ingestion.generic.patterns.quirks.spaced_ocr_codes",
     "deducted_formulas": "ingestion.generic.patterns.quirks.deducted_formulas",
