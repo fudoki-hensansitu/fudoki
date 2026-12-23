@@ -2,7 +2,8 @@ import { ANY_ID, ApiError, toLocation, type FiscalOrigin, type Location, type Lo
 import { DETAIL_LEAF, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
-import { isLargestFirst, searchPage, type Condition, type SearchQuery } from './search'
+import { searchOrdered, WALKS } from './ordered'
+import { originsOf, readPage, searchPage, withExtra, type Condition, type SearchQuery } from './search'
 
 const LOCATION_COLUMNS = [
   'format',
@@ -28,7 +29,7 @@ export interface Tree {
   location: string
   subjectOrder: string
   detailOrder: string
-  largestDetails?: FiscalTable
+  detailsInOrder?: FiscalTable
 }
 
 interface Lines {
@@ -41,13 +42,25 @@ const PATH_COLUMNS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code
 const numbered = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
 const TABLE_KINDS = { expenditure: ['subjects', 'details'], revenue: ['revenue_subjects', 'revenue_details'] } as const
 
-export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; location: string; subjects: Lines; details: Lines; detailOrder: readonly string[] }): Tree {
+export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; location: string; subjects: Lines; details: Lines; detailOrder: readonly string[]; detailsInOrder?: boolean }): Tree {
   const id = `${kind}_id`
-  const rootAndPath = (subject: 'x' | 's') =>
-    `JOIN ${kind} e ON e."${id}" = x."${id}" ` +
+  const rootAndPath = (subject: 'x' | 's') => `JOIN ${kind} e ON e."${id}" = x."${id}" ${path(subject)}`
+  const path = (subject: 'x' | 's') =>
     `LEFT JOIN ${kind}_subject p ON p."subject_id" = ${subject}."parent_subject_id" LEFT JOIN ${kind}_subject g ON g."subject_id" = p."parent_subject_id"`
   const isLeaf = (table: string, parent: string, key: string) => `NOT EXISTS (SELECT 1 FROM ${table} c WHERE c."${parent}" = x."${key}")`
   const [subjects, details] = TABLE_KINDS[kind]
+  const detailsFrom = (from: string) => ({
+    ...searchView(
+      details,
+      `${kind}_detail`,
+      ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', id, ...ROOT_COLUMNS, ...PATH_COLUMNS, ...def.details.columns, 'origin_id'],
+      { ...pathExprs('s'), is_leaf: isLeaf(`${kind}_detail`, 'parent_detail_id', 'detail_id'), ...def.details.exprs },
+      from,
+      { is_leaf: DETAIL_LEAF, ...def.details.specs },
+      kind
+    ),
+    ...(def.detailsInOrder ? { sortColumns: ['amount_yen'] } : {}),
+  })
   return {
     what: def.what,
     root: { table: kind, id, originLink: `${kind}_origin_link` },
@@ -60,15 +73,10 @@ export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; lo
       def.subjects.specs ?? {},
       kind
     ),
-    details: searchView(
-      details,
-      `${kind}_detail`,
-      ['detail_id', 'node_key', 'parent_detail_id', 'subject_id', id, ...ROOT_COLUMNS, ...PATH_COLUMNS, ...def.details.columns, 'origin_id'],
-      { ...pathExprs('s'), is_leaf: isLeaf(`${kind}_detail`, 'parent_detail_id', 'detail_id'), ...def.details.exprs },
-      `${kind}_detail x JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`,
-      { is_leaf: DETAIL_LEAF, ...def.details.specs },
-      kind
-    ),
+    details: detailsFrom(`${kind}_detail x JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`),
+    ...(def.detailsInOrder
+      ? { detailsInOrder: detailsFrom(`${kind}_detail x CROSS JOIN ${kind} e ON e."${id}" = x."${id}" CROSS JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${path('s')}`) }
+      : {}),
     location: def.location,
     subjectOrder: `${numbered('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
     detailOrder: `${def.detailOrder.map((c) => `"${c}"`).join(', ')}, ${numbered('code')}, "detail_id"`,
@@ -197,10 +205,41 @@ export const parentCondition = (columns: readonly (readonly [string, string])[])
   return bound.length ? { sql: bound.map(([c]) => `"${c}" = ?`).join(' AND '), params: bound.map(([, v]) => v) } : undefined
 }
 
-export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery, parent: readonly [string, string]) {
+const LINE_ORIGIN = { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }
+const DETAIL_KEY_COLUMNS = ['jurisdiction_code', 'expenditure_id', 'subject_id', 'detail_id', 'parent_detail_id']
+const DETAIL_INDEXED_COLUMNS = [...ROOT_COLUMNS, 'expenditure_id', 'breakdown', 'display_name', 'amount_yen']
+const BREAKDOWNS = ['project', 'setsu', 'other']
+
+export const DETAIL_WALKS = {
+  indexed: WALKS,
+  scanned: { id: { minRows: 40000, rowsPerResult: 40 }, amount: { minRows: 100000, rowsPerResult: 100 } },
+}
+
+export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery, parent: readonly [string, string], walks = DETAIL_WALKS) {
   const view = located(tree[kind], tree.location)
   const extra = parentCondition([['jurisdiction_code', parent[0]], [tree.root.id, parent[1]]])
-  const keys = kind === 'details' && !extra && isLargestFirst(input, 'amount_yen') ? tree.largestDetails : undefined
-  const { rows, next_page_token, origins } = await searchPage(tree[kind], { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }, ctx, input, { extra, view, keys })
-  return { rows: rows.map((r) => toLocated(view, r)), next_page_token, origins: origins as unknown as FiscalOrigin[] }
+  const page = kind === 'details' && tree.detailsInOrder ? await searchDetailsInOrder(ctx, tree, tree.detailsInOrder, view, input, parent, extra, walks) : await searchPage(tree[kind], LINE_ORIGIN, ctx, input, { extra, view })
+  return { rows: page.rows.map((r) => toLocated(view, r)), next_page_token: page.next_page_token, origins: page.origins as unknown as FiscalOrigin[] }
+}
+
+async function searchDetailsInOrder(ctx: Ctx, tree: Tree, table: FiscalTable, view: FiscalTable, input: SearchQuery, parent: readonly [string, string], extra: Condition | undefined, walks: typeof DETAIL_WALKS) {
+  const narrowed = extra !== undefined || DETAIL_KEY_COLUMNS.some((c) => input.where?.[c]?.eq !== undefined)
+  const indexed = Object.entries(input.where ?? {}).every(([c, v]) => v === undefined || DETAIL_INDEXED_COLUMNS.includes(c))
+  const bySetsu = input.where?.setsu?.eq !== undefined
+  const breakdowns = bySetsu ? ['setsu'] : (input.where?.breakdown?.eq as string[] | undefined)
+  const lines = breakdowns && `"breakdown" IN (${BREAKDOWNS.filter((b) => breakdowns.includes(b)).map((b) => `'${b}'`).join(', ')})`
+  const { rows, next_page_token } = await searchOrdered(
+    input,
+    {
+      name: `search_${tree.root.table}_details`,
+      parent,
+      extra: bySetsu ? withExtra({ sql: lines!, params: [] }, extra) : extra,
+      all: tree.details,
+      byId: { rows: `${tree.root.table}_detail`, table },
+      byAmount: { amount_yen: { expenditure: tree.root.id, table, lines } },
+      walks: narrowed ? null : indexed ? walks.indexed : walks.scanned,
+    },
+    (keys) => readPage(ctx, view, LINE_ORIGIN, keys)
+  )
+  return { rows, next_page_token, origins: originsOf(LINE_ORIGIN, rows) }
 }
