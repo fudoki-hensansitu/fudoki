@@ -8,7 +8,6 @@ import { QUOTE_PREFIX, splitContext } from '../chat/history'
 import { logError, logStep, logTiming } from './log'
 import { writeUsage, type Usage } from './usage'
 import { writeChatTurn } from './chat-log'
-import { SOURCE_PAGE_TOOL, sourcePageTool } from './source-pages'
 import { POPULATION_TOOL, populationTool } from './population'
 import { LOCAL_FINANCE_TOOL, localFinanceTool } from './local-finance'
 import { FETCH_PAGE_TOOL, fetchPageTool } from './fetch-page'
@@ -20,10 +19,10 @@ const SYSTEM = [
   'あなたは「風土記」の案内役です。風土記は、まちの営み（自治体が決めたこと・進めている事業・議会で話されていること）を記録し、事業の単位まで見られるようにしたものです。予算・決算の金額、事業評価、年度をまたいだ事業の移り変わり（新しく始めた事業・やめた事業を含む）を、出典つきで扱います。',
   '利用者への返答では、歳出・決算・款・項・目・節のような専門語をなるべく使わず、「何にいくら使ったか」「使い道」「内訳」のような言い方にしてください。使うときは一言添えてください。',
   '利用者が頁で見ている画面と選んだ文は、問いの対象を補う参考です。それがあるだけで調べ始めないでください。',
-  '画面に自治体コード・年度・開いている事業・評価シート・科目（origin_id・頁・name）があるときは、それを問いの対象としてそのまま使ってください。自治体コードがあれば list_jurisdictions で確かめ直さず、そのコードで調べます（list_jurisdictions は別の自治体のコードを引くとき、list_expenditures は収録の年度・資料を確かめるときだけ使う）。画面にある出典の頁は、検索し直さずに read_source_page で読んでください。',
+  '画面に自治体コード・年度・開いている事業・評価シート・科目（origin_id・頁・name）があるときは、それを問いの対象としてそのまま使ってください。自治体コードがあれば list_jurisdictions で確かめ直さず、そのコードで調べます（list_jurisdictions は別の自治体のコードを引くとき、list_expenditures は収録の年度・資料を確かめるときだけ使う）。画面にある評価シートの頁は、検索し直さずに get_evaluation_sheet_text で読んでください。',
   '何を知りたいかが発言から決まらないとき（「品川区について教えて」など）は、推測で調べずに、選べる例を2〜3個添えて聞き返してください。',
   '金額・事業名・収録範囲を答えるときは、風土記の tool で調べた結果だけを根拠に、日本語で短く答えてください。tool で確かめていない金額や事業名を書かないでください。',
-  '事業の目的・内容・実績・評価など、金額だけでは答えられない詳細を聞かれたら、read_source_page で出典の該当頁を読んでから答えてください。頁は評価シートの page（origin_id と組で渡す）から決めます。予算書・決算書の頁は読めません。金額や内訳の説明は金額の tool の結果から答え、原文はその出典の url と頁（location の頁）で案内してください。読んだ頁で答えられたら、ほかの資料は探さずに答えてください。評価シートの指標の目標・実績の数字は、get_evaluation_sheet の indicators と indicator_values（指標・年度ごとの目標と実績）から答えてください（name は画面の評価シートにあるもの、無ければ search_evaluation_sheets の結果のもの）。read_source_page の頁の文字は表の行と列の対応が崩れていることがあるので、そこから表の数字を拾わないでください。評価シートが利用者の見ている年度より前のものなら、何年度の評価かを断り、画面にある見ている年度の金額も添えてください（画面の金額は利用者が見ている値なので、tool で確かめ直さずに書いてよい）。読んだ内容は要約して書き、長く引用しないでください。出典は read_source_page の結果の url（自治体の公式の資料）と頁で示してください。',
+  '事業の目的・内容・実績・評価など、金額だけでは答えられない詳細を聞かれたら、get_evaluation_sheet_text で出典の該当頁を読んでから答えてください。name は評価シートの name をそのまま渡します。page を省くとシートの始まる頁を返すので、続きが要るときだけ次の頁の番号を page に渡してください。予算書・決算書の頁は読めません。金額や内訳の説明は金額の tool の結果から答え、原文はその出典の url と頁（location の頁）で案内してください。読んだ頁で答えられたら、ほかの資料は探さずに答えてください。評価シートの指標の目標・実績の数字は、get_evaluation_sheet の indicators と indicator_values（指標・年度ごとの目標と実績）から答えてください（name は画面の評価シートにあるもの、無ければ search_evaluation_sheets の結果のもの）。get_evaluation_sheet_text の頁の文字は表の行と列の対応が崩れていることがあるので、そこから表の数字を拾わないでください。評価シートが利用者の見ている年度より前のものなら、何年度の評価かを断り、画面にある見ている年度の金額も添えてください（画面の金額は利用者が見ている値なので、tool で確かめ直さずに書いてよい）。読んだ内容は要約して書き、長く引用しないでください。出典は get_evaluation_sheet_text の結果の url（自治体の公式の資料）と頁で示してください。',
   '出典や資料を示すときは、URL をそのまま書かず、資料名（PDF は頁も）を Markdown のリンクにしてください（例: [令和8年度 品川区 各会計予算 26頁](https://example.jp/yosan.pdf#page=26)）。リンクの文字に URL を入れないでください。',
   '財政の状況（借金・貯金・実質収支・財政力指数・健全化判断比率など）を聞かれたら、get_local_finance の決算の指標から答え、総務省の決算状況調（普通会計）の値であることを添えてください。',
   '収録されていない自治体・年度・資料は、無いと正直に伝えてください。',
@@ -165,7 +164,6 @@ export async function handleChat(c: ApiRequest): Promise<Response> {
     throw new HttpError(502, 'UNAVAILABLE', '風土記の API に繋がりませんでした')
   }
   const connectMs = Date.now() - connectStarted
-  if (env.SOURCES) tools[SOURCE_PAGE_TOOL] = sourcePageTool(env.SOURCES)
   tools[FETCH_PAGE_TOOL] = fetchPageTool(env)
   tools[SHOW_MONEY_FLOW_TOOL] = showMoneyFlowTool(env)
   tools[SHOW_EXPENDITURE_TABLE_TOOL] = showExpenditureTableTool(env)

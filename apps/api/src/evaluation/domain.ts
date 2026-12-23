@@ -33,8 +33,8 @@ export const EvaluationOrigin = z
   .strictObject({
     origin_id: z.string(),
     title: z.string().nullable().describe('冊の名前。印字が無ければ null。'),
-    url: z.url().describe('公式サイトの公開 URL（ファイルそのもの）'),
-    landing_url: z.url().nullable().describe('ファイルを載せた頁の URL'),
+    url: z.url().describe('ファイルそのものの URL。自治体のサイトから消えた資料は Wayback Machine（web.archive.org）の写し'),
+    landing_url: z.url().nullable().describe('ファイルを載せた自治体の頁の URL。url が web.archive.org のときは、引用にこちらを示す'),
     sha256: z.string().regex(/^[0-9a-f]{64}$/).describe('風土記が保存したファイルの SHA-256'),
   })
   .meta({ id: 'EvaluationOrigin', description: '事業評価の出典（評価シートの冊）。' })
@@ -94,6 +94,18 @@ export const EvaluationSheet = z
   })
   .meta({ id: 'EvaluationSheet', description: '評価シート。1枚が事業（品川は小事業）の1年度。name の親が事業評価で、自治体は name に、年度は事業評価が持つ。' })
 export type EvaluationSheet = z.infer<typeof EvaluationSheet>
+
+export const EvaluationSheetText = z
+  .strictObject({
+    sheet: EvaluationSheetName,
+    page: z.int().min(1).describe('文字を返した頁（PDF の1始まり）'),
+    page_count: z.int().min(1).describe('この資料の頁の数'),
+    text: z.string().describe('頁の文字。PDF から機械で抜き出したもので、表の行と列の対応が崩れていることがある。文字の無い頁は空'),
+    truncated: z.boolean().describe('長いため途中で切ったか'),
+    origin: EvaluationOrigin.describe('この頁が載っている資料。引用するときは資料名・URL・頁を示す'),
+  })
+  .meta({ id: 'EvaluationSheetText', description: '評価シートが載った資料の1頁の文字。著作権は自治体にある。' })
+export type EvaluationSheetText = z.infer<typeof EvaluationSheetText>
 
 const printed = (code: unknown, name: unknown) => (name === null ? null : { code: (code ?? null) as string | null, name: name as string })
 

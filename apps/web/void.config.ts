@@ -14,7 +14,6 @@ const shared = {
     : {
         services: [
           { binding: 'WEB', service: 'fudoki-api', entrypoint: 'Web' },
-          { binding: 'SOURCES', service: 'fudoki-api', entrypoint: 'SourcePages' },
           { binding: 'SAMPLES', service: 'fudoki-samples' },
         ],
       }),
