@@ -1,0 +1,40 @@
+name: zz-report
+on:
+  push:
+    branches: [claude/project-thread-bogszw]
+    paths: [.github/workflows/zz-report.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/${{ github.repository }}/actions
+        run: |
+          for run in 51220914881 51067299605 50930910061 50785441185 50781117952 50165307049 49934534401 48219071513 47998325367; do
+            id=$(gh api "$R/runs/$run/artifacts?per_page=100" --jq '[.artifacts[]|select(.name=="refresh-report" and (.expired|not))][0].id // empty')
+            [ -n "$id" ] || { echo "RUN $run none"; continue; }
+            rm -rf d; mkdir d; gh api "$R/artifacts/$id/zip" > d/r.zip; (cd d && unzip -q r.zip)
+            echo "RUN $run"
+            python3 - d/report.json "$run" <<'PY'
+          import json, sys, collections
+          r = json.load(open(sys.argv[1])); run = sys.argv[2]
+          print('SUM', run, r.get('elapsed_seconds'), dict(collections.Counter(m['status'] for m in r['manifests'])))
+          for m in r['manifests']:
+              if run == '51220914881':
+                  print('T', m['name'], m['status'], m.get('elapsed_seconds'), len(m.get('stale_conversions', [])), len(m.get('tables', [])))
+              elif m['status'] not in ('current',):
+                  t = collections.Counter(x.get('status') for x in m.get('tables', []))
+                  k = collections.Counter()
+                  for x in m.get('tables', []):
+                      for kind, part in x.get('diff', {}).get('content', {}).items():
+                          for f in ('removed', 'added', 'changed'): k[kind + '.' + f] += part.get(f) or 0
+                      if x.get('diff', {}).get('receipt'): k['receipt'] += 1
+                  if m['status'] in ('different', 'blocked', 'error', 'accepted'):
+                      print('D', run, m['name'], m['status'], dict(t), dict(k), str(m.get('reason', ''))[:160].replace('\n', ' '))
+          PY
+          done
