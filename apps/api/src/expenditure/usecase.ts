@@ -108,6 +108,7 @@ const searchDetailsDescription =
   'Filter breakdown "project" with depth 1 to list projects; department holds the responsible division, printed in its own column or line, or at the end of the name. Narrative body text is not in these tables; if a project name is not printed, search the subject names instead. ' +
   FILTER_NAMES +
   INPUT_HELP +
+  ' order_by takes only amount_yen (desc true for the largest first); details without an amount come last. Without order_by the rows come in id order, which has no meaning.' +
   ' Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount or prints only the main projects of a subject). Never mix breakdowns or depths: project and setsu split the same spending in different ways.'
 
 const ops = lineOps('expenditure', EXPENDITURE, { subject: toSubject, detail: toDetail })

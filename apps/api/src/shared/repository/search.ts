@@ -153,21 +153,27 @@ async function pageOf(t: FiscalTable, input: SearchQuery, extra?: Condition) {
   }
 }
 
-export const isLargestFirst = (input: SearchQuery, column: string) =>
-  Object.values(input.where ?? {}).every((c) => c === undefined) && input.order_by?.length === 1 && input.order_by[0]!.column === column && input.order_by[0]!.desc === true
-
-export async function searchPage(t: FiscalTable, origin: OriginSource, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; view?: FiscalTable; keys?: FiscalTable } = {}) {
+export async function searchPage(t: FiscalTable, origin: OriginSource, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; view?: FiscalTable } = {}) {
   const view = opts.view ?? t
-  const page = await pageOf(opts.keys ?? t, input, opts.extra)
+  const page = await pageOf(t, input, opts.extra)
+  const results = await readPage(ctx, view, origin, page)
+  const { rows, next_page_token } = await page.cut(results)
+  return { rows, next_page_token, origins: originsOf(origin, rows) }
+}
+
+export async function readPage(ctx: Ctx, view: FiscalTable, origin: OriginSource, keys: Condition & { order: string }) {
   const { results } = await ctx.db
     .prepare(
       `SELECT ${view.selectList}, ${origin.columns.map((c) => `"origin_${c}"`).join(', ')} FROM ${view.table} ` +
         `LEFT JOIN (SELECT ${origin.columns.map((c) => `"${c}" AS "origin_${c}"`).join(', ')} FROM ${origin.table}) ON "origin_origin_id" = "origin_id" ` +
-        `WHERE "${t.primaryKey}" IN (${page.sql}) ORDER BY ${page.order}`
+        `WHERE "${view.primaryKey}" IN (SELECT "${view.primaryKey}" FROM (${keys.sql})) ORDER BY ${keys.order}`
     )
-    .bind(...page.params)
+    .bind(...keys.params)
     .all()
-  const { rows, next_page_token } = await page.cut(results)
+  return results
+}
+
+export function originsOf(origin: OriginSource, rows: Record<string, unknown>[]) {
   const origins = new Map(rows.filter((r) => r.origin_origin_id !== null).map((r) => [r.origin_origin_id as string, Object.fromEntries(origin.columns.map((c) => [c, r[`origin_${c}`]]))]))
-  return { rows, next_page_token, origins: [...origins.keys()].sort().map((id) => origins.get(id)!) }
+  return [...origins.keys()].sort().map((id) => origins.get(id)!)
 }

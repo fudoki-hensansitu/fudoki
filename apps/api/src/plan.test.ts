@@ -67,14 +67,17 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(p.some((d) => /^(SCAN|SEARCH) (p|s) /.test(d))).toBe(false)
   })
 
-  test('全国の額の大きい順は、額の索引を上から読む（全部を並べ替えない）', () => {
-    for (const [t, column] of [[EXPENDITURE.largestDetails!, 'amount_yen']] as const) {
-      const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, undefined)
-      const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "${t.primaryKey}" FROM ${t.table} WHERE ${w.sql} ORDER BY "${column}" DESC, "${t.primaryKey}" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
-      const p = rows.map((r) => r.detail)
-      expect(p[0]).toMatch(/^(SCAN|SEARCH) x USING INDEX expenditure_detail_amount_yen_expenditure_id_breakdown/)
-      expect(p).not.toContain('USE TEMP B-TREE FOR ORDER BY')
-    }
+  test('全国の内訳の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', () => {
+    const t = EXPENDITURE.detailsInOrder!
+    const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { display_name: { contains: '事業' } })
+    const planOf = (range: string, order: string) =>
+      (sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} AND ${range} ORDER BY ${order} LIMIT 11`).all(...(w.params as never[])) as { detail: string }[]).map((r) => r.detail)
+    const byId = planOf(`"detail_id" <= 'x'`, '"detail_id"')
+    expect(byId[0]).toBe('SEARCH x USING INDEX sqlite_autoindex_expenditure_detail_1 (detail_id<?)')
+    expect(byId.filter((d) => d.startsWith('USE TEMP'))).toEqual([])
+    const byAmount = planOf(`("amount_yen", "expenditure_id") >= (1, 'x')`, '"amount_yen" DESC, "expenditure_id" DESC, "detail_id" DESC')
+    expect(byAmount[0]).toStartWith('SEARCH x USING INDEX expenditure_detail_amount_yen_expenditure_id_breakdown (')
+    expect(byAmount.filter((d) => d.startsWith('USE TEMP'))).toEqual(['USE TEMP B-TREE FOR LAST TERM OF ORDER BY'])
   })
 
   test('全国の事業の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', async () => {

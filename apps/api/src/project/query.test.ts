@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import type { Ctx } from '../shared/repository/db'
 import { MAX_SEARCH_BINDS } from '../shared/domain'
+import { WALKS } from '../shared/repository/ordered'
 import { buildWhere, countBinds, type SearchQuery } from '../shared/repository/search'
 import { insertDetail, insertSubject, testDb, testId } from '../testing'
-import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, PROJECT_YEARS_BY_AMOUNT, projectYearSearchOf, searchProjectYearKeys, WALKS } from './query'
+import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, PROJECT_YEARS_BY_AMOUNT, projectYearSearchOf, searchProjectYearKeys } from './query'
 
 const { db, sqlite } = testDb()
 const ctx = { db } as Ctx
