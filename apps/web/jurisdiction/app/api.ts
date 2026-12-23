@@ -252,16 +252,15 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
   const year = at?.year ?? (latest ? fyOf(latest) : new Date().getFullYear())
   const kind: Kind = at?.kind ?? (latest && settlementOf(latest)?.amount_yen != null ? 'settlement' : 'initial')
   const first = years[0] ? fyOf(years[0]) : year
-  const spans = at ? spansOf(year, year) : spansOf(Math.min(first, year), year)
-  const found = await Promise.all(spans.map((fiscal_year) => searchYears(call, { parent: projectsUnder(code), fiscal_year, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)))
-  const kids = found.flatMap((r) => r.project_years)
-  const sheets = at ? await readSheetsOfProjects(call, code, { min: year, max: year }, [id, ...kids.map(projectIdOf)]) : []
+  const span = { min: year, max: year }
+  const kids = await searchYears(call, { parent: projectsUnder(code), fiscal_year: span, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)
+  const sheets = at ? await readSheetsOfProjects(call, code, span, [id, ...kids.project_years.map(projectIdOf)]) : []
   const here = years.find((y) => fyOf(y) === year) ?? latest
   const subject = here ? subjectOf(here, kind) : null
   const [src, ancestors, graded, paths] = await Promise.all([
     at ? undefined : sourcesOf(call, years),
     at ? undefined : ancestorsOf(call, p.parent_project),
-    at ? undefined : gradesOf(call, code, spans, id),
+    at ? undefined : gradesOf(call, code, spansOf(Math.min(first, year), year), id),
     latest ? yearPaths(call, [latest]) : new Map<string, SubjectPath>(),
   ])
   return {
@@ -273,7 +272,7 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
     started: startedOf(p),
     ended: endedOf(p),
     y: Object.fromEntries(years.map((y) => [String(fyOf(y)), { b: amountOf(y, 'initial'), s: amountOf(y, 'settlement') }])),
-    kids: at ? kids.map((k) => ({ name: clean(k.display_name), yen: amountOf(k, kind) })) : latestKids(kids),
+    kids: at ? kids.project_years.map((k) => ({ name: clean(k.display_name), yen: amountOf(k, kind) })) : kidsOf(kids.project_years),
     subject,
     sheets,
     ...(at ? {} : { year, kind, src, ancestors, grades: graded?.grades, gradeSrc: graded?.gradeSrc }),
@@ -325,13 +324,8 @@ async function sourcesOf(call: ApiCall, years: YearRow[]): Promise<NonNullable<P
   return out
 }
 
-function latestKids(rows: SearchResult['project_years']): ProjectFull['kids'] {
-  const last = new Map<string, SearchResult['project_years'][number]>()
-  for (const y of rows) {
-    const before = last.get(projectIdOf(y))
-    if ((before ? fyOf(before) : 0) < fyOf(y)) last.set(projectIdOf(y), y)
-  }
-  return [...last.values()]
+function kidsOf(rows: SearchResult['project_years']): ProjectFull['kids'] {
+  return rows
     .map((y) => {
       const kind: Kind = amountOf(y, 'settlement') != null ? 'settlement' : 'initial'
       return { id: projectIdOf(y), name: clean(y.display_name), yen: amountOf(y, kind), fy: fyOf(y), kind }
