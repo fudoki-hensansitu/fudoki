@@ -1,5 +1,5 @@
 import { invalid, MAX_GLOB_BYTES, MAX_YEARS } from '../domain'
-import { toRow, type FiscalTable } from './columns'
+import type { FiscalTable } from './columns'
 import type { Ctx } from './db'
 import { decodeToken, nextToken } from './paging'
 
@@ -137,36 +137,40 @@ export interface Condition {
 export const withExtra = (where: Condition, extra: Condition | undefined): Condition =>
   extra ? { sql: `${where.sql} AND ${extra.sql}`, params: [...where.params, ...extra.params] } : where
 
-export async function searchRows(t: FiscalTable, origin: OriginSource | null, ctx: Ctx, input: SearchQuery, opts: { extra?: Condition; keysOnly?: boolean; raw?: boolean } = {}) {
-  const { db } = ctx
-  const where = withExtra(buildWhere(t, input.document_kind, input.fiscal_year, input.where as never), opts.extra)
+export async function searchKeys(t: FiscalTable, ctx: Ctx, input: SearchQuery, extra?: Condition) {
+  const where = withExtra(buildWhere(t, input.document_kind, input.fiscal_year, input.where as never), extra)
   const order = [...(input.order_by ?? [])]
   if (!order.some((k) => k.column === t.primaryKey)) order.push({ column: t.primaryKey })
   const orderSql = order.map((k) => `"${k.column}"${k.desc ? ' DESC' : ''}`).join(', ')
   const { page_size: limit, page_token: token, ...query } = input
   const fp = [`search_${t.kind}`, canonicalJson(query)]
   const offset = await decodeToken(token, fp)
-  const results = await db.batch([
-    db
-      .prepare(`SELECT ${opts.keysOnly ? `"${t.primaryKey}"` : t.selectList} FROM ${t.table} WHERE ${where.sql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)
-      .bind(...where.params, limit + 1, offset),
-    ...(origin
-      ? [
-          db
-            .prepare(
-              `SELECT ${origin.selectList} FROM ${origin.table} WHERE origin_id IN ` +
-                `(SELECT origin_id FROM ${t.table} WHERE ${where.sql} ORDER BY ${orderSql} LIMIT ? OFFSET ?) ORDER BY origin_id`
-            )
-            .bind(...where.params, limit, offset),
-        ]
-      : []),
+  const { results } = await ctx.db
+    .prepare(`SELECT "${t.primaryKey}" AS "key" FROM ${t.table} WHERE ${where.sql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)
+    .bind(...where.params, limit + 1, offset)
+    .all<{ key: string }>()
+  return { keys: results.slice(0, limit).map((r) => r.key), next_page_token: results.length > limit ? await nextToken(offset + limit, fp) : null }
+}
+
+type RawRow = Record<string, unknown>
+
+export async function searchPage(
+  t: FiscalTable,
+  origin: OriginSource,
+  ctx: Ctx,
+  input: SearchQuery,
+  opts: { extra?: Condition; view?: FiscalTable } = {}
+): Promise<{ rows: RawRow[]; next_page_token: string | null; origins: RawRow[] }> {
+  const view = opts.view ?? t
+  const { keys, next_page_token } = await searchKeys(t, ctx, input, opts.extra)
+  if (keys.length === 0) return { rows: [], next_page_token, origins: [] }
+  const ids = JSON.stringify(keys)
+  const byKeys = `"${t.primaryKey}" IN (SELECT value FROM json_each(?))`
+  const [found, origins] = await ctx.db.batch([
+    ctx.db.prepare(`SELECT ${view.selectList} FROM ${view.table} WHERE ${byKeys}`).bind(ids),
+    ctx.db.prepare(`SELECT ${origin.selectList} FROM ${origin.table} WHERE "origin_id" IN (SELECT "origin_id" FROM ${t.table} WHERE ${byKeys}) ORDER BY "origin_id"`).bind(ids),
   ])
-  const page = results[0]!
-  const origins = results[1]
-  const more = page.results.length > limit
-  return {
-    rows: opts.raw ? page.results.slice(0, limit) : page.results.slice(0, limit).map((r) => toRow(opts.keysOnly ? t.columns.filter((c) => c.name === t.primaryKey) : t.columns, r)),
-    next_page_token: more ? await nextToken(offset + limit, fp) : null,
-    origins: origins?.results ?? [],
-  }
+  const byKey = new Map(found!.results.map((r) => [r[t.primaryKey] as string, r]))
+  const rows = keys.flatMap<RawRow>((k) => byKey.get(k) ?? [])
+  return { rows, next_page_token, origins: origins!.results }
 }
