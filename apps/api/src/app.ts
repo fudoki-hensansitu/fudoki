@@ -11,7 +11,7 @@ import { apiRoutes } from './rest'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
 import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
-import { isServing } from './shared/repository/serving'
+import { unavailableReason } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { tools } from './tools'
 
@@ -171,10 +171,8 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
-    const on = await isServing(c.env.DB)
-    if (!on) {
-      return c.json(errorBody('UNAVAILABLE', '提供を停止しています'), 503, { 'Cache-Control': 'no-store' })
-    }
+    const reason = await unavailableReason(c.env.DB)
+    if (reason) return c.json(errorBody('UNAVAILABLE', reason), 503, { 'Cache-Control': 'no-store' })
     c.set('ctx', { db: c.env.DB, assembly: c.env.ASSEMBLY_DB })
     await next()
   })
