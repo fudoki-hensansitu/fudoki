@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { EXPENDITURE } from './expenditure/repository'
-import { LARGEST_PROJECT_YEARS, PROJECT_YEAR_SEARCH, projectYearSearchOf } from './project/query'
+import { PROJECT_YEAR_SEARCH, projectYearSearchOf, searchProjectYearKeys } from './project/query'
+import type { Ctx } from './shared/repository/db'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
@@ -67,13 +68,33 @@ describe('EXPLAIN QUERY PLAN', () => {
   })
 
   test('全国の額の大きい順は、額の索引を上から読む（全部を並べ替えない）', () => {
-    for (const [t, column] of [[EXPENDITURE.largestDetails!, 'amount_yen'], [LARGEST_PROJECT_YEARS.budget_yen, 'budget_yen'], [LARGEST_PROJECT_YEARS.settled_yen, 'settled_yen']] as const) {
+    for (const [t, column] of [[EXPENDITURE.largestDetails!, 'amount_yen']] as const) {
       const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, undefined)
       const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "${t.primaryKey}" FROM ${t.table} WHERE ${w.sql} ORDER BY "${column}" DESC, "${t.primaryKey}" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
       const p = rows.map((r) => r.detail)
       expect(p[0]).toMatch(/^(SCAN|SEARCH) x USING INDEX expenditure_detail_amount_yen_expenditure_id_breakdown/)
       expect(p).not.toContain('USE TEMP B-TREE FOR ORDER BY')
     }
+  })
+
+  test('全国の事業の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', async () => {
+    const seen: [string, unknown[]][] = []
+    const ctx = { db: { prepare: (sql: string) => ({ bind: (...params: unknown[]) => (seen.push([sql, params]), { all: async () => ({ results: [] }) }) }) } } as unknown as Ctx
+    const first = async (order_by?: { column: string; desc?: boolean }[]) => {
+      seen.length = 0
+      await searchProjectYearKeys(ctx, { fiscal_year: { min: 2021, max: 2025 }, page_size: 100, where: { display_name: { contains: '事業' } }, order_by }, ['-', '-'])
+      return (sqlite.query(`EXPLAIN QUERY PLAN ${seen[0]![0]}`).all(...(seen[0]![1] as never[])) as { detail: string }[]).map((r) => r.detail)
+    }
+    const byId = await first()
+    expect(byId[0]).toMatch(/^SEARCH y USING INDEX sqlite_autoindex_project_year_1 \(project_year_id<\?\)/)
+    expect(byId.filter((d) => d.startsWith('USE TEMP'))).toEqual([])
+    for (const [column, alias] of [['budget_yen', 'x'], ['settled_yen', 'w']] as const)
+      for (const desc of [true, false]) {
+        const p = await first([{ column, desc }])
+        expect(p[0]).toStartWith(`SEARCH ${alias} USING INDEX expenditure_detail_amount_yen_expenditure_id_breakdown (`)
+        expect(p[0]).toContain('(amount_yen,expenditure_id)')
+        expect(p.filter((d) => d.startsWith('USE TEMP'))).toEqual(['USE TEMP B-TREE FOR LAST TERM OF ORDER BY'])
+      }
   })
 
   test('額の範囲だけで絞る検索も、年度・資料区分で根を引いてから内訳を引く', () => {

@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.12.0'
+const VERSION = '0.13.0'
 
 const RELEASE_NOTES = [
+  '0.13.0: 事業の年度の検索（search_project_years）の order_by を、当初予算額（budget_yen）か支出済額（settled_yen）の1つだけにした。額の無い年度は、どちらの向きでも最後に並ぶ。省くと ID の順で、並びに意味は無い。',
   '0.12.0: 節の内訳の breakdown は、法定の節の ID（expenditure_setsu_id）の代わりに名称（setsu）を返す。検索の where の列も expenditure_setsu_id から setsu に替えた。自治体は slug と prefecture_slug を返し、list_jurisdictions は slug で絞れる。',
   '0.11.0: 事業評価の資料の頁の文字を返す get_evaluation_sheet_text を足した。',
   '0.10.0: 歳出・歳入・科目・内訳・事業評価・事業などの ID を、中身から作る UUID（UUIDv5）にした（今までの64桁の16進とは別の値）。COFOG の分類を外した。目の cofog を返さず、検索の where の cofog_status・cofog_code・initial_cofog_code・settlement_cofog_code は受けない。議員（get_assembly_member・list_assembly_members）は surname・given を返さず、名前は display_name だけにした。',

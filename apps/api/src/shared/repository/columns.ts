@@ -85,6 +85,7 @@ export interface FiscalTable {
   types: ReadonlyMap<string, ColumnType>
   selectList: string
   links?: LinkedColumn[]
+  sortColumns?: string[]
 }
 
 export const fiscalTable = (kind: FiscalTable['kind'], table: string): FiscalTable => {
