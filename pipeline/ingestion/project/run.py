@@ -110,21 +110,34 @@ def read_cached(path: Path, origin: dict, *, remote: bool = False) -> object:
     return data
 
 
-def page_text_fingerprint() -> str:
-    return code((PAGE_TEXT,))
+def page_text_cache(origin: dict) -> Path:
+    if 'ocr' in origin:
+        return PAGE_TEXTS / f'{origin["sha256"]}-{origin["ocr"]["sha256"][:16]}-{code((PAGE_TEXT, OCR_WORDS))}.json'
+    return PAGE_TEXTS / f'{origin["sha256"]}-{code((PAGE_TEXT,))}.json'
 
 
-def page_text_cache(sha256: str) -> Path:
-    return PAGE_TEXTS / f'{sha256}-{page_text_fingerprint()}.json'
+def ocr_page_texts(data: bytes) -> list[str]:
+    from ingestion.project.sheet import ocr_words
+    from source_text.layout import page_text
+
+    pages = ocr_words.pages(data)
+    if [p.number for p in pages] != list(range(1, len(pages) + 1)):
+        raise ValueError('OCR の観測が全頁を順に持っていない')
+    return [page_text(p.width, p.height, [(w.x0, w.y0, w.x1, w.y1, w.text) for w in ocr_words.seamless(p.words)]) for p in pages]
 
 
-def page_texts_cached(path: Path, sha256: str) -> list[str]:
-    saved = page_text_cache(sha256)
+def page_texts_cached(origin: dict) -> list[str]:
+    saved = page_text_cache(origin)
     if saved.exists():
         return json.loads(saved.read_text(encoding='utf-8'))
-    from source_text.layout import page_texts
+    if 'ocr' in origin:
+        from ingestion.project.sheet import ocr
 
-    texts = page_texts(path)
+        texts = ocr_page_texts(ocr.fetch(origin['sha256'], origin['ocr']))
+    else:
+        from source_text.layout import page_texts
+
+        texts = page_texts(object_path(origin['reference']))
     saved.parent.mkdir(parents=True, exist_ok=True)
     temporary = saved.with_suffix('.tmp')
     temporary.write_text(json.dumps(texts, ensure_ascii=False), encoding='utf-8')
@@ -132,10 +145,14 @@ def page_texts_cached(path: Path, sha256: str) -> list[str]:
     return texts
 
 
-def page_text_rows(paths: dict[str, Path]) -> list[tuple]:
-    items = sorted((sha256, path) for sha256, path in paths.items() if path.suffix.lower() == '.pdf')
+def has_pages(origin: dict) -> bool:
+    return object_path(origin['reference']).suffix.lower() == '.pdf'
+
+
+def page_text_rows(origins: dict[str, dict]) -> list[tuple]:
+    items = sorted((sha256, origin) for sha256, origin in origins.items() if has_pages(origin))
     with ProcessPoolExecutor(max_workers=max(1, min(len(items), os.cpu_count() or 1))) as pool:
-        read = list(pool.map(page_texts_cached, [p for _, p in items], [s for s, _ in items]))
+        read = list(pool.map(page_texts_cached, [origin for _, origin in items]))
     rows = []
     for (sha256, _), texts in zip(items, read):
         if any(texts):
@@ -155,8 +172,13 @@ def read_origin(origin: dict, remote: bool, page_texts: bool) -> list:
     path = object_path(origin['reference'])
     sheets = read_cached(path if reading_cache(origin).exists() else fetch(origin['reference'], remote=remote),
                          origin, remote=remote)
-    if sheets and page_texts and path.suffix.lower() == '.pdf' and not page_text_cache(origin['sha256']).exists():
-        fetch(origin['reference'], remote=remote)
+    if sheets and page_texts and has_pages(origin) and not page_text_cache(origin).exists():
+        if 'ocr' in origin:
+            from ingestion.project.sheet import ocr
+
+            ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)
+        else:
+            fetch(origin['reference'], remote=remote)
     return sheets
 
 
@@ -167,15 +189,14 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
     tables: dict[str, list[tuple]] = {name: [] for name in (
         'project_origin', 'project_evaluation_sheet', 'project_evaluation_indicator', 'project_evaluation_indicator_value',
         'project_source_page_text')}
-    paths: dict[str, Path] = {}
+    read_origins: dict[str, dict] = {}
     sources = sheet_sources(declared['sheets'])
     with ProcessPoolExecutor(max_workers=max(1, min(len(sources), os.cpu_count() or 1))) as pool:
         read = list(pool.map(read_origin, sources, repeat(remote), repeat(page_texts)))
     for origin, sheets in zip(sources, read):
-        path = object_path(origin['reference'])
         if not sheets:
             continue
-        paths[origin['sha256']] = path
+        read_origins[origin['sha256']] = origin
         tables['project_origin'].append((origin_id(origin), origin['jurisdiction'], origin['fiscal_year'],
                                             origin['title'], origin['url'], origin['landing_url'], origin['sha256']))
         for item in sheets:
@@ -200,7 +221,7 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
                         origin_id(origin), item['page'], indicator['position'], int(year),
                         indicator['targets'].get(year), indicator['actuals'].get(year)))
     if page_texts:
-        tables['project_source_page_text'] = page_text_rows(paths)
+        tables['project_source_page_text'] = page_text_rows(read_origins)
     return tables
 
 

@@ -100,7 +100,7 @@ export const EvaluationSheetText = z
     sheet: EvaluationSheetName,
     page: z.int().min(1).describe('文字を返した頁（PDF の1始まり）'),
     page_count: z.int().min(1).describe('この資料の頁の数'),
-    text: z.string().describe('頁の文字。PDF から機械で抜き出したもので、表の行と列の対応が崩れていることがある。文字の無い頁は空'),
+    text: z.string().describe('頁の文字。PDF から機械で抜き出したもの（使える文字が PDF に無い資料は OCR）で、表の行と列の対応の崩れ、読み違い・抜けがあることがある。選択肢のチェックの印は出ないことがある。文字の無い頁は空'),
     truncated: z.boolean().describe('長いため途中で切ったか'),
     origin: EvaluationOrigin.describe('この頁が載っている資料。引用するときは資料名・URL・頁を示す'),
   })

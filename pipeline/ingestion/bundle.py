@@ -41,7 +41,7 @@ def project_files() -> list[Path]:
 
     paths = set()
     for origin in project.sheet_sources(project.origins()['sheets']):
-        for path in (project.reading_cache(origin), project.page_text_cache(origin['sha256'])):
+        for path in (project.reading_cache(origin), project.page_text_cache(origin)):
             if path.is_file():
                 paths.add(path)
     return sorted(paths)
