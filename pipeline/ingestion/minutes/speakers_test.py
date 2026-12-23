@@ -51,6 +51,18 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(split('都市整備部長', '', rules, frozenset()), ('role_only', '都市整備部長', None))
 
 
+class SeatTest(unittest.TestCase):
+    def unmatched(self, *labels: str) -> list[str]:
+        speeches = [Speech('x', i, label, 'member', label, '') for i, label in enumerate(labels, 1)]
+        return [s.speaker_label for s in assign(Speakers((), ()), [('committee', set(), speeches)], [])]
+
+    def test_member_without_a_printed_seat_is_unmatched(self):
+        self.assertEqual(self.unmatched('矢口やすゆき', '長谷川太郎'), ['矢口やすゆき', '長谷川太郎'])
+
+    def test_printed_seats(self):
+        self.assertEqual(self.unmatched('太田委員長', '３番（石野美由紀君）', '議長（木梨もりよし議員）', '（沼田たか子理事）', '議長'), [])
+
+
 class HeadRolesTest(unittest.TestCase):
     def test_role_then_name(self):
         lines = ['出席説明員', '　区長　　　　　　山本　泰人君', '│副区長　荒牧広志│教育長　鈴木　一郎│']

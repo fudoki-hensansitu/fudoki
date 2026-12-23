@@ -10,6 +10,7 @@ RULES = ('role_paren_name', 'name_space_role', 'name_role', 'role_only')
 ROLE_NOTE = re.compile(r'(参事|兼務|心得|事務取扱|取扱|代理|担当|事務代理)$')
 ROLE_TAIL = re.compile(r'(長|参事|監|官|理事|主幹|幹事|書記|委員)$')
 ROLE_END = re.compile(r'(長|参事|主事|監|官|理事|主幹|幹事|書記|委員|管理者|代理者|参考人|公述人|担当課)$')
+SEAT = re.compile(r'議長|委員長|会長|座長|委員|議員|理事|[\d〇一二三四五六七八九十]番')
 HONORIFIC = re.compile(r'(君|さん|議員)$')
 NOT_NAME = re.compile(r'議会|委員|監査|事務|福祉|総務|教育')
 MAX_NAME = 10
@@ -132,6 +133,8 @@ def assign(speakers: Speakers, meetings: list[tuple[str, set[str], list]], known
         for s in speeches:
             s.speaker_role = s.speaker_name = None
             if s.speaker_kind != 'official':
+                if s.speaker_kind in ('chair', 'member') and not SEAT.search(s.speaker_label):
+                    unmatched.append(s)
                 continue
             if 'name_role' in speakers.rules_for(kind) and unwrap(s.speaker_label) in certain:
                 s.speaker_role = unwrap(s.speaker_label)
