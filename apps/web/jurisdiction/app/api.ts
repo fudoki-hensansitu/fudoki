@@ -200,10 +200,14 @@ const searchSheets = async (call: ApiCall, code: string, year: number | { min: n
   return { rows: r.sheets.flatMap((s) => (years.has(parentOf(s.name)) ? [toSheet(s, r.origins, years.get(parentOf(s.name))!)] : [])), next: r.next_page_token ?? null }
 }
 
-const MAX_SHEET_YEARS = 5
+const SEARCH_YEARS = 3
 const PROJECT_CHUNK = 80
 
-async function readSheetsOfProjects(call: ApiCall, code: string, years: { min: number; max: number }, projectIds: string[]): Promise<Sheet[]> {
+type YearSpan = { min: number; max: number }
+const spansOf = (first: number, last: number): YearSpan[] =>
+  Array.from({ length: Math.max(1, Math.ceil((last - first + 1) / SEARCH_YEARS)) }, (_, i) => ({ min: Math.max(first, last - (i + 1) * SEARCH_YEARS + 1), max: last - i * SEARCH_YEARS }))
+
+async function readSheetsOfProjects(call: ApiCall, code: string, years: YearSpan, projectIds: string[]): Promise<Sheet[]> {
   const chunks = Array.from({ length: Math.ceil(projectIds.length / PROJECT_CHUNK) }, (_, i) => projectIds.slice(i * PROJECT_CHUNK, (i + 1) * PROJECT_CHUNK))
   const pages = await Promise.all(chunks.map((c) => searchSheets(call, code, years, { account_name: { eq: [ACCOUNT] } }, 1000, undefined, c)))
   const seen = new Set<string>()
@@ -248,15 +252,16 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
   const year = at?.year ?? (latest ? fyOf(latest) : new Date().getFullYear())
   const kind: Kind = at?.kind ?? (latest && settlementOf(latest)?.amount_yen != null ? 'settlement' : 'initial')
   const first = years[0] ? fyOf(years[0]) : year
-  const span = at ? { min: year, max: year } : { min: Math.max(first, year - (MAX_SHEET_YEARS - 1)), max: year }
-  const kids = await searchYears(call, { parent: projectsUnder(code), fiscal_year: span, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)
-  const sheets = at ? await readSheetsOfProjects(call, code, span, [id, ...kids.project_years.map(projectIdOf)]) : []
+  const spans = at ? spansOf(year, year) : spansOf(Math.min(first, year), year)
+  const found = await Promise.all(spans.map((fiscal_year) => searchYears(call, { parent: projectsUnder(code), fiscal_year, where: { parent_project_id: { eq: [id] } }, order_by: [{ column: kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }], page_size: 1000 } as SearchBody)))
+  const kids = found.flatMap((r) => r.project_years)
+  const sheets = at ? await readSheetsOfProjects(call, code, { min: year, max: year }, [id, ...kids.map(projectIdOf)]) : []
   const here = years.find((y) => fyOf(y) === year) ?? latest
   const subject = here ? subjectOf(here, kind) : null
   const [src, ancestors, graded, paths] = await Promise.all([
     at ? undefined : sourcesOf(call, years),
     at ? undefined : ancestorsOf(call, p.parent_project),
-    at ? undefined : gradesOf(call, code, span, id),
+    at ? undefined : gradesOf(call, code, spans, id),
     latest ? yearPaths(call, [latest]) : new Map<string, SubjectPath>(),
   ])
   return {
@@ -268,15 +273,15 @@ export async function readProjectFull(call: ApiCall, code: string, id: string, a
     started: startedOf(p),
     ended: endedOf(p),
     y: Object.fromEntries(years.map((y) => [String(fyOf(y)), { b: amountOf(y, 'initial'), s: amountOf(y, 'settlement') }])),
-    kids: at ? kids.project_years.map((k) => ({ name: clean(k.display_name), yen: amountOf(k, kind) })) : latestKids(kids.project_years),
+    kids: at ? kids.map((k) => ({ name: clean(k.display_name), yen: amountOf(k, kind) })) : latestKids(kids),
     subject,
     sheets,
     ...(at ? {} : { year, kind, src, ancestors, grades: graded?.grades, gradeSrc: graded?.gradeSrc }),
   }
 }
 
-async function gradesOf(call: ApiCall, code: string, span: { min: number; max: number }, id: string): Promise<{ grades: NonNullable<ProjectFull['grades']>; gradeSrc: NonNullable<ProjectFull['gradeSrc']> }> {
-  const sheets = await readSheetsOfProjects(call, code, span, [id]).catch(() => [])
+async function gradesOf(call: ApiCall, code: string, spans: YearSpan[], id: string): Promise<{ grades: NonNullable<ProjectFull['grades']>; gradeSrc: NonNullable<ProjectFull['gradeSrc']> }> {
+  const sheets = await Promise.all(spans.map((span) => readSheetsOfProjects(call, code, span, [id]))).then((r) => r.flat(), () => [])
   const grades: NonNullable<ProjectFull['grades']> = {}
   const gradeSrc: NonNullable<ProjectFull['gradeSrc']> = {}
   for (const s of sheets) {
