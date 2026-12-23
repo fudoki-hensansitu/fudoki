@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from ingestion.minutes import ingest, members
-from ingestion.minutes.common import Meeting, Speech, member_id
+from ingestion.minutes.common import Meeting, Speech, meeting_id, member_id
 from ingestion.minutes.speakers import Speakers
 from serving import minutes_d1
 
@@ -43,6 +43,11 @@ class Source:
         self.pages = pages
         self.speakers = Speakers((), (), misprints=misprints)
 
+    held_on = '2026-12-01'
+
+    def url(self, local_id: str) -> str:
+        return f'https://example.jp/{local_id}'
+
     def list_ids(self, from_reiwa: int) -> list[str]:
         return sorted(self.pages)
 
@@ -53,9 +58,8 @@ class Source:
         return set()
 
     def parse(self, local_id: str, page: str, known: set[str]) -> tuple[Meeting, list[Speech]]:
-        meeting_id = f'{CODE}:{local_id}'
-        meeting = Meeting(meeting_id, CODE, '題', 'plenary', '本会議', '2026-12-01', 'https://example.jp', '', 'h')
-        return meeting, [Speech(meeting_id, i, '委員', 'member', name, '本文') for i, name in enumerate(json.loads(page), 1)]
+        meeting = Meeting(meeting_id(CODE, local_id), CODE, '題', 'plenary', '本会議', self.held_on, self.url(local_id), '', 'h')
+        return meeting, [Speech(meeting.meeting_id, i, '委員', 'member', name, '本文') for i, name in enumerate(json.loads(page), 1)]
 
 
 class MembersCompleteTest(unittest.TestCase):
@@ -72,8 +76,9 @@ class MembersCompleteTest(unittest.TestCase):
     def store(self, local_id: str, *names: str | None) -> None:
         for i, name in enumerate(names, 1):
             self.d1.con.execute("insert into assembly_speech (meeting_id, seq, speaker_label, speaker_kind, member_name, body) values (?, ?, '委員', 'member', ?, '')",
-                                (f'{CODE}:{local_id}', i, name))
-        self.d1.con.execute("insert into assembly_meeting values (?, ?, '', 'plenary', '', '2026-12-01', '', '', 'old')", (f'{CODE}:{local_id}', CODE))
+                                (meeting_id(CODE, local_id), i, name))
+        self.d1.con.execute("insert into assembly_meeting values (?, ?, '', 'plenary', '', '2026-12-01', ?, '', 'old')",
+                            (meeting_id(CODE, local_id), CODE, f'https://example.jp/{local_id}'))
 
     def run_main(self, module, pages: dict[str, list[str | None]], *args: str) -> tuple[int, str]:
         source = Source(pages, self.misprints)
@@ -98,7 +103,7 @@ class MembersCompleteTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('はまよう子', out)
         self.assertIn('minutes:members', out)
-        self.assertEqual(self.names('assembly_speech', 'meeting_id'), [f'{CODE}:a'])
+        self.assertEqual(self.names('assembly_speech', 'meeting_id'), [meeting_id(CODE, 'a')])
         self.assertEqual(self.names('assembly_member', 'name'), [])
         self.assertEqual(self.run_main(members, pages)[0], 0)
         self.assertEqual(self.names('assembly_member', 'name'), ['はまよう子'])
@@ -136,7 +141,24 @@ class MembersCompleteTest(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     self.run_main(ingest, {'a': ['青木英太', 'はまよう子']})
                 self.d1.fail_after = None
-                self.assertEqual(minutes_d1.read_state(self.d1, CODE).unlisted, [])
+                self.assertEqual(self.d1.con.execute('select * from assembly_speech where member_name not in (select name from assembly_member)').fetchall(), [])
+
+    def stored_urls(self) -> dict[str, str]:
+        return dict(self.d1.con.execute('select meeting_id, source_url from assembly_meeting'))
+
+    def test_moved_url_updates_the_stored_meeting(self):
+        self.store('a', None)
+        self.d1.con.execute("update assembly_meeting set source_url = 'https://example.jp/old'")
+        self.assertEqual(self.run_main(ingest, {'a': [None]})[0], 0)
+        self.assertEqual(self.stored_urls(), {meeting_id(CODE, 'a'): 'https://example.jp/a'})
+
+    def test_refetch_that_returns_another_day_writes_nothing(self):
+        self.store('a', None)
+        with mock.patch.object(Source, 'held_on', '2026-12-02'):
+            code, out = self.run_main(ingest, {'a': ['青木英太']}, '--refetch', 'a')
+        self.assertEqual(code, 1)
+        self.assertIn('開催日', out)
+        self.assertEqual(self.names('assembly_speech', 'member_name'), [])
 
 
 if __name__ == '__main__':

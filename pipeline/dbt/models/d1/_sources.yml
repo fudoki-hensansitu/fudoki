@@ -71,7 +71,7 @@ sources:
     columns:
     - name: meeting_id
       data_type: varchar
-      description: 会議の ID。自治体コードと、会議録のシステムが会議に付けた ID をつないだもの（例 131024:r08_yosan20260305）。API の name には後ろの会議録の ID だけを載せる。
+      description: 会議の ID。自治体コードと、会議録のシステムが会議に付けた ID（日付と会議体が入る番号など）から決まる UUIDv5（例 3124f5f1-804c-5659-86bd-df2323525d0c）。会議録のシステムが会議に通し番号しか付けない自治体は、番号の代わりに会議録の題（開催日と号が入る）から作る。
       data_tests: [not_null]
     - name: jurisdiction_code
       data_type: varchar

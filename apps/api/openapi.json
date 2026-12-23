@@ -185,8 +185,8 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([A-Za-z0-9_.\\-]{1,190})$",
-            "description": "議会の会議の name。会議の段は会議録のシステムが会議に付けた ID（例: jurisdictions/131024/assemblyMeetings/r08_yosan20260305）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}）"
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+            "description": "議会の会議の name。会議の段は自治体コードと会議録から決まる UUID（例: jurisdictions/131024/assemblyMeetings/3124f5f1-804c-5659-86bd-df2323525d0c）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}）"
           },
           "title": {
             "type": "string",
@@ -231,7 +231,7 @@
           "name": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([A-Za-z0-9_.\\-]{1,190})\\/speeches\\/([1-9]\\d{0,8})$",
+            "pattern": "^jurisdictions\\/(\\d{6})\\/assemblyMeetings\\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\/speeches\\/([1-9]\\d{0,8})$",
             "description": "発言の name。会議は親の name、最後の段が会議の中の順番（1から）（jurisdictions/{jurisdiction_code}/assemblyMeetings/{meeting_id}/speeches/{seq}）"
           },
           "speaker": {
@@ -3205,10 +3205,10 @@
             "schema": {
               "type": "string",
               "maxLength": 200,
-              "description": "会議の段（会議録のシステムが会議に付けた ID）"
+              "description": "会議の段（自治体コードと会議録から決まる UUID）"
             },
             "required": true,
-            "description": "会議の段（会議録のシステムが会議に付けた ID）",
+            "description": "会議の段（自治体コードと会議録から決まる UUID）",
             "name": "meeting",
             "in": "path"
           }
@@ -3298,10 +3298,10 @@
             "schema": {
               "type": "string",
               "maxLength": 200,
-              "description": "会議の段（会議録のシステムが会議に付けた ID）"
+              "description": "会議の段（自治体コードと会議録から決まる UUID）"
             },
             "required": true,
-            "description": "会議の段（会議録のシステムが会議に付けた ID）",
+            "description": "会議の段（自治体コードと会議録から決まる UUID）",
             "name": "meeting",
             "in": "path"
           },

@@ -35,7 +35,7 @@ def main() -> int:
     misprints = reader(code).speakers.misprints
     d1 = D1(LOCAL_DATABASE_ID if args.local else args.database_id, args.local, args.persist_to)
     check_tables(d1)
-    state = read_state(d1, code)
+    state = read_state(d1, code, {})
     printed = Counter(name for _, name in state.unlisted)
     added = sorted({misprints.get(name, name) for name in printed} - state.members)
     print(f'議員の表にいる議員 {len(state.members)}、足す議員 {len(added)}', flush=True)
@@ -47,7 +47,7 @@ def main() -> int:
     if args.dry_run or not printed:
         return 0
     write(d1, [member_statement(code, name) for name in added] + [misprint_statement(code, *fix) for fix in fixes])
-    left = read_state(d1, code).unlisted
+    left = read_state(d1, code, {}).unlisted
     print(f'書いた: 議員 {len(added)}、誤植の名前 {len(fixes)}、残り {len(left)} / cf {d1.calls} 回')
     return 1 if left else 0
 

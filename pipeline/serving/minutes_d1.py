@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from typing import Iterator
 
-from ingestion.minutes.common import Meeting, Speech, State, member_id
+from ingestion.minutes.common import Meeting, Speech, State, Stored, member_id
 from serving import contract
 from serving.sync_d1 import D1, literal, pack
 
@@ -33,29 +33,31 @@ def check_tables(d1: D1) -> None:
                              f' `cf d1 migrations apply <db> --dir {MIGRATIONS}`（手元は --local）で当ててから流し直す')
 
 
-def meeting_range(code: str) -> str:
-    return f'"meeting_id" >= {literal(code + ":")} and "meeting_id" < {literal(code + ";")}'
+def meetings_of(code: str) -> str:
+    return f'"meeting_id" in (select "meeting_id" from "{MEETING}" where "jurisdiction_code" = {literal(code)})'
 
 
-def read_state(d1: D1, code: str) -> State:
+def read_state(d1: D1, code: str, local_ids: dict[str, str]) -> State:
     listed = f'select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)} and "member_id" is not null'
-    roles = (f'select distinct "speaker_role" from "{SPEECH}" where {meeting_range(code)}'
+    roles = (f'select distinct "speaker_role" from "{SPEECH}" where {meetings_of(code)}'
              " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null")
     results = d1.batch([
-        {'sql': f'select "meeting_id", "content_hash" from "{MEETING}" where "jurisdiction_code" = {literal(code)}'},
+        {'sql': f'select "meeting_id", "held_on", "source_url", "content_hash" from "{MEETING}" where "jurisdiction_code" = {literal(code)}'},
         {'sql': listed},
         {'sql': roles},
-        {'sql': f'select "meeting_id", "member_name" from "{SPEECH}" where {meeting_range(code)} and "member_name" is not null'
+        {'sql': f'select "meeting_id", "member_name" from "{SPEECH}" where {meetings_of(code)} and "member_name" is not null'
                 f' and "member_name" not in ({listed})'
                 ' group by "meeting_id", "member_name"'},
     ])
+    def local_id(meeting_id: str) -> str:
+        return local_ids.get(meeting_id, meeting_id)
+
     state = State()
-    prefix = f'{code}:'
-    for meeting_id, content_hash in results[0]['results']['rows']:
-        state.meetings[meeting_id.removeprefix(prefix)] = content_hash
+    for meeting_id, *stored in results[0]['results']['rows']:
+        state.meetings[local_id(meeting_id)] = Stored(*stored)
     state.members = {r[0] for r in results[1]['results']['rows']}
     state.roles = {r[0] for r in results[2]['results']['rows']}
-    state.unlisted = [(meeting_id.removeprefix(prefix), name) for meeting_id, name in results[3]['results']['rows']]
+    state.unlisted = [(local_id(meeting_id), name) for meeting_id, name in results[3]['results']['rows']]
     return state
 
 
@@ -84,7 +86,7 @@ def member_statement(code: str, name: str) -> str:
 
 def misprint_statement(code: str, printed: str, name: str) -> str:
     return (f'update "{SPEECH}" set "member_name" = {literal(name)}'
-            f' where {meeting_range(code)} and "member_name" = {literal(printed)}')
+            f' where {meetings_of(code)} and "member_name" = {literal(printed)}')
 
 
 def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) -> Iterator[str]:
@@ -94,6 +96,10 @@ def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) 
     for s in speeches:
         yield row(SPEECH, s)
     yield row(MEETING, meeting)
+
+
+def url_statement(meeting_id: str, url: str) -> str:
+    return f'update "{MEETING}" set "source_url" = {literal(url)} where "meeting_id" = {literal(meeting_id)}'
 
 
 def speaker_statement(s: Speech) -> str:

@@ -6,7 +6,7 @@ import urllib.error
 
 import pypdfium2
 
-from ingestion.minutes.common import Unreadable, Meeting, Speech, current_reiwa, http, http_bytes, reiwa_date, sha, to_ascii_digits
+from ingestion.minutes.common import Unreadable, Meeting, Speech, current_reiwa, http, http_bytes, meeting_id, reiwa_date, sha, to_ascii_digits
 from ingestion.minutes.speakers import Speakers, head_roles
 
 SPEAKER = re.compile(r'^[○〇]([^\n]{1,60}?（[^（）\n]{1,30}?(?:君|議員)）)[\s　]*(.*)$')
@@ -41,17 +41,17 @@ def roster(text: str) -> set[str]:
     return found
 
 
-def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_title: str,
+def parse_minutes(code: str, local_id: str, url: str, text: str, fallback_title: str,
                   members: set[str]) -> tuple[Meeting, list[Speech]]:
     lines = text.split('\n')
     first = next((i for i, l in enumerate(lines) if SPEAKER.match(l)), None)
     if first is None:
-        raise Unreadable(f'{meeting_id}: 発言の印が文字として取れない（画像だけの PDF）')
+        raise Unreadable(f'{local_id}: 発言の印が文字として取れない（画像だけの PDF）')
     squeezed = [squeeze(l) for l in lines]
     title = next((m.group(0) for l in squeezed if (m := re.match(r'令和[0-9０-９元]+年第[0-9０-９一二三四五六七八九十]+回.+?(?:定例会|臨時会)', l))), fallback_title)
     date_m = next((m for l in squeezed if (m := re.search(r'令和[0-9０-９元]+年[0-9０-９]+月[0-9０-９]+日（', l))), None)
     if not date_m:
-        raise ValueError(f'{meeting_id}: 開催日が読めない')
+        raise ValueError(f'{local_id}: 開催日が読めない')
     held_on = reiwa_date(date_m.group(0))
 
     head = lines[:first]
@@ -62,7 +62,7 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
             if re.match(r'^[\s　]*(出席議員|欠席議員|応招)', l):
                 break
             agenda_lines.append(l.strip())
-    meeting = Meeting(meeting_id, code, title, 'plenary', '本会議', held_on, url, '\n'.join(agenda_lines), sha(text), head_roles(head))
+    meeting = Meeting(meeting_id(code, local_id), code, title, 'plenary', '本会議', held_on, url, '\n'.join(agenda_lines), sha(text), head_roles(head))
 
     speeches: list[Speech] = []
     label: str | None = None
@@ -73,7 +73,7 @@ def parse_minutes(meeting_id: str, code: str, url: str, text: str, fallback_titl
             return
         body = '\n'.join(p for p in paragraphs if p)
         speaker_kind, member_name = classify(label, members)
-        speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, body, label))
+        speeches.append(Speech(meeting.meeting_id, len(speeches) + 1, label, speaker_kind, member_name, body, label))
 
     for line in lines[first:]:
         if m := SPEAKER.match(line):
@@ -145,7 +145,7 @@ class Kozushima:
         return set()
 
     def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
-        return parse_minutes(f'{self.code}:{local_id}', self.code, self.url(local_id), page, '神津島村議会会議録', roster(page))
+        return parse_minutes(self.code, local_id, self.url(local_id), page, '神津島村議会会議録', roster(page))
 
 
 class ToshimaMura:
@@ -184,7 +184,7 @@ class ToshimaMura:
         return set()
 
     def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
-        return parse_minutes(f'{self.code}:{local_id}', self.code, self.url(local_id), page, '利島村議会会議録', roster(page))
+        return parse_minutes(self.code, local_id, self.url(local_id), page, '利島村議会会議録', roster(page))
 
 
 class Hachijo:
@@ -225,7 +225,7 @@ class Hachijo:
         return set()
 
     def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
-        meeting, speeches = parse_minutes(f'{self.code}:{local_id}', self.code, self.url(local_id), page, '八丈町議会会議録', roster(page))
+        meeting, speeches = parse_minutes(self.code, local_id, self.url(local_id), page, '八丈町議会会議録', roster(page))
         m = re.match(r'r(\d+)_(\d{2})(\d{2})', local_id)
         meeting.held_on = f'{2018 + int(m.group(1))}-{m.group(2)}-{m.group(3)}'
         if gou := self._pdfs[local_id][1]:
