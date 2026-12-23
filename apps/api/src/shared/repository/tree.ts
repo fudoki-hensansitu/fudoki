@@ -1,4 +1,4 @@
-import { ANY_ID, ApiError, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
+import { ANY_ID, ApiError, Breakdown, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
 import { DETAIL_LEAF, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
@@ -29,7 +29,7 @@ export interface Tree {
   location: string
   subjectOrder: string
   detailOrder: string
-  detailsInOrder?: { table: FiscalTable; breakdowns: readonly string[] }
+  detailsInOrder?: FiscalTable
 }
 
 interface Lines {
@@ -42,7 +42,7 @@ const PATH_COLUMNS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code
 const numbered = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
 const TABLE_KINDS = { expenditure: ['subjects', 'details'], revenue: ['revenue_subjects', 'revenue_details'] } as const
 
-export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; location: string; subjects: Lines; details: Lines; detailOrder: readonly string[]; detailsInOrder?: { breakdowns: readonly string[] } }): Tree {
+export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; location: string; subjects: Lines; details: Lines; detailOrder: readonly string[]; detailsInOrder?: boolean }): Tree {
   const id = `${kind}_id`
   const rootAndPath = (subject: 'x' | 's') => `JOIN ${kind} e ON e."${id}" = x."${id}" ${path(subject)}`
   const path = (subject: 'x' | 's') =>
@@ -75,7 +75,7 @@ export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; lo
     ),
     details: detailsFrom(`${kind}_detail x JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`),
     ...(def.detailsInOrder
-      ? { detailsInOrder: { ...def.detailsInOrder, table: detailsFrom(`${kind}_detail x CROSS JOIN ${kind} e ON e."${id}" = x."${id}" CROSS JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${path('s')}`) } }
+      ? { detailsInOrder: detailsFrom(`${kind}_detail x CROSS JOIN ${kind} e ON e."${id}" = x."${id}" CROSS JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${path('s')}`) }
       : {}),
     location: def.location,
     subjectOrder: `${numbered('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
@@ -221,12 +221,12 @@ export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'deta
   return { rows: page.rows.map((r) => toLocated(view, r)), next_page_token: page.next_page_token, origins: page.origins as unknown as FiscalOrigin[] }
 }
 
-async function searchDetailsInOrder(ctx: Ctx, tree: Tree, { table, breakdowns: kinds }: NonNullable<Tree['detailsInOrder']>, view: FiscalTable, input: SearchQuery, parent: readonly [string, string], extra: Condition | undefined, walks: typeof DETAIL_WALKS) {
+async function searchDetailsInOrder(ctx: Ctx, tree: Tree, table: FiscalTable, view: FiscalTable, input: SearchQuery, parent: readonly [string, string], extra: Condition | undefined, walks: typeof DETAIL_WALKS) {
   const narrowed = extra !== undefined || DETAIL_KEY_COLUMNS.some((c) => input.where?.[c]?.eq !== undefined)
   const indexed = Object.entries(input.where ?? {}).every(([c, v]) => v === undefined || DETAIL_INDEXED_COLUMNS.includes(c))
   const bySetsu = input.where?.setsu?.eq !== undefined
   const breakdowns = bySetsu ? ['setsu'] : (input.where?.breakdown?.eq as string[] | undefined)
-  const lines = breakdowns && `"breakdown" IN (${kinds.filter((b) => breakdowns.includes(b)).map((b) => `'${b}'`).join(', ')})`
+  const lines = breakdowns && `"breakdown" IN (${Breakdown.options.filter((b) => breakdowns.includes(b)).map((b) => `'${b}'`).join(', ')})`
   const { rows, next_page_token } = await searchOrdered(
     input,
     {

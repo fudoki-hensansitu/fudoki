@@ -68,7 +68,7 @@ describe('EXPLAIN QUERY PLAN', () => {
   })
 
   test('全国の内訳の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', () => {
-    const t = EXPENDITURE.detailsInOrder!.table
+    const t = EXPENDITURE.detailsInOrder!
     const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { display_name: { contains: '事業' } })
     const planOf = (range: string, order: string) =>
       (sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} AND ${range} ORDER BY ${order} LIMIT 11`).all(...(w.params as never[])) as { detail: string }[]).map((r) => r.detail)
