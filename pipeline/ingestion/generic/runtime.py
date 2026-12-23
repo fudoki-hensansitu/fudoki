@@ -71,7 +71,8 @@ def run_pages(pdf: Path, pages: list[int], cache: Path | None = None, judge=None
     staircase = bool((header or {}).get('staircase'))
     numbers, read_ocr = ocr or ((), None)
     character_map = (text_layer or {}).get('character_map')
-    printed = observe(pdf, [number for number in pages if number not in numbers], cache, character_map)
+    printed = observe(pdf, [number for number in pages if number not in numbers], cache, character_map,
+                      (text_layer or {}).get('stamped_notes'))
     if (text_layer or {}).get('crop_box'):
         printed = cropped(pdf, printed, (quirk := document_quirk('left_sheet_crop')) and quirk.module.sheet_of)
     if (text_layer or {}).get('polyline_rules'):

@@ -10,6 +10,15 @@ def note(contents: str, x0: float, top: float, x1: float, bottom: float, fill=(1
             'data': {'Subtype': subtype, 'C': list(fill), 'F': 4}}
 
 
+def stamp(x0: float, top: float, x1: float, bottom: float) -> dict:
+    return {'x0': x0, 'top': top, 'x1': x1, 'bottom': bottom, 'contents': None,
+            'data': {'Subtype': "/'Stamp'", 'C': [1, 0, 0], 'F': 4}}
+
+
+def declared(box: list, text: str) -> list:
+    return [{'id': 'p1-stamp-1', 'page': 1, 'box': box, 'text': text, 'reason': 'x'}]
+
+
 class CoveredByNotesTest(unittest.TestCase):
     def test_a_note_reads_in_place_of_the_number_it_covers(self):
         words = [Word('10', 52.0, 195.5, 60.0, 203.5), Word('環境性能割交付金', 68.5, 195.5, 132.5, 203.5),
@@ -60,6 +69,48 @@ class CoveredByNotesTest(unittest.TestCase):
         page = SimpleNamespace(annots=[note('', 53.8, 472.7, 68.8, 485.7, fill=(1, 1, 0)),
                                        note('', 53.8, 472.7, 68.8, 485.7, subtype="/'Link'")])
         self.assertEqual(covered_by_notes(page, words), words)
+
+
+class StampedNotesTest(unittest.TestCase):
+    def test_an_undeclared_stamp_changes_nothing(self):
+        words = [Word('事業費', 100.0, 726.0, 150.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(200.0, 726.0, 240.0, 736.0)])
+        self.assertEqual(covered_by_notes(page, words), words)
+
+    def test_a_declared_stamp_note_reads_its_amount(self):
+        words = [Word('事業費', 100.0, 726.0, 150.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(200.0, 726.0, 240.0, 736.0)])
+        self.assertEqual(covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064')),
+                         [Word('事業費', 100.0, 726.0, 150.0, 736.0), Word('117,064', 200.0, 726.0, 240.0, 736.0)])
+
+    def test_a_declared_stamp_note_without_a_stamp_stops_the_reading(self):
+        words = [Word('事業費', 100.0, 726.0, 150.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(300.0, 726.0, 340.0, 736.0)])
+        with self.assertRaises(ValueError):
+            covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064'))
+
+    def test_a_declared_stamp_note_shifted_within_its_stamp_reads(self):
+        words = [Word('事業費', 100.0, 726.0, 150.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(200.0, 721.8, 240.0, 734.3)])
+        self.assertEqual(covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064')),
+                         [Word('事業費', 100.0, 726.0, 150.0, 736.0), Word('117,064', 200.0, 726.0, 240.0, 736.0)])
+
+    def test_a_declared_stamp_note_over_a_wide_stamp_stops_the_reading(self):
+        words = [Word('事業費', 100.0, 726.0, 150.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(100.0, 726.0, 340.0, 736.0)])
+        with self.assertRaises(ValueError):
+            covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064'))
+
+    def test_a_stamp_note_already_read_is_not_read_twice(self):
+        words = [Word('117,064', 200.0, 726.0, 240.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(200.0, 726.0, 240.0, 736.0)])
+        self.assertEqual(covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064')), words)
+
+    def test_a_stamp_note_over_different_printed_text_stops_the_reading(self):
+        words = [Word('57,860,000', 200.0, 726.0, 240.0, 736.0)]
+        page = SimpleNamespace(annots=[stamp(200.0, 726.0, 240.0, 736.0)])
+        with self.assertRaises(ValueError):
+            covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064'))
 
 
 class AbolishedLinesTest(unittest.TestCase):

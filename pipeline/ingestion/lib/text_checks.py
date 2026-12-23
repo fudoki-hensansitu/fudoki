@@ -518,7 +518,8 @@ def printed_chars(source: dict, options: dict, read_pages: list[int] | None = No
         character_map = text_layer.get('character_map')
         repairs = frozenset([*layout.get('repairs', ()), *workflow.get('repairs', ())])
         pdf = Path(source['path'])
-        observed = observe(pdf, text_pages, observation_cache(source, text_pages), character_map)
+        observed = observe(pdf, text_pages, observation_cache(source, text_pages), character_map,
+                           text_layer.get('stamped_notes'))
         if text_layer.get('crop_box'):
             observed = cropped(pdf, observed, (quirk := document_quirk('left_sheet_crop')) and quirk.module.sheet_of)
         report = Report()
