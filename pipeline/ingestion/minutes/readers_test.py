@@ -35,6 +35,7 @@ class ReaderTest(unittest.TestCase):
         self.rejects('133647', {'reader': 'kozushima'})
         self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'head_role': True}})
         self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'head': 'false'}})
+        self.rejects('133647', ISLAND | {'speakers': {'plenary': [], 'committee': [], 'surname_only': 'true'}})
         self.rejects('133621', ISLAND)
 
 

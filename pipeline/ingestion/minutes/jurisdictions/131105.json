@@ -4,6 +4,7 @@
     "tenant": "meguro"
   },
   "speakers": {
+    "surname_only": true,
     "plenary": [
       "name_role"
     ],

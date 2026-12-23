@@ -21,6 +21,7 @@ class Speakers:
     committee: tuple[str, ...]
     roles: tuple[str, ...] = ()
     head: bool = True
+    surname_only: bool = False
 
     def __post_init__(self) -> None:
         for rule in (*self.plenary, *self.committee):
