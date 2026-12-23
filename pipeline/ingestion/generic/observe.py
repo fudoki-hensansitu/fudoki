@@ -84,7 +84,7 @@ def rule_glyphs(items: list[Word], chars: list | None = None) -> tuple[list[Word
     return kept, rules
 
 
-def covered_by_notes(page, items: list[Word]) -> list[Word]:
+def covered_by_notes(page, items: list[Word], stamped: tuple[dict, ...] = ()) -> list[Word]:
     left, top = (getattr(page, 'bbox', None) or (0, 0))[:2]
     notes = []
     for note in page.annots or ():
@@ -97,7 +97,7 @@ def covered_by_notes(page, items: list[Word]) -> list[Word]:
         notes.append((note['x0'] - left, note['top'] - top, note['x1'] - left, note['bottom'] - top,
                       ''.join((note.get('contents') or '').split())))
     if not notes:
-        return items
+        return _place_stamped_notes(page, items, stamped, left, top)
     centre = lambda word: ((word.x0 + word.x1) / 2, (word.y0 + word.y1) / 2)
     within = lambda point, box: box[0] <= point[0] <= box[2] and box[1] <= point[1] <= box[3]
     dropped, placed = set(), {}
@@ -135,7 +135,40 @@ def covered_by_notes(page, items: list[Word]) -> list[Word]:
             for index in own:
                 word = items[index]
                 placed[index] = Word(word.text, word.x0 + shift, y0, word.x1 + shift, y1)
-    return [placed.get(index, word) for index, word in enumerate(items) if index not in dropped]
+    return _place_stamped_notes(page, [placed.get(index, word) for index, word in enumerate(items) if index not in dropped],
+                                stamped, left, top)
+
+
+def _place_stamped_notes(page, items: list[Word], stamped: tuple[dict, ...], left: float, top: float) -> list[Word]:
+    result = list(items)
+    for note in stamped:
+        box = [float(value) for value in note['box']]
+        text = ''.join(str(note['text']).split())
+        if not text:
+            raise ValueError(f"a declared stamp note `{note['id']}` has no text")
+        stamp = None
+        for annot in page.annots or ():
+            data = annot.get('data') or {}
+            if getattr(data.get('Subtype'), 'name', str(data.get('Subtype')).strip("/'")) != 'Stamp':
+                continue
+            rect = (annot['x0'] - left, annot['top'] - top, annot['x1'] - left, annot['bottom'] - top)
+            if rect[0] <= (box[0] + box[2]) / 2 <= rect[2] and rect[1] <= (box[1] + box[3]) / 2 <= rect[3] \
+                    and abs((rect[2] - rect[0]) - (box[2] - box[0])) <= 5.0:
+                stamp = rect
+                break
+        if stamp is None:
+            raise ValueError(f"a declared stamp note `{note['id']}` matches no Stamp annotation")
+        inside = [word for word in result if box[0] <= (word.x0 + word.x1) / 2 <= box[2]
+                  and box[1] <= (word.y0 + word.y1) / 2 <= box[3]]
+        if inside and ''.join(word.text for word in inside) == text:
+            continue
+        if inside:
+            raise ValueError(f"a declared stamp note `{note['id']}` covers printed words but their text differs")
+        word = Word(text, *box)
+        at = next((index for index, other in enumerate(result)
+                   if other.y0 > word.y0 + 1.0 or (abs(other.y0 - word.y0) <= 1.0 and other.x0 > word.x0)), len(result))
+        result.insert(at, word)
+    return result
 
 
 def _note_over_print(printed: list[Word], pasted: list[Word], indices: list[int]) -> dict:
@@ -303,12 +336,15 @@ def merge_rules(rules: list[Rule], tolerance: float = 2.5, gap: float = 2.0) -> 
 
 
 def observe(pdf: Path, pages: list[int], cache: Path | None = None,
-            character_map: dict[str, str] | None = None) -> list[Page]:
+            character_map: dict[str, str] | None = None, stamped_notes: list[dict] | None = None) -> list[Page]:
     if not pages:
         return []
+    if missing := [note['id'] for note in stamped_notes or () if note['page'] not in pages]:
+        raise ValueError(f'Stamped notes matched no page: {missing}')
     if cache is not None and cache.exists():
         data = json.loads(cache.read_text())
-        if data['pages'] == pages and data.get('character_map', {}) == (character_map or {}):
+        if data['pages'] == pages and data.get('character_map', {}) == (character_map or {}) \
+                and data.get('stamped_notes', []) == (stamped_notes or []):
             return [Page(p['number'], p['width'], p['height'], [Word(*w) for w in p['words']],
                          [Rule(*r) for r in p['rules']]) for p in data['observed']]
     import pdfplumber
@@ -320,13 +356,14 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             width, height, items = poppler[number]
             page = document.pages[number - 1]
             items = drop_hidden_copies(pdf, number, width, items)
-            items = covered_by_notes(page, items)
+            items = covered_by_notes(page, items, [note for note in stamped_notes or () if note['page'] == number])
             items, glyph_rules = rule_glyphs(items, page.chars)
             result.append(Page(number, width, height, items, merge_rules(_to_poppler(page, _segments(page, pdf)) + glyph_rules)))
             page.close()
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({'pages': pages, 'character_map': character_map or {}, 'observed': [
+        cache.write_text(json.dumps({'pages': pages, 'character_map': character_map or {},
+                                     'stamped_notes': stamped_notes or [], 'observed': [
             {'number': p.number, 'width': p.width, 'height': p.height,
              'words': [[w.text, w.x0, w.y0, w.x1, w.y1] for w in p.words],
              'rules': [[r.x0, r.y0, r.x1, r.y1] for r in p.rules]} for p in result]}, ensure_ascii=False))
