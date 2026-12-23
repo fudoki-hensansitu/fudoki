@@ -5,6 +5,9 @@
   },
   "speakers": {
     "surname_only": true,
+    "misprints": {
+      "松嶋裕一郎": "松嶋祐一郎"
+    },
     "plenary": [
       "name_role"
     ],

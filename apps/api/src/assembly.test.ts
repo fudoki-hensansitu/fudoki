@@ -32,7 +32,7 @@ beforeEach(() => {
   insert('assembly_meeting', { meeting_id: '131016:x', jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })
   for (let seq = 1; seq <= 5; seq++)
     insert('assembly_speech', { meeting_id: `${C}:a`, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', speaker_role: seq % 2 ? null : '区長', speaker_name: seq % 2 ? null : '山本泰人', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
-  insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', surname: '青木', given: '一郎', member_id: AOKI_ID })
+  insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', member_id: AOKI_ID })
 })
 
 test('会議は自治体ごとに新しい開催日から並び、日付と種類で絞れる', async () => {
@@ -105,8 +105,8 @@ test('議員は自治体ごとに名前の順で、発言の member から引け
 
 test('発言の議員は会議の自治体の議員で、ID の無い議員は一覧と発言に出さない', async () => {
   const other = 'f6e09258-88d2-5d91-b914-b232c75308b7'
-  insert('assembly_member', { jurisdiction_code: '131016', name: '青木一郎', surname: '青木', given: '一郎', member_id: other })
-  insert('assembly_member', { jurisdiction_code: '131016', name: '佐藤次郎', surname: '佐藤', given: '次郎', member_id: null })
+  insert('assembly_member', { jurisdiction_code: '131016', name: '青木一郎', member_id: other })
+  insert('assembly_member', { jurisdiction_code: '131016', name: '佐藤次郎', member_id: null })
   for (const [seq, name] of [[1, '青木一郎'], [2, '佐藤次郎']] as const)
     insert('assembly_speech', { meeting_id: '131016:x', seq, speaker_label: `${name}議長`, speaker_kind: 'chair', speaker_role: null, speaker_name: null, member_name: name, body: '発言' })
   const out = await speeches(`/v1/${MEETING('x', '131016')}/speeches`)

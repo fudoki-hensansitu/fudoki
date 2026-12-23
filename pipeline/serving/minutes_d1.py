@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from typing import Iterator
 
-from ingestion.minutes.common import Meeting, Member, Speech, State, member_id
+from ingestion.minutes.common import Meeting, Speech, State, member_id
 from serving import contract
 from serving.sync_d1 import D1, literal, pack
 
@@ -13,7 +13,7 @@ READ_MEETINGS_PER_STATEMENT = 100
 MEETING = 'assembly_meeting'
 SPEECH = 'assembly_speech'
 MEMBER = 'assembly_member'
-MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'surname', 'given', 'member_id')
+MEMBER_COLUMNS = ('jurisdiction_code', 'name', 'member_id')
 COLUMNS = {MEETING: Meeting.COLUMNS, SPEECH: Speech.COLUMNS, MEMBER: MEMBER_COLUMNS}
 
 LOCAL_DATABASE_ID = 'b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea'
@@ -42,16 +42,19 @@ def read_state(d1: D1, code: str) -> State:
              " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null")
     results = d1.batch([
         {'sql': f'select "meeting_id", "content_hash" from "{MEETING}" where "jurisdiction_code" = {literal(code)}'},
-        {'sql': f'select "name", "surname", "given" from "{MEMBER}" where "jurisdiction_code" = {literal(code)}'},
+        {'sql': f'select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)}'},
         {'sql': roles},
+        {'sql': f'select "meeting_id", "member_name" from "{SPEECH}" where {meeting_range(code)} and "member_name" is not null'
+                f' and "member_name" not in (select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)})'
+                ' group by "meeting_id", "member_name"'},
     ])
     state = State()
     prefix = f'{code}:'
     for meeting_id, content_hash in results[0]['results']['rows']:
         state.meetings[meeting_id.removeprefix(prefix)] = content_hash
-    for name, surname, given in results[1]['results']['rows']:
-        state.members[name] = Member(surname, given)
+    state.members = {r[0] for r in results[1]['results']['rows']}
     state.roles = {r[0] for r in results[2]['results']['rows']}
+    state.unlisted = [(meeting_id.removeprefix(prefix), name) for meeting_id, name in results[3]['results']['rows']]
     return state
 
 
@@ -74,16 +77,13 @@ def row(table: str, values: object, verb: str = 'insert') -> str:
     return f'{verb} into "{table}" ({cols}) values ({", ".join(literal(data[k]) for k in names)})'
 
 
-def member_statement(code: str, name: str, member: Member) -> str:
-    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'surname': member.surname, 'given': member.given,
-                        'member_id': member_id(code, name)}, 'insert or ignore')
+def member_statement(code: str, name: str) -> str:
+    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'member_id': member_id(code, name)}, 'insert or ignore')
 
 
-def member_id_statements(d1: D1) -> list[str]:
-    result = d1.batch([{'sql': f'select "jurisdiction_code", "name" from "{MEMBER}" where "member_id" is null'}])
-    return [f'update "{MEMBER}" set "member_id" = {literal(member_id(code, name))}'
-            f' where "jurisdiction_code" = {literal(code)} and "name" = {literal(name)}'
-            for code, name in result[0]['results']['rows']]
+def misprint_statement(code: str, printed: str, name: str) -> str:
+    return (f'update "{SPEECH}" set "member_name" = {literal(name)}'
+            f' where {meeting_range(code)} and "member_name" = {literal(printed)}')
 
 
 def meeting_statements(meeting: Meeting, speeches: list[Speech], replace: bool) -> Iterator[str]:
