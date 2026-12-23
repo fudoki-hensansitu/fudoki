@@ -238,8 +238,8 @@ def main() -> None:
     if not (args.database_id or args.local or args.dry_run):
         parser.error('--database-id か --local が要る（--dry-run なら省略できる）')
 
-    if args.report and not args.snapshot:
-        parser.error('--report には --snapshot が要る')
+    if args.report and not (args.dry_run and args.snapshot):
+        parser.error('--report には --dry-run と --snapshot が要る（書くと写しも新しくなり、差が残らない）')
 
     if args.all:
         found = {'mode': 'full', 'jurisdictions': []}
