@@ -60,7 +60,7 @@ describe('EXPLAIN QUERY PLAN', () => {
     for (const kind of ['initial', 'settlement'])
       expect(p.join('\n')).toMatch(
         new RegExp(
-          `SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \\(fiscal_year=\\? AND document_kind=\\?\\)\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown \\(expenditure_id=\\? AND breakdown=\\?\\)\nSEARCH y USING INDEX project_year_${kind}_expenditure_detail_id`
+          `SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \\(fiscal_year=\\? AND document_kind=\\?\\)\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown_name_amount_yen \\(expenditure_id=\\? AND breakdown=\\?\\)\nSEARCH y USING INDEX project_year_${kind}_expenditure_detail_id`
         )
       )
     expect(p.some((d) => /^(SCAN|SEARCH) (p|s) /.test(d))).toBe(false)
@@ -80,7 +80,7 @@ describe('EXPLAIN QUERY PLAN', () => {
     const t = EXPENDITURE.details
     const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { amount_yen: { min: 1000 }, jurisdiction_code: { eq: ['132039'] } })
     const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} ORDER BY "detail_id" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
-    expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH e USING INDEX .*\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown/)
+    expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH e USING INDEX .*\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown_name_amount_yen/)
   })
 
   test('自治体のページの収録範囲は jurisdiction_code の index で引く', () => {
