@@ -1,9 +1,8 @@
 import { FISCAL } from '../nav/links'
 import type { CatalogEntry } from '../server/jurisdiction'
 import { assetPath } from './assets'
-import { jurisdictionPath } from './path'
 import { appPageYears, FINANCE_SLUG, formatYen, hasDocument, TAB_SLUGS, type PageData, type YearTab } from './types'
-import { QUESTIONS } from '@fudoki/fiscal/compare'
+import { QUESTIONS } from '@fudoki/compare'
 import type { ProjectFull } from './app/api'
 import type { Town } from './project/page'
 import { EMBLEMS } from './emblems'
@@ -113,7 +112,7 @@ const sectionPath = (section?: Section) => (!section ? '' : `/${TAB_SLUGS[sectio
 export function pageHead(d: PageData, year?: number, section?: Section, opened?: Opened): Head {
   const latest = { year: latestSettledYear(d) }
   const budget = latestBudget(d)
-  const base = jurisdictionPath(d.code)
+  const base = d.path
   const shown = year ?? defaultYear(d)
   const past = year !== undefined && year !== appPageYears(d)[0] ? yearHead(d, shown, opened) : null
   const title = pageTitle(d, shown, section, opened)
@@ -143,7 +142,7 @@ export function pageHead(d: PageData, year?: number, section?: Section, opened?:
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: '風土記', path: '/' }, { name: FISCAL.name, path: FISCAL.path }, ...parent, { name: d.name, path: jurisdictionPath(d.code) }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${ORIGIN}${c.path}` })),
+    itemListElement: [{ name: '風土記', path: '/' }, { name: FISCAL.name, path: FISCAL.path }, ...parent, { name: d.name, path: d.path }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${ORIGIN}${c.path}` })),
   }
   const own = !past && d.emblem && (d.headline?.settlement?.kan.length ?? 0) > 0
   const meta = own ? [{ property: 'og:image', content: `${ORIGIN}${assetPath(d.code, 'og.png')}` }] : []
@@ -174,21 +173,21 @@ export const projectFallbackHead = (d: Town, id: string): Head =>
   head(`${d.name}の事業｜風土記`, `${d.name}の事業の予算・決算を、予算書・決算書の頁と並べて見られます。`, `${ORIGIN}${d.path}/${TAB_SLUGS.projects}/${encodeURIComponent(id)}`)
 
 export const emptyHead = (e: CatalogEntry): Head =>
-  head(`${e.name}｜風土記`, `${e.name}の歳出は風土記にまだ収録されていません。`, `${ORIGIN}${jurisdictionPath(e.code)}`, { meta: [{ name: 'robots', content: 'noindex' }] })
+  head(`${e.name}｜風土記`, `${e.name}の歳出は風土記にまだ収録されていません。`, `${ORIGIN}${e.path}`, { meta: [{ name: 'robots', content: 'noindex' }] })
 
 export function financeHead(d: PageData): Head {
   const source = d.code.slice(2, 5) === '000' ? '地方財政状況調査' : '市町村別決算状況調'
-  return head(`${d.name}の財政（借金・貯金）｜風土記`, `${d.name}の借金と貯金、事業に回ったお金を、総務省の${source}から年度を並べて見られます。`, `${ORIGIN}${jurisdictionPath(d.code)}/${FINANCE_SLUG}`)
+  return head(`${d.name}の財政（借金・貯金）｜風土記`, `${d.name}の借金と貯金、事業に回ったお金を、総務省の${source}から年度を並べて見られます。`, `${ORIGIN}${d.path}/${FINANCE_SLUG}`)
 }
 
 export const townHead = (d: PageData): Head =>
-  head(`${d.name}のいま｜風土記`, `借金は多い？貯金はなぜ使わない？${d.name}のお金について気になる問いに、AI が予算書・決算書の数字で答えます。`, `${ORIGIN}${jurisdictionPath(d.code)}`)
+  head(`${d.name}のいま｜風土記`, `借金は多い？貯金はなぜ使わない？${d.name}のお金について気になる問いに、AI が予算書・決算書の数字で答えます。`, `${ORIGIN}${d.path}`)
 
 export const sitemapXml = (entries: CatalogEntry[], yearsOf: (e: CatalogEntry) => number[] = (e) => [...e.settlementYears].sort((a, b) => b - a)) =>
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${ORIGIN}/</loc></url><url><loc>${ORIGIN}${FISCAL.path}</loc></url><url><loc>${ORIGIN}/compare</loc></url>${QUESTIONS.map((q) => `<url><loc>${ORIGIN}/compare/${q.slug}</loc></url>`).join('')}${entries
     .filter((e) => e.settlementYears.length > 0)
     .flatMap((e) => {
-      const base = jurisdictionPath(e.code)
+      const base = e.path
       const years = yearsOf(e)
       return [base, `${base}/${FINANCE_SLUG}`, ...years.flatMap((y) => {
         const page = `${base}/${y}`

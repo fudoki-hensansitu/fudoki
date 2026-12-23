@@ -1,4 +1,4 @@
-import type { RevenueCategory } from '@fudoki/fiscal/codes'
+import type { RevenueCategory } from '../server/api-types'
 import type { Vision } from './visions'
 
 export interface Line {

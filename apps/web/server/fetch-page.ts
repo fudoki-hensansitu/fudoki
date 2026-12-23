@@ -2,13 +2,13 @@ import { dynamicTool, jsonSchema } from 'ai'
 import { toolText } from '../tool-text'
 import { htmlToMarkdown } from './agent-discovery'
 import type { Env } from './env'
-import prefectures from '../../../packages/jurisdictions/prefectures.json'
+import { PREFECTURE_SLUGS } from '../jurisdiction/path'
 
 export const FETCH_PAGE_TOOL = 'fetch_page'
 
 export const FETCH_HOSTS: ReadonlySet<string> = new Set(['fudoki.dev', 'docs.fudoki.dev'])
 
-const PREFS = Object.values(prefectures.slugs).join('|')
+const PREFS = Object.values(PREFECTURE_SLUGS).join('|')
 const OFFICIAL_HOST = new RegExp(`(^|\\.)(?:[a-z0-9-]+\\.lg\\.jp|(?:city|town|vill)\\.[a-z0-9-]+\\.(?:${PREFS})\\.jp|pref\\.(?:${PREFS})\\.jp|metro\\.tokyo\\.jp)$`)
 
 export const isFetchHost = (host: string) => FETCH_HOSTS.has(host) || OFFICIAL_HOST.test(host)

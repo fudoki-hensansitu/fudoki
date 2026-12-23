@@ -1,7 +1,7 @@
-import { parentOf } from '../../../packages/fiscal/names'
-import { validSuggestions, type Suggestion } from '../../../packages/fiscal/suggestions'
+import { parentOf } from '../resource-name'
+import { validSuggestions, type Suggestion } from '../chat/suggestions'
 import type { ApiCall, WebOpOutput } from './fudoki-api'
-import { fetchExpenditures } from './subject-path'
+import { fetchExpenditures, fetchJurisdictions } from './subject-path'
 
 type Row = WebOpOutput<'search_expenditure_subjects'>['subjects'][number] | WebOpOutput<'search_expenditure_details'>['details'][number]
 
@@ -26,16 +26,11 @@ export async function suggestionsFor(call: ApiCall, tool: string, out: unknown):
   const drill = biggest(rows.filter((r) => !r.is_leaf))
 
   const expenditures = [...new Set([focus, ...(drill ? [drill] : [])].map((r) => parentOf(r.name)))]
-  const jurisdictions = [...new Set(expenditures.map((name) => parentOf(name)))]
-  const [found, places] = await Promise.all([
-    fetchExpenditures(call, expenditures),
-    Promise.all(jurisdictions.map((name) => call('get_jurisdiction', { name }).catch(() => null))),
-  ])
-  const placeOf = new Map(places.flatMap((j) => (j ? [[j.name, j.display_name] as const] : [])))
+  const [found, places] = await Promise.all([fetchExpenditures(call, expenditures), fetchJurisdictions(call, expenditures.map(parentOf))])
   const scope = (r: Row) => {
     const e = found.get(parentOf(r.name))
     if (!e) return '同じ自治体'
-    return `${placeOf.get(parentOf(e.name)) ?? '同じ自治体'}の${e.fiscal_year}年度${KIND_LABEL[e.document_kind] ?? e.document_kind}（${e.account_name}）`
+    return `${places.get(parentOf(e.name))?.display_name ?? '同じ自治体'}の${e.fiscal_year}年度${KIND_LABEL[e.document_kind] ?? e.document_kind}（${e.account_name}）`
   }
   return validSuggestions([
     ...(drill ? [{ label: `「${short(drill.display_name)}」の内訳を見る`, prompt: `${scope(drill)}の「${drill.display_name}」の内訳を見せて` }] : []),

@@ -1,14 +1,13 @@
 import { dynamicTool, jsonSchema } from 'ai'
-import { BREAKDOWN_LABELS, LEVEL_LABELS } from '@fudoki/fiscal/codes'
-import registry from '../../../../packages/jurisdictions/jurisdictions.json'
 import type { ViewData } from '../../chat/views/schema'
 import { reiwa } from '../../jurisdiction/types'
 import { yearTabPath } from '../app-data'
+import type { Breakdown, SubjectLevel } from '../api-types'
 import type { Env } from '../env'
 import { loadCatalogEntry } from '../jurisdiction'
 import { apiCall, FudokiApiError, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../fudoki-api'
-import { fetchExpenditures, fetchPaths, type Expenditure, type SubjectPath } from '../subject-path'
-import { jurisdictionCodeOf, parentOf } from '../../../../packages/fiscal/names'
+import { fetchExpenditures, fetchJurisdictions, fetchPaths, type Expenditure, type Jurisdiction, type SubjectPath } from '../subject-path'
+import { jurisdictionCodeOf, parentOf } from '../../resource-name'
 import { logError } from '../log'
 import { toModelOutput, viewError, viewResult } from './result'
 
@@ -16,7 +15,8 @@ export const SHOW_EXPENDITURE_TABLE_TOOL = 'show_expenditure_table'
 
 const MAX_ROWS = 50
 
-const NAMES = registry.jurisdictions as Record<string, { name?: string }>
+const LEVEL_LABELS: Record<SubjectLevel, string> = { kan: '款', kou: '項', moku: '目' }
+const BREAKDOWN_LABELS: Record<Breakdown, string> = { project: '事業', setsu: '節', other: 'その他' }
 
 const DESCRIPTION =
   '科目（search_expenditure_subjects）か内訳（search_expenditure_details）の検索を同じ引数で引き直し、結果を表で利用者の画面に描く。' +
@@ -33,7 +33,6 @@ const AMOUNT_LABEL = { settlement: '決算額', initial: '当初予算額' } as 
 const DOC_LABEL = { settlement: '決算', initial: '当初予算' } as const
 
 const yenText = (yen: number | null) => (yen == null ? '金額なし' : `${yen.toLocaleString('ja-JP')}円`)
-const nameOf = (code: string) => NAMES[code]?.name ?? code
 
 function urlOf(origins: Origins, n: { origin_id: string; location: Parameters<typeof pageOf>[0] }) {
   const url = origins.find((o) => o.origin_id === n.origin_id)?.url
@@ -42,18 +41,20 @@ function urlOf(origins: Origins, n: { origin_id: string; location: Parameters<ty
 }
 
 type Kind = 'settlement' | 'initial'
-type Resolved = { paths: Map<string, SubjectPath>; expenditures: Map<string, Expenditure> }
+type Resolved = { paths: Map<string, SubjectPath>; expenditures: Map<string, Expenditure>; places: Map<string, Jurisdiction> }
 
 const subjectOf = (r: Subject | Detail) => ('subject' in r ? r.subject : r.name)
 
 async function resolve(call: ApiCall, rows: (Subject | Detail)[], kind: Kind, years: { min: number; max: number }): Promise<Resolved> {
-  const [paths, expenditures] = await Promise.all([
+  const [paths, expenditures, places] = await Promise.all([
     fetchPaths(call, rows.map((r) => ({ subject: subjectOf(r), document_kind: kind, fiscal_year: years }))),
     fetchExpenditures(call, rows.map((r) => parentOf(r.name))),
+    fetchJurisdictions(call, rows.map((r) => parentOf(parentOf(r.name)))),
   ])
-  return { paths, expenditures }
+  return { paths, expenditures, places }
 }
 
+const placeOf = (x: Resolved, e: Expenditure) => x.places.get(parentOf(e.name))?.display_name ?? jurisdictionCodeOf(e.name)
 const rootOf = (x: Resolved, r: Subject | Detail) => x.expenditures.get(parentOf(r.name))
 
 function scope(rows: (Subject | Detail)[], x: Resolved) {
@@ -63,7 +64,7 @@ function scope(rows: (Subject | Detail)[], x: Resolved) {
   const mixed = places.size > 1 || years.size > 1
   const where = (r: Subject | Detail) => {
     const e = rootOf(x, r)
-    return mixed && e ? `${nameOf(jurisdictionCodeOf(r.name))} ${reiwa(e.fiscal_year)}` : null
+    return mixed && e ? `${placeOf(x, e)} ${reiwa(e.fiscal_year)}` : null
   }
   return { mixed, single: !mixed ? roots[0] : undefined, where }
 }
@@ -139,7 +140,7 @@ export function showExpenditureTableTool(env: Env) {
         const s = scope(rows, resolved)
         const groups = r.kind === 'subjects' ? [{ heading: null, rows: subjectRows(r.subjects, r.origins, resolved.paths, s.where) }] : detailGroups(r.details, r.origins, resolved.paths, s.where)
         const what = r.kind === 'subjects' ? '科目' : '内訳'
-        const title = s.single ? `${nameOf(jurisdictionCodeOf(s.single.name))} ${reiwa(s.single.fiscal_year)} ${DOC_LABEL[docKind]}の${what}` : `${what}（${DOC_LABEL[docKind]}）`
+        const title = s.single ? `${placeOf(resolved, s.single)} ${reiwa(s.single.fiscal_year)} ${DOC_LABEL[docKind]}の${what}` : `${what}（${DOC_LABEL[docKind]}）`
         const hasMore = !!r.next_page_token
         const message = [
           `利用者の画面に表（${rows.length}行${hasMore ? '、続きあり' : ''}）を描きました。表の行を文で繰り返さず、問いへの答えと要点だけを短く書いてください。` +

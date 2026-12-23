@@ -3,15 +3,13 @@ import { changePct, formatYen, kanChanges, reiwa, type FlowDepth, type YearTotal
 import { fetchRoute } from './routes.testing'
 import { emptyHead, pageHead, type Head } from '../jurisdiction/html'
 import { homeEntries } from './jurisdiction-routes'
-import { loadFlow, loadSettlementSummary } from './jurisdiction'
+import type { ApiCall } from './fudoki-api'
+import { jurisdictionAt, loadFlow, loadSettlementSummary } from './jurisdiction'
 import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toLatest, toProjects, toYear, townPlace } from '../pages/[prefecture]/_loader'
 import { Hono } from 'hono'
 import type { Context } from 'hono'
 import { searchBody } from './api-schema.testing'
 import type { Env } from './env'
-import prefectures from '../../../packages/jurisdictions/prefectures.json'
-import registry from '../../../packages/jurisdictions/jurisdictions.json'
-import { TOPIC_SEGMENTS } from '../jurisdiction/path'
 import { appYears } from './app-data'
 
 const id = (n: number) => n.toString(16).padStart(64, '0')
@@ -53,17 +51,20 @@ const web = (call: (op: string, input: never) => { ok: true; value: unknown } | 
   WEB: { call: async (name, input) => call(name, input as never) as never, tools: async () => [] },
 })
 
+const TOKYO = { prefecture_code: '13', prefecture_name: '東京都', prefecture_slug: 'tokyo', official_url: null }
+const SLUGS: Record<string, string> = { '131148': 'nakano' }
+
 function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Row[], documents = ['settlement'] } = {}) {
   const rows = [...new Map([...Object.values(CHILDREN).flatMap((axes) => Object.values(axes).flat()), ...KAN, ...MOKU_2025, ...MOKU_2024, ...extraNodes].map((n): [string, Row] => [n.node_id, { ...n, jurisdiction_code: code }])).values()]
   const subjects = rows.filter((n) => n.is_subject).map(toSubject) as Record<string, unknown>[]
   const details = rows.filter((n) => !n.is_subject).map(toDetail) as Record<string, unknown>[]
   const jurisdictions = [
-    { name: `jurisdictions/${code}`, display_name: name, prefecture_name: '東京都', official_url: null },
-    { name: 'jurisdictions/131016', display_name: '千代田区', prefecture_name: '東京都', official_url: null },
-    { name: 'jurisdictions/130001', display_name: '東京都', prefecture_name: '東京都', official_url: null },
+    { name: `jurisdictions/${code}`, display_name: name, slug: SLUGS[code] ?? 'fixture', ...TOKYO },
+    { name: 'jurisdictions/131016', display_name: '千代田区', slug: 'chiyoda', ...TOKYO },
+    { name: 'jurisdictions/130001', display_name: '東京都', slug: 'tokyo', ...TOKYO },
   ]
   const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ name: `jurisdictions/${code}/expenditures/${expenditureId(code, fiscal_year, document_kind)}`, fiscal_year, document_kind, account_name: '一般会計' })))
-  type Input = { name?: string; parent?: string; prefecture_code?: string; page_size?: number; page_token?: string }
+  type Input = { name?: string; parent?: string; prefecture_code?: string; slug?: string; code?: string; page_size?: number; page_token?: string }
   const page = <T,>(key: string, hits: T[], { page_size = 100, page_token }: Input) => {
     const at = Number(page_token?.replace('p', '') ?? 0)
     return { ok: true as const, value: { [key]: hits.slice(at, at + page_size), next_page_token: at + page_size < hits.length ? `p${at + page_size}` : null } }
@@ -81,7 +82,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
     return { ok: true as const, value: { [kind]: matches.slice(offset, offset + body.page_size).map(kind === 'subjects' ? subjectOut : detailOut), next_page_token: offset + body.page_size < matches.length ? `fixture_${offset + body.page_size}` : null, origins: [{ origin_id: 'o1', title: '令和7年度決算書' }] } }
   }
   return web((op, input: Input) => {
-    if (op === 'list_jurisdictions') return page('jurisdictions', jurisdictions.filter((j) => j.name.startsWith(`jurisdictions/${input.prefecture_code ?? ''}`)), input)
+    if (op === 'list_jurisdictions') return page('jurisdictions', jurisdictions.filter((j) => j.name.startsWith(`jurisdictions/${input.code ?? input.prefecture_code ?? ''}`) && (input.slug === undefined || j.slug === input.slug)), input)
     if (op === 'get_jurisdiction') {
       const j = jurisdictions.find((x) => x.name === input.name)
       return j ? { ok: true, value: j } : fail(404, 'NOT_FOUND', '')
@@ -130,6 +131,28 @@ describe('自治体の個別ページ', () => {
     expect(xml).not.toContain('https://fudoki.dev/assistant')
     expect(xml).toContain('<loc>https://fudoki.dev/compare</loc>')
     expect(xml).toContain('<loc>https://fudoki.dev/compare/debt-per-person</loc>')
+  })
+})
+
+describe('頁の path から自治体を引く', () => {
+  const row = (code: string, slug: string) => ({ name: `jurisdictions/${code}`, slug, prefecture_slug: 'tochigi' })
+  const asked: unknown[] = []
+  const call = (async (_: string, input: { slug?: string; code?: string }) => {
+    asked.push(input)
+    return { jurisdictions: [row('090000', 'tochigi'), row('092037', 'tochigi')].filter((j) => (input.code ? j.name.endsWith(input.code) : j.slug === input.slug)) }
+  }) as unknown as ApiCall
+  const at = async (path: string) => (await jurisdictionAt(call, path))?.name ?? null
+  test('都道府県と同じローマ字の市を取り違えず、自治体コードの path も受ける', async () => {
+    expect(await at('/tochigi')).toBe('jurisdictions/090000')
+    expect(await at('/tochigi/tochigi')).toBe('jurisdictions/092037')
+    expect(await at('/tochigi/092037')).toBe('jurisdictions/092037')
+    expect(await at('/tochigi/090000')).toBeNull()
+    expect(await at('/tochigi/sano')).toBeNull()
+  })
+  test('都道府県で始まらない path と、ローマ字でもコードでもない名前は API を呼ばない', async () => {
+    asked.length = 0
+    for (const path of ['/wp-admin/setup', '/tochigi/a.php', '/tochigi/Sano', `/tochigi/${'a'.repeat(51)}`]) expect(await at(path)).toBeNull()
+    expect(asked).toEqual([])
   })
 })
 

@@ -57,8 +57,26 @@ for (const root of ['apps', 'packages'])
         throw new Error(
           `Shared package imports an application: ${relative(REPO, path)}`
         )
+      const app = /^apps\/(?:web|samples)\//.exec(relative(REPO, path))?.[0]
+      if (
+        app &&
+        ((name.startsWith('.') && !target.startsWith(app)) ||
+          (name.startsWith('@fudoki/') && name !== '@fudoki/compare'))
+      )
+        throw new Error(
+          `Web app must stand alone outside its folder and @fudoki/compare: ${relative(REPO, path)} → ${name}`
+        )
     }
   }
+const [published, copied] = await Promise.all(
+  ['api/openapi.json', 'web/server/openapi.json'].map((path) =>
+    readFile(join(REPO, 'apps', path), 'utf8')
+  )
+)
+if (published !== copied)
+  throw new Error(
+    'apps/web/server/openapi.json is out of date: bun run --cwd apps/web api-types ../api/openapi.json'
+  )
 const WEB_BINDING_KEYS = ['ai', 'services', 'ratelimits', 'analytics_engine_datasets']
 const WEB_CLOUDFLARE_KEYS = new Set(['name', 'routes', 'workers_dev', 'observability', 'cache', 'd1_databases', ...WEB_BINDING_KEYS])
 const WEB_WORKER_KEYS = new Set(['compatibility_date', 'vars'])
@@ -87,6 +105,8 @@ console.log(
   JSON.stringify({
     publicAppsIndependent: true,
     sharedPackagesIndependent: true,
+    webAppsStandAlone: true,
+    webApiContractCurrent: true,
     publicAppsHaveNoDataBindings: true,
     apiHasNoR2Binding: true,
   })

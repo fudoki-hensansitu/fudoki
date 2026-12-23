@@ -1,4 +1,5 @@
 import { join } from 'node:path'
+import { API_ORIGIN } from '../server/api-origin'
 
 type Schema = {
   $ref?: string
@@ -53,12 +54,17 @@ function inputOf(op: Operation): string {
 }
 
 export function apiTypes({ paths, components }: OpenApi): string {
-  const schemas = Object.entries(components.schemas).map(([name, schema]) => `type ${name} = ${typeOf(schema)}`)
+  const schemas = Object.entries(components.schemas).map(([name, schema]) => `export type ${name} = ${typeOf(schema)}`)
   const operations = Object.values(paths).flatMap((methods) => Object.values(methods)).map((op) => `  ${op.operationId}: { input: ${inputOf(op)}; output: ${typeOf(op.responses['200']!.content['application/json']!.schema)} }`)
   return `${schemas.join('\n')}\n\nexport interface ApiOperations {\n${operations.join('\n')}\n}\n`
 }
 
-export const OPENAPI_PATH = join(import.meta.dir, '../../api/openapi.json')
+export const OPENAPI_PATH = join(import.meta.dir, '../server/openapi.json')
 export const TYPES_PATH = join(import.meta.dir, '../server/api-types.ts')
 
-if (import.meta.main) await Bun.write(TYPES_PATH, apiTypes(await Bun.file(OPENAPI_PATH).json()))
+if (import.meta.main) {
+  const source = process.argv[2]
+  const doc = (await (source ? Bun.file(source) : await fetch(`${API_ORIGIN}/openapi.json`)).json()) as OpenApi
+  await Bun.write(OPENAPI_PATH, `${JSON.stringify(doc, null, 2)}\n`)
+  await Bun.write(TYPES_PATH, apiTypes(doc))
+}

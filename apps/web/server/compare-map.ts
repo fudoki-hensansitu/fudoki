@@ -1,8 +1,9 @@
 import { PREFECTURE_MAPS } from '../jurisdiction/map.generated'
-import { jurisdictionPath } from '../jurisdiction/path'
-import type { CompareMap, MapTown } from '@fudoki/fiscal/compare'
+import { PREFECTURE_SLUGS } from '../jurisdiction/path'
+import type { CompareMap, MapTown } from '@fudoki/compare'
 import type { Population } from '../jurisdiction/types'
 import type { Env } from './env'
+import { loadPrefectureJurisdictions } from './jurisdiction'
 import { logError } from './log'
 import { readPopulations } from './population'
 
@@ -31,7 +32,15 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
   const islands = PREFECTURE.islands.map((t, i) => ({ code: t.code, name: t.name, col: i, row: PREFECTURE.rows + 1 }))
   const tiles = [...mainland, ...islands]
   const codes = tiles.map((t) => t.code)
-  const [loaded, people] = await Promise.all([loadFinance(env, codes), readPopulations(env, codes)])
+  const [loaded, people, places] = await Promise.all([
+    loadFinance(env, codes),
+    readPopulations(env, codes),
+    loadPrefectureJurisdictions(env, PREFECTURE.code).catch((e) => {
+      logError(e)
+      return null
+    }),
+  ])
+  const pathOf = new Map(places?.map((j) => [j.code, j.path]))
   const populations = people ?? new Map<string, Population[]>()
   const finance = loaded ?? []
   const year = finance[0]?.fiscal_year ?? null
@@ -48,9 +57,9 @@ export async function loadCompareMap(env: Env): Promise<CompareMap> {
       'fixed-cost-ratio': f?.current_balance_ratio ?? null,
       'surplus-per-person': per(f?.real_balance_yen, pop),
     }
-    return { ...t, path: jurisdictionPath(t.code), pop, values }
+    return { ...t, path: pathOf.get(t.code) ?? `/${PREFECTURE_SLUGS[PREFECTURE.code]}/${t.code}`, pop, values }
   })
-  return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null }
+  return { prefecture: PREFECTURE.name, cols: PREFECTURE.cols, rows: PREFECTURE.rows + (islands.length ? 2 : 0), year, towns, partial: loaded === null || people === null || places === null }
 }
 
 export async function compareMapResponse(env: Env): Promise<Response> {

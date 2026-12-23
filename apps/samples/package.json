@@ -10,7 +10,7 @@
     "typecheck": "void prepare && tsc --noEmit"
   },
   "dependencies": {
-    "@fudoki/fiscal": "workspace:*",
+    "@fudoki/compare": "workspace:*",
     "@phosphor-icons/react": "2.1.10",
     "hono": "catalog:",
     "react": "catalog:",

@@ -42,7 +42,7 @@
   "dependencies": {
     "@ai-sdk/react": "4.0.201",
     "@base-ui/react": "1.9.0",
-    "@fudoki/fiscal": "workspace:*",
+    "@fudoki/compare": "workspace:*",
     "@phosphor-icons/react": "2.1.10",
     "@resvg/resvg-wasm": "2.6.2",
     "@shadcn/react": "0.3.1",

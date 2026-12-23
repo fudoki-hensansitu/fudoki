@@ -1,9 +1,9 @@
 import { largestFirst, type Drill, type FlowDepth, type Line, type Moku, type PageData, type Population, type RevenueDrill, type RevenueFlow, type Setsu } from '../jurisdiction/types'
 import type { Env } from './env'
-import { apiCall, FudokiApiError, pageOf, type WebOpInput, type WebOpOutput } from './fudoki-api'
+import { apiCall, FudokiApiError, pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { namesOf, pathsIn } from './subject-path'
-import { idOf, jurisdictionCodeOf } from '../../../packages/fiscal/names'
-import { jurisdictionPath } from '../jurisdiction/path'
+import { idOf, jurisdictionCodeOf } from '../resource-name'
+import { isPathOf, jurisdictionPath, lookupOf, prefecturePathOf } from '../jurisdiction/path'
 import { loadPopulations } from './population'
 
 export const ACCOUNT = '一般会計'
@@ -21,7 +21,9 @@ type ApiDetail = WebOpOutput<'search_expenditure_details'>['details'][number]
 export interface CatalogEntry {
   code: string
   name: string
+  path: string
   prefecture: string
+  prefecturePath: string | null
   settlementYears: number[]
   initialYears: number[]
   accounts?: Record<DocumentKind, Record<string, string[]>>
@@ -77,7 +79,7 @@ const groupBy = <T extends { name: string }>(rows: T[]) => {
   return out
 }
 
-function toCatalogEntry(j: Pick<ApiJurisdiction, 'name' | 'display_name' | 'prefecture_name' | 'official_url'>, expenditures: ApiExpenditure[], evaluations: ApiEvaluation[], populations: Population[]): CatalogEntry {
+function toCatalogEntry(j: ApiJurisdiction, expenditures: ApiExpenditure[], evaluations: ApiEvaluation[], populations: Population[]): CatalogEntry {
   const general = (kind: DocumentKind) => [...new Set(expenditures.filter((e) => e.document_kind === kind && e.account_name === ACCOUNT).map((e) => e.fiscal_year))].sort((a, b) => a - b)
   const accountsOf = (kind: DocumentKind) => {
     const out: Record<string, string[]> = {}
@@ -87,7 +89,9 @@ function toCatalogEntry(j: Pick<ApiJurisdiction, 'name' | 'display_name' | 'pref
   return {
     code: jurisdictionCodeOf(j.name),
     name: j.display_name,
+    path: jurisdictionPath(j),
     prefecture: j.prefecture_name,
+    prefecturePath: prefecturePathOf(j),
     settlementYears: general('settlement'),
     initialYears: general('initial'),
     accounts: { initial: accountsOf('initial'), settlement: accountsOf('settlement') },
@@ -107,13 +111,19 @@ export async function loadCatalog(env: Env): Promise<CatalogEntry[]> {
   return rows.map((j, i) => toCatalogEntry(j, exp.get(codes[i]!) ?? [], evals.get(codes[i]!) ?? [], populations.get(codes[i]!) ?? []))
 }
 
-export async function loadPrefectureJurisdictions(env: Env, prefectureCode: string): Promise<{ code: string; name: string }[]> {
-  return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: jurisdictionCodeOf(j.name), name: j.display_name }))
+export async function loadPrefectureJurisdictions(env: Env, prefectureCode: string): Promise<{ code: string; name: string; path: string }[]> {
+  return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: jurisdictionCodeOf(j.name), name: j.display_name, path: jurisdictionPath(j) }))
 }
 
-export async function loadCatalogEntry(env: Env, code: string): Promise<CatalogEntry | null> {
+export async function jurisdictionAt(call: ApiCall, path: string): Promise<ApiJurisdiction | null> {
+  const lookup = lookupOf(path)
+  if (!lookup) return null
+  return (await call('list_jurisdictions', lookup)).jurisdictions.find((j) => isPathOf(path, j)) ?? null
+}
+
+export async function loadCatalogEntry(env: Env, code: string, known?: ApiJurisdiction): Promise<CatalogEntry | null> {
   const [j, expenditures, evaluations, populations] = await Promise.all([
-    apiCall(env)('get_jurisdiction', { name: `jurisdictions/${code}` }).catch((e) => {
+    known ?? apiCall(env)('get_jurisdiction', { name: `jurisdictions/${code}` }).catch((e) => {
       if (e instanceof FudokiApiError && e.status === 404) return null
       throw e
     }),
@@ -319,14 +329,15 @@ export const shownSettlementYears = (settlementYears: number[]) => {
   return latest === undefined ? [] : settlementYears.filter((year) => year >= latest - MAX_YEARS + 1)
 }
 
-export function pageBase(entry: CatalogEntry): Omit<PageData, 'prefecturePath' | 'prefectureLogo' | 'emblem' | 'neighbors'> | null {
+export function pageBase(entry: CatalogEntry): Omit<PageData, 'prefectureLogo' | 'emblem' | 'neighbors'> | null {
   const settlementYears = shownSettlementYears(entry.settlementYears)
   const latest = settlementYears.at(-1)
   if (latest === undefined) return null
   return {
     code: entry.code,
     name: entry.name,
-    path: jurisdictionPath(entry.code),
+    path: entry.path,
+    prefecturePath: entry.prefecturePath,
     prefecture: entry.prefecture,
     officialUrl: entry.officialUrl,
     population: entry.population,

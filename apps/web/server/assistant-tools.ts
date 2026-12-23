@@ -1,5 +1,5 @@
 import { dynamicTool, jsonSchema, type ToolSet } from 'ai'
-import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
+import { SUGGESTIONS_META_KEY } from '../chat/suggestions'
 import { toolText } from '../tool-text'
 import type { Env } from './env'
 import { SHEET_TEXT_TOOL, evaluationSheetTextTool } from './evaluation-sheet-text'

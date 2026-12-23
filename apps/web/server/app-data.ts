@@ -3,10 +3,9 @@ import { listKey, readListPage } from '../jurisdiction/app/api'
 import type { Env } from './env'
 import { apiCall, type WebOpInput, type WebOpOutput } from './fudoki-api'
 import { pathsIn, type SubjectPath } from './subject-path'
-import { idOf } from '../../../packages/fiscal/names'
+import { idOf } from '../resource-name'
 import { loadAccountTotals, shownSettlementYears, type CatalogEntry } from './jurisdiction'
 import { appPageYears, type PageTab } from '../jurisdiction/types'
-import { jurisdictionPath } from '../jurisdiction/path'
 
 const ACCOUNT = '一般会計'
 
@@ -52,7 +51,7 @@ export function yearTabPath(entry: CatalogEntry, year: number, kind: Kind): stri
   if (shownSettlementYears(entry.settlementYears).length === 0) return null
   if (!appYears(entry).some((y) => y.year === year)) return null
   if (!(kind === 'initial' ? entry.initialYears : entry.settlementYears).includes(year)) return null
-  return `${jurisdictionPath(entry.code)}/${year}/${kind === 'initial' ? 'budget' : 'settlement'}`
+  return `${entry.path}/${year}/${kind === 'initial' ? 'budget' : 'settlement'}`
 }
 
 export function appYears(entry: Pick<CatalogEntry, 'initialYears' | 'settlementYears'>): { year: number; kind: Kind }[] {
