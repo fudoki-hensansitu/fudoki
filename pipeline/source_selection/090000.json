@@ -9,309 +9,302 @@
         "fiscal_year": 2021,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和3年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/i02/2021kessan.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和3年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/i02/2021kessan.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201101652.pdf",
+          "sha256": "f5afcd72b92f1a4a16d7866567625c338059abbefc394dd933c1719daa03e4e5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201101652.pdf",
-              "sha256": "f5afcd72b92f1a4a16d7866567625c338059abbefc394dd933c1719daa03e4e5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 244
-                    }
-                  ]
+                  "start": 1,
+                  "end": 244
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201101903.pdf",
+          "sha256": "b9a08f307c40a331a85a948888a9dbe8aef8adbffa5b7fc2f476f83e6adf6988",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201101903.pdf",
-              "sha256": "b9a08f307c40a331a85a948888a9dbe8aef8adbffa5b7fc2f476f83e6adf6988",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102012.pdf",
+          "sha256": "150549d56b023e296d44cebc8c47fa932ce9a7d802e34a4345d017c69784f21c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102012.pdf",
-              "sha256": "150549d56b023e296d44cebc8c47fa932ce9a7d802e34a4345d017c69784f21c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102137.pdf",
+          "sha256": "e68b808a46954d5129d318308c6cdc50e3df8b8db9bded3f0644a03b3645177f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102137.pdf",
-              "sha256": "e68b808a46954d5129d318308c6cdc50e3df8b8db9bded3f0644a03b3645177f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102304.pdf",
+          "sha256": "1818ffdd767d9e5ad07896443c61711336e5b978e94e76b4bef312067cf4ac78",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102304.pdf",
-              "sha256": "1818ffdd767d9e5ad07896443c61711336e5b978e94e76b4bef312067cf4ac78",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102419.pdf",
+          "sha256": "f5ee3c11396d023597fd7a1402a95b0962f1928dc23f7852a74e5a505b25cbce",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102419.pdf",
-              "sha256": "f5ee3c11396d023597fd7a1402a95b0962f1928dc23f7852a74e5a505b25cbce",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102926.pdf",
+          "sha256": "defada93b2277501a1a119bb770b66ff532837521521a26088964c598d53ceff",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 7,
+                  "end": 12
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102926.pdf",
-              "sha256": "defada93b2277501a1a119bb770b66ff532837521521a26088964c598d53ceff",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 12
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201103038.pdf",
+          "sha256": "78f049c15933748e6c211a109995f2f3ba7f580fa273d45765cd2adec39aa3f9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201103038.pdf",
-              "sha256": "78f049c15933748e6c211a109995f2f3ba7f580fa273d45765cd2adec39aa3f9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201103142.pdf",
+          "sha256": "f8b173e2184a22694239063d6cc60ac9cffb9e213874f15836cac33d47973a9b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201103142.pdf",
-              "sha256": "f8b173e2184a22694239063d6cc60ac9cffb9e213874f15836cac33d47973a9b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102746.pdf",
+          "sha256": "7c95902bd0a8b82a18daf7a9fbacb958cd5570c33da27a763203cca0e46a26db",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/20221201102746.pdf",
-              "sha256": "7c95902bd0a8b82a18daf7a9fbacb958cd5570c33da27a763203cca0e46a26db",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
-                {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/03r3ippansainyujikoubetu.pdf",
+          "sha256": "fdcc1bd618617a60b8a58a50924577ab42465c841200920301fddbf1309a78b3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/documents/03r3ippansainyujikoubetu.pdf",
-              "sha256": "fdcc1bd618617a60b8a58a50924577ab42465c841200920301fddbf1309a78b3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 130
-                    }
-                  ]
+                  "start": 1,
+                  "end": 130
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理課の「令和3（2021）年度栃木県歳入歳出決算書」の頁（https://www.pref.tochigi.lg.jp/i02/2021kessan.html）。一般会計は「歳入歳出決算事項別明細書（歳出）」の1冊、特別会計は会計ごとの事項別明細書の歳出の頁。どれも Adobe InDesign で組んだ text PDF。見開き2頁で1枚の表になり、左頁に款・項・目と予算現額（当初予算額・補正予算額・繰越事業費繰越額・予備費支出及び流用増減・計）と節（区分・金額）、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費繰越・事故繰越し）・不用額・備考を円単位で印字する。範囲は事項別明細書の歳出の見開きだけ（予備費支出及び流用増減内訳・実質収支に関する調書は範囲外）。令和3年度の特別会計9つの事項別明細書は文字が輪郭の図形になっていて文字の層を持たない（pdftotext で文字が出ず、画像も無い）ので、罫線は描画から、文字は OCR で読む。様式は一般会計と同じ。令和2年度以前は歳出の事項別明細書を公開していない（決算書の款・項だけ、確認日 2026-11-15）。歳入は一般会計の「歳入歳出決算事項別明細書（歳入）」の1冊（text PDF）と、特別会計の同じファイルの事項別明細書の歳入の見開きを範囲に足した（左頁に款・項・目・予算現額・節、右頁に調定額・収入済額・不納欠損額・収入未済額・備考。確認日 2026-11-23）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2021/settlement.pdf",
@@ -378,309 +371,302 @@
         "fiscal_year": 2022,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和4年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/2022kessan.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和4年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/2022kessan.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/04r4ippansaishutujikoubetu.pdf",
+          "sha256": "44b0c3a448fdd4aa41096adbd4a30f471712ca9b1facfe52536e6f612e095c7f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/04r4ippansaishutujikoubetu.pdf",
-              "sha256": "44b0c3a448fdd4aa41096adbd4a30f471712ca9b1facfe52536e6f612e095c7f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 242
-                    }
-                  ]
+                  "start": 1,
+                  "end": 242
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4kousaijikoubetu.pdf",
+          "sha256": "04b553a4a2bfb83eeeb7eb87599d7abe4fbe9a5c346e2d1904f6cac80c2c075e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4kousaijikoubetu.pdf",
-              "sha256": "04b553a4a2bfb83eeeb7eb87599d7abe4fbe9a5c346e2d1904f6cac80c2c075e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4byouinnjikoubetu.pdf",
+          "sha256": "fd4fab36be69909efd66ab20b6f707d03142f945b99ea3a89a56b746f6d43a57",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4byouinnjikoubetu.pdf",
-              "sha256": "fd4fab36be69909efd66ab20b6f707d03142f945b99ea3a89a56b746f6d43a57",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4bosihusijikoubetu.pdf",
+          "sha256": "74da262ab109226d62fc1bc1396e9a2ee72b065df95d68668de122ea2153bdcf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4bosihusijikoubetu.pdf",
-              "sha256": "74da262ab109226d62fc1bc1396e9a2ee72b065df95d68668de122ea2153bdcf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4shinshinhuyoujikoubetu.pdf",
+          "sha256": "778df1d6a7dc5f1dbfb06093d59eda7ada4484766253d346197f20723e49b6e6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4shinshinhuyoujikoubetu.pdf",
-              "sha256": "778df1d6a7dc5f1dbfb06093d59eda7ada4484766253d346197f20723e49b6e6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4kokuhojikoubetu.pdf",
+          "sha256": "b7447927445341648a19bf498487ab00e709c668f846f8b5bf408514003d49a7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4kokuhojikoubetu.pdf",
-              "sha256": "b7447927445341648a19bf498487ab00e709c668f846f8b5bf408514003d49a7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4chuushoukashitukejikoubetu.pdf",
+          "sha256": "3ed7c07bc999233ef3c24ad67372c646538aaff932a30c0b62c0772a17908e5d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4chuushoukashitukejikoubetu.pdf",
-              "sha256": "3ed7c07bc999233ef3c24ad67372c646538aaff932a30c0b62c0772a17908e5d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4shuunousienjikoubetu.pdf",
+          "sha256": "d55de45990ede5d3fa8a4e3f48625da9758b1ae59a79eb41df4d653790b384b0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 12
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4shuunousienjikoubetu.pdf",
-              "sha256": "d55de45990ede5d3fa8a4e3f48625da9758b1ae59a79eb41df4d653790b384b0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 12
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4rinjigyoujikoubetu.pdf",
+          "sha256": "7ec6e1935b518b8022f7952468366b5da0c1a3a4ec559f65b2e6adc36d2fd9f9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4rinjigyoujikoubetu.pdf",
-              "sha256": "7ec6e1935b518b8022f7952468366b5da0c1a3a4ec559f65b2e6adc36d2fd9f9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4ringyoumokuzaijikoubetu.pdf",
+          "sha256": "df2e389bbe1de46e1323c9109ff651b896e41deec9f97619a22fbc8fdb0f4c16",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r4ringyoumokuzaijikoubetu.pdf",
-              "sha256": "df2e389bbe1de46e1323c9109ff651b896e41deec9f97619a22fbc8fdb0f4c16",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
-                {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03r4ippansainyuujikoubetu.pdf",
+          "sha256": "4b8f14f6c137beafbd46ec83c5f156e25da9673b6dae250e2fee030649a575be",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03r4ippansainyuujikoubetu.pdf",
-              "sha256": "4b8f14f6c137beafbd46ec83c5f156e25da9673b6dae250e2fee030649a575be",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 130
-                    }
-                  ]
+                  "start": 1,
+                  "end": 130
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理課の「令和4（2022）年度栃木県歳入歳出決算書」の頁（https://www.pref.tochigi.lg.jp/i02/2019kesssan/2022kessan.html）。一般会計は「歳入歳出決算事項別明細書（歳出）」の1冊、特別会計は会計ごとの事項別明細書の歳出の頁。どれも Adobe InDesign で組んだ text PDF。見開き2頁で1枚の表になり、左頁に款・項・目と予算現額（当初予算額・補正予算額・繰越事業費繰越額・予備費支出及び流用増減・計）と節（区分・金額）、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費繰越・事故繰越し）・不用額・備考を円単位で印字する。範囲は事項別明細書の歳出の見開きだけ（予備費支出及び流用増減内訳・実質収支に関する調書は範囲外）。歳入は一般会計の「歳入歳出決算事項別明細書（歳入）」の1冊と、特別会計の同じファイルの事項別明細書の歳入の見開きを範囲に足した（左頁に款・項・目・予算現額・節、右頁に調定額・収入済額・不納欠損額・収入未済額・備考。確認日 2026-11-23）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2022/settlement-3.pdf",
@@ -747,327 +733,320 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/2023kessan.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/2023kessan.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/04r5ippansaishutujikoubetu.pdf",
+          "sha256": "ab93a21858ded526213769b809d05b324b3936ac298369cd12f9bd4befae4121",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/04r5ippansaishutujikoubetu.pdf",
-              "sha256": "ab93a21858ded526213769b809d05b324b3936ac298369cd12f9bd4befae4121",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 242
-                    }
-                  ]
+                  "start": 1,
+                  "end": 242
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5kousaijikoubetu.pdf",
+          "sha256": "a8afa0aa48b491eb4167e1d7f47e49a065f8388c1b69d5cc1bd8fb17bf8c266b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5kousaijikoubetu.pdf",
-              "sha256": "a8afa0aa48b491eb4167e1d7f47e49a065f8388c1b69d5cc1bd8fb17bf8c266b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5byouinnjikoubetu.pdf",
+          "sha256": "f95ede7be7fe7c64d891bf69c11a78ade3d734fa58d7e83341de7cc4cb918bdc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 3,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5byouinnjikoubetu.pdf",
-              "sha256": "f95ede7be7fe7c64d891bf69c11a78ade3d734fa58d7e83341de7cc4cb918bdc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5bosihusijikoubetu.pdf",
+          "sha256": "84f49f366db53a533578c896a6b5d304c8dbb2e83f150acf6d34aa50368a2c06",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5bosihusijikoubetu.pdf",
-              "sha256": "84f49f366db53a533578c896a6b5d304c8dbb2e83f150acf6d34aa50368a2c06",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5shinshinhuyoujikoubetu.pdf",
+          "sha256": "ca1fbdd096ce95750089418c0bf72c96e3d102b01fb4fb2167adf7f3165daca4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5shinshinhuyoujikoubetu.pdf",
-              "sha256": "ca1fbdd096ce95750089418c0bf72c96e3d102b01fb4fb2167adf7f3165daca4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5kokuhojikoubetu.pdf",
+          "sha256": "8245fa9b68dcc433fac2f7abb6474a70be6404df29803342e6f109edf48e19d9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5kokuhojikoubetu.pdf",
-              "sha256": "8245fa9b68dcc433fac2f7abb6474a70be6404df29803342e6f109edf48e19d9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5chuushoukashitukejikoubetu.pdf",
+          "sha256": "29a7e6e19d1d4a5c59cef1ef8447b0f966bd590037c3d193e7d2703232e0ee05",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5chuushoukashitukejikoubetu.pdf",
-              "sha256": "29a7e6e19d1d4a5c59cef1ef8447b0f966bd590037c3d193e7d2703232e0ee05",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5shuunousienjikoubetu.pdf",
+          "sha256": "88169247ef700a6a16eedab661f09b0ce54eb588ccf29b59d3a7536ab9d3b8cc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 12
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5shuunousienjikoubetu.pdf",
-              "sha256": "88169247ef700a6a16eedab661f09b0ce54eb588ccf29b59d3a7536ab9d3b8cc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 12
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5rinjigyoujikoubetu.pdf",
+          "sha256": "33351a37514197c7317e6f48a4e7e399e1c1bf2580e0bc5009190212430ff8ee",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 5,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5rinjigyoujikoubetu.pdf",
-              "sha256": "33351a37514197c7317e6f48a4e7e399e1c1bf2580e0bc5009190212430ff8ee",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5ringyoumokuzaijikoubetu.pdf",
+          "sha256": "4371e7dacf88400e8422997ae0ce7d885ac9470ecbcfa8dead60230513be3f4f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/02r5ringyoumokuzaijikoubetu.pdf",
-              "sha256": "4371e7dacf88400e8422997ae0ce7d885ac9470ecbcfa8dead60230513be3f4f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
-                {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03-1r5ippansainyuujikoubetu.pdf",
+          "sha256": "29cd3fe0f3257ea105145da382bcfa6ad3fa4ca1dfe7727cc17b80c529c3f4db",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03-1r5ippansainyuujikoubetu.pdf",
-              "sha256": "29cd3fe0f3257ea105145da382bcfa6ad3fa4ca1dfe7727cc17b80c529c3f4db",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 78
-                    }
-                  ]
+                  "start": 1,
+                  "end": 78
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03-2r5ippansainyuujikoubetu.pdf",
+          "sha256": "d988841d6005b0c0807093ceb8487c5b40d838576afba29f604116f08da766e5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/03-2r5ippansainyuujikoubetu.pdf",
-              "sha256": "d988841d6005b0c0807093ceb8487c5b40d838576afba29f604116f08da766e5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 50
-                    }
-                  ]
+                  "start": 1,
+                  "end": 50
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理課の「令和5（2023）年度栃木県歳入歳出決算書」の頁（https://www.pref.tochigi.lg.jp/i02/2019kesssan/2023kessan.html）。一般会計は「歳入歳出決算事項別明細書（歳出）」の1冊、特別会計は会計ごとの事項別明細書の歳出の頁。どれも Adobe InDesign で組んだ text PDF。見開き2頁で1枚の表になり、左頁に款・項・目と予算現額（当初予算額・補正予算額・繰越事業費繰越額・予備費支出及び流用増減・計）と節（区分・金額）、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費繰越・事故繰越し）・不用額・備考を円単位で印字する。範囲は事項別明細書の歳出の見開きだけ（予備費支出及び流用増減内訳・実質収支に関する調書は範囲外）。歳入は一般会計の「歳入歳出決算事項別明細書（歳入）」の2冊（文字が輪郭の図形で文字の層を持たないので OCR で読む）と、特別会計の同じファイルの事項別明細書の歳入の見開きを範囲に足した（左頁に款・項・目・予算現額・節、右頁に調定額・収入済額・不納欠損額・収入未済額・備考。確認日 2026-11-23）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2023/settlement-8.pdf",
@@ -1139,289 +1118,282 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度栃木県議会第399回通常会議提出予算案（1）説明書（令和6年2月19日）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/b01/5gian.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度栃木県議会第399回通常会議提出予算案（1）説明書（令和6年2月19日）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/b01/5gian.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/20240214130722.pdf",
+          "sha256": "69f01aa3486d28d345ff127ebcdcfcdc0c303cf7f3cc1e4dc982f2d72d1a6683",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/20240214130722.pdf",
-              "sha256": "69f01aa3486d28d345ff127ebcdcfcdc0c303cf7f3cc1e4dc982f2d72d1a6683",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 74,
-                      "end": 197
-                    }
-                  ]
-                },
+                  "start": 74,
+                  "end": 197
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 256,
-                      "end": 256
-                    }
-                  ]
-                },
+                  "start": 256,
+                  "end": 256
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 261,
-                      "end": 262
-                    }
-                  ]
-                },
+                  "start": 261,
+                  "end": 262
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 269,
-                      "end": 269
-                    }
-                  ]
-                },
+                  "start": 269,
+                  "end": 269
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 280,
-                      "end": 280
-                    }
-                  ]
-                },
+                  "start": 280,
+                  "end": 280
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 288,
-                      "end": 289
-                    }
-                  ]
-                },
+                  "start": 288,
+                  "end": 289
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 307,
-                      "end": 309
-                    }
-                  ]
-                },
+                  "start": 307,
+                  "end": 309
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 321,
-                      "end": 322
-                    }
-                  ]
-                },
+                  "start": 321,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 328,
-                      "end": 329
-                    }
-                  ]
-                },
+                  "start": 328,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 339,
-                      "end": 342
-                    }
-                  ]
-                },
+                  "start": 339,
+                  "end": 342
+                }
+              ]
+            },
+            {
+              "account": "流域下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "流域下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 344,
-                      "end": 347
-                    }
-                  ]
-                },
+                  "start": 344,
+                  "end": 347
+                }
+              ]
+            },
+            {
+              "account": "電気事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "電気事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 373,
-                      "end": 376
-                    }
-                  ]
-                },
+                  "start": 373,
+                  "end": 376
+                }
+              ]
+            },
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 405,
-                      "end": 407
-                    }
-                  ]
-                },
+                  "start": 405,
+                  "end": 407
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 439,
-                      "end": 441
-                    }
-                  ]
-                },
+                  "start": 439,
+                  "end": 441
+                }
+              ]
+            },
+            {
+              "account": "用地造成事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地造成事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 470,
-                      "end": 472
-                    }
-                  ]
-                },
+                  "start": 470,
+                  "end": 472
+                }
+              ]
+            },
+            {
+              "account": "施設管理事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "施設管理事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 496,
-                      "end": 499
-                    }
-                  ]
-                },
+                  "start": 496,
+                  "end": 499
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 254,
-                      "end": 255
-                    }
-                  ]
-                },
+                  "start": 254,
+                  "end": 255
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 259,
-                      "end": 260
-                    }
-                  ]
-                },
+                  "start": 259,
+                  "end": 260
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 266,
-                      "end": 268
-                    }
-                  ]
-                },
+                  "start": 266,
+                  "end": 268
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 275,
-                      "end": 279
-                    }
-                  ]
-                },
+                  "start": 275,
+                  "end": 279
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 283,
-                      "end": 287
-                    }
-                  ]
-                },
+                  "start": 283,
+                  "end": 287
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 301,
-                      "end": 306
-                    }
-                  ]
-                },
+                  "start": 301,
+                  "end": 306
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 319,
-                      "end": 320
-                    }
-                  ]
-                },
+                  "start": 319,
+                  "end": 320
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 325,
-                      "end": 327
-                    }
-                  ]
-                },
+                  "start": 325,
+                  "end": 327
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 335,
-                      "end": 338
-                    }
-                  ]
+                  "start": 335,
+                  "end": 338
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財政課の「予算案について」の年度別の頁（https://www.pref.tochigi.lg.jp/b01/5gian.html）にある第399回通常会議（2月）の予算案（1）説明書。当初予算の一般会計・特別会計9つ・企業会計6つの歳入歳出予算事項別明細書（企業会計は予算実施計画）を1冊に収める text PDF（Adobe の組版、pdftotext で文字が出る）。歳出の事項別明細書は1頁に款・項・目と本年度・前年度・比較・本年度の財源内訳（国庫支出金・地方債・その他・一般財源）、節（区分・金額）、説明（事業名と金額）を千円単位で印字する。範囲は各会計の「3 歳出」の頁だけ（給与費明細書・債務負担行為・地方債の調書は範囲外）。企業会計（流域下水道・電気・水道・工業用水道・用地造成・施設管理）は予算実施計画の様式（1つの枠に収益的・資本的の収入と支出を見出しで分けて印字する）で、その頁（流域下水道 344〜347、電気 373〜376、水道 405〜407、工業用水道 439〜441、用地造成 470〜472、施設管理 496〜499）を範囲に入れ、収益的支出と資本的支出を読む。物理頁: 一般会計 74〜197、公債管理特別会計 256、地方独立行政法人県立病院貸付金特別会計 261〜262、母子父子寡婦福祉資金貸付事業特別会計 269、心身障害者扶養共済事業特別会計 280、国民健康保険特別会計 288〜289、県営林事業特別会計 307〜309、林業・木材産業改善資金貸付事業特別会計 321〜322、中小企業高度化等資金貸付事業特別会計 328〜329、就農支援資金貸付事業特別会計 339〜342。令和5年度以前の予算案説明書は財政課の頁から外れている（令和4年度の会議の頁 /b01/387.html は 404、確認日 2026-11-15）。歳入は各会計の「2 歳入」の頁（一般会計 7〜73、特別会計は各会計の歳出の前の頁）を範囲に足した（款ごとに頁を改め、項・目と本年度・前年度・比較、節（区分・金額）、説明を印字する）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2024/initial.pdf",
@@ -1438,309 +1410,302 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/r6kessann.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度栃木県歳入歳出決算事項別明細書（歳出・歳入）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/r6kessann.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/04r6ippansaishutu.pdf",
+          "sha256": "e870dd66288dd045d821e308595348f987b63fd3d20c7318f986eab647244ed7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/04r6ippansaishutu.pdf",
-              "sha256": "e870dd66288dd045d821e308595348f987b63fd3d20c7318f986eab647244ed7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 244
-                    }
-                  ]
+                  "start": 1,
+                  "end": 244
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/1r6kousaikanri.pdf",
+          "sha256": "84a2bf385826c86b55d009e98aa0dca48a11641c5ae7bdb2ce2e5c6382b7785d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/1r6kousaikanri.pdf",
-              "sha256": "84a2bf385826c86b55d009e98aa0dca48a11641c5ae7bdb2ce2e5c6382b7785d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/2r6byouin.pdf",
+          "sha256": "f44bff20ed8179666e9bf233343a83adcd9af9b8e51ff94b548f1b3b3bde8550",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 6
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/2r6byouin.pdf",
-              "sha256": "f44bff20ed8179666e9bf233343a83adcd9af9b8e51ff94b548f1b3b3bde8550",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/3r6bosihusi.pdf",
+          "sha256": "1d47d57376ded2374c893bff50574b5107be1c45f4b2eab1f21eaad742c8826c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 4
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/3r6bosihusi.pdf",
-              "sha256": "1d47d57376ded2374c893bff50574b5107be1c45f4b2eab1f21eaad742c8826c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/4r6sinsinhuyou.pdf",
+          "sha256": "6cee657538214ca7076c3e62bfa69c048f86396b6d4c4c55683094a08d8894d4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 6
-                    }
-                  ]
+                  "start": 7,
+                  "end": 8
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/4r6sinsinhuyou.pdf",
-              "sha256": "6cee657538214ca7076c3e62bfa69c048f86396b6d4c4c55683094a08d8894d4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/5r6kokuminkenkouhoken.pdf",
+          "sha256": "f23db93c68df721cb5442dcfb15c197cd8c2717deb3e97c7a0dc31531006a737",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 6
-                    }
-                  ]
+                  "start": 10,
+                  "end": 13
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/5r6kokuminkenkouhoken.pdf",
-              "sha256": "f23db93c68df721cb5442dcfb15c197cd8c2717deb3e97c7a0dc31531006a737",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 13
-                    }
-                  ]
-                },
+                  "start": 4,
+                  "end": 9
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/6r6tyuushoukasituke.pdf",
+          "sha256": "317a6fbd0179f0b12227f9a0f076e08dcb6377c6a73ac74802f6deb758771f24",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 9
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/6r6tyuushoukasituke.pdf",
-              "sha256": "317a6fbd0179f0b12227f9a0f076e08dcb6377c6a73ac74802f6deb758771f24",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/7r6shuunoousien.pdf",
+          "sha256": "9911a603d90f64a183618341712a8ee90a6fa7ac51ff94e4b08dd19dc45b8f10",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 6
-                    }
-                  ]
+                  "start": 11,
+                  "end": 16
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/7r6shuunoousien.pdf",
-              "sha256": "9911a603d90f64a183618341712a8ee90a6fa7ac51ff94e4b08dd19dc45b8f10",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 16
-                    }
-                  ]
-                },
+                  "start": 5,
+                  "end": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/8r6keneirin.pdf",
+          "sha256": "52084c7d6a2467f8a18a93a385a70aa2e0622737bcc9169f461600fd40ac6006",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 10
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/8r6keneirin.pdf",
-              "sha256": "52084c7d6a2467f8a18a93a385a70aa2e0622737bcc9169f461600fd40ac6006",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 3,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/9r6ringyoumokuzai.pdf",
+          "sha256": "a8a634eedb32a59ae2501efb4d03552672b95d06cd261ff2f3a4d7b59e79ba81",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 6
-                    }
-                  ]
+                  "start": 7,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/9r6ringyoumokuzai.pdf",
-              "sha256": "a8a634eedb32a59ae2501efb4d03552672b95d06cd261ff2f3a4d7b59e79ba81",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 10
-                    }
-                  ]
-                },
-                {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 6
-                    }
-                  ]
+                  "start": 3,
+                  "end": 6
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/02r6ippansainyuujikoubetu.pdf",
+          "sha256": "0d3379fb7ff87f7d5cdfb528dfc4391ae2742a040efc700c7292bc9e5651037d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/documents/02r6ippansainyuujikoubetu.pdf",
-              "sha256": "0d3379fb7ff87f7d5cdfb528dfc4391ae2742a040efc700c7292bc9e5651037d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 130
-                    }
-                  ]
+                  "start": 1,
+                  "end": 130
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理課の「令和6（2024）年度栃木県歳入歳出決算書」の頁（https://www.pref.tochigi.lg.jp/i02/2019kesssan/documents/r6kessann.html）。一般会計は「歳入歳出決算事項別明細書（歳出）」の1冊、特別会計は会計ごとの事項別明細書（決算書・事項別明細書・実質収支に関する調書を1冊に収める）の歳出の頁。どれも Adobe InDesign で組んだ text PDF。見開き2頁で1枚の表になり、左頁に款・項・目と予算現額（当初予算額・補正予算額・繰越事業費繰越額・予備費支出及び流用増減・計）と節（区分・金額）、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費繰越・事故繰越し）・不用額・備考を円単位で印字する。範囲は事項別明細書の歳出の見開きだけ（予備費支出及び流用増減内訳・実質収支に関する調書は範囲外）。歳入は一般会計の「歳入歳出決算事項別明細書（歳入）」の1冊と、特別会計の同じファイルの事項別明細書の歳入の見開きを範囲に足した（左頁に款・項・目・予算現額・節、右頁に調定額・収入済額・不納欠損額・収入未済額・備考。確認日 2026-11-23）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2024/settlement-8.pdf",
@@ -1807,289 +1772,282 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度栃木県議会第405回通常会議提出予算案（1）説明書（令和7年2月18日）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/b01/6gian.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度栃木県議会第405回通常会議提出予算案（1）説明書（令和7年2月18日）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/b01/6gian.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/405yosannann1.pdf",
+          "sha256": "da455555201b471f3e0df9f617416368f05ebb07b8a703ded5770cfcf4bab18b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/405yosannann1.pdf",
-              "sha256": "da455555201b471f3e0df9f617416368f05ebb07b8a703ded5770cfcf4bab18b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 73,
-                      "end": 197
-                    }
-                  ]
-                },
+                  "start": 73,
+                  "end": 197
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 255,
-                      "end": 255
-                    }
-                  ]
-                },
+                  "start": 255,
+                  "end": 255
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 260,
-                      "end": 261
-                    }
-                  ]
-                },
+                  "start": 260,
+                  "end": 261
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 268,
-                      "end": 268
-                    }
-                  ]
-                },
+                  "start": 268,
+                  "end": 268
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 279,
-                      "end": 279
-                    }
-                  ]
-                },
+                  "start": 279,
+                  "end": 279
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 287,
-                      "end": 288
-                    }
-                  ]
-                },
+                  "start": 287,
+                  "end": 288
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 306,
-                      "end": 309
-                    }
-                  ]
-                },
+                  "start": 306,
+                  "end": 309
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 321,
-                      "end": 322
-                    }
-                  ]
-                },
+                  "start": 321,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 328,
-                      "end": 329
-                    }
-                  ]
-                },
+                  "start": 328,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 339,
-                      "end": 342
-                    }
-                  ]
-                },
+                  "start": 339,
+                  "end": 342
+                }
+              ]
+            },
+            {
+              "account": "流域下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "流域下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 344,
-                      "end": 347
-                    }
-                  ]
-                },
+                  "start": 344,
+                  "end": 347
+                }
+              ]
+            },
+            {
+              "account": "電気事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "電気事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 373,
-                      "end": 376
-                    }
-                  ]
-                },
+                  "start": 373,
+                  "end": 376
+                }
+              ]
+            },
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 406,
-                      "end": 408
-                    }
-                  ]
-                },
+                  "start": 406,
+                  "end": 408
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 439,
-                      "end": 441
-                    }
-                  ]
-                },
+                  "start": 439,
+                  "end": 441
+                }
+              ]
+            },
+            {
+              "account": "用地造成事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地造成事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 469,
-                      "end": 471
-                    }
-                  ]
-                },
+                  "start": 469,
+                  "end": 471
+                }
+              ]
+            },
+            {
+              "account": "施設管理事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "施設管理事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 495,
-                      "end": 498
-                    }
-                  ]
-                },
+                  "start": 495,
+                  "end": 498
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 72
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 72
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 253,
-                      "end": 254
-                    }
-                  ]
-                },
+                  "start": 253,
+                  "end": 254
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 258,
-                      "end": 259
-                    }
-                  ]
-                },
+                  "start": 258,
+                  "end": 259
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 265,
-                      "end": 267
-                    }
-                  ]
-                },
+                  "start": 265,
+                  "end": 267
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 274,
-                      "end": 278
-                    }
-                  ]
-                },
+                  "start": 274,
+                  "end": 278
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 282,
-                      "end": 286
-                    }
-                  ]
-                },
+                  "start": 282,
+                  "end": 286
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 300,
-                      "end": 305
-                    }
-                  ]
-                },
+                  "start": 300,
+                  "end": 305
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 319,
-                      "end": 320
-                    }
-                  ]
-                },
+                  "start": 319,
+                  "end": 320
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 325,
-                      "end": 327
-                    }
-                  ]
-                },
+                  "start": 325,
+                  "end": 327
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 335,
-                      "end": 338
-                    }
-                  ]
+                  "start": 335,
+                  "end": 338
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財政課の「予算案について」の年度別の頁（https://www.pref.tochigi.lg.jp/b01/6gian.html）にある第405回通常会議（2月）の予算案（1）説明書。当初予算の一般会計・特別会計9つ・企業会計6つの歳入歳出予算事項別明細書（企業会計は予算実施計画）を1冊に収める text PDF（Adobe の組版、pdftotext で文字が出る）。歳出の事項別明細書は1頁に款・項・目と本年度・前年度・比較・本年度の財源内訳（国庫支出金・地方債・その他・一般財源）、節（区分・金額）、説明（事業名と金額）を千円単位で印字する。範囲は各会計の「3 歳出」の頁だけ（給与費明細書・債務負担行為・地方債の調書は範囲外）。企業会計（流域下水道・電気・水道・工業用水道・用地造成・施設管理）は予算実施計画の様式（1つの枠に収益的・資本的の収入と支出を見出しで分けて印字する）で、その頁（流域下水道 344〜347、電気 373〜376、水道 406〜408、工業用水道 439〜441、用地造成 469〜471、施設管理 495〜498）を範囲に入れ、収益的支出と資本的支出を読む。物理頁: 一般会計 73〜197、公債管理特別会計 255、地方独立行政法人県立病院貸付金特別会計 260〜261、母子父子寡婦福祉資金貸付事業特別会計 268、心身障害者扶養共済事業特別会計 279、国民健康保険特別会計 287〜288、県営林事業特別会計 306〜309、林業・木材産業改善資金貸付事業特別会計 321〜322、中小企業高度化等資金貸付事業特別会計 328〜329、就農支援資金貸付事業特別会計 339〜342。令和5年度以前の予算案説明書は財政課の頁から外れている（令和4年度の会議の頁 /b01/387.html は 404、確認日 2026-11-15）。歳入は各会計の「2 歳入」の頁（一般会計 7〜72、特別会計は各会計の歳出の前の頁）を範囲に足した（款ごとに頁を改め、項・目と本年度・前年度・比較、節（区分・金額）、説明を印字する）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2025/initial.pdf",
@@ -2106,289 +2064,282 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度栃木県議会第412回通常会議提出予算案（1）説明書（令和8年2月16日）",
+      "landing_url": "https://www.pref.tochigi.lg.jp/b01/7gian.html",
+      "inspected_at": "2026-11-15T06:00:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度栃木県議会第412回通常会議提出予算案（1）説明書（令和8年2月16日）",
-          "landing_url": "https://www.pref.tochigi.lg.jp/b01/7gian.html",
-          "inspected_at": "2026-11-15T06:00:00+00:00",
-          "files": [
+          "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/412yosannann1.pdf",
+          "sha256": "a767a19c978ddf0b5e8839a84d32faba62e3c4b57c8d64c610c801cc19c51cfc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.pref.tochigi.lg.jp/b01/documents/412yosannann1.pdf",
-              "sha256": "a767a19c978ddf0b5e8839a84d32faba62e3c4b57c8d64c610c801cc19c51cfc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 74,
-                      "end": 198
-                    }
-                  ]
-                },
+                  "start": 74,
+                  "end": 198
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 258,
-                      "end": 258
-                    }
-                  ]
-                },
+                  "start": 258,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 263,
-                      "end": 264
-                    }
-                  ]
-                },
+                  "start": 263,
+                  "end": 264
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 271,
-                      "end": 271
-                    }
-                  ]
-                },
+                  "start": 271,
+                  "end": 271
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 282,
-                      "end": 282
-                    }
-                  ]
-                },
+                  "start": 282,
+                  "end": 282
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 290,
-                      "end": 291
-                    }
-                  ]
-                },
+                  "start": 290,
+                  "end": 291
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 309,
-                      "end": 311
-                    }
-                  ]
-                },
+                  "start": 309,
+                  "end": 311
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 323,
-                      "end": 324
-                    }
-                  ]
-                },
+                  "start": 323,
+                  "end": 324
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 330,
-                      "end": 331
-                    }
-                  ]
-                },
+                  "start": 330,
+                  "end": 331
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 340,
-                      "end": 342
-                    }
-                  ]
-                },
+                  "start": 340,
+                  "end": 342
+                }
+              ]
+            },
+            {
+              "account": "流域下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "流域下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 344,
-                      "end": 347
-                    }
-                  ]
-                },
+                  "start": 344,
+                  "end": 347
+                }
+              ]
+            },
+            {
+              "account": "電気事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "電気事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 373,
-                      "end": 376
-                    }
-                  ]
-                },
+                  "start": 373,
+                  "end": 376
+                }
+              ]
+            },
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 405,
-                      "end": 407
-                    }
-                  ]
-                },
+                  "start": 405,
+                  "end": 407
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 439,
-                      "end": 441
-                    }
-                  ]
-                },
+                  "start": 439,
+                  "end": 441
+                }
+              ]
+            },
+            {
+              "account": "用地造成事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地造成事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 469,
-                      "end": 471
-                    }
-                  ]
-                },
+                  "start": 469,
+                  "end": 471
+                }
+              ]
+            },
+            {
+              "account": "施設管理事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "施設管理事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 495,
-                      "end": 499
-                    }
-                  ]
-                },
+                  "start": 495,
+                  "end": 499
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債管理特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 256,
-                      "end": 257
-                    }
-                  ]
-                },
+                  "start": 256,
+                  "end": 257
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人県立病院貸付金特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人県立病院貸付金特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 261,
-                      "end": 262
-                    }
-                  ]
-                },
+                  "start": 261,
+                  "end": 262
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子寡婦福祉資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 268,
-                      "end": 270
-                    }
-                  ]
-                },
+                  "start": 268,
+                  "end": 270
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養共済事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養共済事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 277,
-                      "end": 281
-                    }
-                  ]
-                },
+                  "start": 277,
+                  "end": 281
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 285,
-                      "end": 289
-                    }
-                  ]
-                },
+                  "start": 285,
+                  "end": 289
+                }
+              ]
+            },
+            {
+              "account": "県営林事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "県営林事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 303,
-                      "end": 308
-                    }
-                  ]
-                },
+                  "start": 303,
+                  "end": 308
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 321,
-                      "end": 322
-                    }
-                  ]
-                },
+                  "start": 321,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "account": "中小企業高度化等資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業高度化等資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 327,
-                      "end": 329
-                    }
-                  ]
-                },
+                  "start": 327,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "就農支援資金貸付事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 337,
-                      "end": 339
-                    }
-                  ]
+                  "start": 337,
+                  "end": 339
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財政課の「予算案について」の年度別の頁（https://www.pref.tochigi.lg.jp/b01/7gian.html）にある第412回通常会議（2月）の予算案（1）説明書。当初予算の一般会計・特別会計9つ・企業会計6つの歳入歳出予算事項別明細書（企業会計は予算実施計画）を1冊に収める text PDF（Adobe の組版、pdftotext で文字が出る）。歳出の事項別明細書は1頁に款・項・目と本年度・前年度・比較・本年度の財源内訳（国庫支出金・地方債・その他・一般財源）、節（区分・金額）、説明（事業名と金額）を千円単位で印字する。範囲は各会計の「3 歳出」の頁だけ（給与費明細書・債務負担行為・地方債の調書は範囲外）。企業会計（流域下水道・電気・水道・工業用水道・用地造成・施設管理）は予算実施計画の様式（1つの枠に収益的・資本的の収入と支出を見出しで分けて印字する）で、その頁（流域下水道 344〜347、電気 373〜376、水道 405〜407、工業用水道 439〜441、用地造成 469〜471、施設管理 495〜499）を範囲に入れ、収益的支出と資本的支出を読む。物理頁: 一般会計 74〜198、公債管理特別会計 258、地方独立行政法人県立病院貸付金特別会計 263〜264、母子父子寡婦福祉資金貸付事業特別会計 271、心身障害者扶養共済事業特別会計 282、国民健康保険特別会計 290〜291、県営林事業特別会計 309〜311、林業・木材産業改善資金貸付事業特別会計 323〜324、中小企業高度化等資金貸付事業特別会計 330〜331、就農支援資金貸付事業特別会計 340〜342。令和5年度以前の予算案説明書は財政課の頁から外れている（令和4年度の会議の頁 /b01/387.html は 404、確認日 2026-11-15）。歳入は各会計の「2 歳入」の頁（一般会計 7〜73、特別会計は各会計の歳出の前の頁）を範囲に足した（款ごとに頁を改め、項・目と本年度・前年度・比較、節（区分・金額）、説明を印字する）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/090000/2026/initial.pdf",
@@ -2408,10 +2359,9 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。"
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。",
+      "candidates": []
     },
     {
       "target": {
@@ -2419,10 +2369,9 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。"
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。",
+      "candidates": []
     },
     {
       "target": {
@@ -2430,10 +2379,9 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。"
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価なし）。栃木県は事務事業評価の評価シートを公表していない。総合政策課の「重点戦略マネジメント」（https://www.pref.tochigi.lg.jp/a01/management/jutenmane.html）は「とちぎ未来創造プラン」「新とちぎ未来創造プラン」のプロジェクト単位の現状評価・取組評価シート（施策の粒度）で、事業ごとの評価ではない。技術管理課の公共事業評価（https://www.pref.tochigi.lg.jp/h02/pref/seisakuhyouka/saihyouka/hyouka.html）は道路・河川などの個別工事の事前・再・事後評価で、予算の事業の評価ではない。確認日：2026-11-15。",
+      "candidates": []
     }
   ]
 }

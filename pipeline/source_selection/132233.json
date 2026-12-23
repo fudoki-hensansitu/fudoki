@@ -9,115 +9,108 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度一般会計予算書（当初予算）歳出関連分冊および令和8年度下水道事業会計予算書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1021941.html",
+      "inspected_at": "2026-10-07T16:01:41+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度一般会計予算書（当初予算）歳出関連分冊および令和8年度下水道事業会計予算書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1021941.html",
-          "inspected_at": "2026-10-07T16:01:41+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/05_1hyousaisyutu.pdf",
+          "sha256": "c5741774970ad35863a4c74c5d285a62efbbce20d0257c0007bb28fb24eb5664",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/05_1hyousaisyutu.pdf",
-              "sha256": "c5741774970ad35863a4c74c5d285a62efbbce20d0257c0007bb28fb24eb5664",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/09_saisyutusoukatu.pdf",
+          "sha256": "ce0f6858e57d0f2f5d15096c72e7630a232ee48e9acef6a38247a2b5331c8c95",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/09_saisyutusoukatu.pdf",
-              "sha256": "ce0f6858e57d0f2f5d15096c72e7630a232ee48e9acef6a38247a2b5331c8c95",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/saisyutumeisai0327.pdf",
+          "sha256": "7bb8b782cd35d1884d11d666e6db53a206335c2b5a2cad0e1f30b4e89e57aba8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/saisyutumeisai0327.pdf",
-              "sha256": "7bb8b782cd35d1884d11d666e6db53a206335c2b5a2cad0e1f30b4e89e57aba8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 426
-                    }
-                  ]
+                  "start": 1,
+                  "end": 426
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r8yosan.pdf",
+          "sha256": "abc62d0013d7acda305f01af97653446bfe7c234720f48d6626bb79573fac735",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r8yosan.pdf",
-              "sha256": "abc62d0013d7acda305f01af97653446bfe7c234720f48d6626bb79573fac735",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 40
-                    },
-                    {
-                      "start": 43,
-                      "end": 44
-                    }
-                  ]
+                  "start": 37,
+                  "end": 40
+                },
+                {
+                  "start": 43,
+                  "end": 44
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/sainyuumeisai0327.pdf",
+          "sha256": "4a7a26a53c02481f91f3d470268e2da6e9abd7c6b96e198d245c1af171571a88",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/sainyuumeisai0327.pdf",
-              "sha256": "4a7a26a53c02481f91f3d470268e2da6e9abd7c6b96e198d245c1af171571a88",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 42
-                    }
-                  ]
+                  "start": 1,
+                  "end": 42
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度（最新）当初予算。公式「予算・決算」一覧に掲載されるのは一般会計予算書のみで、特別会計（国民健康保険事業・介護保険・都市核地区土地区画整理事業・後期高齢者医療）の予算書は掲載なし。「各会計予算の概要」(r8gaiyou.pdf)は特別会計を科目集計のみで掲載し目・事業粒度の明細を欠くため未選定。予算説明資料(r8setumeisiryou.pdf)の特別会計部分も統計資料のみ。一般会計歳出は第1表歳出（款・項、千円）、歳出事項別明細書総括（款、千円）、歳出事項別明細書（款・項・目、同一明細で名称と本年度予算額が対応、単位千円、印字64-489=物理1-426）の3分冊を選定。下水道事業会計は上下水道ページの「予算書・決算書」に掲載される令和8年度予算書を選定。スキャンPDFで、収益的支出明細（物理37-40=印字36-39、款・項・目＋節・予定額・備考、単位千円）と資本的支出明細（物理43-44=印字42-43）を歳出範囲とした。収入側ページは歳出優先のため対象外。歳入分冊（第1表歳入・歳入明細書等）は今回の歳出優先範囲外で未取得。 2026-11-17 歳入を追加: 同じ頁に掲載の「歳入 事項別明細書」（文字PDF、款・項・目と本年度・前年度・比較、節の区分・金額、説明、単位千円）を一般会計の歳入として選定に足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2026/initial-3.pdf",
@@ -154,151 +147,144 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度武蔵村山市下水道事業会計決算書、令和6年度決算及び基金運用状況審査意見書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/kurashi/koutsu/water/1014620.html",
+      "inspected_at": "2026-11-04T13:40:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度武蔵村山市下水道事業会計決算書、令和6年度決算及び基金運用状況審査意見書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/kurashi/koutsu/water/1014620.html",
-          "inspected_at": "2026-11-04T13:40:00+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessan.pdf",
+          "sha256": "64376cce5a4a70fd0badaa114a3c1ebfcacb03a011cf11628877630580e1679e",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessan.pdf",
-              "sha256": "64376cce5a4a70fd0badaa114a3c1ebfcacb03a011cf11628877630580e1679e",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 35
-                    },
-                    {
-                      "start": 37,
-                      "end": 37
-                    }
-                  ]
+                  "start": 33,
+                  "end": 35
+                },
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/6kessannshinnsa.pdf",
+          "sha256": "5f66f8df12e13d234d7bcc20cd0792e38b6c74b7dbf78e7ef2e0ce3ea1f6f330",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/6kessannshinnsa.pdf",
-              "sha256": "5f66f8df12e13d234d7bcc20cd0792e38b6c74b7dbf78e7ef2e0ce3ea1f6f330",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 28
-                    }
-                  ]
-                },
+                  "start": 31,
+                  "end": 31
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 31,
-                      "end": 31
-                    }
-                  ]
-                },
+                  "start": 33,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 33
-                    }
-                  ]
-                },
+                  "start": 35,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 35,
-                      "end": 35
-                    }
-                  ]
-                },
+                  "start": 17,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 17
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 26
-                    }
-                  ]
-                },
+                  "start": 29,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 32
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
+                  "start": 34,
+                  "end": 34
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度決算（2026-11-04 選び直し）。一般会計と特別会計4は監査委員の「令和6年度決算及び基金運用状況審査意見書」（https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/6kessannshinnsa.pdf、文字PDF、掲載 https://www.city.musashimurayama.lg.jp/shisei/kansa/1002858.html）の款別歳出決算額前年度比較を選定する：一般会計（表18、物理23頁、合計36,300,808,398円）・国民健康保険事業特別会計（表24、物理28頁、合計7,720,499,535円）・介護保険特別会計（表28、物理31頁、合計6,115,643,636円）・都市核地区土地区画整理事業特別会計（表31、物理33頁、合計1,592,174,068円）・後期高齢者医療特別会計（表36、物理35頁、合計1,984,891,574円）。各表は決算額を款ごとに円単位で印字し、0円の款（予備費・公債費など）も行として載せ、款の合計が表の合計と一致する（2026-11-04 確認）。一般会計の合計は「決算のあらまし」の歳出決算額（千円未満四捨五入）とも一致する。項・目以下と事業の明細は無く、不足として残す。税の記載なし。下水道事業会計決算書（https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessan.pdf、スキャンPDF、掲載 kurashi/koutsu/water/1014620）：収益的収入及び支出明細書の支出部分（物理33-35=印字29-31、資本的支出明細書 物理37=印字33）で款・項・目・節と金額が同一明細で対応、単位円・税抜。選ばなかった資料：「決算のあらまし」の歳出（目的別）決算状況は一般会計の款だけを千円に丸めて載せるので、同じ款を円で載せる意見書を優先する。令和6年度事務報告書の「主要な施策の成果」と行政評価報告書の事務事業評価調書は事業ごとの決算額だけで款の金額と合計が無い一部の事業の資料なので歳出の出典に選定しない（事務事業評価は evaluation_selections で扱う）。 2026-11-23 歳入を追加: 同じ意見書の款別歳入決算額前年度比較（一般会計 表11・物理17頁、国民健康保険事業 表22・26頁、介護保険 表26・29頁、都市核地区土地区画整理事業 表30・32頁、後期高齢者医療 表34・34頁）を歳入の範囲にした。款の粒度だけで、項・目以下は出典に無い。下水道事業会計の収益的収入・資本的収入は公営企業会計の別の体系なので歳入として取らない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/settlement-2.pdf",
@@ -321,39 +307,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度一般会計補正予算（第1号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和8年度一般会計補正予算（第1号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-1.pdf",
+          "sha256": "20f523e751a3661ab96d3641822f2e5ed3ba1aaf9b546a03e4f15f0728effaa8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-1.pdf",
-              "sha256": "20f523e751a3661ab96d3641822f2e5ed3ba1aaf9b546a03e4f15f0728effaa8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第1号）の概要PDF（全2頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1-2）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額398,938千円（≒39,893.8万円）に対し上位7項目の合計38,897万円（主な施策のみ、残額は未掲載分）。うち3億2,718万円は14内訳の合計と一致する階層内訳。親子階層あり。号数は表題の第1号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2026/supplementary-1.pdf",
@@ -371,39 +350,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度一般会計補正予算（第2号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和8年度一般会計補正予算（第2号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-2.pdf",
+          "sha256": "fb9f2650bbc72b958940a2da92e0f4b25407b0998cc5fbd79f8d61a9b864eace",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-2.pdf",
-              "sha256": "fb9f2650bbc72b958940a2da92e0f4b25407b0998cc5fbd79f8d61a9b864eace",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第2号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額356,252千円（≒35,625.2万円）に対し8事業の合計36,468万円は総額を上回る（未掲載の減額等で相殺。各事業値は増額方向の補正額）。列挙合計が総額超過。号数は表題の第2号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2026/supplementary-2.pdf",
@@ -421,39 +393,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度一般会計補正予算（第3号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和8年度一般会計補正予算（第3号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1021676/1022073.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-3.pdf",
+          "sha256": "8329da9e71f00228593249ead600a4f140d6bc34fd595b72e71efe23a2f142ae",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-3.pdf",
-              "sha256": "8329da9e71f00228593249ead600a4f140d6bc34fd595b72e71efe23a2f142ae",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第3号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額1,137,163千円（≒113,716.3万円）に対し9事業の合計57,718万円（主な施策のみ、残額は未掲載分）。号数は表題の第3号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2026/supplementary-3.pdf",
@@ -470,115 +435,108 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計予算書（当初予算）歳出関連分冊および令和5年度下水道事業会計予算書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018489.html",
+      "inspected_at": "2026-10-08T04:15:03.666236+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度一般会計予算書（当初予算）歳出関連分冊および令和5年度下水道事業会計予算書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018489.html",
-          "inspected_at": "2026-10-08T04:15:03.666236+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/daiitisaisyutu.pdf",
+          "sha256": "b69ff37ca30fc3c224857e2b568dac21504ea52e4ea20b87bcd6e30d61196445",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/daiitisaisyutu.pdf",
-              "sha256": "b69ff37ca30fc3c224857e2b568dac21504ea52e4ea20b87bcd6e30d61196445",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/saisyutujikoubetumeisaisoukatu.pdf",
+          "sha256": "2c990700ef2e60e5794215269b945e00e9e04360b41b28179e9b6141161f4480",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/saisyutujikoubetumeisaisoukatu.pdf",
-              "sha256": "2c990700ef2e60e5794215269b945e00e9e04360b41b28179e9b6141161f4480",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisaisyutu.pdf",
+          "sha256": "6a646f27fbc3b3fdaf74236fdd18589bc6bf940ea56f0c0c93d1ad8642964441",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisaisyutu.pdf",
-              "sha256": "6a646f27fbc3b3fdaf74236fdd18589bc6bf940ea56f0c0c93d1ad8642964441",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 420
-                    }
-                  ]
+                  "start": 1,
+                  "end": 420
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/5050001.pdf",
+          "sha256": "c2b0027af1bad8dda52ff5330f925dc6828486a6cbf919c5508d96da28d88a5f",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/5050001.pdf",
-              "sha256": "c2b0027af1bad8dda52ff5330f925dc6828486a6cbf919c5508d96da28d88a5f",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 37
-                    },
-                    {
-                      "start": 40,
-                      "end": 41
-                    }
-                  ]
+                  "start": 34,
+                  "end": 37
+                },
+                {
+                  "start": 40,
+                  "end": 41
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisainyuu.pdf",
+          "sha256": "a6b88aadf956902dfd8ea10634de2a9b194a7a782d80ee568fd031676d5d8c39",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisainyuu.pdf",
-              "sha256": "a6b88aadf956902dfd8ea10634de2a9b194a7a782d80ee568fd031676d5d8c39",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 38
-                    }
-                  ]
+                  "start": 1,
+                  "end": 38
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度（2023年度）当初予算。公式「予算・決算」一覧→令和5年度予算→「令和5年度一般会計予算書（当初予算）」掲載分冊と、上下水道ページの令和5年度下水道事業会計予算書を選定。一般会計歳出は第1表歳出（2p、款・項、単位千円、文字PDF）、歳出事項別明細書（総括）（2p、款、千円）、歳出事項別明細書（420p=印字60-479、款・項・目と本年度予算額が同一明細で対応、千円）の3分冊。総括・明細書は文字層のToUnicodeが欠損し抽出が文字化けするため画像として読む必要がありpdf_type=scan。下水道事業会計予算書（44p）は名称は読めるが数字が文字化けするためscanとし、収益的支出明細（物理34-37、款・項・目＋節・予定額・備考、単位千円）と資本的支出明細（物理40-41、千円）を歳出範囲とした。特別会計（国民健康保険事業・介護保険・都市核地区土地区画整理事業・後期高齢者医療）の予算書は掲載なく、「各会計予算の概要」(gaiyou.pdf)は特別会計を歳入科目・歳出集計のみで掲載し目・事業粒度を欠くため未選定。歳入分冊は歳出優先範囲外で未取得。 2026-11-23 歳入を追加: 同じ頁に掲載の「歳入 事項別明細書」（38頁=印字22-59、見開きの左頁に款・項・目と本年度・前年度・比較、右頁に節の区分・金額と説明、単位千円、物理37頁に歳入合計 31,133,826千円）を一般会計の歳入として選定に足した。歳出の分冊と同じく文字層の ToUnicode が壊れていて字が取れないので pdf_type=scan。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/initial-3.pdf",
@@ -615,115 +573,108 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計予算書（当初予算）歳出関連分冊および令和6年度下水道事業会計予算書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020029.html",
+      "inspected_at": "2026-10-08T04:15:03.666236+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度一般会計予算書（当初予算）歳出関連分冊および令和6年度下水道事業会計予算書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020029.html",
-          "inspected_at": "2026-10-08T04:15:03.666236+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6daiippyousaisyutu.pdf",
+          "sha256": "c3ebce593b08854dfbfef9dfe72e1c32288a3065e6eef8bda383bbeb0ec75ed4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6daiippyousaisyutu.pdf",
-              "sha256": "c3ebce593b08854dfbfef9dfe72e1c32288a3065e6eef8bda383bbeb0ec75ed4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetusoukatu.pdf",
+          "sha256": "35e9214118adb9ac89ef58ebe3a29f45dc67f46bffa317d2547966d9131b6e50",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetusoukatu.pdf",
-              "sha256": "35e9214118adb9ac89ef58ebe3a29f45dc67f46bffa317d2547966d9131b6e50",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetumeisai.pdf",
+          "sha256": "ccc1367257452316169f05e049309a8e0e719cb1e60f8b1432842329ccabe8f9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetumeisai.pdf",
-              "sha256": "ccc1367257452316169f05e049309a8e0e719cb1e60f8b1432842329ccabe8f9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 430
-                    }
-                  ]
+                  "start": 1,
+                  "end": 430
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/yosanr6.pdf",
+          "sha256": "42a5c24ddd47f9e168252c30cf3de0e15a5aaabfb3b99c3119cfce56fc302d25",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/yosanr6.pdf",
-              "sha256": "42a5c24ddd47f9e168252c30cf3de0e15a5aaabfb3b99c3119cfce56fc302d25",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 38,
-                      "end": 41
-                    },
-                    {
-                      "start": 44,
-                      "end": 45
-                    }
-                  ]
+                  "start": 38,
+                  "end": 41
+                },
+                {
+                  "start": 44,
+                  "end": 45
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6sainyuuzikoubetumeisai.pdf",
+          "sha256": "7f87cb72495bb6fa12bdf6fa56bca4870a1568979122b3ea6ed4a9d5f2aaed07",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6sainyuuzikoubetumeisai.pdf",
-              "sha256": "7f87cb72495bb6fa12bdf6fa56bca4870a1568979122b3ea6ed4a9d5f2aaed07",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 40
-                    }
-                  ]
+                  "start": 1,
+                  "end": 40
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度（2024年度）当初予算。同じ掲載構成で一般会計歳出の第1表歳出（2p、款・項、千円）、歳出事項別明細書（総括）（2p、款、千円）、歳出事項別明細書（430p=印字62-491、款・項・目＋本年度予算額、千円、いずれも文字PDF）を選定。下水道事業会計予算書（46pスキャン、印字=物理-2）は収益的支出明細（物理38-41=印字36-39、款・項・目＋節・予定額、千円、見開き左右頁対）と資本的支出明細（物理44-45=印字42-43）を歳出範囲とした。特別会計の予算書は掲載なく、「各会計予算の概要」(r6gaiyou.pdf)は特別会計を科目集計のみで掲載し目・事業粒度を欠くため未選定。 2026-11-17 歳入を追加: 同じ頁に掲載の「歳入 事項別明細書」（文字PDF、款・項・目と本年度・前年度・比較、節の区分・金額、説明、単位千円）を一般会計の歳入として選定に足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/initial-3.pdf",
@@ -760,115 +711,108 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計予算書（当初予算）歳出関連分冊および令和7年度下水道事業会計予算書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1021021.html",
+      "inspected_at": "2026-10-08T04:15:03.666236+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度一般会計予算書（当初予算）歳出関連分冊および令和7年度下水道事業会計予算書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1021021.html",
-          "inspected_at": "2026-10-08T04:15:03.666236+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/051hyousaisyutu.pdf",
+          "sha256": "74d243e9a008aed80f1de75f11fc847a17ebf411bd3b969254cf5995832ec33a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/051hyousaisyutu.pdf",
-              "sha256": "74d243e9a008aed80f1de75f11fc847a17ebf411bd3b969254cf5995832ec33a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/10saisyutusoukatu.pdf",
+          "sha256": "de8f2c51f3aee8084712cd45c254fe85aede4845587d4ce9fb00598b9bbb1ec2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/10saisyutusoukatu.pdf",
-              "sha256": "de8f2c51f3aee8084712cd45c254fe85aede4845587d4ce9fb00598b9bbb1ec2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/12saisyutumeisai.pdf",
+          "sha256": "680ae458c80f00747efb900f1208dfb856a0faea7cba78b31739f15891632a44",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/12saisyutumeisai.pdf",
-              "sha256": "680ae458c80f00747efb900f1208dfb856a0faea7cba78b31739f15891632a44",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 430
-                    }
-                  ]
+                  "start": 1,
+                  "end": 430
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r7yosan.pdf",
+          "sha256": "f816a5d8a2327feff9041c6484f745f8286a3ef832fe4928d9eee50cf2072eee",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r7yosan.pdf",
-              "sha256": "f816a5d8a2327feff9041c6484f745f8286a3ef832fe4928d9eee50cf2072eee",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 37
-                    },
-                    {
-                      "start": 40,
-                      "end": 41
-                    }
-                  ]
+                  "start": 34,
+                  "end": 37
+                },
+                {
+                  "start": 40,
+                  "end": 41
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/11sainyuumeisai.pdf",
+          "sha256": "75d3cdcdf77a791a8af6f42bb625e16525778f5dcc812b3a333741d084294739",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/11sainyuumeisai.pdf",
-              "sha256": "75d3cdcdf77a791a8af6f42bb625e16525778f5dcc812b3a333741d084294739",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 40
-                    }
-                  ]
+                  "start": 1,
+                  "end": 40
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度（2025年度）当初予算。同じ掲載構成で一般会計歳出の第1表歳出（2p、款・項、千円）、歳出事項別明細書（総括）（2p、款、千円）、歳出事項別明細書（430p=印字62-491、款・項・目＋本年度予算額、千円、いずれも文字PDF）を選定。下水道事業会計予算書（41pスキャン、印字=物理-2）は収益的支出明細（物理34-37=印字36-39、款・項・目＋節・予定額、千円、見開き）と資本的支出明細（物理40-41=印字42-43）を歳出範囲とした。特別会計の予算書は掲載なく、「各会計予算の概要」(r7gaiyou.pdf)と「当初予算広報用資料」(r7kouhousiryou.pdf)は科目集計・主要事業のみで目・事業粒度を欠くため未選定。 2026-11-17 歳入を追加: 同じ頁に掲載の「歳入 事項別明細書」（文字PDF、款・項・目と本年度・前年度・比較、節の区分・金額、説明、単位千円）を一般会計の歳入として選定に足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/initial-2.pdf",
@@ -905,151 +849,144 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度武蔵村山市下水道事業会計決算書、令和5年度決算及び基金運用状況審査意見書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/kurashi/koutsu/water/1014620.html",
+      "inspected_at": "2026-11-04T13:40:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度武蔵村山市下水道事業会計決算書、令和5年度決算及び基金運用状況審査意見書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/kurashi/koutsu/water/1014620.html",
-          "inspected_at": "2026-11-04T13:40:00+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessanr5.pdf",
+          "sha256": "0c2c878f2f95b3f09a2b76de4a1401a9ceb21fdb62f34bc169895539ab348d14",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessanr5.pdf",
-              "sha256": "0c2c878f2f95b3f09a2b76de4a1401a9ceb21fdb62f34bc169895539ab348d14",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 38,
-                      "end": 40
-                    },
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 38,
+                  "end": 40
+                },
+                {
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/5kessannsinnsa.pdf",
+          "sha256": "1e185773e687a73af142b3c713a3b9757412e7782cdc169344c4a0390acb5646",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/5kessannsinnsa.pdf",
-              "sha256": "1e185773e687a73af142b3c713a3b9757412e7782cdc169344c4a0390acb5646",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 28
-                    }
-                  ]
-                },
+                  "start": 31,
+                  "end": 31
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 31,
-                      "end": 31
-                    }
-                  ]
-                },
+                  "start": 33,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 33
-                    }
-                  ]
-                },
+                  "start": 35,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 35,
-                      "end": 35
-                    }
-                  ]
-                },
+                  "start": 17,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 17
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 26
-                    }
-                  ]
-                },
+                  "start": 29,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 32
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
+                  "start": 34,
+                  "end": 34
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度決算（2026-11-04 選び直し）。一般会計と特別会計4は監査委員の「令和5年度決算及び基金運用状況審査意見書」（https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/5kessannsinnsa.pdf、文字PDF、掲載 https://www.city.musashimurayama.lg.jp/shisei/kansa/1002858.html）の款別歳出決算額前年度比較を選定する：一般会計（表18、物理23頁、合計32,081,693,425円）・国民健康保険事業特別会計（表24、物理28頁、合計7,843,275,284円）・介護保険特別会計（表28、物理31頁、合計5,716,621,000円）・都市核地区土地区画整理事業特別会計（表31、物理33頁、合計1,443,958,057円）・後期高齢者医療特別会計（表36、物理35頁、合計1,965,918,643円）。各表は決算額を款ごとに円単位で印字し、0円の款（予備費・公債費など）も行として載せ、款の合計が表の合計と一致する（2026-11-04 確認）。一般会計の合計は「決算のあらまし」の歳出決算額（千円未満四捨五入）とも一致する。項・目以下と事業の明細は無く、不足として残す。税の記載なし。下水道事業会計決算書（https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessanr5.pdf、スキャンPDF、掲載 kurashi/koutsu/water/1014620）：収益的収入及び支出明細書の支出部分（物理38-40=印字34-36、資本的支出明細書 物理42=印字38）で款・項・目・節と金額が同一明細で対応、単位円・税抜。選ばなかった資料：「決算のあらまし」の歳出（目的別）決算状況は一般会計の款だけを千円に丸めて載せるので、同じ款を円で載せる意見書を優先する。令和5年度事務報告書の「主要な施策の成果」と行政評価報告書の事務事業評価調書は事業ごとの決算額だけで款の金額と合計が無い一部の事業の資料なので歳出の出典に選定しない（事務事業評価は evaluation_selections で扱う）。 2026-11-23 歳入を追加: 同じ意見書の款別歳入決算額前年度比較（一般会計 表11・物理17頁、国民健康保険事業 表22・26頁、介護保険 表26・29頁、都市核地区土地区画整理事業 表30・32頁、後期高齢者医療 表34・34頁）を歳入の範囲にした。款の粒度だけで、項・目以下は出典に無い。下水道事業会計の収益的収入・資本的収入は公営企業会計の別の体系なので歳入として取らない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/settlement-1.pdf",
@@ -1071,139 +1008,132 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度決算及び基金運用状況審査意見書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/kansa/1002858.html",
+      "inspected_at": "2026-11-04T13:40:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度決算及び基金運用状況審査意見書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/kansa/1002858.html",
-          "inspected_at": "2026-11-04T13:40:00+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/7kessansinsa.pdf",
+          "sha256": "40e3bf2dde00d3e52adb81c4d9ac7b3e8a0848b039983e93868f6f963f808c4a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/7kessansinsa.pdf",
-              "sha256": "40e3bf2dde00d3e52adb81c4d9ac7b3e8a0848b039983e93868f6f963f808c4a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 23,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 28
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 31,
-                      "end": 31
-                    }
-                  ]
-                },
+                  "start": 31,
+                  "end": 31
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 33
-                    }
-                  ]
-                },
+                  "start": 33,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 35,
-                      "end": 35
-                    }
-                  ]
-                },
+                  "start": 35,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 48,
-                      "end": 49
-                    }
-                  ]
-                },
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 17
-                    }
-                  ]
-                },
+                  "start": 17,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 26
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 29,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "都市核地区土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市核地区土地区画整理事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 32
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
+                  "start": 34,
+                  "end": 34
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度決算（2026-11-04 選び直し）。一般会計と特別会計4は監査委員の「令和7年度決算及び基金運用状況審査意見書」（https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/7kessansinsa.pdf、文字PDF、掲載 https://www.city.musashimurayama.lg.jp/shisei/kansa/1002858.html）の款別歳出決算額前年度比較を選定する：一般会計（表18、物理23頁、合計36,419,761,824円）・国民健康保険事業特別会計（表24、物理28頁、合計7,563,491,337円）・介護保険特別会計（表28、物理31頁、合計6,321,382,614円）・都市核地区土地区画整理事業特別会計（表31、物理33頁、合計894,958,210円）・後期高齢者医療特別会計（表36、物理35頁、合計2,178,358,880円）。各表は決算額を款ごとに円単位で印字し、0円の款（予備費・公債費など）も行として載せ、款の合計が表の合計と一致する（2026-11-04 確認）。一般会計の合計は「決算のあらまし」の歳出決算額（千円未満四捨五入）とも一致する。項・目以下と事業の明細は無く、不足として残す。税の記載なし。下水道事業会計は令和7年度決算書が上下水道ページに未掲載（最新は令和6年度、2026-10-08確認）のため、同じ意見書の表1 収益的収支の決算状況（物理48頁、下水道事業費用1,423,295,630円＝営業費用・営業外費用・特別損失・予備費）と表2 資本的収支の決算状況（物理49頁、資本的支出1,682,106,231円＝建設改良費・流域下水道建設負担金・企業債償還金・基金繰出金）を選定する。款・項の決算額で目・節は無い。税込か税抜かは表に明記が無く確かめていない。選ばなかった資料：「決算のあらまし」の歳出（目的別）決算状況は一般会計の款だけを千円に丸めて載せるので、同じ款を円で載せる意見書を優先する。令和7年度事務報告書の「主要な施策の成果」と行政評価報告書の事務事業評価調書は事業ごとの決算額だけで款の金額と合計が無い一部の事業の資料なので歳出の出典に選定しない（事務事業評価は evaluation_selections で扱う）。 2026-11-17 歳入を追加: 同じ意見書の款別歳入決算額前年度比較（一般会計 表11・物理17頁、国民健康保険事業 表22・26頁、介護保険 表26・29頁、都市核地区土地区画整理事業 表30・32頁、後期高齢者医療 表34・34頁）を歳入の範囲にした。款の粒度だけで、項・目以下は出典に無い。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/settlement.pdf",
@@ -1221,39 +1151,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第1号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第1号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_1.pdf",
+          "sha256": "8083e9d96334d5cae7d18e05d33ccbe391f1df6cd3c67fca1b6a5b346ad1a6ff",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_1.pdf",
-              "sha256": "8083e9d96334d5cae7d18e05d33ccbe391f1df6cd3c67fca1b6a5b346ad1a6ff",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第1号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額703,608千円（≒70,360.8万円）に対し6事業の列挙合計70,036万円と概ね一致（差325万円は丸め＋未掲載分）。号数は表題の第1号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-1.pdf",
@@ -1271,39 +1194,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第2号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第2号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_2.pdf",
+          "sha256": "0c89de4cdcff560ddb103f251bfc58fcc8ddd53618bc338d43c6eea3365361d7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_2.pdf",
-              "sha256": "0c89de4cdcff560ddb103f251bfc58fcc8ddd53618bc338d43c6eea3365361d7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第2号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額118,021千円（≒11,802.1万円）に対し2事業の合計11,802万円（135万円＋1億1,667万円）と一致。号数は表題の第2号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-2.pdf",
@@ -1321,39 +1237,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第3号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第3号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_3.pdf",
+          "sha256": "3203e465bd153a976063702c03524d5e9dc8251d72fa28aac46f050a19fcc924",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_3.pdf",
-              "sha256": "3203e465bd153a976063702c03524d5e9dc8251d72fa28aac46f050a19fcc924",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第3号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額22,540千円（≒2,254.0万円）に対し5事業の合計2,255万円と丸め範囲内で一致。号数は表題の第3号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-3.pdf",
@@ -1371,39 +1280,32 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第4号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第4号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_4.pdf",
+          "sha256": "4075cc35a47af27e4634d979f0fcb8430fd18a8b48628ba0e97f97e753021a11",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_4.pdf",
-              "sha256": "4075cc35a47af27e4634d979f0fcb8430fd18a8b48628ba0e97f97e753021a11",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第4号）の概要PDF（全2頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1-2）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額531,525千円（≒53,152.5万円）に対し上位4項目の合計49,988万円（主な施策のみ、残額は未掲載分）。うち45,230万円は8内訳（271万円〜7,430万円）の合計と一致する階層内訳。親子階層あり。号数は表題の第4号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-4.pdf",
@@ -1421,39 +1323,32 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第5号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第5号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_5.pdf",
+          "sha256": "667a17ca14bfea9913dae6dad6b2f3ae9b16a13ad9a69cad392f442a48acd29e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_5.pdf",
-              "sha256": "667a17ca14bfea9913dae6dad6b2f3ae9b16a13ad9a69cad392f442a48acd29e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第5号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額642,083千円（≒64,208.3万円）に対し7事業の合計7,575万円（主な施策のみ、大部分は未掲載分）。号数は表題の第5号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-5.pdf",
@@ -1471,39 +1366,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第6号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第6号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_6.pdf",
+          "sha256": "756a7edd3bb69dbbff4ae07ca393438dc061b92df329007517cf2a06f6a838b8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_6.pdf",
-              "sha256": "756a7edd3bb69dbbff4ae07ca393438dc061b92df329007517cf2a06f6a838b8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第6号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額256,733千円（≒25,673.3万円）に対し上位5項目のR5分合計4,514万円（主な施策のみ）。福祉会館分は継続費で令和5年度年割額2,130万円・令和6年度年割額1,420万円と表示。継続費の年割額表示あり（増減額の表示ではない点を保持）。号数は表題の第6号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-6.pdf",
@@ -1521,39 +1409,32 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第7号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第7号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_7.pdf",
+          "sha256": "6e15649f513312e55124862ac3a910815873b4af81e6a5af03f4ba29e8cc0553",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_7.pdf",
-              "sha256": "6e15649f513312e55124862ac3a910815873b4af81e6a5af03f4ba29e8cc0553",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第7号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額645,725千円（≒64,572.5万円）に対し単独1事業64,573万円と一致。号数は表題の第7号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-7.pdf",
@@ -1571,39 +1452,32 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第8号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第8号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_8.pdf",
+          "sha256": "ecd395190dce3304b0010638188d2cb2c03633002e9d7a0459df86d70dba5ff8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_8.pdf",
-              "sha256": "ecd395190dce3304b0010638188d2cb2c03633002e9d7a0459df86d70dba5ff8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第8号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額66,255千円（≒6,625.5万円）に対し2事業の合計6,625万円（55万円＋6,570万円）と一致。号数は表題の第8号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-8.pdf",
@@ -1621,39 +1495,32 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第9号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第9号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r59sennketu.pdf",
+          "sha256": "5a9b9e8a8d036ddf2b073f9ec3851d06ef01b08d8ff3fc64d8581bcab5746514",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r59sennketu.pdf",
-              "sha256": "5a9b9e8a8d036ddf2b073f9ec3851d06ef01b08d8ff3fc64d8581bcab5746514",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第9号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額173,250千円（≒17,325.0万円）に対し単独1事業17,325万円と一致。号数は表題の第9号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-9.pdf",
@@ -1671,39 +1538,32 @@
         "document_kind": "supplementary",
         "amendment_number": 10
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第10号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第10号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r510.pdf",
+          "sha256": "0f3dd65268777b2b76566ca332d8b8d123a306ca3ea93d0caa6a4871237d1c85",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r510.pdf",
-              "sha256": "0f3dd65268777b2b76566ca332d8b8d123a306ca3ea93d0caa6a4871237d1c85",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第10号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額▲501,437千円（≒▲50,143.7万円）に対し572万円＋1,038万円＋7,910万円と契約差金等不用額の減額補正▲14億5,271万円（主な施策のみ）。▲付き減額行あり。号数は表題の第10号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-10.pdf",
@@ -1721,39 +1581,32 @@
         "document_kind": "supplementary",
         "amendment_number": 11
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計補正予算（第11号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和5年度一般会計補正予算（第11号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1016983/1018490.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5-11.pdf",
+          "sha256": "c6f9c32b462f568c05d15bf2e12ce6d8d2a9b0a5a776ae3823800c7241c90d89",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5-11.pdf",
-              "sha256": "c6f9c32b462f568c05d15bf2e12ce6d8d2a9b0a5a776ae3823800c7241c90d89",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第11号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額14,874千円（≒1,487.4万円）に対し2事業の合計440万円（240万円＋200万円、主な施策のみ）。号数は表題の第11号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/supplementary-11.pdf",
@@ -1771,39 +1624,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第1号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第1号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-1.pdf",
+          "sha256": "03707d052d0fd17b3384e44e637943aae04a1c7c19078cd945659f1273383b7e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-1.pdf",
-              "sha256": "03707d052d0fd17b3384e44e637943aae04a1c7c19078cd945659f1273383b7e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第1号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額99,373千円（≒9,937.3万円）に対し4事業の合計9,938万円と丸め範囲内で一致。号数は表題の第1号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-1.pdf",
@@ -1821,39 +1667,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第2号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第2号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-2.pdf",
+          "sha256": "2fcb691ae15f01c71b3ebf23cb602b4ff6e25e9466a0b93b6e4b79139b465fdb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-2.pdf",
-              "sha256": "2fcb691ae15f01c71b3ebf23cb602b4ff6e25e9466a0b93b6e4b79139b465fdb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第2号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額823,518千円（≒82,351.8万円）に対し7事業の合計87,023万円は総額を上回る（未掲載の減額等で相殺。各事業値は増額方向の補正額）。列挙合計が総額超過。号数は表題の第2号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-2.pdf",
@@ -1871,39 +1710,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第3号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第3号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-3.pdf",
+          "sha256": "0be161e055ad84c7c511f07947afdbfb7353bd7ac0f136643f8703c8b0b9bebc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-3.pdf",
-              "sha256": "0be161e055ad84c7c511f07947afdbfb7353bd7ac0f136643f8703c8b0b9bebc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第3号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額481,707千円（≒48,170.7万円）に対し7事業の合計6,702万円（主な施策のみ）。号数は表題の第3号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-3.pdf",
@@ -1921,39 +1753,32 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第4号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第4号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-4.pdf",
+          "sha256": "11a432e3a9d7c9c1ac0ac1862f65262bc3acfd76d846c5e7add15e2fc157ab47",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-4.pdf",
-              "sha256": "11a432e3a9d7c9c1ac0ac1862f65262bc3acfd76d846c5e7add15e2fc157ab47",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第4号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額36,853千円（≒3,685.3万円）に対し単独1事業3,685万円と一致。号数は表題の第4号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-4.pdf",
@@ -1971,39 +1796,32 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第5号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第5号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-5.pdf",
+          "sha256": "a5e5e8ee6cc4f5762923fe362785aa30a923ae2551fe6ed96718e4bc6d8965ba",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-5.pdf",
-              "sha256": "a5e5e8ee6cc4f5762923fe362785aa30a923ae2551fe6ed96718e4bc6d8965ba",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第5号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額316,097千円（≒31,609.7万円）に対し5事業の合計14,012万円（主な施策のみ）。号数は表題の第5号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-5.pdf",
@@ -2021,39 +1839,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第6号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第6号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6--6.pdf",
+          "sha256": "9f20fa878964779b56decd54be201b57cca742fab1b045e4fd1760fc1a0e5af0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6--6.pdf",
-              "sha256": "9f20fa878964779b56decd54be201b57cca742fab1b045e4fd1760fc1a0e5af0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第6号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額336,200千円（≒33,620.0万円）に対し単独1事業3億3,620万円と一致。号数は表題の第6号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-6.pdf",
@@ -2071,39 +1882,32 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第7号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第7号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-7-.pdf",
+          "sha256": "c502d6fe9b154d784ffba9365f34a3741e94ea3ced37c5199f551c313119813e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-7-.pdf",
-              "sha256": "c502d6fe9b154d784ffba9365f34a3741e94ea3ced37c5199f551c313119813e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第7号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額333,985千円（≒33,398.5万円）に対し単独1事業3億3,399万円と一致。号数は表題の第7号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-7.pdf",
@@ -2121,39 +1925,32 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第8号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第8号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-8.pdf",
+          "sha256": "d05ece285b64aa53e6bb9bb783f3eba071e1c8085f82422902549d628359129c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-8.pdf",
-              "sha256": "d05ece285b64aa53e6bb9bb783f3eba071e1c8085f82422902549d628359129c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第8号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額▲324,904千円（≒▲32,490.4万円）に対し1億465万円＋104万円＋2,806万円と契約差金等不用額の減額補正▲13億2,324万円（主な施策のみ）。▲付き減額行あり。号数は表題の第8号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-8.pdf",
@@ -2171,39 +1968,32 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計補正予算（第9号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和6年度一般会計補正予算（第9号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1019837/1020023.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-9.pdf",
+          "sha256": "8ebee6c8f32d3f4076d725388166bef15d788d255b6d89fcdb421033b8ba54f7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-9.pdf",
-              "sha256": "8ebee6c8f32d3f4076d725388166bef15d788d255b6d89fcdb421033b8ba54f7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第9号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額56,570千円（≒5,657.0万円）に対し6事業の合計5,648万円と概ね一致（差9万円は丸め＋未掲載分）。号数は表題の第9号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/supplementary-9.pdf",
@@ -2221,39 +2011,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第1号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第1号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-1.pdf",
+          "sha256": "e7f13a716548e827fed9a683f80568f7fe842b84a1f8c9b9d6183685ba571383",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-1.pdf",
-              "sha256": "e7f13a716548e827fed9a683f80568f7fe842b84a1f8c9b9d6183685ba571383",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第1号）の概要PDF（全2頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1-2）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額207,554千円（≒20,755.4万円）に対し上位5項目の合計20,206万円（主な施策のみ、残額は未掲載分）。うち1億4,551万円は11内訳の合計と一致する階層内訳。親子階層あり。号数は表題の第1号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-1.pdf",
@@ -2271,39 +2054,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第2号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第2号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-2.pdf",
+          "sha256": "ebd849be61b093609783e890fe4bde24c2c74a51e6077115e37c85efb70c4667",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-2.pdf",
-              "sha256": "ebd849be61b093609783e890fe4bde24c2c74a51e6077115e37c85efb70c4667",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第2号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額8,353千円（≒835.3万円）に対し2事業の合計835万円（615万円＋220万円）と一致。号数は表題の第2号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-2.pdf",
@@ -2321,39 +2097,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第3号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第3号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-3.pdf",
+          "sha256": "337b8917cac18a86919d97c77178005817df73169053ed703d96431008ae20f0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-3.pdf",
-              "sha256": "337b8917cac18a86919d97c77178005817df73169053ed703d96431008ae20f0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第3号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額502,475千円（≒50,247.5万円）に対し6事業の合計44,104万円（主な施策のみ、残額は未掲載分）。号数は表題の第3号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-3.pdf",
@@ -2371,39 +2140,32 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第4号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第4号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-4.pdf",
+          "sha256": "45abc7db3b8f332c54788c44585377f87ac43051e3824382deb47031117fdecb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-4.pdf",
-              "sha256": "45abc7db3b8f332c54788c44585377f87ac43051e3824382deb47031117fdecb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第4号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額904,562千円（≒90,456.2万円）に対し8事業の合計21,709万円（主な施策のみ、大部分は未掲載分）。号数は表題の第4号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-4.pdf",
@@ -2421,39 +2183,32 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第5号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第5号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-5.pdf",
+          "sha256": "9e5a8380db7813936459ffd2ac27bdb00fa3a4ada6a6051b6e0327f344da2b44",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-5.pdf",
-              "sha256": "9e5a8380db7813936459ffd2ac27bdb00fa3a4ada6a6051b6e0327f344da2b44",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第5号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額947,415千円（≒94,741.5万円）に対し6事業の合計75,968万円（主な施策のみ、残額は未掲載分）。号数は表題の第5号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-5.pdf",
@@ -2471,39 +2226,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第6号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第6号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-6.pdf",
+          "sha256": "a98b90ace4bf38ef884bd6db67e405c544e939058cc038889dead68d8d9f9a30",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-6.pdf",
-              "sha256": "a98b90ace4bf38ef884bd6db67e405c544e939058cc038889dead68d8d9f9a30",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第6号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額559,459千円（≒55,945.9万円）に対し2事業の合計55,946万円（3億2,129万円＋2億3,817万円）と一致。号数は表題の第6号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-6.pdf",
@@ -2521,39 +2269,32 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第7号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第7号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-7.pdf",
+          "sha256": "e816be8914e732fae45754f6cc134b73d05ed7f215b0bc3f1b74eafa94a22c7f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-7.pdf",
-              "sha256": "e816be8914e732fae45754f6cc134b73d05ed7f215b0bc3f1b74eafa94a22c7f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第7号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額37,693千円（≒3,769.3万円）に対し単独1事業3,769万円と一致。号数は表題の第7号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-7.pdf",
@@ -2571,39 +2312,32 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第8号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第8号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-8.pdf",
+          "sha256": "bd51051a57961a0070bcb14fd22bbb964427c68359f53d83c7f7bf954c2937e4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-8.pdf",
-              "sha256": "bd51051a57961a0070bcb14fd22bbb964427c68359f53d83c7f7bf954c2937e4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第8号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額▲431,529千円（≒▲43,152.9万円）に対し増額7事業の合計33,435万円と契約差金等不用額の減額補正▲11億6,810万円（主な施策のみ）。▲付き減額行あり。号数は表題の第8号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-8.pdf",
@@ -2621,39 +2355,32 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計補正予算（第9号）の概要",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
+      "inspected_at": "2026-10-08T08:13:39+00:00",
+      "files": [
         {
-          "id": "gaiyou",
-          "title": "令和7年度一般会計補正予算（第9号）の概要",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/zaisei/1022367/1020642/1020961.html",
-          "inspected_at": "2026-10-08T08:13:39+00:00",
-          "files": [
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-9.pdf",
+          "sha256": "5bd7f873f5801b8f35b331bac2b45d7cb05f680d12142bf89454841a638ef23a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-9.pdf",
-              "sha256": "5bd7f873f5801b8f35b331bac2b45d7cb05f680d12142bf89454841a638ef23a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 1
-                    }
-                  ]
+                  "start": 1,
+                  "end": 1
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第9号）の概要PDF（全1頁・文字PDF）を一般会計歳出の部分出典として選定。選定範囲は「３ 補正事項（主な施策）」の事業名・所管と当年度の補正額（増減額）の対応部分（物理1）。各事業の金額は当年度の補正額であり、補正後の総事業費・予算現額ではない。表示単位は万円で、備考に「補正事項（主な施策）の予算額は１万円未満を四捨五入」と明記。規模・財源内訳（１・２）は千円の総額のみで明細なし。税の記載なし。款項目番号・円単位精度なし。総補正額7,529千円（≒752.9万円）に対し2事業の合計753万円（76万円＋677万円）と一致。号数は表題の第9号と一覧リンク名の対応で確定（一般会計、表題に明示）。特別会計・下水道事業会計の補正予算書は同掲載先になし。補正差額を補正後の予算額・総事業費に読み替えない。合計の一致・不一致は補助的な確認であり金額意味の根拠にしない。",
-      "selected_candidate_id": "gaiyou",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "gaiyou",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/supplementary-9.pdf",
@@ -2673,223 +2400,217 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度重点事務事業 期末評価（重点事務事業進行管理表29事業）",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/1022427/1014822/1021376.html",
+      "inspected_at": "2026-10-23T09:48:59.768894+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度重点事務事業 期末評価（重点事務事業進行管理表29事業）",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/1022427/1014822/1021376.html",
-          "inspected_at": "2026-10-23T09:48:59.768894+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-1_r7kimatu.pdf",
-              "sha256": "85dd93d3dd623c1c7f5887a5f5185a7985008581b0ee239e6745c758a01f06d5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-2_r7kimatu.pdf",
-              "sha256": "68eaed0bf3879549fde4b482659dac4ed5473191bb7eb9c9180109a859d87725",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-3_r7kimatu.pdf",
-              "sha256": "768dde6654f7ba5671d18b037d3738ef1594780a467dcf880a53279f2bad71f9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-4_r7kimatu.pdf",
-              "sha256": "46d571b3015c3cf513a38ae874f01050c346f8fb4268a5df6ae301020149a091",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-1_r7kimatu.pdf",
-              "sha256": "6d6e343c69e1a351e38d71db9f49f9b50de946625049804f14f91c16f01c0531",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-2_r7kimatu.pdf",
-              "sha256": "21a9825df62b90c723dab8847643f694b9285f42e27325de5696a426677c8667",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-3_r7kimatu.pdf",
-              "sha256": "56dae1f8435852f754d7dcac7bf1437c3c858f3a0c9e45dc9c448dedfb4376ea",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-1_r7kimatu.pdf",
-              "sha256": "4bdb63307b25e096c2d68b5a16b2a9de32c17d9f9ad61b75ed8175017a5803ef",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-2_r7kimatu.pdf",
-              "sha256": "e4bacf6a88bcb86473cfa7ec5a9136f4025b15aae009d6d8a749b2e472e842c6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-3_r7kimatu.pdf",
-              "sha256": "5f3555cc776a327a34412a39f6520418337b3bc955e733a78368856e1f7d0c72",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-4_r7kimatu.pdf",
-              "sha256": "9b32389db63eca62cfec691182a6063dc7b83f99caa104800c2062db5ccc9f37",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-1_r7kimatu.pdf",
-              "sha256": "8e38522a27cdb5a64d54aa62c0ce29d4eb9285b83e2ed86737cb19e7f24b9181",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-2_r7kimatu.pdf",
-              "sha256": "3ac73f2b359de4457569603566fa33e7eee0fefbef28052652ab83d3d9fd30d6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-3_r7kimatu.pdf",
-              "sha256": "011a50e5786cd1261bc35d1e814ff1db5d78bdb8f1b1661578818e9c6b59ee20",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-4_r7kimatu.pdf",
-              "sha256": "66abc32e4976af54954f4876e6653a8f09a59fe6a0bb2368607f4c63a6b842cf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/5_r7kimatu.pdf",
-              "sha256": "26632be1c08d49cc58460b3679e833764f7242276431bdbe3dca4f4b95aaabc9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/6_r7kimatu.pdf",
-              "sha256": "2b8f189199ca83deb3d0afadaf34fa253cf0e994a570e35e34f4834bb451c6b2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/7_r7kimatu.pdf",
-              "sha256": "723e7a1e47e82b218aaf3cf9618f04626e8040b7b7c45a54336ac04cdbdc238a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/8_r7kimatu.pdf",
-              "sha256": "2b38aa1c5fcc880da63da43bfd56fe689ad85b46408ba8cf3fed3f63b4d1ce91",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/9_r7kimatu.pdf",
-              "sha256": "5c9b2e142279838a5a8ff14527c85bff6c8381a672ed17a941e8273f8448911c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/10_r7kimatu.pdf",
-              "sha256": "c8fbbe55dd07709acc4ba30b0aaa3e09e542660da71bb08ecb40a5d502a27641",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/11_r7kimatu.pdf",
-              "sha256": "0cd40106a4c4d017480d462d73ba39f17ff235f81d875e5847ca046fed91e367",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/12_r7kimatu.pdf",
-              "sha256": "8ca790997053efcff7f0720b91883ede57ae995b3dcec3e07960aa9826730fd2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/13_r7kimatu.pdf",
-              "sha256": "bd9c5d645425485bebb9f70d910c967bf25ddda8ad92fd9be5928292737b95aa",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/14_r7kimatu.pdf",
-              "sha256": "d95046a465cbe1746b2e923443bcac059f00d8b7b5a45622a0c824bd89cd5680",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/15_r7kimatu.pdf",
-              "sha256": "3403d3346f8e7ffcff6e7caed50aa690b081d917ad96f65e4379f0b2bb37c3ee",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/16_r7kimatu.pdf",
-              "sha256": "a9c5881102a008c6c6c6a68dd9ff1c360aacbca99553f6819391e06f97e40411",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/17_r7kimatu.pdf",
-              "sha256": "de94e3b6ed1bee86a3b36d058ccf48d49563b0e9ee12b3cd9152a21efa549a9d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/18_r7kimatu.pdf",
-              "sha256": "f7529177c81c9e4310fc50c3b6c5106db9305f5adba1bee1db5c1d7f9bcf58e3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-1_r7kimatu.pdf",
+          "sha256": "85dd93d3dd623c1c7f5887a5f5185a7985008581b0ee239e6745c758a01f06d5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-2_r7kimatu.pdf",
+          "sha256": "68eaed0bf3879549fde4b482659dac4ed5473191bb7eb9c9180109a859d87725",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-3_r7kimatu.pdf",
+          "sha256": "768dde6654f7ba5671d18b037d3738ef1594780a467dcf880a53279f2bad71f9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-4_r7kimatu.pdf",
+          "sha256": "46d571b3015c3cf513a38ae874f01050c346f8fb4268a5df6ae301020149a091",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-1_r7kimatu.pdf",
+          "sha256": "6d6e343c69e1a351e38d71db9f49f9b50de946625049804f14f91c16f01c0531",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-2_r7kimatu.pdf",
+          "sha256": "21a9825df62b90c723dab8847643f694b9285f42e27325de5696a426677c8667",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-3_r7kimatu.pdf",
+          "sha256": "56dae1f8435852f754d7dcac7bf1437c3c858f3a0c9e45dc9c448dedfb4376ea",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-1_r7kimatu.pdf",
+          "sha256": "4bdb63307b25e096c2d68b5a16b2a9de32c17d9f9ad61b75ed8175017a5803ef",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-2_r7kimatu.pdf",
+          "sha256": "e4bacf6a88bcb86473cfa7ec5a9136f4025b15aae009d6d8a749b2e472e842c6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-3_r7kimatu.pdf",
+          "sha256": "5f3555cc776a327a34412a39f6520418337b3bc955e733a78368856e1f7d0c72",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-4_r7kimatu.pdf",
+          "sha256": "9b32389db63eca62cfec691182a6063dc7b83f99caa104800c2062db5ccc9f37",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-1_r7kimatu.pdf",
+          "sha256": "8e38522a27cdb5a64d54aa62c0ce29d4eb9285b83e2ed86737cb19e7f24b9181",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-2_r7kimatu.pdf",
+          "sha256": "3ac73f2b359de4457569603566fa33e7eee0fefbef28052652ab83d3d9fd30d6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-3_r7kimatu.pdf",
+          "sha256": "011a50e5786cd1261bc35d1e814ff1db5d78bdb8f1b1661578818e9c6b59ee20",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-4_r7kimatu.pdf",
+          "sha256": "66abc32e4976af54954f4876e6653a8f09a59fe6a0bb2368607f4c63a6b842cf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/5_r7kimatu.pdf",
+          "sha256": "26632be1c08d49cc58460b3679e833764f7242276431bdbe3dca4f4b95aaabc9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/6_r7kimatu.pdf",
+          "sha256": "2b8f189199ca83deb3d0afadaf34fa253cf0e994a570e35e34f4834bb451c6b2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/7_r7kimatu.pdf",
+          "sha256": "723e7a1e47e82b218aaf3cf9618f04626e8040b7b7c45a54336ac04cdbdc238a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/8_r7kimatu.pdf",
+          "sha256": "2b38aa1c5fcc880da63da43bfd56fe689ad85b46408ba8cf3fed3f63b4d1ce91",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/9_r7kimatu.pdf",
+          "sha256": "5c9b2e142279838a5a8ff14527c85bff6c8381a672ed17a941e8273f8448911c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/10_r7kimatu.pdf",
+          "sha256": "c8fbbe55dd07709acc4ba30b0aaa3e09e542660da71bb08ecb40a5d502a27641",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/11_r7kimatu.pdf",
+          "sha256": "0cd40106a4c4d017480d462d73ba39f17ff235f81d875e5847ca046fed91e367",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/12_r7kimatu.pdf",
+          "sha256": "8ca790997053efcff7f0720b91883ede57ae995b3dcec3e07960aa9826730fd2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/13_r7kimatu.pdf",
+          "sha256": "bd9c5d645425485bebb9f70d910c967bf25ddda8ad92fd9be5928292737b95aa",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/14_r7kimatu.pdf",
+          "sha256": "d95046a465cbe1746b2e923443bcac059f00d8b7b5a45622a0c824bd89cd5680",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/15_r7kimatu.pdf",
+          "sha256": "3403d3346f8e7ffcff6e7caed50aa690b081d917ad96f65e4379f0b2bb37c3ee",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/16_r7kimatu.pdf",
+          "sha256": "a9c5881102a008c6c6c6a68dd9ff1c360aacbca99553f6819391e06f97e40411",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/17_r7kimatu.pdf",
+          "sha256": "de94e3b6ed1bee86a3b36d058ccf48d49563b0e9ee12b3cd9152a21efa549a9d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/18_r7kimatu.pdf",
+          "sha256": "f7529177c81c9e4310fc50c3b6c5106db9305f5adba1bee1db5c1d7f9bcf58e3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2025/evaluation-settlement-19.pdf",
@@ -3038,8 +2759,7 @@
           }
         ],
         "archived_at": "2026-10-23T10:03:36.740Z"
-      },
-      "reason": "令和7年度に管理した重点事務事業29事業の期末評価（令和8年3月末、掲載頁の更新日2026-05-28）。全事業ではなく市が選んだ重点事業だけ。事業ごとの重点事務事業進行管理表（1事業1ファイル、29ファイル、計39頁、文字PDF）に、本年度の目標、上半期・下半期の計画と実績、中間評価・期末評価それぞれの達成度（目標以下／目標どおり／目標以上）と取組の成果、事業費の実績（総事業費・一般財源）、今後の方針を載せる。同じ頁の総括表（soukatu_r7kimatu.pdf、3頁）は個別表の目標と達成度を一覧にしたもので、同じ内容が個別表にあるため重複として選ばない。年度は、各表の「年度 令和７年度」の見出しと、「令和７年度に管理を行う重点事務事業について、令和8年3月末における期末評価を公表します」の頁の記載、期末評価欄の事業費の実績で決めた。令和7年度実績を評価する行政評価（https://www.city.musashimurayama.lg.jp/shisei/shisaku/gyouseihyouka/index.html）は令和7年度行政評価（令和6年度実施分）までで未公表のため、事業ごとの目標・実績・評価・今後の方針をそろえて載せるこの資料を選んだ。実物の確認: 29ファイルの pdftotext に「令和７年度」「期末評価」「達成度」「今後」の語があり、pdfinfo の頁数の合計は39。確認日：2026-10-23（UTC）。"
+      }
     },
     {
       "target": {
@@ -3047,27 +2767,21 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度行政評価報告書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/gyouseihyouka/1021943.html",
+      "inspected_at": "2026-10-14T20:20:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度行政評価報告書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/gyouseihyouka/1021943.html",
-          "inspected_at": "2026-10-14T20:20:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/943/r7houkokusho.pdf",
-              "sha256": "6ba31de46bf676ad7153bd50f267b223b708fe1cfda897bd803e7f55893d99ca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/943/r7houkokusho.pdf",
+          "sha256": "6ba31de46bf676ad7153bd50f267b223b708fe1cfda897bd803e7f55893d99ca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2024/evaluation-settlement.pdf",
@@ -3076,8 +2790,7 @@
           }
         ],
         "archived_at": "2026-10-14T16:18:47.810Z"
-      },
-      "reason": "令和6年度に実施した事業を令和7年度に評価した行政評価報告書（270頁、令和8年3月）。内部評価・外部評価の総括、評価結果（今後の方向性）の一覧、事業別の行政評価調書（目的・実績・評価・課題・方向性）を載せる（調書は23頁以降）。文字として読める。部署別の評価調書17冊と同じ内容を1本にまとめた報告書を代表にした。"
+      }
     },
     {
       "target": {
@@ -3085,27 +2798,21 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度行政評価報告書",
+      "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/gyouseihyouka/1020968.html",
+      "inspected_at": "2026-10-15T03:00:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度行政評価報告書",
-          "landing_url": "https://www.city.musashimurayama.lg.jp/shisei/shisaku/gyouseihyouka/1020968.html",
-          "inspected_at": "2026-10-15T03:00:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/968/r6houkokusho_3.pdf",
-              "sha256": "64be6134c134726ef26bef8c8f1e46e2f508de47784eec4324b7b97a82122f96",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/968/r6houkokusho_3.pdf",
+          "sha256": "64be6134c134726ef26bef8c8f1e46e2f508de47784eec4324b7b97a82122f96",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132233/2023/evaluation-settlement.pdf",
@@ -3114,8 +2821,7 @@
           }
         ],
         "archived_at": "2026-10-15T12:54:03.505Z"
-      },
-      "reason": "令和6年度に評価した行政評価報告書（262頁、令和7年3月）。内部評価・外部評価の総括、評価結果（今後の方向性）の一覧、令和5年度に実施した事業の行政評価調書（目的・実績・評価・課題・方向性）を載せる。文字として読める。部署別の評価調書と同じ内容を1本にまとめた報告書を代表にした。"
+      }
     }
   ],
   "minutes_selection": {

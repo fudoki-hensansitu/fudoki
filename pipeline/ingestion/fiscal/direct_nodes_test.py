@@ -35,7 +35,7 @@ class DirectNodeTest(manifest_test.ManifestFixture):
         code.parent.mkdir(parents=True)
         code.write_text(CONVERTER)
         code.with_name('options.schema.json').write_text(json.dumps({'type': 'object'}))
-        for file in self.selection['candidates'][0]['files']:
+        for file in self.selection['files']:
             file.update(format='pdf', pdf_type='scan')
             file['scope'][0]['pages'] = [{'start': 1, 'end': 1}]
         for receipt in self.selection['archive']['files']:
@@ -80,7 +80,7 @@ class DirectNodeTest(manifest_test.ManifestFixture):
         self.assertIsNone(check.call_args.kwargs['recheck'])
         self.assertEqual(outcome['one']['status'], run.MISMATCH)
         self.assertEqual(outcome['one']['counts']['blocked'], 1)
-        for file in self.selection['candidates'][0]['files']:
+        for file in self.selection['files']:
             file['pdf_type'] = 'text'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         with patch.object(coverage_checks, 'check_digit_coverage', wraps=coverage_checks.check_digit_coverage) as check:

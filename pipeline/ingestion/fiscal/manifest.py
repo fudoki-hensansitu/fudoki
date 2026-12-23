@@ -352,15 +352,13 @@ def selection_for(document: dict) -> dict:
     target = document['target']
     ledger = json.loads((PIPELINE / 'source_selection' / f'{target["jurisdiction"]}.json').read_text())
     matches = [item for item in ledger['selections'] if item['target'] == target]
-    if len(matches) != 1 or not matches[0].get('archive'):
+    if len(matches) != 1 or matches[0]['status'] != 'selected' or not matches[0]['archive']:
         raise ValueError('Ingestion requires one selected, archived source target')
     selected = matches[0]
-    if len(selected['candidates']) != 1 or selected['candidates'][0]['id'] != selected['selected_candidate_id']:
-        raise ValueError('Selected source must contain exactly its chosen candidate')
     archive = selected['archive']
-    files = selected['candidates'][0]['files']
-    if archive['bucket'] != BUCKET or archive['candidate_id'] != selected['selected_candidate_id'] or len(files) != len(archive['files']):
-        raise ValueError('Original archive differs from the selected candidate')
+    files = selected['files']
+    if archive['bucket'] != BUCKET or len(files) != len(archive['files']):
+        raise ValueError('Original archive differs from the selected files')
     shas = set()
     keys = set()
     for file, receipt in zip(files, archive['files'], strict=True):
@@ -375,9 +373,8 @@ def selection_for(document: dict) -> dict:
 
 def resolved_inputs(document: dict, conversion: dict, selection: dict | None = None) -> list[dict]:
     selected = selection if selection is not None else selection_for(document)
-    candidate = next(item for item in selected['candidates'] if item['id'] == selected['selected_candidate_id'])
     origins = {file['sha256']: (file, receipt) for file, receipt in
-               zip(candidate['files'], selected['archive']['files'], strict=True)}
+               zip(selected['files'], selected['archive']['files'], strict=True)}
     result = []
     for requested in conversion['inputs']:
         if requested['sha256'] not in origins:

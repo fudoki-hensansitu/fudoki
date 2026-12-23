@@ -9,109 +9,102 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/yosanangaiyo99.html",
+      "inspected_at": "2026-10-07T14:52:21+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/yosanangaiyo99.html",
-          "inspected_at": "2026-10-07T14:52:21+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/43359/8yosansetumeisyo.pdf",
+          "sha256": "66ea451ec498a663e892e0e5991abb418e0779a0112494449d37571200ca2735",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/43359/8yosansetumeisyo.pdf",
-              "sha256": "66ea451ec498a663e892e0e5991abb418e0779a0112494449d37571200ca2735",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 74,
-                      "end": 207
-                    }
-                  ]
-                },
+                  "start": 74,
+                  "end": 207
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 280,
-                      "end": 285
-                    }
-                  ]
-                },
+                  "start": 280,
+                  "end": 285
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 286,
-                      "end": 327
-                    }
-                  ]
-                },
+                  "start": 286,
+                  "end": 327
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 344,
-                      "end": 347
-                    }
-                  ]
-                },
+                  "start": 344,
+                  "end": 347
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 348,
-                      "end": 363
-                    }
-                  ]
-                },
+                  "start": 348,
+                  "end": 363
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 378,
-                      "end": 385
-                    }
-                  ]
-                },
+                  "start": 378,
+                  "end": 385
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 386,
-                      "end": 417
-                    }
-                  ]
+                  "start": 386,
+                  "end": 417
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度（2026年度、最新当初）の歳出明細。同頁の令和8年度予算書（8yosansyo.pdf）は議案形式で款・項までの金額のみ（第1表は文字化けもあり）のため不採用。予算説明書（432頁A4）は各会計歳入歳出予算事項別明細書を収録し、歳出は款・項・目名と本年度予算額・前年度予算額・比較・財源内訳（特定/一般財源）が同一明細行にあり、単位は千円（目の節内訳と説明を伴う節・説明頁を含む）。印字=物理-4。歳出範囲: 一般会計 印字70-203=物理74-207（第1款議会費〜第11款予備費+予備費節説明、物理208=給与費明細書）、国保事業 印字282-323=物理286-327（第1款総務費〜第8款予備費、物理328=給与費明細書）、後期高齢者医療 印字344-359=物理348-363（第1款総務費〜第6款予備費、物理364=給与費明細書）、介護保険事業 印字382-413=物理386-417（第1款総務費〜第8款予備費、物理418=給与費明細書）。物理頁の先頭・末尾を画像で確認済み。本文頁の漢字は文字層が文字化けするためscan扱い（数値は抽出可、名称は画像読みが必要）。全会計は掲載一覧・目次照合で一般/国民健康保険事業/後期高齢者医療/介護保険事業の4会計のみ、企業会計・他特別会計なし。歳入・給与費明細書・債務負担行為調書の範囲は未確認。 2026-11-17 歳入を追加: 予算説明書の各会計の歳入の事項別明細（目次の歳入から歳出の前まで）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2026/initial.pdf",
@@ -128,109 +121,102 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区各会計歳入歳出決算書",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a045/zaisei/kessan/06kessann.html",
+      "inspected_at": "2026-10-07T14:52:21+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区各会計歳入歳出決算書",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a045/zaisei/kessan/06kessann.html",
-          "inspected_at": "2026-10-07T14:52:21+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37855/06-2kessansyo.pdf",
+          "sha256": "1301286b5257b82dc868e6d7cd38038abd9e3182fe1eb4a0ff1ee35bae36e382",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37855/06-2kessansyo.pdf",
-              "sha256": "1301286b5257b82dc868e6d7cd38038abd9e3182fe1eb4a0ff1ee35bae36e382",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 75
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 75
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 76,
-                      "end": 142
-                    }
-                  ]
-                },
+                  "start": 76,
+                  "end": 142
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 146,
-                      "end": 154
-                    }
-                  ]
-                },
+                  "start": 146,
+                  "end": 154
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 155,
-                      "end": 167
-                    }
-                  ]
-                },
+                  "start": 155,
+                  "end": 167
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 171,
-                      "end": 178
-                    }
-                  ]
-                },
+                  "start": 171,
+                  "end": 178
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 179,
-                      "end": 185
-                    }
-                  ]
-                },
+                  "start": 179,
+                  "end": 185
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 189,
-                      "end": 201
-                    }
-                  ]
-                },
+                  "start": 189,
+                  "end": 201
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 202,
-                      "end": 213
-                    }
-                  ]
+                  "start": 202,
+                  "end": 213
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度（2024年度）決算。決算一覧・決算の概要で令和7年度分は未掲載（令和8年9月会議で認定審査中）のため令和6年度が最新公表。同頁の決算説明書（06setsumeisyo.pdf）は事業別の補助資料で、款項目+節+支出済額を持つ決算書だけで要件を満たすため取得せず。決算書は226物理頁・全頁300dpi画像スキャン（文字層なし）で、1物理頁=見開き2印字頁（物理150=印字296-297等、印字=2×物理-4/-3）。歳出決算事項別明細書は科目款・項・目名と予算現額（当初/補正/繰越・流用/計）・節（区分・金額）・支出済額・翌年度繰越額・不用額・備考が同一明細（見開き表）にあり、単位は円。歳出範囲: 一般会計 印字148-281=物理76-142（款1議会費〜款11予備費+歳出合計、直後に国保扉・総括）、国保事業 印字306-331=物理155-167（款1総務費〜款9予備費+歳出合計、物理168=後期扉）、後期高齢者医療 印字354-367=物理179-185（款1総務費〜款6予備費+歳出合計、物理186=介護扉）、介護保険事業 印字400-423=物理202-213（款1総務費〜款8予備費+歳出合計、物理215-=実質収支調書・財産調書）。各会計の歳入/歳出総括表（国保印字284-287等）・実質収支調書・財産調書は歳出明細でないため範囲外。冒頭の各会計歳入歳出決算書（款別、印字10-58）も集計資料で範囲外。全会計は4会計のみで企業会計・他特別会計なし。歳入範囲は未確認。 2026-11-17 歳入を追加: 事項別明細書の各会計の歳入（見開き1物理頁に印字2頁、目次の頁÷2＋2が物理頁）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/settlement.pdf",
@@ -247,109 +233,102 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/7yosansyo/yoannsetu.html",
+      "inspected_at": "2026-10-08T03:55:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/7yosansyo/yoannsetu.html",
-          "inspected_at": "2026-10-08T03:55:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/39324/yosansetsumeisyo.pdf",
+          "sha256": "01da64c4860c0c16b74d85eef53cf6e9dd4a0e2f9399ea42fbd4f0fd148cc7ec",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/39324/yosansetsumeisyo.pdf",
-              "sha256": "01da64c4860c0c16b74d85eef53cf6e9dd4a0e2f9399ea42fbd4f0fd148cc7ec",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 69
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 69
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 70,
-                      "end": 201
-                    }
-                  ]
-                },
+                  "start": 70,
+                  "end": 201
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 272,
-                      "end": 277
-                    }
-                  ]
-                },
+                  "start": 272,
+                  "end": 277
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 278,
-                      "end": 319
-                    }
-                  ]
-                },
+                  "start": 278,
+                  "end": 319
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 336,
-                      "end": 341
-                    }
-                  ]
-                },
+                  "start": 336,
+                  "end": 341
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 342,
-                      "end": 357
-                    }
-                  ]
-                },
+                  "start": 342,
+                  "end": 357
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 372,
-                      "end": 379
-                    }
-                  ]
-                },
+                  "start": 372,
+                  "end": 379
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 380,
-                      "end": 411
-                    }
-                  ]
+                  "start": 380,
+                  "end": 411
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度（2025年度）当初予算の歳出明細。同頁の令和7年度予算書（yosansyo.pdf）は議案形式で款・項までの金額のみのため不採用。予算説明書（426頁A4）は各会計歳入歳出予算事項別明細書を収録し、歳出は款・項・目名と本年度予算額・前年度予算額・比較・財源内訳（特定/一般財源）が同一明細行にあり、単位は千円（令和6年度決算の款総額と桁が一致）。印字=物理-2。歳出範囲: 一般会計 印字68-199=物理70-201、国保事業 印字276-317=物理278-319、後期高齢者医療 印字340-355=物理342-357、介護保険事業 印字378-409=物理380-411（各会計の歳出明細終端は給与費明細書の直前、先頭・末尾を目次と物理頁で確認）。本文頁の漢字は文字層が文字化けするためscan扱い（数値は抽出可、名称は画像読みが必要）。全会計は掲載一覧・目次照合で一般/国民健康保険事業/後期高齢者医療/介護保険事業の4会計のみ、企業会計・他特別会計なし。歳入・給与費明細書・債務負担行為調書の範囲は未確認。 2026-11-17 歳入を追加: 予算説明書の各会計の歳入の事項別明細（目次の歳入から歳出の前まで）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/initial.pdf",
@@ -366,109 +345,102 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/6yosansyo.html",
+      "inspected_at": "2026-10-08T03:55:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/6yosansyo.html",
-          "inspected_at": "2026-10-08T03:55:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/35959/r6_yosan-setumeisyo.pdf",
+          "sha256": "6ff3a5ff2fbc69b9235680d398b40d4743a9b94adf9cacbc56037366bb9395a3",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/35959/r6_yosan-setumeisyo.pdf",
-              "sha256": "6ff3a5ff2fbc69b9235680d398b40d4743a9b94adf9cacbc56037366bb9395a3",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 67
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 67
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 68,
-                      "end": 199
-                    }
-                  ]
-                },
+                  "start": 68,
+                  "end": 199
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 270,
-                      "end": 277
-                    }
-                  ]
-                },
+                  "start": 270,
+                  "end": 277
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 278,
-                      "end": 319
-                    }
-                  ]
-                },
+                  "start": 278,
+                  "end": 319
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 338,
-                      "end": 343
-                    }
-                  ]
-                },
+                  "start": 338,
+                  "end": 343
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 344,
-                      "end": 359
-                    }
-                  ]
-                },
+                  "start": 344,
+                  "end": 359
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 376,
-                      "end": 383
-                    }
-                  ]
-                },
+                  "start": 376,
+                  "end": 383
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 384,
-                      "end": 415
-                    }
-                  ]
+                  "start": 384,
+                  "end": 415
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度（2024年度）当初予算の歳出明細。同頁の令和6年度予算書（r6_yosansyo.pdf）は議案形式で款・項までの金額のみのため不採用。予算説明書（428頁A4）は各会計歳入歳出予算事項別明細書を収録し、歳出は款・項・目名と本年度予算額・前年度予算額・比較・財源内訳（特定/一般財源）が同一明細行にあり、単位は千円。印字=物理-2。歳出範囲: 一般会計 印字66-197=物理68-199、国保事業 印字276-317=物理278-319、後期高齢者医療 印字342-357=物理344-359、介護保険事業 印字382-413=物理384-415（終端は給与費明細書の直前、先頭・末尾を目次と物理頁で確認）。本文頁の漢字は文字層が文字化けするためscan扱い（数値は抽出可、名称は画像読みが必要）。全会計は4会計のみ、企業会計・他特別会計なし。歳入・給与費明細書・債務負担行為調書・特別区債現在高調書の範囲は未確認。 2026-11-17 歳入を追加: 予算説明書の各会計の歳入の事項別明細（目次の歳入から歳出の前まで）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/initial.pdf",
@@ -485,109 +457,102 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/5yosansyo.html",
+      "inspected_at": "2026-10-08T03:55:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区予算説明書（一般会計・国民健康保険事業特別会計・後期高齢者医療特別会計・介護保険事業特別会計）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/yosan/5yosansyo.html",
-          "inspected_at": "2026-10-08T03:55:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/30279/r5_yosan-setumeisyo.pdf",
+          "sha256": "4c9acb0656fecf257da02f5d42210afb610dabc16248e46e852afcbaea4e6970",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/30279/r5_yosan-setumeisyo.pdf",
-              "sha256": "4c9acb0656fecf257da02f5d42210afb610dabc16248e46e852afcbaea4e6970",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 67
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 67
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 68,
-                      "end": 197
-                    }
-                  ]
-                },
+                  "start": 68,
+                  "end": 197
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 260,
-                      "end": 265
-                    }
-                  ]
-                },
+                  "start": 260,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 266,
-                      "end": 307
-                    }
-                  ]
-                },
+                  "start": 266,
+                  "end": 307
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 324,
-                      "end": 329
-                    }
-                  ]
-                },
+                  "start": 324,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 330,
-                      "end": 345
-                    }
-                  ]
-                },
+                  "start": 330,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 362,
-                      "end": 369
-                    }
-                  ]
-                },
+                  "start": 362,
+                  "end": 369
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 370,
-                      "end": 401
-                    }
-                  ]
+                  "start": 370,
+                  "end": 401
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度（2023年度）当初予算の歳出明細。同頁の令和5年度予算書（r5_yosansyo.pdf）は議案形式で款・項までの金額のみのため不採用。予算説明書（414頁A4、先頭に議案第65号頁を含む）は各会計歳入歳出予算事項別明細書を収録し、歳出は款・項・目名と本年度予算額・前年度予算額・比較・財源内訳（特定/一般財源）が同一明細行にあり、単位は千円（令和5年度決算書の款総務費予算現額計16,069,594,000円と本書の款総務費15,995,000千円+補正が桁で一致）。印字=物理-2。歳出範囲: 一般会計 印字66-195=物理68-197、国保事業 印字264-305=物理266-307、後期高齢者医療 印字328-343=物理330-345、介護保険事業 印字368-399=物理370-401（終端は給与費明細書の直前、先頭・末尾を目次と物理頁で確認）。本文頁の漢字は文字層が文字化けするためscan扱い（数値は抽出可、名称は画像読みが必要）。全会計は4会計のみ、企業会計・他特別会計なし。歳入・給与費明細書・債務負担行為調書・特別区債現在高調書の範囲は未確認。 2026-11-17 歳入を追加: 予算説明書の各会計の歳入の事項別明細（目次の歳入から歳出の前まで）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/initial.pdf",
@@ -604,109 +569,102 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区各会計歳入歳出決算書",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a045/zaisei/kessan/05kessann.html",
+      "inspected_at": "2026-10-08T03:55:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区各会計歳入歳出決算書",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a045/zaisei/kessan/05kessann.html",
-          "inspected_at": "2026-10-08T03:55:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/42412/05kessansyo.pdf",
+          "sha256": "b9e1c92f41d99ee16805932c6d2c5ab2ae5ddb601a1e54029674db7082e34916",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/42412/05kessansyo.pdf",
-              "sha256": "b9e1c92f41d99ee16805932c6d2c5ab2ae5ddb601a1e54029674db7082e34916",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 61,
-                      "end": 148
-                    }
-                  ]
-                },
+                  "start": 61,
+                  "end": 148
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 149,
-                      "end": 278
-                    }
-                  ]
-                },
+                  "start": 149,
+                  "end": 278
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 285,
-                      "end": 302
-                    }
-                  ]
-                },
+                  "start": 285,
+                  "end": 302
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 303,
-                      "end": 328
-                    }
-                  ]
-                },
+                  "start": 303,
+                  "end": 328
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 335,
-                      "end": 350
-                    }
-                  ]
-                },
+                  "start": 335,
+                  "end": 350
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 351,
-                      "end": 364
-                    }
-                  ]
-                },
+                  "start": 351,
+                  "end": 364
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 371,
-                      "end": 396
-                    }
-                  ]
-                },
+                  "start": 371,
+                  "end": 396
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 397,
-                      "end": 420
-                    }
-                  ]
+                  "start": 397,
+                  "end": 420
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度（2023年度）決算。同頁の決算説明書（05setsumeisyo.pdf）は事業別の補助資料で、款項目+節+支出済額を持つ決算書だけで要件を満たすため取得せず。決算書は444物理頁・文字PDF（表紙の区章画像のみ、本文は文字層あり）。歳出決算事項別明細書は科目款・項・目名と予算現額（当初/補正/継続費及び繰越額・予備費支出及び流用増減/計）・節（区分・金額）が左頁、支出済額・翌年度繰越額・不用額・備考が右頁の見開き表で同一明細に対応し、単位は円。印字=物理-1。歳出範囲: 一般会計 印字148-277=物理149-278（款1議会費〜款11予備費、物理279-280空白・281-国保扉）、国保事業 印字302-327=物理303-328（款1総務費〜款9予備費、331=後期扉）、後期高齢者医療 印字350-363=物理351-364（款1総務費〜款6予備費、367=介護扉）、介護保険事業 印字396-419=物理397-420（款1総務費〜款8予備費、424=実質収支調書）。冒頭の各会計歳入歳出決算書（款別、印字10-58）・各会計歳入/歳出総括表・実質収支調書・財産調書は歳出明細でないため範囲外。全会計は4会計のみ、企業会計・他特別会計なし。歳入範囲は未確認。 2026-11-17 歳入を追加: 事項別明細書の各会計の歳入（目次の頁＋1が物理頁）を revenue の scope にした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/settlement.pdf",
@@ -723,10 +681,9 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "未公表（決算一覧 zaisei/kessan/index.html（決算の概要・財務諸表とも令和6年度が最新）、2026-10-13確認。令和7年度の決算書・事項別明細書の掲載なし）。【従前の確認】令和7年度（2025年度）決算は、区公式サイトの決算一覧（/a045/zaisei/kessan/ 配下の各年度ページ、2026-10-08確認）で令和6年度までしか掲載がなく、令和7年度分は確認時点で未掲載。直前調査でも令和8年9月会議で認定審査中だった。公開義務の有無や非公開の断定はせず、確認できないことのみ記録する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -735,39 +692,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算書(第1回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202305.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算書(第1回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202305.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/31048/hoseiyosan1.pdf",
+          "sha256": "2a2d1d1363538885166c6044cfcc2b710b3279309fa3644d2052ef262a7bb487",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/31048/hoseiyosan1.pdf",
-              "sha256": "2a2d1d1363538885166c6044cfcc2b710b3279309fa3644d2052ef262a7bb487",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 17
-                    }
-                  ]
+                  "start": 14,
+                  "end": 17
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理14-17（印字12-15）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-1.pdf",
@@ -785,39 +735,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算書(第2回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202306.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算書(第2回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202306.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/31458/hoseiyosan2.pdf",
+          "sha256": "cfd915657c2666f222c87cdc81552045457a0ad033ffaddcd9eb4f56ae5aaeee",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/31458/hoseiyosan2.pdf",
-              "sha256": "cfd915657c2666f222c87cdc81552045457a0ad033ffaddcd9eb4f56ae5aaeee",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 21
-                    }
-                  ]
+                  "start": 14,
+                  "end": 21
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理14-21（印字12-19）、物理22-23=債務負担行為。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-2.pdf",
@@ -835,59 +778,52 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算書（第3回）、国民健康保険事業特別会計補正予算書（第1回）及び介護保険事業特別会計補正予算書（第1回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202309.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算書（第3回）、国民健康保険事業特別会計補正予算書（第1回）及び介護保険事業特別会計補正予算書（第1回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202309.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/32407/hoseiyosan3.pdf",
+          "sha256": "f59fd7f0d3f6aafee9a33d41a82082120f1f53ef58dfcd9f85e96ae191ac6193",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/32407/hoseiyosan3.pdf",
-              "sha256": "f59fd7f0d3f6aafee9a33d41a82082120f1f53ef58dfcd9f85e96ae191ac6193",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
-                },
+                  "start": 34,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 51
-                    }
-                  ]
+                  "start": 46,
+                  "end": 51
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計（第3回）歳出=物理22-23（印字20-21、物理24-25=債務負担行為）、国保事業（第1回）歳出=物理34（印字32）、介護保険事業（第1回）歳出=物理46-51（印字44-49、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-3.pdf",
@@ -905,39 +841,32 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算書（第4回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202311.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算書（第4回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202311.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/32976/hoseiyosan4.pdf",
+          "sha256": "718af1800923f3f447bfc63a36c5966f80c2bdf455571e80cb036ed14ed5cd5d",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/32976/hoseiyosan4.pdf",
-              "sha256": "718af1800923f3f447bfc63a36c5966f80c2bdf455571e80cb036ed14ed5cd5d",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 17
-                    }
-                  ]
+                  "start": 13,
+                  "end": 17
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-17（印字11-15）、物理18-19=債務負担行為。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-4.pdf",
@@ -955,39 +884,32 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算書（第5回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202311.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算書（第5回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202311.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/32976/hoseiyosan5.pdf",
+          "sha256": "e560b28bbf593a7da0ebd8d0683e10f4d3febadff783d713f324aa687cff9a53",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/32976/hoseiyosan5.pdf",
-              "sha256": "e560b28bbf593a7da0ebd8d0683e10f4d3febadff783d713f324aa687cff9a53",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-5.pdf",
@@ -1005,39 +927,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度荒川区一般会計補正予算（第6回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202402.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度荒川区一般会計補正予算（第6回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202402.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/33568/hoseiyosan6.pdf",
+          "sha256": "1192f1c7e66ee9f92581be9d2a4768600aa5decb4ea2bb11ff0708ee027bbed5",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/33568/hoseiyosan6.pdf",
-              "sha256": "1192f1c7e66ee9f92581be9d2a4768600aa5decb4ea2bb11ff0708ee027bbed5",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 25
-                    }
-                  ]
+                  "start": 14,
+                  "end": 25
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理14-25（印字12-23、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/supplementary-6.pdf",
@@ -1055,39 +970,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書(第1回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202405.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書(第1回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202405.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/36803/hoseiyosan1.pdf",
+          "sha256": "986bb08edec76916679e3ff9c69dc1e4ea47989d89591d46519be23f63b3f918",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/36803/hoseiyosan1.pdf",
-              "sha256": "986bb08edec76916679e3ff9c69dc1e4ea47989d89591d46519be23f63b3f918",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-1.pdf",
@@ -1105,59 +1013,52 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書（第2回）、国民健康保険事業特別会計補正予算書（第1回）及び介護保険事業特別会計補正予算書（第1回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202409.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書（第2回）、国民健康保険事業特別会計補正予算書（第1回）及び介護保険事業特別会計補正予算書（第1回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202409.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/38041/hoseiyosan2.pdf",
+          "sha256": "a9b369ed7de80f1184183daeb90fa3616047c901765ce4a738afe630f94ca1f0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/38041/hoseiyosan2.pdf",
-              "sha256": "a9b369ed7de80f1184183daeb90fa3616047c901765ce4a738afe630f94ca1f0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 25
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 39
-                    }
-                  ]
-                },
+                  "start": 36,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 48,
-                      "end": 53
-                    }
-                  ]
+                  "start": 48,
+                  "end": 53
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字・金額は文字層から抽出できるためtext扱い。一般会計（第2回）歳出=物理22-25（印字20-23、物理26-27=債務負担行為）、国保事業（第1回）歳出=物理36-39（印字34-37）、介護保険事業（第1回）歳出=物理48-53（印字46-51、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-2.pdf",
@@ -1175,39 +1076,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書(第3回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202409.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書(第3回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202409.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/38041/hoseiyosan3.pdf",
+          "sha256": "99eaa83b40f4ab32aa238042c31bf340a80d25a8d580e8b9ae540c9d964d19a8",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/38041/hoseiyosan3.pdf",
-              "sha256": "99eaa83b40f4ab32aa238042c31bf340a80d25a8d580e8b9ae540c9d964d19a8",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-3.pdf",
@@ -1225,39 +1119,32 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書(第4回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202411.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書(第4回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202411.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/38785/hoseiyosan4.pdf",
+          "sha256": "7ed8a6e61da6832bb835455f41e3c9710393c3c6e2de5f8beef576601d429dd9",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/38785/hoseiyosan4.pdf",
-              "sha256": "7ed8a6e61da6832bb835455f41e3c9710393c3c6e2de5f8beef576601d429dd9",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 12,
-                      "end": 75
-                    }
-                  ]
+                  "start": 12,
+                  "end": 75
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理12-75（印字10-73、末頁まで歳出明細）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-4.pdf",
@@ -1275,39 +1162,32 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書(第5回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202411.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書(第5回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202411.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/38785/hoseiyosan5.pdf",
+          "sha256": "e4e3d46a6d42e343e13600de536341d16f5576e405ea6ecf61563c89cf3d65de",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/38785/hoseiyosan5.pdf",
-              "sha256": "e4e3d46a6d42e343e13600de536341d16f5576e405ea6ecf61563c89cf3d65de",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 25
-                    }
-                  ]
+                  "start": 13,
+                  "end": 25
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-25（印字11-23、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-5.pdf",
@@ -1325,39 +1205,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区一般会計補正予算書(第6回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202502.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区一般会計補正予算書(第6回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202502.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/39412/hoseiyosan6.pdf",
+          "sha256": "1712cd28602bf078dacaa4e328894c25edb66712f11dcb0ef6b1ed2112505bcf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/39412/hoseiyosan6.pdf",
-              "sha256": "1712cd28602bf078dacaa4e328894c25edb66712f11dcb0ef6b1ed2112505bcf",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 21
-                    }
-                  ]
+                  "start": 13,
+                  "end": 21
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-21（印字11-19）、物理22-23=債務負担行為。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/supplementary-6.pdf",
@@ -1375,39 +1248,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第1回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202504.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第1回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202504.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/40288/hoseiyosanr7-1.pdf",
+          "sha256": "b0336b8d351ed110ac5567faf0d49ba8c32cde00de7f17a05d4e63036e5d7b30",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/40288/hoseiyosanr7-1.pdf",
-              "sha256": "b0336b8d351ed110ac5567faf0d49ba8c32cde00de7f17a05d4e63036e5d7b30",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13）、物理16-17=債務負担行為。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-1.pdf",
@@ -1425,39 +1291,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第2回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202506.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第2回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202506.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41105/hoseiyosanr7-2.pdf",
+          "sha256": "78d5a45ca9340763d4e429a8625cf2de10e466009125dcbdbde3bf1ceaf196f6",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41105/hoseiyosanr7-2.pdf",
-              "sha256": "78d5a45ca9340763d4e429a8625cf2de10e466009125dcbdbde3bf1ceaf196f6",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-2.pdf",
@@ -1475,39 +1334,32 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第3回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202506.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第3回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202506.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41105/hoseiyosanr7-3.pdf",
+          "sha256": "502fff122365b809c5a64890cb3887051f93af1468dbe54a460e8e3eb36b4616",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41105/hoseiyosanr7-3.pdf",
-              "sha256": "502fff122365b809c5a64890cb3887051f93af1468dbe54a460e8e3eb36b4616",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 13,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理13-15（印字11-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-3.pdf",
@@ -1525,59 +1377,52 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第4回)、国民健康保険事業特別会計補正予算書(第1回)及び介護保険事業特別会計補正予算書(第1回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202509.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第4回)、国民健康保険事業特別会計補正予算書(第1回)及び介護保険事業特別会計補正予算書(第1回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202509.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/42099/hoseiyosan4.pdf",
+          "sha256": "e2f9164e6aed841645099331eab1a7ea03404ae31be298f325ff86a795b70df6",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/42099/hoseiyosan4.pdf",
-              "sha256": "e2f9164e6aed841645099331eab1a7ea03404ae31be298f325ff86a795b70df6",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 34
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 49
-                    }
-                  ]
+                  "start": 44,
+                  "end": 49
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計（第4回）歳出=物理22-23（印字20-21）、国保事業（第1回）歳出=物理32-34（印字30-32）、介護保険事業（第1回）歳出=物理44-49（印字42-47、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-4.pdf",
@@ -1595,59 +1440,52 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第5回)、国民健康保険事業特別会計補正予算書(第2回)及び介護保険事業特別会計補正予算書(第2回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202511.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第5回)、国民健康保険事業特別会計補正予算書(第2回)及び介護保険事業特別会計補正予算書(第2回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202511.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/42785/hoseiyosan5.pdf",
+          "sha256": "46324c2041faf1533cc33a8441d4ebc5cbd5ffbd4e49ff05210b8f02c8ebd1cb",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/42785/hoseiyosan5.pdf",
-              "sha256": "46324c2041faf1533cc33a8441d4ebc5cbd5ffbd4e49ff05210b8f02c8ebd1cb",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 83
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 83
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 92,
-                      "end": 93
-                    }
-                  ]
-                },
+                  "start": 92,
+                  "end": 93
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 102,
-                      "end": 103
-                    }
-                  ]
+                  "start": 102,
+                  "end": 103
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計（第5回）歳出=物理22-83（印字20-81、物理84空白、85=国保説明書表紙）、国保事業（第2回）歳出=物理92-93（印字90-91、物理94空白、95=介護説明書表紙）、介護保険事業（第2回）歳出=物理102-103（印字100-101、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-5.pdf",
@@ -1665,39 +1503,32 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書(第6回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202512.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書(第6回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202512.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/43055/hoseiyosan6.pdf",
+          "sha256": "c866c17d479259cb378353028f31b1182f8fc01e656d15ce93479c9f104c2dd4",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/43055/hoseiyosan6.pdf",
-              "sha256": "c866c17d479259cb378353028f31b1182f8fc01e656d15ce93479c9f104c2dd4",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 21
-                    }
-                  ]
+                  "start": 14,
+                  "end": 21
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理14-21（印字12-19、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-6.pdf",
@@ -1715,39 +1546,32 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区一般会計補正予算書（第7回）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202602.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区一般会計補正予算書（第7回）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202602.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/43644/hoseiyosan7.pdf",
+          "sha256": "43851a0951e966e9c434332b8438b5e0624533c4e734eba3945ac67630b7cc01",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/43644/hoseiyosan7.pdf",
-              "sha256": "43851a0951e966e9c434332b8438b5e0624533c4e734eba3945ac67630b7cc01",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 27
-                    }
-                  ]
+                  "start": 16,
+                  "end": 27
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理16-27（印字14-25、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/supplementary-7.pdf",
@@ -1765,39 +1589,32 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度荒川区一般会計補正予算書(第1回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202604.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度荒川区一般会計補正予算書(第1回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202604.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/44502/hoseiyosanr8-1.pdf",
+          "sha256": "c9bf7f1791f8bbff846c5b8940515191b24e2763730182dfd2a3abd7b292db07",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/44502/hoseiyosanr8-1.pdf",
-              "sha256": "c9bf7f1791f8bbff846c5b8940515191b24e2763730182dfd2a3abd7b292db07",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字は文字層が文字化けするためscan扱い。一般会計歳出=物理14-15（印字12-13、末頁）。明細頁は文字化けだが表紙・総則は文字抽出可。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2026/supplementary-1.pdf",
@@ -1815,39 +1632,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度荒川区一般会計補正予算書(第2回)",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202606.html",
+      "inspected_at": "2026-10-08T04:30:00+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度荒川区一般会計補正予算書(第2回)",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a002/zaisei/hoseiyosan/202606.html",
-          "inspected_at": "2026-10-08T04:30:00+00:00",
-          "files": [
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/45193/hoseiyosanr8-2.pdf",
+          "sha256": "7e7a083db8a652d50ca5690b85c0603129b6524a603f872bb3460e1e11e8db4f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/45193/hoseiyosanr8-2.pdf",
-              "sha256": "7e7a083db8a652d50ca5690b85c0603129b6524a603f872bb3460e1e11e8db4f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "補正予算書（議案形式、款・項までの第1表と、款項目・節・説明を持つ補正予算説明書の合冊）。歳出は説明書部の「3 歳出」款項目明細（款・項・目名と補正前の額・補正額・計・補正額の財源内訳（特定/一般財源）が同一明細、単位は千円）で要件を満たす。印字=物理-2。議案部・第1表（款項のみ）・総括・歳入・債務負担行為の頁は範囲外。本文頁の漢字・金額は文字層から抽出できるためtext扱い。一般会計歳出=物理14-15（印字12-13、末頁）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2026/supplementary-2.pdf",
@@ -1867,391 +1677,385 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度荒川区行政評価 事務事業分析シート（令和7年度実績、所管部課別）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r8gyouseihyouka/r8jimujigyou.html",
+      "inspected_at": "2026-10-22T04:00:11+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度荒川区行政評価 事務事業分析シート（令和7年度実績、所管部課別）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r8gyouseihyouka/r8jimujigyou.html",
-          "inspected_at": "2026-10-22T04:00:11+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seisaku-kikaku.pdf",
-              "sha256": "4ca8450631648142012e46415fa996738db4cc1746f4337dbc26d8c2c1ed16b5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/zaisei.pdf",
-              "sha256": "ef2cd50881de7213e76215585379f535c49ec9675604c9142784e4d77a7f64b3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kouohou-cp.pdf",
-              "sha256": "311931b3668199bf5013f0eadd71901f8e7c8c5d041510634a45478ad9a8e87d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/degital.pdf",
-              "sha256": "1dde235c6d0726d42313ecac3bb5982eb47afb0d9c2d5b9061d765fb1c25a06f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/soumu.pdf",
-              "sha256": "bc57970b04a4e84762d95ca4a3568ac858d82eab2fc42318426d6141d1183e47",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/keiri.pdf",
-              "sha256": "02c5c0390450b625474935d241a508b5b198da9fa3b309095909a9b54ce3d44d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syokuin.pdf",
-              "sha256": "5963ebc087659a0d2d4d558caf9b70f4f43087c853aad41f932bf8056c1903cc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/eizen.pdf",
-              "sha256": "5a186afc760b2c183d5875eeaac3ad63be7450aecc679fb8e3fc484584238b7b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kikikanri.pdf",
-              "sha256": "1cb76725c3e30f5941bda808035cf2672ce25f89b692693970fe3769dff59037",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsu-anzen.pdf",
-              "sha256": "0df3e38f05487aaa9110923048fc9286595da0d11741af300b6aac14e05ff33a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/chiiki-tsunagu.pdf",
-              "sha256": "016612dba73e0f761daa47271b98a7d854fedd340d670f64f28c8daa7585b22f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/community-shisetsu.pdf",
-              "sha256": "fffb5adad351118281a4e730a29cc03741d3afe0925adbe74bc313295dc155b7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/koseki.pdf",
-              "sha256": "7411212984512bd576b68242f2fe25e229b8bebddac4986207be870e8486b85d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/zeimu.pdf",
-              "sha256": "78198ebe27f17d8cebeaef8930e3a3fdaf67020d0b9e6ca7a4565c72fafe9ef2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/bunka-kouryu.pdf",
-              "sha256": "b9a96778914a383a2a5c83d903bd81254319e2b2ab80d06367317c1a481b51e9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syougai-gakusyu.pdf",
-              "sha256": "80a48debbe5f5f45572f7412bf90b9ea80781fd89dce66f14319c33075464a00",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sports.pdf",
-              "sha256": "cd9b39ded232618ac6479b9b492a1ad5c46b5222d7d635fd798fee30ec21181c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/yuinomori.pdf",
-              "sha256": "77a020451b6e7dd512384630136b5743a941f75488dff334f437402efdf747ad",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/chiiki-tosyokan.pdf",
-              "sha256": "ed7bd996f544df007e8621f37b3794981378f9c9bed6761f6e249a4122a8fb88",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sangyo-shinkou.pdf",
-              "sha256": "0c0f3a782c6971b9f2f0399e43f9302ceb9859c09bb6974bcd4a83e5b1a1aaca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/keieishien.pdf",
-              "sha256": "547d247e66cc212962d36f9d281b327d25e18fb1a53c7212cb4620f955017af8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kankoushinkou.pdf",
-              "sha256": "2cce3b8c6b02577d685b67e630bdadeb6147fce2713e7cd2ae8d4aeeb85f5682",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/arakawayuuen.pdf",
-              "sha256": "e6ceb9f06381e01db8e0ae04fc45e4df42d71313e1b2cc70b6619a284df211a4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kankyou.pdf",
-              "sha256": "b941190ca7964a623b7f2519371167edec136c461e044be2feb7fdbd4a244395",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seisou-recycle.pdf",
-              "sha256": "2833bd119a0ee37b1ceac51258408244c67c6a97a135a96f390168968fc8757e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/fukushi-suishin.pdf",
-              "sha256": "8ccfce8fbcebcf1b289d1710170e81388b172bfebffeffca0eb19d8b1564e9fb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsu-fukushi.pdf",
-              "sha256": "1af1c04610b7c16ae142e95ba2a837bdaccf9d7ee17b76c515276fe4963a6abf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/koureisya-fukushi.pdf",
-              "sha256": "8d4002f78cd1c0176ce9b43b834c54de8c58fb1eebe89880a0a92fb8f3d71784",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kaigohoken.pdf",
-              "sha256": "688c54763eefe3f9329c87bbaaffe32462ecff9edc13c6cbb21a0c59e4ea7095",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syougaisya-fukushi.pdf",
-              "sha256": "adb557356dc01c1906cb877b2405dddf7c4dd7d87c3ba8b96b867a9a1c01a041",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kokuho-nenkin.pdf",
-              "sha256": "4ba8ccce8bd25a245a218d74bd7647d8c5b06856a3d440ff893438c05a2d1a9d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsueisei.pdf",
-              "sha256": "95014d7f43d9260f21d83843be448e46a91e785888db2e40e446f5f3cfa39988",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kenkou-suishin.pdf",
-              "sha256": "238c6f29e866f2c22a5fd44100cd3b441b273c79864a1a7142769972db91d95b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/hokenyobou.pdf",
-              "sha256": "f37da8c62f368abee3e01974155e0742b97525b01c09ba6bcecc4b396224140d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kosodateshien.pdf",
-              "sha256": "a9f1c09385d05fc62750398b4965ad86b2fa82108b852df90481838140020760",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kodomowakamono.pdf",
-              "sha256": "3d6e2ad80c058760c25811da77d7c97dd18a11538f00d19c311a61f844a56574",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/hoiku.pdf",
-              "sha256": "9319f0eed2750a0c4d96f72449e70d56f5de3d0f413aea9d37e077fb1aef7f6e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kodomokateisougoucenter.pdf",
-              "sha256": "3bd899dcfd069f7822880ecb3c57ec2d2b1274f95f12fc30b3ab6f83e5fc2efa",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/toshikeikaku.pdf",
-              "sha256": "9fd24977363f70a61778fbec9653ea3aba08a0b69a526d3e6b29a5a3a33ae5ca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sumaimachizukuri.pdf",
-              "sha256": "fdcd465529e20cccbc2169d09030d1c8ea4591433a58c4bb929b49f00308f31e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/dobokukannri.pdf",
-              "sha256": "6e27a580f178859a9e730b1708f5baa6737f653b3a4e159298c3a2adbb2b4da1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kibanseibi.pdf",
-              "sha256": "3c7dd77bf5f25e8e8626a669c90e6bcecf80a34f4335d1c2afb4c53d5bdcb7c5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kenchikushidou.pdf",
-              "sha256": "f34322ff115505f16a7d24707764f8feee3096d1a8b0595286b275e72723878b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kaikeikanri.pdf",
-              "sha256": "46c2bbbfaf5358738f2dc9fbb61377b64a35756ef448e86f20d229796aa30c05",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku-soumu.pdf",
-              "sha256": "334d4a784053cdc33e6a3ce0699c1c9e60af41e9175c17f8ed4cb08fe23f8620",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku_shisetsu.pdf",
-              "sha256": "58e7c5d892965db229932476aad0a8a05bce58b876c6c97d717bacb9384a878e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/gakumu.pdf",
-              "sha256": "a9589ef48a6c9470b97d1648cf1f71362a5dd1a549c1d87140292023b812ecc0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/shidoushitsu.pdf",
-              "sha256": "8d73d3600bb7de3f3e6108c08c1ac29051cd6c1b66fa44d2ba819219839a80d7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/toukohoukago.pdf",
-              "sha256": "2caf573b829cd43953ed9777e9804475ea574619931567a3bfb8e72959a74a6f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku-center.pdf",
-              "sha256": "ad74631e4bd9c792a5fa686fd6d28d3060cb1e27471d6289679b18e78c46877b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/senkyo.pdf",
-              "sha256": "1685e3c486e86d3e5cb2cb40a2b93301874763c81b899f2ba1d691339d526188",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kansa.pdf",
-              "sha256": "27e3aede8a2e8feb4df542abba377df761c570178a91d2e9df41f4e2d465dc06",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/gikai.pdf",
-              "sha256": "70f2a1491d5de8c6d1230571a854e07c70c5728db61d652161f803a2d391a4d4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seisaku-kikaku.pdf",
+          "sha256": "4ca8450631648142012e46415fa996738db4cc1746f4337dbc26d8c2c1ed16b5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/zaisei.pdf",
+          "sha256": "ef2cd50881de7213e76215585379f535c49ec9675604c9142784e4d77a7f64b3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kouohou-cp.pdf",
+          "sha256": "311931b3668199bf5013f0eadd71901f8e7c8c5d041510634a45478ad9a8e87d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/degital.pdf",
+          "sha256": "1dde235c6d0726d42313ecac3bb5982eb47afb0d9c2d5b9061d765fb1c25a06f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/soumu.pdf",
+          "sha256": "bc57970b04a4e84762d95ca4a3568ac858d82eab2fc42318426d6141d1183e47",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/keiri.pdf",
+          "sha256": "02c5c0390450b625474935d241a508b5b198da9fa3b309095909a9b54ce3d44d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syokuin.pdf",
+          "sha256": "5963ebc087659a0d2d4d558caf9b70f4f43087c853aad41f932bf8056c1903cc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/eizen.pdf",
+          "sha256": "5a186afc760b2c183d5875eeaac3ad63be7450aecc679fb8e3fc484584238b7b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kikikanri.pdf",
+          "sha256": "1cb76725c3e30f5941bda808035cf2672ce25f89b692693970fe3769dff59037",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsu-anzen.pdf",
+          "sha256": "0df3e38f05487aaa9110923048fc9286595da0d11741af300b6aac14e05ff33a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/chiiki-tsunagu.pdf",
+          "sha256": "016612dba73e0f761daa47271b98a7d854fedd340d670f64f28c8daa7585b22f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/community-shisetsu.pdf",
+          "sha256": "fffb5adad351118281a4e730a29cc03741d3afe0925adbe74bc313295dc155b7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/koseki.pdf",
+          "sha256": "7411212984512bd576b68242f2fe25e229b8bebddac4986207be870e8486b85d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/zeimu.pdf",
+          "sha256": "78198ebe27f17d8cebeaef8930e3a3fdaf67020d0b9e6ca7a4565c72fafe9ef2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/bunka-kouryu.pdf",
+          "sha256": "b9a96778914a383a2a5c83d903bd81254319e2b2ab80d06367317c1a481b51e9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syougai-gakusyu.pdf",
+          "sha256": "80a48debbe5f5f45572f7412bf90b9ea80781fd89dce66f14319c33075464a00",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sports.pdf",
+          "sha256": "cd9b39ded232618ac6479b9b492a1ad5c46b5222d7d635fd798fee30ec21181c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/yuinomori.pdf",
+          "sha256": "77a020451b6e7dd512384630136b5743a941f75488dff334f437402efdf747ad",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/chiiki-tosyokan.pdf",
+          "sha256": "ed7bd996f544df007e8621f37b3794981378f9c9bed6761f6e249a4122a8fb88",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sangyo-shinkou.pdf",
+          "sha256": "0c0f3a782c6971b9f2f0399e43f9302ceb9859c09bb6974bcd4a83e5b1a1aaca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/keieishien.pdf",
+          "sha256": "547d247e66cc212962d36f9d281b327d25e18fb1a53c7212cb4620f955017af8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kankoushinkou.pdf",
+          "sha256": "2cce3b8c6b02577d685b67e630bdadeb6147fce2713e7cd2ae8d4aeeb85f5682",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/arakawayuuen.pdf",
+          "sha256": "e6ceb9f06381e01db8e0ae04fc45e4df42d71313e1b2cc70b6619a284df211a4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kankyou.pdf",
+          "sha256": "b941190ca7964a623b7f2519371167edec136c461e044be2feb7fdbd4a244395",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seisou-recycle.pdf",
+          "sha256": "2833bd119a0ee37b1ceac51258408244c67c6a97a135a96f390168968fc8757e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/fukushi-suishin.pdf",
+          "sha256": "8ccfce8fbcebcf1b289d1710170e81388b172bfebffeffca0eb19d8b1564e9fb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsu-fukushi.pdf",
+          "sha256": "1af1c04610b7c16ae142e95ba2a837bdaccf9d7ee17b76c515276fe4963a6abf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/koureisya-fukushi.pdf",
+          "sha256": "8d4002f78cd1c0176ce9b43b834c54de8c58fb1eebe89880a0a92fb8f3d71784",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kaigohoken.pdf",
+          "sha256": "688c54763eefe3f9329c87bbaaffe32462ecff9edc13c6cbb21a0c59e4ea7095",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/syougaisya-fukushi.pdf",
+          "sha256": "adb557356dc01c1906cb877b2405dddf7c4dd7d87c3ba8b96b867a9a1c01a041",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kokuho-nenkin.pdf",
+          "sha256": "4ba8ccce8bd25a245a218d74bd7647d8c5b06856a3d440ff893438c05a2d1a9d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/seikatsueisei.pdf",
+          "sha256": "95014d7f43d9260f21d83843be448e46a91e785888db2e40e446f5f3cfa39988",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kenkou-suishin.pdf",
+          "sha256": "238c6f29e866f2c22a5fd44100cd3b441b273c79864a1a7142769972db91d95b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/hokenyobou.pdf",
+          "sha256": "f37da8c62f368abee3e01974155e0742b97525b01c09ba6bcecc4b396224140d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kosodateshien.pdf",
+          "sha256": "a9f1c09385d05fc62750398b4965ad86b2fa82108b852df90481838140020760",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kodomowakamono.pdf",
+          "sha256": "3d6e2ad80c058760c25811da77d7c97dd18a11538f00d19c311a61f844a56574",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/hoiku.pdf",
+          "sha256": "9319f0eed2750a0c4d96f72449e70d56f5de3d0f413aea9d37e077fb1aef7f6e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kodomokateisougoucenter.pdf",
+          "sha256": "3bd899dcfd069f7822880ecb3c57ec2d2b1274f95f12fc30b3ab6f83e5fc2efa",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/toshikeikaku.pdf",
+          "sha256": "9fd24977363f70a61778fbec9653ea3aba08a0b69a526d3e6b29a5a3a33ae5ca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sumaimachizukuri.pdf",
+          "sha256": "fdcd465529e20cccbc2169d09030d1c8ea4591433a58c4bb929b49f00308f31e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/dobokukannri.pdf",
+          "sha256": "6e27a580f178859a9e730b1708f5baa6737f653b3a4e159298c3a2adbb2b4da1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kibanseibi.pdf",
+          "sha256": "3c7dd77bf5f25e8e8626a669c90e6bcecf80a34f4335d1c2afb4c53d5bdcb7c5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kenchikushidou.pdf",
+          "sha256": "f34322ff115505f16a7d24707764f8feee3096d1a8b0595286b275e72723878b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kaikeikanri.pdf",
+          "sha256": "46c2bbbfaf5358738f2dc9fbb61377b64a35756ef448e86f20d229796aa30c05",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku-soumu.pdf",
+          "sha256": "334d4a784053cdc33e6a3ce0699c1c9e60af41e9175c17f8ed4cb08fe23f8620",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku_shisetsu.pdf",
+          "sha256": "58e7c5d892965db229932476aad0a8a05bce58b876c6c97d717bacb9384a878e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/gakumu.pdf",
+          "sha256": "a9589ef48a6c9470b97d1648cf1f71362a5dd1a549c1d87140292023b812ecc0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/shidoushitsu.pdf",
+          "sha256": "8d73d3600bb7de3f3e6108c08c1ac29051cd6c1b66fa44d2ba819219839a80d7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/toukohoukago.pdf",
+          "sha256": "2caf573b829cd43953ed9777e9804475ea574619931567a3bfb8e72959a74a6f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kyouiku-center.pdf",
+          "sha256": "ad74631e4bd9c792a5fa686fd6d28d3060cb1e27471d6289679b18e78c46877b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/senkyo.pdf",
+          "sha256": "1685e3c486e86d3e5cb2cb40a2b93301874763c81b899f2ba1d691339d526188",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/kansa.pdf",
+          "sha256": "27e3aede8a2e8feb4df542abba377df761c570178a91d2e9df41f4e2d465dc06",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/gikai.pdf",
+          "sha256": "70f2a1491d5de8c6d1230571a854e07c70c5728db61d652161f803a2d391a4d4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2025/evaluation-settlement-21.pdf",
@@ -2520,8 +2324,7 @@
           }
         ],
         "archived_at": "2026-10-22T04:31:59.768Z"
-      },
-      "reason": "令和7年度に実施した事務事業を令和8年度に評価した事務事業分析シート53冊。各シートの表題は「事務事業分析シート（令和8年度）」で、事務事業ごとに目的・対象・内容、指標の推移（目標値・実績値）、予算・決算額の推移、実績の推移、評価・課題・今後の方向性を載せる（zaisei・kankyou・gikaiの先頭頁を文字抽出で確認）。文字として読めるためpdf_type=text。掲載頁「令和8年度事務事業分析シート《所管部課別》」（ページID 46170）の所管部課別53課のシートを全て選定。組織再編で部課名・ファイル名は令和7年度版から変更。部の目次16ファイルは評価結果ではないため不採用。"
+      }
     },
     {
       "target": {
@@ -2529,391 +2332,385 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度荒川区行政評価 事務事業分析シート（令和6年度実績、所管部課別）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r7gyouseihyouka/r7jimujigyou.html",
+      "inspected_at": "2026-10-14T20:35:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度荒川区行政評価 事務事業分析シート（令和6年度実績、所管部課別）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r7gyouseihyouka/r7jimujigyou.html",
-          "inspected_at": "2026-10-14T20:35:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/soumukikakuka.pdf",
-              "sha256": "af7c6471636815f08ebaba046c25c6b7fc855696888a1e4b1339ee21ddc2440f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zaiseika.pdf",
-              "sha256": "37e5f520175b871508c4fc4441e93ea19fe00f2d8bfa1fc0df19d28d0bb0c155",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hisyoka.pdf",
-              "sha256": "5a5ed0006b5df11b630286d4000a4505ea883e81222edd7b55c4f24797d39eed",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kouhouka.pdf",
-              "sha256": "d5539b05924803e9c1023721a8307fc1c9f56bb110abe5f0ca1d555f7711d689",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/keirika.pdf",
-              "sha256": "e27344b87d441dd1f9d3da2fc108a88e453649e7144851efd9fe4154dd583a08",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/shokuinka.pdf",
-              "sha256": "15802f03a09eb3371c6eb65c38f47d1b8382d907e0e0efb1690b4e0246345be1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/eizenka.pdf",
-              "sha256": "b3d19899227f8bb1d252792f74298685089b40b7f1c759ae15f10f87d5a67149",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/digitalsuishin.pdf",
-              "sha256": "cdbbffafa1bec0b7951d504e09588e293575076a9595ff1d3f6f44d223b0b848",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kuminka.pdf",
-              "sha256": "818628a5eb1cdb879a311290ad0b0cb28b39c562622a701c2d658b85815f7fd1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kuminsisetuka.pdf",
-              "sha256": "e745a28af3a4d63bc27760b1ed05efd0131857a4a9be82d21135188e43b198ff",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kosekijuminka.pdf",
-              "sha256": "1d90cf7a52612c69f780e3a439a81103ff54eecd904cd37028733fb35bb6a0cb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zeimuka.pdf",
-              "sha256": "8cd0d4a9e98578c734a3931c02190d09bf8366cb16f2e0f02e18280c72876a8f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/bousaika.pdf",
-              "sha256": "28d3088f4fef5af50bb32577a723d7951db7f28a300e22ed86dd18bb2b59bded",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatuanzenka.pdf",
-              "sha256": "351b8478a0e8213638c42b9549c2ed9ed9215d56b555a0c99fdbed714f2442a3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/bunkakouryuu.pdf",
-              "sha256": "0d4e9c5eeb8f7b840dc0ab9fc0493600546b04f4c30a81649799b44c19210496",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/syougaigakusyuu.pdf",
-              "sha256": "739318787a92f9446d55f0abae9c981afc675d3c797daee9b986e262fcb14a39",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sportsshinkou.pdf",
-              "sha256": "81aeb17ce791223552ae3eb2987aae89c2a788156e58ea2b6680f636ba3300b1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/yuinomori.pdf",
-              "sha256": "0bd06a792f3160a616934eab8ca21c5bbf1089a90afc879e7b4f8d8cdd9f98f4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/chiikitosyokan.pdf",
-              "sha256": "d74c91a5fed43dc6982de23dd1f7fddb52d0c8bb63494b5d5cfd3698e3b223eb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sangyoushinkou.pdf",
-              "sha256": "27f0f073555ced99909656b5053c8258f0f3c3f7668da87480eee0230fe5985e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/keieishien.pdf",
-              "sha256": "95d5844abe48b25cc72d23c136b1610e475758a4b9d51f817901c0f0b5f8f3c0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/syuuroushien.pdf",
-              "sha256": "0623db89c01047c9389171a06a56bcf73e282cb28b3fe59dca1ac090bbf0a59e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kankoushinkou.pdf",
-              "sha256": "8807ed46cdd2fe77ff25a641744952d4d037335e6d753b6007c3f2973a51aa0f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kankyou.pdf",
-              "sha256": "2659220fc3d34da8a3bce04a37e6c2666d7823331b1e43f08b8412fd5e8895eb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seisourecycle.pdf",
-              "sha256": "399792353e19dbcf4264a710e8c719884da63cdefe5eefe9d865ed4f865af1eb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/fukushisuishin.pdf",
-              "sha256": "6db16dcaebb1f9cb16cb959cf1dd932bc34b4494fb8f690d7247d53c57880e82",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatsufukushi.pdf",
-              "sha256": "ea15b06ca45f17d26e583adf3195a534bb7a76242f77487ee80bcf9b55b03932",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kourerisyafukushi.pdf",
-              "sha256": "030c9d36f11fda81e6e2bdbbbe2678c328a410fa204214806bb17d5b78983fd2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kaigohoken.pdf",
-              "sha256": "132785b72ac37fe49c92423586d737f5c0d9a2a570bb3f8b5ec6e7d5b4c31c12",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/rev1_syougaisyafukushi.pdf",
-              "sha256": "0b5174e3cc6235c6b3ca982beb564512e5ce3088b531cb47ab15394d2682eaf0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kokuhonenkin.pdf",
-              "sha256": "a0b5d03f693e9fbe77a13519ccc13a19a67ecc6177a8886a7a77d92b023ee50e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatueiseika.pdf",
-              "sha256": "f34f57355b2321168c1725a0fdfd85b50c33ecad7b729e5bacf588d69c310094",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kenkousuisin.pdf",
-              "sha256": "ffe27df200da0a6b98d857f5bab2faa2960ab022d5ba89efa74be8a7b238013e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hokenyoboka.pdf",
-              "sha256": "b73c453bdb715d83bb10da5a2770d879fc91c999eff4c1ca89baf2aafce1846c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kosodatesienka.pdf",
-              "sha256": "45827737d7677da6806202b8eb0b4225ed860381cef8dc65bc9a1b718dad5908",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zidouseisyonen.pdf",
-              "sha256": "044ebbd98795642238c5ea607713e82ebd81ac0276e4454149adc8eaf0f4865a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hoikuka.pdf",
-              "sha256": "ce273e4982bb14eb89ea2bff4f6a3c9dabcbe2838f907d01adc4f350fb683388",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/arakawayuuen.pdf",
-              "sha256": "155d982e04334a1ec85c75b3070093a9d0d89c568983ecc09df93f34176cafb2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kodomokateisougo.pdf",
-              "sha256": "0fa8b862722d63ebac90f9716d19841bb0d58be7a0f0caef9dec55e99d607c48",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/toshikeikakuka.pdf",
-              "sha256": "c0feaa099d6e5f44fad197d2007e635dc58fcaf80aa5937343c8a68ced9c7611",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sumaimatidukuri.pdf",
-              "sha256": "7367e275e0cd22da453c1823adefcfe9aae9478273ca61fbb4437f860912af1f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/dobokukanri.pdf",
-              "sha256": "752ed63c817a9257db15ee1b2a44d3addae642a08640ad50e2ddf7bfab111b11",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kibanseibika.pdf",
-              "sha256": "a05f2970a10eb13ac63217dc3ffef7664780a64f145fbea468260950dac20dea",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kentikusidou.pdf",
-              "sha256": "79cf4c8a74837588e6675daaa1c7267eff106cfb202f69fe22f3f07faccf22dc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kaikei.pdf",
-              "sha256": "7ba2f8518021c325ad4d9278505f97937f004567ec681c2c7b438df971841dae",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyoikusoumuka.pdf",
-              "sha256": "4601605f1148101fcbeb3353b21d5d8edae690950b07b68c1fbcfe1ba363baf4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyouikushisetu.pdf",
-              "sha256": "0f70610e344b3a169555f8a159fd2dcb51764289b64c8e2288eb1c93c5f3848d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/gakumuka.pdf",
-              "sha256": "7d41e490fd5581998fd605ce3f131423de75d5ddee5309490ff3a318232af2a3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sidousitsu.pdf",
-              "sha256": "99d2f835fbf8a6998ff6898e72c6e915544401381397b6f44d09392e34d558b7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyoikusenta.pdf",
-              "sha256": "8815ef2985d1e09538d4d73fabf6b3d7e42601dbe3d65e7681b3265aa99c9903",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/senkyo.pdf",
-              "sha256": "b83a2ffee66e525ff5f53ad7206d8fd93f57dbfcdf4e51e35f7ad02d68482756",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kansa.pdf",
-              "sha256": "2d73a8bf639013e4183d099b5452467bb2527f140d721d31cca35083ca36d779",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/gikai.pdf",
-              "sha256": "91e0200a414887975ccf7cce890b9ef0ce09fdbfb042436d65c9841b4d056442",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/soumukikakuka.pdf",
+          "sha256": "af7c6471636815f08ebaba046c25c6b7fc855696888a1e4b1339ee21ddc2440f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zaiseika.pdf",
+          "sha256": "37e5f520175b871508c4fc4441e93ea19fe00f2d8bfa1fc0df19d28d0bb0c155",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hisyoka.pdf",
+          "sha256": "5a5ed0006b5df11b630286d4000a4505ea883e81222edd7b55c4f24797d39eed",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kouhouka.pdf",
+          "sha256": "d5539b05924803e9c1023721a8307fc1c9f56bb110abe5f0ca1d555f7711d689",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/keirika.pdf",
+          "sha256": "e27344b87d441dd1f9d3da2fc108a88e453649e7144851efd9fe4154dd583a08",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/shokuinka.pdf",
+          "sha256": "15802f03a09eb3371c6eb65c38f47d1b8382d907e0e0efb1690b4e0246345be1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/eizenka.pdf",
+          "sha256": "b3d19899227f8bb1d252792f74298685089b40b7f1c759ae15f10f87d5a67149",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/digitalsuishin.pdf",
+          "sha256": "cdbbffafa1bec0b7951d504e09588e293575076a9595ff1d3f6f44d223b0b848",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kuminka.pdf",
+          "sha256": "818628a5eb1cdb879a311290ad0b0cb28b39c562622a701c2d658b85815f7fd1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kuminsisetuka.pdf",
+          "sha256": "e745a28af3a4d63bc27760b1ed05efd0131857a4a9be82d21135188e43b198ff",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kosekijuminka.pdf",
+          "sha256": "1d90cf7a52612c69f780e3a439a81103ff54eecd904cd37028733fb35bb6a0cb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zeimuka.pdf",
+          "sha256": "8cd0d4a9e98578c734a3931c02190d09bf8366cb16f2e0f02e18280c72876a8f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/bousaika.pdf",
+          "sha256": "28d3088f4fef5af50bb32577a723d7951db7f28a300e22ed86dd18bb2b59bded",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatuanzenka.pdf",
+          "sha256": "351b8478a0e8213638c42b9549c2ed9ed9215d56b555a0c99fdbed714f2442a3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/bunkakouryuu.pdf",
+          "sha256": "0d4e9c5eeb8f7b840dc0ab9fc0493600546b04f4c30a81649799b44c19210496",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/syougaigakusyuu.pdf",
+          "sha256": "739318787a92f9446d55f0abae9c981afc675d3c797daee9b986e262fcb14a39",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sportsshinkou.pdf",
+          "sha256": "81aeb17ce791223552ae3eb2987aae89c2a788156e58ea2b6680f636ba3300b1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/yuinomori.pdf",
+          "sha256": "0bd06a792f3160a616934eab8ca21c5bbf1089a90afc879e7b4f8d8cdd9f98f4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/chiikitosyokan.pdf",
+          "sha256": "d74c91a5fed43dc6982de23dd1f7fddb52d0c8bb63494b5d5cfd3698e3b223eb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sangyoushinkou.pdf",
+          "sha256": "27f0f073555ced99909656b5053c8258f0f3c3f7668da87480eee0230fe5985e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/keieishien.pdf",
+          "sha256": "95d5844abe48b25cc72d23c136b1610e475758a4b9d51f817901c0f0b5f8f3c0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/syuuroushien.pdf",
+          "sha256": "0623db89c01047c9389171a06a56bcf73e282cb28b3fe59dca1ac090bbf0a59e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kankoushinkou.pdf",
+          "sha256": "8807ed46cdd2fe77ff25a641744952d4d037335e6d753b6007c3f2973a51aa0f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kankyou.pdf",
+          "sha256": "2659220fc3d34da8a3bce04a37e6c2666d7823331b1e43f08b8412fd5e8895eb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seisourecycle.pdf",
+          "sha256": "399792353e19dbcf4264a710e8c719884da63cdefe5eefe9d865ed4f865af1eb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/fukushisuishin.pdf",
+          "sha256": "6db16dcaebb1f9cb16cb959cf1dd932bc34b4494fb8f690d7247d53c57880e82",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatsufukushi.pdf",
+          "sha256": "ea15b06ca45f17d26e583adf3195a534bb7a76242f77487ee80bcf9b55b03932",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kourerisyafukushi.pdf",
+          "sha256": "030c9d36f11fda81e6e2bdbbbe2678c328a410fa204214806bb17d5b78983fd2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kaigohoken.pdf",
+          "sha256": "132785b72ac37fe49c92423586d737f5c0d9a2a570bb3f8b5ec6e7d5b4c31c12",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/rev1_syougaisyafukushi.pdf",
+          "sha256": "0b5174e3cc6235c6b3ca982beb564512e5ce3088b531cb47ab15394d2682eaf0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kokuhonenkin.pdf",
+          "sha256": "a0b5d03f693e9fbe77a13519ccc13a19a67ecc6177a8886a7a77d92b023ee50e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/seikatueiseika.pdf",
+          "sha256": "f34f57355b2321168c1725a0fdfd85b50c33ecad7b729e5bacf588d69c310094",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kenkousuisin.pdf",
+          "sha256": "ffe27df200da0a6b98d857f5bab2faa2960ab022d5ba89efa74be8a7b238013e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hokenyoboka.pdf",
+          "sha256": "b73c453bdb715d83bb10da5a2770d879fc91c999eff4c1ca89baf2aafce1846c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kosodatesienka.pdf",
+          "sha256": "45827737d7677da6806202b8eb0b4225ed860381cef8dc65bc9a1b718dad5908",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/zidouseisyonen.pdf",
+          "sha256": "044ebbd98795642238c5ea607713e82ebd81ac0276e4454149adc8eaf0f4865a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/hoikuka.pdf",
+          "sha256": "ce273e4982bb14eb89ea2bff4f6a3c9dabcbe2838f907d01adc4f350fb683388",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/arakawayuuen.pdf",
+          "sha256": "155d982e04334a1ec85c75b3070093a9d0d89c568983ecc09df93f34176cafb2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kodomokateisougo.pdf",
+          "sha256": "0fa8b862722d63ebac90f9716d19841bb0d58be7a0f0caef9dec55e99d607c48",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/toshikeikakuka.pdf",
+          "sha256": "c0feaa099d6e5f44fad197d2007e635dc58fcaf80aa5937343c8a68ced9c7611",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sumaimatidukuri.pdf",
+          "sha256": "7367e275e0cd22da453c1823adefcfe9aae9478273ca61fbb4437f860912af1f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/dobokukanri.pdf",
+          "sha256": "752ed63c817a9257db15ee1b2a44d3addae642a08640ad50e2ddf7bfab111b11",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kibanseibika.pdf",
+          "sha256": "a05f2970a10eb13ac63217dc3ffef7664780a64f145fbea468260950dac20dea",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kentikusidou.pdf",
+          "sha256": "79cf4c8a74837588e6675daaa1c7267eff106cfb202f69fe22f3f07faccf22dc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kaikei.pdf",
+          "sha256": "7ba2f8518021c325ad4d9278505f97937f004567ec681c2c7b438df971841dae",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyoikusoumuka.pdf",
+          "sha256": "4601605f1148101fcbeb3353b21d5d8edae690950b07b68c1fbcfe1ba363baf4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyouikushisetu.pdf",
+          "sha256": "0f70610e344b3a169555f8a159fd2dcb51764289b64c8e2288eb1c93c5f3848d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/gakumuka.pdf",
+          "sha256": "7d41e490fd5581998fd605ce3f131423de75d5ddee5309490ff3a318232af2a3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/sidousitsu.pdf",
+          "sha256": "99d2f835fbf8a6998ff6898e72c6e915544401381397b6f44d09392e34d558b7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kyoikusenta.pdf",
+          "sha256": "8815ef2985d1e09538d4d73fabf6b3d7e42601dbe3d65e7681b3265aa99c9903",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/senkyo.pdf",
+          "sha256": "b83a2ffee66e525ff5f53ad7206d8fd93f57dbfcdf4e51e35f7ad02d68482756",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/kansa.pdf",
+          "sha256": "2d73a8bf639013e4183d099b5452467bb2527f140d721d31cca35083ca36d779",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/41906/gikai.pdf",
+          "sha256": "91e0200a414887975ccf7cce890b9ef0ce09fdbfb042436d65c9841b4d056442",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2024/evaluation-settlement-40.pdf",
@@ -3182,8 +2979,7 @@
           }
         ],
         "archived_at": "2026-10-14T16:14:18.228Z"
-      },
-      "reason": "令和6年度に実施した事務事業を令和7年度に評価した事務事業分析シート53冊（計1738頁）。事務事業ごとに目的・対象・内容、指標の推移（目標値・実績値）、予算・決算額の推移（R元〜7年度）、実績の推移、評価・課題・今後の方向性を載せる。文字として読める。同じ評価の政策・施策・施設分析シートは施策・施設単位のため、事業単位の事務事業分析シートを代表にした。"
+      }
     },
     {
       "target": {
@@ -3191,391 +2987,385 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度荒川区行政評価 事務事業分析シート（令和5年度実績、所管部課別）",
+      "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r6gyouseihyouka/r6jimujigyo.html",
+      "inspected_at": "2026-10-22T03:44:25+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度荒川区行政評価 事務事業分析シート（令和5年度実績、所管部課別）",
-          "landing_url": "https://www.city.arakawa.tokyo.jp/a001/gyouseihyouka/r6gyouseihyouka/r6jimujigyo.html",
-          "inspected_at": "2026-10-22T03:44:25+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zeimuka.pdf",
-              "sha256": "2cf3cf223dad15cb7feb7eed6b4d0699570b6a702f2f3063bf8f9b4c4ffebfcc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sangyosinkoka.pdf",
-              "sha256": "54cde6609c440da7f0c3b29f337e9d109659d7f243c8e432b2b85ee33c8198ac",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/keirika.pdf",
-              "sha256": "359ba0f801ca61bcd7a0db783df8062af681390fb94900984fa827f1d62f6cf6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kodomokateisougou.pdf",
-              "sha256": "d9d9bc52505c2e4e3b93e7a24b991421918a105c212e849aab08ce42610a2c0d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hokenyoboka.pdf",
-              "sha256": "515b514958847870d4b2bd87b7c0730aa85bfc5b4dcf38e42419d3fe4d4c7dc4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hoikuka.pdf",
-              "sha256": "476a87dac6eb45b3041b27e866838252539588435781b6db5917be4d42ea8cff",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/toshikeikakuka.pdf",
-              "sha256": "62921aa07be78d75ffc9f73a1377893c7c62972ef3e8ada3b384bd8008ed7787",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kansa.pdf",
-              "sha256": "6e04bc26c20155aabab4d98acb20e3c9581afb5af7bf2a4e00d74cf037bc143a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/fukusisuisinka.pdf",
-              "sha256": "8aafb8b3b999728979acb8253cf3aa00445d672413325a9c22bbf9160dcc5a9a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sumaimatidukuri.pdf",
-              "sha256": "d07e7af1342dac216ab37685314814f82f7e54a29dee6f6e5a28ad11d78dfd91",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zaiseika.pdf",
-              "sha256": "c8270d7fdeb7cc04ba9381d2bc7b4eaf265be58a3694d81bcf31e7b96d544305",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kosekijuuminka.pdf",
-              "sha256": "7adc18824cfbba8f461b01365e8b38e10858a061d283439e42eab0047788086d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kosodatesienka.pdf",
-              "sha256": "5c61708978f24b763ae1657705e3d50f6ed67d81ff3be9ebc8dba499251dc710",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zidouseisyonen.pdf",
-              "sha256": "98c4233e4a0393d4c0deaf0c1f6aef7bf79362d0d4f1d6186768df86c9d0455a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sidousitsu.pdf",
-              "sha256": "7fc6ed6196442d8bbb729cfad22351a3eb47c61a751475f9ad1a7d300bb1864f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/newoutput.pdf",
-              "sha256": "99d6eea7a641c111b5ac3bdaf639614012d8b76bee171b086cccd733f46995fd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kaigogokenka.pdf",
-              "sha256": "436f7da87b8e8f68dd20887253d7738642cb9d36792790a6a2293d43c0cd4476",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shogaisyahukusika.pdf",
-              "sha256": "89502cc3b1ca1d898e9e2343fc1c64c04e2d504eb80e9d95fa99052e8179c04a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/gikai.pdf",
-              "sha256": "3b36968ee1534a681ff6cd46324dccca2ed4d8c0a42d2380e443077849f67f47",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/dejitarusuisin.pdf",
-              "sha256": "edaf2b9bfd989a718c85b211776e4183eb707fc0cc52aa135c1ca863db4b17b2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/arakawayuuen.pdf",
-              "sha256": "59c860197316693bd7464c70193cfefb6d5f688be8ba749e0da2a89d1c5f78db",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/dobokukanri.pdf",
-              "sha256": "fc527a9c5737653521923bdcdca62de861919cd7764f615bcca33dd523c9f61d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/newsomukikakuka-2.pdf",
-              "sha256": "7c0d926fc7adb35c4c538418270380145732b258420b1bb49e8cbf1387e18df9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shokuinka.pdf",
-              "sha256": "7d6cf5df9b83fe2af23b2a79ee5efa29b372230b6fbd44ea10e037bc258554b3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shurosien.pdf",
-              "sha256": "26a6e8d68f2d5ca2823f9e0b5b9b1c31f8b707720d726e73cc28ae0818a9fafe",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatueiseika.pdf",
-              "sha256": "0ecc01f2b4292a0739f986d3afd617372e447549f7000f5aaeb3fed952e4a2a0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatuehukusika.pdf",
-              "sha256": "7855effcb5b4fc6123ee21789317c2482c46bc2e1d8ab516bf0a0fabd074c98d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatuanzenjka.pdf",
-              "sha256": "3e5ca7ed7a295121150019e03365ca75762bb88f62c5bf3a1df1ef0fd778ec3a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/yuinomori.pdf",
-              "sha256": "17ebd595dd21ed7209db33422ff28a97114e69747cc3d28a05e6111b904f58aa",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kentikusidou.pdf",
-              "sha256": "2bce2c15c7101077cad38b7fa4dca8a6c6473f6fe0b79d7e145a716257683fd8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/gakumuka.pdf",
-              "sha256": "8de084681f9509357c42231804e5b3b7e27d55f3791de345df0aa8fc7a296f48",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kokuhonenkinka.pdf",
-              "sha256": "ca67875e01f83709dde3049e791e730a9585a9b5d486c0be466cc3f3852e01ad",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seisourisaikuru.pdf",
-              "sha256": "bdc0ce244a5350419888ea6f60c27380d9c2b790dac6994a13389c4ca935377a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/bousaika.pdf",
-              "sha256": "200054ce7b8cced004f4983c9dbb148321d4cea2b6e5a21c98fa1d52965ff859",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kuminshisetsu.pdf",
-              "sha256": "5beda629d97d46eade26f6f6299cb430ee7e5f0363f8a0736a6e9b6af6f235e9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kaikeikanri.pdf",
-              "sha256": "8f9cc9e557c9d78d2c56c9e6362ec4847f6aa407c45cef0567b44f92dbd2348e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/eizenka.pdf",
-              "sha256": "a5786925343e56894f08510aa1d95a069c3dd1cad5d245757bf3205cd03e6dd5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyoikusoumuka.pdf",
-              "sha256": "54c98225a4b0da5a1b0ce14739ff189581fd3d157271ecf828d042e4bdc21557",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sportssinkoka.pdf",
-              "sha256": "6edf67a7f6ee943d7e57ae409d773386993cd9bfeb405da008a04de00e9e8fcb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyoikusenta.pdf",
-              "sha256": "24758c4e2461c422c9787c70ac287fd35685d5d05e5995ecda56ef0f27d7f57b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/061224koureisha.pdf",
-              "sha256": "2b8fbee50073ce154c5cbf716c927af3754888296d42af4c1b26f7041c34837e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kenkousuisin.pdf",
-              "sha256": "2e528ea0c60f47e1109fcd4fdc05baa56d374140006dd244ccae28caa64d9de8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/bunkakoryusuisinka.pdf",
-              "sha256": "09c442ac289223b51e59967e5805d13a723dfe597c1a05ec749837502d6af6cc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/keieisien.pdf",
-              "sha256": "4e454ffb04a3c10c87c42dec9b284984de8ade4fd0bbe1f52147b6d3c2e8d13e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/syogaigakusyuka.pdf",
-              "sha256": "b0783eb0c92b31424d8fee024857729d7d147283b3e6515c1fa5613945a9c61b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hisyoka.pdf",
-              "sha256": "1484edcaef5aacd5dd887965db3cfd6fa83d2b396c8b3ab7ca155d6695ba7715",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kuminka.pdf",
-              "sha256": "0a5087887f5e3a5e7c2ac61e7f885bc586ff6ff9ceb21c42a0566d69ab4de232",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kankosinkoka.pdf",
-              "sha256": "e022effca889a5e3cfb4ec37ded72d003c98ad32c450c1229b93ccd42e6efae8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/tiikitosyokan.pdf",
-              "sha256": "5b689ff4044bac71eb47094a49bbbb356810d5ebd9bda23d85c14ece59a09d07",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyouikushisetu.pdf",
-              "sha256": "a073a02e3992fc66c5881b98bce228861d9817b1559f4ff4014405f1d5dc11c8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kouhouka.pdf",
-              "sha256": "478e85cc999bd827e6ab258dd4a32041ed15d079ff4a86b7b310ea16cf045be6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kibanseibi.pdf",
-              "sha256": "6403931e999afddc75ba55a28ef7183427534e27884d4a3a515e9f79c76dbf77",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kankyoka.pdf",
-              "sha256": "03b62c84d9d15c7f1eea36a88dc6bc38d849033ece94e1ee06a63d47ff0fa234",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zeimuka.pdf",
+          "sha256": "2cf3cf223dad15cb7feb7eed6b4d0699570b6a702f2f3063bf8f9b4c4ffebfcc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sangyosinkoka.pdf",
+          "sha256": "54cde6609c440da7f0c3b29f337e9d109659d7f243c8e432b2b85ee33c8198ac",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/keirika.pdf",
+          "sha256": "359ba0f801ca61bcd7a0db783df8062af681390fb94900984fa827f1d62f6cf6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kodomokateisougou.pdf",
+          "sha256": "d9d9bc52505c2e4e3b93e7a24b991421918a105c212e849aab08ce42610a2c0d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hokenyoboka.pdf",
+          "sha256": "515b514958847870d4b2bd87b7c0730aa85bfc5b4dcf38e42419d3fe4d4c7dc4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hoikuka.pdf",
+          "sha256": "476a87dac6eb45b3041b27e866838252539588435781b6db5917be4d42ea8cff",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/toshikeikakuka.pdf",
+          "sha256": "62921aa07be78d75ffc9f73a1377893c7c62972ef3e8ada3b384bd8008ed7787",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kansa.pdf",
+          "sha256": "6e04bc26c20155aabab4d98acb20e3c9581afb5af7bf2a4e00d74cf037bc143a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/fukusisuisinka.pdf",
+          "sha256": "8aafb8b3b999728979acb8253cf3aa00445d672413325a9c22bbf9160dcc5a9a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sumaimatidukuri.pdf",
+          "sha256": "d07e7af1342dac216ab37685314814f82f7e54a29dee6f6e5a28ad11d78dfd91",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zaiseika.pdf",
+          "sha256": "c8270d7fdeb7cc04ba9381d2bc7b4eaf265be58a3694d81bcf31e7b96d544305",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kosekijuuminka.pdf",
+          "sha256": "7adc18824cfbba8f461b01365e8b38e10858a061d283439e42eab0047788086d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kosodatesienka.pdf",
+          "sha256": "5c61708978f24b763ae1657705e3d50f6ed67d81ff3be9ebc8dba499251dc710",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/zidouseisyonen.pdf",
+          "sha256": "98c4233e4a0393d4c0deaf0c1f6aef7bf79362d0d4f1d6186768df86c9d0455a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sidousitsu.pdf",
+          "sha256": "7fc6ed6196442d8bbb729cfad22351a3eb47c61a751475f9ad1a7d300bb1864f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/newoutput.pdf",
+          "sha256": "99d6eea7a641c111b5ac3bdaf639614012d8b76bee171b086cccd733f46995fd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kaigogokenka.pdf",
+          "sha256": "436f7da87b8e8f68dd20887253d7738642cb9d36792790a6a2293d43c0cd4476",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shogaisyahukusika.pdf",
+          "sha256": "89502cc3b1ca1d898e9e2343fc1c64c04e2d504eb80e9d95fa99052e8179c04a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/gikai.pdf",
+          "sha256": "3b36968ee1534a681ff6cd46324dccca2ed4d8c0a42d2380e443077849f67f47",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/dejitarusuisin.pdf",
+          "sha256": "edaf2b9bfd989a718c85b211776e4183eb707fc0cc52aa135c1ca863db4b17b2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/arakawayuuen.pdf",
+          "sha256": "59c860197316693bd7464c70193cfefb6d5f688be8ba749e0da2a89d1c5f78db",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/dobokukanri.pdf",
+          "sha256": "fc527a9c5737653521923bdcdca62de861919cd7764f615bcca33dd523c9f61d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/newsomukikakuka-2.pdf",
+          "sha256": "7c0d926fc7adb35c4c538418270380145732b258420b1bb49e8cbf1387e18df9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shokuinka.pdf",
+          "sha256": "7d6cf5df9b83fe2af23b2a79ee5efa29b372230b6fbd44ea10e037bc258554b3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/shurosien.pdf",
+          "sha256": "26a6e8d68f2d5ca2823f9e0b5b9b1c31f8b707720d726e73cc28ae0818a9fafe",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatueiseika.pdf",
+          "sha256": "0ecc01f2b4292a0739f986d3afd617372e447549f7000f5aaeb3fed952e4a2a0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatuehukusika.pdf",
+          "sha256": "7855effcb5b4fc6123ee21789317c2482c46bc2e1d8ab516bf0a0fabd074c98d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seikatuanzenjka.pdf",
+          "sha256": "3e5ca7ed7a295121150019e03365ca75762bb88f62c5bf3a1df1ef0fd778ec3a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/yuinomori.pdf",
+          "sha256": "17ebd595dd21ed7209db33422ff28a97114e69747cc3d28a05e6111b904f58aa",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kentikusidou.pdf",
+          "sha256": "2bce2c15c7101077cad38b7fa4dca8a6c6473f6fe0b79d7e145a716257683fd8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/gakumuka.pdf",
+          "sha256": "8de084681f9509357c42231804e5b3b7e27d55f3791de345df0aa8fc7a296f48",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kokuhonenkinka.pdf",
+          "sha256": "ca67875e01f83709dde3049e791e730a9585a9b5d486c0be466cc3f3852e01ad",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/seisourisaikuru.pdf",
+          "sha256": "bdc0ce244a5350419888ea6f60c27380d9c2b790dac6994a13389c4ca935377a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/bousaika.pdf",
+          "sha256": "200054ce7b8cced004f4983c9dbb148321d4cea2b6e5a21c98fa1d52965ff859",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kuminshisetsu.pdf",
+          "sha256": "5beda629d97d46eade26f6f6299cb430ee7e5f0363f8a0736a6e9b6af6f235e9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kaikeikanri.pdf",
+          "sha256": "8f9cc9e557c9d78d2c56c9e6362ec4847f6aa407c45cef0567b44f92dbd2348e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/eizenka.pdf",
+          "sha256": "a5786925343e56894f08510aa1d95a069c3dd1cad5d245757bf3205cd03e6dd5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyoikusoumuka.pdf",
+          "sha256": "54c98225a4b0da5a1b0ce14739ff189581fd3d157271ecf828d042e4bdc21557",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/sportssinkoka.pdf",
+          "sha256": "6edf67a7f6ee943d7e57ae409d773386993cd9bfeb405da008a04de00e9e8fcb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyoikusenta.pdf",
+          "sha256": "24758c4e2461c422c9787c70ac287fd35685d5d05e5995ecda56ef0f27d7f57b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/061224koureisha.pdf",
+          "sha256": "2b8fbee50073ce154c5cbf716c927af3754888296d42af4c1b26f7041c34837e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kenkousuisin.pdf",
+          "sha256": "2e528ea0c60f47e1109fcd4fdc05baa56d374140006dd244ccae28caa64d9de8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/bunkakoryusuisinka.pdf",
+          "sha256": "09c442ac289223b51e59967e5805d13a723dfe597c1a05ec749837502d6af6cc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/keieisien.pdf",
+          "sha256": "4e454ffb04a3c10c87c42dec9b284984de8ade4fd0bbe1f52147b6d3c2e8d13e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/syogaigakusyuka.pdf",
+          "sha256": "b0783eb0c92b31424d8fee024857729d7d147283b3e6515c1fa5613945a9c61b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/hisyoka.pdf",
+          "sha256": "1484edcaef5aacd5dd887965db3cfd6fa83d2b396c8b3ab7ca155d6695ba7715",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kuminka.pdf",
+          "sha256": "0a5087887f5e3a5e7c2ac61e7f885bc586ff6ff9ceb21c42a0566d69ab4de232",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kankosinkoka.pdf",
+          "sha256": "e022effca889a5e3cfb4ec37ded72d003c98ad32c450c1229b93ccd42e6efae8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/tiikitosyokan.pdf",
+          "sha256": "5b689ff4044bac71eb47094a49bbbb356810d5ebd9bda23d85c14ece59a09d07",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kyouikushisetu.pdf",
+          "sha256": "a073a02e3992fc66c5881b98bce228861d9817b1559f4ff4014405f1d5dc11c8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kouhouka.pdf",
+          "sha256": "478e85cc999bd827e6ab258dd4a32041ed15d079ff4a86b7b310ea16cf045be6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kibanseibi.pdf",
+          "sha256": "6403931e999afddc75ba55a28ef7183427534e27884d4a3a515e9f79c76dbf77",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.arakawa.tokyo.jp/documents/37913/kankyoka.pdf",
+          "sha256": "03b62c84d9d15c7f1eea36a88dc6bc38d849033ece94e1ee06a63d47ff0fa234",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131181/2023/evaluation-settlement-12.pdf",
@@ -3844,8 +3634,7 @@
           }
         ],
         "archived_at": "2026-10-22T04:33:41.349Z"
-      },
-      "reason": "令和5年度に実施した事務事業を令和6年度に評価した事務事業分析シート53冊。各シートの表題は「事務事業分析シート（令和6年度）」で、事務事業ごとに目的・対象・内容、指標の推移（目標値・実績値）、予算・決算額の推移、実績の推移、評価・課題・今後の方向性を載せる（zeimuka・kankyoka・gakumukaの先頭頁を文字抽出で確認）。文字として読める（pdffontsに埋込フォントあり）のためpdf_type=text。掲載頁「令和6年度事務事業分析シート《所管部課別》」（ページID 37913、2026-10-22確認）の所管部課別53課のシートを全て選定。候補54ファイルのうち https://www.city.arakawa.tokyo.jp/documents/37913/gyoseihyoka.pdf（sha256 6cdd3634ce8a8240ea28533ad0ea992da94104ae4aa2dd5cb540fb871cb2bc3a）は現在404で掲載頁からもリンクが消えている。Wayback Machineに原本の保存は無く（CDXに当該URLの200保存なし、2026-10-22にweb.archive.org/web/<時刻>id_/形式の原本取得を複数時点で試みたがいずれも未保存応答）、sha一致の保存版は得られなかったため53ファイルで選定する。欠けた1ファイルの所管部課は、現行頁の53課の部課別一覧に対照できる部課がなく、ファイル名（行政評価関連を示唆）からも特定できないため未確認。残る53ファイルは2026-10-22に現行URLから取り直し、候補のsha256と全て一致した。政策・施策・施設分析シートは施策・施設単位のため、事業単位の事務事業分析シートを代表にした。"
+      }
     }
   ],
   "minutes_selection": {

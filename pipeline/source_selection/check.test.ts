@@ -3,27 +3,24 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { checkSelections } from './check'
-import type { JurisdictionSelections, SourceCandidate } from './schema'
+import type { JurisdictionSelections, SelectedFile } from './schema'
 
 test('selection checks work with municipality files alone and reject a mismatched filename', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'fudoki-selection-check-'))
-  const candidate: SourceCandidate = {
-    id: 'csv', title: '一般会計歳出', landing_url: 'https://example.com/budget',
-    inspected_at: '2026-10-07T00:00:00Z',
-    files: [{ download_url: 'https://example.com/budget.csv', sha256: 'a'.repeat(64), format: 'csv', scope: [{ account: '一般会計', direction: 'expenditure' }] }],
-  }
+  const file: SelectedFile = { download_url: 'https://example.com/budget.csv', sha256: 'a'.repeat(64), format: 'csv', scope: [{ account: '一般会計', direction: 'expenditure' }] }
+  const document = { title: '一般会計歳出', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', files: [file] }
   const ledger: JurisdictionSelections = {
     jurisdiction: '132241', name: '多摩市', official_url: 'https://www.city.tama.lg.jp/',
     selections: [{
       target: { jurisdiction: '132241', fiscal_year: 2023, document_kind: 'initial' },
-      candidates: [candidate], selected_candidate_id: candidate.id, archive: null, reason: '単独で必要な情報を持つ。',
+      status: 'selected', ...document, archive: null,
     }],
-    unresolved_candidates: [{ candidate: { ...candidate, id: 'unknown' }, missing: ['fiscal_year'], reason: '会計が未確定。' }],
+    unresolved_candidates: [{ candidate: { ...document, id: 'unknown' }, missing: ['fiscal_year'], reason: '会計が未確定。' }],
   }
   try {
     await writeFile(join(directory, '132241.json'), JSON.stringify(ledger))
     expect(await checkSelections(directory)).toEqual([{
-      jurisdiction: '132241', targets: 1, candidates: 1, selected: 1,
+      jurisdiction: '132241', targets: 1, candidates: 0, selected: 1,
       storage_slots: 1, selected_files: 1, unresolved_candidates: 1, evaluation_selected: 0, minutes: null, minutes_rows: 0,
     }])
     await rm(join(directory, '132241.json'))
@@ -42,9 +39,8 @@ test('upload receipts preserve saved keys and reject duplicate, foreign-slot and
     jurisdiction: '132241', name: '多摩市', official_url: 'https://www.city.tama.lg.jp/', unresolved_candidates: [],
     selections: [{
       target: { jurisdiction: '132241', fiscal_year: 2023, document_kind: 'initial' },
-      candidates: [{ id: 'csv', title: '予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', files }],
-      selected_candidate_id: 'csv', reason: '必要な分冊。',
-      archive: { bucket: 'fudoki-inputs', candidate_id: 'csv', archived_at: '2026-10-07T00:01:00Z', files: files.map((file, index) => ({
+      status: 'selected', title: '予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', files,
+      archive: { bucket: 'fudoki-inputs', archived_at: '2026-10-07T00:01:00Z', files: files.map((file, index) => ({
         key: `fiscal/source-selection/132241/2023/initial-${index + 1}.csv`, sha256: file.sha256, final_url: file.download_url,
       })) },
     }],
@@ -72,7 +68,7 @@ test('selected minutes need sorted rows without session codes, and rows need a s
   const directory = await mkdtemp(join(tmpdir(), 'fudoki-selection-minutes-'))
   const ledger: JurisdictionSelections = {
     jurisdiction: '131105', name: '目黒区', official_url: 'https://www.city.meguro.tokyo.jp/', selections: [], unresolved_candidates: [],
-    minutes_selection: { status: 'selected', url: 'https://www.kensakusystem.jp/meguro/', since: 2024, inspected_at: '2026-11-25T16:20:36Z', reason: '取れる。' },
+    minutes_selection: { status: 'selected', url: 'https://www.kensakusystem.jp/meguro/', since: 2024, inspected_at: '2026-11-25T16:20:36Z' },
   }
   const row = (local_id: string, url = `https://www.kensakusystem.jp/meguro/cgi-bin3/ResultFrame.exe?fileName=${local_id}&startPos=0`) =>
     JSON.stringify({ local_id, url, sha: 'a'.repeat(16) })

@@ -9,135 +9,128 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度小平市一般会計予算書（2冊）・特別会計・下水道事業会計予算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/124/124053.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度小平市一般会計予算書（2冊）・特別会計・下水道事業会計予算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/124/124053.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000010.pdf",
+          "sha256": "a9d16011641ac2699eb44bdac827910d76889c0dab536cddd6d77c5fd2b35b2b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000010.pdf",
-              "sha256": "a9d16011641ac2699eb44bdac827910d76889c0dab536cddd6d77c5fd2b35b2b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 25,
-                      "end": 62
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 190
-                    }
-                  ]
+                  "start": 25,
+                  "end": 62
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000011.pdf",
-              "sha256": "7cb2b50084b4b67daf0a2abbf7669a1ba8245e4328abf9a0d1f02a08fc503b69",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 168
-                    }
-                  ]
+                  "start": 65,
+                  "end": 190
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000011.pdf",
+          "sha256": "7cb2b50084b4b67daf0a2abbf7669a1ba8245e4328abf9a0d1f02a08fc503b69",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 168
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000012.pdf",
+          "sha256": "9405a02653baa464772616e826c85820e17b9132453ecab114cd92e92380bbdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 26
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000012.pdf",
-              "sha256": "9405a02653baa464772616e826c85820e17b9132453ecab114cd92e92380bbdf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 19,
-                      "end": 26
-                    }
-                  ]
-                },
+                  "start": 29,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 52
-                    }
-                  ]
-                },
+                  "start": 81,
+                  "end": 84
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 81,
-                      "end": 84
-                    }
-                  ]
-                },
+                  "start": 87,
+                  "end": 98
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 87,
-                      "end": 98
-                    }
-                  ]
-                },
+                  "start": 115,
+                  "end": 120
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 115,
-                      "end": 120
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 123,
-                      "end": 154
-                    }
-                  ]
+                  "start": 123,
+                  "end": 154
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2026年度当初予算書（市公式の予算の頁 kurashi/124/124053.html、2026-11-17 に取得）。一般会計予算書の各冊と特別会計・下水道事業会計予算書の歳入歳出予算事項別明細書を選定。事項別明細書は A4 の左右頁で1見開き（左頁=款・項・目と本年度・前年度・比較・財源内訳、右頁=節の区分・金額と説明、単位千円）。scope は歳入・歳出の事項別明細書の頁（給与費明細書・債務負担行為の調書等は除く）。下水道事業会計は企業会計の様式（収益的収支・資本的収支）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2026/initial-3.pdf",
@@ -164,133 +157,126 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度一般会計・特別会計歳入歳出決算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/123/123847.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度一般会計・特別会計歳入歳出決算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/123/123847.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000023.pdf",
+          "sha256": "768bfc2397e03ee3ef5c23a9478b7debc8430278ca205d5974f0906859726aa8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000023.pdf",
-              "sha256": "768bfc2397e03ee3ef5c23a9478b7debc8430278ca205d5974f0906859726aa8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 25
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 68
-                    }
-                  ]
+                  "start": 15,
+                  "end": 25
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000030.pdf",
-              "sha256": "219ef28da69821d70bcebfa98bb870578e7fc14d284a4491409ae44074c4620b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 27
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 68
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000030.pdf",
+          "sha256": "219ef28da69821d70bcebfa98bb870578e7fc14d284a4491409ae44074c4620b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 47
-                    }
-                  ]
+                  "start": 20,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000031.pdf",
-              "sha256": "0fee7bd060154efb0e106c23f8ed2c5f165a45ba2581020693bf10ebcc3896cd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 19
-                    }
-                  ]
-                },
+                  "start": 30,
+                  "end": 47
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000031.pdf",
+          "sha256": "0fee7bd060154efb0e106c23f8ed2c5f165a45ba2581020693bf10ebcc3896cd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 33
-                    }
-                  ]
+                  "start": 16,
+                  "end": 19
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000032.pdf",
-              "sha256": "6b3306029be9729a2dd027c0f26bae369e46203d15e91f3d7b68e8310a356046",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000032.pdf",
+          "sha256": "6b3306029be9729a2dd027c0f26bae369e46203d15e91f3d7b68e8310a356046",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 47
-                    }
-                  ]
+                  "start": 18,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 47
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2024年度決算（市公式の決算・財政状況の頁 kurashi/123/123847.html、2026-11-17 に取得）。一般会計歳入歳出決算書（A3 横1頁に左右の表を印字）と特別会計3つの歳入歳出決算書（A4 の左右頁で1見開き）の歳入歳出決算事項別明細書を選定。左側=款・項・目と予算現額（当初・補正・繰越・流用増減・計）・節、右側=支出済額（歳入は調定額・収入済額・不納欠損額・収入未済額）・翌年度繰越額・不用額・備考、単位円。実質収支に関する調書・財産に関する調書・決算附属書類は対象外。下水道事業会計は企業会計の決算書（決算報告書・損益計算書等）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2024/settlement-4.pdf",
@@ -322,133 +308,126 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度一般会計・特別会計歳入歳出決算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/108/108494.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度一般会計・特別会計歳入歳出決算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/108/108494.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000012.pdf",
+          "sha256": "900aa6fd20a8aa722c0b0f0542dfa7d23610fd2c9fca9c98c326be49306793c2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000012.pdf",
-              "sha256": "900aa6fd20a8aa722c0b0f0542dfa7d23610fd2c9fca9c98c326be49306793c2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 25
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 68
-                    }
-                  ]
+                  "start": 15,
+                  "end": 25
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000008.pdf",
-              "sha256": "ccfa961e73ce7488cbb7b6efe034ff746cdb8fe75bb70b048b6d7b2f782df938",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 27
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 68
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000008.pdf",
+          "sha256": "ccfa961e73ce7488cbb7b6efe034ff746cdb8fe75bb70b048b6d7b2f782df938",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 47
-                    }
-                  ]
+                  "start": 20,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000009.pdf",
-              "sha256": "798972176c8bb5fff837dc2238ea42d9ec0520ee48daae68104178f1d859b720",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 19
-                    }
-                  ]
-                },
+                  "start": 30,
+                  "end": 47
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000009.pdf",
+          "sha256": "798972176c8bb5fff837dc2238ea42d9ec0520ee48daae68104178f1d859b720",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 33
-                    }
-                  ]
+                  "start": 16,
+                  "end": 19
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000010.pdf",
-              "sha256": "2d30335dbfac7c324c71d12a8eb1f42fdec8b077301831a63e534ef5947c681b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000010.pdf",
+          "sha256": "2d30335dbfac7c324c71d12a8eb1f42fdec8b077301831a63e534ef5947c681b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 45
-                    }
-                  ]
+                  "start": 18,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 45
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2023年度決算（市公式の決算・財政状況の頁 kurashi/108/108494.html、2026-11-17 に取得）。一般会計歳入歳出決算書（A3 横1頁に左右の表を印字）と特別会計3つの歳入歳出決算書（A4 の左右頁で1見開き）の歳入歳出決算事項別明細書を選定。左側=款・項・目と予算現額（当初・補正・繰越・流用増減・計）・節、右側=支出済額（歳入は調定額・収入済額・不納欠損額・収入未済額）・翌年度繰越額・不用額・備考、単位円。実質収支に関する調書・財産に関する調書・決算附属書類は対象外。下水道事業会計は企業会計の決算書（決算報告書・損益計算書等）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2023/settlement-3.pdf",
@@ -480,153 +459,146 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度小平市一般会計予算書（3冊）・特別会計・下水道事業会計予算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/101/101629.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度小平市一般会計予算書（3冊）・特別会計・下水道事業会計予算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/101/101629.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000012.pdf",
+          "sha256": "b7dd484aeadc32b447bda330a2263284a6ecb4547375bdc5461f6773c20297af",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000012.pdf",
-              "sha256": "b7dd484aeadc32b447bda330a2263284a6ecb4547375bdc5461f6773c20297af",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 24,
-                      "end": 59
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 62,
-                      "end": 123
-                    }
-                  ]
+                  "start": 24,
+                  "end": 59
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000013.pdf",
-              "sha256": "9540031f8d95d5c35ba50d60267a09ea5982994626163354d4482cb06817da09",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 106
-                    }
-                  ]
+                  "start": 62,
+                  "end": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000013.pdf",
+          "sha256": "9540031f8d95d5c35ba50d60267a09ea5982994626163354d4482cb06817da09",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 106
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000014.pdf",
+          "sha256": "2aebded720ee81fd93fe421da93cfb7f2235b30dd7bf1fda5be4e9817d31296b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 118
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000015.pdf",
+          "sha256": "5bdae57e859a2e0d5ca354deb16577c408541da66ace2fc38aa51cf9f1864c4b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 25
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000014.pdf",
-              "sha256": "2aebded720ee81fd93fe421da93cfb7f2235b30dd7bf1fda5be4e9817d31296b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 118
-                    }
-                  ]
+                  "start": 28,
+                  "end": 51
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000015.pdf",
-              "sha256": "5bdae57e859a2e0d5ca354deb16577c408541da66ace2fc38aa51cf9f1864c4b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 25
-                    }
-                  ]
-                },
+                  "start": 78,
+                  "end": 81
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 51
-                    }
-                  ]
-                },
+                  "start": 84,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 78,
-                      "end": 81
-                    }
-                  ]
-                },
+                  "start": 112,
+                  "end": 117
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 84,
-                      "end": 95
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 112,
-                      "end": 117
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 120,
-                      "end": 151
-                    }
-                  ]
+                  "start": 120,
+                  "end": 151
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2023年度当初予算書（市公式の予算の頁 kurashi/101/101629.html、2026-11-17 に取得）。一般会計予算書の各冊と特別会計・下水道事業会計予算書の歳入歳出予算事項別明細書を選定。事項別明細書は A4 の左右頁で1見開き（左頁=款・項・目と本年度・前年度・比較・財源内訳、右頁=節の区分・金額と説明、単位千円）。scope は歳入・歳出の事項別明細書の頁（給与費明細書・債務負担行為の調書等は除く）。下水道事業会計は企業会計の様式（収益的収支・資本的収支）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2023/initial-4.pdf",
@@ -658,153 +630,146 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度小平市一般会計予算書（3冊）・特別会計・下水道事業会計予算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/108/108990.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度小平市一般会計予算書（3冊）・特別会計・下水道事業会計予算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/108/108990.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000009.pdf",
+          "sha256": "0476d545ad22d68c16d32f8e1a82e009dc4cbd5cca9cf8c3282726cf9811f582",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000009.pdf",
-              "sha256": "0476d545ad22d68c16d32f8e1a82e009dc4cbd5cca9cf8c3282726cf9811f582",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 25,
-                      "end": 62
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 128
-                    }
-                  ]
+                  "start": 25,
+                  "end": 62
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000007.pdf",
-              "sha256": "cee217f549fa7caf8c9b680964413b258fd6cbdf90cbeda361c60ff8d1d842a0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 104
-                    }
-                  ]
+                  "start": 65,
+                  "end": 128
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000007.pdf",
+          "sha256": "cee217f549fa7caf8c9b680964413b258fd6cbdf90cbeda361c60ff8d1d842a0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000008.pdf",
+          "sha256": "97131f4510c5dabc104accfdc84edfc33ede9990d6b02382ef3af39b4c379f45",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000010.pdf",
+          "sha256": "a143b4d25d447e2df59382f46a510a706c41029a81e9a265f38c02c4856c69e6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 24
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000008.pdf",
-              "sha256": "97131f4510c5dabc104accfdc84edfc33ede9990d6b02382ef3af39b4c379f45",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 120
-                    }
-                  ]
+                  "start": 27,
+                  "end": 50
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000010.pdf",
-              "sha256": "a143b4d25d447e2df59382f46a510a706c41029a81e9a265f38c02c4856c69e6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 24
-                    }
-                  ]
-                },
+                  "start": 77,
+                  "end": 80
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 50
-                    }
-                  ]
-                },
+                  "start": 83,
+                  "end": 94
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 77,
-                      "end": 80
-                    }
-                  ]
-                },
+                  "start": 111,
+                  "end": 116
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 83,
-                      "end": 94
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 111,
-                      "end": 116
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 119,
-                      "end": 150
-                    }
-                  ]
+                  "start": 119,
+                  "end": 150
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2024年度当初予算書（市公式の予算の頁 kurashi/108/108990.html、2026-11-17 に取得）。一般会計予算書の各冊と特別会計・下水道事業会計予算書の歳入歳出予算事項別明細書を選定。事項別明細書は A4 の左右頁で1見開き（左頁=款・項・目と本年度・前年度・比較・財源内訳、右頁=節の区分・金額と説明、単位千円）。scope は歳入・歳出の事項別明細書の頁（給与費明細書・債務負担行為の調書等は除く）。下水道事業会計は企業会計の様式（収益的収支・資本的収支）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2024/initial-1.pdf",
@@ -836,153 +801,146 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度小平市一般会計予算書（3冊）・特別会計予算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/115/115694.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度小平市一般会計予算書（3冊）・特別会計予算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/115/115694.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000007.pdf",
+          "sha256": "e4a6510aa42a618982a5f2290f0edbf3b968ec999250d3f94e395fddf837e6d0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000007.pdf",
-              "sha256": "e4a6510aa42a618982a5f2290f0edbf3b968ec999250d3f94e395fddf837e6d0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 25,
-                      "end": 62
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 132
-                    }
-                  ]
+                  "start": 25,
+                  "end": 62
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000008.pdf",
-              "sha256": "890f22b141e6157fbf106b2953965bd56e21e0daffc519e3b80a4e29a1b57f95",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 138
-                    }
-                  ]
+                  "start": 65,
+                  "end": 132
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000008.pdf",
+          "sha256": "890f22b141e6157fbf106b2953965bd56e21e0daffc519e3b80a4e29a1b57f95",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 138
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000009.pdf",
+          "sha256": "184668d17704bf5725b97ee91e8e458390d112e0b7fab485dbacca249a5c7702",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 92
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000010.pdf",
+          "sha256": "75a7ebebc9a22f82b118905be972385054933697c16728b85eedb1cb34ffd60e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 24
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000009.pdf",
-              "sha256": "184668d17704bf5725b97ee91e8e458390d112e0b7fab485dbacca249a5c7702",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 92
-                    }
-                  ]
+                  "start": 27,
+                  "end": 52
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000010.pdf",
-              "sha256": "75a7ebebc9a22f82b118905be972385054933697c16728b85eedb1cb34ffd60e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 24
-                    }
-                  ]
-                },
+                  "start": 79,
+                  "end": 82
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 52
-                    }
-                  ]
-                },
+                  "start": 85,
+                  "end": 96
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 79,
-                      "end": 82
-                    }
-                  ]
-                },
+                  "start": 113,
+                  "end": 118
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 85,
-                      "end": 96
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 113,
-                      "end": 118
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 121,
-                      "end": 152
-                    }
-                  ]
+                  "start": 121,
+                  "end": 152
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2025年度当初予算書（市公式の予算の頁 kurashi/115/115694.html、2026-11-17 に取得）。一般会計予算書の各冊と特別会計・下水道事業会計予算書の歳入歳出予算事項別明細書を選定。事項別明細書は A4 の左右頁で1見開き（左頁=款・項・目と本年度・前年度・比較・財源内訳、右頁=節の区分・金額と説明、単位千円）。scope は歳入・歳出の事項別明細書の頁（給与費明細書・債務負担行為の調書等は除く）。下水道事業会計は企業会計の様式（収益的収支・資本的収支）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2025/initial-4.pdf",
@@ -1014,133 +972,126 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度一般会計・特別会計歳入歳出決算書",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/130/130681.html",
+      "inspected_at": "2026-11-17T04:14:52.709877+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度一般会計・特別会計歳入歳出決算書",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/130/130681.html",
-          "inspected_at": "2026-11-17T04:14:52.709877+00:00",
-          "files": [
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000026.pdf",
+          "sha256": "5545cb8c0ede37a668cf935fd1780cf06df3286b0cdf5d075223032bac19cd13",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000026.pdf",
-              "sha256": "5545cb8c0ede37a668cf935fd1780cf06df3286b0cdf5d075223032bac19cd13",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 25
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 68
-                    }
-                  ]
+                  "start": 15,
+                  "end": 25
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000033.pdf",
-              "sha256": "0b7548547993cd12dd44547ae37662e6d213236d980920068ed4df9aa50fce68",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 27
-                    }
-                  ]
-                },
+                  "start": 28,
+                  "end": 68
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000033.pdf",
+          "sha256": "0b7548547993cd12dd44547ae37662e6d213236d980920068ed4df9aa50fce68",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 47
-                    }
-                  ]
+                  "start": 20,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000034.pdf",
-              "sha256": "16197d5787cf56212c049b0637d09a15f59c3a828914c03ff827e564b772eaac",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 19
-                    }
-                  ]
-                },
+                  "start": 30,
+                  "end": 47
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000034.pdf",
+          "sha256": "16197d5787cf56212c049b0637d09a15f59c3a828914c03ff827e564b772eaac",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 33
-                    }
-                  ]
+                  "start": 16,
+                  "end": 19
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000035.pdf",
-              "sha256": "efcbfac1e1bc735dda24b99ef8a57a4be3a89873a4ab2aee0260ac8fd1329d68",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 23
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000035.pdf",
+          "sha256": "efcbfac1e1bc735dda24b99ef8a57a4be3a89873a4ab2aee0260ac8fd1329d68",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業特別会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 45
-                    }
-                  ]
+                  "start": 18,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 45
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2025年度決算（市公式の決算・財政状況の頁 kurashi/130/130681.html、2026-11-17 に取得）。一般会計歳入歳出決算書（A3 横1頁に左右の表を印字）と特別会計3つの歳入歳出決算書（A4 の左右頁で1見開き）の歳入歳出決算事項別明細書を選定。左側=款・項・目と予算現額（当初・補正・繰越・流用増減・計）・節、右側=支出済額（歳入は調定額・収入済額・不納欠損額・収入未済額）・翌年度繰越額・不用額・備考、単位円。実質収支に関する調書・財産に関する調書・決算附属書類は対象外。下水道事業会計は企業会計の決算書（決算報告書・損益計算書等）で款・項・目の歳出明細を持たないので当面取り込まない（部分選定）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2025/settlement-3.pdf",
@@ -1173,10 +1124,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第1号）の歳出。対象の会計別内訳：一般会計第1号（令和5年4月17日専決処分）／国民健康保険事業特別会計第1号・後期高齢者医療特別会計第1号・介護保険事業特別会計第1号（いずれも令和5年9月29日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/105/105476.html（一般第1号）、kurashi/108/108708.html（国保・後期・介護の各第1号）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1185,10 +1135,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第2号）の歳出。対象の会計別内訳：一般会計第2号（令和5年6月30日可決）／国民健康保険事業特別会計第2号・後期高齢者医療特別会計第2号（いずれも令和6年3月27日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/107/107187.html（一般第2号）、kurashi/111/111479.html（国保・後期の各第2号）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1197,10 +1146,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第3号）の歳出。対象の会計別内訳：一般会計第3号（令和5年9月5日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/108/108285.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1209,10 +1157,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第4号）の歳出。対象の会計別内訳：一般会計第4号（令和5年9月29日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/108/108708.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1221,10 +1168,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第5号）の歳出。対象の会計別内訳：一般会計第5号（令和5年12月20日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/109/109967.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1233,10 +1179,9 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第6号）の歳出。対象の会計別内訳：一般会計第6号（令和6年2月26日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/110/110975.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1245,10 +1190,9 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第7号）の歳出。対象の会計別内訳：一般会計第7号（令和6年3月27日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/111/111479.html（一般第7号・第8号、国保第2号、後期第2号が同ページ）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1257,10 +1201,9 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2023年度（令和5年度）補正予算（第8号）の歳出。対象の会計別内訳：一般会計第8号（令和6年3月27日可決）。掲載：予算ページ kurashi/101/101629.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/111/111479.html（同上）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1269,10 +1212,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第1号）の歳出。対象の会計別内訳：一般会計第1号・国民健康保険事業特別会計第1号（いずれも令和6年6月28日可決）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/113/113451.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1281,10 +1223,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第2号）の歳出。対象の会計別内訳：一般会計第2号・国民健康保険事業特別会計第2号・後期高齢者医療特別会計第1号・介護保険事業特別会計第1号・下水道事業会計第1号（いずれも令和6年9月30日可決）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/115/115425.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1293,10 +1234,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第3号）の歳出。対象の会計別内訳：一般会計第3号（令和6年10月2日専決処分）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/115/115572.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1305,10 +1245,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第4号）の歳出。対象の会計別内訳：一般会計第4号（令和6年12月18日可決）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/116/116745.html（一般第4号・第5号、下水道第2号が同ページ）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1317,10 +1256,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第5号）の歳出。対象の会計別内訳：一般会計第5号・下水道事業会計第2号（いずれも令和6年12月18日可決）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/116/116745.html（同上）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1329,10 +1267,9 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2024年度（令和6年度）補正予算（第6号）の歳出。対象の会計別内訳：一般会計第6号・国民健康保険事業特別会計第3号・後期高齢者医療特別会計第2号（いずれも令和7年3月27日可決）。掲載：予算ページ kurashi/108/108990.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/118/118553.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1341,10 +1278,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第1号）の歳出。対象の会計別内訳：一般会計第1号（令和7年4月25日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/119/119443.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1353,10 +1289,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第2号）の歳出。対象の会計別内訳：一般会計第2号（令和7年6月27日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/121/121035.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1365,10 +1300,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第3号）の歳出。対象の会計別内訳：一般会計第3号・国民健康保険事業特別会計第1号・後期高齢者医療特別会計第1号・介護保険事業特別会計第1号（いずれも令和7年9月30日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/122/122631.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1377,10 +1311,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第4号）の歳出。対象の会計別内訳：一般会計第4号（令和7年12月17日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/125/125475.html（一般第4号・第5号、下水道第1号が同ページ）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1389,10 +1322,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第5号）の歳出。対象の会計別内訳：一般会計第5号・下水道事業会計第1号（いずれも令和7年12月17日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/125/125475.html（同上）。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1401,10 +1333,9 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第6号）の歳出。対象の会計別内訳：一般会計第6号（令和8年1月20日専決処分）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/126/126039.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1413,10 +1344,9 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2025年度（令和7年度）補正予算（第7号）の歳出。対象の会計別内訳：一般会計第7号・後期高齢者医療特別会計第2号（いずれも令和8年3月26日可決）。掲載：予算ページ kurashi/115/115694.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/126/126787.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1425,10 +1355,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "2026年度（令和8年度）補正予算（第1号）の歳出。対象の会計別内訳：一般会計第1号（令和8年3月26日可決）。掲載：予算ページ kurashi/124/124053.html（Waybackキャプチャでリンク文言・href・日付を確認）→ 補正予算ページ kurashi/127/127303.html。未選定理由：市公式サイト city.kodaira.tokyo.jp は全パス403（2026-10-08再確認：トップ・掲載頁ともHTTP 403・固定2254バイトの市カスタムエラー頁、CloudFront+S3）で補正予算書・概要等の実物未取得。号数は掲載一覧のリンク文言（会計名・号数・可決日／専決日・href）で確定するが、本文の目・事業明細、金額列名・単位・税、会計別の補正額はいずれも未確認のため選定不能。サイト回復後に上記ページの添付PDFの実物確認が必要。会計ごとに補正号が異なる場合は上記の通り理由に保持する。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     }
   ],
   "unresolved_candidates": [],
@@ -1439,27 +1368,21 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度 小平市の行政評価（令和8年9月）",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
+      "inspected_at": "2026-11-10T07:01:14+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度 小平市の行政評価（令和8年9月）",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
-          "inspected_at": "2026-11-10T07:01:14+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000053.pdf",
-              "sha256": "ca9776bfa687e0106e05f09eaee088b9b186df4adcbdfa35f321b08609d3dd6e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000053.pdf",
+          "sha256": "ca9776bfa687e0106e05f09eaee088b9b186df4adcbdfa35f321b08609d3dd6e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2025/evaluation-settlement.pdf",
@@ -1468,8 +1391,7 @@
           }
         ],
         "archived_at": "2026-11-10T07:01:49.316Z"
-      },
-      "reason": "小平市の公式サイトが復旧し、行政評価の頁「小平市の行政評価」（https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html、更新日2026年10月1日。財政・行財政改革 > 行政評価 https://www.city.kodaira.tokyo.jp/kurashi/index07011007.html から）を開き直した。「令和7年度 小平市の行政評価」（令和8年9月、64頁、文字PDF）。第四次長期総合計画の23テーマと自治体経営方針の主要な事業について決算数値を基に評価した施策評価票で、テーマごとに施策の概要（PLAN）、4年後の到達目標の進捗状況（DO：成果指標の目標・実績・達成率）、施策の成果についての総括（CHECK：目標達成度合いと理由・成果・課題）、施策の方向性（ACTION）、関連事務事業一覧（令和7年度。事務事業名・予算科目・事務事業コード・担当課）を載せる。年度は成果指標の列（基準年度 令和5年度、令和7年度〜令和10年度）で、実績が入る最新の列が「令和7年度」（例: Ⅰ-1-1 妊娠届出者に対する面接を行った割合 実績111.6、達成率111.6%）なので2025年度。令和7年度版は関連事務事業一覧に事業費・次年度の動向の列が無い。評価は施策（テーマ）単位で、事務事業ごとの評価ではない。小平市は令和3年度決算以降、事務事業評価を決算附属書類の「事務事業表」（令和7年度決算・財政状況 https://www.city.kodaira.tokyo.jp/kurashi/130/130681.html の一般会計決算附属書類、款別の5分冊）に統合しており、事務事業ごとに総コスト・成果活動指標・次年度の動向（維持など）を載せるが評価の記述は無いので、評価の記述を持つ行政評価を代表にした。確認日 2026-11-10T07:01:14+00:00。"
+      }
     },
     {
       "target": {
@@ -1477,27 +1399,21 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度 小平市の行政評価（令和7年9月）",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
+      "inspected_at": "2026-11-10T07:01:14+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度 小平市の行政評価（令和7年9月）",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
-          "inspected_at": "2026-11-10T07:01:14+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000049.pdf",
-              "sha256": "38dd4b88d6ad0f6a3280bd56e45af800c71cb0ac2083234aed88ceae68510188",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000049.pdf",
+          "sha256": "38dd4b88d6ad0f6a3280bd56e45af800c71cb0ac2083234aed88ceae68510188",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2024/evaluation-settlement.pdf",
@@ -1506,8 +1422,7 @@
           }
         ],
         "archived_at": "2026-11-10T07:02:01.022Z"
-      },
-      "reason": "小平市の公式サイトが復旧し、行政評価の頁「小平市の行政評価」（https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html）を開き直した。「令和6年度 小平市の行政評価」（令和7年9月、72頁、文字PDF）。第四次長期総合計画の23テーマと自治体経営方針の主要な事業の施策評価票で、テーマごとに施策の概要（PLAN）、到達目標の進捗状況（DO：成果指標の目標・実績・達成率）、施策の成果についての総括（CHECK：目標達成度合いと理由・成果・課題）、施策の方向性（ACTION）、関連事務事業一覧（令和6年度。事務事業名・予算科目・担当課・事業費（千円）・令和7年度の動向）を載せる。年度は成果指標の列（基準年度 令和2年度、令和3〜6年度）で、実績が入る最新の列が「令和6年度」（例: Ⅰ-1-1 妊娠届出者に対する面接を行った割合 実績109.7、達成率109.7%）なので2024年度。事務事業ごとの実績は決算附属書類の「事務事業表」（令和6年度決算・財政状況 https://www.city.kodaira.tokyo.jp/kurashi/123/123847.html）にあるが評価の記述は無いので、評価の記述を持つ行政評価を代表にした。確認日 2026-11-10T07:01:14+00:00。"
+      }
     },
     {
       "target": {
@@ -1515,27 +1430,21 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度 小平市の行政評価（令和6年9月）",
+      "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
+      "inspected_at": "2026-11-10T07:01:14+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度 小平市の行政評価（令和6年9月）",
-          "landing_url": "https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html",
-          "inspected_at": "2026-11-10T07:01:14+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000050.pdf",
-              "sha256": "62409d0e9347967468275ee7201f0731bf361b1480c34860fa70152f354ff1ee",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000050.pdf",
+          "sha256": "62409d0e9347967468275ee7201f0731bf361b1480c34860fa70152f354ff1ee",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132110/2023/evaluation-settlement.pdf",
@@ -1544,8 +1453,7 @@
           }
         ],
         "archived_at": "2026-11-10T07:02:12.509Z"
-      },
-      "reason": "小平市の公式サイトが復旧し、行政評価の頁「小平市の行政評価」（https://www.city.kodaira.tokyo.jp/kurashi/071/071864.html）を開き直した。「令和5年度 小平市の行政評価」（令和6年9月、64頁、文字PDF）。第四次長期総合計画の23テーマと自治体経営方針の主要な事業の施策評価票で、テーマごとに施策の概要（PLAN）、到達目標の進捗状況（DO：成果指標の目標・実績・達成率）、施策の成果についての総括（CHECK：目標達成度合いと理由・成果・課題）、施策の方向性（ACTION）、関連事務事業一覧（令和5年度。事務事業名・予算科目・担当課・事業費（千円）・令和6年度の動向）を載せる。年度は成果指標の列（基準年度 令和2年度、令和3〜6年度）で、実績が入る最新の列が「令和5年度」（例: Ⅰ-1-1 妊娠届出者に対する面接を行った割合 実績119.4、令和6年度は空欄）なので2023年度。事務事業ごとの実績は決算附属書類の「事務事業表」（令和5年度決算・財政状況 https://www.city.kodaira.tokyo.jp/kurashi/108/108494.html）にあるが評価の記述は無いので、評価の記述を持つ行政評価を代表にした。確認日 2026-11-10T07:01:14+00:00。"
+      }
     }
   ],
   "minutes_selection": {

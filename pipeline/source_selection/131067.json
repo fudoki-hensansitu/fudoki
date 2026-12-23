@@ -9,205 +9,198 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度当初予算書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.html",
+      "inspected_at": "2026-10-07T14:35:32.732394+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度当初予算書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.html",
-          "inspected_at": "2026-10-07T14:35:32.732394+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_ippan.pdf",
+          "sha256": "e7458a6c67522e8aead736c464915d8aaaa0807146690f5870b249a14be4e870",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_ippan.pdf",
-              "sha256": "e7458a6c67522e8aead736c464915d8aaaa0807146690f5870b249a14be4e870",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 24
-                    },
-                    {
-                      "start": 146,
-                      "end": 389
-                    }
-                  ]
+                  "start": 23,
+                  "end": 24
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 22
-                    },
-                    {
-                      "start": 26,
-                      "end": 145
-                    }
-                  ]
+                  "start": 146,
+                  "end": 389
                 }
               ]
             },
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_tokubetsu.pdf",
-              "sha256": "1f97e8a44fe7891b6c24014f2a3450b8d60a03fb70116bbba98025b60e6cab83",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 44,
-                      "end": 83
-                    }
-                  ]
+                  "start": 21,
+                  "end": 22
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 105,
-                      "end": 106
-                    },
-                    {
-                      "start": 124,
-                      "end": 139
-                    }
-                  ]
+                  "start": 26,
+                  "end": 145
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_tokubetsu.pdf",
+          "sha256": "1f97e8a44fe7891b6c24014f2a3450b8d60a03fb70116bbba98025b60e6cab83",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 161,
-                      "end": 162
-                    },
-                    {
-                      "start": 192,
-                      "end": 234
-                    }
-                  ]
+                  "start": 44,
+                  "end": 83
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 105,
+                  "end": 106
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 255,
-                      "end": 256
-                    },
-                    {
-                      "start": 266,
-                      "end": 273
-                    }
-                  ]
+                  "start": 124,
+                  "end": 139
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 161,
+                  "end": 162
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 289,
-                      "end": 290
-                    },
-                    {
-                      "start": 304,
-                      "end": 311
-                    }
-                  ]
+                  "start": 192,
+                  "end": 234
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 255,
+                  "end": 256
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 20,
-                      "end": 43
-                    }
-                  ]
+                  "start": 266,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 289,
+                  "end": 290
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 103,
-                      "end": 104
-                    },
-                    {
-                      "start": 108,
-                      "end": 123
-                    }
-                  ]
+                  "start": 304,
+                  "end": 311
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 159,
-                      "end": 160
-                    },
-                    {
-                      "start": 164,
-                      "end": 191
-                    }
-                  ]
+                  "start": 20,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 103,
+                  "end": 104
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 253,
-                      "end": 254
-                    },
-                    {
-                      "start": 258,
-                      "end": 265
-                    }
-                  ]
+                  "start": 108,
+                  "end": 123
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 159,
+                  "end": 160
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 287,
-                      "end": 288
-                    },
-                    {
-                      "start": 292,
-                      "end": 303
-                    }
-                  ]
+                  "start": 164,
+                  "end": 191
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 253,
+                  "end": 254
+                },
+                {
+                  "start": 258,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 287,
+                  "end": 288
+                },
+                {
+                  "start": 292,
+                  "end": 303
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度当初予算書（一般会計予算 r8yosan_ippan.pdf・各特別会計予算 r8yosan_tokubetsu.pdf の2分冊、文字PDF）を選定。いずれも款・項・目名と本年度予算額（単位：千円）が同じ明細頁に対応し、目別頁に節区分も併記。一般会計は歳出総括が物理23–24頁（印字20–21）、歳出明細が物理146–389頁（印字143–386、款1議会費〜款10予備費、印字=物理-3）。各特別会計は1冊に5会計（国民健康保険事業会計・後期高齢者医療会計・介護保険会計・老人保健施設会計・病院施設会計、印字=物理-5）で、会計ごとに歳出総括2頁＋歳出明細を確認：国保17–18・44–83頁、後期105–106・124–139頁、介護161–162・192–234頁、老健255–256・266–273頁、病院289–290・304–311頁。台東区に企業会計はなく全会計6会計を網羅。歳入は未確認。 2026-11-17 歳入を追加: 各会計とも、歳出の総括の直前の見開き（第1 総括の歳入、歳入合計を持つ）と、総括の後の白紙の次から歳出予算の手前まで（2 歳入予算の款・項・目・節）を歳入の範囲とした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2026/initial-2.pdf",
@@ -229,197 +222,190 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区各会計歳入歳出決算書及び決算の付属書類・基金運用状況報告書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r6kessan.html",
+      "inspected_at": "2026-10-07T14:35:32.732394+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区各会計歳入歳出決算書及び決算の付属書類・基金運用状況報告書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r6kessan.html",
-          "inspected_at": "2026-10-07T14:35:32.732394+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r6kessan.files/R6kessannsyo.pdf",
+          "sha256": "eb50f4f05d3082585a2f006a4d2ad7ecee4c9877d94ffaf19ec89626df6b3276",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r6kessan.files/R6kessannsyo.pdf",
-              "sha256": "eb50f4f05d3082585a2f006a4d2ad7ecee4c9877d94ffaf19ec89626df6b3276",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 18
-                    },
-                    {
-                      "start": 172,
-                      "end": 396
-                    }
-                  ]
+                  "start": 15,
+                  "end": 18
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 28
-                    },
-                    {
-                      "start": 411,
-                      "end": 428
-                    }
-                  ]
+                  "start": 172,
+                  "end": 396
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 28
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 38
-                    },
-                    {
-                      "start": 441,
-                      "end": 448
-                    }
-                  ]
+                  "start": 411,
+                  "end": 428
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 38
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 47,
-                      "end": 48
-                    },
-                    {
-                      "start": 465,
-                      "end": 486
-                    }
-                  ]
+                  "start": 441,
+                  "end": 448
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 57,
-                      "end": 58
-                    },
-                    {
-                      "start": 495,
-                      "end": 496
-                    }
-                  ]
+                  "start": 465,
+                  "end": 486
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 67,
-                      "end": 68
-                    },
-                    {
-                      "start": 505,
-                      "end": 506
-                    }
-                  ]
+                  "start": 495,
+                  "end": 496
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 67,
+                  "end": 68
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 14
-                    },
-                    {
-                      "start": 72,
-                      "end": 170
-                    }
-                  ]
+                  "start": 505,
+                  "end": 506
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 14
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 25,
-                      "end": 26
-                    },
-                    {
-                      "start": 401,
-                      "end": 410
-                    }
-                  ]
+                  "start": 72,
+                  "end": 170
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 25,
+                  "end": 26
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 35,
-                      "end": 36
-                    },
-                    {
-                      "start": 433,
-                      "end": 440
-                    }
-                  ]
+                  "start": 401,
+                  "end": 410
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 36
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 45,
-                      "end": 46
-                    },
-                    {
-                      "start": 453,
-                      "end": 464
-                    }
-                  ]
+                  "start": 433,
+                  "end": 440
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 45,
+                  "end": 46
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 55,
-                      "end": 56
-                    },
-                    {
-                      "start": 491,
-                      "end": 494
-                    }
-                  ]
+                  "start": 453,
+                  "end": 464
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 66
-                    },
-                    {
-                      "start": 501,
-                      "end": 504
-                    }
-                  ]
+                  "start": 491,
+                  "end": 494
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 65,
+                  "end": 66
+                },
+                {
+                  "start": 501,
+                  "end": 504
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度決算は決算一覧（kessan/index.html）未掲載で公表前のため、最新公表の令和6年度各会計歳入歳出決算書（R6kessannsyo.pdf、文字PDF）を選定。款・項・目と節・支出済額（単位：円）が見開き両頁で対応。会計ごとに決算書部の歳出款項別総括2–4頁＋事項別明細書の歳出部分を確認：一般会計15–18・172–396頁（172頁=歳出扉、款1議会費〜款10予備費）、国保27–28・411–428頁、後期37–38・441–448頁、介護47–48・465–486頁、老健57–58・495–496頁、病院67–68・505–506頁（明細書部は印字=物理-19、決算書部は印字=物理-7）。同ページの成果説明書（R6seikasetumeisyo.pdf）と決算参考資料（R6sankosiryo.pdf）は目別明細を持たないため対象外。歳入は未確認。 2026-11-17 歳入を追加: 一般会計の歳入は同じ冊の物理11–14頁（歳入歳出決算書の歳入、歳入合計を持つ）と物理72–170頁（歳入の事項別明細、72は扉）。特別会計は歳出を取り込んでいないので歳入も足さない。 2026-11-23 特別会計の歳入を追加: 同じ冊の各会計の歳入歳出決算書の歳入（款項別、歳入合計を持つ）と事項別明細の歳入。国保25–26・401–410頁、後期35–36・433–440頁、介護45–46・453–464頁、老健55–56・491–494頁、病院65–66・501–504頁（400・432・452・490・500は会計の扉）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/settlement.pdf",
@@ -436,205 +422,198 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度当初予算書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.html",
+      "inspected_at": "2026-10-08T03:45:14.850219+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度当初予算書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.html",
-          "inspected_at": "2026-10-08T03:45:14.850219+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_ippan.pdf",
+          "sha256": "2dfe38b664188f8a9670d28db4c763593bf0da566bfffafc38c45a246f62580c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_ippan.pdf",
-              "sha256": "2dfe38b664188f8a9670d28db4c763593bf0da566bfffafc38c45a246f62580c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 22
-                    },
-                    {
-                      "start": 144,
-                      "end": 371
-                    }
-                  ]
+                  "start": 21,
+                  "end": 22
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 19,
-                      "end": 20
-                    },
-                    {
-                      "start": 24,
-                      "end": 143
-                    }
-                  ]
+                  "start": 144,
+                  "end": 371
                 }
               ]
             },
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_tokubetsu.pdf",
-              "sha256": "7addb5a6f8ebf3c6ed8ae9e26e56a6685ad33d566c2f1db37af59f9305b6ccca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 44,
-                      "end": 81
-                    }
-                  ]
+                  "start": 19,
+                  "end": 20
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 103,
-                      "end": 104
-                    },
-                    {
-                      "start": 122,
-                      "end": 137
-                    }
-                  ]
+                  "start": 24,
+                  "end": 143
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_tokubetsu.pdf",
+          "sha256": "7addb5a6f8ebf3c6ed8ae9e26e56a6685ad33d566c2f1db37af59f9305b6ccca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 159,
-                      "end": 160
-                    },
-                    {
-                      "start": 190,
-                      "end": 232
-                    }
-                  ]
+                  "start": 44,
+                  "end": 81
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 103,
+                  "end": 104
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 255,
-                      "end": 256
-                    },
-                    {
-                      "start": 266,
-                      "end": 273
-                    }
-                  ]
+                  "start": 122,
+                  "end": 137
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 159,
+                  "end": 160
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 291,
-                      "end": 292
-                    },
-                    {
-                      "start": 306,
-                      "end": 313
-                    }
-                  ]
+                  "start": 190,
+                  "end": 232
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 255,
+                  "end": 256
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 20,
-                      "end": 43
-                    }
-                  ]
+                  "start": 266,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 291,
+                  "end": 292
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 101,
-                      "end": 102
-                    },
-                    {
-                      "start": 106,
-                      "end": 121
-                    }
-                  ]
+                  "start": 306,
+                  "end": 313
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 157,
-                      "end": 158
-                    },
-                    {
-                      "start": 162,
-                      "end": 189
-                    }
-                  ]
+                  "start": 20,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 101,
+                  "end": 102
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 253,
-                      "end": 254
-                    },
-                    {
-                      "start": 258,
-                      "end": 265
-                    }
-                  ]
+                  "start": 106,
+                  "end": 121
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 157,
+                  "end": 158
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 289,
-                      "end": 290
-                    },
-                    {
-                      "start": 294,
-                      "end": 305
-                    }
-                  ]
+                  "start": 162,
+                  "end": 189
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 253,
+                  "end": 254
+                },
+                {
+                  "start": 258,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 289,
+                  "end": 290
+                },
+                {
+                  "start": 294,
+                  "end": 305
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度当初予算書（一般会計予算 R7yosan_ippan.pdf・各特別会計予算 R7yosan_tokubetsu.pdf、文字PDF）を選定。目別明細頁は款・項見出し＋目名＋本年度予算額・前年度予算額・比較増減額＋財源内訳＋節区分が同頁対応、単位：千円。一般会計は歳出款別総括見開きが物理21–22頁（印字18–19、文字層なしのため描画で確認）、歳出明細（３歳出予算〜款10予備費）が物理144–371頁。特別会計1冊に5会計：国保17–18（歳出総括見開き・文字層なし）・44–81、後期103–104・122–137、介護159–160・190–232、老健255–256・266–273、病院291–292・306–313。全会計6会計を網羅（台東区に企業会計なし）。歳入は未確認。 2026-11-17 歳入を追加: 各会計とも、歳出の総括の直前の見開き（第1 総括の歳入、歳入合計を持つ）と、総括の後の白紙の次から歳出予算の手前まで（2 歳入予算の款・項・目・節）を歳入の範囲とした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/initial-1.pdf",
@@ -656,205 +635,198 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度当初予算書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.html",
+      "inspected_at": "2026-10-08T03:45:14.850219+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度当初予算書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.html",
-          "inspected_at": "2026-10-08T03:45:14.850219+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosannippan.pdf",
+          "sha256": "df7822158664f5a52cb6cd1b5f69530fc8ed0bd179b3f5c83a56a0fbe6d0a034",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosannippan.pdf",
-              "sha256": "df7822158664f5a52cb6cd1b5f69530fc8ed0bd179b3f5c83a56a0fbe6d0a034",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 24
-                    },
-                    {
-                      "start": 144,
-                      "end": 375
-                    }
-                  ]
+                  "start": 23,
+                  "end": 24
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 22
-                    },
-                    {
-                      "start": 26,
-                      "end": 143
-                    }
-                  ]
+                  "start": 144,
+                  "end": 375
                 }
               ]
             },
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosantokubetu.pdf",
-              "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 44,
-                      "end": 81
-                    }
-                  ]
+                  "start": 21,
+                  "end": 22
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 103,
-                      "end": 104
-                    },
-                    {
-                      "start": 122,
-                      "end": 137
-                    }
-                  ]
+                  "start": 26,
+                  "end": 143
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosantokubetu.pdf",
+          "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 159,
-                      "end": 160
-                    },
-                    {
-                      "start": 190,
-                      "end": 232
-                    }
-                  ]
+                  "start": 44,
+                  "end": 81
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 103,
+                  "end": 104
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 255,
-                      "end": 256
-                    },
-                    {
-                      "start": 266,
-                      "end": 273
-                    }
-                  ]
+                  "start": 122,
+                  "end": 137
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 159,
+                  "end": 160
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 293,
-                      "end": 294
-                    },
-                    {
-                      "start": 306,
-                      "end": 313
-                    }
-                  ]
+                  "start": 190,
+                  "end": 232
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 255,
+                  "end": 256
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 20,
-                      "end": 43
-                    }
-                  ]
+                  "start": 266,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 293,
+                  "end": 294
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 101,
-                      "end": 102
-                    },
-                    {
-                      "start": 106,
-                      "end": 121
-                    }
-                  ]
+                  "start": 306,
+                  "end": 313
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 157,
-                      "end": 158
-                    },
-                    {
-                      "start": 162,
-                      "end": 189
-                    }
-                  ]
+                  "start": 20,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 101,
+                  "end": 102
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 253,
-                      "end": 254
-                    },
-                    {
-                      "start": 258,
-                      "end": 265
-                    }
-                  ]
+                  "start": 106,
+                  "end": 121
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 157,
+                  "end": 158
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 291,
-                      "end": 292
-                    },
-                    {
-                      "start": 296,
-                      "end": 305
-                    }
-                  ]
+                  "start": 162,
+                  "end": 189
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 253,
+                  "end": 254
+                },
+                {
+                  "start": 258,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 291,
+                  "end": 292
+                },
+                {
+                  "start": 296,
+                  "end": 305
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度当初予算書（一般会計予算 R6yosannippan.pdf・各特別会計予算 R6yosantokubetu.pdf、文字PDF）を選定。令和7年度版と同じ構成・単位（千円）。一般会計は歳出款別総括見開きが物理23–24頁（印字20–21、文字層なしのため描画で確認）、歳出明細が物理144–375頁（款1議会費〜款10予備費、末尾375頁が予備費目明細、376頁は白紙裏面で除外）。特別会計：国保17–18・44–81、後期103–104・122–137、介護159–160・190–232、老健255–256・266–273、病院293–294・306–313。全会計6会計を網羅。歳入は未確認。 2026-11-17 歳入を追加: 各会計とも、歳出の総括の直前の見開き（第1 総括の歳入、歳入合計を持つ）と、総括の後の白紙の次から歳出予算の手前まで（2 歳入予算の款・項・目・節）を歳入の範囲とした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/initial-2.pdf",
@@ -876,205 +848,198 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度当初予算書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.html",
+      "inspected_at": "2026-10-08T03:45:14.850219+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度当初予算書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.html",
-          "inspected_at": "2026-10-08T03:45:14.850219+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5yosansho.pdf",
+          "sha256": "5295d655bd5b5981383591d0645f09e7550fe959d4d0b3488827410d7b65a0cd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5yosansho.pdf",
-              "sha256": "5295d655bd5b5981383591d0645f09e7550fe959d4d0b3488827410d7b65a0cd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 22
-                    },
-                    {
-                      "start": 142,
-                      "end": 361
-                    }
-                  ]
+                  "start": 21,
+                  "end": 22
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 19,
-                      "end": 20
-                    },
-                    {
-                      "start": 24,
-                      "end": 141
-                    }
-                  ]
+                  "start": 142,
+                  "end": 361
                 }
               ]
             },
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5tokubetuyosansho.pdf",
-              "sha256": "29d147171f9d72196c064ffc0a7e4bf53311572f88a8946bdbd91eb77df60cf6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 44,
-                      "end": 87
-                    }
-                  ]
+                  "start": 19,
+                  "end": 20
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 109,
-                      "end": 110
-                    },
-                    {
-                      "start": 128,
-                      "end": 143
-                    }
-                  ]
+                  "start": 24,
+                  "end": 141
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5tokubetuyosansho.pdf",
+          "sha256": "29d147171f9d72196c064ffc0a7e4bf53311572f88a8946bdbd91eb77df60cf6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 165,
-                      "end": 166
-                    },
-                    {
-                      "start": 196,
-                      "end": 238
-                    }
-                  ]
+                  "start": 44,
+                  "end": 87
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 109,
+                  "end": 110
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 259,
-                      "end": 260
-                    },
-                    {
-                      "start": 268,
-                      "end": 273
-                    }
-                  ]
+                  "start": 128,
+                  "end": 143
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 165,
+                  "end": 166
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 289,
-                      "end": 290
-                    },
-                    {
-                      "start": 300,
-                      "end": 305
-                    }
-                  ]
+                  "start": 196,
+                  "end": 238
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 259,
+                  "end": 260
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 20,
-                      "end": 43
-                    }
-                  ]
+                  "start": 268,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 289,
+                  "end": 290
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 107,
-                      "end": 108
-                    },
-                    {
-                      "start": 112,
-                      "end": 127
-                    }
-                  ]
+                  "start": 300,
+                  "end": 305
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 163,
-                      "end": 164
-                    },
-                    {
-                      "start": 168,
-                      "end": 195
-                    }
-                  ]
+                  "start": 20,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 107,
+                  "end": 108
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 257,
-                      "end": 258
-                    },
-                    {
-                      "start": 262,
-                      "end": 267
-                    }
-                  ]
+                  "start": 112,
+                  "end": 127
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 163,
+                  "end": 164
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 287,
-                      "end": 288
-                    },
-                    {
-                      "start": 292,
-                      "end": 299
-                    }
-                  ]
+                  "start": 168,
+                  "end": 195
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 257,
+                  "end": 258
+                },
+                {
+                  "start": 262,
+                  "end": 267
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 287,
+                  "end": 288
+                },
+                {
+                  "start": 292,
+                  "end": 299
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度当初予算書（一般会計予算 R5yosansho.pdf・各特別会計予算 R5tokubetuyosansho.pdf、文字PDF）を選定。同構成・単位（千円）。一般会計は歳出款別総括見開きが物理21–22頁（印字18–19、文字層なしのため描画で確認）、歳出明細が物理142–361頁（款1議会費〜款10予備費）。特別会計：国保17–18・44–87、後期109–110・128–143、介護165–166・196–238、老健259–260・268–273、病院289–290・300–305。全会計6会計を網羅。歳入は未確認。 2026-11-17 歳入を追加: 各会計とも、歳出の総括の直前の見開き（第1 総括の歳入、歳入合計を持つ）と、総括の後の白紙の次から歳出予算の手前まで（2 歳入予算の款・項・目・節）を歳入の範囲とした。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/initial-2.pdf",
@@ -1096,127 +1061,120 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区各会計歳入歳出決算書及び決算の付属書類・基金運用状況報告書",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r5kessan.html",
+      "inspected_at": "2026-10-08T03:45:14.850219+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区各会計歳入歳出決算書及び決算の付属書類・基金運用状況報告書",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r5kessan.html",
-          "inspected_at": "2026-10-08T03:45:14.850219+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r5kessan.files/R5kessannsyo.pdf",
+          "sha256": "118884af814e8c444b31f9e2f63c79a4a8a8e1f30adc21e346a8b3ae27e16082",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r5kessan.files/R5kessannsyo.pdf",
-              "sha256": "118884af814e8c444b31f9e2f63c79a4a8a8e1f30adc21e346a8b3ae27e16082",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 18
-                    },
-                    {
-                      "start": 172,
-                      "end": 402
-                    }
-                  ]
+                  "start": 15,
+                  "end": 18
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 28
-                    },
-                    {
-                      "start": 417,
-                      "end": 434
-                    }
-                  ]
+                  "start": 172,
+                  "end": 402
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 28
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 38
-                    },
-                    {
-                      "start": 447,
-                      "end": 454
-                    }
-                  ]
+                  "start": 417,
+                  "end": 434
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 38
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 47,
-                      "end": 48
-                    },
-                    {
-                      "start": 471,
-                      "end": 492
-                    }
-                  ]
+                  "start": 447,
+                  "end": 454
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 57,
-                      "end": 58
-                    },
-                    {
-                      "start": 499,
-                      "end": 500
-                    }
-                  ]
+                  "start": 471,
+                  "end": 492
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 67,
-                      "end": 68
-                    },
-                    {
-                      "start": 509,
-                      "end": 510
-                    }
-                  ]
+                  "start": 499,
+                  "end": 500
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 67,
+                  "end": 68
                 },
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 14
-                    },
-                    {
-                      "start": 72,
-                      "end": 170
-                    }
-                  ]
+                  "start": 509,
+                  "end": 510
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 14
+                },
+                {
+                  "start": 72,
+                  "end": 170
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度各会計歳入歳出決算書（R5kessannsyo.pdf、文字PDF、単位：円）を選定。款・項・目と節・支出済額が見開き両頁で対応（左頁＝款項目・予算現額・当初予算額・補正予算額・繰越額・流用増減、右頁＝節・支出済額・翌年度繰越額・不用額）。会計ごとに決算書部の歳出款項別（見開き）＋事項別明細書の歳出部分を確認：一般会計15–18・172–402（172頁=歳出扉、款1議会費〜款10予備費）、国保27–28・417–434、後期37–38・447–454、介護47–48・471–492、老健57–58・499–500、病院67–68・509–510。同ページの成果説明書（R5seikasetumeisyozennhann/kouhann）は目別明細を持たないため対象外。歳入は未確認。 2026-11-17 歳入を追加: 一般会計の歳入は同じ冊の物理11–14頁（歳入歳出決算書の歳入、歳入合計を持つ）と物理72–170頁（歳入の事項別明細、72は扉）。特別会計は歳出を取り込んでいないので歳入も足さない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/settlement.pdf",
@@ -1233,10 +1191,9 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "未公表（決算一覧 kusei/zaisei/kessan/index.html、2026-10-13確認。令和7年度の決算書・事項別明細書の掲載なし）。【従前の確認】令和7年度（2025年度）決算は決算一覧（/kusei/zaisei/kessan/index.html）に未掲載で公表前（最新掲載は令和6年度）。2026-10-08時点では台東区の公開を確認できず（非公開の断定ではなく未公表）。掲載先: https://www.city.taito.lg.jp/kusei/zaisei/kessan/index.html",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -1245,43 +1202,36 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度東京都台東区一般会計補正予算（第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度東京都台東区一般会計補正予算（第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/r8hosei1.pdf",
+          "sha256": "2bc900f6b924246a605c7389e77da29ea4d4d8132bff75d828ed3e835f65a2b3",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/r8hosei1.pdf",
-              "sha256": "2bc900f6b924246a605c7389e77da29ea4d4d8132bff75d828ed3e835f65a2b3",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 19,
-                      "end": 24
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 19,
+                  "end": 24
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第1回）を選定。目別補正明細は款・項見出し＋目名＋補正前の額・補正額・計・財源内訳が同頁対応（単位：千円）。歳出款別補正総括見開きが物理14–15頁（文字層なしのため描画で確認）、歳出補正明細が物理19–24頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2026/supplementary-1.pdf",
@@ -1299,43 +1249,36 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度東京都台東区一般会計補正予算（第2回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度東京都台東区一般会計補正予算（第2回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippann_dai2kai.pdf",
+          "sha256": "bfeca170b536c8628df5087ce74c047a47dd43eabd8692e69d8eebc4f2de4027",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippann_dai2kai.pdf",
-              "sha256": "bfeca170b536c8628df5087ce74c047a47dd43eabd8692e69d8eebc4f2de4027",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 25,
-                      "end": 46
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 25,
+                  "end": 46
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第2回）を選定。目別補正明細＋補正額（単位：千円）が同頁対応。歳出款別補正総括が物理14–15頁（文字あり）、歳出補正明細が物理25–46頁（款8教育費まで。47–48頁は白紙・フッタのみで除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2026/supplementary-2.pdf",
@@ -1353,43 +1296,36 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度東京都台東区一般会計補正予算（第3回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度東京都台東区一般会計補正予算（第3回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippannkaikei_dai3kai.pdf",
+          "sha256": "b669e0e248edfbdafb7bc5c5958677a78689ab263885aafb1f6be3d89a181b2d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippannkaikei_dai3kai.pdf",
-              "sha256": "b669e0e248edfbdafb7bc5c5958677a78689ab263885aafb1f6be3d89a181b2d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 17
-                    },
-                    {
-                      "start": 25,
-                      "end": 37
-                    }
-                  ]
+                  "start": 16,
+                  "end": 17
+                },
+                {
+                  "start": 25,
+                  "end": 37
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度一般会計補正予算（第3回）を選定。目別補正明細＋補正額（単位：千円）が同頁対応。歳出款別補正総括が物理16–17頁（文字あり）、歳出補正明細が物理25–37頁（続く38頁から繰越明許費調書）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2026/supplementary-3.pdf",
@@ -1407,43 +1343,36 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区一般会計補正予算（一般会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区一般会計補正予算（一般会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei1.pdf",
+          "sha256": "6a3d8fca2433c76016e29fab83ef54fd3fb80028759fbf14757631ea10d68a97",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei1.pdf",
-              "sha256": "6a3d8fca2433c76016e29fab83ef54fd3fb80028759fbf14757631ea10d68a97",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 34,
-                      "end": 61
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
+                },
+                {
+                  "start": 34,
+                  "end": 61
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第1回）を選定。目別補正明細＋補正額（単位：千円）が同頁対応。歳出款別補正総括見開きが物理15–16頁（文字層なしのため描画で確認）、歳出補正明細が物理34–61頁（続く繰越明許費・債務負担行為調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-1.pdf",
@@ -1461,43 +1390,36 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区一般会計補正予算（一般会計第2回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区一般会計補正予算（一般会計第2回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei2.pdf",
+          "sha256": "24862fe60d5eb2cb97d952a4ec3c348f370e21ddbe62e4d03fb2d2f85497cf56",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei2.pdf",
-              "sha256": "24862fe60d5eb2cb97d952a4ec3c348f370e21ddbe62e4d03fb2d2f85497cf56",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 25,
-                      "end": 36
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 25,
+                  "end": 36
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第2回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁（描画確認）、歳出補正明細25–36頁（続く債務負担行為調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-2.pdf",
@@ -1515,71 +1437,64 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区各会計補正予算書（一般会計第3回・老人保健施設会計第1回・病院施設会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区各会計補正予算書（一般会計第3回・老人保健施設会計第1回・病院施設会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei3.pdf",
+          "sha256": "da84d53dbd82cb7fedd1100f4f7011d059ba550d8b487cb64804be03c2d93ed8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei3.pdf",
-              "sha256": "da84d53dbd82cb7fedd1100f4f7011d059ba550d8b487cb64804be03c2d93ed8",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 14
-                    },
-                    {
-                      "start": 18,
-                      "end": 26
-                    }
-                  ]
+                  "start": 13,
+                  "end": 14
                 },
                 {
-                  "account": "老人保健施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 39,
-                      "end": 40
-                    },
-                    {
-                      "start": 44,
-                      "end": 45
-                    }
-                  ]
+                  "start": 18,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "老人保健施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 40
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 61,
-                      "end": 62
-                    },
-                    {
-                      "start": 66,
-                      "end": 67
-                    }
-                  ]
+                  "start": 44,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 62
+                },
+                {
+                  "start": 66,
+                  "end": 67
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度各会計補正予算書（一般会計第3回・老健第1回・病院第1回）を選定。同様式・単位（千円）。一般会計：歳出総括見開き13–14頁・明細18–26頁。老人保健施設会計：総括39–40・明細44–45頁。病院施設会計：総括61–62・明細66–67頁。総括見開きは文字層なしのため描画で確認。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-3.pdf",
@@ -1597,57 +1512,50 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区各会計補正予算書（一般会計第4回・介護保険会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区各会計補正予算書（一般会計第4回・介護保険会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei4.pdf",
+          "sha256": "d3c42a26f06d9beb0480b7b0e578435489020fdf40f203cc977a0795d1c54414",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei4.pdf",
-              "sha256": "d3c42a26f06d9beb0480b7b0e578435489020fdf40f203cc977a0795d1c54414",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 30,
-                      "end": 48
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 66
-                    },
-                    {
-                      "start": 72,
-                      "end": 78
-                    }
-                  ]
+                  "start": 30,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 65,
+                  "end": 66
+                },
+                {
+                  "start": 72,
+                  "end": 78
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度各会計補正予算書（一般会計第4回・介護第1回）を選定。同様式・単位（千円）。一般会計：総括見開き15–16・明細30–48頁（続く繰越明許費調書は除外）。介護保険会計：総括65–66・明細72–78頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-4.pdf",
@@ -1665,43 +1573,36 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区一般会計補正予算（一般会計第5回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区一般会計補正予算（一般会計第5回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei5.pdf",
+          "sha256": "675e0c2019099f49523b278300d529eb920d1945feea5a101984533ef34277b4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei5.pdf",
-              "sha256": "675e0c2019099f49523b278300d529eb920d1945feea5a101984533ef34277b4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 17
-                    },
-                    {
-                      "start": 27,
-                      "end": 40
-                    }
-                  ]
+                  "start": 16,
+                  "end": 17
+                },
+                {
+                  "start": 27,
+                  "end": 40
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第5回）を選定。同様式・単位（千円）。歳出総括見開き16–17頁・歳出補正明細27–40頁（続く繰越明許費調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-5.pdf",
@@ -1719,43 +1620,36 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区一般会計補正予算（一般会計第6回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区一般会計補正予算（一般会計第6回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei6.pdf",
+          "sha256": "0c229911ebd3b224e2667a7d2eaaa3e855f1edd6ae880f281670e0452cdc4f17",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei6.pdf",
-              "sha256": "0c229911ebd3b224e2667a7d2eaaa3e855f1edd6ae880f281670e0452cdc4f17",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 23,
-                      "end": 37
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 23,
+                  "end": 37
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第6回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細23–37頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-6.pdf",
@@ -1773,43 +1667,36 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区一般会計補正予算（一般会計第7回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区一般会計補正予算（一般会計第7回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei7.pdf",
+          "sha256": "b1728467f4968ae38b53c2710ee46519f075fe6b67bb1fdb01427b5f84f26399",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei7.pdf",
-              "sha256": "b1728467f4968ae38b53c2710ee46519f075fe6b67bb1fdb01427b5f84f26399",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 19,
-                      "end": 20
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 19,
+                  "end": 20
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度一般会計補正予算（第7回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細19–20頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-7.pdf",
@@ -1827,85 +1714,78 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都台東区各会計補正予算書（一般会計第8回・国民健康保険事業会計第1回・後期高齢者医療会計第1回・病院施設会計第2回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都台東区各会計補正予算書（一般会計第8回・国民健康保険事業会計第1回・後期高齢者医療会計第1回・病院施設会計第2回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei8.pdf",
+          "sha256": "50247cffe0db0e67f1922ca5dc9531ca98a8e8233b549903f9d653cf1297a14b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei8.pdf",
-              "sha256": "50247cffe0db0e67f1922ca5dc9531ca98a8e8233b549903f9d653cf1297a14b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 52,
-                      "end": 142
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 165,
-                      "end": 166
-                    },
-                    {
-                      "start": 176,
-                      "end": 184
-                    }
-                  ]
+                  "start": 52,
+                  "end": 142
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 165,
+                  "end": 166
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 201,
-                      "end": 202
-                    },
-                    {
-                      "start": 210,
-                      "end": 213
-                    }
-                  ]
+                  "start": 176,
+                  "end": 184
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 201,
+                  "end": 202
                 },
                 {
-                  "account": "病院施設会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 231,
-                      "end": 232
-                    },
-                    {
-                      "start": 236,
-                      "end": 237
-                    }
-                  ]
+                  "start": 210,
+                  "end": 213
+                }
+              ]
+            },
+            {
+              "account": "病院施設会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 231,
+                  "end": 232
+                },
+                {
+                  "start": 236,
+                  "end": 237
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度各会計補正予算書（一般会計第8回・国保第1回・後期第1回・病院第2回）を選定。同様式・単位（千円）。一般会計：総括見開き17–18・明細52–142頁（続く給与費明細は除外）。国保：総括165–166・明細176–184頁。後期：総括201–202・明細210–213頁。病院：総括231–232・明細236–237頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/supplementary-8.pdf",
@@ -1923,57 +1803,50 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区各会計補正予算（一般会計第1回　国民健康保険事業会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区各会計補正予算（一般会計第1回　国民健康保険事業会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei1.pdf",
+          "sha256": "732e50d2f3bd2854600579225a6914bacbb7a88cece1eebc3f5cd901b9c43c38",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei1.pdf",
-              "sha256": "732e50d2f3bd2854600579225a6914bacbb7a88cece1eebc3f5cd901b9c43c38",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 34,
-                      "end": 59
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 77,
-                      "end": 78
-                    },
-                    {
-                      "start": 86,
-                      "end": 89
-                    }
-                  ]
+                  "start": 34,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 77,
+                  "end": 78
+                },
+                {
+                  "start": 86,
+                  "end": 89
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度各会計補正予算（一般会計第1回・国保第1回）を選定。同様式・単位（千円）。一般会計：総括見開き15–16・明細34–59頁（続く繰越明許費調書は除外）。国保：総括77–78・明細86–89頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-1.pdf",
@@ -1991,57 +1864,50 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区各会計補正予算（一般会計第2回　介護保険会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区各会計補正予算（一般会計第2回　介護保険会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei2.pdf",
+          "sha256": "5b9994dbddbf5ce741923194b0e5a76a7d0a938702cd0772bcd949290c482235",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei2.pdf",
-              "sha256": "5b9994dbddbf5ce741923194b0e5a76a7d0a938702cd0772bcd949290c482235",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 32,
-                      "end": 61
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 77,
-                      "end": 78
-                    },
-                    {
-                      "start": 88,
-                      "end": 94
-                    }
-                  ]
+                  "start": 32,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 77,
+                  "end": 78
+                },
+                {
+                  "start": 88,
+                  "end": 94
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度各会計補正予算（一般会計第2回・介護第1回）を選定。同様式・単位（千円）。一般会計：総括見開き15–16・明細32–61頁。介護保険会計：総括77–78・明細88–94頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-2.pdf",
@@ -2059,43 +1925,36 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区一般会計補正予算（第3回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区一般会計補正予算（第3回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei3.pdf",
+          "sha256": "b69ccafa9bcd08f50c5e4162c43da7a0990e34528f2c97f9e9cea820571c1538",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei3.pdf",
-              "sha256": "b69ccafa9bcd08f50c5e4162c43da7a0990e34528f2c97f9e9cea820571c1538",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 19,
-                      "end": 20
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 19,
+                  "end": 20
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第3回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細19–20頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-3.pdf",
@@ -2113,43 +1972,36 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区一般会計補正予算（第4回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区一般会計補正予算（第4回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei4.pdf",
+          "sha256": "9aad820d89fc15e51fe7749c2d89d91c9620a8ac291c2e82d5a5bc2f82684523",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei4.pdf",
-              "sha256": "9aad820d89fc15e51fe7749c2d89d91c9620a8ac291c2e82d5a5bc2f82684523",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 19,
-                      "end": 27
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 19,
+                  "end": 27
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第4回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細19–27頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-4.pdf",
@@ -2167,43 +2019,36 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区一般会計補正予算（第5回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区一般会計補正予算（第5回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei5.pdf",
+          "sha256": "288f351c6ee9e94ae33ca077f32c673bf913b76ef926ff998b24d9966585d5a6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei5.pdf",
-              "sha256": "288f351c6ee9e94ae33ca077f32c673bf913b76ef926ff998b24d9966585d5a6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 25,
-                      "end": 40
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 25,
+                  "end": 40
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第5回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細25–40頁（続く債務負担行為調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-5.pdf",
@@ -2221,43 +2066,36 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区一般会計補正予算（第6回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区一般会計補正予算（第6回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei6.pdf",
+          "sha256": "53a5c999e1fdbbe42e83a78fcef7f2b9383b6b1f4f9b177cb06640885d22b880",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei6.pdf",
-              "sha256": "53a5c999e1fdbbe42e83a78fcef7f2b9383b6b1f4f9b177cb06640885d22b880",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 21,
-                      "end": 22
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 21,
+                  "end": 22
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第6回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細21–22頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-6.pdf",
@@ -2275,71 +2113,64 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区各会計補正予算（一般会計第7回　国民健康保険事業会計第2回　後期高齢者医療会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区各会計補正予算（一般会計第7回　国民健康保険事業会計第2回　後期高齢者医療会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei7.pdf",
+          "sha256": "7c2ff5bfe2e836a72d413aa191f197d301a3263a9d1bac9be6074e9376aa874b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei7.pdf",
-              "sha256": "7c2ff5bfe2e836a72d413aa191f197d301a3263a9d1bac9be6074e9376aa874b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 18
-                    },
-                    {
-                      "start": 50,
-                      "end": 124
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 145,
-                      "end": 146
-                    },
-                    {
-                      "start": 152,
-                      "end": 158
-                    }
-                  ]
+                  "start": 50,
+                  "end": 124
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 145,
+                  "end": 146
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 171,
-                      "end": 172
-                    },
-                    {
-                      "start": 176,
-                      "end": 177
-                    }
-                  ]
+                  "start": 152,
+                  "end": 158
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 171,
+                  "end": 172
+                },
+                {
+                  "start": 176,
+                  "end": 177
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度各会計補正予算（一般会計第7回・国保第2回・後期第1回）を選定。同様式・単位（千円）。一般会計：総括見開き17–18・明細50–124頁（続く給与費明細は除外）。国保：総括145–146・明細152–158頁。後期：総括171–172・明細176–177頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-7.pdf",
@@ -2357,43 +2188,36 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都台東区一般会計補正予算（第8回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都台東区一般会計補正予算（第8回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei8.pdf",
+          "sha256": "20b6bff68ba65f99eded633695a9fb54d8a0c969c54a85cf4c2e26a02c225be1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei8.pdf",
-              "sha256": "20b6bff68ba65f99eded633695a9fb54d8a0c969c54a85cf4c2e26a02c225be1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 14
-                    },
-                    {
-                      "start": 18,
-                      "end": 21
-                    }
-                  ]
+                  "start": 13,
+                  "end": 14
+                },
+                {
+                  "start": 18,
+                  "end": 21
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度一般会計補正予算（第8回）を選定。同様式・単位（千円）。歳出総括見開き13–14頁・歳出補正明細18–21頁（続く繰越明許費調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/supplementary-8.pdf",
@@ -2411,43 +2235,36 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区一般会計補正予算（第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区一般会計補正予算（第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei1.pdf",
+          "sha256": "0d69175dbdb15f725aa6768d22e78b5398b388194827cac7df4137344082ed93",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei1.pdf",
-              "sha256": "0d69175dbdb15f725aa6768d22e78b5398b388194827cac7df4137344082ed93",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 21,
-                      "end": 24
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 21,
+                  "end": 24
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第1回）を選定。目別補正明細＋補正額（単位：千円）が同頁対応。歳出総括見開き14–15頁（描画確認）・歳出補正明細21–24頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-1.pdf",
@@ -2465,71 +2282,64 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区各会計補正予算（一般会計第2回　国民健康保険事業会計第1回　介護保険会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区各会計補正予算（一般会計第2回　国民健康保険事業会計第1回　介護保険会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei2.pdf",
+          "sha256": "c084303716e673549b438c79ad84fa3ee52694a73981498579f80f73e3e510c2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei2.pdf",
-              "sha256": "c084303716e673549b438c79ad84fa3ee52694a73981498579f80f73e3e510c2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 42,
-                      "end": 113
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 129,
-                      "end": 130
-                    },
-                    {
-                      "start": 138,
-                      "end": 145
-                    }
-                  ]
+                  "start": 42,
+                  "end": 113
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 129,
+                  "end": 130
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 157,
-                      "end": 158
-                    },
-                    {
-                      "start": 170,
-                      "end": 171
-                    }
-                  ]
+                  "start": 138,
+                  "end": 145
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 157,
+                  "end": 158
+                },
+                {
+                  "start": 170,
+                  "end": 171
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度各会計補正予算（一般会計第2回・国保第1回・介護第1回）を選定。同様式・単位（千円）。一般会計：総括見開き15–16・明細42–113頁（続く債務負担行為調書は除外）。国保：総括129–130・明細138–145頁。介護：総括157–158・明細170–171頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-2.pdf",
@@ -2547,57 +2357,50 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区各会計補正予算（一般会計第3回　介護保険会計第2回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区各会計補正予算（一般会計第3回　介護保険会計第2回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei3.pdf",
+          "sha256": "55575b960b219e55f9d19e5db18b665ba46601cc556a7b0a22754a9483433f67",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei3.pdf",
-              "sha256": "55575b960b219e55f9d19e5db18b665ba46601cc556a7b0a22754a9483433f67",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 14
-                    },
-                    {
-                      "start": 30,
-                      "end": 54
-                    }
-                  ]
+                  "start": 13,
+                  "end": 14
                 },
                 {
-                  "account": "介護保険会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 69,
-                      "end": 70
-                    },
-                    {
-                      "start": 76,
-                      "end": 82
-                    }
-                  ]
+                  "start": 30,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "介護保険会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 69,
+                  "end": 70
+                },
+                {
+                  "start": 76,
+                  "end": 82
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度各会計補正予算（一般会計第3回・介護第2回）を選定。同様式・単位（千円）。一般会計：総括見開き13–14・明細30–54頁（続く債務負担行為調書は除外）。介護保険会計：総括69–70・明細76–82頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-3.pdf",
@@ -2615,43 +2418,36 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区一般会計補正予算（第4回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区一般会計補正予算（第4回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei4.pdf",
+          "sha256": "b43433381366df225e79545a28ae1bc0bdcf07c8e39d4310dc960862e5c07f48",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei4.pdf",
-              "sha256": "b43433381366df225e79545a28ae1bc0bdcf07c8e39d4310dc960862e5c07f48",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 17
-                    },
-                    {
-                      "start": 23,
-                      "end": 28
-                    }
-                  ]
+                  "start": 16,
+                  "end": 17
+                },
+                {
+                  "start": 23,
+                  "end": 28
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第4回）を選定。同様式・単位（千円）。歳出総括見開き16–17頁・歳出補正明細23–28頁（続く繰越明許費調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-4.pdf",
@@ -2669,43 +2465,36 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区一般会計補正予算（第5回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区一般会計補正予算（第5回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei5.pdf",
+          "sha256": "596f8f270922cec3f184e511255b09f5acac30cbd00c79d68f97adc08f83cee6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei5.pdf",
-              "sha256": "596f8f270922cec3f184e511255b09f5acac30cbd00c79d68f97adc08f83cee6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 21,
-                      "end": 24
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 21,
+                  "end": 24
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第5回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細21–24頁（続く繰越明許費調書は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-5.pdf",
@@ -2723,43 +2512,36 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区一般会計補正予算（第6回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区一般会計補正予算（第6回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei6.pdf",
+          "sha256": "5fe760a52cb9b2d12b583b5fc6f54252d03d70b8b9e6f7f9295ff78a5a7725be",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei6.pdf",
-              "sha256": "5fe760a52cb9b2d12b583b5fc6f54252d03d70b8b9e6f7f9295ff78a5a7725be",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    },
-                    {
-                      "start": 21,
-                      "end": 22
-                    }
-                  ]
+                  "start": 14,
+                  "end": 15
+                },
+                {
+                  "start": 21,
+                  "end": 22
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度一般会計補正予算（第6回）を選定。同様式・単位（千円）。歳出総括見開き14–15頁・歳出補正明細21–22頁（続く給与費明細は除外）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-6.pdf",
@@ -2777,71 +2559,64 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度東京都台東区各会計補正予算（一般会計第7回　国民健康保険事業会計第2回　後期高齢者医療会計第1回）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
+      "inspected_at": "2026-10-08T03:53:02.596377+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度東京都台東区各会計補正予算（一般会計第7回　国民健康保険事業会計第2回　後期高齢者医療会計第1回）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.html",
-          "inspected_at": "2026-10-08T03:53:02.596377+00:00",
-          "files": [
+          "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei7.pdf",
+          "sha256": "9fbece4f54b577db0ea33569576650dbaa4a32b85ce0b9167bce931db1c496dd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei7.pdf",
-              "sha256": "9fbece4f54b577db0ea33569576650dbaa4a32b85ce0b9167bce931db1c496dd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    },
-                    {
-                      "start": 46,
-                      "end": 123
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 145,
-                      "end": 146
-                    },
-                    {
-                      "start": 152,
-                      "end": 158
-                    }
-                  ]
+                  "start": 46,
+                  "end": 123
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 145,
+                  "end": 146
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 171,
-                      "end": 172
-                    },
-                    {
-                      "start": 176,
-                      "end": 177
-                    }
-                  ]
+                  "start": 152,
+                  "end": 158
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 171,
+                  "end": 172
+                },
+                {
+                  "start": 176,
+                  "end": 177
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度各会計補正予算（一般会計第7回・国保第2回・後期第1回）を選定。同様式・単位（千円）。一般会計：総括見開き15–16・明細46–123頁（続く給与費明細は除外）。国保：総括145–146・明細152–158頁。後期：総括171–172・明細176–177頁。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/supplementary-7.pdf",
@@ -2861,132 +2636,126 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度事務事業評価シート（15部署＋一覧表、令和7年度実績）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.html",
+      "inspected_at": "2026-10-22T03:45:58+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度事務事業評価シート（15部署＋一覧表、令和7年度実績）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.html",
-          "inspected_at": "2026-10-22T03:45:58+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/00_R8hyoukaichiran.pdf",
-              "sha256": "0790a03640f75b930d5b4cbe8d77a02f23d94384e7214a930252ebe9c19129b5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/01_R8soumubu.pdf",
-              "sha256": "18dceaaeba6462d448156a1361baefa16b22f4e421a76ca9a1226de3741fe150",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/02_R8kikikanrishitsu.pdf",
-              "sha256": "ec1a5a39f776a2ce129137275650306a41259492b31de2df640b1d383eac1977",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/03_R8kokusaitoshikouryusuishinshitsu.pdf",
-              "sha256": "d1b03b91fda8fd63d40470b93124bb533676f0fd9747d28c529d6f29206b0796",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/04_R8kuminbu.pdf",
-              "sha256": "70a9311a9afc8908a1800ab97c04daffb344ad966eacbc821b80374965d4df40",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/05_R8kodomokateibu.pdf",
-              "sha256": "753b1bd25f3cdf5447050b5e960017c2d7983db42be61b38fa9fb4a4cabecadf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/06_R8bunkasangyoukankoubu.pdf",
-              "sha256": "a2a219f0781bdf0c173bd06933db923e7782b4a9ca9b1e75d2c8ca485a02b115",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/07_R8sangyoushinkoutantou.pdf",
-              "sha256": "b87fd12cdef005484f85241f66917e469ab1f48f709b5791f8f21c3185157c86",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/08_R8fukushibu.pdf",
-              "sha256": "94a8d231b1eda06e3ae76c4e017e7b14c0233c34ee2d13db5544e2124e7d1211",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/09_R8kenkoubu.pdf",
-              "sha256": "0d70df73afabe00b3cfd7a210a8f503621c53d3d4cf24b2c8c07498fde7ab4bb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/10_R8kankyouseisoubu.pdf",
-              "sha256": "4ed286d48e4b8c0b11d69308f249511362eee5a88078b47752c286633baa6207",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/11_R8toshidukuribu.pdf",
-              "sha256": "25dac05a1205860b40d0a6efbc7ce3235e57cae8932cef3afa28a75d0008751b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/12_R8dobokutantou.pdf",
-              "sha256": "64da75b4ae92c81fa6b8d7d98740d42592aac635e619ec72169b3f0707d1c85e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/13_R8kyouikuiinkai.pdf",
-              "sha256": "501f481580f4c305f0e4f7271ec0e0c034bf45261e18db3bad2797a5184c0e80",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/14_R8senkyokanriiinkai.pdf",
-              "sha256": "3d5fc71cadb21d99dd666a05820833ab532a088d099d2e7b01298fe43f7afec4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/15_R8kugikai.pdf",
-              "sha256": "fee508a9d7eed27bd5b3b1a1e715ba6b7cc6aeeccdb4d97358a1753a9b0a2a2a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/00_R8hyoukaichiran.pdf",
+          "sha256": "0790a03640f75b930d5b4cbe8d77a02f23d94384e7214a930252ebe9c19129b5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/01_R8soumubu.pdf",
+          "sha256": "18dceaaeba6462d448156a1361baefa16b22f4e421a76ca9a1226de3741fe150",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/02_R8kikikanrishitsu.pdf",
+          "sha256": "ec1a5a39f776a2ce129137275650306a41259492b31de2df640b1d383eac1977",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/03_R8kokusaitoshikouryusuishinshitsu.pdf",
+          "sha256": "d1b03b91fda8fd63d40470b93124bb533676f0fd9747d28c529d6f29206b0796",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/04_R8kuminbu.pdf",
+          "sha256": "70a9311a9afc8908a1800ab97c04daffb344ad966eacbc821b80374965d4df40",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/05_R8kodomokateibu.pdf",
+          "sha256": "753b1bd25f3cdf5447050b5e960017c2d7983db42be61b38fa9fb4a4cabecadf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/06_R8bunkasangyoukankoubu.pdf",
+          "sha256": "a2a219f0781bdf0c173bd06933db923e7782b4a9ca9b1e75d2c8ca485a02b115",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/07_R8sangyoushinkoutantou.pdf",
+          "sha256": "b87fd12cdef005484f85241f66917e469ab1f48f709b5791f8f21c3185157c86",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/08_R8fukushibu.pdf",
+          "sha256": "94a8d231b1eda06e3ae76c4e017e7b14c0233c34ee2d13db5544e2124e7d1211",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/09_R8kenkoubu.pdf",
+          "sha256": "0d70df73afabe00b3cfd7a210a8f503621c53d3d4cf24b2c8c07498fde7ab4bb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/10_R8kankyouseisoubu.pdf",
+          "sha256": "4ed286d48e4b8c0b11d69308f249511362eee5a88078b47752c286633baa6207",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/11_R8toshidukuribu.pdf",
+          "sha256": "25dac05a1205860b40d0a6efbc7ce3235e57cae8932cef3afa28a75d0008751b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/12_R8dobokutantou.pdf",
+          "sha256": "64da75b4ae92c81fa6b8d7d98740d42592aac635e619ec72169b3f0707d1c85e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/13_R8kyouikuiinkai.pdf",
+          "sha256": "501f481580f4c305f0e4f7271ec0e0c034bf45261e18db3bad2797a5184c0e80",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/14_R8senkyokanriiinkai.pdf",
+          "sha256": "3d5fc71cadb21d99dd666a05820833ab532a088d099d2e7b01298fe43f7afec4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/15_R8kugikai.pdf",
+          "sha256": "fee508a9d7eed27bd5b3b1a1e715ba6b7cc6aeeccdb4d97358a1753a9b0a2a2a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2025/evaluation-settlement-1.pdf",
@@ -3070,8 +2839,7 @@
           }
         ],
         "archived_at": "2026-10-22T04:26:50.295Z"
-      },
-      "reason": "令和7年度に実施した事務事業を令和8年度に評価した事務事業評価シート16ファイル（15部署＋評価一覧表、計288頁、文字PDF）。各シートの表題は「令和8年度 事務事業評価シート」で、事業目的・R7年度の事業内容、R5〜R7年度の活動・成果指標と決算額（R7年度が最新の実績・決算額、単位千円）、事務事業コスト・財源項目、評価の視点・評価・評価の理由と今後の方向性を載せる（総務部シートの表頭・金額列で確認）。前年度の掲載頁（R07）は移転して到達不能だが、URL規則（R08gyouseihyouka.html）で令和8年度の掲載頁に到達した。"
+      }
     },
     {
       "target": {
@@ -3079,90 +2847,84 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度事務事業評価シート（9部署＋一覧表、令和6年度実績）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.html",
+      "inspected_at": "2026-10-14T19:45:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度事務事業評価シート（9部署＋一覧表、令和6年度実績）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.html",
-          "inspected_at": "2026-10-14T19:45:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/00_R7hyoukaichiran.pdf",
-              "sha256": "34acfa2a670143dabb507bce45fcf1787b10063c47aeea00f8e97f82f2a8cb03",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/01_R7kikakuzaiseibu.pdf",
-              "sha256": "58d93d1970e16301b0a52862e996d81f3f48116dbef48cd581a627a4accf09b5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/02_R7soumubu.pdf",
-              "sha256": "fa088a66b4dc605582104fe48a0827d66e69a1f2f5ffca2114f15cc7026bae1e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/03_R7kuminbu.pdf",
-              "sha256": "788f372cff68e7781e30fec1270604b8e41ed99dac1527ee06e2a2a7dd8f6ae4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/04_R7bunkasangyoukankoubu.pdf",
-              "sha256": "317eb79b58ecc77e4ed62f464c66bbbce61c8bba1267cde201df83ae36166c21",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/05_R7fukushibu.pdf",
-              "sha256": "dadaf8e1abf9bb26eb5a57914988159298a9bf1f9eb8b13b8ff71690b2b0d50f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/06_R7kenkoubu.pdf",
-              "sha256": "f7cce6b57034721eb1b670a750daab8d7f8b60ef74cff8598f757a712e6d6a3e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/07_R7kankyouseisoubu.pdf",
-              "sha256": "7d3aa40a25179d4d2a3efe6332567823704f603710da39aaec9c1fc0ef377858",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/08_R7tosidukuribu.pdf",
-              "sha256": "15495cde91e4efc54d6d136e4bc50fc468614b4fc5653a6a94ace1ebe05c853b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/09_R7kyouikuiinkai.pdf",
-              "sha256": "fc0f7f4b77b212823c4e93d4c3cf5c5f8f4e37f8e81631d0c7e0c5be7262b700",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/00_R7hyoukaichiran.pdf",
+          "sha256": "34acfa2a670143dabb507bce45fcf1787b10063c47aeea00f8e97f82f2a8cb03",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/01_R7kikakuzaiseibu.pdf",
+          "sha256": "58d93d1970e16301b0a52862e996d81f3f48116dbef48cd581a627a4accf09b5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/02_R7soumubu.pdf",
+          "sha256": "fa088a66b4dc605582104fe48a0827d66e69a1f2f5ffca2114f15cc7026bae1e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/03_R7kuminbu.pdf",
+          "sha256": "788f372cff68e7781e30fec1270604b8e41ed99dac1527ee06e2a2a7dd8f6ae4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/04_R7bunkasangyoukankoubu.pdf",
+          "sha256": "317eb79b58ecc77e4ed62f464c66bbbce61c8bba1267cde201df83ae36166c21",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/05_R7fukushibu.pdf",
+          "sha256": "dadaf8e1abf9bb26eb5a57914988159298a9bf1f9eb8b13b8ff71690b2b0d50f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/06_R7kenkoubu.pdf",
+          "sha256": "f7cce6b57034721eb1b670a750daab8d7f8b60ef74cff8598f757a712e6d6a3e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/07_R7kankyouseisoubu.pdf",
+          "sha256": "7d3aa40a25179d4d2a3efe6332567823704f603710da39aaec9c1fc0ef377858",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/08_R7tosidukuribu.pdf",
+          "sha256": "15495cde91e4efc54d6d136e4bc50fc468614b4fc5653a6a94ace1ebe05c853b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/09_R7kyouikuiinkai.pdf",
+          "sha256": "fc0f7f4b77b212823c4e93d4c3cf5c5f8f4e37f8e81631d0c7e0c5be7262b700",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2024/evaluation-settlement-3.pdf",
@@ -3216,8 +2978,7 @@
           }
         ],
         "archived_at": "2026-10-14T16:09:29.240Z"
-      },
-      "reason": "令和6年度に実施した事務事業を令和7年度に評価した事務事業評価（10冊、計377頁、2025-10-17公表）。一覧表（65頁、299事業）と部署別の評価シート9冊で、事務事業ごとに目的・内容、活動指標・成果指標のR4〜6年度実績と目標値・達成率、事務事業コスト・決算額、実績を踏まえた評価（必要性・効率性・手段の適切性・目的達成度の4段階と理由）、総合評価（事業の課題・方向性）を載せる（1事業2頁程度）。文字として読める。同じ令和6年度決算の主要施策の成果説明書は予算現額・決算額の款別表が中心で目標・評価の記述が無いため選ばなかった。"
+      }
     },
     {
       "target": {
@@ -3225,90 +2986,84 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度事務事業評価シート（9部署＋一覧表、令和5年度実績）",
+      "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.html",
+      "inspected_at": "2026-10-15T12:00:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度事務事業評価シート（9部署＋一覧表、令和5年度実績）",
-          "landing_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.html",
-          "inspected_at": "2026-10-15T12:00:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/00_R6hyoukaitiran.pdf",
-              "sha256": "5ffb9e5c6a9fc2d6bcf30be1beda475396b6c8d1b38f80082bfff57bfe410b4b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/01_R6kikakuzaiseibu.pdf",
-              "sha256": "5b43f3fbabe3f641521f262452c2e28cb41ecfa739447d7d88bed960a256ff14",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/02_R6soumubu.pdf",
-              "sha256": "efcbe8954ef6511c4d974e6ffef65d4b4e44d48ba24acc76e4a4b63e61106e98",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/03_R6kuminbu.pdf",
-              "sha256": "483dfa6bc6ccf620005e8258ebe2912c83554fef4ba33487e09470f777e1d0da",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/04_R6bunkasangyoukankoubu.pdf",
-              "sha256": "a8dc28831d4bd02f91949c87d84bd99dc7c69d7874dac23d7c14b533ec0066ee",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/05_R6hukusibu.pdf",
-              "sha256": "89e85e82e1bb0bb4a8a5ff6ef620697fdb32a6aa20fd1728dd0a8a7871a843cf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/06_R6kenkoubu.pdf",
-              "sha256": "6fc229f08bce7b04b8f14a6755f1948ccd4713d4bd6d34b5931d5e09795cb961",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/07_R6kankyouseisoubu.pdf",
-              "sha256": "2cf640afc4fc577894efd1dd060c02c1c1ca5797c9e1663a2e8be2b53a10b435",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/08_R6tosidukuribu.pdf",
-              "sha256": "af7cd0348ac69b618a90298b1b726e70a30dafb282e5e403e304a8e7021cc3b2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/09_R6kyouikuiinkai.pdf",
-              "sha256": "a61f726ea106dd8275c35436a83fa8ef401bb84ca32f0e799632903ea84894f6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/00_R6hyoukaitiran.pdf",
+          "sha256": "5ffb9e5c6a9fc2d6bcf30be1beda475396b6c8d1b38f80082bfff57bfe410b4b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/01_R6kikakuzaiseibu.pdf",
+          "sha256": "5b43f3fbabe3f641521f262452c2e28cb41ecfa739447d7d88bed960a256ff14",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/02_R6soumubu.pdf",
+          "sha256": "efcbe8954ef6511c4d974e6ffef65d4b4e44d48ba24acc76e4a4b63e61106e98",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/03_R6kuminbu.pdf",
+          "sha256": "483dfa6bc6ccf620005e8258ebe2912c83554fef4ba33487e09470f777e1d0da",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/04_R6bunkasangyoukankoubu.pdf",
+          "sha256": "a8dc28831d4bd02f91949c87d84bd99dc7c69d7874dac23d7c14b533ec0066ee",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/05_R6hukusibu.pdf",
+          "sha256": "89e85e82e1bb0bb4a8a5ff6ef620697fdb32a6aa20fd1728dd0a8a7871a843cf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/06_R6kenkoubu.pdf",
+          "sha256": "6fc229f08bce7b04b8f14a6755f1948ccd4713d4bd6d34b5931d5e09795cb961",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/07_R6kankyouseisoubu.pdf",
+          "sha256": "2cf640afc4fc577894efd1dd060c02c1c1ca5797c9e1663a2e8be2b53a10b435",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/08_R6tosidukuribu.pdf",
+          "sha256": "af7cd0348ac69b618a90298b1b726e70a30dafb282e5e403e304a8e7021cc3b2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/09_R6kyouikuiinkai.pdf",
+          "sha256": "a61f726ea106dd8275c35436a83fa8ef401bb84ca32f0e799632903ea84894f6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/131067/2023/evaluation-settlement-4.pdf",
@@ -3362,8 +3117,7 @@
           }
         ],
         "archived_at": "2026-10-15T12:33:54.926Z"
-      },
-      "reason": "令和5年度に実施した事務事業を令和6年度に評価した事務事業評価（10冊、令和6年10月）。一覧表と部署別の評価シートで、事務事業ごとに目的・内容、活動指標・成果指標の実績（最新の実績列はＲ５年度）と目標値・達成率、事務事業コスト・決算額、実績を踏まえた評価（必要性・効率性・手段の適切性・目的達成度の4段階と理由）、総合評価（事業の課題・方向性）を載せる。シート表題は「令和6年度 事務事業評価シート」で、実績列はＲ３年度・Ｒ４年度・Ｒ５年度（最新が令和5年度）。文字として読める。"
+      }
     }
   ],
   "minutes_selection": {

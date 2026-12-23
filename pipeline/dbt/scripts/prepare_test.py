@@ -53,7 +53,7 @@ class PrepareTest(unittest.TestCase):
              patch.object(prepare.storage, 'read_receipts', return_value={}), \
              patch.object(prepare.manifest, 'validate', return_value=self.document), \
              patch.object(prepare.manifest, 'resolved_inputs', return_value=[original]), \
-             patch.object(prepare.manifest, 'selection_for', return_value={'candidates': [{'title': 'original'}]}), \
+             patch.object(prepare.manifest, 'selection_for', return_value={'title': 'original'}), \
              patch.object(prepare.project, 'load', return_value={name: [] for name in prepare.project.SCHEMAS}) as load:
             result = prepare.prepare(self.warehouse, self.candidate, jurisdictions=jurisdictions)
             self.project_load = load

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { expect, test } from 'bun:test'
 import { archiveGroup, archiveSelected, evaluationKind, isMissingR2ObjectError, matchesDeclaredFormat, planArchives, planFiles, isArchived, type ArchiveTransport } from './archive'
-import { evaluationSelectionsSchema, sourceSelectionsSchema, type EvaluationSelection, type SourceFile, type SourceSelection } from './schema'
+import { evaluationSelectionsSchema, sourceSelectionsSchema, type SelectedEvaluation, type SelectedFile, type SelectedSource, type SourceSelection } from './schema'
 import { evaluationObjectKey, originObjectKey } from './storage'
 
 const pdfBody = (text: string) => new TextEncoder().encode(`%PDF-1.7\n${text}\n`)
@@ -9,11 +9,11 @@ const body = pdfBody('first original')
 const csvBody = new TextEncoder().encode('名称,金額\n事業,100\n')
 const secondBody = pdfBody('second part')
 const hash = (value: Uint8Array) => createHash('sha256').update(value).digest('hex')
-const csv: SourceFile = { scope: [{ account: '一般会計', direction: 'expenditure' }], download_url: 'https://example.com/budget.csv', format: 'csv', sha256: hash(csvBody) }
-const pdf: SourceFile = { download_url: 'https://example.com/first.pdf', format: 'pdf', pdf_type: 'text', sha256: hash(body), scope: [{ account: '一般会計', direction: 'expenditure', pages: [{ start: 1, end: 3 }] }] }
-const second: SourceFile = { ...pdf, download_url: 'https://example.com/second.pdf', sha256: hash(secondBody) }
-const selection: SourceSelection = { target: { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'initial' }, candidates: [{ id: 'one', title: '令和6年度予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', files: [csv] }], selected_candidate_id: 'one', archive: null, reason: '必要な名称・金額を持つ資料' }
-const withFiles = (files: SourceFile[]): SourceSelection => ({ ...selection, candidates: [{ ...selection.candidates[0]!, files }] })
+const csv: SelectedFile = { scope: [{ account: '一般会計', direction: 'expenditure' }], download_url: 'https://example.com/budget.csv', format: 'csv', sha256: hash(csvBody) }
+const pdf: SelectedFile = { download_url: 'https://example.com/first.pdf', format: 'pdf', pdf_type: 'text', sha256: hash(body), scope: [{ account: '一般会計', direction: 'expenditure', pages: [{ start: 1, end: 3 }] }] }
+const second: SelectedFile = { ...pdf, download_url: 'https://example.com/second.pdf', sha256: hash(secondBody) }
+const selection: SelectedSource = { target: { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'initial' }, status: 'selected', title: '令和6年度予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', files: [csv], archive: null }
+const withFiles = (files: SelectedFile[]): SelectedSource => ({ ...selection, files })
 function transport(previous: string[] = []) {
   const uploads: { key: string; body: Uint8Array; contentType: string }[] = []
   const removed: string[] = []
@@ -65,12 +65,12 @@ test('missing-object cleanup ignores only genuine key-not-found errors', () => {
 
 test('unselected targets cause no transfer and uploaded receipts are trusted without readback', async () => {
   const fake = transport()
-  const pending = { ...selection, selected_candidate_id: null, archive: null }
+  const pending: SourceSelection = { target: selection.target, status: 'unselected', reason: '款の金額を持つ資料が無い。', candidates: [] }
   expect(await archiveSelected(pending, fake.api)).toEqual(pending)
   expect(fake.downloads).toHaveLength(0)
   const result = await archiveSelected(selection, fake.api)
-  expect(result.archive!.files).toEqual([{ key: 'fiscal/source-selection/132047/2024/initial.csv', sha256: csv.sha256!, final_url: csv.download_url }])
-  expect(result.candidates[0]!.inspected_at).toBe(selection.candidates[0]!.inspected_at)
+  expect(result.archive!.files).toEqual([{ key: 'fiscal/source-selection/132047/2024/initial.csv', sha256: csv.sha256, final_url: csv.download_url }])
+  expect(result.inspected_at).toBe(selection.inspected_at)
   expect(fake.removed).toEqual(['fiscal/source-selection/132047/2024/initial.pdf'])
   expect(await archiveSelected(result, fake.api)).toEqual(result)
   expect(fake.downloads).toHaveLength(1)
@@ -80,14 +80,14 @@ test('unselected targets cause no transfer and uploaded receipts are trusted wit
 
 test('a split document shares one file across its content sections and uploads each physical file once', async () => {
   const fake = transport(['fiscal/source-selection/132047/2024/initial-1.pdf', 'fiscal/source-selection/132047/2024/initial-2.pdf'])
-  const shared: SourceFile = { ...second, format: 'pdf', pdf_type: 'scan',
+  const shared: SelectedFile = { ...second, format: 'pdf', pdf_type: 'scan',
     scope: [{ account: '一般会計', direction: 'expenditure', pages: [{ start: 1, end: 3 }] },
       { account: '駐車場事業特別会計', direction: 'revenue', pages: [{ start: 8, end: 12 }] }] }
   const result = await archiveSelected(withFiles([pdf, shared]), fake.api)
   expect(fake.uploads).toHaveLength(2)
   expect(fake.downloads).toHaveLength(2)
   expect(new Set(fake.uploads.map(item => item.key))).toEqual(new Set(['fiscal/source-selection/132047/2024/initial-1.pdf', 'fiscal/source-selection/132047/2024/initial-2.pdf']))
-  expect(result.candidates[0]!.files[1]!.scope).toEqual(shared.scope)
+  expect(result.files[1]!.scope).toEqual(shared.scope)
   expect(sourceSelectionsSchema.safeParse([result]).success).toBe(true)
 })
 
@@ -127,12 +127,12 @@ test('conflicting identities and metadata outside the slot stop before any trans
 function additiveReplacement() {
   const thirdBody = pdfBody('third retained part')
   const newBody = pdfBody('new text PDF')
-  const third: SourceFile = { ...pdf, download_url: 'https://example.com/third.pdf', sha256: hash(thirdBody) }
-  const added: SourceFile = { ...pdf, download_url: 'https://example.com/new.pdf', sha256: hash(newBody) }
+  const third: SelectedFile = { ...pdf, download_url: 'https://example.com/third.pdf', sha256: hash(thirdBody) }
+  const added: SelectedFile = { ...pdf, download_url: 'https://example.com/new.pdf', sha256: hash(newBody) }
   const original = withFiles([pdf, second, third])
-  const previous: SourceSelection = { ...original, selected_candidate_id: 'one', archive: { bucket: 'fudoki-inputs', candidate_id: 'one',
+  const previous: SelectedSource = { ...original, archive: { bucket: 'fudoki-inputs',
     archived_at: '2026-10-07T00:00:00Z', files: [pdf, second, third].map((file, index) => ({
-      key: originObjectKey(original.target, 'pdf', index + 1), sha256: file.sha256!, final_url: file.download_url })) } }
+      key: originObjectKey(original.target, 'pdf', index + 1), sha256: file.sha256, final_url: file.download_url })) } }
   const replacement = withFiles([pdf, second, third, added])
   return { previous, replacement, newBody, added }
 }
@@ -157,8 +157,8 @@ test('additive replacement retains three exact keys and bytes and puts only the 
 })
 
 test('a replacement that adds parts to a document saved as one file keeps its unnumbered key', async () => {
-  const previous = sourceSelectionsSchema.parse([{ ...withFiles([pdf]), archive: { bucket: 'fudoki-inputs', candidate_id: 'one',
-    archived_at: '2026-11-15T00:00:00Z', files: [{ key: 'fiscal/source-selection/132047/2024/initial.pdf', sha256: pdf.sha256!, final_url: pdf.download_url }] } }])[0]!
+  const previous: SelectedSource = { ...withFiles([pdf]), archive: { bucket: 'fudoki-inputs',
+    archived_at: '2026-11-15T00:00:00Z', files: [{ key: 'fiscal/source-selection/132047/2024/initial.pdf', sha256: pdf.sha256, final_url: pdf.download_url }] } }
   const replacement = withFiles([pdf, second])
   expect(planFiles([replacement], previous).map(item => item.key).sort()).toEqual([
     'fiscal/source-selection/132047/2024/initial-1.pdf', 'fiscal/source-selection/132047/2024/initial.pdf'])
@@ -177,7 +177,7 @@ test('replacement collision, changed original, invalid target and retained forma
     const fake = transport(reason === 'collision' ? ['fiscal/source-selection/132047/2024/initial-4.pdf'] : [])
     const candidate = structuredClone(replacement)
     if (reason === 'target') candidate.target.fiscal_year++
-    if (reason === 'format') candidate.candidates[0]!.files[0] = csv
+    if (reason === 'format') candidate.files[0] = csv
     await expect(archiveGroup([candidate], { ...fake.api,
       async download(url) { fake.downloads.push(url); return { body: reason === 'changed' ? body : newBody, final_url: url } },
       async put() { throw new Error('upload failed') },
@@ -209,10 +209,9 @@ test('replacement next-part skips an unregistered fourth object and still refuse
 
 const settlementTarget = { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'settlement' as const }
 const evaluationFile = (data: Uint8Array, name: string) => ({ download_url: `https://example.com/${name}.pdf`, sha256: hash(data), format: 'pdf' as const, pdf_type: 'text' as const, pages: null })
-const evaluation = (files: ReturnType<typeof evaluationFile>[]): EvaluationSelection => ({ target: settlementTarget,
-  candidates: [{ id: 'results', title: '主要施策の成果', landing_url: 'https://example.com/results', inspected_at: '2026-10-13T00:00:00Z', files }],
-  selected_candidate_id: 'results', archive: null, reason: '決算と同じ頁に掲載。' })
-const settlementSelection: SourceSelection = { ...selection, target: settlementTarget, candidates: [{ ...selection.candidates[0]!, files: [{ ...pdf, sha256: hash(body) }] }] }
+const evaluation = (files: ReturnType<typeof evaluationFile>[]): SelectedEvaluation => ({ target: settlementTarget, status: 'selected',
+  title: '主要施策の成果', landing_url: 'https://example.com/results', inspected_at: '2026-10-13T00:00:00Z', files, archive: null })
+const settlementSelection: SelectedSource = { ...selection, target: settlementTarget, files: [{ ...pdf, sha256: hash(body) }] }
 
 function store(initial: string[], bodies: Record<string, Uint8Array> = {}) {
   const keys = new Set(initial)
@@ -270,7 +269,7 @@ test('evaluation replacement keeps the saved keys and puts only the new original
   const added = pdfBody('added evaluation')
   const prefix = 'fiscal/source-selection/132047/2024/evaluation-settlement'
   const saved = [evaluationFile(body, 'results'), evaluationFile(secondBody, 'second')]
-  const previous = { ...evaluation(saved), archive: { bucket: 'fudoki-inputs' as const, candidate_id: 'results', archived_at: '2026-10-14T00:00:00Z',
+  const previous = { ...evaluation(saved), archive: { bucket: 'fudoki-inputs' as const, archived_at: '2026-10-14T00:00:00Z',
     files: saved.map((file, index) => ({ key: `${prefix}-${index + 1}.pdf`, sha256: file.sha256, final_url: file.download_url })) } }
   const replacement = evaluation([...saved, evaluationFile(added, 'added')])
   const fake = store(previous.archive.files.map(item => item.key), { 'https://example.com/added.pdf': added })
@@ -284,7 +283,7 @@ test('an evaluation CSV with a Power BI acquisition is fetched from the report a
   const table = new TextEncoder().encode('番号,事務事業名\n1,議会の運営\n')
   const acquisition = { type: 'powerbi' as const, table: '01 メイン（済）', columns: ['番号', '事務事業名'], order_by: ['番号'] }
   const file = { download_url: 'https://app.powerbi.com/view?r=abc', sha256: hash(table), format: 'csv' as const, acquisition }
-  const selected: EvaluationSelection = { ...evaluation([]), candidates: [{ id: 'representative', title: '事務事業評価', landing_url: 'https://example.com/', inspected_at: '2026-10-23T00:00:00Z', files: [file] }], selected_candidate_id: 'representative' }
+  const selected: SelectedEvaluation = { ...evaluation([]), files: [file] }
   const acquisitions: unknown[] = []
   const uploads: { key: string; contentType: string }[] = []
   const api: ArchiveTransport = {

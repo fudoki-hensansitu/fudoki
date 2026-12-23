@@ -33,12 +33,12 @@ export async function checkSelections(directory = import.meta.dir) {
     reports.push({
       jurisdiction: file.slice(0, 6),
       targets: records.length,
-      candidates: records.reduce((total, record) => total + record.candidates.length, 0),
-      selected: records.filter(record => record.selected_candidate_id !== null).length,
+      candidates: records.reduce((total, record) => total + (record.status === 'unselected' ? record.candidates.length : 0), 0),
+      selected: records.filter(record => record.status === 'selected').length,
       storage_slots: archives.length,
       selected_files: archives.reduce((total, group) => total + planFiles(group).length, 0),
       unresolved_candidates: ledger.unresolved_candidates.length,
-      evaluation_selected: (ledger.evaluation_selections ?? []).filter(record => record.selected_candidate_id !== null).length,
+      evaluation_selected: (ledger.evaluation_selections ?? []).filter(record => record.status === 'selected').length,
       minutes: ledger.minutes_selection?.status ?? null,
       minutes_rows: minutesRows,
     })
