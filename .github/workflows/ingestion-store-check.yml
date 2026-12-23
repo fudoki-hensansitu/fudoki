@@ -15,6 +15,7 @@ on:
       - pipeline/ingestion/fiscal/jurisdictions/**/*.json
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   check:
     if: >-
@@ -95,7 +96,30 @@ jobs:
         with:
           path: pipeline/.cache/generic-observation
           key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-      - run: bun run --cwd pipeline publish -- --dry-run --since ${{ steps.base.outputs.sha }}
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/d1-snapshot
+          key: d1-snapshot-${{ github.run_id }}
+          restore-keys: d1-snapshot-
+      - run: >-
+          bun run --cwd pipeline publish -- --dry-run --since ${{ steps.base.outputs.sha }}
+          --snapshot "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb" --report "$RUNNER_TEMP/published-diff.md"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           INGESTION_PENDING_RECEIPTS: ${{ github.workspace }}/pipeline/.build/pending-receipts.json
+      - name: 公開中の数字との差を PR に書く
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          report="$RUNNER_TEMP/published-diff.md"
+          if [ -f "$report" ]; then
+            printf '\n<sub>対象の commit: %s</sub>\n' "$HEAD_SHA" >> "$report"
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            .github/pr-comment.sh published-diff "$report"
+          else
+            printf '### 公開中の数字との差\n\nこの PR には、build して比べる自治体が無い。\n\n<sub>対象の commit: %s</sub>\n' "$HEAD_SHA" > "$report"
+            .github/pr-comment.sh published-diff "$report" update-only
+          fi
