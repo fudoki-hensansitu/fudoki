@@ -20,7 +20,7 @@ function rng(seed: number) {
 }
 const pick = <T>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!
 
-const columns = ['display_name', 'name', 'code', 'level', 'cofog_code', 'amount_yen', 'is_leaf', 'fiscal_year', 'document_kind', 'row_hash', 'node_kind', '__proto__', 'constructor', '']
+const columns = ['display_name', 'name', 'code', 'level', 'amount_yen', 'is_leaf', 'fiscal_year', 'document_kind', 'row_hash', 'node_kind', '__proto__', 'constructor', '']
 const ops = ['eq', 'not_eq', 'prefix', 'suffix', 'contains', 'min', 'max', 'is_null', 'like', '__proto__']
 const strings = ['', 'a', '目', '庁*', '*', '[', '?', "' OR 1=1 --", '"', '\\', '\u0000', '\ud800', '😀', 'x'.repeat(201), 'NaN', 'Infinity', '-0', '1e999']
 const numbers = [0, -0, 1, -1, 2024, 9999, 10000, 0.5, 1.5, 1e20, -1e20, 9007199254740991, 9007199254740993, Number.MAX_VALUE, 5e-324]

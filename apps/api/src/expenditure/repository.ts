@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, Yen } from '../shared/domain'
-import { Cofog, DetailBreakdown, InterfundTransfer } from './domain'
+import { DetailBreakdown, InterfundTransfer } from './domain'
 import { described, DETAIL_LEAF, pathExprs, ROOT_COLUMNS, searchView, type ColumnSpec } from '../shared/repository/columns'
 import type { LocatedRow, RootRow, Tree } from '../shared/repository/tree'
 
@@ -55,9 +55,6 @@ export const ExpenditureSubject = z
   .meta({ id: 'ExpenditureSubject', description: '歳出の科目。level が kan 款・kou 項・moku 目。name の親が歳出で、自治体・年度・資料区分・会計は歳出が、所属する款・項は parent_subject の科目が持つ。' })
 export type ExpenditureSubject = z.infer<typeof ExpenditureSubject>
 
-export const ExpenditureSubjectWithCofog = z.discriminatedUnion('level', [Kan, Kou, Moku.extend({ cofog: Cofog })])
-export type ExpenditureSubjectWithCofog = z.infer<typeof ExpenditureSubjectWithCofog>
-
 const detail = {
   name: ExpenditureDetailName,
   subject: ExpenditureSubjectName.describe('内訳が載る科目の name'),
@@ -108,13 +105,6 @@ export function toSubject(r: LocatedRow): ExpenditureSubject {
   return { level: 'moku', ...base, parent_subject } as ExpenditureSubject
 }
 
-export function toSubjectWithCofog(r: LocatedRow): ExpenditureSubjectWithCofog {
-  const s = toSubject(r)
-  if (s.level !== 'moku') return s
-  const cofog = r.cofog_status === 'assigned' || r.cofog_status === 'tentative' ? { status: r.cofog_status, code: r.cofog_code } : { status: r.cofog_status }
-  return { ...s, cofog } as ExpenditureSubjectWithCofog
-}
-
 export function toDetail(r: LocatedRow): ExpenditureDetail {
   const breakdown = r.breakdown === 'setsu' ? { kind: 'setsu', expenditure_setsu_id: r.expenditure_setsu_id } : { kind: r.breakdown }
   const [j, e] = jeOf(r)
@@ -156,7 +146,7 @@ export const SUBJECT_TABLE = searchView(
   'expenditure_subject',
   ['subject_id', 'node_key', 'parent_subject_id', 'expenditure_id', ...ROOT_COLUMNS, 'level', 'code', 'display_name',
     'kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name', 'amount_yen', 'is_leaf',
-    'cofog_status', 'cofog_code', 'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
+    'is_interfund_transfer', 'interfund_transfer_to', 'origin_id'],
   {
     ...pathExprs('x'),
     is_leaf: `NOT EXISTS (SELECT 1 FROM expenditure_subject c WHERE c."parent_subject_id" = x."subject_id")`,

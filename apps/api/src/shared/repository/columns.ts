@@ -167,10 +167,6 @@ export const selectListOf = (table: string) => selectList(SYNCED_TABLES[table]!.
 export const columnsOf = (table: string) => (SYNCED_TABLES[table] ?? DIRECT_TABLES[table])!.columns
 export const primaryKeyOf = (table: string) => SYNCED_TABLES[table]!.primary_key
 
-export const COFOG_COLUMNS: ReadonlySet<string> = new Set(['cofog_status', 'cofog_code', 'initial_cofog_code', 'settlement_cofog_code'])
-
-export const withoutCofog = (t: FiscalTable): FiscalTable => ({ ...t, columns: t.columns.filter((c) => !COFOG_COLUMNS.has(c.name)) })
-
 export const viewOf = (kind: FiscalTable['kind'], table: string, primaryKey: string, columns: ColumnSpec[]): FiscalTable => ({
   kind,
   table,

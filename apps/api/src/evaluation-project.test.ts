@@ -234,19 +234,6 @@ describe('事業', () => {
     expect((await post(SHEETS_SEARCH, { fiscal_year: { min: 2024, max: 2026 }, projects: [PN(P)] })).status).toBe(400)
   })
 
-  test('web の事業の年度だけが科目の COFOG で絞れ、公開の事業・評価シートの検索は断る', async () => {
-    sqlite.query(`UPDATE expenditure_subject SET "cofog_code" = '10.4' WHERE "subject_id" = ?`).run(SUBJECT('initial', 2026))
-    const fiscal_year = { min: 2026, max: 2026 }
-    const web = async (codes: string[]) => {
-      const r = await callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'search_project_years', { fiscal_year, where: { initial_cofog_code: { eq: codes } } })
-      return r.ok ? ProjectYearSearchOutput.parse(r.value).project_years.map((y) => y.name).sort() : r
-    }
-    expect(await web(['09', '10.4'])).toEqual([`${PN(P)}/years/2026`, `${PN(CHILD)}/years/2026`].sort())
-    expect(await web(['10'])).toEqual([])
-    for (const path of ['/v1/jurisdictions/-/projects/-/years:search', SHEETS_SEARCH, SHEETS_COUNT])
-      for (const column of ['initial_cofog_code', 'settlement_cofog_code']) expect((await post(path, { fiscal_year, where: { [column]: { eq: ['10.4'] } } })).status, `${path} ${column}`).toBe(400)
-  })
-
   test('事業の年度の検索は年度が必須で、値は bind し、事業の最初と最後の年度で絞れる', async () => {
     expect((await post('/v1/jurisdictions/-/projects/-/years:search', { where: {} })).status).toBe(400)
     expect((await searchYears({ display_name: { contains: "子育て' OR 1=1 --" } }, { min: 2026, max: 2026 })).project_years).toEqual([])
