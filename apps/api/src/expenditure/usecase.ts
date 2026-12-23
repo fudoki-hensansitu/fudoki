@@ -7,8 +7,6 @@ import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE }
 import { listExpenditureRoots } from './query'
 import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, ExpenditureSubjectWithCofog, toDetail, toExpenditure, toSubject, toSubjectWithCofog } from './repository'
 
-export { ExpenditureDetailName, ExpenditureName, ExpenditureSubjectName }
-
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
 
 export const ExpenditureListInput = z.strictObject({

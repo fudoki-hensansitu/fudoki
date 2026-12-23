@@ -17,11 +17,8 @@ import {
   type ResourceKind,
 } from '../../../../packages/fiscal/names'
 
-export { DETAIL_BREAKDOWNS, DIRECTION_CODES, GRADES, REVENUE_CATEGORIES, SUBJECT_LEVELS }
-
 export const Yen = z.int().describe('円（整数）')
 export const FiscalYear = z.int().min(1900).max(2200).describe('会計年度（西暦。R7年度 = 2025）')
-export const JurisdictionCode = z.string().regex(/^\d{6}$/).describe('全国地方公共団体コード（6桁）')
 export const ANY_ID = ANY
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const Id = (what: string) => z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/).describe(`${what}（UUID）`)
@@ -56,14 +53,6 @@ export function exclusiveUnion<const T extends readonly [z.ZodObject, z.ZodObjec
 }
 
 export const exclusiveUnions = () => EXCLUSIVE_UNIONS
-
-export const Origin = z.strictObject({
-  origin_id: z.string(),
-  title: z.string().describe('資料名'),
-  url: z.url().describe('公式サイトの公開 URL（ファイルそのもの）'),
-  sha256: Sha256.nullable().describe('風土記が保存したファイルの SHA-256'),
-})
-export type Origin = z.infer<typeof Origin>
 
 export const ERROR_CODES = [
   'INVALID_ARGUMENT',
@@ -105,7 +94,6 @@ export const Location = z
   .discriminatedUnion('format', [PdfLocation, CsvLocation])
   .meta({ id: 'Location', description: '行が印字された出典（origin_id）の中の位置。format は出典のファイル形式。' })
 export type Location = z.infer<typeof Location>
-export type PdfLocation = z.infer<typeof PdfLocation>
 
 export type LocationRow = {
   format: string
@@ -158,7 +146,6 @@ export class ApiError extends Error {
 
 export const invalid = (message: string, field?: string) => new ApiError(400, 'INVALID_ARGUMENT', message, field)
 
-export type { ResourceKind }
 export type Name<K extends ResourceKind> = string & z.$brand<K>
 
 const MAX_NAME_LENGTH = 300

@@ -3,12 +3,10 @@ import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
 import { REVENUE_DETAIL_TABLE, REVENUE_SUBJECT_TABLE } from './revenue/repository'
 import { DIRECT_TABLES, SYNCED_TABLES, type ColumnSpec } from './shared/repository/columns'
 import { MemberRow, PublicMeeting, SpeechRow } from './assembly/repository'
-import { DIRECTION_GRADES, DirectionCode } from './evaluation/domain'
+import { DIRECTION_GRADES } from './evaluation/domain'
 import { z } from 'zod'
-import { DocumentKind, OriginFormat } from './shared/domain'
-import { Breakdown } from './expenditure/domain'
+import { Breakdown, DirectionCode, DocumentKind, OriginFormat, RevenueCategory } from './shared/domain'
 import { JurisdictionList } from './jurisdiction/usecase'
-import { RevenueCategory } from './revenue/domain'
 
 const VIEWS: Record<string, readonly ColumnSpec[]> = {
   expenditure_subject: SUBJECT_TABLE.columns,

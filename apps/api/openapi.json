@@ -21,11 +21,6 @@
         "type": "http",
         "scheme": "bearer",
         "description": "platform.fudoki.dev で発行した API キーを Authorization: Bearer <API キー> で送る。query に付けた要求は 400"
-      },
-      "bearer": {
-        "type": "http",
-        "scheme": "bearer",
-        "description": "API key (sk_...) sent as Authorization: Bearer"
       }
     },
     "schemas": {

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { ANY_ID, ApiError, nameOf, ResourceName } from '../shared/domain'
 import { columnsOf, described, selectListOf, toRow } from '../shared/repository/columns'
-import { D1_MAX_BINDS_PER_STATEMENT, type Ctx, type ParentCheck } from '../shared/repository/db'
+import type { Ctx, ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
 
@@ -87,15 +87,4 @@ export async function getJurisdiction(ctx: Ctx, code: string): Promise<Jurisdict
   const raw = await ctx.db.prepare(`SELECT ${JURISDICTION_SELECT_LIST} FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" = ?`).bind(code).first()
   if (!raw) throw jurisdictionNotFound(code)
   return toJurisdiction(raw)
-}
-
-export async function namesOf(ctx: Ctx, codes: string[]): Promise<Record<string, string>> {
-  if (!codes.length) return {}
-  const chunks = Array.from({ length: Math.ceil(codes.length / D1_MAX_BINDS_PER_STATEMENT) }, (_, i) => codes.slice(i * D1_MAX_BINDS_PER_STATEMENT, (i + 1) * D1_MAX_BINDS_PER_STATEMENT))
-  const pages = await ctx.db.batch<{ jurisdiction_code: string; name: string }>(
-    chunks.map((c) =>
-      ctx.db.prepare(`SELECT "jurisdiction_code", "name" FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" IN (${c.map(() => '?').join(', ')})`).bind(...c)
-    )
-  )
-  return Object.fromEntries(pages.flatMap((p) => p.results).map((r) => [r.jurisdiction_code, r.name]))
 }

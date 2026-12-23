@@ -6,8 +6,6 @@ import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE }
 import { listRevenueRoots } from './query'
 import { REVENUE, Revenue, RevenueDetail, RevenueDetailName, RevenueName, RevenueSubject, RevenueSubjectName, toRevenue, toRevenueDetail, toRevenueSubject } from './repository'
 
-export { RevenueDetailName, RevenueName, RevenueSubjectName }
-
 const ORIGINS_HELP = '結果の科目・内訳が指す出典。origin_id から引く。'
 const COVERAGE =
   'Revenue is covered for fewer municipalities than expenditure; an empty list means not covered, not zero. Settlement amounts are received amounts (収入済額); initial amounts are the initial budget. Never add initial and settlement amounts.'

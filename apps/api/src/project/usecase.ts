@@ -2,10 +2,8 @@ import { z } from 'zod'
 import { withoutCofog } from '../shared/repository/columns'
 import { idsOf, ListParent, listParentIds, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_YEARS, SearchParent, searchParentIds } from '../shared/domain'
 import { nextPageToken, pageSize, pageTokenOf, yearSearchInputFor, type Ctx, type Tool } from '../shared/usecase'
-import { Project, ProjectName, ProjectYear, ProjectYearName } from './domain'
+import { Project, ProjectName, ProjectYear } from './domain'
 import { getProjectResource, listProjects, listProjectYears, PROJECT_YEAR_SEARCH, searchProjectYears } from './query'
-
-export { ProjectName, ProjectYearName }
 
 export const ProjectListInput = z.strictObject({
   parent: ListParent('project', false, 'Required parent: the municipality (jurisdictions/{jurisdiction_code}).'),
