@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { DETAIL_TABLE, SUBJECT_TABLE } from './expenditure/repository'
+import { EXPENDITURE } from './expenditure/repository'
 import { PROJECT_YEAR_SEARCH } from './project/query'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
-const t = SUBJECT_TABLE
+const t = EXPENDITURE.subjects
 const { sqlite } = testDb()
 
 function plan(fy: { min: number; max: number }, where: Parameters<typeof buildWhere>[3]) {
@@ -40,7 +40,7 @@ describe('EXPLAIN QUERY PLAN', () => {
 
   test('科目の内訳は (subject_id, breakdown, depth) の index で引く', () => {
     const rows = sqlite
-      .query(`EXPLAIN QUERY PLAN SELECT * FROM ${DETAIL_TABLE.table} WHERE subject_id = ? AND depth = 1 ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`)
+      .query(`EXPLAIN QUERY PLAN SELECT * FROM ${EXPENDITURE.details.table} WHERE subject_id = ? AND depth = 1 ORDER BY "breakdown", "detail_id" LIMIT ? OFFSET ?`)
       .all('x', 10, 0) as { detail: string }[]
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/_subject_id_breakdown_depth \(subject_id=\?/)
   })

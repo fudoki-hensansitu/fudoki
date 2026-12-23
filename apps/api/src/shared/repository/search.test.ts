@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { SUBJECT_TABLE } from '../../expenditure/repository'
+import { EXPENDITURE } from '../../expenditure/repository'
 import { buildWhere, countBinds, globEscape } from './search'
 
-const t = SUBJECT_TABLE
+const t = EXPENDITURE.subjects
 const fy = { min: 2024, max: 2025 }
 
 describe('buildWhere', () => {

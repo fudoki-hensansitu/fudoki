@@ -1,7 +1,8 @@
 import { z } from 'zod'
-import { Breakdown, childIdsOf, DocumentKind, FiscalOrigin, FiscalYear, idsOf, ListParent, listParentIds, SearchParent, searchParentIds, SubjectLevel } from '../shared/domain'
-import { getDetail, getRoot, getSubject, listDetails, listSubjects, searchLines } from '../shared/repository/tree'
+import { Breakdown, DocumentKind, FiscalOrigin, FiscalYear, idsOf, ListParent, listParentIds, SearchParent, SubjectLevel } from '../shared/domain'
+import { getRoot } from '../shared/repository/tree'
 import { INPUT_HELP, nextPageToken, pageSize, pageTokenOf, searchInputFor, type Ctx, type Tool } from '../shared/usecase'
+import { lineOps } from '../shared/usecase/fiscal-lines'
 import { AccountName, DEFAULT_EXPENDITURE_PAGE_SIZE, MAX_EXPENDITURE_PAGE_SIZE } from './domain'
 import { listExpenditureRoots } from './query'
 import { EXPENDITURE, Expenditure, ExpenditureDetail, ExpenditureDetailName, ExpenditureName, ExpenditureSubject, ExpenditureSubjectName, toDetail, toExpenditure, toSubject } from './repository'
@@ -109,8 +110,7 @@ const searchDetailsDescription =
   INPUT_HELP +
   ' Adding amounts: details with the same subject, the same breakdown and depth 1 add up to the subject amount (not when the source omits an amount or prints only the main projects of a subject). Never mix breakdowns or depths: project and setsu split the same spending in different ways.'
 
-const subjects = (rows: Parameters<typeof toSubject>[0][]) => rows.map(toSubject)
-const details = (rows: Parameters<typeof toDetail>[0][]) => rows.map(toDetail)
+const ops = lineOps('expenditure', EXPENDITURE, { subject: toSubject, detail: toDetail })
 
 export const SubjectSearchInput = searchInputFor(EXPENDITURE.subjects, { parent: SearchParent('expenditure', SEARCH_PARENT) })
 export const DetailSearchInput = searchInputFor(EXPENDITURE.details, { parent: SearchParent('expenditure', SEARCH_PARENT) })
@@ -151,12 +151,7 @@ export const expenditureTools = {
     input: SubjectListInput,
     output: SubjectList,
     suggests: true,
-    run: async (ctx: Ctx, { parent, parent_subject, level, page_size, page_token }: z.output<typeof SubjectListInput>) => {
-      const p = listParentIds('expenditure_subject', false, parent)
-      const parent_subject_id = parent_subject === undefined ? undefined : childIdsOf('expenditure_subject', parent_subject, p, 'parent_subject')[2]
-      const r = await listSubjects(ctx, EXPENDITURE, p[0], p[1], { level, parent_subject_id }, { page_size, page_token })
-      return { subjects: subjects(r.rows), next_page_token: r.next_page_token }
-    },
+    run: ops.listSubjects,
   },
   getSubject: {
     name: 'get_expenditure_subject',
@@ -165,7 +160,7 @@ export const expenditureTools = {
     description: getSubjectDescription,
     input: z.strictObject({ name: ExpenditureSubjectName }),
     output: ExpenditureSubject,
-    run: async (ctx: Ctx, input: { name: string }) => toSubject(await getSubject(ctx, EXPENDITURE, idsOf('expenditure_subject', input.name))),
+    run: ops.getSubject,
   },
   listDetails: {
     name: 'list_expenditure_details',
@@ -175,13 +170,7 @@ export const expenditureTools = {
     input: DetailListInput,
     output: DetailList,
     suggests: true,
-    run: async (ctx: Ctx, { parent, subject, parent_detail, breakdown, depth, page_size, page_token }: z.output<typeof DetailListInput>) => {
-      const p = listParentIds('expenditure_detail', false, parent)
-      const subject_id = subject === undefined ? undefined : childIdsOf('expenditure_subject', subject, p, 'subject')[2]
-      const parent_detail_id = parent_detail === undefined ? undefined : childIdsOf('expenditure_detail', parent_detail, p, 'parent_detail')[2]
-      const r = await listDetails(ctx, EXPENDITURE, p[0], p[1], { subject_id, breakdown, depth, parent_detail_id }, { page_size, page_token })
-      return { details: details(r.rows), next_page_token: r.next_page_token }
-    },
+    run: ops.listDetails,
   },
   getDetail: {
     name: 'get_expenditure_detail',
@@ -190,7 +179,7 @@ export const expenditureTools = {
     description: getDetailDescription,
     input: z.strictObject({ name: ExpenditureDetailName }),
     output: ExpenditureDetail,
-    run: async (ctx: Ctx, input: { name: string }) => toDetail(await getDetail(ctx, EXPENDITURE, idsOf('expenditure_detail', input.name))),
+    run: ops.getDetail,
   },
   searchSubjects: {
     name: 'search_expenditure_subjects',
@@ -201,10 +190,7 @@ export const expenditureTools = {
     body: { schema: searchInputFor(EXPENDITURE.subjects), example: SUBJECT_SEARCH_EXAMPLE },
     output: SubjectSearchOutput,
     suggests: true,
-    run: async (ctx: Ctx, input: z.output<typeof SubjectSearchInput>) => {
-      const r = await searchLines(ctx, EXPENDITURE, 'subjects', input, searchParentIds('expenditure', input.parent))
-      return { subjects: subjects(r.rows), next_page_token: r.next_page_token, origins: r.origins }
-    },
+    run: ops.searchSubjects,
   },
   searchDetails: {
     name: 'search_expenditure_details',
@@ -215,9 +201,6 @@ export const expenditureTools = {
     body: { schema: searchInputFor(EXPENDITURE.details), example: DETAIL_SEARCH_EXAMPLE },
     output: DetailSearchOutput,
     suggests: true,
-    run: async (ctx: Ctx, input: z.output<typeof DetailSearchInput>) => {
-      const r = await searchLines(ctx, EXPENDITURE, 'details', input, searchParentIds('expenditure', input.parent))
-      return { details: details(r.rows), next_page_token: r.next_page_token, origins: r.origins }
-    },
+    run: ops.searchDetails,
   },
 } satisfies Record<string, Tool>
