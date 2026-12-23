@@ -22,6 +22,8 @@ const RESOURCES = {
 } as const satisfies Record<string, readonly (readonly [string, string])[]>
 
 export type ResourceKind = keyof typeof RESOURCES
+export const RESOURCE_KINDS = Object.keys(RESOURCES) as ResourceKind[]
+export const collectionOf = (kind: ResourceKind): string => RESOURCES[kind].at(-1)![0]
 
 type Ids<T extends readonly unknown[]> = { [I in keyof T]: string }
 export type NameIds<K extends ResourceKind> = Ids<(typeof RESOURCES)[K]>
@@ -86,5 +88,3 @@ export const parentOf = (name: string): string => name.slice(0, name.lastIndexOf
 export const idOf = (name: string): string => name.slice(name.lastIndexOf('/') + 1)
 
 export const jurisdictionCodeOf = (name: string): string => name.split('/')[1]!
-
-export const restPath = (name: string): string => name.split('/').map(encodeURIComponent).join('/')

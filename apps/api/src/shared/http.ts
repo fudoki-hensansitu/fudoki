@@ -1,11 +1,8 @@
 import { OpenAPIHono, z } from '@hono/zod-openapi'
-import { DEFAULT_PAGE_SIZE, ERROR_CODES, errorBody, exclusiveUnions, MAX_PAGE_SIZE, namedEnums } from './domain'
-import { pageSizeDescription, type Ctx } from './usecase'
+import { ERROR_CODES, errorBody, exclusiveUnions, namedEnums } from './domain'
+import type { Ctx } from './usecase'
 
 export type AppEnv = { Variables: { ctx: Ctx; json: unknown } }
-
-export const queryPageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
-  z.coerce.number().int().min(1).default(def).transform((v) => Math.min(v, max)).describe(pageSizeDescription(max, def, what))
 
 export const MAX_BODY_BYTES = 16 * 1024
 

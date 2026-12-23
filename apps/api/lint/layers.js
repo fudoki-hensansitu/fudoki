@@ -3,8 +3,8 @@ import { dirname, relative, resolve, sep } from 'node:path'
 import { parse } from 'yaml'
 
 const AGGREGATES = new Set(['jurisdiction', 'expenditure', 'revenue', 'evaluation', 'project', 'assembly'])
-const LEVEL = { domain: 0, repository: 1, query: 1, usecase: 2, routes: 3, http: 3 }
-const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'query', 'usecase', 'routes'])
+const LEVEL = { domain: 0, repository: 1, query: 1, usecase: 2, http: 3 }
+const AGGREGATE_LAYERS = new Set(['domain', 'repository', 'query', 'usecase'])
 const SHARED_LAYERS = new Set(['domain', 'repository', 'usecase', 'http'])
 const DOMAIN_PACKAGES = new Set(['zod'])
 const COLUMNS_TS = new URL('../src/shared/repository/columns.ts', import.meta.url)
@@ -49,7 +49,7 @@ function violation(from, to, spec, pkg) {
   }
   if (LEVEL[to.layer] > LEVEL[from.layer]) return `下の層から上の層を import しない（${label(from)} → ${label(to)}）`
   if (from.layer === 'repository' && to.layer === 'query') return `repository は query を import しない。read model は repository の上に組む（${label(from)} → ${label(to)}）`
-  if (LEVEL[from.layer] === LEVEL.routes && LEVEL[to.layer] === LEVEL.repository) return `routes は repository・query を直に呼ばず usecase を通す（${label(from)} → ${label(to)}）`
+  if (LEVEL[from.layer] === LEVEL.http && LEVEL[to.layer] === LEVEL.repository) return `http は repository・query を直に呼ばず usecase を通す（${label(from)} → ${label(to)}）`
   return null
 }
 
@@ -82,7 +82,7 @@ const boundary = {
       Literal: (node) => typeof node.value === 'string' && checkSql(node, node.value),
       TemplateElement: (node) => checkSql(node, node.value.cooked ?? node.value.raw),
       Program(node) {
-        if (from.kind === 'unplaced') context.report({ node, message: '置き場の決まっていないファイル。集約の中は domain・repository・query・usecase・routes、shared の中は domain・repository・usecase・http のどれかに置く' })
+        if (from.kind === 'unplaced') context.report({ node, message: '置き場の決まっていないファイル。集約の中は domain・repository・query・usecase、shared の中は domain・repository・usecase・http のどれかに置く' })
       },
       ImportDeclaration: (node) => check(node, node.source),
       ExportNamedDeclaration: (node) => check(node, node.source),

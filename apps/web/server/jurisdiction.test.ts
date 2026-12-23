@@ -10,7 +10,6 @@ import type { Context } from 'hono'
 import { DETAIL_TABLE, SUBJECT_TABLE } from '../../api/src/expenditure/repository'
 import { searchInputFor } from '../../api/src/shared/usecase'
 import type { Env } from './env'
-import { restRpc } from './fudoki-api'
 import prefectures from '../../../packages/jurisdictions/prefectures.json'
 import registry from '../../../packages/jurisdictions/jurisdictions.json'
 import { TOPIC_SEGMENTS } from '../jurisdiction/path'
@@ -50,54 +49,54 @@ const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unkno
 const subjectSearch = searchInputFor(SUBJECT_TABLE)
 const detailSearch = searchInputFor(DETAIL_TABLE)
 
+const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
+const web = (call: (op: string, input: never) => { ok: true; value: unknown } | ReturnType<typeof fail>): Pick<Env, 'WEB'> => ({
+  WEB: { call: async (name, input) => call(name, input as never) as never, tools: async () => [], runTool: async () => fail(404, 'NOT_FOUND', '') },
+})
+
 function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Row[], documents = ['settlement'] } = {}) {
   const rows = [...new Map([...Object.values(CHILDREN).flatMap((axes) => Object.values(axes).flat()), ...KAN, ...MOKU_2025, ...MOKU_2024, ...extraNodes].map((n): [string, Row] => [n.node_id, { ...n, jurisdiction_code: code }])).values()]
   const subjects = rows.filter((n) => n.is_subject).map(toSubject) as Record<string, unknown>[]
   const details = rows.filter((n) => !n.is_subject).map(toDetail) as Record<string, unknown>[]
-  return { fetch: async (req: Request) => {
-    const url = new URL(req.url)
-    const jurisdictions = [
-      { name: `jurisdictions/${code}`, display_name: name, prefecture_name: '東京都', official_url: null },
-      { name: 'jurisdictions/131016', display_name: '千代田区', prefecture_name: '東京都', official_url: null },
-      { name: 'jurisdictions/130001', display_name: '東京都', prefecture_name: '東京都', official_url: null },
-    ]
-    const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ name: `jurisdictions/${code}/expenditures/${expenditureId(code, fiscal_year, document_kind)}`, fiscal_year, document_kind, account_name: '一般会計' })))
-    const q = url.searchParams
-    const page = <T,>(key: string, hits: T[]) => {
-      const size = Number(q.get('page_size') ?? 100)
-      const at = Number(q.get('page_token')?.replace('p', '') ?? 0)
-      return Response.json({ [key]: hits.slice(at, at + size), next_page_token: at + size < hits.length ? `p${at + size}` : null })
+  const jurisdictions = [
+    { name: `jurisdictions/${code}`, display_name: name, prefecture_name: '東京都', official_url: null },
+    { name: 'jurisdictions/131016', display_name: '千代田区', prefecture_name: '東京都', official_url: null },
+    { name: 'jurisdictions/130001', display_name: '東京都', prefecture_name: '東京都', official_url: null },
+  ]
+  const expenditures = [2024, 2025].flatMap((fiscal_year) => documents.map((document_kind) => ({ name: `jurisdictions/${code}/expenditures/${expenditureId(code, fiscal_year, document_kind)}`, fiscal_year, document_kind, account_name: '一般会計' })))
+  type Input = { name?: string; parent?: string; prefecture_code?: string; page_size?: number; page_token?: string }
+  const page = <T,>(key: string, hits: T[], { page_size = 100, page_token }: Input) => {
+    const at = Number(page_token?.replace('p', '') ?? 0)
+    return { ok: true as const, value: { [key]: hits.slice(at, at + page_size), next_page_token: at + page_size < hits.length ? `p${at + page_size}` : null } }
+  }
+  const search = (kind: 'subjects' | 'details', { parent = 'jurisdictions/-/expenditures/-', ...input }: Input) => {
+    const [, j, , e] = parent.split('/')
+    const parsed = (kind === 'subjects' ? subjectSearch : detailSearch).safeParse(input)
+    if (!parsed.success) return fail(400, 'INVALID_ARGUMENT', parsed.error.message)
+    const body = parsed.data
+    const matches = (kind === 'subjects' ? subjects : details).filter((n) => (j === '-' || n.jurisdiction_code === j) && (e === '-' || n.expenditure_id === e) && Number(n.fiscal_year) >= body.fiscal_year.min && Number(n.fiscal_year) <= body.fiscal_year.max && Object.entries(body.where ?? {}).every(([key, cond]) => {
+      const eq = (cond as { eq?: unknown } | undefined)?.eq
+      return eq === undefined || (Array.isArray(eq) ? eq.includes(n[key]) : eq === n[key])
+    })).sort((a, b) => Number(b.amount_yen ?? 0) - Number(a.amount_yen ?? 0))
+    const offset = Number(body.page_token?.slice(8) ?? 0)
+    return { ok: true as const, value: { [kind]: matches.slice(offset, offset + body.page_size).map(kind === 'subjects' ? subjectOut : detailOut), next_page_token: offset + body.page_size < matches.length ? `fixture_${offset + body.page_size}` : null, origins: [{ origin_id: 'o1', title: '令和7年度決算書' }] } }
+  }
+  return web((op, input: Input) => {
+    if (op === 'list_jurisdictions') return page('jurisdictions', jurisdictions.filter((j) => j.name.startsWith(`jurisdictions/${input.prefecture_code ?? ''}`)), input)
+    if (op === 'get_jurisdiction') {
+      const j = jurisdictions.find((x) => x.name === input.name)
+      return j ? { ok: true, value: j } : fail(404, 'NOT_FOUND', '')
     }
-    if (url.pathname === '/v1/jurisdictions')
-      return page('jurisdictions', jurisdictions.filter((j) => !q.get('prefecture_code') || j.name.slice('jurisdictions/'.length).startsWith(q.get('prefecture_code')!)))
-    const under = /^\/v1\/jurisdictions\/([^/]+)\/(expenditures|evaluations)$/.exec(url.pathname)
-    if (under?.[2] === 'expenditures') return page('expenditures', expenditures.filter((e) => under[1] === '-' || e.name.startsWith(`jurisdictions/${under[1]}/`)))
-    if (under?.[2] === 'evaluations') return page('evaluations', [])
-    const one = url.pathname.match(/^\/v1\/jurisdictions\/(\d{6})$/)
-    if (one) {
-      const j = jurisdictions.find((x) => x.name === `jurisdictions/${one[1]}`)
-      return j ? Response.json(j) : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
-    }
-    const searched = /^\/v1\/jurisdictions\/([^/]+)\/expenditures\/([^/]+)\/(subjects|details):search$/.exec(url.pathname)
-    const kind = searched?.[3] as 'subjects' | 'details' | undefined
-    if (searched && kind) {
-      const [, j, e] = searched
-      const parsed = (kind === 'subjects' ? subjectSearch : detailSearch).safeParse(await req.json())
-      if (!parsed.success) return Response.json({ error: parsed.error.message }, { status: 400 })
-      const body = parsed.data
-      const matches = (kind === 'subjects' ? subjects : details).filter((n) => (j === '-' || n.jurisdiction_code === j) && (e === '-' || n.expenditure_id === e) && Number(n.fiscal_year) >= body.fiscal_year.min && Number(n.fiscal_year) <= body.fiscal_year.max && Object.entries(body.where ?? {}).every(([key, cond]) => {
-        const eq = (cond as { eq?: unknown } | undefined)?.eq
-        return eq === undefined || (Array.isArray(eq) ? eq.includes(n[key]) : eq === n[key])
-      })).sort((a, b) => Number(b.amount_yen ?? 0) - Number(a.amount_yen ?? 0))
-      const offset = Number(body.page_token?.slice(8) ?? 0)
-      return Response.json({ [kind]: matches.slice(offset, offset + body.page_size).map(kind === 'subjects' ? subjectOut : detailOut), next_page_token: offset + body.page_size < matches.length ? `fixture_${offset + body.page_size}` : null, origins: [{ origin_id: 'o1', title: '令和7年度決算書' }] })
-    }
-    return new Response('nf', { status: 404 })
-  } }
+    if (op === 'list_expenditures') return page('expenditures', expenditures.filter((e) => input.parent === 'jurisdictions/-' || e.name.startsWith(`${input.parent}/`)), input)
+    if (op === 'list_evaluations') return page('evaluations', [], input)
+    if (op === 'search_expenditure_subjects') return search('subjects', input)
+    if (op === 'search_expenditure_details') return search('details', input)
+    return fail(404, 'NOT_FOUND', op)
+  })
 }
 const API = fixtureApi()
-const web = (f: { fetch(req: Request): Promise<Response> }): Pick<Env, 'WEB'> => ({ WEB: restRpc((req) => f.fetch(req)) })
-const env: Env = { ...web(API), VIEW_RATE_LIMIT: { limit: async () => ({ success: true }) } }
+const DOWN = web(() => fail(500, 'INTERNAL', 'x'))
+const env: Env = { ...API, VIEW_RATE_LIMIT: { limit: async () => ({ success: true }) } }
 const get = (path: string, e: Env = env) => fetchRoute(new Request(`https://fudoki.dev${path}`), e)
 const view = async (path: string, e: Env = env) => {
   const v = await resolveJurisdiction(e, path)
@@ -123,10 +122,9 @@ test('formatYen は1万円未満を円、1億円未満を万円、それ以上�
 
 describe('自治体の個別ページ', () => {
   test('API に繋がらないときは投げて（頁は 502）、sitemap は入口・紹介・まち比べだけで答える', async () => {
-    const down: Env = web({ fetch: async () => new Response('x', { status: 500 }) })
-    await expect(resolveJurisdiction(down, '/tokyo/nakano')).rejects.toThrow()
-    await expect(homeEntries(down)).rejects.toThrow()
-    const sitemap = await get('/sitemap.xml', down)
+    await expect(resolveJurisdiction(DOWN, '/tokyo/nakano')).rejects.toThrow()
+    await expect(homeEntries(DOWN)).rejects.toThrow()
+    const sitemap = await get('/sitemap.xml', DOWN)
     expect(sitemap.status).toBe(200)
     const xml = await sitemap.text()
     expect(xml).not.toContain('https://fudoki.dev/jurisdictions')
@@ -138,7 +136,7 @@ describe('自治体の個別ページ', () => {
 
 describe('お金の流れ', () => {
   test('全款を返し、1000件を超える項と目・節を省略しない', async () => {
-    const north: Env = { ...env, ...web(fixtureApi({ code: '131172', name: '北区', extraNodes: Array.from({ length: 1001 }, (_, i) => node({ node_id: id(1000 + i), parent_node_id: id(2), node_kind: '項', name: `追加項${i}`, amount_yen: 0, fiscal_year: 2025 })) })) }
+    const north: Env = { ...env, ...fixtureApi({ code: '131172', name: '北区', extraNodes: Array.from({ length: 1001 }, (_, i) => node({ node_id: id(1000 + i), parent_node_id: id(2), node_kind: '項', name: `追加項${i}`, amount_yen: 0, fiscal_year: 2025 })) }) }
     const flows = await loadFlow(north, '131172', 2025, 'setsu')
     expect(flows).toHaveLength(2)
     expect(flows.find((flow) => flow.kan.id === id(2))!.kou).toHaveLength(1002)
@@ -146,10 +144,10 @@ describe('お金の流れ', () => {
   })
 
   test('印字のない項金額と印字された0円を区別して返す', async () => {
-    const missing: Env = { ...env, ...web(fixtureApi({ code: '132012', name: '八王子市', extraNodes: [
+    const missing: Env = { ...env, ...fixtureApi({ code: '132012', name: '八王子市', extraNodes: [
       node({ node_id: id(20), parent_node_id: id(1), node_kind: '項', name: '子ども費', amount_yen: null, fiscal_year: 2025 }),
       node({ node_id: id(21), parent_node_id: id(2), node_kind: '項', name: '総務管理費', amount_yen: 0, fiscal_year: 2025 }),
-    ] })) }
+    ] }) }
     for (const depth of ['kou', 'moku']) {
       const flows = await loadFlow(missing, '132012', 2025, depth as FlowDepth)
       expect(flows.find((flow) => flow.kan.id === id(1))!.kou[0]!.amountMissing).toBe(true)
@@ -158,7 +156,7 @@ describe('お金の流れ', () => {
     }
   })
   test('決算の要約は印字の款を金額の多い順に並べ、総額は款の和になる', async () => {
-    const summary = await loadSettlementSummary({ ...env, ...web(fixtureApi({ code: '132012', name: '八王子市' })) }, '132012', 2025)
+    const summary = await loadSettlementSummary({ ...env, ...fixtureApi({ code: '132012', name: '八王子市' }) }, '132012', 2025)
     expect(summary.kan.length).toBeGreaterThan(1)
     expect(summary.kan.map((k) => k.yen)).toEqual(summary.kan.map((k) => k.yen).sort((a, b) => b - a))
     expect(summary.yen).toBe(summary.kan.reduce((s, k) => s + k.yen, 0))
@@ -180,7 +178,7 @@ describe('自治体の検索（/api/jurisdictions）', () => {
     expect((await get('/api/jurisdictions?code=nakano')).status).toBe(400)
     expect((await get(`/api/jurisdictions?name=${'あ'.repeat(51)}`)).status).toBe(400)
     expect((await get('/api/jurisdictions?q=中野')).status).toBe(400)
-    expect((await get('/api/jurisdictions?name=中野', web(API))).status).toBe(503)
+    expect((await get('/api/jurisdictions?name=中野', API)).status).toBe(503)
   })
 })
 
@@ -205,14 +203,14 @@ describe('事業の読み込み（/api/projects）', () => {
     expect((await get(`/api/projects/${H}?year=2025&kind=other`)).status).toBe(400)
     expect((await get('/api/projects/xyz?year=2025&kind=settlement')).status).toBe(400)
     expect((await get(`/api/projects?detail=${H}&year=20255&kind=initial`)).status).toBe(400)
-    expect((await post({ query }, web(API))).status).toBe(503)
+    expect((await post({ query }, API)).status).toBe(503)
   })
   test('まちの札（/api/jurisdictions/:code）は形が違えば 400、未収録・頁に無い年度は 404、API に繋がらなければ 502', async () => {
     expect((await get('/api/jurisdictions/nakano?year=2025')).status).toBe(400)
     expect((await get('/api/jurisdictions/131148?year=25')).status).toBe(400)
     expect((await get('/api/jurisdictions/131016')).status).toBe(404)
     expect((await get('/api/jurisdictions/131148?year=1999')).status).toBe(404)
-    expect((await get('/api/jurisdictions/131148?year=2025', { ...env, ...web({ fetch: async () => new Response('x', { status: 500 }) }) })).status).toBe(502)
+    expect((await get('/api/jurisdictions/131148?year=2025', { ...env, ...DOWN })).status).toBe(502)
   })
 })
 
@@ -224,7 +222,7 @@ describe('最初の画面に要らない分', () => {
     expect((await get('/api/jurisdictions/131148/2025/project-links?kind=initial')).status).toBe(400)
     expect((await get('/api/jurisdictions/131148/2025/project-links?kind=initial&detail=x')).status).toBe(400)
     expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=initial&${Array.from({ length: 101 }, (_, i) => `detail=${i.toString(16).padStart(64, '0')}`).join('&')}`)).status).toBe(400)
-    expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=initial&detail=${id}`, web(API))).status).toBe(503)
+    expect((await get(`/api/jurisdictions/131148/2025/project-links?kind=initial&detail=${id}`, API)).status).toBe(503)
   })
 })
 
@@ -247,8 +245,8 @@ describe('町の頁の URL の振り分け', () => {
     const place = placeOf(c)
     return place.year === undefined ? ok(await hubProps(c, place.path)) : toYear(c, place)
   })
-  const settledOnly: Env = { ...web(fixtureApi()), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
-  const withBudget: Env = { ...web(fixtureApi({ documents: ['initial', 'settlement'] })), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
+  const settledOnly: Env = { ...fixtureApi(), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
+  const withBudget: Env = { ...fixtureApi({ documents: ['initial', 'settlement'] }), VIEW_RATE_LIMIT: env.VIEW_RATE_LIMIT }
   const open = async (path: string, e: Env) => {
     const res = await town.request(`https://fudoki.dev${path}`, {}, e)
     return `${res.status} ${res.headers.get('Location') ?? ''}`.trim()

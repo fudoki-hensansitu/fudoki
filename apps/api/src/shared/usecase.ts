@@ -9,8 +9,10 @@ export type { Ctx }
 export interface Tool {
   name: string
   title: string
+  summary: string
   description: string
   input: z.ZodObject
+  body?: { schema: z.ZodType; example: object }
   output: z.ZodType
   suggests?: boolean
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
@@ -28,7 +30,7 @@ export const pageTokenOf = (keep: string) =>
     .optional()
     .describe(`next_page_token from the previous response. Keep ${keep} unchanged.`)
 
-export const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (default ${def}). Values above ${max} are treated as ${max}.`
+const pageSizeDescription = (max: number, def: number, what = 'results') => `Number of ${what} per page (default ${def}). Values above ${max} are treated as ${max}.`
 export const pageSize = (max = MAX_PAGE_SIZE, def = DEFAULT_PAGE_SIZE, what?: string) =>
   z.int().min(1).default(def).transform((v) => Math.min(v, max)).describe(pageSizeDescription(max, def, what))
 

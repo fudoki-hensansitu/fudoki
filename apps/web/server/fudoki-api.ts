@@ -1,5 +1,4 @@
 import type { AssistantTool, WebOpInput, WebOpName, WebOpOutput, WebRpc } from '@fudoki/api/rpc'
-import { restPath } from '../../../packages/fiscal/names'
 import { API_ORIGIN } from './api-origin'
 import type { Env } from './env'
 
@@ -32,8 +31,8 @@ export const fudokiApi = (env: Pick<Env, 'WEB' | 'API_RELAY'>): WebRpc => {
     console.warn('WEB binding が無いので、公開の api（api.fudoki.dev）に読み替えます。手元の開発・試験のほかでは起きてはいけません')
   }
   const relay = env.API_RELAY
-  if (!relay) return restRpc((r) => fetch(r))
-  return restRpc((r) => {
+  if (!relay) return mcpRpc((r) => fetch(r))
+  return mcpRpc((r) => {
     const url = new URL(r.url)
     return fetch(new Request(`${relay}${url.pathname}${url.search}`, r))
   })
@@ -48,88 +47,29 @@ export function apiCall(env: Pick<Env, 'WEB' | 'API_RELAY'>): ApiCall {
   }
 }
 
-const ANY_EXPENDITURE = 'jurisdictions/-/expenditures/-'
-const ANY_REVENUE = 'jurisdictions/-/revenues/-'
-const ANY_EVALUATION = 'jurisdictions/-/evaluations/-'
+const STATUS: Record<string, number> = { NOT_FOUND: 404, RESOURCE_EXHAUSTED: 429, INTERNAL: 500, UNAVAILABLE: 503 }
 
-const REST: Record<WebOpName, readonly ['GET' | 'POST', string, string?]> = {
-  list_jurisdictions: ['GET', '/v1/jurisdictions'],
-  get_jurisdiction: ['GET', '/v1/{name}'],
-  list_expenditures: ['GET', '/v1/{parent}/expenditures'],
-  get_expenditure: ['GET', '/v1/{name}'],
-  list_expenditure_subjects: ['GET', '/v1/{parent}/subjects'],
-  get_expenditure_subject: ['GET', '/v1/{name}'],
-  list_expenditure_details: ['GET', '/v1/{parent}/details'],
-  get_expenditure_detail: ['GET', '/v1/{name}'],
-  search_expenditure_subjects: ['POST', '/v1/{parent}/subjects:search', ANY_EXPENDITURE],
-  search_expenditure_details: ['POST', '/v1/{parent}/details:search', ANY_EXPENDITURE],
-  list_revenues: ['GET', '/v1/{parent}/revenues'],
-  get_revenue: ['GET', '/v1/{name}'],
-  list_revenue_subjects: ['GET', '/v1/{parent}/subjects'],
-  get_revenue_subject: ['GET', '/v1/{name}'],
-  list_revenue_details: ['GET', '/v1/{parent}/details'],
-  get_revenue_detail: ['GET', '/v1/{name}'],
-  search_revenue_subjects: ['POST', '/v1/{parent}/subjects:search', ANY_REVENUE],
-  search_revenue_details: ['POST', '/v1/{parent}/details:search', ANY_REVENUE],
-  list_evaluations: ['GET', '/v1/{parent}/evaluations'],
-  get_evaluation: ['GET', '/v1/{name}'],
-  list_evaluation_sheets: ['GET', '/v1/{parent}/sheets'],
-  get_evaluation_sheet: ['GET', '/v1/{name}'],
-  get_evaluation_sheet_text: ['GET', '/v1/{name}/text'],
-  search_evaluation_sheets: ['POST', '/v1/{parent}/sheets:search', ANY_EVALUATION],
-  count_evaluation_sheets: ['POST', '/v1/{parent}/sheets:count', ANY_EVALUATION],
-  list_projects: ['GET', '/v1/{parent}/projects'],
-  get_project: ['GET', '/v1/{name}'],
-  list_project_years: ['GET', '/v1/{parent}/years'],
-  search_project_years: ['POST', '/v1/{parent}/years:search', 'jurisdictions/-/projects/-'],
-  list_assembly_meetings: ['GET', '/v1/{parent}/assemblyMeetings'],
-  get_assembly_meeting: ['GET', '/v1/{name}'],
-  list_assembly_speeches: ['GET', '/v1/{parent}/speeches'],
-  list_assembly_members: ['GET', '/v1/{parent}/assemblyMembers'],
-  get_assembly_member: ['GET', '/v1/{name}'],
-}
-
-function restRequest(name: WebOpName, input: Record<string, unknown>): Request | null {
-  if (!Object.hasOwn(REST, name)) return null
-  const [method, template, anyParent] = REST[name]
-  const rest: Record<string, unknown> = { ...input }
-  rest.parent ??= anyParent
-  const path = template.replace(/\{(name|parent)\}/g, (_, key: string) => {
-    const v = rest[key]
-    delete rest[key]
-    return restPath(String(v))
-  })
-  if (method === 'POST') return new Request(`${API_ORIGIN}${path}`, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(rest) })
-  const url = new URL(path, API_ORIGIN)
-  for (const [k, v] of Object.entries(rest)) if (v !== undefined) url.searchParams.set(k, String(v))
-  return new Request(url)
-}
-
-export function restRpc(fetcher: (request: Request) => Promise<Response>): WebRpc {
+export function mcpRpc(fetcher: (request: Request) => Promise<Response>): WebRpc {
+  const callTool: WebRpc['call'] = async (name, input) => {
+    const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
+    if (!r.isError) return { ok: true, value: r.structuredContent as never }
+    const raw = r.content?.[0]?.text ?? name
+    let error: { code?: string; message?: string } | undefined
+    try {
+      error = (JSON.parse(raw) as { error?: typeof error }).error
+    } catch {}
+    const code = error?.code ?? 'INVALID_ARGUMENT'
+    return { ok: false, status: STATUS[code] ?? 400, code, message: error?.message ?? raw }
+  }
   return {
-    async call(name, input) {
-      const req = restRequest(name, input as Record<string, unknown>)
-      if (!req) return { ok: false, status: 404, code: 'NOT_FOUND', message: `REST に読み替えられない操作です: ${name}` }
-      const res = await fetcher(req)
-      const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null
-      if (!res.ok) return { ok: false, status: res.status, code: body?.error?.code ?? 'UNAVAILABLE', message: body?.error?.message ?? `${name} ${res.status}` }
-      return { ok: true, value: body as never }
-    },
+    call: callTool,
     async tools() {
       const result = (await mcpCall(fetcher, 'tools/list', {})) as { tools: AssistantTool[] }
       return result.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
     },
     async runTool(name, input) {
-      const r = (await mcpCall(fetcher, 'tools/call', { name, arguments: input })) as { isError?: boolean; content?: { text?: string }[]; structuredContent?: unknown }
-      if (r.isError) {
-        const raw = r.content?.[0]?.text ?? name
-        let body: { error?: { code?: string; message?: string } } = {}
-        try {
-          body = JSON.parse(raw)
-        } catch {}
-        return { ok: false, status: 400, code: body.error?.code ?? 'INVALID_ARGUMENT', message: body.error?.message ?? raw }
-      }
-      return { ok: true, value: { value: r.structuredContent, suggestions: [] } }
+      const r = await callTool(name as WebOpName, input as never)
+      return r.ok ? { ok: true, value: { value: r.value, suggestions: [] } } : r
     },
   }
 }
@@ -144,7 +84,10 @@ async function mcpCall(fetcher: (request: Request) => Promise<Response>, method:
   )
   const text = await res.text()
   const data = /^data: (.*)$/m.exec(text)
-  const message = JSON.parse(data ? data[1]! : text) as { result?: unknown; error?: { message?: string } }
-  if (!res.ok || message.error || message.result === undefined) throw new Error(message.error?.message ?? `MCP ${res.status}`)
+  let message: { result?: unknown; error?: { message?: string } } = {}
+  try {
+    message = JSON.parse(data ? data[1]! : text)
+  } catch {}
+  if (!res.ok || message.error || message.result === undefined) throw new FudokiApiError(res.ok ? 502 : res.status, 'UNAVAILABLE', message.error?.message ?? `MCP ${res.status}`)
   return message.result
 }
