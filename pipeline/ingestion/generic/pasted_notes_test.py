@@ -1,7 +1,8 @@
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
-from ingestion.generic.observe import Word, covered_by_notes
+from ingestion.generic.observe import Word, covered_by_notes, observe
 from ingestion.generic.tree import ABOLISHED, Item, repeats
 
 
@@ -111,6 +112,12 @@ class StampedNotesTest(unittest.TestCase):
         page = SimpleNamespace(annots=[stamp(200.0, 726.0, 240.0, 736.0)])
         with self.assertRaises(ValueError):
             covered_by_notes(page, words, declared([200.0, 726.0, 240.0, 736.0], '117,064'))
+
+    def test_a_declared_stamp_note_on_a_page_outside_the_observed_pages_stops_the_reading(self):
+        note = [{'id': 'p2-stamp-1', 'page': 2, 'box': [200.0, 726.0, 240.0, 736.0],
+                 'text': '117,064', 'reason': 'x'}]
+        with self.assertRaisesRegex(ValueError, 'matched no page'):
+            observe(Path('no-such.pdf'), [1], stamped_notes=note)
 
 
 class AbolishedLinesTest(unittest.TestCase):

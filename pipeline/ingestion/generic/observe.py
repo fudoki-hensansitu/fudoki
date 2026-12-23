@@ -339,6 +339,8 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             character_map: dict[str, str] | None = None, stamped_notes: list[dict] | None = None) -> list[Page]:
     if not pages:
         return []
+    if missing := [note['id'] for note in stamped_notes or () if note['page'] not in pages]:
+        raise ValueError(f'Stamped notes matched no page: {missing}')
     if cache is not None and cache.exists():
         data = json.loads(cache.read_text())
         if data['pages'] == pages and data.get('character_map', {}) == (character_map or {}) \
