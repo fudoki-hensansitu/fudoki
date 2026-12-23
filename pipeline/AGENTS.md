@@ -36,7 +36,7 @@
 - PDF はノードの表と金額の表、CSV は原文の行と1対1の表にする
 - 保存の関門: 木の検査（`ingestion/lib/tree_checks.py`）、text PDF の印字された数字の網羅（`coverage_checks.py`。Jev の聞き直しは止める方向だけ）、単位の確かめ、決算の款の軸と支出済額
 - 合否だけを決める検査のコードは `*_checks.py` に置き、指紋から外す。検査を厳しくしたら保存済みの全表に `ingestion:verify --remote` を当てる。候補の対象範囲が要る検査（網羅・印字の合計）は `ingestion:convert` の候補に `ingestion:verify --candidate <dir>` を当てる
-- 指紋（`input_fingerprint`）は「変わったかもしれない」という合図で、古くても止めない。作り直しと比較、中身が同じ表の指紋の書き換え（受領書の一覧）は定期の `refresh-check.yml` が行い、PR の check と手元では refresh を回さない（PR の branch での refresh-check の手動実行は比べるだけ）。違う表が意図どおりなら main で `accept` を付けて手動実行する
+- 指紋（`input_fingerprint`）は「変わったかもしれない」という合図で、古くても止めない。作り直しと比較、中身が同じ表の指紋の書き換え（受領書の一覧）は定期の `refresh-check.yml` が行い、PR の check と手元では refresh を回さない（PR の branch での refresh-check の手動実行は比べるだけ）。違う表が意図どおりなら main で `accept` を付けて手動実行する。main の `accept` 無しの回が先に終わっていれば、同じだった表の指紋は新しくなっているので、`accept` は違う表だけを読み直す
 - build が読むもの（受領書の一覧の表・事業評価の読んだ結果と頁の文字）は、main の sync job が R2 の束（`fiscal/ingestion/bundles/`、`ingestion:bundle save`）にも置く。CI の build はこの束を `ingestion:bundle restore` で読み（Actions の cache には持たない）、足りないものだけ build が1個ずつ取る
 - PDF の読み方は書式ごとの固定した workflow（`ingestion/generic/workflow.py`・`patterns/catalog.json`）。他の書式にも効く処理は共通コードに入れ、1つの書式のための判定は opt-in の quirk にする。結び付きの強い読み方は `readings/`、独立に選べる部品は `components/`
 - 金額の注記は段階を付けず、木の合計に足さない

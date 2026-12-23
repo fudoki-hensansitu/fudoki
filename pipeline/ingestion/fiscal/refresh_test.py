@@ -453,5 +453,16 @@ class GroupsOfTest(unittest.TestCase):
         self.assertEqual(self.groups({'a': {'x'}, 'b': {'y'}, 'c': {'x', 'y'}, 'd': {'y'}}), [['a', 'c', 'b', 'd']])
 
 
+class ShardOfTest(unittest.TestCase):
+    def test_every_manifest_is_in_exactly_one_shard_and_heavy_ones_are_apart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = [Path(directory) / f'{index}.json' for index in range(9)]
+            for index, path in enumerate(paths):
+                path.write_text('x' * (100 if index < 2 else 1))
+            shards = [refresh.shard_of(paths, index, 4) for index in range(4)]
+        self.assertEqual(sorted(path for shard in shards for path in shard), paths)
+        self.assertFalse(any({paths[0], paths[1]} <= set(shard) for shard in shards))
+
+
 if __name__ == '__main__':
     unittest.main()
