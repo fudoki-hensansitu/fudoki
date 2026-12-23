@@ -99,6 +99,7 @@ export function Elsewhere({ data }: { data: Pick<PageData, 'prefecture' | 'prefe
     ...(data.prefecturePath ? [{ href: data.prefecturePath, name: data.prefecture, icon: data.prefectureLogo ? <img src={data.prefectureLogo} alt="" className="size-full object-contain p-1" /> : <MapTrifoldIcon /> }] : []),
     ...data.neighbors.map((n) => ({ href: n.path, name: n.name, icon: n.logo ? <img src={n.logo} alt="" className="size-full object-contain p-1" /> : <MapPinAreaIcon /> })),
   ]
+  if (!places.length) return null
   return (
     <section>
       <div className="mb-3 flex items-center justify-between gap-3">

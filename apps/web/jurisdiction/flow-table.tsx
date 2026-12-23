@@ -1,24 +1,21 @@
 import * as React from 'react'
 import { ArrowDownIcon, ArrowSquareOutIcon, ArrowUpIcon, ArrowsDownUpIcon, CaretRightIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import {
-  columnFilteringFeature,
   createColumnHelper,
   createExpandedRowModel,
-  createFilteredRowModel,
   createSortedRowModel,
-  filterFn_includesString,
   rowExpandingFeature,
   rowSortingFeature,
   sortFn_basic,
   tableFeatures,
   useTable,
-  type ExpandedState,
   type SortingState,
 } from '@tanstack/react-table'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
 import { pageScrollY, scrollPageTo } from '../nav/page-scroll'
+import { searchTree } from './flow-search'
 import { formatShare, formatYen, type Drill } from './types'
 
 const LEVELS = ['款', '項', '目', '節'] as const
@@ -57,13 +54,10 @@ const toNodes = (drills: Drill[]): Node[] =>
   }))
 
 const features = tableFeatures({
-  columnFilteringFeature,
   rowExpandingFeature,
   rowSortingFeature,
-  filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
   expandedRowModel: createExpandedRowModel(),
-  filterFns: { includesString: filterFn_includesString },
   sortFns: { basic: sortFn_basic },
 })
 const column = createColumnHelper<typeof features, Node>()
@@ -92,13 +86,15 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
   onSetsu?: (legalSetsu: string) => void
   project?: ProjectLink
 }) {
-  const data = React.useMemo(() => toNodes(drills), [drills])
+  const nodes = React.useMemo(() => toNodes(drills), [drills])
   const hasSrc = React.useMemo(() => drills.some((d) => d.kan.src || d.kou.some((k) => k.src || k.moku.some((m) => m.src))), [drills])
   const depth = Math.max(0, ...drills.map((d) => (d.kou.some((k) => k.moku.some((m) => m.setsu.length > 0 || !!m.projects?.length)) ? 3 : d.kou.some((k) => k.moku.length > 0) ? 2 : d.kou.length > 0 ? 1 : 0)))
   const hasProjects = drills.some((d) => d.kou.some((k) => k.moku.some((m) => m.projects?.length)))
   const levels = [...LEVELS.slice(0, depth + 1), ...(hasProjects ? ['事業'] : [])].join('・')
-  const [found, setFound] = React.useState<ExpandedState>(true)
   const [term, setTerm] = React.useState(() => query.trim())
+  const found = React.useMemo(() => (term ? searchTree(nodes, term) : undefined), [nodes, term])
+  const [toggled, setToggled] = React.useState<{ term: string; open: Expanded }>()
+  const open = found ? (toggled?.term === term ? toggled.open : found.open) : expanded
   const wrap = React.useRef<HTMLDivElement>(null)
   const [minHeight, setMinHeight] = React.useState<number>()
   React.useEffect(() => {
@@ -115,7 +111,6 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
     }, 250)
     return () => clearTimeout(t)
   }, [query, term])
-  React.useEffect(() => setFound(true), [term])
   const [sorting, setSorting] = React.useState<SortingState>(BY_YEN)
   const [links, setLinks] = React.useState<Record<string, string>>({})
   const asked = React.useRef(new Set<string>())
@@ -123,7 +118,6 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
   const columns = React.useMemo(() => column.columns([
     column.accessor('name', {
       header: () => <span className="text-sm">項目</span>,
-      filterFn: 'includesString',
       cell: (c) => {
         const row = c.row
         const open = row.getIsExpanded()
@@ -182,16 +176,16 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
   const table = useTable({
     features,
     columns,
-    data,
+    data: found?.rows ?? nodes,
     getRowId: (n) => n.id,
     getSubRows: (n) => n.subRows,
-    filterFromLeafRows: true,
     autoResetExpanded: false,
-    state: { columnFilters: term ? [{ id: 'name', value: term }] : [], expanded: term ? found : expanded, sorting },
+    state: { expanded: open, sorting },
     onExpandedChange: (u) => {
-      if (term) return setFound(u)
-      const next = typeof u === 'function' ? u(expanded) : u
-      if (next !== true) onExpanded(next)
+      const next = typeof u === 'function' ? u(open) : u
+      if (next === true) return
+      if (term) setToggled({ term, open: next })
+      else onExpanded(next)
     },
     onSortingChange: setSorting,
   })

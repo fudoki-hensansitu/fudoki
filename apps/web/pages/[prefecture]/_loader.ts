@@ -8,7 +8,7 @@ import { assetPath, EMBLEMS, emblemOf, prefectureCodeOf } from '../../jurisdicti
 import { VISIONS } from '../../jurisdiction/visions'
 import type { Env } from '../../server/env'
 import type { CatalogEntry } from '../../server/jurisdiction'
-import { ACCOUNT, jurisdictionAt, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenue, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
+import { ACCOUNT, jurisdictionAt, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenue, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase, loadSettledCodes } from '../../server/jurisdiction'
 import { loadYearSnapshot } from '../../server/app-data'
 import type { Snapshot } from '../../jurisdiction/app/data'
 import type { FinanceProps } from '../../jurisdiction/finance/page'
@@ -213,14 +213,15 @@ export async function resolveJurisdiction(env: Env, path: string): Promise<Juris
   if (!place) return null
   const code = jurisdictionCodeOf(place.name)
   const prefectureCode = prefectureCodeOf(code)
-  const [entry, entries, finance] = await Promise.all([loadCatalogEntry(env, code, place), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code)])
+  const [entry, entries, settled, finance] = await Promise.all([loadCatalogEntry(env, code, place), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadSettledCodes(env), loadLocalFinance(env, code)])
   if (!entry) return null
-  const samePrefecture = entries.filter((e) => e.code !== entry.code && e.code !== prefectureCode)
+  const samePrefecture = entries.filter((e) => e.code !== entry.code && e.code !== prefectureCode && settled.has(e.code))
   const neighbors = nearby(entry, samePrefecture)
     .map((e) => ({ code: e.code, name: e.name, path: e.path, ...(EMBLEMS[e.code] ? { logo: assetPath(e.code, 'emblem.svg') } : {}) }))
   const data = pageBase(entry)
   if (!data) return { kind: 'empty', entry, neighbors }
-  const page: PageData = { ...data, ...(data.prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance }
+  const prefecturePath = settled.has(prefectureCode) ? data.prefecturePath : null
+  const page: PageData = { ...data, prefecturePath, ...(prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance }
   ENTRY_OF.set(page, entry)
   return { kind: 'page', data: page }
 }

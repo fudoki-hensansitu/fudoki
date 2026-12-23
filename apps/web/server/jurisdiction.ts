@@ -111,6 +111,19 @@ export async function loadCatalog(env: Env): Promise<CatalogEntry[]> {
   return rows.map((j, i) => toCatalogEntry(j, exp.get(codes[i]!) ?? [], evals.get(codes[i]!) ?? [], populations.get(codes[i]!) ?? []))
 }
 
+const SETTLED_REUSE_MS = 60_000
+const settledMemo = new WeakMap<Env, { at: number; codes: Set<string> }>()
+export async function loadSettledCodes(env: Env): Promise<Set<string>> {
+  const hit = settledMemo.get(env)
+  if (hit && Date.now() - hit.at < SETTLED_REUSE_MS) return hit.codes
+  const settled = await readAll((token) =>
+    apiCall(env)('list_expenditures', { parent: 'jurisdictions/-', document_kind: 'settlement', account_name: ACCOUNT, page_size: 1000, ...(token ? { page_token: token } : {}) }).then((r) => ({ items: r.expenditures, next_page_token: r.next_page_token }))
+  )
+  const codes = new Set(settled.map((e) => jurisdictionCodeOf(e.name)))
+  settledMemo.set(env, { at: Date.now(), codes })
+  return codes
+}
+
 export async function loadPrefectureJurisdictions(env: Env, prefectureCode: string): Promise<{ code: string; name: string; path: string }[]> {
   return (await readJurisdictions(env, prefectureCode)).map((j) => ({ code: jurisdictionCodeOf(j.name), name: j.display_name, path: jurisdictionPath(j) }))
 }
@@ -122,16 +135,17 @@ export async function jurisdictionAt(call: ApiCall, path: string): Promise<ApiJu
 }
 
 export async function loadCatalogEntry(env: Env, code: string, known?: ApiJurisdiction): Promise<CatalogEntry | null> {
-  const [j, expenditures, evaluations, populations] = await Promise.all([
-    known ?? apiCall(env)('get_jurisdiction', { name: `jurisdictions/${code}` }).catch((e) => {
-      if (e instanceof FudokiApiError && e.status === 404) return null
-      throw e
-    }),
+  const read = await Promise.all([
+    known ?? apiCall(env)('get_jurisdiction', { name: `jurisdictions/${code}` }),
     readExpenditures(env, code),
     readEvaluations(env, code),
     loadPopulations(env, [code]),
-  ])
-  if (!j) return null
+  ]).catch((e) => {
+    if (e instanceof FudokiApiError && e.status === 404) return null
+    throw e
+  })
+  if (!read) return null
+  const [j, expenditures, evaluations, populations] = read
   return toCatalogEntry(j, expenditures, evaluations, populations.get(code) ?? [])
 }
 

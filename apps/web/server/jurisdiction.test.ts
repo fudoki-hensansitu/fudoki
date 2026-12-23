@@ -87,6 +87,7 @@ function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Ro
       const j = jurisdictions.find((x) => x.name === input.name)
       return j ? { ok: true, value: j } : fail(404, 'NOT_FOUND', '')
     }
+    if (['list_expenditures', 'list_evaluations'].includes(op) && input.parent !== 'jurisdictions/-' && !jurisdictions.some((j) => j.name === input.parent)) return fail(404, 'NOT_FOUND', '')
     if (op === 'list_expenditures') return page('expenditures', expenditures.filter((e) => input.parent === 'jurisdictions/-' || e.name.startsWith(`${input.parent}/`)), input)
     if (op === 'list_evaluations') return page('evaluations', [], input)
     if (op === 'search_expenditure_subjects') return search('subjects', input)
@@ -131,6 +132,14 @@ describe('自治体の個別ページ', () => {
     expect(xml).not.toContain('https://fudoki.dev/assistant')
     expect(xml).toContain('<loc>https://fudoki.dev/compare</loc>')
     expect(xml).toContain('<loc>https://fudoki.dev/compare/debt-per-person</loc>')
+  })
+  test('ほかの自治体には、決算を収録している自治体だけを並べる', async () => {
+    const empty = await resolveJurisdiction(env, '/tokyo/chiyoda')
+    expect(empty?.kind).toBe('empty')
+    expect((empty as { neighbors: { name: string }[] }).neighbors.map((n) => n.name)).toEqual(['中野区'])
+    const nakano = await view('/tokyo/nakano')
+    expect(nakano.neighbors).toEqual([])
+    expect(nakano.prefecturePath).toBeNull()
   })
 })
 
@@ -197,6 +206,7 @@ describe('自治体の検索（/api/jurisdictions）', () => {
     expect((await get(`/api/jurisdictions?name=中野&cursor=${'a'.repeat(513)}`)).status).toBe(400)
     expect(((await (await get('/api/jurisdictions?code=131148')).json()) as { name: string }[]).map((h) => h.name)).toEqual(['中野区'])
     expect(await (await get('/api/jurisdictions?code=131016')).json()).toEqual([])
+    expect(await (await get('/api/jurisdictions?code=131024')).json()).toEqual([])
     expect((await get('/api/jurisdictions?code=nakano')).status).toBe(400)
     expect((await get(`/api/jurisdictions?name=${'あ'.repeat(51)}`)).status).toBe(400)
     expect((await get('/api/jurisdictions?q=中野')).status).toBe(400)
@@ -230,6 +240,7 @@ describe('事業の読み込み（/api/projects）', () => {
     expect((await get('/api/jurisdictions/nakano?year=2025')).status).toBe(400)
     expect((await get('/api/jurisdictions/131148?year=25')).status).toBe(400)
     expect((await get('/api/jurisdictions/131016')).status).toBe(404)
+    expect((await get('/api/jurisdictions/131024')).status).toBe(404)
     expect((await get('/api/jurisdictions/131148?year=1999')).status).toBe(404)
     expect((await get('/api/jurisdictions/131148?year=2025', { ...env, ...DOWN })).status).toBe(502)
   })
