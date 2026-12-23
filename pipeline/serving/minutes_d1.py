@@ -38,14 +38,15 @@ def meeting_range(code: str) -> str:
 
 
 def read_state(d1: D1, code: str) -> State:
+    listed = f'select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)} and "member_id" is not null'
     roles = (f'select distinct "speaker_role" from "{SPEECH}" where {meeting_range(code)}'
              " and \"speaker_kind\" = 'official' and \"speaker_role\" is not null")
     results = d1.batch([
         {'sql': f'select "meeting_id", "content_hash" from "{MEETING}" where "jurisdiction_code" = {literal(code)}'},
-        {'sql': f'select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)}'},
+        {'sql': listed},
         {'sql': roles},
         {'sql': f'select "meeting_id", "member_name" from "{SPEECH}" where {meeting_range(code)} and "member_name" is not null'
-                f' and "member_name" not in (select "name" from "{MEMBER}" where "jurisdiction_code" = {literal(code)})'
+                f' and "member_name" not in ({listed})'
                 ' group by "meeting_id", "member_name"'},
     ])
     state = State()
@@ -78,7 +79,7 @@ def row(table: str, values: object, verb: str = 'insert') -> str:
 
 
 def member_statement(code: str, name: str) -> str:
-    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'member_id': member_id(code, name)}, 'insert or ignore')
+    return row(MEMBER, {'jurisdiction_code': code, 'name': name, 'member_id': member_id(code, name)}, 'insert or replace')
 
 
 def misprint_statement(code: str, printed: str, name: str) -> str:

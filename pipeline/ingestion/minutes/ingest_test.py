@@ -105,6 +105,14 @@ class MembersCompleteTest(unittest.TestCase):
         self.assertEqual(self.run_main(ingest, pages)[0], 0)
         self.assertEqual(self.names('assembly_member', 'name'), ['はまよう子', '青木英太'])
 
+    def test_member_without_id_is_not_listed(self):
+        self.store('a', 'はまよう子')
+        self.d1.con.execute("insert into assembly_member (jurisdiction_code, name) values (?, 'はまよう子')", (CODE,))
+        pages = {'a': ['はまよう子'], 'b': ['青木英太']}
+        self.assertEqual(self.run_main(ingest, pages)[0], 1)
+        self.assertEqual(self.run_main(members, pages)[0], 0)
+        self.assertEqual(self.d1.con.execute('select * from assembly_member').fetchall(), [(CODE, 'はまよう子', member_id(CODE, 'はまよう子'))])
+
     def test_reparse_replaces_wrong_names_and_fills_members(self):
         self.store('a', 'くろだあいこ石川ナオミ', 'くろだあいこ')
         code, _ = self.run_main(ingest, {'a': ['くろだあいこ', 'くろだあいこ']}, '--reparse')
