@@ -8,6 +8,7 @@ from copy import deepcopy
 import importlib.util
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -701,6 +702,7 @@ def main() -> None:
     refresh.add_argument('--accept', action='store_true', help='Store the differing tables as re-converted (after reading the report; CI on main only)')
     refresh.add_argument('--all', action='store_true', help='Re-read every conversion, not only stale ones (after a Poppler change)')
     refresh.add_argument('--jobs', type=int, help='Manifests refreshed at once (default: from free CPUs and memory, at most 4; 1 runs them one by one)')
+    refresh.add_argument('--shard', help='Only this share of the manifests, as INDEX/COUNT from 0 (CI runs the shares on separate runners)')
     refresh.add_argument('--plan', action='store_true', help='List stale conversions only; no original reads, conversion, or writes')
     refresh.add_argument('--defer-write', action='store_true', help='Keep the receipts to write in the report instead of writing them (CI writes them with --apply under the store concurrency)')
     refresh.add_argument('--apply', type=Path, help='Write the receipts a --defer-write report kept; no conversion')
@@ -720,6 +722,12 @@ def main() -> None:
     manifests = [manifest_arg] if isinstance(manifest_arg, Path) else manifest_arg
     if args.command == 'refresh' and not manifests:
         manifests = manifest.paths()
+    if args.command == 'refresh' and args.shard:
+        found = re.fullmatch(r'(\d+)/(\d+)', args.shard)
+        if not found or int(found[1]) >= int(found[2]):
+            parser.error('--shard must be INDEX/COUNT with INDEX from 0 to COUNT - 1')
+        from ingestion.fiscal.refresh import shard_of
+        manifests = shard_of(manifests, int(found[1]), int(found[2]))
     if args.command == 'refresh' and args.plan:
         if args.remote or args.dry_run or args.output or args.jobs:
             parser.error('--plan cannot be combined with --remote, --dry-run, --output, or --jobs')
@@ -819,7 +827,7 @@ def main() -> None:
         print(json.dumps({'restored': len(document['tables'])}))
     elif args.command == 'refresh':
         from ingestion.fiscal.refresh import refresh_all
-        report = refresh_all(args.manifest or manifest.paths(), remote=args.remote, dry_run=args.dry_run,
+        report = refresh_all(manifests, remote=args.remote, dry_run=args.dry_run,
                              output=args.output or BUILD / 'ingestion-refresh' / 'report.json', everything=args.all,
                              jobs=args.jobs, accept=args.accept, defer_write=args.defer_write)
         print(json.dumps(report['summary'], ensure_ascii=False))

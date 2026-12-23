@@ -376,6 +376,16 @@ def groups_of(paths: list[Path]) -> list[list[Path]]:
     return [group for group in groups if group]
 
 
+def shard_of(paths: list[Path], index: int, count: int) -> list[Path]:
+    shards: list[list[Path]] = [[] for _ in range(count)]
+    loads = [0] * count
+    for path in sorted(paths, key=lambda path: (-path.stat().st_size, str(path))):
+        lightest = loads.index(min(loads))
+        shards[lightest].append(path)
+        loads[lightest] += path.stat().st_size
+    return shards[index]
+
+
 def refresh_one(path: Path, *, remote: bool, dry_run: bool, work: Path, everything: bool, accept: bool = False) -> dict:
     try:
         return refresh_manifest(path, remote=remote, dry_run=dry_run, work=work, everything=everything, accept=accept)
