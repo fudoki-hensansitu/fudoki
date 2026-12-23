@@ -1,0 +1,144 @@
+name: ingestion-tables
+on:
+  workflow_call:
+    inputs:
+      put:
+        description: 変換した表を R2 に置く。false なら workflow の artifact（tables-*）で呼び出し元に渡す
+        type: boolean
+        required: true
+      since:
+        description: この commit からの差分に検査のコードの変更があれば、put が true でも R2 に置かない
+        type: string
+        default: ''
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      indexes: ${{ steps.plan.outputs.indexes }}
+      put: ${{ steps.plan.outputs.put }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/pipeline-setup
+      - id: plan
+        working-directory: pipeline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SINCE: ${{ inputs.since }}
+          PUT: ${{ inputs.put }}
+        run: |
+          uv run python -m ingestion.fiscal.tables plan ${SINCE:+--since "$SINCE"} | tee "$RUNNER_TEMP/plan.log"
+          tail -n 1 "$RUNNER_TEMP/plan.log" > "$RUNNER_TEMP/plan.json"
+          jq -r --argjson put "$PUT" '
+            "shards=\(.shards | tojson)",
+            "indexes=\(.shards | keys | tojson)",
+            "put=\($put and .gate_changes == [])"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+          jq -r '"変換する管理 JSON: \(.missing)",
+            (if .gate_changes == [] then empty else "検査のコードが変わったので R2 に置かない: \(.gate_changes | join(", "))" end)' \
+            "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
+
+  convert:
+    needs: plan
+    if: needs.plan.outputs.indexes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.indexes) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request_target' && '0' || '1' }}
+      - uses: ./.github/actions/pipeline-setup
+        with:
+          convert: 'true'
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pipeline/.cache/generic-observation
+          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+          restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
+      - run: touch "$RUNNER_TEMP/restored"
+      - working-directory: pipeline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MANIFESTS: ${{ toJSON(fromJSON(needs.plan.outputs.shards)[matrix.index]) }}
+          PUT: ${{ needs.plan.outputs.put }}
+        run: |
+          mapfile -t manifests < <(jq -r '.[]' <<< "$MANIFESTS")
+          [ "$PUT" = true ] && put=--put
+          uv run python -m ingestion.fiscal.tables convert ${put:-} "${manifests[@]}"
+      - if: needs.plan.outputs.put != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tables-${{ matrix.index }}
+          path: pipeline/.cache/tables
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: ignore
+      - if: ${{ !cancelled() }}
+        name: 新しく読んだ頁を集める
+        run: |
+          mkdir -p pipeline/.cache/generic-observation "$RUNNER_TEMP/observed"
+          find pipeline/.cache/generic-observation -type f -newer "$RUNNER_TEMP/restored" -exec cp -t "$RUNNER_TEMP/observed" {} +
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: observed-${{ matrix.index }}
+          path: ${{ runner.temp }}/observed
+          retention-days: 1
+          if-no-files-found: ignore
+
+  observations:
+    needs: [plan, convert]
+    if: ${{ !cancelled() && needs.convert.result != 'skipped' && github.event_name != 'pull_request_target' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: observed-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/observed
+      - id: observed
+        run: |
+          mkdir -p "$RUNNER_TEMP/observed"
+          echo "files=$(find "$RUNNER_TEMP/observed" -type f | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - if: steps.observed.outputs.files != '0'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pipeline/.cache/generic-observation
+          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+          restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
+      - if: steps.observed.outputs.files != '0'
+        run: |
+          mkdir -p pipeline/.cache/generic-observation
+          find "$RUNNER_TEMP/observed" -type f -exec mv -t pipeline/.cache/generic-observation {} +
+      - id: save
+        if: steps.observed.outputs.files != '0'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pipeline/.cache/generic-observation
+          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+      - if: ${{ steps.save.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ steps.observed.outputs.started }}
+          KEEP: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+        run: |
+          gh cache list --repo "${{ github.repository }}" --key generic-observation- --ref refs/heads/main --limit 100 --json key,createdAt \
+            --jq ".[] | select(.createdAt < \"$STARTED\") | .key" |
+            while read -r key; do
+              [ "$key" = "$KEEP" ] || gh cache delete "$key" --repo "${{ github.repository }}" || true
+            done

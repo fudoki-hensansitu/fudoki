@@ -37,6 +37,21 @@ def objects(*args: str, stdout: IO[bytes] | int | None = None, quiet: bool = Fal
     raise AssertionError('unreachable')
 
 
+def listing(prefix: str, bucket: str) -> set[str]:
+    found: list[str] = []
+    while True:
+        after = ('--start-after', found[-1]) if found else ()
+        page = json.loads(objects('list', '--bucket-name', bucket, '--prefix', prefix, '--per-page', '1000', *after).stdout)
+        if not isinstance(page, list):
+            raise ValueError('Unrecognized R2 listing response')
+        if not page:
+            return set(found)
+        keys = [item['key'] for item in page]
+        if keys != sorted(set(keys)) or found and keys[0] <= found[-1]:
+            raise ValueError('Non-advancing R2 pagination')
+        found += keys
+
+
 _KEYS: list[tuple[str, str] | None] = []
 
 

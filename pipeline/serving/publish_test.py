@@ -1,6 +1,6 @@
 import unittest
 
-from serving.publish import build_modules, classify, reading_modules, registry_codes, seed_codes
+from serving.publish import build_modules, classify, next_state, reading_modules, registry_codes, seed_codes, survey
 
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
@@ -54,7 +54,7 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/ingestion/fiscal/layouts/generic_text/options.schema.json',
             'pipeline/ingestion/generic/patterns/catalog.json',
             'pipeline/ingestion/fiscal/jurisdictions/133612/layouts/purpose_summary_2023.json',
-            'pipeline/ingestion/fiscal/store.py',
+            'pipeline/ingestion/fiscal/verify.py',
             'pipeline/ingestion/generic/layout_settings.schema.json',
             'pipeline/ingestion/fiscal/manifest.schema.json',
         ), {'mode': 'none', 'jurisdictions': []})
@@ -126,7 +126,7 @@ class BuildModulesTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn(path, build)
         for path in ('pipeline/ingestion/generic/tree.py', 'pipeline/ingestion/generic/convert.py',
-                     'pipeline/ingestion/fiscal/layouts/generic_scan/convert.py', 'pipeline/ingestion/fiscal/store.py',
+                     'pipeline/ingestion/fiscal/layouts/generic_scan/convert.py', 'pipeline/ingestion/fiscal/verify.py',
                      'pipeline/ingestion/lib/node_tables.py', 'pipeline/ingestion/lib/coverage_checks.py',
                      'pipeline/ingestion/lib/tree_checks.py', 'pipeline/ingestion/lib/scan_ocr.py',
                      'pipeline/ingestion/generic/observe.py', 'pipeline/ingestion/project/sheet/ocr.py',
@@ -193,6 +193,52 @@ class SeedCodesTest(unittest.TestCase):
 
     def test_shared_rule_is_full(self):
         self.assertIsNone(seed_codes('priority,rule_id,applies_to,match_kan', ['+-903,a,132021,民生費', '+5,c,,総務費']))
+
+
+def manifest_of(code: str, name: str = 'expenditure') -> str:
+    return f'ingestion/fiscal/jurisdictions/{code}/2024/settlement/{name}.json'
+
+
+class SurveyTest(unittest.TestCase):
+    def setUp(self):
+        self.codes = ('131016', '131024', '132012')
+        self.names = {manifest_of(code): f'{code}-new' for code in self.codes}
+        self.state = {manifest_of(code): {'name': f'{code}-old', 'content': 'same'} for code in self.codes}
+        self.contents = {manifest_of(code): 'same' for code in self.codes}
+
+    def survey(self, *, scoped=(), declared=(), dry_run=False) -> dict:
+        return survey(self.names, self.state, self.contents, scoped=set(scoped), declared=set(declared), dry_run=dry_run)
+
+    def test_only_the_jurisdictions_whose_tables_changed_join_the_declared_ones(self):
+        self.assertEqual(self.survey()['jurisdictions'], [])
+        self.contents[manifest_of('131024')] = 'other'
+        self.assertEqual(self.survey(scoped=['132012'])['jurisdictions'], ['131024', '132012'])
+
+    def test_a_jurisdiction_without_its_tables_is_left_out_and_reported(self):
+        del self.contents[manifest_of('131016')]
+        found = self.survey(scoped=self.codes)
+        self.assertEqual(found['jurisdictions'], ['131024', '132012'])
+        self.assertEqual((found['left_out'], found['missing']), (['131016'], [manifest_of('131016')]))
+
+    def test_a_pull_request_does_not_fail_for_what_main_already_reports(self):
+        path = manifest_of('131016')
+        del self.contents[path]
+        self.state[path]['missing'] = self.names[path]
+        self.assertEqual(self.survey(dry_run=True)['missing'], [])
+        self.assertEqual(self.survey(dry_run=True)['known_missing'], [path])
+        self.assertEqual(self.survey(dry_run=True, declared=['131016'])['missing'], [path])
+        self.assertEqual(self.survey()['missing'], [path])
+        self.names[path] = '131016-broken'
+        self.assertEqual(self.survey(dry_run=True)['missing'], [path])
+
+    def test_the_state_keeps_what_was_last_synced_for_a_jurisdiction_left_out(self):
+        blocked, waiting, synced = (manifest_of(code) for code in self.codes)
+        del self.contents[blocked]
+        self.contents[waiting] = self.contents[synced] = 'other'
+        state = next_state(self.names, self.state, self.contents, {'132012'})
+        self.assertEqual(state[blocked], {'name': '131016-old', 'content': 'same', 'missing': '131016-new'})
+        self.assertEqual(state[waiting], self.state[waiting])
+        self.assertEqual(state[synced], {'name': '132012-new', 'content': 'other'})
 
 
 if __name__ == '__main__':

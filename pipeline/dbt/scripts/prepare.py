@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
@@ -13,9 +12,7 @@ from pathlib import Path
 import duckdb
 import yaml
 
-from ingestion.fiscal import manifest
-from ingestion.fiscal import storage
-from ingestion.fiscal.storage import fetch, verify
+from ingestion.fiscal import manifest, tables
 from ingestion.lib.table_columns import AMOUNT_COLUMNS, DEPARTMENT_COLUMN, NODE_COLUMNS
 from ingestion.lib.source_inconsistencies import declared_for
 from ingestion.project import run as project
@@ -29,35 +26,8 @@ PREFECTURES = PIPELINE.parent / 'packages/jurisdictions/prefectures.json'
 SELECTIONS = PIPELINE / 'source_selection'
 
 
-PENDING_ENV = 'INGESTION_PENDING_RECEIPTS'
-
-
-def pending_receipts() -> dict[str, dict]:
-    path = os.environ.get(PENDING_ENV)
-    return json.loads(Path(path).read_text()) if path and Path(path).is_file() else {}
-
-
 def identifier(value: str) -> str:
     return '"' + value.replace('"', '""') + '"'
-
-
-def candidate_root(candidate: Path | None, target: dict, direction: str) -> Path | None:
-    if candidate is None:
-        return None
-    nested = candidate / target['jurisdiction'] / str(target['fiscal_year']) / manifest.document_slot(target) / direction
-    legacy = candidate / target['jurisdiction']
-    return next((p for p in (nested, legacy) if (p / 'manifest.json').is_file()), None)
-
-
-def input_path(document: dict, table: dict, kind: str, candidate: Path | None,
-               *, remote: bool = False) -> Path:
-    reference = table[kind]['object'] if kind in ('nodes', 'amounts') else table['object']
-    root = candidate_root(candidate, document['target'], document['direction'])
-    if root is None:
-        return fetch(reference, remote=remote)
-    path = root / f'{table["table_id"]}-{kind}.parquet'
-    verify(path, reference)
-    return path
 
 
 UNIT_YEN = {'円': 1, '千円': 1000}
@@ -121,33 +91,13 @@ def document_key(spec: dict) -> tuple:
     return spec['jurisdiction'], spec['fiscal_year'], spec['document_kind'], spec['direction']
 
 
-def load_document(documents: dict, spec: dict, candidate: Path | None, *, receipts: dict[str, dict],
-                  skipped: list[str] | None = None, left_tables: set | None = None) -> dict:
-    target = {k: spec[k] for k in ('jurisdiction', 'fiscal_year', 'document_kind')}
+def load_document(documents: dict, spec: dict, *, remote: bool = False) -> tuple[dict, Path]:
     key = document_key(spec)
     if key not in documents:
-        root = candidate_root(candidate, target, spec['direction'])
-        path = root / 'manifest.json' if root else manifest.manifest_path(target, spec['direction'])
-        if root:
-            document = manifest.validate(json.loads(path.read_text()), check_code=False)
-        else:
-            document = storage.attach(manifest.read(path, check_code=False), receipts)
-            conversions = {conversion['id']: conversion for conversion in document['conversions']}
-            for table in document['tables']:
-                declaration = manifest.declaration(document, conversions[table['conversion_id']])
-                if table.get('declaration', declaration) != declaration:
-                    raise ValueError(f'{path}: {table["table_id"]} is stored under another declaration '
-                                     '(its ingestion:store has not succeeded since the declaration changed)')
-            stored = {table['table_id'] for table in document['tables']}
-            left_out = [table['table_id'] for conversion in document['conversions']
-                        for table in conversion['expected_tables'] if table['table_id'] not in stored]
-            if left_out and skipped is not None:
-                skipped.append(f'{path.relative_to(PIPELINE)}: {", ".join(left_out)}')
-            if left_tables is not None:
-                left_tables.update((key, ident) for ident in left_out)
-        if document['target'] != target or document['direction'] != spec['direction']:
-            raise ValueError(f'Manifest target differs: {path}')
-        documents[key] = document
+        target = {k: spec[k] for k in ('jurisdiction', 'fiscal_year', 'document_kind')}
+        document = manifest.read(manifest.manifest_path(target, spec['direction']), check_code=False)
+        document['tables'], directory = tables.load(document, remote=remote)
+        documents[key] = document, directory
     return documents[key]
 
 
@@ -181,22 +131,16 @@ def only_jurisdictions(declarations: list[dict], jurisdictions: set[str]) -> lis
     return declarations
 
 
-def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = False,
+def prepare(warehouse: Path, *, remote: bool = False,
             jurisdictions: set[str] | None = None) -> dict:
     declarations = fiscal_inputs.declarations()
     if jurisdictions:
         declarations = only_jurisdictions(declarations, jurisdictions)
     check_sources(declarations)
-    receipts = {**(storage.read_receipts() or {}), **pending_receipts()}
-    skipped: list[str] = []
-    left_tables: set[tuple] = set()
-    provided = set(candidate.rglob('manifest.json')) if candidate is not None else set()
-    if candidate is not None and not provided:
-        raise ValueError('Candidate directory contains no manifest.json')
     pdf_sources = [s for s in declarations if s['name'] == 'fiscal_pdf']
     csv_sources = [s for s in declarations if s['name'] == 'fiscal_csv']
     sources = pdf_sources[0]
-    documents, origins, tables, csv_tables, inconsistencies = {}, {}, [], [], []
+    documents, origins, pdf_tables, csv_tables, inconsistencies = {}, {}, [], [], []
     paths: dict[str, dict[str, str]] = {}
     warehouse.parent.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(warehouse)) as con:
@@ -208,10 +152,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         for declared in sources['tables']:
             spec = declared['meta']
             target = {k: spec[k] for k in ('jurisdiction', 'fiscal_year', 'document_kind')}
-            document = load_document(documents, spec, candidate, receipts=receipts, skipped=skipped,
-                                     left_tables=left_tables)
-            if (document_key(spec), spec['table_id']) in left_tables:
-                continue
+            document, directory = load_document(documents, spec, remote=remote)
             table = next((t for t in document['tables'] if t['table_id'] == spec['table_id']), None)
             if table is None or 'nodes' not in table:
                 raise ValueError(f'Missing node table: {declared["name"]}')
@@ -222,7 +163,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                 raise ValueError('Account is outside selected original scopes')
             origin_id = track_origin(origins, target, spec['direction'], original, document)
             kind = spec['kind']
-            path = input_path(document, table, kind, candidate, remote=remote)
+            path = directory / table[kind]['object']['file']
             inspect(con, path, table[kind], kind)
             prefix = declared['name'].removesuffix('_' + kind)
             paths.setdefault(prefix, {})[kind] = str(path)
@@ -232,7 +173,7 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                     inconsistencies.append((prefix, (target['jurisdiction'], target['fiscal_year'], target['document_kind'],
                                             table['account'], entry['axis'], entry.get('page'), entry.get('parent', {}).get('code'),
                                             entry.get('parent', {}).get('name')), entry.get('printed'), entry.get('children_sum')))
-                tables.append((source_key, prefix, target['jurisdiction'],
+                pdf_tables.append((source_key, prefix, target['jurisdiction'],
                                target['fiscal_year'], target['document_kind'], spec['direction'],
                                table['table_id'], table['account'], table.get('division'), origin_id,
                                json.dumps(table['notes'], ensure_ascii=False),
@@ -241,16 +182,13 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
             for declared in csv_source['tables']:
                 spec = declared['meta']
                 target = {k: spec[k] for k in ('jurisdiction', 'fiscal_year', 'document_kind')}
-                document = load_document(documents, spec, candidate, receipts=receipts, skipped=skipped,
-                                         left_tables=left_tables)
-                if (document_key(spec), spec['table_id']) in left_tables:
-                    continue
+                document, directory = load_document(documents, spec, remote=remote)
                 table = next((t for t in document['tables'] if t['table_id'] == spec['table_id']), None)
                 if table is None or 'object' not in table:
                     raise ValueError(f'Missing raw CSV table: {declared["name"]}')
                 original = original_for(document, table)
                 origin_id = track_origin(origins, target, spec['direction'], original, document)
-                path = input_path(document, table, 'csv', candidate, remote=remote)
+                path = directory / table['object']['file']
                 inspect(con, path, table, 'csv', spec['amount_column'])
                 columns = {row[0] for row in con.execute('describe select * from read_parquet(?)', [str(path)]).fetchall()}
                 account_column = next((c for c in ('01会計', '会計名称') if c in columns), None)
@@ -268,10 +206,10 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
                                    table['table_id'], origin_id, table['row_count'],
                                    spec['amount_column'], spec['amount_unit'], str(path),
                                    'numbered' if account_column == '01会計' else 'named'))
-        tables = [(*row, paths[row[1]]['nodes'], paths[row[1]]['amounts']) for row in tables]
+        pdf_tables = [(*row, paths[row[1]]['nodes'], paths[row[1]]['amounts']) for row in pdf_tables]
         con.execute('create or replace table ingestion.tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, account_name varchar, division varchar, origin_id varchar, notes varchar, nodes_row_count bigint, amounts_row_count bigint, nodes_path varchar, amounts_path varchar)')
-        if tables:
-            con.executemany('insert into ingestion.tables values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', tables)
+        if pdf_tables:
+            con.executemany('insert into ingestion.tables values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', pdf_tables)
         con.execute('create or replace table ingestion.csv_tables (source_table_key varchar, relation_prefix varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, direction varchar, table_id varchar, origin_id varchar, row_count bigint, amount_column varchar, amount_unit varchar, path varchar, layout varchar)')
         if csv_tables:
             con.executemany('insert into ingestion.csv_tables values (?,?,?,?,?,?,?,?,?,?,?,?,?)', csv_tables)
@@ -290,16 +228,11 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         con.executemany('insert into ingestion.jurisdiction values (?,?,?,?,?,?)', registry)
         project_tables = project.load(remote=remote, jurisdictions=jurisdictions or None)
         project.write(con, project_tables)
-        used = {root / 'manifest.json' for document in documents.values()
-                if (root := candidate_root(candidate, document['target'], document['direction'])) is not None}
-        if provided - used:
-            raise ValueError(f'Unused candidate manifests: {sorted(str(p) for p in provided - used)}')
         con.commit()
-    return {'warehouse': str(warehouse), 'tables': len(tables), 'csv_tables': len(csv_tables),
-            'not_stored': skipped,
+    return {'warehouse': str(warehouse), 'tables': len(pdf_tables), 'csv_tables': len(csv_tables),
             'origins': len(origins), 'jurisdictions': len(registry),
             'evaluation_sheets': len(project_tables['project_evaluation_sheet']),
-            'nodes': sum(t[11] for t in tables), 'amounts': sum(t[12] for t in tables)}
+            'nodes': sum(t[11] for t in pdf_tables), 'amounts': sum(t[12] for t in pdf_tables)}
 
 
 def print_stored_failures(warehouse: Path, limit: int = 100) -> None:
@@ -319,18 +252,14 @@ def print_stored_failures(warehouse: Path, limit: int = 100) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--candidate-dir', type=Path,
-                        help='Overlay candidates at jurisdiction/year/document-slot/direction/manifest.json '
-                             '(legacy jurisdiction/manifest.json also supported); other targets use cached saved objects')
-    parser.add_argument('--remote', action='store_true', help='Restore missing saved objects with cf (read only)')
+    parser.add_argument('--remote', action='store_true', help='Restore missing converted tables from R2 (read only)')
     parser.add_argument('--build', action='store_true', help='Build and test the fiscal (expenditure and revenue) marts after preparation')
     parser.add_argument('--jurisdiction', action='append', metavar='CODE',
                         help='Load only these jurisdictions\' fiscal tables (repeatable), for serving:sync --jurisdiction')
     args = parser.parse_args()
     profile = yaml.safe_load((DBT / 'profiles.yml').read_text())['fudoki']['outputs']['dev']
     warehouse = (DBT / profile['path']).resolve()
-    candidate = args.candidate_dir.resolve() if args.candidate_dir else None
-    result = prepare(warehouse, candidate, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
+    result = prepare(warehouse, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
     if args.build:
         built = subprocess.run(['dbt', 'build', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
                                 '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',

@@ -23,7 +23,7 @@ EXAMPLES = 20
 CELL = 120
 KINDS = ('金額', '名前', 'その他', '増える', '消える')
 DOCUMENT_KINDS = {'settlement': '決算', 'initial': '当初予算'}
-NOTE = '<sub>比べた相手は、main の最後に成功した同期の写し。共通の変換コードだけの変更で変わる表は、夜の refresh-check が作り直すまでここに出ない</sub>'
+NOTE = '<sub>比べた相手は、main の最後に成功した同期の写し</sub>'
 FIELDS = ('direction', 'line', 'id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'code', 'name',
           'amount_yen', 'department')
 PLACE = ('origin_id', 'source_page', 'source_x0', 'source_y0', 'source_line')

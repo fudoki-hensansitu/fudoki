@@ -9,7 +9,7 @@ import unittest
 import numpy as np
 from unittest.mock import patch
 
-from ingestion.fiscal import manifest, run, storage
+from ingestion.fiscal import convert, manifest, run, storage
 from ingestion.fiscal import manifest_test
 from ingestion.lib import scan_ocr
 
@@ -247,7 +247,7 @@ class OcrManifestTest(manifest_test.ManifestFixture):
 
     def test_unpinned_input_stops_conversion_and_pinned_input_reaches_the_converter(self):
         with self.assertRaisesRegex(ValueError, 'not pinned'):
-            run.convert(self.path, self.files, self.root / 'unpinned')
+            convert.convert(self.path, self.files, self.root / 'unpinned')
         with self.acquire('first'):
             run.acquire_ocr(self.path, self.files)
         code = self.code / 'fiscal/layouts/csv/convert.py'
@@ -255,19 +255,16 @@ class OcrManifestTest(manifest_test.ManifestFixture):
         code.write_text(code.read_text().replace(signature, signature + (
             "\n    (destination / (options['table_id'] + '.ocr')).write_text("
             "repr([(o['id'], str(o['path'])) for item in inputs for o in item['ocr']]))"), 1))
-        with patch('ingestion.fiscal.run.keep'), patch('ingestion.fiscal.run.save_ocr') as save_ocr:
-            result = run.convert(self.path, self.files, self.root / 'saved', remote=True, record=True)
+        convert.convert(self.path, self.files, self.root / 'saved')
         cached = str(self.objects / manifest.ocr_key(self.document, 'one-pages'))
         self.assertEqual((self.root / 'saved/one.ocr').read_text(), repr([('one-pages', cached)]))
         self.assertEqual((self.root / 'saved/two.ocr').read_text(), '[]')
-        save_ocr.assert_not_called()
-        saved = json.loads(Path(result['candidate']).read_text())
-        manifest.require_current(saved)
-        self.store(saved)
+        before = manifest.fingerprints(manifest.read(self.path))
         with self.acquire('second'):
             run.acquire_ocr(self.path, self.files)
-        with self.assertRaisesRegex(ValueError, 'Stale saved table: one'):
-            manifest.require_current(storage.attach(manifest.read(self.path)))
+        after = manifest.fingerprints(manifest.read(self.path))
+        self.assertNotEqual(before['one'], after['one'])
+        self.assertEqual(before['two'], after['two'])
 
     def test_cleanup_keeps_declared_observations_and_removes_stale_ones(self):
         prefix = manifest.ocr_key(self.document, 'x').rsplit('/', 1)[0] + '/'
@@ -285,8 +282,7 @@ class OcrManifestTest(manifest_test.ManifestFixture):
             keys.discard(command[4])
             deleted.append(command[4])
         document = deepcopy(self.document)
-        with patch.object(manifest, 'require_current'), patch.object(manifest, 'read', return_value=document), \
-                patch.object(storage, 'read_receipts', return_value={}), \
+        with patch.object(manifest, 'read', return_value=document), \
                 patch.object(storage.subprocess, 'check_output', side_effect=listing), \
                 patch.object(storage.subprocess, 'run', side_effect=delete):
             self.assertEqual(storage.cleanup(document), 2)

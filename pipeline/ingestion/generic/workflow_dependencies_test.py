@@ -49,6 +49,6 @@ class WorkflowDependencyTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text)
             with patch.object(manifest, 'INGESTION', root):
-                before = manifest.fingerprint(document, conversion)
+                before = manifest.fingerprints(document, [conversion])[conversion['id']]
                 (root / 'fixture/__init__.py').write_text('VALUE = 2\n')
-                self.assertNotEqual(before, manifest.fingerprint(document, conversion))
+                self.assertNotEqual(before, manifest.fingerprints(document, [conversion])[conversion['id']])

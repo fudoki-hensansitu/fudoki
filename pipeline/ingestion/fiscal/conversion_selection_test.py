@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from ingestion.fiscal import manifest, run
+from ingestion.fiscal import convert, manifest
 from ingestion.lib.node_tables import read_rows, NodeTables
 from ingestion.lib.coverage_checks import check_digit_coverage
 
@@ -55,10 +55,10 @@ class ConversionSelectionTests(unittest.TestCase):
                  patch.object(manifest, 'code_path', return_value=converter), \
                  patch.object(manifest, 'fingerprints', return_value={c['id']:'a'*64 for c in conversions}), \
                  patch.object(manifest, 'validate', side_effect=lambda d:validate(d,check_code=False)):
-                run.convert(root/'manifest.json', {sha:str(original)}, root/'candidate')
+                convert.convert(root/'manifest.json', {sha:str(original)}, root/'candidate')
                 conversions[0]['expected_tables'] = [{'table_id':'missing'}]
                 with self.assertRaisesRegex(ValueError, 'all its declared tables'):
-                    run.convert(root/'manifest.json', {sha:str(original)}, root/'missing-candidate')
+                    convert.convert(root/'manifest.json', {sha:str(original)}, root/'missing-candidate')
             candidate = json.loads((root/'candidate/manifest.json').read_text())
             self.assertEqual({t['table_id'] for t in candidate['tables']}, {'notes','details','foreign'})
             nodes = read_rows(root/'candidate/notes-nodes.parquet')
@@ -73,13 +73,13 @@ class ConversionSelectionTests(unittest.TestCase):
             {'inputs': [{'sha256': origin}], 'expected_tables': [{'table_id': ident}]}
             for ident, origin in [('details', 'original-a'), ('notes', 'original-a'),
                                   ('other', 'original-b')]]}
-        peers = run.coverage_peers(document, {'details': NodeTables([], []),
+        peers = convert.coverage_peers(document, {'details': NodeTables([], []),
                                             'notes': table('10'), 'other': table('20')})
         words = [(1, (10., 10., 30., 19.), '10')]
         self.assertTrue(check_digit_coverage(words, peers['details'])['passed'])
         self.assertEqual([a['amount_text'] for a in peers['details'].amounts], ['10'])
         self.assertEqual([a['amount_text'] for a in peers['other'].amounts], ['20'])
-        peers = run.coverage_peers(document, {'details': NodeTables([], []), 'other': table('20')})
+        peers = convert.coverage_peers(document, {'details': NodeTables([], []), 'other': table('20')})
         result = check_digit_coverage(words, peers['details'],
                                      amount_columns=[{'header': '金額', 'x_range': [10, 30]}])
         self.assertFalse(result['passed'])

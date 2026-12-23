@@ -48,20 +48,10 @@ def manifest_path(target: dict, direction: str, root: Path | None = None) -> Pat
     return root / target['jurisdiction'] / str(target['fiscal_year']) / document_slot(target) / f'{direction}.json'
 
 
-def object_key(document: dict, table_id: str, kind: str | None = None, sha256: str | None = None) -> str:
+def object_key(document: dict, table_id: str) -> str:
     target = document['target']
     return (f'fiscal/ingestion/{target["jurisdiction"]}/{target["fiscal_year"]}/'
-            f'{document_slot(target)}/{document["direction"]}/{table_id}{'-' + kind if kind else ''}'
-            f'{'-' + sha256[:16] if sha256 else ''}.parquet')
-
-
-def table_kinds(conversion: dict) -> tuple[str | None, ...]:
-    return (None,) if conversion['converter'] == CSV_CONVERTER else ('nodes', 'amounts')
-
-
-def declaration(document: dict, conversion: dict) -> str:
-    material = {'target': document['target'], 'direction': document['direction'], 'conversion': conversion}
-    return hashlib.sha256(canonical(material)).hexdigest()
+            f'{document_slot(target)}/{document["direction"]}/{table_id}.parquet')
 
 
 def ocr_key(document: dict, ocr_id: str, suffix: str = '.json.gz') -> str:
@@ -324,10 +314,6 @@ def validate_tables(document: dict, tables: list[dict], *, complete: bool = True
         seen.add(ident)
         if any('sha256' not in item for item in conversions[table['conversion_id']].get('ocr_inputs', [])):
             raise ValueError('Saved table needs every OCR input of its conversion pinned')
-        for kind, reference in table_references(table).items():
-            if reference['object']['key'] not in (object_key(document, ident, kind),
-                                                  object_key(document, ident, kind, reference['object']['sha256'])):
-                raise ValueError('Saved table key differs from its target/direction/table ID')
         if 'nodes' in table:
             origins = resolved_inputs(document, conversions[table['conversion_id']])
             if not all(item['format'] == 'pdf' for item in origins):
@@ -343,7 +329,7 @@ def validate_tables(document: dict, tables: list[dict], *, complete: bool = True
 def read(path: Path, *, check_code: bool = True) -> dict:
     document = json.loads(path.read_text())
     if 'tables' in document:
-        raise ValueError(f'A saved manifest holds no tables; they are in the receipts list in R2: {path}')
+        raise ValueError(f'A saved manifest holds no tables; they are stored in R2 under the key of its inputs: {path}')
     return validate(document, path=path, check_code=check_code)
 
 
@@ -440,23 +426,6 @@ def fingerprints(document: dict, conversions: list[dict] | None = None) -> dict[
                 INGESTION.parent / 'shared/fiscal_annotation_map.csv')
         result[conversion['id']] = hashlib.sha256(canonical(material)).hexdigest()
     return result
-
-
-def fingerprint(document: dict, conversion: dict) -> str:
-    return fingerprints(document, [conversion])[conversion['id']]
-
-
-def stale_tables(document: dict) -> list[str]:
-    values = fingerprints(document)
-    return [table['table_id'] for table in document['tables']
-            if table['input_fingerprint'] != values[table['conversion_id']]]
-
-
-def require_current(document: dict) -> None:
-    if not document['tables']:
-        raise ValueError('Manifest has no complete saved table set')
-    if stale := stale_tables(document):
-        raise ValueError(f'Stale saved table: {stale[0]}')
 
 
 def write(path: Path, document: dict) -> None:

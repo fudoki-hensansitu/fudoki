@@ -16,9 +16,9 @@ class NodeManifestTests(unittest.TestCase):
              'direction':'expenditure','conversions':[{'id':'one','converter':'fiscal/layouts/csv/convert.py',
               'inputs':[{'sha256':'a'*64}],'options':{},'expected_tables':[{'table_id':'one'}]}],
              'tables':[]}
-        table={'table_id':'one','conversion_id':'one','input_fingerprint':'b'*64}
+        table={'table_id':'one','conversion_id':'one'}
         for kind in ('nodes','amounts') if paired else (None,):
-            receipt={'object':{'key':manifest.object_key(doc,'one',kind),'sha256':'c'*64,'bytes':1},'row_count':1}
+            receipt={'object':{'file':f'one-{kind or "csv"}.parquet','sha256':'c'*64,'bytes':1},'row_count':1}
             if kind is None:table.update(receipt)
             else:table[kind]=receipt
         if paired:table.update(account='一般会計',notes=[],unread_amount_count=0,unresolved_parent_count=0)
@@ -39,8 +39,7 @@ class NodeManifestTests(unittest.TestCase):
 
     def test_pair_is_complete_owned_and_cannot_mix_with_legacy_receipt(self):
         for mutate in (lambda t:t.pop('amounts'),lambda t:t.update(object=t['nodes']['object']),
-                       lambda t:t.update(unread_amount_count=-1),lambda t:t.pop('account'),
-                       lambda t:t['nodes']['object'].update(key=t['amounts']['object']['key'])):
+                       lambda t:t.update(unread_amount_count=-1),lambda t:t.pop('account')):
             doc=deepcopy(self.document());mutate(doc['tables'][0])
             with patch.object(manifest,'resolved_inputs',return_value=[{'format':'pdf','scope':[{'account':'一般会計'}]}]):
                 with self.assertRaises((ValueError,jsonschema.ValidationError)):check(doc,check_code=False)
