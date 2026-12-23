@@ -1,0 +1,81 @@
+{
+  "conversions": [
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "general-expenditure"
+        }
+      ],
+      "id": "general-settlement",
+      "inputs": [
+        {
+          "sha256": "4ec7696e43a9fd3829e0a5a9d0152fe3aaac86300bf061398c35018b9e62ba48"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {},
+            "subject": {
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "年度区分": {
+                  "heading": "款"
+                },
+                "対前年度増減額CA-B": {
+                  "heading": "比較"
+                },
+                "増減率C/B": {
+                  "kind": "ignore"
+                },
+                "令和5年度A": {
+                  "heading": "決算額"
+                },
+                "令和4年度B": {
+                  "heading": "前年度決算額"
+                }
+              },
+              "header": {
+                "frame_headings": {
+                  "levels": [
+                    [
+                      "《歳出》"
+                    ],
+                    [
+                      "《支出済額》"
+                    ]
+                  ],
+                  "keep": [
+                    "《歳出》",
+                    "《支出済額》"
+                  ]
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true
+          }
+        }
+      }
+    }
+  ],
+  "direction": "expenditure",
+  "schema_version": 2,
+  "target": {
+    "document_kind": "settlement",
+    "fiscal_year": 2023,
+    "jurisdiction": "092037"
+  }
+}
