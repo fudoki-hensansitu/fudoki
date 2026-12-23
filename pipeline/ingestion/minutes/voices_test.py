@@ -42,6 +42,9 @@ class MemberTest(unittest.TestCase):
         self.assertEqual(assign(SUGINAMI.speakers, [('committee', meeting.head_roles, speeches)], []), [])
         return [(s.speaker_label, s.speaker_kind, s.member_name, s.body) for s in speeches]
 
+    def test_member_of_the_steering_committee_board_stays_a_member(self):
+        self.assertEqual([s[:2] for s in self.parse('◎山本　理事　即日実施ということ')], [('山本理事', 'member')])
+
     def test_role_after_name_is_not_in_the_body(self):
         self.assertEqual(self.parse('○矢口やすゆき　委員長　　これより開会します。', '◆ひわき岳　委員　　委員長、', '○山本ひろ子　副委員長'), [
             ('矢口やすゆき委員長', 'chair', '矢口やすゆき', 'これより開会します。\n本文です。'),

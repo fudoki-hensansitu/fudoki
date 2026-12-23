@@ -150,6 +150,11 @@ class MembersCompleteTest(unittest.TestCase):
         self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
         self.assertEqual(self.stored_text(), [('委員', '本文')])
 
+    def test_downloaded_page_equals_its_copy(self):
+        source = Source({}, {})
+        with mock.patch.object(source, 'download', lambda _: '印字\r\n本文'):
+            self.assertEqual(ingest.fetch(source, 'a', True), ingest.fetch(source, 'a', False))
+
     def test_misprint_is_not_a_member(self):
         self.misprints = {'松嶋裕一郎': '松嶋祐一郎'}
         self.store('a', '松嶋裕一郎')

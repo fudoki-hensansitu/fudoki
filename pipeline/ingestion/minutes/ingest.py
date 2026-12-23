@@ -52,7 +52,7 @@ def fetch(source, local_id: str, force: bool) -> str:
     page = source.download(local_id)
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(page, encoding='utf-8')
-    return page
+    return file.read_text(encoding='utf-8')
 
 
 def parse_all(source, pages: list[tuple[str, str, bool]], members: set[str]) -> tuple[list[Parsed], list[str]]:
