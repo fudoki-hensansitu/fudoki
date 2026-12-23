@@ -24,7 +24,8 @@
     "serving:reid": "uv run python -m serving.reid_d1",
     "publish": "uv run python -m serving.publish",
     "minutes:ingest": "uv run python -m ingestion.minutes.ingest",
-    "minutes:members": "uv run python -m ingestion.minutes.members"
+    "minutes:members": "uv run python -m ingestion.minutes.members",
+    "minutes:reid": "uv run python -m ingestion.minutes.reid"
   },
   "dependencies": {
     "@fudoki/fiscal": "workspace:*",

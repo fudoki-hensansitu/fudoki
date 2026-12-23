@@ -28,7 +28,7 @@ const SEGMENTS: Partial<Record<ResourceKind, { one: z.ZodType; any: z.ZodType }>
   evaluation: uuid('事業評価'),
   evaluation_sheet: uuid('評価シート'),
   project: uuid('事業'),
-  assembly_meeting: text('会議の段（会議録のシステムが会議に付けた ID）'),
+  assembly_meeting: text('会議の段（自治体コードと会議録から決まる UUID）'),
   assembly_member: text('議員の段（自治体コードとフルネームから決まる UUID）'),
 }
 

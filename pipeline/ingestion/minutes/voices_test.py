@@ -1,19 +1,25 @@
 import unittest
+import urllib.parse
+from unittest import mock
 
+from ingestion.minutes import voices
 from ingestion.minutes.readers import reader
 from ingestion.minutes.speakers import assign
 
 SUGINAMI = reader('131156')
+TITLE = '令和　７年１２月１２日保健福祉委員会－12月12日-01号'
+LOCAL_ID = '令和7年12月12日保健福祉委員会12月12日01号'
 
 
 def page(*labels: str) -> str:
     anchors = ''.join(f'<A NAME="HUID{i}"></A>{label}<br>本文です。<br>' for i, label in enumerate(labels, 1))
-    return f'<TITLE>令和　７年１２月１２日保健福祉委員会－12月12日-01号</TITLE>\n{anchors}'
+    return f'<TITLE>{TITLE}</TITLE>\n{anchors}'
 
 
 class LabelTest(unittest.TestCase):
     def split(self, *labels: str) -> list[tuple[str, str]]:
-        meeting, speeches = SUGINAMI.parse('1', page(*labels), {})
+        with mock.patch.object(SUGINAMI, '_listed', {LOCAL_ID: ('1', TITLE)}):
+            meeting, speeches = SUGINAMI.parse(LOCAL_ID, page(*labels), {})
         self.assertEqual([s.speaker_kind for s in speeches], ['official'] * len(labels))
         self.assertEqual(assign(SUGINAMI.speakers, [('committee', meeting.head_roles, speeches)], []), [])
         return [(s.speaker_role, s.speaker_name) for s in speeches]
@@ -25,6 +31,30 @@ class LabelTest(unittest.TestCase):
 
     def test_role_only(self):
         self.assertEqual(self.split('◎都市整備部長　　では、'), [('都市整備部長', None)])
+
+
+class NumberTest(unittest.TestCase):
+    def listed(self, *titles: str):
+        source = reader('131156')
+        links = ''.join(f"winopen('voiweb.exe?ACT=200&TITL_SUBT={urllib.parse.quote(t, encoding='cp932')}&HUID=0&FINO={n}&KGNO=0')"
+                        for n, t in enumerate(titles, 100))
+        with mock.patch.object(voices, 'http', lambda *_, **__: f'{len(titles)}件の日程がヒット{links}'):
+            return source, source.list_ids(voices.current_reiwa())
+
+    def test_meeting_keeps_its_id_when_an_earlier_one_is_inserted(self):
+        inserted = '令和　７年決算特別委員会－09月17日-01号'
+        before, first = self.listed(TITLE)
+        after, second = self.listed('令和　７年決算特別委員会-目次', inserted, TITLE)
+        self.assertEqual(first, [LOCAL_ID])
+        self.assertCountEqual(second, ['令和7年決算特別委員会09月17日01号', LOCAL_ID])
+        self.assertTrue(before.url(LOCAL_ID).endswith('&FINO=100'))
+        self.assertTrue(after.url(LOCAL_ID).endswith('&FINO=102'))
+        self.assertEqual(before.parse(LOCAL_ID, page('○委員長'), set())[0].meeting_id, after.parse(LOCAL_ID, page('○委員長'), set())[0].meeting_id)
+
+    def test_another_meeting_is_refused(self):
+        source, _ = self.listed('令和　７年決算特別委員会－09月17日-01号')
+        with self.assertRaises(ValueError):
+            source.parse('令和7年決算特別委員会09月17日01号', page('○委員長'), set())
 
 
 if __name__ == '__main__':

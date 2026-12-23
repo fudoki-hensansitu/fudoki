@@ -17,7 +17,8 @@ const insert = (table: string, row: Record<string, string | number | null>) => {
 const C = '131024'
 const AOKI_ID = '7f105b4b-95a3-53f4-a208-13d9b1094e65'
 const AOKI = `jurisdictions/${C}/assemblyMembers/${AOKI_ID}`
-const MEETING = (id: string, j = C) => `jurisdictions/${j}/assemblyMeetings/${id}`
+const IDS = { a: '3124f5f1-804c-5659-86bd-df2323525d0c', b: '5bd1c3a2-6a1e-5f0b-9c57-1f2e3d4c5b6a', c: '9e0f1a2b-3c4d-5e6f-8a7b-8c9d0e1f2a3b', x: 'c0d1e2f3-a4b5-5c6d-9e8f-7a6b5c4d3e2f', none: 'ffffffff-ffff-5fff-8fff-ffffffffffff' }
+const MEETING = (id: keyof typeof IDS, j = C) => `jurisdictions/${j}/assemblyMeetings/${IDS[id]}`
 const last = (name: string) => name.slice(name.lastIndexOf('/') + 1)
 const speeches = async (path: string) => ListAssemblySpeechesOutput.parse(await (await get(path)).json())
 
@@ -28,10 +29,10 @@ beforeEach(() => {
   insertJurisdiction(main.sqlite, { jurisdiction_code: '131016', name: '千代田区' })
   ;({ db: assembly, sqlite } = testAssemblyDb())
   for (const [id, heldOn, kind] of [['a', '2025-06-10', 'plenary'], ['b', '2025-10-01', 'settlement'], ['c', '2026-03-05', 'budget']] as const)
-    insert('assembly_meeting', { meeting_id: `${C}:${id}`, jurisdiction_code: C, title: `会議 ${id}`, kind, body_name: '本会議', held_on: heldOn, source_url: `https://example.test/${id}`, agenda: '', content_hash: 'h' })
-  insert('assembly_meeting', { meeting_id: '131016:x', jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })
+    insert('assembly_meeting', { meeting_id: IDS[id], jurisdiction_code: C, title: `会議 ${id}`, kind, body_name: '本会議', held_on: heldOn, source_url: `https://example.test/${id}`, agenda: '', content_hash: 'h' })
+  insert('assembly_meeting', { meeting_id: IDS.x, jurisdiction_code: '131016', title: '別の区', kind: 'plenary', body_name: '本会議', held_on: '2026-01-01', source_url: 'https://example.test/x', agenda: '', content_hash: 'h' })
   for (let seq = 1; seq <= 5; seq++)
-    insert('assembly_speech', { meeting_id: `${C}:a`, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', speaker_role: seq % 2 ? null : '区長', speaker_name: seq % 2 ? null : '山本泰人', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
+    insert('assembly_speech', { meeting_id: IDS.a, seq, speaker_label: seq % 2 ? '六番（青木一郎議員）' : '区長（山本泰人君）', speaker_kind: seq % 2 ? 'member' : 'official', speaker_role: seq % 2 ? null : '区長', speaker_name: seq % 2 ? null : '山本泰人', member_name: seq % 2 ? '青木一郎' : null, body: `発言 ${seq}` })
   insert('assembly_member', { jurisdiction_code: C, name: '青木一郎', member_id: AOKI_ID })
 })
 
@@ -62,7 +63,7 @@ test('会議の取得は会議だけを返し、問い合わせの項目は受�
   expect((await get(`/v1/${MEETING('a')}?page_size=2`)).status).toBe(400)
   expect((await get(`/v1/${MEETING('none')}`)).status).toBe(404)
   expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/not:an-id`)).status).toBe(400)
-  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/${C}:a`)).status).toBe(400)
+  expect((await get(`/v1/jurisdictions/${C}/assemblyMeetings/r08_yosan20260305`)).status).toBe(400)
   expect((await get(`/v1/${MEETING('a', '131016')}`)).status).toBe(404)
   expect((await get(`/v1/${MEETING('x', '131016')}`)).status).toBe(200)
 })
@@ -108,7 +109,7 @@ test('発言の議員は会議の自治体の議員で、ID の無い議員は�
   insert('assembly_member', { jurisdiction_code: '131016', name: '青木一郎', member_id: other })
   insert('assembly_member', { jurisdiction_code: '131016', name: '佐藤次郎', member_id: null })
   for (const [seq, name] of [[1, '青木一郎'], [2, '佐藤次郎']] as const)
-    insert('assembly_speech', { meeting_id: '131016:x', seq, speaker_label: `${name}議長`, speaker_kind: 'chair', speaker_role: null, speaker_name: null, member_name: name, body: '発言' })
+    insert('assembly_speech', { meeting_id: IDS.x, seq, speaker_label: `${name}議長`, speaker_kind: 'chair', speaker_role: null, speaker_name: null, member_name: name, body: '発言' })
   const out = await speeches(`/v1/${MEETING('x', '131016')}/speeches`)
   expect(out.speeches.map((s) => (s.speaker.kind === 'chair' ? s.speaker.member : undefined))).toEqual([`jurisdictions/131016/assemblyMembers/${other}`, null])
   const members = ListAssemblyMembersOutput.parse(await (await get('/v1/jurisdictions/131016/assemblyMembers')).json()).members

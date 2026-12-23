@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, kind_of_body, reiwa_date, sha, strip_tags
+from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, kind_of_body, meeting_id, reiwa_date, sha, strip_tags
 from ingestion.minutes.speakers import Speakers, head_roles
 
 ENCODING = 'cp932'
@@ -73,8 +73,7 @@ class Kensaku:
         body_name = re.sub(r'^令和\s*(\d+|元)年\s*', '', re.sub(r'（[^）]*）$', '', title)).strip()
         if re.match(r'^第\s*\d+\s*回\s*(定例会|臨時会)', body_name):
             body_name = '本会議'
-        meeting_id = f'{self.code}:{local_id}'
-        meeting = Meeting(meeting_id, self.code, title, kind_of_body(body_name), body_name,
+        meeting = Meeting(meeting_id(self.code, local_id), self.code, title, kind_of_body(body_name), body_name,
                           reiwa_date(held), self.url(local_id), '', sha(page))
 
         first = next((i for i, l in enumerate(lines) if l.startswith('○') and not HEADINGS.match(split_label(l)[0])), -1)
@@ -92,7 +91,7 @@ class Kensaku:
                 return
             speaker_kind, member_name = classify(label, attendance, self.speakers.surname_only)
             text = '\n'.join(l for l in body if not re.match(r'^([（〔].*[）〕]|〇.*)$', l))
-            speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
+            speeches.append(Speech(meeting.meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
 
         for line in lines[first:]:
             if line.startswith('○'):

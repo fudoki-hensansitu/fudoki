@@ -8,7 +8,7 @@ export const MEETING_TABLE = 'assembly_meeting'
 export const SPEECH_TABLE = 'assembly_speech'
 export const MEMBER_TABLE = 'assembly_member'
 
-export const MeetingName = ResourceName('assembly_meeting', '議会の会議の name。会議の段は会議録のシステムが会議に付けた ID（例: jurisdictions/131024/assemblyMeetings/r08_yosan20260305）')
+export const MeetingName = ResourceName('assembly_meeting', '議会の会議の name。会議の段は自治体コードと会議録から決まる UUID（例: jurisdictions/131024/assemblyMeetings/3124f5f1-804c-5659-86bd-df2323525d0c）')
 export const MemberName = ResourceName('assembly_member', '議員の name。議員の段は自治体コードとフルネームから決まる UUID（例: jurisdictions/131024/assemblyMembers/7f105b4b-95a3-53f4-a208-13d9b1094e65）')
 export const SpeechName = ResourceName('assembly_speech', '発言の name。会議は親の name、最後の段が会議の中の順番（1から）')
 
@@ -28,10 +28,8 @@ export const PublicMeeting = z
 export type PublicMeetingRow = z.infer<typeof PublicMeeting>
 const MEETING_COLUMNS = ['meeting_id', 'jurisdiction_code', ...Object.keys(PublicMeeting.shape).filter((c) => c !== 'name')]
 const MEETING_SELECT_LIST = MEETING_COLUMNS.map((c) => `"${c}"`).join(', ')
-const storedMeetingId = (code: string, meetingId: string) => `${code}:${meetingId}`
-const meetingIdOf = (stored: string) => stored.slice(stored.indexOf(':') + 1)
 const toMeeting = ({ meeting_id, jurisdiction_code, ...r }: Record<string, unknown>): PublicMeetingRow =>
-  ({ name: nameOf('assembly_meeting', String(jurisdiction_code), meetingIdOf(String(meeting_id))), ...r }) as unknown as PublicMeetingRow
+  ({ name: nameOf('assembly_meeting', String(jurisdiction_code), String(meeting_id)), ...r }) as unknown as PublicMeetingRow
 
 export const SpeechRow = z.strictObject(
   described(SPEECH_TABLE, {
@@ -143,8 +141,8 @@ export async function listMeetingRows(ctx: Ctx, f: MeetingFilter): Promise<{ mee
 
 export async function getMeetingRow(ctx: Ctx, code: string, meetingId: string): Promise<PublicMeetingRow | null> {
   const r = await ctx.assembly
-    .prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE "meeting_id" = ?`)
-    .bind(storedMeetingId(code, meetingId))
+    .prepare(`SELECT ${MEETING_SELECT_LIST} FROM ${MEETING_TABLE} WHERE "meeting_id" = ? AND "jurisdiction_code" = ?`)
+    .bind(meetingId, code)
     .first<Record<string, unknown>>()
   return r ? toMeeting(r) : null
 }
@@ -155,7 +153,7 @@ export async function readSpeechPage(ctx: Ctx, code: string, meetingId: string, 
       `SELECT ${SPEECH_SELECT_LIST} FROM ${SPEECH_TABLE} s LEFT JOIN ${MEMBER_TABLE} m ON m."jurisdiction_code" = ? AND m."name" = s."member_name"` +
         ` WHERE s."meeting_id" = ? AND s."seq" >= ? ORDER BY s."seq" LIMIT ?`
     )
-    .bind(code, storedMeetingId(code, meetingId), fromSeq, limit)
+    .bind(code, meetingId, fromSeq, limit)
     .all<SpeechRead>()
   return r.results.map((row) => speechOf(code, meetingId, row))
 }

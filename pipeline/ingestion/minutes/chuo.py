@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, reiwa_date, sha, strip_tags
+from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, meeting_id, reiwa_date, sha, strip_tags
 from ingestion.minutes.speakers import Speakers, head_roles
 
 
@@ -83,8 +83,7 @@ class Chuo:
         agenda = '' if agenda_start == -1 else '\n'.join(l for l in head[agenda_start + 1:] if not re.match(r'^（.*）$', l))
         attendees = [m.group(1) + m.group(2) for line in head
                      if (m := re.match(r'^(?:委員長|副委員長|委員|議長|副議長)[\s　]+(\S+)[\s　]+(\S+)$', line))]
-        meeting_id = f'{self.code}:{local_id}'
-        meeting = Meeting(meeting_id, self.code, title, kind, body_name, self.held_on(title, path), self.url(local_id), agenda, sha(page),
+        meeting = Meeting(meeting_id(self.code, local_id), self.code, title, kind, body_name, self.held_on(title, path), self.url(local_id), agenda, sha(page),
                           head_roles(head))
 
         speeches: list[Speech] = []
@@ -98,7 +97,7 @@ class Chuo:
                     return
                 text = '\n'.join(l for l in body if not re.match(r'^（.+）$', l))
                 speaker_kind, member_name = classify(label, members, attendees)
-                speeches.append(Speech(meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
+                speeches.append(Speech(meeting.meeting_id, len(speeches) + 1, label, speaker_kind, member_name, text, printed))
 
             for line in lines[first:]:
                 if line.startswith('○'):

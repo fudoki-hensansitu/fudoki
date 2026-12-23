@@ -20,6 +20,7 @@ USER_AGENT = 'fudoki-assembly-ingest'
 RETRIES = 4
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 MEMBER_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://fudoki.dev/assemblyMembers')
+MEETING_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://fudoki.dev/assemblyMeetings')
 
 
 class Unreadable(Exception):
@@ -57,9 +58,16 @@ class Speech:
     COLUMNS = ('meeting_id', 'seq', 'speaker_label', 'speaker_kind', 'member_name', 'body', 'speaker_role', 'speaker_name')
 
 
+@dataclass(frozen=True)
+class Stored:
+    held_on: str
+    source_url: str
+    content_hash: str
+
+
 @dataclass
 class State:
-    meetings: dict[str, str] = field(default_factory=dict)
+    meetings: dict[str, Stored] = field(default_factory=dict)
     members: set[str] = field(default_factory=set)
     roles: set[str] = field(default_factory=set)
     unlisted: list[tuple[str, str]] = field(default_factory=list)
@@ -67,6 +75,10 @@ class State:
 
 def member_id(code: str, name: str) -> str:
     return str(uuid.uuid5(MEMBER_NAMESPACE, f'{code}:{name}'))
+
+
+def meeting_id(code: str, local_id: str) -> str:
+    return str(uuid.uuid5(MEETING_NAMESPACE, f'{code}:{local_id}'))
 
 
 def sha(text: str) -> str:

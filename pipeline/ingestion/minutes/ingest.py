@@ -8,6 +8,10 @@
 
 - 取る議会と見始める年は `source_selection/<自治体コード>.json` の `minutes_selection`（selected のときだけ流せる、`since` の年から今年まで）。
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
+- 会議の ID は、自治体コードと台帳の local_id から決まる UUIDv5（common.py の meeting_id）。local_id は、日付と会議体の入るサイトの番号（中央区の r08_yosan20260305 など）。
+  VOICES の番号は日付順の通し番号で、会議が後から載るとずれるので、local_id には会議録の題を使い、番号は取りに行く URL にだけ使う。
+- サイトの URL が D1 と変わった会議は、source_url と台帳の url だけを書き直す。
+- 取り直した会議録の開催日が D1 と違えば、別の会議かもしれないので何も書かずに止まる。
 - 本番の D1 に書いた会議は、会議録の URL（kensakusystem のセッションの Code= は外す）と content_hash を台帳 `source_selection/minutes/<自治体コード>.jsonl` に足す・書き換える。台帳の変更は PR にして残す。--reparse は台帳を触らない。
 - 取った HTML は `pipeline/.cache/assembly/<自治体コード>/raw/` に置き、取り直すとき以外はサイトへ行かない。
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
@@ -27,11 +31,11 @@ from collections import Counter
 from pathlib import Path
 
 from ingestion.minutes import ledger
-from ingestion.minutes.common import Meeting, Speech, State, Unreadable, reiwa
+from ingestion.minutes.common import Meeting, Speech, State, Unreadable, meeting_id, reiwa
 from ingestion.minutes.readers import CODES, reader
 from ingestion.minutes.speakers import assign
 from serving.minutes_d1 import (LOCAL_DATABASE_ID, check_tables, meeting_statements, member_statement, read_speakers,
-                                read_state, speaker_statement, write)
+                                read_state, speaker_statement, url_statement, write)
 from serving.sync_d1 import D1, LOCAL_PERSIST_TO
 
 PIPELINE = Path(__file__).resolve().parents[2]
@@ -92,8 +96,9 @@ def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
         return True
     counts = Counter(s.speaker_label for s in unmatched)
     first: dict[str, str] = {}
+    local_ids = {m.meeting_id: local_id for local_id, m, _, _ in parsed}
     for s in unmatched:
-        first.setdefault(s.speaker_label, s.meeting_id)
+        first.setdefault(s.speaker_label, local_ids[s.meeting_id])
     print(f'宣言したルール（本会議 {source.speakers.plenary}・委員会 {source.speakers.committee}）に当たらない区側の印字が'
           f' {len(counts)} 種ある。何も書かない。印字の形が違えば jurisdictions/{source.code}.json の speakers にルールを足し、'
           '役職が一覧に無いだけなら speakers.roles にその役職を足す', file=sys.stderr)
@@ -114,10 +119,23 @@ def show_roles(parsed: list[Parsed]) -> None:
         print(f'  {role}  {n} 件  例: {example[role]}')
 
 
-def reparse(d1: D1, source, state: State, dry_run: bool) -> int:
+def moved_urls(source, state: State, listed: list[str]) -> dict[str, str]:
+    urls = {i: source.url(i) for i in listed if i in state.meetings}
+    return {i: url for i, url in urls.items() if ledger.row_url(url) != ledger.row_url(state.meetings[i].source_url)}
+
+
+def redated(state: State, parsed: list[Parsed]) -> list[str]:
+    return [i for i, m, _, _ in parsed if i in state.meetings and state.meetings[i].held_on != m.held_on]
+
+
+def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool) -> int:
     pages: list[tuple[str, str, bool]] = []
     gone: list[str] = []
     for i in sorted(state.meetings):
+        if i not in known:
+            gone.append(i)
+            print(f'  飛ばす: {i}: 台帳にもサイトの一覧にも無い。D1 の会議は残す', flush=True)
+            continue
         try:
             pages.append((i, fetch(source, i, False), False))
         except Unreadable as error:
@@ -131,11 +149,12 @@ def reparse(d1: D1, source, state: State, dry_run: bool) -> int:
     statements: list[str] = []
     differ: list[str] = []
     written: list[Parsed] = []
+    other_day = set(redated(state, parsed))
     renamed: Counter[tuple[str | None, str | None]] = Counter()
     for item in parsed:
         local_id, meeting, speeches, _ = item
         rows = current.get(meeting.meeting_id, [])
-        if [(s.speaker_label, s.speaker_kind) for s in speeches] != [r[:2] for r in rows]:
+        if local_id in other_day or [(s.speaker_label, s.speaker_kind) for s in speeches] != [r[:2] for r in rows]:
             differ.append(local_id)
             continue
         written.append(item)
@@ -146,7 +165,7 @@ def reparse(d1: D1, source, state: State, dry_run: bool) -> int:
                     renamed[(r[4], s.member_name)] += 1
     print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}、サイトの一覧に無く写しも無い会議 {len(gone)}）。'
           f'書き換える発言 {len(statements)}（うち議員の名前が変わる発言 {sum(renamed.values())}）。'
-          f'印字・区分・発言の数が D1 と違うので書かない会議 {len(differ)}', flush=True)
+          f'開催日・印字・区分・発言の数が D1 と違うので書かない会議 {len(differ)}', flush=True)
     for local_id in differ[:20]:
         print(f'  ≠ {local_id}（--refetch {local_id} で入れ替える）')
     added = new_members(state, members, written)
@@ -187,31 +206,40 @@ def main() -> int:
     target_name = 'ローカルの D1' if args.local else '本番の D1'
 
     check_tables(d1)
-    state = read_state(d1, source.code)
+    rows = ledger.read(source.code)
     listed = source.list_ids(reiwa(since))
+    known = {*rows, *listed}
+    state = read_state(d1, source.code, {meeting_id(source.code, i): i for i in known})
     if args.reparse:
-        return reparse(d1, source, state, args.dry_run)
+        return reparse(d1, source, state, known, args.dry_run)
     for local_id in args.refetch:
         if local_id not in state.meetings:
             parser.error(f'--refetch {local_id} は {target_name} にまだ入っていない。'
                          '新しい会議は --refetch を外して流す（minutes_selection の since がその会議の年を含むこと）')
     added = [i for i in listed if i not in state.meetings]
     refetch = list(args.refetch)
+    moved = moved_urls(source, state, listed)
+    unlisted = sorted(i for i in state.meetings if i not in listed)
     print(f'{target_name}: 入れ済み {len(state.meetings)} 会議。サイトの一覧 {len(listed)} 会議のうち、'
-          f'新しい会議 {len(added)}、取り直し {len(refetch)}', flush=True)
+          f'新しい会議 {len(added)}、取り直し {len(refetch)}、出典の URL が変わった会議 {len(moved)}。'
+          f'入れ済みでサイトの一覧に無い会議 {len(unlisted)}', flush=True)
     if args.dry_run:
         for i in added:
             print(f'  + {i}')
         for i in refetch:
             print(f'  ~ {i}')
-        missing, extra, differ = ledger.compare(ledger.read(source.code), state.meetings)
+        for i, url in moved.items():
+            print(f'  URL {i} → {ledger.row_url(url)}')
+        for i in unlisted:
+            print(f'  一覧に無い: {i}（{state.meetings[i].held_on}）')
+        missing, extra, differ = ledger.compare(rows, {i: m.content_hash for i, m in state.meetings.items()})
         print(f'台帳と{target_name}の食い違い: 台帳に無い会議 {len(missing)}、{target_name}に無い会議 {len(extra)}、content_hash が違う会議 {len(differ)}')
         for label, ids in (('台帳に無い', missing), (f'{target_name}に無い', extra), ('content_hash が違う', differ)):
             for i in ids[:20]:
                 print(f'  {label}: {i}')
         members_complete(source.code, state, [], [])
         return 0
-    if not added and not refetch:
+    if not added and not refetch and not moved:
         print('差分なし。何も書かない')
         return 0
 
@@ -219,7 +247,10 @@ def main() -> int:
 
     members = state.members.union(*(source.roster(page) for _, page, _ in pages))
     parsed, skipped = parse_all(source, pages, members)
-    same_page = {m.meeting_id for i, m, _, replace in parsed if replace and state.meetings.get(i) == m.content_hash}
+    if other_day := redated(state, parsed):
+        print(f'取り直した会議録の開催日が D1 と違う（{"、".join(other_day)}）。別の会議かもしれないので何も書かない', file=sys.stderr)
+        return 1
+    same_page = {m.meeting_id for i, m, _, replace in parsed if replace and state.meetings[i].content_hash == m.content_hash}
     current = read_speakers(d1, sorted(same_page))
     changed = [p for p in parsed if p[1].meeting_id not in same_page
                or [(s.speaker_label, s.speaker_kind) for s in p[2]] != [r[:2] for r in current.get(p[1].meeting_id, [])]]
@@ -231,6 +262,7 @@ def main() -> int:
     if not members_complete(source.code, state, added_members, changed):
         return 1
     statements = [member_statement(source.code, name) for name in added_members]
+    statements += [url_statement(meeting_id(source.code, i), url) for i, url in moved.items()]
     speech_count = unresolved = 0
     for _, meeting, speeches, replace in changed:
         statements += meeting_statements(meeting, speeches, replace)
@@ -242,12 +274,14 @@ def main() -> int:
 
     write(d1, statements)
     if not args.local:
-        rows = ledger.read(source.code)
+        for local_id, url in moved.items():
+            if local_id in rows:
+                rows[local_id] = ledger.Row(local_id, ledger.row_url(url), rows[local_id].sha)
         for local_id, meeting, _, _ in changed:
             rows[local_id] = ledger.Row(local_id, ledger.row_url(meeting.source_url), meeting.content_hash)
         ledger.write(source.code, rows)
-        print(f'台帳 {ledger.path(source.code).relative_to(PIPELINE.parent)} に {len(changed)} 会議を書いた。PR にして残す')
-    print(f'{target_name} に書いた: 会議 {len(changed)}、発言 {speech_count}、議員 {len(added_members)}'
+        print(f'台帳 {ledger.path(source.code).relative_to(PIPELINE.parent)} に {len({*moved, *(p[0] for p in changed)})} 会議を書いた。PR にして残す')
+    print(f'{target_name} に書いた: 会議 {len(changed)}、発言 {speech_count}、議員 {len(added_members)}、出典の URL {len(moved)}'
           f'（変わらず飛ばした取り直し {unchanged}、本文の取れない会議 {len(skipped)}、議員の発言で名前が決まらなかったもの {unresolved}）/ cf {d1.calls} 回')
     return 0
 
