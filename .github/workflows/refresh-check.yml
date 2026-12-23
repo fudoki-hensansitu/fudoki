@@ -205,9 +205,25 @@ jobs:
           echo "jurisdictions=$(echo "$result" | jq -r '.accepted_jurisdictions | join(" ")')" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - if: ${{ !cancelled() && (github.event_name == 'schedule' || steps.apply.outputs.jurisdictions != '') }}
-        name: D1 へ同期する
+      - if: ${{ !cancelled() && steps.apply.outputs.jurisdictions != '' }}
+        name: 置き直した表の自治体を D1 へ同期する
         env:
           GH_TOKEN: ${{ github.token }}
-          CODES: ${{ github.event_name != 'schedule' && steps.apply.outputs.jurisdictions || '' }}
+          CODES: ${{ steps.apply.outputs.jurisdictions }}
         run: gh workflow run sync-d1.yml --ref main -f jurisdictions="$CODES"
+      - if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        name: 失敗したままの同期があれば全件を流し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '36 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          runs=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-d1.yml/runs?branch=main&status=completed&per_page=100&created=%3E%3D$since")
+          failed=$(echo "$runs" | jq -r '
+            ([.workflow_runs[] | select(.event == "push")][0:1] + [.workflow_runs[] | select(.event == "workflow_dispatch")])
+            | map(select(.conclusion != "success") | .html_url) | .[]')
+          if [ -z "$failed" ]; then
+            echo '失敗したままの同期は無い' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf '全件を流し直す。失敗した同期:\n%s\n' "$failed" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run sync-d1.yml --ref main
