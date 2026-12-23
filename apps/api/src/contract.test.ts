@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { createApp, openApiDocument } from './app'
 import { YMLS } from './shared/repository/columns'
+import { assistantTools } from './web-ops'
 
 test('bun と Worker の build で、dbt の yml を同じに読む', () => {
   const source = readFileSync(new URL('./shared/repository/columns.ts', import.meta.url), 'utf8')
@@ -20,6 +21,6 @@ test('公開の OpenAPI に null を許す参照を allOf で書かない（allO
   expect(JSON.stringify(openApiDocument(createApp()))).not.toContain('"allOf"')
 })
 
-test('公開の OpenAPI に COFOG を出さない（モデルと web の分野の表示だけが使う）', () => {
-  expect(JSON.stringify(openApiDocument(createApp()))).not.toMatch(/cofog/i)
+test('公開の OpenAPI と tool の入力に COFOG を出さない（モデルだけが持つ）', () => {
+  expect(JSON.stringify([openApiDocument(createApp()), assistantTools()])).not.toMatch(/cofog/i)
 })

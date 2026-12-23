@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from ingestion.minutes.common import Meeting, Member, Speech, current_reiwa, http, reiwa_date, sha, strip_tags
+from ingestion.minutes.common import Meeting, Speech, current_reiwa, http, reiwa_date, sha, strip_tags
 from ingestion.minutes.speakers import Speakers, head_roles
 
 
@@ -64,15 +64,15 @@ class Chuo:
         body_name = m.group(1) if m else name
         return ('special' if '特別委員会' in body_name else 'committee'), body_name
 
-    def roster(self, page: str) -> dict[str, Member]:
-        found: dict[str, Member] = {}
+    def roster(self, page: str) -> set[str]:
+        found: set[str] = set()
         for line in to_lines(page):
             m = re.match(r'^[一二三四五六七八九十]+番[\s　]+(\S+)[\s　]+(\S+?)議員$', line)
             if m:
-                found[m.group(1) + m.group(2)] = Member(m.group(1), m.group(2))
+                found.add(m.group(1) + m.group(2))
         return found
 
-    def parse(self, local_id: str, page: str, members: dict[str, Member]) -> tuple[Meeting, list[Speech]]:
+    def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
         path = path_of(local_id)
         lines = to_lines(page)
         title = re.sub(r'[\s　]+', ' ', lines[0])
@@ -114,15 +114,15 @@ class Chuo:
         return meeting, speeches
 
 
-def resolve_member(members: dict[str, Member], base: str, hint: str | None, attendees: list[str]) -> str | None:
-    cands = [k for k, v in members.items() if v.surname == base and (not hint or v.given.startswith(hint))]
+def resolve_member(members: set[str], base: str, hint: str | None, attendees: list[str]) -> str | None:
+    cands = [n for n in members.union(attendees) if n != base and n.startswith(base + (hint or ''))]
     if len(cands) == 1:
         return cands[0]
     in_room = [k for k in cands if k in attendees]
     return in_room[0] if len(in_room) == 1 else None
 
 
-def classify(label: str, members: dict[str, Member], attendees: list[str]) -> tuple[str, str | None]:
+def classify(label: str, members: set[str], attendees: list[str]) -> tuple[str, str | None]:
     if m := re.match(r'^(.+?)（(.+?)議員）$', label):
         return ('chair' if m.group(1).endswith('議長') else 'member'), (m.group(2) if m.group(2) in members else None)
     if re.match(r'^(.+?)（.+?(君|さん)）$', label):

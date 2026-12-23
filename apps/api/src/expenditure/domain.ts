@@ -10,11 +10,6 @@ export const InterfundTransfer = z
   .strictObject({ to: z.string().nullable().describe('受け手の会計の種類（account_kind と同じ値）。出典から特定できなければ null。') })
   .meta({ id: 'InterfundTransfer', description: '他の会計への繰出し。同じ自治体の会計を足すと二重に数える。' })
 
-export const Cofog = z.discriminatedUnion('status', [
-  z.strictObject({ status: z.enum(['assigned', 'tentative']), code: z.string() }),
-  z.strictObject({ status: z.enum(['unclassifiable', 'out_of_scope']) }),
-])
-
 export const DetailBreakdown = z
   .discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('setsu'), expenditure_setsu_id: z.string().nullable().describe('法定の節の ID。節の名前から決まらなければ null。') }),

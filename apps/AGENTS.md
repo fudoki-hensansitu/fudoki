@@ -8,7 +8,7 @@
 - [Void](https://void.cloud/)（Vite）で build する。設定は `void.config.ts`。頁は `pages/`（layout のヘッダーを残して SPA で移る）、API・sitemap・PWA は `routes/`、ファイル（icon・録画・出典の切り抜き）は `public/`（Workers static assets）
 - データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない
 - web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ）だけ
-- 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（出典の頁 `read_source_page`・人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。出典の頁の文字は AI にだけ渡し、画面と保存には出さない。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
+- 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。事業評価の資料の頁の文字（`get_evaluation_sheet_text`）は AI にだけ渡し、画面と保存には出さない（`server/evaluation-sheet-text.ts`）。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
 - 自治体の OG 画像は `/jurisdictions/<code>/og.png` を Worker が頁と同じデータから描く（`server/og-render.ts`）
 - 自治体の頁の loader は最初の画面に要る分だけを await し、評価シート・お金のかかる事業・流れの図の節は Void の `defer` で同じ応答の後ろに流し、画面は使う部分だけを Suspense と `use()` で待つ（defer の値の script に hash を付けられないので、CSP は inline の script を許す）。頁の中の操作で後から要るもの（事業の行の事業の ID など）だけ、ブラウザが `/api/jurisdictions/<code>/<year>/*` から読む
 - brand・map の資産生成（`build:brand`・`fetch:boundaries`）はこの package の script
@@ -19,9 +19,9 @@
 
 - Cloudflare Workers + D1。集約ごとの dir（`src/jurisdiction/`・`src/expenditure/` など）に層を切る: ドメインの型とロジック（`domain.ts`）・D1 の SQL と表の行の型（`repository.ts`）・操作の入出力と処理（`usecase.ts`、MCP の tool・REST・内部の RPC が呼ぶ）・REST の route（`routes.ts`、`@hono/zod-openapi`）。依存は下向きだけで、routes は repository を呼ばず、集約の間は domain だけを import する。共通の部品は `src/shared/` の同じ名前の層（`domain.ts`・`repository/`・`usecase.ts`・`http.ts`）。境界は `bun run --cwd apps/api lint`（oxlint の `lint/layers.js`）が見る
 - `src/app.ts` が middleware・MCP（`/mcp`）・`/openapi.json` を持つ。公開の形は `apps/api/openapi.json` に置き、`src/contract.test.ts` が生成した文書と一致を見る。形を変えたら `bun run --cwd apps/api openapi openapi.json` で書き直し、差を PR で見せる。REST は `/v1/jurisdictions*` だけで、資源はどれも自治体の下の AIP-122 の name（形は `packages/fiscal/names.ts`、get は `GET /v1/{name}`、list は `GET /v1/{parent}/{collection}`、自治体をまたぐ検索は `-`）を持つ（議会は会議録を印字のまま配る。会議録は別の D1 `ASSEMBLY_DB` に置き、表は `migrations-assembly/` が作り、行は pipeline の script が直接書く）
-- `src/rpc.ts` が、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う。例外は `get_expenditure_subject`・`search_expenditure_subjects`・`search_project_years` の3つで、公開の契約に無い COFOG の値と絞り込みを足した形（`expenditureWebTools`・`projectWebTools`）に置き換える。web は COFOG を画面に出さず、この値も使わない
-- 出典の頁の文字を読む内部の RPC `SourcePages`（`src/source-pages-entrypoint.ts`）は HTTP の route・MCP に載せない。頁の文字は D1 の `source_page_text` を出典の sha256 で引く
-- api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/source-pages.test.ts` の試験で限る
+- `src/rpc.ts` が、web 用の内部の RPC の型（`WebRpc`）を export する。内部の RPC `Web`（`src/web-entrypoint.ts`、操作は `src/web-ops.ts`）は MCP の tool と同じ名前・schema・問い合わせを使う
+- 事業評価の資料の頁の文字は `get_evaluation_sheet_text` で配る（D1 の `source_page_text` を出典の sha256 で引く）。予算書・決算書の頁は配らない。著作権は自治体にあるので、応答に必ず出典を付ける
+- api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書いて宣言し、読むモジュールを `src/private-tables.test.ts` の試験で限る
 - api は R2 の binding を持たない（`pipeline/verify/boundaries.ts`）
 - 認証: REST（`/v1/*`）は `Authorization: Bearer` の API キーだけで受け、platform の Worker の RPC の入口（Service Binding `PLATFORM`、entrypoint `ApiKeys`）で確かめる（`src/auth.ts`）。query に付けた資格情報は 400、CORS は付けない。確かめた結果はキーの SHA-256 を鍵に Cache API に5分置く。確かめるのに失敗した IP は 10回/60秒、利用者は 60回/60秒まで（Rate Limiting binding）。MCP（`/mcp`）と web の内部の RPC はキーを求めない
 - 無料枠: REST は WorkOS の利用者ごと、MCP の `tools/call` は呼び出し元（IP、IPv6 は /64）ごとに、日本時間の1日で Durable Object（`src/free-tier.ts`）が数え、超えたら理由と相談先を載せて断る（REST は 429、MCP は isError の tool の結果）。呼ぶ前に残りを確かめ、REST の 2xx と isError でない `tools/call` だけを後で足す。日が替わると利用者の回数を D1 の `api_usage_daily`（請求の正本。IP の回数は置かない）に書き、書けたのを確かめてから消す。数えられないときは通す。瞬間的な連打は WAF（ゾーンの Rate limiting rule）が止める

@@ -79,11 +79,10 @@ class ContractTest(unittest.TestCase):
 
     def test_private_tables_have_reasons(self):
         private = contract.private()
-        self.assertIn('source_page_text', private)
+        self.assertIn('api_usage_daily', private)
         for name, reason in private.items():
             self.assertIsInstance(reason, str, name)
             self.assertTrue(reason.strip(), name)
-        self.assertNotIn('private', contract.load()['source_page_text'])
 
     def test_unknown_data_type_stops(self):
         with self.assertRaises(SystemExit) as e:

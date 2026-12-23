@@ -4,7 +4,7 @@ import re
 import urllib.parse
 from dataclasses import dataclass, field
 
-from ingestion.minutes.common import Meeting, Unreadable, Member, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
+from ingestion.minutes.common import Meeting, Unreadable, Speech, current_reiwa, http, kind_of_body, sha, strip_tags, to_ascii_digits
 from ingestion.minutes.kensaku import classify
 from ingestion.minutes.speakers import Speakers, head_roles
 
@@ -74,10 +74,10 @@ class Voices:
                  'TITL_SUBT': self._titles[local_id], 'FINO': local_id, 'HATSUGENMODE': '1', 'HYOUJIMODE': '0', 'STYLE': '0'}
         return http(f'{self.cgi}?{urllib.parse.urlencode(query, safe=",", encoding=ENCODING)}', encoding=ENCODING)
 
-    def roster(self, page: str) -> dict[str, Member]:
-        return {}
+    def roster(self, page: str) -> set[str]:
+        return set()
 
-    def parse(self, local_id: str, page: str, members: dict[str, Member]) -> tuple[Meeting, list[Speech]]:
+    def parse(self, local_id: str, page: str, members: set[str]) -> tuple[Meeting, list[Speech]]:
         m = re.search(r'<TITLE>(.*?)</TITLE>', page, flags=re.I | re.S)
         if not m or '－' not in m.group(1):
             raise RuntimeError(f'{local_id}: 会議録の題が無い')

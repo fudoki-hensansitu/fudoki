@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { DocumentKind, DEFAULT_PAGE_SIZE, MAX_SEARCH_BINDS, MAX_EQ_VALUES, MAX_PAGE_OFFSET, MAX_ORDER_KEYS, MAX_PAGE_SIZE, MAX_TEXT_LENGTH, MAX_YEARS } from './domain'
-import { COFOG_COLUMNS, type ColumnSpec, type FiscalTable } from './repository/columns'
+import type { ColumnSpec, FiscalTable } from './repository/columns'
 import type { Ctx } from './repository/db'
 import { countBinds, REQUIRED_COLUMNS } from './repository/search'
 
@@ -108,15 +108,13 @@ const SORT_KEY_IDS: Record<FiscalTable['kind'], string> = {
   project_years: 'ProjectYearSortKey',
 }
 
-const FILTER_ONLY = new Set(['document_kind', ...COFOG_COLUMNS])
-
 type SortKey = z.ZodEnum<Record<string, string>>
 
 const sortKeys = new Map<FiscalTable['kind'], SortKey>()
 const sortKeyOf = (t: FiscalTable): SortKey => {
   const found = sortKeys.get(t.kind)
   if (found) return found
-  const names = t.columns.filter((c) => c.type !== 'boolean' && !FILTER_ONLY.has(c.name)).map((c) => c.name) as [string, ...string[]]
+  const names = t.columns.filter((c) => c.type !== 'boolean' && c.name !== 'document_kind').map((c) => c.name) as [string, ...string[]]
   const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans.` })
   sortKeys.set(t.kind, key)
   return key

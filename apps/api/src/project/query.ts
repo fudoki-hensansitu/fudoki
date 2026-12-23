@@ -46,11 +46,6 @@ export const PROJECT_COLUMNS = ordered(PROJECT_TABLE, PROJECT_JOINED, [
   'project_id', 'jurisdiction_code', 'display_name', 'account_name', 'first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id',
 ])
 
-const PROJECT_YEAR_COFOG: ColumnSpec[] = [
-  joined('initial_cofog_code', 'string', '当初予算の科目の cofog_code。分類の無い科目は NULL。'),
-  joined('settlement_cofog_code', 'string', '決算の科目の cofog_code。分類の無い科目は NULL。'),
-]
-
 export const PROJECT_FILTER_COLUMNS = ['first_year', 'first_year_kind', 'last_year', 'last_year_kind', 'parent_project_id'] as const
 
 const lineOf = (a: 'i' | 's', id: string) => {
@@ -95,9 +90,8 @@ const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year-first')})`
 export const PROJECT_YEAR_TABLE = viewOf('project_years', `(${projectYearSelect()})`, primaryKeyOf(PROJECT_YEAR_BASE), PROJECT_YEAR_COLUMNS)
 
 const projectYearSearch = (join: ProjectYearJoin): FiscalTable => {
-  const extra = [...PROJECT_FILTER_COLUMNS.map((n) => columnOf(PROJECT_TABLE, n)), ...PROJECT_YEAR_COFOG]
-  const columns = [...PROJECT_YEAR_COLUMNS, ...extra]
-  const select = PROJECT_FILTER_COLUMNS.map((n) => `, p."${n}"`).join('') + `, ik."cofog_code" AS "initial_cofog_code", sk."cofog_code" AS "settlement_cofog_code"`
+  const columns = [...PROJECT_YEAR_COLUMNS, ...PROJECT_FILTER_COLUMNS.map((n) => columnOf(PROJECT_TABLE, n))]
+  const select = PROJECT_FILTER_COLUMNS.map((n) => `, p."${n}"`).join('')
   return viewOf('project_years', `(${projectYearSelect(select, join)})`, primaryKeyOf(PROJECT_YEAR_BASE), columns)
 }
 

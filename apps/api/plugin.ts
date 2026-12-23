@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.10.0'
+const VERSION = '0.11.0'
 
 const RELEASE_NOTES = [
+  '0.11.0: 事業評価の資料の頁の文字を返す get_evaluation_sheet_text を足した。',
   '0.10.0: 歳出・歳入・科目・内訳・事業評価・事業などの ID を、中身から作る UUID（UUIDv5）にした（今までの64桁の16進とは別の値）。COFOG の分類を外した。目の cofog を返さず、検索の where の cofog_status・cofog_code・initial_cofog_code・settlement_cofog_code は受けない。議員（get_assembly_member・list_assembly_members）は surname・given を返さず、名前は display_name だけにした。',
   '0.9.0: 資源は AIP-122 の name を持ち、すべて自治体の下に置いた（jurisdictions/{j}/expenditures/{e}/subjects/{s} など）。get は name、list は parent（自治体の下の一覧は jurisdictions/{j}、歳出・歳入・事業評価は jurisdictions/- で自治体をまたぐ）、search は parent（既定はすべてを表す -）を受ける。科目と内訳はどちらも歳出・歳入の直下に置き、内訳は subject で科目を、親の内訳は parent_detail で指す。参照の列は参照先の name に、表示名は display_name にし、name から決まる自治体コード・親の ID と、親から決まる年度・資料区分・会計・款・項・目は返さない（検索の where では今までどおり絞り込める）。order_by の列は検索ごとの名前つきの enum にした。count_evaluation_sheets は order_by・page_size・page_token を受けない。評価シートの部は bureau、課は department、評価の区分の印字は printed_grade、予算科目の事業は budget_subject.project_name。行の取得（get_expenditure_line・get_revenue_line）を外し、科目・内訳は get_expenditure_subject・get_expenditure_detail で1つ、list_expenditure_subjects・list_expenditure_details で歳出の下を引く。get_evaluation は評価シートを返さず、list_evaluation_sheets で引く。印字の位置は各行の location。search_projects を外し、自治体の事業は list_projects、事業の年度は list_project_years（1事業）と search_project_years（年度・自治体をまたぐ）で引く。議会の会議は jurisdictions/{j}/assemblyMeetings/{会議録の ID}（段に自治体コードを付けない）、議員は jurisdictions/{j}/assemblyMembers/{UUID} で、発言の speaker.member は議員の name、議員の名前は display_name。get_assembly_meeting は会議だけを返し、発言は list_assembly_speeches で引く。議員1人を引く get_assembly_member、歳出・歳入1つを引く get_expenditure・get_revenue を足した。compare-expenditure の skill をこの形に書き直した。',
   '0.8.0: 値を英字のコードにした（科目の level は kan・kou・moku、内訳の breakdown は project・setsu・other、cofog_status の out_of_scope、歳入の区分、評価の outlook は code と grade だけ）。get_revenue を list_revenues にし、get_jurisdiction と count_evaluation_sheets を足した。行の取得の内訳（details）は配列、印字の位置は name・amount の入れ子、会議録の発言は page_token で頁を送る。',
@@ -29,9 +30,9 @@ const FEATURES: Feature[] = [
     ja: '同じ予算・決算の歳入を科目ごとに引けます。',
   },
   {
-    tools: ['list_evaluations', 'get_evaluation', 'list_evaluation_sheets', 'get_evaluation_sheet', 'search_evaluation_sheets', 'count_evaluation_sheets'],
-    en: 'For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page.',
-    ja: '収録した自治体は、事業評価の評価シートを出典の頁つきで引けます。',
+    tools: ['list_evaluations', 'get_evaluation', 'list_evaluation_sheets', 'get_evaluation_sheet', 'get_evaluation_sheet_text', 'search_evaluation_sheets', 'count_evaluation_sheets'],
+    en: 'For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page, and the text of that page.',
+    ja: '収録した自治体は、事業評価の評価シートと、その資料の頁の文字を出典つきで引けます。',
   },
   {
     tools: ['list_projects', 'get_project', 'list_project_years', 'search_project_years'],
