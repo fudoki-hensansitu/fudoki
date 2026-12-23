@@ -17,13 +17,13 @@ function plan(fy: { min: number; max: number }, where: Parameters<typeof buildWh
 
 describe('EXPLAIN QUERY PLAN', () => {
   test('索引の無い列の絞り込みは、年度・資料区分で根を引いてから根の下の科目を引く', () => {
-    const p = plan({ min: 2021, max: 2025 }, { code: { prefix: '10' }, level: { eq: ['moku'] } })
+    const p = plan({ min: 2023, max: 2025 }, { code: { prefix: '10' }, level: { eq: ['moku'] } })
     expect(p).toMatch(/SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \(fiscal_year=\? AND document_kind=\?\)/)
     expect(p).toMatch(/SEARCH x USING INDEX expenditure_subject_expenditure_id_level \(expenditure_id=\? AND level=\?\)/)
   })
 
   test('jurisdiction_code と level の等値が、根の index と (expenditure_id, level) の index に乗る', () => {
-    const p = plan({ min: 2021, max: 2025 }, { jurisdiction_code: { eq: ['132039'] }, level: { eq: ['moku'] } })
+    const p = plan({ min: 2023, max: 2025 }, { jurisdiction_code: { eq: ['132039'] }, level: { eq: ['moku'] } })
     expect(p).toMatch(/SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \(fiscal_year=\? AND document_kind=\? AND jurisdiction_code=\?\)/)
     expect(p).toMatch(/SEARCH x USING INDEX expenditure_subject_expenditure_id_level \(expenditure_id=\? AND level=\?\)/)
   })
@@ -54,8 +54,8 @@ describe('EXPLAIN QUERY PLAN', () => {
   })
 
   test('全国の事業の検索は、年度・資料区分で根を引いてから、その事業の行と年度を引く（project を全部なめない）', () => {
-    const t = projectYearSearchOf({ fiscal_year: { min: 2021, max: 2025 }, page_size: 1 }, ['-', '-'])
-    const w = buildWhere(t, undefined, { min: 2021, max: 2025 }, { display_name: { contains: '防災' } })
+    const t = projectYearSearchOf({ fiscal_year: { min: 2023, max: 2025 }, page_size: 1 }, ['-', '-'])
+    const w = buildWhere(t, undefined, { min: 2023, max: 2025 }, { display_name: { contains: '防災' } })
     const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "project_year_id" FROM ${t.table} WHERE ${w.sql} ORDER BY "budget_yen" DESC LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
     const p = rows.map((r) => r.detail)
     for (const kind of ['initial', 'settlement'])
@@ -68,9 +68,9 @@ describe('EXPLAIN QUERY PLAN', () => {
   })
 
   test('款項目で絞る全国の検索は、根の下の科目を引いてから、その科目の内訳を引く', () => {
-    const projects = projectYearSearchOf({ fiscal_year: { min: 2021, max: 2025 }, page_size: 1, where: { kan_name: { eq: ['x'] } } }, ['-', '-'])
+    const projects = projectYearSearchOf({ fiscal_year: { min: 2023, max: 2025 }, page_size: 1, where: { kan_name: { eq: ['x'] } } }, ['-', '-'])
     for (const [t, subject] of [[EXPENDITURE.detailsBySubject!, 's'], [projects, 'k']] as const) {
-      const w = buildWhere(t, 'initial', { min: 2021, max: 2025 }, { kan_name: { eq: ['x'] } })
+      const w = buildWhere(t, 'initial', { min: 2023, max: 2025 }, { kan_name: { eq: ['x'] } })
       const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "${t.primaryKey}" FROM ${t.table} WHERE ${w.sql} ORDER BY "${t.primaryKey}" LIMIT 11`).all(...(w.params as never[])) as { detail: string }[]
       const p = rows.map((r) => r.detail).filter((d) => /^(SCAN|SEARCH) [a-z]/.test(d))
       expect(p[0]).toContain('expenditure_fiscal_year_document_kind_jurisdiction_code (fiscal_year=? AND document_kind=?)')
@@ -82,7 +82,7 @@ describe('EXPLAIN QUERY PLAN', () => {
 
   test('全国の内訳の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', () => {
     const t = EXPENDITURE.detailsInOrder!
-    const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { display_name: { contains: '事業' } })
+    const w = buildWhere(t, 'settlement', { min: 2023, max: 2025 }, { display_name: { contains: '事業' } })
     const planOf = (range: string, order: string) =>
       (sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} AND ${range} ORDER BY ${order} LIMIT 11`).all(...(w.params as never[])) as { detail: string }[]).map((r) => r.detail)
     const byId = planOf(`"detail_id" <= 'x'`, '"detail_id"')
@@ -98,7 +98,7 @@ describe('EXPLAIN QUERY PLAN', () => {
     const ctx = { db: { prepare: (sql: string) => ({ bind: (...params: unknown[]) => (seen.push([sql, params]), { all: async () => ({ results: [] }) }) }) } } as unknown as Ctx
     const first = async (order_by?: { column: string; desc?: boolean }[]) => {
       seen.length = 0
-      await searchProjectYearKeys(ctx, { fiscal_year: { min: 2021, max: 2025 }, page_size: 100, where: { display_name: { contains: '事業' } }, order_by }, ['-', '-'])
+      await searchProjectYearKeys(ctx, { fiscal_year: { min: 2023, max: 2025 }, page_size: 100, where: { display_name: { contains: '事業' } }, order_by }, ['-', '-'])
       return (sqlite.query(`EXPLAIN QUERY PLAN ${seen[0]![0]}`).all(...(seen[0]![1] as never[])) as { detail: string }[]).map((r) => r.detail)
     }
     const byId = await first()
@@ -115,7 +115,7 @@ describe('EXPLAIN QUERY PLAN', () => {
 
   test('額の範囲だけで絞る検索も、年度・資料区分で根を引いてから内訳を引く', () => {
     const t = EXPENDITURE.details
-    const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { amount_yen: { min: 1000 }, jurisdiction_code: { eq: ['132039'] } })
+    const w = buildWhere(t, 'settlement', { min: 2023, max: 2025 }, { amount_yen: { min: 1000 }, jurisdiction_code: { eq: ['132039'] } })
     const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "detail_id" FROM ${t.table} WHERE ${w.sql} ORDER BY "detail_id" LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH e USING INDEX .*\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown_name_amount_yen/)
   })

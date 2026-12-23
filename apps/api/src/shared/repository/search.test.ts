@@ -48,6 +48,6 @@ test('globEscape は * ? [ だけを escape する', () => {
 
 test('countBinds は eq の個数と単独の値を数える', () => {
   expect(countBinds(fy, undefined)).toBe(3)
-  expect(countBinds({ min: 2021, max: 2025 }, undefined)).toBe(6)
+  expect(countBinds({ min: 2023, max: 2025 }, undefined)).toBe(4)
   expect(countBinds(fy, { display_name: { eq: ['a', 'b'], prefix: 'p', is_null: false }, is_leaf: { eq: true } })).toBe(3 + 2 + 1 + 1)
 })

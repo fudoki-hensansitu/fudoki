@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.15.0'
+const VERSION = '0.16.0'
 
 const RELEASE_NOTES = [
+  '0.16.0: 検索と事業評価の件数の fiscal_year を、3年以内（max - min が2以下）にした。4年以上を見るときは、3年ずつに分けて呼ぶ。',
   '0.15.0: 議会の会議の ID を、ほかの資源と同じ、中身から作る UUID（UUIDv5）にした。今までの会議録の ID（r08_yosan20260305 など）の name では引けないので、list_assembly_meetings で引き直す。',
   '0.14.0: 歳出の内訳の検索（search_expenditure_details）の order_by を amount_yen だけにした。額の無い内訳は、どちらの向きでも最後に並ぶ。省くと ID の順で、並びに意味は無い。',
   '0.13.0: 事業の年度の検索（search_project_years）の order_by を、当初予算額（budget_yen）か支出済額（settled_yen）の1つだけにした。額の無い年度は、どちらの向きでも最後に並ぶ。省くと ID の順で、並びに意味は無い。',
