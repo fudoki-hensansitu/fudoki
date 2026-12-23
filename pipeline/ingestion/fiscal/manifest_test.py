@@ -50,9 +50,8 @@ class ManifestFixture(unittest.TestCase):
                 'inputs': [{'sha256': sha}],
                 'options': {'encoding': 'utf-8', 'table_id': ident},
                 'expected_tables': [{'table_id': ident}]})
-        self.selection = {'target': self.target, 'selected_candidate_id': 'chosen',
-                          'candidates': [{'id': 'chosen', 'files': originals}],
-                          'archive': {'bucket': 'fudoki-inputs', 'candidate_id': 'chosen', 'files': archived}}
+        self.selection = {'target': self.target, 'status': 'selected', 'files': originals,
+                          'archive': {'bucket': 'fudoki-inputs', 'files': archived}}
         self.ledger = self.source / '131016.json'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         self.document = {'schema_version': 2, 'target': self.target, 'direction': 'expenditure',
@@ -207,11 +206,11 @@ class ManifestWorkflowTest(ManifestFixture):
         with self.assertRaises(ValueError):
             manifest.resolved_inputs(altered, altered['conversions'][0])
         manifest.write(self.path, self.document)
-        self.selection['selected_candidate_id'] = 'other'
+        self.selection['status'] = 'unselected'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         with self.assertRaises(ValueError):
             convert(self.path, self.files, self.root / 'bad-selection')
-        self.selection['selected_candidate_id'] = 'chosen'
+        self.selection['status'] = 'selected'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         Path(next(iter(self.files.values()))).write_text('changed')
         with self.assertRaises(ValueError):

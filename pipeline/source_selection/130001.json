@@ -9,417 +9,410 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和６年度東京都各会計歳入歳出決算附属書類（歳入歳出決算事項別明細書 一般会計・特別会計）",
+      "landing_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/koukaikei-kessan/kessan/kantyoukaikaikei_kanendo",
+      "inspected_at": "2026-10-29T07:33:17.908432+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和６年度東京都各会計歳入歳出決算附属書類（歳入歳出決算事項別明細書 一般会計・特別会計）",
-          "landing_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/koukaikei-kessan/kessan/kantyoukaikaikei_kanendo",
-          "inspected_at": "2026-10-29T07:33:17.908432+00:00",
-          "files": [
+          "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-2",
+          "sha256": "bf65f32e9b1e6a9aa46e02d06282f18748c57e1ced4f20016234a13e235f5844",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-2",
-              "sha256": "bf65f32e9b1e6a9aa46e02d06282f18748c57e1ced4f20016234a13e235f5844",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 115
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 116,
-                      "end": 505
-                    }
-                  ]
+                  "start": 10,
+                  "end": 115
                 }
               ]
             },
             {
-              "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-3",
-              "sha256": "ce6bee769d588f88010e8074e13b3f347f6cdea15c5da681a84b3093e44fc391",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 3
-                    }
-                  ]
-                },
+                  "start": 116,
+                  "end": 505
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-3",
+          "sha256": "ce6bee769d588f88010e8074e13b3f347f6cdea15c5da681a84b3093e44fc391",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "特別区財政調整会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 5
-                    }
-                  ]
-                },
+                  "start": 2,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "特別区財政調整会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 8,
-                      "end": 9
-                    }
-                  ]
-                },
+                  "start": 4,
+                  "end": 5
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
-                },
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    }
-                  ]
-                },
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 17
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 25
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 20,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 35
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 37
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 40,
-                      "end": 41
-                    }
-                  ]
-                },
+                  "start": 36,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 43
-                    }
-                  ]
-                },
+                  "start": 40,
+                  "end": 41
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 49
-                    }
-                  ]
-                },
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 50,
-                      "end": 53
-                    }
-                  ]
-                },
+                  "start": 46,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 56,
-                      "end": 57
-                    }
-                  ]
-                },
+                  "start": 50,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 58,
-                      "end": 61
-                    }
-                  ]
-                },
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 64,
-                      "end": 65
-                    }
-                  ]
-                },
+                  "start": 58,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 66,
-                      "end": 67
-                    }
-                  ]
-                },
+                  "start": 64,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 70,
-                      "end": 71
-                    }
-                  ]
-                },
+                  "start": 66,
+                  "end": 67
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 72,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 70,
+                  "end": 71
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 76,
-                      "end": 79
-                    }
-                  ]
-                },
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 80,
-                      "end": 85
-                    }
-                  ]
-                },
+                  "start": 76,
+                  "end": 79
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 88,
-                      "end": 95
-                    }
-                  ]
-                },
+                  "start": 80,
+                  "end": 85
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 96,
-                      "end": 103
-                    }
-                  ]
-                },
+                  "start": 88,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 106,
-                      "end": 109
-                    }
-                  ]
-                },
+                  "start": 96,
+                  "end": 103
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 110,
-                      "end": 111
-                    }
-                  ]
-                },
+                  "start": 106,
+                  "end": 109
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 114,
-                      "end": 117
-                    }
-                  ]
-                },
+                  "start": 110,
+                  "end": 111
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 118,
-                      "end": 119
-                    }
-                  ]
-                },
+                  "start": 114,
+                  "end": 117
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 122,
-                      "end": 125
-                    }
-                  ]
-                },
+                  "start": 118,
+                  "end": 119
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 126,
-                      "end": 127
-                    }
-                  ]
-                },
+                  "start": 122,
+                  "end": 125
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 130,
-                      "end": 133
-                    }
-                  ]
-                },
+                  "start": 126,
+                  "end": 127
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 134,
-                      "end": 137
-                    }
-                  ]
-                },
+                  "start": 130,
+                  "end": 133
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 140,
-                      "end": 143
-                    }
-                  ]
-                },
+                  "start": 134,
+                  "end": 137
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 144,
-                      "end": 147
-                    }
-                  ]
-                },
+                  "start": 140,
+                  "end": 143
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 150,
-                      "end": 153
-                    }
-                  ]
-                },
+                  "start": 144,
+                  "end": 147
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 154,
-                      "end": 155
-                    }
-                  ]
+                  "start": 150,
+                  "end": 153
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 154,
+                  "end": 155
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理局「官庁会計による決算情報（過年度分）」の令和６年度。歳入歳出決算事項別明細書の歳入と歳出（文字PDF、単位円）。歳出は見開きで、左頁に款・項・目と予算現額（当初予算額・補正予算額・継続費及び繰越事業費繰越額・予備費支出及び流用増減・計）、節・細節の区分と金額、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費・事故繰越し）・不用額・備考。目の下に事業の階層はない。歳入も見開きで、款・項・目と予算現額・調定額・収入済額・不納欠損額・収入未済額・備考を印字する。一般会計（物理505頁、印字＋8＝物理）の歳入は物理10-115頁、歳出は物理116-505頁（印字108-497頁、第1款議会費から第18款予備費・歳出合計 支出済額 8,724,585,235,292円まで）。特別会計18会計の歳入・歳出は別冊（特別会計）にあり、会計ごとの物理頁は scope のとおり（各会計とも会計の扉頁の後に歳入、歳出の順）。実質収支調書・財産調書は scope 外。同じ内容を東京都オープンデータカタログが XLSX（事項別明細 歳出、印刷様式のシート）でも出しているが、風土記の取り込みは CSV・PDF だけなので文字PDFを選んだ。XLSX は op20251218_06kessan_05_jikoubetu_saisyutu.xlsx（2026-10-29確認）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/130001/2024/settlement-1.pdf",
@@ -441,417 +434,410 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和７年度東京都各会計歳入歳出決算附属書類（歳入歳出決算事項別明細書 一般会計・特別会計）",
+      "landing_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/koukaikei-kessan/kessan",
+      "inspected_at": "2026-10-29T07:33:17.908432+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和７年度東京都各会計歳入歳出決算附属書類（歳入歳出決算事項別明細書 一般会計・特別会計）",
-          "landing_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/koukaikei-kessan/kessan",
-          "inspected_at": "2026-10-29T07:33:17.908432+00:00",
-          "files": [
+          "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/02_sainyuu_saisyutu_kessann_meisai_ippan-pdf",
+          "sha256": "a36c26a7eccfdcb8a6551a98512f8671179e3b54c60b4193fe62a21cc94f9749",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/02_sainyuu_saisyutu_kessann_meisai_ippan-pdf",
-              "sha256": "a36c26a7eccfdcb8a6551a98512f8671179e3b54c60b4193fe62a21cc94f9749",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 9,
-                      "end": 114
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 115,
-                      "end": 510
-                    }
-                  ]
+                  "start": 9,
+                  "end": 114
                 }
               ]
             },
             {
-              "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/03_sainyuu_saisyutu_kessann_meisai_tokubetu-pdf",
-              "sha256": "de771037f3ccdb64918aec203f4ae58fb7721c40708d0adc909e9a42fe1bc6ea",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 3
-                    }
-                  ]
-                },
+                  "start": 115,
+                  "end": 510
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/03_sainyuu_saisyutu_kessann_meisai_tokubetu-pdf",
+          "sha256": "de771037f3ccdb64918aec203f4ae58fb7721c40708d0adc909e9a42fe1bc6ea",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "特別区財政調整会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 5
-                    }
-                  ]
-                },
+                  "start": 2,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "特別区財政調整会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 8,
-                      "end": 9
-                    }
-                  ]
-                },
+                  "start": 4,
+                  "end": 5
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
-                },
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    }
-                  ]
-                },
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 17
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 25
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 20,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 35
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 37
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 40,
-                      "end": 41
-                    }
-                  ]
-                },
+                  "start": 36,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 43
-                    }
-                  ]
-                },
+                  "start": 40,
+                  "end": 41
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 49
-                    }
-                  ]
-                },
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 50,
-                      "end": 53
-                    }
-                  ]
-                },
+                  "start": 46,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 56,
-                      "end": 57
-                    }
-                  ]
-                },
+                  "start": 50,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 58,
-                      "end": 61
-                    }
-                  ]
-                },
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 64,
-                      "end": 65
-                    }
-                  ]
-                },
+                  "start": 58,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 66,
-                      "end": 67
-                    }
-                  ]
-                },
+                  "start": 64,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 70,
-                      "end": 71
-                    }
-                  ]
-                },
+                  "start": 66,
+                  "end": 67
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 72,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 70,
+                  "end": 71
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 76,
-                      "end": 79
-                    }
-                  ]
-                },
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 80,
-                      "end": 85
-                    }
-                  ]
-                },
+                  "start": 76,
+                  "end": 79
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 88,
-                      "end": 95
-                    }
-                  ]
-                },
+                  "start": 80,
+                  "end": 85
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 96,
-                      "end": 103
-                    }
-                  ]
-                },
+                  "start": 88,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 106,
-                      "end": 109
-                    }
-                  ]
-                },
+                  "start": 96,
+                  "end": 103
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 110,
-                      "end": 111
-                    }
-                  ]
-                },
+                  "start": 106,
+                  "end": 109
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 114,
-                      "end": 117
-                    }
-                  ]
-                },
+                  "start": 110,
+                  "end": 111
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 118,
-                      "end": 119
-                    }
-                  ]
-                },
+                  "start": 114,
+                  "end": 117
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 122,
-                      "end": 125
-                    }
-                  ]
-                },
+                  "start": 118,
+                  "end": 119
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 126,
-                      "end": 127
-                    }
-                  ]
-                },
+                  "start": 122,
+                  "end": 125
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 130,
-                      "end": 133
-                    }
-                  ]
-                },
+                  "start": 126,
+                  "end": 127
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 134,
-                      "end": 135
-                    }
-                  ]
-                },
+                  "start": 130,
+                  "end": 133
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 138,
-                      "end": 141
-                    }
-                  ]
-                },
+                  "start": 134,
+                  "end": 135
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 142,
-                      "end": 145
-                    }
-                  ]
-                },
+                  "start": 138,
+                  "end": 141
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 148,
-                      "end": 151
-                    }
-                  ]
-                },
+                  "start": 142,
+                  "end": 145
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 152,
-                      "end": 153
-                    }
-                  ]
+                  "start": 148,
+                  "end": 151
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 152,
+                  "end": 153
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "会計管理局「東京都の決算情報」の最新年度（令和７年度）。掲載頁の見出しは「決算（見込み）」で、議会の認定前に調製・提出された決算書類。歳入歳出決算事項別明細書の歳入と歳出（文字PDF、単位円）。歳出は見開きで、左頁に款・項・目と予算現額（当初予算額・補正予算額・継続費及び繰越事業費繰越額・予備費支出及び流用増減・計）、節・細節の区分と金額、右頁に支出済額・翌年度繰越額（継続費逓次繰越・繰越明許費・事故繰越し）・不用額・備考。目の下に事業の階層はない。歳入も見開きで、款・項・目と予算現額・調定額・収入済額・不納欠損額・収入未済額・備考を印字する。一般会計（物理510頁、印字＋7＝物理）の歳入は物理9-114頁、歳出は物理115-510頁（第1款議会費から第18款予備費・歳出合計まで）。特別会計18会計の歳入・歳出は別冊（特別会計）にあり、会計ごとの物理頁は scope のとおり（各会計とも会計の扉頁の後に歳入、歳出の順）。実質収支調書・財産調書は scope 外。同じ内容を東京都オープンデータカタログが XLSX（事項別明細 歳出、印刷様式のシート）でも出しているが、風土記の取り込みは CSV・PDF だけなので文字PDFを選んだ。令和７年度分の XLSX はカタログに未掲載（2026-10-29確認）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/130001/2025/settlement-1.pdf",
@@ -873,417 +859,410 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度東京都一般会計予算説明書・特別会計予算説明書",
+      "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r8",
+      "inspected_at": "2026-11-14T10:44:30.357609+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度東京都一般会計予算説明書・特別会計予算説明書",
-          "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r8",
-          "inspected_at": "2026-11-14T10:44:30.357609+00:00",
-          "files": [
+          "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8ippansetumei.pdf",
+          "sha256": "a5765bb313198085c90124404d098342c3d83d69c6ad3265d29f1ad8f0172293",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8ippansetumei.pdf",
-              "sha256": "a5765bb313198085c90124404d098342c3d83d69c6ad3265d29f1ad8f0172293",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 12,
-                      "end": 110
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 111,
-                      "end": 323
-                    }
-                  ]
+                  "start": 12,
+                  "end": 110
                 }
               ]
             },
             {
-              "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8tokkaisetumei.pdf",
-              "sha256": "7ef91514c5ed78c57321171025c322868ecbcbf7bdabb63f6b06d6abee3cfc86",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 5
-                    }
-                  ]
-                },
+                  "start": 111,
+                  "end": 323
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8tokkaisetumei.pdf",
+          "sha256": "7ef91514c5ed78c57321171025c322868ecbcbf7bdabb63f6b06d6abee3cfc86",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "特別区財政調整会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 6
-                    }
-                  ]
-                },
+                  "start": 5,
+                  "end": 5
+                }
+              ]
+            },
+            {
+              "account": "特別区財政調整会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 9,
-                      "end": 9
-                    }
-                  ]
-                },
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
-                },
+                  "start": 9,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 14
-                    }
-                  ]
-                },
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 15
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 21
-                    }
-                  ]
-                },
+                  "start": 15,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 26
-                    }
-                  ]
-                },
+                  "start": 18,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 35,
-                      "end": 36
-                    }
-                  ]
-                },
+                  "start": 22,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 38
-                    }
-                  ]
-                },
+                  "start": 35,
+                  "end": 36
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
-                },
+                  "start": 37,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 43,
-                      "end": 43
-                    }
-                  ]
-                },
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 46
-                    }
-                  ]
-                },
+                  "start": 43,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 47,
-                      "end": 48
-                    }
-                  ]
-                },
+                  "start": 46,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 58,
-                      "end": 58
-                    }
-                  ]
-                },
+                  "start": 47,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 59,
-                      "end": 60
-                    }
-                  ]
-                },
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 64,
-                      "end": 64
-                    }
-                  ]
-                },
+                  "start": 59,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 65,
-                      "end": 65
-                    }
-                  ]
-                },
+                  "start": 64,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 68,
-                      "end": 68
-                    }
-                  ]
-                },
+                  "start": 65,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 69,
-                      "end": 69
-                    }
-                  ]
-                },
+                  "start": 68,
+                  "end": 68
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 72,
-                      "end": 73
-                    }
-                  ]
-                },
+                  "start": 69,
+                  "end": 69
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 74,
-                      "end": 76
-                    }
-                  ]
-                },
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 87,
-                      "end": 90
-                    }
-                  ]
-                },
+                  "start": 74,
+                  "end": 76
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 91,
-                      "end": 95
-                    }
-                  ]
-                },
+                  "start": 87,
+                  "end": 90
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 107,
-                      "end": 108
-                    }
-                  ]
-                },
+                  "start": 91,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 109,
-                      "end": 111
-                    }
-                  ]
-                },
+                  "start": 107,
+                  "end": 108
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 114,
-                      "end": 115
-                    }
-                  ]
-                },
+                  "start": 109,
+                  "end": 111
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 116,
-                      "end": 117
-                    }
-                  ]
-                },
+                  "start": 114,
+                  "end": 115
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 121,
-                      "end": 122
-                    }
-                  ]
-                },
+                  "start": 116,
+                  "end": 117
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 123,
-                      "end": 124
-                    }
-                  ]
-                },
+                  "start": 121,
+                  "end": 122
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 129,
-                      "end": 130
-                    }
-                  ]
-                },
+                  "start": 123,
+                  "end": 124
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 131,
-                      "end": 133
-                    }
-                  ]
-                },
+                  "start": 129,
+                  "end": 130
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 137,
-                      "end": 138
-                    }
-                  ]
-                },
+                  "start": 131,
+                  "end": 133
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 139,
-                      "end": 141
-                    }
-                  ]
-                },
+                  "start": 137,
+                  "end": 138
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 150,
-                      "end": 151
-                    }
-                  ]
-                },
+                  "start": 139,
+                  "end": 141
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 152,
-                      "end": 152
-                    }
-                  ]
+                  "start": 150,
+                  "end": 151
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 152,
+                  "end": 152
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財務局「令和8年度予算」の頁に載る、都議会に提出した一般会計予算説明書（物理392頁）と特別会計予算説明書（物理152頁）の2冊。どちらもWinReader PRO で付けた OCR の文字層があるが、誤読が多い（2β93,268 など）ため scan として読む。歳入歳出予算の歳出は、款・項・目ごとに本年度予算額・前年度予算額・比較増減・本年度の財源内訳（財源の名前の下に金額）と、節（細節）の区分・金額、計上説明（番号つきの事業と金額）を1頁に印字する（単位千円、A4横）。一般会計の歳出は物理111-323頁（印字110-322、物理＝印字＋1）、第01款議会費から第18款予備費・歳出合計まで（最後の頁は歳出合計の財源内訳の続き）。特別会計18会計の歳出は別冊にあり、会計ごとの物理頁は scope のとおり（特別区財政調整 6、地方消費税清算 10-11、小笠原諸島生活再建資金 15、国民健康保険事業 22-26、母子父子福祉貸付資金 37-38、心身障害者扶養年金 43、地方独立行政法人東京都立病院機構貸付等事業 47-48、中小企業設備導入等資金 59-60、林業・木材産業改善資金助成 65、沿岸漁業改善資金助成 69、と場 74-76、都営住宅等事業 91-95、都営住宅等保証金 109-111、都市開発資金 116-117、用地 123-124、公債費 131-133、臨海都市基盤整備事業 139-141、工業用水道事業清算 152）。各会計は扉・目次・歳入の後に歳出があり、白紙の頁・給与費明細書・都債現在高調・債務負担行為は scope 外。公営企業会計予算説明書（病院・中央卸売市場・都市再開発・臨海地域開発・港湾・交通・水道・下水道など）は収益的収支・資本的収支の様式で款項目節の歳出の明細を持たないため選ばない（決算の選定と同じ範囲）。議案（令和8年第1回定例会議案（1））の予算本文は款・項の金額だけなので選ばない。予算案の概要・主要事業は一部の事業の説明なので選ばない。東京都オープンデータカタログは、この環境から 403 で確かめられなかった（2026-11-14）。補正予算は取らない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/130001/2026/initial-2.pdf",
@@ -1305,417 +1284,410 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度東京都一般会計予算説明書・特別会計予算説明書",
+      "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r7",
+      "inspected_at": "2026-11-14T10:44:30.357609+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度東京都一般会計予算説明書・特別会計予算説明書",
-          "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r7",
-          "inspected_at": "2026-11-14T10:44:30.357609+00:00",
-          "files": [
+          "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7ippansetumei.pdf",
+          "sha256": "863b28c5352bd3f2200abb3a620b7e0fe3b678b87b03afbc9b9b59a0aded9f81",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7ippansetumei.pdf",
-              "sha256": "863b28c5352bd3f2200abb3a620b7e0fe3b678b87b03afbc9b9b59a0aded9f81",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 116
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 118,
-                      "end": 325
-                    }
-                  ]
+                  "start": 14,
+                  "end": 116
                 }
               ]
             },
             {
-              "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7tokkaisetumei.pdf",
-              "sha256": "cba0f8def05f52f48bd64ac494886eef4cc613b9a48aa4759a5df856d9788bce",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 8,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 118,
+                  "end": 325
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7tokkaisetumei.pdf",
+          "sha256": "cba0f8def05f52f48bd64ac494886eef4cc613b9a48aa4759a5df856d9788bce",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "特別区財政調整会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 9,
-                      "end": 9
-                    }
-                  ]
-                },
+                  "start": 8,
+                  "end": 8
+                }
+              ]
+            },
+            {
+              "account": "特別区財政調整会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 14
-                    }
-                  ]
-                },
+                  "start": 9,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 20
-                    }
-                  ]
-                },
+                  "start": 15,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 21
-                    }
-                  ]
-                },
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 21,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 34
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 45
-                    }
-                  ]
-                },
+                  "start": 30,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 47
-                    }
-                  ]
-                },
+                  "start": 44,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 52,
-                      "end": 52
-                    }
-                  ]
-                },
+                  "start": 46,
+                  "end": 47
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 53,
-                      "end": 53
-                    }
-                  ]
-                },
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 58,
-                      "end": 58
-                    }
-                  ]
-                },
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 59,
-                      "end": 60
-                    }
-                  ]
-                },
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 72,
-                      "end": 72
-                    }
-                  ]
-                },
+                  "start": 59,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 73,
-                      "end": 74
-                    }
-                  ]
-                },
+                  "start": 72,
+                  "end": 72
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 80,
-                      "end": 80
-                    }
-                  ]
-                },
+                  "start": 73,
+                  "end": 74
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 81,
-                      "end": 81
-                    }
-                  ]
-                },
+                  "start": 80,
+                  "end": 80
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 86,
-                      "end": 86
-                    }
-                  ]
-                },
+                  "start": 81,
+                  "end": 81
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 87,
-                      "end": 87
-                    }
-                  ]
-                },
+                  "start": 86,
+                  "end": 86
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 92,
-                      "end": 93
-                    }
-                  ]
-                },
+                  "start": 87,
+                  "end": 87
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 94,
-                      "end": 96
-                    }
-                  ]
-                },
+                  "start": 92,
+                  "end": 93
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 108,
-                      "end": 111
-                    }
-                  ]
-                },
+                  "start": 94,
+                  "end": 96
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 112,
-                      "end": 116
-                    }
-                  ]
-                },
+                  "start": 108,
+                  "end": 111
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 130,
-                      "end": 131
-                    }
-                  ]
-                },
+                  "start": 112,
+                  "end": 116
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 132,
-                      "end": 134
-                    }
-                  ]
-                },
+                  "start": 130,
+                  "end": 131
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 138,
-                      "end": 139
-                    }
-                  ]
-                },
+                  "start": 132,
+                  "end": 134
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 140,
-                      "end": 141
-                    }
-                  ]
-                },
+                  "start": 138,
+                  "end": 139
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 146,
-                      "end": 147
-                    }
-                  ]
-                },
+                  "start": 140,
+                  "end": 141
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 148,
-                      "end": 149
-                    }
-                  ]
-                },
+                  "start": 146,
+                  "end": 147
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 156,
-                      "end": 157
-                    }
-                  ]
-                },
+                  "start": 148,
+                  "end": 149
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 158,
-                      "end": 160
-                    }
-                  ]
-                },
+                  "start": 156,
+                  "end": 157
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 166,
-                      "end": 167
-                    }
-                  ]
-                },
+                  "start": 158,
+                  "end": 160
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 168,
-                      "end": 170
-                    }
-                  ]
-                },
+                  "start": 166,
+                  "end": 167
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 182,
-                      "end": 183
-                    }
-                  ]
-                },
+                  "start": 168,
+                  "end": 170
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 184,
-                      "end": 185
-                    }
-                  ]
+                  "start": 182,
+                  "end": 183
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 185
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財務局「令和7年度予算」の頁に載る、都議会に提出した一般会計予算説明書（物理392頁）と特別会計予算説明書（物理188頁）の2冊。どちらもWinReader PRO で付けた OCR の文字層があるが、誤読が多いため scan として読む。歳入歳出予算の歳出は、款・項・目ごとに本年度予算額・前年度予算額・比較増減・本年度の財源内訳（財源の名前の下に金額）と、節（細節）の区分・金額、計上説明（番号つきの事業と金額）を1頁に印字する（単位千円、A4横）。一般会計の歳出は物理118-325頁（印字116-323、物理＝印字＋2）、第01款議会費から第18款予備費・歳出合計まで（最後の頁は歳出合計の財源内訳の続き）。特別会計18会計の歳出は別冊にあり、会計ごとの物理頁は scope のとおり（特別区財政調整 9、地方消費税清算 15-16、小笠原諸島生活再建資金 21、国民健康保険事業 30-34、母子父子福祉貸付資金 46-47、心身障害者扶養年金 53、地方独立行政法人東京都立病院機構貸付等事業 59-60、中小企業設備導入等資金 73-74、林業・木材産業改善資金助成 81、沿岸漁業改善資金助成 87、と場 94-96、都営住宅等事業 112-116、都営住宅等保証金 132-134、都市開発資金 140-141、用地 148-149、公債費 158-160、臨海都市基盤整備事業 168-170、工業用水道事業清算 184-185）。各会計は扉・目次・歳入の後に歳出があり、白紙の頁・給与費明細書・都債現在高調・債務負担行為は scope 外。公営企業会計予算説明書（病院・中央卸売市場・都市再開発・臨海地域開発・港湾・交通・水道・下水道など）は収益的収支・資本的収支の様式で款項目節の歳出の明細を持たないため選ばない（決算の選定と同じ範囲）。議案（令和7年第1回定例会議案（1））の予算本文は款・項の金額だけなので選ばない。予算案の概要・主要事業は一部の事業の説明なので選ばない。東京都オープンデータカタログは、この環境から 403 で確かめられなかった（2026-11-14）。補正予算は取らない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/130001/2025/initial-1.pdf",
@@ -1737,417 +1709,410 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度東京都一般会計予算説明書・特別会計予算説明書",
+      "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r6",
+      "inspected_at": "2026-11-14T10:44:30.357609+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度東京都一般会計予算説明書・特別会計予算説明書",
-          "landing_url": "https://www.zaimu.metro.tokyo.lg.jp/zaisei/yosan/r6",
-          "inspected_at": "2026-11-14T10:44:30.357609+00:00",
-          "files": [
+          "download_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6ippansetumei",
+          "sha256": "a1de0576d69a6ac33eca22246f2e599f0052a878514e0e0d635cc904561ae7f7",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6ippansetumei",
-              "sha256": "a1de0576d69a6ac33eca22246f2e599f0052a878514e0e0d635cc904561ae7f7",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 116
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 118,
-                      "end": 323
-                    }
-                  ]
+                  "start": 14,
+                  "end": 116
                 }
               ]
             },
             {
-              "download_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6tokkaisetumei",
-              "sha256": "1af769f7706c129a8075b3445310d46b401cd10121e18477b01c344409c4cc1c",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 8,
-                      "end": 8
-                    }
-                  ]
-                },
+                  "start": 118,
+                  "end": 323
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6tokkaisetumei",
+          "sha256": "1af769f7706c129a8075b3445310d46b401cd10121e18477b01c344409c4cc1c",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "特別区財政調整会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "特別区財政調整会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 9,
-                      "end": 9
-                    }
-                  ]
-                },
+                  "start": 8,
+                  "end": 8
+                }
+              ]
+            },
+            {
+              "account": "特別区財政調整会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 14
-                    }
-                  ]
-                },
+                  "start": 9,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方消費税清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
-                },
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "地方消費税清算会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 20
-                    }
-                  ]
-                },
+                  "start": 15,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "小笠原諸島生活再建資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 21
-                    }
-                  ]
-                },
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "小笠原諸島生活再建資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 29
-                    }
-                  ]
-                },
+                  "start": 21,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 34
-                    }
-                  ]
-                },
+                  "start": 26,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 47
-                    }
-                  ]
-                },
+                  "start": 30,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "母子父子福祉貸付資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 48,
-                      "end": 49
-                    }
-                  ]
-                },
+                  "start": 46,
+                  "end": 47
+                }
+              ]
+            },
+            {
+              "account": "母子父子福祉貸付資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 54,
-                      "end": 54
-                    }
-                  ]
-                },
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "心身障害者扶養年金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 55,
-                      "end": 55
-                    }
-                  ]
-                },
+                  "start": 54,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "心身障害者扶養年金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 60,
-                      "end": 61
-                    }
-                  ]
-                },
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 62,
-                      "end": 63
-                    }
-                  ]
-                },
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "地方独立行政法人東京都立病院機構貸付等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 74,
-                      "end": 75
-                    }
-                  ]
-                },
+                  "start": 62,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "中小企業設備導入等資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 76,
-                      "end": 77
-                    }
-                  ]
-                },
+                  "start": 74,
+                  "end": 75
+                }
+              ]
+            },
+            {
+              "account": "中小企業設備導入等資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 82,
-                      "end": 82
-                    }
-                  ]
-                },
+                  "start": 76,
+                  "end": 77
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "林業・木材産業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 83,
-                      "end": 84
-                    }
-                  ]
-                },
+                  "start": 82,
+                  "end": 82
+                }
+              ]
+            },
+            {
+              "account": "林業・木材産業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 88,
-                      "end": 88
-                    }
-                  ]
-                },
+                  "start": 83,
+                  "end": 84
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "沿岸漁業改善資金助成会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 89,
-                      "end": 89
-                    }
-                  ]
-                },
+                  "start": 88,
+                  "end": 88
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 94,
-                      "end": 95
-                    }
-                  ]
-                },
+                  "start": 89,
+                  "end": 89
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "と場会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 96,
-                      "end": 98
-                    }
-                  ]
-                },
+                  "start": 94,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "account": "と場会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 110,
-                      "end": 113
-                    }
-                  ]
-                },
+                  "start": 96,
+                  "end": 98
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 114,
-                      "end": 118
-                    }
-                  ]
-                },
+                  "start": 110,
+                  "end": 113
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 132,
-                      "end": 133
-                    }
-                  ]
-                },
+                  "start": 114,
+                  "end": 118
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都営住宅等保証金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 134,
-                      "end": 136
-                    }
-                  ]
-                },
+                  "start": 132,
+                  "end": 133
+                }
+              ]
+            },
+            {
+              "account": "都営住宅等保証金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 140,
-                      "end": 141
-                    }
-                  ]
-                },
+                  "start": 134,
+                  "end": 136
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "都市開発資金会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 142,
-                      "end": 143
-                    }
-                  ]
-                },
+                  "start": 140,
+                  "end": 141
+                }
+              ]
+            },
+            {
+              "account": "都市開発資金会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 148,
-                      "end": 149
-                    }
-                  ]
-                },
+                  "start": 142,
+                  "end": 143
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "用地会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 150,
-                      "end": 151
-                    }
-                  ]
-                },
+                  "start": 148,
+                  "end": 149
+                }
+              ]
+            },
+            {
+              "account": "用地会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 158,
-                      "end": 159
-                    }
-                  ]
-                },
+                  "start": 150,
+                  "end": 151
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "公債費会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 160,
-                      "end": 162
-                    }
-                  ]
-                },
+                  "start": 158,
+                  "end": 159
+                }
+              ]
+            },
+            {
+              "account": "公債費会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 168,
-                      "end": 169
-                    }
-                  ]
-                },
+                  "start": 160,
+                  "end": 162
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "臨海都市基盤整備事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 170,
-                      "end": 172
-                    }
-                  ]
-                },
+                  "start": 168,
+                  "end": 169
+                }
+              ]
+            },
+            {
+              "account": "臨海都市基盤整備事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 182,
-                      "end": 183
-                    }
-                  ]
-                },
+                  "start": 170,
+                  "end": 172
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "工業用水道事業清算会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 184,
-                      "end": 185
-                    }
-                  ]
+                  "start": 182,
+                  "end": 183
+                }
+              ]
+            },
+            {
+              "account": "工業用水道事業清算会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 185
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "財務局「令和6年度予算」の頁に載る、都議会に提出した一般会計予算説明書（物理384頁）と特別会計予算説明書（物理188頁）の2冊。どちらも文字層の無い画像PDF。歳入歳出予算の歳出は、款・項・目ごとに本年度予算額・前年度予算額・比較増減・本年度の財源内訳（財源の名前の下に金額）と、節（細節）の区分・金額、計上説明（番号つきの事業と金額）を1頁に印字する（単位千円、A4横）。一般会計の歳出は物理118-323頁（印字116-321、物理＝印字＋2）、第01款議会費から第18款予備費・歳出合計まで（最後の頁は歳出合計の財源内訳の続き）。特別会計18会計の歳出は別冊にあり、会計ごとの物理頁は scope のとおり（特別区財政調整 9、地方消費税清算 15-16、小笠原諸島生活再建資金 21、国民健康保険事業 30-34、母子父子福祉貸付資金 48-49、心身障害者扶養年金 55、地方独立行政法人東京都立病院機構貸付等事業 62-63、中小企業設備導入等資金 76-77、林業・木材産業改善資金助成 83-84、沿岸漁業改善資金助成 89、と場 96-98、都営住宅等事業 114-118、都営住宅等保証金 134-136、都市開発資金 142-143、用地 150-151、公債費 160-162、臨海都市基盤整備事業 170-172、工業用水道事業清算 184-185）。各会計は扉・目次・歳入の後に歳出があり、白紙の頁・給与費明細書・都債現在高調・債務負担行為は scope 外。公営企業会計予算説明書（病院・中央卸売市場・都市再開発・臨海地域開発・港湾・交通・水道・下水道など）は収益的収支・資本的収支の様式で款項目節の歳出の明細を持たないため選ばない（決算の選定と同じ範囲）。議案（令和6年第1回定例会議案（1））の予算本文は款・項の金額だけなので選ばない。予算案の概要・主要事業は一部の事業の説明なので選ばない。東京都オープンデータカタログは、この環境から 403 で確かめられなかった（2026-11-14）。補正予算は取らない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/130001/2024/initial-2.pdf",

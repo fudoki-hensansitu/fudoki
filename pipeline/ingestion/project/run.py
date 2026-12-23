@@ -41,20 +41,16 @@ def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[d
     for entry in declared:
         selection = json.loads((selections / f'{entry["jurisdiction"]}.json').read_text(encoding='utf-8'))
         for item in selection.get('evaluation_selections', []):
-            archive = item.get('archive')
             year = item['target']['fiscal_year']
-            if not archive or ('years' in entry and year not in entry['years']):
+            if item['status'] != 'selected' or not item['archive'] or ('years' in entry and year not in entry['years']):
                 continue
-            candidate = next(c for c in item['candidates'] if c['id'] == archive['candidate_id'])
-            for stored in archive['files']:
-                url = stored.get('final_url') or next(
-                    f['download_url'] for f in candidate['files'] if f['sha256'] == stored['sha256'])
+            for stored in item['archive']['files']:
                 out.append({'jurisdiction': entry['jurisdiction'], 'fiscal_year': year,
                             **({'layout': entry['layout']} if 'layout' in entry else {}),
                             **({'workflow': entry['workflow']} if 'workflow' in entry else {}),
                             **({'ocr': entry['ocr'].get('observations', {}).get(stored['sha256'])} if 'ocr' in entry else {}),
                             'directions': entry.get('directions', {}),
-                            'title': candidate['title'], 'landing_url': candidate['landing_url'], 'url': url,
+                            'title': item['title'], 'landing_url': item['landing_url'], 'url': stored['final_url'],
                             'sha256': stored['sha256'], 'reference': {'key': stored['key'], 'sha256': stored['sha256']}})
     return out
 

@@ -338,7 +338,7 @@ class RefreshJevAnswersTest(RefreshFixture):
         code.parent.mkdir(parents=True, exist_ok=True)
         code.write_text(PDF_CONVERTER)
         code.with_name('options.schema.json').write_text(json.dumps({'type': 'object'}))
-        for file in self.selection['candidates'][0]['files']:
+        for file in self.selection['files']:
             file.update(format='pdf', pdf_type='text')
             file['scope'][0]['pages'] = [{'start': 1, 'end': 1}]
         for receipt in self.selection['archive']['files']:

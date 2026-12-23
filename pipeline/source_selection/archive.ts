@@ -32,12 +32,12 @@ export type ArchiveTransport = {
   remove(key: string): Promise<void>
 }
 
-export type ArchiveFile = { download_url: string; sha256: string | null; format: 'csv' | 'pdf'; acquisition?: PowerBiAcquisition }
-export type ArchiveSelection = {
-  target: SourceTarget
-  candidates: { id: string; files: ArchiveFile[] }[]
-  selected_candidate_id: string | null
-  archive: ArchivedOrigin | null
+export type ArchiveFile = { download_url: string; sha256: string; format: 'csv' | 'pdf'; acquisition?: PowerBiAcquisition }
+export type SelectedDocument = { status: 'selected'; target: SourceTarget; files: ArchiveFile[]; archive: ArchivedOrigin | null }
+export type ArchiveSelection = SelectedDocument | { status: 'unselected'; target: SourceTarget }
+
+function isSelected<S extends ArchiveSelection>(selection: S): selection is Extract<S, { status: 'selected' }> {
+  return selection.status === 'selected'
 }
 
 export type ArchiveKind = {
@@ -69,17 +69,15 @@ export const evaluationKind: ArchiveKind = {
   key: (target, format, index) => evaluationObjectKey(settlementTarget(target), format, index),
 }
 
-export function planFiles(group: ArchiveSelection[], previous?: ArchiveSelection, nextPart?: number, kind: ArchiveKind = settlementKind): { file: ArchiveFile; key: string }[] {
+export function planFiles(group: SelectedDocument[], previous?: SelectedDocument, nextPart?: number, kind: ArchiveKind = settlementKind): { file: ArchiveFile; key: string }[] {
   if (!group.length) throw new Error('Empty archive group')
   kind.parse(group)
   const slot = kind.slot(group[0]!.target)
   const byHash = new Map<string, ArchiveFile>()
   const urls = new Map<string, string>()
   for (const selection of group) {
-    if (selection.selected_candidate_id === null || kind.slot(selection.target) !== slot) throw new Error('Expected one selected document group')
-    const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)!
-    for (const file of candidate.files) {
-      if (file.sha256 === null) throw new Error('Selected file needs inspected byte identity')
+    if (kind.slot(selection.target) !== slot) throw new Error('Expected one selected document group')
+    for (const file of selection.files) {
       const previous = urls.get(file.download_url)
       if (previous && previous !== file.sha256) throw new Error('Conflicting byte identities for the same URL')
       urls.set(file.download_url, file.sha256)
@@ -88,27 +86,26 @@ export function planFiles(group: ArchiveSelection[], previous?: ArchiveSelection
       if (!same || file.download_url < same.download_url) byHash.set(file.sha256, file)
     }
   }
-  const files = [...byHash.values()].sort((a, b) => a.sha256!.localeCompare(b.sha256!))
+  const files = [...byHash.values()].sort((a, b) => a.sha256.localeCompare(b.sha256))
   const receipts = retainedReceipts(group, previous, kind)
   const highest = Math.max(0, ...[...receipts.values()].map(item => Number(item.key.slice(slot.length).match(/^-(\d+)\./)?.[1] ?? 0)))
-  if (nextPart !== undefined && (!previous || !Number.isSafeInteger(nextPart) || nextPart <= highest || !files.some(file => !receipts.has(file.sha256!)))) {
+  if (nextPart !== undefined && (!previous || !Number.isSafeInteger(nextPart) || nextPart <= highest || !files.some(file => !receipts.has(file.sha256)))) {
     throw new Error('next-part requires new replacement bytes and an integer above the saved part numbers')
   }
   let next = nextPart === undefined ? highest : nextPart - 1
-  const planned = files.map((file, index) => ({ file, key: receipts.get(file.sha256!)?.key ?? kind.key(
+  const planned = files.map((file, index) => ({ file, key: receipts.get(file.sha256)?.key ?? kind.key(
     group[0]!.target, file.format, receipts.size ? ++next : files.length === 1 ? undefined : index + 1) }))
   const keys = planned.map(item => item.key)
   if (new Set(keys).size !== keys.length) throw new Error('Duplicate planned original key')
   for (const selection of group) {
-    const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)!
-    kind.parse([{ ...selection, archive: { bucket: ARCHIVE_BUCKET, candidate_id: candidate.id,
-      archived_at: new Date().toISOString(), files: candidate.files.map(file => ({ key: planned.find(item => item.file.sha256 === file.sha256)!.key,
-        sha256: file.sha256!, final_url: file.download_url })) } }])
+    kind.parse([{ ...selection, archive: { bucket: ARCHIVE_BUCKET,
+      archived_at: new Date().toISOString(), files: selection.files.map(file => ({ key: planned.find(item => item.file.sha256 === file.sha256)!.key,
+        sha256: file.sha256, final_url: file.download_url })) } }])
   }
   return planned
 }
 
-function retainedReceipts(group: ArchiveSelection[], previous?: ArchiveSelection, kind: ArchiveKind = settlementKind) {
+function retainedReceipts(group: SelectedDocument[], previous?: SelectedDocument, kind: ArchiveKind = settlementKind) {
   if (previous) {
     kind.parse([previous])
     if (group.length !== 1 || targetKey(previous.target) !== targetKey(group[0]!.target) || !previous.archive) {
@@ -119,11 +116,10 @@ function retainedReceipts(group: ArchiveSelection[], previous?: ArchiveSelection
   const keys = new Set<string>()
   const formats = new Map<string, string>()
   for (const selection of [...group, ...(previous ? [previous] : [])]) {
-    const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)
-    for (const file of candidate?.files ?? []) {
-      const format = formats.get(file.sha256!)
+    for (const file of selection.files) {
+      const format = formats.get(file.sha256)
       if (format && format !== file.format) throw new Error('Conflicting formats for retained bytes')
-      formats.set(file.sha256!, file.format)
+      formats.set(file.sha256, file.format)
     }
     for (const receipt of selection.archive?.files ?? []) {
       const saved = receipts.get(receipt.sha256)
@@ -134,37 +130,32 @@ function retainedReceipts(group: ArchiveSelection[], previous?: ArchiveSelection
     }
   }
   if (previous) {
-    const selected = group[0]!.candidates.find(item => item.id === group[0]!.selected_candidate_id)!
-    const hashes = new Set(selected.files.map(file => file.sha256))
+    const hashes = new Set(group[0]!.files.map(file => file.sha256))
     if (previous.archive!.files.some(receipt => !hashes.has(receipt.sha256))) throw new Error('Replacement must retain previously archived files')
   }
   return receipts
 }
 
-export function planArchives<S extends ArchiveSelection>(selections: S[], kind: ArchiveKind = settlementKind): S[][] {
+export function planArchives<S extends ArchiveSelection>(selections: S[], kind: ArchiveKind = settlementKind): Extract<S, { status: 'selected' }>[][] {
   kind.parse(selections)
-  const groups = selections.filter(selection => selection.selected_candidate_id !== null).map(selection => [selection])
+  const groups = selections.filter(isSelected).map(selection => [selection])
   for (const group of groups) planFiles(group, undefined, undefined, kind)
   return groups
 }
 
-export function isArchived(group: ArchiveSelection[], previous?: ArchiveSelection, nextPart?: number, kind: ArchiveKind = settlementKind): boolean {
-  const keys = new Map(planFiles(group, previous, nextPart, kind).map(item => [item.file.sha256!, item.key]))
-  return group.every(selection => {
-    if (selection.selected_candidate_id === null || selection.archive === null) return false
-    const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)!
-    return selection.archive.candidate_id === candidate.id && selection.archive.files.length === candidate.files.length &&
-      candidate.files.every((file, index) => selection.archive!.files[index]!.sha256 === file.sha256 && selection.archive!.files[index]!.key === keys.get(file.sha256!))
-  })
+export function isArchived(group: SelectedDocument[], previous?: SelectedDocument, nextPart?: number, kind: ArchiveKind = settlementKind): boolean {
+  const keys = new Map(planFiles(group, previous, nextPart, kind).map(item => [item.file.sha256, item.key]))
+  return group.every(({ files, archive }) => archive !== null && archive.files.length === files.length &&
+    files.every((file, index) => archive.files[index]!.sha256 === file.sha256 && archive.files[index]!.key === keys.get(file.sha256)))
 }
 
 export async function archiveSelected<S extends ArchiveSelection>(selection: S, transport: ArchiveTransport, kind: ArchiveKind = settlementKind): Promise<S> {
   kind.parse([selection])
-  if (selection.selected_candidate_id === null) return selection
+  if (!isSelected(selection)) return selection
   return (await archiveGroup([selection], transport, undefined, undefined, kind))[0]!
 }
 
-export async function archiveGroup<S extends ArchiveSelection>(group: S[], transport: ArchiveTransport, previous?: ArchiveSelection, nextPart?: number, kind: ArchiveKind = settlementKind): Promise<S[]> {
+export async function archiveGroup<S extends SelectedDocument>(group: S[], transport: ArchiveTransport, previous?: SelectedDocument, nextPart?: number, kind: ArchiveKind = settlementKind): Promise<S[]> {
   const groups = planArchives(group, kind)
   if (groups.length !== 1 || groups[0]!.length !== group.length) throw new Error('Expected one selected document group')
   if (isArchived(group, previous, nextPart, kind)) return group
@@ -173,12 +164,12 @@ export async function archiveGroup<S extends ArchiveSelection>(group: S[], trans
   const prefix = kind.slot(group[0]!.target) + '-'
   const previousKeys = await transport.list(prefix)
   if (previousKeys.some(key => !key.startsWith(prefix))) throw new Error('Object listing escaped the requested prefix')
-  if (previous && planned.some(item => !retained.has(item.file.sha256!) && previousKeys.includes(item.key))) throw new Error('New original key already exists; refusing overwrite')
+  if (previous && planned.some(item => !retained.has(item.file.sha256) && previousKeys.includes(item.key))) throw new Error('New original key already exists; refusing overwrite')
   const directory = await mkdtemp(join(tmpdir(), 'fudoki-origin-parts-'))
   try {
     const downloaded = []
     for (const item of planned) {
-      if (retained.has(item.file.sha256!)) continue
+      if (retained.has(item.file.sha256)) continue
       const response = await transport.download(item.file.download_url, item.file.acquisition)
       if (digest(response.body) !== item.file.sha256) throw new Error(`Original changed; inspect and reselect before archiving: ${item.file.download_url}`)
       if (!matchesDeclaredFormat(response.body, item.file.format)) throw new Error(`Original is not a ${item.file.format.toUpperCase()}; inspect and reselect before archiving: ${item.file.download_url}`)
@@ -191,12 +182,9 @@ export async function archiveGroup<S extends ArchiveSelection>(group: S[], trans
     const keep = new Set(planned.map(item => item.key))
     const oldKeys = new Set([...previousKeys, ...kind.formats.map(format => kind.key(group[0]!.target, format))])
     if (!previous) for (const key of oldKeys) if (!keep.has(key)) await transport.remove(key)
-    const saved = new Map([...retained, ...downloaded.map(item => [item.file.sha256!, { key: item.key, sha256: item.file.sha256!, final_url: item.final_url }] as const)])
+    const saved = new Map([...retained, ...downloaded.map(item => [item.file.sha256, { key: item.key, sha256: item.file.sha256, final_url: item.final_url }] as const)])
     const archived_at = new Date().toISOString()
-    const result = group.filter(selection => selection.selected_candidate_id !== null).map(selection => {
-      const candidate = selection.candidates.find(item => item.id === selection.selected_candidate_id)!
-      return { ...selection, archive: { bucket: ARCHIVE_BUCKET, candidate_id: candidate.id, files: candidate.files.map(file => saved.get(file.sha256!)!), archived_at } }
-    })
+    const result = group.map(selection => ({ ...selection, archive: { bucket: ARCHIVE_BUCKET, files: selection.files.map(file => saved.get(file.sha256)!), archived_at } }))
     kind.parse(result)
     return result
   } finally { await rm(directory, { recursive: true, force: true }) }
@@ -276,10 +264,12 @@ async function main(args: string[]) {
   }
   if (nextPart !== undefined && (!replacementPath || !Number.isSafeInteger(nextPart))) throw new Error('next-part requires replacement and a positive safe integer')
   const kind = evaluation ? evaluationKind : settlementKind
-  const replacement: ArchiveSelection | undefined = replacementPath ? JSON.parse(await readFile(replacementPath, 'utf8')) : undefined
-  if (replacement) kind.parse([replacement])
-  if (replacement) {
-    if (replacement.selected_candidate_id === null || replacement.archive !== null) throw new Error('Replacement must be selected with archive:null')
+  const requested: ArchiveSelection | undefined = replacementPath ? JSON.parse(await readFile(replacementPath, 'utf8')) : undefined
+  let replacement: SelectedDocument | undefined
+  if (requested) {
+    kind.parse([requested])
+    if (!isSelected(requested) || requested.archive !== null) throw new Error('Replacement must be selected with archive:null')
+    replacement = requested
     if (jurisdiction && jurisdiction !== replacement.target.jurisdiction) throw new Error('Replacement jurisdiction differs from requested jurisdiction')
     jurisdiction = replacement.target.jurisdiction
   }
@@ -290,11 +280,11 @@ async function main(args: string[]) {
     data: jurisdictionSelectionsSchema.parse(JSON.parse(await readFile(join(import.meta.dir, name), 'utf8'))),
   })))
   const selectionsOf = (file: (typeof files)[number]): ArchiveSelection[] => file.data[kind.field] ?? []
-  const selected = files.flatMap(file => selectionsOf(file).filter(selection => selection.selected_candidate_id !== null))
-  let groups = planArchives(files.flatMap(selectionsOf), kind)
+  const selected = files.flatMap(file => selectionsOf(file).filter(isSelected))
+  let groups: SelectedDocument[][] = planArchives(files.flatMap(selectionsOf), kind)
   for (const file of files) if (`${file.data.jurisdiction}.json` !== file.path.split('/').at(-1)) throw new Error(`Jurisdiction differs from file: ${file.path}`)
-  const locations = new Map(files.flatMap(file => selectionsOf(file).map((selection, index) => [selection, { file, index }] as const)))
-  let previous: ArchiveSelection | undefined
+  const locations = new Map<ArchiveSelection, { file: (typeof files)[number]; index: number }>(files.flatMap(file => selectionsOf(file).map((selection, index) => [selection, { file, index }] as const)))
+  let previous: SelectedDocument | undefined
   if (replacement) {
     previous = selected.find(selection => targetKey(selection.target) === targetKey(replacement.target))
     if (!previous) throw new Error('Replacement target is absent from the current selected registry')
@@ -327,7 +317,7 @@ async function main(args: string[]) {
       archived++
       const planned = planFiles(group, previous, nextPart, kind)
       const retained = retainedReceipts(group, previous, kind)
-      uploadedFiles += planned.filter(item => !retained.has(item.file.sha256!)).length
+      uploadedFiles += planned.filter(item => !retained.has(item.file.sha256)).length
       console.error(JSON.stringify({ archived, slot: kind.slot(group[0]!.target), files: planned.length, targets: group.length }))
     }
   }

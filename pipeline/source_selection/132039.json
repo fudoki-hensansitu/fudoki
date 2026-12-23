@@ -9,221 +9,214 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1053505.html",
+      "inspected_at": "2026-10-07T15:25:19.419431+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1053505.html",
-          "inspected_at": "2026-10-07T15:25:19.419431+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-04.pdf",
+          "sha256": "f15f7b53d8907612a75d71d367d82beba3ee7efd804d874fe2d5f41e0b62d4d1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-04.pdf",
-              "sha256": "f15f7b53d8907612a75d71d367d82beba3ee7efd804d874fe2d5f41e0b62d4d1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 142
-                    }
-                  ]
+                  "start": 1,
+                  "end": 142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-07.pdf",
+          "sha256": "62e902133a4df1d67267a6d27e5ddc712069687fa7dd8775c13da7d73a9a2682",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-07.pdf",
-              "sha256": "62e902133a4df1d67267a6d27e5ddc712069687fa7dd8775c13da7d73a9a2682",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-08.pdf",
+          "sha256": "c38a025978426932f97e5ccd6d8032839d1ff52646ed70da33b96fee0d8c2ea9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-09.pdf",
+          "sha256": "340be188152d5198d2847302a96bf3f8ac048359504c111e246c1de484c103af",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-10.pdf",
+          "sha256": "10d9072513b81a5e615bd67097b2e06c17cca7085ff36b94ad0cdb349a638956",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 13
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-08.pdf",
-              "sha256": "c38a025978426932f97e5ccd6d8032839d1ff52646ed70da33b96fee0d8c2ea9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 6
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-09.pdf",
-              "sha256": "340be188152d5198d2847302a96bf3f8ac048359504c111e246c1de484c103af",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 5,
+                  "end": 16
                 },
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 12
-                    }
-                  ]
+                  "start": 19,
+                  "end": 22
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-11.pdf",
+          "sha256": "fed79d888a405ffa17245a19daf2f294cefa8ffc8c004302c525f606322a09fc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-10.pdf",
-              "sha256": "10d9072513b81a5e615bd67097b2e06c17cca7085ff36b94ad0cdb349a638956",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 6
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    },
-                    {
-                      "start": 5,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-11.pdf",
-              "sha256": "fed79d888a405ffa17245a19daf2f294cefa8ffc8c004302c525f606322a09fc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    },
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 7,
-                      "end": 14
-                    },
-                    {
-                      "start": 17,
-                      "end": 20
-                    }
-                  ]
+                  "start": 7,
+                  "end": 14
+                },
+                {
+                  "start": 17,
+                  "end": 20
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-03.pdf",
+          "sha256": "774a91441a9344bf028fe7845c6b6ec860f156ef746e1f76d7a1c27cc66b1006",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-03.pdf",
-              "sha256": "774a91441a9344bf028fe7845c6b6ec860f156ef746e1f76d7a1c27cc66b1006",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 26
-                    }
-                  ]
+                  "start": 1,
+                  "end": 26
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度(予算書)掲載ページ(1053505、2026-02-16掲載)の分冊で全会計の歳出を覆う。款・項・目に節・区分金額・説明が同一明細で対応し、単位は千円。R8-04=一般会計歳出説明書(物理1-142頁、1款議会費-13款予備費、歳出のみ)。R8-07/08/09は特別会計別冊で歳入説明書→歳出説明書→給与費明細書の順（国保:歳入1-4・歳出5-13・給与費14、後期高齢者:歳入1-3・歳出4-6・給与費7、介護:歳入1-5・歳出6-12・給与費13。給与費明細書は歳出範囲から除外）。R8-10=水道事業会計(予算実施計画1-2・明細書:収益的収入3-4/収益的支出5-16/資本的収入17-18/資本的支出19-22、以降はCF計算書・給与費明細書・予定財務諸表・注記)。R8-11=下水道事業会計(実施計画1-4・明細書:収益的収入5-6/収益的支出7-14/資本的収入15-16/資本的支出17-20、以降はCF・給与費・債務負担行為調書・財務諸表・注記)。全会計=一般会計・国民健康保険事業会計・後期高齢者医療会計・介護保険事業会計・水道事業会計・下水道事業会計の6会計で、掲載一覧・議案一覧と一致。給与費明細書等(R8-05)・総括(R8-02/R8-06)・表紙目次議案(R8-01)は範囲外のため選定ファイルに含めない。文字PDFを選定（CSVの公開は市オープンデータ検索・東京都カタログに該当なし）。 歳入は同じ掲載頁の「一般会計(歳入)」の冊(R8-03)を足した。公営企業会計の歳入は款・項・目・節の木とは別の体系のため取り込まない。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2026/initial-5.pdf",
@@ -270,245 +263,238 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1054963.html",
+      "inspected_at": "2026-10-07T15:25:19.419431+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1054963.html",
-          "inspected_at": "2026-10-07T15:25:19.419431+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_saishutsu.pdf",
+          "sha256": "28687b0c671f7a33266a0d5e1e66f2d7c372bb949fc41053ff5705b6a1d0e72f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_saishutsu.pdf",
-              "sha256": "28687b0c671f7a33266a0d5e1e66f2d7c372bb949fc41053ff5705b6a1d0e72f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 92
-                    }
-                  ]
+                  "start": 1,
+                  "end": 92
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_saishutsu.pdf",
+          "sha256": "e4106ec7f171d2a2982f5af5383507d5d4ab2018600e2396146041a7a349a0fd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_saishutsu.pdf",
-              "sha256": "e4106ec7f171d2a2982f5af5383507d5d4ab2018600e2396146041a7a349a0fd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    }
-                  ]
+                  "start": 1,
+                  "end": 6
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_saishutsu.pdf",
+          "sha256": "a2feb715ccf0d41a7f3c6bae762d2d19b0225c2b586f9170c74cd6fa13a9af2c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_saishutsu.pdf",
-              "sha256": "a2feb715ccf0d41a7f3c6bae762d2d19b0225c2b586f9170c74cd6fa13a9af2c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 3
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_saishutsu.pdf",
+          "sha256": "53f088db3a24f4489d38e6e3de06797d5191b96f61a78c6b086bdcc74ae7f447",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_saishutsu.pdf",
-              "sha256": "53f088db3a24f4489d38e6e3de06797d5191b96f61a78c6b086bdcc74ae7f447",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R80901kessan.pdf",
+          "sha256": "84743fdd8cf408d7c7f9cbe4e92cdea0708cabfe2407421286eb91db93e783b0",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R80901kessan.pdf",
-              "sha256": "84743fdd8cf408d7c7f9cbe4e92cdea0708cabfe2407421286eb91db93e783b0",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 38,
-                      "end": 43
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 38,
-                      "end": 43
-                    }
-                  ]
+                  "start": 38,
+                  "end": 43
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R7kessansyo.pdf",
-              "sha256": "730ea15f16e6607a8d9153a1602c4495f2e9ffb2f783b146f8da2856b8da8ada",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 33,
-                      "end": 33
-                    },
-                    {
-                      "start": 36,
-                      "end": 36
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 34,
-                      "end": 35
-                    },
-                    {
-                      "start": 37,
-                      "end": 37
-                    }
-                  ]
+                  "start": 38,
+                  "end": 43
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R7kessansyo.pdf",
+          "sha256": "730ea15f16e6607a8d9153a1602c4495f2e9ffb2f783b146f8da2856b8da8ada",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 33,
+                  "end": 33
+                },
+                {
+                  "start": 36,
+                  "end": 36
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_sainyuu.pdf",
-              "sha256": "a6b7c29029f9d90e5bfd71368e618b448d4fc9b797e826cba00e3e346aceee66",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 26
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 34,
+                  "end": 35
+                },
+                {
+                  "start": 37,
+                  "end": 37
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_sainyuu.pdf",
+          "sha256": "a6b7c29029f9d90e5bfd71368e618b448d4fc9b797e826cba00e3e346aceee66",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_sainyuu.pdf",
-              "sha256": "06b8e1e138ac56f1691549c5cc25f14d2d426ca858d8aba81be26d2aab9b48d2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 26
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_sainyuu.pdf",
+          "sha256": "06b8e1e138ac56f1691549c5cc25f14d2d426ca858d8aba81be26d2aab9b48d2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_sainyuu.pdf",
-              "sha256": "4f68c260a5cfc5435c50654b5790ae769c59debfff4cdbc5e809c7efa7ab1313",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_sainyuu.pdf",
+          "sha256": "4f68c260a5cfc5435c50654b5790ae769c59debfff4cdbc5e809c7efa7ab1313",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_sainyuu.pdf",
-              "sha256": "baa3c04edfe5d8fbe7d8edc778f448194e8595ab3cb18d41feba732b2955c541",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_sainyuu.pdf",
+          "sha256": "baa3c04edfe5d8fbe7d8edc778f448194e8595ab3cb18d41feba732b2955c541",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度(決算書・決算事項別明細書)掲載ページ(1054963、2026-09-01掲載)から歳出明細を選定。一般会計・国保事業・後期高齢者医療・介護保険事業の4会計は会計別の決算事項別明細書(歳出)分冊で、款・項・目に節区分と支出済額・翌年度繰越額・不用額が同一明細で対応し単位は円（R7meisai_*_saishutsu、全頁が歳出明細）。水道事業会計決算書(1005710頁、R80901kessan.pdf、51頁)はMicrosoft Print To PDFの輪郭線PDFで文字層なし(pdf_type=scan)。目次(物理3頁)より収益的収入及び支出=印字2-3頁→物理6-7頁、資本的収入及び支出=印字4-5頁→物理8-9頁、収益費用明細書=印字34-37頁→物理38-41頁、資本的収入支出明細書=印字38-39頁→物理42-43頁に款・項・目・節と金額(円)の支出明細を確認。下水道事業会計決算書(1034118頁、R7kessansyo.pdf、45頁、文字PDF)は収益的収入及び支出=物理6-7頁、資本的収入及び支出=物理8-9頁、収益費用明細書=33頁(収入)/34-35頁(支出)、資本的収入支出明細書=36頁(収入)/37頁(支出)で款・項・目・節と金額(円・税抜)。歳入歳出決算書(款項レベル総括)・歳入明細書・実質収支調書等は歳出明細の要件に不要または範囲外。全会計6会計を覆う。 歳入は同じ掲載頁の各会計の「決算事項別明細書（歳入）」を会計ごとに足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2025/settlement-1.pdf",
@@ -570,249 +556,242 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1052110.html",
+      "inspected_at": "2026-10-08T00:51:30+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1052110.html",
-          "inspected_at": "2026-10-08T00:51:30+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_saishutsu.pdf",
+          "sha256": "3e8e7803167c66a76efd31d364d80f82c511dd2e7e391a4b8ef68ba526be8b45",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_saishutsu.pdf",
-              "sha256": "3e8e7803167c66a76efd31d364d80f82c511dd2e7e391a4b8ef68ba526be8b45",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 91
-                    }
-                  ]
+                  "start": 1,
+                  "end": 91
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_saishutsu.pdf",
+          "sha256": "e6132d40f1ea2e63274cb760ea2907f8dfb009d69a87ddff90c22c8c5c2b8bca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_saishutsu.pdf",
-              "sha256": "e6132d40f1ea2e63274cb760ea2907f8dfb009d69a87ddff90c22c8c5c2b8bca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 7
-                    }
-                  ]
+                  "start": 1,
+                  "end": 7
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_saishutsu.pdf",
+          "sha256": "4a9ed20e2219f0a39b06d87a1d238db73b7380cbe57fd5ab651bca27e0c69e3b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_saishutsu.pdf",
-              "sha256": "4a9ed20e2219f0a39b06d87a1d238db73b7380cbe57fd5ab651bca27e0c69e3b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 3
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_saishutsu.pdf",
+          "sha256": "6a7153fec8d09f9faf50326191f7420181eb3b1cc3d20b4a7eb6749a2d007cef",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_saishutsu.pdf",
-              "sha256": "6a7153fec8d09f9faf50326191f7420181eb3b1cc3d20b4a7eb6749a2d007cef",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R70903kessan.pdf",
+          "sha256": "6aeab12179c36a93d01e63194b2a0616074a41b44410e13af4f2ea3306168c8e",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R70903kessan.pdf",
-              "sha256": "6aeab12179c36a93d01e63194b2a0616074a41b44410e13af4f2ea3306168c8e",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 38,
-                      "end": 38
-                    },
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 39,
-                      "end": 42
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R6kessansyo.pdf",
-              "sha256": "ef6f202677dff84b35460afb06f832c91dc99e225b19431eaec295d9c79e62c4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 31,
-                      "end": 31
-                    },
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
+                  "start": 38,
+                  "end": 38
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 32,
-                      "end": 33
-                    },
-                    {
-                      "start": 35,
-                      "end": 35
-                    }
-                  ]
+                  "start": 42,
+                  "end": 42
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_sainyuu.pdf",
-              "sha256": "250cde024c6434e872b63f369d2de9b9da2d504d88c029aa7098dcda4f92fe7a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 25
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 39,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R6kessansyo.pdf",
+          "sha256": "ef6f202677dff84b35460afb06f832c91dc99e225b19431eaec295d9c79e62c4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 31,
+                  "end": 31
+                },
+                {
+                  "start": 34,
+                  "end": 34
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_sainyuu.pdf",
-              "sha256": "bf92576e5ec218cda341824da0f2d0534fae6446cf4264237cd239d22fbefad1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 32,
+                  "end": 33
+                },
+                {
+                  "start": 35,
+                  "end": 35
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_sainyuu.pdf",
+          "sha256": "250cde024c6434e872b63f369d2de9b9da2d504d88c029aa7098dcda4f92fe7a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_sainyuu.pdf",
-              "sha256": "a641cd19beb159a1b5e57e732726947041d86f4f8b28fcb91f7d5ca300a098e5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 25
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_sainyuu.pdf",
+          "sha256": "bf92576e5ec218cda341824da0f2d0534fae6446cf4264237cd239d22fbefad1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_sainyuu.pdf",
-              "sha256": "544dd93b34bc8a9996bc4aa5979f2d4751d62c3301ae30c20e2c9a2ec093dcc4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_sainyuu.pdf",
+          "sha256": "a641cd19beb159a1b5e57e732726947041d86f4f8b28fcb91f7d5ca300a098e5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_sainyuu.pdf",
+          "sha256": "544dd93b34bc8a9996bc4aa5979f2d4751d62c3301ae30c20e2c9a2ec093dcc4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度(決算書・決算事項別明細書)掲載ページ(1052110)から歳出明細を選定。一般会計・国保事業・後期高齢者医療・介護保険事業の4会計は会計別の決算事項別明細書(歳出)分冊で、款・項・目に節区分と支出済額・翌年度繰越額・不用額が同一明細で対応し単位は円（R6meisai_*_saishutsu、全頁が歳出明細）。水道事業会計決算書(1005710頁の令和6年度版、R70903kessan.pdf、50頁)はMicrosoft Print To PDFの輪郭線PDFで文字層なし(pdf_type=scan)。目次(物理3頁)より収益的収入及び支出=印字2-3頁→物理6-7頁、資本的収入及び支出=印字4-5頁→物理8-9頁、収益費用明細書は物理38頁が収入、39-41頁が支出（費用）、資本的収入支出明細書は物理42頁に収入と支出を併記（各明細の消費税抜き・単位円）。43頁は白紙でscope外。収支報告6-9頁は左右対で予算と決算を読む範囲、税区分は未確認。画像chk-38/39/41/42で方向を区別してscopeを訂正した。下水道事業会計決算書(1034118頁、R6kessansyo.pdf、43頁、文字PDF)は収益的収入及び支出=物理6-7頁、資本的収入及び支出=物理8-9頁、収益費用明細書=31頁(収入)/32-33頁(支出)、資本的収入支出明細書=34頁(収入)/35頁(支出)で款・項・目・節と金額(円・税抜;収支報告は円・税込)。歳入歳出決算書(款項総括)・歳入明細書・実質収支調書等は範囲外。全会計6会計を覆う。 歳入は同じ掲載頁の各会計の「決算事項別明細書（歳入）」を会計ごとに足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2024/settlement-1.pdf",
@@ -874,221 +853,214 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1049269.html",
+      "inspected_at": "2026-10-08T07:04:45.544568+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1049269.html",
-          "inspected_at": "2026-10-08T07:04:45.544568+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-04.pdf",
+          "sha256": "a200885b913f393caf6f3aa9464f3373d54b1d364298b1c98b92ef03c8721159",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-04.pdf",
-              "sha256": "a200885b913f393caf6f3aa9464f3373d54b1d364298b1c98b92ef03c8721159",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 145
-                    }
-                  ]
+                  "start": 1,
+                  "end": 145
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-10.pdf",
+          "sha256": "9243034ed8b84e84b701c1d2bbdf48d34c91d82d41efd3f57afefdf73c82c59a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-10.pdf",
-              "sha256": "9243034ed8b84e84b701c1d2bbdf48d34c91d82d41efd3f57afefdf73c82c59a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    },
-                    {
-                      "start": 5,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-07.pdf",
-              "sha256": "06ce752376ec18f2e0c5f2598f358a12d7264aeccfa5073d6c20e167b6dd37c8",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 14
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-08.pdf",
-              "sha256": "85a2b4b02539e3f64aa520adfad5001d43ab34fe26facd0676bd2e9fd52a87bb",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
-                {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 5,
+                  "end": 16
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 6
-                    }
-                  ]
+                  "start": 19,
+                  "end": 22
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-07.pdf",
+          "sha256": "06ce752376ec18f2e0c5f2598f358a12d7264aeccfa5073d6c20e167b6dd37c8",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-09.pdf",
-              "sha256": "6da3ef3e82739ce3d233b40b33ae43271b55a57e5a58e40fb7586c07988d4f1b",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 5,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-08.pdf",
+          "sha256": "85a2b4b02539e3f64aa520adfad5001d43ab34fe26facd0676bd2e9fd52a87bb",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-09.pdf",
+          "sha256": "6da3ef3e82739ce3d233b40b33ae43271b55a57e5a58e40fb7586c07988d4f1b",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-11.pdf",
+          "sha256": "6a32490b69029637efee8d920a37a0711adeaffc6db0b5bc025ba3e9cde2d17b",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 6
                 },
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 12
-                    }
-                  ]
+                  "start": 15,
+                  "end": 16
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-11.pdf",
-              "sha256": "6a32490b69029637efee8d920a37a0711adeaffc6db0b5bc025ba3e9cde2d17b",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 6
-                    },
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 7,
-                      "end": 14
-                    },
-                    {
-                      "start": 17,
-                      "end": 20
-                    }
-                  ]
+                  "start": 7,
+                  "end": 14
+                },
+                {
+                  "start": 17,
+                  "end": 20
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-03.pdf",
+          "sha256": "91dbc4242b6d73dc12042fcc5720596d90132fcab1c721a7b90ad492a509325d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-03.pdf",
-              "sha256": "91dbc4242b6d73dc12042fcc5720596d90132fcab1c721a7b90ad492a509325d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 26
-                    }
-                  ]
+                  "start": 1,
+                  "end": 26
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度(予算書)掲載ページ(1049269、2025-02-14掲載)から、文字抽出で確認できた範囲の歳出を選定した部分出典。掲載一覧の分冊はR7-01〜R7-11で、会計は一般会計・国民健康保険事業会計・後期高齢者医療会計・介護保険事業会計・水道事業会計・下水道事業会計の6会計（一覧の説明文「一般会計、特別会計、水道事業会計、下水道事業会計」と一致）。R7-04=一般会計歳出説明書（物理1-145頁、全頁が文字PDF、1款議会費から13款予備費まで。款・項・目に節区分金額・節の説明・事業名が同一明細で対応。金額列は本年度予算額/前年度予算額/比較/財源内訳/節区分金額で単位は千円。歳出のみで歳入なし）。R7-10=水道事業会計予算説明書（物理1-2頁=予算実施計画、3-4頁=明細書(収益的収入)、5-16頁=明細書(収益的支出)、17-18頁=明細書(資本的収入)、19-22頁=明細書(資本的支出)、23頁以降はキャッシュ・フロー計算書・給与費明細書・予定貸借対照表・損益計算書・注記で歳出明細の範囲外。実施計画の1頁・2頁は同一頁に収入と支出の両節を持つため両方向に含めた。款・項・目に節・目・金額・説明が同一明細で対応し単位は千円、税の別記なし）。未選定の会計: 国民健康保険事業会計(R7-07)・後期高齢者医療会計(R7-08)・介護保険事業会計(R7-09)は歳入歳出の境界頁が文字抽出できず(物理最終頁の給与費明細書のみ文字可)、下水道事業会計(R7-11)は物理5-20頁の明細書が文字抽出できず頁境界・金額列を実物で確認できないため、visual-blockers.json にSHA・PDF・全頁の描画・物理頁・未確認点を記録して親の画像確認に回した（令和8年度は全6会計が選定済みで、本年度の不足はこの4会計）。CSVは候補なし（市のオープンデータ検索でキーワード「予算」が0件、東京都オープンデータカタログで武蔵野市の組織データに予算・決算CSVなし）。文字PDFを選定。\n追補(2026-10-08 visual-repair): visual-blockersの12冊を実物画像で確認し歳出を補った。SHAは台帳と一致。特別会計は左頁=本年度予算額/前年度予算額/比較/財源内訳・右頁=節区分金額/説明、物理頁は画像の表題(2歳入/3歳出)と款(予備費末尾)・印字頁で確定、単位は千円、税の別記なし。給与費明細書(各冊最終頁)は歳出範囲から除外。下水道は予算実施計画1-4(単位千円)+明細書で収益的収入/収益的支出/資本的収入/資本的支出に分け、同一account/directionは1要素・収益的支出と資本的支出はpages配列で分けた。R6-09/R5-09は総頁12で歳入1-4・歳出5-11(当初推定の歳入1-5・歳出6-11を訂正)。R6-11/R5-11は総頁40/39で収益的収入5-8・収益的支出9-16・資本的収入17-18・資本的支出19-22(R7と異なり収益的収入が1頁多い、画像で確定)。文字抽出不能頁はpdf_type=scan。 歳入は同じ掲載頁の「一般会計(歳入)」の冊を足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2025/initial-6.pdf",
@@ -1135,221 +1107,214 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1046439.html",
+      "inspected_at": "2026-10-08T07:04:45.544568+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1046439.html",
-          "inspected_at": "2026-10-08T07:04:45.544568+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-04.pdf",
+          "sha256": "cafbe040bc7627261dd06190a447855ccf3dd3400e2411ed10cb80a969f9d320",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-04.pdf",
-              "sha256": "cafbe040bc7627261dd06190a447855ccf3dd3400e2411ed10cb80a969f9d320",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 141
-                    }
-                  ]
+                  "start": 1,
+                  "end": 141
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-10.pdf",
+          "sha256": "d722a83b307f5a4733d965e9e7e7527dd48cbdacbada2a67f059af5a6b2da24c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-10.pdf",
-              "sha256": "d722a83b307f5a4733d965e9e7e7527dd48cbdacbada2a67f059af5a6b2da24c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    },
-                    {
-                      "start": 5,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-07.pdf",
-              "sha256": "03882e6261a60418eed19472c22dee225e20b7d44b8084965013c6bf186875c9",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 14
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-08.pdf",
-              "sha256": "585d42760f93ec3713e1d090456152f0239a0861bdb0edb59ccbe2af0edd2795",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
-                {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 5,
+                  "end": 16
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 6
-                    }
-                  ]
+                  "start": 19,
+                  "end": 22
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-07.pdf",
+          "sha256": "03882e6261a60418eed19472c22dee225e20b7d44b8084965013c6bf186875c9",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-09.pdf",
-              "sha256": "e950c482d6783f8dfe1622534588275b10942033506f958011672b8f62f293c5",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-08.pdf",
+          "sha256": "585d42760f93ec3713e1d090456152f0239a0861bdb0edb59ccbe2af0edd2795",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-09.pdf",
+          "sha256": "e950c482d6783f8dfe1622534588275b10942033506f958011672b8f62f293c5",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-11.pdf",
+          "sha256": "a588ed5f957a92cf57c1ea49860e89b74f8969b70273f442a80d1a224c3fd213",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 8
                 },
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 11
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-11.pdf",
-              "sha256": "a588ed5f957a92cf57c1ea49860e89b74f8969b70273f442a80d1a224c3fd213",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 8
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 9,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 9,
+                  "end": 16
+                },
+                {
+                  "start": 19,
+                  "end": 22
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-03.pdf",
+          "sha256": "a1af857a4437aa8e6b7fb75347c5cf613aa000ed21ce5f0ff79d1afcd9ef49aa",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-03.pdf",
-              "sha256": "a1af857a4437aa8e6b7fb75347c5cf613aa000ed21ce5f0ff79d1afcd9ef49aa",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 26
-                    }
-                  ]
+                  "start": 1,
+                  "end": 26
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度(予算書)掲載ページ(1046439、2024-04-08更新)から、文字抽出で確認できた範囲の歳出を選定した部分出典。分冊はR6-01〜R6-11で、会計は一般会計・国民健康保険事業会計・後期高齢者医療会計・介護保険事業会計・水道事業会計・下水道事業会計の6会計。R6-04=一般会計歳出説明書（物理1-141頁、全頁が文字PDF、1款議会費から13款予備費まで。款・項・目に節区分金額・説明が同一明細で対応、単位は千円）。R6-10=水道事業会計予算説明書（物理1-2頁=予算実施計画、3-4頁=明細書(収益的収入)、5-16頁=明細書(収益的支出)、17-18頁=明細書(資本的収入)、19-22頁=明細書(資本的支出)、23頁以降はキャッシュ・フロー・給与費明細書・予定財務諸表・注記で範囲外。実施計画の1・2頁は収入と支出の両節を同一頁に持つ。単位は千円）。未選定の会計: R6-07(国保・15頁)・R6-08(後期高齢者・7頁)・R6-09(介護・12頁)は境界頁が文字抽出できず、R6-11(下水道・40頁)は物理1-23頁がページ番号のみで実施計画と明細書の境界が文字で特定できないため visual-blockers.json に記録して親の画像確認に回した。同ページには「令和6年度一般会計予算修正箇所(R6ippan_syuusei.pdf)」（2024-03-26 市議会本会議で修正可決された当初予算案の修正箇所）がある。\n追補(2026-10-08 initial-amendment-recheck): 同修正PDF(2頁・文字PDF・SHA346d32e9a16c9377cb4e0180e5c8dda6ae01063eac4e7feae46446406b1d4556、公式1046439頁に「本ページに掲載されている当初予算案からの修正箇所」として掲載、2024-03-26本会議修正可決)を既知キャッシュで実物確認し、2024initial既存出典R6-04(SHAcafbe040bc7627261dd06190a447855ccf3dd3400e2411ed10cb80a969f9d320)の該当3明細と比較した。R6-04は修正後額を収録済み: 4款1項1目保健衛生総務費=1,543,164千円(原案1,448,616なし、前年度1,471,207・比較+71,957で整合)、同項計=3,651,999千円(原案3,557,451なし、前年度4,090,019・比較△438,020で整合)、13款予備費=100,000千円(原案194,548なし、前年度100,000・比較0で整合)。修正内容は4款衛生費+94,548千円・13款予備費△94,548千円の振替で歳出合計81,523,000千円は不変。修正PDF内の上下2段併記は上段=原案額・下段=修正後額の非加算関係(総括の比較△227,634=6,959,092-7,186,726が原案行、△133,086=7,053,640-7,186,726が修正後行)で、合計してはならない。成立済み修正は既存冊に反映済みのため修正2頁を同candidateに二重追加せず、unresolved_candidatesのr6-council-amendmentを除いた。原資料の数字は変更していない。CSVは候補なし。文字PDFを選定。\n追補(2026-10-08 visual-repair): visual-blockersの12冊を実物画像で確認し歳出を補った。SHAは台帳と一致。特別会計は左頁=本年度予算額/前年度予算額/比較/財源内訳・右頁=節区分金額/説明、物理頁は画像の表題(2歳入/3歳出)と款(予備費末尾)・印字頁で確定、単位は千円、税の別記なし。給与費明細書(各冊最終頁)は歳出範囲から除外。下水道は予算実施計画1-4(単位千円)+明細書で収益的収入/収益的支出/資本的収入/資本的支出に分け、同一account/directionは1要素・収益的支出と資本的支出はpages配列で分けた。R6-09/R5-09は総頁12で歳入1-4・歳出5-11(当初推定の歳入1-5・歳出6-11を訂正)。R6-11/R5-11は総頁40/39で収益的収入5-8・収益的支出9-16・資本的収入17-18・資本的支出19-22(R7と異なり収益的収入が1頁多い、画像で確定)。文字抽出不能頁はpdf_type=scan。 歳入は同じ掲載頁の「一般会計(歳入)」の冊を足した。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2024/initial-4.pdf",
@@ -1396,221 +1361,214 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1041475.html",
+      "inspected_at": "2026-10-08T07:04:45.544568+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度予算・予算説明書（一般会計、特別会計、水道事業会計、下水道事業会計）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/yosansho_yosansetsumeisho/1041475.html",
-          "inspected_at": "2026-10-08T07:04:45.544568+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-04.pdf",
+          "sha256": "1e473f4e191b4addf570d32047ecab62efb0307617760610fe3271bd05e23082",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-04.pdf",
-              "sha256": "1e473f4e191b4addf570d32047ecab62efb0307617760610fe3271bd05e23082",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 141
-                    }
-                  ]
+                  "start": 1,
+                  "end": 141
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-10.pdf",
+          "sha256": "e73a816a8c48590505426411fe22e5ede5e1023c07fe2d204015d5c6cdb9aa3d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-10.pdf",
-              "sha256": "e73a816a8c48590505426411fe22e5ede5e1023c07fe2d204015d5c6cdb9aa3d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 2
-                    },
-                    {
-                      "start": 5,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-07.pdf",
-              "sha256": "b3cb26f14511a435e0a07130ef40c6a4448be4a291c79ffa07cf64b9f4c25ea7",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 1,
+                  "end": 2
                 },
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 14
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-08.pdf",
-              "sha256": "0087fe12db34f333d08b2bc6f88723a48d4180d84c90776d1a6950bf872dbdb8",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
-                {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 5,
+                  "end": 16
                 },
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 6
-                    }
-                  ]
+                  "start": 19,
+                  "end": 22
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-07.pdf",
+          "sha256": "b3cb26f14511a435e0a07130ef40c6a4448be4a291c79ffa07cf64b9f4c25ea7",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-09.pdf",
-              "sha256": "d9c680cac92a447a76152b8f16e65e58c97e7b0420666409607a6b8078acf334",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    }
-                  ]
+                  "start": 5,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-08.pdf",
+          "sha256": "0087fe12db34f333d08b2bc6f88723a48d4180d84c90776d1a6950bf872dbdb8",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-09.pdf",
+          "sha256": "d9c680cac92a447a76152b8f16e65e58c97e7b0420666409607a6b8078acf334",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 4
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-11.pdf",
+          "sha256": "cadb1fdae26d2e5fcef382f371e710679477299083485da87f6471d77b8d1efa",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 8
                 },
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 5,
-                      "end": 11
-                    }
-                  ]
+                  "start": 17,
+                  "end": 18
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-11.pdf",
-              "sha256": "cadb1fdae26d2e5fcef382f371e710679477299083485da87f6471d77b8d1efa",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 8
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
+                  "start": 1,
+                  "end": 4
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 4
-                    },
-                    {
-                      "start": 9,
-                      "end": 16
-                    },
-                    {
-                      "start": 19,
-                      "end": 22
-                    }
-                  ]
+                  "start": 9,
+                  "end": 16
+                },
+                {
+                  "start": 19,
+                  "end": 22
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-03.pdf",
+          "sha256": "654848ec1f0e114aa6226b758ecba7afe3fa7976e83ead71631a7df01c787aa0",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-03.pdf",
-              "sha256": "654848ec1f0e114aa6226b758ecba7afe3fa7976e83ead71631a7df01c787aa0",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 24
-                    }
-                  ]
+                  "start": 1,
+                  "end": 24
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度(予算書)掲載ページ(1041475、2023-02-13掲載)から、文字抽出で確認できた範囲の歳出を選定した部分出典。分冊はR5-01〜R5-11で、会計は一般会計・国民健康保険事業会計・後期高齢者医療会計・介護保険事業会計・水道事業会計・下水道事業会計の6会計。R5-04=一般会計歳出説明書（物理1-141頁、全頁が文字PDF、1款議会費から13款予備費まで。款・項・目に節区分金額・説明が同一明細で対応、単位は千円）。R5-10=水道事業会計予算説明書（物理1-2頁=予算実施計画、3-4頁=明細書(収益的収入)、5-16頁=明細書(収益的支出)、17-18頁=明細書(資本的収入)、19-22頁=明細書(資本的支出)、23頁以降はキャッシュ・フロー・給与費明細書・予定財務諸表・注記で範囲外。実施計画の1・2頁は収入と支出の両節を同一頁に持つ。単位は千円）。未選定の会計: R5-07(国保・15頁)・R5-08(後期高齢者・7頁)・R5-09(介護・12頁)は境界頁が文字抽出できず、R5-11(下水道・39頁)は物理1-23頁がページ番号のみで頁境界が文字で特定できないため visual-blockers.json に記録して親の画像確認に回した。CSVは候補なし。文字PDFを選定。\n追補(2026-10-08 visual-repair): visual-blockersの12冊を実物画像で確認し歳出を補った。SHAは台帳と一致。特別会計は左頁=本年度予算額/前年度予算額/比較/財源内訳・右頁=節区分金額/説明、物理頁は画像の表題(2歳入/3歳出)と款(予備費末尾)・印字頁で確定、単位は千円、税の別記なし。給与費明細書(各冊最終頁)は歳出範囲から除外。下水道は予算実施計画1-4(単位千円)+明細書で収益的収入/収益的支出/資本的収入/資本的支出に分け、同一account/directionは1要素・収益的支出と資本的支出はpages配列で分けた。R6-09/R5-09は総頁12で歳入1-4・歳出5-11(当初推定の歳入1-5・歳出6-11を訂正)。R6-11/R5-11は総頁40/39で収益的収入5-8・収益的支出9-16・資本的収入17-18・資本的支出19-22(R7と異なり収益的収入が1頁多い、画像で確定)。文字抽出不能頁はpdf_type=scan。 歳入は同じ掲載頁の「一般会計(歳入)」の冊(R5-03、24頁、1款市税〜21款市債)を足した。字が輪郭の図形で描かれ文字層が無いので scan として読む。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2023/initial-2.pdf",
@@ -1657,253 +1615,246 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和5年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1048281.html",
+      "inspected_at": "2026-10-08T06:46:04.121222+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和5年度決算事項別明細書（歳出）及び水道事業会計・下水道事業会計決算書",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/zaisei/zaiseijokyo/kessansho_kessanjikobetsumeisaisho/1048281.html",
-          "inspected_at": "2026-10-08T06:46:04.121222+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsaishutsu.pdf",
+          "sha256": "00bafcfae6cc494b21439402fe7f0f775b59c5cbd8b55694bd0d76aa2e6d3579",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsaishutsu.pdf",
-              "sha256": "00bafcfae6cc494b21439402fe7f0f775b59c5cbd8b55694bd0d76aa2e6d3579",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 89
-                    }
-                  ]
+                  "start": 1,
+                  "end": 89
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosaishutsu.pdf",
+          "sha256": "c4732ee73098adbefbdfa153408d676b5905297a8e53255423f9ef4de0c9962b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosaishutsu.pdf",
-              "sha256": "c4732ee73098adbefbdfa153408d676b5905297a8e53255423f9ef4de0c9962b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 7
-                    }
-                  ]
+                  "start": 1,
+                  "end": 7
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisaishutsu.pdf",
+          "sha256": "8ab9d4dbe70708bba3e98aa519003247094e383ec6b7aab57af23b4ee15d4579",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisaishutsu.pdf",
-              "sha256": "8ab9d4dbe70708bba3e98aa519003247094e383ec6b7aab57af23b4ee15d4579",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 3
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosaishutsu.pdf",
+          "sha256": "a048ff26262729517e81d851d1f000c70d0ace10098742138551ea551a236674",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosaishutsu.pdf",
-              "sha256": "a048ff26262729517e81d851d1f000c70d0ace10098742138551ea551a236674",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R5kessansyo.pdf",
+          "sha256": "3e729702340fdd007486216ccb9801d9768ca257cbc961994473f721f7b81022",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R5kessansyo.pdf",
-              "sha256": "3e729702340fdd007486216ccb9801d9768ca257cbc961994473f721f7b81022",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 38,
-                      "end": 38
-                    },
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
                 },
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 39,
-                      "end": 41
-                    },
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R5kessann.pdf",
-              "sha256": "c407712b2c52f7ba761706224ae75995ff07daf844bf9bb5debc2905d600b98d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 31,
-                      "end": 31
-                    },
-                    {
-                      "start": 34,
-                      "end": 34
-                    }
-                  ]
+                  "start": 38,
+                  "end": 38
                 },
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 32,
-                      "end": 33
-                    },
-                    {
-                      "start": 35,
-                      "end": 35
-                    }
-                  ]
+                  "start": 42,
+                  "end": 42
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsainyuu.pdf",
-              "sha256": "8a035a55ba12e130a0c2dcfff6d1339f2b2d18577e2ae959a1e4802bb6054859",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 25
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 39,
+                  "end": 41
+                },
+                {
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R5kessann.pdf",
+          "sha256": "c407712b2c52f7ba761706224ae75995ff07daf844bf9bb5debc2905d600b98d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 31,
+                  "end": 31
+                },
+                {
+                  "start": 34,
+                  "end": 34
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosainyuu.pdf",
-              "sha256": "7dfcb5f8cc8957e757a4b5ffa8af8ded4105366fc71df0e07cc01210c911896d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 32,
+                  "end": 33
+                },
+                {
+                  "start": 35,
+                  "end": 35
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsainyuu.pdf",
+          "sha256": "8a035a55ba12e130a0c2dcfff6d1339f2b2d18577e2ae959a1e4802bb6054859",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosainyuu.pdf",
-              "sha256": "888cdc829a10eb44d5eb1a052ce2ad0ce2d15f88c53e48e400f86841fca25003",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "国民健康保険事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 5
-                    }
-                  ]
+                  "start": 1,
+                  "end": 25
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosainyuu.pdf",
+          "sha256": "7dfcb5f8cc8957e757a4b5ffa8af8ded4105366fc71df0e07cc01210c911896d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisainyuu.pdf",
-              "sha256": "4ca098cbe519885bedd80d009b8045997387f388a90060c9a130489bc65c3a96",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "後期高齢者医療会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosainyuu.pdf",
+          "sha256": "888cdc829a10eb44d5eb1a052ce2ad0ce2d15f88c53e48e400f86841fca25003",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "国民健康保険事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisainyuu.pdf",
+          "sha256": "4ca098cbe519885bedd80d009b8045997387f388a90060c9a130489bc65c3a96",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "後期高齢者医療会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和5年度(決算書・決算事項別明細書)掲載ページ(1048281、2024-09-03掲載)から歳出明細を選定。水道・下水道の決算書は同ページからのリンク先(水道1005710、下水道1034118)に掲載されている令和5年度版を使用。全6会計を文字PDFで覆い、画像確認は不要。一般会計=添付ファイル「一般会計(歳出)」R5ippannsaishutsu(物理89頁、全頁が歳出。1頁に「歳出 1款議会費」、89頁に歳出合計。款・項・目に当初予算額・補正予算額・繰越事業費・予備費支出及び流用増減・計・節区分金額・支出済額・翌年度繰越額・不用額・備考が同一明細で対応、単位は円)。国民健康保険事業会計=R5kokuhosaishutsu(物理7頁)、後期高齢者医療会計=R5koukisaishutsu(物理3頁)、介護保険事業会計=R5kaihosaishutsu(物理5頁)。いずれも1頁が「歳出 会計名」、全頁が同形式の歳出明細、単位は円、最終頁まで歳出。水道事業会計決算書=R5kessansyo(49頁、文字PDF)。目次より決算報告書 収益的収入及び支出=物理6-7頁、資本的収入及び支出=物理8-9頁（各頁に収入節と支出節が同居、決算額は右頁）、財務諸表付属書類 収益費用明細書=物理38-41頁（38=収入、39-41=支出）、資本的収入支出明細書=物理42頁（同一頁に収入と支出の両方、消費税抜き・単位円）、物理43頁はページ番号のみの白紙でscope外。固定資産明細書(44-45)・企業債明細書(46-47)・決算付属書類の工事費・契約額・固定資産増加額は支出済額としないため範囲外。下水道事業会計決算書=R5kessann(43頁、文字PDF)。目次より決算報告書=物理6-9頁（6-7=収益的収入及び支出、8-9=資本的収入及び支出、各頁に収入節と支出節）、収益費用明細書=物理31-33頁（31=収入、32-33=支出、単位円・税抜）、資本的収入支出明細書=物理34頁(収入)/35頁(支出)。固定資産明細書・企業債明細書は範囲外。歳入は同ページの別冊(一般会計(歳入)等)を会計ごとに足した（一般会計・国民健康保険事業会計・後期高齢者医療会計・介護保険事業会計の4会計）。水道・下水道は同じ冊に歳入と歳出が載るため確認できた範囲のrevenueを選定に保持するが、公営企業会計の歳入は款・項・目・節の木とは別の体系のため取り込まない。款項レベルの総括である歳入歳出決算書(R5kessan.pdf)は目・事業明細を持たないため選定しない。CSVは候補なし。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2023/settlement-1.pdf",
@@ -1966,6 +1917,8 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第1回）議案（一般会計・下水道事業会計・介護保険事業会計・水道事業会計・国民健康保険事業会計・後期高齢者医療会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。下水道事業会計議案は債務負担行為補正のみ（物理頁2）;水道事業会計議案は収益的収入の補正と債務負担行為のみ（支出・資本的収支の補正なし、物理頁2-3）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2017,10 +1970,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第1回）議案（一般会計・下水道事業会計・介護保険事業会計・水道事業会計・国民健康保険事業会計・後期高齢者医療会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。下水道事業会計議案は債務負担行為補正のみ（物理頁2）;水道事業会計議案は収益的収入の補正と債務負担行為のみ（支出・資本的収支の補正なし、物理頁2-3）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2029,6 +1979,8 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2052,10 +2004,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2064,6 +2013,8 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2087,10 +2038,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2099,6 +2047,8 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2115,10 +2065,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2127,6 +2074,8 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2143,10 +2092,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2155,6 +2101,8 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2171,10 +2119,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2183,6 +2128,8 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2199,10 +2146,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2211,6 +2155,8 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2227,10 +2173,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2239,6 +2182,8 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2255,10 +2200,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2267,6 +2209,8 @@
         "document_kind": "supplementary",
         "amendment_number": 10
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第10回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2283,10 +2227,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第10回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第1・2・7・9回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2295,6 +2236,8 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第1回）議案（一般会計・介護保険事業会計・国民健康保険事業会計・後期高齢者医療会計・水道事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。水道事業会計議案は収益的収入の補正のみ（物理頁2、支出・資本的収支の補正なし）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2339,10 +2282,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第1回）議案（一般会計・介護保険事業会計・国民健康保険事業会計・後期高齢者医療会計・水道事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。水道事業会計議案は収益的収入の補正のみ（物理頁2、支出・資本的収支の補正なし）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2351,6 +2291,8 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2374,10 +2316,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2386,6 +2325,8 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2409,10 +2350,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計・介護保険事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2421,6 +2359,8 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2437,10 +2377,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2449,6 +2386,8 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2465,10 +2404,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2477,6 +2413,8 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2493,10 +2431,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2505,6 +2440,8 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2521,10 +2458,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2533,6 +2467,8 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2549,10 +2485,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2561,6 +2494,8 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2577,10 +2512,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第9回（うち第4・5・8回は専決処分の承認議案）、介護保険事業会計は第1〜3回、国民健康保険事業会計・後期高齢者医療会計・水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2589,77 +2521,70 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度武蔵野市水道事業会計・下水道事業会計補正予算（第1回）議案（補正予算実施計画を含む）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1050977.html",
+      "inspected_at": "2026-10-08T08:52:31+00:00",
+      "files": [
         {
-          "id": "enterprise-plan",
-          "title": "令和7年度武蔵野市水道事業会計・下水道事業会計補正予算（第1回）議案（補正予算実施計画を含む）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1050977.html",
-          "inspected_at": "2026-10-08T08:52:31+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/977/7giandai60gou.pdf.pdf",
+          "sha256": "234ab3e8d62d6bfc2db3e55b62ad42bedbd0df6aeb8fa2048fbe3f7497d09f23",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/977/7giandai60gou.pdf.pdf",
-              "sha256": "234ab3e8d62d6bfc2db3e55b62ad42bedbd0df6aeb8fa2048fbe3f7497d09f23",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
-                },
-                {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
+                  "start": 2,
+                  "end": 2
                 }
               ]
             },
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/068/75.pdf",
-              "sha256": "1fe842fc6a3db3c23419568ba127317da71b04cb14c52020dd381a46b5886e39",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
-                },
+                  "start": 2,
+                  "end": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/068/75.pdf",
+          "sha256": "1fe842fc6a3db3c23419568ba127317da71b04cb14c52020dd381a46b5886e39",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "下水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 3,
-                      "end": 3
-                    }
-                  ]
+                  "start": 2,
+                  "end": 2
+                }
+              ]
+            },
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 3,
+                  "end": 3
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "市議会提出議案一覧の補正予算（第1回）議案一式のうち、企業会計（水道事業会計・下水道事業会計）の議案は「補正予算実施計画」として款・項・目と既決予定額・補正予定額・計（単位：千円、備考に事業内容）の目級明細を持つため選定（画像スキャン、物理頁はscope）。一方、同回の一般会計・特別会計議案（一般会計（7giandai58gou.pdf）、介護保険事業会計（73.pdf）、国民健康保険事業会計（7giandai104gou.pdf）、後期高齢者医療会計（8giandai21gou.pdf））は法定の款・項補正表（第1表、補正前の額・補正額・計、千円）のみで目・事業明細がなく不採用。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた（掲載頁:gian-1050977・gian-1052068・gian-1052947・gian-1053599）。繰越明許費・債務負担行為・地方債補正の表は歳出補正額として扱わない。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": "enterprise-plan",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "enterprise-plan",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2025/supplementary-1-2.pdf",
@@ -2682,39 +2607,32 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度武蔵野市水道事業会計補正予算（第2回）議案（補正予算実施計画を含む）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1053599.html",
+      "inspected_at": "2026-10-08T08:52:31+00:00",
+      "files": [
         {
-          "id": "enterprise-plan",
-          "title": "令和7年度武蔵野市水道事業会計補正予算（第2回）議案（補正予算実施計画を含む）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1053599.html",
-          "inspected_at": "2026-10-08T08:52:31+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/599/giann/8giandai23gou.pdf",
+          "sha256": "22dd0ea621d1ff93fdb67e76f0e74e635e0096197ed9cfc3664b39bcee77c523",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/599/giann/8giandai23gou.pdf",
-              "sha256": "22dd0ea621d1ff93fdb67e76f0e74e635e0096197ed9cfc3664b39bcee77c523",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
+                  "start": 2,
+                  "end": 2
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "市議会提出議案一覧の補正予算（第2回）議案一式のうち、企業会計（水道事業会計）の議案は「補正予算実施計画」として款・項・目と既決予定額・補正予定額・計（単位：千円、備考に事業内容）の目級明細を持つため選定（画像スキャン、物理頁はscope）。一方、同回の一般会計・特別会計議案（一般会計（7giandai59gou.pdf）、国民健康保険事業会計（8giandai20gou.pdf）、介護保険事業会計（8giandai22gou.pdf））は法定の款・項補正表（第1表、補正前の額・補正額・計、千円）のみで目・事業明細がなく不採用。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた（掲載頁:gian-1050977・gian-1053599）。繰越明許費・債務負担行為・地方債補正の表は歳出補正額として扱わない。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": "enterprise-plan",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "enterprise-plan",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2025/supplementary-2.pdf",
@@ -2732,6 +2650,8 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2748,10 +2668,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2760,6 +2677,8 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2776,10 +2695,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第4回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2788,6 +2704,8 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2804,10 +2722,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第5回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2816,6 +2731,8 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2832,10 +2749,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第6回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2844,6 +2758,8 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2860,10 +2776,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第7回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2872,6 +2785,8 @@
         "document_kind": "supplementary",
         "amendment_number": 8
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2888,10 +2803,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第8回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2900,6 +2812,8 @@
         "document_kind": "supplementary",
         "amendment_number": 9
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2916,10 +2830,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第9回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2928,6 +2839,8 @@
         "document_kind": "supplementary",
         "amendment_number": 10
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第10回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
       "candidates": [
         {
           "id": "ordinance",
@@ -2944,10 +2857,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第10回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第10回（うち第5・9回は専決処分の承認議案）、介護保険事業会計・国民健康保険事業会計・水道事業会計は第1〜2回、後期高齢者医療会計・下水道事業会計は各第1回。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -2956,49 +2866,42 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度武蔵野市水道事業会計補正予算（第1回）議案（補正予算実施計画を含む）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1054394.html",
+      "inspected_at": "2026-10-08T08:52:31+00:00",
+      "files": [
         {
-          "id": "enterprise-plan",
-          "title": "令和8年度武蔵野市水道事業会計補正予算（第1回）議案（補正予算実施計画を含む）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/reiki_sosho_gian/shigikai_teishutsugian/gian-1054394.html",
-          "inspected_at": "2026-10-08T08:52:31+00:00",
-          "files": [
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/394/giann/8giandai40gou.pdf",
+          "sha256": "8a2f1794f0f12e368f6af5d9e242fede44d14a8721b4582ba3aa54f99c07658a",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
             {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/394/giann/8giandai40gou.pdf",
-              "sha256": "8a2f1794f0f12e368f6af5d9e242fede44d14a8721b4582ba3aa54f99c07658a",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
-                },
+                  "start": 2,
+                  "end": 2
+                }
+              ]
+            },
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "水道事業会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 2,
-                      "end": 2
-                    }
-                  ]
+                  "start": 2,
+                  "end": 2
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "市議会提出議案一覧の補正予算（第1回）議案一式のうち、企業会計（水道事業会計）の議案は「補正予算実施計画」として款・項・目と既決予定額・補正予定額・計（単位：千円、備考に事業内容）の目級明細を持つため選定（画像スキャン、物理頁はscope）。一方、同回の一般会計・特別会計議案（一般会計（8giandai39gou.pdf）、介護保険事業会計（8giandai76gou.pdf））は法定の款・項補正表（第1表、補正前の額・補正額・計、千円）のみで目・事業明細がなく不採用。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた（掲載頁:gian-1054394・gian-1054952）。繰越明許費・債務負担行為・地方債補正の表は歳出補正額として扱わない。一般会計は第1回〜第3回、介護保険事業会計は第1回、水道事業会計は第1〜2回。令和8年第4回定例会以降の議案は確認日時点で未掲載。",
-      "selected_candidate_id": "enterprise-plan",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "enterprise-plan",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2026/supplementary-1.pdf",
@@ -3016,6 +2919,8 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・水道事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。水道事業会計議案は債務負担行為補正のみ（物理頁2）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第3回、介護保険事業会計は第1回、水道事業会計は第1〜2回。令和8年第4回定例会以降の議案は確認日時点で未掲載。",
       "candidates": [
         {
           "id": "ordinance",
@@ -3039,10 +2944,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第2回）議案（一般会計・水道事業会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。水道事業会計議案は債務負担行為補正のみ（物理頁2）。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第3回、介護保険事業会計は第1回、水道事業会計は第1〜2回。令和8年第4回定例会以降の議案は確認日時点で未掲載。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -3051,6 +2953,8 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
+      "status": "unselected",
+      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第3回、介護保険事業会計は第1回、水道事業会計は第1〜2回。令和8年第4回定例会以降の議案は確認日時点で未掲載。",
       "candidates": [
         {
           "id": "ordinance",
@@ -3067,10 +2971,7 @@
             }
           ]
         }
-      ],
-      "reason": "市議会提出議案一覧の補正予算（第3回）議案（一般会計）。すべて画像スキャンで、歳入歳出予算補正は法定の款・項表（第1表、補正前の額・補正額・計、単位：千円）のみで目・事業明細を持たないため未選定。 会計ごとに回の提出会議・議案番号が異なるため同一回番号の議案を束ねた。一般会計は第1回〜第3回、介護保険事業会計は第1回、水道事業会計は第1〜2回。令和8年第4回定例会以降の議案は確認日時点で未掲載。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3081,118 +2982,112 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度事務事業評価（令和7年度実施事業）評価結果（概要・事業No.1〜297）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/1054972/1054973.html",
+      "inspected_at": "2026-10-14T18:25:53+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度事務事業評価（令和7年度実施事業）評価結果（概要・事業No.1〜297）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/1054972/1054973.html",
-          "inspected_at": "2026-10-14T18:25:53+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_00_gaiyou.pdf",
-              "sha256": "15e9971060c8a5dbacb3eef9d0bbdd8f11af02397512ac4d95178515c43d2680",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_01.pdf",
-              "sha256": "c64d544d5870fe1cfe0c58b6a666dddb646673ea5c494ae80761e6bf3ec5a263",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_02.pdf",
-              "sha256": "60c788a22534badca13b65352de33d2c726a5dd98157a8e04d04829b7be9cffd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_03.pdf",
-              "sha256": "98c8aaaef95a5f38bf2d0bdeedede9ece028b77ca92d291089e9c6b4891d8cc9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_04.pdf",
-              "sha256": "5392190250e60f3a0e202f4bbb7b879758352809e34a84a6f966de0e0f244b28",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_05.pdf",
-              "sha256": "77c2311cdfbd12d11b0b936134012ca8139529e7cf8805809b4765041bd34577",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_06.pdf",
-              "sha256": "e19fd70751c0080a63a744080b76aee0d96f024aa6a5da8075827b84e920037f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_07.pdf",
-              "sha256": "b54358266bc640aba50f45e1125f2acce6addf1eb0505400a1ee82c735b0ec60",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_08.pdf",
-              "sha256": "2b7cf3673bd4cec333a865db0c1d229a6582cdf2004d8ca77e691e4446cd637b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_09.pdf",
-              "sha256": "0b731fc21cff8ab6c0cd15de09f6eba797f95ee555dcf557577cf72600bd08d1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_10.pdf",
-              "sha256": "0fd72bbef44f101c7e95f12b9793fd3b33f46fbd5c471ae1c8ac1c0d79833fbf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_11.pdf",
-              "sha256": "6367bf259e3a76f87a92f1d36a9338df45157b3712f1e9ccc172ed01dd79dacf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_12.pdf",
-              "sha256": "c42b387e876c3a895a1471c86d96aa8cce861aa17eafeedbf0deb30c46174958",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            },
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_13.pdf",
-              "sha256": "26b2bd987d8e196260685b7d1bd7e1669f85bd4b3f04cf3834c811e5d5cf98f9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_00_gaiyou.pdf",
+          "sha256": "15e9971060c8a5dbacb3eef9d0bbdd8f11af02397512ac4d95178515c43d2680",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_01.pdf",
+          "sha256": "c64d544d5870fe1cfe0c58b6a666dddb646673ea5c494ae80761e6bf3ec5a263",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_02.pdf",
+          "sha256": "60c788a22534badca13b65352de33d2c726a5dd98157a8e04d04829b7be9cffd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_03.pdf",
+          "sha256": "98c8aaaef95a5f38bf2d0bdeedede9ece028b77ca92d291089e9c6b4891d8cc9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_04.pdf",
+          "sha256": "5392190250e60f3a0e202f4bbb7b879758352809e34a84a6f966de0e0f244b28",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_05.pdf",
+          "sha256": "77c2311cdfbd12d11b0b936134012ca8139529e7cf8805809b4765041bd34577",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_06.pdf",
+          "sha256": "e19fd70751c0080a63a744080b76aee0d96f024aa6a5da8075827b84e920037f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_07.pdf",
+          "sha256": "b54358266bc640aba50f45e1125f2acce6addf1eb0505400a1ee82c735b0ec60",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_08.pdf",
+          "sha256": "2b7cf3673bd4cec333a865db0c1d229a6582cdf2004d8ca77e691e4446cd637b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_09.pdf",
+          "sha256": "0b731fc21cff8ab6c0cd15de09f6eba797f95ee555dcf557577cf72600bd08d1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_10.pdf",
+          "sha256": "0fd72bbef44f101c7e95f12b9793fd3b33f46fbd5c471ae1c8ac1c0d79833fbf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_11.pdf",
+          "sha256": "6367bf259e3a76f87a92f1d36a9338df45157b3712f1e9ccc172ed01dd79dacf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_12.pdf",
+          "sha256": "c42b387e876c3a895a1471c86d96aa8cce861aa17eafeedbf0deb30c46174958",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        },
+        {
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_13.pdf",
+          "sha256": "26b2bd987d8e196260685b7d1bd7e1669f85bd4b3f04cf3834c811e5d5cf98f9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2025/evaluation-settlement-3.pdf",
@@ -3266,8 +3161,7 @@
           }
         ],
         "archived_at": "2026-10-14T10:03:02.133Z"
-      },
-      "reason": "令和7年度に実施した事業を対象とする令和8年度事務事業評価（2026-09、同月9日掲載）。概要（21頁）と、款別の事業評価シート13冊（計589頁）。全375事業のうち評価を行わない78事業を除く297事業（予算事業の中事業単位）を、1事業2頁程度のシートで載せる。事業の目的、実績と成果、成果を示す客観的データ（令和7年度までの推移）、必要性・有効性・効率性の評価と理由、所管課の総合判定（施策への貢献状況、今後の方向性）、事業を構成する業務ごとの活動量と実施状況を持つ。文字として読める。評価の対象外とされた事業（法令上の実施義務があるものなど）は載らない。決算ページには決算書・事項別明細書のみで、主要施策の成果の説明書は見つからなかった。"
+      }
     },
     {
       "target": {
@@ -3275,27 +3169,21 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "事務事業(補助金)評価実施結果集 令和7年度評価実施版（令和6年度事務事業（補助金）の振返り評価）",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/jimujigyo_hojokinminaoshi/jimujigyo_hojokin_hyoka/1053726.html",
+      "inspected_at": "2026-10-23T04:51:11.151783+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "事務事業(補助金)評価実施結果集 令和7年度評価実施版（令和6年度事務事業（補助金）の振返り評価）",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/jimujigyo_hojokinminaoshi/jimujigyo_hojokin_hyoka/1053726.html",
-          "inspected_at": "2026-10-23T04:51:11.151783+00:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/726/R7_jisshikekkasyu.pdf",
-              "sha256": "37ab5979f28e093192aaa033e334a3dd40a799376834bee3112b750e559910df",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/726/R7_jisshikekkasyu.pdf",
+          "sha256": "37ab5979f28e093192aaa033e334a3dd40a799376834bee3112b750e559910df",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2024/evaluation-settlement.pdf",
@@ -3304,8 +3192,7 @@
           }
         ],
         "archived_at": "2026-10-23T08:21:29.113Z"
-      },
-      "reason": "令和6年度に実施した事務事業（補助金）を令和7年度に評価した実施結果集（135頁、令和8年2月作成、2026-03-19更新）。表紙に「令和６年度事務事業（補助金）の振返り評価」とあり、各シート（事務事業見直し評価シート）の見出しに「評価対象年度 令和６年度」と印字されている。事業（補助金）ごとに、事業の目的・内容、市関与の妥当性、サービス供給量とその効果の指標（目標・実績・乖離の理由）、事業費・人件費・収入、評価と課題・今後の方向性を載せる。文字として読める（抜き取った頁20・30・80に文字あり）。評価対象は全71件（行財政改革推進本部で選んだ32件、新規開始から3年の12件、前回評価から10年の27件）で、全事務事業の評価ではない。同じ様式の令和5年度分（令和6年度評価実施版）を2023年度に選定済みで、それと揃える。令和8年度事務事業評価（令和7年度実施事業、2025年度に選定済み）とは別の、評価実施結果集の頁にあり、従前の「R7版なし」は見落とし。確認日：2026-10-23（UTC）。"
+      }
     },
     {
       "target": {
@@ -3313,27 +3200,21 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度 事務事業(補助金)評価実施結果集",
+      "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/jimujigyo_hojokinminaoshi/jimujigyo_hojokin_hyoka/1050145.html",
+      "inspected_at": "2026-10-15T14:00:00+09:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度 事務事業(補助金)評価実施結果集",
-          "landing_url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/sogoseisakubu_shisaku_keikaku/gyoseihyokaseido/jimujigyo_hojokinminaoshi/jimujigyo_hojokin_hyoka/1050145.html",
-          "inspected_at": "2026-10-15T14:00:00+09:00",
-          "files": [
-            {
-              "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/145/R6jisshikekkasyu.pdf",
-              "sha256": "aacf237563424c4733e9f75f9af3ca1c265b072431bb549d31eb6b8b511a7bc4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "pages": null
-            }
-          ]
+          "download_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/145/R6jisshikekkasyu.pdf",
+          "sha256": "aacf237563424c4733e9f75f9af3ca1c265b072431bb549d31eb6b8b511a7bc4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
         }
       ],
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/132039/2023/evaluation-settlement.pdf",
@@ -3342,8 +3223,7 @@
           }
         ],
         "archived_at": "2026-10-15T12:47:58.999Z"
-      },
-      "reason": "令和5年度に実施した事務事業（補助金）を評価した令和6年度評価実施結果集（令和7年2月作成）。見方に「各シートは、原則として、令和５年度の実施内容及び決算額に基づいて評価を行っています」と明記。事業（補助金）ごとに目的・内容、事業費・決算額、目標と実績、評価（市関与の妥当性・成果・コスト）、課題と方向性を載せる。文字として読める。なお、対象は補助金を中心とした見直し対象事業で、全事務事業の評価ではない。"
+      }
     }
   ]
 }

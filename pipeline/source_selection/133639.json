@@ -9,6 +9,8 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
+      "status": "unselected",
+      "reason": "未取得（掲載先 https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html と事務報告の一覧 https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html を 2026-11-05 に確認。令和8年度の当初予算を款ごとに載せる事務報告（令和8年）はまだ掲載が無い）。R8tousho.pdf の「社会保障施策等に要する経費」は一部の事業の資料で款の金額が無いので歳出の出典に選定しない。以下は選び直し前の記録：部分選定。令和8年度当初予算として公式掲載の唯一の出典 R8tousho.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名とその年度の事業費（当初予算ベース・千円、交付金充当額は別列の財源内訳）が載るため、社会福祉・社会保険・保健衛生の社会保障施策経費について事業粒度の歳出当初予算出典として採用する。出典に会計表記がなく複数会計横断の経費表のため、scopeの会計欄は出典の表題を保持した。不足: 一般会計の款・項・目別歳出明細、6特別会計（連絡船事業・国民健康保険診療所・国民健康保険事業・後期高齢者医療事業・温泉ロッジ事業〔令和8年度よりロッジとまりぎ事業〕・介護保険事業）・2公営企業会計（簡易水道事業・下水道事業）の歳出明細、全歳入明細は今回確認した掲載先ではリンク未確認。除外候補: 事務報告 r7.pdf（37頁・文字PDF）は一般会計当初予算を款別総額・構成比、特別/公営企業会計は会計別総額までしか載せず明細なしのため選定しない。村HP全体・議会（議案一覧は件名のみ）・東京都オープンデータカタログを照合してもこれ以上の歳出明細級の当初予算書は今回確認した掲載先ではリンク未確認。",
       "candidates": [
         {
           "id": "r8-tousho-1p",
@@ -36,10 +38,7 @@
             }
           ]
         }
-      ],
-      "reason": "未取得（掲載先 https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html と事務報告の一覧 https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html を 2026-11-05 に確認。令和8年度の当初予算を款ごとに載せる事務報告（令和8年）はまだ掲載が無い）。R8tousho.pdf の「社会保障施策等に要する経費」は一部の事業の資料で款の金額が無いので歳出の出典に選定しない。以下は選び直し前の記録：部分選定。令和8年度当初予算として公式掲載の唯一の出典 R8tousho.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名とその年度の事業費（当初予算ベース・千円、交付金充当額は別列の財源内訳）が載るため、社会福祉・社会保険・保健衛生の社会保障施策経費について事業粒度の歳出当初予算出典として採用する。出典に会計表記がなく複数会計横断の経費表のため、scopeの会計欄は出典の表題を保持した。不足: 一般会計の款・項・目別歳出明細、6特別会計（連絡船事業・国民健康保険診療所・国民健康保険事業・後期高齢者医療事業・温泉ロッジ事業〔令和8年度よりロッジとまりぎ事業〕・介護保険事業）・2公営企業会計（簡易水道事業・下水道事業）の歳出明細、全歳入明細は今回確認した掲載先ではリンク未確認。除外候補: 事務報告 r7.pdf（37頁・文字PDF）は一般会計当初予算を款別総額・構成比、特別/公営企業会計は会計別総額までしか載せず明細なしのため選定しない。村HP全体・議会（議案一覧は件名のみ）・東京都オープンデータカタログを照合してもこれ以上の歳出明細級の当初予算書は今回確認した掲載先ではリンク未確認。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -47,6 +46,8 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
+      "status": "unselected",
+      "reason": "未取得（確認した頁は下の選び直し前の記録のとおりで、候補を確認した日は 2026-10-08（inspected_at）。2026-11-05 は選定の判断だけを見直し、掲載先は確認し直していない。一般会計・特別会計の款の金額を載せる出典は見つかっていない）。東京都総務局「市町村公営企業決算状況調査」は自治体の決算書ではなく、都の様式の費用区分（費用構成表・資本的収支）で款の金額が無く、一般会計も載らないので歳出の出典に選定しない（2026-11-05 判断）。同じ候補の事業の抜粋（会計未記載の資料）も款の金額が無いので選定しない。以下は選び直し前の記録：部分選定。令和6年度決算の会計構成は議会資料（令和7年第3回定例会 提出議案と審議結果）から一般会計・6特別会計（連絡船事業・国民健康保険診療所・国民健康保険事業・後期高齢者医療事業・温泉ロッジ事業・介護保険事業）・2公営企業会計（簡易水道事業・下水道事業、いずれも地方公営企業法適用）と確認した。村公式HPの唯一の決算出典 R6kessan.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名とその年度の事業費（決算ベース・千円、交付金充当額は別列の財源内訳）が載るため、社会保障施策経費について事業粒度の歳出決算出典として採用する（歳入は同頁に地方消費税交付金（社会保障財源分）37,048千円の1行のみ。出典に会計表記がないためscopeの会計欄は出典の表題を保持）。追加で東京都総務局行政部市町村課「令和6年度市町村公営企業決算状況調査の結果」（物理578頁・文字PDF・公式掲載 https://www.soumu.metro.tokyo.lg.jp/05gyousei/04kusichousonindex/04kusichousonzaisei/years/06nend ）が新島村の両公営企業会計の自治体別科目内訳を含むことを実物で確認し、新島村列のみを対象として2会計の歳出出典に併せて選定する（他自治体列・合計列は対象外）。ただし同冊は会計総括と科目内訳の調査資料であり、普通の企業決算書の目別明細を補完しきれたとはしない。選定範囲は費用・支出科目の内訳が載る頁に限定し、損益計算書（20表）そのものは歳出明細scopeから外した。簡易水道事業会計は物理99-100頁（21表費用構成表：職員給与費・支払利息・減価償却費・動力費・修繕費・委託料等の費用科目内訳と費用合計、表内注記に「通勤手当は税抜き」）と物理103-104頁（23表資本的収支に関する調：資本的収入の行と同一頁に資本的支出の建設改良費・補助対象事業費があり、翌頁に投資額(税込み)・繰越額の内訳。収入・繰越の行は歳出として扱わない）。下水道事業会計は新島村の列が特定環境保全公共下水道（特環）・漁業集落排水（漁排）・計の3列に分かれており合算せず区別して扱い、物理271・277頁（21表費用構成表：職員給与費・支払利息・減価償却費・委託料等。後半頁は給与費内訳・企業債利息繰入の基準額/実繰入額等の参考行を含み、繰入額・基準額は支出ではない）、物理300・307頁（23表資本的収支に関する調：建設改良費1,471,799千円・管渠費・処理場費・投資額(税込み)等。資本的収入・繰越の行は歳出として扱わない）。単位は下水道各表が（単位：千円）表記、簡易水道の21表・23表は表内に単位表示がないが、物理11頁（印字v）の凡例「第５ その他 １ 単位」に『特に表示のないものについては金額―千円』の明記を根拠に千円とする（数値規模からの推定ではない）。税の扱いは出典定義（物理8頁 集計の方法）どおり資本的収支は税込、投資額は税込み表記。21表費用構成表の税区分は出典に明示がなく未確認。費用は発生主義の費用であり現金支出と同義ではない。貸借対照表（22表）・企業債に関する調（24表）は支出明細でないため範囲外。不足: 一般会計・6特別会計の款・項・目別歳出決算明細（歳入歳出決算書相当）は、村HP財政状況頁・議会開催概要（議案一覧と質問通告のみで添付資料なし）・議会だより第114号（質疑要旨のみ）・DiscussVision（録画配信のみ）・事務報告・データにいじま2025（款別集計）・令和6年度財務書類（財務4表）・東京都の市町村決算状況調査結果個表（決算カード：款・性質別集計）まで確認したが、探索した入口では明細級の資料を確認できず未選定。全会計の歳入決算明細、公営企業会計の収益的収支の収益科目は今回の対象範囲外。 2026-10-14再確認: 財政状況等の頁（gyousei/zaiseishokuin/zaiseijoukyou.html）の令和6年度掲載は財務書類・地方消費税の使途（R6kessan.pdf）・財政状況資料集・固定資産台帳のみで、歳入歳出決算書・事項別明細書・決算概要・主要施策の成果はない。一般会計の scope の漏れも無い。選定は変えない。",
       "candidates": [
         {
           "id": "r6-kessan-1p",
@@ -128,10 +129,7 @@
             }
           ]
         }
-      ],
-      "reason": "未取得（確認した頁は下の選び直し前の記録のとおりで、候補を確認した日は 2026-10-08（inspected_at）。2026-11-05 は選定の判断だけを見直し、掲載先は確認し直していない。一般会計・特別会計の款の金額を載せる出典は見つかっていない）。東京都総務局「市町村公営企業決算状況調査」は自治体の決算書ではなく、都の様式の費用区分（費用構成表・資本的収支）で款の金額が無く、一般会計も載らないので歳出の出典に選定しない（2026-11-05 判断）。同じ候補の事業の抜粋（会計未記載の資料）も款の金額が無いので選定しない。以下は選び直し前の記録：部分選定。令和6年度決算の会計構成は議会資料（令和7年第3回定例会 提出議案と審議結果）から一般会計・6特別会計（連絡船事業・国民健康保険診療所・国民健康保険事業・後期高齢者医療事業・温泉ロッジ事業・介護保険事業）・2公営企業会計（簡易水道事業・下水道事業、いずれも地方公営企業法適用）と確認した。村公式HPの唯一の決算出典 R6kessan.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名とその年度の事業費（決算ベース・千円、交付金充当額は別列の財源内訳）が載るため、社会保障施策経費について事業粒度の歳出決算出典として採用する（歳入は同頁に地方消費税交付金（社会保障財源分）37,048千円の1行のみ。出典に会計表記がないためscopeの会計欄は出典の表題を保持）。追加で東京都総務局行政部市町村課「令和6年度市町村公営企業決算状況調査の結果」（物理578頁・文字PDF・公式掲載 https://www.soumu.metro.tokyo.lg.jp/05gyousei/04kusichousonindex/04kusichousonzaisei/years/06nend ）が新島村の両公営企業会計の自治体別科目内訳を含むことを実物で確認し、新島村列のみを対象として2会計の歳出出典に併せて選定する（他自治体列・合計列は対象外）。ただし同冊は会計総括と科目内訳の調査資料であり、普通の企業決算書の目別明細を補完しきれたとはしない。選定範囲は費用・支出科目の内訳が載る頁に限定し、損益計算書（20表）そのものは歳出明細scopeから外した。簡易水道事業会計は物理99-100頁（21表費用構成表：職員給与費・支払利息・減価償却費・動力費・修繕費・委託料等の費用科目内訳と費用合計、表内注記に「通勤手当は税抜き」）と物理103-104頁（23表資本的収支に関する調：資本的収入の行と同一頁に資本的支出の建設改良費・補助対象事業費があり、翌頁に投資額(税込み)・繰越額の内訳。収入・繰越の行は歳出として扱わない）。下水道事業会計は新島村の列が特定環境保全公共下水道（特環）・漁業集落排水（漁排）・計の3列に分かれており合算せず区別して扱い、物理271・277頁（21表費用構成表：職員給与費・支払利息・減価償却費・委託料等。後半頁は給与費内訳・企業債利息繰入の基準額/実繰入額等の参考行を含み、繰入額・基準額は支出ではない）、物理300・307頁（23表資本的収支に関する調：建設改良費1,471,799千円・管渠費・処理場費・投資額(税込み)等。資本的収入・繰越の行は歳出として扱わない）。単位は下水道各表が（単位：千円）表記、簡易水道の21表・23表は表内に単位表示がないが、物理11頁（印字v）の凡例「第５ その他 １ 単位」に『特に表示のないものについては金額―千円』の明記を根拠に千円とする（数値規模からの推定ではない）。税の扱いは出典定義（物理8頁 集計の方法）どおり資本的収支は税込、投資額は税込み表記。21表費用構成表の税区分は出典に明示がなく未確認。費用は発生主義の費用であり現金支出と同義ではない。貸借対照表（22表）・企業債に関する調（24表）は支出明細でないため範囲外。不足: 一般会計・6特別会計の款・項・目別歳出決算明細（歳入歳出決算書相当）は、村HP財政状況頁・議会開催概要（議案一覧と質問通告のみで添付資料なし）・議会だより第114号（質疑要旨のみ）・DiscussVision（録画配信のみ）・事務報告・データにいじま2025（款別集計）・令和6年度財務書類（財務4表）・東京都の市町村決算状況調査結果個表（決算カード：款・性質別集計）まで確認したが、探索した入口では明細級の資料を確認できず未選定。全会計の歳入決算明細、公営企業会計の収益的収支の収益科目は今回の対象範囲外。 2026-10-14再確認: 財政状況等の頁（gyousei/zaiseishokuin/zaiseijoukyou.html）の令和6年度掲載は財務書類・地方消費税の使途（R6kessan.pdf）・財政状況資料集・固定資産台帳のみで、歳入歳出決算書・事項別明細書・決算概要・主要施策の成果はない。一般会計の scope の漏れも無い。選定は変えない。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -139,49 +137,42 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "新島村 事務報告（令和7年）",
+      "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
+      "inspected_at": "2026-11-05T07:21:55+00:00",
+      "files": [
         {
-          "id": "jimuhoukoku-r7",
-          "title": "新島村 事務報告（令和7年）",
-          "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
-          "inspected_at": "2026-11-05T07:21:55+00:00",
-          "files": [
+          "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r7.pdf",
+          "sha256": "b2c2044e6892676357f4773472442770d8e25a93bb9e9fbd4463dd428a613828",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r7.pdf",
-              "sha256": "b2c2044e6892676357f4773472442770d8e25a93bb9e9fbd4463dd428a613828",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
+                  "start": 7,
+                  "end": 7
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2026-11-17 歳入の範囲を足す。同じ頁の表の左の「歳入」は一般会計の款（村税〜村債）ごとに当初予算額を載せ、款の和が歳入合計と一致する（2026-11-17 確認）。2026-11-05 選び直し。村の事務報告（令和7年、https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r7.pdf、文字PDF、掲載 https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html）の物理7頁「（３）令和7年度一般会計当初予算（単位：千円）」を選定する。歳出は款（議会費〜予備費の14款）ごとの予算額と構成比を載せ、款の合計が歳出合計4,770,000千円と一致する（2026-11-05 確認）。項・目以下の明細は無く、不足として残す。同じ頁の「特別会計 当初予算」「公営企業会計 当初予算」は会計ごとの総額だけで款が無いので選定しない（不足として残す）。「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」は一部の事業の資料で款の金額が無いので歳出の出典に選定しない。以下は選び直し前の記録：部分選定。令和7年度当初予算として村公式掲載一覧（財政状況等について）の唯一の出典 R7.tousho.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名とその年度の事業費（単位：千円、交付金充当額は別列の財源内訳）が載り、歳入行なし。社会福祉・社会保険・保健衛生の社会保障施策経費について事業粒度の歳出当初予算出典として採用する。出典に会計表記がない複数会計横断の経費表のためscopeの会計欄は出典表題を保持。不足: 一般会計・特別会計・公営企業会計の款・項・目別歳出明細と全歳入明細は今回確認した掲載先（同一覧・議会・東京都オープンデータカタログ、別年度調査で確認済みの入口と同じ）ではリンク未確認。印字頁番号111は村予算書冊子内の頁番号と推定されるが単頁切り出しのため範囲は物理1頁。",
-      "selected_candidate_id": "jimuhoukoku-r7",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "jimuhoukoku-r7",
         "files": [
           {
             "key": "fiscal/source-selection/133639/2025/initial.pdf",
@@ -198,49 +189,42 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "新島村 事務報告（令和6年）",
+      "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
+      "inspected_at": "2026-11-05T07:21:55+00:00",
+      "files": [
         {
-          "id": "jimuhoukoku-r6",
-          "title": "新島村 事務報告（令和6年）",
-          "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
-          "inspected_at": "2026-11-05T07:21:55+00:00",
-          "files": [
+          "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r6.pdf",
+          "sha256": "1c1c3d42e5c4d8a36fd1f8624b94b61dbfdc9a04fd47fd11c610f7394649f501",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r6.pdf",
-              "sha256": "1c1c3d42e5c4d8a36fd1f8624b94b61dbfdc9a04fd47fd11c610f7394649f501",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
+                  "start": 7,
+                  "end": 7
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2026-11-17 歳入の範囲を足す。同じ頁の表の左の「歳入」は一般会計の款（村税〜村債）ごとに当初予算額を載せ、款の和が歳入合計と一致する（2026-11-17 確認）。2026-11-05 選び直し。村の事務報告（令和6年、https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r6.pdf、文字PDF、掲載 https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html）の物理7頁「（３）令和6年度一般会計当初予算（単位：千円）」を選定する。歳出は款（議会費〜予備費の14款）ごとの予算額と構成比を載せ、款の合計が歳出合計4,830,000千円と一致する（2026-11-05 確認）。項・目以下の明細は無く、不足として残す。同じ頁の「特別会計 当初予算」「公営企業会計 当初予算」は会計ごとの総額だけで款が無いので選定しない（不足として残す）。「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」は一部の事業の資料で款の金額が無いので歳出の出典に選定しない。以下は選び直し前の記録：部分選定。令和6年度当初予算として村公式掲載一覧の唯一の出典 r6toushoyosan.pdf（物理1頁・文字PDF）は同様式の社会保障施策等経費表（単位：千円）で、同一明細に事業名と事業費が対応。歳出当初予算出典として採用。出典に会計表記なし。不足: 一般会計・特別会計・公営企業会計の款・項・目別歳出明細と全歳入明細は確認した掲載先ではリンク未確認（令和6年度の会計構成1一般+6特別+2公営企業はFY2024決算調査で議会資料より確認済み）。印字頁番号110。",
-      "selected_candidate_id": "jimuhoukoku-r6",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "jimuhoukoku-r6",
         "files": [
           {
             "key": "fiscal/source-selection/133639/2024/initial.pdf",
@@ -257,49 +241,42 @@
         "fiscal_year": 2023,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "新島村 事務報告（令和5年）",
+      "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
+      "inspected_at": "2026-11-05T07:21:55+00:00",
+      "files": [
         {
-          "id": "jimuhoukoku-r5",
-          "title": "新島村 事務報告（令和5年）",
-          "landing_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html",
-          "inspected_at": "2026-11-05T07:21:55+00:00",
-          "files": [
+          "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r5.pdf",
+          "sha256": "b3f530ac364c84581a4bd2dd8cd405c6bc15a0407b490604a042536b311f0c3a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r5.pdf",
-              "sha256": "b3f530ac364c84581a4bd2dd8cd405c6bc15a0407b490604a042536b311f0c3a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
-                },
+                  "start": 7,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
+                  "start": 7,
+                  "end": 7
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "2026-11-17 歳入の範囲を足す。同じ頁の表の左の「歳入」は一般会計の款（村税〜村債）ごとに当初予算額を載せ、款の和が歳入合計と一致する（2026-11-17 確認）。2026-11-05 選び直し。村の事務報告（令和5年、https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r5.pdf、文字PDF、掲載 https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/jimuhoukoku.html）の物理7頁「（３）令和5年度一般会計当初予算（単位：千円）」を選定する。歳出は款（議会費〜予備費の14款）ごとの予算額と構成比を載せ、款の合計が歳出合計4,150,000千円と一致する（2026-11-05 確認）。項・目以下の明細は無く、不足として残す。同じ頁の「特別会計 当初予算」「公営企業会計 当初予算」は会計ごとの総額だけで款が無いので選定しない（不足として残す）。「市町村交付金（社会保障財源化分）が充てられる社会保障施策等に要する経費」は一部の事業の資料で款の金額が無いので歳出の出典に選定しない。以下は選び直し前の記録：部分選定。令和5年度当初予算として村公式掲載一覧の唯一の出典 R5FstConsumptionTax.pdf（物理1頁・文字PDF）は同様式の社会保障施策等経費表（単位：千円）で、同一明細に事業名と事業費が対応。歳出当初予算出典として採用。出典に会計表記なし。不足: 一般会計・特別会計・公営企業会計の款・項・目別歳出明細と全歳入明細は確認した掲載先ではリンク未確認。印字頁番号109。",
-      "selected_candidate_id": "jimuhoukoku-r5",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "jimuhoukoku-r5",
         "files": [
           {
             "key": "fiscal/source-selection/133639/2023/initial.pdf",
@@ -316,6 +293,8 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
+      "status": "unselected",
+      "reason": "未取得（確認した頁は下の選び直し前の記録のとおりで、候補を確認した日は 2026-10-08（inspected_at）。2026-11-05 は選定の判断だけを見直し、掲載先は確認し直していない。一般会計・特別会計の款の金額を載せる出典は見つかっていない）。東京都総務局「市町村公営企業決算状況調査」は自治体の決算書ではなく、都の様式の費用区分（費用構成表・資本的収支）で款の金額が無く、一般会計も載らないので歳出の出典に選定しない（2026-11-05 判断）。同じ候補の事業の抜粋（会計未記載の資料）も款の金額が無いので選定しない。以下は選び直し前の記録：部分選定。村公式掲載一覧の令和5年度決算出典 R5.kessan.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名と事業費（単位：千円）が対応し、歳入は同頁の地方消費税交付金（社会保障財源分）35,327千円1行のみ。出典に会計表記がないため会計欄は出典表題を保持。追加で東京都総務局行政部市町村課「令和5年度市町村公営企業決算状況調査の結果」（物理510頁・文字PDF・公式掲載 https://www.soumu.metro.tokyo.lg.jp/05gyousei/04kusichousonindex/04kusichousonzaisei/years/05nend ）を確認。令和5年度調査では新島村の簡易水道・下水道は法非適用企業として収録（令和6年度調査の法適用とは扱いが異なる）ため、法非適用の自治体別表から新島村列のみを対象とする。簡易水道事業会計: p.327-328（21表費用構成表）、p.330-331（26表歳入歳出決算に関する調。収益的収支・資本的収支・繰入基準の行が混在し、歳出でない行を含む）。下水道事業会計: p.347,349（21表費用構成表。新島村は特環・漁集・計の3列で載る頁のみ）、p.353,355（26表。資本的収支行はp.355）。p.348,350,354,356は新島村列を持たない他自治体列の頁のため対象外。単位: 各表に（単位：千円）表記。費用を支出済額と同一視しないこと、収入・繰越・繰入基準行は歳出でないことはFY2024選定と同じ注意。不足: 一般会計・特別会計の款・項・目別歳出決算明細（歳入歳出決算書相当）と全会計の歳入明細は確認した掲載先ではリンク未確認。令和5年度市町村決算状況調査（05kessanbon-shi_01/02）は款・性質別集計の決算カードで目別明細なし（FY2024調査で同構造を確認）のため選定しない。",
       "candidates": [
         {
           "id": "r5-kessan-1p",
@@ -397,10 +376,7 @@
             }
           ]
         }
-      ],
-      "reason": "未取得（確認した頁は下の選び直し前の記録のとおりで、候補を確認した日は 2026-10-08（inspected_at）。2026-11-05 は選定の判断だけを見直し、掲載先は確認し直していない。一般会計・特別会計の款の金額を載せる出典は見つかっていない）。東京都総務局「市町村公営企業決算状況調査」は自治体の決算書ではなく、都の様式の費用区分（費用構成表・資本的収支）で款の金額が無く、一般会計も載らないので歳出の出典に選定しない（2026-11-05 判断）。同じ候補の事業の抜粋（会計未記載の資料）も款の金額が無いので選定しない。以下は選び直し前の記録：部分選定。村公式掲載一覧の令和5年度決算出典 R5.kessan.pdf（物理1頁・文字PDF）は「市町村交付金（社会保障財源分）が充てられる社会保障施策等に要する経費」表で、同一明細に事業名と事業費（単位：千円）が対応し、歳入は同頁の地方消費税交付金（社会保障財源分）35,327千円1行のみ。出典に会計表記がないため会計欄は出典表題を保持。追加で東京都総務局行政部市町村課「令和5年度市町村公営企業決算状況調査の結果」（物理510頁・文字PDF・公式掲載 https://www.soumu.metro.tokyo.lg.jp/05gyousei/04kusichousonindex/04kusichousonzaisei/years/05nend ）を確認。令和5年度調査では新島村の簡易水道・下水道は法非適用企業として収録（令和6年度調査の法適用とは扱いが異なる）ため、法非適用の自治体別表から新島村列のみを対象とする。簡易水道事業会計: p.327-328（21表費用構成表）、p.330-331（26表歳入歳出決算に関する調。収益的収支・資本的収支・繰入基準の行が混在し、歳出でない行を含む）。下水道事業会計: p.347,349（21表費用構成表。新島村は特環・漁集・計の3列で載る頁のみ）、p.353,355（26表。資本的収支行はp.355）。p.348,350,354,356は新島村列を持たない他自治体列の頁のため対象外。単位: 各表に（単位：千円）表記。費用を支出済額と同一視しないこと、収入・繰越・繰入基準行は歳出でないことはFY2024選定と同じ注意。不足: 一般会計・特別会計の款・項・目別歳出決算明細（歳入歳出決算書相当）と全会計の歳入明細は確認した掲載先ではリンク未確認。令和5年度市町村決算状況調査（05kessanbon-shi_01/02）は款・性質別集計の決算カードで目別明細なし（FY2024調査で同構造を確認）のため選定しない。",
-      "selected_candidate_id": null,
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -408,10 +384,9 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "未公表（財政状況等について gyousei/zaiseishokuin/zaiseijoukyou.html（決算リンクは令和6年度 R6kessan.pdf まで）、2026-10-13確認。令和7年度の決算書・事項別明細書の掲載なし）。【従前の確認】未選定。村公式掲載一覧（財政状況等について、2026-10-08再取得で確認）の決算リンクは令和6年度（R6kessan.pdf）までで令和7年度決算の掲載なし。令和7年度決算は令和8年第3回定例会で審査済み（FY2024調査時に議会開催概要で確認）だがHP未掲載。議会ページは議案の件名と議決結果のみで決算書本文の添付なし、東京都オープンデータカタログに財政データセットなし（前回調査で確認）。公開を確認できないのであり非公開の断定ではない。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -420,10 +395,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第1号：一般会計・国保診療所特別会計・簡易水道事業会計・国民健康保険事業特別会計・後期高齢者医療特別会計・下水道事業会計・介護保険特別会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -432,10 +406,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第2号：一般会計・国保診療所特別会計・連絡船事業特別会計・簡易水道事業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -444,10 +417,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第3号：一般会計・国保診療所特別会計・連絡船事業特別会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -456,10 +428,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第4号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -468,10 +439,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第5号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -480,10 +450,9 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第6号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -492,10 +461,9 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和5年度新島村補正予算（第7号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2023/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -504,10 +472,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和6年度新島村補正予算（第1号：一般会計・国民健康保険事業特別会計・連絡船・国保診療所・後期高齢者医療・介護保険・簡易水道・下水道の各会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2024/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -516,10 +483,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和6年度新島村補正予算（第2号：一般会計・国民健康保険事業特別会計・連絡船・国保診療所・後期高齢者医療・介護保険・簡易水道・下水道の各会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2024/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -528,10 +494,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和6年度新島村補正予算（第3号：一般会計・国民健康保険事業特別会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2024/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -540,10 +505,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和6年度新島村補正予算（第4号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2024/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -552,10 +516,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和6年度新島村補正予算（第5号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2024/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -564,10 +527,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第1号：一般会計・各特別会計・公営企業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -576,10 +538,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第2号：一般会計・各特別会計・公営企業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -588,10 +549,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第3号：一般会計・各特別会計・公営企業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -600,10 +560,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第4号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -612,10 +571,9 @@
         "document_kind": "supplementary",
         "amendment_number": 5
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第5号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -624,10 +582,9 @@
         "document_kind": "supplementary",
         "amendment_number": 6
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第6号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -636,10 +593,9 @@
         "document_kind": "supplementary",
         "amendment_number": 7
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和7年度新島村補正予算（第7号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2025/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -648,10 +604,9 @@
         "document_kind": "supplementary",
         "amendment_number": 1
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和8年度新島村補正予算（第1号：一般会計・各特別会計・公営企業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2026/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -660,10 +615,9 @@
         "document_kind": "supplementary",
         "amendment_number": 2
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和8年度新島村補正予算（第2号：一般会計・各特別会計・公営企業会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2026/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -672,10 +626,9 @@
         "document_kind": "supplementary",
         "amendment_number": 3
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和8年度新島村補正予算（第3号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2026/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     },
     {
       "target": {
@@ -684,10 +637,9 @@
         "document_kind": "supplementary",
         "amendment_number": 4
       },
-      "candidates": [],
+      "status": "unselected",
       "reason": "令和8年度新島村補正予算（第4号：一般会計）。新島村は補正予算書・補正予算の明細を公式サイトに掲載していない。財政状況の頁（https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html）は当初予算の資料だけ。号数は村議会の開催概要の審議結果一覧（https://www.niijima.com/gikai/kaisaigaiyou/2026/ 配下の各定例会・臨時会の頁、画像）による。確認 2026-10-28。",
-      "selected_candidate_id": null,
-      "archive": null
+      "candidates": []
     }
   ],
   "unresolved_candidates": [],
@@ -698,10 +650,9 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "未選定。新島村に2025年度の評価資料の公表なし。サイト内検索（行政評価）では社会資本総合整備計画の事後評価（インフラ個別計画）のみ、主要施策の成果の検索にも該当なし。財政・職員の状況頁（https://www.niijima.com/gyousei/zaiseishokuin/index.html）に評価資料の掲載なし。確認日：2026-11-10T07:02:50+00:00（UTC）。"
+      "status": "unselected",
+      "reason": "未選定。新島村に2025年度の評価資料の公表なし。サイト内検索（行政評価）では社会資本総合整備計画の事後評価（インフラ個別計画）のみ、主要施策の成果の検索にも該当なし。財政・職員の状況頁（https://www.niijima.com/gyousei/zaiseishokuin/index.html）に評価資料の掲載なし。確認日：2026-11-10T07:02:50+00:00（UTC）。",
+      "candidates": []
     },
     {
       "target": {
@@ -709,10 +660,9 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "新島村の評価資料を探した。ブラウザで描画して確認した頁: https://www.niijima.com/gyousei/keikaku/index.html（計画）、https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html（財政状況等）。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・総合計画 進捗 評価など）でも、事業ごとの目標・実績・評価・課題を載せる事務事業評価・施策評価・行政評価の公表は出ず、教育委員会の点検・評価（選ばない対象）、社会資本総合整備計画の事後評価、総合計画・個別計画の本体、事務報告書（活動報告）のみ。確認日：2026-10-23（UTC）。"
+      "status": "unselected",
+      "reason": "新島村の評価資料を探した。ブラウザで描画して確認した頁: https://www.niijima.com/gyousei/keikaku/index.html（計画）、https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html（財政状況等）。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・総合計画 進捗 評価など）でも、事業ごとの目標・実績・評価・課題を載せる事務事業評価・施策評価・行政評価の公表は出ず、教育委員会の点検・評価（選ばない対象）、社会資本総合整備計画の事後評価、総合計画・個別計画の本体、事務報告書（活動報告）のみ。確認日：2026-10-23（UTC）。",
+      "candidates": []
     },
     {
       "target": {
@@ -720,10 +670,9 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "candidates": [],
-      "selected_candidate_id": null,
-      "archive": null,
-      "reason": "新島村の評価資料を探した。ブラウザで描画して確認した頁: https://www.niijima.com/gyousei/keikaku/index.html（計画）、https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html（財政状況等）。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・総合計画 進捗 評価など）でも、事業ごとの目標・実績・評価・課題を載せる事務事業評価・施策評価・行政評価の公表は出ず、教育委員会の点検・評価（選ばない対象）、社会資本総合整備計画の事後評価、総合計画・個別計画の本体、事務報告書（活動報告）のみ。確認日：2026-10-23（UTC）。"
+      "status": "unselected",
+      "reason": "新島村の評価資料を探した。ブラウザで描画して確認した頁: https://www.niijima.com/gyousei/keikaku/index.html（計画）、https://www.niijima.com/gyousei/zaiseishokuin/zaiseijoukyou.html（財政状況等）。DuckDuckGo の site 検索（事務事業評価・行政評価・施策評価・総合計画 進捗 評価など）でも、事業ごとの目標・実績・評価・課題を載せる事務事業評価・施策評価・行政評価の公表は出ず、教育委員会の点検・評価（選ばない対象）、社会資本総合整備計画の事後評価、総合計画・個別計画の本体、事務報告書（活動報告）のみ。確認日：2026-10-23（UTC）。",
+      "candidates": []
     }
   ],
   "minutes_selection": {

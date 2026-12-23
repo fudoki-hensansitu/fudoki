@@ -9,691 +9,684 @@
         "fiscal_year": 2024,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和6年度神戸市各会計予算に関する説明書",
+      "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
+      "inspected_at": "2026-11-15T14:46:16.733819+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和6年度神戸市各会計予算に関する説明書",
-          "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
-          "inspected_at": "2026-11-15T14:46:16.733819+00:00",
-          "files": [
+          "download_url": "https://www.city.kobe.lg.jp/documents/48584/2024yosannsetumeisyo.pdf",
+          "sha256": "0a17f0a61859c920079d0c785022a50c2031293394d50ca407d7787eeaf43519",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/48584/2024yosannsetumeisyo.pdf",
-              "sha256": "0a17f0a61859c920079d0c785022a50c2031293394d50ca407d7787eeaf43519",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 51
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 52,
-                      "end": 179
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 219,
-                      "end": 219
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 220,
-                      "end": 224
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 239,
-                      "end": 239
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 240,
-                      "end": 244
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 258,
-                      "end": 258
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 259,
-                      "end": 265
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 279,
-                      "end": 279
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 280,
-                      "end": 281
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 286,
-                      "end": 286
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 287,
-                      "end": 288
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 292,
-                      "end": 292
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 293,
-                      "end": 296
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 308,
-                      "end": 310
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 311,
-                      "end": 316
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 332,
-                      "end": 334
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 335,
-                      "end": 343
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 357,
-                      "end": 357
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 358,
-                      "end": 361
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 367,
-                      "end": 367
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 368,
-                      "end": 370
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 381,
-                      "end": 383
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 384,
-                      "end": 384
-                    }
-                  ]
+                  "start": 6,
+                  "end": 51
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kodomo.pdf",
-              "sha256": "1a6a23bbca1e134b84f2de309ae4e3faf073383a8054b89ab4ed09367fa8ca9b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 27
-                    }
-                  ]
+                  "start": 52,
+                  "end": 179
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kikaku.pdf",
-              "sha256": "fe056179e4ffd888227ac043723c460a7f0c397f357c546ced2223351a6502d6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 219,
+                  "end": 219
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06chiikikyodo.pdf",
-              "sha256": "1dceef8c16ce86884b8d8666688612b786291297cc7b6e47030a8462d5991a52",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
+                  "start": 220,
+                  "end": 224
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kikikanri.pdf",
-              "sha256": "56c75cd26eeb53ec90032c0918413023f5e45440289c88a259d4b0d85ca4eeca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 12,
-                      "end": 12
-                    }
-                  ]
+                  "start": 239,
+                  "end": 239
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kyouiku.pdf",
-              "sha256": "841a8d2ea914c3c9e251d42612138b3b1df72dd703ee9410df52a5bf46c31cec",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 24
-                    }
-                  ]
+                  "start": 240,
+                  "end": 244
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kankyou.pdf",
-              "sha256": "2e2ad22808d639cef94f97587b18baa91074db1a4941f144f741993f9ae2fb53",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 21
-                    }
-                  ]
+                  "start": 258,
+                  "end": 258
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kenko.pdf",
-              "sha256": "c17adb9430d8ff511c4b0753c736647e8c3872021e6f08eb2df330dcd430ca4a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 19,
-                      "end": 28
-                    }
-                  ]
+                  "start": 259,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 279,
+                  "end": 279
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 280,
+                  "end": 281
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 286,
+                  "end": 286
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 287,
+                  "end": 288
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 292,
+                  "end": 292
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 293,
+                  "end": 296
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 308,
+                  "end": 310
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 311,
+                  "end": 316
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 332,
+                  "end": 334
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 335,
+                  "end": 343
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 357,
+                  "end": 357
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 358,
+                  "end": 361
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 367,
+                  "end": 367
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 368,
+                  "end": 370
+                }
+              ]
+            },
+            {
+              "account": "公債費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 381,
+                  "end": 383
+                }
+              ]
+            },
+            {
+              "account": "公債費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 384,
+                  "end": 384
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kodomo.pdf",
+          "sha256": "1a6a23bbca1e134b84f2de309ae4e3faf073383a8054b89ab4ed09367fa8ca9b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 27
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kikaku.pdf",
+          "sha256": "fe056179e4ffd888227ac043723c460a7f0c397f357c546ced2223351a6502d6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06chiikikyodo.pdf",
+          "sha256": "1dceef8c16ce86884b8d8666688612b786291297cc7b6e47030a8462d5991a52",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kikikanri.pdf",
+          "sha256": "56c75cd26eeb53ec90032c0918413023f5e45440289c88a259d4b0d85ca4eeca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kyouiku.pdf",
+          "sha256": "841a8d2ea914c3c9e251d42612138b3b1df72dd703ee9410df52a5bf46c31cec",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 24
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kankyou.pdf",
+          "sha256": "2e2ad22808d639cef94f97587b18baa91074db1a4941f144f741993f9ae2fb53",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kenko.pdf",
+          "sha256": "c17adb9430d8ff511c4b0753c736647e8c3872021e6f08eb2df330dcd430ca4a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 29,
+                  "end": 29
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06gyouseii.pdf",
+          "sha256": "f60ff1be199fad230edf17729ad798c5852d1a5b0e7a5fc0524da8ed6668b256",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 8
                 },
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 29
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06gyouseii.pdf",
-              "sha256": "f60ff1be199fad230edf17729ad798c5852d1a5b0e7a5fc0524da8ed6668b256",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 8
-                    },
-                    {
-                      "start": 12,
-                      "end": 13
-                    },
-                    {
-                      "start": 16,
-                      "end": 17
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6bunka.pdf",
-              "sha256": "99348bff99ecfacd11de1075aa16021643c99ce7aad5491d16d2f893ee7be62f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 18
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6fukushi.pdf",
-              "sha256": "24e3df75124a65f0dcc16a82269f25ccb29c77e28056a1635256a78e12b45b60",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 27
-                    }
-                  ]
+                  "start": 12,
+                  "end": 13
                 },
                 {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 29,
-                      "end": 34
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6bunka.pdf",
+          "sha256": "99348bff99ecfacd11de1075aa16021643c99ce7aad5491d16d2f893ee7be62f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 42
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6fukushi.pdf",
+          "sha256": "24e3df75124a65f0dcc16a82269f25ccb29c77e28056a1635256a78e12b45b60",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 46
-                    }
-                  ]
+                  "start": 16,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6keizai.pdf",
-              "sha256": "735c99c3264079dd191cb251c5cbaa949895efde7c6dafd4445918dc33fbc688",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 32
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 38
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 43,
-                      "end": 44
-                    }
-                  ]
+                  "start": 29,
+                  "end": 34
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kensetsu.pdf",
-              "sha256": "33fe3be1b336f58cefc7b8f742da5a1878755140bdab1eb8dee1b8a4e215eba0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 37
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 37,
+                  "end": 42
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kenju.pdf",
-              "sha256": "ecd12c1445da8c815a48e6448b2ebabe162202ae8be2c1a869fbc46a2eb5eed9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
-                },
+                  "start": 44,
+                  "end": 46
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6keizai.pdf",
+          "sha256": "735c99c3264079dd191cb251c5cbaa949895efde7c6dafd4445918dc33fbc688",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 24,
-                      "end": 27
-                    }
-                  ]
+                  "start": 21,
+                  "end": 32
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06toshi.pdf",
-              "sha256": "c3cc0dce0ecb29b5807b5662d512aad57bcc86c97782ea563cb8c9caf73f37c4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 45,
-                      "end": 52
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 59,
-                      "end": 62
-                    }
-                  ]
+                  "start": 37,
+                  "end": 38
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06shichogyouzai.pdf",
-              "sha256": "e76cb812c5feb257f9705e469b822ba63f0f881ab01896652fa4854fe5bc9919",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 27,
-                      "end": 34
-                    }
-                  ]
+                  "start": 43,
+                  "end": 44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kensetsu.pdf",
+          "sha256": "33fe3be1b336f58cefc7b8f742da5a1878755140bdab1eb8dee1b8a4e215eba0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 37
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kouwan.pdf",
-              "sha256": "b177c0221103524b49837e027ad38cab257e3ffa813166be8e1a88063e599c6c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kenju.pdf",
+          "sha256": "ecd12c1445da8c815a48e6448b2ebabe162202ae8be2c1a869fbc46a2eb5eed9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 15
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kaikei.pdf",
-              "sha256": "c2efa54f5f0a24e0ec6b5b67eed78182704fa6c560689189d36228aded46d86e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 6
-                    }
-                  ]
+                  "start": 24,
+                  "end": 27
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06toshi.pdf",
+          "sha256": "c3cc0dce0ecb29b5807b5662d512aad57bcc86c97782ea563cb8c9caf73f37c4",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 45,
+                  "end": 52
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6shoubou.pdf",
-              "sha256": "6cbf4214bf5871bb35c96b715b648388661b325ee09e49bbf23a410d23dab18b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
+                  "start": 59,
+                  "end": 62
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06shichogyouzai.pdf",
+          "sha256": "e76cb812c5feb257f9705e469b822ba63f0f881ab01896652fa4854fe5bc9919",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 34
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6kouwan.pdf",
+          "sha256": "b177c0221103524b49837e027ad38cab257e3ffa813166be8e1a88063e599c6c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r06kaikei.pdf",
+          "sha256": "c2efa54f5f0a24e0ec6b5b67eed78182704fa6c560689189d36228aded46d86e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/68836/r6shoubou.pdf",
+          "sha256": "6cbf4214bf5871bb35c96b715b648388661b325ee09e49bbf23a410d23dab18b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 11
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和6年度当初予算の歳出明細。予算・決算のページ（a61436/shise/financial/yosankessan.html）に掲載の「令和6年度神戸市各会計予算に関する説明書」1冊（物理577頁、文字 PDF）を選定（2026-11-15確認）。各会計の歳入歳出予算事項別明細書の「３ 歳出」は、項ごとに（款）（項）の題字を枠の上に印字し、枠は款・項・目、本年度・前年度・比較、本年度の財源内訳（特定財源・一般財源）、節（区分・金額）、説明の欄を持つ。単位は千円（題字の行の「（単位：千円）」）。説明の欄は「・市税システム関連経費」のような経費の説明で金額を持たない。会計は一般会計と特別会計11（市場事業費・食肉センター事業費・国民健康保険事業費・母子父子寡婦福祉資金貸付事業費・駐車場事業費・市街地再開発事業費・市営住宅事業費・介護保険事業費・後期高齢者医療事業費・空港整備事業費・公債費）で、目次と予算第1〜12号議案が一致する。公営企業会計（下水道・産業団地整備・港湾・自動車・高速鉄道・水道・工業用水道、予算第13〜19号）は様式が違い対象外。同じページの「各会計予算」（予算書本体）は第1表の款・項だけで目を持たず不採用。事業の名前と金額は、市会の予算特別委員会に局が出した局別の「予算説明書」（giann_etc/r8/yosantokubetsu.html ほか）の歳出予算の説明に載るが、局の所管分の抜粋なので会計全体の科目には使わない。局別の予算説明書（giann_etc/r6/yosantokubetsu.html、局ごとの冊、文字 PDF、2026-11-16確認）は、局の所管分の款・項・目（所属の表）と、目の説明の事業を読むために18冊を加える。市長室と行財政局は1冊（市長室・行財政局の所属の表）、行政委員会の冊は選挙管理委員会事務局・人事委員会事務局・監査事務局の3局を頁で分ける。公営企業（水道・交通）の冊、空港整備事業費と公債費の頁は対象外。歳入は未確認。歳入は同じ冊の各会計の歳入歳出予算事項別明細書「２ 歳入」（款・項・目、本年度・前年度・比較、節（区分・金額）、説明の欄。単位千円）を会計ごとに範囲に入れた（2026-11-23確認）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/281000/2024/initial.pdf",
@@ -800,653 +793,646 @@
         "fiscal_year": 2025,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度神戸市各会計予算に関する説明書",
+      "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
+      "inspected_at": "2026-11-15T14:46:16.733819+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度神戸市各会計予算に関する説明書",
-          "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
-          "inspected_at": "2026-11-15T14:46:16.733819+00:00",
-          "files": [
+          "download_url": "https://www.city.kobe.lg.jp/documents/48584/2025yosannsetsumeisho.pdf",
+          "sha256": "225013ba389bd90d71d00d974db14d44349d7fb90e6da5d3acded7f804a5131f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/48584/2025yosannsetsumeisho.pdf",
-              "sha256": "225013ba389bd90d71d00d974db14d44349d7fb90e6da5d3acded7f804a5131f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 51
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 52,
-                      "end": 182
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 225,
-                      "end": 225
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 226,
-                      "end": 230
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 245,
-                      "end": 245
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 246,
-                      "end": 250
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 264,
-                      "end": 264
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 265,
-                      "end": 271
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 285,
-                      "end": 285
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 286,
-                      "end": 287
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 292,
-                      "end": 292
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 293,
-                      "end": 293
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 297,
-                      "end": 297
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 298,
-                      "end": 301
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 313,
-                      "end": 314
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 315,
-                      "end": 319
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 335,
-                      "end": 337
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 338,
-                      "end": 345
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 360,
-                      "end": 360
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 361,
-                      "end": 364
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 370,
-                      "end": 370
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 371,
-                      "end": 374
-                    }
-                  ]
+                  "start": 6,
+                  "end": 51
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kodomo.pdf",
-              "sha256": "62befb24d43103e27679ce8a7ac65d838f92942fd4e744abd093126876032579",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 27
-                    }
-                  ]
+                  "start": 52,
+                  "end": 182
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kikaku.pdf",
-              "sha256": "b02c1a44d3b1c95fbafeb9846bc56e547474e6550aa14da6b8366414dac9df60",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 14
-                    }
-                  ]
+                  "start": 225,
+                  "end": 225
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07chiikikyodo.pdf",
-              "sha256": "d42a6ecc168aab8b3d3053af5092cb32c9590ed5a6b9eca36aecbe045dbf1570",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 12
-                    }
-                  ]
+                  "start": 226,
+                  "end": 230
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kikikanri.pdf",
-              "sha256": "df0c5a103fbce00e7c33688c9e43261abc086368f0c0fda999932da44dcc9b2b",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 12,
-                      "end": 12
-                    }
-                  ]
+                  "start": 245,
+                  "end": 245
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kyouiku.pdf",
-              "sha256": "aa463449b39e3e0c24c71bbca52225319ec84136c47d14b6ef28c5fa7198ee90",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 23
-                    }
-                  ]
+                  "start": 246,
+                  "end": 250
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kankyo.pdf",
-              "sha256": "921ba0c81e685de9874e76d8441f2a77d7d93ac5a7faf12049333189e8f413c0",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 21
-                    }
-                  ]
+                  "start": 264,
+                  "end": 264
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kenko.pdf",
-              "sha256": "63de431aeb4308a50adc44401646f7381976d740586267c742179b685d0ea0e9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 26
-                    }
-                  ]
+                  "start": 265,
+                  "end": 271
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 285,
+                  "end": 285
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 286,
+                  "end": 287
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 292,
+                  "end": 292
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 293,
+                  "end": 293
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 297,
+                  "end": 297
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 298,
+                  "end": 301
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 313,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 315,
+                  "end": 319
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 335,
+                  "end": 337
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 338,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 360,
+                  "end": 360
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 361,
+                  "end": 364
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 370,
+                  "end": 370
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 371,
+                  "end": 374
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kodomo.pdf",
+          "sha256": "62befb24d43103e27679ce8a7ac65d838f92942fd4e744abd093126876032579",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 27
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kikaku.pdf",
+          "sha256": "b02c1a44d3b1c95fbafeb9846bc56e547474e6550aa14da6b8366414dac9df60",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07chiikikyodo.pdf",
+          "sha256": "d42a6ecc168aab8b3d3053af5092cb32c9590ed5a6b9eca36aecbe045dbf1570",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kikikanri.pdf",
+          "sha256": "df0c5a103fbce00e7c33688c9e43261abc086368f0c0fda999932da44dcc9b2b",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kyouiku.pdf",
+          "sha256": "aa463449b39e3e0c24c71bbca52225319ec84136c47d14b6ef28c5fa7198ee90",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 23
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kankyo.pdf",
+          "sha256": "921ba0c81e685de9874e76d8441f2a77d7d93ac5a7faf12049333189e8f413c0",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kenko.pdf",
+          "sha256": "63de431aeb4308a50adc44401646f7381976d740586267c742179b685d0ea0e9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07gyouseii.pdf",
+          "sha256": "6c9233f011a76a828fe8b8014887f4f5d0a3697ef4376c16528e86a15b24b4cd",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 9
                 },
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 28
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07gyouseii.pdf",
-              "sha256": "6c9233f011a76a828fe8b8014887f4f5d0a3697ef4376c16528e86a15b24b4cd",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 16,
-                      "end": 18
-                    },
-                    {
-                      "start": 20,
-                      "end": 21
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7bunkasports.pdf",
-              "sha256": "b60e5e4d44b284de7e472e478c2c4da9215e9a82d972382f4edc2b139296e3ab",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 18
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7fukushi2.pdf",
-              "sha256": "81f730b4c0183e4fad218f9174851e392941b56e5d067f002a8c69e021719426",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 26
-                    }
-                  ]
+                  "start": 16,
+                  "end": 18
                 },
                 {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 33
-                    }
-                  ]
-                },
+                  "start": 20,
+                  "end": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7bunkasports.pdf",
+          "sha256": "b60e5e4d44b284de7e472e478c2c4da9215e9a82d972382f4edc2b139296e3ab",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 41
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7fukushi2.pdf",
+          "sha256": "81f730b4c0183e4fad218f9174851e392941b56e5d067f002a8c69e021719426",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 43,
-                      "end": 45
-                    }
-                  ]
+                  "start": 16,
+                  "end": 26
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7keizai.pdf",
-              "sha256": "fb9d18aa2eace18ad25714a9dfe1aed8a54c2dee2cfec1825c6a82d4ccaa9171",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 33
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 38,
-                      "end": 41
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 46
-                    }
-                  ]
+                  "start": 28,
+                  "end": 33
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kensetsu2.pdf",
-              "sha256": "c55f37be02821db9c3ead47a08951d399e5deecf3bc520d543b3c3fafe20c0eb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 31,
-                      "end": 40
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 48
-                    }
-                  ]
+                  "start": 36,
+                  "end": 41
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kenchikujuutaku.pdf",
-              "sha256": "f990c16cf32796cb7c15524ec1b30e4e99f6b72c6a0d47168425ddec611a28d5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 13
-                    }
-                  ]
-                },
+                  "start": 43,
+                  "end": 45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7keizai.pdf",
+          "sha256": "fb9d18aa2eace18ad25714a9dfe1aed8a54c2dee2cfec1825c6a82d4ccaa9171",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 23
-                    }
-                  ]
+                  "start": 22,
+                  "end": 33
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07toshi.pdf",
-              "sha256": "03d0847f0e91eb9afd499c982d98d4630f75aa4310548b487c31c69a27b3ccb2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 50
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 56,
-                      "end": 59
-                    }
-                  ]
+                  "start": 38,
+                  "end": 41
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07shichogyouzai.pdf",
-              "sha256": "27c6b65295bdc798b31fe0a76fc0f00eb9490828b99a4638ba46a77f13730f9e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 26,
-                      "end": 33
-                    }
-                  ]
+                  "start": 44,
+                  "end": 46
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kensetsu2.pdf",
+          "sha256": "c55f37be02821db9c3ead47a08951d399e5deecf3bc520d543b3c3fafe20c0eb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 40
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kouwan.pdf",
-              "sha256": "65caa4eb30dd3ef66dbf02e371ccfe8987ebc65bb672d4be2372fc1dc1633a76",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 42
-                    }
-                  ]
+                  "start": 44,
+                  "end": 48
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kenchikujuutaku.pdf",
+          "sha256": "f990c16cf32796cb7c15524ec1b30e4e99f6b72c6a0d47168425ddec611a28d5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 13
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kaikei.pdf",
-              "sha256": "48cb9319b6efa51b7ab37dc42a89fdb60a1f1a0afe6f4b85cb27720a51b6acc2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 6
-                    }
-                  ]
+                  "start": 21,
+                  "end": 23
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07toshi.pdf",
+          "sha256": "03d0847f0e91eb9afd499c982d98d4630f75aa4310548b487c31c69a27b3ccb2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 44,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 59
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07shichogyouzai.pdf",
+          "sha256": "27c6b65295bdc798b31fe0a76fc0f00eb9490828b99a4638ba46a77f13730f9e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r7kouwan.pdf",
+          "sha256": "65caa4eb30dd3ef66dbf02e371ccfe8987ebc65bb672d4be2372fc1dc1633a76",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/77626/r07kaikei.pdf",
+          "sha256": "48cb9319b6efa51b7ab37dc42a89fdb60a1f1a0afe6f4b85cb27720a51b6acc2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度当初予算の歳出明細。予算・決算のページ（a61436/shise/financial/yosankessan.html）に掲載の「令和7年度神戸市各会計予算に関する説明書」1冊（物理577頁、文字 PDF）を選定（2026-11-15確認）。各会計の歳入歳出予算事項別明細書の「３ 歳出」は、項ごとに（款）（項）の題字を枠の上に印字し、枠は款・項・目、本年度・前年度・比較、本年度の財源内訳（特定財源・一般財源）、節（区分・金額）、説明の欄を持つ。単位は千円（題字の行の「（単位：千円）」）。説明の欄は「・市税システム関連経費」のような経費の説明で金額を持たない。会計は一般会計と特別会計11（市場事業費・食肉センター事業費・国民健康保険事業費・母子父子寡婦福祉資金貸付事業費・駐車場事業費・市街地再開発事業費・市営住宅事業費・介護保険事業費・後期高齢者医療事業費・空港整備事業費・公債費）で、目次と予算第1〜12号議案が一致する。公営企業会計（下水道・産業団地整備・港湾・自動車・高速鉄道・水道・工業用水道、予算第13〜19号）は様式が違い対象外。公債費の歳出（物理390頁）は文字層の ToUnicode が壊れて文字化けしており、この冊は文字 PDF として選ぶため範囲に含めていない（公債費は scan で読む必要がある。出典は同じ冊）。同じページの「各会計予算」（予算書本体）は第1表の款・項だけで目を持たず不採用。事業の名前と金額は、市会の予算特別委員会に局が出した局別の「予算説明書」（giann_etc/r8/yosantokubetsu.html ほか）の歳出予算の説明に載るが、局の所管分の抜粋なので会計全体の科目には使わない。局別の予算説明書（giann_etc/r7/yosantokubetsu.html、局ごとの冊、文字 PDF、2026-11-16確認）は、局の所管分の款・項・目（所属の表）と、目の説明の事業を読むために17冊を加える。市長室と行財政局は1冊（市長室・行財政局の所属の表）、行政委員会の冊は選挙管理委員会事務局・人事委員会事務局・監査事務局の3局を頁で分ける。公営企業（水道・交通）の冊、空港整備事業費と公債費の頁は対象外。消防局の冊は歳出予算の説明の頁（物理10〜11頁）の文字層の ToUnicode が壊れて文字化けしており、文字 PDF として読めないので加えない（消防費の款には所属の表が無い）。歳入は未確認。歳入は同じ冊の各会計の歳入歳出予算事項別明細書「２ 歳入」（款・項・目、本年度・前年度・比較、節（区分・金額）、説明の欄。単位千円）を会計ごとに範囲に入れた（2026-11-23確認）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/281000/2025/initial.pdf",
@@ -1548,621 +1534,614 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和7年度決算説明書（神戸市会 決算特別委員会資料、局別18冊）と令和7年度神戸市一般会計歳入歳出決算書（決算第1号）",
+      "landing_url": "https://www.city.kobe.lg.jp/z/shikaijimukyoku/giann_etc/r8/kessantokubetsu.html",
+      "inspected_at": "2026-10-16T05:20:04.136167+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和7年度決算説明書（神戸市会 決算特別委員会資料、局別18冊）と令和7年度神戸市一般会計歳入歳出決算書（決算第1号）",
-          "landing_url": "https://www.city.kobe.lg.jp/z/shikaijimukyoku/giann_etc/r8/kessantokubetsu.html",
-          "inspected_at": "2026-10-16T05:20:04.136167+00:00",
-          "files": [
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01kaikei.pdf",
+          "sha256": "592e95fbbc9da63d88829712a0e4a207b11027e3bc1180f57dd53b5662807a5d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01kaikei.pdf",
-              "sha256": "592e95fbbc9da63d88829712a0e4a207b11027e3bc1180f57dd53b5662807a5d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 7,
-                      "end": 7
-                    }
-                  ]
+                  "start": 7,
+                  "end": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01gyozai.pdf",
+          "sha256": "b383281a737384c375a62d0bede8bcfc1bb85c9d22c9a3120e74ed381c1ad7f3",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 28
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01gyozai.pdf",
-              "sha256": "b383281a737384c375a62d0bede8bcfc1bb85c9d22c9a3120e74ed381c1ad7f3",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "公債費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 23,
-                      "end": 28
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 36
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 37,
-                      "end": 37
-                    }
-                  ]
+                  "start": 33,
+                  "end": 36
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01gyosei.pdf",
-              "sha256": "98d7b4ac5ac53dd094d93917090bb13347fc6787e725727522397b6425b6a9aa",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "公債費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 9
-                    },
-                    {
-                      "start": 13,
-                      "end": 14
-                    },
-                    {
-                      "start": 17,
-                      "end": 17
-                    }
-                  ]
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-01gyosei.pdf",
+          "sha256": "98d7b4ac5ac53dd094d93917090bb13347fc6787e725727522397b6425b6a9aa",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 13,
+                  "end": 14
+                },
+                {
+                  "start": 17,
+                  "end": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-02kikaku.pdf",
+          "sha256": "695556d9d01b00feddbb329446ede7d51190a1b8d220e2b9396f38757815fe73",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-1fukushi.pdf",
+          "sha256": "f4d6a3ac3579a500ab3b0f183715f0555e47f5b5462bb125d3147eb016b53d35",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 21,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-02kikaku.pdf",
-              "sha256": "695556d9d01b00feddbb329446ede7d51190a1b8d220e2b9396f38757815fe73",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 14
-                    }
-                  ]
+                  "start": 28,
+                  "end": 29
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-1fukushi.pdf",
-              "sha256": "f4d6a3ac3579a500ab3b0f183715f0555e47f5b5462bb125d3147eb016b53d35",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 27
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 29
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 32
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 33,
-                      "end": 35
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 39
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 40,
-                      "end": 40
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 41,
-                      "end": 41
-                    }
-                  ]
+                  "start": 30,
+                  "end": 32
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/20260904130956.pdf",
-              "sha256": "25ca03bde39ad5edf192f83c1610bb26aa8d2c95746b79868eb3941bb960a6e7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 31,
-                      "end": 39
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 46,
-                      "end": 46
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 48,
-                      "end": 48
-                    }
-                  ]
+                  "start": 33,
+                  "end": 35
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-2kankyou.pdf",
-              "sha256": "ba4e1da8f6a65968a4966d551fc52a55935364e29e84fe03e6dd61b862f0f4fc",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 17,
-                      "end": 19
-                    }
-                  ]
+                  "start": 36,
+                  "end": 39
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-03chiiki.pdf",
-              "sha256": "8ebadbbe9811bb81f09745ef7b2fa5461c00c82b9193e6ccec25500fb6a364af",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 12
-                    }
-                  ]
+                  "start": 40,
+                  "end": 40
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-3kenchikujyutaku.pdf",
-              "sha256": "df7626015f5eb254b94af7b4ec13a7fe185fb3a7b547c60968a6b804ae0d1602",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 9,
-                      "end": 10
-                    }
-                  ]
-                },
+                  "start": 41,
+                  "end": 41
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/20260904130956.pdf",
+          "sha256": "25ca03bde39ad5edf192f83c1610bb26aa8d2c95746b79868eb3941bb960a6e7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "市営住宅事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 12,
-                      "end": 14
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
+                  "start": 31,
+                  "end": 39
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-04keizai.pdf",
-              "sha256": "7dea177ff5c96ff13304d2289b2c7281c58f8fc50b57a2389841cefbc991d166",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "駐車場事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 29
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 33
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 35
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 38,
-                      "end": 38
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 39,
-                      "end": 40
-                    }
-                  ]
+                  "start": 46,
+                  "end": 46
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-3kyoiku.pdf",
-              "sha256": "6c7d584126015b479697b876eb486224eec681c26b7b7dd9db8a4d39d6d69879",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 22,
-                      "end": 33
-                    }
-                  ]
+                  "start": 48,
+                  "end": 48
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-2kankyou.pdf",
+          "sha256": "ba4e1da8f6a65968a4966d551fc52a55935364e29e84fe03e6dd61b862f0f4fc",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 17,
+                  "end": 19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-03chiiki.pdf",
+          "sha256": "8ebadbbe9811bb81f09745ef7b2fa5461c00c82b9193e6ccec25500fb6a364af",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-3kenchikujyutaku.pdf",
+          "sha256": "df7626015f5eb254b94af7b4ec13a7fe185fb3a7b547c60968a6b804ae0d1602",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 10
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-4kodomo.pdf",
-              "sha256": "1e2bf3f6ae3cf61c23f5a499425ff953722dc88c18c3a9ade213ca4dd2e92fd7",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市営住宅事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 27
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 31
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 32,
-                      "end": 33
-                    }
-                  ]
+                  "start": 12,
+                  "end": 14
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-05kouwan.pdf",
-              "sha256": "c30a29e0f8b3ede6c43ddab0bb5edf48a0b974fe8b16c6e03563eda8d685421a",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "空港整備事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 68,
-                      "end": 68
-                    }
-                  ]
-                },
+                  "start": 15,
+                  "end": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-04keizai.pdf",
+          "sha256": "7dea177ff5c96ff13304d2289b2c7281c58f8fc50b57a2389841cefbc991d166",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "空港整備事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 69,
-                      "end": 69
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 75,
-                      "end": 75
-                    }
-                  ]
+                  "start": 22,
+                  "end": 29
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-5toshi.pdf",
-              "sha256": "0c90642d4e9d652eb8737c655bc91c91ac6b2be35f83e54358b32fad14ca852c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 44,
-                      "end": 48
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 51,
-                      "end": 51
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 52,
-                      "end": 53
-                    }
-                  ]
+                  "start": 32,
+                  "end": 33
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-06bunka.pdf",
-              "sha256": "6d7c03b0a81c9cc80aeb5caf4072c8b723ada9d5004f83c00496187f7b5439de",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 16
-                    }
-                  ]
+                  "start": 34,
+                  "end": 35
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-6kikikanri.pdf",
-              "sha256": "ef39b740e54747342fad81f5b42c09832a52f319b89cc0585221485276749cee",
-              "format": "pdf",
-              "pdf_type": "scan",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 15
-                    }
-                  ]
+                  "start": 38,
+                  "end": 38
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-6shobou.pdf",
-              "sha256": "0301f4dae64f9812bc9363981d7973f285d7835860b4e3f73c8f6da43657f3ca",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
+                  "start": 39,
+                  "end": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-3kyoiku.pdf",
+          "sha256": "6c7d584126015b479697b876eb486224eec681c26b7b7dd9db8a4d39d6d69879",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-4kodomo.pdf",
+          "sha256": "1e2bf3f6ae3cf61c23f5a499425ff953722dc88c18c3a9ade213ca4dd2e92fd7",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 21,
+                  "end": 27
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-5kenkou.pdf",
-              "sha256": "d66efa3c7ee4c9e65653d303527f5245a4be7c62345fc00d1ff923b866d751eb",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 20,
-                      "end": 24
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 29
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 30,
-                      "end": 30
-                    }
-                  ]
+                  "start": 30,
+                  "end": 31
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/86458/20260911_kessan01.pdf",
-              "sha256": "698d3784c11f8f037eeccd54b4c9ee1b8857322b9091ddb1c44312e879879047",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 1,
-                      "end": 3
-                    }
-                  ]
-                },
+                  "start": 32,
+                  "end": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-05kouwan.pdf",
+          "sha256": "c30a29e0f8b3ede6c43ddab0bb5edf48a0b974fe8b16c6e03563eda8d685421a",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "空港整備事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 4,
-                      "end": 6
-                    }
-                  ]
+                  "start": 68,
+                  "end": 68
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 69,
+                  "end": 69
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 75,
+                  "end": 75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-5toshi.pdf",
+          "sha256": "0c90642d4e9d652eb8737c655bc91c91ac6b2be35f83e54358b32fad14ca852c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 44,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 51
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 53
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-1-06bunka.pdf",
+          "sha256": "6d7c03b0a81c9cc80aeb5caf4072c8b723ada9d5004f83c00496187f7b5439de",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-6kikikanri.pdf",
+          "sha256": "ef39b740e54747342fad81f5b42c09832a52f319b89cc0585221485276749cee",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-2-6shobou.pdf",
+          "sha256": "0301f4dae64f9812bc9363981d7973f285d7835860b4e3f73c8f6da43657f3ca",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86156/kessetsur08-3-5kenkou.pdf",
+          "sha256": "d66efa3c7ee4c9e65653d303527f5245a4be7c62345fc00d1ff923b866d751eb",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/86458/20260911_kessan01.pdf",
+          "sha256": "698d3784c11f8f037eeccd54b4c9ee1b8857322b9091ddb1c44312e879879047",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 6
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和7年度決算は2026年第2回定例市会（9月）に提出され、決算特別委員会（2026-09-24〜10-07）の資料として局別の「令和7年度決算説明書」が公開済み（kessantokubetsu.html、2026-10-16確認）。全市一括の歳入歳出決算事項別明細書は市HPに掲載がない（各局の一覧表の「決算事項別明細書頁」欄が参照する本冊は未公開）。そこで局別の決算説明書20冊のうち、一般会計を所管する18冊を分冊として選定した（交通局・水道局の2冊は公営企業会計だけで一般会計の明細なし）。あわせて、局の分の和が市全体と合うことを取り込みでも確かめるため、2026年第2回定例市会の議案（9gatsukekka.html）の決算第1号「令和7年度神戸市一般会計歳入歳出決算書」の歳出（物理頁4〜6、款・項と予算現額・支出済額・翌年度繰越額・不用額、単位円）を19冊目として含めた（局を持たない市全体の表）。各冊の「一般会計歳入歳出決算事項別明細書 (2)歳出」は款・項・目と節が同じ明細で対応し、列は当初予算額・補正予算額・繰越事業費繰越額・予備費支出及び流用増減・計・節（区分・金額）・支出済額・翌年度繰越額（繰越明許費・事故繰越し）・不用額・備考（事業の説明）、単位は円（列見出しの「（単位：円）」で確認）。見開き2頁を1物理頁に横置きで収める冊が多い。【局の分冊の性質】一つの会計の歳出を局（所管）で分けた抜粋で、同じ款・項・目が複数の冊に局の分の額で載る（例: 総務費は行財政局・企画調整局・会計室・地域協働局・選挙管理委員会ほか9冊、教育費は教育委員会・企画調整局・健康局・こども家庭局・建設局・経済観光局の6冊）。冊の款・項の額は市全体の額ではない。【網羅の照合】各冊の款の支出済額を局をまたいで足すと、決算第1号「令和7年度神戸市一般会計歳入歳出決算書」（20260911_kessan01.pdf、款・項のみ）の款16個すべてと円単位で一致し、合計は歳出合計1,027,468,122,201円と一致した（議会費・予備費・諸支出金は行財政局の冊）。出典の不整合: 経済観光局の明細書の「歳出合計」の印字（予算現額16,457,881,000・支出済額12,319,620,527）は同じ冊の款の和と一覧表（16,457,843,000・12,319,582,527）より各38,000円多い。特別会計11会計（市場事業費・食肉センター事業費・国民健康保険事業費・介護保険事業費・後期高齢者医療事業費・母子父子寡婦福祉資金貸付事業費・駐車場事業費・市街地再開発事業費・市営住宅事業費・空港整備事業費・公債費）の歳出も同じ様式で載り、局の和は決算第2〜12号の歳出合計と一致（介護保険事業費は福祉局165,659,021,786＋健康局170,871,970＝165,829,893,756）。このうち市営住宅事業費（建築住宅局の冊）と空港整備事業費（港湾局の冊）の明細は、見開きをさらに縮小した組版でscanが款・項の行を読めず、網羅の検査が止めたため、取り込みには含めていない（出典は選定に残す）。公営企業会計（下水道・産業団地整備・港湾・自動車・高速鉄道・水道・工業用水道、決算第13〜19号）は別の決算書で未確認・対象外。【pdf_type】行財政局・港湾局は文字層のToUnicodeが壊れて文字化け、危機管理局・建築住宅局・教育委員会は誤字を含むOCRの文字層（「胴定額」「予筒現額」「補王予算額」）、環境局は歳出3頁が画像のみのため、この6冊はscan。危機管理局の文字層は木の検査が全件一致したが、款の行の補正予算額が隣の欄にまたがって金額として読まれず、網羅の検査が止めたのでscanのまま。こども家庭局は歳入頁だけが文字化けで、歳出頁は文字として読める。【不採用】予算・決算ページ（yosankessan.html）の会計別決算額CSV（ippankaikeikessan.csv等、列は年度・種別・科目・決算額（百万円）で款の粒度のみ）、決算第2〜12号の歳入歳出決算書（款・項のみ。特別会計の局の和の照合に使った）、決算の概要（r7kessan.pdf、主な事業の説明のみで目の明細なし）、オープンデータカタログ（catalog.city.kobe.lg.jp）に事業名つきの予算・決算データなし。歳入（2026-11-23確認）: 一般会計は決算第1号の歳入（物理頁1〜3、款・項と予算現額・調定額・収入済額・不納欠損額・収入未済額・予算現額と収入済額との比較、単位円）を市全体の表として範囲に入れた。局の分冊の一般会計の「(1)歳入」は局の分の目・節を載せるが、18冊で様式・文字層が異なり（行財政局の市税・地方交付税はscan）、一部の局だけでは項の下の目がそろわないので範囲に入れていない。特別会計は、会計を所管する局の冊の「(1)歳入」（経済観光局の市場・食肉センター、福祉局の国民健康保険・介護保険・後期高齢者医療、健康局の介護保険、建設局の駐車場、都市局の市街地再開発、行財政局の公債費、港湾局の空港整備、建築住宅局の市営住宅、こども家庭局の母子父子寡婦福祉資金貸付）を範囲に入れた。このうち市営住宅事業費（建築住宅局の冊、物理12〜14頁、scan）は細い科目の欄に字間を空けて2行に組んだ款・目の名前を OCR が2行の字を交互に読み、母子父子寡婦福祉資金貸付事業費（こども家庭局の冊、物理30・31頁）は歳入の頁だけ文字層が文字化けしている（冊は歳出のために文字 PDF として選んでいる）ため、取り込みには含めていない（出典は範囲に残す）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/281000/2025/settlement-5.pdf",
@@ -2269,691 +2248,684 @@
         "fiscal_year": 2026,
         "document_kind": "initial"
       },
-      "candidates": [
+      "status": "selected",
+      "title": "令和8年度神戸市各会計予算に関する説明書",
+      "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
+      "inspected_at": "2026-11-15T14:46:16.733819+00:00",
+      "files": [
         {
-          "id": "representative",
-          "title": "令和8年度神戸市各会計予算に関する説明書",
-          "landing_url": "https://www.city.kobe.lg.jp/a61436/shise/financial/yosankessan.html",
-          "inspected_at": "2026-11-15T14:46:16.733819+00:00",
-          "files": [
+          "download_url": "https://www.city.kobe.lg.jp/documents/48584/2026yosansetumeisyo.pdf",
+          "sha256": "e0b3e9bc3665afe5aaf065450952a72ef0abfe2cff38184ee8a608581859ab5a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/48584/2026yosansetumeisyo.pdf",
-              "sha256": "e0b3e9bc3665afe5aaf065450952a72ef0abfe2cff38184ee8a608581859ab5a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 51
-                    }
-                  ]
-                },
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 52,
-                      "end": 176
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 223,
-                      "end": 223
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 224,
-                      "end": 228
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 243,
-                      "end": 243
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 244,
-                      "end": 248
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 262,
-                      "end": 262
-                    }
-                  ]
-                },
-                {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 263,
-                      "end": 269
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 283,
-                      "end": 283
-                    }
-                  ]
-                },
-                {
-                  "account": "母子父子寡婦福祉資金貸付事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 284,
-                      "end": 285
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 289,
-                      "end": 289
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 290,
-                      "end": 290
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 295,
-                      "end": 295
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 296,
-                      "end": 299
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 311,
-                      "end": 312
-                    }
-                  ]
-                },
-                {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 313,
-                      "end": 317
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 333,
-                      "end": 335
-                    }
-                  ]
-                },
-                {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 336,
-                      "end": 343
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 357,
-                      "end": 357
-                    }
-                  ]
-                },
-                {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 358,
-                      "end": 361
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 367,
-                      "end": 367
-                    }
-                  ]
-                },
-                {
-                  "account": "空港整備事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 368,
-                      "end": 371
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "revenue",
-                  "pages": [
-                    {
-                      "start": 384,
-                      "end": 386
-                    }
-                  ]
-                },
-                {
-                  "account": "公債費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 387,
-                      "end": 387
-                    }
-                  ]
+                  "start": 6,
+                  "end": 51
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kodomo.pdf",
-              "sha256": "07d27010ef5460d79feb2cd5ea78ffd3d14addaaedd7bde4666a6eb99fb28289",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 25
-                    }
-                  ]
+                  "start": 52,
+                  "end": 176
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kikaku.pdf",
-              "sha256": "fc36578058c7c67b32852b0b3f8994e82f7b1c9cd2d65fff6bfa9f6a383dc32a",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 13,
-                      "end": 15
-                    }
-                  ]
+                  "start": 223,
+                  "end": 223
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08chiikikyodo.pdf",
-              "sha256": "20d7edc5794b72911f2305855afee840a475f04a53a28414b8e4bb3d16b9694f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
+                  "start": 224,
+                  "end": 228
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8syoubou.pdf",
-              "sha256": "4c01aff49bae4645d394caf7b91b4ee8713a7463391e1a6982b756f09230dd86",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 10,
-                      "end": 11
-                    }
-                  ]
+                  "start": 243,
+                  "end": 243
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kikikanri.pdf",
-              "sha256": "772a69ceb0546e65ae17bfa87c7bef1e386ecbddc6b28f56db102f065857392c",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 14,
-                      "end": 14
-                    }
-                  ]
+                  "start": 244,
+                  "end": 248
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kyouiku.pdf",
-              "sha256": "0cfbf9b69c8cc2ac43c9fb81ceafbaca31838ee8f6f6ca80900505ef673bda1e",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 15,
-                      "end": 22
-                    }
-                  ]
+                  "start": 262,
+                  "end": 262
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kankyo.pdf",
-              "sha256": "6b27202f2380596f4f447c9ff68c6deaa3fc6f55e0adfe9b36fd56ece66cc9b1",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 20
-                    }
-                  ]
+                  "start": 263,
+                  "end": 269
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kenkou.pdf",
-              "sha256": "b5c7e4a7d8b689a9aec3d5aec758fc01da710f68798e5aa9f5791249305d14b6",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "revenue",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 18,
-                      "end": 23
-                    }
-                  ]
+                  "start": 283,
+                  "end": 283
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 284,
+                  "end": 285
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 289,
+                  "end": 289
+                }
+              ]
+            },
+            {
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 290,
+                  "end": 290
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 295,
+                  "end": 295
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 296,
+                  "end": 299
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 311,
+                  "end": 312
+                }
+              ]
+            },
+            {
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 313,
+                  "end": 317
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 333,
+                  "end": 335
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 336,
+                  "end": 343
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 357,
+                  "end": 357
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 358,
+                  "end": 361
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 367,
+                  "end": 367
+                }
+              ]
+            },
+            {
+              "account": "空港整備事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 368,
+                  "end": 371
+                }
+              ]
+            },
+            {
+              "account": "公債費",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 384,
+                  "end": 386
+                }
+              ]
+            },
+            {
+              "account": "公債費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 387,
+                  "end": 387
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kodomo.pdf",
+          "sha256": "07d27010ef5460d79feb2cd5ea78ffd3d14addaaedd7bde4666a6eb99fb28289",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kikaku.pdf",
+          "sha256": "fc36578058c7c67b32852b0b3f8994e82f7b1c9cd2d65fff6bfa9f6a383dc32a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08chiikikyodo.pdf",
+          "sha256": "20d7edc5794b72911f2305855afee840a475f04a53a28414b8e4bb3d16b9694f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8syoubou.pdf",
+          "sha256": "4c01aff49bae4645d394caf7b91b4ee8713a7463391e1a6982b756f09230dd86",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kikikanri.pdf",
+          "sha256": "772a69ceb0546e65ae17bfa87c7bef1e386ecbddc6b28f56db102f065857392c",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kyouiku.pdf",
+          "sha256": "0cfbf9b69c8cc2ac43c9fb81ceafbaca31838ee8f6f6ca80900505ef673bda1e",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 22
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kankyo.pdf",
+          "sha256": "6b27202f2380596f4f447c9ff68c6deaa3fc6f55e0adfe9b36fd56ece66cc9b1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 20
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kenkou.pdf",
+          "sha256": "b5c7e4a7d8b689a9aec3d5aec758fc01da710f68798e5aa9f5791249305d14b6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08gyouseii.pdf",
+          "sha256": "47dad2b6fa02dd2946b9c526f53fcf5878e91e132ad9a274b4453bf2d8792d31",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 8
                 },
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 28
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08gyouseii.pdf",
-              "sha256": "47dad2b6fa02dd2946b9c526f53fcf5878e91e132ad9a274b4453bf2d8792d31",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 8
-                    },
-                    {
-                      "start": 12,
-                      "end": 13
-                    },
-                    {
-                      "start": 17,
-                      "end": 18
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8bunka_.pdf",
-              "sha256": "5bdeac647d80ae2310ff2e340fb0dcba43306fcbdb9c6d98136bd10b30cab41f",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 18
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8fukushi.pdf",
-              "sha256": "188605fb4d83eb553216d3c07c4af507d8e332ad3a0825a31e03059820c450d5",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
-                {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 16,
-                      "end": 26
-                    }
-                  ]
+                  "start": 12,
+                  "end": 13
                 },
                 {
-                  "account": "国民健康保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 28,
-                      "end": 33
-                    }
-                  ]
-                },
+                  "start": 17,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8bunka_.pdf",
+          "sha256": "5bdeac647d80ae2310ff2e340fb0dcba43306fcbdb9c6d98136bd10b30cab41f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "介護保険事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 41
-                    }
-                  ]
-                },
+                  "start": 16,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8fukushi.pdf",
+          "sha256": "188605fb4d83eb553216d3c07c4af507d8e332ad3a0825a31e03059820c450d5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "後期高齢者医療事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 43,
-                      "end": 45
-                    }
-                  ]
+                  "start": 16,
+                  "end": 26
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8keizai.pdf",
-              "sha256": "323788968e2e57652781b2e370d095739028b60dd66bd1b48b0f7789be1ba99d",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "国民健康保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 32
-                    }
-                  ]
-                },
-                {
-                  "account": "市場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 36,
-                      "end": 37
-                    }
-                  ]
-                },
-                {
-                  "account": "食肉センター事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 42,
-                      "end": 43
-                    }
-                  ]
+                  "start": 28,
+                  "end": 33
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kensetsu2.pdf",
-              "sha256": "4384987cb488ef173c0ff3dbe65ee147fad9000b01b871696ef03ce5e6847dbc",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "介護保険事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 34,
-                      "end": 42
-                    }
-                  ]
-                },
-                {
-                  "account": "駐車場事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 48,
-                      "end": 48
-                    }
-                  ]
+                  "start": 36,
+                  "end": 41
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kenju.pdf",
-              "sha256": "caa40a8c4c457afd3346172cfac18f4dfa1cc1daa3083bd5b1696eced46c86de",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "後期高齢者医療事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 11,
-                      "end": 13
-                    }
-                  ]
-                },
+                  "start": 43,
+                  "end": 45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8keizai.pdf",
+          "sha256": "323788968e2e57652781b2e370d095739028b60dd66bd1b48b0f7789be1ba99d",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "市営住宅事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 21,
-                      "end": 23
-                    }
-                  ]
+                  "start": 21,
+                  "end": 32
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08toshi.pdf",
-              "sha256": "4f76623fea3d4a0b23d7c4a7d1c4eccc3a5d43de11b48f446379f2923aff4e33",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 47,
-                      "end": 53
-                    }
-                  ]
-                },
-                {
-                  "account": "市街地再開発事業費",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 59,
-                      "end": 62
-                    }
-                  ]
+                  "start": 36,
+                  "end": 37
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08gyozai_2.pdf",
-              "sha256": "eeb98c6dd22c4f960d4c91a92653f65d22592daa043f79abdc5a48bb888d1ba2",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "食肉センター事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 24,
-                      "end": 30
-                    }
-                  ]
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kensetsu2.pdf",
+          "sha256": "4384987cb488ef173c0ff3dbe65ee147fad9000b01b871696ef03ce5e6847dbc",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 42
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kouwan.pdf",
-              "sha256": "d4b9d44e0168fcea3ca415f75f87de2ead4c092cd12b25a2ff8b3001c47b34bf",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "駐車場事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 45,
-                      "end": 45
-                    }
-                  ]
+                  "start": 48,
+                  "end": 48
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kenju.pdf",
+          "sha256": "caa40a8c4c457afd3346172cfac18f4dfa1cc1daa3083bd5b1696eced46c86de",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 13
                 }
               ]
             },
             {
-              "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kaikei.pdf",
-              "sha256": "487390686a4a275df496947ebab5085f4dc434e468cf74b1af889f3d6a4468a9",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": [
+              "account": "市営住宅事業費",
+              "direction": "expenditure",
+              "pages": [
                 {
-                  "account": "一般会計",
-                  "direction": "expenditure",
-                  "pages": [
-                    {
-                      "start": 6,
-                      "end": 6
-                    }
-                  ]
+                  "start": 21,
+                  "end": 23
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08toshi.pdf",
+          "sha256": "4f76623fea3d4a0b23d7c4a7d1c4eccc3a5d43de11b48f446379f2923aff4e33",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "市街地再開発事業費",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 62
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08gyozai_2.pdf",
+          "sha256": "eeb98c6dd22c4f960d4c91a92653f65d22592daa043f79abdc5a48bb888d1ba2",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r8kouwan.pdf",
+          "sha256": "d4b9d44e0168fcea3ca415f75f87de2ead4c092cd12b25a2ff8b3001c47b34bf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 45,
+                  "end": 45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.kobe.lg.jp/documents/83598/r08kaikei.pdf",
+          "sha256": "487390686a4a275df496947ebab5085f4dc434e468cf74b1af889f3d6a4468a9",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
                 }
               ]
             }
           ]
         }
       ],
-      "reason": "令和8年度当初予算の歳出明細。予算・決算のページ（a61436/shise/financial/yosankessan.html）に掲載の「令和8年度神戸市各会計予算に関する説明書」1冊（物理581頁、文字 PDF）を選定（2026-11-15確認）。各会計の歳入歳出予算事項別明細書の「３ 歳出」は、項ごとに（款）（項）の題字を枠の上に印字し、枠は款・項・目、本年度・前年度・比較、本年度の財源内訳（特定財源・一般財源）、節（区分・金額）、説明の欄を持つ。単位は千円（題字の行の「（単位：千円）」）。説明の欄は「・市税システム関連経費」のような経費の説明で金額を持たない。会計は一般会計と特別会計11（市場事業費・食肉センター事業費・国民健康保険事業費・母子父子寡婦福祉資金貸付事業費・駐車場事業費・市街地再開発事業費・市営住宅事業費・介護保険事業費・後期高齢者医療事業費・空港整備事業費・公債費）で、目次と予算第1〜12号議案が一致する。公営企業会計（下水道・産業団地整備・港湾・自動車・高速鉄道・水道・工業用水道、予算第13〜19号）は様式が違い対象外。同じページの「各会計予算」（予算書本体）は第1表の款・項だけで目を持たず不採用。事業の名前と金額は、市会の予算特別委員会に局が出した局別の「予算説明書」（giann_etc/r8/yosantokubetsu.html ほか）の歳出予算の説明に載るが、局の所管分の抜粋なので会計全体の科目には使わない。局別の予算説明書（giann_etc/r8/yosantokubetsu.html、局ごとの冊、文字 PDF、2026-11-16確認）は、局の所管分の款・項・目（所属の表）と、目の説明の事業（「1 地域福祉の推進 721,994 千円」など）を読むために18冊を加える。行政委員会の冊は選挙管理委員会事務局・人事委員会事務局・監査事務局の3局を頁で分ける。公営企業（水道・交通）の冊、空港整備事業費（説明が金額の無い箇条だけ）と公債費（目ごとの額の再掲だけ）の頁は対象外。各局の款・項・目の額の和は、一般会計と特別会計8つで全市の説明書の額と一致する。歳入は未確認。歳入は同じ冊の各会計の歳入歳出予算事項別明細書「２ 歳入」（款・項・目、本年度・前年度・比較、節（区分・金額）、説明の欄。単位千円）を会計ごとに範囲に入れた（2026-11-23確認）。",
-      "selected_candidate_id": "representative",
       "archive": {
         "bucket": "fudoki-inputs",
-        "candidate_id": "representative",
         "files": [
           {
             "key": "fiscal/source-selection/281000/2026/initial.pdf",

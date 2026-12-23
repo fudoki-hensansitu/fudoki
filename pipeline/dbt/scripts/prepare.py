@@ -97,9 +97,8 @@ def inspect(con, path: Path, reference: dict, kind: str, amount_column: str | No
 def track_origin(origins: dict, target: dict, direction: str, original: dict, document: dict) -> str:
     origin_id = original['sha256']
     selected = manifest.selection_for(document)
-    choice = selected['candidates'][0]
     origin = (origin_id, target['jurisdiction'], target['fiscal_year'], target['document_kind'],
-              target.get('amendment_number'), choice['title'], original['download_url'],
+              target.get('amendment_number'), selected['title'], original['download_url'],
               original['format'], original['sha256'])
     if origin_id in origins and origins[origin_id] != origin:
         raise ValueError('Original SHA identifies conflicting source targets')

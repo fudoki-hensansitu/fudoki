@@ -5,13 +5,12 @@ import { sourceSelectionsSchema, targetKey, type SourceSelection } from '../sour
 
 export async function prepareIngestion(selection: SourceSelection, localFiles: ReadonlyMap<string, string>) {
   const checked = sourceSelectionsSchema.parse([selection])[0]!
-  if (checked.selected_candidate_id === null || checked.archive === null) {
+  if (checked.status !== 'selected' || checked.archive === null) {
     throw new Error('Ingestion requires a selected and archived document')
   }
-  const candidate = checked.candidates[0]!
   const files = []
-  for (const [index, file] of candidate.files.entries()) {
-    const scope = file.scope!.filter(content => content.direction === 'expenditure')
+  for (const [index, file] of checked.files.entries()) {
+    const scope = file.scope.filter(content => content.direction === 'expenditure')
     if (!scope.length) continue
     const archived = checked.archive.files[index]!
     const localPath = localFiles.get(archived.sha256)
@@ -39,7 +38,6 @@ export async function prepareIngestion(selection: SourceSelection, localFiles: R
   return {
     selection_ref: targetKey(checked.target),
     target: checked.target,
-    candidate_id: candidate.id,
     files,
   }
 }

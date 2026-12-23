@@ -29,8 +29,7 @@ export const sourceTargetSchema = z.discriminatedUnion('document_kind', [
 ])
 export type SourceTarget = z.infer<typeof sourceTargetSchema>
 
-const candidateFields = {
-  id: nonEmptyString,
+const documentFields = {
   title: nonEmptyString,
   landing_url: z.httpUrl(),
   inspected_at: z.iso.datetime({ offset: true }),
@@ -62,23 +61,26 @@ export const pdfContentsSchema = z.array(z.object({
   pages: pdfScopeSchema,
 }).strict()).min(1).refine(uniqueContents, { message: 'Duplicate file content' })
 
-const fileFields = {
-  download_url: z.httpUrl(),
-  sha256: sha256Schema.nullable(),
-}
+const csvFileFields = { download_url: z.httpUrl(), format: z.literal('csv') }
+const pdfFileFields = { download_url: z.httpUrl(), format: z.literal('pdf'), pdf_type: pdfTypeSchema }
 
-export const sourceFileSchema = z.discriminatedUnion('format', [
-  z.object({ ...fileFields, format: z.literal('csv'), scope: csvScopeSchema.nullable() }).strict(),
-  z.object({ ...fileFields, format: z.literal('pdf'), pdf_type: pdfTypeSchema, scope: pdfContentsSchema.nullable() }).strict(),
+export const candidateFileSchema = z.discriminatedUnion('format', [
+  z.object({ ...csvFileFields, sha256: sha256Schema.nullable(), scope: csvScopeSchema.nullable() }).strict(),
+  z.object({ ...pdfFileFields, sha256: sha256Schema.nullable(), scope: pdfContentsSchema.nullable() }).strict(),
 ])
-export type SourceFile = z.infer<typeof sourceFileSchema>
 
-function rejectDuplicateFiles(candidate: { files: { download_url: string; sha256: string | null }[] }, ctx: z.RefinementCtx) {
+export const selectedFileSchema = z.discriminatedUnion('format', [
+  z.object({ ...csvFileFields, sha256: sha256Schema, scope: csvScopeSchema }).strict(),
+  z.object({ ...pdfFileFields, sha256: sha256Schema, scope: pdfContentsSchema }).strict(),
+])
+export type SelectedFile = z.infer<typeof selectedFileSchema>
+
+function rejectDuplicateFiles(document: { files: { download_url: string; sha256: string | null }[] }, ctx: z.RefinementCtx) {
   const urls = new Set<string>()
   const hashes = new Set<string>()
-  for (const [index, file] of candidate.files.entries()) {
+  for (const [index, file] of document.files.entries()) {
     if (urls.has(file.download_url) || (file.sha256 !== null && hashes.has(file.sha256))) {
-      ctx.addIssue({ code: 'custom', path: ['files', index], message: 'Duplicate candidate file' })
+      ctx.addIssue({ code: 'custom', path: ['files', index], message: 'Duplicate file' })
     }
     urls.add(file.download_url)
     if (file.sha256 !== null) hashes.add(file.sha256)
@@ -86,8 +88,9 @@ function rejectDuplicateFiles(candidate: { files: { download_url: string; sha256
 }
 
 export const sourceCandidateSchema = z.object({
-  ...candidateFields,
-  files: z.array(sourceFileSchema).min(1),
+  id: nonEmptyString,
+  ...documentFields,
+  files: z.array(candidateFileSchema).min(1),
 }).strict().superRefine(rejectDuplicateFiles)
 export type SourceCandidate = z.infer<typeof sourceCandidateSchema>
 
@@ -108,7 +111,6 @@ export type UnresolvedCandidate = z.infer<typeof unresolvedCandidatesSchema>[num
 
 export const archivedOriginSchema = z.object({
   bucket: z.literal(ARCHIVE_BUCKET),
-  candidate_id: nonEmptyString,
   files: z.array(z.object({
     key: nonEmptyString,
     sha256: sha256Schema,
@@ -118,26 +120,37 @@ export const archivedOriginSchema = z.object({
 }).strict()
 export type ArchivedOrigin = z.infer<typeof archivedOriginSchema>
 
-const selectionFields = {
-  target: sourceTargetSchema,
-  candidates: z.array(sourceCandidateSchema),
+const selectedFields = {
+  status: z.literal('selected'),
+  ...documentFields,
+  archive: archivedOriginSchema.nullable(),
+}
+const unselectedFields = {
+  status: z.literal('unselected'),
   reason: nonEmptyString,
 }
+
+export const sourceSelectionSchema = z.discriminatedUnion('status', [
+  z.object({ target: sourceTargetSchema, ...selectedFields, files: z.array(selectedFileSchema).min(1) }).strict().superRefine(rejectDuplicateFiles),
+  z.object({ target: sourceTargetSchema, ...unselectedFields, candidates: z.array(sourceCandidateSchema) }).strict(),
+])
+export type SourceSelection = z.infer<typeof sourceSelectionSchema>
+export type SelectedSource = Extract<SourceSelection, { status: 'selected' }>
 
 function checkArchive(
   ctx: z.RefinementCtx,
   path: (string | number)[],
-  selected: { id: string; files: { format: 'csv' | 'pdf'; sha256: string | null }[] } | undefined,
+  files: { format: 'csv' | 'pdf'; sha256: string }[],
   receipt: ArchivedOrigin,
   slot: string,
   singleKey: (format: 'csv' | 'pdf') => string,
 ) {
-  if (!selected || receipt.candidate_id !== selected.id || receipt.files.length !== selected.files.length) {
-    ctx.addIssue({ code: 'custom', path, message: 'Archive differs from the selected candidate' })
+  if (receipt.files.length !== files.length) {
+    ctx.addIssue({ code: 'custom', path, message: 'Archive differs from the selected files' })
     return
   }
   const keys = new Set<string>()
-  for (const [fileIndex, file] of selected.files.entries()) {
+  for (const [fileIndex, file] of files.entries()) {
     const saved = receipt.files[fileIndex]!
     const numberedPrefix = slot + '-'
     const suffix = saved.key.startsWith(numberedPrefix) ? saved.key.slice(numberedPrefix.length) : ''
@@ -150,45 +163,28 @@ function checkArchive(
   }
 }
 
-export const sourceSelectionSchema = z.union([
-  z.object({ ...selectionFields, selected_candidate_id: z.null(), archive: z.null() }).strict(),
-  z.object({ ...selectionFields, candidates: z.array(sourceCandidateSchema).length(1), selected_candidate_id: nonEmptyString, archive: archivedOriginSchema.nullable() }).strict(),
-])
-export type SourceSelection = z.infer<typeof sourceSelectionSchema>
+type RefinedSelection<T extends SourceTarget> =
+  | { status: 'selected'; target: T; files: { format: 'csv' | 'pdf'; sha256: string }[]; archive: ArchivedOrigin | null }
+  | { status: 'unselected'; target: T; candidates: { id: string }[] }
 
-export const sourceSelectionsSchema = z.array(sourceSelectionSchema).superRefine((selections, ctx) => {
-  const targets = new Set<string>()
-  for (const [index, selection] of selections.entries()) {
-    const key = targetKey(selection.target)
-    if (targets.has(key)) ctx.addIssue({ code: 'custom', path: [index, 'target'], message: 'Duplicate target' })
-    targets.add(key)
-    const ids = selection.candidates.map(candidate => candidate.id)
-    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Duplicate candidate ID' })
-    if (selection.selected_candidate_id !== null && !ids.includes(selection.selected_candidate_id)) {
-      ctx.addIssue({ code: 'custom', path: [index, 'selected_candidate_id'], message: 'Selected candidate is missing' })
-    }
-    const selectedIndex = selection.candidates.findIndex(candidate => candidate.id === selection.selected_candidate_id)
-    const selected = selection.candidates[selectedIndex]
-    for (const [fileIndex, file] of (selected?.files ?? []).entries()) {
-      if (file.sha256 === null) {
-        ctx.addIssue({ code: 'custom', path: [index, 'candidates', selectedIndex, 'files', fileIndex, 'sha256'], message: 'Selected file needs inspected byte identity' })
+function refineSelections<T extends SourceTarget>(slot: (target: T) => string, key: (target: T, format: 'csv' | 'pdf') => string) {
+  return (selections: RefinedSelection<T>[], ctx: z.RefinementCtx) => {
+    const targets = new Set<string>()
+    for (const [index, selection] of selections.entries()) {
+      const targetId = targetKey(selection.target)
+      if (targets.has(targetId)) ctx.addIssue({ code: 'custom', path: [index, 'target'], message: 'Duplicate target' })
+      targets.add(targetId)
+      if (selection.status === 'unselected') {
+        const ids = selection.candidates.map(candidate => candidate.id)
+        if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Duplicate candidate ID' })
+      } else if (selection.archive) {
+        checkArchive(ctx, [index, 'archive'], selection.files, selection.archive, slot(selection.target), format => key(selection.target, format))
       }
-      if (file.scope === null) {
-        ctx.addIssue({ code: 'custom', path: [index, 'candidates', selectedIndex, 'files', fileIndex, 'scope'], message: 'Selected file needs an ingestion content scope' })
-      }
-    }
-    if (selection.archive) {
-      checkArchive(ctx, [index, 'archive'], selected, selection.archive, originObjectSlot(selection.target), format => originObjectKey(selection.target, format))
     }
   }
-})
+}
 
-const evaluationPdfSchema = z.object({
-  ...fileFields,
-  format: z.literal('pdf'),
-  pdf_type: pdfTypeSchema,
-  pages: pdfScopeSchema.nullable(),
-}).strict()
+export const sourceSelectionsSchema = z.array(sourceSelectionSchema).superRefine(refineSelections(originObjectSlot, originObjectKey))
 
 export const powerBiAcquisitionSchema = z.object({
   type: z.literal('powerbi'),
@@ -205,62 +201,31 @@ export const powerBiAcquisitionSchema = z.object({
 })
 export type PowerBiAcquisition = z.infer<typeof powerBiAcquisitionSchema>
 
-const evaluationPowerBiCsvSchema = z.object({
-  ...fileFields,
-  format: z.literal('csv'),
-  acquisition: powerBiAcquisitionSchema,
-}).strict()
-
-export const evaluationFileSchema = z.discriminatedUnion('format', [evaluationPdfSchema, evaluationPowerBiCsvSchema])
-export type EvaluationFile = z.infer<typeof evaluationFileSchema>
+const evaluationPdfFields = { ...pdfFileFields, pages: pdfScopeSchema.nullable() }
+const evaluationCsvFields = { ...csvFileFields, acquisition: powerBiAcquisitionSchema }
 
 export const evaluationCandidateSchema = z.object({
-  ...candidateFields,
-  files: z.array(evaluationFileSchema).min(1),
+  id: nonEmptyString,
+  ...documentFields,
+  files: z.array(z.discriminatedUnion('format', [
+    z.object({ ...evaluationPdfFields, sha256: sha256Schema.nullable() }).strict(),
+    z.object({ ...evaluationCsvFields, sha256: sha256Schema.nullable() }).strict(),
+  ])).min(1),
 }).strict().superRefine(rejectDuplicateFiles)
-export type EvaluationCandidate = z.infer<typeof evaluationCandidateSchema>
 
-export const evaluationSelectionSchema = z.object({
-  target: settlementTargetSchema,
-  candidates: z.array(evaluationCandidateSchema),
-  selected_candidate_id: nonEmptyString.nullable(),
-  archive: archivedOriginSchema.nullable(),
-  reason: nonEmptyString,
-}).strict()
+export const selectedEvaluationFileSchema = z.discriminatedUnion('format', [
+  z.object({ ...evaluationPdfFields, sha256: sha256Schema }).strict(),
+  z.object({ ...evaluationCsvFields, sha256: sha256Schema }).strict(),
+])
+
+export const evaluationSelectionSchema = z.discriminatedUnion('status', [
+  z.object({ target: settlementTargetSchema, ...selectedFields, files: z.array(selectedEvaluationFileSchema).min(1) }).strict().superRefine(rejectDuplicateFiles),
+  z.object({ target: settlementTargetSchema, ...unselectedFields, candidates: z.array(evaluationCandidateSchema) }).strict(),
+])
 export type EvaluationSelection = z.infer<typeof evaluationSelectionSchema>
+export type SelectedEvaluation = Extract<EvaluationSelection, { status: 'selected' }>
 
-function refineDocumentSelections<T extends SourceTarget>(slot: (target: T) => string, key: (target: T, format: 'csv' | 'pdf') => string) {
-  return (selections: { target: T; candidates: { id: string; files: { sha256: string | null; download_url: string; format: 'csv' | 'pdf' }[] }[]; selected_candidate_id: string | null; archive: ArchivedOrigin | null }[], ctx: z.RefinementCtx) => {
-    const targets = new Set<string>()
-    for (const [index, selection] of selections.entries()) {
-      const targetId = targetKey(selection.target)
-      if (targets.has(targetId)) ctx.addIssue({ code: 'custom', path: [index, 'target'], message: 'Duplicate target' })
-      targets.add(targetId)
-      const ids = selection.candidates.map(candidate => candidate.id)
-      if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Duplicate candidate ID' })
-      if (selection.selected_candidate_id === null) {
-        if (selection.archive) ctx.addIssue({ code: 'custom', path: [index, 'archive'], message: 'Unselected target cannot have an archive' })
-        continue
-      }
-      const selectedIndex = ids.indexOf(selection.selected_candidate_id)
-      if (selectedIndex < 0) {
-        ctx.addIssue({ code: 'custom', path: [index, 'selected_candidate_id'], message: 'Selected candidate is missing' })
-        continue
-      }
-      if (selection.candidates.length !== 1) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Selected target keeps one candidate' })
-      for (const [fileIndex, file] of selection.candidates[selectedIndex]!.files.entries()) {
-        if (file.sha256 === null) {
-          ctx.addIssue({ code: 'custom', path: [index, 'candidates', selectedIndex, 'files', fileIndex, 'sha256'], message: 'Selected file needs inspected byte identity' })
-        }
-      }
-      if (selection.archive) {
-        checkArchive(ctx, [index, 'archive'], selection.candidates[selectedIndex], selection.archive, slot(selection.target), format => key(selection.target, format))
-      }
-    }
-  }
-}
-
-export const evaluationSelectionsSchema = z.array(evaluationSelectionSchema).superRefine(refineDocumentSelections(evaluationObjectSlot, evaluationObjectKey))
+export const evaluationSelectionsSchema = z.array(evaluationSelectionSchema).superRefine(refineSelections(evaluationObjectSlot, evaluationObjectKey))
 
 export function targetKey(target: SourceTarget): string {
   return JSON.stringify([
@@ -269,14 +234,9 @@ export function targetKey(target: SourceTarget): string {
   ])
 }
 
-const minutesFields = {
-  inspected_at: z.iso.datetime({ offset: true }),
-  reason: nonEmptyString,
-}
-
 export const minutesSelectionSchema = z.discriminatedUnion('status', [
-  z.object({ status: z.literal('selected'), url: z.httpUrl(), since: z.number().int().min(2019), ...minutesFields }).strict(),
-  z.object({ status: z.literal('excluded'), url: z.httpUrl().nullable(), ...minutesFields }).strict(),
+  z.object({ status: z.literal('selected'), url: z.httpUrl(), since: z.number().int().min(2019), inspected_at: z.iso.datetime({ offset: true }) }).strict(),
+  z.object({ status: z.literal('excluded'), url: z.httpUrl().nullable(), inspected_at: z.iso.datetime({ offset: true }), reason: nonEmptyString }).strict(),
 ])
 export type MinutesSelection = z.infer<typeof minutesSelectionSchema>
 
