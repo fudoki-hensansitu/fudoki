@@ -5,7 +5,7 @@ import type { Ctx, ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { DEFAULT_JURISDICTION_PAGE_SIZE } from './domain'
 
-export const JURISDICTION_TABLE = 'jurisdiction'
+const JURISDICTION_TABLE = 'jurisdiction'
 const JURISDICTION_COLUMNS = columnsOf(JURISDICTION_TABLE)
 const JURISDICTION_SELECT_LIST = selectListOf(JURISDICTION_TABLE)
 
