@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import itertools
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, Iterable
 
 RULES = ('role_paren_name', 'name_space_role', 'name_role', 'role_only')
@@ -22,6 +22,7 @@ class Speakers:
     roles: tuple[str, ...] = ()
     head: bool = True
     surname_only: bool = False
+    misprints: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         for rule in (*self.plenary, *self.committee):

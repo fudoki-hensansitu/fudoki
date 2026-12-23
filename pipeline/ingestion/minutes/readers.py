@@ -15,7 +15,7 @@ FIXED = {'chuo': Chuo, 'kozushima': Kozushima, 'toshima_mura': ToshimaMura, 'hac
 CONFIGURED = {'kensakusystem': Kensaku, 'voices': Voices}
 READERS = (*CONFIGURED, *FIXED)
 KEYS = {'reader', 'speakers', *CONFIGURED}
-SPEAKER_KEYS = {'plenary', 'committee', 'roles', 'head', 'surname_only'}
+SPEAKER_KEYS = {'plenary', 'committee', 'roles', 'head', 'surname_only', 'misprints'}
 
 Reader = Chuo | Kensaku | Voices | Kozushima | ToshimaMura | Hachijo
 
