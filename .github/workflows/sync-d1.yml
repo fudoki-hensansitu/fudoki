@@ -113,12 +113,12 @@ jobs:
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # publish は D1 に書く直前に対象の自治体を tables.json から外し、通ったら戻す。途中で落ちた回の tables.json も残し、次の回にその自治体を流し直させる
+      # publish は D1 に書く直前に対象の自治体を tables.json から外し、通ったら戻す。途中で落ちた回・時間切れの回の tables.json も残し、次の回にその自治体を流し直させる
       - id: after
-        if: ${{ !cancelled() }}
+        if: always()
         run: echo "sha=$(sha256sum "$RUNNER_TEMP/d1-snapshot/tables.json" 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"
       - id: save
-        if: ${{ !cancelled() && steps.after.outputs.sha != '' && steps.after.outputs.sha != steps.before.outputs.sha }}
+        if: ${{ always() && steps.after.outputs.sha != '' && steps.after.outputs.sha != steps.before.outputs.sha }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/d1-snapshot

@@ -147,7 +147,7 @@ def main() -> None:
                 document = manifest.read(path)
                 try:
                     document['tables'], directory = tables.load(document, remote=args.remote)
-                except tables.Missing as error:
+                except (tables.Missing, ValueError) as error:
                     missing.append(str(path))
                     print(json.dumps({'manifest': str(path), 'missing': str(error)}, ensure_ascii=False))
                     continue
