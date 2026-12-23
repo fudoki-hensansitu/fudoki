@@ -374,24 +374,14 @@
           "display_name": {
             "type": "string",
             "description": "議員のフルネーム。"
-          },
-          "surname": {
-            "type": "string",
-            "description": "姓。"
-          },
-          "given": {
-            "type": "string",
-            "description": "名。"
           }
         },
         "required": [
           "name",
-          "display_name",
-          "surname",
-          "given"
+          "display_name"
         ],
         "additionalProperties": false,
-        "description": "議員。会議録の印字・名簿・出席者の欄から、姓と名に分けられた人。"
+        "description": "議員。会議録の印字・名簿・出席者の欄でフルネームが決まった人。"
       },
       "Expenditure": {
         "type": "object",
