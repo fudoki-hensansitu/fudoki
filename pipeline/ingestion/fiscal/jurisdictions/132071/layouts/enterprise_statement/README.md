@@ -20,18 +20,29 @@ pipelineをcwdにし、通常の `ingestion:check --manifest <対象JSON>` と `
 
 候補dirの `enterprise-observations/` に各頁のbbox XML、SVG、元単語JSON、表別構築観測JSONを出す。元単語には境界分割前の文字を保持する。ローカル検査用であり正式R2の取り込み表や別provenanceファイルにしない。親agentは独立に出典と保存済みParquetを読み、文字・所属と階層合計を検査する。変換器の成功は独立検査の合格を意味しない。
 
-## 構築のコマンド例
+## 構築と独立検査のコマンド例
 
 保存した表の階層ごとの合計は、共通の `bun run --cwd pipeline ingestion:verify`（木の検査 `check_tree`）でも確かめる。
 
-以下はpipelineをcwdとする。`candidate-new` は毎回未使用のディレクトリを指定する。入力JSONは出典SHAから絶対ローカルPDFパスへのオブジェクトを持つ。
+以下はpipelineをcwdとする。`candidate-new`、`origin-new`、`check-new` は毎回未使用のディレクトリを指定する。入力JSONは出典SHAから絶対ローカルPDFパスへのオブジェクトを持つ。
 
 ```sh
 mise exec -- bun run ingestion:convert \
   --manifest ingestion/fiscal/jurisdictions/132071/2025/settlement/expenditure.json \
   --inputs ../.agent/2025-text-pdf-ingestion/001-akishima-sewer-settlement/inputs.json \
   --output .cache/ingestion/candidate-new
+mise exec -- uv run python -m ingestion.fiscal.jurisdictions.132071.layouts.enterprise_statement.inspect_origin \
+  --pdf .cache/objects/fiscal/source-selection/132071/2025/settlement.pdf \
+  --out ../.agent/2025-text-pdf-ingestion/001-akishima-sewer-settlement/origin-new
+mise exec -- uv run python -m ingestion.fiscal.jurisdictions.132071.layouts.enterprise_statement.validate_candidate \
+  --pdf .cache/objects/fiscal/source-selection/132071/2025/settlement.pdf \
+  --origin ../.agent/2025-text-pdf-ingestion/001-akishima-sewer-settlement/origin-new/origin.json \
+  --manifest .cache/ingestion/candidate-new/manifest.json \
+  --candidate .cache/ingestion/candidate-new \
+  --out ../.agent/2025-text-pdf-ingestion/001-akishima-sewer-settlement/check-new
 ```
+
+独立観測は `pdftohtml -xml` から文字ブロックを取得し、構築器や共通表組み立てmoduleをimportしない。検査は保存済みParquetのscalar列・出典文字・所属、反復親金額の一致と階層別合計を確認する。ノードの組を検査するときは保存済みの親リンクから比較用の行へ投影し、全ノードを照合したことも確認する。不一致・保留があれば非ゼロ終了し、全結果を `checks.json` に残す。2026-10-11の明細2表の候補検査では文字・所属1456セル、金額48比較が一致し、不一致・保留0。備考内訳がない57節と税込報告↔税抜明細2比較は検算不可。備考予算額18個は文字保持のみで、実績内訳から予算額を検算しない。
 
 保存済みのノードの組は収益的明細119ノード・134金額、資本的明細41ノード・44金額。現在の木の検査はそれぞれ31比較・17比較が一致し、未読・所属未確認0件。目はそれぞれ11個・8個、目の実績合計は2,191,784,140円・1,183,207,844円で款の実績に一致する。独立検査と共通の木の検査の成功を確認し、正式R2保存を済ませた。
 
