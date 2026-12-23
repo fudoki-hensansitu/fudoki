@@ -35,41 +35,25 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "selected",
-      "title": "広報あおがしま 令和8年10月15日発行 第435号（令和7年度決算）",
-      "landing_url": "https://www.vill.aogashima.tokyo.jp/press/index.html",
-      "inspected_at": "2026-12-14T11:33:11.068150+00:00",
-      "files": [
+      "status": "unselected",
+      "reason": "未取得（広報あおがしま 令和8年10月15日発行 第435号の物理2頁、2026-12-14確認。2026-12-23に見直し）。物理2頁の「令和7年度一般会計決算」記事は、歳出の款別金額をドーナツチャートの図で示すだけで、款別の行を持つ表として印字されていない。今のパイプラインは文字と座標から表を作るため、図（チャート）を読む仕組みが無く、この記事からは宣言できない。2026-12-14の選定で歳出だけ選んだのは誤りだったため、選定を取り消す。歳入も同じ図で款の内訳が無く（「その他 528,749千円（30.0%）」に財産収入・寄附金・繰入金・繰越金・地方債など複数款がまとまる）、選べない。特別会計5つと公営企業会計2つは同記事に会計ごとの収支計しか載らず、款の金額がない。決算書・事項別明細書の公表は確認できていない。",
+      "candidates": [
         {
-          "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf",
-          "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
-          "format": "pdf",
-          "pdf_type": "text",
-          "scope": [
+          "id": "koho2610",
+          "title": "広報あおがしま 令和8年10月15日発行 第435号（令和7年度決算）",
+          "landing_url": "https://www.vill.aogashima.tokyo.jp/press/index.html",
+          "inspected_at": "2026-12-14T11:33:11.068150+00:00",
+          "files": [
             {
-              "account": "一般会計",
-              "direction": "expenditure",
-              "pages": [
-                {
-                  "start": 2,
-                  "end": 2
-                }
-              ]
+              "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf",
+              "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": null
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134023/2025/settlement.pdf",
-            "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
-            "final_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf"
-          }
-        ],
-        "archived_at": "2026-12-14T11:34:34.466Z"
-      }
+      ]
     },
     {
       "target": {
