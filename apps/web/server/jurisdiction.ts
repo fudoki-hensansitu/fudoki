@@ -10,10 +10,11 @@ export const ACCOUNT = '一般会計'
 const MAX_YEARS = 5
 
 type SearchBody = WebOpInput<'search_expenditure_subjects'>
+type DetailBody = WebOpInput<'search_expenditure_details'>
 type Where = NonNullable<SearchBody['where']>
 
 const searchSubjects = (env: Env, json: SearchBody) => apiCall(env)('search_expenditure_subjects', json)
-const searchDetails = (env: Env, json: SearchBody) => apiCall(env)('search_expenditure_details', json)
+const searchDetails = (env: Env, json: DetailBody) => apiCall(env)('search_expenditure_details', json)
 
 type ApiSubject = WebOpOutput<'search_expenditure_subjects'>['subjects'][number]
 type ApiDetail = WebOpOutput<'search_expenditure_details'>['details'][number]
@@ -130,15 +131,15 @@ async function searchAll<K extends 'subjects' | 'details'>(env: Env, table: K, c
   const out: (ApiSubject | ApiDetail)[] = []
   let token: string | undefined
   do {
-    const body: SearchBody = {
+    const body = {
       parent: `jurisdictions/${code}/expenditures/-`,
       document_kind: documentKind,
       fiscal_year: { min: year, max: year },
-      where: { account_name: { eq: [account] }, ...where } as Where,
+      where: { account_name: { eq: [account] }, ...where } as Where & DetailBody['where'],
       order_by: [{ column: 'amount_yen', desc: true }],
       page_size: 1000,
       ...(token ? { page_token: token } : {}),
-    }
+    } satisfies SearchBody & DetailBody
     const r = table === 'subjects' ? await searchSubjects(env, body) : await searchDetails(env, body)
     out.push(...('subjects' in r ? r.subjects : r.details))
     for (const o of r.origins) origins?.set(o.origin_id, o.url)

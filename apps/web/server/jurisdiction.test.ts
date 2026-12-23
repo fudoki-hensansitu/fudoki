@@ -7,8 +7,7 @@ import { loadFlow, loadSettlementSummary } from './jurisdiction'
 import { financeProps, hubProps, placeOf, projectsProps, resolveJurisdiction, toLatest, toProjects, toYear, townPlace } from '../pages/[prefecture]/_loader'
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import { EXPENDITURE } from '../../api/src/expenditure/repository'
-import { searchInputFor } from '../../api/src/shared/usecase'
+import { searchBody } from './api-schema.testing'
 import type { Env } from './env'
 import prefectures from '../../../packages/jurisdictions/prefectures.json'
 import registry from '../../../packages/jurisdictions/jurisdictions.json'
@@ -46,12 +45,12 @@ const subjectOut = ({ kan_name, kou_name, ...n }: Record<string, unknown>) =>
   locationOf({ ...named(n), ...(n.level === 'kan' ? {} : { kan: printed(kan_name) }), ...(n.level === 'moku' ? { kou: kou_name == null ? null : printed(kou_name) } : {}) })
 const detailOut = ({ kan_name, kou_name, breakdown, ...n }: Record<string, unknown>) =>
   locationOf({ ...named(n), kan: printed(kan_name), kou: kou_name == null ? null : printed(kou_name), moku: null, breakdown: breakdown === 'setsu' ? { kind: 'setsu', setsu: null } : { kind: breakdown } })
-const subjectSearch = searchInputFor(EXPENDITURE.subjects)
-const detailSearch = searchInputFor(EXPENDITURE.details)
+const subjectSearch = searchBody('search_expenditure_subjects')
+const detailSearch = searchBody('search_expenditure_details')
 
 const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
 const web = (call: (op: string, input: never) => { ok: true; value: unknown } | ReturnType<typeof fail>): Pick<Env, 'WEB'> => ({
-  WEB: { call: async (name, input) => call(name, input as never) as never, tools: async () => [], runTool: async () => fail(404, 'NOT_FOUND', '') },
+  WEB: { call: async (name, input) => call(name, input as never) as never, tools: async () => [] },
 })
 
 function fixtureApi({ code = '131148', name = '中野区', extraNodes = [] as Row[], documents = ['settlement'] } = {}) {
@@ -191,7 +190,6 @@ describe('事業の読み込み（/api/projects）', () => {
     const WEB: Env['WEB'] = {
       call: async (name, input) => (seen.push([name, input]), { ok: true, value: { project_years: [], next_page_token: null } as never }),
       tools: async () => [],
-      runTool: async () => ({ ok: false, status: 404, code: 'NOT_FOUND', message: '' }),
     }
     const ok = await post({ query }, { ...env, WEB })
     expect(ok.status).toBe(200)

@@ -6,7 +6,7 @@
 
 - 頁: 風土記の入口（`/`。MCP と REST の繋ぎ方と、風土記のアプリへの導線）、町の家計簿の入口（`/fiscal`。まちを選ぶ欄と、ほかのまちの検索）、会話（`/s/:id`・`/api/*`。会話は自治体の頁の入力から始める）、自治体の頁（`/tokyo/nakano`）、`/favicon.svg`・`/robots.txt`、samples のまち比べが読む地図のデータ（`/data/compare-map.json`）。`/spending`・`/compare` などサンプルの path は samples へ渡す（下の samples）。他は 404 で、HTML を望む要求には見つからない頁（`pages/404.tsx`、`middleware/02.site.ts` が rewrite する）を返す
 - [Void](https://void.cloud/)（Vite）で build する。設定は `void.config.ts`。頁は `pages/`（layout のヘッダーを残して SPA で移る）、API・sitemap・PWA は `routes/`、ファイル（icon・録画・出典の切り抜き）は `public/`（Workers static assets）
-- データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない
+- データは apps/api の内部の RPC（entrypoint `Web`）を Service Binding で呼んで読む（`server/fudoki-api.ts`）。公開の REST・MCP は使わず、ブラウザは api.fudoki.dev を呼ばない。操作の入出力の型（`server/api-types.ts`）は公開の `apps/api/openapi.json` から `bun run --cwd apps/web api-types` で書き出し、apps/api のコードは import しない
 - web が持つデータの binding は、web 自身の D1 `fudoki-web`（binding `DB`。会話の保存と、外部サービスから引く参照データ）だけ
 - 会話: 自治体の頁の入力 → Turnstile → `/s/:id`。`server/` が Workers AI に、apps/api の内部の RPC を包んだ tool（`server/assistant-tools.ts`）と web の tool（人口・財政の指標・許可したドメインの頁を読む `fetch_page`）を渡す。MCP は使わない。事業評価の資料の頁の文字（`get_evaluation_sheet_text`）は AI にだけ渡し、画面と保存には出さない（`server/evaluation-sheet-text.ts`）。構成・上限・手で設定するもの・集計の SQL は `web/README.md`
 - 自治体の OG 画像は `/jurisdictions/<code>/og.png` を Worker が頁と同じデータから描く（`server/og-render.ts`）
