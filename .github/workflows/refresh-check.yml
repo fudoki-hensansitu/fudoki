@@ -27,7 +27,11 @@ jobs:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    outputs:
+      shards: ${{ steps.shards.outputs.count }}
     steps:
+      - id: shards
+        run: echo "count=${{ strategy.job-total }}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
@@ -98,11 +102,16 @@ jobs:
           pattern: refresh-report-*
           path: ${{ runner.temp }}/shards
       - name: 報告を1つにまとめる
+        env:
+          SHARDS: ${{ needs.refresh.outputs.shards }}
         run: |
           mkdir -p "$RUNNER_TEMP/refresh" "$RUNNER_TEMP/shards"
           find "$RUNNER_TEMP/shards" -name report.json | sort > "$RUNNER_TEMP/reports.txt"
           [ -s "$RUNNER_TEMP/reports.txt" ] || exit 0
-          xargs jq -s '{ok: all(.[]; .ok), dry_run: .[0].dry_run, shards: length, jobs: .[0].jobs, elapsed_seconds: (map(.elapsed_seconds) | max), manifests: (map(.manifests) | add | sort_by(.manifest))}' \
+          missing=$(seq 0 $((${SHARDS:?} - 1)) | while read -r shard; do
+            [ -f "$RUNNER_TEMP/shards/refresh-report-$shard/report.json" ] || echo "$shard"
+          done | jq -cs .)
+          xargs jq -s --argjson missing "$missing" '{ok: (all(.[]; .ok) and $missing == []), missing_shards: $missing, dry_run: .[0].dry_run, shards: length, jobs: .[0].jobs, elapsed_seconds: (map(.elapsed_seconds) | max), manifests: (map(.manifests) | add | sort_by(.manifest))}' \
             < "$RUNNER_TEMP/reports.txt" > "$RUNNER_TEMP/refresh/report.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -120,6 +129,8 @@ jobs:
           for item in report['manifests']:
               statuses[item['status']] = statuses.get(item['status'], 0) + 1
           print(f"管理JSON {len(report['manifests'])} 件・{report['shards']} 台の報告・最長 {report['elapsed_seconds']} 秒: {statuses}")
+          if report['missing_shards']:
+              print(f"報告を残さず落ちた台: {report['missing_shards']}（この台の管理JSONは下に出ない）")
           print()
           for item in report['manifests']:
               if item['status'] in ('different', 'blocked', 'error'):
