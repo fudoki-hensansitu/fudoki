@@ -62,10 +62,11 @@ jobs:
             schedule)
               # 夜は、失敗したままの同期があるときだけ全件を流し直す
               since=$(date -u -d '36 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-              failed=$(gh api "$RUNS&status=completed&per_page=100" | jq -r --arg since "$since" '
+              runs=$(gh api "$RUNS&status=completed&per_page=100")
+              failed=$(jq -r --arg since "$since" '
                 ([.workflow_runs[] | select(.event == "push" or .event == "schedule")][0:1]
                   + [.workflow_runs[] | select(.event == "workflow_dispatch" and .created_at >= $since)])
-                | map(select(.conclusion != "success") | .html_url) | .[]')
+                | map(select(.conclusion != "success") | .html_url) | .[]' <<< "$runs")
               if [ -z "$failed" ]; then
                 echo '失敗したままの同期は無い' >> "$GITHUB_STEP_SUMMARY"
               else

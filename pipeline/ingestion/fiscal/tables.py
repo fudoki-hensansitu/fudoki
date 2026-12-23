@@ -125,6 +125,7 @@ def place(source: Path, destination: Path) -> bool:
     except OSError:
         if not (destination / INDEX).is_file():
             raise
+        check(destination)
     else:
         source.mkdir()
     return True
