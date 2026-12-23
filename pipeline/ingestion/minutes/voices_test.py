@@ -33,6 +33,23 @@ class LabelTest(unittest.TestCase):
         self.assertEqual(self.split('◎都市整備部長　　では、'), [('都市整備部長', None)])
 
 
+class MemberTest(unittest.TestCase):
+    def parse(self, *labels: str) -> list[tuple[str, str, str | None, str]]:
+        attendance = '出席委員　委員長　矢口　やすゆき<br>副委員長　山本　ひろ子<br>委員　ひわき　岳<br>'
+        text = page(*labels).replace('</A>', f'</A>{attendance}<A NAME="HUID0"></A>', 1)
+        with mock.patch.object(SUGINAMI, '_listed', {LOCAL_ID: ('1', TITLE)}):
+            meeting, speeches = SUGINAMI.parse(LOCAL_ID, text, set())
+        self.assertEqual(assign(SUGINAMI.speakers, [('committee', meeting.head_roles, speeches)], []), [])
+        return [(s.speaker_label, s.speaker_kind, s.member_name, s.body) for s in speeches]
+
+    def test_role_after_name_is_not_in_the_body(self):
+        self.assertEqual(self.parse('○矢口やすゆき　委員長　　これより開会します。', '◆ひわき岳　委員　　委員長、', '○山本ひろ子　副委員長'), [
+            ('矢口やすゆき委員長', 'chair', '矢口やすゆき', 'これより開会します。\n本文です。'),
+            ('ひわき岳委員', 'member', 'ひわき岳', '委員長、\n本文です。'),
+            ('山本ひろ子副委員長', 'chair', '山本ひろ子', '本文です。'),
+        ])
+
+
 class NumberTest(unittest.TestCase):
     def listed(self, *titles: str):
         source = reader('131156')

@@ -62,7 +62,7 @@ def read_state(d1: D1, code: str, local_ids: dict[str, str]) -> State:
 
 
 def read_speakers(d1: D1, meeting_ids: list[str]) -> dict[str, list[tuple]]:
-    columns = '"speaker_role", "speaker_name", "member_name"'
+    columns = '"speaker_role", "speaker_name", "member_name", length("body")'
     out: dict[str, list[tuple]] = {}
     for i in range(0, len(meeting_ids), READ_MEETINGS_PER_STATEMENT):
         chunk = ', '.join(literal(m) for m in meeting_ids[i:i + READ_MEETINGS_PER_STATEMENT])
@@ -102,9 +102,10 @@ def url_statement(meeting_id: str, url: str) -> str:
     return f'update "{MEETING}" set "source_url" = {literal(url)} where "meeting_id" = {literal(meeting_id)}'
 
 
-def speaker_statement(s: Speech) -> str:
+def speaker_statement(s: Speech, printed: bool) -> str:
+    text = f', "speaker_label" = {literal(s.speaker_label)}, "body" = {literal(s.body)}' if printed else ''
     return (f'update "{SPEECH}" set "speaker_role" = {literal(s.speaker_role)},'
-            f' "speaker_name" = {literal(s.speaker_name)}, "member_name" = {literal(s.member_name)}'
+            f' "speaker_name" = {literal(s.speaker_name)}, "member_name" = {literal(s.member_name)}{text}'
             f' where "meeting_id" = {literal(s.meeting_id)} and "seq" = {s.seq}')
 
 

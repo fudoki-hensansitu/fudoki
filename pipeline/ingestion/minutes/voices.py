@@ -14,7 +14,7 @@ KGTP_SESSIONS = ('1', '2', '3')
 MARKS = '○◆◎△◇□■●▲'
 MARK_KINDS = ('chair', 'member', 'official')
 CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
-NAMED_ROLE = re.compile(r'参考人|公述人|副区長|理事')
+NAMED_ROLE = re.compile(r'副?(?:委員長|議長)|委員|議員|参考人|公述人|副区長|理事')
 GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
 
 
@@ -136,7 +136,8 @@ class Voices:
             take = 1
             while take < len(fields) and ''.join(fields[:take]).count('（') > ''.join(fields[:take]).count('）'):
                 take += 1
-            if not self.role_field and take == 1 and len(fields) > 1 and NAMED_ROLE.fullmatch(fields[1]):
+            named_role = not self.role_field and take == 1 and len(fields) > 1 and NAMED_ROLE.fullmatch(fields[1].strip())
+            if named_role:
                 take = 2
             if take == 1 and (glued := GLUED.match(fields[0])):
                 fields[0:1] = [glued.group(1), glued.group(2)]
@@ -145,19 +146,20 @@ class Voices:
             printed = '　'.join(fields[:take])
             label = re.sub(r'[\s　]', '', printed)
             rest = '　'.join(fields[take:])
-            speaker_kind, member_name = classify(label, attendance, self.speakers.surname_only)
+            who = re.sub(r'[\s　]', '', fields[0]) if named_role else label
+            speaker_kind, member_name = classify(who, attendance, self.speakers.surname_only)
             group = re.fullmatch(r'(.+?)（(.+?)(委員|議員)）', label)
             if self.marks.get(mark) == 'member' and speaker_kind != 'member' and group:
                 name = group.group(2)
                 speaker_kind, member_name = 'member', (name if len(name) >= 2 and name in attendance else None)
             elif self.marks.get(mark) == 'official' and speaker_kind == 'chair':
                 speaker_kind, member_name = 'official', None
-            name_only = (len(label) >= 2 and label in attendance and member_name is None and not label.endswith('）')
-                         and not re.search(r'(長|委員|議員|理事|官|監|参事|主幹|書記|者|幹)$', label))
+            name_only = (len(who) >= 2 and who in attendance and member_name is None and not who.endswith('）')
+                         and not re.search(r'(長|委員|議員|理事|官|監|参事|主幹|書記|者|幹)$', who))
             if mark in self.marks and (speaker_kind == 'other' or (name_only and self.marks[mark] in ('member', 'chair'))):
                 speaker_kind = self.marks[mark]
                 if speaker_kind in ('member', 'chair') and name_only:
-                    member_name = label
+                    member_name = who
             body: list[str] = []
             for line in ([rest] if rest.strip() else []) + lines[1:]:
                 line = line.strip('　 ')
