@@ -1,4 +1,4 @@
-import { idOf, parentOf } from '../../../packages/fiscal/names'
+import { idOf, parentOf } from '../resource-name'
 import type { ApiCall, WebOpInput, WebOpOutput } from './fudoki-api'
 
 type Printed = { code: string | null; name: string }
@@ -65,5 +65,13 @@ export type Expenditure = WebOpOutput<'get_expenditure'>
 export async function fetchExpenditures(call: ApiCall, names: Iterable<string>): Promise<Map<string, Expenditure>> {
   const unique = [...new Set(names)]
   const found = await Promise.all(unique.map((name) => call('get_expenditure', { name }).catch(() => null)))
+  return new Map(unique.flatMap((name, i) => (found[i] ? [[name, found[i]] as const] : [])))
+}
+
+export type Jurisdiction = WebOpOutput<'get_jurisdiction'>
+
+export async function fetchJurisdictions(call: ApiCall, names: Iterable<string>): Promise<Map<string, Jurisdiction>> {
+  const unique = [...new Set(names)]
+  const found = await Promise.all(unique.map((name) => call('get_jurisdiction', { name }).catch(() => null)))
   return new Map(unique.flatMap((name, i) => (found[i] ? [[name, found[i]] as const] : [])))
 }

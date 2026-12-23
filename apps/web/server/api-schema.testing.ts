@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import openapi from '../../api/openapi.json'
+import openapi from './openapi.json'
 
 type Post = { operationId: string; requestBody: { content: { 'application/json': { schema: object } } } }
 type SearchBody = { fiscal_year: { min: number; max: number }; where?: Record<string, unknown>; page_size: number; page_token?: string }

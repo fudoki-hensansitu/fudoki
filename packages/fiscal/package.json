@@ -5,11 +5,7 @@
   "exports": {
     "./codes": "./codes.ts",
     "./cofog-master": "./cofog-master.ts",
-    "./compare": "./compare.ts",
     "./names": "./names.ts",
     "./setsu-master": "./setsu-master.ts"
-  },
-  "scripts": {
-    "test": "bun test"
   }
 }

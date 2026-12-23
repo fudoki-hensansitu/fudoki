@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Link } from '@void/react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
-import { QUESTIONS, questionOf, type CompareMap, type MapTown, type Question } from '@fudoki/fiscal/compare'
+import { QUESTIONS, questionOf, type CompareMap, type MapTown, type Question } from '@fudoki/compare'
 import { BASE, FUDOKI_ORIGIN, cn, reiwa, titleClass } from '../lib/site'
 
 const STEPS = 5

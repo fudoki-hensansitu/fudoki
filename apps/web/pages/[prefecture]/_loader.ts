@@ -4,18 +4,19 @@ import type { Context } from 'hono'
 import { emptyHead, financeHead, pageHead, townHead, type Head } from '../../jurisdiction/html'
 import { appPageYears, hasDocument, largestFirst, TAB_SLUGS, type Headline, type PageData, type PageFlow, type YearTab } from '../../jurisdiction/types'
 import { PREFECTURE_MAPS } from '../../jurisdiction/map.generated'
-import { codeOfPath, jurisdictionPath } from '../../jurisdiction/path'
 import { assetPath, EMBLEMS, emblemOf, prefectureCodeOf } from '../../jurisdiction/emblems'
 import { VISIONS } from '../../jurisdiction/visions'
 import type { Env } from '../../server/env'
 import type { CatalogEntry } from '../../server/jurisdiction'
-import { ACCOUNT, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenue, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
+import { ACCOUNT, jurisdictionAt, loadCatalogEntry, loadPrefectureJurisdictions, loadFlowParts, loadMokuBreakdowns, loadRevenue, loadRevenueSetsuByMoku, loadSettlementSummary, pageBase } from '../../server/jurisdiction'
 import { loadYearSnapshot } from '../../server/app-data'
 import type { Snapshot } from '../../jurisdiction/app/data'
 import type { FinanceProps } from '../../jurisdiction/finance/page'
 import type { HubProps } from '../../jurisdiction/hub/page'
 import type { MoneyProps } from '../../jurisdiction/money/page'
 import type { ProjectsProps } from '../../jurisdiction/projects/page'
+import { apiCall } from '../../server/fudoki-api'
+import { jurisdictionCodeOf } from '../../resource-name'
 import { siteKey } from '../../server/site-key'
 import { loadLocalFinance } from '../../server/local-finance'
 
@@ -208,18 +209,18 @@ function nearby<T extends { code: string }>(entry: CatalogEntry, candidates: T[]
 export type JurisdictionView = { kind: 'page'; data: PageData } | { kind: 'empty'; entry: CatalogEntry; neighbors: PageData['neighbors'] }
 
 export async function resolveJurisdiction(env: Env, path: string): Promise<JurisdictionView | null> {
-  const code = codeOfPath(path)
-  if (!code) return null
+  const place = await jurisdictionAt(apiCall(env), path)
+  if (!place) return null
+  const code = jurisdictionCodeOf(place.name)
   const prefectureCode = prefectureCodeOf(code)
-  const [entry, entries, finance] = await Promise.all([loadCatalogEntry(env, code), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code)])
+  const [entry, entries, finance] = await Promise.all([loadCatalogEntry(env, code, place), loadPrefectureJurisdictions(env, code.slice(0, 2)), loadLocalFinance(env, code)])
   if (!entry) return null
-  const prefecturePath = entry.code !== prefectureCode ? jurisdictionPath(prefectureCode) : null
   const samePrefecture = entries.filter((e) => e.code !== entry.code && e.code !== prefectureCode)
   const neighbors = nearby(entry, samePrefecture)
-    .map((e) => ({ code: e.code, name: e.name, path: jurisdictionPath(e.code), ...(EMBLEMS[e.code] ? { logo: assetPath(e.code, 'emblem.svg') } : {}) }))
+    .map((e) => ({ code: e.code, name: e.name, path: e.path, ...(EMBLEMS[e.code] ? { logo: assetPath(e.code, 'emblem.svg') } : {}) }))
   const data = pageBase(entry)
   if (!data) return { kind: 'empty', entry, neighbors }
-  const page: PageData = { ...data, prefecturePath, ...(prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance }
+  const page: PageData = { ...data, ...(data.prefecturePath && EMBLEMS[prefectureCode] ? { prefectureLogo: assetPath(prefectureCode, 'emblem.svg') } : {}), emblem: emblemOf(entry.code), neighbors, vision: VISIONS[entry.code] ?? null, finance }
   ENTRY_OF.set(page, entry)
   return { kind: 'page', data: page }
 }

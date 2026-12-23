@@ -1,7 +1,7 @@
-import { DIRECTION_LABELS } from '@fudoki/fiscal/codes'
 import { pageOf, type ApiCall, type WebOpInput, type WebOpOutput } from '../../server/fudoki-api'
+import type { DirectionCode } from '../../server/api-types'
 import { fetchPaths, namesOf, type SubjectPath } from '../../server/subject-path'
-import { idOf, jurisdictionCodeOf, parentOf } from '../../../../packages/fiscal/names'
+import { idOf, jurisdictionCodeOf, parentOf } from '../../resource-name'
 import type { Sheet } from './data'
 import type { Setsu } from '../types'
 
@@ -157,6 +157,21 @@ async function withGrades(call: ApiCall, code: string, rows: ProjRow[]): Promise
 
 type SheetBody = WebOpInput<'search_evaluation_sheets'>
 type SheetResult = WebOpOutput<'search_evaluation_sheets'>
+
+const DIRECTION_LABELS: Record<DirectionCode, string> = {
+  new: '新しい取り組みを始める',
+  expand: '拡大・拡充する',
+  keep: '今のまま続ける',
+  statutory: '法令で決まっている',
+  as_planned: '計画どおり続ける',
+  improve: 'やり方を見直す',
+  resize: '対象・規模を見直す',
+  reduce: '縮小・一部をやめる',
+  merge: 'ほかの事業へ統合',
+  complete: '完了した',
+  end: 'やめた',
+  consider_end: 'やめるか検討中',
+}
 
 export const toSheet = (s: SheetResult['sheets'][number], origins: SheetResult['origins'], fy: number): Sheet => ({
   id: idOf(s.name),

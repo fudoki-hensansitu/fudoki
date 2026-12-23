@@ -48,7 +48,7 @@
     "apps/samples": {
       "name": "@fudoki/samples",
       "dependencies": {
-        "@fudoki/fiscal": "workspace:*",
+        "@fudoki/compare": "workspace:*",
         "@phosphor-icons/react": "2.1.10",
         "hono": "catalog:",
         "react": "catalog:",
@@ -75,7 +75,7 @@
       "dependencies": {
         "@ai-sdk/react": "4.0.201",
         "@base-ui/react": "1.9.0",
-        "@fudoki/fiscal": "workspace:*",
+        "@fudoki/compare": "workspace:*",
         "@phosphor-icons/react": "2.1.10",
         "@resvg/resvg-wasm": "2.6.2",
         "@shadcn/react": "0.3.1",
@@ -111,6 +111,9 @@
         "void": "1.15.0",
         "wrangler": "4.173.1",
       },
+    },
+    "packages/compare": {
+      "name": "@fudoki/compare",
     },
     "packages/fiscal": {
       "name": "@fudoki/fiscal",
@@ -454,6 +457,8 @@
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
     "@fudoki/api": ["@fudoki/api@workspace:apps/api"],
+
+    "@fudoki/compare": ["@fudoki/compare@workspace:packages/compare"],
 
     "@fudoki/docs": ["@fudoki/docs@workspace:apps/docs"],
 

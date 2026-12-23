@@ -1,4 +1,4 @@
-import type { CompareMap } from '@fudoki/fiscal/compare'
+import type { CompareMap } from '@fudoki/compare'
 import { fudokiFetch, type Env } from '../../server/fudoki'
 
 export const EMPTY_MAP: CompareMap = { prefecture: '', cols: 0, rows: 0, year: null, towns: [], partial: false }

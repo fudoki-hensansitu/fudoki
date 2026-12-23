@@ -1,4 +1,4 @@
-import prefectures from '../../../packages/jurisdictions/prefectures.json'
+import { PREFECTURE_SLUGS } from '../jurisdiction/path'
 
 export type CacheRule = { path: string; fresh: number; stale: number }
 
@@ -10,7 +10,7 @@ const rule = (path: string, fresh: number): CacheRule => ({ path, fresh, stale: 
 export const cachePolicy: CacheRule[] = [
   rule('/', HOUR),
   rule('/fiscal', HOUR),
-  ...Object.values(prefectures.slugs).flatMap((slug) => [rule(`/${slug}`, HOUR), rule(`/${slug}/*`, HOUR)]),
+  ...Object.values(PREFECTURE_SLUGS).flatMap((slug) => [rule(`/${slug}`, HOUR), rule(`/${slug}/*`, HOUR)]),
   rule('/data/compare-map.json', HOUR),
   rule('/sitemap.xml', HOUR),
   rule('/sitemap-projects.xml', DAY),

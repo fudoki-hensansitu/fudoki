@@ -1,6 +1,6 @@
 import { defineHandler, defineHead } from 'void'
 import { HTTPException } from 'hono/http-exception'
-import { questionOf, type CompareMap } from '@fudoki/fiscal/compare'
+import { questionOf, type CompareMap } from '@fudoki/compare'
 import { BASE, FUDOKI_ORIGIN } from '../../compare/lib/site'
 import { EMPTY_MAP, loadCompareMap } from '../../compare/server/map'
 import type { Env } from '../../server/fudoki'

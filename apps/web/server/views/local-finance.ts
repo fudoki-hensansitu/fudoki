@@ -1,7 +1,6 @@
 import { dynamicTool, jsonSchema } from 'ai'
 import { FINANCE_SECTIONS } from '../../chat/views/schema'
 import { freeOf } from '../../jurisdiction/app/finance'
-import { jurisdictionPath } from '../../jurisdiction/path'
 import { reiwa } from '../../jurisdiction/types'
 import type { Env } from '../env'
 import { loadCatalogEntry } from '../jurisdiction'
@@ -43,7 +42,7 @@ export function showLocalFinanceTool(env: Env) {
       if (!entry) return viewError('収録していない自治体です。数字だけなら get_local_finance で答えてください')
       const at = finance.at(-1)
       if (!at) return viewError('この自治体の決算の指標はありません')
-      const { name, population } = entry
+      const { name, path, population } = entry
       const shown = (sections?.length ? sections : [...FINANCE_SECTIONS]).filter((s) => (s === 'debt' ? at.localBondBalance != null : freeOf(at) != null))
       if (shown.length === 0) return viewError('選んだ節に出せる数字がありません。get_local_finance の数字から文で答えてください')
       const message = [
@@ -53,7 +52,7 @@ export function showLocalFinanceTool(env: Env) {
       return viewResult(message, {
         kind: 'local_finance',
         v: 1,
-        data: { name, finance, population, prefecture: code.slice(2, 5) === '000', sections: shown, path: `${jurisdictionPath(code)}/finance` },
+        data: { name, finance, population, prefecture: code.slice(2, 5) === '000', sections: shown, path: `${path}/finance` },
       })
     },
     toModelOutput,

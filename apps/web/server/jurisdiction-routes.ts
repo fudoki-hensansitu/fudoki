@@ -1,5 +1,4 @@
 import { sitemapXml } from '../jurisdiction/html'
-import { jurisdictionPath } from '../jurisdiction/path'
 import type { MapEntry } from '../jurisdiction/index-table'
 import { jurisdictionKind, largestFirst, type PageData } from '../jurisdiction/types'
 import { assetPath, EMBLEMS } from '../jurisdiction/emblems'
@@ -12,7 +11,7 @@ import { yearView } from '../jurisdiction/app/data'
 import { perHeadParts } from '../fiscal/per-head'
 import { appYears, loadYearSnapshot } from './app-data'
 import { loadCatalog, loadCatalogEntry, loadProjectIdsByDetail, loadSettlementSummary, type CatalogEntry } from './jurisdiction'
-import { idOf, parentOf } from '../../../packages/fiscal/names'
+import { idOf, parentOf } from '../resource-name'
 import { apiCall, FudokiApiError } from './fudoki-api'
 import { TAB_SLUGS } from '../jurisdiction/types'
 
@@ -106,7 +105,7 @@ export async function projectSitemapResponse(env: Env, code: string): Promise<Re
       order_by: [{ column: latest.kind === 'initial' ? 'budget_yen' : 'settled_yen', desc: true }],
       page_size: PROJECT_SITEMAP_SIZE,
     })
-    const base = `https://fudoki.dev${jurisdictionPath(code)}/${TAB_SLUGS.projects}/`
+    const base = `https://fudoki.dev${entry.path}/${TAB_SLUGS.projects}/`
     const ids = [...new Set(r.project_years.map((y) => idOf(parentOf(y.name))))]
     const body = ids.map((id) => `<url><loc>${xmlEscape(base + encodeURIComponent(id))}</loc></url>`).join('')
     return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>\n`, { headers: XML_HEADERS })
@@ -120,7 +119,7 @@ const QUERY_MAX = 50
 const CURSOR_MAX = 512
 const BROWSER_CACHE = 'public, max-age=300'
 
-const toMapEntry = (e: CatalogEntry): MapEntry => ({ code: e.code, name: e.name, prefecture: e.prefecture, kind: jurisdictionKind(e.code, e.name), path: jurisdictionPath(e.code) })
+const toMapEntry = (e: CatalogEntry): MapEntry => ({ code: e.code, name: e.name, prefecture: e.prefecture, kind: jurisdictionKind(e.code, e.name), path: e.path })
 
 function matchByName(entries: CatalogEntry[], q: string): CatalogEntry[] {
   const name = q.normalize('NFKC')
