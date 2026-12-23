@@ -647,11 +647,14 @@ def classify(per_page: list[tuple[Page, list[Band], list[Word]]], columns: dict 
              ocr_pages: frozenset = frozenset()) -> None:
     stats: dict[tuple, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     zero_kinds = document_quirk('zero_kind_lines')
+    ratios = document_quirk('ratio_bands')
     teaching = ocr_pages if any(page.number not in ocr_pages for page, _, _ in per_page) else frozenset()
     for page, bands, _ in per_page:
         if page.number in teaching:
             continue
         for band in bands:
+            if ratios is not None and ratios.module.is_ratio(band):
+                continue
             for line in lines(band.words):
                 kinds = set()
                 for run in runs(line):
@@ -675,6 +678,9 @@ def classify(per_page: list[tuple[Page, list[Band], list[Word]]], columns: dict 
                     counts[kind] += 1
     for _, bands, _ in per_page:
         for band in bands:
+            if ratios is not None and ratios.module.is_ratio(band):
+                band.kind, band.excluded = None, {'kind': '数量表', 'reason': ratios.module.REASON}
+                continue
             counts = stats[band.header]
             if band.header and band.header[-1] in SUBJECT_LEVELS:
                 band.kind = 'label'
