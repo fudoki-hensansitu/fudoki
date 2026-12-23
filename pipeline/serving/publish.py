@@ -314,7 +314,7 @@ def main() -> None:
     state = state or {}
     unchanged = {path for path, name in names.items() if name is not None and name == state.get(path, {}).get('name')
                  and jurisdiction_of(path) not in scoped}
-    restored = tables.restore_all([name for path, name in names.items() if name is not None and path not in unchanged], remote=True)
+    restored = tables.restore_all({path: name for path, name in names.items() if name is not None and path not in unchanged}, remote=True)
     contents = {path: state[path]['content'] if path in unchanged else tables.content(name)
                 for path, name in names.items() if path in unchanged or name in restored}
     plan = survey(names, state, contents, scoped=scoped, declared=declared, dry_run=args.dry_run)

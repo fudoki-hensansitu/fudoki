@@ -37,6 +37,8 @@ MANIFESTS_PER_SHARD = 8
 MAX_JOBS = 4
 WORKER_MEMORY = 1536 * 2 ** 20
 
+BROKEN = (ValueError, OSError, tarfile.TarError)
+
 
 class Missing(LookupError):
     pass
@@ -98,49 +100,54 @@ def names(paths: list[Path]) -> dict[str, str | None]:
         return dict(zip(map(relative, paths), pool.map(read_key, paths, chunksize=16)))
 
 
-def restore(name: str, *, remote: bool = False) -> bool:
+def restore(document: dict, name: str, *, remote: bool = False) -> bool:
     destination = SETS / name
     if (destination / INDEX).is_file():
-        check(destination)
+        check(document, destination)
         return True
     if not remote:
         return False
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix='.') as directory:
-        return archive.extract(f'{PREFIX}{name}.tar', Path(directory)) and place(Path(directory), destination)
+        return archive.extract(f'{PREFIX}{name}.tar', Path(directory)) and place(document, Path(directory), destination)
 
 
-def check(directory: Path) -> None:
+def check(document: dict, directory: Path) -> None:
     from ingestion.fiscal.storage import verify
 
-    for table in json.loads((directory / INDEX).read_text()):
-        for reference in manifest.table_references(table).values():
-            verify(directory / reference['object']['file'], reference['object'])
+    try:
+        tables = json.loads((directory / INDEX).read_text())
+        manifest.validate_tables(document, tables)
+        for table in tables:
+            for reference in manifest.table_references(table).values():
+                verify(directory / reference['object']['file'], reference['object'])
+    except (LookupError, TypeError, AttributeError) as error:
+        raise ValueError(f'Malformed table index: {type(error).__name__}: {error}') from error
 
 
-def place(source: Path, destination: Path) -> bool:
-    check(source)
+def place(document: dict, source: Path, destination: Path) -> bool:
+    check(document, source)
     try:
         source.rename(destination)
     except OSError:
         if not (destination / INDEX).is_file():
             raise
-        check(destination)
+        check(document, destination)
     else:
         source.mkdir()
     return True
 
 
-def restore_all(found: list[str], *, remote: bool = False) -> set[str]:
-    def usable(name: str) -> bool:
+def restore_all(found: dict[str, str], *, remote: bool = False) -> set[str]:
+    def usable(path: str, name: str) -> bool:
         try:
-            return restore(name, remote=remote)
-        except (ValueError, OSError, tarfile.TarError) as error:
+            return restore(json.loads((PIPELINE / path).read_text()), name, remote=remote)
+        except BROKEN as error:
             print(f'::warning title=壊れた表の組::{PREFIX}{name}.tar: {type(error).__name__}: {error}（R2 から消せば変換し直す）', flush=True)
             return False
 
     with ThreadPoolExecutor(max_workers=16) as pool:
-        return {name for name, restored in zip(found, pool.map(usable, found)) if restored}
+        return {name for name, restored in zip(found.values(), pool.map(usable, found, found.values())) if restored}
 
 
 def content(name: str) -> str:
@@ -149,7 +156,7 @@ def content(name: str) -> str:
 
 def load(document: dict, *, remote: bool = False) -> tuple[list[dict], Path]:
     name = name_of(document, key(document))
-    if not restore(name, remote=remote):
+    if not restore(document, name, remote=remote):
         raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
     return json.loads((SETS / name / INDEX).read_text()), SETS / name
 
@@ -167,7 +174,7 @@ def keep(document: dict, converted: dict) -> str:
         for file, path in converted['files'].items():
             (Path(directory) / file).write_bytes(Path(path).read_bytes())
         (Path(directory) / INDEX).write_text(json.dumps(tables, ensure_ascii=False, sort_keys=True, indent=1) + '\n')
-        place(Path(directory), destination)
+        place(document, Path(directory), destination)
     return name
 
 

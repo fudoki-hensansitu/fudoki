@@ -71,8 +71,19 @@ class TableSetTest(manifest_test.ManifestFixture):
         source = self.sets / name
         (source / 'one.parquet').write_bytes(b'broken')
         with self.assertRaisesRegex(ValueError, 'hash/size'):
-            tables.place(source, self.root / 'elsewhere')
-        self.assertEqual(tables.restore_all([name]), set())
+            tables.place(document, source, self.root / 'elsewhere')
+        self.assertEqual(tables.restore_all({str(self.path): name}), set())
+
+    def test_a_set_with_a_malformed_or_short_index_counts_as_unusable(self):
+        document = manifest.read(self.path)
+        name = tables.keep(document, convert(self.path, self.files, self.root / 'candidate'))
+        index = self.sets / name / tables.INDEX
+        whole = json.loads(index.read_text())
+        self.assertEqual(tables.restore_all({str(self.path): name}), {name})
+        for broken in ([], whole[:1], {}, [{}], ['one'], None, [{**whole[0], 'object': None}, whole[1]]):
+            with self.subTest(broken=broken):
+                index.write_text(json.dumps(broken))
+                self.assertEqual(tables.restore_all({str(self.path): name}), set())
 
 
 class PlanTest(unittest.TestCase):
