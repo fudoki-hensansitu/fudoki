@@ -13,7 +13,6 @@ export default defineConfig({
       OriginPdfRelay: exports.durableObject({ state: 'deleted' }),
       EvaluationSearchQuota: exports.durableObject({ state: 'deleted' }),
       FreeTierCounter: exports.durableObject({ storage: 'sqlite' }),
-      SourcePages: exports.worker(),
       Web: exports.worker(),
     },
     observability: { enabled: true, headSamplingRate: 0.1, redactQueryString: true, traces: { enabled: true, headSamplingRate: 0.01 } },

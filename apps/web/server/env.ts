@@ -19,7 +19,6 @@ export interface Fetcher {
 export interface Env {
   AI?: unknown
   WEB?: import('./fudoki-api').WebRpc
-  SOURCES?: import('./source-pages').SourcePagesRpc
   SAMPLES?: Fetcher
   CHAT_RATE_LIMIT?: RateLimiter
   VIEW_RATE_LIMIT?: RateLimiter

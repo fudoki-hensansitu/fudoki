@@ -37,10 +37,14 @@ const paramOf = (kind: ResourceKind) => kind.slice(kind.lastIndexOf('_') + 1)
 const segmentsOf = (kinds: ResourceKind[]) => kinds.map((k) => `/${collectionOf(k)}/{${paramOf(k)}}`).join('')
 
 function restOf(name: string): { method: 'get' | 'post'; path: string; kinds: ResourceKind[] } {
-  const [, verb, noun] = /^([a-z]+)_(.+)$/.exec(name) ?? []
-  const kind = RESOURCE_KINDS.find((k) => (verb === 'get' ? noun === k : noun === `${k}s` || noun === `${k}es`))
-  if (!kind) throw new Error(`${name} から REST の path が決まらない。get_<資源>・list_<資源の複数形>・<動詞>_<資源の複数形> のどれかにする`)
-  if (verb === 'get') return { method: 'get', path: `/v1${segmentsOf(lineage(kind))}`, kinds: lineage(kind) }
+  const [, verb, noun = ''] = /^([a-z]+)_(.+)$/.exec(name) ?? []
+  const matched = RESOURCE_KINDS.filter((k) => (verb === 'get' ? `${noun}_`.startsWith(`${k}_`) : noun === `${k}s` || noun === `${k}es`))
+  const kind = matched.sort((a, b) => a.length - b.length).at(-1)
+  if (!kind) throw new Error(`${name} から REST の path が決まらない。get_<資源>・get_<資源>_<その一部>・list_<資源の複数形>・<動詞>_<資源の複数形> のどれかにする`)
+  if (verb === 'get') {
+    const part = noun.slice(kind.length + 1)
+    return { method: 'get', path: `/v1${segmentsOf(lineage(kind))}${part && `/${part}`}`, kinds: lineage(kind) }
+  }
   const kinds = lineage(kind).slice(0, -1)
   const collection = `/v1${segmentsOf(kinds)}/${collectionOf(kind)}`
   return verb === 'list' ? { method: 'get', path: collection, kinds } : { method: 'post', path: `${collection}:${verb}`, kinds }
@@ -57,7 +61,7 @@ const queryOf = (shape: Record<string, z.ZodType>) =>
       Object.entries(shape).map(([key, schema]) => {
         if (key === 'page_size') return [key, pageSizeQuery(schema as z.ZodType<number>)]
         const inner = schema instanceof z.ZodOptional ? schema.unwrap() : schema
-        return [key, inner instanceof z.ZodNumber ? z.coerce.number().pipe(inner).optional() : schema]
+        return [key, inner instanceof z.ZodNumber ? z.coerce.number().int().min(inner.minValue!).pipe(inner).optional().describe(schema.description!) : schema]
       })
     )
   )

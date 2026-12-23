@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { ANY_ID, ApiError } from '../shared/domain'
+import { ANY_ID, ApiError, nameOf } from '../shared/domain'
 import { columnsOf, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx, ParentCheck, Statement } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
-import { Indicator, IndicatorValue, Outlook, toEvaluation, toSheet, type Evaluation, type EvaluationSheet } from './domain'
+import { Indicator, IndicatorValue, Outlook, toEvaluation, toSheet, type Evaluation, type EvaluationSheet, type EvaluationSheetText } from './domain'
 
 export const EVALUATION_TABLE = 'evaluation'
 export const EVALUATION_ORIGIN_TABLE = 'evaluation_origin'
@@ -11,6 +11,7 @@ export const EVALUATION_INDICATOR_TABLE = 'evaluation_indicator'
 export const EVALUATION_INDICATOR_VALUE_TABLE = 'evaluation_indicator_value'
 export const EVALUATION_SHEET_TABLE = fiscalTable('evaluation_sheets', 'evaluation_sheet')
 export const EVALUATION_SHEET_PROJECT_TABLE = 'evaluation_sheet_project'
+const PAGE_TEXT_TABLE = 'source_page_text'
 
 export type SheetCountResult = { counts: { outlook: z.infer<typeof Outlook>; size: number }[] }
 
@@ -61,6 +62,29 @@ export async function getEvaluationRoot(ctx: Ctx, jurisdiction: string, id: stri
   const [found] = await evaluationsWhere(ctx, 'e."evaluation_id" = ? AND e."jurisdiction_code" = ?', [id, jurisdiction], 1, 0)
   if (!found) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: ${id}`)
   return found
+}
+
+export async function getSheetText(ctx: Ctx, [jurisdiction, evaluationId, sheetId]: readonly [string, string, string], requestedPage?: number): Promise<EvaluationSheetText> {
+  const sheet = nameOf('evaluation_sheet', jurisdiction, evaluationId, sheetId)
+  const found = await ctx.db
+    .prepare(
+      `SELECT s."page" AS "sheet_page", ${ORIGIN_FIELDS.map((c) => `o."${c}"`).join(', ')} FROM ${S.table} s ` +
+        `JOIN ${EVALUATION_ORIGIN_TABLE} o ON o."origin_id" = s."origin_id" WHERE s."sheet_id" = ? AND s."evaluation_id" = ? AND s."jurisdiction_code" = ?`
+    )
+    .bind(sheetId, evaluationId, jurisdiction)
+    .first<EvaluationSheetText['origin'] & { sheet_page: number }>()
+  if (!found) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: ${sheet}`)
+  const { sheet_page, ...origin } = found
+  const page = requestedPage ?? sheet_page
+  const [count, texts] = await ctx.db.batch([
+    ctx.db.prepare(`SELECT MAX("page") AS "page_count" FROM ${PAGE_TEXT_TABLE} WHERE "sha256" = ?`).bind(origin.sha256),
+    ctx.db.prepare(`SELECT "text", "truncated" FROM ${PAGE_TEXT_TABLE} WHERE "sha256" = ? AND "page" = ?`).bind(origin.sha256, page),
+  ])
+  const pageCount = (count!.results[0] as { page_count: number | null } | undefined)?.page_count
+  if (!pageCount) throw new ApiError(404, 'NOT_FOUND', `この資料は文字を抜き出せていません。公式の資料を確認してください: ${origin.landing_url ?? origin.url}`)
+  if (page > pageCount) throw new ApiError(404, 'NOT_FOUND', `この資料は ${pageCount} 頁までです`)
+  const row = texts!.results[0] as { text: string; truncated: number } | undefined
+  return { sheet, page, page_count: pageCount, text: row?.text ?? '', truncated: Boolean(row?.truncated), origin }
 }
 
 export const ID_LIST = 'SELECT value FROM json_each(?)'

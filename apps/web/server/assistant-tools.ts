@@ -2,6 +2,7 @@ import { dynamicTool, jsonSchema, type ToolSet } from 'ai'
 import { SUGGESTIONS_META_KEY } from '../../../packages/fiscal/suggestions'
 import { toolText } from '../tool-text'
 import type { Env } from './env'
+import { SHEET_TEXT_TOOL, evaluationSheetTextTool } from './evaluation-sheet-text'
 import { fudokiApi } from './fudoki-api'
 
 const text = (value: unknown) => [{ type: 'text' as const, text: JSON.stringify(value) }]
@@ -12,7 +13,7 @@ export async function fudokiTools(env: Pick<Env, 'WEB'>): Promise<ToolSet> {
   return Object.fromEntries(
     defs.map((def) => [
       def.name,
-      dynamicTool({
+      def.name === SHEET_TEXT_TOOL ? evaluationSheetTextTool(def, rpc) : dynamicTool({
         description: def.description,
         inputSchema: jsonSchema(def.inputSchema),
         execute: async (input) => {
