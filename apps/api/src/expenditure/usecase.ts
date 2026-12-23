@@ -150,7 +150,6 @@ export const expenditureTools = {
     description: listSubjectsDescription,
     input: SubjectListInput,
     output: SubjectList,
-    suggests: true,
     run: ops.listSubjects,
   },
   getSubject: {
@@ -169,7 +168,6 @@ export const expenditureTools = {
     description: listDetailsDescription,
     input: DetailListInput,
     output: DetailList,
-    suggests: true,
     run: ops.listDetails,
   },
   getDetail: {
@@ -189,7 +187,6 @@ export const expenditureTools = {
     input: SubjectSearchInput,
     body: { schema: searchInputFor(EXPENDITURE.subjects), example: SUBJECT_SEARCH_EXAMPLE },
     output: SubjectSearchOutput,
-    suggests: true,
     run: ops.searchSubjects,
   },
   searchDetails: {
@@ -200,7 +197,6 @@ export const expenditureTools = {
     input: DetailSearchInput,
     body: { schema: searchInputFor(EXPENDITURE.details), example: DETAIL_SEARCH_EXAMPLE },
     output: DetailSearchOutput,
-    suggests: true,
     run: ops.searchDetails,
   },
 } satisfies Record<string, Tool>

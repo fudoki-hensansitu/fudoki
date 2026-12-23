@@ -3,13 +3,8 @@ import type { Env } from './env'
 import { ApiError } from './shared/domain'
 import { isServing } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
-import { scopesFor, suggestionsFor } from './suggestions'
 import { TOOLS, tools } from './tools'
-import type { Suggestion } from '../../../packages/fiscal/suggestions'
 
-export type WebOpName = keyof typeof TOOLS
-export type WebOpInput<N extends WebOpName> = z.input<(typeof TOOLS)[N]['input']>
-export type WebOpOutput<N extends WebOpName> = z.output<(typeof TOOLS)[N]['output']>
 export type WebResult<T> = { ok: true; value: T } | { ok: false; status: number; code: string; message: string }
 
 export interface AssistantTool {
@@ -18,20 +13,10 @@ export interface AssistantTool {
   inputSchema: Record<string, unknown>
 }
 
-export interface AssistantToolResult {
-  value: unknown
-  suggestions: Suggestion[]
-}
-
-export interface WebRpc {
-  call<N extends WebOpName>(name: N, input: WebOpInput<N>): Promise<WebResult<WebOpOutput<N>>>
-  tools(): Promise<AssistantTool[]>
-  runTool(name: string, input: unknown): Promise<WebResult<AssistantToolResult>>
-}
-
 type Target = { input: z.ZodObject; run: (ctx: Ctx, input: never) => Promise<unknown> }
 
-async function runTarget(env: Env, target: Target | undefined, name: string, input: unknown): Promise<WebResult<unknown>> {
+export async function callWebOp(env: Env, name: string, input: unknown): Promise<WebResult<unknown>> {
+  const target: Target | undefined = Object.hasOwn(TOOLS, name) ? TOOLS[name as keyof typeof TOOLS] : undefined
   const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
   if (!target) return fail(404, 'NOT_FOUND', `存在しない操作です: ${name}`)
   if (!(await isServing(env.DB))) return fail(503, 'UNAVAILABLE', '提供を停止しています')
@@ -46,8 +31,6 @@ async function runTarget(env: Env, target: Target | undefined, name: string, inp
   }
 }
 
-export const callWebOp = (env: Env, name: string, input: unknown) => runTarget(env, Object.hasOwn(TOOLS, name) ? TOOLS[name as WebOpName] : undefined, name, input)
-
 let assistantToolDefs: AssistantTool[] | undefined
 export function assistantTools(): AssistantTool[] {
   assistantToolDefs ??= tools.map(({ name, description, input }) => {
@@ -55,20 +38,4 @@ export function assistantTools(): AssistantTool[] {
     return { name, description, inputSchema: { type: 'object', ...schema } }
   })
   return assistantToolDefs
-}
-
-export async function callAssistantTool(env: Env, name: string, input: unknown): Promise<WebResult<AssistantToolResult>> {
-  const def = tools.find((t) => t.name === name)
-  if (!def) return { ok: false, status: 404, code: 'NOT_FOUND', message: `存在しない tool です: ${name}` }
-  const result = await runTarget(env, def, name, input)
-  if (!result.ok) return result
-  let suggestions: Suggestion[] = []
-  if (def.suggests) {
-    try {
-      suggestions = suggestionsFor(name, result.value, await scopesFor({ db: env.DB, assembly: env.ASSEMBLY_DB }, name, result.value))
-    } catch (e) {
-      console.error(e)
-    }
-  }
-  return { ok: true, value: { value: result.value, suggestions } }
 }

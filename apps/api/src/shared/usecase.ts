@@ -14,7 +14,6 @@ export interface Tool {
   input: z.ZodObject
   body?: { schema: z.ZodType; example: object }
   output: z.ZodType
-  suggests?: boolean
   run(ctx: Ctx, input: Record<string, unknown>): Promise<unknown>
 }
 

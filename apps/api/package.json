@@ -2,9 +2,6 @@
   "name": "@fudoki/api",
   "private": true,
   "type": "module",
-  "exports": {
-    "./rpc": "./src/rpc.ts"
-  },
   "scripts": {
     "build": "bun run build.ts",
     "deploy": "bun run build.ts --deploy",
