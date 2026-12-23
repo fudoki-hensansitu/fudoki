@@ -559,3 +559,6 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 969,kind-x-single-parent-loans,,,母子父子寡婦福祉資金貸付,,,,貸付金,contains,,out-of-scope,,retained,目,,母子父子寡婦福祉資金の貸付金の目は金融資産の取得で、COFOG の対象（経費・非金融資産への純投資）ではない。事務費の目は会計の種類の fallback（kind-fallback-single-parent-loan）が 10.4 に分類する（例: 281000 神戸市・132012 八王子市）。,false
 1713,nakano-nursery-kindergarten,131148,一般会計,,,,,保育園・幼稚園費,eq,,assigned,10.4,retained,目,,中野区 子ども費の項にある、保育園と幼稚園を併せた目。R8 当初予算の事業は私立施設給付が約9割で、ほかに区立保育園・保育入園などがあるので家族及び児童の社会保護に置く。幼稚園の分は資料から分けられない。名称と事業名からの判断。,true
 1714,machida-nursery-kindergarten,132098,一般会計,,,,,保育・幼稚園費,eq,,assigned,10.4,retained,目,,町田市 児童福祉費の項にある、保育所と幼稚園を併せた目。民間保育所運営費など保育の事業が大半なので家族及び児童の社会保護に置く。幼稚園の分は分けない。,true
+1715,oyama-2026-01,092088,一般会計,,衛生費,保健衛生費,,保健施設費,eq,,assigned,07,retained,目,,小山市 保健衛生費の目の保健施設費（保健所・保健センターなどの保健の施設の経費）を保健に分類する。栃木市の保健施設費（tochigi-city-health-centers）と同じ扱い。名称からの判断。,true
+1716,oyama-2026-02,092088,一般会計,,衛生費,保健衛生費,,精神保健福祉費,eq,,assigned,07,retained,目,,小山市 保健衛生費の目の精神保健福祉費（相談・自殺対策など）を保健に分類する。神津島村の精神保健福祉費（kozushima-2022-01）と同じ扱い。名称からの判断。,true
+1717,oyama-2026-03,092088,一般会計,,災害復旧費,公共土木施設災害復旧費,,公共土木施設災害復旧費,eq,,unclassifiable,,retained,目,,小山市 公共土木施設（道路・河川など）の災害復旧は、対象の施設が名称から特定できず機能を決められない。捨てずに分類不能とする。奥多摩町の過年度災害復旧費（okutama-2023-01）と同じ扱い。,false

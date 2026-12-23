@@ -5,7 +5,7 @@ EXPLANATION = '説明'
 
 
 def _subject(logical: layout.Logical) -> bool:
-    return any(band.header and band.header[-1] == SUBJECT for band in logical.bands)
+    return any(band.header and SUBJECT in band.header for band in logical.bands)
 
 
 def read(pages, **options):
