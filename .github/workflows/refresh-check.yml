@@ -217,9 +217,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           since=$(date -u -d '36 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          runs=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-d1.yml/runs?branch=main&status=completed&per_page=100&created=%3E%3D$since")
-          failed=$(echo "$runs" | jq -r '
-            ([.workflow_runs[] | select(.event == "push")][0:1] + [.workflow_runs[] | select(.event == "workflow_dispatch")])
+          runs=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-d1.yml/runs?branch=main&status=completed&per_page=100")
+          failed=$(echo "$runs" | jq -r --arg since "$since" '
+            ([.workflow_runs[] | select(.event == "push")][0:1]
+              + [.workflow_runs[] | select(.event == "workflow_dispatch" and .created_at >= $since)])
             | map(select(.conclusion != "success") | .html_url) | .[]')
           if [ -z "$failed" ]; then
             echo '失敗したままの同期は無い' >> "$GITHUB_STEP_SUMMARY"
