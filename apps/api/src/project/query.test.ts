@@ -4,7 +4,7 @@ import { MAX_SEARCH_BINDS } from '../shared/domain'
 import { WALKS } from '../shared/repository/ordered'
 import { buildWhere, countBinds, type SearchQuery } from '../shared/repository/search'
 import { insertDetail, insertSubject, testDb, testId } from '../testing'
-import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, PROJECT_YEARS_BY_AMOUNT, projectYearSearchOf, searchProjectYearKeys } from './query'
+import { PROJECT_YEAR_SEARCH, PROJECT_YEAR_SEARCH_BY_LINE, PROJECT_YEAR_SEARCH_BY_SUBJECT, PROJECT_YEAR_SEARCH_BY_YEAR_KEY, PROJECT_YEARS_BY_AMOUNT, projectYearSearchOf, searchProjectYearKeys } from './query'
 
 const { db, sqlite } = testDb()
 const ctx = { db } as Ctx
@@ -51,6 +51,8 @@ const WHERES: Pick<SearchQuery, 'where'>[] = [
   { where: { display_name: { not_eq: ['図書館'] } } },
   { where: { kan_name: { eq: ['initialの款1'] } } },
   { where: { moku_name: { is_null: true } } },
+  { where: { kan_name: { eq: ['settlementの款1'] }, account_name: { eq: ['一般会計'] } } },
+  { where: { kan_name: { eq: ['initialの款1'] }, display_name: { contains: '防災' } } },
   { where: { account_name: { eq: ['国民健康保険'] } } },
   { where: { budget_yen: { is_null: true } } },
   { where: { settled_yen: { is_null: true } } },
@@ -112,6 +114,7 @@ describe('事業の検索', () => {
   test('絞り込みに使える列は、どこから引いても同じ値を返す', () => {
     const rows = (t: typeof PROJECT_YEAR_SEARCH, where = '1 = 1') => sqlite.query(`SELECT ${t.selectList} FROM ${t.table} WHERE "fiscal_year" IN (2023, 2024) AND ${where} ORDER BY "project_year_id"`).all()
     expect(rows(PROJECT_YEAR_SEARCH_BY_LINE)).toEqual(rows(PROJECT_YEAR_SEARCH))
+    expect(rows(PROJECT_YEAR_SEARCH_BY_SUBJECT)).toEqual(rows(PROJECT_YEAR_SEARCH))
     expect(rows(PROJECT_YEAR_SEARCH_BY_YEAR_KEY)).toEqual(rows(PROJECT_YEAR_SEARCH))
     for (const amount of ['budget_yen', 'settled_yen'] as const) expect(rows(PROJECT_YEARS_BY_AMOUNT[amount])).toEqual(rows(PROJECT_YEAR_SEARCH, `"${amount}" IS NOT NULL`))
   })
@@ -157,6 +160,9 @@ describe('事業の検索', () => {
     const of = (where: Record<string, unknown>, parent: [string, string] = ['-', '-']) => projectYearSearchOf({ fiscal_year: { min: 2024, max: 2024 }, page_size: 1, where } as SearchQuery, parent)
     expect(of({ display_name: { contains: '防災' } })).toBe(PROJECT_YEAR_SEARCH_BY_LINE)
     expect(of({ parent_project_id: { is_null: true } })).toBe(PROJECT_YEAR_SEARCH_BY_LINE)
+    expect(of({ kan_name: { eq: ['総務費'] } })).toBe(PROJECT_YEAR_SEARCH_BY_SUBJECT)
+    expect(of({ kan_name: { eq: ['総務費'] }, display_name: { contains: '防災' } })).toBe(PROJECT_YEAR_SEARCH_BY_LINE)
+    expect(of({ kan_name: { eq: ['総務費'] } }, ['132039', '-'])).toBe(PROJECT_YEAR_SEARCH)
     expect(of({}, ['132039', '-'])).toBe(PROJECT_YEAR_SEARCH)
     expect(of({}, ['-', testId('p')])).toBe(PROJECT_YEAR_SEARCH)
     for (const column of ['jurisdiction_code', 'project_id', 'parent_project_id']) expect(of({ [column]: { eq: ['x'] } })).toBe(PROJECT_YEAR_SEARCH)

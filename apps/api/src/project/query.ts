@@ -1,8 +1,8 @@
 import { ANY_ID, ApiError } from '../shared/domain'
-import { columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
+import { columnsOf, PATH_COLUMNS, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchOrdered, WALKS } from '../shared/repository/ordered'
-import type { SearchQuery } from '../shared/repository/search'
+import { startsFromSubject, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 import { decodeToken, nextToken } from '../shared/repository/paging'
@@ -64,9 +64,8 @@ LEFT JOIN expenditure_subject ${a}g ON ${a}g."subject_id" = ${a}p."parent_subjec
 }
 const lines = () => ({ i: lineOf('i', 'y."initial_expenditure_detail_id"'), s: lineOf('s', 'y."settlement_expenditure_detail_id"') })
 
-const PATH_FIELDS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name'] as const
 const pathSelect = (i: ReturnType<typeof lineOf>, s: ReturnType<typeof lineOf>) =>
-  PATH_FIELDS.map((f) => `CASE WHEN i."detail_id" IS NOT NULL THEN ${i.path[f]} ELSE ${s.path[f]} END AS "${f}"`).join(', ')
+  PATH_COLUMNS.map((f) => `CASE WHEN i."detail_id" IS NOT NULL THEN ${i.path[f]} ELSE ${s.path[f]} END AS "${f}"`).join(', ')
 
 const withoutIndex = (column: string) => `+${column}`
 
@@ -109,36 +108,44 @@ export const PROJECT_YEAR_SEARCH_BY_YEAR_KEY = projectYearSearch('year')
 export const PROJECT_YEAR_KEY_COLUMNS = ['project_year_id', 'initial_expenditure_detail_id', 'settlement_expenditure_detail_id'] as const
 const PROJECT_KEY_COLUMNS = ['jurisdiction_code', 'project_id', 'parent_project_id'] as const
 
-const projectYearsOfLines = (kind: Kind, start: 'expenditure' | 'amount_yen' = 'expenditure') => {
+const projectYearsOfLines = (kind: Kind, start: 'expenditure' | 'subject' | 'amount_yen' = 'expenditure') => {
   const initial = kind === 'initial'
+  const parents = `LEFT JOIN expenditure_subject kp ON kp."subject_id" = k."parent_subject_id"
+LEFT JOIN expenditure_subject kg ON kg."subject_id" = kp."parent_subject_id"`
+  const from = {
+    expenditure: 'expenditure e CROSS JOIN expenditure_detail x ON x."expenditure_id" = e."expenditure_id"',
+    subject: `expenditure e CROSS JOIN expenditure_subject k ON k."expenditure_id" = e."expenditure_id"
+${parents}
+CROSS JOIN expenditure_detail x ON x."subject_id" = k."subject_id"`,
+    amount_yen: 'expenditure_detail x CROSS JOIN expenditure e ON x."expenditure_id" = e."expenditure_id"',
+  }[start]
   const path = pathExprs('k', 'kp', 'kg')
   const settled = (column: string) => `${initial ? 's' : 'x'}."${column}"`
   const budgeted = (column: string) => (initial ? `x."${column}"` : 'NULL')
   return `SELECT y."project_year_id", y."project_id", e."jurisdiction_code", e."fiscal_year", x."name" AS "display_name", e."account_name",
-  ${PATH_FIELDS.map((f) => `${path[f]} AS "${f}"`).join(', ')},
+  ${PATH_COLUMNS.map((f) => `${path[f]} AS "${f}"`).join(', ')},
   y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
   ${budgeted('subject_id')} AS "initial_expenditure_subject_id", ${settled('subject_id')} AS "settlement_expenditure_subject_id",
   ${budgeted('expenditure_id')} AS "initial_expenditure_id", ${settled('expenditure_id')} AS "settlement_expenditure_id",
   ${budgeted('amount_yen')} AS "budget_yen", ${settled('amount_yen')} AS "settled_yen",
   ${PROJECT_FILTER_COLUMNS.map((n) => `p."${n}"`).join(', ')}
-FROM ${start === 'expenditure' ? 'expenditure e CROSS JOIN expenditure_detail x' : 'expenditure_detail x CROSS JOIN expenditure e'} ON x."expenditure_id" = e."expenditure_id" AND x."breakdown" = 'project'
+FROM ${from} AND x."breakdown" = 'project'
 CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."${kind}_expenditure_detail_id" = x."detail_id"${initial ? '' : ' AND y."initial_expenditure_detail_id" IS NULL'}
 ${initial ? 'LEFT JOIN expenditure_detail s ON s."detail_id" = y."settlement_expenditure_detail_id"' : ''}
 LEFT JOIN ${PROJECT_TABLE} p ON p."project_id" = y."project_id"
-LEFT JOIN expenditure_subject k ON k."subject_id" = x."subject_id"
-LEFT JOIN expenditure_subject kp ON kp."subject_id" = k."parent_subject_id"
-LEFT JOIN expenditure_subject kg ON kg."subject_id" = kp."parent_subject_id"
+${start === 'subject' ? '' : `LEFT JOIN expenditure_subject k ON k."subject_id" = x."subject_id"\n${parents}`}
 WHERE e."document_kind" = '${kind}'${start === 'amount_yen' ? ' AND x."amount_yen" IS NOT NULL' : ''}`
 }
 
 export const PROJECT_YEAR_SEARCH_BY_LINE: FiscalTable = { ...PROJECT_YEAR_SEARCH, table: `(${projectYearsOfLines('initial')} UNION ALL ${projectYearsOfLines('settlement')})` }
+export const PROJECT_YEAR_SEARCH_BY_SUBJECT: FiscalTable = { ...PROJECT_YEAR_SEARCH, table: `(${projectYearsOfLines('initial', 'subject')} UNION ALL ${projectYearsOfLines('settlement', 'subject')})` }
 
 export function projectYearSearchOf(input: SearchQuery, parent: readonly [string, string]): FiscalTable {
   const where = input.where as Record<string, { eq?: unknown } | undefined> | undefined
   const narrowed = (columns: readonly string[]) => columns.some((c) => where?.[c]?.eq !== undefined)
   if (narrowed(PROJECT_YEAR_KEY_COLUMNS)) return PROJECT_YEAR_SEARCH_BY_YEAR_KEY
   if (parent.some((id) => id !== ANY_ID) || narrowed(PROJECT_KEY_COLUMNS)) return PROJECT_YEAR_SEARCH
-  return PROJECT_YEAR_SEARCH_BY_LINE
+  return startsFromSubject(input) ? PROJECT_YEAR_SEARCH_BY_SUBJECT : PROJECT_YEAR_SEARCH_BY_LINE
 }
 
 export const PROJECT_YEARS_BY_AMOUNT = {
@@ -162,7 +169,7 @@ export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent
         budget_yen: { expenditure: 'initial_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.budget_yen, ...PROJECT_LINES },
         settled_yen: { expenditure: 'settlement_expenditure_id', table: PROJECT_YEARS_BY_AMOUNT.settled_yen, ...PROJECT_LINES },
       },
-      walks: all === PROJECT_YEAR_SEARCH_BY_LINE ? walks : null,
+      walks: all === PROJECT_YEAR_SEARCH_BY_LINE || all === PROJECT_YEAR_SEARCH_BY_SUBJECT ? walks : null,
     },
     async (keys) => (await ctx.db.prepare(keys.sql).bind(...keys.params).all()).results
   )

@@ -1,5 +1,5 @@
 import { invalid, MAX_GLOB_BYTES, MAX_YEARS } from '../domain'
-import type { FiscalTable } from './columns'
+import { PATH_COLUMNS, type FiscalTable } from './columns'
 import type { Ctx } from './db'
 import { decodeToken, nextToken } from './paging'
 
@@ -31,6 +31,9 @@ export function countBinds(
   for (const c of Object.values(where ?? {})) if (c !== undefined) n += bindsOf(c)
   return n
 }
+
+const COVERED_COLUMNS = ['display_name', 'amount_yen', 'budget_yen', 'settled_yen']
+export const startsFromSubject = ({ where }: SearchQuery) => PATH_COLUMNS.some((c) => where?.[c]) && !COVERED_COLUMNS.some((c) => where?.[c])
 
 export const globEscape = (text: string) => text.replace(/[*?[]/g, (m) => `[${m}]`)
 

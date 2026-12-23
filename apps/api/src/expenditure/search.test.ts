@@ -37,6 +37,10 @@ const WHERES: SearchQuery['where'][] = [
   { setsu: { is_null: true } },
   { breakdown: { eq: ['setsu'] } },
   { kan_name: { eq: ['款1'] } },
+  { kan_name: { eq: ['款1'] }, breakdown: { eq: ['setsu'] } },
+  { kan_code: { not_eq: ['1'] }, setsu: { eq: ['委託料'] } },
+  { kan_name: { eq: ['款1'] }, display_name: { contains: '防災' } },
+  { moku_name: { is_null: true }, amount_yen: { min: 1000 } },
   { amount_yen: { is_null: true } },
   { amount_yen: { min: 1000, max: 3000 } },
   { jurisdiction_code: { prefix: '132' } },
@@ -82,6 +86,18 @@ describe('歳出の内訳の検索', () => {
 
   test('自治体を指した検索も同じ並びで返す', async () => {
     for (const order_by of ORDERS) expect(await pages({ order_by }, ['132039', '-'])).toEqual(expected({ jurisdiction_code: { eq: ['132039'] } }, order_by))
+  })
+
+  test('款項目で絞る検索は、自治体・歳出・科目・内訳を指しても同じ行を返す', async () => {
+    const { detail_id, subject_id, expenditure_id } = sqlite.query(`SELECT * FROM ${EXPENDITURE.details.table} WHERE kan_name = '款1' AND jurisdiction_code = '132039' AND document_kind = 'initial' LIMIT 1`).get() as Record<string, string>
+    const kan_name = { eq: ['款1'] }
+    for (const [column, id] of Object.entries({ detail_id, subject_id, expenditure_id })) {
+      const where = { kan_name, [column]: { eq: [id] } }
+      for (const order_by of ORDERS) expect(await pages({ where, order_by }, ['-', '-'])).toEqual(expected(where, order_by))
+    }
+    const town = expected({ kan_name, jurisdiction_code: { eq: ['132039'] } }, undefined)
+    expect(await pages({ where: { kan_name } }, ['132039', '-'])).toEqual(town)
+    expect(await pages({ where: { kan_name } }, ['132039', expenditure_id!])).toEqual(expected({ kan_name, expenditure_id: { eq: [expenditure_id] } }, undefined))
   })
 
   test('大量に当たる検索は1文で終わり、条件を上限まで付けた続きでも bind は D1 の上限（100個）に収まる', async () => {
