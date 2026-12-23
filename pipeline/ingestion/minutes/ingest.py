@@ -4,7 +4,7 @@
     bun run --cwd pipeline minutes:ingest -- --database-id <id> --jurisdiction 131024  # 本番の会議録の D1（fudoki-assembly）に、まだ無い会議を足す
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --dry-run   # 差分と、台帳と D1 の食い違いだけ出す（会議の一覧は取りに行くが、会議録の取得と書き込みはしない）
     bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --refetch r08_yosan20260319   # 入れ済みの会議を取り直し、変わっていれば入れ替える
-    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）の差だけ出す（--dry-run を外すと書く）
+    bun run --cwd pipeline minutes:ingest -- --local --jurisdiction 131024 --reparse --dry-run   # 入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）と印字・本文の差だけ出す（--dry-run を外すと書く）
 
 - 取る議会と見始める年は `source_selection/<自治体コード>.json` の `minutes_selection`（selected のときだけ流せる、`since` の年から今年まで）。
 - 入れる先の D1 にまだ無い会議だけを議会のサイトから取り、その分だけ書く。差分が無ければ一覧を見るだけで書き込みは0。
@@ -17,8 +17,9 @@
 - 表は D1 にだけ置き、dbt・marts・serving/sync_d1.py を通さない（議会の表は sync_d1.py の対象外なので、同期は触らない）。
   表は予算・決算の D1（fudoki-api）と分けた会議録の D1（fudoki-assembly）に置く。表と列は dbt の `models/d1/_sources.yml` が宣言し、`apps/api/migrations-assembly` が作る。D1 を読み書きするのは `serving/minutes_d1.py` で、表を作らず、D1 の列が yml と違えば書く前に止まる。
 - 推定でしか決まらない項目（問いと答えの対応・款）は持たない。議員のフルネームは印字・名簿・出席者の欄で1人に決まるときだけ入れる。
+- 議員の表に無い名前が出たら、名前を出して何も書かずに止まる。議員の名前だと目で見てから `--add-members` を付けて流し直す（選挙・補選のあとと、新しく足す自治体）。
 - 発言の話し手が1人の議員に決まれば、その議員も ID（自治体コードとフルネームの UUIDv5、common.py の member_id）と一緒に、発言より先に書く。入れ済みの発言の議員が議員の表に揃っていなければ、何も書かずに止まる。埋めるのは `minutes:members`。
-- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`jurisdictions/<自治体コード>.json` の `speakers`、分け方は `speakers.py`）で分ける。宣言したどのルールにも当たらない印字があれば、何も書かずに止まる。
+- 区側の話し手の役職と名前は、議会ごとに宣言した印字のルール（`jurisdictions/<自治体コード>.json` の `speakers`、分け方は `speakers.py`）で分ける。宣言したどのルールにも当たらない印字と、議員・進行なのに役職も番号も無い印字があれば、何も書かずに止まる。
 - 同じ D1 に同時に2本流さない（差分は流し始めの D1 の中身から決めるので、並ぶと同じ会議を二重に書く）。
 - 会議録のシステムは自治体ごとに違うので、読み方はシステムごとの module に置く（中央区は `chuo.py`、kensakusystem.jp は `kensaku.py`、VOICES は `voices.py`、島しょの村の PDF は `islands.py`）。
   どの読み方で読むかと、話し手のルール・VOICES の印の意味は議会ごとに `jurisdictions/<自治体コード>.json` に宣言する（`readers.py` が読み込むときに検査する）。
@@ -86,12 +87,20 @@ def members_complete(code: str, state: State, added: list[str], written: list[Pa
     return False
 
 
+def members_confirmed(added: list[str], add_members: bool) -> bool:
+    if not added or add_members:
+        return True
+    print(f'議員の表に無い名前が {len(added)} 人いる（{"、".join(added)}）。何も書かない。'
+          '議員の名前なら --add-members を付けて流し直す。名前でないものが混ざっていれば、読み方を直す', file=sys.stderr)
+    return False
+
+
 def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
     unmatched = assign(source.speakers, [(m.kind, m.head_roles, sp) for _, m, sp, _ in parsed], known)
     official = [s for _, _, sp, _ in parsed for s in sp if s.speaker_kind == 'official']
     named = sum(1 for s in official if s.speaker_name)
-    print(f'区側の発言 {len(official)}: 役職と名前 {named}、役職だけ {len(official) - named - len(unmatched)}、'
-          f'ルールに当たらない {len(unmatched)}', flush=True)
+    print(f'区側の発言 {len(official)}: 役職と名前 {named}、役職だけ {sum(1 for s in official if s.speaker_role and not s.speaker_name)}、'
+          f'読めない話し手 {len(unmatched)}（議員・進行も含む）', flush=True)
     if not unmatched:
         return True
     counts = Counter(s.speaker_label for s in unmatched)
@@ -99,9 +108,9 @@ def split_speakers(source, parsed: list[Parsed], known: set[str]) -> bool:
     local_ids = {m.meeting_id: local_id for local_id, m, _, _ in parsed}
     for s in unmatched:
         first.setdefault(s.speaker_label, local_ids[s.meeting_id])
-    print(f'宣言したルール（本会議 {source.speakers.plenary}・委員会 {source.speakers.committee}）に当たらない区側の印字が'
-          f' {len(counts)} 種ある。何も書かない。印字の形が違えば jurisdictions/{source.code}.json の speakers にルールを足し、'
-          '役職が一覧に無いだけなら speakers.roles にその役職を足す', file=sys.stderr)
+    print(f'宣言したルール（本会議 {source.speakers.plenary}・委員会 {source.speakers.committee}）に当たらない区側の印字か、役職も番号も無い議員・進行の印字が'
+          f' {len(counts)} 種ある。何も書かない。区側は、印字の形が違えば jurisdictions/{source.code}.json の speakers にルールを足し、'
+          '役職が一覧に無いだけなら speakers.roles にその役職を足す。議員・進行は、役職が本文の頭に残っていないか見て読み方を直す', file=sys.stderr)
     for label, n in counts.most_common():
         print(f'  {label}  {n} 件（{first[label]} ほか）', file=sys.stderr)
     return False
@@ -129,7 +138,7 @@ def redated(state: State, parsed: list[Parsed]) -> list[str]:
     return [i for i, m, _, _ in parsed if i in state.meetings and state.meetings[i].held_on != m.held_on]
 
 
-def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool) -> int:
+def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool, add_members: bool) -> int:
     pages: list[tuple[str, str, bool]] = []
     gone: list[str] = []
     for i in sorted(state.meetings):
@@ -152,21 +161,27 @@ def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool) -> int
     written: list[Parsed] = []
     other_day = set(redated(state, parsed))
     renamed: Counter[tuple[str | None, str | None]] = Counter()
+    reprinted: list[str] = []
     for item in parsed:
         local_id, meeting, speeches, _ = item
         rows = current.get(meeting.meeting_id, [])
-        if local_id in other_day or [(s.speaker_label, s.speaker_kind) for s in speeches] != [r[:2] for r in rows]:
+        same_page = state.meetings[local_id].content_hash == meeting.content_hash
+        if (local_id in other_day or [s.speaker_kind for s in speeches] != [r[1] for r in rows]
+                or not same_page and [s.speaker_label for s in speeches] != [r[0] for r in rows]):
             differ.append(local_id)
             continue
         written.append(item)
         for s, r in zip(speeches, rows):
-            if (s.speaker_role, s.speaker_name, s.member_name) != tuple(r[2:]):
-                statements.append(speaker_statement(s))
+            printed = same_page and (s.speaker_label, s.body) != (r[0], r[5])
+            if printed or (s.speaker_role, s.speaker_name, s.member_name) != tuple(r[2:5]):
+                statements.append(speaker_statement(s, printed))
+                if printed:
+                    reprinted.append(f'{r[0]} {r[5][:20]!r} → {s.speaker_label} {s.body[:20]!r}（本文 {len(r[5])} → {len(s.body)} 字）')
                 if s.member_name != r[4]:
                     renamed[(r[4], s.member_name)] += 1
     print(f'読み直した会議 {len(parsed)}（本文の取れない会議 {len(skipped)}、サイトの一覧に無く写しも無い会議 {len(gone)}）。'
-          f'書き換える発言 {len(statements)}（うち議員の名前が変わる発言 {sum(renamed.values())}）。'
-          f'開催日・印字・区分・発言の数が D1 と違うので書かない会議 {len(differ)}', flush=True)
+          f'書き換える発言 {len(statements)}（うち議員の名前が変わる発言 {sum(renamed.values())}、印字か本文が変わる発言 {len(reprinted)}）。'
+          f'開催日・区分・発言の数が D1 と違うか、写しが D1 の版と違って印字も違うので書かない会議 {len(differ)}', flush=True)
     for local_id in differ[:20]:
         print(f'  ≠ {local_id}（--refetch {local_id} で入れ替える）')
     added = new_members(state, members, written)
@@ -176,9 +191,11 @@ def reparse(d1: D1, source, state: State, known: set[str], dry_run: bool) -> int
         for (old, new), n in renamed.most_common():
             shown = old if old is None or len(old) <= 20 else f'{old[:20]}…（{len(old)} 字）'
             print(f'  議員の名前 {shown or "（空）"} → {new or "（空）"}  {n} 件')
+        for shown in reprinted[:10]:
+            print(f'  印字か本文 {shown}')
         show_roles(parsed)
         return 0
-    if not complete:
+    if not complete or not members_confirmed(added, add_members):
         return 1
     write(d1, [member_statement(source.code, name) for name in added] + statements)
     print(f'書いた: 発言 {len(statements)}、議員 {len(added)} / cf {d1.calls} 回')
@@ -194,7 +211,8 @@ def main() -> int:
     parser.add_argument('--jurisdiction', required=True, choices=CODES, help='自治体コード（131024 中央区など）')
     parser.add_argument('--refetch', action='append', default=[], help='入れ済みの会議を取り直す（例 r08_yosan20260305）')
     parser.add_argument('--reparse', action='store_true',
-                        help='入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）だけを書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
+                        help='入れ済みの会議を手元の写しから読み直し、話し手の役職と名前（議員も）と、写しが D1 の版と同じ会議では印字と本文も書く（写しが無い会議は取りに行き、サイトの一覧にも無ければ飛ばす）')
+    parser.add_argument('--add-members', action='store_true', help='議員の表に無い名前を足して書く（付けないと、名前を出して何も書かずに止まる）')
     parser.add_argument('--dry-run', action='store_true', help='書き込みはせず、差分だけ出す（--reparse が無ければ会議録の取得もしない）')
     args = parser.parse_args()
 
@@ -212,7 +230,7 @@ def main() -> int:
     known = {*rows, *listed}
     state = read_state(d1, source.code, {meeting_id(source.code, i): i for i in known})
     if args.reparse:
-        return reparse(d1, source, state, known, args.dry_run)
+        return reparse(d1, source, state, known, args.dry_run, args.add_members)
     for local_id in args.refetch:
         if local_id not in state.meetings:
             parser.error(f'--refetch {local_id} は {target_name} にまだ入っていない。'
@@ -260,7 +278,7 @@ def main() -> int:
         return 1
 
     added_members = new_members(state, members, changed)
-    if not members_complete(source.code, state, added_members, changed):
+    if not members_complete(source.code, state, added_members, changed) or not members_confirmed(added_members, args.add_members):
         return 1
     statements = [member_statement(source.code, name) for name in added_members]
     statements += [url_statement(meeting_id(source.code, i), url) for i, url in moved.items()]

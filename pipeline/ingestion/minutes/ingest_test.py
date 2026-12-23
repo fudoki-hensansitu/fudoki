@@ -92,7 +92,7 @@ class MembersCompleteTest(unittest.TestCase):
         return [r[0] for r in self.d1.con.execute(f'select distinct "{column}" from {table} where "{column}" is not null order by 1')]
 
     def test_new_speeches_bring_their_members(self):
-        code, _ = self.run_main(ingest, {'a': ['青木英太', None, '青木英太']})
+        code, _ = self.run_main(ingest, {'a': ['青木英太', None, '青木英太']}, '--add-members')
         self.assertEqual(code, 0)
         self.assertEqual(self.d1.con.execute('select * from assembly_member').fetchall(), [(CODE, '青木英太', member_id(CODE, '青木英太'))])
 
@@ -107,7 +107,7 @@ class MembersCompleteTest(unittest.TestCase):
         self.assertEqual(self.names('assembly_member', 'name'), [])
         self.assertEqual(self.run_main(members, pages)[0], 0)
         self.assertEqual(self.names('assembly_member', 'name'), ['はまよう子'])
-        self.assertEqual(self.run_main(ingest, pages)[0], 0)
+        self.assertEqual(self.run_main(ingest, pages, '--add-members')[0], 0)
         self.assertEqual(self.names('assembly_member', 'name'), ['はまよう子', '青木英太'])
 
     def test_member_without_id_is_not_listed(self):
@@ -120,10 +120,35 @@ class MembersCompleteTest(unittest.TestCase):
 
     def test_reparse_replaces_wrong_names_and_fills_members(self):
         self.store('a', 'くろだあいこ石川ナオミ', 'くろだあいこ')
-        code, _ = self.run_main(ingest, {'a': ['くろだあいこ', 'くろだあいこ']}, '--reparse')
+        code, _ = self.run_main(ingest, {'a': ['くろだあいこ', 'くろだあいこ']}, '--reparse', '--add-members')
         self.assertEqual(code, 0)
         self.assertEqual(self.names('assembly_speech', 'member_name'), ['くろだあいこ'])
         self.assertEqual(self.names('assembly_member', 'name'), ['くろだあいこ'])
+
+    def test_unknown_member_stops_the_write(self):
+        self.store('b', None)
+        for pages, args in (({'a': ['青木英太はまよう子'], 'b': [None]}, ()), ({'b': ['青木英太はまよう子']}, ('--reparse',))):
+            with self.subTest(args):
+                code, out = self.run_main(ingest, pages, *args)
+                self.assertEqual(code, 1)
+                self.assertIn('青木英太はまよう子', out)
+                self.assertEqual(self.names('assembly_speech', 'member_name'), [])
+                self.assertEqual(self.names('assembly_member', 'name'), [])
+
+    def stored_text(self) -> list[tuple[str, str]]:
+        return self.d1.con.execute('select speaker_label, body from assembly_speech').fetchall()
+
+    def test_reparse_rewrites_the_printed_label_and_body_of_the_same_page(self):
+        self.store('a', None)
+        self.d1.con.execute("update assembly_speech set speaker_label = '青木英太', body = '委員　　本文'")
+        self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
+        self.assertEqual(self.stored_text(), [('青木英太', '委員　　本文')])
+        self.d1.con.execute("update assembly_meeting set content_hash = 'h'")
+        self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
+        self.assertEqual(self.stored_text(), [('委員', '本文')])
+        self.d1.con.execute("update assembly_speech set body = '文本'")
+        self.assertEqual(self.run_main(ingest, {'a': [None]}, '--reparse')[0], 0)
+        self.assertEqual(self.stored_text(), [('委員', '本文')])
 
     def test_misprint_is_not_a_member(self):
         self.misprints = {'松嶋裕一郎': '松嶋祐一郎'}
@@ -139,7 +164,7 @@ class MembersCompleteTest(unittest.TestCase):
                 self.d1.con.executescript('delete from assembly_speech; delete from assembly_meeting; delete from assembly_member')
                 self.d1.fail_after = n
                 with self.assertRaises(RuntimeError):
-                    self.run_main(ingest, {'a': ['青木英太', 'はまよう子']})
+                    self.run_main(ingest, {'a': ['青木英太', 'はまよう子']}, '--add-members')
                 self.d1.fail_after = None
                 self.assertEqual(self.d1.con.execute('select * from assembly_speech where member_name not in (select name from assembly_member)').fetchall(), [])
 
