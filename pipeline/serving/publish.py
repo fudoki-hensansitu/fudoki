@@ -6,6 +6,7 @@
     ... --jurisdiction 131016 [...]        # その自治体を指定して流す
     ... --local                            # ローカルの D1 に写す
     ... --snapshot <file> [--verify-all]   # 前回の同期の写しと比べて D1 を全行は読まない（serving/sync_d1.py）
+    ... --dry-run --snapshot <file> --report <md>   # 公開中の中身（前回の同期の写し）との差を Markdown に書く（PR の check）
     ... --queria                           # build の後に Queria 用の作業用カタログへ書き出す
 
 build は自治体を組（表が約1300ずつ）に分けて順に流し、組ごとの warehouse を `.build/batches/` に置く。
@@ -231,10 +232,14 @@ def main() -> None:
                         help='D1 に書かない（build はする）。D1 を指定すれば D1 を読んで書く予定の行数を出し、指定しなければ D1 を読まない')
     parser.add_argument('--snapshot', help='前回の同期の写し（serving.sync_d1 の --snapshot）')
     parser.add_argument('--verify-all', action='store_true', help='写しがあっても D1 を全行読んで比べる')
+    parser.add_argument('--report', help='--snapshot の写しとの差を書く Markdown（serving.published_diff）')
     parser.add_argument('--queria', action='store_true', help='build の後に Queria 用の marts を作業用カタログへ書き出す')
     args = parser.parse_args()
     if not (args.database_id or args.local or args.dry_run):
         parser.error('--database-id か --local が要る（--dry-run なら省略できる）')
+
+    if args.report and not args.snapshot:
+        parser.error('--report には --snapshot が要る')
 
     if args.all:
         found = {'mode': 'full', 'jurisdictions': []}
@@ -261,6 +266,8 @@ def main() -> None:
         *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
         *scoped, *(['--dry-run'] if args.dry_run else []),
         *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
+    if args.report:
+        run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *scoped, '--snapshot', args.snapshot, '--output', args.report)
     if args.queria:
         run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *scoped)
 
