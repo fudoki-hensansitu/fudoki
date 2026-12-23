@@ -72,6 +72,7 @@ class TableSetTest(manifest_test.ManifestFixture):
         (source / 'one.parquet').write_bytes(b'broken')
         with self.assertRaisesRegex(ValueError, 'hash/size'):
             tables.place(source, self.root / 'elsewhere')
+        self.assertEqual(tables.restore_all([name]), set())
 
 
 class PlanTest(unittest.TestCase):

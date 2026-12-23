@@ -38,7 +38,8 @@ def extract(key: str, directory: Path) -> bool:
     try:
         data = r2.objects('get', key, '--bucket-name', BUCKET, '--quiet', quiet=True).stdout
     except subprocess.CalledProcessError as error:
-        if b'10007' in error.stderr or b'does not exist' in error.stderr:
+        reason = error.stderr.replace(key.encode(), b'')
+        if b'10007' in reason or b'does not exist' in reason:
             return False
         raise
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:

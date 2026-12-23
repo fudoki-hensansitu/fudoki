@@ -225,6 +225,7 @@ def read_state(snapshot: str | None) -> dict[str, dict] | None:
 
 
 def write_state(snapshot: Path, state: dict[str, dict]) -> None:
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
     snapshot.with_name(STATE).write_text(json.dumps(
         {'snapshot': manifest.sha_file(snapshot) if snapshot.is_file() else None, 'manifests': state}, ensure_ascii=False, indent=1) + '\n')
 

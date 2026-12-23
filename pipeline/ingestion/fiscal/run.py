@@ -135,6 +135,7 @@ def main() -> None:
         print(json.dumps(result))
     elif args.command == 'verify':
         output = args.output or BUILD / 'ingestion-verify'
+        missing: list[str] = []
         if args.candidate is not None:
             if args.manifest:
                 raise ValueError('Use either --candidate or --manifest')
@@ -144,7 +145,12 @@ def main() -> None:
             runs = []
             for path in args.manifest or manifest.paths():
                 document = manifest.read(path)
-                document['tables'], directory = tables.load(document, remote=args.remote)
+                try:
+                    document['tables'], directory = tables.load(document, remote=args.remote)
+                except tables.Missing as error:
+                    missing.append(str(path))
+                    print(json.dumps({'manifest': str(path), 'missing': str(error)}, ensure_ascii=False))
+                    continue
                 runs.append((path, document, verify.candidate_locator(directory)))
         summary = {}
         failed = False
@@ -165,8 +171,8 @@ def main() -> None:
                 summary[item['status']] = summary.get(item['status'], 0) + 1
                 failed |= item['status'] == verify.MISMATCH
                 failed |= item.get('coverage', {}).get('status') == verify.MISMATCH
-        print(json.dumps({'manifests': len(runs), 'tables': summary}, ensure_ascii=False))
-        raise SystemExit(1 if failed else 0)
+        print(json.dumps({'manifests': len(runs), 'missing': len(missing), 'tables': summary}, ensure_ascii=False))
+        raise SystemExit(1 if failed or missing else 0)
     else:
         print(json.dumps({'removed': cleanup(manifest.read(args.manifest))}))
 

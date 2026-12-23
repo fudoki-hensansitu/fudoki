@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 import tempfile
 
 from ingestion import archive, r2
@@ -99,6 +100,7 @@ def names(paths: list[Path]) -> dict[str, str | None]:
 def restore(name: str, *, remote: bool = False) -> bool:
     destination = SETS / name
     if (destination / INDEX).is_file():
+        check(destination)
         return True
     if not remote:
         return False
@@ -107,12 +109,16 @@ def restore(name: str, *, remote: bool = False) -> bool:
         return archive.extract(f'{PREFIX}{name}.tar', Path(directory)) and place(Path(directory), destination)
 
 
-def place(source: Path, destination: Path) -> bool:
+def check(directory: Path) -> None:
     from ingestion.fiscal.storage import verify
 
-    for table in json.loads((source / INDEX).read_text()):
+    for table in json.loads((directory / INDEX).read_text()):
         for reference in manifest.table_references(table).values():
-            verify(source / reference['object']['file'], reference['object'])
+            verify(directory / reference['object']['file'], reference['object'])
+
+
+def place(source: Path, destination: Path) -> bool:
+    check(source)
     try:
         source.rename(destination)
     except OSError:
@@ -124,8 +130,15 @@ def place(source: Path, destination: Path) -> bool:
 
 
 def restore_all(found: list[str], *, remote: bool = False) -> set[str]:
+    def usable(name: str) -> bool:
+        try:
+            return restore(name, remote=remote)
+        except (ValueError, OSError, tarfile.TarError) as error:
+            print(f'::warning title=壊れた表の組::{PREFIX}{name}.tar: {type(error).__name__}: {error}（R2 から消せば変換し直す）', flush=True)
+            return False
+
     with ThreadPoolExecutor(max_workers=16) as pool:
-        return {name for name, restored in zip(found, pool.map(lambda name: restore(name, remote=remote), found)) if restored}
+        return {name for name, restored in zip(found, pool.map(usable, found)) if restored}
 
 
 def content(name: str) -> str:
@@ -141,8 +154,11 @@ def load(document: dict, *, remote: bool = False) -> tuple[list[dict], Path]:
 
 def keep(document: dict, converted: dict) -> str:
     name = name_of(document, key(document))
-    tables = sorted(json.loads(Path(converted['candidate']).read_text())['tables'], key=lambda table: table['table_id'])
+    candidate = json.loads(Path(converted['candidate']).read_text())
+    tables = sorted(candidate.pop('tables'), key=lambda table: table['table_id'])
     manifest.validate_tables(document, tables)
+    if candidate != document:
+        raise ValueError('The manifest changed during conversion')
     destination = SETS / name
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix='.') as directory:
