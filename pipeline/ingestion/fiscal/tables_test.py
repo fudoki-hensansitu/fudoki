@@ -80,7 +80,9 @@ class TableSetTest(manifest_test.ManifestFixture):
         index = self.sets / name / tables.INDEX
         whole = json.loads(index.read_text())
         self.assertEqual(tables.restore_all({str(self.path): name}), {name})
-        for broken in ([], whole[:1], {}, [{}], ['one'], None, [{**whole[0], 'object': None}, whole[1]]):
+        uncounted = {field: value for field, value in whole[0].items() if field != 'row_count'}
+        for broken in ([], whole[:1], {}, [{}], ['one'], None, [{**whole[0], 'object': None}, whole[1]],
+                       [{**whole[0], 'metadata': None}, whole[1]], [uncounted, whole[1]]):
             with self.subTest(broken=broken):
                 index.write_text(json.dumps(broken))
                 self.assertEqual(tables.restore_all({str(self.path): name}), set())

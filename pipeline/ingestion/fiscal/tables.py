@@ -121,8 +121,10 @@ def check(document: dict, directory: Path) -> None:
         for table in tables:
             for reference in manifest.table_references(table).values():
                 verify(directory / reference['object']['file'], reference['object'])
-    except (LookupError, TypeError, AttributeError) as error:
-        raise ValueError(f'Malformed table index: {type(error).__name__}: {error}') from error
+                if type(reference['row_count']) is not int:
+                    raise ValueError('Saved table lacks its row count')
+    except Exception as error:
+        raise ValueError(f'Unusable table set: {type(error).__name__}: {str(error).partition(chr(10))[0]}') from error
 
 
 def place(document: dict, source: Path, destination: Path) -> bool:
