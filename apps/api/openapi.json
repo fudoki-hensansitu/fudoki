@@ -3641,9 +3641,13 @@
           },
           {
             "schema": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2200,
+              "description": "会計年度（西暦。R7年度 = 2025）"
             },
             "required": false,
+            "description": "会計年度（西暦。R7年度 = 2025）",
             "name": "fiscal_year",
             "in": "query"
           },
@@ -7063,9 +7067,13 @@
           },
           {
             "schema": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2200,
+              "description": "会計年度（西暦。R7年度 = 2025）"
             },
             "required": false,
+            "description": "会計年度（西暦。R7年度 = 2025）",
             "name": "fiscal_year",
             "in": "query"
           },

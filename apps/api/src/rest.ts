@@ -55,13 +55,18 @@ function pageSizeQuery(schema: z.ZodType<number>) {
   return z.coerce.number().int().min(1).default(schema.parse(undefined)).transform((v) => Math.min(v, max)).describe(schema.description!)
 }
 
+function integerQuery(schema: z.ZodNumber) {
+  const atLeast = z.coerce.number().int().min(schema.minValue!)
+  return schema.maxValue === Number.MAX_SAFE_INTEGER ? atLeast : atLeast.max(schema.maxValue!)
+}
+
 const queryOf = (shape: Record<string, z.ZodType>) =>
   z.strictObject(
     Object.fromEntries(
       Object.entries(shape).map(([key, schema]) => {
         if (key === 'page_size') return [key, pageSizeQuery(schema as z.ZodType<number>)]
         const inner = schema instanceof z.ZodOptional ? schema.unwrap() : schema
-        return [key, inner instanceof z.ZodNumber ? z.coerce.number().int().min(inner.minValue!).pipe(inner).optional().describe(schema.description!) : schema]
+        return [key, inner instanceof z.ZodNumber ? integerQuery(inner).optional().describe((schema.description ?? inner.description)!) : schema]
       })
     )
   )
