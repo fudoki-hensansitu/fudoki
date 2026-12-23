@@ -677,6 +677,16 @@
       "target": {
         "jurisdiction": "092096",
         "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（真岡市議会の「議案等の内容一覧」（https://www.city.moka.lg.jp/kakuka/gizi/gyomu/gikai/about_gikai/20378.html）と財政課の「予算書」の頁（https://www.city.moka.lg.jp/shisei/gyozaisei/zaisei_yosan_kessan/yosan/24759.html）、2026-12-14確認）。「予算書」の頁は令和8年度の1年分（一般会計・特別会計・公営企業会計の3冊）だけを載せている。「議案等の内容一覧」の令和6年第1回定例会（令和6年2月）には議案等の内容一覧（R6_2gatsu_giannaiyou2.pdf）へのリンクしかなく、令和6年度予算書の別冊へのリンクが無い。令和7・8年度の別冊の命名規則（R7-2bessatsu4-1.pdf、R8_2bessatsu3-1.pdf）から推測した URL 16通りはすべて 404。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "092096",
+        "fiscal_year": 2024,
         "document_kind": "settlement"
       },
       "status": "selected",
@@ -906,6 +916,16 @@
         ],
         "archived_at": "2026-11-12T17:43:14.224Z"
       }
+    },
+    {
+      "target": {
+        "jurisdiction": "092096",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（真岡市議会の「議案等の内容一覧」（https://www.city.moka.lg.jp/kakuka/gizi/gyomu/gikai/about_gikai/20378.html）と財政課の「予算書」の頁（https://www.city.moka.lg.jp/shisei/gyozaisei/zaisei_yosan_kessan/yosan/24759.html）、2026-12-14確認）。「予算書」の頁は令和8年度の1年分（一般会計・特別会計・公営企業会計の3冊）だけを載せている。「議案等の内容一覧」は令和5年第3回定例会からしか載せておらず、令和5年第1回定例会（令和5年2月）の節と、令和5年度予算書の別冊へのリンクが無い。",
+      "candidates": []
     },
     {
       "target": {

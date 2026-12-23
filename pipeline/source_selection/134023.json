@@ -35,25 +35,41 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（広報あおがしま press/index.html（koho2609.pdf の議決一覧まで。press/koho2610.pdf は存在せず）、2026-10-13確認。令和7年度の決算書・事項別明細書の掲載なし）。【従前の確認】令和7年度決算は令和8年9月議会第3回定例会で全会計（一般会計・国民健康保険事業特別会計事業勘定/直営診療施設勘定・介護保険事業特別会計保険事業勘定・介護サービス事業特別会計・後期高齢者医療事業特別会計・簡易水道事業会計・合併処理浄化槽事業会計）承認済み（koho2609の議決一覧）が、決算数値の公表は2026-10-07時点で未確認（10月号未発行）。今回確認した掲載先では決算書・決算明細書の掲載リンクを確認できなかった。",
-      "candidates": [
+      "status": "selected",
+      "title": "広報あおがしま 令和8年10月15日発行 第435号（令和7年度決算）",
+      "landing_url": "https://www.vill.aogashima.tokyo.jp/press/index.html",
+      "inspected_at": "2026-12-14T11:33:11.068150+00:00",
+      "files": [
         {
-          "id": "koho2609",
-          "title": "広報あおがしま 令和8年9月15日発行 第434号（令和7年度決算議会承認一覧）",
-          "landing_url": "https://www.vill.aogashima.tokyo.jp/press/index.html",
-          "inspected_at": "2026-10-07T16:25:32+00:00",
-          "files": [
+          "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf",
+          "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
             {
-              "download_url": "https://www.vill.aogashima.tokyo.jp/press/koho2609.pdf",
-              "sha256": "c517b9fa7c682fbe6f338ec2cdb5a5c3259a3136295e910320b0dcb673da00b4",
-              "format": "pdf",
-              "pdf_type": "text",
-              "scope": null
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 2,
+                  "end": 2
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/134023/2025/settlement.pdf",
+            "sha256": "14570917eff8288ce25a307a0524c630a598446e0e022e1d5a00ee757d166871",
+            "final_url": "https://www.vill.aogashima.tokyo.jp/press/koho2610.pdf"
+          }
+        ],
+        "archived_at": "2026-12-14T11:34:34.466Z"
+      }
     },
     {
       "target": {
@@ -125,7 +141,7 @@
         "document_kind": "initial"
       },
       "status": "unselected",
-      "reason": "村公式広報4月号のみが当初予算の公表。koho2504物理2頁の当初予算記事は一般会計が歳入・歳出ドーナツ図の款別内訳（歳出：総務費517,780・農林水産業費525,041・土木費321,735・衛生費263,821・教育費140,541・民生費74,842千円等、総額1,927,811千円、単位千円）と主要事業名抜粋、特別会計5会計（国民健康保険事業69,960・同診療77,184・介護保険事業20,658・介護サービス事業536・後期高齢者医療事業7,628千円）は会計別予算計、公営企業2会計（簡易水道・合併処理浄化槽）は収益的/資本的収支計のみで、目・事業明細を持たないため未選定。予算書本体・資料別冊の公表リンクはpress一覧・news・office・life・自治体別資料集・都カタログの確認済み範囲になし。",
+      "reason": "村公式広報4月号のみが当初予算の公表。koho2504物理2頁の当初予算記事は一般会計が歳入・歳出ドーナツ図の款別内訳（歳出：総務費517,780・農林水産業費525,041・土木費321,735・衛生費263,821・教育費140,541・民生費74,842千円等、総額1,927,811千円、単位千円）と主要事業名抜粋、特別会計5会計（国民健康保険事業69,960・同診療77,184・介護保険事業20,658・介護サービス事業536・後期高齢者医療事業7,628千円）は会計別予算計、公営企業2会計（簡易水道・合併処理浄化槽）は収益的/資本的収支計のみ。一般会計の歳出は「その他 19,568千円」に複数の款がまとまり、款の内訳が揃わないため未選定。予算書本体・資料別冊の公表リンクはpress一覧・news・office・life・自治体別資料集・都カタログの確認済み範囲になし。",
       "candidates": [
         {
           "id": "koho2504",

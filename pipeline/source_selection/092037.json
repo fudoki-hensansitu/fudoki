@@ -690,12 +690,310 @@
     {
       "target": {
         "jurisdiction": "092037",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（財政課の「予算書」の頁 https://www.city.tochigi.lg.jp/soshiki/14/36214.html、2026-12-14確認）。「令和5年度栃木市予算書」（702頁）は公開されているが、歳入歳出予算事項別明細書の頁（例：物理60〜65頁、140頁）と歳入の総括表の頁（物理50頁）は字の対応表（ToUnicode）が無く、款・項・目・節の名前を文字として抜き出せない（金額の数字と、表紙・給与費明細書などの一部の頁は読める）。明細書の頁を scan として範囲を確かめ、OCR で読めば選べる。",
+      "candidates": [
+        {
+          "id": "budget-book",
+          "title": "令和5年度栃木市予算書",
+          "landing_url": "https://www.city.tochigi.lg.jp/soshiki/14/36214.html",
+          "inspected_at": "2026-12-14T00:00:00+09:00",
+          "files": [
+            {
+              "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/47888.pdf",
+              "sha256": null,
+              "format": "pdf",
+              "pdf_type": "scan",
+              "scope": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "092037",
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（予算書の頁 https://www.city.tochigi.lg.jp/soshiki/14/36214.html と、財政課の決算の頁 https://www.city.tochigi.lg.jp/soshiki/14/34437.html を確認。決算の頁は決算カードと、広報とちぎに載せた『栃木市の決算』の記事（1頁。一般会計の円グラフと会計別の総額の要約）だけで、全会計の款ごとの支出済額を載せた決算書・歳入歳出決算事項別明細書・決算審査意見書は公開されていない。確認日 2026-11-15）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和7年度栃木市歳入歳出決算書",
+      "landing_url": "https://www.city.tochigi.lg.jp/soshiki/45/92975.html",
+      "inspected_at": "2026-12-14T12:10:49+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/71939.pdf",
+          "sha256": "250ab5159763d8b4c8dac3120edf1789e33838a199b3b8719ff1866bc73b48fe",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 49
+                },
+                {
+                  "start": 52,
+                  "end": 183
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 51
+                },
+                {
+                  "start": 184,
+                  "end": 357
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 360,
+                  "end": 361
+                },
+                {
+                  "start": 364,
+                  "end": 387
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 362,
+                  "end": 363
+                },
+                {
+                  "start": 388,
+                  "end": 415
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 418,
+                  "end": 419
+                },
+                {
+                  "start": 422,
+                  "end": 435
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 420,
+                  "end": 421
+                },
+                {
+                  "start": 436,
+                  "end": 445
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 448,
+                  "end": 449
+                },
+                {
+                  "start": 452,
+                  "end": 481
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 450,
+                  "end": 451
+                },
+                {
+                  "start": 482,
+                  "end": 509
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 512,
+                  "end": 513
+                },
+                {
+                  "start": 516,
+                  "end": 523
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 514,
+                  "end": 515
+                },
+                {
+                  "start": 524,
+                  "end": 527
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 530,
+                  "end": 531
+                },
+                {
+                  "start": 534,
+                  "end": 545
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 532,
+                  "end": 533
+                },
+                {
+                  "start": 546,
+                  "end": 551
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 554,
+                  "end": 555
+                },
+                {
+                  "start": 558,
+                  "end": 569
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 556,
+                  "end": 557
+                },
+                {
+                  "start": 570,
+                  "end": 573
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72053.pdf",
+          "sha256": "b50caefbdbf1eae22acce805566eb7e5f72c893aaabaff47b5d3207b936ea75f",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 11
+                },
+                {
+                  "start": 34,
+                  "end": 37
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72055.pdf",
+          "sha256": "2894fef0493994992dbd20a12cc8f65cd8a1f5956a6d86ba72ee9a459d064ec8",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 7
+                },
+                {
+                  "start": 32,
+                  "end": 35
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092037/2025/settlement-1.pdf",
+            "sha256": "250ab5159763d8b4c8dac3120edf1789e33838a199b3b8719ff1866bc73b48fe",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/71939.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2025/settlement-3.pdf",
+            "sha256": "b50caefbdbf1eae22acce805566eb7e5f72c893aaabaff47b5d3207b936ea75f",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72053.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2025/settlement-2.pdf",
+            "sha256": "2894fef0493994992dbd20a12cc8f65cd8a1f5956a6d86ba72ee9a459d064ec8",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72055.pdf"
+          }
+        ],
+        "archived_at": "2026-12-14T12:11:32.046Z"
+      }
     },
     {
       "target": {
@@ -703,9 +1001,225 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（予算書の頁 https://www.city.tochigi.lg.jp/soshiki/14/36214.html と、財政課の決算の頁 https://www.city.tochigi.lg.jp/soshiki/14/34437.html を確認。決算の頁は決算カードと、広報とちぎに載せた『栃木市の決算』の記事（1頁。一般会計の円グラフと会計別の総額の要約）だけで、全会計の款ごとの支出済額を載せた決算書・歳入歳出決算事項別明細書・決算審査意見書は公開されていない。確認日 2026-11-15）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和6年度栃木市一般会計及び特別会計決算並びに基金運用状況審査意見書",
+      "landing_url": "https://www.city.tochigi.lg.jp/soshiki/59/593.html",
+      "inspected_at": "2026-12-14T12:10:49+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/64696.pdf",
+          "sha256": "ec420be07e210e24ec98dfbc500f7f051eb9001751c64d00435ff134fb056b22",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65061.pdf",
+          "sha256": "b83b857cb2e781cdeefbc59a52f0209233b56baf15b276b9072d1531226b0c30",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 11
+                },
+                {
+                  "start": 34,
+                  "end": 37
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65063.pdf",
+          "sha256": "18187cf01528fd759c7abd5c84dd4ad61269e02a3fe805c5271577f3b8f5628a",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 7
+                },
+                {
+                  "start": 32,
+                  "end": 35
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092037/2024/settlement-3.pdf",
+            "sha256": "ec420be07e210e24ec98dfbc500f7f051eb9001751c64d00435ff134fb056b22",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/64696.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2024/settlement-2.pdf",
+            "sha256": "b83b857cb2e781cdeefbc59a52f0209233b56baf15b276b9072d1531226b0c30",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65061.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2024/settlement-1.pdf",
+            "sha256": "18187cf01528fd759c7abd5c84dd4ad61269e02a3fe805c5271577f3b8f5628a",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65063.pdf"
+          }
+        ],
+        "archived_at": "2026-12-14T12:11:46.457Z"
+      }
     },
     {
       "target": {
@@ -713,9 +1227,225 @@
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（予算書の頁 https://www.city.tochigi.lg.jp/soshiki/14/36214.html と、財政課の決算の頁 https://www.city.tochigi.lg.jp/soshiki/14/34437.html を確認。決算の頁は決算カードと、広報とちぎに載せた『栃木市の決算』の記事（1頁。一般会計の円グラフと会計別の総額の要約）だけで、全会計の款ごとの支出済額を載せた決算書・歳入歳出決算事項別明細書・決算審査意見書は公開されていない。確認日 2026-11-15）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和5年度栃木市一般会計及び特別会計決算並びに基金運用状況審査意見書",
+      "landing_url": "https://www.city.tochigi.lg.jp/soshiki/59/593.html",
+      "inspected_at": "2026-12-14T12:10:49+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/56914.pdf",
+          "sha256": "4ec7696e43a9fd3829e0a5a9d0152fe3aaac86300bf061398c35018b9e62ba48",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（保険事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計（介護サービス事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "栃木インター西産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "平川産業団地特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58156.pdf",
+          "sha256": "6776bcf8c203d40029f7f012d6f827ce4b0f90c2566c6a4dc9b002b3bfaab1e1",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 11
+                },
+                {
+                  "start": 38,
+                  "end": 41
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58162.pdf",
+          "sha256": "b35c564ea771a88e477236730fc34bfd451ebeb618789d7aa04fbaf1508ab851",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 7
+                },
+                {
+                  "start": 34,
+                  "end": 37
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/092037/2023/settlement-1.pdf",
+            "sha256": "4ec7696e43a9fd3829e0a5a9d0152fe3aaac86300bf061398c35018b9e62ba48",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/56914.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2023/settlement-2.pdf",
+            "sha256": "6776bcf8c203d40029f7f012d6f827ce4b0f90c2566c6a4dc9b002b3bfaab1e1",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58156.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/092037/2023/settlement-3.pdf",
+            "sha256": "b35c564ea771a88e477236730fc34bfd451ebeb618789d7aa04fbaf1508ab851",
+            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58162.pdf"
+          }
+        ],
+        "archived_at": "2026-12-14T12:12:01.109Z"
+      }
     }
   ],
   "unresolved_candidates": [],
