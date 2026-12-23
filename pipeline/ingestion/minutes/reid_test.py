@@ -67,11 +67,13 @@ class ReidTest(unittest.TestCase):
 
     def test_two_meetings_with_one_id_write_nothing(self):
         self.store(VOICES, '3055', STORED_TITLE)
-        ledger.write(VOICES, {i: ledger.Row(i, 'https://example.jp', 'a' * 16) for i in ('3054', '3055')})
         before = self.ids('assembly_meeting')
-        with self.assertRaises(SystemExit):
-            self.run_main()
-        self.assertEqual(self.ids('assembly_meeting'), before)
+        for recorded in (['3054', '3055'], ['3054']):
+            with self.subTest(recorded):
+                ledger.write(VOICES, {i: ledger.Row(i, 'https://example.jp', 'a' * 16) for i in recorded})
+                with self.assertRaises(SystemExit):
+                    self.run_main()
+                self.assertEqual(self.ids('assembly_meeting'), before)
 
 
 if __name__ == '__main__':

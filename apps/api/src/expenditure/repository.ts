@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { DocumentKind, exclusiveUnion, FiscalOrigin, FiscalYear, IntLiteral, Location, nameOf, nameOrNull, ResourceName, SetsuName, Yen } from '../shared/domain'
 import { DetailBreakdown, InterfundTransfer } from './domain'
-import { described, type ColumnSpec, type FiscalTable } from '../shared/repository/columns'
+import { described, type ColumnSpec } from '../shared/repository/columns'
 import { lineTree, type LocatedRow, type RootRow, type Tree } from '../shared/repository/tree'
 
 export const ExpenditureName = ResourceName('expenditure', '歳出の name。自治体は jurisdictions/ の後ろ')
@@ -145,7 +145,7 @@ const SETSU: ColumnSpec = {
   values: [...SetsuName.options],
 }
 
-const LINES = lineTree('expenditure', {
+export const EXPENDITURE: Tree = lineTree('expenditure', {
   what: '歳出',
   location: `(SELECT *, "kind" AS "format" FROM expenditure_location)`,
   subjects: { columns: ['is_interfund_transfer', 'interfund_transfer_to'], specs: { is_leaf: SUBJECT_LEAF } },
@@ -159,11 +159,5 @@ const LINES = lineTree('expenditure', {
     specs: { is_subject_remainder: SUBJECT_REMAINDER, setsu: SETSU },
   },
   detailOrder: ['subject_id', 'breakdown', 'depth'],
+  detailsInOrder: true,
 })
-
-const LARGEST_DETAILS: FiscalTable = {
-  ...LINES.details,
-  table: `(SELECT x."detail_id", x."amount_yen", e."fiscal_year", e."document_kind" FROM expenditure_detail x CROSS JOIN expenditure e ON e."expenditure_id" = x."expenditure_id")`,
-}
-
-export const EXPENDITURE: Tree = { ...LINES, largestDetails: LARGEST_DETAILS }

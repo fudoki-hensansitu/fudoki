@@ -119,9 +119,10 @@ def show_roles(parsed: list[Parsed]) -> None:
         print(f'  {role}  {n} 件  例: {example[role]}')
 
 
-def moved_urls(source, state: State, listed: list[str]) -> dict[str, str]:
+def moved_urls(source, state: State, rows: dict[str, ledger.Row], listed: list[str]) -> dict[str, str]:
     urls = {i: source.url(i) for i in listed if i in state.meetings}
-    return {i: url for i, url in urls.items() if ledger.row_url(url) != ledger.row_url(state.meetings[i].source_url)}
+    return {i: url for i, url in urls.items()
+            if {ledger.row_url(state.meetings[i].source_url), *([rows[i].url] if i in rows else [])} != {ledger.row_url(url)}}
 
 
 def redated(state: State, parsed: list[Parsed]) -> list[str]:
@@ -218,7 +219,7 @@ def main() -> int:
                          '新しい会議は --refetch を外して流す（minutes_selection の since がその会議の年を含むこと）')
     added = [i for i in listed if i not in state.meetings]
     refetch = list(args.refetch)
-    moved = moved_urls(source, state, listed)
+    moved = moved_urls(source, state, {} if args.local else rows, listed)
     unlisted = sorted(i for i in state.meetings if i not in listed)
     print(f'{target_name}: 入れ済み {len(state.meetings)} 会議。サイトの一覧 {len(listed)} 会議のうち、'
           f'新しい会議 {len(added)}、取り直し {len(refetch)}、出典の URL が変わった会議 {len(moved)}。'

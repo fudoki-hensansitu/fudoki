@@ -43,7 +43,11 @@ def new_ids(meetings: list[tuple[str, str, str]], ledgers: dict[str, dict[str, l
             raise SystemExit(f'{code}: 台帳に無い会議が {len(unknown)} ある: {", ".join(unknown[:20])}')
         if len(renamed[code]) != len(rows):
             raise SystemExit(f'{code}: 2つの会議が同じ ID になる')
-        ids |= {f'{code}:{old}': meeting_id(code, new) for old, new in local_ids.items()}
+        stored = {i for i, c, _ in meetings if c == code}
+        targets = {f'{code}:{old}': meeting_id(code, new) for old, new in local_ids.items()}
+        if len(set(targets.values()) - stored) != len(targets):
+            raise SystemExit(f'{code}: 2つの会議が同じ ID になる')
+        ids |= targets
     return ids, renamed
 
 
@@ -51,8 +55,13 @@ def rename_cache(directory: Path) -> int:
     files = sorted((f for f in directory.glob('*.html') if f.stem.isdecimal()), key=lambda f: f.stat().st_mtime)
     for file in files:
         title = page_title(file.read_text(encoding='utf-8'))
-        if title:
-            file.replace(directory / f'{local_id_of(title)}.html')
+        if not title:
+            continue
+        target = directory / f'{local_id_of(title)}.html'
+        if target.exists() and target.stat().st_mtime > file.stat().st_mtime:
+            file.unlink()
+        else:
+            file.replace(target)
     return len(files)
 
 

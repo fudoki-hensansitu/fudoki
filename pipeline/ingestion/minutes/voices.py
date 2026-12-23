@@ -19,7 +19,7 @@ GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
 
 
 def local_id_of(title: str) -> str:
-    return re.sub(r'[\s-]', '', unicodedata.normalize('NFKC', title))
+    return re.sub(r'[\s/\\-]', '', unicodedata.normalize('NFKC', title))
 
 
 def page_title(page: str) -> str | None:
