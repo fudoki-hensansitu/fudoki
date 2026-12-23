@@ -688,8 +688,8 @@ describe('行と出典は1つの往復で読む', () => {
     return { prepared: prepared.filter((sql) => sql.includes('expenditure')).length, batches }
   }
 
-  test('search と get_expenditure は D1 の batch を1回だけ使い、get_expenditure_subject・detail は行と印字の位置を1文で読み、子の一覧は親の有無と頁を1回の batch で読む', async () => {
-    expect(await reads(SEARCH, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(valid) })).toEqual({ prepared: 2, batches: [2] })
+  test('search は行・印字の位置・出典を1文で読み、get_expenditure は D1 の batch を1回だけ使い、get_expenditure_subject・detail は行と印字の位置を1文で読み、子の一覧は親の有無と頁を1回の batch で読む', async () => {
+    expect(await reads(SEARCH, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(valid) })).toEqual({ prepared: 1, batches: [] })
     expect(await reads(EXPENDITURE(E))).toEqual({ prepared: 2, batches: [2] })
     expect(await reads(SUBJECT(K1))).toEqual({ prepared: 1, batches: [] })
     expect(await reads(DETAIL(S1))).toEqual({ prepared: 1, batches: [] })

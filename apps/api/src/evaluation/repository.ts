@@ -15,7 +15,7 @@ const PAGE_TEXT_TABLE = 'source_page_text'
 
 export type SheetCountResult = { counts: { outlook: z.infer<typeof Outlook>; size: number }[] }
 
-export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, selectList: selectListOf(EVALUATION_ORIGIN_TABLE) }
+export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, columns: ['origin_id', 'title', 'url', 'landing_url', 'sha256'] }
 export const S = EVALUATION_SHEET_TABLE
 const rows = (table: string, results: Record<string, unknown>[]) => results.map((r) => toRow(columnsOf(table), r))
 const L = EVALUATION_SHEET_PROJECT_TABLE

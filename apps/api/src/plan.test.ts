@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { EXPENDITURE } from './expenditure/repository'
-import { PROJECT_YEAR_SEARCH } from './project/query'
+import { PROJECT_YEAR_SEARCH, projectYearSearchOf } from './project/query'
 import { buildWhere } from './shared/repository/search'
 import { testDb } from './testing'
 
@@ -52,11 +52,18 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH p USING INDEX project_jurisdiction_code_parent_project_id \(jurisdiction_code=\? AND parent_project_id=\?\)/)
   })
 
-  test('自治体で絞らない親の is_null は、親の索引で引く（project を全部なめない）', () => {
-    const t = PROJECT_YEAR_SEARCH
-    const w = buildWhere(t, undefined, { min: 2025, max: 2025 }, { parent_project_id: { is_null: true } })
-    const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT ${t.selectList} FROM ${t.table} WHERE ${w.sql} LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
-    expect(rows.map((r) => r.detail).join('\n')).toMatch(/SEARCH p USING INDEX project_parent_project_id/)
+  test('全国の事業の検索は、年度・資料区分で根を引いてから、その事業の行と年度を引く（project を全部なめない）', () => {
+    const t = projectYearSearchOf({ fiscal_year: { min: 2021, max: 2025 }, page_size: 1 }, ['-', '-'])
+    const w = buildWhere(t, undefined, { min: 2021, max: 2025 }, { display_name: { contains: '防災' } })
+    const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "project_year_id" FROM ${t.table} WHERE ${w.sql} ORDER BY "budget_yen" DESC LIMIT ?`).all(...([...w.params, 11] as never[])) as { detail: string }[]
+    const p = rows.map((r) => r.detail)
+    for (const kind of ['initial', 'settlement'])
+      expect(p.join('\n')).toMatch(
+        new RegExp(
+          `SEARCH e USING INDEX expenditure_fiscal_year_document_kind_jurisdiction_code \\(fiscal_year=\\? AND document_kind=\\?\\)\nSEARCH x USING INDEX expenditure_detail_expenditure_id_breakdown \\(expenditure_id=\\? AND breakdown=\\?\\)\nSEARCH y USING INDEX project_year_${kind}_expenditure_detail_id`
+        )
+      )
+    expect(p.some((d) => /^(SCAN|SEARCH) (p|s) /.test(d))).toBe(false)
   })
 
   test('自治体のページの収録範囲は jurisdiction_code の index で引く', () => {

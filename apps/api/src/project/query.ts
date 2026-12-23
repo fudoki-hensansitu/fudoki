@@ -1,7 +1,7 @@
-import { ApiError } from '../shared/domain'
+import { ANY_ID, ApiError } from '../shared/domain'
 import { columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
-import { searchRows, type SearchQuery } from '../shared/repository/search'
+import { searchKeys, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
 import { decodeToken, nextToken } from '../shared/repository/paging'
@@ -98,6 +98,40 @@ const projectYearSearch = (join: ProjectYearJoin): FiscalTable => {
 export const PROJECT_YEAR_SEARCH = projectYearSearch('project-first')
 export const PROJECT_YEAR_SEARCH_BY_YEAR_KEY = projectYearSearch('year-first')
 export const PROJECT_YEAR_KEY_COLUMNS = ['project_year_id', 'initial_expenditure_detail_id', 'settlement_expenditure_detail_id'] as const
+const PROJECT_KEY_COLUMNS = ['jurisdiction_code', 'project_id', 'parent_project_id'] as const
+
+const projectYearsOfLines = (kind: 'initial' | 'settlement') => {
+  const initial = kind === 'initial'
+  const path = pathExprs('k', 'kp', 'kg')
+  const settled = (column: string) => `${initial ? 's' : 'x'}."${column}"`
+  const budgeted = (column: string) => (initial ? `x."${column}"` : 'NULL')
+  return `SELECT y."project_year_id", y."project_id", e."jurisdiction_code", e."fiscal_year", x."name" AS "display_name", e."account_name",
+  ${PATH_FIELDS.map((f) => `${path[f]} AS "${f}"`).join(', ')},
+  y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
+  ${budgeted('subject_id')} AS "initial_expenditure_subject_id", ${settled('subject_id')} AS "settlement_expenditure_subject_id",
+  ${budgeted('expenditure_id')} AS "initial_expenditure_id", ${settled('expenditure_id')} AS "settlement_expenditure_id",
+  ${budgeted('amount_yen')} AS "budget_yen", ${settled('amount_yen')} AS "settled_yen",
+  ${PROJECT_FILTER_COLUMNS.map((n) => `p."${n}"`).join(', ')}
+FROM expenditure e
+CROSS JOIN expenditure_detail x ON x."expenditure_id" = e."expenditure_id" AND x."breakdown" = 'project'
+CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."${kind}_expenditure_detail_id" = x."detail_id"${initial ? '' : ' AND y."initial_expenditure_detail_id" IS NULL'}
+${initial ? 'LEFT JOIN expenditure_detail s ON s."detail_id" = y."settlement_expenditure_detail_id"' : ''}
+LEFT JOIN ${PROJECT_TABLE} p ON p."project_id" = y."project_id"
+LEFT JOIN expenditure_subject k ON k."subject_id" = x."subject_id"
+LEFT JOIN expenditure_subject kp ON kp."subject_id" = k."parent_subject_id"
+LEFT JOIN expenditure_subject kg ON kg."subject_id" = kp."parent_subject_id"
+WHERE e."document_kind" = '${kind}'`
+}
+
+export const PROJECT_YEAR_SEARCH_BY_LINE: FiscalTable = { ...PROJECT_YEAR_SEARCH, table: `(${projectYearsOfLines('initial')} UNION ALL ${projectYearsOfLines('settlement')})` }
+
+export function projectYearSearchOf(input: SearchQuery, parent: readonly [string, string]): FiscalTable {
+  const where = input.where as Record<string, { eq?: unknown } | undefined> | undefined
+  const narrowed = (columns: readonly string[]) => columns.some((c) => where?.[c]?.eq !== undefined)
+  if (narrowed(PROJECT_YEAR_KEY_COLUMNS)) return PROJECT_YEAR_SEARCH_BY_YEAR_KEY
+  if (parent.some((id) => id !== ANY_ID) || narrowed(PROJECT_KEY_COLUMNS)) return PROJECT_YEAR_SEARCH
+  return PROJECT_YEAR_SEARCH_BY_LINE
+}
 
 const latestOf = (field: 'name' | 'account_name') => {
   const { i, s } = lines()
@@ -116,10 +150,8 @@ export const PROJECT_SELECT_LIST = selectList(PROJECT_COLUMNS)
 const Y = PROJECT_YEAR_TABLE
 
 async function searchYears(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
-  const byYearKey = PROJECT_YEAR_KEY_COLUMNS.some((c) => (input.where as Record<string, { eq?: unknown } | undefined> | undefined)?.[c]?.eq !== undefined)
   const extra = parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]])
-  const { rows: keys, next_page_token } = await searchRows(byYearKey ? PROJECT_YEAR_SEARCH_BY_YEAR_KEY : PROJECT_YEAR_SEARCH, null, ctx, input, { keysOnly: true, extra })
-  const yearIds = keys.map((k) => k.project_year_id as string)
+  const { keys: yearIds, next_page_token } = await searchKeys(projectYearSearchOf(input, parent), ctx, input, extra)
   const { db } = ctx
   const yearRows = yearIds.length
     ? (await db.prepare(`SELECT ${Y.selectList} FROM ${PROJECT_YEAR_BY_ID} WHERE "project_year_id" IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(yearIds)).all()).results

@@ -1,8 +1,8 @@
 import type { z } from 'zod'
 import type { EvaluationOrigin } from './domain'
-import { selectList, type FiscalTable } from '../shared/repository/columns'
+import { selectList, toRow, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
-import { buildWhere, searchRows, withExtra, type SearchQuery } from '../shared/repository/search'
+import { buildWhere, searchPage, withExtra, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
 import { outlookOf } from './domain'
 import { jurisdictionParentOrAny } from '../jurisdiction/repository'
@@ -42,9 +42,9 @@ export async function countSheets(ctx: Ctx, input: SheetCount, parent: Parent): 
 }
 
 export async function searchSheetResources(ctx: Ctx, input: SearchQuery, parent: Parent) {
-  const { rows: found, next_page_token, origins } = await searchRows(EVALUATION_SHEET_SEARCH, ORIGIN, ctx, input, { extra: sheetParent(parent) })
-  const raw = found.map((r) => Object.fromEntries(S.columns.map((c) => [c.name, r[apiName(c.name)] ?? null])))
-  return { sheets: await sheetsOf(ctx, raw, subjectExpenditures(ctx)), next_page_token, origins: (origins as Record<string, unknown>[]).map(({ origin_id, title, url, landing_url, sha256 }) => ({ origin_id, title, url, landing_url, sha256 }) as z.infer<typeof EvaluationOrigin>) }
+  const { rows: found, next_page_token, origins } = await searchPage(EVALUATION_SHEET_SEARCH, ORIGIN, ctx, input, { extra: sheetParent(parent) })
+  const raw = found.map((r) => toRow(S.columns, Object.fromEntries(S.columns.map((c) => [c.name, r[apiName(c.name)]]))))
+  return { sheets: await sheetsOf(ctx, raw, subjectExpenditures(ctx)), next_page_token, origins: origins as unknown as z.infer<typeof EvaluationOrigin>[] }
 }
 
 export const listEvaluations = (ctx: Ctx, input: { jurisdiction_code: string; page_size: number; page_token?: string }) => listEvaluationRoots(ctx, input, jurisdictionParentOrAny(ctx, input.jurisdiction_code))
