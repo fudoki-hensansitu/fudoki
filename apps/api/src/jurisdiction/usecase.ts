@@ -23,20 +23,26 @@ const filters = {
     .regex(/^[0-9]{5,6}$/, 'code は5桁か6桁の数字です')
     .optional()
     .describe('Japanese local government code: six digits including the check digit, or five digits without it.'),
+  slug: z
+    .string()
+    .max(MAX_NAME)
+    .regex(/^[a-z]+(-[a-z]+)*$/, 'slug は小文字のローマ字です（例: nakano）')
+    .optional()
+    .describe('Romanized municipality name (e.g. "nakano" for 中野区), exact match. Municipalities in different prefectures can share a slug, and a prefecture can share one with a municipality; distinguish them using prefecture_slug and name.'),
   prefecture_code: z
     .string()
     .regex(/^[0-9]{2}$/, 'prefecture_code は2桁の数字です')
     .optional()
     .describe('Two-digit prefecture code (e.g. "13" for Tokyo). Returns the prefecture itself and its municipalities.'),
-  page_token: pageTokenOf('display_name, code and prefecture_code'),
+  page_token: pageTokenOf('display_name, code, slug and prefecture_code'),
 }
 
 export const ListInputSchema = z.strictObject({ ...filters, page_size: pageSize(MAX_JURISDICTION_PAGE_SIZE, DEFAULT_JURISDICTION_PAGE_SIZE, 'municipalities') })
 
 const listDescription =
-  'List municipalities with their resource name (jurisdictions/{jurisdiction_code}, six digits), display name and prefecture. Use it to resolve a municipality name or a five-digit code to the jurisdiction name that every other tool takes as parent (e.g. parent "jurisdictions/132039" for list_expenditures). ' +
+  'List municipalities with their resource name (jurisdictions/{jurisdiction_code}, six digits), display name, slug and prefecture. Use it to resolve a municipality name or a five-digit code to the jurisdiction name that every other tool takes as parent (e.g. parent "jurisdictions/132039" for list_expenditures). ' +
   'It does not say what Fudoki covers: use list_expenditures for the covered fiscal years, document kinds and accounts of expenditure, and list_evaluations for project evaluation years. ' +
-  'Filter by partial municipality name (display_name), a five- or six-digit code, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.'
+  'Filter by partial municipality name (display_name), a five- or six-digit code, a slug, or a prefecture code; all filters are combined with AND. Results are ordered by jurisdiction code; with a name filter, names starting with it come first. Pages default to 20 municipalities (maximum 100); follow next_page_token for more.'
 
 export const jurisdictionTools = {
   list: {

@@ -96,11 +96,11 @@ export function insertOrigin(sqlite: Database, row: Record<string, string | numb
     .run(...(full.map(([, v]) => v) as never[]))
 }
 
-export function insertJurisdiction(sqlite: Database, row: { jurisdiction_code: string; name: string; prefecture_name?: string; official_url?: string }) {
+export function insertJurisdiction(sqlite: Database, row: { jurisdiction_code: string; name: string; prefecture_name?: string; official_url?: string; slug?: string; prefecture_slug?: string }) {
   const prefecture_code = row.jurisdiction_code.slice(0, 2)
   sqlite
-    .query('INSERT INTO jurisdiction (jurisdiction_code, name, prefecture_code, prefecture_name, ocd_id, official_url) VALUES (?, ?, ?, ?, ?, ?)')
-    .run(row.jurisdiction_code, row.name, prefecture_code, row.prefecture_name ?? '東京都', `ocd-division/country:jp/prefecture:${prefecture_code}/city:${row.jurisdiction_code}`, row.official_url ?? null)
+    .query('INSERT INTO jurisdiction (jurisdiction_code, name, prefecture_code, prefecture_name, ocd_id, official_url, slug, prefecture_slug) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(row.jurisdiction_code, row.name, prefecture_code, row.prefecture_name ?? '東京都', `ocd-division/country:jp/prefecture:${prefecture_code}/city:${row.jurisdiction_code}`, row.official_url ?? null, row.slug ?? 'x', row.prefecture_slug ?? 'tokyo')
 }
 
 export function insertCoverage(

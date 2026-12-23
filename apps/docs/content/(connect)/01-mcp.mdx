@@ -22,7 +22,7 @@ sidebar:
 
 | tool | 使いどころ |
 | --- | --- |
-| `list_jurisdictions`・`get_jurisdiction` | 自治体の `name`（`jurisdictions/{6桁のコード}`）・名前・都道府県を返す（一覧と、`name` で1つ） |
+| `list_jurisdictions`・`get_jurisdiction` | 自治体の `name`（`jurisdictions/{6桁のコード}`）・名前・slug（ローマ字）・都道府県を返す（一覧と、`name` で1つ） |
 | `list_expenditures`・`get_expenditure` | 収録している歳出（自治体・年度・資料区分・会計ごとに1つ）と、その総額・出典を返す。`list_expenditures` の `-` はすべての自治体 |
 | `list_expenditure_subjects`・`get_expenditure_subject` | 1つの歳出の科目（款・項・目）を印字の順に返す。段（`level`）や親の科目（`parent_subject`）で絞る |
 | `list_expenditure_details`・`get_expenditure_detail` | 1つの歳出の内訳（事業・節）を、科目（`subject`）・分け方・段の順に返す |

@@ -15,9 +15,11 @@ export const JurisdictionRow = z
   .strictObject({
     name: JurisdictionName,
     display_name: described('jurisdiction', { name: z.string() }).name,
+    ...described('jurisdiction', { slug: z.string() }),
     ...described('jurisdiction', {
       prefecture_code: z.string(),
       prefecture_name: z.string(),
+      prefecture_slug: z.string(),
       ocd_id: z.string(),
       official_url: z.string().nullable(),
     }),
@@ -33,6 +35,7 @@ const toJurisdiction = (raw: Record<string, unknown>): JurisdictionRow => {
 export interface ListInput {
   display_name?: string
   code?: string
+  slug?: string
   prefecture_code?: string
   page_size?: number
   page_token?: string
@@ -42,6 +45,7 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
   const { db } = ctx
   const name = input.display_name?.normalize('NFKC').trim() || undefined
   const code = input.code
+  const slug = input.slug
   const prefecture = input.prefecture_code
   const limit = input.page_size ?? DEFAULT_JURISDICTION_PAGE_SIZE
   const conds: string[] = []
@@ -55,6 +59,10 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
     conds.push(isCodeWithoutCheckDigit ? 'substr("jurisdiction_code", 1, 5) = ?' : '"jurisdiction_code" = ?')
     params.push(code)
   }
+  if (slug !== undefined) {
+    conds.push('"slug" = ?')
+    params.push(slug)
+  }
   if (prefecture !== undefined) {
     conds.push('"prefecture_code" = ?')
     params.push(prefecture)
@@ -62,7 +70,7 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
   const where = conds.length > 0 ? conds.join(' AND ') : '1 = 1'
   const order = name !== undefined ? 'instr("name", ?) <> 1, "jurisdiction_code"' : '"jurisdiction_code"'
   const orderParams = name !== undefined ? [name] : []
-  const fp = ['jurisdictions', name ?? null, code ?? null, prefecture ?? null]
+  const fp = ['jurisdictions', name ?? null, code ?? null, slug ?? null, prefecture ?? null]
   const offset = await decodeToken(input.page_token, fp)
   const { results } = await db
     .prepare(`SELECT ${JURISDICTION_SELECT_LIST} FROM ${JURISDICTION_TABLE} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)

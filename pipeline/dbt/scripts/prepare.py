@@ -25,6 +25,7 @@ import fiscal_inputs
 DBT = Path(__file__).resolve().parents[1]
 PIPELINE = DBT.parent
 JURISDICTIONS = PIPELINE.parent / 'packages/jurisdictions/jurisdictions.json'
+PREFECTURES = PIPELINE.parent / 'packages/jurisdictions/prefectures.json'
 SELECTIONS = PIPELINE / 'source_selection'
 
 
@@ -160,15 +161,17 @@ def original_for(document: dict, table: dict) -> dict:
     return inputs[0]
 
 
-def load_jurisdictions(path: Path, selections: Path = SELECTIONS) -> list[tuple[str, str, str, str | None]]:
+def load_jurisdictions(path: Path, selections: Path = SELECTIONS) -> list[tuple[str, str, str, str | None, str, str]]:
     registry = json.loads(path.read_text(encoding='utf-8'))['jurisdictions']
     changed = [code for code, entry in registry.items() if unicodedata.normalize('NFKC', entry['name']) != entry['name']]
     if changed:
         raise ValueError(f'Jurisdiction names must be NFKC-normalized: {sorted(changed)}')
+    prefectures = json.loads(PREFECTURES.read_text(encoding='utf-8'))['slugs']
+
     def official_url(code: str) -> str | None:
         selection = selections / f'{code}.json'
         return json.loads(selection.read_text(encoding='utf-8')).get('official_url') if selection.is_file() else None
-    return [(code, entry['name'], entry['ocdId'], official_url(code)) for code, entry in sorted(registry.items())]
+    return [(code, entry['name'], entry['ocdId'], official_url(code), entry['slug'], prefectures[code[:2]]) for code, entry in sorted(registry.items())]
 
 
 def only_jurisdictions(declarations: list[dict], jurisdictions: set[str]) -> list[dict]:
@@ -282,8 +285,9 @@ def prepare(warehouse: Path, candidate: Path | None = None, *, remote: bool = Fa
         con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, format varchar, sha256 varchar)')
         con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?)', list(origins.values()))
         registry = load_jurisdictions(JURISDICTIONS)
-        con.execute('create or replace table ingestion.jurisdiction (jurisdiction_code varchar, name varchar, ocd_id varchar, official_url varchar)')
-        con.executemany('insert into ingestion.jurisdiction values (?,?,?,?)', registry)
+        con.execute('create or replace table ingestion.jurisdiction (jurisdiction_code varchar, name varchar, ocd_id varchar, official_url varchar, '
+                    'slug varchar, prefecture_slug varchar)')
+        con.executemany('insert into ingestion.jurisdiction values (?,?,?,?,?,?)', registry)
         project_tables = project.load(remote=remote, jurisdictions=jurisdictions or None)
         project.write(con, project_tables)
         used = {root / 'manifest.json' for document in documents.values()

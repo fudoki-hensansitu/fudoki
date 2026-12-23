@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Title, titleVariants } from '@/components/ui/title'
 import { cn } from '@/lib/utils'
 import { XIcon } from '@phosphor-icons/react'
-import { setsuLabelOf } from '../setsu-groups'
 import type { Moku } from '../types'
 import { Amt } from './amount'
 
@@ -14,11 +13,10 @@ const LIMIT = 12
 
 const pathOf = (m: Moku) => (m.path ?? []).filter((x): x is string => !!x).join('・')
 
-function setsuItemRows(moku: Moku[], setsuId: string): Row[] {
-  const label = setsuLabelOf(setsuId)
+function setsuItemRows(moku: Moku[], legalSetsu: string): Row[] {
   const rows: Row[] = []
   for (const m of moku) {
-    const yen = m.setsu.filter((s) => s.setsuId && setsuLabelOf(s.setsuId) === label).reduce((a, s) => a + s.yen, 0)
+    const yen = m.setsu.filter((s) => s.legalSetsu === legalSetsu).reduce((a, s) => a + s.yen, 0)
     if (yen > 0) rows.push({ key: m.id, name: m.name, sub: pathOf(m), yen })
   }
   return rows.sort((a, b) => b.yen - a.yen)
@@ -54,29 +52,29 @@ function Rows({ title, rows, total }: { title: string; rows: Row[]; total: numbe
   )
 }
 
-export function MoneyDetail({ setsuId, onClose, wide, moku }: { setsuId: string | undefined; onClose: () => void; wide: boolean; moku: Moku[] }) {
-  const [last, setLast] = React.useState(setsuId)
+export function MoneyDetail({ legalSetsu, onClose, wide, moku }: { legalSetsu: string | undefined; onClose: () => void; wide: boolean; moku: Moku[] }) {
+  const [last, setLast] = React.useState(legalSetsu)
   React.useEffect(() => {
-    if (setsuId) setLast(setsuId)
-  }, [setsuId])
-  const id = setsuId ?? last
-  const rows = React.useMemo(() => (id ? setsuItemRows(moku, id) : []), [id, moku])
+    if (legalSetsu) setLast(legalSetsu)
+  }, [legalSetsu])
+  const shown = legalSetsu ?? last
+  const rows = React.useMemo(() => (shown ? setsuItemRows(moku, shown) : []), [shown, moku])
   const total = rows.reduce((a, r) => a + r.yen, 0)
 
   return (
-    <Drawer open={!!setsuId} onOpenChange={(o) => { if (!o) onClose() }} swipeDirection={wide ? 'right' : 'down'}>
+    <Drawer open={!!legalSetsu} onOpenChange={(o) => { if (!o) onClose() }} swipeDirection={wide ? 'right' : 'down'}>
       <DrawerContent className="data-[swipe-axis=x]:sm:[--drawer-content-width:28rem]">
         <DrawerHeader className="flex flex-row items-start justify-between gap-3 border-b border-border px-5 pt-5 pb-4 text-left! md:text-left">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-            <DrawerTitle className={titleVariants({ size: 'h3' })}>{id ? (setsuLabelOf(id) ?? '節') : null}</DrawerTitle>
-            {id ? <Amt yen={total} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} /> : null}
+            <DrawerTitle className={titleVariants({ size: 'h3' })}>{shown}</DrawerTitle>
+            {shown ? <Amt yen={total} className={cn(titleVariants({ size: 'h3' }), 'text-primary')} /> : null}
           </div>
           <Button variant="ghost" size="icon" aria-label="閉じる" onClick={onClose} className="-mt-1 -mr-2 shrink-0 rounded-full">
             <XIcon aria-hidden="true" />
           </Button>
         </DrawerHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-4">
-          {id ? <Rows title="科目（目）" rows={rows} total={total} /> : null}
+          {shown ? <Rows title="科目（目）" rows={rows} total={total} /> : null}
         </div>
       </DrawerContent>
     </Drawer>

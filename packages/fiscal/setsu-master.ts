@@ -10,7 +10,7 @@ export interface ExpenditureSetsu {
   legal_basis: string
 }
 
-const CURRENT: [string, string][] = [
+const CURRENT = [
   ['01', '報酬'],
   ['02', '給料'],
   ['03', '職員手当等'],
@@ -39,9 +39,9 @@ const CURRENT: [string, string][] = [
   ['26', '公課費'],
   ['27', '繰出金'],
   ['28', '予備費'],
-]
+] as const
 
-const LEGACY: [string, string][] = [
+const LEGACY = [
   ['01', '報酬'],
   ['02', '給料'],
   ['03', '職員手当等'],
@@ -71,12 +71,17 @@ const LEGACY: [string, string][] = [
   ['27', '公課費'],
   ['28', '繰出金'],
   ['29', '予備費'],
+] as const
+
+export type ExpenditureSetsuName = (typeof CURRENT | typeof LEGACY)[number][1]
+export const EXPENDITURE_SETSU_NAMES = [
+  ...new Set<ExpenditureSetsuName>([...LEGACY, ...CURRENT].map(([, label]) => label)),
 ]
 
 const LEGACY_TO = 2019
 const CURRENT_FROM = 2020
 
-const SHARED_CODES = new Set(
+const SHARED_CODES = new Set<string>(
   CURRENT.filter(([code, label]) =>
     LEGACY.some(([c, l]) => c === code && l === label)
   ).map(([code]) => code)

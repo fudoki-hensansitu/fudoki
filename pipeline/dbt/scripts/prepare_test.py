@@ -160,6 +160,8 @@ class PrepareTest(unittest.TestCase):
             self.assertEqual(result['jurisdictions'], len(registry))
             self.assertEqual(con.execute("select name, ocd_id from ingestion.jurisdiction where jurisdiction_code = '132039'").fetchone(),
                              ('武蔵野市', 'ocd-division/country:jp/prefecture:13/city:132039'))
+            self.assertEqual(con.execute("select slug, prefecture_slug from ingestion.jurisdiction where jurisdiction_code = '132039'").fetchone(),
+                             ('musashino', 'tokyo'))
             self.assertEqual(con.execute("select official_url from ingestion.jurisdiction where jurisdiction_code = '131091'").fetchone(),
                              ('https://www.city.shinagawa.tokyo.jp/',))
 
