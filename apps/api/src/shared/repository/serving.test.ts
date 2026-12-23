@@ -9,7 +9,7 @@ const db = { prepare: () => ({ first: () => (reads++, answer()) }) } as unknown 
 const says = (value: string): Answer => async () => ({ value })
 const fails: Answer = () => Promise.reject(new Error('D1 DB is overloaded'))
 const hangs: Answer = () => new Promise(() => {})
-const at = (seconds: number) => unavailableReason(db, seconds * 1000, 5)
+const at = (seconds: number) => unavailableReason(db, seconds * 1000, { known: 5, unknown: 5 })
 
 const STOPPED = '提供を停止しています'
 const BUSY = expect.stringContaining('一時的に')
@@ -40,14 +40,15 @@ describe('kill switch の値', () => {
       answer = broken
       expect(await at(120)).toBeUndefined()
       expect(await at(299)).toBeUndefined()
+      expect(await at(300)).toEqual(BUSY)
     }
-    answer = fails
-    expect(await at(300)).toEqual(BUSY)
   })
 
   test('一度も読めていない・行が無い・止めた後に読めないときは出さない', async () => {
-    answer = fails
-    expect(await at(0)).toEqual(BUSY)
+    for (const broken of [fails, hangs]) {
+      answer = broken
+      expect(await at(0)).toEqual(BUSY)
+    }
     answer = async () => null
     expect(await at(1)).toBe(STOPPED)
     answer = says('off')
@@ -80,5 +81,16 @@ describe('kill switch の値', () => {
     release({ value: 'on' })
     await Bun.sleep(1)
     expect(await at(62)).toBe(STOPPED)
+  })
+  test('再開後に提供中と読めたら、前から待っていた読みが止めたと返しても、忘れない', async () => {
+    let release = (_: { value: string }) => {}
+    answer = () => new Promise((resolve) => (release = resolve))
+    const old = at(0)
+    answer = says('on')
+    expect(await at(1)).toBeUndefined()
+    release({ value: 'off' })
+    expect(await old).toBe(STOPPED)
+    answer = fails
+    expect(await at(120)).toBeUndefined()
   })
 })
