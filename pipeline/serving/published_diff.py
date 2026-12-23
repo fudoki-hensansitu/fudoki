@@ -23,7 +23,7 @@ EXAMPLES = 20
 CELL = 120
 KINDS = ('金額', '名前', 'その他', '増える', '消える')
 DOCUMENT_KINDS = {'settlement': '決算', 'initial': '当初予算'}
-NOTE = '<sub>共通の変換コードだけの変更で変わる表は、夜の refresh-check が作り直すまでここに出ない</sub>'
+NOTE = '<sub>比べた相手は、main の最後に成功した同期の写し。共通の変換コードだけの変更で変わる表は、夜の refresh-check が作り直すまでここに出ない</sub>'
 FIELDS = ('direction', 'line', 'id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'code', 'name',
           'amount_yen', 'department')
 PLACE = ('origin_id', 'source_page', 'source_x0', 'source_y0', 'source_line')
@@ -92,14 +92,19 @@ def totals(con: duckdb.DuckDBPyConnection, scope: str) -> None:
 
 def table_counts(con: duckdb.DuckDBPyConnection, tables: dict[str, sync_d1.Table], jurisdictions: Sequence[str]
                  ) -> tuple[list[tuple[str, int, int]], list[str]]:
-    counts, reshaped = [], []
-    for name in sync_d1.ordered(tables):
-        published = {r[0] for r in con.execute('select column_name from duckdb_columns() where database_name = ? and table_name = ?',
-                                               [SNAPSHOT_CATALOG, name]).fetchall()}
-        if published != {c['name'] for c in tables[name]['columns']}:
+    published: dict[str, set[str]] = {}
+    for name, column in con.execute('select table_name, column_name from duckdb_columns() where database_name = ?', [SNAPSHOT_CATALOG]).fetchall():
+        published.setdefault(name, set()).add(column)
+    counts: list[tuple[str, int, int]] = []
+    reshaped = [name for name in sync_d1.ordered(tables) if published.get(name) != {c['name'] for c in tables[name]['columns']}]
+    for name in [name for name in sync_d1.ordered(tables) if name not in reshaped]:
+        try:
+            diff = sync_d1.snapshot_diff(con, name, tables[name], jurisdictions or None)
+        except (duckdb.BinderException, duckdb.CatalogException):
+            if not reshaped:
+                raise
             reshaped.append(name)
             continue
-        diff = sync_d1.snapshot_diff(con, name, tables[name], jurisdictions or None)
         if diff.changes:
             counts.append((name, len(diff.deletes), len(diff.writes)))
     return counts, reshaped
@@ -126,7 +131,7 @@ def document(year: int, kind: str | None, direction: str, account: str | None) -
 def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], reshaped: list[str]) -> str:
     out = ['### 公開中の数字との差', '']
     if reshaped:
-        out += [f'列が変わる表: {", ".join(f"`{name}`" for name in reshaped)}（この表の行数は比べていない）', '']
+        out += [f'写しと列が違う表: {", ".join(f"`{name}`" for name in reshaped)}（この表の行数は比べていない）', '']
     if not counts and not reshaped:
         return '\n'.join([*out, '差は無い。', '', NOTE, ''])
     kinds = dict(con.execute('select kind, count(*) from changes group by 1').fetchall())
@@ -185,10 +190,10 @@ def report(warehouses: Sequence[Path], snapshot: Path, jurisdictions: Sequence[s
         try:
             compare(con, scope)
             totals(con, scope)
-        except duckdb.BinderException:
+        except (duckdb.BinderException, duckdb.CatalogException):
             if not reshaped:
                 raise
-            return f'### 公開中の数字との差\n\n列が変わる表があり、行を比べられなかった: {", ".join(f"`{name}`" for name in reshaped)}\n'
+            return f'### 公開中の数字との差\n\n写しと列が違う表があり、行を比べられなかった: {", ".join(f"`{name}`" for name in reshaped)}\n'
         return render(con, counts, reshaped)
     finally:
         con.close()

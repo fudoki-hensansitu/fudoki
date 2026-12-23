@@ -89,13 +89,25 @@ class PublishedDiffTest(unittest.TestCase):
         con = duckdb.connect(str(self.snapshot))
         con.execute('alter table expenditure_setsu drop column name')
         con.close()
-        self.assertIn('列が変わる表: `expenditure_setsu`', self.report())
+        self.assertIn('写しと列が違う表: `expenditure_setsu`', self.report())
 
     def test_column_the_comparison_reads_is_missing_from_the_snapshot(self):
         con = duckdb.connect(str(self.snapshot))
         con.execute('alter table expenditure_subject drop column amount_yen')
         con.close()
         self.assertIn('行を比べられなかった: `expenditure_subject`', self.report())
+
+    def test_older_snapshot_without_a_parent_column_or_a_table_is_reported(self):
+        for statement in ('alter table expenditure drop column jurisdiction_code', 'alter table evaluation_sheet drop column jurisdiction_code',
+                          'drop table revenue_subject'):
+            self.snapshot.unlink()
+            self.build(self.snapshot)
+            con = duckdb.connect(str(self.snapshot))
+            con.execute(statement)
+            con.close()
+            for jurisdictions in ((), ('132195',)):
+                with self.subTest(statement=statement, jurisdictions=jurisdictions):
+                    self.assertIn('行を比べられなかった', self.report(*jurisdictions))
 
     def test_evaluation_sheet_amounts(self):
         for path, budget in ((self.snapshot, 10), (self.warehouse, 20)):

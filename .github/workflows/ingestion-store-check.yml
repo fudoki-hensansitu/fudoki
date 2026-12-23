@@ -112,12 +112,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           report="$RUNNER_TEMP/published-diff.md"
           if [ -f "$report" ]; then
+            printf '\n<sub>対象の commit: %s</sub>\n' "$HEAD_SHA" >> "$report"
             cat "$report" >> "$GITHUB_STEP_SUMMARY"
             .github/pr-comment.sh published-diff "$report"
           else
-            printf '### 公開中の数字との差\n\nこの PR は marts の入力を変えない。\n' > "$report"
+            printf '### 公開中の数字との差\n\nこの PR には、build して比べる自治体が無い。\n\n<sub>対象の commit: %s</sub>\n' "$HEAD_SHA" > "$report"
             .github/pr-comment.sh published-diff "$report" update-only
           fi
