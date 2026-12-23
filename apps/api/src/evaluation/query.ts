@@ -44,7 +44,7 @@ export async function countSheets(ctx: Ctx, input: SheetCount, parent: Parent): 
 export async function searchSheetResources(ctx: Ctx, input: SearchQuery, parent: Parent) {
   const { rows: found, next_page_token, origins } = await searchPage(EVALUATION_SHEET_SEARCH, ORIGIN, ctx, input, { extra: sheetParent(parent) })
   const raw = found.map((r) => toRow(S.columns, Object.fromEntries(S.columns.map((c) => [c.name, r[apiName(c.name)]]))))
-  return { sheets: await sheetsOf(ctx, raw, subjectExpenditures(ctx)), next_page_token, origins: origins.map(({ origin_id, title, url, landing_url, sha256 }) => ({ origin_id, title, url, landing_url, sha256 }) as z.infer<typeof EvaluationOrigin>) }
+  return { sheets: await sheetsOf(ctx, raw, subjectExpenditures(ctx)), next_page_token, origins: origins as unknown as z.infer<typeof EvaluationOrigin>[] }
 }
 
 export const listEvaluations = (ctx: Ctx, input: { jurisdiction_code: string; page_size: number; page_token?: string }) => listEvaluationRoots(ctx, input, jurisdictionParentOrAny(ctx, input.jurisdiction_code))

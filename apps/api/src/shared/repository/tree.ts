@@ -199,6 +199,6 @@ export const parentCondition = (columns: readonly (readonly [string, string])[])
 export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'details', input: SearchQuery, parent: readonly [string, string]) {
   const view = located(tree[kind], tree.location)
   const extra = parentCondition([['jurisdiction_code', parent[0]], [tree.root.id, parent[1]]])
-  const { rows, next_page_token, origins } = await searchPage(tree[kind], { table: ORIGIN_TABLE, selectList: originColumns(ORIGIN_TABLE) }, ctx, input, { extra, view })
-  return { rows: rows.map((r) => toLocated(view, r)), next_page_token, origins: origins as FiscalOrigin[] }
+  const { rows, next_page_token, origins } = await searchPage(tree[kind], { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }, ctx, input, { extra, view })
+  return { rows: rows.map((r) => toLocated(view, r)), next_page_token, origins: origins as unknown as FiscalOrigin[] }
 }
