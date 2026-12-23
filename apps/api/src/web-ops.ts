@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { Env } from './env'
 import { ApiError } from './shared/domain'
-import { isServing } from './shared/repository/serving'
+import { unavailableReason } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
 import { scopesFor, suggestionsFor } from './suggestions'
 import { TOOLS, tools } from './tools'
@@ -34,7 +34,8 @@ type Target = { input: z.ZodObject; run: (ctx: Ctx, input: never) => Promise<unk
 async function runTarget(env: Env, target: Target | undefined, name: string, input: unknown): Promise<WebResult<unknown>> {
   const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
   if (!target) return fail(404, 'NOT_FOUND', `存在しない操作です: ${name}`)
-  if (!(await isServing(env.DB))) return fail(503, 'UNAVAILABLE', '提供を停止しています')
+  const reason = await unavailableReason(env.DB)
+  if (reason) return fail(503, 'UNAVAILABLE', reason)
   const parsed = target.input.safeParse(input)
   if (!parsed.success) return fail(400, 'INVALID_ARGUMENT', parsed.error.issues.map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; '))
   try {

@@ -3,6 +3,7 @@ import { createApp } from './app'
 import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
+import { forgetServing } from './shared/repository/serving'
 
 class SqliteStatement implements Statement {
   constructor(
@@ -22,6 +23,7 @@ class SqliteStatement implements Statement {
 }
 
 export function testDb(): { db: Db; sqlite: Database } {
+  forgetServing()
   return migrated('../migrations/')
 }
 
