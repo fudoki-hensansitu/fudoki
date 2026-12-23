@@ -14,7 +14,8 @@ KGTP_SESSIONS = ('1', '2', '3')
 MARKS = '○◆◎△◇□■●▲'
 MARK_KINDS = ('chair', 'member', 'official')
 CLOSING = re.compile(r'^午[前後].+(散会|閉会)$')
-NAMED_ROLE = re.compile(r'副?(?:委員長|議長)|委員|議員|参考人|公述人|副区長|理事')
+SEAT = re.compile(r'副?(?:委員長|議長)|委員|議員')
+NAMED_ROLE = re.compile(rf'{SEAT.pattern}|参考人|公述人|副区長|理事')
 GLUED = re.compile(r'([^（）]*議?長（[^（）]+(?:議員|委員)）)(.+)')
 
 
@@ -146,7 +147,7 @@ class Voices:
             printed = '　'.join(fields[:take])
             label = re.sub(r'[\s　]', '', printed)
             rest = '　'.join(fields[take:])
-            who = re.sub(r'[\s　]', '', fields[0]) if named_role else label
+            who = re.sub(r'[\s　]', '', fields[0]) if named_role and SEAT.fullmatch(named_role.group()) else label
             speaker_kind, member_name = classify(who, attendance, self.speakers.surname_only)
             group = re.fullmatch(r'(.+?)（(.+?)(委員|議員)）', label)
             if self.marks.get(mark) == 'member' and speaker_kind != 'member' and group:
