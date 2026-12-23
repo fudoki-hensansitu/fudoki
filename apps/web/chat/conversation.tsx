@@ -47,7 +47,6 @@ const TOOL_LABELS: Record<string, string> = {
   get_local_finance: '財政の指標を確認',
   fetch_page: '頁を読む',
   get_evaluation_sheet_text: '資料を読む',
-  read_source_page: '資料を読む',
   show_money_flow: '入る→使うを描く',
   show_local_finance: '財政の図を描く',
   show_expenditure_table: '表を描く',

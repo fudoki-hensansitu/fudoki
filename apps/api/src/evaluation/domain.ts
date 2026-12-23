@@ -33,8 +33,8 @@ export const EvaluationOrigin = z
   .strictObject({
     origin_id: z.string(),
     title: z.string().nullable().describe('冊の名前。印字が無ければ null。'),
-    url: z.url().describe('公式サイトの公開 URL（ファイルそのもの）'),
-    landing_url: z.url().nullable().describe('ファイルを載せた頁の URL'),
+    url: z.url().describe('ファイルそのものの URL。自治体のサイトから消えた資料は Wayback Machine（web.archive.org）の写し'),
+    landing_url: z.url().nullable().describe('ファイルを載せた自治体の頁の URL。url が web.archive.org のときは、引用にこちらを示す'),
     sha256: z.string().regex(/^[0-9a-f]{64}$/).describe('風土記が保存したファイルの SHA-256'),
   })
   .meta({ id: 'EvaluationOrigin', description: '事業評価の出典（評価シートの冊）。' })
