@@ -524,7 +524,8 @@ def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
     for rule in rules or ():
         at = lambda n, name: n['physical_page'] == rule['page'] and n['name_text'] == name \
             and n['code_text'] == rule.get('code') and ('y' not in rule or abs(n['y0'] - rule['y']) <= 3)
-        printed, *replaced = scan_module.declared_forms(rule['observed_name'])
+        observed = rule['observed_name']
+        printed, *replaced = [observed] if observed is None else scan_module.declared_forms(observed)
         found = [n for n in nodes if at(n, printed)]
         covered = bool(replaced) and replaced[0] == rule['corrected_name'] and 'corrected_code' not in rule
         if not found and replaced and not covered:
