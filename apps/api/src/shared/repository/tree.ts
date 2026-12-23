@@ -1,9 +1,9 @@
 import { ANY_ID, ApiError, Breakdown, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
-import { DETAIL_LEAF, ORIGIN_TABLE, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
+import { DETAIL_LEAF, ORIGIN_TABLE, PATH_COLUMNS, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
 import { searchOrdered, WALKS } from './ordered'
-import { originsOf, readPage, searchPage, withExtra, type Condition, type SearchQuery } from './search'
+import { originsOf, readPage, searchPage, startsFromSubject, withExtra, type Condition, type SearchQuery } from './search'
 
 const LOCATION_COLUMNS = [
   'format',
@@ -30,6 +30,7 @@ export interface Tree {
   subjectOrder: string
   detailOrder: string
   detailsInOrder?: FiscalTable
+  detailsBySubject?: FiscalTable
 }
 
 interface Lines {
@@ -38,7 +39,6 @@ interface Lines {
   specs?: Record<string, ColumnSpec>
 }
 
-const PATH_COLUMNS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name']
 const numbered = (...columns: string[]) => columns.flatMap((c) => [`CAST("${c}" AS INTEGER)`, `"${c}"`]).join(', ')
 const TABLE_KINDS = { expenditure: ['subjects', 'details'], revenue: ['revenue_subjects', 'revenue_details'] } as const
 
@@ -75,7 +75,10 @@ export function lineTree(kind: keyof typeof TABLE_KINDS, def: { what: string; lo
     ),
     details: detailsFrom(`${kind}_detail x JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${rootAndPath('s')}`),
     ...(def.detailsInOrder
-      ? { detailsInOrder: detailsFrom(`${kind}_detail x CROSS JOIN ${kind} e ON e."${id}" = x."${id}" CROSS JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${path('s')}`) }
+      ? {
+          detailsInOrder: detailsFrom(`${kind}_detail x CROSS JOIN ${kind} e ON e."${id}" = x."${id}" CROSS JOIN ${kind}_subject s ON s."subject_id" = x."subject_id" ${path('s')}`),
+          detailsBySubject: detailsFrom(`${kind} e CROSS JOIN ${kind}_subject s ON s."${id}" = e."${id}" ${path('s')} CROSS JOIN ${kind}_detail x ON x."subject_id" = s."subject_id"`),
+        }
       : {}),
     location: def.location,
     subjectOrder: `${numbered('kan_code', 'kou_code', 'moku_code')}, "subject_id"`,
@@ -206,7 +209,8 @@ export const parentCondition = (columns: readonly (readonly [string, string])[])
 }
 
 const LINE_ORIGIN = { table: ORIGIN_TABLE, columns: ORIGIN_COLUMNS }
-const DETAIL_KEY_COLUMNS = ['jurisdiction_code', 'expenditure_id', 'subject_id', 'detail_id', 'parent_detail_id']
+const LINE_KEY_COLUMNS = ['expenditure_id', 'subject_id', 'detail_id', 'parent_detail_id']
+const DETAIL_KEY_COLUMNS = ['jurisdiction_code', ...LINE_KEY_COLUMNS]
 const DETAIL_INDEXED_COLUMNS = [...ROOT_COLUMNS, 'expenditure_id', 'breakdown', 'display_name', 'amount_yen']
 
 export const DETAIL_WALKS = {
@@ -224,6 +228,7 @@ export async function searchLines(ctx: Ctx, tree: Tree, kind: 'subjects' | 'deta
 async function searchDetailsInOrder(ctx: Ctx, tree: Tree, table: FiscalTable, view: FiscalTable, input: SearchQuery, parent: readonly [string, string], extra: Condition | undefined, walks: typeof DETAIL_WALKS) {
   const narrowed = extra !== undefined || DETAIL_KEY_COLUMNS.some((c) => input.where?.[c]?.eq !== undefined)
   const indexed = Object.entries(input.where ?? {}).every(([c, v]) => v === undefined || DETAIL_INDEXED_COLUMNS.includes(c))
+  const bySubject = startsFromSubject(input) && parent[1] === ANY_ID && !LINE_KEY_COLUMNS.some((c) => input.where?.[c]?.eq !== undefined)
   const bySetsu = input.where?.setsu?.eq !== undefined
   const breakdowns = bySetsu ? ['setsu'] : (input.where?.breakdown?.eq as string[] | undefined)
   const lines = breakdowns && `"breakdown" IN (${Breakdown.options.filter((b) => breakdowns.includes(b)).map((b) => `'${b}'`).join(', ')})`
@@ -233,10 +238,10 @@ async function searchDetailsInOrder(ctx: Ctx, tree: Tree, table: FiscalTable, vi
       name: `search_${tree.root.table}_details`,
       parent,
       extra: bySetsu ? withExtra({ sql: lines!, params: [] }, extra) : extra,
-      all: tree.details,
+      all: bySubject ? tree.detailsBySubject! : tree.details,
       byId: { rows: `${tree.root.table}_detail`, table },
       byAmount: { amount_yen: { expenditure: tree.root.id, table, rows: `${tree.root.table}_detail`, lines } },
-      walks: narrowed ? null : indexed ? walks.indexed : walks.scanned,
+      walks: narrowed ? null : indexed || bySubject ? walks.indexed : walks.scanned,
     },
     (keys) => readPage(ctx, view, LINE_ORIGIN, keys)
   )

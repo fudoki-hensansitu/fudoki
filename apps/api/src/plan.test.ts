@@ -67,6 +67,19 @@ describe('EXPLAIN QUERY PLAN', () => {
     expect(p.some((d) => /^(SCAN|SEARCH) (p|s) /.test(d))).toBe(false)
   })
 
+  test('款項目で絞る全国の検索は、根の下の科目を引いてから、その科目の内訳を引く', () => {
+    const projects = projectYearSearchOf({ fiscal_year: { min: 2021, max: 2025 }, page_size: 1, where: { kan_name: { eq: ['x'] } } }, ['-', '-'])
+    for (const [t, subject] of [[EXPENDITURE.detailsBySubject!, 's'], [projects, 'k']] as const) {
+      const w = buildWhere(t, 'initial', { min: 2021, max: 2025 }, { kan_name: { eq: ['x'] } })
+      const rows = sqlite.query(`EXPLAIN QUERY PLAN SELECT "${t.primaryKey}" FROM ${t.table} WHERE ${w.sql} ORDER BY "${t.primaryKey}" LIMIT 11`).all(...(w.params as never[])) as { detail: string }[]
+      const p = rows.map((r) => r.detail).filter((d) => /^(SCAN|SEARCH) [a-z]/.test(d))
+      expect(p[0]).toContain('expenditure_fiscal_year_document_kind_jurisdiction_code (fiscal_year=? AND document_kind=?)')
+      expect(p[1]).toStartWith(`SEARCH ${subject} USING INDEX expenditure_subject_expenditure_id_level (expenditure_id=?)`)
+      expect(p[4]).toStartWith('SEARCH x USING INDEX expenditure_detail_subject_id_breakdown_depth (subject_id=?')
+      expect(p.some((d) => d.startsWith('SCAN'))).toBe(false)
+    }
+  })
+
   test('全国の内訳の検索は、ID か額の索引を並びの順に読む（全部を並べ替えない）', () => {
     const t = EXPENDITURE.detailsInOrder!
     const w = buildWhere(t, 'settlement', { min: 2021, max: 2025 }, { display_name: { contains: '事業' } })

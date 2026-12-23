@@ -119,6 +119,7 @@ const DERIVED_COLUMNS: Record<string, ColumnSpec> = Object.fromEntries(
 )
 export const DETAIL_LEAF: ColumnSpec = { name: 'is_leaf', type: 'boolean', nullable: false, description: '内訳の子を持たないか。' }
 
+export const PATH_COLUMNS = ['kan_code', 'kan_name', 'kou_code', 'kou_name', 'moku_code', 'moku_name'] as const
 export const pathExprs = (subject: string, parent = 'p', grandparent = 'g') => ({
   kan_code: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."code" WHEN ${parent}."level" = 'kan' THEN ${parent}."code" ELSE ${grandparent}."code" END`,
   kan_name: `CASE WHEN ${subject}."level" = 'kan' THEN ${subject}."name" WHEN ${parent}."level" = 'kan' THEN ${parent}."name" ELSE ${grandparent}."name" END`,
