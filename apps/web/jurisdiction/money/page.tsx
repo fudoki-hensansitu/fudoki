@@ -160,7 +160,7 @@ function Breakdown({ flow, total, pop, page }: { flow: PageFlow; total: number; 
   const [selected, setSelected] = React.useState<Record<FlowSide, string | undefined>>({ revenue: drills.revenue[0]?.kan.id, expenditure: drills.expenditure[0]?.kan.id })
   const [expanded, setExpanded] = React.useState<Record<FlowSide, Expanded>>({ revenue: openedAt(drills.revenue[0]), expenditure: openedAt(drills.expenditure[0]) })
   const [jump, setJump] = React.useState<Jump>()
-  const [setsuId, setSetsuId] = React.useState<string>()
+  const [legalSetsu, setLegalSetsu] = React.useState<string>()
   const wide = useMedia('(min-width: 768px)')
 
   const [query, setQuery] = React.useState<Record<FlowSide, string>>({ revenue: '', expenditure: '' })
@@ -236,10 +236,10 @@ function Breakdown({ flow, total, pop, page }: { flow: PageFlow; total: number; 
         expanded={expanded[side]}
         onExpanded={(x) => setExpanded((e) => ({ ...e, [side]: x }))}
         jump={jump}
-        onSetsu={side === 'expenditure' ? setSetsuId : undefined}
+        onSetsu={side === 'expenditure' ? setLegalSetsu : undefined}
         project={side === 'expenditure' ? project : undefined}
       />
-      <MoneyDetail setsuId={setsuId} onClose={() => setSetsuId(undefined)} wide={wide} moku={allMoku} />
+      <MoneyDetail legalSetsu={legalSetsu} onClose={() => setLegalSetsu(undefined)} wide={wide} moku={allMoku} />
     </>
   )
 }

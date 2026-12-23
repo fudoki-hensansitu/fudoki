@@ -33,7 +33,7 @@ interface Node {
   project?: true
   group?: true
   src?: string
-  setsuId?: string
+  legalSetsu?: string
   detailId?: string
   subRows?: Node[]
 }
@@ -46,7 +46,7 @@ const toNodes = (drills: Drill[]): Node[] =>
       subRows: k.moku.length ? k.moku.map((m) => ({
         id: m.id, name: m.name, yen: m.yen, missing: m.amountMissing, depth: 2, src: m.src,
         subRows: m.setsu.length || m.projects?.length ? [
-          ...m.setsu.map((s, k): Node => ({ id: `${m.id}:setsu:${k}`, name: s.name, yen: s.yen, missing: s.amountMissing, depth: 3, src: s.src, setsuId: s.setsuId, ...(s.detailId ? { project: true as const, detailId: s.detailId } : {}) })),
+          ...m.setsu.map((s, k): Node => ({ id: `${m.id}:setsu:${k}`, name: s.name, yen: s.yen, missing: s.amountMissing, depth: 3, src: s.src, legalSetsu: s.legalSetsu, ...(s.detailId ? { project: true as const, detailId: s.detailId } : {}) })),
           ...(m.projects?.length ? [{
             id: `${m.id}:projects`, name: '事業', yen: 0, depth: 3, group: true as const,
             subRows: m.projects.map((s, j): Node => ({ id: `${m.id}:project:${j}`, name: s.name, yen: s.yen, missing: s.amountMissing, depth: 4, project: true as const, src: s.src, detailId: s.detailId })),
@@ -89,7 +89,7 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
   expanded: Expanded
   onExpanded: (e: Expanded) => void
   jump?: Jump
-  onSetsu?: (setsuId: string) => void
+  onSetsu?: (legalSetsu: string) => void
   project?: ProjectLink
 }) {
   const data = React.useMemo(() => toNodes(drills), [drills])
@@ -140,8 +140,8 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
             <span className={cn('min-w-0 leading-snug [overflow-wrap:anywhere]', row.original.group && 'text-muted-foreground', row.original.id === selected && 'font-semibold')}>
               {project && projectId ? (
                 <a href={project.href(projectId)} onClick={(e) => { e.stopPropagation(); if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); project.open(projectId) }} className="rounded-sm text-foreground underline decoration-dotted underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">{row.original.name}</a>
-              ) : onSetsu && row.original.setsuId && !row.getCanExpand() ? (
-                <button type="button" onClick={(e) => { e.stopPropagation(); onSetsu(row.original.setsuId!) }} className="rounded-sm text-left focus-visible:outline-2 focus-visible:outline-ring">{row.original.name}</button>
+              ) : onSetsu && row.original.legalSetsu && !row.getCanExpand() ? (
+                <button type="button" onClick={(e) => { e.stopPropagation(); onSetsu(row.original.legalSetsu!) }} className="rounded-sm text-left focus-visible:outline-2 focus-visible:outline-ring">{row.original.name}</button>
               ) : row.original.name}
             </span>
           </div>
@@ -241,7 +241,7 @@ export function FlowTable({ title, drills, total, query, onQuery, selected, expa
             {rows.map((row) => {
               const projectId = projectIdOf(row.original)
               return (
-                <TableRow key={row.id} data-row={row.id} onClick={row.getCanExpand() ? () => row.toggleExpanded() : project && projectId ? () => project.open(projectId) : onSetsu && row.original.setsuId ? () => onSetsu(row.original.setsuId!) : undefined} className={cn('h-12 text-foreground', row.id === selected ? 'bg-accent hover:bg-accent has-aria-expanded:bg-accent' : 'has-aria-expanded:bg-transparent', (row.getCanExpand() || (project && projectId) || (onSetsu && row.original.setsuId)) && 'cursor-pointer')}>
+                <TableRow key={row.id} data-row={row.id} onClick={row.getCanExpand() ? () => row.toggleExpanded() : project && projectId ? () => project.open(projectId) : onSetsu && row.original.legalSetsu ? () => onSetsu(row.original.legalSetsu!) : undefined} className={cn('h-12 text-foreground', row.id === selected ? 'bg-accent hover:bg-accent has-aria-expanded:bg-accent' : 'has-aria-expanded:bg-transparent', (row.getCanExpand() || (project && projectId) || (onSetsu && row.original.legalSetsu)) && 'cursor-pointer')}>
                   {row.getAllCells().map((cell) => (
                     <TableCell key={cell.id} className={cn('py-2', cls(cell.column.columnDef.meta))}>
                       <table.FlexRender cell={cell} />

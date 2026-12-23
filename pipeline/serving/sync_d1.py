@@ -81,7 +81,7 @@ SNAPSHOT_META = '_snapshot'
 
 TABLE_ORDER = ['jurisdiction',
                'fiscal_origin', 'expenditure', 'expenditure_origin_link', 'expenditure_subject', 'expenditure_detail',
-               'expenditure_location',
+               'expenditure_location', 'expenditure_setsu',
                'revenue', 'revenue_origin_link', 'revenue_subject', 'revenue_detail', 'revenue_location', 'fiscal_revenue_category',
                'evaluation', 'evaluation_origin', 'evaluation_sheet', 'evaluation_indicator', 'evaluation_indicator_value',
                'project', 'project_year',
@@ -148,7 +148,7 @@ def pack(statements: Iterator[str]) -> Iterator[list[dict]]:
         yield batch
 
 
-SHARED = ('jurisdiction', 'fiscal_revenue_category')
+SHARED = ('jurisdiction', 'fiscal_revenue_category', 'expenditure_setsu')
 
 
 def attach_warehouses(con: duckdb.DuckDBPyConnection, paths: Sequence[Path], catalog: str) -> None:
@@ -217,7 +217,7 @@ SCOPE_KEYS: dict[str, tuple[str, list[tuple[str, str]]]] = {
 }
 
 
-UNSCOPED = {'fiscal_revenue_category'}
+UNSCOPED = set(SHARED) - {'jurisdiction'}
 
 
 def scope_condition(table: str, names: list[str], jurisdictions: Sequence[str], prefix: str = '') -> str:

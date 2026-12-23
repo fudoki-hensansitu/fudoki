@@ -72,7 +72,7 @@ const FILTER_NAMES =
   'Rows carry their own values and a name (jurisdictions/{jurisdiction_code}/expenditures/{expenditure_id}/subjects/{subject_id} or …/details/{detail_id}) that tells the municipality and the expenditure they belong to; read the fiscal year, document kind and account from get_expenditure with the parent name, and the kan and kou a row belongs to from parent_subject (subjects) or subject (details). ' +
   'where can still filter by those parent values: jurisdiction_code, account_name, account_kind, and the printed kan, kou and moku the row belongs to (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name). ' +
   'where filters ids by the last segment of a name (expenditure_id, subject_id, parent_subject_id, detail_id, parent_detail_id). ' +
-  'Other filter columns are flat: a nested field is filtered by its path joined with "_" (interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.expenditure_setsu_id → expenditure_setsu_id). '
+  'Other filter columns are flat: a nested field is filtered by its path joined with "_" (interfund_transfer → is_interfund_transfer and interfund_transfer_to, breakdown.kind → breakdown, breakdown.setsu → setsu). '
 
 const listDescription =
   'List what Fudoki covers for expenditure: one expenditure per municipality, fiscal year, document kind (initial budget or settlement) and account, with its total and sources. ' +

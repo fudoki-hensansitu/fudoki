@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { MAX_TEXT_LENGTH } from '../shared/domain'
+import { MAX_TEXT_LENGTH, SetsuName } from '../shared/domain'
 
 export const MAX_EXPENDITURE_PAGE_SIZE = 1000
 export const DEFAULT_EXPENDITURE_PAGE_SIZE = 100
@@ -12,7 +12,7 @@ export const InterfundTransfer = z
 
 export const DetailBreakdown = z
   .discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('setsu'), expenditure_setsu_id: z.string().nullable().describe('法定の節の ID。節の名前から決まらなければ null。') }),
+    z.strictObject({ kind: z.literal('setsu'), setsu: SetsuName.nullable().describe('法定の節の名称。出典の印字は display_name。法定の節が決まらなければ null。') }),
     z.strictObject({ kind: z.literal('project') }),
     z.strictObject({ kind: z.literal('other') }),
   ])
