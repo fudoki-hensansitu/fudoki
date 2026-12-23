@@ -113,7 +113,7 @@ jobs:
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # tables.json は同期が通ったときだけ書き換わる。外した自治体があって publish が失敗で終わっても、流した分の写しは残す
+      # publish は D1 に書く直前に対象の自治体を tables.json から外し、通ったら戻す。途中で落ちた回の tables.json も残し、次の回にその自治体を流し直させる
       - id: after
         if: ${{ !cancelled() }}
         run: echo "sha=$(sha256sum "$RUNNER_TEMP/d1-snapshot/tables.json" 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"

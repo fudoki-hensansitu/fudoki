@@ -60,7 +60,8 @@ def converter_files() -> frozenset[Path]:
 @cache
 def environment() -> str:
     packages = imports.packages(converter_files())
-    return imports.fingerprint(assembly_files(), f'poppler {poppler.pinned()}', f'mupdf {MUPDF.read_text().strip()}', *packages)
+    return imports.fingerprint(assembly_files(), f'python {poppler.pinned("python")}', f'poppler {poppler.pinned()}',
+                               f'mupdf {MUPDF.read_text().strip()}', *packages)
 
 
 def key(document: dict) -> str:

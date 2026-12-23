@@ -1,6 +1,6 @@
 import unittest
 
-from serving.publish import build_modules, classify, next_state, reading_modules, registry_codes, seed_codes, survey
+from serving.publish import build_modules, classify, forgotten, next_state, reading_modules, registry_codes, seed_codes, survey
 
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
@@ -230,6 +230,12 @@ class SurveyTest(unittest.TestCase):
         self.assertEqual(self.survey()['missing'], [path])
         self.names[path] = '131016-broken'
         self.assertEqual(self.survey(dry_run=True)['missing'], [path])
+
+    def test_a_sync_that_stopped_halfway_is_redone_even_after_the_change_is_reverted(self):
+        self.names = {path: entry['name'] for path, entry in self.state.items()}
+        self.assertEqual(self.survey()['jurisdictions'], [])
+        self.state = forgotten(self.state, {'131024'})
+        self.assertEqual(self.survey()['jurisdictions'], ['131024'])
 
     def test_the_state_keeps_what_was_last_synced_for_a_jurisdiction_left_out(self):
         blocked, waiting, synced = (manifest_of(code) for code in self.codes)

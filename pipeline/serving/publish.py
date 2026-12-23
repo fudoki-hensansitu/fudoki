@@ -245,6 +245,10 @@ def survey(names: dict[str, str | None], state: dict[str, dict], contents: dict[
             'missing': sorted(missing - known), 'known_missing': sorted(known)}
 
 
+def forgotten(state: dict[str, dict], codes: set[str]) -> dict[str, dict]:
+    return {path: entry for path, entry in state.items() if jurisdiction_of(path) not in codes}
+
+
 def next_state(names: dict[str, str | None], state: dict[str, dict], contents: dict[str, str], synced: set[str]) -> dict[str, dict]:
     following = dict(state)
     for path, name in names.items():
@@ -315,26 +319,24 @@ def main() -> None:
     print(json.dumps(plan, ensure_ascii=False), flush=True)
     codes = plan['jurisdictions']
     if declared_fiscal(codes):
-        publish(args, codes, scoped=not full or bool(plan['left_out']), weight=weight)
+        warehouses = build(batches(codes, weight))
+        only = [a for code in codes for a in ('--jurisdiction', code)] if not full or plan['left_out'] else []
+        if args.snapshot and not args.dry_run:
+            write_state(Path(args.snapshot), forgotten(state, set(codes)))
+        run('uv', 'run', 'python', '-m', 'serving.sync_d1', *warehouses,
+            *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
+            *only, *(['--dry-run'] if args.dry_run else []),
+            *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
+        if args.report:
+            run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *only, '--snapshot', args.snapshot, '--output', args.report)
+        if args.queria:
+            run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *only)
     else:
         print('財政の表を宣言した自治体が範囲に無いので build と同期を飛ばす', flush=True)
     if args.snapshot and not args.dry_run:
         write_state(Path(args.snapshot), next_state(names, state, contents, set(codes)))
     if plan['missing']:
         raise SystemExit('変換した表が無いので、次の管理 JSON の自治体を外した:\n' + '\n'.join(plan['missing']))
-
-
-def publish(args: argparse.Namespace, codes: list[str], *, scoped: bool, weight: Counter[str]) -> None:
-    warehouses = build(batches(codes, weight))
-    only = [a for code in codes for a in ('--jurisdiction', code)] if scoped else []
-    run('uv', 'run', 'python', '-m', 'serving.sync_d1', *warehouses,
-        *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
-        *only, *(['--dry-run'] if args.dry_run else []),
-        *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
-    if args.report:
-        run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *only, '--snapshot', args.snapshot, '--output', args.report)
-    if args.queria:
-        run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *only)
 
 
 def build(groups: list[list[str]]) -> list[str]:

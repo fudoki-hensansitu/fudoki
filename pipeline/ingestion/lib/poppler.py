@@ -11,8 +11,8 @@ TOOL = 'conda:poppler'
 INSTALL = 'Run `mise install` and convert with mise on PATH (`mise activate`, or `mise exec -- ...`).'
 
 
-def pinned() -> str:
-    spec = tomllib.loads(MISE.read_text())['tools'][TOOL]
+def pinned(tool: str = TOOL) -> str:
+    spec = tomllib.loads(MISE.read_text())['tools'][tool]
     return spec['version'] if isinstance(spec, dict) else spec
 
 
