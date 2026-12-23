@@ -1,10 +1,10 @@
 import { ANY_ID, ApiError } from '../shared/domain'
 import { columnsOf, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
-import { isLargestFirst, searchKeys, type SearchQuery } from '../shared/repository/search'
+import { buildWhere, canonicalJson, withExtra, type Condition, type SearchQuery } from '../shared/repository/search'
 import { parentCondition } from '../shared/repository/tree'
 import { PROJECT_TABLE, PROJECT_YEAR_BASE } from './repository'
-import { decodeToken, nextToken } from '../shared/repository/paging'
+import { decodeKeyToken, decodeToken, nextKeyToken, nextToken, type PageKey } from '../shared/repository/paging'
 import { jurisdictionParent } from '../jurisdiction/repository'
 import { toProject, toProjectYear } from './domain'
 
@@ -69,38 +69,46 @@ const pathSelect = (i: ReturnType<typeof lineOf>, s: ReturnType<typeof lineOf>) 
 
 const withoutIndex = (column: string) => `+${column}`
 
-type ProjectYearJoin = 'project-first' | 'year-first'
-const projectYearSelect = (extra = '', join: ProjectYearJoin = 'project-first') => {
+type Kind = 'initial' | 'settlement'
+type ProjectYearStart = 'project' | 'year' | 'settled_yen'
+const projectYearSelect = (extra = '', start: ProjectYearStart = 'project') => {
   const { i, s } = lines()
-  const fiscalYear = join === 'year-first' ? withoutIndex('y."fiscal_year"') : 'y."fiscal_year"'
-  return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${fiscalYear} AS "fiscal_year",
+  const project = `CROSS JOIN ${PROJECT_TABLE} p ON p."project_id" = y."project_id"`
+  const settled = (column: string) => `${start === 'settled_yen' ? 'w' : 's'}."${column}"`
+  const from = {
+    project: `${PROJECT_TABLE} p CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."project_id" = p."project_id"`,
+    year: `${PROJECT_YEAR_BASE} y`,
+    settled_yen: `expenditure_detail w CROSS JOIN expenditure r ON r."expenditure_id" = w."expenditure_id" AND r."document_kind" = 'settlement' CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."settlement_expenditure_detail_id" = w."detail_id"`,
+  }[start]
+  return `SELECT y."project_year_id", p."project_id", p."jurisdiction_code", ${start === 'project' ? 'y."fiscal_year"' : withoutIndex('y."fiscal_year"')} AS "fiscal_year",
   COALESCE(${i.name}, ${s.name}) AS "display_name", COALESCE(${i.account_name}, ${s.account_name}) AS "account_name",
   ${pathSelect(i, s)},
   y."initial_expenditure_detail_id", y."settlement_expenditure_detail_id",
   i."subject_id" AS "initial_expenditure_subject_id", s."subject_id" AS "settlement_expenditure_subject_id",
-  i."expenditure_id" AS "initial_expenditure_id", s."expenditure_id" AS "settlement_expenditure_id",
-  i."amount_yen" AS "budget_yen", s."amount_yen" AS "settled_yen"${extra}
-FROM ${join === 'year-first' ? `${PROJECT_YEAR_BASE} y CROSS JOIN ${PROJECT_TABLE} p` : `${PROJECT_TABLE} p CROSS JOIN ${PROJECT_YEAR_BASE} y`} ON y."project_id" = p."project_id"
+  i."expenditure_id" AS "initial_expenditure_id", ${settled('expenditure_id')} AS "settlement_expenditure_id",
+  i."amount_yen" AS "budget_yen", ${settled('amount_yen')} AS "settled_yen"${extra}
+FROM ${from}
 ${i.join}
-${s.join}`
+${s.join}
+${start === 'project' ? '' : project}${start === 'settled_yen' ? `\nWHERE w."breakdown" = 'project' AND w."amount_yen" IS NOT NULL` : ''}`
 }
 
-const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year-first')})`
+const PROJECT_YEAR_BY_ID = `(${projectYearSelect('', 'year')})`
 
 export const PROJECT_YEAR_TABLE = viewOf('project_years', `(${projectYearSelect()})`, primaryKeyOf(PROJECT_YEAR_BASE), PROJECT_YEAR_COLUMNS)
 
-const projectYearSearch = (join: ProjectYearJoin): FiscalTable => {
+const projectYearSearch = (start: ProjectYearStart): FiscalTable => {
   const columns = [...PROJECT_YEAR_COLUMNS, ...PROJECT_FILTER_COLUMNS.map((n) => columnOf(PROJECT_TABLE, n))]
   const select = PROJECT_FILTER_COLUMNS.map((n) => `, p."${n}"`).join('')
-  return viewOf('project_years', `(${projectYearSelect(select, join)})`, primaryKeyOf(PROJECT_YEAR_BASE), columns)
+  return viewOf('project_years', `(${projectYearSelect(select, start)})`, primaryKeyOf(PROJECT_YEAR_BASE), columns)
 }
 
-export const PROJECT_YEAR_SEARCH = projectYearSearch('project-first')
-export const PROJECT_YEAR_SEARCH_BY_YEAR_KEY = projectYearSearch('year-first')
+export const PROJECT_YEAR_SEARCH: FiscalTable = { ...projectYearSearch('project'), sortColumns: ['budget_yen', 'settled_yen'] }
+export const PROJECT_YEAR_SEARCH_BY_YEAR_KEY = projectYearSearch('year')
 export const PROJECT_YEAR_KEY_COLUMNS = ['project_year_id', 'initial_expenditure_detail_id', 'settlement_expenditure_detail_id'] as const
 const PROJECT_KEY_COLUMNS = ['jurisdiction_code', 'project_id', 'parent_project_id'] as const
 
-const projectYearsOfLines = (kind: 'initial' | 'settlement') => {
+const projectYearsOfLines = (kind: Kind, start: 'expenditure' | 'amount_yen' = 'expenditure') => {
   const initial = kind === 'initial'
   const path = pathExprs('k', 'kp', 'kg')
   const settled = (column: string) => `${initial ? 's' : 'x'}."${column}"`
@@ -112,15 +120,14 @@ const projectYearsOfLines = (kind: 'initial' | 'settlement') => {
   ${budgeted('expenditure_id')} AS "initial_expenditure_id", ${settled('expenditure_id')} AS "settlement_expenditure_id",
   ${budgeted('amount_yen')} AS "budget_yen", ${settled('amount_yen')} AS "settled_yen",
   ${PROJECT_FILTER_COLUMNS.map((n) => `p."${n}"`).join(', ')}
-FROM expenditure e
-CROSS JOIN expenditure_detail x ON x."expenditure_id" = e."expenditure_id" AND x."breakdown" = 'project'
+FROM ${start === 'expenditure' ? 'expenditure e CROSS JOIN expenditure_detail x' : 'expenditure_detail x CROSS JOIN expenditure e'} ON x."expenditure_id" = e."expenditure_id" AND x."breakdown" = 'project'
 CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."${kind}_expenditure_detail_id" = x."detail_id"${initial ? '' : ' AND y."initial_expenditure_detail_id" IS NULL'}
 ${initial ? 'LEFT JOIN expenditure_detail s ON s."detail_id" = y."settlement_expenditure_detail_id"' : ''}
 LEFT JOIN ${PROJECT_TABLE} p ON p."project_id" = y."project_id"
 LEFT JOIN expenditure_subject k ON k."subject_id" = x."subject_id"
 LEFT JOIN expenditure_subject kp ON kp."subject_id" = k."parent_subject_id"
 LEFT JOIN expenditure_subject kg ON kg."subject_id" = kp."parent_subject_id"
-WHERE e."document_kind" = '${kind}'`
+WHERE e."document_kind" = '${kind}'${start === 'amount_yen' ? ' AND x."amount_yen" IS NOT NULL' : ''}`
 }
 
 export const PROJECT_YEAR_SEARCH_BY_LINE: FiscalTable = { ...PROJECT_YEAR_SEARCH, table: `(${projectYearsOfLines('initial')} UNION ALL ${projectYearsOfLines('settlement')})` }
@@ -133,21 +140,97 @@ export function projectYearSearchOf(input: SearchQuery, parent: readonly [string
   return PROJECT_YEAR_SEARCH_BY_LINE
 }
 
-const largestProjectYears = (kind: 'initial' | 'settlement', amount: 'budget_yen' | 'settled_yen'): FiscalTable => ({
-  ...PROJECT_YEAR_SEARCH,
-  table: `(SELECT y."project_year_id", e."fiscal_year", x."amount_yen" AS "${amount}"
-FROM expenditure_detail x
-CROSS JOIN expenditure e ON e."expenditure_id" = x."expenditure_id" AND e."document_kind" = '${kind}'
-CROSS JOIN ${PROJECT_YEAR_BASE} y ON y."${kind}_expenditure_detail_id" = x."detail_id"
-WHERE x."breakdown" = 'project' AND x."amount_yen" IS NOT NULL)`,
-})
-export const LARGEST_PROJECT_YEARS = { budget_yen: largestProjectYears('initial', 'budget_yen'), settled_yen: largestProjectYears('settlement', 'settled_yen') }
+const AMOUNT_KINDS = { budget_yen: 'initial', settled_yen: 'settlement' } as const
+type Amount = keyof typeof AMOUNT_KINDS
 
-export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent: readonly [string, string]) {
-  const extra = parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]])
-  const amount = extra ? undefined : (['budget_yen', 'settled_yen'] as const).find((c) => isLargestFirst(input, c))
-  const largest = amount && (await searchKeys(LARGEST_PROJECT_YEARS[amount], ctx, input))
-  return largest?.next_page_token ? largest : searchKeys(projectYearSearchOf(input, parent), ctx, input, extra)
+export const PROJECT_YEARS_BY_AMOUNT: Record<Amount, FiscalTable> = {
+  budget_yen: { ...PROJECT_YEAR_SEARCH, table: `(${projectYearsOfLines('initial', 'amount_yen')})` },
+  settled_yen: projectYearSearch('settled_yen'),
+}
+
+const quoted = (columns: readonly string[]) => columns.map((c) => `"${c}"`)
+const directed = (terms: readonly string[], desc: boolean) => terms.map((c) => `${c}${desc ? ' DESC' : ''}`).join(', ')
+
+const orderOf = (input: SearchQuery) => {
+  const by = input.order_by?.[0]
+  const desc = by?.desc === true
+  if (!by || input.where?.[by.column]?.is_null === true) return { columns: ['project_year_id'], desc }
+  const amount = by.column as Amount
+  return { amount, columns: [amount, `${AMOUNT_KINDS[amount]}_expenditure_id`, 'project_year_id'], desc }
+}
+type Order = ReturnType<typeof orderOf>
+
+const orderSql = ({ amount, columns, desc }: Order) => {
+  if (!amount) return directed(quoted(columns), desc)
+  const [yen, expenditure, id] = quoted(columns)
+  return `${yen} IS NULL, ${directed([yen!, `CASE WHEN ${yen} IS NOT NULL THEN ${expenditure} END`, id!], desc)}`
+}
+
+const after = ({ amount, columns, desc }: Order, key: PageKey | undefined): Condition | undefined => {
+  if (!key) return undefined
+  const op = desc ? '<' : '>'
+  const params = key as (string | number)[]
+  if (!amount) return { sql: `"project_year_id" ${op} ?`, params }
+  if (key[0] === null) return { sql: `"${amount}" IS NULL AND "project_year_id" ${op} ?`, params: params.slice(2) }
+  return { sql: `((${quoted(columns).join(', ')}) ${op} (?, ?, ?) OR "${amount}" IS NULL)`, params }
+}
+
+type Walk = { minRows: number; rowsPerResult: number }
+export const WALKS: Record<'id' | 'amount', Walk> = { id: { minRows: 5000, rowsPerResult: 25 }, amount: { minRows: 20000, rowsPerResult: 50 } }
+
+function walkOf(input: SearchQuery, order: Order, key: PageKey | undefined, walks: typeof WALKS) {
+  const { amount, desc } = order
+  const rowsOf = ({ minRows, rowsPerResult }: Walk) => Math.max(minRows, rowsPerResult * (input.page_size + 1))
+  const [from, to] = desc ? ['<=', '>='] : ['>=', '<=']
+  const last = desc ? `''` : `'~'`
+  if (!amount || key?.[0] === null) {
+    const start: Condition = key ? { sql: `"project_year_id" ${from} ?`, params: [key.at(-1) as string] } : { sql: '1 = 1', params: [] }
+    return {
+      table: PROJECT_YEAR_SEARCH_BY_YEAR_KEY,
+      order: directed(['"project_year_id"'], desc),
+      within: {
+        sql: `"project_year_id" ${to} COALESCE((SELECT "project_year_id" FROM ${PROJECT_YEAR_BASE} WHERE ${start.sql} ORDER BY ${directed(['"project_year_id"'], desc)} LIMIT 1 OFFSET ${rowsOf(walks.id)}), ${last})`,
+        params: start.params,
+      },
+    }
+  }
+  const bound = input.where?.[amount]?.[desc ? 'max' : 'min'] as number | undefined
+  const startAt = (yen: string, expenditure: string): Condition =>
+    key ? { sql: `(${yen}, ${expenditure}) ${from} (?, ?)`, params: key.slice(0, 2) as (string | number)[] }
+    : bound === undefined ? { sql: `${yen} IS NOT NULL`, params: [] }
+    : { sql: `${yen} ${from} ?`, params: [bound] }
+  const line = startAt('"amount_yen"', '"expenditure_id"')
+  const endOf = (column: string) => `(SELECT ${column} FROM expenditure_detail WHERE ${line.sql} AND "amount_yen" IS NOT NULL AND "breakdown" = 'project' ORDER BY ${directed(['"amount_yen"', '"expenditure_id"'], desc)} LIMIT 1 OFFSET ${rowsOf(walks.amount)})`
+  const [yen, expenditure] = quoted(order.columns)
+  const start = startAt(yen!, expenditure!)
+  return {
+    table: PROJECT_YEARS_BY_AMOUNT[amount],
+    order: directed(quoted(order.columns), desc),
+    within: {
+      sql: `${start.sql} AND (${yen}, ${expenditure}) ${to} (COALESCE(${endOf('"amount_yen"')}, ${desc ? Number.MIN_SAFE_INTEGER : Number.MAX_SAFE_INTEGER}), COALESCE(${endOf('"expenditure_id"')}, ${last}))`,
+      params: [...start.params, ...line.params, ...line.params],
+    },
+  }
+}
+
+export async function searchProjectYearKeys(ctx: Ctx, input: SearchQuery, parent: readonly [string, string], walks = WALKS) {
+  const { page_size: limit, page_token, ...query } = input
+  const fp = ['search_project_years', ...parent, canonicalJson(query)]
+  const order = orderOf(input)
+  const { offset, key } = await decodeKeyToken(page_token, fp, order.columns.length)
+  const base = [parentCondition([['jurisdiction_code', parent[0]], ['project_id', parent[1]]]), after(order, key)].reduce(withExtra, buildWhere(PROJECT_YEAR_SEARCH, undefined, input.fiscal_year, input.where))
+  const find = async (t: FiscalTable, sorted: string, where: Condition) =>
+    (await ctx.db.prepare(`SELECT ${quoted(order.columns).join(', ')} FROM ${t.table} WHERE ${where.sql} ORDER BY ${sorted} LIMIT ?`).bind(...where.params, limit + 1).all()).results as Record<string, string | number | null>[]
+
+  const t = projectYearSearchOf(input, parent)
+  const near = t === PROJECT_YEAR_SEARCH_BY_LINE ? walkOf(input, order, key, walks) : undefined
+  const walked = near ? await find(near.table, near.order, withExtra(base, near.within)) : []
+  const rows = walked.length > limit ? walked : await find(t, orderSql(order), base)
+  const last = rows.length > limit ? rows[limit - 1] : undefined
+  return {
+    keys: rows.slice(0, limit).map((r) => r.project_year_id as string),
+    next_page_token: last ? await nextKeyToken(offset + limit, order.columns.map((c) => last[c] ?? null), fp) : null,
+  }
 }
 
 const latestOf = (field: 'name' | 'account_name') => {

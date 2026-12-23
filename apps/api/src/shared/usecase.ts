@@ -116,8 +116,9 @@ const sortKeys = new Map<FiscalTable['kind'], SortKey>()
 const sortKeyOf = (t: FiscalTable): SortKey => {
   const found = sortKeys.get(t.kind)
   if (found) return found
-  const names = t.columns.filter((c) => c.type !== 'boolean' && c.name !== 'document_kind').map((c) => c.name) as [string, ...string[]]
-  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description: `Columns that order_by accepts: the where columns except booleans.` })
+  const names = (t.sortColumns ?? t.columns.filter((c) => c.type !== 'boolean' && c.name !== 'document_kind').map((c) => c.name)) as [string, ...string[]]
+  const description = t.sortColumns ? 'Columns that order_by accepts: the amounts.' : 'Columns that order_by accepts: the where columns except booleans.'
+  const key = z.enum(names).meta({ id: SORT_KEY_IDS[t.kind], description })
   sortKeys.set(t.kind, key)
   return key
 }
@@ -146,9 +147,9 @@ function searchShape(t: FiscalTable) {
           desc: z.boolean().optional(),
         })
       )
-      .max(MAX_ORDER_KEYS)
+      .max(t.sortColumns ? 1 : MAX_ORDER_KEYS)
       .optional()
-      .describe(`Sort order; ${t.primaryKey} is appended as a tie breaker.`),
+      .describe(t.sortColumns ? `Sort by one amount; rows without that amount come last. Without order_by, rows come in ${t.primaryKey} order, which has no meaning.` : `Sort order; ${t.primaryKey} is appended as a tie breaker.`),
     page_size: pageSize(),
     page_token: z.string().max(512).regex(/^[A-Za-z0-9_-]*$/, 'page_token の形式が不正です').optional().describe('next_page_token from the previous response. Keep all input except page_size unchanged.'),
   }

@@ -2131,33 +2131,10 @@
       "ProjectYearSortKey": {
         "type": "string",
         "enum": [
-          "project_year_id",
-          "project_id",
-          "jurisdiction_code",
-          "fiscal_year",
-          "display_name",
-          "account_name",
-          "kan_code",
-          "kan_name",
-          "kou_code",
-          "kou_name",
-          "moku_code",
-          "moku_name",
-          "initial_expenditure_detail_id",
-          "settlement_expenditure_detail_id",
-          "initial_expenditure_subject_id",
-          "settlement_expenditure_subject_id",
-          "initial_expenditure_id",
-          "settlement_expenditure_id",
           "budget_yen",
-          "settled_yen",
-          "first_year",
-          "first_year_kind",
-          "last_year",
-          "last_year_kind",
-          "parent_project_id"
+          "settled_yen"
         ],
-        "description": "Columns that order_by accepts: the where columns except booleans."
+        "description": "Columns that order_by accepts: the amounts."
       },
       "Revenue": {
         "type": "object",
@@ -6703,7 +6680,7 @@
       "post": {
         "operationId": "search_project_years",
         "summary": "事業の年度を検索する",
-        "description": "Search project years (one per project and fiscal year) across municipalities. parent narrows the search: \"jurisdictions/-/projects/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/projects/-\" one municipality, \"jurisdictions/{jurisdiction_code}/projects/{project_id}\" the years of one project. Filter columns are flat and take ids (the last segment of a name): initial.detail → initial_expenditure_detail_id, initial.subject → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen); display_name is the year's project name. where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90.",
+        "description": "Search project years (one per project and fiscal year) across municipalities. parent narrows the search: \"jurisdictions/-/projects/-\" (the default) searches everything, \"jurisdictions/{jurisdiction_code}/projects/-\" one municipality, \"jurisdictions/{jurisdiction_code}/projects/{project_id}\" the years of one project. Filter columns are flat and take ids (the last segment of a name): initial.detail → initial_expenditure_detail_id, initial.subject → initial_expenditure_subject_id, initial.amount_yen → budget_yen, and the same for settlement (settlement_expenditure_detail_id, settlement_expenditure_subject_id, settled_yen); display_name is the year's project name. where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project's first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id). A project is a budget-book project line followed across fiscal years; which lines continue the same project is Fudoki's judgment. Each project year holds the initial-budget line (initial) and the settlement line (settlement) of that year; kind says which exist. Each line is an expenditure detail (detail and subject names, amount_yen); open it with get_expenditure_detail for its print location and source. A project year has a name (jurisdictions/{jurisdiction_code}/projects/{project_id}/years/{fiscal_year}) that tells its municipality, project and fiscal year; the account, kan, kou and moku are on the subject of each line (get_expenditure_subject with the subject name). Projects nest like the budget book (parent_project): a child project's amount is included in its parent's, so never add projects together. Required: fiscal_year {min, max} in Gregorian years (at most 5 years). where takes one condition per column, combined with AND: strings eq/not_eq (up to 100 values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to 90. order_by takes one amount, budget_yen or settled_yen (desc true for the largest first); years without that amount come last. Without order_by the rows come in id order, which has no meaning.",
         "parameters": [
           {
             "schema": {
@@ -6920,8 +6897,8 @@
                       ],
                       "additionalProperties": false
                     },
-                    "maxItems": 5,
-                    "description": "Sort order; project_year_id is appended as a tie breaker."
+                    "maxItems": 1,
+                    "description": "Sort by one amount; rows without that amount come last. Without order_by, rows come in project_year_id order, which has no meaning."
                   },
                   "page_size": {
                     "type": "integer",

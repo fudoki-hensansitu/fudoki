@@ -43,7 +43,8 @@ const searchDescription =
   'where can also filter by values a project year does not carry: jurisdiction_code, account_name and the printed kan, kou and moku of its line (kan_code, kan_name, kou_code, kou_name, moku_code, moku_name; the initial-budget line first); the project\'s first_year, last_year, first_year_kind, last_year_kind (confirmed means the project started / ended that year) and parent_project_id (children of a project, by id). ' +
   PROJECTS +
   `Required: fiscal_year {min, max} in Gregorian years (at most ${MAX_YEARS} years). ` +
-  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}.`
+  `where takes one condition per column, combined with AND: strings eq/not_eq (up to ${MAX_EQ_VALUES} values), prefix/suffix/contains, is_null; integers eq/not_eq/min/max/is_null. Years plus condition values are limited to ${MAX_SEARCH_BINDS}. ` +
+  'order_by takes one amount, budget_yen or settled_yen (desc true for the largest first); years without that amount come last. Without order_by the rows come in id order, which has no meaning.'
 
 const getDescription =
   'Return one project by name (jurisdictions/{jurisdiction_code}/projects/{project_id}): its latest name, parent, and first and last fiscal year with how certain each is. ' +
