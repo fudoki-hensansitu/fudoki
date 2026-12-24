@@ -1,0 +1,158 @@
+{
+    "schema_version": 2,
+    "target": {
+        "jurisdiction": "072044",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+    },
+    "direction": "expenditure",
+    "conversions": [
+        {
+            "id": "general-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "6423ae862351cdf70a35938b3ce730df890fd1dd45f44ef79268f2492b498322"
+                }
+            ],
+            "options": {
+                "account": "一般会計",
+                "table_id": "general-initial",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "財源内訳": {
+                                    "excluded": {
+                                        "kind": "財源内訳",
+                                        "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類と額を名前の下に複数行で印字し、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
+                                    }
+                                }
+                            },
+                            "text_layer": {
+                                "dropped_words": [
+                                    {
+                                        "id": "p318-abolished-mark",
+                                        "page": 318,
+                                        "box": [
+                                            225,
+                                            130,
+                                            250,
+                                            185
+                                        ],
+                                        "text": "(廃",
+                                        "reason": "見開きの説明欄の頭に印字された廃止の目印（(廃款)・(廃項)・(廃目)）。対応する廃止科目は向かいの頁の（諸支出金）・（普通財産取得費）・（土地取得費）として読む。説明欄の見出しに紛れて軸を誤らせるため読まない。"
+                                    },
+                                    {
+                                        "id": "p318-abolished-kan",
+                                        "page": 318,
+                                        "box": [
+                                            250,
+                                            130,
+                                            276,
+                                            150
+                                        ],
+                                        "text": "款)",
+                                        "reason": "見開きの説明欄の頭に印字された廃止の目印（(廃款)）。説明欄の見出しに紛れて軸を誤らせるため読まない。"
+                                    },
+                                    {
+                                        "id": "p318-abolished-kou",
+                                        "page": 318,
+                                        "box": [
+                                            250,
+                                            146,
+                                            276,
+                                            166
+                                        ],
+                                        "text": "項)",
+                                        "reason": "見開きの説明欄の頭に印字された廃止の目印（(廃項)）。説明欄の見出しに紛れて軸を誤らせるため読まない。"
+                                    },
+                                    {
+                                        "id": "p318-abolished-moku",
+                                        "page": 318,
+                                        "box": [
+                                            250,
+                                            163,
+                                            276,
+                                            183
+                                        ],
+                                        "text": "目)",
+                                        "reason": "見開きの説明欄の頭に印字された廃止の目印（(廃目)）。説明欄の見出しに紛れて軸を誤らせるため読まない。"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            },
+                            "説明": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "特定財源内訳": "財源内訳",
+                                        "分担金及び負担金": "財源内訳",
+                                        "使用料及び手数料": "財源内訳",
+                                        "国庫支出金": "財源内訳",
+                                        "県支出金": "財源内訳",
+                                        "財産収入": "財源内訳",
+                                        "寄付金": "財源内訳",
+                                        "諸収入": "財源内訳",
+                                        "繰入金": "財源内訳",
+                                        "交通安全対策特別交付金": "財源内訳",
+                                        "寄附金": "財源内訳",
+                                        "（特定財源の説明）": "財源内訳",
+                                        "（特定財源の内訳）": "財源内訳"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "市債": "財源内訳"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        91,
+                        318
+                    ]
+                ],
+                "excluded_boxes": [],
+                "name_corrections": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "general-initial"
+                }
+            ]
+        }
+    ]
+}
