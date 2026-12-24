@@ -1,6 +1,6 @@
 # pipeline
 
-出典から提供用データを作る層。作業の進め方は `.agents/skills/pipeline/`、自治体固有の実測・出典の癖は `ingestion/fiscal/jurisdictions/<自治体コード>/README.md` にある。
+出典から提供用データを作る層。作業の進め方は `.agents/skills/pipeline/`、自治体固有の出典の癖と判断は、選定と管理 JSON の宣言の `reason` にある。
 
 ## 決まり
 

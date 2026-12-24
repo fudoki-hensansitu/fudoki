@@ -46,4 +46,4 @@
 ## 関連文書
 
 - 名称・金額の訂正: [ocr_names.py](../../../../pipeline/ingestion/lib/ocr_names.py) と辞書
-- OCR の入口: [scan_ocr.md](../../../../pipeline/ingestion/lib/scan_ocr.md)
+- OCR の入口: [scan_ocr.py](../../../../pipeline/ingestion/lib/scan_ocr.py)
