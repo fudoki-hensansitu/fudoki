@@ -10,8 +10,24 @@
         "document_kind": "initial"
       },
       "status": "unselected",
-      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和6年3月市議会定例会の議案要旨・予算書本体のPDFは見つからなかった。令和8年の議案要旨は同じ様式で見つかっており、年次の様式はあるため、掲載が無いとは断定できない。市長提出議案の一覧頁はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
-      "candidates": []
+      "reason": "未取得（2026-12-24にブラウザで描画して確認。市長提出議案の一覧頁（令和6年3月市議会定例会 https://www.city.shirakawa.fukushima.jp/page/page008914.html）には議案番号・件名のHTML一覧はなく、議案一覧は「議案件名及び要旨」PDFの中にある。当初予算は議案第20号〜第30号（一般会計＋10特別・企業会計）。要旨PDFには一般会計の款別金額が文章中の列挙のみで載り、款別の表は無く、予算書本体のPDFへのリンクも無いため、取り込みの表にできない。）",
+      "candidates": [
+        {
+          "id": "gian-youshi-r6",
+          "title": "令和6年3月市議会定例会市長提出議案の議案件名及び要旨",
+          "landing_url": "https://www.city.shirakawa.fukushima.jp/page/page008914.html",
+          "inspected_at": "2026-12-24T04:29:14+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1708076120_doc_117_0.pdf",
+              "sha256": "cf27af5883c44b901e15a578b95f2b08e259746dc70213e9b349ac5650319e2d",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": null
+            }
+          ]
+        }
+      ]
     },
     {
       "target": {
@@ -20,8 +36,24 @@
         "document_kind": "initial"
       },
       "status": "unselected",
-      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和7年3月市議会定例会の議案要旨・予算書本体のPDFは見つからなかった。令和8年の議案要旨は同じ様式で見つかっており、年次の様式はあるため、掲載が無いとは断定できない。市長提出議案の一覧頁（令和7年 https://www.city.shirakawa.fukushima.jp/page/dir010669.html）はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
-      "candidates": []
+      "reason": "未取得（2026-12-24にブラウザで描画して確認。市長提出議案の一覧頁（令和7年3月市議会定例会 https://www.city.shirakawa.fukushima.jp/page/page009733.html）には議案番号・件名のHTML一覧はなく、議案一覧は「議案件名及び要旨」PDFの中にある。当初予算は議案第24号〜第34号（一般会計＋10特別・企業会計）。要旨PDFには一般会計の款別金額が文章中の列挙のみで載り、款別の表は無く、予算書本体のPDFへのリンクも無いため、取り込みの表にできない。）",
+      "candidates": [
+        {
+          "id": "gian-youshi-r7",
+          "title": "令和7年3月市議会定例会市長提出議案の議案件名及び要旨",
+          "landing_url": "https://www.city.shirakawa.fukushima.jp/page/page009733.html",
+          "inspected_at": "2026-12-24T04:29:14+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1739870803_doc_119_0.pdf",
+              "sha256": "69326e81a29be83830d777fcf48c018beace526ce8512181ca605850ae7cc34c",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": null
+            }
+          ]
+        }
+      ]
     },
     {
       "target": {
@@ -30,8 +62,24 @@
         "document_kind": "initial"
       },
       "status": "unselected",
-      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和8年3月市議会定例会の議案要旨（議案第20〜27号）は見つかったが、款別金額は文章中の列挙のみで表になっておらず、取り込みの表にできない。予算書本体のPDFは見つからなかった。市長提出議案の一覧頁（令和8年 https://www.city.shirakawa.fukushima.jp/page/dir011526.html）はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
-      "candidates": []
+      "reason": "未取得（2026-12-24にブラウザで描画して確認。市長提出議案の一覧頁（令和8年3月市議会定例会 https://www.city.shirakawa.fukushima.jp/page/page010555.html）には議案番号・件名のHTML一覧はなく、議案一覧は「議案件名及び要旨」PDFの中にある。当初予算は議案第20号〜第30号（一般会計＋10特別・企業会計）。要旨PDFには一般会計の款別金額が文章中の列挙のみで載り、款別の表は無く、予算書本体のPDFへのリンクも無いため、取り込みの表にできない。）",
+      "candidates": [
+        {
+          "id": "gian-youshi-r8",
+          "title": "令和8年3月市議会定例会市長提出議案の議案件名及び要旨",
+          "landing_url": "https://www.city.shirakawa.fukushima.jp/page/page010555.html",
+          "inspected_at": "2026-12-24T04:29:14+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1770965859_doc_119_0.pdf",
+              "sha256": "b3dfc44a35dbc774c05d77f66d25a4dae1276fc6dcbb433bffcdd577bd19bd5d",
+              "format": "pdf",
+              "pdf_type": "text",
+              "scope": null
+            }
+          ]
+        }
+      ]
     },
     {
       "target": {
