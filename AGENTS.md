@@ -206,7 +206,7 @@ bun run dev:api                          # API をローカルで起動
 bun run inspect:mcp                      # MCP Inspector を本番の MCP（api.fudoki.dev/mcp）向けに起動
 ```
 
-CI は apps・packages の `verify-apps`（Python を使わない）と、pipeline の `verify-pipeline` に分け、どちらも型検査・lint・test だけを回す。build は deploy に任せる。lint の rule は apps/api の層の境界（oxlint の JS plugin）と、repo の決まりの検査（`pipeline/verify/`）だけを持つ。
+CI は `verify-apps`（apps・packages。Python 無し）・`verify-pipeline`・`verify-md`（md の長さ）に分け、型検査・lint・test だけを回す。build は deploy に任せる。lint の rule は apps/api の層の境界（oxlint の JS plugin）と、repo の決まりの検査（`pipeline/verify/`）だけを持つ。
 
 コードにコメント・docstring を書かない。理由は PR 本文と commit message に書く。TypeScript は `bun run --cwd pipeline lint:comments`（oxlint、`--fix` で消せる）、Python は `uv run python pipeline/verify/comments.py`（`--fix` で消せる）が止める。残せるのは shebang、`oxlint-disable` の指示、CLI の `--help` に使う module の docstring だけ。
 
