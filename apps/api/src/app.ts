@@ -3,9 +3,9 @@ import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotoc
 import { HTTPException } from 'hono/http-exception'
 import { routePath } from 'hono/route'
 import type { Context } from 'hono'
-import { clientName, sendApiCall } from './api-analytics'
-import { apiKeyAuth, workerAuthDeps, type ApiUser, type AuthDeps } from './auth'
-import { exceededBody, freeTierHeaders, freeTierOf, jstDay, type Caller, type Take } from './free-tier'
+import { clientName, sendApiCall, type ApiCall } from './api-analytics'
+import { invalidKey, requireApiKey } from './auth'
+import { exceededBody, freeTierHeaders, freeTierOf, jstDay, retryAfter, type Quota, type Take } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rest'
 import type { Env } from './env'
@@ -14,6 +14,7 @@ import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNam
 import { unavailableReason } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { tools } from './tools'
+import { refund, useOnce } from './usage'
 
 export { tools }
 
@@ -148,9 +149,24 @@ function waitUntil(c: Context, promise: Promise<unknown>) {
   }
 }
 
-type RootEnv = AppEnv & { Bindings: Env; Variables: { user?: ApiUser; onToolResult?: ToolResultListener } }
+function setHeaders(c: Context, headers: Record<string, string>) {
+  for (const [name, value] of Object.entries(headers)) c.res.headers.set(name, value)
+}
 
-export function createApp(authDeps: AuthDeps = workerAuthDeps) {
+type RootEnv = AppEnv & { Bindings: Env; Variables: { apiKey: string; onToolResult?: ToolResultListener } }
+
+function recordCall(c: Context<RootEnv>, now: number, call: Pick<ApiCall, 'surface' | 'endpoint' | 'client' | 'exceeded' | 'caller'>) {
+  const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
+  waitUntil(
+    c,
+    sendApiCall(
+      { ...call, status: c.res.status, country: typeof country === 'string' ? country : undefined, day: jstDay(now).day },
+      { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
+    )
+  )
+}
+
+export function createApp() {
   const app = new OpenAPIHono<RootEnv>({ defaultHook: validationHook as never })
 
   app.use('*', async (c, next) => {
@@ -167,7 +183,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  app.use('/v1/*', apiKeyAuth(authDeps))
+  app.use('/v1/*', requireApiKey)
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
@@ -194,62 +210,69 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     return next()
   })
 
-  app.use('*', async (c, next) => {
-    const path = c.req.path
-    const isMcp = path === '/mcp' && c.req.method === 'POST'
-    const user = c.get('user')
-    if (!isMcp && !(path.startsWith('/v1/') && user)) return next()
-    const body = isMcp ? (c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null) : null
-    const method = typeof body?.method === 'string' ? body.method : null
-    const counted = !isMcp || method === 'tools/call'
+  app.use('/v1/*', async (c, next) => {
     const now = Date.now()
-    const caller: Caller = !isMcp && user ? { kind: 'user', userId: user.userId, surface: 'rest' } : { kind: 'ip', key: callerKey(c.req.header('CF-Connecting-IP') ?? '') }
+    const use = await useOnce(c.env.PLATFORM, c.get('apiKey'))
+    if (use.kind === 'invalid') return invalidKey(c)
+    if (use.kind === 'unavailable')
+      return c.json(errorBody('UNAVAILABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください'), 503, { 'Retry-After': '30' })
+    const quota: Quota = { window: 'month', limit: use.limit, used: use.used, resetAt: use.resetAt }
+    if (use.kind === 'exceeded') {
+      c.res = c.json(exceededBody(quota, now), 429, retryAfter(quota, now))
+    } else {
+      await next()
+      if (!c.res.ok) {
+        quota.used -= 1
+        waitUntil(c, refund(c.env.PLATFORM, { organizationId: use.organizationId, day: use.day, surface: 'rest' }))
+      }
+    }
+    setHeaders(c, freeTierHeaders(quota, now))
+    const route = routePath(c, -1)
+    recordCall(c, now, {
+      surface: 'rest',
+      endpoint: route && !route.endsWith('*') ? route : 'unmatched',
+      client: clientName(null, c.req.header('User-Agent') ?? ''),
+      exceeded: use.kind === 'exceeded',
+      caller: use.organizationId,
+    })
+  })
+
+  app.post('/mcp', async (c, next) => {
+    const body = c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null
+    const method = typeof body?.method === 'string' ? body.method : null
+    const counted = method === 'tools/call'
+    const now = Date.now()
+    const ip = callerKey(c.req.header('CF-Connecting-IP') ?? '')
     const tier = counted ? freeTierOf(c.env.FREE_TIER) : undefined
     let take: Take | undefined
     try {
-      take = await tier?.reserve(caller)
+      take = await tier?.reserve(ip)
     } catch (e) {
       console.error(e)
     }
-    let billed = false
-    const bill = () => {
-      billed = true
-      if (tier) waitUntil(c, tier.commit(caller, take?.hold).catch((e) => console.error(e)))
-    }
-    if (take && !take.ok) {
-      const limited = exceededBody(take, now, caller)
-      c.res = isMcp
-        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
-        : c.json(limited, 429)
+    const quota: Quota | undefined = take && { window: 'day', limit: take.limit, used: take.ok ? take.used + 1 : take.used, resetAt: take.resetAt }
+    if (quota && !take?.ok) {
+      const text = JSON.stringify(exceededBody(quota, now))
+      c.res = c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text }] } }, 200, retryAfter(quota, now))
     } else {
-      if (isMcp && counted) c.set('onToolResult', (isError) => void (isError || bill()))
+      let billed = false
+      if (tier)
+        c.set('onToolResult', (isError) => {
+          if (isError) return
+          billed = true
+          waitUntil(c, tier.commit(ip, take?.hold).catch((e) => console.error(e)))
+        })
       await next()
-      if (!isMcp && c.res.status >= 200 && c.res.status < 300) bill()
-      const hold = take?.hold
-      if (tier && hold && !billed) waitUntil(c, tier.release(caller, hold).catch((e) => console.error(e)))
+      if (tier && take?.hold && !billed) waitUntil(c, tier.release(ip, take.hold).catch((e) => console.error(e)))
     }
-    if (take) for (const [name, value] of Object.entries(freeTierHeaders(billed || (isMcp && take.ok) ? { ...take, used: take.used + 1 } : take, now))) c.res.headers.set(name, value)
-    const route = isMcp ? null : routePath(c, -1)
-    const endpoint = isMcp
-      ? method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid')
-      : route && route !== '*' && route !== '/*' ? route : 'unmatched'
-    const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
-    waitUntil(
-      c,
-      sendApiCall(
-        {
-          surface: isMcp ? 'mcp' : 'rest',
-          endpoint,
-          status: c.res.status,
-          client: clientName(body, c.req.header('User-Agent') ?? ''),
-          exceeded: take?.ok === false,
-          country: typeof country === 'string' ? country : undefined,
-          caller: caller.kind === 'user' ? caller.userId : caller.key,
-          day: jstDay(now).day,
-        },
-        { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
-      )
-    )
+    if (quota) setHeaders(c, freeTierHeaders(quota, now))
+    recordCall(c, now, {
+      surface: 'mcp',
+      endpoint: counted && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid'),
+      client: clientName(body, c.req.header('User-Agent') ?? ''),
+      exceeded: take?.ok === false,
+      caller: ip,
+    })
   })
 
   app.get('/', (c) => {

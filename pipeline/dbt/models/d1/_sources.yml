@@ -36,12 +36,12 @@ sources:
       description: 印の値。
       data_tests: [not_null]
   - name: api_usage_daily
-    description: 公開の API の利用者ごと・日ごとの呼び出しの回数（請求の正本）。api の無料枠の Durable Object（apps/api/src/free-tier.ts）が日の替わりに書き、書けたのを確かめてから自分の回数を消す。IP の回数は置かない。
+    description: 公開の REST API の利用者ごと・日ごとの呼び出しの回数の、platform に移す前の記録。今の回数は platform の D1 が持ち、ここには新しく数えない。移した日までに api の Durable Object（apps/api/src/free-tier.ts）に溜まった分だけを日の替わりに書く。前の数え方に戻せるように表を残している。
     config:
       meta:
         d1:
           primary_key: [user_id, day, surface]
-          private: 利用者ごとの請求の記録で、公開するデータではない
+          private: 利用者ごとの利用の記録で、公開するデータではない
     columns:
     - name: user_id
       data_type: varchar

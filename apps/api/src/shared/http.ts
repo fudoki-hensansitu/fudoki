@@ -23,7 +23,7 @@ export const ErrorBody = z
         .object({
           limit: z.int(),
           used: z.int(),
-          window: z.literal('day'),
+          window: z.literal('month'),
           timezone: z.literal('Asia/Tokyo'),
           reset_at: z.string(),
           retry_after_seconds: z.int(),
@@ -41,8 +41,8 @@ export const getErrors = {
   400: { description: '入力が不正', content: json(ErrorBody) },
   401: { description: 'API キーが無い・無効', content: json(ErrorBody) },
   404: { description: '見つからない', content: json(ErrorBody) },
-  429: { description: '1日の無料枠を超えた（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
-  503: { description: '提供を止めている', content: json(ErrorBody) },
+  429: { description: '今月の無料枠を使い切った（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
+  503: { description: '提供を止めている、または API キーと無料枠を確かめられない', content: json(ErrorBody) },
 }
 
 export const postErrors = {
