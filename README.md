@@ -18,7 +18,7 @@ MCP に対応した AI クライアントに `https://api.fudoki.dev/mcp` を登
 claude mcp add --transport http fudoki https://api.fudoki.dev/mcp
 ```
 
-ChatGPT と Codex は [plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)から入れる。Cursor など他のクライアントは[ドキュメント](https://docs.fudoki.dev/)にある。
+ChatGPT と Codex（ChatGPT デスクトップアプリ）は [plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)から入れる。Codex CLI・Cursor など他のクライアントは[ドキュメント](https://docs.fudoki.dev/)にある。
 
 登録したら、会話で頼む。
 

@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - '**.md'
-      - pipeline/verify/md-length.*
+      - pipeline/verify/md-length.ts
       - .github/workflows/verify-md.yml
   push:
     branches: [main]
