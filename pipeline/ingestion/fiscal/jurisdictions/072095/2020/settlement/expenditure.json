@@ -1,0 +1,61 @@
+{
+  "conversions": [
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "general-expenditure"
+        }
+      ],
+      "id": "general-settlement",
+      "inputs": [
+        {
+          "sha256": "204bb1298f49be4a1a895c9e24328a9b6f9799baaae18b9ba55609842be4962a"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true,
+            "ratio_bands": true,
+            "uncounted_subject_lines": [
+              {
+                "name": "般会計の計A",
+                "kind": "総括",
+                "reason": "一般会計の計の行。末尾のAは総括表との対応符号。款の合計額を印字した行で、款の和には入れない。"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "direction": "expenditure",
+  "schema_version": 2,
+  "target": {
+    "document_kind": "settlement",
+    "fiscal_year": 2020,
+    "jurisdiction": "072095"
+  }
+}
