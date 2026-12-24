@@ -53,7 +53,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "amount_first_wraps": true
                 }
               }
             }
@@ -1902,7 +1903,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "amount_first_wraps": true
                 }
               }
             }
@@ -2162,7 +2164,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "amount_first_wraps": true
                 }
               }
             }
@@ -2269,7 +2272,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "amount_first_wraps": true
                 }
               }
             }
@@ -2512,7 +2516,8 @@
                   "indent_chars": 1
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "amount_first_wraps": true
                 }
               }
             }
