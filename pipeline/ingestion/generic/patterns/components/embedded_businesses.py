@@ -25,7 +25,7 @@ def annual_header(self, row):
 YEAR = re.compile(r'(令和|平成)\s*([0-9]+|元)\s*年度')
 COMPLETION = re.compile(r'^完(?:了|成)')
 SITE = re.compile(r'^(?:所在地|場所)')
-NAME_TAIL = re.compile(r'^（(?!仮称)[^（）]*）[^（）]+$')
+NAME_TAIL = re.compile(r'^[（(](?!仮称|[0-9]+[）)])[^（）()]*[）)][^（）()]+$|返還金$')
 
 
 def current_cell(cells):
@@ -731,7 +731,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         active['location'] = {**active['location'], '原典yMax': max(active['location']['原典yMax'], max(w['ye'] for w in row))}
                         continue
                     active = current[max(current)] if current else None
-                    if (active and not pending and active['number'] is None and NAME_TAIL.match(stripped)
+                    if (active and not pending and active['number'] is None and NAME_TAIL.search(stripped)
                             and active['location']['原典物理頁'] == page and active['name_x'] is not None
                             and abs(min(w['x'] for w in row) - offset - active['name_x']) < 6
                             and 0 <= min(w['y'] for w in row) - active['location']['原典yMax'] < 12):
