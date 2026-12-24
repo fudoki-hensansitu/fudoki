@@ -192,6 +192,12 @@ class VersionCodesTest(unittest.TestCase):
         self.assertEqual(version_codes('uv.lock', before, self.LOCK.format(sqlparse='0.6.1', pdfplumber='0.11.11')), set())
         self.assertIsNone(version_codes('uv.lock', before, self.LOCK.format(sqlparse='0.6.0', pdfplumber='0.12.0')))
 
+    def test_packages_in_the_table_key_are_covered(self):
+        from ingestion.fiscal import tables
+        from ingestion.lib import imports
+
+        self.assertLessEqual({name.split()[0] for name in imports.packages(tables.converter_files())}, BUILD_PACKAGES)
+
     def test_every_name_is_declared(self):
         self.assertEqual({name for name, _ in build_versions('uv.lock', (ROOT / 'uv.lock').read_text())}, BUILD_PACKAGES)
         self.assertEqual({name for name, _ in build_versions('mise.toml', (ROOT / 'mise.toml').read_text())}, BUILD_TOOLS)

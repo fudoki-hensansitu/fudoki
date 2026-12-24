@@ -17,7 +17,7 @@ build は自治体を組（表が約1300ずつ）に分けて順に流し、組�
   自治体の一覧（packages/jurisdictions/jurisdictions.json）の行だけが変わった → その自治体だけ
   （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない。一覧の行を消した・財政の表の無い自治体の行・ほかの項目 → 全件）
 - 評価シートの読み取りだけが使うコード（様式ごとの読み方・OCR の語・頁の文字）→ それで読む自治体だけ
-- uv.lock・mise.toml → 表の中身を変えうる package（集計・PDF の読み取り・OCR。`BUILD_PACKAGES`）と tool（`BUILD_TOOLS`）の版が変わったときだけ全件。
+- uv.lock・mise.toml → 表の中身を変えうる package（集計・PDF の読み取り・OCR と、取り込みの表の key に入るもの。`BUILD_PACKAGES`）と tool（`BUILD_TOOLS`）の版が変わったときだけ全件。
   Bun・dbt の間接の依存・build の道具などの版上げは見ない。pyproject.toml も、入る版は uv.lock が決めるので見ない
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と D1 への同期のコードなど）が変わった → 全件
 - この file は範囲を決めて順に呼ぶだけで行の中身を作らないので、変えても全件にしない（必要なら workflow_dispatch で全件を流す）
@@ -75,7 +75,7 @@ REGISTRY = 'packages/jurisdictions/jurisdictions.json'
 PACKAGE_VERSIONS = 'uv.lock'
 TOOL_VERSIONS = 'mise.toml'
 BUILD_PACKAGES = frozenset({
-    'dbt-core', 'dbt-duckdb', 'duckdb', 'numpy', 'pyarrow',
+    'dbt-core', 'dbt-duckdb', 'duckdb', 'jsonschema', 'numpy', 'pyarrow',
     'pdfminer-six', 'pdfplumber', 'pillow', 'pypdfium2',
     'onnxruntime', 'paddleocr', 'paddlepaddle', 'paddlex',
 })
