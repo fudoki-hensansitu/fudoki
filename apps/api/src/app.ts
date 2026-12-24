@@ -219,7 +219,7 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     if (take && !take.ok) {
       const limited = exceededBody(take, now, caller)
       c.res = isMcp
-        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
+        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
         : c.json(limited, 429)
     } else {
       if (isMcp && counted) c.set('onToolResult', (isError) => void (isError || bill()))
