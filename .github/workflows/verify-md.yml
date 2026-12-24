@@ -3,7 +3,11 @@ on:
   pull_request:
     paths:
       - '**.md'
-      - pipeline/verify/md-length.ts
+      - tools/markdown.lint.config.ts
+      - package.json
+      - bun.lock
+      - bunfig.toml
+      - mise.toml
       - .github/workflows/verify-md.yml
   push:
     branches: [main]
@@ -19,4 +23,5 @@ jobs:
         with:
           version: 2026.8.6
           install_args: bun
-      - run: bun pipeline/verify/md-length.ts
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:md

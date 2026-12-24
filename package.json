@@ -27,7 +27,8 @@
     "deploy:docs": "bun run --cwd apps/docs deploy",
     "dev:api": "bun run --cwd apps/api dev",
     "inspect:mcp": "bun run --cwd apps/api inspect",
-    "lint": "bun run --filter '@fudoki/*' lint && bun pipeline/verify/md-length.ts",
+    "lint": "bun run --filter '@fudoki/*' lint && bun run lint:md",
+    "lint:md": "git ls-files -zco --exclude-standard '*.md' | xargs -0 bun lint --no-script --no-warn-ignored -c tools/markdown.lint.config.ts",
     "test": "bun run --filter '@fudoki/*' test",
     "typecheck": "tsc --noEmit",
     "typecheck:all": "bun run typecheck && bun run --filter '@fudoki/*' typecheck",
@@ -37,7 +38,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@eslint/markdown": "9.0.0",
     "@types/bun": "catalog:",
+    "eslint": "10.17.0",
     "typescript": "catalog:"
   }
 }
