@@ -1,6 +1,0 @@
-{
-  "name": "@fudoki/compare",
-  "private": true,
-  "type": "module",
-  "exports": "./compare.ts"
-}

@@ -1,4 +1,0 @@
-import { defineHandler } from 'void'
-import { OFFLINE_HTML } from '../pwa'
-
-export const GET = defineHandler(() => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }))

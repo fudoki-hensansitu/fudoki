@@ -10,7 +10,6 @@ on:
       - pipeline/dbt/models/marts/**/_models.yml
       - pipeline/dbt/models/d1/**
       - pipeline/dbt/seeds/**/_seeds.yml
-      - DESIGN.md
       - package.json
       - bun.lock
       - bunfig.toml

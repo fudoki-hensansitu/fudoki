@@ -1,1 +1,0 @@
-export const DESCRIPTION = '住んでいるまちを選ぶと、自治体の歳出を1人あたりに割ったレシートが出ます。データは風土記（fudoki.dev）から。'

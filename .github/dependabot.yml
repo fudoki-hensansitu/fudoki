@@ -16,7 +16,6 @@ updates:
           - '@types/*'
           - cf
           - oxlint
-          - shadcn
           - typescript
           - vite
       production:
