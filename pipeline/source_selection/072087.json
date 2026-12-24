@@ -1531,9 +1531,221 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未取得（喜多方市公式サイトの市議会・審議結果の頁と検索を確認。令和7年度歳入歳出決算の認定は令和8年第8回（9月）定例会の議案第95号として提案され継続審査となったことが確認できるが、歳入歳出決算書・決算審査意見書のPDFは見つからなかった。確認日 2026-12-24）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和7年度喜多方市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く）",
+      "landing_url": "https://www.city.kitakata.fukushima.jp/soshiki/kansa/59742.html",
+      "inspected_at": "2026-12-24T13:28:52+09:00",
+      "files": [
+        {
+          "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59155.pdf",
+          "sha256": "0570e067be440a73782c41541141426cd76bcda350e369ec080a43a096a42e54",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "公有林整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "公有林整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "工業団地造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "工業団地造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "都市計画事業塩川駅西土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "都市計画事業塩川駅西土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "駒形財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "駒形財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "一ノ木財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "一ノ木財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "早稲谷財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "早稲谷財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
     },
     {
       "target": {
@@ -1541,9 +1753,221 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未取得（喜多方市公式サイトの市議会・審議結果と決算特別委員会の頁、検索を確認。令和6年度歳入歳出決算の認定は令和7年第7回（9月）定例会の議案第81号として提案され、決算特別委員会（令和7年10月8日〜20日）で審査されたことが確認できるが、歳入歳出決算書・決算審査意見書のPDFは見つからなかった。確認日 2026-12-24）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和6年度喜多方市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く）",
+      "landing_url": "https://www.city.kitakata.fukushima.jp/soshiki/kansa/59742.html",
+      "inspected_at": "2026-12-24T13:28:52+09:00",
+      "files": [
+        {
+          "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59154.pdf",
+          "sha256": "85894d02fe872d2cf06031985753e3f16c418021b93b8b5af8d6cb8895ae4cc5",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 47,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "介護保険事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "公有林整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "公有林整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "工業団地造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "工業団地造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "都市計画事業塩川駅西土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "都市計画事業塩川駅西土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "駒形財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "駒形財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "一ノ木財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "一ノ木財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "早稲谷財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "早稲谷財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
     },
     {
       "target": {
@@ -1565,7 +1989,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未取得（喜多方市公式サイトと検索を確認。喜多方市の事務事業評価・行政評価の公表頁や評価シートのPDFは見つからなかった。確認日 2026-12-24）。",
+      "reason": "外部評価委員会報告書はあるが評価シートではないため対象外（喜多方市公式サイトの事務事業評価結果の頁 https://www.city.kitakata.fukushima.jp/soshiki/kikaku/40292.html を確認。令和6〜4年度の外部評価委員会報告書PDFが公開されているが、数事業だけの外部評価調書で予算・決算額や実績年度を持たない。確認日 2026-12-24）",
       "candidates": []
     },
     {
@@ -1575,7 +1999,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未取得（喜多方市公式サイトと検索を確認。喜多方市の事務事業評価・行政評価の公表頁や評価シートのPDFは見つからなかった。確認日 2026-12-24）。",
+      "reason": "外部評価委員会報告書はあるが評価シートではないため対象外（喜多方市公式サイトの事務事業評価結果の頁 https://www.city.kitakata.fukushima.jp/soshiki/kikaku/40292.html を確認。令和6〜4年度の外部評価委員会報告書PDFが公開されているが、数事業だけの外部評価調書で予算・決算額や実績年度を持たない。確認日 2026-12-24）",
       "candidates": []
     },
     {
@@ -1585,7 +2009,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未取得（喜多方市公式サイトと検索を確認。喜多方市の事務事業評価・行政評価の公表頁や評価シートのPDFは見つからなかった。確認日 2026-12-24）。",
+      "reason": "外部評価委員会報告書はあるが評価シートではないため対象外（喜多方市公式サイトの事務事業評価結果の頁 https://www.city.kitakata.fukushima.jp/soshiki/kikaku/40292.html を確認。令和6〜4年度の外部評価委員会報告書PDFが公開されているが、数事業だけの外部評価調書で予算・決算額や実績年度を持たない。確認日 2026-12-24）",
       "candidates": []
     }
   ]
