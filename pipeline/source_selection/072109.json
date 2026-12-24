@@ -2,6 +2,1309 @@
   "jurisdiction": "072109",
   "name": "二本松市",
   "official_url": "https://www.city.nihonmatsu.lg.jp/",
-  "selections": [],
-  "unresolved_candidates": []
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和８年度二本松市一般会計予算ほか特別会計予算",
+      "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
+      "inspected_at": "2026-12-24T04:02:05+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 5
+                },
+                {
+                  "start": 14,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 144,
+                  "end": 144
+                },
+                {
+                  "start": 148,
+                  "end": 153
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 170,
+                  "end": 170
+                },
+                {
+                  "start": 172,
+                  "end": 173
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 184
+                },
+                {
+                  "start": 186,
+                  "end": 187
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 202,
+                  "end": 202
+                },
+                {
+                  "start": 206,
+                  "end": 215
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 236,
+                  "end": 236
+                },
+                {
+                  "start": 238,
+                  "end": 239
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 246,
+                  "end": 246
+                },
+                {
+                  "start": 248,
+                  "end": 249
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 260,
+                  "end": 260
+                },
+                {
+                  "start": 262,
+                  "end": 263
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 270,
+                  "end": 270
+                },
+                {
+                  "start": 272,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 280,
+                  "end": 280
+                },
+                {
+                  "start": 282,
+                  "end": 283
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 290,
+                  "end": 290
+                },
+                {
+                  "start": 292,
+                  "end": 293
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 300,
+                  "end": 300
+                },
+                {
+                  "start": 302,
+                  "end": 303
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 7
+                },
+                {
+                  "start": 60,
+                  "end": 123
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 145,
+                  "end": 145
+                },
+                {
+                  "start": 154,
+                  "end": 163
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 170,
+                  "end": 170
+                },
+                {
+                  "start": 174,
+                  "end": 175
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 184
+                },
+                {
+                  "start": 188,
+                  "end": 191
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 203,
+                  "end": 203
+                },
+                {
+                  "start": 216,
+                  "end": 225
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 236,
+                  "end": 236
+                },
+                {
+                  "start": 240,
+                  "end": 241
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 246,
+                  "end": 246
+                },
+                {
+                  "start": 250,
+                  "end": 251
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 260,
+                  "end": 260
+                },
+                {
+                  "start": 264,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 270,
+                  "end": 270
+                },
+                {
+                  "start": 274,
+                  "end": 275
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 280,
+                  "end": 280
+                },
+                {
+                  "start": 284,
+                  "end": 285
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 290,
+                  "end": 290
+                },
+                {
+                  "start": 294,
+                  "end": 295
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 300,
+                  "end": 300
+                },
+                {
+                  "start": 304,
+                  "end": 305
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和７年度二本松市一般会計予算ほか特別会計予算",
+      "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
+      "inspected_at": "2026-12-24T04:02:05+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "2cf54149c5174cb4f0567d9cc646222d8f27652eaf8114165288092dbf0d4309",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 5
+                },
+                {
+                  "start": 14,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 144,
+                  "end": 144
+                },
+                {
+                  "start": 148,
+                  "end": 153
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 170,
+                  "end": 170
+                },
+                {
+                  "start": 172,
+                  "end": 173
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 184
+                },
+                {
+                  "start": 186,
+                  "end": 189
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 204,
+                  "end": 204
+                },
+                {
+                  "start": 208,
+                  "end": 217
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 238,
+                  "end": 238
+                },
+                {
+                  "start": 240,
+                  "end": 241
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 248,
+                  "end": 248
+                },
+                {
+                  "start": 250,
+                  "end": 251
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 262,
+                  "end": 262
+                },
+                {
+                  "start": 264,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 272,
+                  "end": 272
+                },
+                {
+                  "start": 274,
+                  "end": 275
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 282,
+                  "end": 282
+                },
+                {
+                  "start": 284,
+                  "end": 285
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 292,
+                  "end": 292
+                },
+                {
+                  "start": 294,
+                  "end": 295
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 302,
+                  "end": 302
+                },
+                {
+                  "start": 304,
+                  "end": 305
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 7
+                },
+                {
+                  "start": 62,
+                  "end": 123
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 145,
+                  "end": 145
+                },
+                {
+                  "start": 154,
+                  "end": 163
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 170,
+                  "end": 170
+                },
+                {
+                  "start": 174,
+                  "end": 175
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 184,
+                  "end": 184
+                },
+                {
+                  "start": 190,
+                  "end": 193
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 205,
+                  "end": 205
+                },
+                {
+                  "start": 218,
+                  "end": 227
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 238,
+                  "end": 238
+                },
+                {
+                  "start": 242,
+                  "end": 243
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 248,
+                  "end": 248
+                },
+                {
+                  "start": 252,
+                  "end": 253
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 262,
+                  "end": 262
+                },
+                {
+                  "start": 266,
+                  "end": 267
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 272,
+                  "end": 272
+                },
+                {
+                  "start": 276,
+                  "end": 277
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 282,
+                  "end": 282
+                },
+                {
+                  "start": 286,
+                  "end": 287
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 292,
+                  "end": 292
+                },
+                {
+                  "start": 296,
+                  "end": 297
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 302,
+                  "end": 302
+                },
+                {
+                  "start": 306,
+                  "end": 307
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（二本松市公式サイトと検索エンジンのサイト内検索で探したが、令和6年度の一般会計・特別会計予算書（議案第24号ほか）のPDFは見つからなかった。令和6年度（一般・特別）会計予算参考資料はDocswellの非公式コピーしか見つからず、出典に使えない。確認日：2026-12-24）。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（二本松市公式サイトと検索エンジンのサイト内検索で探したが、令和5年度の一般会計・特別会計予算書のPDFは見つからなかった。確認日：2026-12-24）。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未取得（二本松市公式サイトと検索エンジンで探したが、令和7年度の一般会計・特別会計（公営企業会計を除く）歳入歳出決算審査意見書のPDFは見つからなかった。公営企業会計の決算審査意見書（８監第２５号、令和８年６月３０日）はあるが、一般会計・特別会計を対象としない。確認日：2026-12-24）。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和６年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
+      "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
+      "inspected_at": "2026-12-24T04:02:05+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "b03de149c101f32551b88af60707ee0c1dd0c7422a1810e7dabc3e8531c50b9a",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 64
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和５年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
+      "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",
+      "inspected_at": "2026-12-24T04:02:05+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "c77a6729bb11bc3e3ce074b833e4a6da8488da72954c2664a71efcb9856d2915",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": [
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072109",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "candidates": []
+    }
+  ]
 }
