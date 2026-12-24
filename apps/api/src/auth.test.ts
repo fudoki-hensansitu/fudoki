@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import { createApp } from './app'
-import { FAILURES_PER_MINUTE } from './auth'
 import type { Db } from './shared/repository/db'
 import { callWebOp } from './web-ops'
-import { authEnv, limiter, memoryCache, platformStub, TEST_API_KEY, testAssemblyDb, testDb } from './testing'
+import { authEnv, memoryCache, platformStub, TEST_API_KEY, testAssemblyDb, testDb } from './testing'
 
 const OTHER_SERVICE = { userId: 'user_other', organizationId: 'org_other' }
 
@@ -83,38 +82,9 @@ describe('REST の API キー', () => {
     expect(cache.store.size).toBe(0)
   })
 
-  test('確かめるのに失敗し続けた IP は 429 にし、60秒は確かめていないキーを platform を呼ばず止める。確かめ済みの正しいキーは通す', async () => {
-    env.API_KEY_FAILURES = limiter(FAILURES_PER_MINUTE)
-    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
-    for (let i = 0; i < FAILURES_PER_MINUTE; i++) expect((await get('/v1/jurisdictions', bearer(`sk_bad_${i}`))).status).toBe(401)
-    const blocked = await get('/v1/jurisdictions', bearer('sk_bad_x'))
-    expect(blocked.status).toBe(429)
-    expect(blocked.headers.get('Retry-After')).toBe('60')
-    const before = platform.calls.length
-    expect((await get('/v1/jurisdictions', bearer('sk_unseen'))).status).toBe(429)
-    expect(platform.calls.length).toBe(before)
-    expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
-    expect(platform.calls.length).toBe(before)
-    expect((await app.request('/v1/jurisdictions', { headers: { 'CF-Connecting-IP': '198.51.100.1', ...bearer(TEST_API_KEY) } }, env)).status).toBe(200)
-  })
-
-  test('IPv6 は /64 ごとに失敗を数え、同じ /64 の別の送信元も止める', async () => {
-    env.API_KEY_FAILURES = limiter(FAILURES_PER_MINUTE)
-    const from = (ip: string, key: string) => app.request('/v1/jurisdictions', { headers: { 'CF-Connecting-IP': ip, ...bearer(key) } }, env)
-    for (let i = 0; i < FAILURES_PER_MINUTE; i++) expect((await from(`2001:db8:1:2::${i + 1}`, `sk_bad_${i}`)).status).toBe(401)
-    expect((await from('2001:db8:1:2:ffff::9', 'sk_bad_x')).status).toBe(429)
-    expect((await from('2001:db8:1:3::1', TEST_API_KEY)).status).toBe(200)
-  })
-
-  test('利用者ごとに1分 60 回まで。超えたら RateLimit の header つきで 429', async () => {
-    env.API_CALLER_LIMIT = limiter(60)
-    for (let i = 0; i < 60; i++) expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
-    const res = await get('/v1/jurisdictions', bearer(TEST_API_KEY))
-    expect(res.status).toBe(429)
-    expect(res.headers.get('RateLimit-Policy')).toBe('"burst";q=60;w=60')
-    expect(res.headers.get('RateLimit')).toBe('"burst";r=0;t=60')
-    expect(res.headers.get('Retry-After')).toBe('60')
-    expect(((await res.json()) as { error: { code: string } }).error.code).toBe('RESOURCE_EXHAUSTED')
+  test('無料枠のほかに回数の制限は無く、間違ったキーが続いた IP からも、確かめていない正しいキーが通る', async () => {
+    for (let i = 0; i < 100; i++) expect((await get('/v1/jurisdictions', bearer(`sk_bad_${i}`))).status).toBe(401)
+    for (let i = 0; i < 100; i++) expect((await get('/v1/jurisdictions', bearer(TEST_API_KEY))).status).toBe(200)
   })
 
   test('キーを求めるのは /v1/ の下だけで、MCP と /health と web の内部の口はキーなしで読める', async () => {

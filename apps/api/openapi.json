@@ -2921,7 +2921,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3003,7 +3003,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3162,7 +3162,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3255,7 +3255,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3393,7 +3393,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3520,7 +3520,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3613,7 +3613,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3773,7 +3773,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3866,7 +3866,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4026,7 +4026,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4130,7 +4130,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4313,7 +4313,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4417,7 +4417,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4751,7 +4751,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5136,7 +5136,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5263,7 +5263,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5356,7 +5356,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5494,7 +5494,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5598,7 +5598,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5713,7 +5713,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6045,7 +6045,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6357,7 +6357,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6484,7 +6484,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6577,7 +6577,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6715,7 +6715,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7064,7 +7064,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7224,7 +7224,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7317,7 +7317,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7477,7 +7477,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7581,7 +7581,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7754,7 +7754,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7858,7 +7858,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -8216,7 +8216,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -8530,7 +8530,7 @@
             }
           },
           "429": {
-            "description": "1分の上限か1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
+            "description": "1日の無料枠を超えた（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
