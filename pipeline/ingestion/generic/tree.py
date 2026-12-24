@@ -872,7 +872,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.name += label_text
             continue
         if (amount_first is not None and amount_first.module.continues(
-                previous, label, money, code, entries[index + 1][0] if index + 1 < len(entries) else None)):
+                previous, label, money, code, entries[index + 1][0] if index + 1 < len(entries) else None,
+                amount_first.value)):
             previous.lines.append(label)
             previous.name += label_text
             continue

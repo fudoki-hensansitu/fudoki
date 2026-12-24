@@ -80,6 +80,7 @@
                 "quirks": {
                   "office_departments": true,
                   "wrapped_departments": true,
+                  "amount_first_wraps": 250,
                   "kana_set_apart": true
                 }
               }
@@ -167,6 +168,7 @@
                 "quirks": {
                   "office_departments": true,
                   "wrapped_departments": true,
+                  "amount_first_wraps": 250,
                   "kana_set_apart": true
                 }
               }
