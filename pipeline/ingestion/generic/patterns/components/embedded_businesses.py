@@ -22,6 +22,37 @@ def annual_header(self, row):
     return headers
 
 
+YEAR = re.compile(r'(令和|平成)\s*([0-9]+|元)\s*年度')
+COMPLETION = re.compile(r'^完(?:了|成)')
+SITE = re.compile(r'^(?:所在地|場所)')
+NAME_TAIL = re.compile(r'^（(?!仮称)[^（）]*）[^（）]+$')
+
+
+def current_cell(cells):
+    years = {name: found for name in cells if (found := YEAR.fullmatch(name))}
+    latest = max(years, key=lambda name: (years[name][1] == '令和', 1 if years[name][2] == '元' else int(years[name][2])))
+    return cells[latest]
+
+
+def work_place(self, rows, page):
+    printed = [self.compact(self.text(row)) for row in rows]
+    end = next((index for index, value in enumerate(printed) if COMPLETION.match(value)), None)
+    if not end or any(SITE.match(value) for value in printed):
+        return None
+    words = [word for row in rows[:end] for word in row]
+    if any(word['y'] < 60 for word in words):
+        return None
+    main = max(rows[:end], key=lambda row: max(w['xe'] for w in row) - min(w['x'] for w in row))
+    beside = [row for row in rows[:end] if row is not main]
+    if not beside:
+        return self.text(main), words
+    start = min(word['x'] for row in beside for word in row)
+    lines = [self.text(row) for row in beside]
+    lines[0] = self.text([w for w in main if w['x'] < start]) + lines[0]
+    lines[-1] += self.text([w for w in main if w['x'] >= start])
+    return '\n'.join(lines), words
+
+
 def annual_row(self, row, headers, page):
     numbers = [w for w in row if self.AMOUNT.fullmatch(w['text'].removesuffix('円'))]
     if not numbers or len(numbers) != len(headers):
@@ -428,6 +459,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
     reserve_path = {}
     reserve_total = None
     annual = None
+    place = None
     awaiting_header = False
     pending = []
     pending_department = []
@@ -590,6 +622,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                 if '施工概要' in stripped:
                     awaiting_header = True
                     annual = None
+                    place = work_place(self, pending, page)
                     pending = []
                     continue
                 if awaiting_header:
@@ -600,6 +633,15 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         owner = current[max(current)]
                         owner['has_children'] = True
                         annual = {'headers': headers, 'owner': owner}
+                        if place:
+                            name, place_words = place
+                            annual['owner'] = {
+                                'rank': owner['rank'] + 1, 'number': None, 'name': name, 'amount': None,
+                                'department': None, 'name_x': None, 'amount_location': {},
+                                'location': self.coordinates(place_words, page), 'parent': owner,
+                                'context': self.context(parents), 'has_children': True, 'annual_rows': []}
+                            nodes.append(annual['owner'])
+                            place = None
                         annual['source_start'] = (page, int(offset != 0), min(word['y'] for word in row))
                         annual_names.update(h['name'] for h in headers)
                         awaiting_header = False
@@ -615,6 +657,10 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                                   **self.coordinates(row, page)}
                         if self.compact(name) == '計':
                             annual_controls.append(record)
+                            if annual['owner']['amount'] is None:
+                                annual['owner'].update(zip(('amount', 'amount_location'), current_cell(cells)))
+                                for item in annual['owner']['annual_rows']:
+                                    item.update(self.rule('node_context')(annual['owner']))
                             start_page, half, top = annual['source_start']
                             if start_page == page:
                                 handled.append((page, half, top, max(word['ye'] for word in row)))
@@ -663,6 +709,11 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                                                  'bbox': staff_box})
                                 pending = []
                                 continue
+                    office = [w for w in row if w['x'] > offset + 395]
+                    if office and self.compact(self.text(office)) == f'［{self.compact(self.text(row[:-len(office)]))}］':
+                        pending_department = [{'page': page, 'y': min(w['y'] for w in row), 'value': self.text(office)}]
+                        pending = []
+                        continue
                     if value.startswith('［') and min(w['x'] for w in row) > offset + 395:
                         project = current.get(0)
                         if project:
@@ -678,6 +729,14 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         active = current[max(current)]
                         active['name'] += '\n' + value
                         active['location'] = {**active['location'], '原典yMax': max(active['location']['原典yMax'], max(w['ye'] for w in row))}
+                        continue
+                    active = current[max(current)] if current else None
+                    if (active and not pending and active['number'] is None and NAME_TAIL.match(stripped)
+                            and active['location']['原典物理頁'] == page and active['name_x'] is not None
+                            and abs(min(w['x'] for w in row) - offset - active['name_x']) < 6
+                            and 0 <= min(w['y'] for w in row) - active['location']['原典yMax'] < 12):
+                        active['name'] += '\n' + value
+                        active['location'] = {**active['location'], '原典yMax': max(w['ye'] for w in row)}
                         continue
                     if value and not set(stripped) <= {'円', '％'}:
                         pending.append(row)

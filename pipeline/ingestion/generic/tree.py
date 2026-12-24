@@ -113,6 +113,8 @@ class Item:
     unnumbered_shift: int = 0
     level_start: float | None = None
     department: str | None = None
+    opened_department: tuple[str | None] | None = None
+    closing_department: tuple[str | None] | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -700,7 +702,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     code_line = quirk(settings, 'department_below')
     amount_first = quirk(settings, 'amount_first_wraps')
     above = quirk(settings, 'department_above')
-    pending_department: tuple[int, str] | None = None
+    opened_department: tuple[str | None] | None = None
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
@@ -851,8 +853,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             continue
         whole = normalize(text(line_of(label, money)))
         if (above is not None and code is None and label and not money
-                and (heading_department := above.module.heads(entries, index, whole)) is not None):
-            pending_department = (index + 1, heading_department)
+                and (opened := above.module.opens(entries, index, whole, previous)) is not None):
+            opened_department = opened
             continue
         if (previous is not None and code is None and whole[:1] in '(（' and whole[-1:] in ')）'
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
@@ -920,7 +922,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped and not (pending_department is not None and pending_department[0] == index):
+        if wrapped and opened_department is None:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -950,12 +952,13 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 result.append(item)
             continue
         item = Item(group, label[0].page, [label], code, name, 0)
-        if pending_department is not None and pending_department[0] == index:
-            item.department = pending_department[1]
+        item.opened_department, opened_department = opened_department, None
         for run in money:
             item.amounts.append((header, run))
         measure(item, label, code)
         result.append(item)
+    if opened_department is not None and result:
+        result[-1].closing_department = opened_department
     if (starts := quirk(settings, 'line_starts')) is not None:
         starts.module.shift(result, starts.value)
     if (heads := quirk(settings, 'group_heads')) is not None:
@@ -1638,6 +1641,7 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
     dots = quirk(settings, 'dot_bullets')
     whole_names = {normalize(name): kind for name, kind in whole.value.items()} if whole is not None else {}
     tables, tabled = quirk(settings, 'rate_tables'), False
+    numbered_heads: set[int] = set()
     indented, numbered_x = quirk(settings, 'indented_counts'), None
     for item in items:
         if rows is not None:
@@ -1651,6 +1655,7 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
         if note and (paren := quirk(settings, 'numbered_paren_items')) is not None and paren.module.numbered(raw):
             note = False
             paren.module.tighten(item)
+            numbered_heads.add(id(item))
         if tables is not None and (tabled := tables.module.within(raw, item, tabled, tables.value)) and not note:
             note, item.hint = True, tables.module.KIND
         if not note and highlights is not None and highlights.module.listed(item) and id(item) not in column_amount_items:
@@ -1700,7 +1705,8 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             item.indent = previous.indent
             result[-1] = item
             continue
-        if (previous and previous.role == 'annotation' and not previous.amounts and item.page == previous.page
+        if (previous and (previous.role == 'annotation' or id(previous) in numbered_heads)
+                and not previous.amounts and item.page == previous.page
                 and (opened := ''.join(normalize(text(line)) for line in previous.lines)).startswith(('(', '（'))
                 and len(re.findall(r'[(（]', opened)) > len(re.findall(r'[)）]', opened))
                 and (item.amounts or re.search(r'[)）]$', normalize(text(item.lines[-1]))))
@@ -1800,6 +1806,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     nodes, amounts, unowned, notes = [], [], [], []
     placed: list[Item] = []
     departments: dict[tuple, str | None] = {}
+    opened_departments: dict[str, tuple[str | None]] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
     marked_subjects = quirk(document, 'marked_subjects')
@@ -2443,6 +2450,16 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     found_department = departments.get(department_owner)
                 departments[department_owner] = found_department
                 item.department = found_department
+            if not item.group.subject and quirk((layout or {}).get(item.group.axis), 'department_above') is not None:
+                axis, department_owner = item.group.axis, (item.group.axis, id(stack[-1]) if stack else None)
+                if item.opened_department is not None:
+                    opened_departments[axis] = item.opened_department
+                if item.depth == 1:
+                    if axis in opened_departments:
+                        departments[department_owner], = opened_departments.pop(axis)
+                    item.department = departments.get(department_owner)
+                if item.closing_department is not None:
+                    opened_departments[axis] = item.closing_department
             if not item.group.subject and item.name and (
                     wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
                     and (split := wrapped.module.split(item)) is not None:
