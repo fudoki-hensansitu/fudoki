@@ -80,6 +80,7 @@ class Group:
     levels: int | None = None
     kana: Quirk | None = field(default=None, compare=False, repr=False)
     numbers_right: Quirk | None = field(default=None, compare=False, repr=False)
+    closing_department: tuple[str | None] | None = field(default=None, compare=False, repr=False)
 
     @property
     def x0(self) -> float:
@@ -114,7 +115,6 @@ class Item:
     level_start: float | None = None
     department: str | None = None
     opened_department: tuple[str | None] | None = None
-    closing_department: tuple[str | None] | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -957,8 +957,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             item.amounts.append((header, run))
         measure(item, label, code)
         result.append(item)
-    if opened_department is not None and result:
-        result[-1].closing_department = opened_department
+    group.closing_department = opened_department
     if (starts := quirk(settings, 'line_starts')) is not None:
         starts.module.shift(result, starts.value)
     if (heads := quirk(settings, 'group_heads')) is not None:
@@ -1807,6 +1806,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     placed: list[Item] = []
     departments: dict[tuple, str | None] = {}
     opened_departments: dict[str, tuple[str | None]] = {}
+    detail_groups: dict[str, Group] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
     marked_subjects = quirk(document, 'marked_subjects')
@@ -2239,6 +2239,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         joined = quirk(document, 'joined_repeated_codes')
         codeless_items = document_quirk('codeless_column_items')
         for _, _, item in events:
+            above = detail_groups.get(item.group.axis)
+            detail_groups[item.group.axis] = item.group
+            if above is not None and above is not item.group and above.closing_department is not None:
+                opened_departments[item.group.axis] = above.closing_department
+            if item.opened_department is not None:
+                opened_departments[item.group.axis] = item.opened_department
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
                     and (row[0].depth < subject_depth or item.code is None) and id(item) not in numbered_names \
                     and row[1] - .5 <= item.anchor <= row[2] + .5 \
@@ -2451,15 +2457,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 departments[department_owner] = found_department
                 item.department = found_department
             if not item.group.subject and quirk((layout or {}).get(item.group.axis), 'department_above') is not None:
-                axis, department_owner = item.group.axis, (item.group.axis, id(stack[-1]) if stack else None)
-                if item.opened_department is not None:
-                    opened_departments[axis] = item.opened_department
+                department_owner = (item.group.axis, id(stack[-1]) if stack else None)
                 if item.depth == 1:
-                    if axis in opened_departments:
-                        departments[department_owner], = opened_departments.pop(axis)
+                    if item.group.axis in opened_departments:
+                        departments[department_owner], = opened_departments.pop(item.group.axis)
                     item.department = departments.get(department_owner)
-                if item.closing_department is not None:
-                    opened_departments[axis] = item.closing_department
             if not item.group.subject and item.name and (
                     wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
                     and (split := wrapped.module.split(item)) is not None:

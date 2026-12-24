@@ -16,17 +16,24 @@ def opens(entries: list, index: int, whole: str, previous) -> tuple[str | None] 
         return None
     label = entries[index][0]
     following = entries[index + 1] if index + 1 < len(entries) else None
-    if following is None:
-        if previous is None or label[0].x0 > previous.lines[0][0].x0 - .3 * (label[0].y1 - label[0].y0):
-            return None
-    elif not following[0] or not (found is not None and MARK.match(following[0][0].text)
-                                  or following[2] is None and _unmarked_head(label, following[0])):
+    if not (_apart(label, previous, found is not None) or following is not None and following[0]
+            and (found is not None and MARK.match(following[0][0].text)
+                 or following[2] is None and _unmarked_head(label, following[0]))):
         return None
     return (found.group(1) if found is not None else None,)
+
+
+def _apart(label: list, previous, department: bool) -> bool:
+    if previous is None:
+        return False
+    first, last, size = previous.lines[0][0], previous.lines[-1][0], label[0].y1 - label[0].y0
+    return (label[0].x0 <= first.x0 - .3 * size
+            or department and (MARK.match(first.text) is not None and label[0].x0 < first.x0 + size
+                               or label[0].page == last.page and label[0].y0 - last.y1 > size))
 
 
 def _unmarked_head(label: list, following: list) -> bool:
     head = following[0]
     size = head.y1 - head.y0
     return (not BULLET.match(head.text) and abs(head.x0 - label[0].x0) <= 1.5 * size
-            and head.page == label[-1].page and 0 < head.y0 - label[-1].y1 <= 3 * size)
+            and head.page == label[-1].page and -.5 * size < head.y0 - label[-1].y1 <= 3 * size)

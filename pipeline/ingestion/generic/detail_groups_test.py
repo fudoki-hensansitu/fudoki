@@ -46,6 +46,34 @@ class DepartmentGroupsTest(unittest.TestCase):
             [*note('◎契約事務費', 110, '2,000')]),
             [('庁舎管理費', '総務課'), ('・光熱水費', None), ('契約事務費', '契約課')])
 
+    def test_a_department_right_under_a_project_without_details_heads_the_next_page(self):
+        self.assertEqual(built(
+            [*subject('1', '総務費', 110, '300'), *note('(総務課)', 110), *note('◎庁舎管理費', 122, '1,000'), *note('(契約課)', 134)],
+            [*note('◎契約事務費', 110, '2,000')]),
+            [('庁舎管理費', '総務課'), ('契約事務費', '契約課')])
+
+    def test_a_department_below_a_blank_line_is_not_part_of_the_name_above(self):
+        self.assertEqual(built(
+            [*subject('1', '総務費', 110, '300'), *note('(総務課)', 110), *note('◎庁舎管理費', 122, '1,000'),
+             *note('・光熱水費', 134, '1,000'), *note('(契約課)', 170)],
+            [*note('◎契約事務費', 110, '2,000')]),
+            [('庁舎管理費', '総務課'), ('・光熱水費', '総務課'), ('契約事務費', '契約課')])
+
+    def test_a_department_below_a_note_heads_the_next_page(self):
+        layout = {'indent_chars': 1, 'note_kinds': {'(': '内訳'}, 'quirks': {'department_above': True}}
+        nodes = details((
+            [*subject('1', '総務費', 110, '300'), *note('(総務課)', 110), *note('◎庁舎管理費', 122, '1,000'),
+             *note('(工事1件', 134, '1,000', 258), *note('(契約課)', 170)],
+            [*note('◎契約事務費', 110, '2,000')]), 'indent', layout)
+        self.assertEqual([(node['name_text'], node['department_text']) for node in nodes],
+                         [('庁舎管理費', '総務課'), ('契約事務費', '契約課')])
+
+    def test_a_department_at_the_foot_of_a_page_heads_the_next_page_even_when_a_subject_starts_there(self):
+        self.assertEqual(built(
+            [*subject('1', '総務費', 110, '300'), *note('◎庁舎管理費', 122, '1,000'), *note('(契約課)', 134)],
+            [*subject('2', '民生費', 110, '2,000'), *note('◎職員給与費', 110, '2,000')]),
+            [('庁舎管理費', None), ('職員給与費', '契約課')])
+
     def test_a_department_does_not_reach_the_next_subject(self):
         self.assertEqual(built([
             *subject('1', '総務費', 110, '1,000'), *note('(総務課)', 110), *note('◎庁舎管理費', 122, '1,000'),
