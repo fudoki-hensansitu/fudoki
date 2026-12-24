@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { ApiError, MAX_SEARCH_BINDS } from './shared/domain'
+import { ApiError, MAX_SEARCH_BINDS, MAX_YEARS } from './shared/domain'
 import { tools as operations } from './app'
 import { decodeToken } from './shared/repository/paging'
 import { SubjectSearchInput } from './expenditure/usecase'
@@ -67,7 +67,7 @@ function validQuery(r: () => number): unknown {
   const min = 2015 + Math.floor(r() * 10)
   return {
     document_kind: pick(r, ['settlement', 'initial']),
-    fiscal_year: { min, max: min + Math.floor(r() * 5) },
+    fiscal_year: { min, max: min + Math.floor(r() * MAX_YEARS) },
     where,
     order_by: Array.from({ length: Math.floor(r() * 4) }, () => ({ column: pick(r, ['display_name', 'amount_yen', 'subject_id', 'level', 'code']), desc: r() < 0.5 })).filter((k, i, a) => a.findIndex((x) => x.column === k.column) === i),
     page_size: 1 + Math.floor(r() * 50),
@@ -88,7 +88,7 @@ describe('schema の fuzz', () => {
       if (result.success) {
         ok++
         expect(countBinds(result.data.fiscal_year, result.data.where as never)).toBeLessThanOrEqual(MAX_SEARCH_BINDS)
-        expect(result.data.fiscal_year.max - result.data.fiscal_year.min).toBeLessThan(5)
+        expect(result.data.fiscal_year.max - result.data.fiscal_year.min).toBeLessThan(MAX_YEARS)
       }
     }
     expect(ok).toBeGreaterThan(0)
