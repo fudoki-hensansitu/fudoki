@@ -34,6 +34,20 @@ class UnclosedBracketTest(unittest.TestCase):
         self.assertEqual([item.name for item in items(group(words), '説明')], ['利用料(第一)', '小学校'])
 
 
+class NameUnderItsAmountTest(unittest.TestCase):
+    def names(self, first: str, second: str) -> list[str]:
+        words = [glyph(first, 60.0, 100.0), glyph('86', 285.0, 100.0, 4.0), glyph(second, 74.0, 112.0),
+                 glyph('(2)その他', 60.0, 124.0), glyph('9', 285.0, 124.0, 4.0)]
+        settings = {'marks': {'(1)': 1}, 'quirks': {'amount_first_wraps': 150}}
+        return [item.name for item in items(group(words), '説明', settings=settings)]
+
+    def test_a_line_under_a_name_that_reaches_the_edge_continues_it(self):
+        self.assertEqual(self.names('(1)コミュニティ施設等の', '整備費等助成'), ['コミュニティ施設等の整備費等助成', 'その他'])
+
+    def test_a_line_under_a_short_name_stays_apart(self):
+        self.assertEqual(self.names('(1)道路の改修', '車道改修'), ['道路の改修', '車道改修', 'その他'])
+
+
 class BareNumberTest(unittest.TestCase):
     def test_a_number_alone_with_an_amount_keeps_its_print(self):
         words = [glyph('委託料その', 60.0, 100.0), glyph('１', 60.0, 112.0), glyph('600', 260.0, 112.0, 4.0)]

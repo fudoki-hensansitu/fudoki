@@ -25,7 +25,7 @@ def annual_header(self, row):
 YEAR = re.compile(r'(令和|平成)\s*([0-9]+|元)\s*年度')
 COMPLETION = re.compile(r'^完(?:了|成)')
 SITE = re.compile(r'^(?:所在地|場所)')
-NAME_TAIL = re.compile(r'^(?![（(](?:仮称|[0-9]+[）)]))(?:[（(][^（）()]*[）)][^（）()]+|.*返還金)$')
+NOT_NAME = re.compile(r'^(?:完(?:了|成)|所在地|場所|［|計|\([0-9]+\)|[（(][^（）()]*[）)]$)')
 
 
 def current_cell(cells):
@@ -51,6 +51,27 @@ def work_place(self, rows, page):
     lines[0] = self.text([w for w in main if w['x'] < start]) + lines[0]
     lines[-1] += self.text([w for w in main if w['x'] >= start])
     return '\n'.join(lines), words
+
+
+def continues_name(self, node, row, page, offset):
+    value = self.compact(self.text(row))
+    location = node['location']
+    if (NOT_NAME.match(value) or node['name_x'] is None or location['原典物理頁'] != page
+            or not -2.5 < min(w['y'] for w in row) - location['原典yMax'] < 12):
+        return False
+    indent = min(w['x'] for w in row) - offset - node['name_x']
+    bracketed = value[0] in '「（('
+    if node['number']:
+        aligned = 13 < indent < 20
+    else:
+        aligned = abs(indent) < 1 or bracketed and -6 < indent < 0
+    return aligned and (bracketed or node['name_end'] >= 150)
+
+
+def attach_name(self, tail):
+    node, row = tail
+    node['name'] += '\n' + self.text(row)
+    node['location'] = {**node['location'], '原典yMax': max(w['ye'] for w in row)}
 
 
 def annual_row(self, row, headers, page):
@@ -462,6 +483,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
     place = None
     awaiting_header = False
     pending = []
+    tail = None
     pending_department = []
     reserve_pending = []
     handled = []
@@ -486,6 +508,9 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         parent_row_tolerance if w['x'] >= remark_min_x - 120 else 4.1)]
                     parent = self.rule('parent_event')(sorted(full_row, key=lambda w: w['x']), page, words)
                     if parent:
+                        if tail:
+                            attach_name(self, tail)
+                            tail = None
                         level = parent['level']
                         if level in ('款', '項'):
                             for child in (['項', '目'] if level == '款' else ['目']):
@@ -549,6 +574,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     continue
                 headers = self.rule('inner_header')(row)
                 if headers:
+                    tail = None
                     if page not in grids:
                         grids[page] = self.rule('grid_lines')(source, destination, page)
                     items, skip_until = self.rule('grid_table')(half_words, row, headers, grids[page], page)
@@ -622,6 +648,10 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                 if '施工概要' in stripped:
                     awaiting_header = True
                     annual = None
+                    if tail and tail[0]['name'].endswith('の'):
+                        attach_name(self, tail)
+                        pending = [other for other in pending if other is not tail[1]]
+                    tail = None
                     place = work_place(self, pending, page)
                     pending = []
                     continue
@@ -637,7 +667,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                             name, place_words = place
                             annual['owner'] = {
                                 'rank': owner['rank'] + 1, 'number': None, 'name': name, 'amount': None,
-                                'department': None, 'name_x': None, 'amount_location': {},
+                                'department': None, 'name_x': None, 'name_end': 0, 'amount_location': {},
                                 'location': self.coordinates(place_words, page), 'parent': owner,
                                 'context': self.context(parents), 'has_children': True, 'annual_rows': []}
                             nodes.append(annual['owner'])
@@ -730,19 +760,20 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                         active['name'] += '\n' + value
                         active['location'] = {**active['location'], '原典yMax': max(active['location']['原典yMax'], max(w['ye'] for w in row))}
                         continue
-                    active = current[max(current)] if current else None
-                    if (active and not pending and active['number'] is None and NAME_TAIL.search(stripped)
-                            and active['location']['原典物理頁'] == page and active['name_x'] is not None
-                            and abs(min(w['x'] for w in row) - offset - active['name_x']) < 6
-                            and 0 <= min(w['y'] for w in row) - active['location']['原典yMax'] < 12):
-                        active['name'] += '\n' + value
-                        active['location'] = {**active['location'], '原典yMax': max(w['ye'] for w in row)}
-                        continue
                     if value and not set(stripped) <= {'円', '％'}:
+                        active = current[max(current)] if current else None
+                        if active and not pending and continues_name(self, active, row, page, offset):
+                            tail = active, row
+                        elif (tail and tail[0]['location']['原典物理頁'] == page
+                                and not tail[0]['name'].endswith('の')):
+                            tail = None
                         pending.append(row)
                     continue
                 names = payment['name_words']
                 name_text = self.text(names)
+                if tail and len(self.compact(name_text)) >= 3:
+                    attach_name(self, tail)
+                tail = None
                 if self.compact(name_text) == '計':
                     totals.append({'parents': self.context(parents), 'value': payment['value'], **self.coordinates(row, page)})
                     pending = []
@@ -794,6 +825,7 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                     parent_node['has_children'] = True
                 node = {'rank': rank, 'number': number, 'name': name, 'amount': payment['value'],
                         'department': department, 'name_x': name_x,
+                        'name_end': max((w['xe'] for w in payment['name_words']), default=offset) - offset,
                         'amount_location': self.coordinates([payment['number'], payment['circle']], page),
                         'location': self.coordinates([*row, *names], page), 'parent': parent_node,
                         'context': self.context(parents), 'has_children': False, 'annual_rows': []}
@@ -807,6 +839,8 @@ def assemble(self, pages, first, last, *, source, destination, reserve_kan='11',
                 nodes.append(node)
                 current[rank] = node
                 pending = []
+    if tail:
+        attach_name(self, tail)
     quantity_controls, quantity_cells, office_headings, quantity_excluded = (
         self.rule('nonfinancial_facts')(pages, nodes, source, destination, grids, handled, all_parents, measured)
         if nonfinancial_breakdown else ([], [], [], []))
