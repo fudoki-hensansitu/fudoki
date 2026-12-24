@@ -2374,7 +2374,7 @@
         "document_kind": "initial"
       },
       "status": "unselected",
-      "reason": "未取得（「令和5年度当初予算案等」https://www.city.koriyama.lg.jp/uploaded/attachment/54181.pdf はスキャンPDFで文字層が無く、頁範囲の特定にOCRが必要なため今回は見送った。郡山市公式サイト「令和5年3月定例会提出議案概要（令和5年度当初予算等）について」https://www.city.koriyama.lg.jp/soshiki/25/65412.html で確認。確認日 2026-12-24）。",
+      "reason": "未取得（「令和5年度当初予算案等」https://www.city.koriyama.lg.jp/uploaded/attachment/54181.pdf は800頁のテキストPDFで、pdftotext -layout で約1.7MB抽出できるが、フォントに字の対応表（ToUnicode）が無く抽出結果は文字化けし、名目も金額も文字として抜き出せない。OCR か対応表の復元で読めば選べるが、今回は見送った（栃木市2023年度当初予算と同種の状態）。郡山市公式サイト「令和5年3月定例会提出議案概要（令和5年度当初予算等）について」https://www.city.koriyama.lg.jp/soshiki/25/65412.html で確認。確認日 2026-12-24）。",
       "candidates": []
     },
     {
@@ -4026,9 +4026,222 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（郡山市公式サイトで「事務事業評価」「行政評価」を検索したが、事務事業評価シートの公表頁は見つからなかった。指定管理者評価と公営企業会計決算審査意見書のみ確認。確認日 2026-12-24）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和7年度実施事務事業に対する行政評価",
+      "landing_url": "https://www.city.koriyama.lg.jp/soshiki/6/189469.html",
+      "inspected_at": "2026-12-24T13:57:41+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-8.pdf",
+            "sha256": "936ff88d37128e76e1031de542cd61abaa50542cf80c06c1dbfedca712a85491",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128457.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-3.pdf",
+            "sha256": "5ebacbd3296a1455a69ab158d0387afdab514f6ff4929f52e7f5b40530106063",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128459.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-12.pdf",
+            "sha256": "d3edc0b2b5c7df918c53b3c390a1fb2ca7b3b7d7c38b033a8b618ab731313ff6",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128460.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-15.pdf",
+            "sha256": "e2db488c08fbc383c1a1c0e4630213596100271f0dde440b25ba4bfcc9325700",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128461.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-11.pdf",
+            "sha256": "c976bbf4f0daf4f00481acdd5352087ff97eaec3d18322db018d714665beb504",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128462.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-1.pdf",
+            "sha256": "2ffb5cbc5ea6a3db3fe3b4bee92d8a499d02b8cb3cf4a06283e59aa570b664d2",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128463.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-7.pdf",
+            "sha256": "797843c3ba9a00ea336b7f6685396937d5628b889de0bbd7f309e1c711eb964b",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128464.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-13.pdf",
+            "sha256": "d484d36fc6347f7f1cb334c8ccefeee0ad62feec4df0ccc41effd644012e758d",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128465.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-2.pdf",
+            "sha256": "478467801d43ef2516affe61aaee4f35f765919867c4835c6c456692898cc605",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128466.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-5.pdf",
+            "sha256": "6137e635126a53135aa5ced4fe195ca759fe888f383c160972cd0f77e25c5303",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128467.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-16.pdf",
+            "sha256": "ef661e1e6578edec5c7cba4e395cccf5877eb5547c850518ff9415da45dedb1b",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128468.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-14.pdf",
+            "sha256": "d8c79677771645b11d8f9d7ec118dc55efa2c0ccf43d0704b305492c1751a45d",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128469.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-9.pdf",
+            "sha256": "be073cdc69fb50c05d0be86c172237711d1ebd9f55abcead7e0d5e52fec800c9",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128470.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-17.pdf",
+            "sha256": "ff49904f1382fe18383eb40f613faee102f7311a72e8064c5f555f368a03864f",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128471.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-10.pdf",
+            "sha256": "c380234e544658176985169c5935338644fccf1c8430d3ef6ee55074d3e342b9",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128472.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-4.pdf",
+            "sha256": "6118cb71cb5e7e7a2c196ca9ed7ffee89cf7ea6189697bc904c72cf04e080ee3",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128473.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2025/evaluation-settlement-6.pdf",
+            "sha256": "6a54df5b991f50ac97f8652d87d633d81e927121d7e3c5c3700dd377dc8eac84",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128474.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:59:52.921Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128457.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "936ff88d37128e76e1031de542cd61abaa50542cf80c06c1dbfedca712a85491"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128459.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "5ebacbd3296a1455a69ab158d0387afdab514f6ff4929f52e7f5b40530106063"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128460.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d3edc0b2b5c7df918c53b3c390a1fb2ca7b3b7d7c38b033a8b618ab731313ff6"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128461.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "e2db488c08fbc383c1a1c0e4630213596100271f0dde440b25ba4bfcc9325700"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128462.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "c976bbf4f0daf4f00481acdd5352087ff97eaec3d18322db018d714665beb504"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128463.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "2ffb5cbc5ea6a3db3fe3b4bee92d8a499d02b8cb3cf4a06283e59aa570b664d2"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128464.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "797843c3ba9a00ea336b7f6685396937d5628b889de0bbd7f309e1c711eb964b"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128465.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d484d36fc6347f7f1cb334c8ccefeee0ad62feec4df0ccc41effd644012e758d"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128466.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "478467801d43ef2516affe61aaee4f35f765919867c4835c6c456692898cc605"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128467.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "6137e635126a53135aa5ced4fe195ca759fe888f383c160972cd0f77e25c5303"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128468.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "ef661e1e6578edec5c7cba4e395cccf5877eb5547c850518ff9415da45dedb1b"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128469.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d8c79677771645b11d8f9d7ec118dc55efa2c0ccf43d0704b305492c1751a45d"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128470.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "be073cdc69fb50c05d0be86c172237711d1ebd9f55abcead7e0d5e52fec800c9"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128471.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "ff49904f1382fe18383eb40f613faee102f7311a72e8064c5f555f368a03864f"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128472.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "c380234e544658176985169c5935338644fccf1c8430d3ef6ee55074d3e342b9"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128473.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "6118cb71cb5e7e7a2c196ca9ed7ffee89cf7ea6189697bc904c72cf04e080ee3"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/128474.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "6a54df5b991f50ac97f8652d87d633d81e927121d7e3c5c3700dd377dc8eac84"
+        }
+      ]
     },
     {
       "target": {
@@ -4036,9 +4249,469 @@
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未公表（郡山市公式サイトで「事務事業評価」「行政評価」を検索したが、事務事業評価シートの公表頁は見つからなかった。指定管理者評価と公営企業会計決算審査意見書のみ確認。確認日 2026-12-24）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和6年度実施事務事業に対する行政評価",
+      "landing_url": "https://www.city.koriyama.lg.jp/soshiki/6/157143.html",
+      "inspected_at": "2026-12-24T13:57:41+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-4.pdf",
+            "sha256": "209199a7bf70a199d9962715e56a7c90dc4fa3fe95c18a98e87a70c7a67cdc18",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109077.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-5.pdf",
+            "sha256": "20efadfbbb71eb9a78ee9de68a31830833946c494dd19319cc3f2d6edd1ac429",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109079.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-7.pdf",
+            "sha256": "30d9f3c1be41cb5e4ef2ea81c770796959bacd0cd9dfc39cc78100362b6999d6",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109080.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-1.pdf",
+            "sha256": "0c432785feb19f85ab7a0ec4573605a4c2e360bcc30c900849787714d6365d23",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109081.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-2.pdf",
+            "sha256": "0dda43ed16a0f6df47285c79ad06406c4cfd0297be4760f1fd683c9ea17dc911",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110742.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-9.pdf",
+            "sha256": "626ce1b4ea60f72cb702f692febdc186dc407771d94b57abcee8dc25ce7958fb",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110743.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-16.pdf",
+            "sha256": "d6ad5dc74fa783904e243138063495a9716fcaed240586857a887a8ff2fdb19e",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109084.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-8.pdf",
+            "sha256": "340af7516f31769f8e4f4d9f0d407230a8436771771f99412feeb9c52d2c45ab",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110435.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-10.pdf",
+            "sha256": "9e30b5fe8a33951f5072c24be0d425ab86ea9e73565d33c07b29e6a5c7ccc143",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110744.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-14.pdf",
+            "sha256": "c0b4b228cf7a5e33b780eecc46bf216c9740a7afe96d9849b16ba2b592f7ef5d",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110745.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-3.pdf",
+            "sha256": "1ab04353e23321d158690a9eb16b6ad7cf7d9a38a4dcd16f00240ba15752f4ba",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109088.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-6.pdf",
+            "sha256": "28d83db63d42dac45d622f96602aea2a7761d08b63633591760dd94ea87f9cba",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109089.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-12.pdf",
+            "sha256": "b14314ca12a62234f4b3b1aae10fd8a009ed8aa5ce8aedfa051c9da74bfb226e",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109090.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-11.pdf",
+            "sha256": "ac021dc8ea6dad89c6509d0dfac58af8639ceabb5742466c176fd6fc1058627c",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109092.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-17.pdf",
+            "sha256": "e1359b57217bb7c846937a424181aaf871502662d76f8671c592dc7c983b3d14",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110746.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-15.pdf",
+            "sha256": "c48f512516560f1c41c38e620ffdb861658f5a53bda7024b60db4e3c8a2a6cc6",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110747.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2024/evaluation-settlement-13.pdf",
+            "sha256": "b61c035846402d30a936b295cd14f6f3531488547d858e01d476b805616ed3c3",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109095.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:01:11.317Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109077.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "209199a7bf70a199d9962715e56a7c90dc4fa3fe95c18a98e87a70c7a67cdc18"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109079.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "20efadfbbb71eb9a78ee9de68a31830833946c494dd19319cc3f2d6edd1ac429"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109080.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "30d9f3c1be41cb5e4ef2ea81c770796959bacd0cd9dfc39cc78100362b6999d6"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109081.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "0c432785feb19f85ab7a0ec4573605a4c2e360bcc30c900849787714d6365d23"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110742.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "0dda43ed16a0f6df47285c79ad06406c4cfd0297be4760f1fd683c9ea17dc911"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110743.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "626ce1b4ea60f72cb702f692febdc186dc407771d94b57abcee8dc25ce7958fb"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109084.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d6ad5dc74fa783904e243138063495a9716fcaed240586857a887a8ff2fdb19e"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110435.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "340af7516f31769f8e4f4d9f0d407230a8436771771f99412feeb9c52d2c45ab"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110744.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "9e30b5fe8a33951f5072c24be0d425ab86ea9e73565d33c07b29e6a5c7ccc143"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110745.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "c0b4b228cf7a5e33b780eecc46bf216c9740a7afe96d9849b16ba2b592f7ef5d"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109088.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "1ab04353e23321d158690a9eb16b6ad7cf7d9a38a4dcd16f00240ba15752f4ba"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109089.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "28d83db63d42dac45d622f96602aea2a7761d08b63633591760dd94ea87f9cba"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109090.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "b14314ca12a62234f4b3b1aae10fd8a009ed8aa5ce8aedfa051c9da74bfb226e"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109092.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "ac021dc8ea6dad89c6509d0dfac58af8639ceabb5742466c176fd6fc1058627c"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110746.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "e1359b57217bb7c846937a424181aaf871502662d76f8671c592dc7c983b3d14"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/110747.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "c48f512516560f1c41c38e620ffdb861658f5a53bda7024b60db4e3c8a2a6cc6"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/109095.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "b61c035846402d30a936b295cd14f6f3531488547d858e01d476b805616ed3c3"
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072036",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和5年度実施事務事業に対する行政評価",
+      "landing_url": "https://www.city.koriyama.lg.jp/soshiki/6/118165.html",
+      "inspected_at": "2026-12-24T13:57:41+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-19.pdf",
+            "sha256": "d8c3b6d9feaa2bb32a41cc2edfb495202d850877cce7e15ef1e45eca1ff8665e",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85412.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-8.pdf",
+            "sha256": "709928cfc1686db806b97e0cfda05aaa8ece8e8eeae5800000009ea084250924",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85413.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-14.pdf",
+            "sha256": "a965a1fd80a5214dee7318a250fed33e5c6772f2cfe86524005807af338ffda1",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85414.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-15.pdf",
+            "sha256": "ad83c2037b927077a6fe969e2585629a77dc602f4c2fa6298e27b742e8595f3f",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85415.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-13.pdf",
+            "sha256": "a0089d6c3c519ea9dffc7c7f6d43ac4c0abf11b046dfeae0a86c270467cec1dc",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85416.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-18.pdf",
+            "sha256": "d5a740cb7d83e21dc8896d9d4df0c2ab5e021f0d72f9e5bd663395004f0c499f",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85417.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-7.pdf",
+            "sha256": "63a8bb05829b7c4970e516e8017a3ae92ba8a42acd1c022dc0d9bebe3fed1b88",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85418.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-5.pdf",
+            "sha256": "22b76967d5b6a0416267751e722acecb2fecd61dab94c4ee7ce3ef83b65270ff",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85419.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-2.pdf",
+            "sha256": "00d11f28b92c8a19e295f706da91a24247e9cdc5cb7b3ba47caa26b9b0067b19",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85420.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-10.pdf",
+            "sha256": "7b9855147ae39c5d289a4d1fd4948a114c4073e79ea28fccb73015a87da9b561",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/88311.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-6.pdf",
+            "sha256": "278a18dea938f98b0f7a7d7aa86b299745d3fd765ddd397b7280e707e7c97d71",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85422.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-11.pdf",
+            "sha256": "80a23201848c57d0bc0a7d528f2266d4ac99d7f4b692635e92e64e2b68ae3eee",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85423.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-17.pdf",
+            "sha256": "c7b24f38065acff38c0f0b34dfbe4a62649a4d6082e415e6129f34775a3c8f56",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85424.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-1.pdf",
+            "sha256": "007e4623bf03423153a4357c421074068c04a51902805c7b040948a99868cede",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85425.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-16.pdf",
+            "sha256": "b13c155b285145eb791cf0d37d278110cadffbf29e7745101bdc670182927456",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85426.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-4.pdf",
+            "sha256": "10930672d33f8425c5b5a602cb90d8f0527f4503184e336a0ef57bcb6cfad487",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85427.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-9.pdf",
+            "sha256": "7b4c89fface3db64def488f906257532b3f826e0681f9de78530692f2a79b4e6",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85428.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-12.pdf",
+            "sha256": "86285e3e5effce92246e858335a95950bfc7cb6d0f70ba59348e85c49ed6282e",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85429.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072036/2023/evaluation-settlement-3.pdf",
+            "sha256": "0fde1d0c485dbdb3adcdf6d3455c59a70087440a3de01d8d70b9ae627b1ba2fa",
+            "final_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85430.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:02:33.754Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85412.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d8c3b6d9feaa2bb32a41cc2edfb495202d850877cce7e15ef1e45eca1ff8665e"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85413.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "709928cfc1686db806b97e0cfda05aaa8ece8e8eeae5800000009ea084250924"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85414.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "a965a1fd80a5214dee7318a250fed33e5c6772f2cfe86524005807af338ffda1"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85415.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "ad83c2037b927077a6fe969e2585629a77dc602f4c2fa6298e27b742e8595f3f"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85416.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "a0089d6c3c519ea9dffc7c7f6d43ac4c0abf11b046dfeae0a86c270467cec1dc"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85417.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "d5a740cb7d83e21dc8896d9d4df0c2ab5e021f0d72f9e5bd663395004f0c499f"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85418.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "63a8bb05829b7c4970e516e8017a3ae92ba8a42acd1c022dc0d9bebe3fed1b88"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85419.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "22b76967d5b6a0416267751e722acecb2fecd61dab94c4ee7ce3ef83b65270ff"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85420.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "00d11f28b92c8a19e295f706da91a24247e9cdc5cb7b3ba47caa26b9b0067b19"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/88311.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "7b9855147ae39c5d289a4d1fd4948a114c4073e79ea28fccb73015a87da9b561"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85422.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "278a18dea938f98b0f7a7d7aa86b299745d3fd765ddd397b7280e707e7c97d71"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85423.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "80a23201848c57d0bc0a7d528f2266d4ac99d7f4b692635e92e64e2b68ae3eee"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85424.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "c7b24f38065acff38c0f0b34dfbe4a62649a4d6082e415e6129f34775a3c8f56"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85425.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "007e4623bf03423153a4357c421074068c04a51902805c7b040948a99868cede"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85426.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "b13c155b285145eb791cf0d37d278110cadffbf29e7745101bdc670182927456"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85427.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "10930672d33f8425c5b5a602cb90d8f0527f4503184e336a0ef57bcb6cfad487"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85428.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "7b4c89fface3db64def488f906257532b3f826e0681f9de78530692f2a79b4e6"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85429.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "86285e3e5effce92246e858335a95950bfc7cb6d0f70ba59348e85c49ed6282e"
+        },
+        {
+          "download_url": "https://www.city.koriyama.lg.jp/uploaded/attachment/85430.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "0fde1d0c485dbdb3adcdf6d3455c59a70087440a3de01d8d70b9ae627b1ba2fa"
+        }
+      ]
     }
   ]
 }
