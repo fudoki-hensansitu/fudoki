@@ -33,8 +33,6 @@
     "build:web": "bun run --cwd apps/web build",
     "deploy:api": "bun run --cwd apps/api deploy",
     "deploy:docs": "bun run --cwd apps/docs deploy",
-    "deploy:samples": "bun run --cwd apps/samples deploy",
-    "deploy:web": "bun run --cwd apps/web deploy",
     "dev:api": "bun run --cwd apps/api dev",
     "dev:samples": "bun run --cwd apps/samples dev",
     "dev:web": "bun run --cwd apps/web dev",

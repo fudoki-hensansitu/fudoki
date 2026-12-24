@@ -1,5 +1,7 @@
 # apps
 
+web と samples は [apps の repo](https://github.com/fudoki-hensansitu/apps) に移し、公開中のサイトもそこから出る。`web/`・`samples/` と `packages/compare` はこの repo からは deploy されず、消すまで残っているだけなので、変更は apps の repo で行う。
+
 公開面。web（fudoki.dev）・api（api.fudoki.dev）・docs（docs.fudoki.dev）の3つの Cloudflare Workers と、`samples/` の小さなサンプル（まとめて1つの Worker）。
 
 ## web（`@fudoki/web`）
@@ -61,7 +63,6 @@ ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の�
 - データ（D1・KV・R2）の binding を持たず、本体の Worker（`fudoki`、web）を Service Binding で読むだけにする。手元の `vite dev` は Service Binding の先が無いので公開の fudoki.dev を読む
 - web と共有するものは `packages/compare` だけに置く。web と samples は、自分の dir とこの package のほかを import しない（`pipeline/verify/boundaries.ts`）
 - 依存は root の `catalog:` を使い、void・cf の版は web に揃える。void 1.10 の静的ファイル（`/samples/assets/*`）は `scripts/static-assets.ts` で Worker を通さないようにする
-- main に入ると `deploy-samples.yml` がデプロイする
 
 ### spending
 
@@ -83,8 +84,7 @@ ChatGPT・Codex・Claude・Cursor に配る、MCP の接続設定と skill の�
 ## 配信
 
 - web は `https://fudoki.dev/`（`web/void.config.ts`）。samples は `https://fudoki.dev/<name>`（web が渡す）。公開 web の絶対 URL（`canonical`・`og:image`）はこのドメインを指す
-- main に入ると GitHub Actions がデプロイする（`deploy-web.yml`・`deploy-api.yml`・`deploy-docs.yml`、パスで対象を分ける）。手元の `deploy:*` は手動で出し直すときだけ使う。web の D1 の migration は deploy-web・deploy-preview-web が deploy の前に当てる。api の D1 の migration は deploy-api が deploy の前に当てる
-- web を変える PR は `deploy-preview-web.yml` が Worker Previews で `pr-<番号>.fudoki.dev` に出す（binding・var は `void.config.ts` の `preview` の分岐。PR を閉じたら消す。fork の PR は出さない）。preview は Cloudflare Access の「fudoki previews」（宣言は `web/access/previews.json`）の背後に置き（宛先は Worker 単位の `preview_worker`）、noindex は付けない。agent は `bun run --cwd apps/web preview:access <PR番号> curl|cookie` で service token を使って開く
+- main に入ると GitHub Actions がデプロイする（`deploy-api.yml`・`deploy-docs.yml`、パスで対象を分ける）。手元の `deploy:*` は手動で出し直すときだけ使う。api の D1 の migration は deploy-api が deploy の前に当てる
 - build・deploy は公開 app のコードだけを扱い、dbt・出典の全量生成は実行しない
 - 公開 app は `pipeline/` を import しない（`pipeline/verify/boundaries.ts`）
 - deploy の token の権限は `.agents/skills/cloudflare-api-ops/references/cf-deploy.md`
