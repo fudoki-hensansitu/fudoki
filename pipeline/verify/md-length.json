@@ -1,14 +1,3 @@
 {
-  "ignore": [],
-  "limits": {
-    ".agents/skills/pipeline/references/assembly.md": 3190,
-    ".agents/skills/pipeline/references/ingestion.md": 2470,
-    ".agents/skills/pipeline/references/workflow.md": 2045,
-    "AGENTS.md": 9423,
-    "README.md": 2238,
-    "apps/AGENTS.md": 5276,
-    "pipeline/AGENTS.md": 4358,
-    "plugins/fudoki/skills/compare-expenditure/SKILL.md": 2861,
-    "plugins/fudoki/skills/compare-expenditure/references/evaluation.md": 2578
-  }
+  "ignore": []
 }
