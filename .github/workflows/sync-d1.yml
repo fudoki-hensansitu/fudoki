@@ -8,8 +8,6 @@ on:
       - uv.lock
       - pyproject.toml
       - mise.toml
-  schedule:
-    - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:
       jurisdictions:
@@ -59,20 +57,6 @@ jobs:
                 args="$args --jurisdiction $c"
               done
               echo "args=${args:---all}" >> "$GITHUB_OUTPUT" ;;
-            schedule)
-              # 夜は、失敗したままの同期があるときだけ全件を流し直す
-              since=$(date -u -d '36 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-              runs=$(gh api "$RUNS&status=completed&per_page=100")
-              failed=$(jq -r --arg since "$since" '
-                ([.workflow_runs[] | select(.event == "push" or .event == "schedule")][0:1]
-                  + [.workflow_runs[] | select(.event == "workflow_dispatch" and .created_at >= $since)])
-                | map(select(.conclusion != "success") | .html_url) | .[]' <<< "$runs")
-              if [ -z "$failed" ]; then
-                echo '失敗したままの同期は無い' >> "$GITHUB_STEP_SUMMARY"
-              else
-                printf '全件を流し直す。失敗した同期:\n%s\n' "$failed" >> "$GITHUB_STEP_SUMMARY"
-                echo "args=--all" >> "$GITHUB_OUTPUT"
-              fi ;;
           esac
 
   tables:
