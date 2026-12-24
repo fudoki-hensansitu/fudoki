@@ -13,6 +13,17 @@
       "title": "令和８年度二本松市一般会計予算ほか特別会計予算",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072109/2026/initial.pdf",
+            "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593",
+            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:26:34.226Z"
+      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
@@ -358,8 +369,7 @@
             }
           ]
         }
-      ],
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -371,6 +381,17 @@
       "title": "令和７年度二本松市一般会計予算ほか特別会計予算",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072109/2025/initial.pdf",
+            "sha256": "2cf54149c5174cb4f0567d9cc646222d8f27652eaf8114165288092dbf0d4309",
+            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:26:43.469Z"
+      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
@@ -716,8 +737,7 @@
             }
           ]
         }
-      ],
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -745,9 +765,271 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未取得（二本松市公式サイトと検索エンジンで探したが、令和7年度の一般会計・特別会計（公営企業会計を除く）歳入歳出決算審査意見書のPDFは見つからなかった。公営企業会計の決算審査意見書（８監第２５号、令和８年６月３０日）はあるが、一般会計・特別会計を対象としない。確認日：2026-12-24）。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和７年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
+      "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf",
+      "inspected_at": "2026-12-24T04:25:51+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072109/2025/settlement.pdf",
+            "sha256": "0831348ec84b3cef1aad5b5ab6f3bdcd4566f808a7497922516e119874bee378",
+            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:26:56.673Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "0831348ec84b3cef1aad5b5ab6f3bdcd4566f808a7497922516e119874bee378",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計（直営診療施設勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "土地取得特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "公設地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "茂原財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "田沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "石平財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "針道財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "小手森財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "target": {
@@ -759,6 +1041,17 @@
       "title": "令和６年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072109/2024/settlement.pdf",
+            "sha256": "b03de149c101f32551b88af60707ee0c1dd0c7422a1810e7dabc3e8531c50b9a",
+            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:27:05.998Z"
+      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
@@ -1008,8 +1301,7 @@
             }
           ]
         }
-      ],
-      "archive": null
+      ]
     },
     {
       "target": {
@@ -1021,11 +1313,22 @@
       "title": "令和５年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072109/2023/settlement.pdf",
+            "sha256": "c77a6729bb11bc3e3ce074b833e4a6da8488da72954c2664a71efcb9856d2915",
+            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:27:27.295Z"
+      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",
           "format": "pdf",
-          "pdf_type": "scan",
+          "pdf_type": "text",
           "sha256": "c77a6729bb11bc3e3ce074b833e4a6da8488da72954c2664a71efcb9856d2915",
           "scope": [
             {
@@ -1270,8 +1573,7 @@
             }
           ]
         }
-      ],
-      "archive": null
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -1283,7 +1585,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "reason": "未選定（対象年度の評価シートなし）。公式「行政評価の結果」頁（https://www.city.nihonmatsu.lg.jp/shisei/jigyo_keikaku_gyosei/gyousei_hyoka/page000592.html）には施策ごとの個別「行政評価シート」PDFが公開されているが、評価シートは令和2年度評価（平成28〜令和元年度実績）までで、対象年度のものは無い。確認日：2026-12-24。",
       "candidates": []
     },
     {
@@ -1293,7 +1595,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "reason": "未選定（対象年度の評価シートなし）。公式「行政評価の結果」頁（https://www.city.nihonmatsu.lg.jp/shisei/jigyo_keikaku_gyosei/gyousei_hyoka/page000592.html）には施策ごとの個別「行政評価シート」PDFが公開されているが、評価シートは令和2年度評価（平成28〜令和元年度実績）までで、対象年度のものは無い。確認日：2026-12-24。",
       "candidates": []
     },
     {
@@ -1303,7 +1605,7 @@
         "document_kind": "settlement"
       },
       "status": "unselected",
-      "reason": "未選定（事業の粒度の評価の公開なし）。二本松市公式サイト内を「事務事業評価」「行政評価」「事業評価」で探したが、事業ごとの評価シートは公開されていない。「行政評価結果について」（平成31年3月、総務部人事行政課、https://www.city.nihonmatsu.lg.jp/data/doc/1618924126_doc_26_0.pdf）は新二本松市市政改革推進行動計画の中間評価で、平成28・29年度の115事務事業を施策単位でまとめたもので、事業ごとの評価シートではない。確認日：2026-12-24。",
+      "reason": "未選定（対象年度の評価シートなし）。公式「行政評価の結果」頁（https://www.city.nihonmatsu.lg.jp/shisei/jigyo_keikaku_gyosei/gyousei_hyoka/page000592.html）には施策ごとの個別「行政評価シート」PDFが公開されているが、評価シートは令和2年度評価（平成28〜令和元年度実績）までで、対象年度のものは無い。確認日：2026-12-24。",
       "candidates": []
     }
   ]
