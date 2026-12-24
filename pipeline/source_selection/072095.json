@@ -2,6 +2,995 @@
   "jurisdiction": "072095",
   "name": "相馬市",
   "official_url": "https://www.city.soma.fukushima.jp/",
-  "selections": [],
-  "unresolved_candidates": []
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和7年度相馬市一般会計当初予算の概要（令和7年第1回定例会 議案第32号）",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/gikaijimukyoku/somashigikai/2/kaigi_jouhou/reiwa7/reiwa7_2/17535.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2025/initial.pdf",
+            "sha256": "3d1d3f4414a73233a9c8677a87a7f6443c9e3bef19703b670982eaeeec302798",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/34/R7-3_yosangaiyou-1.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:53:55.070Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/34/R7-3_yosangaiyou-1.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "3d1d3f4414a73233a9c8677a87a7f6443c9e3bef19703b670982eaeeec302798",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和8年度相馬市一般会計当初予算の概要（令和8年第1回定例会 議案第31号）",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/gikaijimukyoku/somashigikai/2/kaigi_jouhou/reiwa8_1/reiwa8_3/19297.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2026/initial.pdf",
+            "sha256": "8e61470bb69eada2321422b635be99dc0dc94543a73a336f4ee33c3034364f49",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/34/R8-3-yosan-1.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:02.995Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/34/R8-3-yosan-1.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "8e61470bb69eada2321422b635be99dc0dc94543a73a336f4ee33c3034364f49",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 10,
+                  "end": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2020,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和2年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2020/settlement.pdf",
+            "sha256": "204bb1298f49be4a1a895c9e24328a9b6f9799baaae18b9ba55609842be4962a",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/32/R2somashikessannikennsyo.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:10.479Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/32/R2somashikessannikennsyo.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "204bb1298f49be4a1a895c9e24328a9b6f9799baaae18b9ba55609842be4962a",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2021,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和3年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2021/settlement.pdf",
+            "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/32/03siikennsyo.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:17.319Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/32/03siikennsyo.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2022,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和4年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2022/settlement.pdf",
+            "sha256": "f982ebaa0937892ee52a1cdcec606e4078178a6dd9231d7d62868d88da264974",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r4si.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:24.551Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r4si.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "f982ebaa0937892ee52a1cdcec606e4078178a6dd9231d7d62868d88da264974",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 58
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和5年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2023/settlement.pdf",
+            "sha256": "e9bb3c833a2cef35940ee88012195a16257932602a3a7c6a63d751b02906210c",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/34/r5si-1.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:32.274Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/34/r5si-1.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "e9bb3c833a2cef35940ee88012195a16257932602a3a7c6a63d751b02906210c",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和6年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2024/settlement.pdf",
+            "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r6shi.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:39.128Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r6shi.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和7年度相馬市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書",
+      "landing_url": "https://www.city.soma.fukushima.jp/shinososhiki/kansaiinjimukyoku/3/sainyuusaisyutukessankikin/14753.html",
+      "inspected_at": "2026-12-24T03:00:00+09:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072095/2025/settlement.pdf",
+            "sha256": "a93f4b719e34bc3ae9f4eff1cbb1e5839906956230c4bab84eb0e3894a8b24ae",
+            "final_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r7shiiken.pdf"
+          }
+        ],
+        "archived_at": "2026-12-23T17:54:46.186Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.soma.fukushima.jp/material/files/group/32/r7shiiken.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "a93f4b719e34bc3ae9f4eff1cbb1e5839906956230c4bab84eb0e3894a8b24ae",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "光陽地区造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 62,
+                  "end": 63
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（財政課の「令和6年度当初予算の概要」の頁（https://www.city.soma.fukushima.jp/shinososhiki/zaiseika/zaisei/3_1/15754.html）と令和6年第1回定例会の頁（https://www.city.soma.fukushima.jp/shinososhiki/gikaijimukyoku/somashigikai/2/kaigi_jouhou/reiwa6/reiwa6_2/index.html、令和7・8年度と違い本会議配布資料へのリンクが無い）、2026-12-24確認）。令和6年度一般会計当初予算は議案第43号だが、予算の概要PDFへのリンクが見つからない。令和7・8年度の概要PDFの命名規則（R7-3_yosangaiyou-1.pdf、R8-3-yosan-1.pdf）から推測したURL 9通りはすべて404。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（令和7・8年度の概要PDFの命名規則から推測したURL（R5-3_yosangaiyou-1.pdf、R5-3-yosan-1.pdf）はすべて404、2026-12-24確認）。令和5年度以前の当初予算の概要PDFは市のサイトに載っていない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2022,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（令和7・8年度の概要PDFの命名規則から推測したURL（R4-3_yosangaiyou-1.pdf、R4-3-yosan-1.pdf）はすべて404、2026-12-24確認）。令和5年度以前の当初予算の概要PDFは市のサイトに載っていない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2021,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（令和7・8年度の概要PDFの命名規則から推測したURL（R3-3_yosangaiyou-1.pdf、R3-3-yosan-1.pdf）はすべて404、2026-12-24確認）。令和5年度以前の当初予算の概要PDFは市のサイトに載っていない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2020,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（令和7・8年度の概要PDFの命名規則から推測したURL（R2-3_yosangaiyou-1.pdf、R2-3-yosan-1.pdf）はすべて404、2026-12-24確認）。令和5年度以前の当初予算の概要PDFは市のサイトに載っていない。",
+      "candidates": []
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": [
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の「令和7年度 市事務事業の外部評価結果」（https://www.city.soma.fukushima.jp/material/files/group/5/R7_jimujigyou_hyoukasyukei.pdf、15事業）は No.・事務事業名・点数・評価・コメントだけの集計表で、金額・担当課・指標が無くシートとして読めない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の「令和6年度 市事務事業の外部評価結果」（https://www.city.soma.fukushima.jp/material/files/group/5/R6_jimujigyou_hyoukasyukei.pdf、20事業）は No.・事務事業名・点数・評価・コメントだけの集計表で、金額・担当課・指標が無くシートとして読めない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の「令和5年度 市事務事業の外部評価結果」（https://www.city.soma.fukushima.jp/material/files/group/34/R5_jimujigyou_hyoukasyukei-1.pdf、21事業）は No.・事務事業名・点数・評価・コメントだけの集計表で、金額・担当課・指標が無くシートとして読めない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2022,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の「令和4年度 市事務事業の外部評価結果」（https://www.city.soma.fukushima.jp/material/files/group/5/R4_jimujigyou_hyoukasyukei.pdf、19事業）は No.・事務事業名・点数・評価・コメントだけの集計表で、金額・担当課・指標が無くシートとして読めない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2021,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の「令和3年度 市事務事業の外部評価結果」（https://www.city.soma.fukushima.jp/material/files/group/5/R3_jimujigyou_hyoukasyukei.pdf、21事業）は No.・事務事業名・点数・評価・コメントだけの集計表で、金額・担当課・指標が無くシートとして読めない。",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072095",
+        "fiscal_year": 2020,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未選定。相馬市は事務事業マネジメントシートを公表しておらず、外部評価委員会の結果PDFは令和2年度分が同じ命名規則（R2_jimujigyou_hyoukasyukei.pdf）では見つからない（404、2026-12-24確認）。",
+      "candidates": []
+    }
+  ]
 }
