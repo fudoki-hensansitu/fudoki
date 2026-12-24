@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "target": {
+    "document_kind": "initial",
+    "fiscal_year": 2025,
+    "jurisdiction": "072095"
+  },
+  "direction": "expenditure",
+  "conversions": [
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "general-expenditure"
+        }
+      ],
+      "id": "general-initial",
+      "inputs": [
+        {
+          "sha256": "3d1d3f4414a73233a9c8677a87a7f6443c9e3bef19703b670982eaeeec302798"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "項目": {
+                  "heading": "款"
+                }
+              },
+              "text_layer": {
+                "dropped_words": [
+                  {
+                    "id": "p10-fukkou-heading",
+                    "page": 10,
+                    "box": [
+                      71.4,
+                      474.67,
+                      182.88,
+                      485.71
+                    ],
+                    "text": "②復興関連予算の内訳",
+                    "reason": "「②復興関連予算の内訳」の見出し行。先頭の「②」が款コード 2 として読まれ、金額のない款ができてしまうため、見出し行を文字層から読まない。見出しであり款ではない。直下の3行は uncounted_subject_lines のまま款の和に入れない。"
+                  }
+                ]
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "uncounted_subject_lines": [
+              {
+                "name": "東日本大震災・・・(1)",
+                "kind": "総括",
+                "reason": "復興関連予算の切り口の行。目的別歳出の款とは別の切り口の内訳で、款の和には入れない。"
+              },
+              {
+                "name": "通常予算額(2)-(1)",
+                "kind": "総括",
+                "reason": "復興関連予算の切り口の行。目的別歳出の款とは別の切り口の内訳で、款の和には入れない。"
+              },
+              {
+                "name": "予算総額・・・(2)",
+                "kind": "総括",
+                "reason": "復興関連予算の切り口の行。目的別歳出の款とは別の切り口の内訳で、款の和には入れない。"
+              }
+            ]
+          }
+        },
+        "excluded_boxes": [
+          {
+            "id": "p10-formula-1",
+            "page": 10,
+            "bbox": [
+              71.4,
+              510.43,
+              172.79,
+              521.47
+            ],
+            "kind": "総括",
+            "reason": "復興関連予算の内訳の式の参照番号（１）。東日本大震災の行の式の番号で、金額ではない。"
+          },
+          {
+            "id": "p10-formula-2",
+            "page": 10,
+            "bbox": [
+              133.93,
+              547.15,
+              182.15,
+              558.19
+            ],
+            "kind": "総括",
+            "reason": "通常予算額の式２－（１）の参照番号（１）。式の番号で、金額ではない。"
+          },
+          {
+            "id": "p10-formula-3",
+            "page": 10,
+            "bbox": [
+              71.4,
+              583.42,
+              150.71,
+              594.46
+            ],
+            "kind": "総括",
+            "reason": "予算総額の式の参照番号（２）。式の番号で、金額ではない。"
+          }
+        ]
+      }
+    }
+  ]
+}
