@@ -25,7 +25,7 @@ def annual_header(self, row):
 YEAR = re.compile(r'(令和|平成)\s*([0-9]+|元)\s*年度')
 COMPLETION = re.compile(r'^完(?:了|成)')
 SITE = re.compile(r'^(?:所在地|場所)')
-NAME_TAIL = re.compile(r'^[（(](?!仮称|[0-9]+[）)])[^（）()]*[）)][^（）()]+$|返還金$')
+NAME_TAIL = re.compile(r'^(?![（(](?:仮称|[0-9]+[）)]))(?:[（(][^（）()]*[）)][^（）()]+|.*返還金)$')
 
 
 def current_cell(cells):
