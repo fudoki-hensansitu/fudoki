@@ -27,7 +27,7 @@
     "deploy:docs": "bun run --cwd apps/docs deploy",
     "dev:api": "bun run --cwd apps/api dev",
     "inspect:mcp": "bun run --cwd apps/api inspect",
-    "lint": "bun run --filter '@fudoki/*' lint",
+    "lint": "bun run --filter '@fudoki/*' lint && bun pipeline/verify/md-length.ts",
     "test": "bun run --filter '@fudoki/*' test",
     "typecheck": "tsc --noEmit",
     "typecheck:all": "bun run typecheck && bun run --filter '@fudoki/*' typecheck",
