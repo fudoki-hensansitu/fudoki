@@ -313,6 +313,7 @@ describe('API の無料枠', () => {
     const error = JSON.parse(res.body.result.content[0].text).error
     expect(error.code).toBe('RESOURCE_EXHAUSTED')
     expect(error.message).toStartWith('風土記の無料枠（1つの IP から')
+    expect(res.body.result.resultType).toBe('complete')
   })
 
   test('binding が無い・数えるのに失敗したときは通す', async () => {
