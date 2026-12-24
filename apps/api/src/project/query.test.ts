@@ -133,8 +133,8 @@ describe('事業の検索', () => {
   test('条件を上限まで付けた検索の続きでも、bind は D1 の上限（100個）に収まる', async () => {
     let most = 0
     const counted = { db: { prepare: (sql: string) => ({ bind: (...params: unknown[]) => ((most = Math.max(most, params.length)), db.prepare(sql).bind(...params)) }) } } as Ctx
-    const fiscal_year = { min: 2020, max: 2024 }
-    const where = { display_name: { not_eq: Array.from({ length: MAX_SEARCH_BINDS - 7 }, (_, i) => `無い${i}`) }, budget_yen: { min: 0 } }
+    const fiscal_year = { min: 2022, max: 2024 }
+    const where = { display_name: { not_eq: Array.from({ length: MAX_SEARCH_BINDS - 5 }, (_, i) => `無い${i}`) }, budget_yen: { min: 0 } }
     expect(countBinds(fiscal_year, where)).toBe(MAX_SEARCH_BINDS)
     for (const parent of [['-', '-'], ['132039', '-']] as [string, string][]) {
       const q: SearchQuery = { fiscal_year, page_size: 7, where, order_by: [{ column: 'budget_yen', desc: true }] }

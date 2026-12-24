@@ -39,7 +39,7 @@ sidebar:
       }'
     ```
 
-    `document_kind`（`settlement` は決算、`initial` は当初予算）と `fiscal_year`（西暦、5 年以内）が必須です。path の `-` は「すべての自治体・すべての歳出」で、`/v1/jurisdictions/132039/expenditures/-/subjects:search` のように自治体コードを置くとその自治体だけを検索します。款・項・目は科目（`subjects:search`）、その下の事業・節は内訳（`details:search`）を同じ形で検索します。`where` では、会計・款・項・目の名前など、科目が属する歳出や親の値でも絞れます。列の意味と金額を足すときの条件は、[API リファレンス](/reference)の各操作の説明と schema にあります。
+    `document_kind`（`settlement` は決算、`initial` は当初予算）と `fiscal_year`（西暦、3 年以内）が必須です。path の `-` は「すべての自治体・すべての歳出」で、`/v1/jurisdictions/132039/expenditures/-/subjects:search` のように自治体コードを置くとその自治体だけを検索します。款・項・目は科目（`subjects:search`）、その下の事業・節は内訳（`details:search`）を同じ形で検索します。`where` では、会計・款・項・目の名前など、科目が属する歳出や親の値でも絞れます。列の意味と金額を足すときの条件は、[API リファレンス](/reference)の各操作の説明と schema にあります。
   </Step>
   <Step title="内訳を辿る">
     ```bash

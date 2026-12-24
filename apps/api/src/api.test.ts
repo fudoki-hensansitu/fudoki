@@ -238,7 +238,7 @@ describe('search', () => {
     ['document_kind なし', { fiscal_year: { min: 2024, max: 2024 } }],
     ['fiscal_year なし', { document_kind: 'settlement' }],
     ['補正予算', { document_kind: 'supplementary', fiscal_year: { min: 2024, max: 2024 } }],
-    ['6年', { fiscal_year: { min: 2019, max: 2024 } }],
+    ['4年', { fiscal_year: { min: 2021, max: 2024 } }],
     ['max < min', { fiscal_year: { min: 2024, max: 2023 } }],
     ['年が範囲外', { fiscal_year: { min: 0, max: 1 } }],
     ['巨大な年', { fiscal_year: { min: 1e20, max: 1e20 } }],

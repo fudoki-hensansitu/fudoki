@@ -9,7 +9,7 @@
 - `list_evaluation_sheets`: 事業評価の評価シートの一覧（冊・頁の順、`next_page_token` でページ送り）。
 - `get_evaluation_sheet`: 評価シート1枚と、その指標・指標の値。
 - `get_evaluation_sheet_text`: 評価シートが載った資料の1頁の文字。`name` は評価シートの `name`。`page` を省くとシートの始まる頁で、続きは次の頁の番号を渡す。
-- `search_evaluation_sheets`: 評価シートを年度（5年以内）・自治体・事業名・評価などで絞る。
+- `search_evaluation_sheets`: 評価シートを年度（3年以内）・自治体・事業名・評価などで絞る。
 - `count_evaluation_sheets`: `search_evaluation_sheets` と同じ条件で、当たるシートを方向性の区分ごとに数える。
 - `list_projects`・`get_project`: 予算書・決算書の事業を年度をまたいでつないだ事業（予算書・決算書に事業の内訳がある自治体）。新しく始めた・やめた事業は `first_year`・`last_year`（`kind` が `confirmed` のもの）で分かる。
 - `list_project_years`: 事業1つの年度ごとの当初予算・決算の行（`initial`・`settlement` の `detail`・`subject`（内訳と科目の `name`）・`amount_yen`）。行の `name` は `…/projects/{project_id}/years/{fiscal_year}`。
