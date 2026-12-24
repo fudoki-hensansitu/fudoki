@@ -75,16 +75,33 @@ sidebar:
 
 ## エラーに対処する
 
-`{"error": {"code": "...", "message": "...", "details": {"field": "..."}}}` の形で返ります。分岐には `code` を使い、`message` は人と AI が読む説明です。入力の誤りでは `details.field` に誤りのある入力の場所が入ります。知らない `code` や項目が来ても落ちないようにしてください。
+誤りの形は [AIP-193](https://google.aip.dev/193) に沿います。
 
-| HTTP | code | 起きるとき |
+```json title="入力の誤りの例"
+{
+  "error": {
+    "code": 400,
+    "message": "page_size: …",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      { "@type": "type.googleapis.com/google.rpc.ErrorInfo", "reason": "INVALID_INPUT", "domain": "api.fudoki.dev", "metadata": {} },
+      { "@type": "type.googleapis.com/google.rpc.BadRequest", "fieldViolations": [{ "field": "page_size", "description": "…" }] }
+    ]
+  }
+}
+```
+
+`code` は HTTP の状態コード、`message` は人と AI が読む説明です。分岐には `status` を使い、さらに細かく分けるときは `details` の `ErrorInfo` にある `reason` を使います。知らない `status`・`reason`・`@type` が来ても落ちないようにしてください。
+
+| HTTP | status | 起きるとき |
 | --- | --- | --- |
 | 400 | `INVALID_ARGUMENT` | 入力が schema に合わない |
+| 401 | `UNAUTHENTICATED` | API キーが無い、または無効 |
 | 404 | `NOT_FOUND` | 科目・内訳や path が無い |
-| 405 | `METHOD_NOT_ALLOWED` | 受け付けないメソッド |
-| 413 | `PAYLOAD_TOO_LARGE` | body が 16 KiB を超える |
-| 415 | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type` が `application/json` でない |
-| 429 | `RESOURCE_EXHAUSTED` | 1 日の無料枠を使い切った（[回数の上限](/limits)） |
+| 405 | `UNIMPLEMENTED` | 受け付けないメソッド |
+| 413 | `INVALID_ARGUMENT` | body が 16 KiB を超える |
+| 415 | `INVALID_ARGUMENT` | `Content-Type` が `application/json` でない |
+| 429 | `RESOURCE_EXHAUSTED` | 1 か月の無料枠を使い切った（[回数の上限](/limits)） |
 | 503 | `UNAVAILABLE` | 提供を止めている、または一時的に応答できない |
 
 各操作の詳細は [API リファレンス](/reference)にあります。

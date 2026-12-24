@@ -56,19 +56,29 @@ export function exclusiveUnion<const T extends readonly [z.ZodObject, z.ZodObjec
 
 export const exclusiveUnions = () => EXCLUSIVE_UNIONS
 
-export const ERROR_CODES = [
-  'INVALID_ARGUMENT',
-  'UNAUTHENTICATED',
-  'NOT_FOUND',
-  'METHOD_NOT_ALLOWED',
-  'NOT_ACCEPTABLE',
-  'PAYLOAD_TOO_LARGE',
-  'UNSUPPORTED_MEDIA_TYPE',
-  'RESOURCE_EXHAUSTED',
-  'INTERNAL',
-  'UNAVAILABLE',
-] as const
-export type ErrorCode = (typeof ERROR_CODES)[number]
+const ERRORS = {
+  INVALID_INPUT: [400, 'INVALID_ARGUMENT'],
+  API_KEY_IN_QUERY: [400, 'INVALID_ARGUMENT'],
+  API_KEY_MISSING: [401, 'UNAUTHENTICATED'],
+  API_KEY_INVALID: [401, 'UNAUTHENTICATED'],
+  RESOURCE_NOT_FOUND: [404, 'NOT_FOUND'],
+  ROUTE_NOT_FOUND: [404, 'NOT_FOUND'],
+  PAGE_TEXT_MISSING: [404, 'NOT_FOUND'],
+  PAGE_OUT_OF_RANGE: [404, 'NOT_FOUND'],
+  METHOD_NOT_ALLOWED: [405, 'UNIMPLEMENTED'],
+  NOT_ACCEPTABLE: [406, 'INVALID_ARGUMENT'],
+  PAYLOAD_TOO_LARGE: [413, 'INVALID_ARGUMENT'],
+  UNSUPPORTED_MEDIA_TYPE: [415, 'INVALID_ARGUMENT'],
+  FREE_TIER_EXCEEDED: [429, 'RESOURCE_EXHAUSTED'],
+  INTERNAL_ERROR: [500, 'INTERNAL'],
+  SERVICE_SUSPENDED: [503, 'UNAVAILABLE'],
+  API_KEY_UNVERIFIABLE: [503, 'UNAVAILABLE'],
+} as const satisfies Record<string, readonly [number, string]>
+export type ErrorReason = keyof typeof ERRORS
+type ErrorOf<R extends ErrorReason> = (typeof ERRORS)[R]
+export const ERROR_REASONS = Object.keys(ERRORS) as [ErrorReason, ...ErrorReason[]]
+export const ERROR_STATUSES = [...new Set(Object.values(ERRORS).map(([, status]) => status))]
+export const ERROR_DOMAIN = 'api.fudoki.dev'
 
 export const Box = z
   .strictObject({ x0: z.number().nullable(), y0: z.number(), x1: z.number().nullable(), y1: z.number() })
@@ -135,18 +145,36 @@ export const FiscalOrigin = z
   .meta({ id: 'FiscalOrigin', description: '予算書・決算書の1冊（出典）。' })
 export type FiscalOrigin = z.infer<typeof FiscalOrigin>
 
+export interface FieldViolation {
+  field: string
+  description: string
+}
+
+export interface ErrorExtras {
+  metadata?: Record<string, string>
+  fieldViolations?: FieldViolation[]
+  retrySeconds?: number
+  links?: { description: string; url: string }[]
+}
+
+type ApiErrorReason = Extract<ErrorReason, 'INVALID_INPUT' | 'RESOURCE_NOT_FOUND' | 'PAGE_TEXT_MISSING' | 'PAGE_OUT_OF_RANGE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE'>
+
 export class ApiError extends Error {
+  readonly code: ErrorOf<ApiErrorReason>[0]
+  readonly status: ErrorOf<ApiErrorReason>[1]
+
   constructor(
-    readonly status: 400 | 404 | 413 | 415 | 503,
-    readonly code: Extract<ErrorCode, 'INVALID_ARGUMENT' | 'NOT_FOUND' | 'UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE'>,
+    readonly reason: ApiErrorReason,
     message: string,
-    readonly field?: string
+    readonly extras: ErrorExtras = {}
   ) {
     super(message)
+    ;[this.code, this.status] = ERRORS[reason]
   }
 }
 
-export const invalid = (message: string, field?: string) => new ApiError(400, 'INVALID_ARGUMENT', message, field)
+export const invalid = (message: string, field?: string) => new ApiError('INVALID_INPUT', message, field ? { fieldViolations: [{ field, description: message }] } : {})
+export const notFound = (what: string, name: string) => new ApiError('RESOURCE_NOT_FOUND', `${what}が見つかりません: ${name}`, { metadata: { name } })
 
 export type Name<K extends ResourceKind> = string & z.$brand<K>
 
@@ -224,7 +252,24 @@ export function childIdsOf<K extends ResourceKind>(kind: K, name: string, parent
   return ids
 }
 
-export const errorBody = (code: ErrorCode, message: string, field?: string) => ({ error: { code, message, ...(field ? { details: { field } } : {}) } })
+const detail = <T extends string, B extends object>(type: T, body: B) => ({ '@type': `type.googleapis.com/google.rpc.${type}` as const, ...body })
+
+export function errorBody<R extends ErrorReason>(reason: R, message: string, { metadata = {}, fieldViolations, retrySeconds, links }: ErrorExtras = {}) {
+  const [code, status]: ErrorOf<R> = ERRORS[reason]
+  return {
+    error: {
+      code: code as ErrorOf<R>[0],
+      message,
+      status: status as ErrorOf<R>[1],
+      details: [
+        detail('ErrorInfo', { reason, domain: ERROR_DOMAIN, metadata }),
+        ...(fieldViolations?.length ? [detail('BadRequest', { fieldViolations })] : []),
+        ...(retrySeconds === undefined ? [] : [detail('RetryInfo', { retryDelay: `${retrySeconds}s` })]),
+        ...(links ? [detail('Help', { links })] : []),
+      ],
+    },
+  }
+}
 
 export const MAX_EQ_VALUES = 100
 export const MAX_TEXT_LENGTH = 200

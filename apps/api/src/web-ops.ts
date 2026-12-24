@@ -26,7 +26,7 @@ export async function callWebOp(env: Env, name: string, input: unknown): Promise
   try {
     return { ok: true, value: await (target.run as (ctx: Ctx, input: unknown) => Promise<unknown>)({ db: env.DB, assembly: env.ASSEMBLY_DB }, parsed.data) }
   } catch (e) {
-    if (e instanceof ApiError) return fail(e.status, e.code, e.message)
+    if (e instanceof ApiError) return fail(e.code, e.status, e.message)
     console.error(e)
     return fail(500, 'INTERNAL', '内部エラー')
   }

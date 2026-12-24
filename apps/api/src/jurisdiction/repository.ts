@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ANY_ID, ApiError, nameOf, ResourceName } from '../shared/domain'
+import { ANY_ID, notFound, nameOf, ResourceName } from '../shared/domain'
 import { columnsOf, described, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx, ParentCheck } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
@@ -82,7 +82,7 @@ export async function listJurisdictions(ctx: Ctx, input: ListInput): Promise<{ j
   }
 }
 
-const jurisdictionNotFound = (code: string) => new ApiError(404, 'NOT_FOUND', `自治体が見つかりません: ${code}`)
+const jurisdictionNotFound = (code: string) => notFound('自治体', nameOf('jurisdiction', code))
 
 export const jurisdictionParent = (ctx: Ctx, code: string): ParentCheck => ({
   found: ctx.db.prepare(`SELECT 1 AS "found" FROM ${JURISDICTION_TABLE} WHERE "jurisdiction_code" = ? LIMIT 1`).bind(code),

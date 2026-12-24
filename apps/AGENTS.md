@@ -12,7 +12,8 @@
 - 著作権は自治体にある。事業評価の頁の文字には必ず出典を付け、予算書・決算書の頁は配らない。出典の PDF は中継せず、公式の URL を案内する
 - 歳出の根を丸ごと返す get は作らない（内訳が最大約9,300行ある）。MCP は tool だけを出し、UI は持たない
 - REST は API キーを `Authorization: Bearer` だけで受け、CORS は付けない。MCP と内部の RPC はキーを求めない
-- 1日の無料枠は REST が利用者ごと、MCP が IP ごとで、数えられないときは通す。呼び出し方の制限は、どの IP にも同じ値の WAF だけで、Worker の中には持たない。請求の正本は D1 の `api_usage_daily` で、IP の回数は置かない
+- REST のキーの確認・上限・回数は platform が持つ。`/v1/*` は検索の前に `PLATFORM` の `Usage` へ毎回聞き、WorkOS の organization ごとに日本時間の1か月で数え、2xx でなければ1度だけ取り消す。聞けなければ 503
+- MCP の無料枠は IP ごとに1日で、数えられなければ通す。呼び出し方の制限は全 IP 同じ値の WAF だけ
 - GA4 に IP を送らない。呼び出し元は `API_CALLER_KEY` の HMAC にし、Google に渡る `GA_API_SECRET` とは別の値にする
 
 ## docs（`@fudoki/docs`）

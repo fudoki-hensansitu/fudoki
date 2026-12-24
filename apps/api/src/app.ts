@@ -3,17 +3,18 @@ import { McpServer, createMcpHandler, preloadSchemas } from '@modelcontextprotoc
 import { HTTPException } from 'hono/http-exception'
 import { routePath } from 'hono/route'
 import type { Context } from 'hono'
-import { clientName, sendApiCall } from './api-analytics'
-import { apiKeyAuth, workerAuthDeps, type ApiUser, type AuthDeps } from './auth'
-import { exceededBody, freeTierHeaders, freeTierOf, jstDay, type Caller, type Take } from './free-tier'
+import { clientName, sendApiCall, type ApiCall } from './api-analytics'
+import { invalidKey, requireApiKey } from './auth'
+import { exceededBody, freeTierHeaders, freeTierOf, jstDay, retryAfter, type Quota, type Take } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rest'
 import type { Env } from './env'
-import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
+import { ApiError, errorBody, invalid, type ErrorReason } from './shared/domain'
 import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
 import { unavailableReason } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { tools } from './tools'
+import { countCall, refundCall } from './usage'
 
 export { tools }
 
@@ -24,7 +25,7 @@ const JSON_CONTENT_TYPE = /^application\/json\s*(;.*)?$/i
 const OPENAI_APPS_CHALLENGE = 'gq6l8WC6A0uBMUBkqmsmJJ-DoER65Cu5g5m4XY724hI'
 
 async function readLimitedText(req: Request): Promise<string> {
-  const tooLarge = () => new ApiError(413, 'PAYLOAD_TOO_LARGE', `リクエストの body は ${MAX_BODY_BYTES} バイトまでです`)
+  const tooLarge = () => new ApiError('PAYLOAD_TOO_LARGE', `リクエストの body は ${MAX_BODY_BYTES} バイトまでです`, { metadata: { max_bytes: String(MAX_BODY_BYTES) } })
   if (Number(req.headers.get('content-length')) > MAX_BODY_BYTES) throw tooLarge()
   const chunks: Uint8Array[] = []
   let total = 0
@@ -60,9 +61,9 @@ export function parseJsonRejectingProto(text: string): unknown {
   }
 }
 
-const HTTP_CODES: Record<number, ErrorCode> = {
-  400: 'INVALID_ARGUMENT',
-  404: 'NOT_FOUND',
+const HTTP_REASONS: Record<number, ErrorReason> = {
+  400: 'INVALID_INPUT',
+  404: 'ROUTE_NOT_FOUND',
   405: 'METHOD_NOT_ALLOWED',
   406: 'NOT_ACCEPTABLE',
   413: 'PAYLOAD_TOO_LARGE',
@@ -105,7 +106,7 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
     } catch (e) {
       onToolResult?.(true)
       if (!(e instanceof ApiError)) console.error(e)
-      const body = e instanceof ApiError ? errorBody(e.code, e.message, e.field) : errorBody('INTERNAL', '内部エラー')
+      const body = e instanceof ApiError ? errorBody(e.reason, e.message, e.extras) : errorBody('INTERNAL_ERROR', '内部エラー')
       return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] }
     }
   }
@@ -148,9 +149,24 @@ function waitUntil(c: Context, promise: Promise<unknown>) {
   }
 }
 
-type RootEnv = AppEnv & { Bindings: Env; Variables: { user?: ApiUser; onToolResult?: ToolResultListener } }
+function setHeaders(c: Context, headers: Record<string, string>) {
+  for (const [name, value] of Object.entries(headers)) c.res.headers.set(name, value)
+}
 
-export function createApp(authDeps: AuthDeps = workerAuthDeps) {
+type RootEnv = AppEnv & { Bindings: Env; Variables: { apiKey: string; onToolResult?: ToolResultListener } }
+
+function recordCall(c: Context<RootEnv>, now: number, call: Pick<ApiCall, 'surface' | 'endpoint' | 'client' | 'exceeded' | 'caller'>) {
+  const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
+  waitUntil(
+    c,
+    sendApiCall(
+      { ...call, status: c.res.status, country: typeof country === 'string' ? country : undefined, day: jstDay(now).day },
+      { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
+    )
+  )
+}
+
+export function createApp() {
   const app = new OpenAPIHono<RootEnv>({ defaultHook: validationHook as never })
 
   app.use('*', async (c, next) => {
@@ -167,12 +183,12 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
-  app.use('/v1/*', apiKeyAuth(authDeps))
+  app.use('/v1/*', requireApiKey)
 
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
     const reason = await unavailableReason(c.env.DB)
-    if (reason) return c.json(errorBody('UNAVAILABLE', reason), 503, { 'Cache-Control': 'no-store' })
+    if (reason) return c.json(errorBody('SERVICE_SUSPENDED', reason), 503, { 'Cache-Control': 'no-store' })
     c.set('ctx', { db: c.env.DB, assembly: c.env.ASSEMBLY_DB })
     await next()
   })
@@ -182,74 +198,81 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     const isMcp = new URL(c.req.url).pathname === '/mcp'
     try {
       if (!JSON_CONTENT_TYPE.test(c.req.header('content-type') ?? ''))
-        throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
+        throw new ApiError('UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
       const text = await readLimitedText(c.req.raw)
       c.set('json', parseJsonRejectingProto(text))
       ;(c.req.bodyCache as Record<string, unknown>).text = Promise.resolve(text)
     } catch (e) {
       if (!(e instanceof ApiError)) throw e
       if (!isMcp) throw e
-      return c.json(jsonRpcError(e.status === 400 ? -32700 : -32600, e.message), e.status)
+      return c.json(jsonRpcError(e.code === 400 ? -32700 : -32600, e.message), e.code)
     }
     return next()
   })
 
-  app.use('*', async (c, next) => {
-    const path = c.req.path
-    const isMcp = path === '/mcp' && c.req.method === 'POST'
-    const user = c.get('user')
-    if (!isMcp && !(path.startsWith('/v1/') && user)) return next()
-    const body = isMcp ? (c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null) : null
-    const method = typeof body?.method === 'string' ? body.method : null
-    const counted = !isMcp || method === 'tools/call'
+  app.use('/v1/*', async (c, next) => {
     const now = Date.now()
-    const caller: Caller = !isMcp && user ? { kind: 'user', userId: user.userId, surface: 'rest' } : { kind: 'ip', key: callerKey(c.req.header('CF-Connecting-IP') ?? '') }
+    const counted = await countCall(c.env.PLATFORM, c.get('apiKey'))
+    if (counted.code === 'UNAUTHENTICATED') return invalidKey(c)
+    if (counted.code === 'UNAVAILABLE')
+      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください', { retrySeconds: 30 }), 503, { 'Retry-After': '30' })
+    const quota: Quota = { window: 'month', limit: counted.quota.limit, used: counted.quota.used, resetAt: counted.quota.resetTime }
+    if (counted.code === 'RESOURCE_EXHAUSTED') {
+      c.res = c.json(exceededBody(quota, now), 429, retryAfter(quota, now))
+    } else {
+      await next()
+      if (!c.res.ok) {
+        quota.used -= 1
+        waitUntil(c, refundCall(c.env.PLATFORM, counted.call))
+      }
+    }
+    setHeaders(c, freeTierHeaders(quota, now))
+    const route = routePath(c, -1)
+    recordCall(c, now, {
+      surface: 'rest',
+      endpoint: route && !route.endsWith('*') ? route : 'unmatched',
+      client: clientName(null, c.req.header('User-Agent') ?? ''),
+      exceeded: counted.code === 'RESOURCE_EXHAUSTED',
+      caller: counted.code === 'OK' ? counted.call.organizationId : counted.organizationId,
+    })
+  })
+
+  app.post('/mcp', async (c, next) => {
+    const body = c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null
+    const method = typeof body?.method === 'string' ? body.method : null
+    const counted = method === 'tools/call'
+    const now = Date.now()
+    const ip = callerKey(c.req.header('CF-Connecting-IP') ?? '')
     const tier = counted ? freeTierOf(c.env.FREE_TIER) : undefined
     let take: Take | undefined
     try {
-      take = await tier?.reserve(caller)
+      take = await tier?.reserve(ip)
     } catch (e) {
       console.error(e)
     }
-    let billed = false
-    const bill = () => {
-      billed = true
-      if (tier) waitUntil(c, tier.commit(caller, take?.hold).catch((e) => console.error(e)))
-    }
-    if (take && !take.ok) {
-      const limited = exceededBody(take, now, caller)
-      c.res = isMcp
-        ? c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text: JSON.stringify(limited) }] } }, 200)
-        : c.json(limited, 429)
+    const quota: Quota | undefined = take && { window: 'day', limit: take.limit, used: take.ok ? take.used + 1 : take.used, resetAt: take.resetAt }
+    if (quota && !take?.ok) {
+      const text = JSON.stringify(exceededBody(quota, now))
+      c.res = c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text }] } }, 200, retryAfter(quota, now))
     } else {
-      if (isMcp && counted) c.set('onToolResult', (isError) => void (isError || bill()))
+      let billed = false
+      if (tier)
+        c.set('onToolResult', (isError) => {
+          if (isError) return
+          billed = true
+          waitUntil(c, tier.commit(ip, take?.hold).catch((e) => console.error(e)))
+        })
       await next()
-      if (!isMcp && c.res.status >= 200 && c.res.status < 300) bill()
-      const hold = take?.hold
-      if (tier && hold && !billed) waitUntil(c, tier.release(caller, hold).catch((e) => console.error(e)))
+      if (tier && take?.hold && !billed) waitUntil(c, tier.release(ip, take.hold).catch((e) => console.error(e)))
     }
-    if (take) for (const [name, value] of Object.entries(freeTierHeaders(billed || (isMcp && take.ok) ? { ...take, used: take.used + 1 } : take, now))) c.res.headers.set(name, value)
-    const route = isMcp ? null : routePath(c, -1)
-    const endpoint = isMcp
-      ? method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid')
-      : route && route !== '*' && route !== '/*' ? route : 'unmatched'
-    const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
-    waitUntil(
-      c,
-      sendApiCall(
-        {
-          surface: isMcp ? 'mcp' : 'rest',
-          endpoint,
-          status: c.res.status,
-          client: clientName(body, c.req.header('User-Agent') ?? ''),
-          exceeded: take?.ok === false,
-          country: typeof country === 'string' ? country : undefined,
-          caller: caller.kind === 'user' ? caller.userId : caller.key,
-          day: jstDay(now).day,
-        },
-        { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
-      )
-    )
+    if (quota) setHeaders(c, freeTierHeaders(quota, now))
+    recordCall(c, now, {
+      surface: 'mcp',
+      endpoint: counted && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid'),
+      client: clientName(body, c.req.header('User-Agent') ?? ''),
+      exceeded: take?.ok === false,
+      caller: ip,
+    })
   })
 
   app.get('/', (c) => {
@@ -291,18 +314,18 @@ export function createApp(authDeps: AuthDeps = workerAuthDeps) {
     return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), c.get('onToolResult'))
   })
 
-  app.notFound((c) => c.json(errorBody('NOT_FOUND', '存在しないパスです'), 404))
+  app.notFound((c) => c.json(errorBody('ROUTE_NOT_FOUND', '存在しないパスです'), 404))
 
   app.onError((e, c) => {
     if (e instanceof ApiError) {
-      return c.json(errorBody(e.code, e.message, e.field), e.status)
+      return c.json(errorBody(e.reason, e.message, e.extras), e.code)
     }
     if (e instanceof HTTPException) {
       if (e.res) return e.getResponse()
-      return c.json(errorBody(HTTP_CODES[e.status] ?? 'INVALID_ARGUMENT', e.message), e.status)
+      return c.json(errorBody(HTTP_REASONS[e.status] ?? 'INVALID_INPUT', e.message), e.status)
     }
     console.error(e)
-    return c.json(errorBody('INTERNAL', '内部エラー'), 500)
+    return c.json(errorBody('INTERNAL_ERROR', '内部エラー'), 500)
   })
   return app
 }

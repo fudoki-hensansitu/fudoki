@@ -80,7 +80,7 @@ describe('kill switch', () => {
       const res = await get(path)
       expect(res.status).toBe(503)
       expect(res.headers.get('Cache-Control')).toBe('no-store')
-      expect((await res.json()).error.code).toBe('UNAVAILABLE')
+      expect((await res.json()).error.status).toBe('UNAVAILABLE')
     }
     expect((await search({})).status).toBe(503)
   })
@@ -198,7 +198,7 @@ describe('search', () => {
     const res = await search({ where: { level: { eq: ['目'] } } })
     expect(res.status).toBe(400)
     const body = await res.json()
-    expect(body.error.code).toBe('INVALID_ARGUMENT')
+    expect(body.error.status).toBe('INVALID_ARGUMENT')
     expect(body.error.message).toContain('"kan"|"kou"|"moku"')
     const details = await post(DETAIL_SEARCH, { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, where: { breakdown: { eq: ['事業'] } } })
     expect(details.status).toBe(400)
@@ -262,12 +262,12 @@ describe('search', () => {
     ['page_size が 0', { page_size: 0 }],
     ['page_size が小数', { page_size: 1.5 }],
     ['filter 文字列は受けない', { filter: 'document_kind = "settlement"' }],
-  ])('%s は 400 と {error: {code, message}}', async (_, body) => {
+  ])('%s は 400 と INVALID_ARGUMENT', async (_, body) => {
     const exact = ['body が空のオブジェクト', 'document_kind なし', 'fiscal_year なし', '補正予算', '6年', 'max < min', '年が範囲外', '巨大な年', '小数の年'].includes(_)
     const r = await post(SEARCH, exact ? body : { document_kind: 'settlement', fiscal_year: { min: 2024, max: 2024 }, ...body })
     expect(r.status).toBe(400)
     const json = await r.json()
-    expect(json.error.code).toBe('INVALID_ARGUMENT')
+    expect(json.error.status).toBe('INVALID_ARGUMENT')
     expect(json.error.message).toBeString()
   })
 
@@ -277,15 +277,18 @@ describe('search', () => {
     expect((await r.json()).subjects.length).toBeLessThanOrEqual(1000)
   })
 
-  test('MCP に POST 以外で来たら 405 と METHOD_NOT_ALLOWED', async () => {
+  test('MCP に POST 以外で来たら 405 と UNIMPLEMENTED', async () => {
     const r = await get('/mcp')
     expect(r.status).toBe(405)
-    expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED')
+    expect((await r.json()).error).toMatchObject({ code: 405, status: 'UNIMPLEMENTED', details: [{ reason: 'METHOD_NOT_ALLOWED' }] })
   })
 
-  test('誤りの応答は誤りのある入力の場所を details.field に返す', async () => {
-    const json = await (await search({ where: { level: { eq: ['目'] } } })).json()
-    expect(json.error.details.field).toBe('where.level.eq.0')
+  test('誤りの応答は理由と、誤りのある入力の場所をすべて返す', async () => {
+    const json = await (await search({ where: { level: { eq: ['目'] } }, page_size: 0 })).json()
+    const [info, badRequest] = json.error.details
+    expect(info).toEqual({ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'INVALID_INPUT', domain: 'api.fudoki.dev', metadata: {} })
+    expect(badRequest['@type']).toBe('type.googleapis.com/google.rpc.BadRequest')
+    expect(badRequest.fieldViolations.map((v: { field: string }) => v.field).sort()).toEqual(['page_size', 'where.level.eq.0'])
   })
 
   test('bind がちょうど上限なら通る', async () => {
@@ -297,7 +300,7 @@ describe('search', () => {
   test('JSON でない body・大きすぎる body', async () => {
     const bad = await post(SEARCH, '{not json')
     expect(bad.status).toBe(400)
-    expect((await bad.json()).error.code).toBe('INVALID_ARGUMENT')
+    expect((await bad.json()).error.status).toBe('INVALID_ARGUMENT')
     const big = await post(SEARCH, JSON.stringify({ x: 'a'.repeat(20000) }))
     expect(big.status).toBe(413)
   })
@@ -370,7 +373,7 @@ describe('get と list', () => {
     expect((await (await under(M1, '&depth=2')).json()).details).toEqual([])
     const elsewhere = await get(`${DETAILS(EI)}?subject=${encodeURIComponent(SUBJECT_NAME(M1))}`)
     expect(elsewhere.status).toBe(400)
-    expect((await elsewhere.json()).error.details.field).toBe('subject')
+    expect((await elsewhere.json()).error.details[1].fieldViolations[0].field).toBe('subject')
   })
 
   test('get_expenditure_detail は内訳だけを返し、科目は subject の name で指す', async () => {
@@ -406,13 +409,13 @@ describe('get と list', () => {
     for (const path of [EXPENDITURE(id('ff')), SUBJECTS(id('ff')), SUBJECT(id('ff')), DETAILS(id('ff')), DETAIL(id('ff')), SUBJECT(K1, EI), DETAIL(S1, EI), wrongJurisdiction, `${wrongJurisdiction}/subjects/${K1}`]) {
       const missing = await get(path)
       expect(missing.status, path).toBe(404)
-      expect((await missing.json()).error.code).toBe('NOT_FOUND')
+      expect((await missing.json()).error.status).toBe('NOT_FOUND')
     }
     for (const bad of ['k1', K1.toUpperCase(), `${K1}0`]) {
       for (const path of [EXPENDITURE(bad), SUBJECTS(bad), SUBJECT(bad), DETAILS(bad), DETAIL(bad)]) {
         const res = await get(path)
         expect(res.status, path).toBe(400)
-        expect((await res.json()).error.code).toBe('INVALID_ARGUMENT')
+        expect((await res.json()).error.status).toBe('INVALID_ARGUMENT')
       }
     }
     expect((await get(`/v1/jurisdictions/13203/expenditures/${E}`)).status).toBe(400)
@@ -500,7 +503,8 @@ describe('MCP', () => {
     ] as const) {
       const missing = await call(name, args)
       expect(missing.body.result.isError, name).toBe(true)
-      expect(JSON.parse(missing.body.result.content[0].text).error.code).toBe('NOT_FOUND')
+      const resource = 'name' in args ? args.name : args.parent
+      expect(JSON.parse(missing.body.result.content[0].text).error).toMatchObject({ code: 404, status: 'NOT_FOUND', details: [{ reason: 'RESOURCE_NOT_FOUND', metadata: { name: resource } }] })
     }
     const malformed = await call('get_expenditure_subject', { name: 'k1' })
     expect(malformed.body.error !== undefined || malformed.body.result.isError === true).toBe(true)
@@ -545,7 +549,7 @@ describe('MCP の batch', () => {
     try {
       const res = await mcp(toolCall(valid))
       const text = (await rpcBody(res)).result.content[0].text
-      expect(JSON.parse(text).error).toEqual({ code: 'INTERNAL', message: '内部エラー' })
+      expect(JSON.parse(text).error).toMatchObject({ code: 500, status: 'INTERNAL', message: '内部エラー', details: [{ reason: 'INTERNAL_ERROR', metadata: {} }] })
       expect(text).not.toContain('no such table')
       expect(String(logged[0])).toContain('no such table')
     } finally {
@@ -572,7 +576,7 @@ describe('REST の入口の検査', () => {
   test('Content-Type が JSON でないと 415、壊れた JSON は 400', async () => {
     const text = await app.request(SEARCH, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(valid) }, { DB: db })
     expect(text.status).toBe(415)
-    expect((await text.json()).error.code).toBe('UNSUPPORTED_MEDIA_TYPE')
+    expect((await text.json()).error).toMatchObject({ code: 415, status: 'INVALID_ARGUMENT', details: [{ reason: 'UNSUPPORTED_MEDIA_TYPE' }] })
     const none = await app.request(SEARCH, { method: 'POST', body: JSON.stringify(valid) }, { DB: db })
     expect(none.status).toBe(415)
     expect((await post(SEARCH, '{"a":')).status).toBe(400)

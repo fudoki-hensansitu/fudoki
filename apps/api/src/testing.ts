@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 import { forgetServing } from './shared/repository/serving'
+import type { Call, UsageRpc } from './usage'
 
 class SqliteStatement implements Statement {
   constructor(
@@ -122,44 +123,42 @@ export function insertCoverage(
 }
 
 export const TEST_API_KEY = 'sk_test_valid'
-export const TEST_USER_ID = 'user_test'
+export const TEST_ORGANIZATION_ID = 'org_test'
 
-export function memoryCache() {
-  const store = new Map<string, string>()
+export const TEST_RESET_AT = '2027-01-01T00:00:00+09:00'
+
+export function platformStub({ used = 0, limit = 1000 } = {}) {
+  const keys: string[] = []
+  const refunds: Call[] = []
+  const quota = () => ({ limit, used, resetTime: TEST_RESET_AT })
   return {
-    store,
-    match: async (req: Request) => (store.has(req.url) ? new Response(store.get(req.url)) : undefined),
-    put: async (req: Request, res: Response) => void store.set(req.url, await res.text()),
-  }
+    keys,
+    refunds,
+    used: () => used,
+    async countCall({ apiKey }: { apiKey: string }) {
+      keys.push(apiKey)
+      if (apiKey !== TEST_API_KEY) return { code: 'UNAUTHENTICATED' }
+      if (used >= limit) return { code: 'RESOURCE_EXHAUSTED', organizationId: TEST_ORGANIZATION_ID, quota: quota() }
+      used += 1
+      return { code: 'OK', call: { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'rest' }, quota: quota() }
+    },
+    async refundCall(call: Call) {
+      refunds.push(call)
+      used -= 1
+    },
+  } satisfies UsageRpc & Record<string, unknown>
 }
-
-type StubKey = { userId: string; organizationId: string }
-
-export function platformStub(keys: Record<string, StubKey> = {}) {
-  const calls: string[] = []
-  const all: Record<string, StubKey> = { [TEST_API_KEY]: { userId: TEST_USER_ID, organizationId: 'org_test' }, ...keys }
-  const verify = async (key: string) => {
-    calls.push(key)
-    const found = all[key]
-    return found ? { kind: 'ok', ...found } : { kind: 'invalid' }
-  }
-  return { verify, calls }
-}
-
-export const authEnv = (platform = platformStub()) => ({
-  PLATFORM: platform,
-})
 
 export function authedApp() {
-  const cache = memoryCache()
-  const app = createApp({ cache: () => cache })
+  const app = createApp()
+  const platform = platformStub({ limit: Number.MAX_SAFE_INTEGER })
   const withKey = (init: RequestInit = {}) => {
     const headers = new Headers(init.headers)
     if (!headers.has('authorization')) headers.set('authorization', `Bearer ${TEST_API_KEY}`)
     return { ...init, headers }
   }
   return {
-    request: (path: string, init?: RequestInit, env: object = {}, executionCtx?: object) => app.request(path, withKey(init), { ...authEnv(), ...env }, executionCtx as never),
-    fetch: (req: Request, env: object = {}) => app.fetch(new Request(req, withKey({ headers: req.headers })), { ...authEnv(), ...env }),
+    request: (path: string, init?: RequestInit, env: object = {}, executionCtx?: object) => app.request(path, withKey(init), { PLATFORM: platform, ...env }, executionCtx as never),
+    fetch: (req: Request, env: object = {}) => app.fetch(new Request(req, withKey({ headers: req.headers })), { PLATFORM: platform, ...env }),
   }
 }

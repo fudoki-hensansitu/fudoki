@@ -147,7 +147,7 @@ describe('REST の fuzz', () => {
     for (const body of bodies) {
       const res = await app.request('/v1/jurisdictions/-/expenditures/-/subjects:search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, { DB: db })
       expect([200, 400, 413], body.slice(0, 120)).toContain(res.status)
-      if (res.status !== 200) expect((await res.json()).error.code).toBe('INVALID_ARGUMENT')
+      if (res.status !== 200) expect((await res.json()).error.status).toBe('INVALID_ARGUMENT')
     }
     expect(performance.now() - started).toBeLessThan(8000)
   })
