@@ -73,7 +73,7 @@ const jsonRpcError = (code: number, message: string) => ({ jsonrpc: '2.0', error
 
 export const OPENAPI_CONFIG = {
   openapi: '3.1.0',
-  info: { title: '風土記', version: '1.0.0', description: '自治体の歳出の予算・決算を、事業の単位まで収録範囲と出典つきで検索する。' },
+  info: { title: '風土記', version: '1.0.0', description: '自治体のデータを整理し、AI から参照しやすくする風土記の API。予算・決算・事業評価・議会を、出典つきで検索できます。' },
   servers: [{ url: 'https://api.fudoki.dev' }],
   security: [{ apiKey: [] }],
 }
@@ -93,7 +93,7 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
       icons: [{ src: MCP_ICON_SRC, mimeType: 'image/svg+xml', sizes: ['any'] }],
     },
     {
-      instructions: '風土記 is a record of what Japanese municipalities decide and do, kept in the same shape nationwide. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
+      instructions: '風土記 organizes Japanese municipal data and makes it easy for AI to reference. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
       capabilities: { tools: { listChanged: false } },
     }
   )
