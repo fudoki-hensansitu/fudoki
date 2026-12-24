@@ -2478,7 +2478,7 @@
           "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/29f94c64433eae7fe45815a639f2d2deb7b84c0d.pdf",
           "sha256": "3afb319019ee8ed85d9f17cfe9ba624000f562e5d9817e153afb27c47b1c4472",
           "format": "pdf",
-          "pdf_type": "text",
+          "pdf_type": "scan",
           "scope": [
             {
               "account": "水道事業会計",
@@ -2548,7 +2548,7 @@
       },
       "status": "selected",
       "title": "令和6年度主要な施策の成果について",
-      "landing_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/r6shuyounasesaku.pdf",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/keikaku/gyosei_hyoka/1002625.html",
       "inspected_at": "2026-12-24T04:16:49+00:00",
       "files": [
         {
@@ -2559,7 +2559,17 @@
           "pages": null
         }
       ],
-      "archive": null
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2024/evaluation-settlement.pdf",
+            "sha256": "b4c10a5152abd0e3ca594077c20003af48f2fe9a42a6050f79decd28eb65c371",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/r6shuyounasesaku.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:59:09.697Z"
+      }
     },
     {
       "target": {
@@ -2567,9 +2577,30 @@
         "fiscal_year": 2025,
         "document_kind": "settlement"
       },
-      "status": "unselected",
-      "reason": "未取得（確かめた頁：須賀川市公式サイト「財政」https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/zaisei/ 、「総合計画」https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/keikaku/sogo_keikaku/1002610.html 、サイト内検索・Web検索、確認日：2026-12-24）。令和6年度の報告書は group/2/r6shuyounasesaku.pdf で確認済みだが、令和7年度版の掲載は見つからなかった。",
-      "candidates": []
+      "status": "selected",
+      "title": "令和7年度主要な施策の成果について",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/keikaku/gyosei_hyoka/1002625.html",
+      "inspected_at": "2026-12-24T04:58:32+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/R7syuyousesaku.pdf",
+          "sha256": "b0c719baf0fb5b7dc24c0908e089c6fe593c76bcf0b6f4ba2b6c9dbf2bf76b98",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null
+        }
+      ],
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2025/evaluation-settlement.pdf",
+            "sha256": "b0c719baf0fb5b7dc24c0908e089c6fe593c76bcf0b6f4ba2b6c9dbf2bf76b98",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/R7syuyousesaku.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:59:26.951Z"
+      }
     }
   ]
 }
