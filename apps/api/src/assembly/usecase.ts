@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ApiError, idsOf, ListParent, listParentIds, MeetingKind } from '../shared/domain'
+import { notFound, idsOf, ListParent, listParentIds, MeetingKind } from '../shared/domain'
 import { decodeToken, nextToken } from '../shared/repository/paging'
 import { nextPageToken, pageSize, pageTokenOf, type Ctx, type Tool } from '../shared/usecase'
 import { listMeetings, listMembers } from './query'
@@ -54,7 +54,7 @@ export const ListAssemblyMembersOutput = z.strictObject({
 
 async function getMeeting(ctx: Ctx, input: z.output<typeof GetAssemblyMeetingInput>): Promise<PublicMeetingRow> {
   const meeting = await getMeetingRow(ctx, ...idsOf('assembly_meeting', input.name))
-  if (!meeting) throw new ApiError(404, 'NOT_FOUND', `会議が見つかりません: ${input.name}`)
+  if (!meeting) throw notFound('会議', input.name)
   return meeting
 }
 
@@ -63,14 +63,14 @@ async function listSpeeches(ctx: Ctx, input: z.output<typeof ListAssemblySpeeche
   const parts = ['list_assembly_speeches', code, meetingId]
   const fromSeq = await decodeToken(input.page_token, parts)
   const [meeting, speeches] = await Promise.all([getMeetingRow(ctx, code, meetingId), readSpeechPage(ctx, code, meetingId, fromSeq, input.page_size + 1)])
-  if (!meeting) throw new ApiError(404, 'NOT_FOUND', `会議が見つかりません: ${input.parent}`)
+  if (!meeting) throw notFound('会議', input.parent)
   const next = speeches[input.page_size]
   return { speeches: speeches.slice(0, input.page_size), next_page_token: next ? await nextToken(Number(idsOf('assembly_speech', next.name)[2]), parts) : null }
 }
 
 async function getMember(ctx: Ctx, input: z.output<typeof GetAssemblyMemberInput>): Promise<MemberRow> {
   const member = await getMemberRow(ctx, ...idsOf('assembly_member', input.name))
-  if (!member) throw new ApiError(404, 'NOT_FOUND', `議員が見つかりません: ${input.name}`)
+  if (!member) throw notFound('議員', input.name)
   return member
 }
 

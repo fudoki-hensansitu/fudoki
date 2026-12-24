@@ -1,4 +1,4 @@
-import { ANY_ID, ApiError } from '../shared/domain'
+import { ANY_ID, nameOf, notFound } from '../shared/domain'
 import { columnsOf, PATH_COLUMNS, pathExprs, primaryKeyOf, selectList, toRow, viewOf, type ColumnSpec, type ColumnType, type FiscalTable } from '../shared/repository/columns'
 import type { Ctx } from '../shared/repository/db'
 import { searchOrdered, WALKS } from '../shared/repository/ordered'
@@ -203,7 +203,7 @@ async function searchYears(ctx: Ctx, input: SearchQuery, parent: readonly [strin
   return { years, next_page_token }
 }
 
-const projectNotFound = (jurisdiction: string, id: string) => new ApiError(404, 'NOT_FOUND', `事業が見つかりません: jurisdictions/${jurisdiction}/projects/${id}`)
+const projectNotFound = (jurisdiction: string, id: string) => notFound('事業', nameOf('project', jurisdiction, id))
 
 export async function getProjectResource(ctx: Ctx, [jurisdiction, id]: readonly [string, string]) {
   const r = await ctx.db.prepare(`SELECT ${PROJECT_SELECT_LIST} FROM ${PROJECT_VIEW} WHERE "project_id" = ? AND "jurisdiction_code" = ?`).bind(id, jurisdiction).first<Record<string, unknown>>()

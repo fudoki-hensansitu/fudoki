@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ANY_ID, ApiError, nameOf } from '../shared/domain'
+import { ANY_ID, ApiError, notFound, nameOf } from '../shared/domain'
 import { columnsOf, fiscalTable, selectListOf, toRow } from '../shared/repository/columns'
 import type { Ctx, ParentCheck, Statement } from '../shared/repository/db'
 import { decodeToken, nextToken } from '../shared/repository/paging'
@@ -60,7 +60,7 @@ export async function listEvaluationRoots(ctx: Ctx, input: { jurisdiction_code: 
 
 export async function getEvaluationRoot(ctx: Ctx, jurisdiction: string, id: string) {
   const [found] = await evaluationsWhere(ctx, 'e."evaluation_id" = ? AND e."jurisdiction_code" = ?', [id, jurisdiction], 1, 0)
-  if (!found) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: ${id}`)
+  if (!found) throw notFound('事業評価', nameOf('evaluation', jurisdiction, id))
   return found
 }
 
@@ -73,7 +73,7 @@ export async function getSheetText(ctx: Ctx, [jurisdiction, evaluationId, sheetI
     )
     .bind(sheetId, evaluationId, jurisdiction)
     .first<EvaluationSheetText['origin'] & { sheet_page: number }>()
-  if (!found) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: ${sheet}`)
+  if (!found) throw notFound('評価シート', sheet)
   const { sheet_page, ...origin } = found
   const page = requestedPage ?? sheet_page
   const [count, texts] = await ctx.db.batch([
@@ -81,8 +81,8 @@ export async function getSheetText(ctx: Ctx, [jurisdiction, evaluationId, sheetI
     ctx.db.prepare(`SELECT "text", "truncated" FROM ${PAGE_TEXT_TABLE} WHERE "sha256" = ? AND "page" = ?`).bind(origin.sha256, page),
   ])
   const pageCount = (count!.results[0] as { page_count: number | null } | undefined)?.page_count
-  if (!pageCount) throw new ApiError(404, 'NOT_FOUND', `この資料は文字を抜き出せていません。公式の資料を確認してください: ${origin.landing_url ?? origin.url}`)
-  if (page > pageCount) throw new ApiError(404, 'NOT_FOUND', `この資料は ${pageCount} 頁までです`)
+  if (!pageCount) throw new ApiError('PAGE_TEXT_MISSING', `この資料は文字を抜き出せていません。公式の資料を確認してください: ${origin.landing_url ?? origin.url}`, { metadata: { url: origin.landing_url ?? origin.url } })
+  if (page > pageCount) throw new ApiError('PAGE_OUT_OF_RANGE', `この資料は ${pageCount} 頁までです`, { metadata: { page_count: String(pageCount) } })
   const row = texts!.results[0] as { text: string; truncated: number } | undefined
   return { sheet, page, page_count: pageCount, text: row?.text ?? '', truncated: Boolean(row?.truncated), origin }
 }
@@ -136,7 +136,7 @@ export async function listSheets(ctx: Ctx, [jurisdiction, evaluationId]: readonl
     ctx.db.prepare(`SELECT 1 FROM ${EVALUATION_TABLE} WHERE "evaluation_id" = ? AND "jurisdiction_code" = ?`).bind(evaluationId, jurisdiction),
     ctx.db.prepare(`SELECT ${S.selectList} FROM ${S.table} WHERE "evaluation_id" = ? ORDER BY "origin_id", "page", "sheet_id" LIMIT ? OFFSET ?`).bind(evaluationId, input.page_size + 1, offset),
   ])
-  if (!root!.results[0]) throw new ApiError(404, 'NOT_FOUND', `事業評価が見つかりません: jurisdictions/${jurisdiction}/evaluations/${evaluationId}`)
+  if (!root!.results[0]) throw notFound('事業評価', nameOf('evaluation', jurisdiction, evaluationId))
   const found = rows(S.table, sheets!.results as Record<string, unknown>[])
   return {
     sheets: await sheetsOf(ctx, found.slice(0, input.page_size), subjectExpenditures),
@@ -149,7 +149,7 @@ export async function getSheetResource(ctx: Ctx, [jurisdiction, evaluationId, id
     .prepare(`SELECT ${S.selectList} FROM ${S.table} WHERE "sheet_id" = ? AND "evaluation_id" = ? AND "jurisdiction_code" = ?`)
     .bind(id, evaluationId, jurisdiction)
     .first<Record<string, unknown>>()
-  if (!r) throw new ApiError(404, 'NOT_FOUND', `評価シートが見つかりません: jurisdictions/${jurisdiction}/evaluations/${evaluationId}/sheets/${id}`)
+  if (!r) throw notFound('評価シート', nameOf('evaluation_sheet', jurisdiction, evaluationId, id))
   const [sheet] = await sheetsOf(ctx, [toRow(S.columns, r)], subjectExpenditures)
   return sheet!
 }

@@ -3,29 +3,29 @@ import { z } from 'zod'
 export const PLATFORM_TIMEOUT_MS = 5_000
 
 const limit = z.int().nonnegative()
-const resetAt = z
+const resetTime = z
   .string()
   .regex(/^\d{4}-\d{2}-01T00:00:00\+09:00$/)
   .transform((iso) => Date.parse(iso))
   .pipe(z.number())
 
-const UseResult = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('ok'), organizationId: z.string().min(1), day: z.iso.date(), limit, used: z.int().positive(), resetAt }),
-  z.object({ kind: z.literal('exceeded'), organizationId: z.string().min(1), limit, used: z.int().nonnegative(), resetAt }),
-  z.object({ kind: z.literal('invalid') }),
-  z.object({ kind: z.literal('unavailable') }),
-])
-export type UseResult = z.infer<typeof UseResult>
+const quota = z.object({ limit, used: z.int().nonnegative(), resetTime })
+const organizationId = z.string().min(1)
 
-export interface UsageEntry {
-  organizationId: string
-  day: string
-  surface: 'rest'
-}
+const Call = z.object({ organizationId, day: z.iso.date(), surface: z.literal('rest') })
+export type Call = z.infer<typeof Call>
+
+const CountCallResponse = z.discriminatedUnion('code', [
+  z.object({ code: z.literal('OK'), call: Call, quota: quota.extend({ used: z.int().positive() }) }),
+  z.object({ code: z.literal('RESOURCE_EXHAUSTED'), organizationId, quota }),
+  z.object({ code: z.literal('UNAUTHENTICATED') }),
+  z.object({ code: z.literal('UNAVAILABLE') }),
+])
+export type CountCallResponse = z.infer<typeof CountCallResponse>
 
 export interface UsageRpc {
-  use(key: string, surface: 'rest'): Promise<unknown>
-  refund(entry: UsageEntry): Promise<unknown>
+  countCall(request: { apiKey: string; surface: 'rest' }): Promise<unknown>
+  refundCall(call: Call): Promise<unknown>
 }
 
 async function withTimeout<T>(work: Promise<T>): Promise<T> {
@@ -40,24 +40,24 @@ async function withTimeout<T>(work: Promise<T>): Promise<T> {
   }
 }
 
-export async function useOnce(platform: UsageRpc | undefined, key: string): Promise<UseResult> {
+export async function countCall(platform: UsageRpc | undefined, apiKey: string): Promise<CountCallResponse> {
   if (!platform) {
     console.error('PLATFORM の binding が無い')
-    return { kind: 'unavailable' }
+    return { code: 'UNAVAILABLE' }
   }
   try {
-    const answer = UseResult.safeParse(await withTimeout(platform.use(key, 'rest')))
+    const answer = CountCallResponse.safeParse(await withTimeout(platform.countCall({ apiKey, surface: 'rest' })))
     if (answer.success) return answer.data
     console.error('platform の答えが契約と違う')
   } catch (e) {
     console.error('platform に聞けない', e instanceof Error ? e.name : 'unknown')
   }
-  return { kind: 'unavailable' }
+  return { code: 'UNAVAILABLE' }
 }
 
-export async function refund(platform: UsageRpc | undefined, entry: UsageEntry): Promise<void> {
+export async function refundCall(platform: UsageRpc | undefined, call: Call): Promise<void> {
   try {
-    await platform?.refund(entry)
+    await platform?.refundCall(call)
   } catch (e) {
     console.error('platform で1回分を取り消せない', e instanceof Error ? e.name : 'unknown')
   }

@@ -7,7 +7,7 @@ import { platformStub, TEST_API_KEY, TEST_RESET_AT, TEST_ORGANIZATION_ID, testAs
 import { PLATFORM_TIMEOUT_MS, type UsageRpc } from './usage'
 import { callWebOp } from './web-ops'
 
-type ErrorResponse = { error: { code: string; message: string; free_tier?: unknown } }
+type ErrorResponse = { error: { code: number; message: string; status: string; details: Record<string, unknown>[] } }
 
 describe('REST の API キーと無料枠', () => {
   const app = createApp()
@@ -22,7 +22,7 @@ describe('REST の API キーと無料枠', () => {
     await Promise.all(pending.splice(0))
     return res
   }
-  const codeOf = async (res: Response) => ((await res.json()) as ErrorResponse).error.code
+  const statusOf = async (res: Response) => ((await res.json()) as ErrorResponse).error.status
   const post = (body: string, headers: Record<string, string> = { 'Content-Type': 'application/json' }) => ({ method: 'POST', headers: { ...bearer(), ...headers }, body })
   const searched = () => touched.filter((sql) => !sql.includes('FROM control'))
 
@@ -38,13 +38,13 @@ describe('REST の API キーと無料枠', () => {
     const missing = await send('/v1/jurisdictions', {})
     expect(missing.status).toBe(401)
     expect(missing.headers.get('WWW-Authenticate')).toBe('Bearer')
-    expect(await codeOf(missing)).toBe('UNAUTHENTICATED')
+    expect(await statusOf(missing)).toBe('UNAUTHENTICATED')
     expect((await send('/v1/jurisdictions', { headers: { Authorization: 'Basic abc' } })).status).toBe(401)
     expect((await send('/v1/jurisdictions', { headers: bearer('k'.repeat(MAX_KEY_LENGTH + 1)) })).status).toBe(401)
     for (const name of ['api_key', 'key', 'token', 'access_token']) {
       const res = await send(`/v1/jurisdictions?${name}=${TEST_API_KEY}`)
       expect(res.status).toBe(400)
-      expect(await codeOf(res)).toBe('INVALID_ARGUMENT')
+      expect(await statusOf(res)).toBe('INVALID_ARGUMENT')
     }
     expect(platform.keys).toEqual([])
     expect(touched).toEqual([])
@@ -76,8 +76,13 @@ describe('REST の API キーと無料枠', () => {
     expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0)
     expect(res.headers.get('RateLimit')).toStartWith('"free";r=0;')
     const { error } = (await res.json()) as ErrorResponse
-    expect(error.code).toBe('RESOURCE_EXHAUSTED')
-    expect(error.free_tier).toMatchObject({ limit: 1000, used: 1000, window: 'month', timezone: 'Asia/Tokyo', reset_at: TEST_RESET_AT })
+    expect(error).toMatchObject({ code: 429, status: 'RESOURCE_EXHAUSTED' })
+    expect(error.details[0]).toEqual({
+      '@type': 'type.googleapis.com/google.rpc.ErrorInfo',
+      reason: 'FREE_TIER_EXCEEDED',
+      domain: 'api.fudoki.dev',
+      metadata: { limit: '1000', used: '1000', window: 'month', time_zone: 'Asia/Tokyo', reset_time: TEST_RESET_AT },
+    })
     expect(searched()).toEqual([])
     expect(platform.refunds).toEqual([])
   })
@@ -97,7 +102,7 @@ describe('REST の API キーと無料枠', () => {
     const healthy = db
     db = { ...healthy, prepare: (sql) => (sql.includes('FROM control') ? healthy.prepare(sql) : (() => { throw new Error('D1 down') })()) }
     let refunds = 0
-    const broken: UsageRpc = { use: platform.use, refund: async () => (refunds++, Promise.reject(new Error('down'))) }
+    const broken: UsageRpc = { countCall: platform.countCall, refundCall: async () => (refunds++, Promise.reject(new Error('down'))) }
     expect((await send('/v1/jurisdictions', undefined, { PLATFORM: broken })).status).toBe(500)
     expect(refunds).toBe(1)
     errors.mockRestore()
@@ -115,22 +120,23 @@ describe('REST の API キーと無料枠', () => {
   })
 
   describe('platform に確かめられないときは 503 で止め、検索しない', () => {
-    const ok = { kind: 'ok', organizationId: 'u', day: '2026-12-24', limit: 1000, used: 1, resetAt: TEST_RESET_AT }
-    const { organizationId: _, ...withoutOrganization } = ok
+    const call = { organizationId: 'u', day: '2026-12-24', surface: 'rest' }
+    const quota = { limit: 1000, used: 1, resetTime: TEST_RESET_AT }
+    const ok = { code: 'OK', call, quota }
     const answers: [string, UsageRpc | undefined][] = [
       ['binding が無い', undefined],
-      ['例外', { use: () => Promise.reject(new Error('down')), refund: async () => {} }],
+      ['例外', { countCall: () => Promise.reject(new Error('down')), refundCall: async () => {} }],
       ...(
         [
-          ['unavailable', { kind: 'unavailable' }],
+          ['UNAVAILABLE', { code: 'UNAVAILABLE' }],
           ['空の答え', undefined],
-          ['知らない kind', { kind: 'allowed' }],
-          ['組織 ID が無い ok', withoutOrganization],
-          ['数えていない ok', { ...ok, used: 0 }],
-          ['日付の形が違う resetAt', { ...ok, resetAt: '2027-01-01' }],
-          ['ありえない月の resetAt', { ...ok, resetAt: '2027-13-01T00:00:00+09:00' }],
+          ['知らない code', { code: 'ALLOWED' }],
+          ['組織 ID が無い OK', { ...ok, call: { ...call, organizationId: undefined } }],
+          ['数えていない OK', { ...ok, quota: { ...quota, used: 0 } }],
+          ['日付の形が違う resetTime', { ...ok, quota: { ...quota, resetTime: '2027-01-01' } }],
+          ['ありえない月の resetTime', { ...ok, quota: { ...quota, resetTime: '2027-13-01T00:00:00+09:00' } }],
         ] as [string, unknown][]
-      ).map(([name, answer]): [string, UsageRpc] => [name, { use: async () => answer, refund: async () => {} }]),
+      ).map(([name, answer]): [string, UsageRpc] => [name, { countCall: async () => answer, refundCall: async () => {} }]),
     ]
     test.each(answers)('%s', async (_name, rpc) => {
       const errors = spyOn(console, 'error').mockImplementation(() => {})
@@ -138,7 +144,7 @@ describe('REST の API キーと無料枠', () => {
       errors.mockRestore()
       expect(res.status).toBe(503)
       expect(res.headers.get('Retry-After')).toBe('30')
-      expect(await codeOf(res)).toBe('UNAVAILABLE')
+      expect(await statusOf(res)).toBe('UNAVAILABLE')
       expect(searched()).toEqual([])
     })
 
@@ -146,7 +152,7 @@ describe('REST の API キーと無料枠', () => {
       const errors = spyOn(console, 'error').mockImplementation(() => {})
       jest.useFakeTimers()
       const asked = Promise.withResolvers<void>()
-      const response = send('/v1/jurisdictions', undefined, { PLATFORM: { use: () => (asked.resolve(), new Promise(() => {})), refund: async () => {} } })
+      const response = send('/v1/jurisdictions', undefined, { PLATFORM: { countCall: () => (asked.resolve(), new Promise(() => {})), refundCall: async () => {} } })
       await asked.promise
       jest.advanceTimersByTime(PLATFORM_TIMEOUT_MS)
       expect((await response).status).toBe(503)

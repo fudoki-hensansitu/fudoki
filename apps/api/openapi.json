@@ -85,99 +85,210 @@
             "type": "object",
             "properties": {
               "code": {
-                "type": "string",
-                "enum": [
-                  "INVALID_ARGUMENT",
-                  "UNAUTHENTICATED",
-                  "NOT_FOUND",
-                  "METHOD_NOT_ALLOWED",
-                  "NOT_ACCEPTABLE",
-                  "PAYLOAD_TOO_LARGE",
-                  "UNSUPPORTED_MEDIA_TYPE",
-                  "RESOURCE_EXHAUSTED",
-                  "INTERNAL",
-                  "UNAVAILABLE"
-                ],
-                "description": "誤りの種類。分岐にはこの値を使う。"
+                "type": "integer",
+                "description": "HTTP の状態コード。"
               },
               "message": {
                 "type": "string",
                 "description": "人と AI が読む説明（日本語）。分岐には使わない。"
               },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "UNAUTHENTICATED",
+                  "NOT_FOUND",
+                  "UNIMPLEMENTED",
+                  "RESOURCE_EXHAUSTED",
+                  "INTERNAL",
+                  "UNAVAILABLE"
+                ],
+                "description": "誤りの種類（google.rpc.Code の名前）。分岐にはこの値を使う。"
+              },
               "details": {
-                "type": "object",
-                "properties": {
-                  "field": {
-                    "type": "string",
-                    "description": "誤りのある入力の場所（例: where.level.eq.0）。"
-                  }
-                }
-              },
-              "free_tier": {
-                "type": "object",
-                "properties": {
-                  "limit": {
-                    "type": "integer"
-                  },
-                  "used": {
-                    "type": "integer"
-                  },
-                  "window": {
-                    "type": "string",
-                    "enum": [
-                      "month"
-                    ]
-                  },
-                  "timezone": {
-                    "type": "string",
-                    "enum": [
-                      "Asia/Tokyo"
-                    ]
-                  },
-                  "reset_at": {
-                    "type": "string"
-                  },
-                  "retry_after_seconds": {
-                    "type": "integer"
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BadRequest"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RetryInfo"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Help"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "@type",
+                    "mapping": {
+                      "type.googleapis.com/google.rpc.ErrorInfo": "#/components/schemas/ErrorInfo",
+                      "type.googleapis.com/google.rpc.BadRequest": "#/components/schemas/BadRequest",
+                      "type.googleapis.com/google.rpc.RetryInfo": "#/components/schemas/RetryInfo",
+                      "type.googleapis.com/google.rpc.Help": "#/components/schemas/Help"
+                    }
                   }
                 },
-                "required": [
-                  "limit",
-                  "used",
-                  "window",
-                  "timezone",
-                  "reset_at",
-                  "retry_after_seconds"
-                ],
-                "description": "RESOURCE_EXHAUSTED のときの無料枠。"
-              },
-              "more": {
-                "type": "object",
-                "properties": {
-                  "contact": {
-                    "type": "string"
-                  },
-                  "guide": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "contact",
-                  "guide"
-                ],
-                "description": "RESOURCE_EXHAUSTED のときの連絡先と案内。"
+                "description": "誤りの詳しい内容。@type で見分ける。"
               }
             },
             "required": [
               "code",
-              "message"
+              "message",
+              "status",
+              "details"
             ]
           }
         },
         "required": [
           "error"
         ],
-        "description": "誤りの応答。知らない code や項目が来ても落ちないようにする。"
+        "description": "誤りの応答（AIP-193 の形）。知らない status・reason・@type が来ても落ちないようにする。"
+      },
+      "ErrorInfo": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "enum": [
+              "type.googleapis.com/google.rpc.ErrorInfo"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "INVALID_INPUT",
+              "API_KEY_IN_QUERY",
+              "API_KEY_MISSING",
+              "API_KEY_INVALID",
+              "RESOURCE_NOT_FOUND",
+              "ROUTE_NOT_FOUND",
+              "PAGE_TEXT_MISSING",
+              "PAGE_OUT_OF_RANGE",
+              "METHOD_NOT_ALLOWED",
+              "NOT_ACCEPTABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "FREE_TIER_EXCEEDED",
+              "INTERNAL_ERROR",
+              "SERVICE_SUSPENDED",
+              "API_KEY_UNVERIFIABLE"
+            ],
+            "description": "誤りの理由。細かい分岐にはこの値を使う。"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "api.fudoki.dev"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "message に入る値。無料枠を使い切ったときは limit・used・window・time_zone・reset_time、見つからないときは name。"
+          }
+        },
+        "required": [
+          "@type",
+          "reason",
+          "domain",
+          "metadata"
+        ],
+        "description": "誤りの理由。必ず1つ入る。"
+      },
+      "BadRequest": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "enum": [
+              "type.googleapis.com/google.rpc.BadRequest"
+            ]
+          },
+          "fieldViolations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "誤りのある入力の場所（例: where.level.eq.0）。"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "description"
+              ]
+            }
+          }
+        },
+        "required": [
+          "@type",
+          "fieldViolations"
+        ],
+        "description": "入力の誤りの場所。"
+      },
+      "RetryInfo": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "enum": [
+              "type.googleapis.com/google.rpc.RetryInfo"
+            ]
+          },
+          "retryDelay": {
+            "type": "string",
+            "description": "次に試すまでの秒数（例: 3600s）。"
+          }
+        },
+        "required": [
+          "@type",
+          "retryDelay"
+        ],
+        "description": "次に試せるまでの時間。"
+      },
+      "Help": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "enum": [
+              "type.googleapis.com/google.rpc.Help"
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "description",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "@type",
+          "links"
+        ],
+        "description": "案内と連絡先。"
       },
       "AssemblyMeeting": {
         "type": "object",

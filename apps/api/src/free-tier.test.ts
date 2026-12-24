@@ -169,11 +169,26 @@ describe('使い切ったときの応答', () => {
     expect(freeTierHeaders({ ...quota, used: 1, resetAt: Date.parse('2027-01-01T00:00:00+09:00') }, now)['RateLimit-Policy']).toBe(`"free";q=1500;w=${31 * 86400}`)
     expect(exceededBody(quota, now)).toEqual({
       error: {
-        code: 'RESOURCE_EXHAUSTED',
+        code: 429,
         message:
           '風土記の無料枠（1つの組織につき1か月 1,500 回）を使い切りました。日本時間の2027年3月1日 0時（2027-03-01T00:00:00+09:00）に戻ります。追加で使う場合は support@fudoki.dev へ連絡してください。',
-        free_tier: { limit: 1500, used: 1500, window: 'month', timezone: 'Asia/Tokyo', reset_at: '2027-03-01T00:00:00+09:00', retry_after_seconds: 3600 },
-        more: { contact: 'mailto:support@fudoki.dev', guide: 'https://docs.fudoki.dev/limits' },
+        status: 'RESOURCE_EXHAUSTED',
+        details: [
+          {
+            '@type': 'type.googleapis.com/google.rpc.ErrorInfo',
+            reason: 'FREE_TIER_EXCEEDED',
+            domain: 'api.fudoki.dev',
+            metadata: { limit: '1500', used: '1500', window: 'month', time_zone: 'Asia/Tokyo', reset_time: '2027-03-01T00:00:00+09:00' },
+          },
+          { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '3600s' },
+          {
+            '@type': 'type.googleapis.com/google.rpc.Help',
+            links: [
+              { description: '回数の上限', url: 'https://docs.fudoki.dev/limits' },
+              { description: '追加で使う場合の連絡先', url: 'mailto:support@fudoki.dev' },
+            ],
+          },
+        ],
       },
     })
   })
@@ -231,8 +246,8 @@ describe('MCP の無料枠', () => {
     expect(res.body.id).toBe(7)
     expect(res.body.result.isError).toBe(true)
     const error = JSON.parse(res.body.result.content[0].text).error
-    expect(error.code).toBe('RESOURCE_EXHAUSTED')
-    expect(error.free_tier.window).toBe('day')
+    expect(error.status).toBe('RESOURCE_EXHAUSTED')
+    expect(error.details[0].metadata.window).toBe('day')
     expect(error.message).toStartWith('風土記の無料枠（1つの IP から1日 200 回）を使い切りました。日本時間の0時（')
     expect(error.message).toEndWith('追加で使う場合は support@fudoki.dev へ連絡してください。')
     expect(used()).toBe(200)

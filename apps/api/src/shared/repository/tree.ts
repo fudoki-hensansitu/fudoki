@@ -1,4 +1,4 @@
-import { ANY_ID, ApiError, Breakdown, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
+import { ANY_ID, notFound, Breakdown, toLocation, type FiscalOrigin, type Location, type LocationRow } from '../domain'
 import { DETAIL_LEAF, ORIGIN_TABLE, PATH_COLUMNS, pathExprs, ROOT_COLUMNS, searchView, toRow, type ColumnSpec, type FiscalTable, type Row } from './columns'
 import type { Ctx, ParentCheck } from './db'
 import { decodeToken, nextToken } from './paging'
@@ -104,13 +104,15 @@ const toLocated = (t: FiscalTable, raw: Record<string, unknown>): LocatedRow => 
 const ORIGIN_COLUMNS = ['origin_id', 'title', 'url', 'format', 'sha256'] as const
 const originColumns = (alias: string) => ORIGIN_COLUMNS.map((c) => `${alias}."${c}"`).join(', ')
 
+const rootName = (table: string, jurisdiction: string, id: string) => `jurisdictions/${jurisdiction}/${table}s/${id}`
+
 async function childPage(ctx: Ctx, parent: { table: string; key: string; id: string; jurisdiction: string; what: string }, t: FiscalTable, where: Condition, order: string, input: { page_size: number; page_token?: string }, fp: unknown[]) {
   const offset = await decodeToken(input.page_token, fp)
   const [found, page] = await ctx.db.batch([
     ctx.db.prepare(`SELECT 1 AS "found" FROM ${parent.table} WHERE "${parent.key}" = ? AND "jurisdiction_code" = ? LIMIT 1`).bind(parent.id, parent.jurisdiction),
     ctx.db.prepare(`SELECT ${t.selectList} FROM ${t.table} WHERE ${where.sql} ORDER BY ${order} LIMIT ? OFFSET ?`).bind(...where.params, input.page_size + 1, offset),
   ])
-  if (found!.results.length === 0) throw new ApiError(404, 'NOT_FOUND', `${parent.what}が見つかりません: ${parent.id}`)
+  if (found!.results.length === 0) throw notFound(parent.what, rootName(parent.table, parent.jurisdiction, parent.id))
   const results = page!.results as Record<string, unknown>[]
   return {
     rows: results.slice(0, input.page_size).map((r) => toLocated(t, r)),
@@ -164,7 +166,7 @@ export async function listRoots(ctx: Ctx, tree: Tree, input: RootQuery, parent: 
 
 export async function getRoot(ctx: Ctx, tree: Tree, jurisdiction: string, id: string) {
   const [row] = await rootsWhere(ctx, tree, `e."${tree.root.id}" = ? AND e."jurisdiction_code" = ?`, [id, jurisdiction], 1, 0)
-  if (!row) throw new ApiError(404, 'NOT_FOUND', `${tree.what}が見つかりません: ${id}`)
+  if (!row) throw notFound(tree.what, rootName(tree.root.table, jurisdiction, id))
   return row
 }
 
@@ -189,19 +191,19 @@ export function listDetails(ctx: Ctx, tree: Tree, jurisdiction: string, rootId: 
   return childPage(ctx, parent, t, filterOf({ sql: `"${tree.root.id}" = ?`, params: [rootId] }, filter), tree.detailOrder, input, [`list_${tree.root.table}_details`, jurisdiction, rootId, filter])
 }
 
-async function one(ctx: Ctx, tree: Tree, t: FiscalTable, ids: readonly [string, string, string], what: string) {
+async function one(ctx: Ctx, tree: Tree, t: FiscalTable, ids: readonly [string, string, string], what: string, collection: 'subjects' | 'details') {
   const l = located(t, tree.location)
   const [jurisdiction, rootId, id] = ids
   const raw = await ctx.db
     .prepare(`SELECT ${l.selectList} FROM ${l.table} WHERE "${t.primaryKey}" = ? AND "${tree.root.id}" = ? AND "jurisdiction_code" = ?`)
     .bind(id, rootId, jurisdiction)
     .first<Record<string, unknown>>()
-  if (!raw) throw new ApiError(404, 'NOT_FOUND', `${what}が見つかりません: ${id}`)
+  if (!raw) throw notFound(what, `${rootName(tree.root.table, jurisdiction, rootId)}/${collection}/${id}`)
   return toLocated(l, raw)
 }
 
-export const getSubject = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.subjects, ids, '科目')
-export const getDetail = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.details, ids, '内訳')
+export const getSubject = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.subjects, ids, '科目', 'subjects')
+export const getDetail = (ctx: Ctx, tree: Tree, ids: readonly [string, string, string]) => one(ctx, tree, tree.details, ids, '内訳', 'details')
 
 export const parentCondition = (columns: readonly (readonly [string, string])[]): Condition | undefined => {
   const bound = columns.filter(([, v]) => v !== ANY_ID)

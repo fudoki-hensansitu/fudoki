@@ -1,3 +1,4 @@
+import { errorBody } from './shared/domain'
 import type { Db } from './shared/repository/db'
 
 export const FREE_TIER_PER_DAY = 200
@@ -206,21 +207,17 @@ function quotaText({ window, resetAt }: Quota) {
 export function exceededBody(quota: Quota, now: number) {
   const { unit, reset } = quotaText(quota)
   const resetAt = jstIso(quota.resetAt)
-  return {
-    error: {
-      code: 'RESOURCE_EXHAUSTED',
-      message:
-        `風土記の無料枠（${unit} ${quota.limit.toLocaleString('en-US')} 回）を使い切りました。` +
-        `日本時間の${reset}（${resetAt}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
-      free_tier: {
-        limit: quota.limit,
-        used: quota.used,
-        window: quota.window,
-        timezone: 'Asia/Tokyo',
-        reset_at: resetAt,
-        retry_after_seconds: secondsLeft(quota, now),
-      },
-      more: { contact: `mailto:${FREE_TIER_CONTACT}`, guide: FREE_TIER_GUIDE },
-    },
-  }
+  return errorBody(
+    'FREE_TIER_EXCEEDED',
+    `風土記の無料枠（${unit} ${quota.limit.toLocaleString('en-US')} 回）を使い切りました。` +
+      `日本時間の${reset}（${resetAt}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
+    {
+      metadata: { limit: String(quota.limit), used: String(quota.used), window: quota.window, time_zone: 'Asia/Tokyo', reset_time: resetAt },
+      retrySeconds: secondsLeft(quota, now),
+      links: [
+        { description: '回数の上限', url: FREE_TIER_GUIDE },
+        { description: '追加で使う場合の連絡先', url: `mailto:${FREE_TIER_CONTACT}` },
+      ],
+    }
+  )
 }

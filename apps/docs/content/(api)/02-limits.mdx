@@ -24,15 +24,30 @@ REST は HTTP 429 と `Retry-After` を返し、本文は下の形です。枠�
 ```json title="上限を超えたときの本文"
 {
   "error": {
-    "code": "RESOURCE_EXHAUSTED",
+    "code": 429,
     "message": "風土記の無料枠（1つの組織につき1か月 1,000 回）を使い切りました。…",
-    "free_tier": { "limit": 1000, "used": 1000, "window": "month", "timezone": "Asia/Tokyo", "reset_at": "2027-01-01T00:00:00+09:00", "retry_after_seconds": 3600 },
-    "more": { "contact": "mailto:support@fudoki.dev", "guide": "https://docs.fudoki.dev/limits" }
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "FREE_TIER_EXCEEDED",
+        "domain": "api.fudoki.dev",
+        "metadata": { "limit": "1000", "used": "1000", "window": "month", "time_zone": "Asia/Tokyo", "reset_time": "2027-01-01T00:00:00+09:00" }
+      },
+      { "@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "3600s" },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          { "description": "回数の上限", "url": "https://docs.fudoki.dev/limits" },
+          { "description": "追加で使う場合の連絡先", "url": "mailto:support@fudoki.dev" }
+        ]
+      }
+    ]
   }
 }
 ```
 
-MCP は HTTP 200 の JSON-RPC 応答で、tool の結果を `isError: true` にして返します。本文は `result.content[0].text` に JSON の文字列として入り、`free_tier.window` は `day` です。
+MCP は HTTP 200 の JSON-RPC 応答で、tool の結果を `isError: true` にして返します。本文は `result.content[0].text` に JSON の文字列として入り、`ErrorInfo` の `metadata.window` は `day` です。
 
 ```json title="MCP で上限を超えたときの応答"
 {
@@ -41,7 +56,7 @@ MCP は HTTP 200 の JSON-RPC 応答で、tool の結果を `isError: true` に�
   "result": {
     "resultType": "complete",
     "isError": true,
-    "content": [{ "type": "text", "text": "{\"error\":{\"code\":\"RESOURCE_EXHAUSTED\", …}}" }]
+    "content": [{ "type": "text", "text": "{\"error\":{\"code\":429, …}}" }]
   }
 }
 ```

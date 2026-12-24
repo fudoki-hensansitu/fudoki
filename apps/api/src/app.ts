@@ -9,12 +9,12 @@ import { exceededBody, freeTierHeaders, freeTierOf, jstDay, retryAfter, type Quo
 import iconSvg from './favicon.svg?raw'
 import { apiRoutes } from './rest'
 import type { Env } from './env'
-import { ApiError, errorBody, invalid, type ErrorCode } from './shared/domain'
+import { ApiError, errorBody, invalid, type ErrorReason } from './shared/domain'
 import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
 import { unavailableReason } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { tools } from './tools'
-import { refund, useOnce } from './usage'
+import { countCall, refundCall } from './usage'
 
 export { tools }
 
@@ -25,7 +25,7 @@ const JSON_CONTENT_TYPE = /^application\/json\s*(;.*)?$/i
 const OPENAI_APPS_CHALLENGE = 'gq6l8WC6A0uBMUBkqmsmJJ-DoER65Cu5g5m4XY724hI'
 
 async function readLimitedText(req: Request): Promise<string> {
-  const tooLarge = () => new ApiError(413, 'PAYLOAD_TOO_LARGE', `リクエストの body は ${MAX_BODY_BYTES} バイトまでです`)
+  const tooLarge = () => new ApiError('PAYLOAD_TOO_LARGE', `リクエストの body は ${MAX_BODY_BYTES} バイトまでです`, { metadata: { max_bytes: String(MAX_BODY_BYTES) } })
   if (Number(req.headers.get('content-length')) > MAX_BODY_BYTES) throw tooLarge()
   const chunks: Uint8Array[] = []
   let total = 0
@@ -61,9 +61,9 @@ export function parseJsonRejectingProto(text: string): unknown {
   }
 }
 
-const HTTP_CODES: Record<number, ErrorCode> = {
-  400: 'INVALID_ARGUMENT',
-  404: 'NOT_FOUND',
+const HTTP_REASONS: Record<number, ErrorReason> = {
+  400: 'INVALID_INPUT',
+  404: 'ROUTE_NOT_FOUND',
   405: 'METHOD_NOT_ALLOWED',
   406: 'NOT_ACCEPTABLE',
   413: 'PAYLOAD_TOO_LARGE',
@@ -106,7 +106,7 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
     } catch (e) {
       onToolResult?.(true)
       if (!(e instanceof ApiError)) console.error(e)
-      const body = e instanceof ApiError ? errorBody(e.code, e.message, e.field) : errorBody('INTERNAL', '内部エラー')
+      const body = e instanceof ApiError ? errorBody(e.reason, e.message, e.extras) : errorBody('INTERNAL_ERROR', '内部エラー')
       return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] }
     }
   }
@@ -188,7 +188,7 @@ export function createApp() {
   app.use('*', async (c, next) => {
     if (c.req.path === '/health') return next()
     const reason = await unavailableReason(c.env.DB)
-    if (reason) return c.json(errorBody('UNAVAILABLE', reason), 503, { 'Cache-Control': 'no-store' })
+    if (reason) return c.json(errorBody('SERVICE_SUSPENDED', reason), 503, { 'Cache-Control': 'no-store' })
     c.set('ctx', { db: c.env.DB, assembly: c.env.ASSEMBLY_DB })
     await next()
   })
@@ -198,32 +198,32 @@ export function createApp() {
     const isMcp = new URL(c.req.url).pathname === '/mcp'
     try {
       if (!JSON_CONTENT_TYPE.test(c.req.header('content-type') ?? ''))
-        throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
+        throw new ApiError('UNSUPPORTED_MEDIA_TYPE', 'Content-Type は application/json にしてください')
       const text = await readLimitedText(c.req.raw)
       c.set('json', parseJsonRejectingProto(text))
       ;(c.req.bodyCache as Record<string, unknown>).text = Promise.resolve(text)
     } catch (e) {
       if (!(e instanceof ApiError)) throw e
       if (!isMcp) throw e
-      return c.json(jsonRpcError(e.status === 400 ? -32700 : -32600, e.message), e.status)
+      return c.json(jsonRpcError(e.code === 400 ? -32700 : -32600, e.message), e.code)
     }
     return next()
   })
 
   app.use('/v1/*', async (c, next) => {
     const now = Date.now()
-    const use = await useOnce(c.env.PLATFORM, c.get('apiKey'))
-    if (use.kind === 'invalid') return invalidKey(c)
-    if (use.kind === 'unavailable')
-      return c.json(errorBody('UNAVAILABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください'), 503, { 'Retry-After': '30' })
-    const quota: Quota = { window: 'month', limit: use.limit, used: use.used, resetAt: use.resetAt }
-    if (use.kind === 'exceeded') {
+    const counted = await countCall(c.env.PLATFORM, c.get('apiKey'))
+    if (counted.code === 'UNAUTHENTICATED') return invalidKey(c)
+    if (counted.code === 'UNAVAILABLE')
+      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください', { retrySeconds: 30 }), 503, { 'Retry-After': '30' })
+    const quota: Quota = { window: 'month', limit: counted.quota.limit, used: counted.quota.used, resetAt: counted.quota.resetTime }
+    if (counted.code === 'RESOURCE_EXHAUSTED') {
       c.res = c.json(exceededBody(quota, now), 429, retryAfter(quota, now))
     } else {
       await next()
       if (!c.res.ok) {
         quota.used -= 1
-        waitUntil(c, refund(c.env.PLATFORM, { organizationId: use.organizationId, day: use.day, surface: 'rest' }))
+        waitUntil(c, refundCall(c.env.PLATFORM, counted.call))
       }
     }
     setHeaders(c, freeTierHeaders(quota, now))
@@ -232,8 +232,8 @@ export function createApp() {
       surface: 'rest',
       endpoint: route && !route.endsWith('*') ? route : 'unmatched',
       client: clientName(null, c.req.header('User-Agent') ?? ''),
-      exceeded: use.kind === 'exceeded',
-      caller: use.organizationId,
+      exceeded: counted.code === 'RESOURCE_EXHAUSTED',
+      caller: counted.code === 'OK' ? counted.call.organizationId : counted.organizationId,
     })
   })
 
@@ -314,18 +314,18 @@ export function createApp() {
     return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), c.get('onToolResult'))
   })
 
-  app.notFound((c) => c.json(errorBody('NOT_FOUND', '存在しないパスです'), 404))
+  app.notFound((c) => c.json(errorBody('ROUTE_NOT_FOUND', '存在しないパスです'), 404))
 
   app.onError((e, c) => {
     if (e instanceof ApiError) {
-      return c.json(errorBody(e.code, e.message, e.field), e.status)
+      return c.json(errorBody(e.reason, e.message, e.extras), e.code)
     }
     if (e instanceof HTTPException) {
       if (e.res) return e.getResponse()
-      return c.json(errorBody(HTTP_CODES[e.status] ?? 'INVALID_ARGUMENT', e.message), e.status)
+      return c.json(errorBody(HTTP_REASONS[e.status] ?? 'INVALID_INPUT', e.message), e.status)
     }
     console.error(e)
-    return c.json(errorBody('INTERNAL', '内部エラー'), 500)
+    return c.json(errorBody('INTERNAL_ERROR', '内部エラー'), 500)
   })
   return app
 }

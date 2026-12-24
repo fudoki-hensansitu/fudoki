@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 import { forgetServing } from './shared/repository/serving'
-import type { UsageEntry, UsageRpc } from './usage'
+import type { Call, UsageRpc } from './usage'
 
 class SqliteStatement implements Statement {
   constructor(
@@ -129,21 +129,21 @@ export const TEST_RESET_AT = '2027-01-01T00:00:00+09:00'
 
 export function platformStub({ used = 0, limit = 1000 } = {}) {
   const keys: string[] = []
-  const refunds: UsageEntry[] = []
-  const quota = () => ({ limit, used, resetAt: TEST_RESET_AT })
+  const refunds: Call[] = []
+  const quota = () => ({ limit, used, resetTime: TEST_RESET_AT })
   return {
     keys,
     refunds,
     used: () => used,
-    async use(key: string) {
-      keys.push(key)
-      if (key !== TEST_API_KEY) return { kind: 'invalid' }
-      if (used >= limit) return { kind: 'exceeded', organizationId: TEST_ORGANIZATION_ID, ...quota() }
+    async countCall({ apiKey }: { apiKey: string }) {
+      keys.push(apiKey)
+      if (apiKey !== TEST_API_KEY) return { code: 'UNAUTHENTICATED' }
+      if (used >= limit) return { code: 'RESOURCE_EXHAUSTED', organizationId: TEST_ORGANIZATION_ID, quota: quota() }
       used += 1
-      return { kind: 'ok', organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', ...quota() }
+      return { code: 'OK', call: { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'rest' }, quota: quota() }
     },
-    async refund(entry: UsageEntry) {
-      refunds.push(entry)
+    async refundCall(call: Call) {
+      refunds.push(call)
       used -= 1
     },
   } satisfies UsageRpc & Record<string, unknown>
