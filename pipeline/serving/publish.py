@@ -17,7 +17,10 @@ build は自治体を組（表が約1300ずつ）に分けて順に流し、組�
   自治体の一覧（packages/jurisdictions/jurisdictions.json）の行だけが変わった → その自治体だけ
   （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない。一覧の行を消した・財政の表の無い自治体の行・ほかの項目 → 全件）
 - 評価シートの読み取りだけが使うコード（様式ごとの読み方・OCR の語・頁の文字）→ それで読む自治体だけ
-- それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
+- uv.lock・mise.toml → 表の中身を変えうる package（集計・PDF の読み取り・OCR と、取り込みの表の key に入るもの。`BUILD_PACKAGES`）と tool（`BUILD_TOOLS`）の版が変わったときだけ全件。
+  Bun・dbt の間接の依存・build の道具などの版上げは見ない。pyproject.toml も、入る版は uv.lock が決めるので見ない
+- それ以外の marts の入力（dbt のモデル・共通の辞書・build と D1 への同期のコードなど）が変わった → 全件
+- この file は範囲を決めて順に呼ぶだけで行の中身を作らないので、変えても全件にしない（必要なら workflow_dispatch で全件を流す）
 - pipeline の Python のうち build が import しないもの（変換器・保存の検査・OCR の取得など）と変換器の宣言 → 差分では見ず、変換した表の中身で見る。
   `--snapshot` の隣の `tables.json`（前回の同期に使った表の key と中身の hash）と比べ、中身の違う表を持つ自治体を範囲に足す。`tables.json` が無ければ全件
 - 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
@@ -37,6 +40,7 @@ import re
 import shutil
 import subprocess
 import time
+import tomllib
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -50,7 +54,7 @@ PIPELINE = ROOT / 'pipeline'
 INPUTS = (
     re.compile(r'^pipeline/'),
     re.compile(r'^packages/jurisdictions/'),
-    re.compile(r'^(uv\.lock|pyproject\.toml|mise\.toml)$'),
+    re.compile(r'^(uv\.lock|mise\.toml)$'),
 )
 IGNORED = (
     re.compile(r'\.md$'),
@@ -58,16 +62,24 @@ IGNORED = (
     re.compile(r'\.test\.ts$'),
     re.compile(r'\.digit-recheck\.jsonl$'),
     re.compile(r'^pipeline/.+\.ts$'),
-    re.compile(r'^pipeline/package\.json$'),
+    re.compile(r'^pipeline/(package\.json|pyproject\.toml)$'),
     re.compile(r'^pipeline/dbt/models/d1/'),
     re.compile(r'^pipeline/(ingestion|source_selection)/minutes/'),
 )
-BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
+BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/sync_d1.py',
                  'serving/contract.py', 'staging/__init__.py')
 TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py', 'ingestion/fiscal/tables.py')
 MODULE_ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts')
 PYTHON = re.compile(r'^pipeline/.+\.py$')
 REGISTRY = 'packages/jurisdictions/jurisdictions.json'
+PACKAGE_VERSIONS = 'uv.lock'
+TOOL_VERSIONS = 'mise.toml'
+BUILD_PACKAGES = frozenset({
+    'dbt-core', 'dbt-duckdb', 'duckdb', 'jsonschema', 'numpy', 'pyarrow',
+    'pdfminer-six', 'pdfplumber', 'pillow', 'pypdfium2',
+    'onnxruntime', 'paddleocr', 'paddlepaddle', 'paddlex',
+})
+BUILD_TOOLS = frozenset({'conda:poppler', 'python'})
 CONVERTER_DATA = (
     re.compile(r'^pipeline/ingestion/fiscal/layouts/'),
     re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/\d{6}/layouts/'),
@@ -143,7 +155,7 @@ def classify(paths: list[str], rows: Callable[[str], set[str] | None], build: se
         if match := next((m for p in JURISDICTION_PATHS if (m := p.match(path))), None):
             jurisdictions.add(match.group(1))
             continue
-        codes = rows(path) if SEEDS.match(path) or path == REGISTRY else None
+        codes = rows(path) if SEEDS.match(path) or path in (REGISTRY, PACKAGE_VERSIONS, TOOL_VERSIONS) else None
         if codes is None:
             full = full or path
             continue
@@ -166,6 +178,18 @@ def registry_codes(before: str, after: str) -> set[str] | None:
     return {code for code, entry in new.items() if old.get(code) != entry}
 
 
+def build_versions(path: str, text: str) -> set[tuple[str, str]]:
+    declared = tomllib.loads(text)
+    if path == TOOL_VERSIONS:
+        return {(name, tool['version'] if isinstance(tool, dict) else tool)
+                for name, tool in declared.get('tools', {}).items() if name in BUILD_TOOLS}
+    return {(package['name'], package['version']) for package in declared.get('package', []) if package['name'] in BUILD_PACKAGES}
+
+
+def version_codes(path: str, before: str, after: str) -> set[str] | None:
+    return set() if build_versions(path, before) == build_versions(path, after) else None
+
+
 def path_exists(ref: str, path: str) -> bool:
     return subprocess.run(['git', 'cat-file', '-e', f'{ref}:{path}'], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -178,6 +202,8 @@ def scope(base: str, head: str) -> dict:
         if path == REGISTRY:
             codes = registry_codes(show(base, path), show(head, path))
             return codes if codes is None or set(declared_fiscal(sorted(codes))) == codes else None
+        if path in (PACKAGE_VERSIONS, TOOL_VERSIONS):
+            return version_codes(path, show(base, path), show(head, path))
         ref = head if path_exists(head, path) else base
         header = (git('show', f'{ref}:{path}').splitlines() or [''])[0]
         return seed_codes(header, git('diff', '--unified=0', base, head, '--', path).splitlines())

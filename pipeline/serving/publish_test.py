@@ -1,6 +1,7 @@
 import unittest
 
-from serving.publish import build_modules, classify, forgotten, next_state, reading_modules, registry_codes, seed_codes, survey
+from serving.publish import (BUILD_PACKAGES, BUILD_TOOLS, ROOT, build_modules, build_versions, classify, forgotten, next_state,
+                             reading_modules, registry_codes, seed_codes, survey, version_codes)
 
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
@@ -40,9 +41,6 @@ class ClassifyTest(unittest.TestCase):
             'pipeline/ingestion/lib/ocr_variant_chars.json',
             'pipeline/serving/sync_d1.py',
             'packages/jurisdictions/src/index.ts',
-            'uv.lock',
-            'pyproject.toml',
-            'mise.toml',
         ):
             with self.subTest(path=path):
                 self.assertEqual(scope(path), {'mode': 'full', 'jurisdictions': [], 'reason': path})
@@ -103,8 +101,16 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(classify(['packages/jurisdictions/jurisdictions.json'], lambda path: None, BUILD, READING)['mode'],
                          'full')
 
+    def test_versions_the_build_does_not_use_do_nothing(self):
+        for path in ('uv.lock', 'mise.toml'):
+            with self.subTest(path=path):
+                self.assertEqual(classify([path], lambda _: set(), BUILD, READING), {'mode': 'none', 'jurisdictions': []})
+                self.assertEqual(classify([path], lambda _: None, BUILD, READING)['mode'], 'full')
+
     def test_outside_inputs_and_ignored_do_nothing(self):
         self.assertEqual(scope(
+            'pyproject.toml',
+            'pipeline/pyproject.toml',
             'apps/docs/theme.css',
             'README.md',
             '.github/workflows/ci.yml',
@@ -131,7 +137,7 @@ class BuildModulesTest(unittest.TestCase):
                      'pipeline/ingestion/lib/tree_checks.py', 'pipeline/ingestion/lib/scan_ocr.py',
                      'pipeline/ingestion/generic/observe.py', 'pipeline/ingestion/project/sheet/ocr.py',
                      'pipeline/ingestion/project/sheet/ocr_words.py', 'pipeline/ingestion/project/layouts/shinagawa_sheet.py',
-                     'pipeline/source_text/layout.py'):
+                     'pipeline/source_text/layout.py', 'pipeline/serving/publish.py'):
             with self.subTest(path=path):
                 self.assertNotIn(path, build)
 
@@ -170,6 +176,31 @@ class RegistryCodesTest(unittest.TestCase):
         self.assertIsNone(registry_codes(before, self.registry({'131016': {'name': '千代田区'}})))
         self.assertIsNone(registry_codes(before, self.registry({'131016': {'name': '千代田区'}, '131024': {'name': '中央区'}},
                                                                note='m')))
+
+
+class VersionCodesTest(unittest.TestCase):
+    TOOLS = '[tools]\nbun = "{bun}"\npython = "3.13.18"\n"conda:poppler" = {{ version = "{poppler}", postinstall = "x" }}\n'
+    LOCK = '[[package]]\nname = "sqlparse"\nversion = "{sqlparse}"\n[[package]]\nname = "pdfplumber"\nversion = "{pdfplumber}"\n'
+
+    def test_tools(self):
+        before = self.TOOLS.format(bun='1.4.5', poppler='26.11.0')
+        self.assertEqual(version_codes('mise.toml', before, self.TOOLS.format(bun='1.5.0', poppler='26.11.0')), set())
+        self.assertIsNone(version_codes('mise.toml', before, self.TOOLS.format(bun='1.4.5', poppler='26.12.0')))
+
+    def test_packages(self):
+        before = self.LOCK.format(sqlparse='0.6.0', pdfplumber='0.11.11')
+        self.assertEqual(version_codes('uv.lock', before, self.LOCK.format(sqlparse='0.6.1', pdfplumber='0.11.11')), set())
+        self.assertIsNone(version_codes('uv.lock', before, self.LOCK.format(sqlparse='0.6.0', pdfplumber='0.12.0')))
+
+    def test_packages_in_the_table_key_are_covered(self):
+        from ingestion.fiscal import tables
+        from ingestion.lib import imports
+
+        self.assertLessEqual({name.split()[0] for name in imports.packages(tables.converter_files())}, BUILD_PACKAGES)
+
+    def test_every_name_is_declared(self):
+        self.assertEqual({name for name, _ in build_versions('uv.lock', (ROOT / 'uv.lock').read_text())}, BUILD_PACKAGES)
+        self.assertEqual({name for name, _ in build_versions('mise.toml', (ROOT / 'mise.toml').read_text())}, BUILD_TOOLS)
 
 
 class SeedCodesTest(unittest.TestCase):
