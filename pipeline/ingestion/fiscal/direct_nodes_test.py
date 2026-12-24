@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from ingestion.fiscal import manifest, manifest_test, run
+from ingestion.fiscal import convert, manifest, manifest_test, verify
 
 CONVERTER = '''
 from ingestion.lib.node_tables import NodeTables
@@ -46,63 +46,56 @@ class DirectNodeTest(manifest_test.ManifestFixture):
         manifest.write(self.path, self.document)
 
     def test_tree_is_saved_without_migration_note(self):
-        with patch('ingestion.fiscal.run.keep') as save:
-            result = run.convert(self.path, self.files, self.root / 'saved', remote=True, record=True)
+        result = convert.convert(self.path, self.files, self.root / 'saved')
         self.assertEqual(result['rows'], 4)
         table = json.loads(Path(result['candidate']).read_text())['tables'][0]
         self.assertEqual((table['account'], table['notes']), ('一般会計', ['原典の注記']))
-        save.assert_called_once()
-        self.assertEqual(set(save.call_args.args[2]), {'nodes', 'amounts'})
+        self.assertEqual(set(result['files']), {'one-nodes.parquet', 'one-amounts.parquet'})
 
     def test_failed_tree_stops_before_saving(self):
         self.document['conversions'][0]['options']['child'] = '999'
         manifest.write(self.path, self.document)
         before = self.path.read_bytes()
-        with patch('ingestion.fiscal.run.keep') as save:
-            with self.assertRaisesRegex(ValueError, 'tree check'):
-                run.convert(self.path, self.files, self.root / 'rejected', remote=True, record=True)
-        save.assert_not_called()
+        with self.assertRaisesRegex(ValueError, 'tree check'):
+            convert.convert(self.path, self.files, self.root / 'rejected')
         self.assertEqual(self.path.read_bytes(), before)
         self.assertFalse(Path(self.root / 'rejected/manifest.json').exists())
 
     def test_candidate_scan_coverage_keeps_blocking_digits_without_text_recheck(self):
         from ingestion.lib import coverage_checks, digit_recheck
         destination = self.root / 'candidate'
-        result = run.convert(self.path, self.files, destination)
+        result = convert.convert(self.path, self.files, destination)
         document = json.loads(Path(result['candidate']).read_text())
         scope = {'words': [{'page': 1, 'text': '999', 'bbox': [20, 20, 30, 30]}],
                  'amount_columns': [{'header': '支出済額', 'x_range': [15, 40]}]}
         (destination / 'one.coverage.json').write_text(json.dumps(scope))
-        locate = run.candidate_locator(destination)
+        locate = verify.candidate_locator(destination)
         recheck = digit_recheck.Recheck.from_store(self.root / 'answers.jsonl', ask_missing=False)
         with patch.object(coverage_checks, 'check_digit_coverage', wraps=coverage_checks.check_digit_coverage) as check:
-            outcome = run.verify_coverage(document, locate, destination, recheck)
+            outcome = verify.verify_coverage(document, locate, destination, recheck)
         self.assertIsNone(check.call_args.kwargs['recheck'])
-        self.assertEqual(outcome['one']['status'], run.MISMATCH)
+        self.assertEqual(outcome['one']['status'], verify.MISMATCH)
         self.assertEqual(outcome['one']['counts']['blocked'], 1)
         for file in self.selection['files']:
             file['pdf_type'] = 'text'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         with patch.object(coverage_checks, 'check_digit_coverage', wraps=coverage_checks.check_digit_coverage) as check:
-            run.verify_coverage(document, locate, destination, recheck)
+            verify.verify_coverage(document, locate, destination, recheck)
         self.assertIs(check.call_args.kwargs['recheck'], recheck)
 
     def test_a_wrong_unit_stops_a_tree_that_is_consistent(self):
         self.document['conversions'][0]['options'] = {'table_id': 'one', 'header': '当初予算額', 'parent': '1,000', 'child': '1,000'}
         manifest.write(self.path, self.document)
         before = self.path.read_bytes()
-        with patch('ingestion.fiscal.run.keep') as save:
-            with self.assertRaisesRegex(ValueError, 'Unit check failed'):
-                run.convert(self.path, self.files, self.root / 'wrong-unit', remote=True, record=True)
-        save.assert_not_called()
+        with self.assertRaisesRegex(ValueError, 'Unit check failed'):
+            convert.convert(self.path, self.files, self.root / 'wrong-unit')
         self.assertEqual(self.path.read_bytes(), before)
         self.assertFalse(Path(self.root / 'wrong-unit/manifest.json').exists())
 
     def test_the_unit_check_result_is_reported_for_a_passing_table(self):
         self.document['conversions'][0]['options'] = {'table_id': 'one', 'header': '当初予算額', 'parent': '500,000', 'child': '500,000'}
         manifest.write(self.path, self.document)
-        with patch('ingestion.fiscal.run.keep'):
-            result = run.convert(self.path, self.files, self.root / 'right-unit', remote=True, record=True)
+        result = convert.convert(self.path, self.files, self.root / 'right-unit')
         self.assertEqual(result['units'], {'tables': {'one': 'digits'}, 'counts': {'digits': 1}})
 
 

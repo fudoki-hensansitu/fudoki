@@ -30,7 +30,7 @@
         "$ref": "#/$defs/table"
       },
       "minItems": 0,
-      "description": "In-memory only: the receipts of the tables (from the receipts list in R2, or a candidate). A saved manifest never holds them."
+      "description": "In-memory only: the converted tables (from the keyed table set or a candidate). A saved manifest never holds them."
     }
   },
   "required": [
@@ -474,9 +474,6 @@
         "conversion_id": {
           "$ref": "#/$defs/id"
         },
-        "input_fingerprint": {
-          "$ref": "#/$defs/sha256"
-        },
         "object": {
           "$ref": "#/$defs/object"
         },
@@ -516,16 +513,11 @@
         "unresolved_parent_count": {
           "type": "integer",
           "minimum": 0
-        },
-        "declaration": {
-          "description": "manifest.declaration of the conversion the table was converted under (receipts in R2).",
-          "$ref": "#/$defs/sha256"
         }
       },
       "required": [
         "table_id",
-        "conversion_id",
-        "input_fingerprint"
+        "conversion_id"
       ],
       "oneOf": [
         {
@@ -583,9 +575,9 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "key": {
+        "file": {
           "type": "string",
-          "pattern": "^fiscal/ingestion/[0-9]{6}/[0-9]{4}/(?:initial|settlement|supplementary-[1-9][0-9]*)/(?:expenditure|revenue)/[a-z0-9][a-z0-9_-]{0,103}\\.parquet$"
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,103}\\.parquet$"
         },
         "sha256": {
           "$ref": "#/$defs/sha256"
@@ -596,7 +588,7 @@
         }
       },
       "required": [
-        "key",
+        "file",
         "sha256",
         "bytes"
       ]

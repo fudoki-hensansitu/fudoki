@@ -69,20 +69,16 @@ class CleanupTest(unittest.TestCase):
     def setUp(self):
         self.document = {
             'target': {'jurisdiction': '131041', 'fiscal_year': 2025, 'document_kind': 'settlement'},
-            'direction': 'expenditure', 'conversions': [],
-            'tables': [{'object': {'key': 'fiscal/ingestion/131041/2025/settlement/expenditure/current.parquet'}}],
+            'direction': 'expenditure', 'conversions': [{'ocr_inputs': [{'id': 'current'}]}],
         }
-        self.prefix = manifest.object_key(self.document, 'placeholder').rsplit('/', 1)[0] + '/'
-        self.wanted = self.document['tables'][0]['object']['key']
-        self.old = self.prefix + 'old.parquet'
+        self.prefix = 'fiscal/ingestion/131041/2025/settlement/expenditure/ocr/'
+        self.wanted = self.prefix + 'current.json.gz'
+        self.old = self.prefix + 'old.json.gz'
         self.keys = {self.wanted, self.old, self.old + '.backup',
-                     self.prefix + 'notes.json', self.prefix + 'nested/old.parquet'}
+                     self.prefix + 'notes.txt', self.prefix + 'nested/old.json.gz'}
         self.aborted = False
         self.validate = self.enterContext(patch.object(manifest, 'validate'))
-        self.current = self.enterContext(patch.object(manifest, 'require_current'))
         self.read = self.enterContext(patch.object(manifest, 'read', return_value=self.document))
-        self.enterContext(patch.object(storage, 'read_receipts', return_value={}))
-        self.enterContext(patch.object(storage, 'attach', return_value=self.document))
         self.list = self.enterContext(patch.object(storage.subprocess, 'check_output', side_effect=self.list_objects))
         self.delete = self.enterContext(patch.object(storage.subprocess, 'run', side_effect=self.delete_object))
 
@@ -109,7 +105,6 @@ class CleanupTest(unittest.TestCase):
         self.assertEqual(self.document, before)
         self.delete.assert_called_once()
         self.validate.assert_called_once_with(self.document)
-        self.current.assert_called_once_with(self.document)
         commands = [call.args[0] for call in self.list.call_args_list]
         self.assertEqual(commands[1][commands[1].index('--prefix') + 1], self.old)
         self.assertNotIn('--start-after', commands[1])
@@ -124,7 +119,7 @@ class CleanupTest(unittest.TestCase):
         self.delete.assert_called_once()
         self.assertEqual(self.list.call_count, 2)
 
-    def test_a_recently_put_object_is_kept_until_its_receipt_can_be_listed(self):
+    def test_a_recently_put_observation_is_kept_until_its_declaration_is_merged(self):
         listed = self.list_objects
         modified = (storage.datetime.now(storage.timezone.utc) - storage.timedelta(hours=1)).isoformat()
 
@@ -136,7 +131,7 @@ class CleanupTest(unittest.TestCase):
         self.delete.assert_not_called()
 
     def test_invalid_deletion_confirmation_is_rejected(self):
-        responses = ({'objects': []}, [{'key': 'outside.parquet'}],
+        responses = ({'objects': []}, [{'key': 'outside.json.gz'}],
                      [{'key': self.old + '.backup'}, {'key': self.old + '.backup'}])
         for response in responses:
             with self.subTest(response=response):
@@ -153,21 +148,14 @@ class CleanupTest(unittest.TestCase):
         self.assertIn(self.old, self.keys)
 
     def test_manifest_change_stops_before_delete(self):
-        self.read.side_effect = [self.document, {**self.document, 'tables': []}]
+        self.read.side_effect = [self.document, {**self.document, 'conversions': []}]
         with self.assertRaisesRegex(ValueError, 'Saved manifest changed'):
             storage.cleanup(self.document)
         self.delete.assert_not_called()
 
-    def test_stale_manifest_stops_before_any_r2_command(self):
-        self.current.side_effect = ValueError('Stale saved table')
-        with self.assertRaisesRegex(ValueError, 'Stale saved table'):
-            storage.cleanup(self.document)
-        self.list.assert_not_called()
-        self.delete.assert_not_called()
-
     def test_outside_prefix_and_invalid_pagination_remain_rejected(self):
         cases = [
-            ([json.dumps([{'key': 'other/old.parquet'}])], 'outside the target/direction'),
+            ([json.dumps([{'key': 'other/old.json.gz'}])], 'outside the target/direction'),
             ([json.dumps([{'key': self.old}, {'key': self.old}])], 'Non-advancing'),
             ([json.dumps([{'key': self.old}, {'key': self.wanted}])], 'Non-advancing'),
             ([json.dumps([{'key': self.wanted}]), json.dumps([{'key': self.wanted}])], 'Non-advancing'),

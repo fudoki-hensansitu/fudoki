@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ingestion.fiscal import manifest, run
+from ingestion.fiscal import convert, manifest
 from ingestion.lib import digit_recheck
 from ingestion.lib.digit_recheck import ContextIndex, Recheck, RecheckUnavailable
 from ingestion.lib.node_tables import NodeTables, check_table_coverage, write_coverage_words
@@ -90,7 +90,7 @@ class StoreTests(unittest.TestCase):
 
     def test_store_sits_beside_the_manifest_and_is_not_a_manifest(self):
         target = {'jurisdiction': '131001', 'fiscal_year': 2025, 'document_kind': 'settlement'}
-        path = run.recheck_store_path({'target': target, 'direction': 'expenditure'})
+        path = convert.recheck_store_path({'target': target, 'direction': 'expenditure'})
         self.assertEqual(path.name, 'expenditure.digit-recheck.jsonl')
         self.assertEqual(path.parent, manifest.manifest_path(target, 'expenditure').parent)
         self.assertFalse(path.match('*.json'))

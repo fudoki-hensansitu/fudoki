@@ -19,7 +19,7 @@
 | 内容 | 保存先 | Git |
 |---|---|---|
 | 出典 CSV・PDF | 非公開 R2 の `fiscal/source-selection/` | 選定と保存の参照だけ |
-| 取り込みの表（Parquet） | 非公開 R2 の `fiscal/ingestion/<対象>/<方向>/`、受領書は `fiscal/ingestion/receipts.json` | 管理 JSON の宣言だけ |
+| 取り込みの表（Parquet） | 非公開 R2 の `fiscal/tables/<対象>/<方向>-<key>.tar`（作り直せる写し） | 管理 JSON の宣言だけ |
 | scan PDF の OCR の観測 | 非公開 R2 の `fiscal/ingestion/<対象>/<方向>/ocr/<id>.json.gz` | 依頼と SHA（`ocr_inputs`）だけ |
 | Jev の聞き直しの答え | 管理 JSON の隣の `<方向>.digit-recheck.jsonl` | 管理する |
 | 出典の頁ごとの文字 | D1 の `source_page_text`（marts から写す） | 管理しない |
@@ -27,7 +27,9 @@
 | 復元した入力・キャッシュ | `pipeline/.cache/` | 管理しない |
 | DuckDB・dbt manifest・検査結果 | `pipeline/.build/` | 管理しない |
 
-- 管理 JSON は宣言と入力だけを持ち、表の受領書（key・sha・行数・指紋）は R2 の受領書の一覧に置く。スレッドの `ingestion:convert` は検査が通ることを確かめ、表を手元の cache に置くだけで、Git に受領書を書かない。R2 には merge 後の CI の `ingestion:store` だけが、宣言の変わった変換（と同じ管理 JSON の指紋の古い変換）を main のコードで変換し、関門を通った表を置く（中身が前と同じなら指紋だけ、宣言は同じで中身が違えば置いて `drifted` と報告）。指紋だけが古い管理 JSON は refresh-check に任せる。PR の check は同じ変換を回し、その受領書を一覧に重ねて dbt を build する。store で落ちた資料があっても D1 の同期は流し、保存されたことの無い表は build から外す（保存済みの表は前の受領書で読む）
+- 管理 JSON は宣言と入力だけを持つ。取り込みの表は、管理 JSON ごとに、宣言・出典・変換のコード・tool の版から決まる key で置く（`ingestion/fiscal/tables.py`）。key が同じなら同じ表なので作り直さず、どれかが変われば key が変わって CI が変換する。置いた表は書き換えない。無くなっても出典と Git から作り直せる
+- R2 に置くのは CI だけ（`.github/workflows/ingestion-tables.yml`）。PR の check が変換した表はそのまま main の同期が使う。検査のコード（`*_checks.py` など、key に入らないもの）を変えた PR と fork の PR は R2 に置かず、merge 後に main が変換する。スレッドの `ingestion:convert` は検査が通ることを確かめ、表を手元の cache に置く（手元の build はそれを読む）
+- 変換した表が揃わない自治体は、build と D1 の同期から外れて前の行のまま残り、同期は失敗で終わる
 - OCR は変換器の外で一度だけ取り、観測を固定する。エンジンは PaddleOCR を ONNX Runtime で動かす。誤読は宣言で直し、観測は書き換えない
 - 独立した provenance ファイルは作らない
 
@@ -35,9 +37,9 @@
 
 - PDF はノードの表と金額の表、CSV は原文の行と1対1の表にする
 - 保存の関門: 木の検査（`ingestion/lib/tree_checks.py`）、text PDF の印字された数字の網羅（`coverage_checks.py`。Jev の聞き直しは止める方向だけ）、単位の確かめ、決算の款の軸と支出済額
-- 合否だけを決める検査のコードは `*_checks.py` に置き、指紋から外す。検査を厳しくしたら保存済みの全表に `ingestion:verify --remote` を当てる。候補の対象範囲が要る検査（網羅・印字の合計）は `ingestion:convert` の候補に `ingestion:verify --candidate <dir>` を当てる
-- 指紋（`input_fingerprint`）は「変わったかもしれない」という合図で、古くても止めない。作り直しと比較、中身が同じ表の指紋の書き換え（受領書の一覧）は定期の `refresh-check.yml` が行い、PR の check と手元では refresh を回さない（PR の branch での refresh-check の手動実行は比べるだけ）。違う表が意図どおりなら main で `accept` を付けて手動実行する。main の `accept` 無しの回が先に終わっていれば、同じだった表の指紋は新しくなっているので、`accept` は違う表だけを読み直す
-- build が読むもの（受領書の一覧の表・事業評価の読んだ結果と頁の文字）は、main の sync job が R2 の束（`fiscal/ingestion/bundles/`、`ingestion:bundle save`）にも置く。CI の build はこの束を `ingestion:bundle restore` で読み（Actions の cache には持たない）、足りないものだけ build が1個ずつ取る
+- 合否だけを決める検査のコードは `*_checks.py` に置き、key から外す。検査を厳しくしたら、変換済みの全表に `ingestion:verify --remote` を当てる。候補の対象範囲が要る検査（網羅・印字の合計）は `ingestion:convert` の候補に `ingestion:verify --candidate <dir>` を当てる
+- 共通の変換コードを変えた PR は、効く管理 JSON を CI が全部変換し、中身が変わった自治体だけを build して、公開中の数字との差を PR のコメントに出す。merge の前にそれを読む
+- 事業評価の読んだ結果と頁の文字も、自治体ごとに key で R2 に置く（`ingestion/project/readings.py`、`fiscal/project-readings/`）。置くのは main の同期だけ
 - PDF の読み方は書式ごとの固定した workflow（`ingestion/generic/workflow.py`・`patterns/catalog.json`）。他の書式にも効く処理は共通コードに入れ、1つの書式のための判定は opt-in の quirk にする。結び付きの強い読み方は `readings/`、独立に選べる部品は `components/`
 - 金額の注記は段階を付けず、木の合計に足さない
 - 統計の決算・普通会計の表は取り込まない。補正予算は当面取り込まない
@@ -58,5 +60,5 @@
 
 - marts の表を同名・同列のまま D1 に写す。表名は集約の名前で始める
 - 同期は変わった行だけを書く。D1 に書くのは `serving/sync_d1.py` だけで、同時に2つ流さない。例外は会議録の `serving/minutes_d1.py` で、`ingestion/minutes/ingest.py` から手元で流し、会議録の D1 の `assembly_*` の表だけを書く。D1 の表と索引の形は、予算・決算は `apps/api/migrations`、会議録は `apps/api/migrations-assembly` が決め、同期は表を作らない・作り直さない。marts の列を変えるときは migration も足す。同期の写しの印を置く `sync_state` は `sync_d1.py` が自分で作る
-- main への merge で `sync-d1.yml` が変わった範囲を build し、本番 D1 へ写す（入口は `publish`）。夜の `refresh-check.yml` は、失敗したままの同期があるときだけ全件を流し直す。取り込みの PR では R2 にも本番にも手で書かない
+- main への merge で `sync-d1.yml` が変わった範囲を build し、本番 D1 へ写す（入口は `publish`）。範囲は、Git の差分と、前回の同期から中身が変わった表で決める。夜の回は、失敗したままの同期があるときだけ全件を流し直す。取り込みの PR では R2 にも本番にも手で書かない
 - Queria の公開データセットには、Queria 用の marts（`marts/queria/`）を同名・同列のまま写す。Queria の規約に合わせた形はこの marts で作り、写す側では変えない。手順は `.agents/skills/pipeline/references/queria.md`

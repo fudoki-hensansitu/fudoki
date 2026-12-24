@@ -8,6 +8,8 @@ on:
       - pyproject.toml
       - mise.toml
       - .github/workflows/ingestion-store-check.yml
+      - .github/workflows/ingestion-tables.yml
+      - .github/actions/pipeline-setup/**
   pull_request_target:
     types: [labeled]
     branches: [main]
@@ -16,97 +18,60 @@ on:
 permissions:
   contents: read
   pull-requests: write
+concurrency:
+  group: ingestion-store-check-${{ github.event.pull_request.number }}-${{ github.event_name }}-${{ github.event.label.name }}
+  cancel-in-progress: true
 jobs:
-  check:
+  scope:
     if: >-
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository &&
       github.event.label.name == 'ingestion-check')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    concurrency:
-      group: ingestion-store-check-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+    timeout-minutes: 10
+    outputs:
+      since: ${{ steps.base.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - if: github.event_name == 'pull_request_target'
-        env:
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          git fetch --no-tags origin "refs/pull/$PR/head"
-          head=$(git rev-parse FETCH_HEAD)
-          if [ "$head" != "$HEAD_SHA" ]; then
-            echo "::error::ラベルを付けた後に push があった。見直してからラベルを付け直す"
-            exit 1
-          fi
-          base=$(git merge-base HEAD "$head")
-          git diff --raw --no-renames "$base" "$head" > "$RUNNER_TEMP/changes"
-          allowed='^pipeline/ingestion/fiscal/jurisdictions/[0-9]{6}/(([0-9]{4}|layouts)/[a-z0-9_./-]+\.jsonl?|README\.md)$'
-          refused=$(while IFS=$'\t' read -r meta path; do
-            mode=$(echo "$meta" | cut -d' ' -f2)
-            if [[ ! "$mode" =~ ^(100644|000000)$ || ! "$path" =~ $allowed ]]; then echo "$path"; fi
-          done < "$RUNNER_TEMP/changes")
-          if [ -n "$refused" ]; then
-            echo "::error::fork の PR で回せるのは、自治体の管理 JSON と読み方の宣言（JSON）だけを変える PR。次のファイルを含む PR はこちらの branch で回す:"
-            echo "$refused"
-            exit 1
-          fi
-          git diff --binary --no-renames "$base" "$head" | git apply --index
-          git -c user.name=ci -c user.email=ci@invalid commit -q -m "PR #$PR の宣言"
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        with:
-          version: 2026.8.6
-          cache_save: ${{ github.event_name == 'pull_request' }}
-      - run: bun install --frozen-lockfile
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/uv
-          key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
-          restore-keys: uv-${{ runner.os }}-
-      - run: |
-          for wait in 30 60 0; do
-            uv sync --frozen && exit 0
-            sleep "$wait"
-          done
-          exit 1
-      - run: mise install conda:mupdf@1.28.6
-      - run: bun run --cwd pipeline ingestion:bundle restore
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: pipeline/.cache/generic-observation
-          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-          restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
-      - id: observation-before
-        run: echo "files=$(find pipeline/.cache/generic-observation -type f -printf '%P %s\n' 2>/dev/null | sort | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
       - id: base
         run: echo "sha=$(git merge-base origin/${{ github.base_ref }} HEAD)" >> "$GITHUB_OUTPUT"
-      - run: bun run --cwd pipeline ingestion:store -- --dry-run --since ${{ steps.base.outputs.sha }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - id: observation-after
-        if: ${{ !cancelled() }}
-        run: echo "files=$(find pipeline/.cache/generic-observation -type f -printf '%P %s\n' 2>/dev/null | sort | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
-      - if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.observation-after.outputs.files != steps.observation-before.outputs.files }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+
+  tables:
+    needs: scope
+    uses: ./.github/workflows/ingestion-tables.yml
+    with:
+      put: ${{ github.event_name == 'pull_request' }}
+      since: ${{ needs.scope.outputs.since }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  check:
+    needs: [scope, tables]
+    if: ${{ !cancelled() && needs.scope.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: pipeline/.cache/generic-observation
-          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+          fetch-depth: 0
+      - uses: ./.github/actions/pipeline-setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tables-*
+          merge-multiple: true
+          path: pipeline/.cache/tables
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/d1-snapshot
           key: d1-snapshot-${{ github.run_id }}
           restore-keys: d1-snapshot-
       - run: >-
-          bun run --cwd pipeline publish -- --dry-run --since ${{ steps.base.outputs.sha }}
+          bun run --cwd pipeline publish -- --dry-run --since ${{ needs.scope.outputs.since }}
           --snapshot "$RUNNER_TEMP/d1-snapshot/snapshot.duckdb" --report "$RUNNER_TEMP/published-diff.md"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          INGESTION_PENDING_RECEIPTS: ${{ github.workspace }}/pipeline/.build/pending-receipts.json
       - name: 公開中の数字との差を PR に書く
         env:
           GH_TOKEN: ${{ github.token }}

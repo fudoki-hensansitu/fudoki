@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Callable, Iterable
 
-HEAVY = frozenset({'convert', 'refresh', 'ocr'})
+HEAVY = frozenset({'convert', 'ocr'})
 ENV = 'FUDOKI_HEAVY_LOCK'
 MAX_CONCURRENT = 2
 MAX_PRESSURE_LEVEL = 1
@@ -151,7 +151,7 @@ def acquire(command: str, path: Path | None = None,
         running = _others(base, base)
         if running:
             stream.close()
-            raise _refuse('OCR exclusion: convert/refresh is running', running, base)
+            raise _refuse('OCR exclusion: convert is running', running, base)
         try:
             extra = _lock_targets(base, command, targets)
         except SystemExit:
@@ -166,7 +166,7 @@ def acquire(command: str, path: Path | None = None,
         if stream is not None:
             break
     else:
-        raise _refuse(f'concurrency limit: {MAX_CONCURRENT} convert/refresh runs are already running',
+        raise _refuse(f'concurrency limit: {MAX_CONCURRENT} convert runs are already running',
                       _others(base, None), base)
     try:
         extra = _lock_targets(base, command, targets)

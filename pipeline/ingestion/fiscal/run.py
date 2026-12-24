@@ -5,46 +5,14 @@ import argparse
 import atexit
 import gzip
 from copy import deepcopy
-import importlib.util
 import json
-import os
-import re
-import sys
-import time
 from pathlib import Path
 
-import duckdb
-
-from ingestion.fiscal import manifest, unit_checks
-from ingestion.fiscal.storage import attach, fetch, fetch_ocr, keep, save_ocr, cleanup, verify, write_ocr
+from ingestion.fiscal import manifest, tables, verify
+from ingestion.fiscal.convert import convert, recheck_store_path
+from ingestion.fiscal.storage import cleanup, fetch_ocr, original_files, save_ocr, write_ocr
+from ingestion.lib import digit_recheck, heavy_lock, poppler
 from ingestion.paths import BUILD
-from ingestion.generic.patterns import quirk
-from ingestion.lib import coverage_checks, digit_recheck, heavy_lock, node_tables, poppler, source_inconsistencies, text_checks, tree_checks
-
-MATCH, MISMATCH, NOT_APPLICABLE = '一致', '不一致', '対象外'
-
-
-def inspect_table(path: Path, metadata: dict | None = None) -> int:
-    with duckdb.connect() as con:
-        count = con.execute('select count(*) from read_parquet(?, hive_partitioning=false)', [str(path)]).fetchone()[0]
-        columns = con.execute('describe select * from read_parquet(?, hive_partitioning=false)', [str(path)]).fetchall()
-    if len({row[0] for row in columns}) != len(columns):
-        raise ValueError('Duplicate Parquet column')
-    if metadata is not None:
-        manifest.validate_metadata(metadata, [row[0] for row in columns])
-    return count
-
-
-def original_files(document: dict, *, remote: bool = False, conversion_ids: set[str] | None = None) -> dict[str, str]:
-    selection = manifest.selection_for(document)
-    files = {}
-    for conversion in document['conversions']:
-        if conversion_ids is not None and conversion['id'] not in conversion_ids:
-            continue
-        for item in manifest.resolved_inputs(document, conversion, selection):
-            if item['sha256'] not in files:
-                files[item['sha256']] = str(fetch(item, remote=remote))
-    return files
 
 
 def originals(path: Path, output: Path, *, remote: bool = False) -> dict:
@@ -92,579 +60,8 @@ def acquire_ocr(path: Path, local_files: dict[str, str], *, verify_only: bool = 
     return {'verified' if verify_only else 'pinned': report}
 
 
-def table_receipt(document: dict, conversion: dict, table_id: str, path: Path, *, input_fingerprint: str | None = None,
-                  metadata: dict | None = None) -> dict:
-    fingerprint = input_fingerprint or manifest.fingerprint(document, conversion)
-    sha = manifest.sha_file(path)
-    count = inspect_table(path, metadata)
-    if count == 0:
-        raise ValueError('Empty output is not supported')
-    result = {'table_id': table_id, 'conversion_id': conversion['id'],
-            'input_fingerprint': fingerprint, 'declaration': manifest.declaration(document, conversion),
-            'object': {'key': manifest.object_key(document, table_id, sha256=sha),
-                       'sha256': sha, 'bytes': path.stat().st_size},
-            'row_count': count}
-    if metadata is not None:
-        result['metadata'] = deepcopy(metadata)
-    return result
 
 
-
-def pdf_account(document: dict, conversion: dict, nodes: list[dict]) -> str:
-    inputs = manifest.resolved_inputs(document, conversion)
-    accounts = {scope['account'] for item in inputs for scope in item['scope']}
-    account = conversion['options'].get('account')
-    if account is None and len(accounts) == 1:
-        account = next(iter(accounts))
-    if account is None:
-        pages = {node['physical_page'] for node in nodes if node['physical_page'] is not None}
-        matches = {scope['account'] for item in inputs for scope in item['scope']
-                   if pages and pages <= {p for first, last in scope.get('pages', [])
-                                          for p in range(first, last + 1)}}
-        if len(matches) == 1:
-            account = next(iter(matches))
-    if account not in accounts:
-        raise ValueError('PDF table needs one account from selected input scopes')
-    return account
-
-
-def unit_gate(document: dict, conversion: dict, table_id: str, tables: node_tables.NodeTables,
-              scope: dict | None = None) -> dict:
-    result = unit_checks.check_table(
-        tables.nodes, tables.amounts, document_kind=document['target']['document_kind'],
-        account=pdf_account(document, conversion, tables.nodes),
-        partial=bool(conversion['options'].get('partial')), scope=scope,
-        statement_kind=conversion.get('statement_kind', 'ordinary'), direction=document['direction'],
-        rounded=quirk(conversion['options'].get('workflow'), 'rounded_items'))
-    if result['stopped']:
-        raise ValueError(f'Unit check failed: {table_id}: {unit_checks.describe(result)}')
-    return result
-
-
-def complete_subject_rows(rows: list[dict], siblings: list[list[dict]]) -> list[dict]:
-    columns = list(rows[0]) if rows else []
-    additions = [{c: row.get(c) if c.startswith(('款_', '項_', '目_')) else None for c in columns}
-                 for sibling in siblings for row in sibling]
-    return [*rows, *additions]
-
-
-def node_receipt(document: dict, conversion: dict, table_id: str, tables: node_tables.NodeTables,
-                 output: Path, *, input_fingerprint: str | None = None, notes: list[str] | None = None,
-                 migrated: bool = True) -> tuple[dict, dict]:
-    account = pdf_account(document, conversion, tables.nodes)
-    paths = node_tables.write_tables(output, table_id, tables, document['target']['document_kind'],
-                                     source_inconsistencies.declared_for(document, table_id))
-    receipt = {'table_id': table_id, 'conversion_id': conversion['id'],
-               'input_fingerprint': input_fingerprint or manifest.fingerprint(document, conversion),
-               'declaration': manifest.declaration(document, conversion),
-               'account': account, **({'division': conversion['options']['division']}
-                                      if conversion['options'].get('division') else {}),
-               'notes': [*(notes or []), *([node_tables.MIGRATION_NOTE] if migrated else [])],
-               'unread_amount_count': tables.unread_amount_count,
-               'unresolved_parent_count': tables.unresolved_parent_count}
-    for kind, path in paths.items():
-        sha = manifest.sha_file(path)
-        receipt[kind] = {'object': {'key': manifest.object_key(document, table_id, kind, sha),
-                                   'sha256': sha, 'bytes': path.stat().st_size},
-                         'row_count': inspect_table(path)}
-    return receipt, paths
-
-def unchanged_legacy_receipt(document: dict, conversion: dict, table_id: str, file: Path,
-                             fingerprint: str, *, remote: bool) -> dict:
-    previous = next((t for t in document.get('tables', []) if t['table_id'] == table_id), None)
-    if previous is None or 'nodes' in previous or previous['conversion_id'] != conversion['id']:
-        raise ValueError(f'Failed node migration has no saved legacy table: {table_id}')
-    verify(file, previous['object'])
-    verify(fetch(previous['object'], remote=remote), previous['object'])
-    receipt = deepcopy(previous)
-    receipt['input_fingerprint'] = fingerprint
-    return receipt
-
-def recheck_store_path(document: dict) -> Path:
-    path = manifest.manifest_path(document['target'], document['direction'])
-    return path.with_name(path.stem + digit_recheck.STORE_SUFFIX)
-
-
-def coverage_peers(document: dict, converted: dict) -> dict:
-    groups, origins = {}, {}
-    for conversion in document['conversions']:
-        identifiers = [item['table_id'] for item in conversion['expected_tables']
-                       if item['table_id'] in converted]
-        if not identifiers:
-            continue
-        inputs = conversion['inputs']
-        if len(inputs) != 1:
-            raise ValueError('Coverage requires an unambiguous original for each table')
-        origin = inputs[0]['sha256']
-        for ident in identifiers:
-            origins[ident] = origin
-            groups.setdefault(origin, []).append(converted[ident])
-    pooled = {origin: node_tables.combine_coverage_tables(items) for origin, items in groups.items()}
-    return {ident: pooled[origin] for ident, origin in origins.items()}
-
-
-def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bool = False, record: bool = False,
-            conversion_ids: list[str] | None = None, extend_plan: Path | None = None,
-            persist_answers: bool = True, ask_answers: bool = True, retained: list[dict] | None = None) -> dict:
-    declared = manifest.read(path)
-    document = {**declared, 'tables': []}
-    original_bytes = None
-    if extend_plan is not None:
-        original_bytes = path.read_bytes()
-        if json.loads(original_bytes) != declared:
-            raise ValueError('Saved manifest changed while preparing extension')
-        plan = manifest.validate(json.loads(extend_plan.read_text()), path=path)
-        old = declared['conversions']
-        if (plan['target'] != declared['target'] or plan['direction'] != declared['direction']
-                or plan.get('tables') or len(plan['conversions']) != len(old) + 1
-                or plan['conversions'][:-1] != old):
-            raise ValueError('Extension must append one conversion to the same target/direction with unchanged definitions')
-        added = plan['conversions'][-1]
-        if len(added['expected_tables']) != 1:
-            raise ValueError('Extension requires exactly one new expected table')
-        if conversion_ids is not None and conversion_ids != [added['id']]:
-            raise ValueError('Extension conversion selection must be the one new ID')
-        stored = attach(declared) if retained is None else {**declared, 'tables': retained}
-        manifest.validate_tables(declared, stored['tables'])
-        manifest.require_current(stored)
-        document = {**deepcopy(plan), 'tables': deepcopy(stored['tables'])}
-        conversion_ids = [added['id']]
-    elif conversion_ids is not None and set(conversion_ids) != {c['id'] for c in declared['conversions']}:
-        document = attach(declared) if retained is None else {**declared, 'tables': deepcopy(retained)}
-    selection = manifest.selection_for(document)
-    all_ids = {conversion['id'] for conversion in document['conversions']}
-    chosen = set(conversion_ids) if conversion_ids is not None else all_ids
-    if not chosen or not chosen <= all_ids:
-        raise ValueError('Unknown or empty conversion selection')
-    before = manifest.fingerprints(document)
-
-    def stored_document() -> dict:
-        return {**declared, 'tables': retained} if retained is not None else attach(declared)
-    output.mkdir(parents=True, exist_ok=False)
-    outputs = {}
-    tables = []
-    pending_pdf = []
-    pending_direct = []
-    coverage_failures = []
-    unit_failures = []
-    unit_results = {}
-    scopes = {}
-    adopted = {}
-    checked_pdf = []
-    direct = {}
-    direct_notes = {}
-    sourced = {}
-    for conversion in document['conversions']:
-        if conversion['id'] not in chosen:
-            kept = [table for table in document['tables'] if table['conversion_id'] == conversion['id']]
-            if {table['table_id'] for table in kept} != {item['table_id'] for item in conversion['expected_tables']}:
-                raise ValueError('Partial conversion cannot omit unsaved expected tables')
-            for table in kept:
-                if table['input_fingerprint'] != before[conversion['id']]:
-                    raise ValueError('An untouched table is stale; include its conversion')
-                if table.get('declaration', manifest.declaration(document, conversion)) != manifest.declaration(document, conversion):
-                    raise ValueError('An untouched table was converted under another declaration; include its conversion')
-                for reference in manifest.table_references(table).values():
-                    stored = fetch(reference['object'], remote=remote)
-                    if extend_plan is not None:
-                        verify(stored, reference['object'])
-                    count = inspect_table(stored, table.get('metadata'))
-                    if extend_plan is not None and count != reference['row_count']:
-                        raise ValueError('Retained table row count differs from its receipt')
-            for table in kept:
-                if 'nodes' in table:
-                    adopted[table['table_id']] = node_tables.NodeTables(
-                        node_tables.read_rows(fetch(table['nodes']['object'], remote=remote)),
-                        node_tables.read_rows(fetch(table['amounts']['object'], remote=remote)))
-            tables.extend(kept)
-            continue
-        inputs = manifest.resolved_inputs(document, conversion, selection)
-        for item in inputs:
-            source = Path(local_files[item['sha256']])
-            if manifest.sha_file(source) != item['sha256']:
-                raise ValueError('Supplied original differs from the selected byte identity')
-            item['path'] = source
-            item['target'] = document['target']
-            item['direction'] = document['direction']
-            item['ocr'] = [{'id': ocr['id'], 'request': ocr['request'], 'sha256': ocr.get('sha256'),
-                            'path': fetch_ocr(document, ocr, remote=remote)}
-                           for ocr in conversion.get('ocr_inputs', []) if ocr['origin_sha256'] == item['sha256']]
-        sourced[conversion['id']] = inputs
-        code = manifest.code_path(conversion['converter'])
-        spec = importlib.util.spec_from_file_location('ingestion_converter_' + conversion['id'], code)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        destination = output
-        if {item['format'] for item in inputs} == {'pdf'}:
-            destination = output / conversion['id']
-            destination.mkdir()
-        generated = module.convert(inputs, destination, conversion['options'])
-        expected = {item['table_id'] for item in conversion['expected_tables']}
-        if not isinstance(generated, dict) or not expected <= set(generated):
-            raise ValueError('Converter did not produce all its declared tables')
-        generated = {ident: generated[ident] for ident in generated if ident in expected}
-        prepared = {}
-        descriptors = {ident: value for ident, value in generated.items()
-                       if isinstance(value, dict) and 'node_tables' in value}
-        for ident, value in descriptors.items():
-            if set(value) - {'node_tables', 'notes'} or not isinstance(value['node_tables'], node_tables.NodeTables):
-                raise ValueError('Node converter descriptor requires node_tables and optional notes only')
-            unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
-            receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
-                                         input_fingerprint=before[conversion['id']],
-                                         notes=list(value.get('notes', [])), migrated=False)
-            outputs[ident] = pair
-            tables.append(receipt)
-        generated = {ident: value for ident, value in generated.items() if ident not in descriptors}
-        for ident, file in generated.items():
-            metadata = None
-            if isinstance(file, dict) and {'nodes', 'amounts'} <= set(file) <= {'nodes', 'amounts', 'notes'}:
-                pair = {kind: Path(file[kind]) for kind in ('nodes', 'amounts')}
-                direct_notes[ident] = [str(note) for note in file.get('notes', [])]
-                for item in pair.values():
-                    if not item.resolve().is_relative_to(output.resolve()) or item.is_symlink():
-                        raise ValueError('Converter output is outside the candidate directory')
-                direct[ident] = (pair, pair['nodes'].with_name(f'{ident}.parquet'))
-                prepared[ident] = (direct[ident][1], None)
-                continue
-            if isinstance(file, dict):
-                if 'path' not in file or set(file).difference({'path', 'metadata'}):
-                    raise ValueError('Converter table descriptor requires path and optional metadata only')
-                metadata = file.get('metadata')
-                if 'metadata' in file and metadata is None:
-                    raise ValueError('Converter metadata must be an object')
-                file = file['path']
-            file = Path(file)
-            if not file.resolve().is_relative_to(output.resolve()) or file.is_symlink():
-                raise ValueError('Converter output is outside the candidate directory')
-            prepared[ident] = (file, metadata)
-        if {item['format'] for item in inputs} == {'pdf'}:
-            for ident, (file, metadata) in prepared.items():
-                if ident in direct:
-                    pair = direct[ident][0]
-                    inspect_table(pair['nodes']), inspect_table(pair['amounts'])
-                    built = node_tables.NodeTables(node_tables.read_rows(pair['nodes']),
-                                                   node_tables.read_rows(pair['amounts']))
-                    pending_direct.append((conversion, ident, built, file))
-                    continue
-                inspect_table(file, metadata)
-                rows = node_tables.read_rows(file)
-                try:
-                    initial = node_tables.migrate_rows(rows, metadata or {})
-                except ValueError:
-                    tables.append(unchanged_legacy_receipt(stored_document(), conversion, ident, file,
-                                  before[conversion['id']], remote=remote))
-                    outputs[ident] = file
-                    continue
-                account = pdf_account(document, conversion, initial.nodes)
-                pending_pdf.append((conversion, ident, rows, metadata, account, file))
-        else:
-            for ident, (file, metadata) in prepared.items():
-                outputs[ident] = file
-                tables.append(table_receipt(document, conversion, ident, file,
-                                            input_fingerprint=before[conversion['id']], metadata=metadata))
-    completed_by_id = {}
-    for conversion, ident, rows, metadata, account, file in pending_pdf:
-        siblings = [other_rows for _, other_ident, other_rows, _, other_account, _ in pending_pdf
-                    if other_ident != ident and other_account == account]
-        rows = complete_subject_rows(rows, siblings)
-        completed_by_id[ident] = rows
-        sidecar = node_tables.coverage_sidecar(file)
-        if sidecar.exists():
-            scope = json.loads(sidecar.read_text())
-            scope['excluded_regions'] = [*scope.get('excluded_regions', ()),
-                                         *node_tables.quantity_regions(rows, metadata or {})]
-            sidecar.write_text(json.dumps(scope, ensure_ascii=False) + '\n')
-        try:
-            migrated = node_tables.migrate_rows(rows, metadata or {})
-        except ValueError:
-            migrated = None
-        checked = tree_checks.check_tree(migrated.nodes, migrated.amounts, document['target']['document_kind'],
-                                         source_inconsistencies.declared_for(document, ident)) if migrated else {'passed': False}
-        if (migrated is None or not migrated.nodes or not migrated.amounts or migrated.issues or migrated.unread_amount_count
-                or migrated.unresolved_parent_count or not checked['passed']):
-            tables.append(unchanged_legacy_receipt(stored_document(), conversion, ident, file,
-                          before[conversion['id']], remote=remote))
-            outputs[ident] = file
-            continue
-        adopted[ident] = migrated
-        checked_pdf.append((conversion, ident, migrated, metadata, file))
-    for conversion, ident, built, file in pending_direct:
-        checked = tree_checks.check_tree(built.nodes, built.amounts, document['target']['document_kind'],
-                                         source_inconsistencies.declared_for(document, ident))
-        if not built.nodes or not built.amounts or not checked['passed']:
-            mismatched = [{k: r[k] for k in ('parent_node_key', 'axis_header', 'header_path', 'parent_amount', 'child_sum')}
-                          | {k: node.get(k) for k in ('physical_page', 'code_text', 'name_text')}
-                          for r in checked.get('results', []) if r['status'] == '不一致'
-                          for node in [next((n for n in built.nodes if n['node_key'] == r['parent_node_key']), {})]]
-            raise ValueError(f'Table failed the tree check: {ident}: {checked["counts"]}; '
-                             f'{len(checked["issues"])} issues: {checked["issues"][:5]}; mismatched: {mismatched[:5]}')
-        completed_by_id[ident] = []
-        adopted[ident] = built
-        checked_pdf.append((conversion, ident, built, None, file))
-    peers = coverage_peers(document, adopted)
-    raw_by_id = completed_by_id
-    for _, ident, migrated, _, file in checked_pdf:
-        adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
-    peers = coverage_peers(document, adopted)
-    store = recheck_store_path(document)
-    recheck = digit_recheck.Recheck.from_store(store, ask_missing=ask_answers)
-    jev_answers = {}
-
-    def write_answers():
-        if not persist_answers:
-            return
-        if jev_answers:
-            rows = digit_recheck.read_store(store) if store.is_file() else []
-            merged = digit_recheck.merged_rows(rows, jev_answers)
-            if merged or store.is_file():
-                digit_recheck.write_store(store, merged)
-    for conversion, ident, migrated, metadata, file in checked_pdf:
-        migrated = adopted[ident]
-        inputs = manifest.resolved_inputs(document, conversion, selection)
-        text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
-        if all(item['format'] == 'pdf' for item in inputs):
-            write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident],
-                                    source_inconsistencies.declared_for(document, ident))
-        try:
-            node_tables.check_table_coverage(file, peers[ident], require=text_only,
-                                             control_tables=[adopted[ident]],
-                                             recheck=recheck if text_only else None)
-            jev_answers[ident] = recheck.take_used()
-        except ValueError as error:
-            coverage_failures.append(f'{ident}: {error}')
-            if used := recheck.take_used():
-                jev_answers[ident] = used
-            continue
-        except BaseException:
-            if used := recheck.take_used():
-                jev_answers[ident] = used
-            write_answers()
-            raise
-        scope = unit_checks.read_scope(node_tables.coverage_sidecar(file))
-        try:
-            unit_results[ident] = unit_gate(document, conversion, ident, migrated, scope)
-        except ValueError as error:
-            unit_failures.append(str(error))
-            continue
-        scopes[ident] = scope
-        receipt, pair = node_receipt(document, conversion, ident, migrated, output,
-                                     input_fingerprint=before[conversion['id']],
-                                     notes=direct_notes.get(ident) if ident in direct
-                                     else [n['text'] for n in (metadata or {}).get('notes', [])],
-                                     migrated=ident not in direct)
-        outputs[ident] = pair
-        tables.append(receipt)
-    write_answers()
-    if coverage_failures:
-        raise ValueError('Digit coverage failed:\n' + '\n'.join(coverage_failures)
-                         + '\nJev recheck: ' + json.dumps(recheck.summary(), ensure_ascii=False))
-    if unit_failures:
-        raise ValueError('\n'.join(unit_failures))
-    result = deepcopy(document)
-    result['tables'] = tables
-    manifest.validate({key: value for key, value in result.items() if key != 'tables'})
-    manifest.validate_tables(result, tables)
-    used_originals = {item['sha256'] for conversion in document['conversions']
-                      if conversion['id'] in chosen for item in conversion['inputs']}
-    for sha in sorted(used_originals):
-        if manifest.sha_file(Path(local_files[sha])) != sha:
-            raise ValueError('Supplied original changed during conversion')
-    if before != manifest.fingerprints(result):
-        raise ValueError('Input conditions changed during conversion')
-    candidate = output / 'manifest.json'
-    candidate.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-    if record:
-        if original_bytes is not None and path.read_bytes() != original_bytes:
-            raise ValueError('Saved manifest changed before extension record')
-        for table in tables:
-            if table['conversion_id'] not in chosen:
-                continue
-            keep(result, table, outputs[table['table_id']], scope=scopes.get(table['table_id']))
-        manifest.require_current(result)
-        if original_bytes is not None:
-            if path.read_bytes() != original_bytes:
-                raise ValueError('Saved manifest changed before extension registration')
-            manifest.write(path, result)
-    files = {}
-    for table in tables:
-        if table['conversion_id'] in chosen:
-            for kind, reference in manifest.table_references(table).items():
-                output_file = outputs[table['table_id']]
-                files[reference['object']['key']] = str(output_file[kind] if kind is not None else output_file)
-    return {'status': 'checked' if record else 'candidate', 'tables': len(tables), 'jev': recheck.summary(),
-            'files': files,
-            'units': {'tables': {ident: item['status'] for ident, item in sorted(unit_results.items())},
-                      'counts': unit_checks.summarize(unit_results)},
-            'rows': sum(r['row_count'] for t in tables for r in manifest.table_references(t).values()), 'candidate': str(candidate)}
-
-
-def verify_sums(document: dict, locate, directory: Path | None = None) -> list[dict]:
-    selection = manifest.selection_for(document)
-    conversions = {conversion['id']: conversion for conversion in document['conversions']}
-    formats = {conversion['id']: {item['format'] for item in manifest.resolved_inputs(document, conversion, selection)}
-               for conversion in document['conversions']}
-    results = []
-    for table in document['tables']:
-        if formats[table['conversion_id']] == {'csv'}:
-            results.append({'table_id': table['table_id'], 'status': NOT_APPLICABLE,
-                            'reason': 'CSVは変換時の全セル保持検査で確認する',
-                            'counts': {}, 'checks': [], 'results': []})
-            continue
-        pair = locate(table)
-        nodes, amounts = node_tables.read_rows(pair['nodes']), node_tables.read_rows(pair['amounts'])
-        checked = tree_checks.check_tree(nodes, amounts, document['target']['document_kind'],
-                                         source_inconsistencies.declared_for(document, table['table_id']))
-        passed = (checked['passed'] and not table['unread_amount_count'] and not table['unresolved_parent_count'])
-        unit = unit_checks.check_table(
-            nodes, amounts, document_kind=document['target']['document_kind'], account=table.get('account'),
-            partial=bool(conversions[table['conversion_id']]['options'].get('partial')),
-            statement_kind=conversions[table['conversion_id']].get('statement_kind', 'ordinary'),
-            direction=document['direction'],
-            scope=unit_checks.find_scope(directory, table['table_id'], node_tables.COVERAGE_SIDECAR_SUFFIX))
-        item = {'table_id': table['table_id'], 'status': MATCH if passed and not unit['stopped'] else MISMATCH,
-                'counts': checked['counts'], 'issues': checked['issues'], 'checks': [],
-                'results': checked['results'],
-                'units': {key: unit.get(key) for key in ('status', 'kan_sum', 'printed_total', 'sum_matches', 'digits_ok',
-                                                          'printed_totals', 'partial', 'subject_check')}}
-        if unit['stopped']:
-            item['reason'] = f'単位の確かめで止まった: {unit_checks.describe(unit)}'
-        results.append(item)
-    return results
-
-
-def candidate_locator(directory: Path):
-    by_sha = {manifest.sha_file(path): path for path in directory.rglob('*.parquet') if not path.is_symlink()}
-
-    def locate(table: dict):
-        found = {}
-        for kind, reference in manifest.table_references(table).items():
-            if reference['object']['sha256'] not in by_sha:
-                raise FileNotFoundError(f'Candidate Parquet missing: {table["table_id"]}')
-            found[kind] = by_sha[reference['object']['sha256']]
-        return found if 'nodes' in table else found[None]
-    return locate
-
-
-OCR_READING_CONVERTERS = frozenset({'fiscal/layouts/generic_scan/convert.py'})
-STATEMENT_READING_CONVERTERS = frozenset({'fiscal/layouts/settlement_statement/convert.py'})
-
-
-def conservation_reading(converter: str, source: dict) -> str:
-    if converter in STATEMENT_READING_CONVERTERS:
-        return 'statement'
-    if converter in OCR_READING_CONVERTERS or source.get('pdf_type') == 'scan':
-        return 'ocr'
-    return 'text'
-
-
-TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
-
-
-def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> None:
-    target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
-    if len(inputs) != 1:
-        return
-    started = time.perf_counter()
-    try:
-        sidecar = node_tables.coverage_sidecar(file)
-        scope = json.loads(sidecar.read_text()) if sidecar.exists() else {}
-        read_pages = {row.get('physical_page') for row in [*tables.nodes, *tables.amounts]} - {None}
-        read_pages |= {word['page'] for word in scope.get('words', ()) if word.get('page') is not None}
-        reading = conservation_reading(conversion['converter'], inputs[0])
-        chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'], sorted(read_pages), reading)
-        result = text_checks.conserve(
-            chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
-            corrections=[rule for rule in conversion['options'].get('name_corrections', ())
-                         if reading == 'text' or 'observation_id' not in rule],
-            headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())],
-            agreed={kind for entry in declared for kind in entry.get('unread_text', ())})
-        result['ocr_pages'] = ocr_pages
-        result['reading'] = reading
-    except Exception as error:
-        result = {'error': f'{type(error).__name__}: {error}'}
-    result['seconds'] = time.perf_counter() - started
-    try:
-        target.write_text(json.dumps(result, ensure_ascii=False, default=str) + '\n')
-    except OSError as error:
-        print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
-    warn_text_conservation(inputs[0].get('target', {}), Path(file).stem, result)
-
-
-def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:
-    name = f'{target.get("jurisdiction")}/{target.get("fiscal_year")} {table_id}'
-    if 'error' in result:
-        line = f'{name}: 数えられなかった（{result["error"][:200]}）'
-    else:
-        dropped, invented = result['totals']['dropped'], result['totals']['invented']
-        if not dropped and not invented:
-            return
-        examples = '、'.join(item['text'][:20] for item in result['dropped_examples'][:5])
-        line = f'{name}: 取りこぼし {dropped} 文字・作った {invented} 文字' + (f'（例: {examples}）' if examples else '')
-    if os.environ.get('GITHUB_ACTIONS') == 'true':
-        print(f'::warning title=文字の検査::{line}', file=sys.stderr, flush=True)
-        if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
-            try:
-                with open(summary, 'a') as stream:
-                    stream.write(f'- 文字の検査 {line}\n')
-            except OSError:
-                pass
-    else:
-        print(f'文字の検査 {line}', file=sys.stderr, flush=True)
-
-
-def verify_coverage(document: dict, locate, directory, recheck=None) -> dict:
-    outcome = {}
-    adopted = {}
-    for table in document['tables']:
-        if 'nodes' in table and directory is not None:
-            try:
-                pair = locate(table)
-                adopted[table['table_id']] = node_tables.NodeTables(
-                    node_tables.read_rows(pair['nodes']), node_tables.read_rows(pair['amounts']))
-            except Exception as error:
-                outcome[table['table_id']] = {'status': MISMATCH, 'reason': str(error) or type(error).__name__}
-    peers = coverage_peers(document, adopted)
-    if recheck is None:
-        recheck = digit_recheck.Recheck.from_store(recheck_store_path(document), ask_missing=False)
-    conversions = {c['id']: c for c in document['conversions']}
-    for table in document['tables']:
-        if 'nodes' not in table or directory is None or table['table_id'] in outcome:
-            continue
-        sidecars = sorted(directory.rglob(table['table_id'] + node_tables.COVERAGE_SIDECAR_SUFFIX))
-        if not sidecars:
-            outcome[table['table_id']] = {'status': NOT_APPLICABLE, 'reason': '網羅検査の対象範囲がない'}
-            continue
-        try:
-            scope = json.loads(sidecars[0].read_text())
-            inputs = manifest.resolved_inputs(document, conversions[table['conversion_id']])
-            text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
-            result = coverage_checks.check_digit_coverage(
-                scope['words'], peers[table['table_id']], control_tables=[adopted[table['table_id']]],
-                exclusions=scope.get('excluded_regions', ()),
-                amount_columns=scope.get('amount_columns', ()), recheck=recheck if text_only else None)
-            jev = {k: v for k, v in (result['jev'] or {}).items() if k != 'answers'}
-            outcome[table['table_id']] = {'status': MATCH if result['passed'] else MISMATCH,
-                                          'counts': result['counts'],
-                                          'uncovered': result['uncovered'][:10],
-                                          'reported': result['reported'][:10],
-                                          'bands_from': result['bands_from'],
-                                          'exclusions': result['exclusions'],
-                                          'jev': jev,
-                                          'elapsed': result['elapsed']}
-        except Exception as error:
-            outcome[table['table_id']] = {'status': MISMATCH, 'reason': str(error) or type(error).__name__}
-    return outcome
-
-
-def verify_report(path: Path, document: dict, results: list[dict], output: Path) -> dict:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({'manifest': str(path), 'target': document['target'], 'direction': document['direction'],
-                                  'tables': results}, ensure_ascii=False, indent=1, default=str) + '\n')
-    return {'manifest': str(path), 'output': str(output),
-            'tables': {item['table_id']: {'status': item['status'], **item['counts'],
-                                          **({'units': item['units']['status']} if item.get('units') else {})}
-                       for item in results}}
 
 
 def main() -> None:
@@ -681,66 +78,25 @@ def main() -> None:
     run.add_argument('--manifest', type=Path, required=True)
     run.add_argument('--inputs', type=Path, required=True, help='JSON: original SHA-256 to local file path')
     run.add_argument('--output', type=Path, required=True)
-    run.add_argument('--remote', action='store_true', help='Restore missing inputs and retained tables from R2 (read only)')
-    run.add_argument('--dry-run', action='store_true', help='Write the candidate only; leave the manifest and the object cache untouched')
-    run.add_argument('--conversion', action='append', help='Re-run these conversion IDs, preserving all untouched tables')
-    run.add_argument('--extend-plan', type=Path,
-                     help='JSON in the existing manifest schema: same target/direction, unchanged existing conversions plus one new conversion/table, tables=[]. Retains verified saved tables and converts only the new table; records only after full success.')
-    restore = sub.add_parser('restore')
-    restore.add_argument('--manifest', type=Path, required=True)
-    restore.add_argument('--remote', action='store_true')
-    check_sums = sub.add_parser('verify', help='Hierarchy sum checks of saved or candidate PDF tables; details go to files')
-    check_sums.add_argument('--manifest', type=Path, action='append', help='Saved manifest(s); default: all')
+    run.add_argument('--remote', action='store_true', help='Restore missing OCR observations from R2 (read only)')
+    run.add_argument('--conversion', action='append', help='Convert only these conversion IDs; writes the candidate only and does not keep it for the build')
+    check_sums = sub.add_parser('verify', help='Hierarchy sum checks of the converted or candidate PDF tables; details go to files')
+    check_sums.add_argument('--manifest', type=Path, action='append', help='Manifest(s) whose converted tables are read; default: all')
     check_sums.add_argument('--candidate', type=Path, help='Candidate directory from convert (uses its manifest.json)')
     check_sums.add_argument('--output', type=Path, help='Detail directory (default: .build/ingestion-verify)')
-    check_sums.add_argument('--remote', action='store_true', help='Restore missing saved tables from R2')
-    refresh = sub.add_parser('refresh', help='Re-convert stale tables, compare contents with the stored ones, and rewrite only the fingerprints of unchanged tables in the receipts list')
-    refresh.add_argument('--manifest', type=Path, action='append', help='Saved manifest(s); default: all')
-    refresh.add_argument('--output', type=Path, help='Report file (default: .build/ingestion-refresh/report.json)')
-    refresh.add_argument('--remote', action='store_true', help='Restore missing originals and stored tables from R2')
-    refresh.add_argument('--dry-run', action='store_true', help='Compare only; do not write the receipts list')
-    refresh.add_argument('--accept', action='store_true', help='Store the differing tables as re-converted (after reading the report; CI on main only)')
-    refresh.add_argument('--all', action='store_true', help='Re-read every conversion, not only stale ones (after a Poppler change)')
-    refresh.add_argument('--jobs', type=int, help='Manifests refreshed at once (default: from free CPUs and memory, at most 4; 1 runs them one by one)')
-    refresh.add_argument('--shard', help='Only this share of the manifests, as INDEX/COUNT from 0 (CI runs the shares on separate runners)')
-    refresh.add_argument('--plan', action='store_true', help='List stale conversions only; no original reads, conversion, or writes')
-    refresh.add_argument('--defer-write', action='store_true', help='Keep the receipts to write in the report instead of writing them (CI writes them with --apply under the store concurrency)')
-    refresh.add_argument('--apply', type=Path, help='Write the receipts a --defer-write report kept; no conversion')
+    check_sums.add_argument('--remote', action='store_true', help='Restore missing converted tables from R2')
     ocr = sub.add_parser('ocr', help='Read declared OCR requests and pin observation SHA (Paddle; run outside the sandbox)')
     ocr.add_argument('--manifest', type=Path, required=True)
     ocr.add_argument('--inputs', type=Path, help='JSON: original SHA-256 to local file path (not with --save)')
     ocr.add_argument('--id', action='append', help='Only these OCR input IDs')
     ocr.add_argument('--verify', action='store_true', help='Re-read and compare with the pinned SHA; write nothing')
     ocr.add_argument('--save', action='store_true', help='Upload the pinned observations to R2 (the one R2 write left to a thread)')
-    store = sub.add_parser('store', help='Convert the manifests changed since a commit with this code, and store the tables that pass the save gate in R2 and the receipts list (CI after merge)')
-    store.add_argument('--since', required=True, help='Commit to diff the manifests against')
-    store.add_argument('--dry-run', action='store_true', help='Convert and check only; upload nothing and write the pending receipts for the build (pull request)')
-    clean = sub.add_parser('cleanup')
+    clean = sub.add_parser('cleanup', help='Delete the OCR observations in R2 that the manifest no longer declares')
     clean.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
     manifest_arg = getattr(args, 'manifest', None)
     manifests = [manifest_arg] if isinstance(manifest_arg, Path) else manifest_arg
-    if args.command == 'refresh' and not manifests:
-        manifests = manifest.paths()
-    if args.command == 'refresh' and args.shard:
-        found = re.fullmatch(r'(\d+)/(\d+)', args.shard)
-        if not found or int(found[1]) >= int(found[2]):
-            parser.error('--shard must be INDEX/COUNT with INDEX from 0 to COUNT - 1')
-        from ingestion.fiscal.refresh import shard_of
-        manifests = shard_of(manifests, int(found[1]), int(found[2]))
-    if args.command == 'refresh' and args.plan:
-        if args.remote or args.dry_run or args.output or args.jobs:
-            parser.error('--plan cannot be combined with --remote, --dry-run, --output, or --jobs')
-        from ingestion.fiscal.refresh import plan
-        print(json.dumps(plan(manifests), ensure_ascii=False))
-        return
-    if args.command == 'refresh' and args.apply:
-        from ingestion.fiscal.refresh import apply_report
-        print(json.dumps(apply_report(args.apply), ensure_ascii=False))
-        return
-    if args.command == 'refresh' and args.jobs is not None and args.jobs < 1:
-        parser.error('--jobs must be at least 1')
-    if args.command in ('convert', 'refresh', 'store'):
+    if args.command == 'convert':
         poppler.require()
     holder = heavy_lock.acquire(args.command, targets=manifests or ())
     if holder is not None:
@@ -764,9 +120,6 @@ def main() -> None:
             if item['id'] in saved:
                 save_ocr(document, item)
         print(json.dumps({'saved': saved}, ensure_ascii=False))
-    elif args.command == 'store':
-        from ingestion.fiscal.store import store as store_changed
-        print(json.dumps(store_changed(args.since, dry_run=args.dry_run), ensure_ascii=False))
     elif args.command == 'ocr':
         if args.inputs is None:
             parser.error('ocr requires --inputs unless --save')
@@ -775,63 +128,51 @@ def main() -> None:
     elif args.command == 'originals':
         print(json.dumps(originals(args.manifest, args.output, remote=args.remote)))
     elif args.command == 'convert':
-        print(json.dumps(convert(args.manifest, json.loads(args.inputs.read_text()), args.output,
-                                 remote=args.remote, record=not args.dry_run, conversion_ids=args.conversion,
-                                 extend_plan=args.extend_plan)))
+        result = convert(args.manifest, json.loads(args.inputs.read_text()), args.output, remote=args.remote,
+                         conversion_ids=args.conversion)
+        if args.conversion is None:
+            result['kept'] = tables.keep(manifest.read(args.manifest), result)
+        print(json.dumps(result))
     elif args.command == 'verify':
         output = args.output or BUILD / 'ingestion-verify'
+        missing: list[str] = []
         if args.candidate is not None:
             if args.manifest:
                 raise ValueError('Use either --candidate or --manifest')
             document = manifest.validate(json.loads((args.candidate / 'manifest.json').read_text()))
-            runs = [(args.candidate / 'manifest.json', document, candidate_locator(args.candidate))]
+            runs = [(args.candidate / 'manifest.json', document, verify.candidate_locator(args.candidate))]
         else:
             runs = []
             for path in args.manifest or manifest.paths():
-                document = attach(manifest.read(path))
-                runs.append((path, document, lambda table: ({kind: fetch(ref['object'], remote=args.remote)
-                    for kind, ref in manifest.table_references(table).items()} if 'nodes' in table
-                    else fetch(table['object'], remote=args.remote))))
+                document = manifest.read(path)
+                try:
+                    document['tables'], directory = tables.load(document, remote=args.remote)
+                except (tables.Missing, *tables.BROKEN) as error:
+                    missing.append(str(path))
+                    print(json.dumps({'manifest': str(path), 'missing': str(error)}, ensure_ascii=False))
+                    continue
+                runs.append((path, document, verify.candidate_locator(directory)))
         summary = {}
         failed = False
         for path, document, locate in runs:
             target = document['target']
             name = f'{target["jurisdiction"]}-{target["fiscal_year"]}-{manifest.document_slot(target)}-{document["direction"]}'
-            results = verify_sums(document, locate, args.candidate)
+            results = verify.verify_sums(document, locate, args.candidate)
             recheck = digit_recheck.Recheck.from_store(recheck_store_path(document), ask_missing=False)
-            coverage = verify_coverage(document, locate, args.candidate, recheck)
+            coverage = verify.verify_coverage(document, locate, args.candidate, recheck)
             for item in results:
                 if item['table_id'] in coverage:
                     item['coverage'] = coverage[item['table_id']]
-            report = verify_report(path, document, results, output / f'{name}.json')
+            report = verify.verify_report(path, document, results, output / f'{name}.json')
             if recheck.stats['questions']:
                 report['jev'] = recheck.summary()
             print(json.dumps(report, ensure_ascii=False))
             for item in results:
                 summary[item['status']] = summary.get(item['status'], 0) + 1
-                failed |= item['status'] == MISMATCH
-                failed |= item.get('coverage', {}).get('status') == MISMATCH
-        print(json.dumps({'manifests': len(runs), 'tables': summary}, ensure_ascii=False))
-        raise SystemExit(1 if failed else 0)
-    elif args.command == 'restore':
-        document = attach(manifest.read(args.manifest))
-        if not document['tables']:
-            raise ValueError('The receipts list holds no table of this manifest')
-        for table_id in manifest.stale_tables(document):
-            print(f'stale: {args.manifest}: {table_id}', file=sys.stderr)
-        for table in document['tables']:
-            for reference in manifest.table_references(table).values():
-                restored = fetch(reference['object'], remote=args.remote)
-                if inspect_table(restored, table.get('metadata')) != reference['row_count']:
-                    raise ValueError('Restored table row count differs from receipt')
-        print(json.dumps({'restored': len(document['tables'])}))
-    elif args.command == 'refresh':
-        from ingestion.fiscal.refresh import refresh_all
-        report = refresh_all(manifests, remote=args.remote, dry_run=args.dry_run,
-                             output=args.output or BUILD / 'ingestion-refresh' / 'report.json', everything=args.all,
-                             jobs=args.jobs, accept=args.accept, defer_write=args.defer_write)
-        print(json.dumps(report['summary'], ensure_ascii=False))
-        raise SystemExit(0 if report['ok'] else 1)
+                failed |= item['status'] == verify.MISMATCH
+                failed |= item.get('coverage', {}).get('status') == verify.MISMATCH
+        print(json.dumps({'manifests': len(runs), 'missing': len(missing), 'tables': summary}, ensure_ascii=False))
+        raise SystemExit(1 if failed or missing else 0)
     else:
         print(json.dumps({'removed': cleanup(manifest.read(args.manifest))}))
 

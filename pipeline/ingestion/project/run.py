@@ -187,6 +187,10 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
         'project_source_page_text')}
     read_origins: dict[str, dict] = {}
     sources = sheet_sources(declared['sheets'])
+    if remote:
+        from ingestion.project import readings
+
+        readings.restore(sources)
     with ProcessPoolExecutor(max_workers=max(1, min(len(sources), os.cpu_count() or 1))) as pool:
         read = list(pool.map(read_origin, sources, repeat(remote), repeat(page_texts)))
     for origin, sheets in zip(sources, read):

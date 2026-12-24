@@ -18,11 +18,12 @@ build は自治体を組（表が約1300ずつ）に分けて順に流し、組�
   （build と sync に同じ `--jurisdiction` を渡す。他の自治体の行は消さない。一覧の行を消した・財政の表の無い自治体の行・ほかの項目 → 全件）
 - 評価シートの読み取りだけが使うコード（様式ごとの読み方・OCR の語・頁の文字）→ それで読む自治体だけ
 - それ以外の marts の入力（dbt のモデル・共通の辞書・build と配信のコードなど）が変わった → 全件
-- pipeline の Python のうち build が import しないもの（変換器・保存の検査・refresh・OCR の取得など）と変換器の宣言 → 見ない。
-  build は R2 に保存済みの表を読むので、変換器を変えても marts は変わらない。表が置き換わったときは、置いた側（main の store と refresh-check の accept）が同期を流す
+- pipeline の Python のうち build が import しないもの（変換器・保存の検査・OCR の取得など）と変換器の宣言 → 差分では見ず、変換した表の中身で見る。
+  `--snapshot` の隣の `tables.json`（前回の同期に使った表の key と中身の hash）と比べ、中身の違う表を持つ自治体を範囲に足す。`tables.json` が無ければ全件
 - 宣言の schema（`pipeline/ingestion/**/*.schema.json`）と pipeline の TS（出典の選定・検査の道具）・package.json → 見ない
 - 会議録の宣言と台帳、dbt の外で作る D1 の表の宣言（`dbt/models/d1/`） → 見ない
 - marts の入力が変わっていない（web・docs だけ、文書・テストだけなど） → 何もしない
+変換した表が揃わない自治体は build と同期から外し（D1 の行はそのまま）、残りを流してから失敗で終わる。
 自治体に絞れると分かるもの以外は全件に倒す（同期は D1 との差分しか書かないので、広く流しても書き込みは増えない）。
 全件の build は CI だけで流す。CI の外では `--jurisdiction` を付けるか、差分が自治体に絞れるときだけ build する。
 """
@@ -40,6 +41,7 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
+from ingestion.fiscal import manifest, tables
 from ingestion.lib.imports import closure
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,7 +64,7 @@ IGNORED = (
 )
 BUILD_ENTRIES = ('dbt/scripts/prepare.py', 'dbt/scripts/fiscal_inputs.py', 'serving/publish.py', 'serving/sync_d1.py',
                  'serving/contract.py', 'staging/__init__.py')
-TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py')
+TOP_LEVEL_ONLY = ('ingestion/fiscal/manifest.py', 'ingestion/fiscal/storage.py', 'ingestion/fiscal/tables.py')
 MODULE_ROOTS = (PIPELINE, PIPELINE / 'dbt/scripts')
 PYTHON = re.compile(r'^pipeline/.+\.py$')
 REGISTRY = 'packages/jurisdictions/jurisdictions.json'
@@ -214,6 +216,52 @@ def all_jurisdictions(weight: Counter[str]) -> list[str]:
     return sorted(set(weight) | {entry['jurisdiction'] for entry in project.origins()['sheets']})
 
 
+STATE = 'tables.json'
+
+
+def read_state(snapshot: str | None) -> dict[str, dict] | None:
+    path = Path(snapshot).with_name(STATE) if snapshot else None
+    return json.loads(path.read_text())['manifests'] if path and path.is_file() else None
+
+
+def write_state(snapshot: Path, state: dict[str, dict]) -> None:
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
+    written = snapshot.with_name(f'.{STATE}')
+    written.write_text(json.dumps(
+        {'snapshot': manifest.sha_file(snapshot) if snapshot.is_file() else None, 'manifests': state}, ensure_ascii=False, indent=1) + '\n')
+    written.replace(snapshot.with_name(STATE))
+
+
+def jurisdiction_of(path: str) -> str:
+    return Path(path).relative_to('ingestion/fiscal/jurisdictions').parts[0]
+
+
+def survey(names: dict[str, str | None], state: dict[str, dict], contents: dict[str, str], *, scoped: set[str],
+           declared: set[str], dry_run: bool) -> dict[str, list[str]]:
+    missing = {path for path in names if path not in contents}
+    known = {path for path in missing if dry_run and jurisdiction_of(path) not in declared
+             and 'missing' in state.get(path, {}) and state[path]['missing'] == names[path]}
+    changed = {jurisdiction_of(path) for path, content in contents.items() if content != state.get(path, {}).get('content')}
+    left_out = {jurisdiction_of(path) for path in missing}
+    return {'jurisdictions': sorted((scoped | changed) - left_out), 'left_out': sorted(left_out),
+            'missing': sorted(missing - known), 'known_missing': sorted(known)}
+
+
+def forgotten(state: dict[str, dict], codes: set[str]) -> dict[str, dict]:
+    return {path: entry for path, entry in state.items() if jurisdiction_of(path) not in codes}
+
+
+def next_state(names: dict[str, str | None], state: dict[str, dict], contents: dict[str, str], synced: set[str]) -> dict[str, dict]:
+    following = dict(state)
+    for path, name in names.items():
+        before = state.get(path, {})
+        if path not in contents:
+            following[path] = {**before, 'missing': name}
+        elif jurisdiction_of(path) in synced or contents[path] == before.get('content'):
+            following[path] = {'name': name, 'content': contents[path]}
+    return {path: entry for path, entry in following.items() if (PIPELINE / path).is_file()}
+
+
 def run(*command: str) -> None:
     print('$', ' '.join(command), flush=True)
     subprocess.run(command, cwd=ROOT / 'pipeline', check=True)
@@ -250,26 +298,47 @@ def main() -> None:
     else:
         base = args.since or git('merge-base', 'origin/main', 'HEAD').strip()
         found = scope(base, 'HEAD')
+    state = read_state(args.snapshot)
+    only_scoped = bool(args.jurisdiction) or not args.snapshot
+    if state is None and not only_scoped and found['mode'] != 'full':
+        found = {**found, 'mode': 'full', 'reason': f'前回の同期の {STATE} が無い'}
     print(json.dumps(found, ensure_ascii=False), flush=True)
-    if found['mode'] == 'jurisdictions' and not declared_fiscal(found['jurisdictions']):
-        print('財政の表を宣言した自治体が無いので build と同期を飛ばす', flush=True)
-        return
-    if found['mode'] == 'none':
-        return
-    if found['mode'] == 'full' and os.environ.get('CI') != 'true':
+    full = found['mode'] == 'full'
+    if full and os.environ.get('CI') != 'true':
         raise SystemExit('全件の build は CI だけで流す（手元ではメモリが足りない）。手元では --jurisdiction <自治体コード> を付ける')
     weight = fiscal_tables()
-    codes = found['jurisdictions'] if found['mode'] == 'jurisdictions' else all_jurisdictions(weight)
-    warehouses = build(batches(codes, weight))
-    scoped = [a for code in found['jurisdictions'] for a in ('--jurisdiction', code)] if found['mode'] == 'jurisdictions' else []
-    run('uv', 'run', 'python', '-m', 'serving.sync_d1', *warehouses,
-        *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
-        *scoped, *(['--dry-run'] if args.dry_run else []),
-        *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
-    if args.report:
-        run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *scoped, '--snapshot', args.snapshot, '--output', args.report)
-    if args.queria:
-        run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *scoped)
+    declared = set(found['jurisdictions'])
+    scoped = set(all_jurisdictions(weight)) if full else declared
+    names = tables.names([path for path in manifest.paths()
+                          if not only_scoped or jurisdiction_of(tables.relative(path)) in scoped])
+    state = state or {}
+    unchanged = {path for path, name in names.items() if name is not None and name == state.get(path, {}).get('name')
+                 and jurisdiction_of(path) not in scoped}
+    restored = tables.restore_all({path: name for path, name in names.items() if name is not None and path not in unchanged}, remote=True)
+    contents = {path: state[path]['content'] if path in unchanged else tables.content(name)
+                for path, name in names.items() if path in unchanged or name in restored}
+    plan = survey(names, state, contents, scoped=scoped, declared=declared, dry_run=args.dry_run)
+    print(json.dumps(plan, ensure_ascii=False), flush=True)
+    codes = plan['jurisdictions']
+    if declared_fiscal(codes):
+        warehouses = build(batches(codes, weight))
+        only = [a for code in codes for a in ('--jurisdiction', code)] if not full or plan['left_out'] else []
+        if args.snapshot and not args.dry_run:
+            write_state(Path(args.snapshot), forgotten(state, set(codes)))
+        run('uv', 'run', 'python', '-m', 'serving.sync_d1', *warehouses,
+            *(['--local'] if args.local else ['--database-id', args.database_id] if args.database_id else []),
+            *only, *(['--dry-run'] if args.dry_run else []),
+            *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
+        if args.report:
+            run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *only, '--snapshot', args.snapshot, '--output', args.report)
+        if args.queria:
+            run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *only)
+    else:
+        print('財政の表を宣言した自治体が範囲に無いので build と同期を飛ばす', flush=True)
+    if args.snapshot and not args.dry_run:
+        write_state(Path(args.snapshot), next_state(names, state, contents, set(codes)))
+    if plan['missing']:
+        raise SystemExit('変換した表が無いので、次の管理 JSON の自治体を外した:\n' + '\n'.join(plan['missing']))
 
 
 def build(groups: list[list[str]]) -> list[str]:
