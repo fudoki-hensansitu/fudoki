@@ -146,22 +146,8 @@ export function platformStub(keys: Record<string, StubKey> = {}) {
   return { verify, calls }
 }
 
-export function limiter(limit = Infinity) {
-  const counts = new Map<string, number>()
-  return {
-    counts,
-    limit: async ({ key }: { key: string }) => {
-      const n = (counts.get(key) ?? 0) + 1
-      counts.set(key, n)
-      return { success: n <= limit }
-    },
-  }
-}
-
 export const authEnv = (platform = platformStub()) => ({
   PLATFORM: platform,
-  API_KEY_FAILURES: limiter(),
-  API_CALLER_LIMIT: limiter(),
 })
 
 export function authedApp() {
