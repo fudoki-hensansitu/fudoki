@@ -2,6 +2,2775 @@
   "jurisdiction": "072079",
   "name": "須賀川市",
   "official_url": "https://www.city.sukagawa.fukushima.jp/",
-  "selections": [],
-  "unresolved_candidates": []
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和8年度須賀川市当初予算（各会計予算書・予算説明書）",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/zaisei/1006698/8763.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2026/initial-2.pdf",
+            "sha256": "a2e4ffe7f56f03c4f6719615aa8d07479f923b89deef7d7ca097e0a416b7f7f2",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8kakukaikei.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2026/initial-1.pdf",
+            "sha256": "0fc39d430d4fb2e9f9779d7fe1d4ab9950a73d45f097e35f6e0ef91d454ee99e",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8ippann.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2026/initial-3.pdf",
+            "sha256": "a531b19b60fe403619698c2cafd715ab17ed3f37c070a29de95e0cd0bd7abf9f",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8tokubetu.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:42:13.268Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8kakukaikei.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "a2e4ffe7f56f03c4f6719615aa8d07479f923b89deef7d7ca097e0a416b7f7f2",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 29,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 33,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 36,
+                  "end": 36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8ippann.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "0fc39d430d4fb2e9f9779d7fe1d4ab9950a73d45f097e35f6e0ef91d454ee99e",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 47
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 49,
+                  "end": 181
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/8tokubetu.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "a531b19b60fe403619698c2cafd715ab17ed3f37c070a29de95e0cd0bd7abf9f",
+          "scope": [
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 4
+                },
+                {
+                  "start": 6,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                },
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                },
+                {
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                },
+                {
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 21,
+                  "end": 21
+                },
+                {
+                  "start": 24,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                },
+                {
+                  "start": 32,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 31
+                },
+                {
+                  "start": 34,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 40,
+                  "end": 40
+                },
+                {
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 41
+                },
+                {
+                  "start": 44,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 50
+                },
+                {
+                  "start": 52,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 51
+                },
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                },
+                {
+                  "start": 60,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                },
+                {
+                  "start": 66,
+                  "end": 76
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 87,
+                  "end": 87
+                },
+                {
+                  "start": 89,
+                  "end": 93
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 88,
+                  "end": 88
+                },
+                {
+                  "start": 94,
+                  "end": 105
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 115,
+                  "end": 115
+                },
+                {
+                  "start": 117,
+                  "end": 120
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 116,
+                  "end": 116
+                },
+                {
+                  "start": 121,
+                  "end": 124
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和7年度須賀川市当初予算（各会計予算書・予算説明書・水道事業会計予算書及び説明書・下水道事業会計予算書及び説明書）",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/zaisei/1006698/1017215.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2025/initial-1.pdf",
+            "sha256": "061a9ce73c004e961433afb22b7e4102a87bccada350175383b84ec11a475051",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/02_reiwa7yosansho.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/initial-5.pdf",
+            "sha256": "af154d71ca53890c64dc21cf804937f419583248fd1c5648f4d1879867681c35",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/03_reiwa7yosansetumeisho_ippan.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/initial-2.pdf",
+            "sha256": "3396e0d348fdbe2898b9e0c413a2edef8348786336a608a46f798ff32586dcd9",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/04_reiwa7yosansetumeisho_tokubetu.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/initial-4.pdf",
+            "sha256": "aca3b0f506588eb293a8c42fbcb5b1aea09ea86b8dee064b2719b09100da7b58",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/26c1152b899d9072edaed214da83696740dc8342.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/initial-3.pdf",
+            "sha256": "6b57cb6137b9a4c39015432d1e5d6efe563d2055da20002877e35057ceafa89a",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/4a15080bd29fa7beb1732a51c090a96235475ccf.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:42:29.196Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/02_reiwa7yosansho.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "061a9ce73c004e961433afb22b7e4102a87bccada350175383b84ec11a475051",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 31
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 33,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 34
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/03_reiwa7yosansetumeisho_ippan.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "af154d71ca53890c64dc21cf804937f419583248fd1c5648f4d1879867681c35",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 50,
+                  "end": 189
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/04_reiwa7yosansetumeisho_tokubetu.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "3396e0d348fdbe2898b9e0c413a2edef8348786336a608a46f798ff32586dcd9",
+          "scope": [
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 4
+                },
+                {
+                  "start": 6,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                },
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                },
+                {
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                },
+                {
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 21,
+                  "end": 21
+                },
+                {
+                  "start": 24,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                },
+                {
+                  "start": 32,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 31
+                },
+                {
+                  "start": 34,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 40,
+                  "end": 40
+                },
+                {
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 41
+                },
+                {
+                  "start": 44,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 50
+                },
+                {
+                  "start": 52,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 51
+                },
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                },
+                {
+                  "start": 60,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                },
+                {
+                  "start": 66,
+                  "end": 78
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 88,
+                  "end": 88
+                },
+                {
+                  "start": 90,
+                  "end": 94
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 89,
+                  "end": 89
+                },
+                {
+                  "start": 95,
+                  "end": 105
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 115,
+                  "end": 115
+                },
+                {
+                  "start": 117,
+                  "end": 119
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 116,
+                  "end": 116
+                },
+                {
+                  "start": 120,
+                  "end": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/26c1152b899d9072edaed214da83696740dc8342.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "aca3b0f506588eb293a8c42fbcb5b1aea09ea86b8dee064b2719b09100da7b58",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 4
+                },
+                {
+                  "start": 8,
+                  "end": 8
+                },
+                {
+                  "start": 10,
+                  "end": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/4a15080bd29fa7beb1732a51c090a96235475ccf.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "6b57cb6137b9a4c39015432d1e5d6efe563d2055da20002877e35057ceafa89a",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 4
+                },
+                {
+                  "start": 8,
+                  "end": 8
+                },
+                {
+                  "start": 10,
+                  "end": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和6年度須賀川市当初予算（各会計予算書・予算説明書・水道事業会計予算書及び説明書・下水道事業会計予算書及び説明書）",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/zaisei/1006698/1015890.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2024/initial-4.pdf",
+            "sha256": "964142ae7c55b791fcd481145596965762417b822d85ebb412cd18a157a101a7",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/tousyoyosansyo.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/initial-5.pdf",
+            "sha256": "b1548bf814f812efc2c86891dc7a2430b84103ef3f5714ce8d595ed42e3276f1",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/ippansetumei.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/initial-1.pdf",
+            "sha256": "764035598c481369b26d48d79ac527240cb283c8b7cd5fe0da981a343f61c2d7",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/tokubetusetumei.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/initial-2.pdf",
+            "sha256": "7e4ce85865bc78a5894f5e89ef062382678525b66625a0047f9bc1ea0de3522f",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/430a8bf20118c14e522e5bbbe069b89389c50296.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/initial-3.pdf",
+            "sha256": "8c3c142d0d354b97032bdddadde7405f897e5aeaf36f8b0a1024f89c7446e31f",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/R6gesuiyosan.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:42:48.437Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/tousyoyosansyo.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "964142ae7c55b791fcd481145596965762417b822d85ebb412cd18a157a101a7",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 11,
+                  "end": 12
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 36
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 42,
+                  "end": 42
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 43,
+                  "end": 43
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/ippansetumei.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "b1548bf814f812efc2c86891dc7a2430b84103ef3f5714ce8d595ed42e3276f1",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 9,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 51,
+                  "end": 194
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/tokubetusetumei.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "764035598c481369b26d48d79ac527240cb283c8b7cd5fe0da981a343f61c2d7",
+          "scope": [
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 10,
+                  "end": 11
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                },
+                {
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 15
+                },
+                {
+                  "start": 18,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                },
+                {
+                  "start": 24,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
+                },
+                {
+                  "start": 26,
+                  "end": 27
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 34
+                },
+                {
+                  "start": 36,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 35
+                },
+                {
+                  "start": 38,
+                  "end": 39
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 44,
+                  "end": 44
+                },
+                {
+                  "start": 46,
+                  "end": 47
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 45,
+                  "end": 45
+                },
+                {
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 56
+                },
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 57
+                },
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 64,
+                  "end": 64
+                },
+                {
+                  "start": 66,
+                  "end": 71
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 65,
+                  "end": 65
+                },
+                {
+                  "start": 72,
+                  "end": 85
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 96,
+                  "end": 96
+                },
+                {
+                  "start": 98,
+                  "end": 102
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 97,
+                  "end": 97
+                },
+                {
+                  "start": 103,
+                  "end": 113
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 124,
+                  "end": 124
+                },
+                {
+                  "start": 126,
+                  "end": 129
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 125,
+                  "end": 125
+                },
+                {
+                  "start": 130,
+                  "end": 133
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/430a8bf20118c14e522e5bbbe069b89389c50296.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "7e4ce85865bc78a5894f5e89ef062382678525b66625a0047f9bc1ea0de3522f",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 9,
+                  "end": 9
+                },
+                {
+                  "start": 11,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/R6gesuiyosan.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "8c3c142d0d354b97032bdddadde7405f897e5aeaf36f8b0a1024f89c7446e31f",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 9,
+                  "end": 9
+                },
+                {
+                  "start": 11,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2023,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和5年度須賀川市当初予算（各会計予算書・予算説明書・水道事業会計予算書及び説明書・下水道事業会計予算書及び説明書）",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/zaisei/1006698/1014208.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2023/initial-5.pdf",
+            "sha256": "ec3e729f820744a568ab4a5d28cbec2c1c1960b4e054787484292b745f256078",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5gian.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/initial-2.pdf",
+            "sha256": "51609b34d0de73af2268f4da9fa68bd489daa8f67e5767ce55aa99b35806ea2b",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5setumei_i.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/initial-3.pdf",
+            "sha256": "895857e3e6397c930085e0cb4b9305b7d7df48a4d3e1fb3da578eb16b944044e",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5setumei_t.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/initial-4.pdf",
+            "sha256": "cdde380b898b4a027f7a1afc038f61dbe0a89444382a4ab481b89bd72762b34c",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/c312eae856adcbbbcd98466d13fcda09ccbe75f8.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/initial-1.pdf",
+            "sha256": "361f5b9ce202d5bef9fab1a115eea97d05f99fa5ce7eb6895e3cb710656c06e0",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/02e7935d8c69133b4966025b7ab493f1d71a1bc4.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:43:04.640Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5gian.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "ec3e729f820744a568ab4a5d28cbec2c1c1960b4e054787484292b745f256078",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 8
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 28,
+                  "end": 28
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 32,
+                  "end": 32
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 33,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 36,
+                  "end": 36
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 37,
+                  "end": 37
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 40,
+                  "end": 40
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 41
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5setumei_i.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "51609b34d0de73af2268f4da9fa68bd489daa8f67e5767ce55aa99b35806ea2b",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 54,
+                  "end": 213
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/8/r5setumei_t.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "895857e3e6397c930085e0cb4b9305b7d7df48a4d3e1fb3da578eb16b944044e",
+          "scope": [
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 4
+                },
+                {
+                  "start": 6,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "市営墓地事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                },
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                },
+                {
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
+                },
+                {
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "中宿財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 21,
+                  "end": 21
+                },
+                {
+                  "start": 24,
+                  "end": 25
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                },
+                {
+                  "start": 32,
+                  "end": 33
+                }
+              ]
+            },
+            {
+              "account": "小塩江財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 31
+                },
+                {
+                  "start": 34,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 40,
+                  "end": 40
+                },
+                {
+                  "start": 42,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "西袋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 41
+                },
+                {
+                  "start": 44,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 50
+                },
+                {
+                  "start": 52,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "長沼財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 51
+                },
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                },
+                {
+                  "start": 60,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                },
+                {
+                  "start": 66,
+                  "end": 79
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 90,
+                  "end": 90
+                },
+                {
+                  "start": 92,
+                  "end": 96
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 91,
+                  "end": 91
+                },
+                {
+                  "start": 97,
+                  "end": 108
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 118,
+                  "end": 118
+                },
+                {
+                  "start": 120,
+                  "end": 123
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 119,
+                  "end": 119
+                },
+                {
+                  "start": 124,
+                  "end": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/c312eae856adcbbbcd98466d13fcda09ccbe75f8.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "cdde380b898b4a027f7a1afc038f61dbe0a89444382a4ab481b89bd72762b34c",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 9,
+                  "end": 9
+                },
+                {
+                  "start": 11,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/02e7935d8c69133b4966025b7ab493f1d71a1bc4.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "361f5b9ce202d5bef9fab1a115eea97d05f99fa5ce7eb6895e3cb710656c06e0",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 9,
+                  "end": 9
+                },
+                {
+                  "start": 11,
+                  "end": 11
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和7年度須賀川市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書／令和7年度須賀川市水道事業会計決算書／令和7年度須賀川市下水道事業会計決算書",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/kansa/kansa/1/1002657.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2025/settlement-3.pdf",
+            "sha256": "de4bf6d32188d3c101f151645e5c35becbf2ab63ecd452cda4abab74d3d236b9",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/p.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/settlement-1.pdf",
+            "sha256": "7880e24cdaed638d36f30b55ef21b1949bf642d967d664ad43395caccd1174f0",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/957a84579c6cbf7c6efee63cfa36573c5798f5e5.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2025/settlement-2.pdf",
+            "sha256": "b051452f488fff602490e210c90e3c309cc2c5b776a3c7f84ec539f87f7b2ab8",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/bd8bcd8723105864c7df5a3525eb0ad84eb24da5.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:43:15.222Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/p.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "de4bf6d32188d3c101f151645e5c35becbf2ab63ecd452cda4abab74d3d236b9",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/957a84579c6cbf7c6efee63cfa36573c5798f5e5.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "7880e24cdaed638d36f30b55ef21b1949bf642d967d664ad43395caccd1174f0",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 45,
+                  "end": 48
+                },
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/bd8bcd8723105864c7df5a3525eb0ad84eb24da5.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "b051452f488fff602490e210c90e3c309cc2c5b776a3c7f84ec539f87f7b2ab8",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 38,
+                  "end": 40
+                },
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和6年度須賀川市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書／令和6年度須賀川市水道事業会計決算書／令和6年度須賀川市下水道事業会計決算書",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/kansa/kansa/1/1002657.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2024/settlement-1.pdf",
+            "sha256": "50866a83f51651519ce0cee299dc42ae08baac8605f2b6368fc068efed791260",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/6ippan.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/settlement-2.pdf",
+            "sha256": "d08acfb5559e6fb0e710503e30107f459ecaf2ecce29abcdc3835c35f253d1f5",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/757560f1cef7aaa9ff70125a3f950a9317ad2711.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2024/settlement-3.pdf",
+            "sha256": "e4590c199cc61ebcd01674eb1cc389fb02c97163bcb05e127daaebde5f8ba414",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/5e36039a0087fb32a3b0b3afbe42eaed10ffb828.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:43:25.250Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/6ippan.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "50866a83f51651519ce0cee299dc42ae08baac8605f2b6368fc068efed791260",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/757560f1cef7aaa9ff70125a3f950a9317ad2711.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "d08acfb5559e6fb0e710503e30107f459ecaf2ecce29abcdc3835c35f253d1f5",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 45,
+                  "end": 48
+                },
+                {
+                  "start": 55,
+                  "end": 56
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/5e36039a0087fb32a3b0b3afbe42eaed10ffb828.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "e4590c199cc61ebcd01674eb1cc389fb02c97163bcb05e127daaebde5f8ba414",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 41,
+                  "end": 43
+                },
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和5年度須賀川市一般会計・特別会計歳入歳出決算及び基金の運用状況に関する審査意見書／令和5年度須賀川市水道事業会計決算書／令和5年度須賀川市下水道事業会計決算書",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/kansa/kansa/1/1002657.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2023/settlement-3.pdf",
+            "sha256": "ce6a4bd76a7c20bafd25064255f8435660a6efe9c4ccb07dcf48519ddcef77be",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/5ippan.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/settlement-2.pdf",
+            "sha256": "3afb319019ee8ed85d9f17cfe9ba624000f562e5d9817e153afb27c47b1c4472",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/29f94c64433eae7fe45815a639f2d2deb7b84c0d.pdf"
+          },
+          {
+            "key": "fiscal/source-selection/072079/2023/settlement-1.pdf",
+            "sha256": "19947e90de5a2adb341bfff15855e7beb2864cabf04d1cb5891f23980124cb8a",
+            "final_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/7c78c82b8a7a8b6185302bc43c733aa80ea5b545.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T05:43:36.952Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/57/5ippan.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "ce6a4bd76a7c20bafd25064255f8435660a6efe9c4ccb07dcf48519ddcef77be",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/29f94c64433eae7fe45815a639f2d2deb7b84c0d.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "3afb319019ee8ed85d9f17cfe9ba624000f562e5d9817e153afb27c47b1c4472",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 49,
+                  "end": 52
+                },
+                {
+                  "start": 60,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.sukagawa-jyogesuidojigyo.jp/about/files/7c78c82b8a7a8b6185302bc43c733aa80ea5b545.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "19947e90de5a2adb341bfff15855e7beb2864cabf04d1cb5891f23980124cb8a",
+          "scope": [
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                },
+                {
+                  "start": 45,
+                  "end": 47
+                },
+                {
+                  "start": 62,
+                  "end": 62
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": [
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和6年度主要な施策の成果について",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/keikaku/gyosei_hyoka/1002625.html",
+      "inspected_at": "2026-12-24T04:16:49+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2024/evaluation-settlement.pdf",
+            "sha256": "b4c10a5152abd0e3ca594077c20003af48f2fe9a42a6050f79decd28eb65c371",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/r6shuyounasesaku.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:59:09.697Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/r6shuyounasesaku.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "b4c10a5152abd0e3ca594077c20003af48f2fe9a42a6050f79decd28eb65c371"
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072079",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和7年度主要な施策の成果について",
+      "landing_url": "https://www.city.sukagawa.fukushima.jp/shisei/gyoseiunei/keikaku/gyosei_hyoka/1002625.html",
+      "inspected_at": "2026-12-24T04:58:32+00:00",
+      "archive": {
+        "bucket": "fudoki-inputs",
+        "files": [
+          {
+            "key": "fiscal/source-selection/072079/2025/evaluation-settlement.pdf",
+            "sha256": "b0c719baf0fb5b7dc24c0908e089c6fe593c76bcf0b6f4ba2b6c9dbf2bf76b98",
+            "final_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/R7syuyousesaku.pdf"
+          }
+        ],
+        "archived_at": "2026-12-24T04:59:26.951Z"
+      },
+      "files": [
+        {
+          "download_url": "https://www.city.sukagawa.fukushima.jp/material/files/group/2/R7syuyousesaku.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "pages": null,
+          "sha256": "b0c719baf0fb5b7dc24c0908e089c6fe593c76bcf0b6f4ba2b6c9dbf2bf76b98"
+        }
+      ]
+    }
+  ]
 }
