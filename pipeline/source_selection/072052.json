@@ -2,6 +2,584 @@
   "jurisdiction": "072052",
   "name": "白河市",
   "official_url": "https://www.city.shirakawa.fukushima.jp/",
-  "selections": [],
-  "unresolved_candidates": []
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和6年3月市議会定例会の議案要旨・予算書本体のPDFは見つからなかった。令和8年の議案要旨は同じ様式で見つかっており、年次の様式はあるため、掲載が無いとは断定できない。市長提出議案の一覧頁はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和7年3月市議会定例会の議案要旨・予算書本体のPDFは見つからなかった。令和8年の議案要旨は同じ様式で見つかっており、年次の様式はあるため、掲載が無いとは断定できない。市長提出議案の一覧頁（令和7年 https://www.city.shirakawa.fukushima.jp/page/dir010669.html）はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（2026-12-24に白河市公式サイトの検索とGoogleのサイト内検索で確認。令和8年3月市議会定例会の議案要旨（議案第20〜27号）は見つかったが、款別金額は文章中の列挙のみで表になっておらず、取り込みの表にできない。予算書本体のPDFは見つからなかった。市長提出議案の一覧頁（令和8年 https://www.city.shirakawa.fukushima.jp/page/dir011526.html）はJavaScriptで描画されるため未確認で、ブラウザでの確認が残っている。確認でき次第、選定を差し替える。）",
+      "candidates": []
+    },
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和5年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
+      "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1730348674_doc_123_1.pdf",
+      "inspected_at": "2026-12-24T03:56:24+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1730348674_doc_123_1.pdf",
+          "sha256": "7a66f890871511aa69de31dbad042bcf472b23e8d288a83f944326845d1fe066",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和6年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
+      "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1759454604_doc_123_0.pdf",
+      "inspected_at": "2026-12-24T03:56:24+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1759454604_doc_123_0.pdf",
+          "sha256": "863b242ac3b2470fcf6a03c22863f4c84f534a0723e8904334ff520e5d563410",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 53,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 58
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 59
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    },
+    {
+      "target": {
+        "jurisdiction": "072052",
+        "fiscal_year": 2025,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和7年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
+      "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1790646426_doc_123_0.pdf",
+      "inspected_at": "2026-12-24T03:56:24+00:00",
+      "files": [
+        {
+          "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1790646426_doc_123_0.pdf",
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 54
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "小田川財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "大屋財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "樋ヶ沢財産区特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 60
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 61,
+                  "end": 61
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": []
 }
