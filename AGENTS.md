@@ -2,9 +2,9 @@
 
 **まちの営みを記録する。** 自治体が何を決め、どんな事業を進め、議会で何が話されているかを、事業の単位まで記録し、同じ記録を全国同じ形で配る。予算・決算も、事業も、議会の会議録も、その記録の一部。
 
-- **見せる**: 自治体ごとのページ（apps/web）。住民が「自分のまちで何が決まり、何が始まるか」を読める形にする
+- **見せる**: 自治体ごとのページ（[apps の repo](https://github.com/fudoki-hensansitu/apps) の web）。住民が「自分のまちで何が決まり、何が始まるか」を読める形にする
 - **配る**: 同じ記録を出典つきで、全国同じ形の REST・MCP・オープンデータとして配る（apps/api）。顧客の中心は AI エージェントで、AI がそのまま読んで使える形で配る。誰でも無料で使える
-- **お金の切り口**: 「私のお金はどこへ行った？」は、お金の切り口（apps/samples の spending と、1人あたりのレシートとその共有画像）だけで使う。本体のコピーはお金を主語にしない
+- **お金の切り口**: 「私のお金はどこへ行った？」は、お金の切り口（apps の repo の samples の spending と、1人あたりのレシートとその共有画像）だけで使う。本体のコピーはお金を主語にしない
 
 中心は予算・決算・事業評価（と、その土台の基本構想などの計画）と議会で、歳出は**事業単位（目とその下の事業階層）まで**集約した AI ready なデータにする。議会は、**まちの物事を誰が・何を気にして決めているか**として、会議録を会議と発言の単位で載せる。**選挙**（日程・候補者・公約・結果）はアプリで見せず、API で配る。全候補を届出順・同じ項目で持ち、選挙公報は出典つきで web と API だけで配る（印刷やメールで配らない）。
 
@@ -26,7 +26,7 @@ Core actions:
 用語を置き換えるときは複合語の単位で行う。法令用語・固有名詞・複合語の一部（「全国地方公共団体コード」「国民健康保険団体連合」「公共団体施行事業費」）は置き換えない。裸の語がそうした複合語の一部にも現れるときは、`_Avoid_` に裸の語ではなく置き換える複合語を書く。
 
 **風土記**:
-このプロジェクトの名称。記録と、それを配る側（apps/api の REST・MCP）を含めた全体を指し、配る側に別の名前を付けない。web のアプリ（apps/web）は記録の使い方の例の一つで、アプリごとに「風土記 地方議会」のように頭に風土記を付けて呼び分ける。画面・説明文・ドキュメントでは「風土記」と表記する。
+このプロジェクトの名称。記録と、それを配る側（apps/api の REST・MCP）を含めた全体を指し、配る側に別の名前を付けない。web のアプリ（apps の repo）は記録の使い方の例の一つで、アプリごとに「風土記 地方議会」のように頭に風土記を付けて呼び分ける。画面・説明文・ドキュメントでは「風土記」と表記する。
 リポジトリ名・パッケージ名・URL・コード上の識別子の `fudoki` は変更しない。
 _Avoid_: fudoki、fudoki（風土記）、fudoki API プラットフォーム、fudoki Platform（利用者向けの表記として）
 
@@ -199,14 +199,14 @@ bun install
 uv sync
 
 bun run typecheck:all                    # 型検査（root と全 package）
-bun run lint                             # web の oxlint と repo の決まり（pipeline/verify/）
+bun run lint                             # api の層の境界と repo の決まり（pipeline/verify/）
 bun run test                             # 各 package の unit テスト。pipeline は Python テストと選定・管理 JSON の検査も
-bun run build:web                        # build（api・docs も build:api・build:docs）
-bun run dev:api                          # API をローカルで起動（web は dev:web）
+bun run build:api                        # build（docs は build:docs）
+bun run dev:api                          # API をローカルで起動
 bun run inspect:mcp                      # MCP Inspector を本番の MCP（api.fudoki.dev/mcp）向けに起動
 ```
 
-CI は apps・packages の `verify-apps`（Python を使わない）と、pipeline の `verify-pipeline` に分け、どちらも型検査・lint・test だけを回す。build は deploy に任せる。lint の rule は apps/web の oxlint（DESIGN.md から外れた色・余白・文字の大きさ・太さ・角丸・緑の地・感嘆符を見つける JS plugin だけを有効にしている）と、repo の決まりの検査（`pipeline/verify/`）だけを持つ。
+CI は apps・packages の `verify-apps`（Python を使わない）と、pipeline の `verify-pipeline` に分け、どちらも型検査・lint・test だけを回す。build は deploy に任せる。lint の rule は apps/api の層の境界（oxlint の JS plugin）と、repo の決まりの検査（`pipeline/verify/`）だけを持つ。
 
 コードにコメント・docstring を書かない。理由は PR 本文と commit message に書く。TypeScript は `bun run --cwd pipeline lint:comments`（oxlint、`--fix` で消せる）、Python は `uv run python pipeline/verify/comments.py`（`--fix` で消せる）が止める。残せるのは shebang、`oxlint-disable` の指示、CLI の `--help` に使う module の docstring だけ。
 
@@ -218,14 +218,14 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 
 手元で使う secret は root の `fnox.toml` に age で暗号化して commit する（[fnox](https://fnox.jdx.dev/)、mise で入る）。鍵は fudoki 専用で、各自の秘密鍵は OS の keychain（service `fnox-fudoki`、account `age-key`）に置く。鍵の作り方・メンバーや cloud agent の追加と削除・値の登録と rotate は home repo（`fudoki-hensansitu/home`）の `secrets` skill に従う。
 
-- 中身は `TYPESAFE_API_KEY`（パイプラインの Jev の聞き直し。fudoki 用に発行した key）と `ESTAT_APP_ID`（e-Stat API の appId。agent が統計表を API で引くときに使う）、`CF_ACCESS_CLIENT_ID`・`CF_ACCESS_CLIENT_SECRET`（agent が PR の preview を開く Access の service token。`apps/web/access/previews.json`）。前の2つは今は yuito のアカウントのもので、`TYPESAFE_API_KEY` はメンバーが使うと yuito の課金になる
+- 中身は `TYPESAFE_API_KEY`（パイプラインの Jev の聞き直し。fudoki 用に発行した key）と `ESTAT_APP_ID`（e-Stat API の appId。agent が統計表を API で引くときに使う）、`CF_ACCESS_CLIENT_ID`・`CF_ACCESS_CLIENT_SECRET`（agent が PR の preview を開く Access の service token。使うのは apps の repo で、そちらに fnox を置くまでここに持つ）。前の2つは今は yuito のアカウントのもので、`TYPESAFE_API_KEY` はメンバーが使うと yuito の課金になる
 - 使うときは `fnox exec --if-missing error -- <command>` で、その command にだけ env を渡す（例: `fnox exec --if-missing error -- bun run --cwd pipeline ingestion:convert ...`）。値を画面や log に出さない
 - `CLOUDFLARE_ACCOUNT_ID` は secret ではないので `mise.toml` の `[env]` に平文で置く。CI・deploy の secret は GitHub secret、本番の Worker の secret は Cloudflare に置き、`fnox.toml` には入れない。CI からは fnox を使わない
 
 ## 技術スタック
 
 - **パイプライン**（取得・OCR・dbt 変換・検証・保存・一時検証の規則）→ `pipeline/AGENTS.md`
-- **公開面**（web・api・docs、web はホーム・自治体の頁・AI との会話）→ `apps/AGENTS.md`
+- **公開面**（api・docs。web と samples は apps の repo）→ `apps/AGENTS.md`
 - **言語・依存**: TypeScript は Bun workspaces（共有版は `catalog:` で集約）、Python は uv workspace。exact ピン留め・cooldown 7日
 - **保存の大原則**: Git はコード・宣言・判断・入力一覧、非公開 R2 は出典・取り込み表。`.cache/`・`.build/` は再生成可能なローカル作業領域
 - **ID は中身から導出する**: 公開 API の permalink になる ID は、自治体コード・会議日・セル全文などの中身から作り、出現順の連番にしない（連番はパーサの修正をまたぐと 6.6% しか残らなかった）。衝突したときだけ連番を足す
@@ -240,4 +240,5 @@ unit テストは、金額の正しさ・公開 API の安全性（認証・入�
 - 作業の範囲・順序・判断の方針 → `.agents/skills/<topic>/`。SKILL.md と reference には作業の方針と、コードや宣言から読めない事実と対処だけを書き、tips・コマンド・コードや宣言にあることは書かない
 - データ源を調べるとき → `.agents/skills/pipeline/references/source-selection.md`
 - マーケティングの計画・marketingskills が読む product-marketing、repo をまたいで使うアカウント（X・メールなど）→ home repo（`fudoki-hensansitu/home`、private）
-- 外部から取り込んだ skill → `.agents/skills/shadcn/`（`shadcn/ui` から）。skillctrl で取得し、取得元と hash は `skills-lock.json`・`.agents/skillctrl/lock.json` にある。他の `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す
+- 画面のデザイン規範（DESIGN.md）・自治体の頁の作り → apps の repo
+- `.agents/skills/` は repo で書いたもの。Claude Code へは `.claude/skills/` の相対 symlink で渡す

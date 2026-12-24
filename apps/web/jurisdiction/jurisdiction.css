@@ -1,5 +1,0 @@
-.j-static { max-width: 760px; margin: 0 auto; padding: 24px; }
-.j-static table { width: 100%; border-collapse: collapse; }
-.j-static th, .j-static td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
-.j-static td { text-align: right; font-variant-numeric: tabular-nums; }
-.j-crumb { font-size: 12px; color: var(--muted-foreground); }

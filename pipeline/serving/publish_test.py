@@ -105,7 +105,7 @@ class ClassifyTest(unittest.TestCase):
 
     def test_outside_inputs_and_ignored_do_nothing(self):
         self.assertEqual(scope(
-            'apps/web/src/page.tsx',
+            'apps/docs/theme.css',
             'README.md',
             '.github/workflows/ci.yml',
             'pipeline/AGENTS.md',
