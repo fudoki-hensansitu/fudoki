@@ -22,6 +22,9 @@
           "layout": {
             "pattern": "ruled",
             "options": {
+              "text_layer": {
+                "form_clips": true
+              },
               "columns": {
                 "2023年度予算額(構成比)": {
                   "kind": "amount",
