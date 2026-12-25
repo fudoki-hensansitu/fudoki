@@ -720,6 +720,16 @@
                   "end": 17
                 }
               ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
             }
           ]
         }
@@ -880,6 +890,16 @@
                   "end": 18
                 }
               ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 19
+                }
+              ]
             }
           ]
         }
@@ -1033,6 +1053,16 @@
                 {
                   "start": 19,
                   "end": 19
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 20
                 }
               ]
             }
