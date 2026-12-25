@@ -158,11 +158,12 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
 
 
     def test_an_amount_beside_the_calculation_belongs_to_the_name_above(self):
-        words = [glyph('1', 60.0, 100.0), glyph('職員報酬', 72.0, 100.0), glyph('223,200円×2人', 76.0, 112.0, 6.0),
-                 glyph('5,357', 260.0, 112.0, 4.0)]
-        held = group(words)
-        found = items(held, '説明', limit=290.0, priced=PricedRows([(True, 60.0 - held.x0, True)] * 10, 176.0))
-        self.assertEqual([(item.name, len(item.amounts)) for item in found], [('職員報酬', 1), ('223,200円×2人', 0)])
+        for name in ('職員報酬', '職員報酬(短時間'):
+            words = [glyph('1', 60.0, 100.0), glyph(name, 72.0, 100.0), glyph('223,200円×2人', 76.0, 112.0, 6.0),
+                     glyph('5,357', 260.0, 112.0, 4.0)]
+            held = group(words)
+            found = items(held, '説明', limit=290.0, priced=PricedRows([(True, 60.0 - held.x0, True)] * 10, 176.0))
+            self.assertEqual([(item.name, len(item.amounts)) for item in found], [(name, 1), ('223,200円×2人', 0)])
 
 
 class SubjectNameTest(unittest.TestCase):

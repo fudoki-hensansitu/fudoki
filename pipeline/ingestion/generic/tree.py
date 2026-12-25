@@ -1032,8 +1032,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 previous.kinds.append((label, run, f'{header}／{label_text}'))
             previous.lines.append(label)
             continue
-        if (priced is not None and previous is not None and previous.code is not None and code is None and money
-                and CALCULATION.match(label_text) and priced.follows(previous, label) and priced.expects_amount(previous)):
+        reassigned = (priced is not None and previous is not None and previous.code is not None and code is None
+                      and bool(money) and CALCULATION.match(label_text) is not None and priced.follows(previous, label)
+                      and priced.expects_amount(previous))
+        if previous is not None and reassigned:
             previous.amounts.extend((header, run) for run in money)
             money = []
         shown = normalize(text(label)) if label else ''
@@ -1086,7 +1088,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous)))
-        if wrapped and opened_department is None and not bracketed_subject:
+        if wrapped and not reassigned and opened_department is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
