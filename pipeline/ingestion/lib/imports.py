@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import re
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
@@ -110,7 +111,7 @@ def packages(files: Iterable[Path]) -> list[str]:
     from importlib.metadata import packages_distributions, version
 
     distributions = packages_distributions()
-    names = {name for path in files if path.suffix == '.py' for reference in references(path)
+    names = {re.sub(r'[-_.]+', '-', name).lower() for path in files if path.suffix == '.py' for reference in references(path)
              if not isinstance(reference, str) for name in distributions.get(reference[0].split('.')[0], [])}
     return sorted(f'{name} {version(name)}' for name in names)
 

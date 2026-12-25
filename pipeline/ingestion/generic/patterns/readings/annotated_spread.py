@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 from ingestion.fiscal.manifest import sha_file
-from ingestion.generic import mixed
-from ingestion.generic.convert import (Table, canonical_headings, excluded_regions, fine_sections, observation_cache,
+from ingestion.generic import mixed, observations
+from ingestion.generic.convert import (Table, canonical_headings, excluded_regions, fine_sections,
                                        scope_pages, split_notes, write_files)
 from ingestion.generic.layout import normalize
 from ingestion.generic.observe import Page, observe
@@ -81,7 +81,7 @@ class Reader(Reading):
         layout = effective_settings(source, options, text_pdf=True)
         header = layout.get('header')
         pdf = Path(source['path'])
-        printed = observe(pdf, pages, observation_cache(source, pages), (layout.get('text_layer') or {}).get('character_map'))
+        printed = observe(pdf, pages, observations.words(source, pages), (layout.get('text_layer') or {}).get('character_map'))
         cleaned = [without_units(page, self.units) for page in printed]
         printed = [page for page, _ in cleaned]
         dropped = sum(count for _, count in cleaned)

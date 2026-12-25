@@ -2,7 +2,7 @@ import re
 
 import numpy as np
 
-from ingestion.lib import pdf_rules
+from ingestion.lib import page_image, pdf_rules
 
 SCOPE = 'document'
 OPTIONS = {'const': True}
@@ -29,7 +29,7 @@ def marked(words: list, pdf, number: int, cuts: list[float]) -> list:
             out.append(word)
             continue
         if image is None:
-            image = pdf_rules.render(pdf, number) < pdf_rules.DARK
+            image = page_image.render(pdf, number) < pdf_rules.DARK
         start = left + 1
         x0, x1 = round(start * scale), round((word.x0 + height) * scale)
         y0, y1 = round((word.y0 + .1 * height) * scale), round((word.y1 - .1 * height) * scale)

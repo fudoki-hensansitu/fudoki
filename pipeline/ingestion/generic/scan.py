@@ -5,16 +5,16 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-from functools import cache
+from functools import cache, lru_cache
 import re
 
-from ingestion.generic import layout
+from ingestion.generic import layout, scan_rules
 from ingestion.generic.layout import SIGNS, _frames, _header_bottom, normalize
 from dataclasses import replace
 from ingestion.generic.observe import Page, Rule, Word
 from ingestion.generic.patterns import building, document_quirk, quirk
 from ingestion.generic.workflow import read_layout
-from ingestion.lib import pdf_rules
+from ingestion.lib import page_image, pdf_rules
 from ingestion.lib.ocr_ink import superseded
 from ingestion.lib.ocr_names import (AmountDictionary, AmountRule, correct_amount, correct_name, correct_variant_chars,
                                      load_name_dictionary, load_variant_chars)
@@ -55,6 +55,7 @@ def _layout(observed: list[Page], columns: dict | None, *, spread: dict | None =
     return found
 
 
+@lru_cache(maxsize=2 ** 16)
 def _text(raw: str) -> str:
     text = MINUS.sub('△', raw.strip().replace('，', ','))
     numeric = re.sub(r'\s+', '', text).replace('、', ',')
@@ -230,66 +231,6 @@ def _cell_words(pieces: list[Word], cuts: list[float], reach: float = 0) -> list
     return [Word(shown(i, w), w.x0, w.y0, w.x1, w.y1) for i, w in enumerate(words) if w.text.strip()]
 
 
-def short_rows(pdf: Path, detected: pdf_rules.PageRules, dark: int = pdf_rules.DARK,
-               staircase: bool = False, row_columns: bool = False) -> pdf_rules.PageRules:
-    from dataclasses import replace
-    import numpy as np
-    if len(detected.vertical) < 2:
-        return detected
-    image = pdf_rules.render(pdf, detected.page)
-    scale = pdf_rules.DPI / 72
-    vertical = sorted(detected.vertical, key=lambda r: r.position)
-    skewed = document_quirk('skewed_cell_rows')
-    runs = []
-    for left, right in (skewed.module.pairs(vertical) if skewed is not None else zip(vertical, vertical[1:])):
-        top, bottom = max(left.start, right.start), min(left.end, right.end)
-        x0, x1 = round(left.position * scale), round(right.position * scale)
-        if top >= bottom or x1 <= x0:
-            continue
-        y0, y1 = max(0, round(top * scale)), min(image.shape[0], round(bottom * scale))
-        cell = image[y0:y1, x0:x1 + 1] < dark
-        joined = skewed.module.joined(cell) if skewed is not None else np.all(cell, axis=1)
-        runs.extend((y0 + int(y), x0, x1 + 1) for y in np.flatnonzero(joined))
-    found = pdf_rules._merge(runs, 1 / scale)
-    extra = [r for r in found if not any(abs(old.position - r.position) <= 1
-             and old.start <= r.start + 1 and r.end <= old.end + 1 for old in detected.horizontal)]
-    horizontal = sorted([*detected.horizontal, *extra], key=lambda r: (r.position, r.start))
-    columns = []
-    gapped = document_quirk('gapped_column_rules')
-    for x in sorted({round(r.position, 1) for r in vertical}) if staircase else ():
-        across = [r for r in horizontal if r.start - 1 <= x <= r.end + 1]
-        for upper, lower in zip(across, across[1:]):
-            top, bottom = upper.position, lower.position
-            if bottom - top < 2:
-                continue
-            if any(abs(r.position - x) <= 1 and r.start <= top + 1 and bottom - 1 <= r.end for r in vertical):
-                continue
-            px, y0, y1 = round(x * scale), round(top * scale) + 1, round(bottom * scale)
-            strip = image[y0:y1, max(0, px - 1):px + 2] < dark
-            if y1 > y0 and (np.any(np.all(strip, axis=0)) or (gapped is not None and gapped.module.inked(strip))):
-                columns.append(pdf_rules.Rule(x, top, bottom, vertical[0].thickness))
-    for upper in horizontal if row_columns else ():
-        lower = next((r for r in horizontal if r.position > upper.position + 1
-                      and min(upper.end, r.end) - max(upper.start, r.start) > 2), None)
-        if lower is None:
-            continue
-        left, right = max(upper.start, lower.start), min(upper.end, lower.end)
-        y0, y1 = round(upper.position * scale) + 1, round(lower.position * scale)
-        if lower.position - upper.position < 2 or right - left < 2 or y1 <= y0:
-            continue
-        x0 = round(left * scale)
-        inked = np.all(image[y0:y1, x0:round(right * scale) + 1] < dark, axis=0)
-        edges = np.flatnonzero(np.diff(np.concatenate(([0], inked.astype(int), [0]))))
-        for start, end in zip(edges[::2], edges[1::2]):
-            x = float(x0 + (start + end - 1) / 2) / scale
-            if end - start > 4 or any(abs(r.position - x) <= 1 and r.start <= upper.position + 1
-                                      and lower.position - 1 <= r.end for r in [*vertical, *columns]):
-                continue
-            columns.append(pdf_rules.Rule(round(x, 1), upper.position, lower.position, vertical[0].thickness))
-    return replace(detected, horizontal=tuple(horizontal),
-                   vertical=tuple(sorted([*detected.vertical, *columns], key=lambda r: (r.position, r.start))))
-
-
 LEADING_MARK = re.compile(r'[◎○〇●•・]')
 
 
@@ -431,16 +372,15 @@ def line_cuts(detected: pdf_rules.PageRules, box: list[float] | None) -> list[fl
 
 
 def drop_covered_digits(words: list[Word]) -> list[Word]:
-    amounts = [w for w in words if AMOUNT.fullmatch(_text(w.text))]
+    amounts = [(w, text) for w in words if AMOUNT.fullmatch(text := _text(w.text))]
     def covered(word: Word) -> bool:
         text = _text(word.text)
         if not re.fullmatch(r'[0-9]{1,2}', text):
             return False
-        return any(other is not word and len(_text(other.text)) > len(text)
-                   and (_text(other.text).endswith(text) or _text(other.text).startswith(text))
-                   and other.x0 - 1 <= word.x0 and word.x1 <= other.x1 + 1
+        return any(other.x0 - 1 <= word.x0 and word.x1 <= other.x1 + 1 and other is not word
                    and min(word.y1, other.y1) - max(word.y0, other.y0) >= .6 * (word.y1 - word.y0)
-                   for other in amounts)
+                   and len(printed) > len(text) and (printed.endswith(text) or printed.startswith(text))
+                   for other, printed in amounts)
     return [w for w in words if not covered(w)]
 
 
@@ -582,7 +522,8 @@ def pages(observation: dict, pdf: Path, corrections: AmountDictionary | None = N
           header_readings: list[dict] | None = None, rule_dark: int = pdf_rules.DARK, rule_hook=None,
           keep_marks: bool = False, row_gaps: bool = False, short_columns: bool = False,
           skewed: bool = False, row_columns: bool = False, skewed_columns: bool = False,
-          spread_rows: bool = False, line_pieces: bool = False, dark_pages: dict | None = None) -> list[Page]:
+          spread_rows: bool = False, line_pieces: bool = False, dark_pages: dict | None = None,
+          sha: str | None = None) -> list[Page]:
     every = bool((header or {}).get('agree_all_frames'))
     on_bottom = bool((header or {}).get('agree_on_bottom'))
 
@@ -591,19 +532,13 @@ def pages(observation: dict, pdf: Path, corrections: AmountDictionary | None = N
             return read_headers(found, header_readings)
         return agreed_headers(read_headers(found, header_readings), every, on_bottom)
 
+    darks = {p['page_number']: int((dark_pages or {}).get(str(p['page_number']), rule_dark)) for p in observation['pages']}
+    how = scan_rules.Reading(skewed, skewed_columns, spread_rows, bool((header or {}).get('staircase')) or short_columns, row_columns)
+    read = scan_rules.read_all(pdf, sha, darks, how) if sha and not rules else {}
+
     @cache
     def detected(number):
-        dark = int((dark_pages or {}).get(str(number), rule_dark))
-        found = (rules or {}).get(number) or (
-            vector.module.detected(pdf, number) if (vector := document_quirk('vector_rules')) is not None
-            else pdf_rules.detect(pdf, number, dark=dark, skewed=skewed,
-                                  skewed_columns=skewed_columns, spread_rows=spread_rows))
-        if (edges := document_quirk('page_edge_rules')) is not None:
-            found = edges.module.dropped(found, *([edges.value] if edges.value is not True else []))
-        if (dotted := document_quirk('dotted_column_rules')) is not None:
-            found = dotted.module.added(pdf, found, dark)
-        found = short_rows(pdf, found, dark,
-                           bool((header or {}).get('staircase')) or short_columns, row_columns)
+        found = read.get(number) or scan_rules.read(pdf, number, darks[number], how, (rules or {}).get(number))
         return rule_hook(found) if rule_hook else found
 
     code_rules, shrunk = [], []
@@ -974,7 +909,7 @@ def recover_codes(observed: list[Page], pdf: Path, columns: dict | None = None,
             del images[holes[index - 1]['page']], image
         number = hole['page']
         if number not in images:
-            images[number] = pdf_rules.render(pdf, number)
+            images[number] = page_image.render(pdf, number)
         image = images[number]
         page_ = next(p for p in observed if p.number == number)
         scale = page_.width / image.shape[1]
@@ -1102,7 +1037,7 @@ def read_pages(source: dict, options: dict, settings: dict | None, selected: lis
                     skewed_columns=bool(((settings or {}).get('rules') or {}).get('skewed_columns')),
                     spread_rows=bool(((settings or {}).get('rules') or {}).get('spread_rows')),
                     line_pieces=bool(((settings or {}).get('rules') or {}).get('line_pieces')),
-                    dark_pages=((settings or {}).get('rules') or {}).get('dark_pages'))
+                    dark_pages=((settings or {}).get('rules') or {}).get('dark_pages'), sha=source.get('sha256'))
     if (specks := document_quirk('specks')) is not None:
         printed = specks.module.drop(printed)
     printed = add_code_readings(printed, options.get('code_readings'))
@@ -1156,6 +1091,8 @@ def _build_table(source: dict, options: dict, *, stop: bool = True, rules: dict 
     header = (settings or {}).get('header')
     by_node = [r for r in options.get('name_corrections', ()) if 'observation_id' not in r]
     printed, observation, variants = read_pages(source, options, settings, selected, rules)
+    if rules is None:
+        source['read_pages'] = [replace(page_, words=list(page_.words)) for page_ in printed]
     printed = drop_bands(printed, options.get('dropped_bands'))
     printed = join_ordinals(printed)
     printed, other_sections, sectioned = direction_sections(printed, source.get('direction'))
