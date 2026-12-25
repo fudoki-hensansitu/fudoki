@@ -1,0 +1,192 @@
+"""一度だけ使う。R2 の物を種類に分け（inventory）、使っている物を新しい名前へ写す（copy）。"""
+from __future__ import annotations
+
+import collections
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import sys
+import tarfile
+
+from ingestion.fiscal import manifest, tables
+from ingestion.paths import PIPELINE
+from ingestion.project import readings, run
+from zz_r2 import s3
+from zz_r2.references import every_reference
+
+OUT = PIPELINE / '.build/zz-r2'
+CUTOFF = '2026-12-18'
+PRESS = re.compile(r'^fiscal/source-selection/\d{6}/\d{4}/(press-initial|project-list-initial)(-\d+)?\.pdf$')
+ORIGIN = re.compile(r'^fiscal/source-selection/')
+OCR = re.compile(r'^fiscal/ingestion/.+/ocr/[^/]+\.(json\.gz|run\.json)$|^project/ocr/')
+sha = lambda data: hashlib.sha256(data).hexdigest()
+
+
+def ledger() -> dict[str, tuple[str, str]]:
+    found = {}
+    for path in sorted((PIPELINE / 'source_selection').glob('[0-9]*.json')):
+        data = json.loads(path.read_text())
+        for selection in [*data['selections'], *data.get('evaluation_selections', [])]:
+            if selection['status'] == 'selected' and selection['archive']:
+                for file, saved in zip(selection['files'], selection['archive']['files'], strict=True):
+                    found[saved['key']] = file['sha256'], file['format']
+    return found
+
+
+def observations() -> dict[str, str]:
+    found = {}
+    for path in manifest.paths():
+        document = json.loads(path.read_text())
+        for _, item in manifest.ocr_inputs(document):
+            if 'sha256' in item:
+                found[manifest.ocr_key(document, item['id'])] = item['sha256']
+    for entry in run.origins()['sheets']:
+        for source, pin in entry.get('ocr', {}).get('observations', {}).items():
+            found[f'project/ocr/{source}.json.gz'] = pin['sha256']
+    return found
+
+
+def classify(objects: list[dict], used: dict) -> dict[str, list[dict]]:
+    origins, ocr = ledger(), observations()
+    groups = collections.defaultdict(list)
+    held = {item['etag'] for item in objects if not item['key'].startswith('inputs/')}
+    for item in objects:
+        key = item['key']
+        referenced = key in used['keys'] or any(part in used['shas'] for part in re.findall(r'[0-9a-f]{64}', key))
+        if key.startswith(('origins/', 'ocr/', 'derived/')):
+            kind = 'new'
+        elif key in origins:
+            kind = 'origin'
+        elif key in ocr or key.removesuffix('.run.json') + '.json.gz' in ocr:
+            kind = 'ocr'
+        elif key.startswith((tables.PREFIX, readings.PREFIX)):
+            kind = 'derived'
+        elif referenced or item['modified'][:10] >= CUTOFF:
+            kind = 'kept'
+        elif PRESS.match(key):
+            kind = 'unused-press'
+        elif key.startswith('inputs/'):
+            kind = 'inputs-copy' if item['etag'] in held else 'unused-inputs'
+        elif ORIGIN.match(key):
+            kind = 'origin-copy' if sum(other['etag'] == item['etag'] for other in objects) > 1 else 'unused-origin'
+        elif OCR.match(key):
+            kind = 'unused-ocr'
+        elif key.startswith('population/'):
+            kind = 'unused-population'
+        else:
+            kind = 'unknown'
+        groups[kind].append(item)
+    missing = [key for key in [*origins, *ocr] if key not in {item['key'] for item in objects}]
+    print('宣言にあって R2 に無い:', len(missing), missing[:5])
+    return groups
+
+
+def inventory() -> None:
+    used = every_reference()
+    print({name: len(value) if isinstance(value, set) else value for name, value in used.items()})
+    objects = s3.listing()
+    groups = classify(objects, used)
+    for kind, items in sorted(groups.items()):
+        print(f'{kind}: {len(items)}個 {sum(i["size"] for i in items) / 1e6:.1f}MB 例 {items[0]["key"]} 最後 {max(i["modified"] for i in items)}')
+    assert sum(map(len, groups.values())) == len(objects)
+    unused = [{'kind': kind, **item} for kind, items in sorted(groups.items()) if kind.startswith('unused') for item in items]
+
+    def hashed(item: dict) -> dict:
+        body = s3.request('GET', item['key'])[0]
+        content = sha(body)
+        plain = sha(gzip.decompress(body)) if item['key'].endswith('.json.gz') else None
+        return {**item, 'sha256': content, 'referenced': content in used['shas'] or plain in used['shas'],
+                'md5_ok': hashlib.md5(body).hexdigest() == item['etag'], 'head': body[:8].decode('latin1')}
+
+    with ThreadPoolExecutor(24) as pool:
+        unused = list(pool.map(hashed, unused))
+    again = [item for item in unused if item['referenced']]
+    print('中身の sha256 が宣言のどこかにある（消さない）:', len(again), [i['key'] for i in again[:30]])
+    print('MD5 が合わない:', sum(not item['md5_ok'] for item in unused))
+    unused = [item for item in unused if not item['referenced']]
+    totals = collections.Counter(), collections.Counter()
+    for item in unused:
+        totals[0][item['kind']] += 1
+        totals[1][item['kind']] += item['size']
+    print('消す候補', dict(totals[0]), {k: round(v / 1e6, 1) for k, v in totals[1].items()}, len(unused), sum(i['size'] for i in unused))
+    text = '\n'.join(json.dumps({k: i[k] for k in ('kind', 'key', 'sha256', 'etag', 'size', 'modified')}, ensure_ascii=False) for i in unused) + '\n'
+    (OUT / 'unused.jsonl').write_text(text)
+    print('unused.jsonl sha256', sha(text.encode()))
+    (OUT / 'objects.jsonl').write_text('\n'.join(json.dumps({'kind': kind, **i}) for kind, items in groups.items() for i in items) + '\n')
+
+
+def copy() -> None:
+    objects = {item['key']: item for item in s3.listing()}
+    present = {key for key in objects if key.startswith(('origins/', 'ocr/', 'derived/'))}
+    jobs: dict[str, tuple[str, str]] = {}
+    for key, (content, extension) in ledger().items():
+        jobs.setdefault(f'origins/{content}.{extension}', (key, content))
+    records = {}
+    for key, content in observations().items():
+        jobs.setdefault(f'ocr/{content}.json.gz', (key, content))
+        run_key = key.removesuffix('.json.gz') + '.run.json'
+        if run_key in objects:
+            records.setdefault(f'ocr/{content}.run.json', run_key)
+
+    def verified(target: str, source: str, content: str) -> str | None:
+        if target in present:
+            return None
+        try:
+            body, headers = s3.request('GET', source)
+            if sha(gzip.decompress(body) if target.startswith('ocr/') else body) != content:
+                return f'中身が宣言と違う: {source}'
+            s3.request('PUT', target, body=body, headers={'Content-Type': headers.get('Content-Type', 'application/octet-stream')})
+        except Exception as error:
+            return f'{source}: {type(error).__name__}: {error}'
+        return None
+
+    def plain(target: str, source: str) -> str | None:
+        if target in present:
+            return None
+        s3.request('PUT', target, body=s3.request('GET', source)[0], headers={'Content-Type': 'application/json'})
+        return None
+
+    def derived(source: str, index: str, files) -> str | None:
+        if index in present or source not in objects:
+            return None if index in present else f'元が無い: {source}'
+        body = s3.request('GET', source)[0]
+        contents = {}
+        for name, data in files(body).items():
+            contents[name] = sha(data)
+            if f'derived/objects/{contents[name]}' not in present:
+                s3.request('PUT', f'derived/objects/{contents[name]}', body=data)
+        s3.request('PUT', index, body=json.dumps(contents, sort_keys=True).encode(), headers={'Content-Type': 'application/json'})
+        return None
+
+    def members(body: bytes) -> dict[str, bytes]:
+        with tarfile.open(fileobj=io.BytesIO(body)) as tar:
+            return {member.name: tar.extractfile(member).read() for member in tar.getmembers()}
+
+    found = tables.names(manifest.paths())
+    sets = {f'{tables.PREFIX}{name}.tar': f'derived/index/tables/{name}.json' for name in found.values() if name}
+    sheets = {(key := readings.key(jurisdiction, declared)): f'derived/index/{key.removeprefix("fiscal/").removesuffix(".tar")}.json'
+              for jurisdiction, declared in readings.by_jurisdiction(run.sheet_sources(run.origins()['sheets'])).items()}
+    with ThreadPoolExecutor(24) as pool:
+        results = {
+            '原本・OCR': list(pool.map(lambda job: verified(job[0], *job[1]), jobs.items())),
+            'OCR の記録': list(pool.map(lambda job: plain(*job), records.items())),
+            '表': list(pool.map(lambda job: derived(*job, lambda body: {'tables.tar': body}), sets.items())),
+            '評価の読み取り': list(pool.map(lambda job: derived(*job, members), sheets.items())),
+        }
+    for name, reasons in results.items():
+        failed = [reason for reason in reasons if reason]
+        print(f'{name}: {len(reasons)}件、写せない {len(failed)}件', *failed[:20], sep='\n  ')
+    after = [item for item in s3.listing() if item['key'].startswith(('origins/', 'ocr/', 'derived/'))]
+    print('新しい名前', len(after), sum(i['size'] for i in after))
+    for prefix in ('origins/', 'ocr/', 'derived/objects/', 'derived/index/'):
+        group = [i for i in after if i['key'].startswith(prefix)]
+        print(prefix, len(group), sum(i['size'] for i in group), '中身の種類', len({i['etag'] for i in group}))
+
+
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    {'inventory': inventory, 'copy': copy}[sys.argv[1]]()
