@@ -245,3 +245,28 @@ seeds:
           - accepted_values:
               arguments:
                 values: ['local_tax', 'general_grant', 'specific_grant', 'borrowing', 'other']
+
+  - name: fiscal_account_imbalance
+    meta:
+      role: source-declaration
+    description: |
+      当初予算で歳入と歳出の合計が合わない会計の宣言。予算は歳入と歳出が同じ額になるので、合わない会計は
+      tests/fiscal_account_balance.sql が止める。出典がそう印字する会計（cause が source）と、取り込みが欠けていて
+      直すまでの会計（cause が gap）だけをここに置き、歳入・歳出の額まで書く。額が変わったら宣言を見直す。
+    config:
+      column_types:
+        jurisdiction_code: varchar
+        fiscal_year: integer
+        account_name: varchar
+        revenue_yen: bigint
+        expenditure_yen: bigint
+        cause: varchar
+        basis: varchar
+    columns:
+      - name: cause
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['source', 'gap']
+      - name: basis
+        data_tests: [not_null]

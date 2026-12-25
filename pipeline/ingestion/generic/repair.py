@@ -216,6 +216,11 @@ def _without_hidden(words: list[Word], glyphs) -> list[Word]:
     return kept
 
 
+def restores_glyphs() -> bool:
+    traced = document_quirk('traced_glyphs')
+    return traced is not None and isinstance(traced.value, dict)
+
+
 FULLY_SHOWN: set[tuple] = set()
 
 
@@ -232,12 +237,13 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
         reading = (str(pdf_path), file.st_mtime_ns, file.st_size, repairs, form_clips, tuple(sorted((character_map or {}).items())))
         for page in pages:
             traced = document_quirk('traced_glyphs')
+            restored = restores_glyphs()
             shifted = document_quirk('shifted_hidden_copies')
             remembered = traced is None and shifted is None and 'line_clips' not in repairs
             if remembered and (*reading, page.number) in FULLY_SHOWN:
                 continue
             if traced is not None:
-                glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map)
+                glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map, traced.value)
             else:
                 glyphs, paths = cached.get(page.number) or read(page.number)
             if remembered and all(visible for _, _, visible in glyphs):
@@ -252,7 +258,7 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
                 visible is load_pattern("repairs", "line_clips").SHOWN for _, _, visible in glyphs)
             if flat_shown:
                 glyphs = load_pattern("repairs", "line_clips").moved(glyphs, offset)
-            if all(visible for _, _, visible in glyphs) and not flat_shown:
+            if all(visible for _, _, visible in glyphs) and not flat_shown and not restored:
                 continue
             drawn = [rule for rule in page.rules if shifted is not None or _drawn(rule, paths)]
             if 'line_clips' in repairs:
@@ -261,8 +267,8 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
             page.rules = drawn
             hidden = sum(1 for _, _, visible in glyphs if not visible)
             report.hidden_glyphs += hidden
-            if hidden >= REBUILD_SHARE * len(glyphs) or flat_shown:
-                joins = (shifted.module.joins if shifted else
+            if hidden >= REBUILD_SHARE * len(glyphs) or flat_shown or restored:
+                joins = (shifted.module.joins if shifted else traced.module.joins if restored else
                          load_pattern("repairs", "spaced_codes").joins if 'spaced_codes' in repairs else None)
                 page.words = words_from_glyphs([(box, char) for box, char, visible in glyphs if visible], report, page.rules,
                                                'overprint' in repairs, joins=joins)
@@ -487,6 +493,8 @@ def repair(pdf_path: Path | None, pages: list[Page], repairs: frozenset = frozen
             if 'opening_cell' in repairs:
                 opening_brackets(pdf_path, pages)
         except Exception as error:
+            if restores_glyphs():
+                raise
             report.invisible_error = f'{type(error).__name__}: {error}'
             report.hidden_glyphs = report.hidden_rules = 0
     minus = document_quirk('delta_minus')

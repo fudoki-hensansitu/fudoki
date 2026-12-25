@@ -10,6 +10,20 @@
   "properties": {
     "page": {"type": "integer", "minimum": 1},
     "turned": {"type": "boolean", "description": "false: the page is rotated in the PDF and its text layer already runs in the table's own frame, so word boxes are read as they are (default true: the table is printed turned 90° counterclockwise on an upright page)."},
+    "codes": {"type": "boolean", "description": "false: 款 rows print no number, so no code is attached to a 款 (default true)."},
+    "account_column": {
+      "type": "object", "additionalProperties": false, "required": ["header", "x"],
+      "description": "A column on the left of the label column holding the account name, printed on the first row of each account block.",
+      "properties": {"header": {"$ref": "#/$defs/text"}, "x": {"$ref": "#/$defs/range"}}
+    },
+    "exclusions": {
+      "type": "array", "description": "Boxes (in the table's frame) whose words are dropped before reading, e.g. a page number printed in the margin.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}}}
+    },
+    "other_tables": {
+      "type": "array", "description": "Boxes (in the table's frame) holding another account's table on the same page, kept out of this table's coverage as a declared excluded region.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}}}
+    },
     "title": {"$ref": "#/$defs/text"},
     "unit": {
       "type": "object", "additionalProperties": false, "required": ["printed", "text"],
@@ -41,7 +55,7 @@
             "type": "array", "minItems": 1,
             "items": {
               "type": "object", "additionalProperties": false, "required": ["text"],
-              "properties": {"text": {"$ref": "#/$defs/text"}, "x": {"$ref": "#/$defs/range"}}
+              "properties": {"text": {"$ref": "#/$defs/text"}, "x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}}
             }
           },
           "heading": {"$ref": "#/$defs/text"}
