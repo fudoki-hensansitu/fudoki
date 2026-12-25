@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from ingestion.generic.layout import normalize
+from ingestion.generic.tree import SETSU_NAME
 
 
 def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
@@ -30,6 +31,8 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
             if children[above['node_key']] and 2 * sum(beside) <= len(beside):
                 continue
             numbered = bool(normalize(above.get('code_text') or ''))
+            if numbered and SETSU_NAME.fullmatch(normalize(above.get('name_text') or '')):
+                continue
             height = min(node['y1'] - node['y0'], above['y1'] - above['y0'])
             if numbered or abs(above['x0'] - node['x0']) <= 3 and above['x1'] >= ends[node['axis_header']] - 2 * height:
                 found.append({'page': page, 'y': round(above['y0'], 1), 'numbered': numbered,

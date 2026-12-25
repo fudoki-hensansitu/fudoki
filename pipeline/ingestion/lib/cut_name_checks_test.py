@@ -26,6 +26,11 @@ class CutNamesTest(unittest.TestCase):
                 node('c', '報酬', 140, '2'), node('d', '旅費', 160, '3')]
         self.assertEqual(self.found(rows, {'b', 'c', 'd'}), [('1国庫補助金過年度', '返還金')])
 
+    def test_a_complete_setsu_name_is_not_cut(self):
+        rows = [node('a', '報酬', 100, '1'), {**node('b', '臨時事務員報酬', 112, x0=68), 'parent_node_key': 'a'},
+                node('c', '旅費', 140, '2'), node('d', '需用費', 160, '3')]
+        self.assertEqual(self.found(rows, {'b', 'c', 'd'}), [])
+
     def test_a_heading_among_headings_may_have_one_row(self):
         rows = [node('a', '一般職給料', 100, '2'), {**node('b', '一般職給料', 112, x0=68), 'parent_node_key': 'a'},
                 node('c', '報酬', 140, '1')]

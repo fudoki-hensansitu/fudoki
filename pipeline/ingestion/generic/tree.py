@@ -15,8 +15,12 @@ from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
                                       normalize, runs, text)
 
-OPENS_ITEM = re.compile(r'(?![0-9,]+人$)[0-9]|[〇○●◎□■◇◆]')
+OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
+SETSU_NAME = re.compile(
+    r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
+    r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
+    r'|公課費|繰出金)[0-9,.()]*')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
@@ -229,7 +233,7 @@ RATE_TAG = re.compile(r'[0-9]+/[0-9]+')
 PAREN_TAIL = re.compile(r'(?:[(（][^()（）]*[)）])+$')
 YEAR_LED = re.compile(r'^([0-9]{1,2})(?:19|20)[0-9]{2}年')
 COUNTED = re.compile(r'^[0-9０-９]+(?:番(?!号)|歳|階|年(?!金)|か月|ヶ月|箇所|世帯|人目|ミリ|キロ|メートル|インチ|時間(?!外))')
-ONLY_COUNT = re.compile(r'^[0-9]+(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$')
+ONLY_COUNT = re.compile(r'^[0-9]+(?:(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$|号線)')
 GROUPED = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+')
 YEN_AMOUNT = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+円')
 LEADING_AMOUNT = re.compile(r'([△▲]?[0-9]{1,3}(?:,[0-9]{3})+)(?=[^0-9,])')
@@ -654,9 +658,8 @@ class PricedRows:
         height = first.y1 - first.y0
         alike = [priced for coded, offset, priced in self.rows
                  if coded == (item.code is not None) and abs(offset - (first.x0 - item.group.x0)) <= max(3, .5 * height)]
-        if item.code is not None:
-            return len(alike) >= 5 and 2 * sum(alike) > len(alike)
-        return len(alike) >= 5 and sum(alike) >= .8 * len(alike) and max(g.x1 for g in last) >= self.end - 2 * height
+        return (len(alike) >= 5 and sum(alike) >= .8 * len(alike)
+                and (item.code is not None or max(g.x1 for g in last) >= self.end - 2 * height))
 
     def follows(self, item: Item, label: list[Glyph]) -> bool:
         last = item.lines[-1]
@@ -667,13 +670,21 @@ class PricedRows:
         shown = normalize(text(label))
         if (item is None or not item.lines or item.decided or code is not None or not label or not money
                 or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name)
-                or ABOLISHED.fullmatch(shown) or ends_transfer(item.name)):
+                or ABOLISHED.fullmatch(shown) or ends_transfer(item.name) or SETSU_NAME.fullmatch(item.name)):
             return False
         last = item.lines[-1][0]
-        slack += (last.y1 - last.y0) * (1 if unclosed(item.name) else .5)
+        slack += (last.y1 - last.y0) * (1.5 if item.code is not None else 1 if unclosed(item.name) else .5)
         return (self.follows(item, label)
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
+
+
+def amount_below(item: Item | None, label: list[Glyph], following: tuple | None) -> list[list[Glyph]]:
+    if item is None or item.code is None or not label or following is None:
+        return []
+    below, money, code, _ = following
+    return money if (below and code is None and below[0].page == label[0].page and abs(below[0].x0 - label[0].x0) <= 3
+                     and 0 < below[0].y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
 
 
 def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
@@ -987,7 +998,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and not closed and not marked and not beside(label)
-                              and priced.wraps(previous, label, money, code, float(settings.get('name_start_slack', 0)))
+                              and priced.wraps(previous, label, money or amount_below(
+                                  previous, label, entries[index + 1] if index + 1 < len(entries) else None),
+                                  code, float(settings.get('name_start_slack', 0)))
                               and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))

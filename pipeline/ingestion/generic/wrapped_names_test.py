@@ -74,6 +74,17 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
     def test_a_numbered_heading_among_headings_keeps_the_next_row_apart(self):
         self.assertEqual(self.names('4', '活用支援事業', 5), ['活用支援事業', '費(課)', '報酬'])
 
+    def test_a_numbered_name_may_take_three_lines(self):
+        words = [glyph('1', 60.0, 100.0), glyph('都市計画道路3・4・', 72.0, 100.0), glyph('8号線整備に要する経', 72.0, 112.0),
+                 glyph('費', 72.0, 124.0), glyph('9,653', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['都市計画道路3・4・8号線整備に要する経費'])
+
+    def test_a_complete_setsu_name_does_not_go_on(self):
+        self.assertEqual(self.names('1', '報酬', 10), ['報酬', '費(課)', '報酬'])
+
     def test_a_department_below_a_numbered_name_belongs_to_it_across_an_underline(self):
         words = [glyph('4', 60.0, 100.0), glyph('子育て会議運営事業', 72.0, 100.0), glyph('（子育て課）', 72.0, 112.0), glyph('4,741', 260.0, 112.0, 4.0)]
         band = Band(50.0, 300.0, 1, ('説明',), [90.0, 109.0, 130.0], 90.0, 130.0, words=words, kind='label')
