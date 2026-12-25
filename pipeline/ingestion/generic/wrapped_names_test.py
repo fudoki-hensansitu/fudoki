@@ -1,6 +1,7 @@
 import unittest
 
 from ingestion.generic.layout import Band, Glyph
+from ingestion.generic.patterns import building
 from ingestion.generic.tree import Group, items
 
 
@@ -32,6 +33,16 @@ class UnclosedBracketTest(unittest.TestCase):
     def test_a_line_under_a_closed_name_stays_apart(self):
         words = [glyph('利用料（第一）', 60.0, 100.0), glyph('86', 260.0, 100.0, 4.0), glyph('小学校', 60.0, 112.0)]
         self.assertEqual([item.name for item in items(group(words), '説明')], ['利用料(第一)', '小学校'])
+
+    def test_a_fully_bracketed_line_glues_to_the_name_without_the_declaration(self):
+        words = [glyph('予備費', 60.0, 100.0), glyph('（災害復旧費）', 60.0, 112.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明')], ['予備費(災害復旧費)'])
+
+    def test_a_fully_bracketed_line_declared_a_subject_stays_apart(self):
+        words = [glyph('予備費', 60.0, 100.0), glyph('（災害復旧費）', 60.0, 112.0)]
+        with building({'quirks': {'bracketed_subjects': True}}):
+            names = [item.name for item in items(group(words), '説明')]
+        self.assertEqual(names, ['予備費', '(災害復旧費)'])
 
 
 class NameUnderItsAmountTest(unittest.TestCase):

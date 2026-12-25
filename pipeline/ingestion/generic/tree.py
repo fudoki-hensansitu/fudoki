@@ -693,6 +693,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     department = quirk(settings, 'department_line')
     short_wrapped = quirk(settings, 'short_wrapped_names')
     tails = quirk(settings, 'bracket_tails')
+    bracketed_subjects = document_quirk('bracketed_subjects')
     bracket_heading = quirk(settings, 'bracket_heading_amount_below')
     headings = quirk(settings, 'headings')
     glued = quirk(settings, 'glued_numbers')
@@ -852,6 +853,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         whole = normalize(text(line_of(label, money)))
+        bracketed_subject = (bracketed_subjects is not None and bool(label)
+                             and bracketed_subjects.module.marked(label))
         if (above is not None and code is None and label and not money
                 and (opened := above.module.opens(entries, index, whole, previous)) is not None):
             opened_department = opened
@@ -859,6 +862,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         if (previous is not None and code is None and whole[:1] in '(（' and whole[-1:] in ')）'
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
                 and not (bracket_heading is not None and not money and bracket_heading.module.heads(entries, index))
+                and not bracketed_subject
                 and not ABOLISHED.fullmatch(whole)):
             previous.lines.append(label + [g for run in money for g in run])
             previous.name += whole
@@ -923,7 +927,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped and opened_department is None:
+        if wrapped and opened_department is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
