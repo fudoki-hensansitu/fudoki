@@ -9,7 +9,7 @@ with recursive rows as (
 ), scoped as (
     select '' as scope, n.node_id, n.parent_node_id, n.document_kind, n.axis, n.amount_yen,
         n.jurisdiction_code, n.fiscal_year, n.account_name, n.source_page, n.code, n.name, n.amendment_yen,
-        n.is_subject
+        n.is_subject, n.node_kind
     from {{ ref('int_fiscal__nodes') }} n
     where not exists (
         select 1 from rows r where r.document_kind = n.document_kind and r.node_id = n.node_id
@@ -21,7 +21,7 @@ with recursive rows as (
     union all
     select r.source_table_key, r.node_id, r.parent_node_id, r.document_kind, r.axis_header, r.amount_yen,
         r.jurisdiction_code, r.fiscal_year, r.account_name, r.physical_page, r.code_text, r.name, null::bigint,
-        r.axis_header = r.subject_axis
+        r.axis_header = r.subject_axis, r.node_kind
     from rows r where r.division is not null and not r.is_amendment
 ), nodes as (
     select s.*, exists (
@@ -75,7 +75,7 @@ where p.amount_yen is not null and c.amount_yen <> p.amount_yen
         select 1 from {{ ref('fiscal_subject_excerpt') }} x
         where x.jurisdiction_code = p.jurisdiction_code and x.fiscal_year = p.fiscal_year
             and x.document_kind = p.document_kind and x.account_name = p.account_name
-            and p.is_subject and c.axis = p.axis and c.amount_yen < p.amount_yen
+            and p.is_subject and p.node_kind = '款' and c.axis = p.axis and c.amount_yen < p.amount_yen
     )
 union all
 select p.node_id, 'missing_child_amounts' as failure
