@@ -156,6 +156,31 @@
           "table_id": "kouki-revenue"
         }
       ]
+    },
+    {
+      "id": "kaigo-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "kaigo-revenue",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/kaigo_revenue_summary_2025.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "kaigo-revenue"
+        }
+      ]
     }
   ]
 }

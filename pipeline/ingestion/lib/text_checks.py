@@ -12,7 +12,7 @@ from typing import Callable
 import unicodedata
 
 AGREED_KINDS = frozenset({'総括', '数量表', '歳入の説明', '財源内訳'})
-SYMBOLS = frozenset('〇○◎●◯・･…‥.．,，、。:：;；()（）[]［］【】「」『』〔〕<>＜＞-－―—‐−_＿|｜/／~〜～*＊※#＃=＝"\'`')
+SYMBOLS = frozenset('〇○◎●◯・･…‥.．,，、。:：;；()（）[]［］【】「」『』〔〕<>＜＞-－―—‐−_＿|｜/／~〜～△▲*＊※#＃=＝"\'`')
 TOP_MARGIN = .1
 BOTTOM_MARGIN = .08
 PAGE_NUMBER = re.compile(r'^[-‐－―(（]*[0-9]+[-‐－―)）]*(?:[-‐－―][0-9]+[-‐－―]*)?頁?$')
