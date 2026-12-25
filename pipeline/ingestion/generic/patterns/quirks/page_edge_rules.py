@@ -16,6 +16,12 @@ OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0},
             'description': 'Pages whose first table goes on from the page before under no header, its first row tight to the top rule '
                            '(福岡県の予算の細節), above a table with a header of its own. The last column rule is carried down to the '
                            'next table, so the first table is not taken for a headless note and keeps its row rules.'},
+        'moved': {
+            'type': 'array', 'minItems': 1,
+            'description': 'A page set a little to the side of the page before it, whose header it goes on under. Its column rules are moved '
+                           'by this much, so that they meet the columns of that page within the 2pt a carried header allows.',
+            'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'by'], 'properties': {
+                'page': {'type': 'integer', 'minimum': 1}, 'by': {'type': 'number', 'minimum': -1, 'maximum': 1}}}},
         'indents': {
             'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0},
             'description': 'Where the page draws a short rule that only sets 細節 in from 節 (福岡県の予算). '
@@ -51,6 +57,8 @@ def dropped(found, tall=TAB):
     if isinstance(tall, dict):
         found = within(found, tall.get('tables', ()))
         found = carried_down(found) if found.page in tall.get('continued', ()) else found
+        by = next((m['by'] for m in tall.get('moved', ()) if m['page'] == found.page), 0)
+        found = replace(found, vertical=tuple(replace(r, position=r.position + by) for r in found.vertical)) if by else found
         return without_indents(found, tall['indents']) if 'indents' in tall else found
     vertical = [r for r in found.vertical if not (r.start < EDGE and r.end > found.height - EDGE)]
     horizontal = [r for r in found.horizontal if EDGE < r.position < found.height - EDGE]
