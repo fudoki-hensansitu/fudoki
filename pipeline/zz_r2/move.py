@@ -24,6 +24,7 @@ CUTOFF = '2026-12-18'
 PRESS = re.compile(r'^fiscal/source-selection/\d{6}/\d{4}/(press-initial|project-list-initial)(-\d+)?\.pdf$')
 ORIGIN = re.compile(r'^fiscal/source-selection/')
 OCR = re.compile(r'^fiscal/ingestion/.+/ocr/[^/]+\.(json\.gz|run\.json)$|^project/ocr/')
+TABLES, READINGS = 'fiscal/tables/', 'fiscal/project-readings/'
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
@@ -32,7 +33,7 @@ def ledger() -> dict[str, tuple[str, str]]:
     for path in sorted((PIPELINE / 'source_selection').glob('[0-9]*.json')):
         data = json.loads(path.read_text())
         for selection in [*data['selections'], *data.get('evaluation_selections', [])]:
-            if selection['status'] == 'selected' and selection['archive']:
+            if selection['status'] == 'selected' and selection.get('archive'):
                 for file, saved in zip(selection['files'], selection['archive']['files'], strict=True):
                     found[saved['key']] = file['sha256'], file['format']
     return found
@@ -42,9 +43,10 @@ def observations() -> dict[str, str]:
     found = {}
     for path in manifest.paths():
         document = json.loads(path.read_text())
+        slot = manifest.object_key(document, 'x').rsplit('/', 1)[0]
         for _, item in manifest.ocr_inputs(document):
             if 'sha256' in item:
-                found[manifest.ocr_key(document, item['id'])] = item['sha256']
+                found[f'{slot}/ocr/{item["id"]}.json.gz'] = item['sha256']
     for entry in run.origins()['sheets']:
         for source, pin in entry.get('ocr', {}).get('observations', {}).items():
             found[f'project/ocr/{source}.json.gz'] = pin['sha256']
@@ -64,7 +66,7 @@ def classify(objects: list[dict], used: dict) -> dict[str, list[dict]]:
             kind = 'origin'
         elif key in ocr or key.removesuffix('.run.json') + '.json.gz' in ocr:
             kind = 'ocr'
-        elif key.startswith((tables.PREFIX, readings.PREFIX)):
+        elif key.startswith((TABLES, READINGS)):
             kind = 'derived'
         elif referenced or item['modified'][:10] >= CUTOFF:
             kind = 'kept'
@@ -127,10 +129,15 @@ def copy() -> None:
     for key, (content, extension) in ledger().items():
         jobs.setdefault(f'origins/{content}.{extension}', (key, content))
     records = {}
-    for key, content in observations().items():
+    pinned = set(observations().items())
+    drafts = every_reference()['ocr'] - pinned
+    drafts = {(key, content) for key, content in drafts if key in objects}
+    print('main に無い OCR の宣言（開いている PR など）', len(drafts))
+    optional = {f'ocr/{content}.json.gz' for _, content in drafts} - {f'ocr/{content}.json.gz' for _, content in pinned}
+    for key, content in [*sorted(pinned), *sorted(drafts)]:
         jobs.setdefault(f'ocr/{content}.json.gz', (key, content))
         run_key = key.removesuffix('.json.gz') + '.run.json'
-        if run_key in objects:
+        if run_key in objects and (key, content) in pinned:
             records.setdefault(f'ocr/{content}.run.json', run_key)
 
     def verified(target: str, source: str, content: str) -> str | None:
@@ -168,12 +175,13 @@ def copy() -> None:
             return {member.name: tar.extractfile(member).read() for member in tar.getmembers()}
 
     found = tables.names(manifest.paths())
-    sets = {f'{tables.PREFIX}{name}.tar': f'derived/index/tables/{name}.json' for name in found.values() if name}
-    sheets = {(key := readings.key(jurisdiction, declared)): f'derived/index/{key.removeprefix("fiscal/").removesuffix(".tar")}.json'
+    sets = {f'{TABLES}{name}.tar': f'derived/index/tables/{name}.json' for name in found.values() if name}
+    sheets = {f'{READINGS}{(name := readings.key(jurisdiction, declared).rsplit("/", 1)[-1].removesuffix(".tar"))}.tar': f'derived/index/project-readings/{name}.json'
               for jurisdiction, declared in readings.by_jurisdiction(run.sheet_sources(run.origins()['sheets'])).items()}
     with ThreadPoolExecutor(24) as pool:
         results = {
-            '原本・OCR': list(pool.map(lambda job: verified(job[0], *job[1]), jobs.items())),
+            '原本・OCR': list(pool.map(lambda job: verified(job[0], *job[1]), [i for i in jobs.items() if i[0] not in optional])),
+            '開いている PR などの OCR': list(pool.map(lambda job: verified(job[0], *job[1]), [i for i in jobs.items() if i[0] in optional])),
             'OCR の記録': list(pool.map(lambda job: plain(*job), records.items())),
             '表': list(pool.map(lambda job: derived(*job, lambda body: {'tables.tar': body}), sets.items())),
             '評価の読み取り': list(pool.map(lambda job: derived(*job, members), sheets.items())),

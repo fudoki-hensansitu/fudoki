@@ -51,11 +51,14 @@ def every_reference() -> dict:
         keys.update(re.findall(r'(?:fiscal|inputs|project|population)/[A-Za-z0-9_./-]+', body.decode(errors='replace')))
     pattern = re.compile(r'^pipeline/ingestion/fiscal/jurisdictions/(\d{6}/\d{4}/[^/]+/(?:expenditure|revenue))\.json$')
     manifests = 0
+    ocr: set[tuple[str, str]] = set()
     for blob, path in seen:
         if match := pattern.match(path):
             manifests += 1
             for conversion in json.loads(bodies[blob]).get('conversions', []):
                 for item in conversion.get('ocr_inputs', []):
+                    if 'sha256' in item:
+                        ocr.add((f'fiscal/ingestion/{match[1]}/ocr/{item["id"]}.json.gz', item['sha256']))
                     for suffix in ('.json.gz', '.run.json'):
                         keys.add(f'fiscal/ingestion/{match[1]}/ocr/{item["id"]}{suffix}')
-    return {'shas': shas, 'keys': keys, 'refs': len(refs()), 'blobs': len(blobs), 'manifests': manifests}
+    return {'ocr': ocr, 'shas': shas, 'keys': keys, 'refs': len(refs()), 'blobs': len(blobs), 'manifests': manifests}
