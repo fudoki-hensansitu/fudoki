@@ -708,6 +708,11 @@
       "name": "神戸市",
       "ocdId": "ocd-division/country:jp/prefecture:28/city:281000",
       "slug": "kobe"
+    },
+    "400009": {
+      "name": "福岡県",
+      "ocdId": "ocd-division/country:jp/prefecture:40",
+      "slug": "fukuoka"
     }
   }
 }

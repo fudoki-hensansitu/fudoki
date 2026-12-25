@@ -1,0 +1,41 @@
+{
+  "jurisdiction": "400009",
+  "name": "福岡県",
+  "official_url": "https://www.pref.fukuoka.lg.jp/",
+  "selections": [
+    {
+      "target": {
+        "jurisdiction": "400009",
+        "fiscal_year": 2024,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和６年度歳入歳出決算事項別明細書",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/kessan.html",
+      "inspected_at": "2026-12-25T04:18:27+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272615.pdf",
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417",
+          "format": "pdf",
+          "pdf_type": "text",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 44,
+                  "end": 255
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "archive": null
+    }
+  ],
+  "unresolved_candidates": [],
+  "evaluation_selections": []
+}
