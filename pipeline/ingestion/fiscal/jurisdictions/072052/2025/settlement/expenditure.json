@@ -106,6 +106,56 @@
           "table_id": "higasawa-property-expenditure"
         }
       ]
+    },
+    {
+      "id": "kokuho-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/kokuho_expenditure_summary_2025.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "kokuho-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "kouki-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "kouki-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/kouki_expenditure_summary_2025.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "kouki-expenditure"
+        }
+      ]
     }
   ]
 }

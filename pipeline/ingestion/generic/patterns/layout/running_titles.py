@@ -126,9 +126,14 @@ def title_segments(parts: list[list[Glyph]]) -> list[list[list[Glyph]]]:
     if (glued := document_quirk('glued_titles')) is not None:
         parts = glued.module.split(parts)
     bare = document_quirk('unnumbered_titles')
+    skipping_unit = False
     for run in parts:
         shown = normalize(text(run))
-        if UNIT_NOTE.match(shown):
+        if skipping_unit:
+            skipping_unit = not shown.endswith(('）', ')'))
+            continue
+        if UNIT_NOTE.match(shown) or shown.startswith(('（単位', '(単位')):
+            skipping_unit = not shown.endswith(('）', ')'))
             continue
         opens = MARK.match(shown) or (bare is not None and bare.module.opens(shown))
         if not segments or (opens and any(c in '款項' for part in segments[-1] for c in text(part))):
