@@ -173,9 +173,9 @@ def _read_without_rules(path: Path, number: int, config: PaddleConfig, regions: 
 
 
 @lru_cache(maxsize=2)
-def _whitened(path: Path, number: int, dpi: int, dashed: bool = False) -> np.ndarray:
+def _whitened(path: Path, number: int, dpi: int, dashed: bool = False, level: int = pdf_rules.DARK) -> np.ndarray:
     image = pdf_rules.render(path, number, dpi)
-    dark = image < pdf_rules.DARK
+    dark = image < level
     clean = image.copy()
     rule = dark & ~_strip_runs(dark, int(RULE_RUN_PT * dpi / 72))
     if dashed:
@@ -508,10 +508,11 @@ def on_lines(middle: float, lines: Sequence[tuple[float, float]], slack: float =
     return any(top - slack <= middle <= bottom + slack for top, bottom in lines)
 
 
-def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequence[Mapping]) -> list[list[float]]:
+def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequence[Mapping],
+                   ink_dark: int = pdf_rules.DARK) -> list[list[float]]:
     number, read_areas = page["page_number"], []
     rules = pdf_rules.detect(path, number, dark=INK_LEVEL)
-    clean, scale = _whitened(path, number, config.dpi), config.dpi / 72
+    clean, scale = _whitened(path, number, config.dpi, level=ink_dark), config.dpi / 72
     for region in regions:
         x0, _, x1, _ = (v * rules.width for v in region["bbox_normalized"])
         columns = [r for r in rules.vertical if x0 - 4 <= r.position <= x1 + 4]
@@ -654,7 +655,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
                 clean_digits: bool = False) -> dict:
     number = page["page_number"]
     split_unit_stacks(path, page, config)
-    read_areas = read_ink_lines(path, page, config, line_regions) if line_regions else []
+    read_areas = read_ink_lines(path, page, config, line_regions, ink_dark) if line_regions else []
     if unit_marks:
         reread_unit_marks(path, page, config)
     if merged_lines:

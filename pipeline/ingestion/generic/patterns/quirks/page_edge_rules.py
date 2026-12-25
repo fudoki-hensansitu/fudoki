@@ -21,18 +21,20 @@ OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0},
             'description': 'A page set a little to the side of the page before it, whose header it goes on under. Its column rules are moved '
                            'by this much, so that they meet the columns of that page within the 2pt a carried header allows.',
             'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'by'], 'properties': {
-                'page': {'type': 'integer', 'minimum': 1}, 'by': {'type': 'number', 'minimum': -1, 'maximum': 1}}}},
+                'page': {'type': 'integer', 'minimum': 1}, 'by': {'type': 'number', 'minimum': -2, 'maximum': 2}}}},
         'indents': {
             'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0},
-            'description': 'Where the page draws a short rule that only sets 細節 in from 節 (福岡県の予算). '
-                           'It parts no columns: the number of a 節 is printed across its line.'}}}]}
+            'description': 'How far right of a column rule the page draws a short rule that only sets 細節 in from 節 '
+                           '(福岡県の予算). It parts no columns: the number of a 節 is printed across its line.'}}}]}
 EDGE = 2.0
 SLACK = 2.0
 TAB = 100.0
 
 
-def without_indents(found, indents):
-    return replace(found, vertical=tuple(r for r in found.vertical if not indents[0] <= r.position <= indents[1]))
+def without_indents(found, offset):
+    beside = lambda r: any(offset[0] <= r.position - column.position <= offset[1] and column.start - SLACK <= r.start
+                           and r.end <= column.end + SLACK for column in found.vertical)
+    return replace(found, vertical=tuple(r for r in found.vertical if not beside(r)))
 
 
 def carried_down(found):
