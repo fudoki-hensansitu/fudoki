@@ -8,7 +8,7 @@ import hashlib
 import re
 import unicodedata
 
-from ingestion.generic.patterns import Quirk, document_quirk, load as load_pattern, quirk
+from ingestion.generic.patterns import WORKFLOW, Quirk, document_quirk, load as load_pattern, quirk
 from ingestion.generic.notes import kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
@@ -1057,7 +1057,8 @@ def _measure(item: Item, label: list[Glyph], code: str | None, joined: bool = Fa
             if band.x0 - 1 <= cx <= band.x1:
                 item.level = index
         item.level = item.level if item.level is not None else len(item.group.bands) - 1
-        if item.group.mode in ('bands', 'names'):
+        fourth = ((WORKFLOW.get() or {}).get('hierarchy') or {}).get('subject', {}).get('fourth_level_axis')
+        if item.group.mode in ('bands', 'names') and not fourth:
             head = item.group.bands[item.level].header
             item.level = next((i for i, band in enumerate(item.group.bands)
                                if band.header and head and band.header[-1] == head[-1]), item.level)
