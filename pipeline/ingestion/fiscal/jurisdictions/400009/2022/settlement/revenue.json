@@ -8466,8 +8466,8 @@
             "page": 17,
             "observation_id": "p17:ink-73:a73:result0:r0",
             "observed_amount": "▲1€702672",
-            "corrected_amount": "△1,702,672",
-            "reason": "桁を区切る点線を、OCR が句読点として金額の中に読んだ。原画で確かめた。"
+            "corrected_amount": "△16,702,672",
+            "reason": "金額の桁を、OCR が形の似た字に読んだ。原画で確かめた。"
           }
         ],
         "dropped_readings": [
