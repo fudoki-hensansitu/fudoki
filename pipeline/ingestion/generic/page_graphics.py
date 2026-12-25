@@ -12,12 +12,21 @@ from pdfminer.psparser import LIT
 
 SPACE = rb'\x00\s'
 END = rb'(?=[\x00\s/\[\]()<>%]|\Z)'
-TEXT = rb'\((?:[^()\\]|\\.)*\)'
+def _nested(opening: bytes, closing: bytes, inside: bytes, depth: int) -> bytes:
+    found = opening + rb'(?:' + inside + rb')*+' + closing
+    for _ in range(depth):
+        found = opening + rb'(?:' + inside + rb'|' + found + rb')*+' + closing
+    return found
+
+
+TEXT = _nested(rb'\(', rb'\)', rb'[^()\\]|\\.', 3)
+CODES = rb'<[0-9A-Fa-f\s]*>'
+ARRAY = rb'\[(?:[^\[\]()<>%]|' + CODES + rb'|' + TEXT + rb')*+\]'
+PROPERTIES = _nested(rb'<<', rb'>>', rb'[^\[\]()<>%]|' + CODES + rb'|' + TEXT + rb'|' + ARRAY, 2)
 TOKEN = re.compile(rb'[' + SPACE + rb']+|%[^\r\n]*'
                    rb'|([+-]?[0-9]+)' + END + rb'|([+-]?[0-9]*\.[0-9]*)' + END +
                    rb'|([A-Za-z][^#/%\[\]()<>{}\s\x00]*)' + END + rb'|/([^#/%\[\]()<>{}\s\x00]*)' + END +
-                   rb'|(' + TEXT + rb'|<[0-9A-Fa-f\s]*>|\[(?:[^\[\]()<>\\%]|<[0-9A-Fa-f\s]*>|' + TEXT + rb')*\]'
-                   rb'|<<[^<>()\[\]%]*>>)|([\'"])', re.DOTALL)
+                   rb'|(' + TEXT + rb'|' + CODES + rb'|' + ARRAY + rb'|' + PROPERTIES + rb')|([\'"])', re.DOTALL)
 WRITES_TEXT = {b'Tj': 1, b'TJ': 1, b"'": 1, b'"': 3, b'Td': 2, b'TD': 2, b'Tm': 6, b'T*': 0, b'Tf': 2, b'Tc': 1, b'Tw': 1,
                b'Tz': 1, b'TL': 1, b'Tr': 1, b'Ts': 1, b'BT': 0, b'ET': 0, b'BMC': 1, b'BDC': 2, b'EMC': 0, b'MP': 1, b'DP': 2}
 OPAQUE: list = []

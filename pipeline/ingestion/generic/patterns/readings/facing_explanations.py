@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 
 from ingestion.fiscal.manifest import sha_file
+from ingestion.generic import observations
 from ingestion.generic.observe import Page, Word, observe
 from ingestion.generic.reading import Reading
 from ingestion.lib import page_image
@@ -235,7 +236,7 @@ class Reader(Reading):
         report = defaultdict(int)
         pdf = Path(source['path'])
         observed = [hidden_copies(pdf, Page(p.number, p.width, p.height, [w for w in p.words if w.text.strip()], p.rules), report)
-                    for p in observe(pdf, numbers_)]
+                    for p in observe(pdf, numbers_, observations.words(source, numbers_))]
         observed = self.drop_repeated(observed, options.get('repeated_pages', ()), report)
         folder = Path(destination)
         table_id = options['table_id']
