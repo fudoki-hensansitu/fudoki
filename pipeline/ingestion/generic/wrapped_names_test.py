@@ -108,6 +108,27 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
         with patch('ingestion.generic.tree.column_groups', return_value=[held]):
             self.assertEqual([row[2] for row in priced_rows([logical])['説明'].rows], [True])
 
+    def test_two_lines_of_a_name_may_stand_over_an_amount_printed_alone(self):
+        words = [glyph('23', 60.0, 100.0), glyph('給付金（低所得世帯以外', 72.0, 100.0), glyph('の世帯分）事業費（課）', 72.0, 112.0),
+                 glyph('9,653', 260.0, 124.0, 4.0), glyph('3', 72.0, 136.0), glyph('手当', 84.0, 136.0), glyph('100', 260.0, 136.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        found = items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))
+        self.assertEqual([(item.name, len(item.amounts)) for item in found], [('給付金(低所得世帯以外の世帯分)事業費(課)', 1), ('手当', 1)])
+
+    def test_a_bracket_left_open_closes_on_the_last_line_of_the_page(self):
+        words = [glyph('7', 60.0, 100.0), glyph('改修費（解消分', 72.0, 100.0), glyph('）', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 236.0))], ['改修費(解消分)'])
+
+    def test_a_transfer_note_is_left_to_its_own_reading(self):
+        words = [glyph('2', 60.0, 100.0), glyph('項1目10節', 72.0, 100.0), glyph('から流用', 72.0, 112.0), glyph('16,000', 260.0, 112.0, 4.0),
+                 glyph('3', 60.0, 124.0), glyph('報酬', 72.0, 124.0), glyph('100', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertIn('から流用', [item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))])
+
     def test_a_funding_note_beside_the_amount_is_no_name(self):
         words = [glyph('10', 60.0, 100.0), glyph('会計年度任用職員の人件費', 72.0, 100.0), glyph('特財：国庫支出金', 80.0, 112.0),
                  glyph('220,985', 260.0, 112.0, 4.0)]

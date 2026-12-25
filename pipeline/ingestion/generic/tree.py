@@ -674,7 +674,7 @@ class PricedRows:
         shown = normalize(text(label))
         if (item is None or not item.lines or item.decided or code is not None or not label or not money
                 or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name) or FUNDING_NOTE.match(shown)
-                or ABOLISHED.fullmatch(shown) or ends_transfer(item.name) or SETSU_NAME.fullmatch(item.name)):
+                or ABOLISHED.fullmatch(shown) or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)):
             return False
         last = item.lines[-1][0]
         slack += (last.y1 - last.y0) * (1 if item.code is not None or unclosed(item.name) else .5) + (3 if item.code is not None else 0)
@@ -700,8 +700,9 @@ def amount_below(item: Item | None, label: list[Glyph], following: tuple | None)
     if item is None or item.code is None or not label or following is None:
         return []
     below, money, code, _ = following
-    return money if (below and code is None and below[0].page == label[0].page and abs(below[0].x0 - label[0].x0) <= 3
-                     and 0 < below[0].y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
+    first = below[0] if below else money[0][0]
+    return money if (code is None and first.page == label[0].page and (not below or abs(first.x0 - label[0].x0) <= 3)
+                     and 0 < first.y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
 
 
 def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
@@ -1029,7 +1030,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and priced.wraps(previous, label, money or amount_below(
                                   previous, label, entries[index + 1] if index + 1 < len(entries) else None),
                                   code, float(settings.get('name_start_slack', 0)))
-                              and not (previous.code is not None and not bracketed and not priced.fills(previous.lines[-1]) and heads_list(
+                              and not (previous.code is not None and not bracketed and not unclosed(previous.name)
+                                       and not priced.fills(previous.lines[-1]) and heads_list(
                                   (entry[:3] for entry in entries[index + (1 if money else 2):]), previous.lines[0][0].x0, label[0].x0))
                               and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
