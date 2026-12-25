@@ -275,6 +275,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1206,vocab-closed-landfill,,一般会計,,,,,廃棄物処分地,contains,,assigned,05.1,retained,目,,旧廃棄物処分地の管理は廃棄物管理に分類する。名称からの判断。,false
 1207,vocab-sports-ground-pool,,一般会計,,,,,グラウンド|プール|体育総務,contains,,assigned,08.1,retained,目,,市民グラウンド・プール・体育総務は運動施設・スポーツとして 08.1 に分類する。,false
 1208,vocab-environment-maintenance,,一般会計,,,,,環境整備費,eq,,unclassifiable,,retained,目,,環境整備費は環境衛生・環境保護のどちらか名称だけでは分けられないため分類不能。金額は保持する。,false
+1299,kind-x-hospital-bond-loans,,,病院事業債管理,,,,貸付金,eq,,out-of-scope,,retained,目,,病院事業債管理事業特別会計の貸付金の目は、市立病院への貸付で金融資産の取得のため、COFOG の対象（経費・非金融資産への純投資）ではない（kind-x-single-parent-loans と同じ扱い。例: 092088 小山市）。,false
 1300,keyword-culture-admin,,一般会計,,,,,文化デザイン|文化総務|文化行政,contains,,assigned,08.2,retained,目,,文化の振興・行政を UN COFOG 08.2 文化サービスに分類する。名称からの判断で定義の確認が要るため暫定とする。,true
 1301,keyword-sewer-promotion,,一般会計,,,,,水洗化促進,contains,,assigned,05.2,retained,目,,水洗化（下水道接続）の促進を UN COFOG 05.2 排水管理に分類する。名称からの判断で定義の確認が要るため暫定とする。,true
 1302,keyword-staff-cleaning,,一般会計,,,,,清掃職員,contains,,assigned,05.1,retained,目,,清掃事業の職員経費を UN COFOG 05.1 廃棄物管理に分類する。名称からの判断で定義の確認が要るため暫定とする。,true
