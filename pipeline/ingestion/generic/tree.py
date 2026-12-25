@@ -591,6 +591,15 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
     return entries
 
 
+def priced_row(logical: Logical, item: Item) -> bool:
+    centres = [sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in item.lines]
+    return any(band.kind == 'amount' and band.header and is_amount_kind(band.header[-1])
+               and any(is_amount(word.text) and any(abs((word.y0 + word.y1) / 2 - centre) <= 2.0
+                                                    for centre in centres)
+                       for word in band.words)
+               for band in logical.bands)
+
+
 def same_amount_cell(logical: Logical, previous: Item, item: Item) -> bool:
     return all(_cell(band, (previous.y0 + previous.y1) / 2) == _cell(band, (item.y0 + item.y1) / 2)
                for band in logical.bands if band.kind == 'amount')
@@ -1940,6 +1949,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if group.subject and item.code is None and not item.amounts and item.name and not TOTAL.search(item.name):
                     if normalize(item.name).startswith(FUNDING_HEADING):
                         funding = True
+                    elif funding and priced_row(logical, item):
+                        funding = False
                     if funding:
                         item.role = 'note'
                         continue
