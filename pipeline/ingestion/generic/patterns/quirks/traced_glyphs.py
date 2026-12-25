@@ -1,6 +1,12 @@
 SCOPE = 'document'
-OPTIONS = {'const': True}
+OPTIONS = {'oneOf': [{'const': True}, {
+    'type': 'object', 'additionalProperties': False, 'required': ['glyph_order', 'reason'],
+    'properties': {'glyph_order': {'const': 'ms_gothic'},
+                   'glyphs': {'type': 'object', 'minProperties': 1, 'propertyNames': {'pattern': '^[1-9][0-9]*$'},
+                              'additionalProperties': {'type': 'string', 'minLength': 1, 'maxLength': 1}},
+                   'reason': {'type': 'string', 'minLength': 1}}}]}
 
+from functools import cache
 from html import unescape
 from pathlib import Path
 import re
@@ -12,7 +18,73 @@ WHITE = 250 / 255
 ASCENT, DESCENT = .88, -.12
 CLIPS = ('clip_path', 'clip_stroke_path', 'clip_text', 'clip_stroke_text', 'clip_image_mask')
 NOTHING = (float('inf'), float('inf'), float('-inf'), float('-inf'))
-SKIPPED = {' ', '　', '\n', '\r', '�'}
+LOST = '\ufffd'
+SKIPPED = {' ', '　', '\n', '\r', LOST}
+RUNS = ((3, 97, 0x20), (1720, 1720, 0x25b2), (2057, 2058, 0x3000), (2101, 2183, 0x3041), (2195, 2288, 0x30a1), (15903, 15996, 0xff01))
+IDEOGRAPHS = (2893, 14807)
+FIGURE = set('0123456789,.△▲')
+GAP = .15
+CHARSETS = ('cp932', 'euc_jp', 'euc_jis_2004')
+
+
+@cache
+def _ideographs() -> str:
+    def held(char: str) -> bool:
+        for charset in CHARSETS:
+            try:
+                char.encode(charset)
+                return True
+            except UnicodeEncodeError:
+                continue
+        return False
+    return ''.join(char for char in map(chr, range(0x4e00, 0xa000)) if held(char))
+
+
+def ordered(glyph: int) -> str | None:
+    for first, last, code in RUNS:
+        if first <= glyph <= last:
+            return chr(code + glyph - first)
+    if IDEOGRAPHS[0] <= glyph <= IDEOGRAPHS[1]:
+        return _ideographs()[glyph - IDEOGRAPHS[0]]
+    return None
+
+
+class Restorer:
+    def __init__(self, declared: dict[str, str] | None = None):
+        self.declared = {int(glyph): char for glyph, char in (declared or {}).items()}
+        self.confirmed: set[str] = set()
+        self.refuted: dict[str, str] = {}
+        self.restored: set[str] = set()
+
+    def __call__(self, font: str, glyph: int, char: str) -> str:
+        family = font.partition('+')[2] or font
+        expected = ordered(glyph)
+        if char != LOST:
+            if expected is not None and ord(char) > 0x7f:
+                if char == expected:
+                    self.confirmed.add(family)
+                else:
+                    self.refuted[family] = f'glyph {glyph} は {char}（並びでは {expected}）'
+            return char
+        found = self.declared.get(glyph, expected)
+        if found is None:
+            raise ValueError(f'traced_glyphs: {font} の glyph {glyph} の字を宣言していない')
+        self.restored.add(family)
+        return found
+
+    def check(self) -> None:
+        for family in sorted(self.restored):
+            if family in self.refuted or family not in self.confirmed:
+                raise ValueError(f'traced_glyphs: {family} は MS ゴシックの字形の並びと確かめられない: '
+                                 f'{self.refuted.get(family, "対応の分かる字が無い")}')
+
+
+def joins(left: str, right: str) -> float:
+    return .8 if (left in FIGURE) == (right in FIGURE) else GAP
+
+
+def restorer(value) -> Restorer | None:
+    return Restorer(value.get('glyphs')) if isinstance(value, dict) else None
 
 
 def _matrix(text: str | None) -> tuple:
@@ -41,7 +113,7 @@ def trace(pdf_path: Path, number: int) -> str:
                           capture_output=True, check=True).stdout.decode('utf-8', 'replace')
 
 
-def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, list]:
+def read(text: str, character_map: dict[str, str] | None = None, restore: Restorer | None = None) -> tuple[list, list]:
     clips: list[tuple | None] = []
     glyphs: list[tuple[int, tuple, str, tuple]] = []
     patches: list[tuple[int, tuple]] = []
@@ -49,6 +121,7 @@ def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, 
     path: dict | None = None
     drawing: tuple | None = None
     span: tuple = (1, 0, 0, 1)
+    font = ''
     order = 0
     for closing, name, attributes, empty in TAG.findall(text):
         attrs = {key: unescape(value) for key, value in ATTRIBUTE.findall(attributes)}
@@ -92,9 +165,11 @@ def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, 
         elif name == 'ignore_text' and not closing:
             drawing = None
         elif name == 'span' and not closing:
-            span = _matrix(attrs.get('trm'))[:4]
+            span, font = _matrix(attrs.get('trm'))[:4], attrs.get('font', '')
         elif name == 'g' and drawing is not None:
             char = attrs.get('unicode', '')
+            if restore is not None and char:
+                char = restore(font, int(attrs['glyph']), char)
             char = (character_map or {}).get(char, char)
             if not char or char in SKIPPED:
                 continue
@@ -102,6 +177,8 @@ def read(text: str, character_map: dict[str, str] | None = None) -> tuple[list, 
             corners = [_apply(drawing, x + span[0] * u + span[2] * v, y + span[1] * u + span[3] * v)
                        for u in (0, advance) for v in (DESCENT, ASCENT)]
             glyphs.append((order, _bounds(corners), char, _current(clips)))
+    if restore is not None:
+        restore.check()
     found = []
     for drawn, box, char, clip in glyphs:
         visible = clip is None or (box[0] < clip[2] and box[2] > clip[0] and box[1] < clip[3] and box[3] > clip[1])
@@ -120,5 +197,5 @@ def _current(clips: list[tuple | None]) -> tuple | None:
     return current
 
 
-def glyphs(pdf_path: Path, number: int, character_map: dict[str, str] | None = None) -> tuple[list, list]:
-    return read(trace(pdf_path, number), character_map)
+def glyphs(pdf_path: Path, number: int, character_map: dict[str, str] | None = None, value=True) -> tuple[list, list]:
+    return read(trace(pdf_path, number), character_map, restorer(value))
