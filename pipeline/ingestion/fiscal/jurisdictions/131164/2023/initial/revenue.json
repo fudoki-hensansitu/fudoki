@@ -135,6 +135,12 @@
         }
       ],
       "options": {
+        "pages": [
+          [
+            341,
+            368
+          ]
+        ],
         "account": "国民健康保険事業会計",
         "table_id": "national-health-initial",
         "workflow": {
