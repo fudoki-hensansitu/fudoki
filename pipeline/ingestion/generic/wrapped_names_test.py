@@ -129,6 +129,13 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
         rows = [(True, 60.0 - held.x0, True)] * 10
         self.assertIn('から流用', [item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))])
 
+    def test_the_last_line_of_a_heading_does_not_take_the_row_below(self):
+        words = [glyph('支援金等分）の納付に要する費用', 60.0, 100.0), glyph('一般被保険者支援金等分', 60.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(False, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['支援金等分)の納付に要する費用', '一般被保険者支援金等分'])
+
     def test_a_funding_note_beside_the_amount_is_no_name(self):
         words = [glyph('10', 60.0, 100.0), glyph('会計年度任用職員の人件費', 72.0, 100.0), glyph('特財：国庫支出金', 80.0, 112.0),
                  glyph('220,985', 260.0, 112.0, 4.0)]

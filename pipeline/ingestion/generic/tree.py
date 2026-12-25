@@ -37,6 +37,10 @@ TRANSFER = re.compile(r'(流用|充用|充当|予備費支出|予備費充当|�
 ENDED_TRANSFER = re.compile(r'(?:流用|充用)$')
 
 
+def ends_a_name(name: str) -> bool:
+    return name.count('(') + name.count('（') < name.count(')') + name.count('）')
+
+
 def unclosed(name: str) -> bool:
     return name.count('(') + name.count('（') > name.count(')') + name.count('）')
 
@@ -674,7 +678,8 @@ class PricedRows:
         shown = normalize(text(label))
         if (item is None or not item.lines or item.decided or code is not None or not label or not money
                 or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name) or FUNDING_NOTE.match(shown)
-                or ABOLISHED.fullmatch(shown) or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)):
+                or ABOLISHED.fullmatch(shown) or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)
+                or item.code is None and ends_a_name(item.name)):
             return False
         last = item.lines[-1][0]
         slack += (last.y1 - last.y0) * (1 if item.code is not None or unclosed(item.name) else .5) + (3 if item.code is not None else 0)
