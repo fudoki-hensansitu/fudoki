@@ -1,5 +1,6 @@
 import unittest
 
+from ingestion.fiscal.layouts.settlement_statement.statement import Box, Builder, Line
 from ingestion.lib.lookalike_checks import check_names, suspicious
 from ingestion.lib.ocr_lookalikes import correct, read_as_printed
 
@@ -34,6 +35,12 @@ class OcrLookalikesTest(unittest.TestCase):
         check_names(nodes, [{'name': '介護諸費赛'}])
         with self.assertRaisesRegex(ValueError, '一般管理費'):
             check_names(nodes, [{'name': '介護諸費赛'}, {'name': '一般管理費'}])
+
+    def test_a_subject_misread_on_one_page_stays_one_node(self):
+        builder = Builder('general')
+        line = Line([Box('b', 1, '介護サービス費', 10, 10, 80, 20)])
+        first = builder.node(None, '科目', 1, '款', '1', '介護サービス費', line, 1, reuse=True)
+        self.assertIs(builder.node(None, '科目', 1, '款', '1', '介護サ一ビス費', line, 2, reuse=True), first)
 
 
 if __name__ == '__main__':

@@ -7,7 +7,9 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from ingestion.lib.conversion import ConversionContext, write_conversion
+from ingestion.lib.lookalike_checks import check_names
 from ingestion.lib.node_tables import AMOUNT_POSITION_SUFFIXES, amount_position_fields, write_coverage_words
+from ingestion.lib.ocr_lookalikes import read_as_printed, receipt_notes
 from ingestion.lib.parquet import ParquetColumn
 from ingestion.generic.reading import Reading
 
@@ -65,7 +67,7 @@ class Reader(Reading):
 
     def ocr_words(self, source, options):
         from ingestion.generic.scan import apply_name_corrections, apply_variant_chars
-        pages, notes = {}, []
+        pages, notes, respelled = {}, [], []
         for ocr in source.get('ocr', []):
             observation = json.loads(gzip.decompress(Path(ocr['path']).read_bytes()))
             if observation['origin']['sha256'] != source['sha256']:
@@ -108,6 +110,10 @@ class Reader(Reading):
                             words.append({'text': joined[2], 'xMin': cut + .5, 'yMin': y0, 'xMax': x1, 'yMax': y1})
                             continue
                         words.append({'text': text, 'xMin': x0, 'yMin': y0, 'xMax': x1, 'yMax': y1})
+                for word in words:
+                    if (printed := read_as_printed(word['text'])) != word['text']:
+                        respelled.append(f'{number}頁 {word["text"]}→{printed}')
+                        word['text'] = printed
                 words.sort(key=lambda w: (w['yMin'] + w['yMax']) / 2)
                 rows = []
                 for word in words:
@@ -121,7 +127,7 @@ class Reader(Reading):
                     for word in row:
                         word['yMin'] = top
                 pages[number] = words
-        return pages, notes
+        return pages, notes + receipt_notes(respelled)
 
     def lines(self, words):
         result = []
@@ -582,6 +588,8 @@ class Reader(Reading):
                 {'款項目合計の印字行': parents}, ensure_ascii=False, indent=2) + '\n')
             columns = self.DETAIL_COLUMNS
             meta = self.detail_metadata(columns, account)
+        check_names([{'physical_page': row['物理頁'], 'name_text': text} for row in rows if row['物理頁'] in read
+                     for key, text in row.items() if key.endswith('名称')], [])
         output = write_conversion(destination / (table_id + '.parquet'),
                                   [{key: row.get(key) for key in columns} for row in rows],
                                   columns=self.table_columns(columns),

@@ -9,7 +9,7 @@
   "conversions": [
     {
       "id": "general-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "57d02763a1068295203a51b00d094d94f4c0cda03b60f0432d0b4ad5c2cc39e2"

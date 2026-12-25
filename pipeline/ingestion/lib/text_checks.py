@@ -331,7 +331,7 @@ def _columns(chars: list[Char]) -> list[list[Char]]:
 
 def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_sizes: dict[int, tuple[float, float]],
              regions: list[dict] = (), corrections: list[dict] = (), headings: list[str] = (), agreed: set[str] = frozenset(),
-             respell: Callable[[str], str] | None = None, limit: int = 40) -> dict:
+             respell: Callable[[int, str], str] | None = None, limit: int = 40) -> dict:
     started = time.perf_counter()
     by_page = defaultdict(PageChars)
     same: dict[tuple, Char] = {}
@@ -357,7 +357,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         candidates = _reading_order([c for c in by_page[page].between(box[1] - 1., box[3] + 1.)
                                      if _inside(c, box) and c not in claimed])
         if respell:
-            for char, spelled in zip(candidates, respell(''.join(c.char for c in candidates)), strict=True):
+            for char, spelled in zip(candidates, respell(page, ''.join(c.char for c in candidates)), strict=True):
                 char.char = spelled
         left = []
         for part in (code, name):

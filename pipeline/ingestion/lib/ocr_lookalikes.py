@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 
+from ingestion.lib.lookalike_checks import check_names
+
 KANA = 'ァ-ヴ'
 WORD = f'{KANA}ー'
 MISREAD = f'{WORD}一二工卜夕力口'
@@ -103,3 +105,9 @@ def receipt_notes(changed: list[str]) -> list[str]:
         return []
     return [f'OCR が形の似た字に読んだ名称 {len(changed)} 件を、前後の字で決まる共通の規則（ocr_lookalikes.py）で直した: '
             + '・'.join(changed) + '。']
+
+
+def settle(nodes: list[dict], printed: list[dict]) -> list[str]:
+    changed = correct(nodes)
+    check_names(nodes, printed)
+    return receipt_notes(changed)

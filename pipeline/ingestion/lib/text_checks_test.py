@@ -46,7 +46,7 @@ class TextConservationTests(unittest.TestCase):
     def test_a_misread_character_put_right_across_a_wrap_leaves_nothing(self):
         chars = printed(((100, 100, 200, 110), '地域包括支援センタ'), ((100, 112, 140, 122), '一運営'))
         result = conserve(chars, [node('地域包括支援センター運営', (100, 100, 200, 122))], [], page_sizes=SIZES,
-                          respell=read_as_printed)
+                          respell=lambda page, text: read_as_printed(text))
         self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
     def test_agreed_kind_is_counted_apart_and_other_kinds_are_dropped(self):

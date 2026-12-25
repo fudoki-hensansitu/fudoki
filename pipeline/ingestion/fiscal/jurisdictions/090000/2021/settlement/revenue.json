@@ -66,7 +66,7 @@
     },
     {
       "id": "public-debt-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "b9a08f307c40a331a85a948888a9dbe8aef8adbffa5b7fc2f476f83e6adf6988"
@@ -143,7 +143,7 @@
     },
     {
       "id": "hospital-loan-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "150549d56b023e296d44cebc8c47fa932ce9a7d802e34a4345d017c69784f21c"
@@ -220,7 +220,7 @@
     },
     {
       "id": "single-parent-loan-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "e68b808a46954d5129d318308c6cdc50e3df8b8db9bded3f0644a03b3645177f"
@@ -299,7 +299,7 @@
     },
     {
       "id": "disability-mutual-aid-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "1818ffdd767d9e5ad07896443c61711336e5b978e94e76b4bef312067cf4ac78"
@@ -378,7 +378,7 @@
     },
     {
       "id": "national-health-insurance-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "f5ee3c11396d023597fd7a1402a95b0962f1928dc23f7852a74e5a505b25cbce"
@@ -469,7 +469,7 @@
     },
     {
       "id": "sme-advancement-loan-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "7c95902bd0a8b82a18daf7a9fbacb958cd5570c33da27a763203cca0e46a26db"
@@ -558,7 +558,7 @@
     },
     {
       "id": "farming-support-loan-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "defada93b2277501a1a119bb770b66ff532837521521a26088964c598d53ceff"
@@ -665,7 +665,7 @@
     },
     {
       "id": "prefectural-forest-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "78f049c15933748e6c211a109995f2f3ba7f580fa273d45765cd2adec39aa3f9"
@@ -756,7 +756,7 @@
     },
     {
       "id": "forestry-improvement-loan-settlement",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "f8b173e2184a22694239063d6cc60ac9cffb9e213874f15836cac33d47973a9b"

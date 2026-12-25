@@ -76,12 +76,19 @@ def code_path(value: str) -> Path:
     return path
 
 
+TEXT_CONVERTER = 'fiscal/layouts/generic_text/convert.py'
+MIXED_CONVERTER = 'fiscal/layouts/generic_mixed/convert.py'
+
+
 def options_schema(conversion: dict) -> str:
+    if conversion['converter'] == MIXED_CONVERTER:
+        return options_schema({'converter': TEXT_CONVERTER})
     return str(Path(conversion['converter']).with_name('options.schema.json'))
 
 
 FINGERPRINT_EXCLUDED = frozenset({'fiscal/manifest.py', 'lib/imports.py'})
-GENERIC_PDF_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py',
+GENERIC_PDF_CONVERTERS = frozenset({TEXT_CONVERTER,
+                                    MIXED_CONVERTER,
                                     'fiscal/layouts/generic_scan/convert.py',
                                     'fiscal/layouts/workflow_text/convert.py'})
 DISCOVERY_PATTERN_KINDS = ('layout', 'headers', 'subject', 'breakdown', 'repairs')
@@ -277,6 +284,8 @@ def validate(document: dict, *, path: Path | None = None, check_code: bool = Tru
             if not conversion['converter'].startswith(allowed) or not conversion['converter'].endswith('/convert.py'):
                 raise ValueError('Converter must be a shared or target-local layout entry')
             code_path(conversion['converter'])
+            if conversion['converter'] == (TEXT_CONVERTER if conversion.get('ocr_inputs') else MIXED_CONVERTER):
+                raise ValueError(f'A text PDF with OCR pages is read by {MIXED_CONVERTER}, one without by {TEXT_CONVERTER}')
             schema_path = code_path(options_schema(conversion))
             jsonschema.Draft202012Validator(json.loads(schema_path.read_text())).validate(conversion['options'])
             if 'workflow' in conversion['options']:

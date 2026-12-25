@@ -271,7 +271,7 @@
     },
     {
       "id": "long-term-care-insurance-initial-revenue",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "75a7ebebc9a22f82b118905be972385054933697c16728b85eedb1cb34ffd60e"

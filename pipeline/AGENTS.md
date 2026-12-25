@@ -14,7 +14,7 @@
 - Git は宣言・入力の参照・判断の seed、非公開 R2 は出典・取り込みの表・OCR の観測。`.cache/`・`.build/` は作り直せる
 - 取り込みの表は、宣言・出典・コード・tool の版から決まる key で置き、書き換えない（`ingestion/fiscal/tables.py`）。置くのは CI だけ
 - 合否だけを決める検査は `*_checks.py` に置き、key から外す。厳しくしたら変換済みの全表に `ingestion:verify --remote` を当てる
-- OCR は変換の外で一度だけ取って固定する。前後の字で決まる誤読は `ingestion/lib/ocr_lookalikes.py` の規則、ほかは宣言で直し、怪しい字が残った表は保存しない
+- OCR は変換の外で一度だけ取って固定する。OCR の頁がある文字の PDF は `generic_mixed` で読む。前後の字で決まる誤読は `ingestion/lib/ocr_lookalikes.py` の規則、ほかは宣言で直し、怪しい字が残った表は保存しない
 
 ## 取り込み
 

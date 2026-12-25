@@ -9,7 +9,7 @@
   "conversions": [
     {
       "id": "general-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "df7822158664f5a52cb6cd1b5f69530fc8ed0bd179b3f5c83a56a0fbe6d0a034"
@@ -131,7 +131,7 @@
     },
     {
       "id": "national-health-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285"
@@ -216,7 +216,7 @@
     },
     {
       "id": "care-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285"
@@ -300,7 +300,7 @@
     },
     {
       "id": "elderly-medical-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285"
@@ -384,7 +384,7 @@
     },
     {
       "id": "geriatric-facility-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285"
@@ -468,7 +468,7 @@
     },
     {
       "id": "hospital-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285"

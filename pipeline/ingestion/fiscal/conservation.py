@@ -41,7 +41,7 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
                          if reading == 'text' or 'observation_id' not in rule],
             headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())],
             agreed={kind for entry in declared for kind in entry.get('unread_text', ())},
-            respell=None if reading == 'text' else ocr_lookalikes.read_as_printed)
+            respell=lambda page, text: ocr_lookalikes.read_as_printed(text) if page in ocr_pages else text)
         result['ocr_pages'] = ocr_pages
         result['reading'] = reading
     except Exception as error:
