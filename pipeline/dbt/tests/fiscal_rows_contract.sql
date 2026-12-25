@@ -3,7 +3,11 @@ rows as (
     select *, amount_yen is null and (
         physical_page = min(physical_page) over (partition by source_table_key)
         or (axis_header = subject_axis and node_kind in ('款', '項')
-            and count(amount_yen) over (partition by source_table_key, node_id) > 0)) as continued
+            and count(amount_yen) over (partition by source_table_key, node_id) > 0)
+        or (axis_header = subject_axis and node_kind = '款' and exists (
+            select 1 from {{ ref('fiscal_subject_excerpt') }} x
+            where x.jurisdiction_code = printed.jurisdiction_code and x.fiscal_year = printed.fiscal_year
+              and x.document_kind = printed.document_kind and x.account_name = printed.account_name))) as continued
     from printed
 ),
 counts as (select source_table_key, count(*) as n from rows group by 1),

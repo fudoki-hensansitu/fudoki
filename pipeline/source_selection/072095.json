@@ -75,6 +75,16 @@
           "scope": [
             {
               "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
               "direction": "expenditure",
               "pages": [
                 {

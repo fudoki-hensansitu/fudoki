@@ -20,7 +20,7 @@ def _name_below(item, above) -> str | None:
 
 
 def _second_line_start(item, above) -> tuple[float, float, float] | None:
-    if len(item.lines) >= 2 and all(g.text.isdigit() for g in item.lines[0]):
+    if len(item.lines) >= 2 and all(g.text.rstrip('.．').isdigit() for g in item.lines[0]):
         return item.lines[1][0].x0, 3, _height(above)
     first = item.lines[0][0]
     rest = first.text[len(item.code):]

@@ -17,7 +17,7 @@ def render(path: str) -> str:
 
 
 class DivisionTest(unittest.TestCase):
-    def run_model(self, rows, tables):
+    def run_model(self, rows, tables, excerpts=()):
         con = duckdb.connect()
         typed = ', '.join(f'{c}::bigint as {c}' if c == 'amount_yen' else f'{c}::integer as {c}'
                           if c == 'physical_page' else f'{c}::varchar as {c}' for c in COLUMNS)
@@ -35,6 +35,9 @@ class DivisionTest(unittest.TestCase):
             1 as nodes_row_count from (values ('a', '甲局'), ('b', '乙局'), ('w', null)) t(source_table_key, division)
             where source_table_key in ({})'''.format(', '.join(f"'{t}'" for t in tables)))
         con.execute('create table fiscal_kan_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
+        con.execute('create table fiscal_subject_excerpt (jurisdiction_code varchar, fiscal_year integer, document_kind varchar, account_name varchar)')
+        for excerpt in excerpts:
+            con.execute('insert into fiscal_subject_excerpt values (?, ?, ?, ?)', excerpt)
         con.execute('create table stg_fiscal__nodes as select source_table_key, null::varchar as axis_header from fiscal_metadata_tables where false')
         con.execute('create table nodes as ' + render('models/intermediate/fiscal/int_fiscal__nodes.sql'))
         failures = con.execute(f"select * from ({render('tests/fiscal_rows_contract.sql')}) where failure <> 'missing_or_duplicated_row'").fetchall()
@@ -66,6 +69,16 @@ class DivisionTest(unittest.TestCase):
         self.assertEqual(con.execute("select amount_yen, amount_source_page from nodes where node_id = 'K'").fetchone(), (150, 6))
         _, failures = self.run_model(self.shares(kan_b=49) + whole, ['a', 'b', 'w'])
         self.assertEqual([f[1] for f in failures], ['cross_table_subject_disagreement'])
+
+    def test_a_kan_row_without_an_amount_passes_only_in_a_declared_excerpt(self):
+        rows = [('a', 'x', None, None, 'X', None, '科目', '款', '1', '議会費', '1', None, None, 10, 'o0', 1),
+                ('a', 'k', None, None, 'K', None, '科目', '款', '2', '総務費', '2', None, None, None, 'o0', 2),
+                ('w', 'k', None, None, 'K', None, '科目', '款', '2', '総務費', '2', None, None, 150, 'o1', 6)]
+        _, failures = self.run_model(rows, ['a', 'w'])
+        self.assertEqual([f[1] for f in failures], ['cross_table_subject_disagreement'])
+        con, failures = self.run_model(rows, ['a', 'w'], [('fixture', 2025, 'settlement', '一般会計')])
+        self.assertEqual(failures, [])
+        self.assertEqual(con.execute("select amount_yen from nodes where node_id = 'K'").fetchone(), (150,))
 
     def test_tables_without_a_division_still_must_agree(self):
         rows = [(t, 'k', None, None, 'K', None, '科目', '款', '1', '総務費', '1', None, None, amount, 'o0', 6)

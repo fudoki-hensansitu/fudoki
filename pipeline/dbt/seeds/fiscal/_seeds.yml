@@ -270,3 +270,23 @@ seeds:
                 values: ['source', 'gap']
       - name: basis
         data_tests: [not_null]
+
+  - name: fiscal_subject_excerpt
+    meta:
+      role: source-declaration
+    description: |
+      款の額と、項・目の額を別の表から取り、項・目の表が一部の費目を印字しない会計の宣言。款の合計（printed_yen）と
+      目の合計（listed_yen）を額ごと書く。合計の検査は、この会計だけ、内訳の和が款の額より小さいことを通す。
+      額が変わったら tests/fiscal_initial_account_totals.sql が止める。
+    config:
+      column_types:
+        jurisdiction_code: varchar
+        fiscal_year: integer
+        document_kind: varchar
+        account_name: varchar
+        printed_yen: bigint
+        listed_yen: bigint
+        basis: varchar
+    columns:
+      - name: basis
+        data_tests: [not_null]
