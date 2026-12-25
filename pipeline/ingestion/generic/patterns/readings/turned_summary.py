@@ -14,7 +14,7 @@ from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, write_covera
 from ingestion.lib.parquet import write_parquet
 from shared.amount import number
 
-AMOUNT = re.compile(r'△?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)')
+AMOUNT = re.compile(r'[△▲]?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)')
 CODE = re.compile(r'^([0-9０-９]+)[．.]')
 SUB = re.compile(r'^[(（]([0-9０-９]+)[)）]')
 DASH = re.compile(r'[-－−‐]')
