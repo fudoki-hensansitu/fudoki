@@ -2,7 +2,7 @@ import unittest
 
 from ingestion.generic.layout import Band, Glyph
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, items
+from ingestion.generic.tree import Group, PricedRows, items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -52,16 +52,23 @@ class UnclosedBracketTest(unittest.TestCase):
 
 
 class AmountOnTheSecondLineTest(unittest.TestCase):
-    def names(self, first: str, amount_limit: float | None) -> list[str]:
-        words = [glyph('4', 60.0, 100.0), glyph(first, 72.0, 100.0), glyph('費（課）', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+    def names(self, code: str | None, first: str, priced: int) -> list[str]:
+        words = [*([glyph(code, 60.0, 100.0)] if code else []), glyph(first, 72.0 if code else 60.0, 100.0),
+                 glyph('費（課）', 72.0 if code else 60.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
                  glyph('1', 72.0, 124.0), glyph('報酬', 84.0, 124.0), glyph('553', 260.0, 124.0, 4.0)]
-        return [item.name for item in items(group(words), '説明', limit=290.0, amount_limit=amount_limit)]
+        held = group(words)
+        rows = [(code is not None, 60.0 - held.x0, index < priced) for index in range(10)]
+        return [item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))]
 
-    def test_a_name_as_wide_as_the_names_beside_amounts_goes_on(self):
-        self.assertEqual(self.names('スマートフォン活用支援事業', 176.0), ['スマートフォン活用支援事業費(課)', '報酬'])
+    def test_a_numbered_name_without_its_usual_amount_goes_on(self):
+        self.assertEqual(self.names('4', '活用支援事業', 9), ['活用支援事業費(課)', '報酬'])
 
-    def test_a_shorter_heading_keeps_the_next_row_apart(self):
-        self.assertEqual(self.names('活用支援事業', 176.0), ['活用支援事業', '費(課)', '報酬'])
+    def test_a_numbered_heading_among_headings_keeps_the_next_row_apart(self):
+        self.assertEqual(self.names('4', '活用支援事業', 5), ['活用支援事業', '費(課)', '報酬'])
+
+    def test_an_unnumbered_name_goes_on_only_when_it_fills_the_column(self):
+        self.assertEqual(self.names(None, 'スマートフォン活用支援事業', 9), ['スマートフォン活用支援事業費(課)', '報酬'])
+        self.assertEqual(self.names(None, '活用支援事業', 9), ['活用支援事業', '費(課)', '報酬'])
 
 
 class NameUnderItsAmountTest(unittest.TestCase):
