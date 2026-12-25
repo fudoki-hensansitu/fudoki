@@ -568,7 +568,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
         _join_overlapping_rereads(page)
     _read_zeros(path, number, config, page, missed())
     if clean_digits:
-        _read_zeros(path, number, config, page, _clean_marks(path, number, config, page, dashed), dashed, "clean")
+        _read_zeros(path, number, config, page, _clean_marks(path, number, config, page, dashed, ink_dark), dashed, "clean")
     rest = ink_areas(missed(), rules)
     if letterspaced_names and rest:
         _read_lines(path, number, config, page, rest, rules, dashed)
@@ -629,8 +629,9 @@ def _zero_shaped(mark: Sequence[float]) -> bool:
     return 1.0 <= mark[2] - mark[0] <= 6.5 and 3.5 <= mark[3] - mark[1] <= 9.0
 
 
-def _clean_marks(path: Path, number: int, config: PaddleConfig, page: dict, dashed: bool) -> list[tuple[float, ...]]:
-    return missed_ink(_whitened(path, number, config.dpi, dashed) < pdf_rules.DARK, 72 / config.dpi, _boxes(page))
+def _clean_marks(path: Path, number: int, config: PaddleConfig, page: dict, dashed: bool,
+                 ink_dark: int) -> list[tuple[float, ...]]:
+    return missed_ink(_whitened(path, number, config.dpi, dashed) < ink_dark, 72 / config.dpi, _boxes(page))
 
 
 def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks: Sequence[Sequence[float]],
