@@ -291,14 +291,17 @@ def _notation_context(words, matches, strong=None, strong_boxes=None):
     for (page, _), line in merged_lines.items():
         line.sort(key=lambda item: item[0][0])
         for start in range(len(line)):
-            joined = ''
+            joined, numbers_apart = '', False
             for end in range(start, min(start + 16, len(line))):
                 if end > start and line[end][0][0] - line[end - 1][0][2] > 12:
                     break
+                numbers_apart = numbers_apart or (joined[-1:].isdigit() and line[end][1][:1].isdigit()
+                                                  and line[end][0][0] - line[end - 1][0][2] > 2)
                 joined += line[end][1]
-                if matches(joined):
+                certain = strong is not None and strong(joined, numbers_apart)
+                if certain or matches(joined):
                     matched.update((page, tuple(box)) for box, _ in line[start:end + 1])
-                    if strong is not None and strong(joined):
+                    if certain:
                         strong_boxes.update((page, tuple(box)) for box, _ in line[start:end + 1])
     return matched, lines, merged_lines
 

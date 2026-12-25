@@ -15,6 +15,14 @@ from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
                                       normalize, runs, text)
 
+OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
+BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
+FUNDING_NOTE = re.compile(r'(?:特財|特定財源|財源)[:：]')
+SETSU_NAME = re.compile(
+    r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
+    r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
+    r'|公課費|繰出金)[0-9,.()]*')
+CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
@@ -27,6 +35,10 @@ AGE_WORD = re.compile(r'(?:歳|歲)(?:児|以上|未満|以下|から|まで|[0-
 CODE_LED = re.compile(r'^[0-9０-９]{1,4}[^0-9０-９,，.．]')
 TRANSFER = re.compile(r'(流用|充用|充当|予備費支出|予備費充当|予備費[よか]り|第[0-9０-９]+節[へか]|^第[0-9０-９]+[款項目節]|^[○〇●]?同[款項目])')
 ENDED_TRANSFER = re.compile(r'(?:流用|充用)$')
+
+
+def ends_a_name(name: str) -> bool:
+    return name.count('(') + name.count('（') < name.count(')') + name.count('）')
 
 
 def unclosed(name: str) -> bool:
@@ -228,7 +240,7 @@ PAREN_TAIL = re.compile(r'(?:[(（][^()（）]*[)）])+$')
 FUNDING_HEADING = '(特定財源の内訳'
 YEAR_LED = re.compile(r'^([0-9]{1,2})(?:19|20)[0-9]{2}年')
 COUNTED = re.compile(r'^[0-9０-９]+(?:番(?!号)|歳|階|年(?!金)|か月|ヶ月|箇所|世帯|人目|ミリ|キロ|メートル|インチ|時間(?!外))')
-ONLY_COUNT = re.compile(r'^[0-9]+(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$')
+ONLY_COUNT = re.compile(r'^[0-9]+(?:(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$|号線)')
 GROUPED = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+')
 YEN_AMOUNT = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+円')
 LEADING_AMOUNT = re.compile(r'([△▲]?[0-9]{1,3}(?:,[0-9]{3})+)(?=[^0-9,])')
@@ -652,6 +664,92 @@ def _signed_amounts(words: list[Glyph]) -> list[Glyph]:
     return [joined.get(id(w), w) for w in words if id(w) not in gone]
 
 
+@dataclass
+class PricedRows:
+    rows: list[tuple[bool, float, bool]] = field(default_factory=list)
+    end: float = 0
+
+    def fills(self, line: list[Glyph]) -> bool:
+        return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
+
+    def expects_amount(self, item: Item) -> bool:
+        first, last = item.lines[0][0], item.lines[-1]
+        height = first.y1 - first.y0
+        alike = [priced for coded, offset, priced in self.rows
+                 if coded == (item.code is not None) and abs(offset - (first.x0 - item.group.x0)) <= max(3, .5 * height)]
+        return (len(alike) >= 5 and sum(alike) >= .8 * len(alike)
+                and (item.code is not None or self.fills(last)))
+
+    def follows(self, item: Item, label: list[Glyph]) -> bool:
+        last = item.lines[-1]
+        return (label[0].page == last[0].page and not item.amounts
+                and 0 < label[0].y0 - last[0].y0 <= 2 * max(g.y1 - g.y0 for g in last))
+
+    def wraps(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, slack: float) -> bool:
+        shown = normalize(text(label))
+        if (item is None or not item.lines or item.decided or code is not None or not label or not money
+                or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name) or FUNDING_NOTE.match(shown)
+                or ABOLISHED.fullmatch(shown) or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)
+                or item.code is None and ends_a_name(item.name)):
+            return False
+        last = item.lines[-1][0]
+        slack += (last.y1 - last.y0) * (1 if item.code is not None or unclosed(item.name) else .5) + (3 if item.code is not None else 0)
+        return (self.follows(item, label)
+                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
+                and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
+
+
+def heads_list(following, start: float, child: float) -> bool:
+    last = True
+    for label, money, code in following:
+        if not label:
+            continue
+        last = False
+        if code is None and money and abs(label[0].x0 - child) <= 3:
+            return True
+        if label[0].x0 <= start + 3:
+            return False
+    return last
+
+
+def amount_below(item: Item | None, label: list[Glyph], following: tuple | None) -> list[list[Glyph]]:
+    if item is None or item.code is None or not label or following is None:
+        return []
+    below, money, code, _ = following
+    first = below[0] if below else money[0][0]
+    return money if (code is None and first.page == label[0].page and (not below or abs(first.x0 - label[0].x0) <= 3)
+                     and 0 < first.y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
+
+
+def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
+    found: dict[str, PricedRows] = defaultdict(PricedRows)
+    printed: list[tuple[Group, list[tuple[list[Glyph], list[list[Glyph]], str | None]]]] = []
+    for logical in logicals:
+        for group in column_groups(logical):
+            if group.subject:
+                continue
+            settings = (layout or {}).get(group.axis) or {}
+            rows = []
+            for line in lines([w for band in group.bands for w in band.words]):
+                label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
+                if not UNIT_CELL.match(normalize(text(label))):
+                    rows.append((label, money, _split_code(normalize(text(label)))[0]))
+            printed.append((group, rows))
+            found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
+    for group, rows in printed:
+        for index, (label, money, code) in enumerate(rows):
+            if not label or BRACKETED.fullmatch(normalize(text(label))):
+                continue
+            below = rows[index + 1] if index + 1 < len(rows) else None
+            if below is not None and not money and below[1] and below[2] is None:
+                if not below[0]:
+                    money = below[1]
+                elif code is not None and (found[group.axis].fills(label) or not heads_list(rows[index + 2:], label[0].x0, below[0][0].x0)):
+                    continue
+            found[group.axis].rows.append((code is not None, label[0].x0 - group.x0, bool(money)))
+    return found
+
+
 def line_limits(logicals: list[Logical]) -> dict[str, float]:
     ends: dict[str, list[float]] = defaultdict(list)
     for logical in logicals:
@@ -690,7 +788,8 @@ def text_edges(logicals: list[Logical]) -> dict[str, float]:
 def items(group: Group, header: str, margins: set[int] | None = None,
           roles: dict[int, str] | None = None, limit: float | None = None, ocr: bool = False,
           amount_brackets: bool = False, settings: dict | None = None, joined_codes: bool = False,
-          column_amounts: list[Glyph] | None = None, edge: float | None = None) -> list[Item]:
+          column_amounts: list[Glyph] | None = None, priced: PricedRows | None = None,
+          edge: float | None = None) -> list[Item]:
     numbers = quirk(settings, 'full_width_numbers')
     entries = entries_of(group, margins, amount_brackets, bool((settings or {}).get('bare_amounts')),
                          numbers, quirk(settings, 'long_numbers'), quirk(settings, 'glued_number_stops'),
@@ -933,6 +1032,12 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 previous.kinds.append((label, run, f'{header}／{label_text}'))
             previous.lines.append(label)
             continue
+        reassigned = (priced is not None and previous is not None and previous.code is not None and code is None
+                      and bool(money) and CALCULATION.match(label_text) is not None and priced.follows(previous, label)
+                      and priced.expects_amount(previous))
+        if previous is not None and reassigned:
+            previous.amounts.extend((header, run) for run in money)
+            money = []
         shown = normalize(text(label)) if label else ''
         bracketed = shown[:1] in ('（', '(', '【', '[') and shown[-1:] in ('）', ')', '】', ']')
         closing = quirk(settings, 'bracket_line_closes_name')
@@ -972,7 +1077,18 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
-        if wrapped and opened_department is None and not bracketed_subject:
+        wrapped = wrapped or (priced is not None and edge_quirk is None and not closed and not marked and not beside(label)
+                              and priced.wraps(previous, label, money or amount_below(
+                                  previous, label, entries[index + 1] if index + 1 < len(entries) else None),
+                                  code, float(settings.get('name_start_slack', 0)))
+                              and not (previous.code is not None and not bracketed and not unclosed(previous.name)
+                                       and not priced.fills(previous.lines[-1]) and heads_list(
+                                  (entry[:3] for entry in entries[index + (1 if money else 2):]), previous.lines[0][0].x0, label[0].x0))
+                              and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
+                                   == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                              and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
+                              and not (headings is not None and headings.module.indented_under(label, previous)))
+        if wrapped and not reassigned and opened_department is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -1294,12 +1410,12 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
                     result[-1].name += normalize(text(piece))
                 continue
             abolished = document_quirk('abolished_marks')
-            for piece in free:
-                name = normalize(text(piece))
+            for own in [sorted(free, key=centre)] if free and document_quirk('codeless_subject_wraps') is not None else [[piece] for piece in free]:
+                name = ''.join(normalize(text(piece)) for piece in own)
                 if abolished is not None:
                     name = abolished.module.strip(name)
-                item = Item(group, piece[0].page, [piece], None, name, 0)
-                _measure(item, piece, None)
+                item = Item(group, own[0][0].page, own, None, name, 0)
+                _measure(item, own[0], None)
                 result.append(item)
             continue
         deepest_token = max(range(len(tokens)), key=lambda i: tokens[i][0])
@@ -1919,15 +2035,16 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     taught = [logical for logical in logicals if not logical.ocr] or logicals
     margins = code_margins(taught)
     edges = number_edges(taught, pattern)
-    limits = line_limits(taught)
+    limits, priced = line_limits(taught), priced_rows(taught, layout)
     text_name_edges = text_edges(taught)
     name_edges = text_name_edges
     stacking = stacked_columns(taught)
     scanned = [logical for logical in logicals if logical.ocr] if taught is not logicals else []
     if scanned:
         scan_margins, scan_edges, scan_limits = code_margins(scanned), number_edges(scanned, pattern), line_limits(scanned)
+        scan_priced = priced_rows(scanned, layout)
         scan_name_edges = text_edges(scanned)
-        text_taught = (margins, edges, limits, text_name_edges)
+        text_taught = (margins, edges, limits, priced, text_name_edges)
     skipped: list[Logical] = []
     gaps = document_quirk('code_gap_wraps')
     labelled = document_quirk('labelled_amount_cells')
@@ -1939,8 +2056,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     funding_blocks: dict[str, bool] = {}
     for logical in logicals:
         if scanned:
-            margins, edges, limits, name_edges = (scan_margins, scan_edges, scan_limits, scan_name_edges) \
-                if logical.ocr else text_taught
+            margins, edges, limits, priced, name_edges = \
+                (scan_margins, scan_edges, scan_limits, scan_priced, scan_name_edges) if logical.ocr else text_taught
         ordered = groups(logical, pattern)
         if not any(g.subject for g in ordered) and not prints_phase(logical):
             skipped.append(logical)
@@ -1965,7 +2082,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 group_items = items(group, header, margins.get(group.axis), roles, limits.get(group.axis), logical.ocr,
                                     bool(layout and layout.get(group.axis, {}).get('amount_brackets')),
                                     (layout or {}).get(group.axis), column_amounts=column,
-                                    edge=name_edges.get(group.axis))
+                                    priced=priced.get(group.axis), edge=name_edges.get(group.axis))
             elif group.mode == 'indent':
                 group_items = items(group, group.axis, joined_codes=not logical.ocr,
                                     settings={'quirks': {'repeated_subject_headings': True}}

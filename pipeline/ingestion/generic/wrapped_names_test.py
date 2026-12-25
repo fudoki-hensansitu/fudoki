@@ -1,8 +1,10 @@
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from ingestion.generic.layout import Band, Glyph, normalize, text
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, items
+from ingestion.generic.tree import Group, PricedRows, items, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -49,6 +51,127 @@ class UnclosedBracketTest(unittest.TestCase):
         with building({'quirks': {'bracketed_subjects': True}}):
             names = [item.name for item in items(group(words), '説明')]
         self.assertEqual(names, ['職員費57人(再任用短時間職員1人、産休・育休代替者3人含む)'])
+
+
+class AmountOnTheSecondLineTest(unittest.TestCase):
+    def names(self, code: str | None, first: str, priced: int) -> list[str]:
+        words = [*([glyph(code, 60.0, 100.0)] if code else []), glyph(first, 72.0 if code else 60.0, 100.0),
+                 glyph('費（課）', 72.0 if code else 60.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('1', 72.0, 124.0), glyph('報酬', 84.0, 124.0), glyph('553', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(code is not None, 60.0 - held.x0, index < priced) for index in range(10)]
+        return [item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))]
+
+    def test_a_numbered_name_without_its_usual_amount_goes_on(self):
+        self.assertEqual(self.names('4', '活用支援事業', 9), ['活用支援事業費(課)', '報酬'])
+
+    def test_the_second_line_may_open_with_a_dot_inside_a_bracket(self):
+        words = [glyph('12.', 60.0, 100.0, 5.0), glyph('報酬（スクール・サポート', 75.0, 100.0), glyph('・スタッフ）', 75.0, 112.0),
+                 glyph('553', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['報酬(スクール・サポート・スタッフ)'])
+
+    def test_a_numbered_heading_among_headings_keeps_the_next_row_apart(self):
+        self.assertEqual(self.names('4', '活用支援事業', 5), ['活用支援事業', '費(課)', '報酬'])
+
+    def test_a_numbered_name_may_take_three_lines(self):
+        words = [glyph('1', 60.0, 100.0), glyph('都市計画道路3・4・', 72.0, 100.0), glyph('8号線整備に要する経', 72.0, 112.0),
+                 glyph('費', 72.0, 124.0), glyph('9,653', 260.0, 124.0, 4.0),
+                 glyph('2', 60.0, 136.0), glyph('公園費', 72.0, 136.0), glyph('100', 260.0, 136.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['都市計画道路3・4・8号線整備に要する経費', '公園費'])
+
+    def test_a_numbered_heading_over_a_list_keeps_its_rows_apart(self):
+        words = [glyph('01', 60.0, 100.0), glyph('加算事業', 72.0, 100.0), glyph('生活扶助', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('医療扶助', 72.0, 124.0), glyph('1,000', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['加算事業', '生活扶助', '医療扶助'])
+
+    def test_a_name_that_fills_the_column_goes_on_over_a_list(self):
+        words = [glyph('12', 60.0, 100.0), glyph('コンビニ収納代行業務委', 72.0, 100.0), glyph('託料', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('保守委託料', 72.0, 124.0), glyph('1,000', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['コンビニ収納代行業務委託料', '保守委託料'])
+
+    def test_a_row_whose_amount_is_printed_alone_below_counts_as_priced(self):
+        words = [glyph('1', 60.0, 100.0), glyph('災害復旧事業費', 72.0, 100.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        logical = SimpleNamespace(ocr=False)
+        with patch('ingestion.generic.tree.column_groups', return_value=[held]):
+            self.assertEqual([row[2] for row in priced_rows([logical])['説明'].rows], [True])
+
+    def test_two_lines_of_a_name_may_stand_over_an_amount_printed_alone(self):
+        words = [glyph('23', 60.0, 100.0), glyph('給付金（低所得世帯以外', 72.0, 100.0), glyph('の世帯分）事業費（課）', 72.0, 112.0),
+                 glyph('9,653', 260.0, 124.0, 4.0), glyph('3', 72.0, 136.0), glyph('手当', 84.0, 136.0), glyph('100', 260.0, 136.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        found = items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))
+        self.assertEqual([(item.name, len(item.amounts)) for item in found], [('給付金(低所得世帯以外の世帯分)事業費(課)', 1), ('手当', 1)])
+
+    def test_a_bracket_left_open_closes_on_the_last_line_of_the_page(self):
+        words = [glyph('7', 60.0, 100.0), glyph('改修費（解消分', 72.0, 100.0), glyph('）', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 236.0))], ['改修費(解消分)'])
+
+    def test_a_transfer_note_is_left_to_its_own_reading(self):
+        words = [glyph('2', 60.0, 100.0), glyph('項1目10節', 72.0, 100.0), glyph('から流用', 72.0, 112.0), glyph('16,000', 260.0, 112.0, 4.0),
+                 glyph('3', 60.0, 124.0), glyph('報酬', 72.0, 124.0), glyph('100', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertIn('から流用', [item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))])
+
+    def test_the_last_line_of_a_heading_does_not_take_the_row_below(self):
+        words = [glyph('支援金等分）の納付に要する費用', 60.0, 100.0), glyph('一般被保険者支援金等分', 60.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(False, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['支援金等分)の納付に要する費用', '一般被保険者支援金等分'])
+
+    def test_a_funding_note_beside_the_amount_is_no_name(self):
+        words = [glyph('10', 60.0, 100.0), glyph('会計年度任用職員の人件費', 72.0, 100.0), glyph('特財：国庫支出金', 80.0, 112.0),
+                 glyph('220,985', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual(items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))[0].name, '会計年度任用職員の人件費')
+
+    def test_a_complete_setsu_name_does_not_go_on(self):
+        self.assertEqual(self.names('1', '報酬', 10), ['報酬', '費(課)', '報酬'])
+
+    def test_a_department_below_a_numbered_name_belongs_to_it_across_an_underline(self):
+        words = [glyph('4', 60.0, 100.0), glyph('子育て会議運営事業', 72.0, 100.0), glyph('（子育て課）', 72.0, 112.0), glyph('4,741', 260.0, 112.0, 4.0)]
+        band = Band(50.0, 300.0, 1, ('説明',), [90.0, 109.0, 130.0], 90.0, 130.0, words=words, kind='label')
+        held = Group([band], '説明', False)
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows([], 0.0))], ['子育て会議運営事業(子育て課)'])
+
+    def test_an_unnumbered_name_goes_on_only_when_it_fills_the_column(self):
+        self.assertEqual(self.names(None, 'スマートフォン活用支援事業', 9), ['スマートフォン活用支援事業費(課)', '報酬'])
+        self.assertEqual(self.names(None, '活用支援事業', 9), ['活用支援事業', '費(課)', '報酬'])
+
+
+    def test_an_amount_beside_the_calculation_belongs_to_the_name_above(self):
+        for name in ('職員報酬', '職員報酬(短時間'):
+            words = [glyph('1', 60.0, 100.0), glyph(name, 72.0, 100.0), glyph('223,200円×2人', 76.0, 112.0, 6.0),
+                     glyph('5,357', 260.0, 112.0, 4.0)]
+            held = group(words)
+            found = items(held, '説明', limit=290.0, priced=PricedRows([(True, 60.0 - held.x0, True)] * 10, 176.0))
+            self.assertEqual([(item.name, len(item.amounts)) for item in found], [(name, 1), ('223,200円×2人', 0)])
+
+
+class SubjectNameTest(unittest.TestCase):
+    def test_a_codeless_name_in_one_cell_is_one_subject_when_declared(self):
+        words = [glyph('学校施設整備基金', 72.0, 92.0), glyph('繰入金', 72.0, 106.0)]
+        self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金', '繰入金'])
+        with building({'quirks': {'codeless_subject_wraps': True}}):
+            self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金繰入金'])
 
 
 class NameUnderItsAmountTest(unittest.TestCase):
