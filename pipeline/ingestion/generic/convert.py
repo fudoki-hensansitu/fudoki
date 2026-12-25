@@ -2,13 +2,12 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from functools import cache
 import hashlib
 import json
 from pathlib import Path
 import re
 
-from ingestion.generic import mixed, observe as observe_module, scan as scan_module
+from ingestion.generic import mixed, observations, scan as scan_module
 from ingestion.generic.patterns import building, document_quirk
 from ingestion.generic.repair import Report
 from ingestion.generic.runtime import run_pages
@@ -17,11 +16,9 @@ from ingestion.generic.workflow import effective_settings
 from ingestion.generic.headers import canonical
 from ingestion.generic.layout import SUBJECT_LEVELS, Glyph, is_amount, lines, normalize
 from ingestion.generic.notes import kind_of
-from ingestion.lib import imports
 from ingestion.lib.table_columns import node_columns, node_rows
 from ingestion.lib.node_tables import AMOUNT_COLUMNS, coverage_regions, phase_dictionary, write_coverage_words
 from ingestion.lib.parquet import write_parquet
-from ingestion.paths import CACHE
 
 NOTE_SEPARATOR = '／注記／'
 ACCOUNT_CODE = re.compile(r'[0-9０-９][-－―—.．][0-9０-９]')
@@ -359,16 +356,6 @@ def _glued_amount_split(page: int, word) -> list[tuple]:
     return [(page, (word.x0, word.y0, cut, word.y1), found.group(1)), (page, (cut, word.y0, word.x1, word.y1), found.group(2))]
 
 
-@cache
-def observation_code() -> str:
-    return imports.fingerprint(imports.closure([Path(observe_module.__file__).resolve()]))[:8]
-
-
-def observation_cache(source: dict, pages: list[int]) -> Path:
-    page_key = hashlib.sha256(','.join(map(str, pages)).encode()).hexdigest()[:16]
-    return CACHE / 'generic-observation' / f'{source["sha256"]}-{page_key}-{observation_code()}.json'
-
-
 @dataclass
 class Table:
     nodes: list[dict]
@@ -412,7 +399,7 @@ def _build_table(source: dict, options: dict, *, stop: bool = True) -> Table:
     check_ocr_rereads(options, ocr_numbers)
     ocr = (ocr_numbers, lambda hook: scan_module.read_pages(source, options, layout, ocr_numbers, rule_hook=hook, keep_marks=True)) if ocr_numbers else None
     built, report, observed, logicals = run_pages(
-        Path(source['path']), pages, observation_cache(source, [p for p in pages if p not in ocr_numbers]),
+        Path(source['path']), pages, observations.words(source, [p for p in pages if p not in ocr_numbers]),
         document_kind=source['target']['document_kind'], account=account, stop=stop,
         partial=bool(options.get('partial')), direction=source.get('direction'),
         layout=(layout or {}).get('breakdown'), columns=(layout or {}).get('columns'),

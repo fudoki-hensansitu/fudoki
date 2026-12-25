@@ -52,7 +52,7 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
     clips: dict[int, tuple | None] = {}
 
     def clip_of(handle):
-        address = ctypes.cast(handle, ctypes.c_void_p).value
+        address = ctypes.addressof(handle.contents)
         if address not in clips:
             clip = raw.FPDFPageObj_GetClipPath(handle)
             box, boxes = None, []
@@ -84,7 +84,7 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
     for index in range(raw.FPDFPage_CountObjects(page.raw)):
         handle = raw.FPDFPage_GetObject(page.raw, index)
         if cover is not None:
-            order[ctypes.cast(handle, ctypes.c_void_p).value] = index
+            order[ctypes.addressof(handle.contents)] = index
         if raw.FPDFPageObj_GetType(handle) == raw.FPDF_PAGEOBJ_PATH:
             l, b, r, t = (ctypes.c_float() for _ in range(4))
             raw.FPDFPageObj_GetBounds(handle, l, b, r, t)
@@ -96,11 +96,11 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
                 flat_paths.add(len(paths) - 1)
     found = []
     flat: set[int] = set()
+    l, r, b, t = (ctypes.c_double() for _ in range(4))
     for index in range(textpage.count_chars()):
         code = raw.FPDFText_GetUnicode(textpage.raw, index)
         if code in (0, 10, 13, 32, 0x3000):
             continue
-        l, r, b, t = (ctypes.c_double() for _ in range(4))
         if not raw.FPDFText_GetCharBox(textpage.raw, index, l, r, b, t):
             continue
         if em_boxes:
@@ -111,7 +111,7 @@ def _glyphs(pdf, number: int, opening: bool = False, form_clips: bool = False, c
             l = load_pattern("repairs", "opening_cell").left_edge(raw, textpage, index, l)
         handle = raw.FPDFText_GetTextObject(textpage.raw, index)
         visible = inside((l.value, b.value, r.value, t.value), clip_of(handle)) if handle else True
-        if visible and covers and handle and (at := order.get(ctypes.cast(handle, ctypes.c_void_p).value)) is not None:
+        if visible and covers and handle and (at := order.get(ctypes.addressof(handle.contents))) is not None:
             visible = not cover.hidden((l.value, b.value, r.value, t.value), at, covers)
         if not visible and form_clips:
             ol, ob, orr, ot = (ctypes.c_float() for _ in range(4))
@@ -216,6 +216,9 @@ def _without_hidden(words: list[Word], glyphs) -> list[Word]:
     return kept
 
 
+FULLY_SHOWN: set[tuple] = set()
+
+
 def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: frozenset = frozenset(),
                    form_clips: bool = False, character_map: dict[str, str] | None = None) -> None:
     import pypdfium2 as pdfium
@@ -225,14 +228,22 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
                                       'em_boxes' in repairs, 'white_cover' in repairs)
         cached = {page.number: read(page.number) for page in pages} if 'line_clips' in repairs else {}
         offset = load_pattern("repairs", "line_clips").offset([found for found, _ in cached.values()]) if cached else 0.0
+        file = pdf_path.stat()
+        reading = (str(pdf_path), file.st_mtime_ns, file.st_size, repairs, form_clips, tuple(sorted((character_map or {}).items())))
         for page in pages:
             traced = document_quirk('traced_glyphs')
+            shifted = document_quirk('shifted_hidden_copies')
+            remembered = traced is None and shifted is None and 'line_clips' not in repairs
+            if remembered and (*reading, page.number) in FULLY_SHOWN:
+                continue
             if traced is not None:
                 glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map)
             else:
                 glyphs, paths = cached.get(page.number) or read(page.number)
+            if remembered and all(visible for _, _, visible in glyphs):
+                FULLY_SHOWN.add((*reading, page.number))
+                continue
             glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height]
-            shifted = document_quirk('shifted_hidden_copies')
             if shifted is not None:
                 image = shifted.module.render(pdf_path, page.number)
                 glyphs = shifted.module.hide(pdf_path, page.number, page.width, glyphs, image)

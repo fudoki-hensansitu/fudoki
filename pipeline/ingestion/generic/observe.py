@@ -5,10 +5,9 @@ from pathlib import Path
 import json
 import re
 import unicodedata
-import subprocess
-import tempfile
 
 from ingestion.generic.pdf_words import Word, drop_hidden_copies, words
+from ingestion.lib.page_image import render
 
 
 @dataclass(frozen=True)
@@ -284,12 +283,7 @@ def _joined(strokes: list[dict], gap: float = 1.0) -> list[dict]:
 
 
 def _inked(pdf: Path, page, rects: list[dict]) -> list[bool]:
-    import numpy as np
-    from PIL import Image
-    with tempfile.TemporaryDirectory() as directory:
-        subprocess.run(['pdftoppm', '-f', str(page.page_number), '-l', str(page.page_number), '-r', '144', '-gray', '-png',
-                        str(pdf), str(Path(directory) / 'page')], check=True)
-        image = np.array(Image.open(next(Path(directory).glob('page*.png'))).convert('L'))
+    image = render(pdf, page.page_number, cropped=False)
     scale = image.shape[1] / float(page.width)
     dark = []
     for rect in rects:
@@ -348,6 +342,7 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             return [Page(p['number'], p['width'], p['height'], [Word(*w) for w in p['words']],
                          [Rule(*r) for r in p['rules']]) for p in data['observed']]
     import pdfplumber
+    from ingestion.generic.page_graphics import drawn
     result = []
     first, last = min(pages), max(pages)
     poppler = words(pdf, first, last, character_map)
@@ -357,8 +352,10 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             page = document.pages[number - 1]
             items = drop_hidden_copies(pdf, number, width, items)
             items = covered_by_notes(page, items, [note for note in stamped_notes or () if note['page'] == number])
-            items, glyph_rules = rule_glyphs(items, page.chars)
-            result.append(Page(number, width, height, items, merge_rules(_to_poppler(page, _segments(page, pdf)) + glyph_rules)))
+            framed = any('\u2500' <= c <= '\u257f' for word in items for c in word.text)
+            items, glyph_rules = rule_glyphs(items, page.chars if framed else ())
+            result.append(Page(number, width, height, items,
+                               merge_rules(_to_poppler(page, _segments(drawn(page), pdf)) + glyph_rules)))
             page.close()
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)

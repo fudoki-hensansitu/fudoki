@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from pathlib import Path
-import subprocess
-import tempfile
+
+from ingestion.lib import page_image
 
 SCOPE = 'document'
 OPTIONS = {'oneOf': [{'const': True}, {
@@ -34,12 +35,7 @@ DRIFT = 5.
 
 
 def render(pdf: Path, number: int):
-    import numpy as np
-    from PIL import Image
-    with tempfile.TemporaryDirectory() as directory:
-        subprocess.run(['pdftoppm', '-f', str(number), '-l', str(number), '-r', '144', '-gray', '-png', str(pdf),
-                        str(Path(directory) / 'page')], check=True)
-        return np.array(Image.open(next(Path(directory).glob('page*.png'))).convert('L'))
+    return page_image.render(pdf, number, cropped=False)
 
 
 CORNER = .2
@@ -73,10 +69,18 @@ def _hide(pdf: Path, number: int, width: float, glyphs: list, image=None, reach:
     for index, (box, char, visible) in enumerate(glyphs):
         if not char.isspace():
             by_line.setdefault(char, []).append(index)
+    level_with = {}
+    for members in by_line.values():
+        ordered = sorted((glyphs[b][0][1], place) for place, b in enumerate(members))
+        heights = [y for y, _ in ordered]
+        for a in members:
+            y = glyphs[a][0][1]
+            near = ordered[bisect_left(heights, y - LEVEL):bisect_right(heights, y + LEVEL)]
+            level_with[a] = [members[place] for place in sorted(place for _, place in near)]
     doubled = set()
     for members in by_line.values():
         for a in members:
-            for b in members:
+            for b in level_with[a]:
                 dx = glyphs[b][0][0] - glyphs[a][0][0]
                 if glyphs[a][2] and glyphs[b][2] and a not in doubled and b not in doubled and a != b \
                         and (0 < dx < HAIR or (dx == 0 and a < b)) and abs(glyphs[b][0][1] - glyphs[a][0][1]) < LEVEL:
@@ -88,7 +92,7 @@ def _hide(pdf: Path, number: int, width: float, glyphs: list, image=None, reach:
     distances = Counter()
     for members in by_line.values():
         for a in members:
-            for b in members:
+            for b in level_with[a]:
                 gap = glyphs[b][0][0] - glyphs[a][0][0]
                 if reach[0] < gap < reach[1] and abs(glyphs[b][0][1] - glyphs[a][0][1]) < PLACE \
                         and (not declared or glyphs[a][2] != glyphs[b][2]):
@@ -99,7 +103,7 @@ def _hide(pdf: Path, number: int, width: float, glyphs: list, image=None, reach:
     pairs = []
     for members in by_line.values():
         for a in members:
-            for b in members:
+            for b in level_with[a]:
                 if abs(glyphs[b][0][0] - glyphs[a][0][0] - shift) < SPREAD and abs(glyphs[b][0][1] - glyphs[a][0][1]) < PLACE:
                     pairs.append((a, b))
     if not pairs:
