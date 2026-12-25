@@ -6,6 +6,55 @@
     {
       "target": {
         "jurisdiction": "400009",
+        "fiscal_year": 2023,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和５年度歳入歳出決算事項別明細書",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/jikoubetumeisaisyo05.html",
+      "inspected_at": "2026-12-25T11:38:06+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/238294.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "a8bef90f675fa2860623d214a2e0d44fb03174869f81c08f1ff85c58155e6fdd",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 247
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/238297.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "f26653eb58c578a927b460af3005182a99604cc303c6ee48070e186fb1adf2c3",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 176
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "400009",
         "fiscal_year": 2024,
         "document_kind": "settlement"
       },
