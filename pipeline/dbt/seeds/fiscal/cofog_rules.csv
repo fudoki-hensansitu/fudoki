@@ -90,6 +90,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 6,transfer-to-general,132047,,,,,,一般会計繰出金,contains,繰出金,out-of-scope,,eliminated,目,一般会計,特別会計から一般会計への精算返還。同一主体内の移転として消去する。COFOG の対象である経費・非金融資産への純投資のいずれでもないため分類の対象外,false
 7,debt-principal,,,,公債費,,,元金,eq,,out-of-scope,,retained,目,,市債の元金償還。金融負債の返済であり、COFOG の対象である経費・非金融資産への純投資のいずれでもない,false
 8,debt-interest,,,,公債費,,,利子,eq,,assigned,01.7,retained,目,,市債利子。COFOG 01.7 公債取引にあたる,false
+30,debt-cost,,,,公債費,,,公債諸費,eq,,assigned,01.7,retained,目,,公債の発行・償還の事務費。COFOG 01.7 公債取引にあたる（debt-interest と同じ。利子は先の規則が取る）,false
 9,fund-accumulation,,,,,,,,eq,積立金,out-of-scope,,retained,節,,基金への積立。金融資産の取得であり COFOG の集計対象ではない,false
 10,refund,132047,,,,償還金及び還付加算金,,,eq,,out-of-scope,,retained,項,,過誤納金の還付。歳入の戻しであり経費ではない,false
 11,contingency,,,,予備費,,,,eq,,unclassifiable,,retained,款,,予備費。COFOG の対象だが、執行されるまで機能が決まらないため割り当ての根拠が無い,false
@@ -349,6 +350,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 982,kind-fallback-debt,,,公債費,,,,,,,assigned,01.7,retained,目,,公債費の特別会計で元金・利子以外の目（公債諸費など発行・償還の事務）を公債取引 01.7 に分類する（keyword-debt-cost と同じ。例: 281000 公債費）。元金と繰出金は先の規則が取る。,false
 983,kind-fallback-tv-reception,,,テレビ共同受信,,,,,,,unclassifiable,,retained,目,,テレビ共同受信施設の整備・管理は放送の受信環境の維持であり COFOG 08.3 放送・出版に当たるが、マスタ（packages/fiscal/cofog-master.ts）は 08.3 を持たない。捨てずに分類不能として残す。,false
 984,kind-fallback-salary-utility,,,給与及び公共料金,,,,,,,unclassifiable,,retained,目,,各会計の職員の給与と公共料金を一括して支払う特別会計（132012 八王子市の給与及び公共料金特別会計）。どの会計のどの事業の給与・料金かは目の名前で分からず、機能を決められない。捨てずに分類不能として残す。,false
+985,kind-fallback-cemetery,,,市営墓地,,,,,,,assigned,06.2,retained,目,,市営墓地の目は墓地の管理・運営であり COFOG 06.2 地域開発（vocab-cemetery の霊園・斎場と同じ）。償還・積立・繰出など行き先が違う目は先の規則が取る。,true
 1326,vocab-funeral-hall,,一般会計,,,,,聖苑,contains,,assigned,06.2,retained,目,,聖苑（火葬場・葬祭場）の運営を霊園・斎場の規則と同じく地域アメニティに寄せる。境界の判断のため暫定とする。,true
 1327,keyword-health-medical,,一般会計,,衛生費,,,保健医療,contains,,assigned,07,retained,目,,衛生費に属する保健医療を保健に分類する。名称からの判断で定義の確認が要るため暫定とする。,true
 1328,keyword-school-management-general,,一般会計,,教育費,学校教育費,,学校管理,contains,,assigned,09,retained,目,,学校教育費に属する学校管理は学校段階を名称から分けられないため COFOG 09 教育の division 止まりで暫定とする。,true
