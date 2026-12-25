@@ -181,6 +181,31 @@
           "table_id": "kaigo-expenditure"
         }
       ]
+    },
+    {
+      "id": "ichiba-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6"
+        }
+      ],
+      "options": {
+        "account": "地方卸売市場特別会計",
+        "table_id": "ichiba-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/ichiba_expenditure_summary_2025.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "ichiba-expenditure"
+        }
+      ]
     }
   ]
 }
