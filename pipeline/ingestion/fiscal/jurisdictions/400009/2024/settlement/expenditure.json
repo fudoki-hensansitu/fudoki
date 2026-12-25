@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "target": {
+    "jurisdiction": "400009",
+    "fiscal_year": 2024,
+    "document_kind": "settlement"
+  },
+  "direction": "expenditure",
+  "conversions": [
+    {
+      "id": "general-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "glyphs": {
+                "15435": "齢"
+              },
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。並びの外にある1字はここに書く。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "general-expenditure"
+        }
+      ]
+    }
+  ]
+}
