@@ -1326,6 +1326,14 @@
             "observed_name": "C",
             "corrected_name": "(",
             "reason": "物理106頁、節「委託料」の額 (65) の開き括弧。OCR が「(」を「C」と読んだ。原典の描画で確かめた。"
+          },
+          {
+            "id": "p85-diligence",
+            "page": 85,
+            "code": null,
+            "observed_name": "勤勉于手千光当",
+            "corrected_name": "勤勉手当",
+            "reason": "原画85頁の説明の印字は「勤勉手当」（2,458千円）。"
           }
         ]
       },
