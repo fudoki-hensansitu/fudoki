@@ -232,8 +232,9 @@ def scope_condition(table: str, names: list[str], jurisdictions: Sequence[str], 
     return '"jurisdiction_code" in (' + ', '.join(literal(j) for j in jurisdictions) + ')'
 
 
-def table_rows(con: duckdb.DuckDBPyConnection, table: str, names: list[str], order: str, where: str = '') -> Iterator[tuple]:
-    cursor = con.execute(f'select {", ".join(chr(34) + n + chr(34) for n in names)} from main."{table}"{where} order by {order}')
+def rows_by_keys(con: duckdb.DuckDBPyConnection, table: str, names: list[str], key: str, keys: Sequence[str]) -> Iterator[tuple]:
+    cursor = con.execute(f'select {", ".join(chr(34) + n + chr(34) for n in names)} from main."{table}" '
+                         f'where "{key}" in (select unnest(?))', [list(keys)])
     while chunk := cursor.fetchmany(FETCH_ROWS):
         yield from chunk
 
@@ -771,11 +772,7 @@ def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table]
         spec = tables[name]
         names = [c['name'] for c in spec['columns']]
         key = spec['primary_key']
-        scope = (scopes or {}).get(name, '')
-        writes = set(diff.writes)
-        rows = (row for row in table_rows(con, name, names, key, and_where('', scope) if scope else '')
-                if row[names.index(key)] in writes)
-        for batch in pack(insert_statements(name, names, rows)):
+        for batch in pack(insert_statements(name, names, rows_by_keys(con, name, names, key, diff.writes))):
             d1.batch(batch)
     for name in changed:
         count = (lambda name=name: scope_keys.row_counts(name)) if scope_keys and name in SCOPE_KEYS else None
