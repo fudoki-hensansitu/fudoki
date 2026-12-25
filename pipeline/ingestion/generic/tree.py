@@ -2392,8 +2392,6 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 opened_departments[item.group.axis] = above.closing_department
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
-            if row is None and stack:
-                row = (stack[-1], *subject_row(stack[-1], logical))
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
                     and (row[0].depth < subject_depth or item.code is None) and id(item) not in numbered_names \
                     and row[1] - .5 <= item.anchor <= row[2] + .5 \
@@ -2797,11 +2795,13 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                             unowned_runs.append((record, money))
                         continue
                     header = '／'.join(band.header)
+                    own_kind = False
                     if band.inline:
                         word = normalize(''.join(g.text for g in line if g not in money and g.text not in SIGNS))
                         kind = kind_heading(word, band.header[-1]) if word else None
                         if kind is None and band.inline_free and word:
                             kind = word
+                        own_kind = kind is not None
                         if kind is None and not word and waiting is not None \
                                 and 0 < sum((g.y0 + g.y1) / 2 for g in money) / len(money) - waiting[1] <= 2.2 * (money[0].y1 - money[0].y0):
                             kind = waiting[0]
@@ -2839,6 +2839,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         unpaid_rounds.extend(stacked_label)
                         unpaid = False
                     if stacked is not None and stacked[1] == _cell(band, y) \
+                            and not (own_kind and is_amount_kind(stacked[0])) \
                             and not header.endswith(f'／{stacked[0]}'):
                         header = f'{header}／{stacked[0]}'
                         unpaid = False
