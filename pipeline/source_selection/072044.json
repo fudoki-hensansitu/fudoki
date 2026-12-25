@@ -1917,7 +1917,7 @@
           "sha256": "db6c426856756ec7745f87cf8557732bfe327a71a2fe7f66afaf6453d06f5230",
           "scope": [
             {
-              "account": "国民健康保険事業特別会計",
+              "account": "国民健康保険事業特別会計（事業勘定）",
               "direction": "revenue",
               "pages": [
                 {
@@ -1927,7 +1927,27 @@
                 {
                   "start": 9,
                   "end": 12
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計（事業勘定）",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 8
                 },
+                {
+                  "start": 13,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計（直診勘定）",
+              "direction": "revenue",
+              "pages": [
                 {
                   "start": 43,
                   "end": 43
@@ -1939,17 +1959,9 @@
               ]
             },
             {
-              "account": "国民健康保険事業特別会計",
+              "account": "国民健康保険事業特別会計（直診勘定）",
               "direction": "expenditure",
               "pages": [
-                {
-                  "start": 8,
-                  "end": 8
-                },
-                {
-                  "start": 13,
-                  "end": 34
-                },
                 {
                   "start": 44,
                   "end": 44

@@ -206,6 +206,210 @@
                     "table_id": "general-initial"
                 }
             ]
+        },
+        {
+            "id": "national-health-insurance-business-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "db6c426856756ec7745f87cf8557732bfe327a71a2fe7f66afaf6453d06f5230"
+                }
+            ],
+            "options": {
+                "account": "国民健康保険事業特別会計（事業勘定）",
+                "table_id": "national-health-insurance-business-initial",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "財源内訳": {
+                                    "excluded": {
+                                        "kind": "財源内訳",
+                                        "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類と額を名前の下に複数行で印字し、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            },
+                            "説明": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "特定財源内訳": "財源内訳",
+                                        "分担金及び負担金": "財源内訳",
+                                        "使用料及び手数料": "財源内訳",
+                                        "国庫支出金": "財源内訳",
+                                        "県支出金": "財源内訳",
+                                        "財産収入": "財源内訳",
+                                        "寄付金": "財源内訳",
+                                        "諸収入": "財源内訳",
+                                        "繰入金": "財源内訳",
+                                        "交通安全対策特別交付金": "財源内訳",
+                                        "寄附金": "財源内訳",
+                                        "（特定財源の内訳）": "財源内訳",
+                                        "診療収入": "財源内訳",
+                                        "繰越金": "財源内訳"
+                                    },
+                                    "note_runs": {
+                                        "（特定財源の説明）": "財源内訳"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "市債": "財源内訳"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true,
+                        "codeless_name_levels": true,
+                        "sibling_depth": true,
+                        "bracketed_subjects": true
+                    }
+                },
+                "pages": [
+                    [
+                        13,
+                        34
+                    ]
+                ],
+                "excluded_boxes": [],
+                "name_corrections": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "national-health-insurance-business-initial"
+                }
+            ]
+        },
+        {
+            "id": "national-health-insurance-clinic-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "db6c426856756ec7745f87cf8557732bfe327a71a2fe7f66afaf6453d06f5230"
+                }
+            ],
+            "options": {
+                "account": "国民健康保険事業特別会計（直診勘定）",
+                "table_id": "national-health-insurance-clinic-initial",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "財源内訳": {
+                                    "excluded": {
+                                        "kind": "財源内訳",
+                                        "reason": "本年度の財源内訳の欄を取り込まない。特定財源の種類と額を名前の下に複数行で印字し、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            },
+                            "説明": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "特定財源内訳": "財源内訳",
+                                        "分担金及び負担金": "財源内訳",
+                                        "使用料及び手数料": "財源内訳",
+                                        "国庫支出金": "財源内訳",
+                                        "県支出金": "財源内訳",
+                                        "財産収入": "財源内訳",
+                                        "寄付金": "財源内訳",
+                                        "諸収入": "財源内訳",
+                                        "繰入金": "財源内訳",
+                                        "交通安全対策特別交付金": "財源内訳",
+                                        "寄附金": "財源内訳",
+                                        "（特定財源の内訳）": "財源内訳",
+                                        "診療収入": "財源内訳",
+                                        "繰越金": "財源内訳"
+                                    },
+                                    "note_runs": {
+                                        "（特定財源の説明）": "財源内訳"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "市債": "財源内訳"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true,
+                        "codeless_name_levels": true,
+                        "sibling_depth": true,
+                        "bracketed_subjects": true
+                    }
+                },
+                "pages": [
+                    [
+                        47,
+                        54
+                    ]
+                ],
+                "excluded_boxes": [],
+                "name_corrections": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "national-health-insurance-clinic-initial"
+                }
+            ]
         }
     ]
 }
