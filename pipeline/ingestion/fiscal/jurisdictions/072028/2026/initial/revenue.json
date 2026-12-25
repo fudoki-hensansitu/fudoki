@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "target": {
+    "document_kind": "initial",
+    "fiscal_year": 2026,
+    "jurisdiction": "072028"
+  },
+  "direction": "revenue",
+  "conversions": [
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "general-revenue"
+        }
+      ],
+      "id": "general-initial",
+      "inputs": [
+        {
+          "sha256": "a170c2dbf5d0d2c62ede92a19a99cd1b6e0f651fecc945ae8be71da7588c5af2"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-revenue",
+        "pages": [
+          [
+            2,
+            2
+          ]
+        ],
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {},
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "科目": {
+                  "heading": "款"
+                },
+                "令和8年度／予算額": {
+                  "heading": "予算額"
+                },
+                "令和8年度／構成比(%)": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "比率の欄。金額の欄ではない。",
+                    "overhang": 5
+                  }
+                },
+                "令和7年度／予算額": {
+                  "heading": "前年度予算額"
+                },
+                "令和7年度／構成比(%)": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "比率の欄。金額の欄ではない。",
+                    "overhang": 5
+                  }
+                },
+                "比較／増減額": {
+                  "excluded": {
+                    "kind": "本文",
+                    "reason": "比較の欄の増減額。前年度との差で、予算額・前年度予算額の金額ではない。",
+                    "overhang": 5
+                  }
+                },
+                "比較／伸率(%)": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "比率の欄。金額の欄ではない。",
+                    "overhang": 5
+                  }
+                }
+              },
+              "spread": {
+                "gutter": 0.5
+              },
+              "header": {
+                "frame_headings": {
+                  "levels": [
+                    [
+                      "◆款別歳入",
+                      "◆財源別歳入"
+                    ]
+                  ],
+                  "keep": [
+                    "◆款別歳入"
+                  ]
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "stacked_tables_apart": true
+          }
+        }
+      }
+    }
+  ]
+}
