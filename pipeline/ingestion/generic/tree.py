@@ -660,6 +660,7 @@ class PricedRows:
                 or ends_transfer(item.name)):
             return False
         last = item.lines[-1][0]
+        slack += last.y1 - last.y0 if unclosed(item.name) else 0
         return (label[0].page == last.page and 0 < label[0].y0 - last.y0 <= 2 * max(g.y1 - g.y0 for g in item.lines[-1])
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + 3 + slack
                 and self.expects_amount(item))
