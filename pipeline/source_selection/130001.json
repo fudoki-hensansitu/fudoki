@@ -410,23 +410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/130001/2024/settlement-1.pdf",
-            "sha256": "bf65f32e9b1e6a9aa46e02d06282f18748c57e1ced4f20016234a13e235f5844",
-            "final_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-2"
-          },
-          {
-            "key": "fiscal/source-selection/130001/2024/settlement-2.pdf",
-            "sha256": "ce6bee769d588f88010e8074e13b3f347f6cdea15c5da681a84b3093e44fc391",
-            "final_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/06kessan-3"
-          }
-        ],
-        "archived_at": "2026-10-29T08:33:08.409Z"
-      }
+      ]
     },
     {
       "target": {
@@ -835,23 +819,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/130001/2025/settlement-1.pdf",
-            "sha256": "a36c26a7eccfdcb8a6551a98512f8671179e3b54c60b4193fe62a21cc94f9749",
-            "final_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/02_sainyuu_saisyutu_kessann_meisai_ippan-pdf"
-          },
-          {
-            "key": "fiscal/source-selection/130001/2025/settlement-2.pdf",
-            "sha256": "de771037f3ccdb64918aec203f4ae58fb7721c40708d0adc909e9a42fe1bc6ea",
-            "final_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/documents/d/kaikeikanri/03_sainyuu_saisyutu_kessann_meisai_tokubetu-pdf"
-          }
-        ],
-        "archived_at": "2026-10-29T08:33:15.626Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1260,23 +1228,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/130001/2026/initial-2.pdf",
-            "sha256": "a5765bb313198085c90124404d098342c3d83d69c6ad3265d29f1ad8f0172293",
-            "final_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8ippansetumei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/130001/2026/initial-1.pdf",
-            "sha256": "7ef91514c5ed78c57321171025c322868ecbcbf7bdabb63f6b06d6abee3cfc86",
-            "final_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/8tokkaisetumei.pdf"
-          }
-        ],
-        "archived_at": "2026-11-14T10:46:31.717Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1685,23 +1637,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/130001/2025/initial-1.pdf",
-            "sha256": "863b28c5352bd3f2200abb3a620b7e0fe3b678b87b03afbc9b9b59a0aded9f81",
-            "final_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7ippansetumei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/130001/2025/initial-2.pdf",
-            "sha256": "cba0f8def05f52f48bd64ac494886eef4cc613b9a48aa4759a5df856d9788bce",
-            "final_url": "https://www.zaimu1.metro.tokyo.lg.jp/zaisei/yosan/7tokkaisetumei.pdf"
-          }
-        ],
-        "archived_at": "2026-11-14T10:48:16.179Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2110,23 +2046,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/130001/2024/initial-2.pdf",
-            "sha256": "a1de0576d69a6ac33eca22246f2e599f0052a878514e0e0d635cc904561ae7f7",
-            "final_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6ippansetumei"
-          },
-          {
-            "key": "fiscal/source-selection/130001/2024/initial-1.pdf",
-            "sha256": "1af769f7706c129a8075b3445310d46b401cd10121e18477b01c344409c4cc1c",
-            "final_url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/6tokkaisetumei"
-          }
-        ],
-        "archived_at": "2026-11-14T10:49:43.605Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": []

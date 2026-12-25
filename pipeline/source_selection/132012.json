@@ -296,68 +296,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-5.pdf",
-            "sha256": "6c010aa999c8e5d1317b547a623f4084f664184085f38e74669886a0242f9b10",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/02saisyutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-2.pdf",
-            "sha256": "2a280ba0674760724104280566e82cfcf37894c8f29ee049ff17ea878d9e0745",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_1kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-3.pdf",
-            "sha256": "46c4155ba7e21bd7faaf85d606ca098ab156cb9e83493b876db3ce84953322c2",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_2kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-7.pdf",
-            "sha256": "8f26829d56fa61b5ac08dada3e8021ca6ddb099ab3c47e5b95caa0939b53476b",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_3kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-8.pdf",
-            "sha256": "9474f3693345f5944a97379b65dc1db8d9479822556371b713dc3f47fd8e1baa",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_4boshifushi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-9.pdf",
-            "sha256": "952499dd8a25e64c5b10c06a34d6f62e0abe12750f535b082bfb88cfee3d41c9",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_5tochi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-4.pdf",
-            "sha256": "46e948a1ea7a5fabaa36a876966b237d9f5fde0446c472ff37c562a00dc1ebd4",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_6chusyajo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-1.pdf",
-            "sha256": "248759d1f25b2ca31e3b338f2c0d2288c130cc86bca87f305120bc8243bbaff3",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_7kariire.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-6.pdf",
-            "sha256": "86688bda1be9090d9c017c4b438c978dfd6a355e3fef2fcb9d227847bc493142",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_8kyuukou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-10.pdf",
-            "sha256": "f18d09d281495b1d0bc31531c5e889771a7101bbd4a51e2b80f39e41073bbdd5",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/04_9gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2026/initial-11.pdf",
-            "sha256": "b27df817123b21c0a4f20dc5010e03a27c0779be86a50b4b0e738416a5bce911",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p037010_d/fil/01sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:50:58.300Z"
-      }
+      ]
     },
     {
       "target": {
@@ -588,23 +527,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/settlement-1.pdf",
-            "sha256": "4fce3f1c0fa18d24c537870bbf1abf37a9e954fc7efddb83254a5c6addf0ad02",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p037912_d/fil/R7shuyounasesaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2025/settlement-2.pdf",
-            "sha256": "8b1475f40fb2a048d3555035769dddb338107c21618505f618d24ecff2807d36",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p037909_d/fil/R7gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:36:12.328Z"
-      }
+      ]
     },
     {
       "target": {
@@ -843,23 +766,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/settlement-2.pdf",
-            "sha256": "51206fb84d7365cec1607e8b8260bacf3f598e597ad2696ea264bfd4d2da3e8e",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p035975_d/fil/R6shuyounasesaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2024/settlement-1.pdf",
-            "sha256": "47a49b647762a3d8227afbb94a85292dc26338c1374c5ab56a5bd2271f762b3d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p035974_d/fil/R6gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:54:58.276Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1074,18 +981,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/initial.pdf",
-            "sha256": "ed4cb9750b2df989e83984f7e93172d2d107fca323c1a75bd1d3b6691b26f499",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p035117_d/fil/yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:16:10.572Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1300,18 +1196,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/initial.pdf",
-            "sha256": "3882232b257c70691f3eafe7d493f8224a32ba5394602897313839c5c490503d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p033524_d/fil/yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:16:14.284Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1526,18 +1411,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/initial.pdf",
-            "sha256": "cc75adf3a03ea56319c9a4c1c980c9233d8b444fc69bb8af70527976bfde4520",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/001/p031863_d/fil/yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:16:17.911Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1708,23 +1582,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/settlement-1.pdf",
-            "sha256": "666f4a9bed4377f03801344a739a09a94d9576c47fe3af4700478a54d21aeb7a",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p034433_d/fil/R5shuyounasesaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2023/settlement-2.pdf",
-            "sha256": "db6fd7927e2af81dfb8da1139216552aba2c251dbab34602ab458b310f0a847c",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/003/p034423_d/fil/R5gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:16:32.454Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1766,18 +1624,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-1.pdf",
-            "sha256": "7a77d8d271c894923769133429e92fd73f10137245428aad670e9b6910a4d35e",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p032239_d/fil/hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:02.966Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1819,18 +1666,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-2.pdf",
-            "sha256": "6633d6e77f05ac58cf72c10218db7680026eda1a5982265ee1549e1611ae924f",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p032361_d/fil/R5_6hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:06.760Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1902,18 +1738,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-3.pdf",
-            "sha256": "47f1e0a06a4142cf51d57fd44b61a299166c3b6f714ee5b1d8bd12e361d8fad2",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p032812_d/fil/R5_9hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:10.702Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1975,18 +1800,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-4.pdf",
-            "sha256": "1f3a9ccc2ccee459f9a693a2e93eac493562d48863c825a698156c89e68105b1",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033169_d/fil/R5_11hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:15.042Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2028,18 +1842,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-5.pdf",
-            "sha256": "edc829e5f036b09768c288562a640b93d27feb6e97234a3a204e36425f112083",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033199_d/fil/R5_11hoseiyosannsyotuika.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:19.228Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2071,18 +1874,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-6.pdf",
-            "sha256": "c9df297e46e67fa0f9d533dca60e9578ca987962db35ff05923a7a3b5ddf101d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033380_d/fil/hoseiyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:22.723Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2124,18 +1916,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-7.pdf",
-            "sha256": "7b9950cc73b023f733dbcc8c7d4018ae16b2c8ac4f8431e2a2bf28be9992a6b9",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033407_d/fil/hoseiyosansyo-yosannsetum.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:26.510Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2245,23 +2026,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-8-2.pdf",
-            "sha256": "f8fc2918ae767456842c89ff2bd9cb84ab003b8ea550604f6bcd68c5a0e093a0",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033520_d/fil/R5_2hoseiyosannsyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2023/supplementary-8-1.pdf",
-            "sha256": "ac8a2f382cdbb1504b1fd0ccee3030ae909909ad8bb4fc4db84b46f70c924d75",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033520_d/fil/R5_2hoseiyosannsyotokubet.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:34.734Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2313,18 +2078,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-1.pdf",
-            "sha256": "5c7507c25e65d9727858d300acb2a023b02c8c96b956fa628b71e878e06b25db",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p033960_d/fil/R6_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:38.525Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2386,18 +2140,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-2.pdf",
-            "sha256": "b292ea201580f0aa71258edf033cfac8a7064302d3caf15a5726deb257650ed3",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p034388_d/fil/R609_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:42.386Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2439,18 +2182,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-3.pdf",
-            "sha256": "87caa676f59e72ec6adca77b63d3f531e7f228530263aae2c51a44954785e350",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p034578_d/fil/hoseiyosansyo-yosannsetum.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:46.243Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2482,18 +2214,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-4.pdf",
-            "sha256": "fa9105c8a3f9c80b5950858ce6059a58f7b40555a2ab42c198e53f337bb45589",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p034773_d/fil/hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:51.904Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2535,18 +2256,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-5.pdf",
-            "sha256": "b8176b3c8502c6d0ebb3e30c3d88ae158b50c387017f81d664b58ba366c9f299",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p034976_d/fil/hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:58.022Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2656,23 +2366,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-6-1.pdf",
-            "sha256": "0c45080788f6f88ce9244aaf9d2b32a1d9e3e078610dd889d178ace72408aeec",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p035101_d/fil/R6_2hoseiyosannsyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2024/supplementary-6-2.pdf",
-            "sha256": "f0012674b624dbbb648c25e9e6d9bdac90834b3aa38fd6e4dd6c120090d46008",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p035101_d/fil/R6_2hoseiyosannsyotokubet.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:07.037Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2724,18 +2418,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-1.pdf",
-            "sha256": "b9955da0d55cb32207ac8cfd2ff0cff5b27b311a30d7c8644a3197114e8b18ee",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p035536_d/fil/R7_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:11.754Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2767,18 +2450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-2.pdf",
-            "sha256": "51d3e70418fc151bdd5317aa52e6dfa9b251e50ab584b32d4fb4e9d508c6e295",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p035598_d/fil/R7_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:16.222Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2860,18 +2532,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-3.pdf",
-            "sha256": "7509a7e880bdb304ac4dbc2ee9d835a27387022ae5658667f2005b8d8c67876d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p035968_d/fil/R709_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:20.883Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2913,18 +2574,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-4.pdf",
-            "sha256": "37233472fed05df23709e64d8ef656b23e3357f291f1fb69e81df1f9fe548e4d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p036678_d/fil/R709_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:24.715Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2956,18 +2606,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-5.pdf",
-            "sha256": "13d79ed5a26ac88b4fa091e139e64ab73bb00732a2ac2b8e4c529147adf3c1e7",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p036788_d/fil/hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:29.360Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3009,18 +2648,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-6.pdf",
-            "sha256": "d0561b4815287f4bbaec75369b6392deb5ff66dbc80eddc6c63f4c6525802764",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p036923_d/fil/hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:32.743Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3140,23 +2768,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-7-1.pdf",
-            "sha256": "0b824d1df0b6d1b85c21e19c58214546603dbb378b31b2b3333169aa0ac94c0c",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p037005_d/fil/R7_2hoseiyosannsyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132012/2025/supplementary-7-2.pdf",
-            "sha256": "daf72b2a384cb5a17f15c02db7f920b5dedc28cafa0bde3045974af86dbb07be",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p037005_d/fil/R7_2hoseiyosannsyotokubet.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:44.551Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3208,18 +2820,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2026/supplementary-1.pdf",
-            "sha256": "afd05e9c3d924c3fe91bc600f33854339d462d7730e11998d7ddfbb7fbc2ca3d",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p037471_d/fil/R8_6hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:48.679Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3251,18 +2852,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2026/supplementary-2.pdf",
-            "sha256": "3982904c92453e1a36df21414c720ee7afe74dff3d437045b6ef4ee699f2364c",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p037516_d/fil/R8_6hoseituikayosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:52.995Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3314,18 +2904,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2026/supplementary-3.pdf",
-            "sha256": "1c0a803b7a914cf5b60d50466d454f0359e4b0af8a19fac54a8fc980f1f7f67b",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/010/001/002/p037835_d/fil/R809_hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:58.909Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3389,18 +2968,7 @@
             ]
           }
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2025/evaluation-settlement.csv",
-            "sha256": "1db4549701053f53e7503f2b3100519519ba96655287c54bb75afe21ae3fad63",
-            "final_url": "https://app.powerbi.com/view?r=eyJrIjoiN2U0NDBkZWEtNDAwMS00NjM0LThjMTItYzdhNjQ1NjQxNjgwIiwidCI6IjNhM2M3YWY2LWZhMDgtNDcyNy1hOGJjLTIxMGNmYjc3M2RjMCJ9"
-          }
-        ],
-        "archived_at": "2026-10-23T12:30:08.981Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3461,18 +3029,7 @@
             ]
           }
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2024/evaluation-settlement.csv",
-            "sha256": "d0f2b130785dcae29e528db1933e7b5e322b9756f815bef69a24a62915deaf14",
-            "final_url": "https://app.powerbi.com/view?r=eyJrIjoiNGRkZWMxNTctNDBjYS00ZTNlLWFmMzAtMDIxNjkyOWQ0MWI0IiwidCI6IjNhM2M3YWY2LWZhMDgtNDcyNy1hOGJjLTIxMGNmYjc3M2RjMCJ9"
-          }
-        ],
-        "archived_at": "2026-10-23T12:30:14.850Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3492,18 +3049,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132012/2023/evaluation-settlement.pdf",
-            "sha256": "3b301d963a7ce2288e84b3a63fb7b40cf71c1e984b30c9d6f245f36251b9a485",
-            "final_url": "https://www.city.hachioji.tokyo.jp/shisei/001/004/004/002/p034392_d/fil/hyoukasito.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:21:24.469Z"
-      }
+      ]
     }
   ]
 }

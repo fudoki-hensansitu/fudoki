@@ -110,23 +110,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2026/initial-1.pdf",
-            "sha256": "29ebd70b44520516134211661eb8c55e9974e16eab1149bb2c9ce9acbee8d66a",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/8toutsyoyosansetumeisyoippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2026/initial-2.pdf",
-            "sha256": "d1857e5aded11c978c08ef444cc6c986d0cacd7829992ba593b6f49564c3c609",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/8toutsyoyosansetumeisyotokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:48:24.065Z"
-      }
+      ]
     },
     {
       "target": {
@@ -283,28 +267,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/settlement-3.pdf",
-            "sha256": "eb1e83d3a3d62b08c35f2541011d19a1236a6bc7d2d685fdfe10625c79f0ece2",
-            "final_url": "https://www.city.koto.lg.jp/510100/documents/20251021113431.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2024/settlement-1.pdf",
-            "sha256": "734c41222d2704fd0b570a91c8bb7de8552795e51b3444e8c5e7b3a2f130dba3",
-            "final_url": "https://www.city.koto.lg.jp/510100/documents/20251021152823.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2024/settlement-2.pdf",
-            "sha256": "c984d993f874af2f50f6512c0b93316b8bd918a9a62f71a6a58f9796c7744263",
-            "final_url": "https://www.city.koto.lg.jp/510100/documents/20260114171302.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:48:33.827Z"
-      }
+      ]
     },
     {
       "target": {
@@ -336,18 +299,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2026/supplementary-1.pdf",
-            "sha256": "4d21addb1d3bf16476747b24a09e438d8f159560cb23f2ea7eef0b227fcf7d4e",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/8hosei1gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:37:37.753Z"
-      }
+      ]
     },
     {
       "target": {
@@ -389,18 +341,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2026/supplementary-2.pdf",
-            "sha256": "884d3e6c8aef01105b10d86320b830d97e92373a10d758da56b1c56f63ba277d",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/8hosei2gougaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:37:40.972Z"
-      }
+      ]
     },
     {
       "target": {
@@ -509,23 +450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/initial-2.pdf",
-            "sha256": "5d3b25227cf411f301c6ea445f39afdf3c4693a9f3509d7b4be42528e73bf99a",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/7toutsyoyosansetumeisyoippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2025/initial-1.pdf",
-            "sha256": "36e7d914f4778b237fcea6334e6b84a5832f42cb4477f1081dc2a0b24b97f593",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/7toutsyoyosansetumeisyotokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:42:48.301Z"
-      }
+      ]
     },
     {
       "target": {
@@ -634,23 +559,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/initial-1.pdf",
-            "sha256": "3f3ed6f83b373560a5fbdce0ca874b22ce7df66d0968ec8b6b6cef5418279fc4",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6toutsyoyosansetumeisyoippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2024/initial-2.pdf",
-            "sha256": "e5c3cfa2d976b0ec8afe9e731ffff437bb66d42dcd6684b7850be255aa01b3ca",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6toutsyoyosansetumeisyotokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:42:54.360Z"
-      }
+      ]
     },
     {
       "target": {
@@ -759,23 +668,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/initial-2.pdf",
-            "sha256": "4efda367f4883c409ff1f1b3990c836b78246f95ff6399013a5c0a69289cf183",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5toutsyoyosansetumeisyoippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2023/initial-1.pdf",
-            "sha256": "17fd376818c06744c7afa97f6960ba877e20a070f09c9700a1a19dca295361e9",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5toutsyoyosansetumeisyotokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:42:59.959Z"
-      }
+      ]
     },
     {
       "target": {
@@ -884,23 +777,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/settlement-2.pdf",
-            "sha256": "4690fc381cc95b3ba26ce3b0c29fc3d44dcb7c89d9d7bfd368081c34e1c72c3e",
-            "final_url": "https://www.city.koto.lg.jp/011102/kuse/yosanzaise/kessan/5672/documents/r5kessanjisseki-ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131083/2023/settlement-1.pdf",
-            "sha256": "0c82296d4b7f3bf919e9afb0dd4ba31b1323d45c7fae05f6c858cd458854ad37",
-            "final_url": "https://www.city.koto.lg.jp/011102/kuse/yosanzaise/kessan/5672/documents/r5kessanjisseki-tokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:43:06.383Z"
-      }
+      ]
     },
     {
       "target": {
@@ -942,18 +819,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-1.pdf",
-            "sha256": "86eea377099594ea8c3cebcec786b2867172e10e43d5ed52b63cd84dc048560a",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5hosei1gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:18.042Z"
-      }
+      ]
     },
     {
       "target": {
@@ -985,18 +851,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-2.pdf",
-            "sha256": "fc419f78357de80b59759c8e9b6c5eb8a0daeaddacb7dbcd8dece42137785635",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5hosei2gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:21.235Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1028,18 +883,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-3.pdf",
-            "sha256": "99a4a26a39d3587f662a07de7e4363947583c9392acede035872cdda81a74433",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5hosei3gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:24.108Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1071,18 +915,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-4.pdf",
-            "sha256": "882e785554f1d0b9b2e243f0b64281ac95aa81a67b475b5cfc45d750a36754c9",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/hosei4gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:26.931Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1114,18 +947,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-5.pdf",
-            "sha256": "efe629f48d13abffdfc3747e038b16cfd54895eb8180ffb7edb85bc6e808f3da",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/5hosei5gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:30.181Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1187,18 +1009,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/supplementary-6.pdf",
-            "sha256": "aa5f1d987b24efbaf61139d94df1647b386d053cd3e7eaccd41a939b918e62c0",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/r5hoseiyosansetumeisho-ippankaikei-tokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:37.250Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1230,18 +1041,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-1.pdf",
-            "sha256": "6463638910a0f165cd07b8a5c8ad4ab303afc74b212232d32803fe9e710e8188",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6hosei1gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:39.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1273,18 +1073,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-2.pdf",
-            "sha256": "e9ed0e7688ce3550947af64167327315708b415da68b178e551a9de2815291bf",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6hosei2gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:42.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1316,18 +1105,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-3.pdf",
-            "sha256": "7271c78e03958088a053c0a5a60335068847ff31d849ddab900cc7a29d7c63e2",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/4hosei3gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:45.717Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1359,18 +1137,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-4.pdf",
-            "sha256": "b61a370e5e6b35ac338259781eaf3293bceea5c0ba01eecc2b10d2d8ca6f0a58",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6hosei4gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:48.807Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1402,18 +1169,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-5.pdf",
-            "sha256": "a0f4fc5a5f4b850c3f520c42e447d25daa3425a51ce9a60df248836326d08827",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/6hosei5gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:52.271Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1475,18 +1231,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/supplementary-6.pdf",
-            "sha256": "693519929a7f0d0beb9ea436c8f62bfa6c6ef056e446b02358544db9b222e00c",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/r6hoseiyosansetumeisho-ippankaikei-tokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:55.504Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1518,18 +1263,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/supplementary-1.pdf",
-            "sha256": "0282d507ed54ca247a799aba23096df2e261302731f6246be9d592e725bfdaf2",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/7hosei1gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:58.755Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1561,18 +1295,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/supplementary-2.pdf",
-            "sha256": "5a593ea2bca9f5241402aa4297386234e9bc4f2e6205c370a0d17f829ba82dfe",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/4hosei2gousetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:01.697Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1604,18 +1327,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/supplementary-3.pdf",
-            "sha256": "1d6b93f78afef9f8172fabcecb146cb89b5f4bd5a033c7cc79cebc7ee5a9b1d8",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/7hosei3gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:06.558Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1647,18 +1359,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/supplementary-4.pdf",
-            "sha256": "7a0eb453376ad9066ac7192e649c2c53e8cad619517ec0f722e59ffefdada59a",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/7hosei4gouyosansetumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:09.513Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1720,18 +1421,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2025/supplementary-5.pdf",
-            "sha256": "e07a91aec21138a106843219d3030c056a43a82857681cdce955a817f8e51fea",
-            "final_url": "https://www.city.koto.lg.jp/011102/documents/r7hoseiyosansetumeisho-ippankaikei-tokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:12.758Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -1764,18 +1454,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2024/evaluation-settlement.pdf",
-            "sha256": "ba7ed6f0c8a1319f3b662618263c210923344246181127feb909ed901acaff49",
-            "final_url": "https://www.city.koto.lg.jp/010162/kuse/shisaku/kekaku/kekakur0211/koki/tenkai/documents/chapter6-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:21.300Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1795,18 +1474,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131083/2023/evaluation-settlement.pdf",
-            "sha256": "29456241b11c409d025ca3ea95dc6fc9ce99147ea52c53f078abffb6627fec3f",
-            "final_url": "https://www.city.koto.lg.jp/010100/documents/02_shisakuhyouka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:23.119Z"
-      }
+      ]
     }
   ]
 }

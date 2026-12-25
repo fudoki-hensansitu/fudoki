@@ -1195,7 +1195,8 @@ def join_transfer_tails(items_: list[Item], layout: dict | None) -> list[Item]:
 
 
 def note_prefixes(settings: dict) -> tuple[str, ...]:
-    return tuple(normalize(prefix) for prefix in [*settings.get('notes', []), *settings.get('note_kinds', {})])
+    return tuple(normalize(prefix) for prefix in [*settings.get('notes', []), *settings.get('note_kinds', {}),
+                                                  *settings.get('note_runs', {})])
 
 
 def is_plain_name(layout: dict | None, item: Item) -> bool:
@@ -1749,12 +1750,13 @@ def _value(item: Item) -> int | None:
 
 
 def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int],
-                 subject_starts: tuple[float, ...] = ()) -> list[Item]:
+                 subject_starts: tuple[float, ...] = (), run_state: dict | None = None) -> list[Item]:
     result = []
     marks = settings.get('marks', {})
     ordered_marks = sorted(marks, key=lambda mark: (-len(normalize(mark)), mark))
     shapes = {'1': 'number', '(1)': 'paren', 'ア': 'kana', '①': 'circled'}
     note_kinds = {normalize(prefix): kind for prefix, kind in settings.get('note_kinds', {}).items()}
+    note_runs = {normalize(prefix): kind for prefix, kind in settings.get('note_runs', {}).items()}
     prefixes = note_prefixes(settings)
     rows = quirk(settings, 'rows')
     spaced = document_quirk('letter_spaced_lines')
@@ -1806,8 +1808,29 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
         if (not note and (bare := quirk(settings, 'unnumbered_notes')) is not None and item.role in ('node', 'note')
                 and id(item) not in column_amount_items and bare.module.note(item, mark, result[-1] if result else None)):
             note, item.hint = True, bare.module.KIND
+        run_head = next((kind for prefix, kind in note_runs.items() if raw.startswith(prefix)), None)
+        if run_state is not None:
+            if run_head is not None:
+                note = True
+                run_state['kind'] = run_head
+                run_state['subject'] = bisect_right(subject_starts, item.anchor)
+            elif note:
+                run_state['kind'] = None
+            elif run_state.get('kind') is not None:
+                if run_state.get('subject') is None:
+                    if bisect_right(subject_starts, item.anchor) == 0:
+                        note, item.hint = True, run_state['kind']
+                        run_state['subject'] = 0
+                    else:
+                        run_state['kind'] = None
+                elif bisect_right(subject_starts, item.anchor) == run_state.get('subject'):
+                    note, item.hint = True, run_state['kind']
+                else:
+                    run_state['kind'] = None
         if note:
             item.hint = whole_names.get(raw) or next((kind for prefix, kind in note_kinds.items() if raw.startswith(prefix)), item.hint)
+            if run_head is not None:
+                item.hint = run_head
             if id(item) in column_amount_items:
                 raise ValueError(f'Configured note carries separate-column money: p{item.page} {item.name!r}')
             item.role = 'annotation'
@@ -2180,7 +2203,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if head is not None and head.code is None and not head.amounts and 0 <= head.page - tail.page <= 2:
                     tail.hint = kind_of(head.name, words=True)
                     break
+    note_run_states: dict[str, dict] = {}
     for logical, ordered, found in all_items:
+        for state in note_run_states.values():
+            state['subject'] = None
         subject_starts = tuple(sorted({subject_row(i, logical)[0] for g in ordered if g.subject
                                        for i in found[id(g)] if i.role == 'node'}))
         for group in ordered:
@@ -2191,7 +2217,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     found[id(group)] = rows_from.module.with_empty_rows(found[id(group)], group, logical, rows_from.value)
                 if layout and group.axis in layout:
                     found[id(group)] = apply_layout(found[id(group)], layout[group.axis], column_amount_items,
-                                                   subject_starts)
+                                                   subject_starts,
+                                                   run_state=note_run_states.setdefault(group.axis, {}))
                 note_breakdown(found[id(group)], subject_starts,
                                1 if (layout or {}).get(group.axis, {}).get('single_part_notes') else 2)
     tails: dict[str, Item] = {}

@@ -208,48 +208,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-5.pdf",
-            "sha256": "c03d5eb8da3fc39d684650e9b7931f796fbd5ec56fe6f0e81b6d3d4f297c5d4a",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-3.pdf",
-            "sha256": "4d840165699916901a8a9506f05737b4e7ce003accb43bac7f918ba6a1e73903",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-4.pdf",
-            "sha256": "abba39ee403e15728545832d0104c34f3ad9f96530f0baae33806732dfb1836c",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-1.pdf",
-            "sha256": "11f0a52759ea73a8e0413e97e9512161fa94464c142128dfd0f3eec2e47d07a8",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/youchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-2.pdf",
-            "sha256": "145e8942a048474208f306e1a7a69630cfeb4723b617a80dcc8ea809e49edb1e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-6.pdf",
-            "sha256": "c97d32d5c69d22d8a5f5ba4f5a108ec8e5e9e50285d3bc6fb086695f33d92729",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/kourei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2026/initial-7.pdf",
-            "sha256": "f899d33e17ceb9034e74010168743d0177ad06e3f62a50acb691805d35998fca",
-            "final_url": "https://www.city.chofu.lg.jp/documents/16867/gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:34:13.107Z"
-      }
+      ]
     },
     {
       "target": {
@@ -402,18 +361,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2024/settlement.pdf",
-            "sha256": "3c5806a307ea61c2b758cda732dc5a205b007f4f8aecfe5d8fdb4194a084f6da",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15956/r6jikou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:34:28.699Z"
-      }
+      ]
     },
     {
       "target": {
@@ -620,48 +568,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-6.pdf",
-            "sha256": "c8a2fa0489cff8b462646352e5d36da400372990a23f8375823ddd0a4288a29a",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-4.pdf",
-            "sha256": "69875a979c607b09ee27288b80a4355aeca8b48deb954d7fec35a54676d79ee5",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-1.pdf",
-            "sha256": "00e005ae9812904c83d7e4c1cbf578bdeddc5404d0751cde139e429be3312e7b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-2.pdf",
-            "sha256": "12bea3585d9e8c29428d728cbcabee6c986ddd1deb4f3d0560db08822e3e8255",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/youchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-7.pdf",
-            "sha256": "fb40ffd198296c7755b03743392af8a219b8b01e16a65fc88aa15153da1f846b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-3.pdf",
-            "sha256": "5020fcfc2f1ef01061b44a12c795738aed526c82b85ac5610b5e714087ade3c7",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/kourei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/initial-5.pdf",
-            "sha256": "be2e77e14e10b5ff93754e0b9970e00ea906559e7e654969d229c9cc78b8e80b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/14046/gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:16:23.953Z"
-      }
+      ]
     },
     {
       "target": {
@@ -850,43 +757,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-6.pdf",
-            "sha256": "c8dd297dd01a101c5658e9f9e6adc9d5d64c4220e5d8f22be4aeaddc293b5ed9",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-4.pdf",
-            "sha256": "642695ad218612256f556977c8ff132c856ea505b8065108c66de1f571f37c64",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-1.pdf",
-            "sha256": "38b8a396cfb74e4457ce039c072635e85669628aa1130e1c2b301c461f22e693",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/6youchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-2.pdf",
-            "sha256": "398d5959020974619ee60f18ecddcca5949738c875dc444970c8460469a75687",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-3.pdf",
-            "sha256": "3d76cbe63f79693e252a126d091c10ce02ec718b1b47fe01962231bed7d6145a",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/6kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/initial-5.pdf",
-            "sha256": "937eccd5598e5c71d26daf8bffaf87036ea2a0ad235441e9acb61deb66a7fea9",
-            "final_url": "https://www.city.chofu.lg.jp/documents/11292/6gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:16:36.214Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1035,43 +906,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-6.pdf",
-            "sha256": "d0889b46b4ff1c225fd612a3d2ee5dc998f3aa7eb422c1ae01e9f377ea36fd28",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-1.pdf",
-            "sha256": "046f8f55c1fc3515ade4aa94e28a22aa06669150093ed0bc19efbb504aa63ff0",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-2.pdf",
-            "sha256": "1056f784935244c74da81606b631a2d895c64194de817ff76663f19e7dd441cd",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5youchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-4.pdf",
-            "sha256": "6a5287bb531d89f1c934c36982d5987b99b15f4974f371a109e558c3caad208e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-3.pdf",
-            "sha256": "649b6756b658e94e343710658921538d2366838d307e5541d642e47a23a52dc2",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/initial-5.pdf",
-            "sha256": "71b570606052bdba86255b0aac302306258c53b5c60ea758508bee8b1f4390ad",
-            "final_url": "https://www.city.chofu.lg.jp/documents/4873/5gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:16:48.098Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1216,18 +1051,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2023/settlement.pdf",
-            "sha256": "945cd73f418b0f9b72ec9d5dc538f6cc9a44d18c92d3bf178cc24a23a4efd401",
-            "final_url": "https://www.city.chofu.lg.jp/documents/13242/r5jikou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:17:06.149Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1269,18 +1093,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2026/supplementary-2.pdf",
-            "sha256": "4082dce5bd62facc178fb48ef1d3188bd777286b4447654f7a2596aeb18f0129",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18151/gian59-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:41:51.453Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1528,163 +1341,7 @@
           "pdf_type": "scan",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-7.pdf",
-            "sha256": "2afe05df6561f51467ec5045b487f73032f393d97b8a42a3a13c0aa338019650",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-29.pdf",
-            "sha256": "f656d1d6a7342b2d3d978db81d1722d9c55821384ead1a3ee875ef29545709d0",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-22.pdf",
-            "sha256": "9c804a4434dfff79a2e9c971e0a8e407ed1d8a5a0ae419c5e38ea6b2c8f49814",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-5.pdf",
-            "sha256": "14f648e7bcda1053b755518cd80c2cc02fb74b87a8cad043ad1fc866a4ec912f",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-30.pdf",
-            "sha256": "fe532648943c43cf810d63dbbf67838490d746e5089ab0e2ef0f27c1a43963a8",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-13.pdf",
-            "sha256": "5d8e06ae68fbddd9140d5053e232e5afa22a70d8fb2f885d1233b2b47575274c",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-9.pdf",
-            "sha256": "3ff54cafcbe0a0e5b6b495be53eb5a3d1fd97279906c63b4391d877e7ad1f698",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-23.pdf",
-            "sha256": "a118853a8e34a7292a89973ae160622a3191693e43d006a9ec226b0befd94378",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-15.pdf",
-            "sha256": "6d52f26d7c51774fe02ee6b5518905310114b3c751d5aab5cbe05a8978bcab4c",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-21.pdf",
-            "sha256": "9be12b70df12d431ef6f92b4ba51d7d01490bccca3cd75259fb53caa9a023778",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-18.pdf",
-            "sha256": "8ae920b2b0108b491151f2009a59992726a890c5741ee713a3ab1ab8e7813fc4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-14.pdf",
-            "sha256": "5e402a46b996e39680a7d3cac0a2d1e5c898e06ce4071a9265d56d13defe6487",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-1.pdf",
-            "sha256": "000793f65a22094b124961f8d7ae40ef8320551131050b981570a51dd1712d28",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-20.pdf",
-            "sha256": "9a9294229a758421e97570764eba512c590546575156a5d13565c92273c2edb5",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-6.pdf",
-            "sha256": "1deaf9a62a4c502487ecbe3868d1ee2788e4455d9454cd4f46b6a3ca33216011",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-2.pdf",
-            "sha256": "096e3b488139e1fe44ab33e4edf91e68aa83a4cb572b055901642b9b62bc1f88",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-25.pdf",
-            "sha256": "b5367b66d8821476502639cb270f64a7065f166f902d9cead302184b47d8a4bc",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-26.pdf",
-            "sha256": "d71af7fcea50c6f71201e68ad926b62d20f130ded121c6cfa038ec670b0c011e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-10.pdf",
-            "sha256": "43b3800db356c8a02c7d3eaab651ecf038f37821c357744c344674031cf131bd",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-24.pdf",
-            "sha256": "adbb0095f057db03a5d6c341f3cc969ce3a401d849571e6c73a929a27c0ba5dc",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-17.pdf",
-            "sha256": "82a0e716ea8bc18bd8a453de9fcc3404c6a92d6a2a9389692fb732c53e7336a4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-27.pdf",
-            "sha256": "ea6ca538d52b9b9d7b5bb330c4500f047d04c945d8072d9aa2f85390a6b98dcc",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-12.pdf",
-            "sha256": "56f7f722632872dc0aa43adbc42703aafd6e9d433be3429fc96414be7cdbad9e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-28.pdf",
-            "sha256": "ef09be1ed2a2ea1b3646601f8d5fa8f348b5730c21bcfd2ae08469fa08664814",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-11.pdf",
-            "sha256": "5567592d60ebd6af430755bd46061524eaee9c9db804a3ca3378f672af1563ed",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-19.pdf",
-            "sha256": "8dae99ae5b5cc99139882bde98929e47645fc82070b228f32830c472cef9713d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-8.pdf",
-            "sha256": "2cf9ecff5daf568c96da81edb90ef9dd8a59bdf4abb18e4d8064505f06db1c11",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-3.pdf",
-            "sha256": "0e857d8ba046f19537177aa9783988979ac09ce228b3b79866cb5a1b5fecd432",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-16.pdf",
-            "sha256": "6da6db1884b5be3d9c33f760e919d5f9bff45993508cca411e8c82871f71db1d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2025/evaluation-settlement-4.pdf",
-            "sha256": "13216a4781bb612e6a4ec4dbd898761bd69d187ef7f4d84f6f664b25191f0232",
-            "final_url": "https://www.city.chofu.lg.jp/documents/18157/r7_30_30.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:29:33.873Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1907,163 +1564,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-9.pdf",
-            "sha256": "556d49e97888609f38f9b2bc01bf3a8cc119093a9743c912bb6abfa6258ceb09",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-14.pdf",
-            "sha256": "85d75d79b19ae04170cfed2cb2566bdd18de14d2e86889860eee7539f86937c4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-19.pdf",
-            "sha256": "ae8945d2a1a3509b82cd440465b5ff5a839f82d58c3e756e5ccb8ffdc8df0cc2",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-4.pdf",
-            "sha256": "3a41b49b1a78d3b65d7958ba3fcc74b56c3af1afbe612cd10d7cf72d1274b2cb",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-16.pdf",
-            "sha256": "936abbee6f9671506ee51655e3f2309771f05cf17db4834aa35f3fd37e1377d8",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-30.pdf",
-            "sha256": "fb8a6ee4c92a7170480db4f29f7d4de6cf6951aa030c132e13e90e1083ab0b01",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-6.pdf",
-            "sha256": "4b6b2e3ea91a65712e95b4b9222842619bb3c83f3949d5c6d14f5046a593dc2b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-2.pdf",
-            "sha256": "300052fe486e338edfda2aa7b6140967c92acc3afa6d00bebfce91ebb6f2051b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-24.pdf",
-            "sha256": "d067305f7d79e5d1409a92e2a6f72c5fc8dd89c470d704555e7096fa9eb644e1",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-29.pdf",
-            "sha256": "fa8cf6834134828b3439d12bc0d5633ed0a508ac158397762c966bd5e52c2b45",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-5.pdf",
-            "sha256": "40a688a0a88bb6372f7586775eb912280dae7ed4767e1268fc432e8cfdcdff33",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-20.pdf",
-            "sha256": "bebad7c4bb13f02dbe641fd0d393fca5cf0e46fe828853434fa23566ffcdabf4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-23.pdf",
-            "sha256": "c414c8d033d30ec0abfb7132105d656dc9b3767283726d387b32406db6b042c3",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-10.pdf",
-            "sha256": "584f2c4fc54bc6aa8520acc70ba54cd79936268add6d4ae601c96983e7bb8f6e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-12.pdf",
-            "sha256": "696e11e8cf96b93eb240d9ab2022e154192d0d7afaca6a4aab27a9cf091c8a80",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-13.pdf",
-            "sha256": "7e636ff38f981fe9e3c3b6eb3aa0bca6f3d6982cd99b8b1ea74139e9e946b2de",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-11.pdf",
-            "sha256": "67ecdea1fceb8bcedc50f97bba0c7cba8402fda974ac8cdad625860c474c695f",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-17.pdf",
-            "sha256": "9dd1a8203bed4f1babbee8294aec09fbf763d765955d6ecc6e80dfa931335291",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-22.pdf",
-            "sha256": "c4074a62ec074af774491c7b92927cc500d6559b4557c2fc65cf6ed3355fd46a",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-21.pdf",
-            "sha256": "bfdd5f2044b2700c082f48f295c9dcf87affcffc0cb5bf0c21caae7db1bb77df",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-15.pdf",
-            "sha256": "87408783fb5296d8f885b6b904b7a7b0a1003277830aff807f19744da79aa1b5",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-25.pdf",
-            "sha256": "d39055a1e02edceda290e227479d64b5091965d20b7f9ea448a47bd2acb5a350",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-27.pdf",
-            "sha256": "df52f0447879f3bf9a5ae5f90db39655c7fab4f70f576a91350030757272587c",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-7.pdf",
-            "sha256": "4d863d93d38601504c9d51e5fce91c90544bf1880e4063d8a7ea49537cec9f7d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-1.pdf",
-            "sha256": "0cfa0eba3f9404d598a79967c4df58eec5659dcaf32d6bcaf2d2aaa83be11cdb",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-3.pdf",
-            "sha256": "30c3761ecb1e4d4ef119bd9f627e49aac5fef3a22c36d5cd7d2feedb59e9ca26",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-26.pdf",
-            "sha256": "db578dbd0ecbca85f5f5a6076e6cdd57c4054ee4ecd57608b87af48810883f86",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-8.pdf",
-            "sha256": "4de467c3477fa5d3c02c3ffed693c55eae132ffaf53a9eda2bf9d3cdf63401dc",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-18.pdf",
-            "sha256": "a25b20546a88e3600905dda730a5e5e2b256e72ca86d77543f18d441f64800e4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2024/evaluation-settlement-28.pdf",
-            "sha256": "fa3be33acbd6764b2d7e0d756d0e61331f63f9b76874995c9fa61d9b92ebfd68",
-            "final_url": "https://www.city.chofu.lg.jp/documents/15506/r6-30-30.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:50:49.366Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2286,163 +1787,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-16.pdf",
-            "sha256": "9349344f8fae8de0b8df09f769e4aeea7d8e57dbb9960d824d4d8248e82c23a4",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-01_r5sesku01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-11.pdf",
-            "sha256": "581d5406b2f59caa51477ffcf657aaaf9ac448a8fa7103fddac96cd1a22c4677",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-02_r5sesaku02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-21.pdf",
-            "sha256": "b631d3cc560e23cc0259f86d26c37c553a3f05d5941bf03a569fcaa36ddc3313",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-03_r5sesaku03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-2.pdf",
-            "sha256": "05d4be323ce3a53617c96034376bc72eb83632ce5d6294ccc5d97d1c827ca17d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-04_r5sesaku04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-18.pdf",
-            "sha256": "a45e2d983fe04ba3ce3adcc2e2cec266f9a84b79b00c9aa0ae313fbf7e6e43b8",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-05_r5sesaku05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-5.pdf",
-            "sha256": "2849b6030a003f23316b76eef0e8dc8dd28f3d71166a836923b6f34eedfe8194",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-06_r5sesaku06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-10.pdf",
-            "sha256": "5334e460d34759cb66c72009c225e16729f32b7acd69bd2a1d75a3643956ed37",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-07_r5sesaku07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-28.pdf",
-            "sha256": "f57d9b3e043face19c0da27fa4262be1e1bcd540ad589e5cd23a9d7f9c55f4ec",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-08_r5sesaku08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-6.pdf",
-            "sha256": "2fb7367142130a31ee58fa9253956bdc4b1dfaaaee598e844a685f0a89ec395e",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-09_r5sesaku09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-13.pdf",
-            "sha256": "6b76e439cd804ac3ffec11b15a9905d5e4a1326da53f81ebc06bbb3adfa5cd82",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-10_r5sesaku10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-8.pdf",
-            "sha256": "458e24affe7a49c60e09ccdbd52c6d4c53138c8eadd3137914f0527325360853",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-11_r5sesaku11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-26.pdf",
-            "sha256": "eea1ae0098730c672f66b4876f0c25487c347a83a183c90352dccd6226b85ca3",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-12_r5sesaku12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-15.pdf",
-            "sha256": "86dffb9e2276b28d2920461c55d7229c130d1cd8cc2d7d3f02df9adfe5943699",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-13_r5sesaku13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-30.pdf",
-            "sha256": "fb9bcfbd45408f07b3c18f3598844263bd482e56e54ed29dffd0eb686ba3ff3b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-14_r5sesaku14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-4.pdf",
-            "sha256": "210356c9518f954cfc51226e94d5c27929ba2d69cc0bc1fea68be2f380fc2943",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-15_r5sesaku15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-9.pdf",
-            "sha256": "50543a8acc5be8c6cec793f58cb644800bc23dd5748e57854877850c9e23179d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-17_r5sesaku17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-19.pdf",
-            "sha256": "a7db2176b17480b56f45fc6979c342cd937eced09648c698eba0a597dc0e7c77",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-18_r5sesaku18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-29.pdf",
-            "sha256": "fb7ecc7c86a9dfcd854854cba7df95771c6eb69ab9d583e5b7279120d5d39232",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-19_r5sesaku19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-3.pdf",
-            "sha256": "118039919b5ed1852d67adfa651a769798998218cd102db10497803ba7d01bab",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-20_r5sesaku20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-17.pdf",
-            "sha256": "9f23a27b90453dfc1bdb600bdb5f0b3e2c92cbc6b478aa52dc7656fed74dc412",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-21_r5sesaku21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-12.pdf",
-            "sha256": "5a875fbc8bae0477b91b3a68ee3c59ef861615925600fef28f01f6d9cdda2a5c",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-22_r5sesaku22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-23.pdf",
-            "sha256": "c8c70d0aa7719dd83e0b4e83cbbdd5af8d127c907a8d6cf2caf8afe626a9758a",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-23_r5sesaku23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-24.pdf",
-            "sha256": "d0108f009b0a51eb0c12da7b27c14306a97d215c85ffe7ad9b55e84ce3ea2faa",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-24_r5sesaku24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-25.pdf",
-            "sha256": "d1875921def6f069b307ba003f8bfb87f525cb3263be5e1f95a34d2ce43d48a8",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-25_r5sesaku25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-27.pdf",
-            "sha256": "f502ed0213398827526a4151d3eccc652712373b7407a0bab42649cf1e10acb0",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-26_r5sesaku26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-14.pdf",
-            "sha256": "8411199a4d1ab250556d355267b5ddb8b223c554be2edbc46f0445a95a05f8d1",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-27_r5sesaku27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-20.pdf",
-            "sha256": "a86f13088195124764087a33ba37748278a3b7a1461ac7121fc3dd1dd01be98b",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-28_r5sesaku28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-22.pdf",
-            "sha256": "bb69473ca9840f40485124ab6e66426a8d713fb31a4ae5865acc518fe753acf2",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-29_r5sesaku29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-7.pdf",
-            "sha256": "2fcfa9ad9a09ea608c5b1ce8fa84bb67ae793d40a75779bdfb12726c0fe89afc",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-30_r5sesaku30.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132080/2023/evaluation-settlement-1.pdf",
-            "sha256": "0095800c642cb9cb3a7f3d498315ec589f57084036b5dea7d6e5b6b1283cf38d",
-            "final_url": "https://www.city.chofu.lg.jp/documents/12799/30-16_r6sesaku16.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:51:43.493Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

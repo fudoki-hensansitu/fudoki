@@ -302,53 +302,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-2.pdf",
-            "sha256": "0731317e6ff2acd301169f79a9f7eb5d667695705878f296047c2d219e639239",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_ippann_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-4.pdf",
-            "sha256": "4fdfbd0ba98e7632922c4a30f4eb3cbfe90c77182f5cd75672655474a454e2d3",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_tomin_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-6.pdf",
-            "sha256": "ce30e9210bc3e8ee0816ebe9793d4e01e25e60cbda5669c010f58afea2d81baf",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_yamafuru_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-5.pdf",
-            "sha256": "6605ee691a40e12efed8bc9db847976749ffb9e852119c6406e97b8d141ccee6",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_kokuho_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-8.pdf",
-            "sha256": "ed1e2f7c416cfd8a952fc70c1ddd87aad69a35d4fee7d7075be5a9190bfe6369",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_kouki_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-7.pdf",
-            "sha256": "db09e826810071f8cd84e66baed5f430dd5f9e7d83198ee213ef49dce9745160",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_kaigo_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-1.pdf",
-            "sha256": "0115b28c1e25cdaa7c09b80bbedcf7ee5c118253423cf11402dc53e379e93839",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_gesui_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/initial-3.pdf",
-            "sha256": "3c1366e1cbdd9d05656469e65919edaf6901e0d385d5e8237b84cfa10d87e4eb",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_byouin_tousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:20:34.468Z"
-      }
+      ]
     },
     {
       "target": {
@@ -677,53 +631,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-4.pdf",
-            "sha256": "4d5519181e05054d0ed42089f3394dafed7504b4ac28c925650067c3be9c7075",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-1.pdf",
-            "sha256": "1c2c2325cf2801c38cbb87729164035389fff598d68ff17d8d332d7f22b63064",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_tomin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-3.pdf",
-            "sha256": "3e1052edba79ee6b2e671a8fc89caeb05ed0f37caa2d2ee90a56602adf3aa531",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_yamafuru.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-5.pdf",
-            "sha256": "85e47f8e62e0c5e8773e06dd99dc29bbc7b051eb82920f9b21833de1bb614a3d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-8.pdf",
-            "sha256": "f3a41b0dd89b771a940841d1b82535169b620e7d512042687d3195b358b6fa52",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-6.pdf",
-            "sha256": "91a36f3033c31d68e7ef867096aef8b90817794aeca971fd614256e3367e4939",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-7.pdf",
-            "sha256": "ee771ef2c19a2714ddfdad63b51ec46727fd869478062e57083e33ac985bfa70",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/settlement-2.pdf",
-            "sha256": "2f2f62d5e4a036d703080134a103979252a82591eec0470861c9d1d1a70b5846",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R6_byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:20:52.635Z"
-      }
+      ]
     },
     {
       "target": {
@@ -981,48 +889,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-1.pdf",
-            "sha256": "1bc89720a4d231aeb8b387aa730d6cf3e7804f234c4dd4b6f34400044293e2b7",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_ippan_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-4.pdf",
-            "sha256": "7e77ad110d7842ca5547a57ef1ddfac3a28b753274e93e2a3cc4003b2b179c51",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_tomin_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-7.pdf",
-            "sha256": "d20dbc41999a7d442381df40f97085f253f16780259b6ebc4ae4a681f44039f6",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_yamafuru_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-6.pdf",
-            "sha256": "99b58519eebd34b3912e93556a1db131432316f8be75b51cbb292e3db1392d41",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_kokuho_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-3.pdf",
-            "sha256": "76aa8abf0efc9b7fafea5102923d98d21a5c7385c1ed31481fbcc609300631bc",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_kouki_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-5.pdf",
-            "sha256": "831c159fac69fe2b713d811eeff96c67a47a663e25848df26f2235faa15c4c0f",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_kaigo_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-1-2.pdf",
-            "sha256": "6ca54715719a8a44339a4e7ea897ca28edc15f21216de12ac4167e3e6e09fd41",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R08_gesui_hosei_1st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:21:04.528Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1108,23 +975,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-2-2.pdf",
-            "sha256": "e63efe50e6fd78e5926797416bc0cdd503b619095d8806c5bba0dd2c7c438c0d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_ippan_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-2-1.pdf",
-            "sha256": "2d76791f7e67101dd5a36761b629b2cd5af9effc285f6555cf4672c76a376035",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_kaigo_hosei_2st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:21:09.956Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1174,18 +1025,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2026/supplementary-3.pdf",
-            "sha256": "e44dbb4fcac7af789b443e556c76110d4edf140da79555a7b2289e6902e6c5eb",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r08_ippan_hosei_3st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:21:13.242Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1486,53 +1326,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-7.pdf",
-            "sha256": "b64b481a5ddd7c56514be49600aabe1a2ec804aca838bc0caa9bcd0fa7fbf547",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_ippann_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-3.pdf",
-            "sha256": "538ca774556a763cc6bd5a88314105708de916f71d87c8e79c2e057ab75b7368",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_tomin_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-5.pdf",
-            "sha256": "90a81bd2656e6387127d56b5bbcffc375071868ef23bcec3c1af766cc49ef550",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_yamafuru_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-6.pdf",
-            "sha256": "9d9464c833d533bb3408604658cbfdbba22bfa8bb135691a2e48b61620afe98e",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_kokuho_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-8.pdf",
-            "sha256": "fac2cea4048ef3049c3a89c415fc50b90eba562fe76829f373229bb718ebd5b3",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_kouki_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-2.pdf",
-            "sha256": "2b7fa484a30ce1b0512e96b71f16fba46ea8fcdb7d7f31f61a8647ccff3fa344",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_kaigo_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-1.pdf",
-            "sha256": "17f310ef402328ac290acda66589189f0f37c8cad9590231b15bdb3c58c3550d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_gesui_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/initial-4.pdf",
-            "sha256": "7c0be3f88eb7be59527b844c3cb2ddf67802e15035752b262f98511386966d39",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_byouin_tousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:59:10.737Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1833,53 +1627,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-2.pdf",
-            "sha256": "40c3055a87130abf25d18c99aab5bdc27d7e21c0cf1a9155382a36563dcca4c0",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_ippann_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-5.pdf",
-            "sha256": "919ba6c80c234e0d6f2be7f8998cf4b5cbde5387eda69b8360c4cc51707f2cb5",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_tomin_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-6.pdf",
-            "sha256": "a8057224e71a54f8bd72c3d07123daec77fcf16c7d9bded7a00946978cbcfc11",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_yamafuru_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-3.pdf",
-            "sha256": "580ab7935db3e9dd49c488bb679b43028bb55ebca86167079978fbb46280a374",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_kokuho_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-1.pdf",
-            "sha256": "2a51f26676a71f98d2e1bf80fdbd7d41b4faea9c9e3c0317883166d2aacf2d4c",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_kouki_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-8.pdf",
-            "sha256": "ec454d613f96c9bc38cf70d51da47b193b932baffc051f44c39f69cf43850bd3",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_kaigo_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-4.pdf",
-            "sha256": "6430bdffe62332d86945494d6e956ad16e001d3d53e58034feb3013a0c268e67",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_gesui_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/initial-7.pdf",
-            "sha256": "bdbaa8f5a458cdcf56ae485974108a54d76532c3973d9581d5b8142c618de89f",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R06_byouin_tousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:59:28.107Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2180,53 +1928,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-3.pdf",
-            "sha256": "9a3fe47c2504dac2597ec1d0758ff3265fa91cd13f9342ae1101d92588b2eb97",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-6.pdf",
-            "sha256": "c3bd660e8cadf1098a59aa816dbbf492f61e04bacb09529e8163ad4661406db6",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_tomin_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-4.pdf",
-            "sha256": "b96456e86df19a37a9e13be3bf5ec3f4b5f2c8f54343bcd083b3f8deeff470df",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_yamafuru_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-2.pdf",
-            "sha256": "95c8bb67e7c7d6536c428fe7eafb6cdc2812419dbf00acd745860fae4190661b",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kokuho_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-5.pdf",
-            "sha256": "c2044205242dbbcace1bddb98c3c536f5c87735a1acbf1bfb991ebe8108b165a",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kouki_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-1.pdf",
-            "sha256": "0f0b6f9f83dd59c7ba874d5e8365952e15f3f110264dbe3b691df37dd34d6b69",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kaigo_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-8.pdf",
-            "sha256": "f823befc6075f26cf7a2126c80b82a8144b709b02040a505498301d53210b936",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_gesui_tousyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/initial-7.pdf",
-            "sha256": "c416c75abd0b64f84413d7dfa9c089d7f9535234d738525f95b974b063592c27",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_byouin_tousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:59:42.335Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2583,53 +2285,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-6.pdf",
-            "sha256": "9afcc55b4ba80750b6783d74db07d843b5d9ba2a26c19728daa4362552f2d6dc",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_ippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-5.pdf",
-            "sha256": "75bd73da1cf70aefea88fb7f37357a0ebdf2d8f4cbba2a792036baf037944926",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_tomin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-2.pdf",
-            "sha256": "06a8b04b8fd4319c31b3c08ecfff47945218df2a19443646bcd57cd3f5853729",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_yamafuru.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-3.pdf",
-            "sha256": "0e2f77f88c65767f4b0fd97acaa322b369cac5fa24c62807a2af0762805d1af0",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-4.pdf",
-            "sha256": "4ed9da4512e5418e45203586a35da2547359b2085172729d6d4451efcf4141ec",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-8.pdf",
-            "sha256": "f98304c56a8d623e218443121b20efdc44cdd75f0d0e0f05dca7dc74945e0b07",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-1.pdf",
-            "sha256": "04b6d0f1435e41469a0d78feeda1714a34ba78f0a1474825d6e38aae4c0eed62",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/settlement-7.pdf",
-            "sha256": "c6b2cfecbea2f39c927fca61075343eebeda5670943ea681aebbd94e728d7307",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/10/R5_byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:59:58.502Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2919,53 +2575,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-5.pdf",
-            "sha256": "674bb25645be5baa55f60b799c435e5efafd807a30c3d969421243a0fc88ec98",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-8.pdf",
-            "sha256": "b8237c83393661742b569cbb02549652832091e0b4a2c751cae57cebb8162a83",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_tomin_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-7.pdf",
-            "sha256": "95ae9a2cb751d0629cd5a611b1681b74b35e66c52393a2657e5a46a968475559",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_yamafuru_hoseiyosan_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-2.pdf",
-            "sha256": "0a8746311b4ab52f12c14f83d493706ffa88f30fd2cd585d1f9081ce8989e7da",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kokuho_hoseiyosan_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-4.pdf",
-            "sha256": "5e557b3670bc77ef064e7ac7e73b7f476d049585eb31742176c323255246b5ac",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kouki_hoseiyosan_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-1.pdf",
-            "sha256": "0a2ec13a9807046825d235fb415be0f1321daaf3b314ff221906faff06f519fd",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kaigo_hoseiyosan_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-3.pdf",
-            "sha256": "2cd5545ecc747d8a0a1a283b06619caef3adac195f2a97a55396a39422a7d902",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_gesui_hoseiyosan_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-1-6.pdf",
-            "sha256": "6a578d2b2078255b217edac62d07664d3d3b69f8e93473a99f085a256d3035a9",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_byouin_hoseiyosan_1st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:17.991Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3223,48 +2833,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-3.pdf",
-            "sha256": "91c555c9867dcd67c5ccda733c8a5cd3f1d1f1e9997e46b61a33e1e72be15c52",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-5.pdf",
-            "sha256": "b949dca9d7657f8f7853e009907c4d43d88f1c360d79c5938cf0cfb011886562",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kokuho_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-7.pdf",
-            "sha256": "f17800cdc8fc8513d9deb956aea137f04f8014d05f7d07dccf89b870f5c50cba",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kouki_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-6.pdf",
-            "sha256": "ebcf525b40e38688db4bc8ac63fc4553ef3bddf3233b560c424c1a007a013c9a",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kaigo_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-4.pdf",
-            "sha256": "b09af968968e88795da091632aff047883a6dc947b447f842b84a466b03e26be",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_yamafuru_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-2.pdf",
-            "sha256": "8594ad9bea39c8e0c84a9037416bbfd4150059a0b6ac29fac1069f58728a40d4",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_gesui_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-2-1.pdf",
-            "sha256": "47fb1c82f4c26805aefdf6b6f44762f033f9dc57b0d87183f13b34446396c5a0",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_byouin_hosei_2nd.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:33.236Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3404,33 +2973,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-3-2.pdf",
-            "sha256": "4857543670ff6235dba9318e25ffb975283aedc13073d704a9fbed300231d9cf",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-3-4.pdf",
-            "sha256": "feec886076207d4a167bb78659b88c41548795301cbda171105a4ec2d8e078d3",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_kokuho_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-3-3.pdf",
-            "sha256": "82fd6939b172377041dfec3641db2e34fea39fddda1e33574d8c9abbaacd816d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_gesui_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-3-1.pdf",
-            "sha256": "21ab3f04ae30f33696e696da2b6351527b822dad46293ec661fb2ac080a49037",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_byouin_hosei_3rd.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:44.096Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3516,23 +3059,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-4-1.pdf",
-            "sha256": "7fc5adf8a1f33491e9aa5c5c0ff1838f8f844e94328fb349e0c779331a13cef7",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_hosei_4th.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-4-2.pdf",
-            "sha256": "ba5770519190d100086860d0aa593c6698a24f95d9c376397787cc81f2b35d5d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_byouin_hosei_4th.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:53.569Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3582,18 +3109,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2023/supplementary-5.pdf",
-            "sha256": "f62d2e4da8c92c98ad1c2b77972ae278daf3709244df7ae37beeaf794db8dd81",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r05_ippan_hosei_5th.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:57.304Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3879,53 +3395,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-8.pdf",
-            "sha256": "e2b10d0d9005623258ade24cc88e57d02e950f10afd5621c8d73a94b534f0fe7",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_ippan_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-6.pdf",
-            "sha256": "a8b0b629597dfe1b4684f85886f0c2729e9d51f4ec4499a4e0cc3021f1aadbad",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_tomin_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-2.pdf",
-            "sha256": "2afbdde42618157632439abe219cb801995c944514d5fa480276dd88d9c31cfd",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_yamafuru_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-7.pdf",
-            "sha256": "b8a00c5ac050202a5b80fff0dc9ba6f09f71ccadb3ed71e4784ef40bdd81c2c8",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kokuho_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-5.pdf",
-            "sha256": "a24d8e02f7eda7b25bf911c3f9dfbe8c232d7e3fa9c1da5b802cc2c83d1efa40",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kouki_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-1.pdf",
-            "sha256": "2a4368fb25b5ef3c37b6584d48edb9bda54af0ff5c9bb7a9e4b4f8c0ffe81b51",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kaigo_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-3.pdf",
-            "sha256": "8d1607a43049a5dd91c53c1856f8c1f06e9337bb7dd11340a4d130e975c97abe",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_gesui_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-1-4.pdf",
-            "sha256": "9e7a516f20a734b4cc35a5b4beb71c92ab175c74aba2fe893a5dedf091a2c12c",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_gyouin_hosei_1st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:14.969Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4173,53 +3643,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-7.pdf",
-            "sha256": "b73e4c4614120c222d2d847b0a47c49421344d1d5d030d235264e5a9965672f3",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_ippan_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-4.pdf",
-            "sha256": "417c4b2e98194a74e67a2440467e4c25a072689e011f0388ca7a5eb731f571a4",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_tomin_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-2.pdf",
-            "sha256": "2e007303ed3255808ce461e8ecce62afa5c41a430398bb4cafc4932f615c3180",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_yamafuru_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-6.pdf",
-            "sha256": "78f5624888762ea9bbc7e4a9258972b0e3b3afce767840b56a535c771fb728cd",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kokuho_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-8.pdf",
-            "sha256": "fbca5977621e3cabe67c38340f061c1fce2dbe759f6285f7a5609840c36724ab",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kouki_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-3.pdf",
-            "sha256": "38c55cc9dd8935f5dbef744c8607e23f8c2055e73dd0f59b4f1f027fe0387752",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kaigo_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-1.pdf",
-            "sha256": "14ed21a9523e53e80acb83e9897213323cdaba22c618f2c85b3d4666338b3b70",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_gesui_hosei_2nd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-2-5.pdf",
-            "sha256": "42bfcb0dae20fca1987a96f4715fd9d116e7303d4f7fbc4425a83dd3ead99b53",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_byouin_hosei_2nd.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:31.187Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4369,33 +3793,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-3-1.pdf",
-            "sha256": "75969260061c4709dbfae9fd6a7fcf6d99b6b1eb1cd0ee5e65a83c579700391e",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_ippan_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-3-4.pdf",
-            "sha256": "bbf330800a8395c9adb9eb7ef11f0d4bc6be02419b105b00541eb08505058c36",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_yamafuru_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-3-2.pdf",
-            "sha256": "7d21aac16e8df2e68643830c9af86678ab578cea0c23661ea6314d2fcd0339c7",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_kokuho_hosei_3rd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-3-3.pdf",
-            "sha256": "b0e63e8d4ad03049aeff0317480dd8f9720cf55b83798f721ed19ec33fede2d6",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_gesui_hosei_3rd.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:43.025Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4445,18 +3843,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-4.pdf",
-            "sha256": "1fcfba929f27cee46bf6a2ccb0179045da2348bc8a4437ea2d25fcf88e90d96b",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_ippan_hosei_4rh.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:46.917Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4506,18 +3893,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2024/supplementary-5.pdf",
-            "sha256": "81699e2824c56589a1621e27b9a858086a68783704b563828e22acf062c038a1",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r06_ippan_hosei_5rh.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:50.317Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4765,48 +4141,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-7.pdf",
-            "sha256": "f1db12e66d395ab1d068a768a0bd337c714d4731174fe4f39742602d3e9dc841",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-1.pdf",
-            "sha256": "4ea544bfe439bbe6cb8adedb71a28e8ec8c45542463b2163cc663d634518457d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_tomin_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-6.pdf",
-            "sha256": "ebdf3fa12588abaea889b57b106c9dd14456e833f06873687aec23e2cb0fb3df",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_yamafuru_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-4.pdf",
-            "sha256": "972fd4db4d4e6ebee45da0f3a1d542412285fc325a64307708765968e2a108ad",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_kokuho_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-5.pdf",
-            "sha256": "e12891a2bc73d85bc888d72f5cb9a22ffa232a9c0c8760ecbfadda3850d172c0",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_kouki_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-2.pdf",
-            "sha256": "7501f01460f745a8a03b0aee6e0654416467942a22ae7e694bd577dec9ef44be",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_kaigo_hosei_1st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-1-3.pdf",
-            "sha256": "753edb628b967592368a1c1c8d4e4c28369f85982f48551d7e7e6ad7de9f1536",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_gesui_hosei_1st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:05.603Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5040,48 +4375,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-7.pdf",
-            "sha256": "da55455ab4e7a7acd6168d0cccf5a3f0fd6ee8aa0a02cb3f5694df4dd609559d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-1.pdf",
-            "sha256": "0c4bc3780dacccbd373137c8d41f281aa2a1516964268e203368701dd0c23c98",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_tomin_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-4.pdf",
-            "sha256": "533a16d516f1c25c0731794e555b9fb6a26993248a07fc3897ee04e32c68c2b7",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_yamafuru_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-2.pdf",
-            "sha256": "2dcd10a865113ed52ff3e2072b9c3c20d345f9e4bbddcb051c2c9080306ccc46",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_kokuho_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-5.pdf",
-            "sha256": "c16dfe15c1ebaaf89cf166378409884f684d54adcf412f2f048f88cfb4025bf5",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_kouki_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-6.pdf",
-            "sha256": "d4508f998ae711b9047b57243d94e2ef489c6cc615d1e52ee9db3ea04089c42e",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_kaigo_hosei_2st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-2-3.pdf",
-            "sha256": "430263f671c5ce763be1ddf29bd459db85614cb853c4fdae1890e9fc7c4d2b24",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_gesui_hosei_2st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:19.733Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5153,23 +4447,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-3-2.pdf",
-            "sha256": "cc5156eea8efd1e7f425a633b774d97030838ea1c35ff7985ab2d057b31822f1",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_3st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-3-1.pdf",
-            "sha256": "427dba7ec6a3cc1bb14ce305a3f485e08ca11cd2f831218d1e817431f5ddfe50",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_yamafuru_hosei_3st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:27.908Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5255,23 +4533,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-4-1.pdf",
-            "sha256": "10bac698e7b22ba809fad537f44bca58eb713b1e37d76f3d8a60f001d30cb31d",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_4st.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-4-2.pdf",
-            "sha256": "668fbed16a6bf620241c65ab6804dad4773c2c8588f27c13713e62e1096ed9d5",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/R07_yamafuru_hosei_4st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:34.196Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5321,18 +4583,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-5.pdf",
-            "sha256": "b9b5f323240f3d932abe27a37b2a38aeecc8b9a25256d4163a5334ca8ac180eb",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_5st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:37.903Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5382,18 +4633,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-6.pdf",
-            "sha256": "924d00039eaae7e3d505d83ce3f029dc68aa6199488d0a4b95dac923c1ae6d7a",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_6st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:41.991Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5443,18 +4683,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133086/2025/supplementary-7.pdf",
-            "sha256": "0a652b8573af368b0e88e7f67d81bf6c3a32b361fe2ba16e1abee044e062a3b1",
-            "final_url": "https://www.town.okutama.tokyo.jp/material/files/group/2/r07_ippan_hosei_7st.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:46.157Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

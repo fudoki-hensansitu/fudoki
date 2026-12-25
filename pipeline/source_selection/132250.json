@@ -242,33 +242,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/initial-4.pdf",
-            "sha256": "ce64a39a46e8ccad90f42509ea9d8aa3f412b6f4b78eb6f798912755594816b6",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r5ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/initial-3.pdf",
-            "sha256": "b70808c4c0e0ec33d5a3f211762d397978ae5be254f22f1e9043dc1e3cec4e27",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r5tokubetukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/initial-1.pdf",
-            "sha256": "55d4d2652fdb7b65304277698b2ceb787c040e88cbd9ddafa6c76ccf2b8a9a7a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r5gesuidoujigyoukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/initial-2.pdf",
-            "sha256": "5cb4f6a6890e74c3ace1dee86f5fa7b015fda5c2613dbe93ea9d5724df6820d6",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r5byouinjigyoukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:03:30.528Z"
-      }
+      ]
     },
     {
       "target": {
@@ -525,33 +499,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/settlement-2.pdf",
-            "sha256": "4b1aa58b60d2fe082829390cf8548f19e66b11a4f60548d0dace3b6e88f43f56",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r5_kessan_ippannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/settlement-3.pdf",
-            "sha256": "93a9a1931bf6ffc4ea77733c0278ab2ef2f04b6025ca51a33358dab692a00ef4",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r5_kessan_tokubetukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/settlement-1.pdf",
-            "sha256": "4265b055afa6e081568194ef059caf1ebfea8282ddef8afba6a1526b068e670b",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r5_kessan_gesuidou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/settlement-4.pdf",
-            "sha256": "c9e6657d945f698947e3b405dbc161e76e1d1ceb638ae19bc164015b27541334",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r5_kessan_byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:03:46.566Z"
-      }
+      ]
     },
     {
       "target": {
@@ -792,33 +740,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/initial-4.pdf",
-            "sha256": "b483bd1ea119b5223e805d65def1e12e8461be2a7d645cdaacc8af0aee5a8b3e",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r6ipannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/initial-3.pdf",
-            "sha256": "9cbc069c9792508c216ff3df5037baea84ed1ab7f9f9082cb89190818d4b18d4",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r6tokubetsukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/initial-2.pdf",
-            "sha256": "51f2bdd192553bee8639ab9d065f0db83bea9bf6ecc040c34550bd926dbbed0e",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r6gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/initial-1.pdf",
-            "sha256": "4fa36d1b5e0f9f14bcee3af15478b597259dde0f44c7c9252b6403561f712897",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r6byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:04:00.244Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1075,33 +997,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/settlement-3.pdf",
-            "sha256": "5b1195c1de27f425fb743838c709a2e1b7844ddd53b245701d1c9b7b2b36fd22",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_ippannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/settlement-2.pdf",
-            "sha256": "594f37154df3aa37ba40de1a55c6298c657a4b961e2ac51c951e880608e4b054",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_tokubetukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/settlement-1.pdf",
-            "sha256": "2a0fbc5f8f0fa126bcb07fa3aa3a7e033e91f8884d32022fe5aff72c5374c964",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_gesuidou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/settlement-4.pdf",
-            "sha256": "fad28f13d8da3875619287b01e81f86bda7a62857805f024402573eba61ae0fc",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:04:16.284Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1342,33 +1238,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/initial-3.pdf",
-            "sha256": "73bcf4b4414a7068ae6b282b600386ccd4ab66541107e523a3fec7501ea8c86c",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/ipan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/initial-1.pdf",
-            "sha256": "11662b7c5c0415d61296fca3dec1348acb9b2e14862fca675409536aba86f2e8",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/tokubetsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/initial-4.pdf",
-            "sha256": "fe9faf578e77f7e7a9ace93c50051f557dab0b96908a60e615e3349e99f27442",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/initial-2.pdf",
-            "sha256": "4c53ce6dcb76c1a4e72ff985749f3ba49591a1910f4ccabb066a79d6eb117d38",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/byouinn.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:04:15.163Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1625,33 +1495,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/settlement-3.pdf",
-            "sha256": "698717c2924d8290b16317f3c2a5df6a838e65614c0b1cc7a4d8cdcd86e83cc1",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r7_kessan_ippannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/settlement-2.pdf",
-            "sha256": "55f4e2c4f060dff2a6d81c4f560d45ebb5429040e93c936a8745f554fa4c7a67",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r7_kessan_tokubetukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/settlement-4.pdf",
-            "sha256": "e1aeedfaa1ac7c816cbc4ed60c00974eca544c3d3296262580cdbed16e27e23b",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r7_kessan_gesuidou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/settlement-1.pdf",
-            "sha256": "1df7c733ff4c33b03510d75ec8d9b455a8bd7082a8ca6c64e3198fe9ba41f7be",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r7_kessan_byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:00:18.972Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1892,33 +1736,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2026/initial-1.pdf",
-            "sha256": "6e9fef855001893f751249d53911c8eaae5ae7c8ee447b9dbca19818ba9675e1",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r8ipannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2026/initial-2.pdf",
-            "sha256": "d227b83f3beabee998976a3a4fd0693ef437c7a7c06d6a1cfe9cd6da755f9f03",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r8tokubetsukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2026/initial-3.pdf",
-            "sha256": "ef8a7b8068d61039365838f8a46b9a2d3e564270cb77c29ba7cad27de8ad3e35",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r8gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2026/initial-4.pdf",
-            "sha256": "f9d3188441dcbb79746b465d3af8f303c02eda2bd60d8fb021ca80bfe243ab63",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/113/r8byouin.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:00:07.988Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2016,28 +1834,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-1-3.pdf",
-            "sha256": "e2c422ef3733acd04911e1d9e6ad8870de65d9a23d791743ca5c2481b7726aeb",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/571/r5.1gian_tsuika.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-1-2.pdf",
-            "sha256": "7ed16cad3d5abe6990238049f1929d3aacb2440186bc7b7e03984865e7d66c1a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/567/r5.4gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-1-1.pdf",
-            "sha256": "5718c9df2f143b9ff6e4dd04e7473eeeb157574a6bf9b147b2baa9ab6a719039",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/568/r5.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:04.640Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2115,28 +1912,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-2-3.pdf",
-            "sha256": "ccec4524f81661e7ca4691a89af57c4432f95559c870fc29eee18cb2d4d8e68e",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/570/r5.1r_gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-2-1.pdf",
-            "sha256": "7ed16cad3d5abe6990238049f1929d3aacb2440186bc7b7e03984865e7d66c1a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/567/r5.4gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-2-2.pdf",
-            "sha256": "99bb1d8f3d50ad9d403d8b508351516c79b2609e1ed87eb1043aae5b407cc024",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/565/r6.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:23.069Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2186,23 +1962,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-3-1.pdf",
-            "sha256": "77acbd792a1ced4c147e1ce242562cc8f2fb2fc7b7e958662be607350b700c1f",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/569/r5.2gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-3-2.pdf",
-            "sha256": "99bb1d8f3d50ad9d403d8b508351516c79b2609e1ed87eb1043aae5b407cc024",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/565/r6.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:35.577Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2234,18 +1994,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-4.pdf",
-            "sha256": "5718c9df2f143b9ff6e4dd04e7473eeeb157574a6bf9b147b2baa9ab6a719039",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/568/r5.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:38.821Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2277,18 +2026,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-5.pdf",
-            "sha256": "7ed16cad3d5abe6990238049f1929d3aacb2440186bc7b7e03984865e7d66c1a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/567/r5.4gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:43.151Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2320,18 +2058,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-6.pdf",
-            "sha256": "a76542911db54a9b488a1a1db70f1a5cf717d63066873b8aabb4fc5987e393de",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/567/r5.4gian_tsuika.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:45.791Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2363,18 +2090,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-7.pdf",
-            "sha256": "99bb1d8f3d50ad9d403d8b508351516c79b2609e1ed87eb1043aae5b407cc024",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/565/r6.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:50:55.758Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2406,18 +2122,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/supplementary-8.pdf",
-            "sha256": "99bb1d8f3d50ad9d403d8b508351516c79b2609e1ed87eb1043aae5b407cc024",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/565/r6.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:00.790Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2525,28 +2230,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-1-1.pdf",
-            "sha256": "16d95ff726ff816d930e97ba6616eb4b0b6efefd27545d6878e289d229f12803",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/984/r6.2gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-1-3.pdf",
-            "sha256": "e0323390ef6ab61bf4e803ad636da6e2fc4bff602af13ce3df308fde7492c13a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/982/r6.4gian.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-1-2.pdf",
-            "sha256": "7c5491396d3b3a28323b764e0047a1afc4a68650d18ae00aefa0feec9182f1b0",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/983/r6.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:12.802Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2624,28 +2308,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-2-2.pdf",
-            "sha256": "61ca157b258b0925ee92d4d857b7da207dceff1346425712ef8518d3d21c9f5b",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/984/r6.2gian_tsuika.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-2-3.pdf",
-            "sha256": "e0323390ef6ab61bf4e803ad636da6e2fc4bff602af13ce3df308fde7492c13a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/982/r6.4gian.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-2-1.pdf",
-            "sha256": "38e316c8228239d8839b271f2504cf33332e5e79661447f7bd1fc7a94d604f2f",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/011/882/r7.1gian2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:23.658Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2695,23 +2358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-3-2.pdf",
-            "sha256": "7c5491396d3b3a28323b764e0047a1afc4a68650d18ae00aefa0feec9182f1b0",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/983/r6.3gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-3-1.pdf",
-            "sha256": "38e316c8228239d8839b271f2504cf33332e5e79661447f7bd1fc7a94d604f2f",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/011/882/r7.1gian2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:29.847Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2743,18 +2390,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-4.pdf",
-            "sha256": "be4479e5864679789df9e9c986c3182bf21d6b6c5d9e161909ef8239a981e74a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/983/r6.3gian_tsuika.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:32.706Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2786,18 +2422,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-5.pdf",
-            "sha256": "e0323390ef6ab61bf4e803ad636da6e2fc4bff602af13ce3df308fde7492c13a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/982/r6.4gian.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:37.417Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2829,18 +2454,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-6.pdf",
-            "sha256": "e0323390ef6ab61bf4e803ad636da6e2fc4bff602af13ce3df308fde7492c13a",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/010/982/r6.4gian.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:44.710Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2872,18 +2486,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-7.pdf",
-            "sha256": "38e316c8228239d8839b271f2504cf33332e5e79661447f7bd1fc7a94d604f2f",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/011/882/r7.1gian2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:49.385Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2915,18 +2518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/supplementary-8.pdf",
-            "sha256": "38e316c8228239d8839b271f2504cf33332e5e79661447f7bd1fc7a94d604f2f",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/011/882/r7.1gian2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:51:53.984Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3034,28 +2626,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-1-3.pdf",
-            "sha256": "5707027b5973357057663ab7aa65f03c80626021d3b3a24f13d2597ac7104a11",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/012/439/r7.2gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-1-1.pdf",
-            "sha256": "37b10cc0289c53f90c156a9beb40b7f0a66e102bd42725cc73394f9e01bbfc9d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/296/r7.4gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-1-2.pdf",
-            "sha256": "3add5120534a55bb79c810e10e515d8c80f384630b995233bec345b08dd5b99d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/012/952/r7.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:16.975Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3125,23 +2696,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-2-2.pdf",
-            "sha256": "3add5120534a55bb79c810e10e515d8c80f384630b995233bec345b08dd5b99d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/012/952/r7.3gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-2-1.pdf",
-            "sha256": "37b10cc0289c53f90c156a9beb40b7f0a66e102bd42725cc73394f9e01bbfc9d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/296/r7.4gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:25.568Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3201,23 +2756,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-3-1.pdf",
-            "sha256": "37b10cc0289c53f90c156a9beb40b7f0a66e102bd42725cc73394f9e01bbfc9d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/296/r7.4gian.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-3-2.pdf",
-            "sha256": "bdba1444efd832baecdb99515a9d5eb162d4703a9e34b36ec3700c5f9063ae8d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/698/r8.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:39.673Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3259,18 +2798,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-4.pdf",
-            "sha256": "bdba1444efd832baecdb99515a9d5eb162d4703a9e34b36ec3700c5f9063ae8d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/698/r8.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:43.720Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3302,18 +2830,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-5.pdf",
-            "sha256": "bdba1444efd832baecdb99515a9d5eb162d4703a9e34b36ec3700c5f9063ae8d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/698/r8.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:47.869Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3345,18 +2862,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2025/supplementary-6.pdf",
-            "sha256": "bdba1444efd832baecdb99515a9d5eb162d4703a9e34b36ec3700c5f9063ae8d",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/698/r8.1gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:52:52.439Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3426,23 +2932,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2026/supplementary-1-1.pdf",
-            "sha256": "1df8bee430b68f4d2c96a22bc196cbc9c3f7af193f8bbc9edd029e830ecdfb3e",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/013/956/r8.2gian2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132250/2026/supplementary-1-2.pdf",
-            "sha256": "bb09230d78b10ad8065bd709341cc82f37c6992e5cebd3ba5b3a27bd0318413b",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/014/314/r8.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:53:02.712Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3474,18 +2964,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2026/supplementary-2.pdf",
-            "sha256": "bb09230d78b10ad8065bd709341cc82f37c6992e5cebd3ba5b3a27bd0318413b",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/014/314/r8.3gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-28T07:53:05.790Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3518,18 +2997,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2024/evaluation-settlement.pdf",
-            "sha256": "55eb6eea741d4ba98045d44a52f6331c8d1e79cacff0daab446ad8c6fc3c6128",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/008/973/r7jimujigyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:18:52.312Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3549,18 +3017,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132250/2023/evaluation-settlement.pdf",
-            "sha256": "ac3867b06dbfa003c14991de71b0dd5ab1e6ec2a2aa298bd0cc59fd5ac854ea9",
-            "final_url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/008/973/r6jimujigyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:54:07.048Z"
-      }
+      ]
     }
   ]
 }

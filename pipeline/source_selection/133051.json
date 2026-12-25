@@ -102,23 +102,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/initial-1.pdf",
-            "sha256": "79e0eded42bbaff4f433cf8130ce0f6ba630970715ccdd0c0ed8b7b956c9bb44",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2026/initial-2.pdf",
-            "sha256": "b0bba9b4b63e9a6d5c9a23a06e968375ce25f3d5492260d950a0a4d20dbae948",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R8_tousho1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:05:56.200Z"
-      }
+      ]
     },
     {
       "target": {
@@ -283,23 +267,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/settlement-1.pdf",
-            "sha256": "9ca52e6a7b7f195d3c73568bcf5965f7069e707f1a21b102ccf65eda8d7b7a3c",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000000/22/R07kessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2025/settlement-2.pdf",
-            "sha256": "ffdd271d619e248e80075a530287b36d675271a3c33f7db1ee68c5158c1b6b95",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:06:03.669Z"
-      }
+      ]
     },
     {
       "target": {
@@ -393,23 +361,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-1-2.pdf",
-            "sha256": "adf7ff890b8f99307bc29f75baed9df62e55bdf0099ec4a884b054152dee7a3d",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-1-1.pdf",
-            "sha256": "8ffda695594e86bfca9e5ca00f1d8ac7e5466bddf7e4a651a89cd2f7a4a52b74",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R8_hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:12:29.328Z"
-      }
+      ]
     },
     {
       "target": {
@@ -507,23 +459,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-2-2.pdf",
-            "sha256": "35bfe689088836420cf5164274212238835e93e97324c7b04afdd7943961b190",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-2-1.pdf",
-            "sha256": "31ee8b85be7899d412b13d1d6013f0efce70bd8d897f523cd384e8229c103203",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R8_hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:12:34.270Z"
-      }
+      ]
     },
     {
       "target": {
@@ -581,18 +517,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-3.pdf",
-            "sha256": "055f29fa5a1e908896f2e052b0bb78a75a3168e8a9c33c321d85d0cfdac5777d",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:12:27.254Z"
-      }
+      ]
     },
     {
       "target": {
@@ -650,18 +575,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-4.pdf",
-            "sha256": "f32d0c14a12a286ab96d8a87d8689ce4e57ca4cfafeecbfd5f09d6fe5ec90488",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:12:30.051Z"
-      }
+      ]
     },
     {
       "target": {
@@ -719,18 +633,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-5.pdf",
-            "sha256": "1ea60d042de613bd505306ef139986b09bb4065a471b670ac7ab82b9dafd6ed2",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:12:36.192Z"
-      }
+      ]
     },
     {
       "target": {
@@ -788,18 +691,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2026/supplementary-6.pdf",
-            "sha256": "9888b2bd2119966110802fc57c13ba8b7f970b519c4885e1294e00ace7466668",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R8_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:12:40.603Z"
-      }
+      ]
     },
     {
       "target": {
@@ -960,23 +852,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/settlement-1.pdf",
-            "sha256": "b0f1a1daabcd3c44c1bcb68528b57c073192869f0a3dbfa26f47803c87741be7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000000/22/R06kessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2024/settlement-2.pdf",
-            "sha256": "cb715a7fe73498c3bb7a8c11df92cf7046f298182a0852b5f5982ea395fa21cb",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R6kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:09:25.339Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1077,23 +953,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/initial-1.pdf",
-            "sha256": "36fad543fcc2126f7c9b4f818a5299e4cbf264425620a85e4ece114ec75ff06f",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2025/initial-2.pdf",
-            "sha256": "c938347d3c910f52332a226c7af5b3b9dfea291ce160b01dc9fd6c4d50103fca",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R7_yosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:13:51.547Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1194,23 +1054,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/initial-2.pdf",
-            "sha256": "df516811e989832619acc83f31e43e5a244389a2f3501a7b6f1276516f15cf2c",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2024/initial-1.pdf",
-            "sha256": "4c4a70caa8317d32dd8855520ae2e01aaa3ccd84914563d72d378e83f74547ce",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R6_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:14:02.244Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1311,23 +1155,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/initial-1.pdf",
-            "sha256": "350cc4166d1ca3d9c07d5ba77c35eea91b16bdb9c3be9cbe93b0982c0c37073a",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/initial-2.pdf",
-            "sha256": "bf50149a7778cfcdd1b208c140256d44a21045c1038810211422688af4d360a8",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5_yosannsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:14:11.227Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1504,23 +1332,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/settlement-2.pdf",
-            "sha256": "e2531add8a9396d1e9890ec02fa56239c159608c0abfc7dbba3efa4bb98ea6e4",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000000/22/R05kessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/settlement-1.pdf",
-            "sha256": "cc2a3d92bc8f06321b48304ad2aabe1b634d5369afade9d7982f5ff3d79ee207",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:14:23.313Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1610,23 +1422,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-1-2.pdf",
-            "sha256": "f2a1da529279cde4affbddf8c68b9e7d0e5e5b91fc378bb1433d2ca01c0d13ac",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-1-1.pdf",
-            "sha256": "1833432e11c2599b776cf41e39c9c1289d20210e0a61c426f98d520e7cb3d7fc",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5_hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:20.743Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1716,23 +1512,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-2-1.pdf",
-            "sha256": "0e266ecfb47406867f73d84c8f630099ec6e1c4d1783ff58dce3308c0d307499",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-2-2.pdf",
-            "sha256": "d537a8ebae631752cee001f11dd52fde4a39b081d252a142ee88875d3b6f2c77",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5_hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:26.587Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1830,23 +1610,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-3-1.pdf",
-            "sha256": "7cefd22cfe993e6c5bcedb71211138673e0895219f81e47db926aaaf08f7ca6b",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-3-2.pdf",
-            "sha256": "efc5100716fdefd71c0c23c91946ab39762ee379229c8f7df42ba89b89b76a62",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5_hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:32.456Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1952,23 +1716,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-4-1.pdf",
-            "sha256": "09c34a833912a5a4c8582444085ce6da092ff12e12879f3f9053d0aacdeb9a12",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-4-2.pdf",
-            "sha256": "67583a98302a6a620dc0e7ed8717d16433cacc2987ff8f7c8acb88e07aa83d04",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R5_hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:38.533Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2014,18 +1762,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-5.pdf",
-            "sha256": "27d21dd5cc0be9278b84b813f7fdc091914b12726c99854d1849fd2800d5dcfd",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:41.753Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2071,18 +1808,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-6.pdf",
-            "sha256": "a4511eb4bf0daf1231ef226bb3dbb6bd0dd74409ce3b23dbf709afe064a0dbb3",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:46.569Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2152,18 +1878,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2023/supplementary-7.pdf",
-            "sha256": "da8642519677916b5be5c0d14fe44d32dabca6fc80c82cad512c14c9c6743124",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R5_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:50.491Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2257,23 +1972,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-1-2.pdf",
-            "sha256": "eab7b0f85fb84ddb7986ee9893937a4d02112a9d8fc0f704dc1dda435593446d",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-1-1.pdf",
-            "sha256": "7a2d28a933146d374bfc0ed9751a85165787bd09a8ddf2c6a5118e24843c0223",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R6_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:42:56.125Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2363,23 +2062,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-2-1.pdf",
-            "sha256": "903efd7889024c26ec9d10b14f0a08408d7a1aec58f537c29c43d52cd6e84fc2",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-2-2.pdf",
-            "sha256": "adf05e5ab61c77992e8b756f4771f32638c54cefcb59fe07fbc4d1cc536c8eb9",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R6_hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:01.664Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2441,18 +2124,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-3.pdf",
-            "sha256": "b5127e34f308d93d86b095d308ef4728963afcdcb4400a7a5811e921dccd66dd",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:05.313Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2506,18 +2178,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-4.pdf",
-            "sha256": "93d244fb11f6ec9fc0145c8cae50d141a5f85129e610dbba9da3a23ce7c939cf",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:08.668Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2579,18 +2240,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-5.pdf",
-            "sha256": "011136d12e1a8b358143c242c51e84a279c55fa31394a31dbbc898b31f9713e7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:11.774Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2648,18 +2298,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-6.pdf",
-            "sha256": "4ceb2f20dd975ed7732ea44232c13075a1f4f1c2fb5c8e8d6e59488fe790d135",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:14.946Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2733,18 +2372,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/supplementary-7.pdf",
-            "sha256": "e729ba1c3ecc49ee8023830a6ac9787d5e6ba01e49351d1138511462896a3215",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R6_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:18.600Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2838,23 +2466,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-1-2.pdf",
-            "sha256": "eb17d3c37e53b3f3124a22797450df5fbaa259bef8969b258c7b9d7d0343b619",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-1-1.pdf",
-            "sha256": "d5cd48d5d0e0157b261eb0e60573743f534f53f6ba5fbb9c03bfde9f5fa7b2b0",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/R7hosei1gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:24.188Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2952,23 +2564,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-2-2.pdf",
-            "sha256": "cf821d7468ae6deb026c07ff235a16dc0d4c18770129106c81aa5d4c988f1fa7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-2-1.pdf",
-            "sha256": "33100fd5e67bc230c57de99b6a1f964951c3317c85eaf0da0dbe7af81a7d0424",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/hoseiR7_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:30.170Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3074,23 +2670,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-3-2.pdf",
-            "sha256": "d4f6fc6cede560c5cb65d041bd88f9985a0818367d94ffe7819cb5455caa38e0",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-3-1.pdf",
-            "sha256": "2e91da1d600f8af9dccc092f69180137bc48f2b1c654d33a051c2f7aa948b676",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3502/hoseiR7_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:35.726Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3148,18 +2728,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-4.pdf",
-            "sha256": "6c10fe266ed7c2d00c550844503b280f12447f1f6ab1f7b99f0f8fb868c799b7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:38.557Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3213,18 +2782,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-5.pdf",
-            "sha256": "b73ee36dc67b31c95bb9243691aab8522fd81d99a1868422015dc48624236cc8",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:42.289Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3294,18 +2852,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/supplementary-6.pdf",
-            "sha256": "090dc57913eecaa45560f63b17ca5af15cb9ff0001170248f7a7447db4fe00e7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000001/1754/R7_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:43:45.850Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3328,18 +2875,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2025/evaluation-settlement.pdf",
-            "sha256": "35a20ce4766d4acb7ee553c633cfce6a0e1ebb8d6324f7dab6f2af98de8024fd",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3495/R7bessatu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:08:38.283Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3359,18 +2895,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133051/2024/evaluation-settlement.pdf",
-            "sha256": "09b4ceb79584c19f4d30418e75164801b03a310d669e7ab55379c75990161bb7",
-            "final_url": "https://www.town.hinode.tokyo.jp/cmsfiles/contents/0000003/3495/R6jimujigyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:20:00.594Z"
-      }
+      ]
     },
     {
       "target": {

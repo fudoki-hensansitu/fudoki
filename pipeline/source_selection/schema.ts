@@ -111,7 +111,6 @@ export type UnresolvedCandidate = z.infer<typeof unresolvedCandidatesSchema>[num
 const selectedFields = {
   status: z.literal('selected'),
   ...documentFields,
-  archive: z.unknown().optional(),
 }
 const unselectedFields = {
   status: z.literal('unselected'),

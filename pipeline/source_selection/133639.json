@@ -170,18 +170,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133639/2025/initial.pdf",
-            "sha256": "b2c2044e6892676357f4773472442770d8e25a93bb9e9fbd4463dd428a613828",
-            "final_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r7.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:23:16.553Z"
-      }
+      ]
     },
     {
       "target": {
@@ -222,18 +211,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133639/2024/initial.pdf",
-            "sha256": "1c1c3d42e5c4d8a36fd1f8624b94b61dbfdc9a04fd47fd11c610f7394649f501",
-            "final_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r6.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:23:21.251Z"
-      }
+      ]
     },
     {
       "target": {
@@ -274,18 +252,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133639/2023/initial.pdf",
-            "sha256": "b3f530ac364c84581a4bd2dd8cd405c6bc15a0407b490604a042536b311f0c3a",
-            "final_url": "https://www.niijima.com/gyousei/keikaku/gyouseijyouhou/files/r5.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:23:26.019Z"
-      }
+      ]
     },
     {
       "target": {

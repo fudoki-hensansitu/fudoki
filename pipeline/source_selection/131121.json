@@ -134,38 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2026/initial-2.pdf",
-            "sha256": "34e1899cd0350113bdb641df1df80ee449d693b5429e0ef49dc0276eaa108539",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/31209/5_r8tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2026/initial-4.pdf",
-            "sha256": "984222efa6dbbd5eedd4eabf41a6ec64ed881ad09a1e0c9d0c304f3f64f2f507",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/31209/7_r8tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2026/initial-3.pdf",
-            "sha256": "791ac6e4d37b72b5dd78728158d091db7bffebf17d36ac73cb93193cc31abe11",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/31209/8_r8tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2026/initial-1.pdf",
-            "sha256": "1046ac5664d964e61d0a5fb8272ba6452f156e07c223cf1de1e76775aed5ec34",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/31209/9_r8tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2026/initial-5.pdf",
-            "sha256": "ad6f14541728e0cf92f96f393452ce8a8ae37c7401f3c6256b8e0d807fe525e7",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/31209/4_r8tousyoyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:29:37.770Z"
-      }
+      ]
     },
     {
       "target": {
@@ -304,23 +273,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/settlement-1.pdf",
-            "sha256": "3758063ece55a0b6be6a67912bc446a4d881fdec654a8f71ce471c5ebdfb2c7b",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/28760/004r6kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/settlement-2.pdf",
-            "sha256": "5446798e49e83ac53fd76f368ecb9299433f8eea59491d3d17b3538d51e16915",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/28760/005r6kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:45:50.930Z"
-      }
+      ]
     },
     {
       "target": {
@@ -481,43 +434,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-3.pdf",
-            "sha256": "6a36c9cd5a7b0fec767ec83174f07bdd9ae782c66cb3105b18fd55509c9d4c72",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/5_r7tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-1.pdf",
-            "sha256": "28a9aba96f6373e64ffed5e42496fb231e07aeb2d1d1aa7f3fdc6963ba8f8086",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/7_r7tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-5.pdf",
-            "sha256": "8ebe2125783d287c4ed835960a4d4f996b8e9b1f89f31f7398499bcc3a2f6588",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/8_r7tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-2.pdf",
-            "sha256": "4611512a9433f50984dbedca31e519f1dc00153c23184e7169b723a4e9950011",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/9_r7tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-4.pdf",
-            "sha256": "75662fcf5ebe39d9e53750d535b575ca0e027c355777d37c298afb77c020159a",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/10_r7tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2025/initial-6.pdf",
-            "sha256": "bbb53fc863a5e22f1871b04f74e33b1229311ca29418a358221f21261a89f75d",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/23063/4_r7tousyoyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:30:04.898Z"
-      }
+      ]
     },
     {
       "target": {
@@ -678,43 +595,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-5.pdf",
-            "sha256": "ed4691a730e04471cbaa4a9a6d09a7ceba208056e0f7310fae6549c00f81aba9",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/5_R6tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-2.pdf",
-            "sha256": "6da281a9268f54cc5ba7ab56d1264560e9b77f38b7b9cd5b9dde4dbae4f5cea5",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/7_R6tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-1.pdf",
-            "sha256": "1f44e29a9783f6ce47e0341ec6d9232d6ff0462df51574ecaf96d661aef24204",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/8_R6tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-3.pdf",
-            "sha256": "e14ebe7b66616707ec794e83c40ec3be314f8d51ef5fc002bac130fc88603b25",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/9_R6tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-4.pdf",
-            "sha256": "e7a3669edbaf85aa144a95bf8ff9416c5421534c2e2828d4d87f589b7b2f1234",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/10_R6tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2024/initial-6.pdf",
-            "sha256": "1c2c10d70dfb36e606ea0c5c7d1ec1d6a2dc7e30c12c3f4910e0a0c8a5ee14dc",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11019/4_R6tousyoyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:29:47.360Z"
-      }
+      ]
     },
     {
       "target": {
@@ -875,43 +756,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-4.pdf",
-            "sha256": "8cb8e7ee7579bf9995bbc9d2a4ec6722a429d44f904789c7c0215da7dd4765ca",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/5_R5tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-5.pdf",
-            "sha256": "91d2dda878048051347436600069e961a1f3ba680989496ff39175cb0a5441bb",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/7_R5tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-2.pdf",
-            "sha256": "327cc297032c9447ef4d1a873fdd09c21792db78a8ebec8b84a72f5c95c2da97",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/8_R5tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-1.pdf",
-            "sha256": "285cebb2859d3e05c48fed2a7ff0f3adb7fc5a5cb24310a919294c21e84d0511",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/9_R5tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-3.pdf",
-            "sha256": "5f8a5d0641816a971802496cc46f5fcd2c11d230a6bf3ac2d574628ea1c81257",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/10_R5tousyoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/initial-6.pdf",
-            "sha256": "433292625dd54bdef5ec7648c845c48657b32ab5a4502f28356fad586564e57b",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6189/4_R5tousyoyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:29:51.444Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1040,23 +885,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/settlement-2.pdf",
-            "sha256": "a57aea1583f7e25c05fb0a1219eb31d31c04bd22362f89fae2ae04b680a09937",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/20247/004r5kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131121/2023/settlement-1.pdf",
-            "sha256": "2c03c379bc2e63f56ab426af5ae8ee0181297c2d63e6b5deb047fd8784cced4a",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/20247/005r5kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:49:15.885Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1092,18 +921,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-1.pdf",
-            "sha256": "8f4a010e267c201b766bc16e9abb444ca4e1503434eef79d19e6d7650898cae9",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:04.770Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1139,18 +957,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-2.pdf",
-            "sha256": "66dfe2aed4cff4c81cca0057538aaff3116d0c835480c7aaac7d32dbc61a8cbc",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:08.049Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1242,18 +1049,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-3.pdf",
-            "sha256": "30a4cc936c3f101c9c6739d0b6a0d49a4456f80db510b38c54235a8d15383187",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:11.558Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1289,18 +1085,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-4.pdf",
-            "sha256": "7fe5ca77d31263a3c1ff86aa783e1282d3d2337c7fbf3a88167fe76c9c5948e8",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:14.330Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1336,18 +1121,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-5.pdf",
-            "sha256": "aeb2b14592ae867083f50de2b020a66e43850833a1eb3a68ff4694d2ed1540cb",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:17.473Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1425,18 +1199,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/supplementary-6.pdf",
-            "sha256": "7398cbb2b9b13a8d17091773da981135c632a3f096bbe5df6f245cb568e497b2",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/6199/hoseiyosan06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:21.577Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1472,18 +1235,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-1.pdf",
-            "sha256": "f834b97fae007b99b7343142eeaf4970f0fd58707057a316a7bfc960b5c28545",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/hosei01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:25.338Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1575,18 +1327,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-2.pdf",
-            "sha256": "fbcd295c9fca2b7489f1cbddc0c867799bf0cd03f6c5cf05cfc04c801a0c949c",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo2jihosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:29.278Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1622,18 +1363,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-3.pdf",
-            "sha256": "ebf1a8c2e6f3356c86b769f399ec949c577cfef34325ed0e030f3c722a1f7fa4",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo3jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:32.558Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1669,18 +1399,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-4.pdf",
-            "sha256": "e3e87edd4fe412aed37ae59d3c3ab4a34534c80d282ed66958afae246910ff1b",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo4jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:36.325Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1716,18 +1435,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-5.pdf",
-            "sha256": "1d786a043c82bc66ff01ee742bffff8430e4062c786a5cab8aac3809cd33b9ea",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo5ji.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:39.921Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1763,18 +1471,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-6.pdf",
-            "sha256": "59bca0013453ddf30a7c3b2f9ef76ba00765ee7d317a1f3867bbd4d8b02e86b7",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo6jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:43.626Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1852,18 +1549,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/supplementary-7.pdf",
-            "sha256": "e4f9722b0aa652b5134375ecc1488621ed7b1ab3c386d8744e64c5875d4547c9",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/11350/r6nendo7jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:49.562Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1899,18 +1585,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-1.pdf",
-            "sha256": "51727fd526cde1ffe1caede02dfb074cd692bdf613ea229d97257b15796da768",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_1jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:53.026Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1946,18 +1621,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-2.pdf",
-            "sha256": "1c6172d2b880f5d1118945c98c857adc2f42b88b133f1c600e102915d1cd093b",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_2jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:56.983Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2049,18 +1713,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-3.pdf",
-            "sha256": "e7e21214c9902122aeaa802de56ee43bcecfc7589185be34f3c266fd699ba893",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_3jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:04.153Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2096,18 +1749,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-4.pdf",
-            "sha256": "11bf87da58ca57cb82ec2825dc42660ab951a50ee59f78d2f1f5a958ff99ad9e",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_4jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:10.080Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2143,18 +1785,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-5.pdf",
-            "sha256": "f28014aec306b57eae23a56bb37b50d7817b5cd9a32167af8804e62c661b5610",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_5jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:15.178Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2246,18 +1877,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/supplementary-6.pdf",
-            "sha256": "9751628188173ecf53ec02f88b43e2510e0d0d00096b37f756790b4447ac7589",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/25793/r7nendo_6jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:20.176Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2289,18 +1909,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2026/supplementary-1.pdf",
-            "sha256": "af109076831804641a4c7ac465bc116abe576590d8d0b9bade316effb37060b5",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/33442/r8nendo_1jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:23.956Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2332,18 +1941,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2026/supplementary-2.pdf",
-            "sha256": "615d08ea4f0f528afc3af75e2fb5a00fde564a2bf6069cf066c77821f423218d",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/33442/r8nendo_2jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:30.423Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2405,18 +2003,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2026/supplementary-3.pdf",
-            "sha256": "f4542043798a5185ce0ace42b63c235c341bad79bb644e649540b1eb16654242",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/33442/r8nendo_3jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:36.519Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2439,18 +2026,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2025/evaluation-settlement.pdf",
-            "sha256": "5e63e3eb58a9a02bb11d4bd63f22fc0314d28f002a0c34b48c37a3991b795cee",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/35693/2shyojigyonosetsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:28:25.569Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2470,18 +2046,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2024/evaluation-settlement.pdf",
-            "sha256": "a06b992fb2e2b86bde5eaff14c31b9ce8a43ba583129f7ebf511976adbff17d3",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/27803/2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:29.674Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2501,18 +2066,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131121/2023/evaluation-settlement.pdf",
-            "sha256": "86df459e55933ee97432dc53a42d7d6f0aeee7963f3650ffc06419a5853e1696",
-            "final_url": "https://www.city.setagaya.lg.jp/documents/18562/2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:31.406Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

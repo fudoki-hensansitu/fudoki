@@ -134,18 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2026/initial.pdf",
-            "sha256": "3211fb2530e28fff8a1aa210d306baae77744683417993a2e9a3279ec5a1a1c7",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22830/r8yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:44:05.452Z"
-      }
+      ]
     },
     {
       "target": {
@@ -262,28 +251,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/settlement-1.pdf",
-            "sha256": "76b79cb8d33f3b93a9e3bd97eaa1f68e27b9e2a8c3500680607ea194ba6b5a23",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/27882/r7kessan4_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/settlement-2.pdf",
-            "sha256": "967a471db769aa4a8c521ed52999ef061606a7cada5e281e061039ac28097326",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/27882/r7kessan5_tokubetsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/settlement-3.pdf",
-            "sha256": "28aab0304689540890f20e309ab5468054215a537ebbc85f016f4cd7885f9875",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/27882/r7kessan3_sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:37:38.261Z"
-      }
+      ]
     },
     {
       "target": {
@@ -384,18 +352,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/settlement.pdf",
-            "sha256": "ff815c1b7c4f5a29e8ad5a0bd81caefdd863f13925b628bf3de66a421305b717",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22201/r6kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:49:25.458Z"
-      }
+      ]
     },
     {
       "target": {
@@ -528,18 +485,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/initial.pdf",
-            "sha256": "74ea3825c7e5a8516f9bf5806cec8a22bb6ea978b12887d87f0eab5882998a2f",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12499/r7yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:18:57.355Z"
-      }
+      ]
     },
     {
       "target": {
@@ -672,18 +618,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/initial.pdf",
-            "sha256": "fe2d374f3f31f7a9f5b2186a323cee4df30cc5cc24debfec8c88e363fe3f91da",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7159/r6yosan0209.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:19:00.961Z"
-      }
+      ]
     },
     {
       "target": {
@@ -816,18 +751,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/initial.pdf",
-            "sha256": "82dd78be50991fe1dd3219fa3c01e140a0c6c3c4cdfacdffe4ae4e7bb3eaca5c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7158/r5yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:19:04.030Z"
-      }
+      ]
     },
     {
       "target": {
@@ -928,18 +852,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/settlement.pdf",
-            "sha256": "3b11fd94c36e5c48713b8246958e26c3cf55e251194abc761fc9021ec67ef0b8",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7104/r5kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:19:07.481Z"
-      }
+      ]
     },
     {
       "target": {
@@ -971,18 +884,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-1.pdf",
-            "sha256": "60fac4d0fa434a873e21dd04630e0d53a8e4a3fda6619502f502b5bf6475fa3f",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:10.806Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1014,18 +916,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-2.pdf",
-            "sha256": "e12d983184864229e891b95964273dd3a04df7485cb059c41deaae5bf212547a",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:15.191Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1057,18 +948,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-3.pdf",
-            "sha256": "c270affb6c3c27d195ffb9547d20da124cd699264ace15d9e7be2f2716a2311e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:18.858Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1100,18 +980,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-4.pdf",
-            "sha256": "6dd80ce629d774ba72e6256e46255b69b3a44a06e017e517936742f0545ebf69",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:22.745Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1143,18 +1012,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-5.pdf",
-            "sha256": "0b6cad61df37306fbb6365ce178a55c5c7bca7674a5ac07c4a8a4b34b780c637",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:27.417Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1186,18 +1044,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-6.pdf",
-            "sha256": "ddd256c6dd44bad26cb3941b1a852bd49297acb8b4f9baa078eaec6988b3e789",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:30.894Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1229,18 +1076,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-7.pdf",
-            "sha256": "4d7deab7f840d77f4918fc0e4b72bc462eb5f647a0822bc6d78e8e871be3f518",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:34.777Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1302,18 +1138,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/supplementary-8.pdf",
-            "sha256": "474599ec721620deff06e2f6c3e76485d7e738abff506df13bfba2b52612067c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7133/r05-08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:39.618Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1345,18 +1170,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-1.pdf",
-            "sha256": "ed9faefdbe739c23bbeb98ff8d78eb477fc8fd2499b37225dd20bd71ba825764",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06_01_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:45.049Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1388,18 +1202,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-2.pdf",
-            "sha256": "096c7d09f515773f7a3de7d84f9b9cb50ad618ff18ae85fa9bd0e1f5c9db4c28",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r6_2_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:36:54.749Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1431,18 +1234,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-3.pdf",
-            "sha256": "7193aaf823333a7f9e6dc50fb9ccbf7fb37430397e812887f9499a5ddc5041b4",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06_ippan03kokuho01_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:01.594Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1474,18 +1266,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-4.pdf",
-            "sha256": "a1c84b677bab79eb3f71797f17e4236ca78ba7f32232867cf6ca52fa9ca8dac2",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06_04_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:08.366Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1544,18 +1325,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-6.pdf",
-            "sha256": "f28f6ffe12c075dcfba91f956c6e2dce516e35a4355183bc5f561348effe205e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06_06_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:14.024Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1587,18 +1357,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-7.pdf",
-            "sha256": "7969eb758cf974a7383485509ec30ad51a70e95d5c40c52c31f54f7f4df3a54a",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06_07_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:20.321Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1630,18 +1389,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-8.pdf",
-            "sha256": "6be524f10df765f7cb876adfc9768af8847dcfb477856a94b872333fae3321e0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r06-8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:29.640Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1730,18 +1478,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/supplementary-10.pdf",
-            "sha256": "597427188c214f80f6b0a82cb24b8af2a5ef085e93f914cc623bce8fe5157793",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/7134/r6-10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:34.014Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1773,18 +1510,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-1.pdf",
-            "sha256": "4b96255f2888f19079f5ca774ae37fc5786c61a47d0dc9a30b0d98d5802cf446",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/r07_ippann01kokuho01kouki01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:38.755Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1816,18 +1542,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-2.pdf",
-            "sha256": "11e7c76c8c21e3f8c395fa78c94c6436e015053973da69367cb18db70c0d5e24",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/r07_02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:43.009Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1859,18 +1574,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-3.pdf",
-            "sha256": "b9efab8e1abb1f2f91c2572e03ae30eea57624cc0fe8bb29c549100481c4cfe5",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/r07_03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:52.382Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1902,18 +1606,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-4.pdf",
-            "sha256": "94e0db95e9d5ac097885daccc7302590567a793d13a040ca2346fbc3603d04ea",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/ippann04kokuho02kouki02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:03.796Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1945,18 +1638,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-5.pdf",
-            "sha256": "596f3bd92c1be47d89c922c26902d88392eaa2d5145b3c214bd5c82faf974d35",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/ippann05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:11.860Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1988,18 +1670,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-6.pdf",
-            "sha256": "8960ffb99cf1fad8596ffad35923b6543af1fe029989b469de6d163435df222d",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/ippann06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:17.124Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2088,18 +1759,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/supplementary-8.pdf",
-            "sha256": "0b58d5083876767a2b84fd6a101acc4d3ba756246c64be24a7ea2c7dc9b71114",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/22383/r07_hosei8kokuho3kaigo1kouki3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:23.739Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2131,18 +1791,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2026/supplementary-1.pdf",
-            "sha256": "1ca5f6e8cb1ab4d9d1e2ca1eae3cd31b217a60d50b4dadfb5369decab4b04b13",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/25677/r08_hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:28.360Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2184,18 +1833,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2026/supplementary-2.pdf",
-            "sha256": "606a947f35d72b74a691af5eca1668aa5b60d1682f5757c9257812bd405b2fba",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/25677/hosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:33.301Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2227,18 +1865,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2026/supplementary-3.pdf",
-            "sha256": "c5e70438f6f34f2e069f21f4cacda9d4ee14df436cdee6e46415a9fed71ea2d0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/25677/hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:42.735Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2457,158 +2084,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-16.pdf",
-            "sha256": "79a80b0708256b93e4581d4f58e8a20c0bf67847fe28b4744ea2626e09e456a1",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-6.pdf",
-            "sha256": "20d4c4cdf7ce05e1b858ab6344edef23936785bf35a768c491526d80fcd0f9f2",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-1.pdf",
-            "sha256": "073982cd1fb30b9c4026173ff23caca40d8a03f61a52d9cfd8eae322dc79e94e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-5.pdf",
-            "sha256": "1f25de319ce5a1e59a5c1b96f1980b11bf780b70d354b7791e2e69b979408004",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-25.pdf",
-            "sha256": "a8f5f56fb7733f25e2ded52cabcf657ae2d874c4c17c639dfbf4705e94ca2cbd",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-10.pdf",
-            "sha256": "494e98e26795bab59f1f5bfc417db9b64a0fe09df5ea61732bc7af6b75c5df92",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-4.pdf",
-            "sha256": "18b745f0db61ee5a56914296a6dc549df85cf97079a0a0e1147e6986d1d85fff",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-20.pdf",
-            "sha256": "871049eea38205ca8df5f941584124b7bbbe153e38a009f223a190c670c57340",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-7.pdf",
-            "sha256": "211d12351153b64b6284fb6e4024d8465c29f0be7adc3dba5e06c06498020522",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-28.pdf",
-            "sha256": "ef773d75cf00a3c9298c31808a0a984a9aed55e18f680d25015743801c18f192",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-13.pdf",
-            "sha256": "5b9d6e4b35e254dd33190cdeca043266cd1ae3d069dd93dd4a7d96370bdee779",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-29.pdf",
-            "sha256": "f5852f65fc637b1824bcaab9ca5bdfa9f7eb1407a92275d6b74305520617d0b3",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-23.pdf",
-            "sha256": "8e017baefea7bf97445de40b4306a1ae488ee8cbb79ce9f25063f688fff975e8",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-3.pdf",
-            "sha256": "16acb74ca1f9a7112aaee22746371bfda3c0aa26cf8aa40f62427df8253883e7",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-19.pdf",
-            "sha256": "7ea8213a640cecacf57164656b5d776477dd499937fc4802fdf512b7b7439572",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/zimu15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-8.pdf",
-            "sha256": "24e6a482d261241ceac7d6a570c93cc15c7cfdbb4cab4d27f5828a63f7c24d49",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-12.pdf",
-            "sha256": "56fac49e26b5ec882c5755262dffed3e252e5dd67a6b954cc3a9b901a3110919",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-27.pdf",
-            "sha256": "dfc9bebb54ae52903de80d4ad6ab4877bbf75f5e9bb5390586fdf6a2255bd283",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-15.pdf",
-            "sha256": "6b4209acbce1aefb816ffebf9b6a99bfecf22c1ba1a01ab51bea3fb065ba5f2f",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-2.pdf",
-            "sha256": "0da0b0a7b12cc66d415f2c99c10002f05ceacee4a32dbf7ae68d61776f828cb9",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-24.pdf",
-            "sha256": "9fa21008f05e1fc41edb2cb889df9c833cca65131f2495438c08bf62a8d698a3",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-14.pdf",
-            "sha256": "5c2933e640cb7278865757010fb34f393d5a95ac7c4114bdcb2da33752f406cd",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-11.pdf",
-            "sha256": "4e077b502dbf4a503847dd9edefd60e6ad4a28057dd6ae953ca4e6be66aee246",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-22.pdf",
-            "sha256": "8979f90f78fc541171f0f7d4e41b6a57a8df4348d7674ede3ed2ddc66353588c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-9.pdf",
-            "sha256": "31cb9f38fdccde1849ca6a038152e1bcbf1ffe2b2160a2d71df237f858998d5e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-26.pdf",
-            "sha256": "aef0fd5d903cb7bb31fb605fbccab1e3b7770bdaac8071d56e134ba6334a7ac2",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-21.pdf",
-            "sha256": "8918544129680cbe023ae3bb42b9d8a134fe3920ba3804f300690cd84ba39f68",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-18.pdf",
-            "sha256": "7de5a74b60fd512db00dbbbb5d37978371bcf78e8fe4e2ffba4f0a507230640e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2025/evaluation-settlement-17.pdf",
-            "sha256": "7a7c784d48d1531692ab195b6ecef015eda35277e2c3fbb09dc0d6d3b517069f",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/29393/jimu29.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:01:38.440Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2824,158 +2300,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-9.pdf",
-            "sha256": "57a5bff05c4871728afac981f160e4092457b8987d59844693330674264c1cf3",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_01_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-28.pdf",
-            "sha256": "f76aa3c20ec1dfbdfb095925cf6fcc725a7252c1773d95c97b1a49a4be8a5601",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_02_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-10.pdf",
-            "sha256": "628cc25bcd3dcf98c642913ef7cff3f8e34160e8bf7616d49eb16b00be34daf0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_03_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-14.pdf",
-            "sha256": "81e78864de897622a71a3505b4842be56ce04258205dd6d2ed2157308c2b3f12",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_04_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-8.pdf",
-            "sha256": "529f689b692bc7e32fcb89dc052e1252fc45c07f7091e00fa5e46289e893ddda",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_05_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-24.pdf",
-            "sha256": "c96e67fbfb4c6a05f9b07e4396b97fb566460c68f8c75b59465b1083760a1d11",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_06_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-4.pdf",
-            "sha256": "28a203c8346ff7b8a926749797b0b39d389372245989117a779ae12c2bd1ab0f",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_07_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-21.pdf",
-            "sha256": "a6f84801d88a8212635df2aef7bf3177dc55aa6c6d65dc151b551742bd6a19d7",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_08_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-11.pdf",
-            "sha256": "6a753b2063a4391416982816276889f7d929ce3f0bb47391f5d8134841c75f3e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_09_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-22.pdf",
-            "sha256": "af38cc733e2e5d3ca804f836705c959f6b6ab0142718e07190681d9dfad3934d",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_10_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-18.pdf",
-            "sha256": "8e2bfa712648566fb1585b9c8bd36bde11f903658cde686456ea128f0fbba8e2",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_11_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-5.pdf",
-            "sha256": "321ed4f01368eb748226c96f660f1222353839a1782d9f079cdf18e18d650630",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_12_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-19.pdf",
-            "sha256": "94507b2c0a7cf83a11496696ea11d7cecef22631876f68198f3960dcf9208eb9",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_13_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-20.pdf",
-            "sha256": "a2f9c9cfded6b5840f41e16811096157f81f4506bd0a70d0f50a272246e70306",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_14_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-16.pdf",
-            "sha256": "8db78fd934b6eed6a8a1ec8a0b07114664cf2b47d4398642333edabda289af1d",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_15_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-3.pdf",
-            "sha256": "164b2a161a12f142f74c5895a0ea97dad20317ca9bc1eb349539bb1b25b548e4",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_16_zimuzigyou3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-2.pdf",
-            "sha256": "13478b957002ddfa0165b353ef057845045cbace96af2f432793ed941369baab",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_17_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-6.pdf",
-            "sha256": "3e96e5a3cfa8de056c8ac8c7995414c2ba5b72e81caa76386680367d634b42ac",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_18_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-7.pdf",
-            "sha256": "5041e9f3cd0dd3619fb8cb041c891ac36a2b6f3a926507d592dbaba7c37bed94",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_19_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-17.pdf",
-            "sha256": "8dc59d82ff5450f93b68a8282b3959f7a72eb54486d730f042ecc4273bf61289",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_20_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-25.pdf",
-            "sha256": "df757f1d2a26a7b4db034298a3f1448f4ee9dad051f390fdf3a11d08b8fd088b",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_21_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-23.pdf",
-            "sha256": "b090a2452ac92446a7dcae6426abab908ae866f43d6676679242ad60ae14c568",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_22_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-1.pdf",
-            "sha256": "12412422b4c9b31a514eeccd2db7f976363331295bbd681b45b409d3fe81eff0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_23_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-26.pdf",
-            "sha256": "ebb1ba8dbe0bd8457f228bcd49969f9908bcde06a73692a58d29a41af644c7cb",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_24_zimuzigyou3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-29.pdf",
-            "sha256": "fc096ab2e2b392e81133b27cd94eb9e523569e8eee250546de858d9843064006",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_25_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-13.pdf",
-            "sha256": "7dc736f8365b79056b5b897d68ea164921d6d38fda4a3cd804d59b771296a793",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_26_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-27.pdf",
-            "sha256": "f74601ecaadfde9929e04c4cf08b3b18f75e401d8641052dda3ca4baf0e975c5",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_27_zimuzigyou3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-15.pdf",
-            "sha256": "831ab9ede150556866e0e3adab8a61ea3a354c1b11efdaa236f1a86fd5a7e5bf",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_28_zimuzigyou2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2024/evaluation-settlement-12.pdf",
-            "sha256": "7acc457ae53ef23378ca5534ab94b4e76196cb58af0dd2ab0df30d0b0e09794c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/23075/r7_29_zimuzigyou2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:12:26.642Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3191,158 +2516,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-19.pdf",
-            "sha256": "7a6cb3372ce8e2982a0544df32fae84ce056e0efb802ac67622d39fff14bf88c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku01_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-13.pdf",
-            "sha256": "60d9c37da7be150729ff9a80f76319ed9064eaac92ea45d559a616c7eaf628f4",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku02_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-23.pdf",
-            "sha256": "bf2f178544f2e3c3ea8453bfd6ef52e1aa03512068350effdaffb24ff97814d0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku03_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-7.pdf",
-            "sha256": "3cecf95458cc74de4b18956eb7b29c3c38c1d74e7484e33ec1c091c9bec9cd71",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku04_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-9.pdf",
-            "sha256": "3dbae8520895907ba0e2e3fdb04aa79d3b39a9c666a6729693cdb94c8c56307b",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku05_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-14.pdf",
-            "sha256": "647a6bf5fe20640af6307b0ad8f1d06aaddea2b72cbbb1141ee6497d52a40b60",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku06_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-21.pdf",
-            "sha256": "a09bfd0c605e9d502a6f4044c133326e15e5e27dca8726547385666fad603f19",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku07_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-11.pdf",
-            "sha256": "524c12f84bd331041dc99d1c7c499cecb82910df94c67e497d8d818790528456",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku08_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-29.pdf",
-            "sha256": "f0964a258da17d8635cc4afefd3e14425faa853a188a39621d6adad58bc937d0",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku09_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-20.pdf",
-            "sha256": "94ede8cfa9cbac860ba16180e557afc5041dfe28b677a1458f4c7fa72ae3b325",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku10_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-2.pdf",
-            "sha256": "07d4d010a44364cc70a1a3463bf9b5c1fa6106b59757591bea9211d8886c17d5",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku11_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-17.pdf",
-            "sha256": "6e89c1a61b7ac4110639c7f3a59413e8d115d1ff5d50fdfcedb85d2a81635b5d",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku12_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-15.pdf",
-            "sha256": "685c6177d37acc1d494951924ada1b3f6a0da890cc3844574b71dfdb7cf6bf54",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku13_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-12.pdf",
-            "sha256": "58028208d016f94f5f5cc670fafbc61e075e91b0789192b251b0d79d4a9083a8",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku14_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-3.pdf",
-            "sha256": "09e0554c6eebdc7b9e448cfe98173bf6581d8415bfbcf9ee0623d9ba5c35b1bb",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku15_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-26.pdf",
-            "sha256": "d6186529617421523c77a84a331ca77b7e2e1a771edcf26d84fa8c67d6c338ac",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku16_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-28.pdf",
-            "sha256": "ee2b3156532cd11a741e0edbbf944b21e527e0cd980f8867ee9f3fa4f6a32678",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku17_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-10.pdf",
-            "sha256": "4143f9d7420d36e230970c998f613fcde28ef57f380d9a9e32902e5a96804a12",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku18_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-1.pdf",
-            "sha256": "044e6063632760820d1c6b70e61a688b803c310d14394d2aacf75433edf8a1d7",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku19_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-16.pdf",
-            "sha256": "6ce2daf7ee726c21afc4356d7ec83180f90b023a6e214827bd533ebf58acc65e",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku20_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-6.pdf",
-            "sha256": "318d58a668eaff48955f7c7aab1c08cd36843351b66d159fbbdff6b57358d541",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku21_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-5.pdf",
-            "sha256": "2a53025313602a6a184c6a421e19c67e0d3961b9e8f37cc07ec8c3425cbe64f7",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku22_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-27.pdf",
-            "sha256": "e915dfd8a3d894946f997b404137417aac1969ac39e14fd0ffb02a76c6219084",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku23_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-8.pdf",
-            "sha256": "3d63547814efe4c54b4a52819d6161b12c7c1e2d8b2fde2fb4695f1996e00e8c",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku24_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-18.pdf",
-            "sha256": "724094085e17a3db76833246ffe9308eb5c6853cbda8ca38e120aa8a82ef7556",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku25_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-22.pdf",
-            "sha256": "a7e055bae50adc6af7a2220d1c38257914c2045dc6161cc35fc80f701975ff18",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/3sisaku26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-24.pdf",
-            "sha256": "c05a6da6654853a50bdacc0366d759c8816f925264ed10e1d0de649e0706a093",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku27_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-4.pdf",
-            "sha256": "22e565afa22056d651dddf226ee9f19bbd50ce724866300593a7a4ba3c8fb738",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku28_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131156/2023/evaluation-settlement-25.pdf",
-            "sha256": "c848391343c67668a7835df4129584ba933ea5a794e9baddfa2c9609fe278381",
-            "final_url": "https://www.city.suginami.tokyo.jp/documents/12501/2sisaku29_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:38:18.592Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

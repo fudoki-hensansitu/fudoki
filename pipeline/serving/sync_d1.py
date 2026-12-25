@@ -67,7 +67,7 @@ MAX_STATEMENT_BYTES = 60_000
 MAX_ROWS_PER_STATEMENT = 100
 MAX_BATCH_BYTES = 250_000
 REMOTE_PAUSE_SECONDS = 1.0
-FETCH_ROWS = 500
+FETCH_ROWS = 5000
 MEMORY_LIMIT = '1GB'
 READ_ROWS_PER_CALL = 4000
 RANGE_ROWS = 1000
@@ -232,10 +232,11 @@ def scope_condition(table: str, names: list[str], jurisdictions: Sequence[str], 
     return '"jurisdiction_code" in (' + ', '.join(literal(j) for j in jurisdictions) + ')'
 
 
-def table_rows(con: duckdb.DuckDBPyConnection, table: str, names: list[str], order: str, where: str = '') -> Iterator[tuple]:
-    cursor = con.execute(f'select {", ".join(chr(34) + n + chr(34) for n in names)} from main."{table}"{where} order by {order}')
-    while chunk := cursor.fetchmany(FETCH_ROWS):
-        yield from chunk
+def rows_by_keys(con: duckdb.DuckDBPyConnection, table: str, names: list[str], key: str, keys: Sequence[str]) -> Iterator[tuple]:
+    columns = ', '.join(f'"{n}"' for n in names)
+    for i in range(0, len(keys), FETCH_ROWS):
+        yield from con.execute(f'select {columns} from main."{table}" where "{key}" in (select unnest(?)) order by "{key}"',
+                               [list(keys[i:i + FETCH_ROWS])]).fetchall()
 
 
 def d1_value(value: Any) -> Any:
@@ -771,11 +772,7 @@ def write_diffs(d1: D1, con: duckdb.DuckDBPyConnection, tables: dict[str, Table]
         spec = tables[name]
         names = [c['name'] for c in spec['columns']]
         key = spec['primary_key']
-        scope = (scopes or {}).get(name, '')
-        writes = set(diff.writes)
-        rows = (row for row in table_rows(con, name, names, key, and_where('', scope) if scope else '')
-                if row[names.index(key)] in writes)
-        for batch in pack(insert_statements(name, names, rows)):
+        for batch in pack(insert_statements(name, names, rows_by_keys(con, name, names, key, sorted(diff.writes)))):
             d1.batch(batch)
     for name in changed:
         count = (lambda name=name: scope_keys.row_counts(name)) if scope_keys and name in SCOPE_KEYS else None

@@ -276,28 +276,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/initial-2.pdf",
-            "sha256": "82713f7589a91bf35ad6928c127e5ccbc3d4417db7a821e407086898b7fefe1d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r2.yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/initial-3.pdf",
-            "sha256": "8803cd4c93a8f15af1716cbc283b7b9f0aac51124d4de20c9cfa5dc398137d46",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/269/zennpe-ji.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/initial-1.pdf",
-            "sha256": "00dd0b98c10d59a1a0ab6a974e88f14eb2b381259854309d39ab6e05beeb95d8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-yosan-r2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:00.498Z"
-      }
+      ]
     },
     {
       "target": {
@@ -506,28 +485,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/settlement-3.pdf",
-            "sha256": "fb59889adbcfca20993a394e0f7b5238644854c2dd4e006f6344a11c60e40d5d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/261/r02kessannsho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/settlement-2.pdf",
-            "sha256": "87593e79778f1bdb07ec4c6952040c27769423d6bf7ad9d23f18b03f2b2a3638",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r2_kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/settlement-1.pdf",
-            "sha256": "2f829a2da1dae0cbb428d58e638f56c57e47600eeed83f0b77023d358c6b82a4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-kessan-r2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:14.120Z"
-      }
+      ]
     },
     {
       "target": {
@@ -792,28 +750,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/initial-1.pdf",
-            "sha256": "2b72f38de4c56260bc055075257a291be331acff420e35c52b734d09d6bacdb8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/268/00.r3zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/initial-2.pdf",
-            "sha256": "9c6f6a22cf13a0a7e9c8db0ca9968952fe93caa9e97436d80bb63b0dbd81b89f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r3_yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/initial-3.pdf",
-            "sha256": "d33a24654bece0381a389f521368648555682e32c7c45e31efdde4acd12952ba",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-yosan-r3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:25.077Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1022,28 +959,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/settlement-3.pdf",
-            "sha256": "7a0c44d3dd45e5d4b502567f5a497adabcdcb046a87f9541963f4480055e4413",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/260/r3kessan0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/settlement-1.pdf",
-            "sha256": "16aa784837e013b0aa9cceebe0f5239878ae47815e55602c0a6e006b417f2bdf",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r3_kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/settlement-2.pdf",
-            "sha256": "334d130d6a7fd5c81b5e56185feb090d8c2be3c831d3ff4a763a72e0616b0fa2",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-kessan-r3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:34.823Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1308,28 +1224,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/initial-2.pdf",
-            "sha256": "b7dc0fcf2a63b1c33b1c580cbf93250d7d71b053fc795cfd6079dfce23cec679",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/267/00.r4zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/initial-3.pdf",
-            "sha256": "e0d950aebba665c3adb543415e6c359c94ce786af452686a4400a4ec94a0424d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r4_yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/initial-1.pdf",
-            "sha256": "186551316a0b474ac87e158b4bf294c632a3608f7ecc87778bba0905a9718e89",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-yosan-r4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:43.856Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1538,28 +1433,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/settlement-1.pdf",
-            "sha256": "19b9f62e009d35d220c39e7c780f9d6200b6ad26ba9bcffccdc3853089ec07bf",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/259/r4kessan0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/settlement-2.pdf",
-            "sha256": "80df407677de2dc0c838f7d6ae4998fcd3c0336119763decf2ecd137e9ed3c82",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r4_kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/settlement-3.pdf",
-            "sha256": "c079a3f5e523b678023dcd6fde409e8890ce4c84f2c26f394e34e88eb1693f5f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-kessan-r4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:18:52.577Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1868,38 +1742,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/initial-3.pdf",
-            "sha256": "cab16e55b00018ad9e267341937275f76ebdcb68ec094d8284af112fa503ab1d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/266/1-1.zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/initial-5.pdf",
-            "sha256": "e66a2407b9cd2df3b59730360f596fac4425d4d6b57ccee5b1f4a25f8835c9b0",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r5_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/initial-4.pdf",
-            "sha256": "d10b02bb0dd92b400ee54a094e9c1275a69935827c784304e57df38bdc6ff802",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-yosan-r5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/initial-1.pdf",
-            "sha256": "04ac9bb34c27421e0de1e8488881804b0e2e2e02ed4e823226844753813de6aa",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/266/2-6.kuaku_kukaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/initial-2.pdf",
-            "sha256": "1801ed03cd2feb5e1726b33dd3af3df0154de3b228337ecd3ea51d420e156ff2",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/266/2-7.kukaku_kitagawa.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:19:06.892Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2128,28 +1971,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/settlement-1.pdf",
-            "sha256": "1cd32bcc99312c05be3755a40a03bb6c99efea5358cdc7861ab67f8ec2dc3277",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/258/r5kessan0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/settlement-2.pdf",
-            "sha256": "804d9876de4414589e3225f91d23c1d94f501e03c004886d3800a3f4bf2f31e0",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r5_kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/settlement-3.pdf",
-            "sha256": "f933221defbe34ca883967fff81748454c86db26c7385705977d4fd332176920",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-kessan-r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:19:15.585Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2442,28 +2264,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/initial-2.pdf",
-            "sha256": "e9379e9b6d49619e42da7bf1e5f5db409651be5b11beb6b9ea7e866d927a06ea",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/265/1-1.zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/initial-3.pdf",
-            "sha256": "f16fc38c9474a7307f8bc7cd940a262b5fa2bae4a25f3025b039653d6a865cb7",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r6_yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/initial-1.pdf",
-            "sha256": "5f78c62980618dd597a8e6f10fe70820322c0170060b0e5c6a066f21812bfe1d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-yosan-r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:19:25.445Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2692,28 +2493,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/settlement-1.pdf",
-            "sha256": "20802834f53ef0a92ff9098bf05bd162cc603de55a998529f041008addcaaf71",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/009/130/r6kessan0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/settlement-2.pdf",
-            "sha256": "945d99669283b18bd97b1f04fe0ade6829a313db48f51904fa9eb1b281da4caa",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r6_kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/settlement-3.pdf",
-            "sha256": "dadc229ad8f8cac056626bba2f1b1bd9d75ac58734792c027a767547b6c1f977",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/002/929/suidou-kessan-r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:19:33.623Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3022,38 +2802,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/initial-1.pdf",
-            "sha256": "0cb38fc69b354c4a028c05eb08e25f761edbbba950a8ecf882fd5e0e6e682968",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/264/2-4.kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/initial-2.pdf",
-            "sha256": "8abc4a29d325c196320dfc5d4bc95b46b1b6888a4a67cfae9825021eefed637a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/264/1-1.zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/initial-4.pdf",
-            "sha256": "fcaadac31db15c42641768bf4859f8d6281dcfef602d25ad0de21adaea09216f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/264/2-5.kukaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/initial-3.pdf",
-            "sha256": "92ff755c6e1f447bd4c85f09d122d4962327594f4d6ee6b4df91a1fbb1005559",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/264/2-6.kitagawa.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/initial-5.pdf",
-            "sha256": "4662197051b0ec0d9c50e1690c5804d0b31e17dd7d35b972fd272e03068507f8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/264/2-1.ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-09T01:50:06.786Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3110,18 +2859,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/settlement.pdf",
-            "sha256": "7d2b4b818e99e43e95c02ef7c33c0022b93e1bab83335004924bd30894bcb280",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/761/r7-kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:39:18.494Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3378,33 +3116,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2026/initial-1.pdf",
-            "sha256": "6582446f059bbede346865edad275ff2fb90b21a1998bdf3ed00a41b16b128f6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/521/1-1.zenbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2026/initial-2.pdf",
-            "sha256": "6c8ee7620bef0040a10e356b013065cda0594495a419803b8eb6fc23717a660f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/001/760/r8_yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2026/initial-3.pdf",
-            "sha256": "8842d76dc1338560cde199365f597052a6caf3afe0c85d5be0afc8d09b6c5027",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/521/2-5.kukaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2026/initial-4.pdf",
-            "sha256": "d3fbc4734a8c70611d4fd9898c879b1982f3789781067cbaf4bb48f7cabff663",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/521/2-6.kitagawa.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:19:55.793Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3446,18 +3158,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-1.pdf",
-            "sha256": "1e39caf9078fa03aefcb5cad494e4d334bd8f26882a1973964d5ce8ce3471e8b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:44.952Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3507,18 +3208,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-2.pdf",
-            "sha256": "025135411d9f6d6bff9952a6c84bdf770061855ca835ceb374402792f232683b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:47.808Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3568,18 +3258,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-3.pdf",
-            "sha256": "51ebcaed35d9bd7b83571b4f6961b8caa50400ff809af47c4538ec6b18fe95f5",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:50.500Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3629,18 +3308,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-4.pdf",
-            "sha256": "fd8ffe4a873ad72ce8853bdc0f72cfd96500ed98040c3f4251fec35435fb62c6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/02hosei04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:53.034Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3694,18 +3362,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-5.pdf",
-            "sha256": "0fdcb92389412399fb480950656b16aaaa2c3a78bbdb04952eb3f6da5cf88a62",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/02hosei05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:55.928Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3755,18 +3412,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-6.pdf",
-            "sha256": "77556621c170366f5235581331d815ef7323e10464028ebd5df41956a349ccff",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:23:59.003Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3827,18 +3473,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-8.pdf",
-            "sha256": "3e110503122da338431af2bcbe0fb1f146655819fffc87ec3b28b956dbb4369c",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:02.086Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3880,18 +3515,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-9.pdf",
-            "sha256": "7fa7bbcd31e3ad675173e734b5825c2831fa9f32bece3fca648f29dff841f81c",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:05.129Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3933,18 +3557,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-10.pdf",
-            "sha256": "91cd94deed3807eaca3e44a147f2e6c6c3d940772bb7e9797169eb9982a24744",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:08.341Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3994,18 +3607,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-11.pdf",
-            "sha256": "e4c4b90cd07396a7093096624a4c30bc5be1696520188f88b280871cc210e4c8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:10.987Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4055,18 +3657,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/supplementary-12.pdf",
-            "sha256": "6d114321977a6ae344dd7c4b1951009f41f25e09886778dba407eb2284cbb5b0",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/281/r2hosei12.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:13.973Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4116,18 +3707,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-1.pdf",
-            "sha256": "fb1a23831584610ed04b26284e738997e5138bc6eaf8b53030bc251707c2a355",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:16.807Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4169,18 +3749,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-2.pdf",
-            "sha256": "7bef304cd9a10096127ca2a86b48652cfb888cb92fef3d4fa52612fbcd1fcb2a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:19.840Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4230,18 +3799,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-3.pdf",
-            "sha256": "724ef4a0596609eb4159d3063fa35548918d0f715038b3922930b1e1f26adbf7",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:22.392Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4291,18 +3849,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-4.pdf",
-            "sha256": "4565882ff8789f93adc01577a292405420bb28e0d4123fd5e999492655c82638",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:25.156Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4352,18 +3899,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-5.pdf",
-            "sha256": "a346a25000d9479823b8c1d02a81a160bdc672fbce3bfef54e149ec43eade694",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:27.884Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4405,18 +3941,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-6.pdf",
-            "sha256": "a2e21485278ed420fbe0cb381a63db00d6e9fa2e0c22da5f7e0a84206c3bd378",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:31.110Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4466,18 +3991,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-7.pdf",
-            "sha256": "02d42e0d7458771cf9b71dc7fd3359f07f0ee109a4d6bbe3239e2dd5699cf4a8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:34.179Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4519,18 +4033,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-8.pdf",
-            "sha256": "7a5b713d97c8af4a392b0b8036d405c0ea8b57a8b10e44d4e26a8ee78ae1e26e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:36.775Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4572,18 +4075,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-9.pdf",
-            "sha256": "1da2a4917cec43c47fd3bd990abcdfa478f51ca75c246e1b89742dceffdc4e08",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:39.714Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4633,18 +4125,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/supplementary-10.pdf",
-            "sha256": "aa3fdd218bf37b3982f59dbe5d981245285f504c8ff4481b0f23e50eb13638bd",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/280/r3ippanhosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:42.223Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4686,18 +4167,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-1.pdf",
-            "sha256": "9dfeba048a0c2985ccf52d04ee9978cd402c34a799367d1b3743bc9402282586",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4ippanhosei01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:44.779Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4739,18 +4209,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-2.pdf",
-            "sha256": "815546880bc39e5ec00a636433b973b481f49ab09d6f9279a42ea9a02fa3178d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4-2_gaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:47.594Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4800,18 +4259,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-3.pdf",
-            "sha256": "ed35ef781f1e5f2ff5936686410c7acf3f80045891cc65694a09757e064c8647",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4-3_gaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:50.419Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4861,18 +4309,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-4.pdf",
-            "sha256": "294396b4a4b661a2ce921d3a0e146e6b9d9576a47c5a78506b182a5d2ab0fb27",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4-ippanhosei04gaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:53.872Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4922,18 +4359,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-5.pdf",
-            "sha256": "6738ca3643ee60199179c18a8af7e1946cc6b77c9216a2625d0ac02557811ea6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4-5_gaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:56.810Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4983,18 +4409,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-6.pdf",
-            "sha256": "c7bf16c903c882e47e2d0be25cd873188d68b5fcac08b3889148ab064fb7030f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4-6_gaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:24:59.342Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5044,18 +4459,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/supplementary-7.pdf",
-            "sha256": "cc11607508b8671696584f8539678de1b9964b1d87915be4a9e3147c11c67ab6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/279/r4ippanhosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-27T12:25:04.923Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5105,18 +4509,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-1.pdf",
-            "sha256": "ccf144f4fc1813516b38400d1c6b01b916f88968fdcbbf74f58c8864a929b488",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:39:52.675Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5158,18 +4551,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-2.pdf",
-            "sha256": "c3a1467f3f6af85bbcf65d1fc4c566bc93437ab856ea1d51e44957e71e9eb8c4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:39:55.801Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5219,18 +4601,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-3.pdf",
-            "sha256": "894ba385ae7c7c53d067191e1b060e7018e644c82898f185d089f849847745b1",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:39:59.247Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5280,18 +4651,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-4.pdf",
-            "sha256": "651c13aa9522fdab2054a6d9da79920f14296ee658a7990aed3cc43930078118",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:03.400Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5341,18 +4701,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-5.pdf",
-            "sha256": "3e85d11717ab0e4697520ec2512894e58e0b642b50488eb72cecb91c1ec5e5e6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:08.935Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5402,18 +4751,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-6.pdf",
-            "sha256": "c0a5b236264b85c474b6b159c62dfae45292a4071d4916850681f3113f9e3ae7",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5-6ippanhosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:12.760Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5463,18 +4801,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-7.pdf",
-            "sha256": "8a9a8a95db1df4e986fce9f70282ae46b935153d1201850951982492356e882a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5-7ippanhosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:17.746Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5516,18 +4843,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/supplementary-8.pdf",
-            "sha256": "4f3d06959ed9f5427cf22bd009427e38d932788fbb2ea5731492aa460d0161f2",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/278/r5ippanhosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:21.704Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5577,18 +4893,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-1.pdf",
-            "sha256": "af28f6ae2364c28963e086626c546ec5c76eab47d9c8c521a2eb508b9d3c958d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:26.396Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5630,18 +4935,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-2.pdf",
-            "sha256": "7c46c1ce6b9767cb88f291aeb65ebd30e201f7dc3e29356801a5285bafec4c18",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:29.915Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5691,18 +4985,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-3.pdf",
-            "sha256": "bce5f8425e2c9d53e045d9ff8bce55d39762abb8481b6aecaf17c1513e469818",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:33.004Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5744,18 +5027,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-4.pdf",
-            "sha256": "ece2383b694ee727c2ef7a5d76a2b68eae6d16c512225bafc89c9a29424f7b4a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:37.422Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5805,18 +5077,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-5.pdf",
-            "sha256": "32016517013f4200ed568648b9e2c72d984fc698db5e8f5bc35cd3fe09427c93",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:41.089Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5858,18 +5119,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-6.pdf",
-            "sha256": "5d14cd46ba466f43ac7f1c59a96e34ed6f8da81a4795e1a36ba2b6e2b2106584",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:44.644Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5919,18 +5169,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/supplementary-7.pdf",
-            "sha256": "eddd39b5a91e8c9de00a4a0a944185279ee7a741311fdb7f6887c687cf93e6c1",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/277/r6ippanhosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:48.148Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5980,18 +5219,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-1.pdf",
-            "sha256": "dafed3c8b026ea1c7681aee3d464cc27b0b19287287be7bbc0812f51fb461b5b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:51.872Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6033,18 +5261,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-2.pdf",
-            "sha256": "2c8742e17deebff31df3028a0fd086d0bbdb29ae4af3cf0072bee495494e7167",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:40:55.771Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6094,18 +5311,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-3.pdf",
-            "sha256": "de7bbf851dfa8f77d6a738ac2380e7493387d87861534b0af232947cc9f35e09",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:41:00.567Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6147,18 +5353,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-4.pdf",
-            "sha256": "020a87991e7bb7fc61c9772ef989ea40bc0d5d9737d9d90adf26007447fd7680",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:41:04.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6200,18 +5395,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-5.pdf",
-            "sha256": "1656663d3280e3be38a59919bbc01aef9d38fb1e15c89dabffebf1a38133c5a6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:41:08.527Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6261,18 +5445,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/supplementary-6.pdf",
-            "sha256": "719845db1bc3b9171d06af9744de4dbb792497525611b5d729ea9ed68abe7fef",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/276/r7ippanhosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:41:12.294Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6322,18 +5495,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2026/supplementary-1.pdf",
-            "sha256": "adcda40681ea8db361edbfe740025536e5825adfc097117ee1bdf7fda0449962",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/012/980/r8ippanhosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:38:48.792Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -6405,53 +5567,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-3.pdf",
-            "sha256": "345cb70d583e4d91555a2e115ab59f3cff2f59d9bb45e0bcc37d9577ceb32c2e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/1annzennannsinn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-6.pdf",
-            "sha256": "6bff3d58bfbeb3d958167322aa0d46cc2ef5ec5d9a8d9470b3ead1be67465727",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/2sasaeaisonntyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-7.pdf",
-            "sha256": "b607f7c651751df6096f9178f491dbaa7d50b183ca137b3a46f5a47f487d2571",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/3miraiwoninau.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-2.pdf",
-            "sha256": "23218f89e6b06ede4fe72509d3f67526ddfff0ed6aa1492cd71dbbfb82737677",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/4bunnkageijustu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-5.pdf",
-            "sha256": "489a1e0ffdb170503d2ebc2a7167a7205d4d8e377a996d9194bf2270828f969f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/5kannkyouhuka.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-4.pdf",
-            "sha256": "3de14640139c9ee114bfc3ae19d384bc0b3925c56ec82f55ef94d0461767522e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/6kaitekiribenn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-8.pdf",
-            "sha256": "c96945f65ba2a1cbf8bcf96a9fa4075996aa8900abb4ec94d415fab3d37d7c58",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/7seikatuwosasae.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2025/evaluation-settlement-1.pdf",
-            "sha256": "10f5f72e891199f86644640dc82fda370812afceea7203655a8805fe17666f34",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/013/102/8keikakujitugenn.pdf"
-          }
-        ],
-        "archived_at": "2026-11-10T07:11:15.120Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6520,53 +5636,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-2.pdf",
-            "sha256": "38a02f3a55c2e036fa104a8400719dac90dbf774ecf9ee106bbb884bfaac6e44",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/1annzennannsinn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-6.pdf",
-            "sha256": "d194e47b5edb38cf5e7faf064bfc9d3de5633b486e9aed46201018465ee94924",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/2_sasaeaisonntyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-8.pdf",
-            "sha256": "fb09ded10b72c42843104c2ae14bd187c2564f795b428c7bf2c942dd1cdd919a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/3miraiwoninau.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-7.pdf",
-            "sha256": "d73cd785ca859eb4738624e386a25c8e3bcc0415b171ea22f77e973f2659fb53",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/4bunnkageijutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-3.pdf",
-            "sha256": "4c9dbf41a811f7a76fb0228f77a26e01f11bdeba69d3dd99d3c38516af280799",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/5kannkyouhuka.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-4.pdf",
-            "sha256": "645c05a85d61503d0b2cc914648913f2b0babef744225635563f50abda227121",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/6kaitekiribenn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-1.pdf",
-            "sha256": "244754c314329bbe9acb11c4d97eaf25a845a7a5a439bf1692ca17bec360dffc",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/7seikatuwosasae.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2024/evaluation-settlement-5.pdf",
-            "sha256": "72c6e52a9e3bc35d58c743d4cc987712e37dbd768d9f5233fbe8b77d55bdfcf4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/8keikakujitugenn.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:16:41.467Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6635,53 +5705,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-8.pdf",
-            "sha256": "d9512385dba5cdfff86c61238f0dae746ed3751648b889e1dfd9b0db82aa3ac4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/1annzennannsinn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-7.pdf",
-            "sha256": "d3810b702af79d5f0c843cba8d47ec1f52a3d86ba1027f68d1f763edaf39be3e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/2sasaeaisonntyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-6.pdf",
-            "sha256": "aad82bc9237d838ab7b193657d7bdb2d44efa71003852d4082e1efd67dfd4e49",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/3miraiwoninau.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-4.pdf",
-            "sha256": "960bf6f8dfdbf938cb34c519522a4424aaa77f99b33b395f0f507fb08c8b4345",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/4bunnkageijutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-2.pdf",
-            "sha256": "557665a395022fda70af358f36fd596271434a954156c3a9be23fe51437fff3f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/5kannkyouhuka.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-3.pdf",
-            "sha256": "8f888c4fee640d69bab3fa78b5220da5357f3d46d1cb2479a3f423ec274e80ff",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/6kaitekiribenn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-1.pdf",
-            "sha256": "5471331d5a9178b617497ea7fb40ca89767bac740d5200e7ee5cb47c332a51c4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/7seikatuwosasae.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2023/evaluation-settlement-5.pdf",
-            "sha256": "999d28e8b472d535731035758883014d03e65d9d150dbaa0b129921ee35cd7ac",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/408/8keikakujitugenn.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:49:48.289Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6750,53 +5774,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-1.pdf",
-            "sha256": "5af1edc9793441743341093786a92170f817e6c0c28dd54e76fda75d97a5908b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/1r5annzenn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-5.pdf",
-            "sha256": "dcb3a675b0feadede01a6285e0400d610adbd0510782a132dcd04ef2922b2df1",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/2r5tagaini.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-6.pdf",
-            "sha256": "e09c5fb8f3642824b9e13837a64efabba5de0f143d91f590a0e9b0f6a3e8de57",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/3r5miraiwoninau.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-4.pdf",
-            "sha256": "c3b589f489ea16d2e9f534248e18ca28aa5b3e27325d4531deaabd7062e5331a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/4r5bunnkageijutusupotu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-2.pdf",
-            "sha256": "83e5b63781ef560c974aab9ee15ae7ded0ae032e43ca0186db2444d83e41d549",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/5r5kannkyouhuka.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-8.pdf",
-            "sha256": "f8d80fbea9092aff105d9c612b61edcdc927b0105703801be43a9484c4d6ccf6",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/6r5kaitekiriben.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-7.pdf",
-            "sha256": "f53561bd326e17498bc527092f7a8211935464b190988b5ad7e2627979d2e0aa",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/7r5seikatukaturyoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2022/evaluation-settlement-3.pdf",
-            "sha256": "845d18d19191b9bf895637a0acc0ae1e4dec908db5fa8450c72e00281fbfcc91",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/409/8r5keikakujitugen.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:47:36.658Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6893,73 +5871,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-4.pdf",
-            "sha256": "7997c551ae3e27a2bccd118860624d902bcf2f88bdce61bdd017478fd73fe87e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/01r4kikaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-12.pdf",
-            "sha256": "e43e12169395b93cba96719562fe6c0bface062421f1aaf572f46b2171e8f31c",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/02r4soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-11.pdf",
-            "sha256": "d5dbd87da92ca13b1a4294c5e9a1bc3f98bae5c55587624c24dee9b611bddfda",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/03r4shimin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-6.pdf",
-            "sha256": "806a3773bdd67138f77a6eb3fae5f35cc35e27d1b03875c0c3ddfa6a75a346ce",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/04r4hokenhukusi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-5.pdf",
-            "sha256": "7b39d3e954cabb38193c296c7987fb138b5092f448cecba308df6ac72202a034",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/05r4kodomokatei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-7.pdf",
-            "sha256": "8759905a228c55fbe122a6687e193713b72ed5809f9fc91c36eadaa2c412d144",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/06r4kankyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-1.pdf",
-            "sha256": "1626bcff128387cee1ccf42c8e86c3101c8e68e7441bb21d3dfd7cce65988d98",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/07r4toshiseibi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-10.pdf",
-            "sha256": "c203c151feb000435c628235afd3e27c3ee872534927652c754903e0085bfa1b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/08r4toshikeikaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-9.pdf",
-            "sha256": "af9f8acde52a6d882f2bd2607c767757eb39de4396e8144d201fe20413d11174",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/09r4kaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-3.pdf",
-            "sha256": "56bd9abadc0ebc213b1e7a1ffd6ef891a003153b36430c2362346844bed846de",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/10r4gakkokyoiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-2.pdf",
-            "sha256": "1c381d9d242da73a233e566bb89c11c9219d53518ca638d6b039171bf7b40556",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/11r4syogaigakusyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2021/evaluation-settlement-8.pdf",
-            "sha256": "944cf090ee64917b257ae5173778f623cb68e3e8d00da53d7b2bafa6e2f2e39f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/410/12r4senkyokanriiinkai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:47:53.004Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7056,73 +5968,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-12.pdf",
-            "sha256": "f82f8cb949371b9b7aaa2520fc3b9e0928dccfa5e47d5e95318cbe77783fad4d",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/01r3kikaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-6.pdf",
-            "sha256": "c38c7fe6ac51a2f8aef2290b746582b00ef1dd6fff56c227eb0cc9377eac1c55",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/02r3soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-9.pdf",
-            "sha256": "e28c6e10b37ce5503da1a23cc6c72a1133a82031ec3783daac822ba723eaba11",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/03r3simin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-10.pdf",
-            "sha256": "e7328d7d7df53a1a7a07d7c79c9bd2d0b89f20d6b092555f3ccf15e2c1db794b",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/04r3hokenhukusi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-1.pdf",
-            "sha256": "106cea9a43a84d7d1184ea0eb5d1031b7ca0b1b7ed4fb0b01119b0cc20f2f7c4",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/05r3kodomokatei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-4.pdf",
-            "sha256": "6e0875d6a790ab3000b4c71e03abc3d610053c3d87ef1f86d18dc8f746b06b90",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/06r3kannkyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-8.pdf",
-            "sha256": "db27e7973e1bd77e58e995793d21334d859a946c8678dcb314e505aa4b7f2d68",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/07r3tosiseibi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-7.pdf",
-            "sha256": "ce39ffa812b592576de7e1571361e63017f22a3fa0c59a07ce4dd2802510ffc8",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/08r3tosikeikaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-5.pdf",
-            "sha256": "6e1dae5403c3abb348df9708bd03a6f45d3cf9be8f3f339007b872e0a1be504e",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/09r3kaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-11.pdf",
-            "sha256": "f4b7d768ab1b1fc993d3f8c3e55581869301e89d01b5eedef69d072673726e1f",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/10r3gakkoukyouiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-3.pdf",
-            "sha256": "227c36250a2c551d5ad68e8073203814f3fac633c7925808644a1c58130e4297",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/11r3syougaigakusyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132071/2020/evaluation-settlement-2.pdf",
-            "sha256": "204e51086164a45a1d1ffd8df4edec9aad93cb5c5302f23a4c5a163f61fed84a",
-            "final_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/005/411/12r3sennkyokannri.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:48:10.046Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {
