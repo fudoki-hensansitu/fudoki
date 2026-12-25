@@ -216,6 +216,11 @@ def _without_hidden(words: list[Word], glyphs) -> list[Word]:
     return kept
 
 
+def restores_glyphs() -> bool:
+    traced = document_quirk('traced_glyphs')
+    return traced is not None and isinstance(traced.value, dict)
+
+
 def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: frozenset = frozenset(),
                    form_clips: bool = False, character_map: dict[str, str] | None = None) -> None:
     import pypdfium2 as pdfium
@@ -227,7 +232,7 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
         offset = load_pattern("repairs", "line_clips").offset([found for found, _ in cached.values()]) if cached else 0.0
         for page in pages:
             traced = document_quirk('traced_glyphs')
-            restored = traced is not None and isinstance(traced.value, dict)
+            restored = restores_glyphs()
             if traced is not None:
                 glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map, traced.value)
             else:
@@ -477,6 +482,8 @@ def repair(pdf_path: Path | None, pages: list[Page], repairs: frozenset = frozen
             if 'opening_cell' in repairs:
                 opening_brackets(pdf_path, pages)
         except Exception as error:
+            if restores_glyphs():
+                raise
             report.invisible_error = f'{type(error).__name__}: {error}'
             report.hidden_glyphs = report.hidden_rules = 0
     minus = document_quirk('delta_minus')
