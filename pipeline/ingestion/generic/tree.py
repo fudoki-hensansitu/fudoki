@@ -535,7 +535,9 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
         if project:
             code, name = held[0], normalize(held[1])
         if code is not None and len(name) > 1 and re.match(r'[０-９]{3,}', raw_text):
-            code, name = None, line_text
+            first = runs(label)
+            if not first or normalize(text(first[0])).strip('()（）[.．') != code:
+                code, name = None, line_text
         if (code is not None and (bracketed := document_quirk('bracketed_numbers')) is not None
                 and (held := bracketed.module.split(line_text)) is not None):
             code, name = held
