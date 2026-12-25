@@ -1,8 +1,10 @@
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from ingestion.generic.layout import Band, Glyph
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, PricedRows, items, subject_items
+from ingestion.generic.tree import Group, PricedRows, items, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -76,11 +78,12 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
 
     def test_a_numbered_name_may_take_three_lines(self):
         words = [glyph('1', 60.0, 100.0), glyph('都市計画道路3・4・', 72.0, 100.0), glyph('8号線整備に要する経', 72.0, 112.0),
-                 glyph('費', 72.0, 124.0), glyph('9,653', 260.0, 124.0, 4.0)]
+                 glyph('費', 72.0, 124.0), glyph('9,653', 260.0, 124.0, 4.0),
+                 glyph('2', 60.0, 136.0), glyph('公園費', 72.0, 136.0), glyph('100', 260.0, 136.0, 4.0)]
         held = group(words)
         rows = [(True, 60.0 - held.x0, True)] * 10
         self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
-                         ['都市計画道路3・4・8号線整備に要する経費'])
+                         ['都市計画道路3・4・8号線整備に要する経費', '公園費'])
 
     def test_a_numbered_heading_over_a_list_keeps_its_rows_apart(self):
         words = [glyph('01', 60.0, 100.0), glyph('加算事業', 72.0, 100.0), glyph('生活扶助', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
@@ -89,6 +92,21 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
         rows = [(True, 60.0 - held.x0, True)] * 10
         self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
                          ['加算事業', '生活扶助', '医療扶助'])
+
+    def test_a_name_that_fills_the_column_goes_on_over_a_list(self):
+        words = [glyph('12', 60.0, 100.0), glyph('コンビニ収納代行業務委', 72.0, 100.0), glyph('託料', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('保守委託料', 72.0, 124.0), glyph('1,000', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['コンビニ収納代行業務委託料', '保守委託料'])
+
+    def test_a_row_whose_amount_is_printed_alone_below_counts_as_priced(self):
+        words = [glyph('1', 60.0, 100.0), glyph('災害復旧事業費', 72.0, 100.0), glyph('9,653', 260.0, 112.0, 4.0)]
+        held = group(words)
+        logical = SimpleNamespace(ocr=False)
+        with patch('ingestion.generic.tree.column_groups', return_value=[held]):
+            self.assertEqual([row[2] for row in priced_rows([logical])['説明'].rows], [True])
 
     def test_a_funding_note_beside_the_amount_is_no_name(self):
         words = [glyph('10', 60.0, 100.0), glyph('会計年度任用職員の人件費', 72.0, 100.0), glyph('特財：国庫支出金', 80.0, 112.0),

@@ -654,13 +654,16 @@ class PricedRows:
     rows: list[tuple[bool, float, bool]] = field(default_factory=list)
     end: float = 0
 
+    def fills(self, line: list[Glyph]) -> bool:
+        return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
+
     def expects_amount(self, item: Item) -> bool:
         first, last = item.lines[0][0], item.lines[-1]
         height = first.y1 - first.y0
         alike = [priced for coded, offset, priced in self.rows
                  if coded == (item.code is not None) and abs(offset - (first.x0 - item.group.x0)) <= max(3, .5 * height)]
         return (len(alike) >= 5 and sum(alike) >= .8 * len(alike)
-                and (item.code is not None or max(g.x1 for g in last) >= self.end - 2 * height))
+                and (item.code is not None or self.fills(last)))
 
     def follows(self, item: Item, label: list[Glyph]) -> bool:
         last = item.lines[-1]
@@ -681,14 +684,16 @@ class PricedRows:
 
 
 def heads_list(following, start: float, child: float) -> bool:
+    last = True
     for label, money, code in following:
         if not label:
             continue
+        last = False
         if code is None and money and abs(label[0].x0 - child) <= 3:
             return True
         if label[0].x0 <= start + 3:
             return False
-    return False
+    return last
 
 
 def amount_below(item: Item | None, label: list[Glyph], following: tuple | None) -> list[list[Glyph]]:
@@ -701,6 +706,7 @@ def amount_below(item: Item | None, label: list[Glyph], following: tuple | None)
 
 def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
     found: dict[str, PricedRows] = defaultdict(PricedRows)
+    printed: list[tuple[Group, list[tuple[list[Glyph], list[list[Glyph]], str | None]]]] = []
     for logical in logicals:
         for group in column_groups(logical):
             if group.subject:
@@ -709,18 +715,21 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
             rows = []
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
-                if label and not UNIT_CELL.match(normalize(text(label))):
+                if not UNIT_CELL.match(normalize(text(label))):
                     rows.append((label, money, _split_code(normalize(text(label)))[0]))
-            for index, (label, money, code) in enumerate(rows):
-                if BRACKETED.fullmatch(normalize(text(label))):
+            printed.append((group, rows))
+            found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
+    for group, rows in printed:
+        for index, (label, money, code) in enumerate(rows):
+            if not label or BRACKETED.fullmatch(normalize(text(label))):
+                continue
+            below = rows[index + 1] if index + 1 < len(rows) else None
+            if below is not None and not money and below[1] and below[2] is None:
+                if not below[0]:
+                    money = below[1]
+                elif code is not None and (found[group.axis].fills(label) or not heads_list(rows[index + 2:], label[0].x0, below[0][0].x0)):
                     continue
-                below = rows[index + 1] if index + 1 < len(rows) else None
-                if (code is not None and not money and below is not None and below[1] and below[2] is None
-                        and not heads_list(rows[index + 2:], label[0].x0, below[0][0].x0)):
-                    continue
-                found[group.axis].rows.append((code is not None, label[0].x0 - group.x0, bool(money)))
-                if money:
-                    found[group.axis].end = max(found[group.axis].end, max(g.x1 for g in label))
+            found[group.axis].rows.append((code is not None, label[0].x0 - group.x0, bool(money)))
     return found
 
 
@@ -1020,7 +1029,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and priced.wraps(previous, label, money or amount_below(
                                   previous, label, entries[index + 1] if index + 1 < len(entries) else None),
                                   code, float(settings.get('name_start_slack', 0)))
-                              and not (previous.code is not None and not bracketed and heads_list(
+                              and not (previous.code is not None and not bracketed and not priced.fills(previous.lines[-1]) and heads_list(
                                   (entry[:3] for entry in entries[index + (1 if money else 2):]), previous.lines[0][0].x0, label[0].x0))
                               and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
