@@ -13,7 +13,7 @@
 
 ## QuickStart
 
-MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。認証は要りません。Claude Code なら次のとおり。
+MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。初めてつなぐと Google のログインが開きます。Claude Code なら次のとおり登録し、`/mcp` からログインします。
 
 ```bash
 claude mcp add --transport http fudoki https://api.fudoki.dev/mcp

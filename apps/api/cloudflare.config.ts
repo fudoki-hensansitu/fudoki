@@ -21,6 +21,7 @@ export default defineConfig({
       ASSEMBLY_DB: bindings.d1({ name: 'fudoki-assembly', id: 'b9cc47f6-3b1b-40ee-a752-b61c2e7e76ea' }),
       FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
       PLATFORM: bindings.worker({ worker: 'platform', exportName: 'Usage' }),
+      MCP_RESOURCE: bindings.text('https://api.fudoki.dev/mcp'),
     },
   },
 })

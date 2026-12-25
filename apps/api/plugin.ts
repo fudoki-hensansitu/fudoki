@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.16.2'
+const VERSION = '0.17.0'
 
 const RELEASE_NOTES = [
+  '0.17.0: MCP にログインが要るようにした。初めてつなぐと Google のログインが開く。無料枠は、REST と合わせて1つの組織ごとに月で数える。',
   '0.16.2: 説明の冒頭の紹介文を、データを集めて整理し、配ることが伝わる文にした。tool と skill の動きは変わらない。',
   '0.16.1: 説明の冒頭を、風土記のトップページと同じ紹介文にした。tool と skill の動きは変わらない。',
   '0.16.0: 検索と事業評価の件数の fiscal_year を、3年以内（max - min が2以下）にした。4年以上を見るときは、3年ずつに分けて呼ぶ。',
@@ -61,7 +62,7 @@ type TestCase = { description: string; prompt: string; tools_triggered: string; 
 
 const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
   {
-    description: '収録範囲を確認する。公開データのみ、認証不要。',
+    description: '収録範囲を確認する。公開データのみ、ログインが要る。',
     prompt: '中野区で収録されている年度、当初予算・決算、会計、出典を教えて。',
     tools_triggered: 'list_jurisdictions, list_expenditures',
     expected_behavior: 'list_expenditures を parent=jurisdictions/131148 で引き、中野区の収録範囲を返す。返却された年度・資料区分・会計・出典URLだけを案内し、未収録をゼロ円としない。',
@@ -74,7 +75,7 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
       'search_expenditure_subjects を parent=jurisdictions/131148/expenditures/- で、document_kind=settlement、fiscal_year=min/max 2025、account_name=一般会計、level=mokuに絞り、amount_yen降順で3件。円単位と出典を示す。',
   },
   {
-    description: '明細の内訳と出典確認。公開データのみ、認証不要。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
+    description: '明細の内訳と出典確認。公開データのみ、ログインが要る。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
     prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
     tools_triggered: 'search_expenditure_subjects, list_expenditure_details, get_expenditure',
     expected_behavior:
@@ -88,7 +89,7 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
       '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、kan_name=子ども教育費で検索する。next_page_tokenを辿って目の額を足し、level=kanの子ども教育費の額と比べる。款と目の額を足し合わせない。全件取得できなければ取得分の小計と明記する。',
   },
   {
-    description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、認証不要。',
+    description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、ログインが要る。',
     prompt: '品川区の2024年度の事業評価で、評価がCの事業を教えて。',
     tools_triggered: 'list_evaluations, search_evaluation_sheets',
     expected_behavior:
