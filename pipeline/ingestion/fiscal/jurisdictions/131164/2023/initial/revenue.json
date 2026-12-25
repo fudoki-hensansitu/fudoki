@@ -105,13 +105,42 @@
     },
     {
       "id": "national-health-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "39fd08136c6401a2d2a67bae70b9accf60661978061de9e1775aa04bfc17c7e6"
         }
       ],
+      "ocr_inputs": [
+        {
+          "id": "national-health-initial-ocr-1",
+          "origin_sha256": "39fd08136c6401a2d2a67bae70b9accf60661978061de9e1775aa04bfc17c7e6",
+          "request": {
+            "engine": "paddle",
+            "pages": [
+              337,
+              341,
+              342,
+              343,
+              344
+            ],
+            "vlm_fallback": false,
+            "config": {
+              "page_strips": 1,
+              "detection_limit_side_len": 3600
+            }
+          },
+          "sha256": "68b7732ee50114cecd29c5ea15bf8455bdcedd609810e74dcc59c5aed469bd16",
+          "bytes": 540888
+        }
+      ],
       "options": {
+        "pages": [
+          [
+            341,
+            368
+          ]
+        ],
         "account": "国民健康保険事業会計",
         "table_id": "national-health-initial",
         "workflow": {
