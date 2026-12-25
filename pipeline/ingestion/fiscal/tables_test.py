@@ -14,8 +14,10 @@ class TableSetTest(manifest_test.ManifestFixture):
         self.sets = self.root / 'sets'
         self.enterContext(patch.object(tables, 'SETS', self.sets))
         self.environment = self.enterContext(patch.object(tables, 'environment', return_value='tools'))
+        self.enterContext(patch.dict(tables.KNOWN_CODE, clear=True))
 
     def key(self) -> str:
+        tables.KNOWN_CODE.clear()
         return tables.key(manifest.read(self.path))
 
     def test_the_key_follows_every_input_and_nothing_else(self):

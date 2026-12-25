@@ -68,10 +68,13 @@ def environment() -> str:
                                f'mupdf {MUPDF.read_text().strip()}', *packages)
 
 
+KNOWN_CODE: dict[tuple[frozenset[str], bool], manifest.Code] = {}
+
+
 def key(document: dict) -> str:
     from ingestion.lib.source_inconsistencies import declared_for
 
-    material = {'environment': environment(), 'conversions': list(manifest.fingerprints(document).items()),
+    material = {'environment': environment(), 'conversions': list(manifest.fingerprints(document, known=KNOWN_CODE).items()),
                 'inconsistencies': {table['table_id']: declared for conversion in document['conversions']
                                     for table in conversion['expected_tables']
                                     if (declared := declared_for(document, table['table_id']))}}
