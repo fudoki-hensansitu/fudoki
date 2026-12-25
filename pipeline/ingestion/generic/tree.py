@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 from ingestion.generic.patterns import WORKFLOW, Quirk, document_quirk, load as load_pattern, quirk
-from ingestion.generic.notes import kind_of, reads_as_note
+from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
@@ -950,7 +950,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 previous.amounts.append((header, run))
             previous.lines.append(label)
             continue
-        if (previous is not None and code is None and money and is_amount_kind(label_text) and kind_of(label_text) is None
+        if (previous is not None and code is None and money and is_amount_kind(label_text)
+                and ((keyword := annotation_keyword(label_text)) is None or keyword == normalize(label_text))
                 and not total_row_here
                 and not (kind_names is not None and kind_names.module.ends_name(previous))):
             for run in money:

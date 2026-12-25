@@ -25,6 +25,11 @@ class AmountKindNoteTest(unittest.TestCase):
                  glyph('補正予算額', 60.0, 112.0), glyph('10', 285.0, 112.0, 4.0)]
         self.assertEqual([item.name for item in items(group(words), '説明')], ['市民税'])
 
+    def test_an_amount_kind_that_is_also_an_annotation_word_folds_into_the_previous_row(self):
+        words = [glyph('市民税', 60.0, 100.0), glyph('86', 285.0, 100.0, 4.0),
+                 glyph('繰越明許費', 60.0, 112.0), glyph('10', 285.0, 112.0, 4.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明')], ['市民税'])
+
 
 if __name__ == '__main__':
     unittest.main()
