@@ -59,6 +59,9 @@
                 "pattern": "indent"
               }
             }
+          },
+          "quirks": {
+            "codeless_subject_wraps": true
           }
         }
       },

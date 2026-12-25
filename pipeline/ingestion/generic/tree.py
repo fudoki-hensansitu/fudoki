@@ -15,6 +15,7 @@ from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
                                       normalize, runs, text)
 
+CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
@@ -654,15 +655,20 @@ class PricedRows:
         return (len(alike) >= 5 and sum(alike) >= .8 * len(alike)
                 and (item.code is not None or max(g.x1 for g in last) >= self.end - 2 * height))
 
+    def follows(self, item: Item, label: list[Glyph]) -> bool:
+        last = item.lines[-1]
+        return (label[0].page == last[0].page and not item.amounts
+                and 0 < label[0].y0 - last[0].y0 <= 2 * max(g.y1 - g.y0 for g in last))
+
     def wraps(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, slack: float) -> bool:
-        if (item is None or not item.lines or item.amounts or item.decided or code is not None or not label or not money
+        if (item is None or not item.lines or item.decided or code is not None or not label or not money
                 or re.match(r'[0-9〇○●◎□■◇◆]' if unclosed(item.name) else r'[0-9〇○●◎□■◇◆・]', normalize(label[0].text)) or ABOLISHED.fullmatch(normalize(text(label)))
                 or ends_transfer(item.name)):
             return False
         last = item.lines[-1][0]
-        slack += last.y1 - last.y0 if unclosed(item.name) else 0
-        return (label[0].page == last.page and 0 < label[0].y0 - last.y0 <= 2 * max(g.y1 - g.y0 for g in item.lines[-1])
-                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + 3 + slack
+        slack += (last.y1 - last.y0) * (1 if unclosed(item.name) else .5)
+        return (self.follows(item, label)
+                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
                 and self.expects_amount(item))
 
 
@@ -935,6 +941,10 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 previous.kinds.append((label, run, f'{header}／{label_text}'))
             previous.lines.append(label)
             continue
+        if (priced is not None and previous is not None and previous.code is not None and code is None and money
+                and CALCULATION.match(label_text) and priced.follows(previous, label) and priced.expects_amount(previous)):
+            previous.amounts.extend((header, run) for run in money)
+            money = []
         shown = normalize(text(label)) if label else ''
         bracketed = shown[:1] in ('（', '(', '【', '[') and shown[-1:] in ('）', ')', '】', ']')
         closing = quirk(settings, 'bracket_line_closes_name')
@@ -973,6 +983,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and not closed and not marked and not beside(label)
                               and priced.wraps(previous, label, money, code, float(settings.get('name_start_slack', 0)))
+                              and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
+                                   == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous)))
         if wrapped and opened_department is None and not bracketed_subject:
@@ -1183,6 +1195,17 @@ def split_glued_numbers(words: list[Glyph], edges: set[int]) -> list[Glyph]:
     return result
 
 
+def printed_order(pieces: list[list[Glyph]]) -> list[list[Glyph]]:
+    middle = lambda piece: sum((g.y0 + g.y1) / 2 for g in piece) / len(piece)
+    rows: list[list[list[Glyph]]] = []
+    for piece in sorted(pieces, key=middle):
+        if rows and middle(piece) - middle(rows[-1][0]) <= .5 * (piece[0].y1 - piece[0].y0):
+            rows[-1].append(piece)
+        else:
+            rows.append([piece])
+    return [piece for row in rows for piece in sorted(row, key=lambda piece: piece[0].x0)]
+
+
 def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
     deepest = group.bands[-1]
 
@@ -1291,12 +1314,12 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
                     result[-1].name += normalize(text(piece))
                 continue
             abolished = document_quirk('abolished_marks')
-            for piece in free:
-                name = normalize(text(piece))
+            for own in [printed_order(free)] if free and document_quirk('codeless_subject_wraps') is not None else [[piece] for piece in free]:
+                name = ''.join(normalize(text(piece)) for piece in own)
                 if abolished is not None:
                     name = abolished.module.strip(name)
-                item = Item(group, piece[0].page, [piece], None, name, 0)
-                _measure(item, piece, None)
+                item = Item(group, own[0][0].page, own, None, name, 0)
+                _measure(item, own[0], None)
                 result.append(item)
             continue
         deepest_token = max(range(len(tokens)), key=lambda i: tokens[i][0])
@@ -1313,11 +1336,8 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             own = [piece]
             mine = [names[p] for p, i in owner_of.items() if i == index] + extra.get((cell, index), [])
             if mine:
-                y = centre(piece)
-                parts = sorted([(y, name, piece)] + [(centre(n), normalize(text(n)), n) for n in mine],
-                               key=lambda p: p[0])
-                name = ''.join(part[1] for part in parts)
-                own = [part[2] for part in parts]
+                own = printed_order([piece, *mine])
+                name = ''.join(name if part is piece else normalize(text(part)) for part in own)
             item = Item(group, piece[0].page, own, code, name, 0, level=band, fixed_anchor=centre(piece))
             item.indent = piece[0].x0
             result.append(item)

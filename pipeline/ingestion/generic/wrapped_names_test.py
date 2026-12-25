@@ -2,7 +2,7 @@ import unittest
 
 from ingestion.generic.layout import Band, Glyph
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, PricedRows, items
+from ingestion.generic.tree import Group, PricedRows, items, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -77,6 +77,27 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
     def test_an_unnumbered_name_goes_on_only_when_it_fills_the_column(self):
         self.assertEqual(self.names(None, 'スマートフォン活用支援事業', 9), ['スマートフォン活用支援事業費(課)', '報酬'])
         self.assertEqual(self.names(None, '活用支援事業', 9), ['活用支援事業', '費(課)', '報酬'])
+
+
+    def test_an_amount_beside_the_calculation_belongs_to_the_name_above(self):
+        words = [glyph('1', 60.0, 100.0), glyph('職員報酬', 72.0, 100.0), glyph('223,200円×2人', 76.0, 112.0, 6.0),
+                 glyph('5,357', 260.0, 112.0, 4.0)]
+        held = group(words)
+        found = items(held, '説明', limit=290.0, priced=PricedRows([(True, 60.0 - held.x0, True)] * 10, 176.0))
+        self.assertEqual([(item.name, len(item.amounts)) for item in found], [('職員報酬', 1), ('223,200円×2人', 0)])
+
+
+class SubjectNameTest(unittest.TestCase):
+    def test_letters_spread_over_one_line_are_read_from_the_left(self):
+        words = [glyph('2', 60.0, 92.0), glyph('財政調整基金', 72.0, 92.0), glyph('繰', 72.0, 106.6), glyph('入', 100.0, 106.6),
+                 glyph('金', 130.0, 104.0)]
+        self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['財政調整基金繰入金'])
+
+    def test_a_codeless_name_in_one_cell_is_one_subject_when_declared(self):
+        words = [glyph('学校施設整備基金', 72.0, 92.0), glyph('繰入金', 72.0, 106.0)]
+        self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金', '繰入金'])
+        with building({'quirks': {'codeless_subject_wraps': True}}):
+            self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金繰入金'])
 
 
 class NameUnderItsAmountTest(unittest.TestCase):
