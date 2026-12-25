@@ -17,6 +17,7 @@
       "properties": {"header": {"$ref": "#/$defs/text"}, "x": {"$ref": "#/$defs/range"}}
     },
     "account_printed": {"$ref": "#/$defs/text", "description": "The account name as printed in the account column, when it differs from the declared account name (e.g. a special account printed without 特別会計). The declared account name is still used for the scope and the table."},
+    "row_gap": {"type": "number", "description": "How far a body row's words may span in the table's vertical axis, for a 款 name or an account name printed over two lines (default 3.0). Only the body rows use it."},
     "exclusions": {
       "type": "array", "description": "Boxes (in the table's frame) whose words are dropped before reading, e.g. a page number printed in the margin.",
       "items": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}}}

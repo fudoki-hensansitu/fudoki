@@ -21,6 +21,16 @@ DASH = re.compile(r'[-－−‐]')
 ROW_GAP = 3.0
 
 
+def group_rows(body, gap):
+    rows: list[list] = []
+    for w in sorted(body, key=lambda w: w['up'][1]):
+        if rows and w['up'][1] - rows[-1][0]['up'][1] <= gap:
+            rows[-1].append(w)
+        else:
+            rows.append([w])
+    return rows
+
+
 class Reader(Reading):
     REQUIRED_RULES = []
 
@@ -135,12 +145,7 @@ class Reader(Reading):
                 self.check_heading(words, span, span_y, segment['text'], f'{column["x"]} level {level}')
 
         body = [w for w in words if profile['body'][0] <= w['cy'] <= profile['body'][1]]
-        rows: list[list] = []
-        for w in sorted(body, key=lambda w: w['up'][1]):
-            if rows and w['up'][1] - rows[-1][0]['up'][1] <= ROW_GAP:
-                rows[-1].append(w)
-            else:
-                rows.append([w])
+        rows = group_rows(body, profile.get('row_gap', ROW_GAP))
         total_row = [w for w in words if profile['total_row']['y'][0] <= w['cy'] <= profile['total_row']['y'][1]]
 
         def cells(row, where):
