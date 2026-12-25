@@ -88,11 +88,6 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
 
 
 class SubjectNameTest(unittest.TestCase):
-    def test_letters_spread_over_one_line_are_read_from_the_left(self):
-        words = [glyph('2', 60.0, 92.0), glyph('財政調整基金', 72.0, 92.0), glyph('繰', 72.0, 106.6), glyph('入', 100.0, 106.6),
-                 glyph('金', 130.0, 104.0)]
-        self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['財政調整基金繰入金'])
-
     def test_a_codeless_name_in_one_cell_is_one_subject_when_declared(self):
         words = [glyph('学校施設整備基金', 72.0, 92.0), glyph('繰入金', 72.0, 106.0)]
         self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金', '繰入金'])

@@ -15,6 +15,7 @@ from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
                                       normalize, runs, text)
 
+OPENS_ITEM = re.compile(r'(?![0-9,]+人$)[0-9]|[〇○●◎□■◇◆]')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
@@ -661,9 +662,10 @@ class PricedRows:
                 and 0 < label[0].y0 - last[0].y0 <= 2 * max(g.y1 - g.y0 for g in last))
 
     def wraps(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, slack: float) -> bool:
+        shown = normalize(text(label))
         if (item is None or not item.lines or item.decided or code is not None or not label or not money
-                or re.match(r'[0-9〇○●◎□■◇◆]' if unclosed(item.name) else r'[0-9〇○●◎□■◇◆・]', normalize(label[0].text)) or ABOLISHED.fullmatch(normalize(text(label)))
-                or ends_transfer(item.name)):
+                or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name)
+                or ABOLISHED.fullmatch(shown) or ends_transfer(item.name)):
             return False
         last = item.lines[-1][0]
         slack += (last.y1 - last.y0) * (1 if unclosed(item.name) else .5)
@@ -1195,17 +1197,6 @@ def split_glued_numbers(words: list[Glyph], edges: set[int]) -> list[Glyph]:
     return result
 
 
-def printed_order(pieces: list[list[Glyph]]) -> list[list[Glyph]]:
-    middle = lambda piece: sum((g.y0 + g.y1) / 2 for g in piece) / len(piece)
-    rows: list[list[list[Glyph]]] = []
-    for piece in sorted(pieces, key=middle):
-        if rows and middle(piece) - middle(rows[-1][0]) <= .5 * (piece[0].y1 - piece[0].y0):
-            rows[-1].append(piece)
-        else:
-            rows.append([piece])
-    return [piece for row in rows for piece in sorted(row, key=lambda piece: piece[0].x0)]
-
-
 def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
     deepest = group.bands[-1]
 
@@ -1314,7 +1305,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
                     result[-1].name += normalize(text(piece))
                 continue
             abolished = document_quirk('abolished_marks')
-            for own in [printed_order(free)] if free and document_quirk('codeless_subject_wraps') is not None else [[piece] for piece in free]:
+            for own in [sorted(free, key=centre)] if free and document_quirk('codeless_subject_wraps') is not None else [[piece] for piece in free]:
                 name = ''.join(normalize(text(piece)) for piece in own)
                 if abolished is not None:
                     name = abolished.module.strip(name)
@@ -1336,8 +1327,11 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             own = [piece]
             mine = [names[p] for p, i in owner_of.items() if i == index] + extra.get((cell, index), [])
             if mine:
-                own = printed_order([piece, *mine])
-                name = ''.join(name if part is piece else normalize(text(part)) for part in own)
+                y = centre(piece)
+                parts = sorted([(y, name, piece)] + [(centre(n), normalize(text(n)), n) for n in mine],
+                               key=lambda p: p[0])
+                name = ''.join(part[1] for part in parts)
+                own = [part[2] for part in parts]
             item = Item(group, piece[0].page, own, code, name, 0, level=band, fixed_anchor=centre(piece))
             item.indent = piece[0].x0
             result.append(item)

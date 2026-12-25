@@ -61,6 +61,10 @@ class AnnotationTests(unittest.TestCase):
         self.assertEqual(actual.amounts,table.amounts)
         self.assertFalse(check_digit_coverage(scope['words'],actual)['passed'])
 
+    def test_a_calculation_of_a_salary_is_not_money(self):
+        for shown in ('223,200円×1人×12月', '9,500円×10人×2回'):
+            self.assertEqual(check_digit_coverage([word(shown, 50., 70., 140.)], NodeTables([node('p')], [amount('p')]))['reported'], [])
+
     def test_dotted_subject_code_and_generic_counter_are_not_money(self):
         table = NodeTables([node('p',name='予備費')], [amount('p')])
         scope = {'words':[word('1',110.,30.,115.),word('委員会1回',50.,50.,90.)]}

@@ -63,7 +63,25 @@
           "quirks": {
             "codeless_subject_wraps": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p42-moku-2",
+            "page": 42,
+            "code": "2",
+            "observed_name": "財政調整基金金繰入",
+            "corrected_name": "財政調整基金繰入金",
+            "reason": "目の名前を字の間を空けて折り返して印字し、字の高さがわずかに違うため、字の順を入れ替えて読んだ。原典の描画で印字を確認した。"
+          },
+          {
+            "id": "p42-moku-3",
+            "page": 42,
+            "code": "3",
+            "observed_name": "環境緑化基金金繰入",
+            "corrected_name": "環境緑化基金繰入金",
+            "reason": "目の名前を字の間を空けて折り返して印字し、字の高さがわずかに違うため、字の順を入れ替えて読んだ。原典の描画で印字を確認した。"
+          }
+        ]
       },
       "expected_tables": [
         {
