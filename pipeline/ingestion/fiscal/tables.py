@@ -225,10 +225,10 @@ def convert_all(paths: list[Path], *, upload: bool) -> dict:
     return {'converted': len(paths) - len(failed), 'failed': failed}
 
 
-def jobs() -> int:
+def jobs(worker_memory: int = WORKER_MEMORY) -> int:
     cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
     memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
-    return max(1, min(MAX_JOBS, cpus, memory // WORKER_MEMORY))
+    return max(1, min(MAX_JOBS, cpus, memory // worker_memory))
 
 
 def groups(paths: list[Path]) -> list[list[Path]]:

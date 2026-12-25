@@ -3,7 +3,7 @@ fudoki:
   outputs:
     dev:
       type: duckdb
-      path: ../.build/warehouse.duckdb
+      path: "{{ env_var('FUDOKI_BUILD_DIR', '../.build') }}/warehouse.duckdb"
       threads: 1
       plugins:
         - module: staging
