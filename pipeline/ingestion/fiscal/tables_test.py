@@ -17,7 +17,6 @@ class TableSetTest(manifest_test.ManifestFixture):
         self.enterContext(patch.dict(tables.KNOWN_CODE, clear=True))
 
     def key(self) -> str:
-        tables.KNOWN_CODE.clear()
         return tables.key(manifest.read(self.path))
 
     def test_the_key_follows_every_input_and_nothing_else(self):
