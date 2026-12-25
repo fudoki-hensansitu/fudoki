@@ -198,23 +198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2026/initial-2.pdf",
-            "sha256": "e7458a6c67522e8aead736c464915d8aaaa0807146690f5870b249a14be4e870",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2026/initial-1.pdf",
-            "sha256": "1f97e8a44fe7891b6c24014f2a3450b8d60a03fb70116bbba98025b60e6cab83",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r8tousho.files/r8yosan_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:35:46.315Z"
-      }
+      ]
     },
     {
       "target": {
@@ -403,18 +387,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/settlement.pdf",
-            "sha256": "eb50f4f05d3082585a2f006a4d2ad7ecee4c9877d94ffaf19ec89626df6b3276",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r6kessan.files/R6kessannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:35:52.016Z"
-      }
+      ]
     },
     {
       "target": {
@@ -611,23 +584,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/initial-1.pdf",
-            "sha256": "2dfe38b664188f8a9670d28db4c763593bf0da566bfffafc38c45a246f62580c",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/initial-2.pdf",
-            "sha256": "7addb5a6f8ebf3c6ed8ae9e26e56a6685ad33d566c2f1db37af59f9305b6ccca",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r7yosan.files/R7yosan_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:35.978Z"
-      }
+      ]
     },
     {
       "target": {
@@ -824,23 +781,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/initial-2.pdf",
-            "sha256": "df7822158664f5a52cb6cd1b5f69530fc8ed0bd179b3f5c83a56a0fbe6d0a034",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosannippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/initial-1.pdf",
-            "sha256": "8cd41d656c5c42055e56f499fa5ec3a58a5e4acfa249ba77fcb70e15ef367285",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/r6yosan.files/R6yosantokubetu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:43.456Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1037,23 +978,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/initial-2.pdf",
-            "sha256": "5295d655bd5b5981383591d0645f09e7550fe959d4d0b3488827410d7b65a0cd",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5yosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/initial-1.pdf",
-            "sha256": "29d147171f9d72196c064ffc0a7e4bf53311572f88a8946bdbd91eb77df60cf6",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/tousyo/tousyoyosansyo/R5toushoyosansho.files/R5tokubetuyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:49.874Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1172,18 +1097,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/settlement.pdf",
-            "sha256": "118884af814e8c444b31f9e2f63c79a4a8a8e1f30adc21e346a8b3ae27e16082",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/kessan/r5kessan.files/R5kessannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:54.221Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1229,18 +1143,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2026/supplementary-1.pdf",
-            "sha256": "2bc900f6b924246a605c7389e77da29ea4d4d8132bff75d828ed3e835f65a2b3",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/r8hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:14.698Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1276,18 +1179,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2026/supplementary-2.pdf",
-            "sha256": "bfeca170b536c8628df5087ce74c047a47dd43eabd8692e69d8eebc4f2de4027",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippann_dai2kai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:18.061Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1323,18 +1215,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2026/supplementary-3.pdf",
-            "sha256": "b669e0e248edfbdafb7bc5c5958677a78689ab263885aafb1f6be3d89a181b2d",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r8hosei.files/hoseiyosannsyo_ippannkaikei_dai3kai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:20.818Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1370,18 +1251,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-1.pdf",
-            "sha256": "6a3d8fca2433c76016e29fab83ef54fd3fb80028759fbf14757631ea10d68a97",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:23.894Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1417,18 +1287,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-2.pdf",
-            "sha256": "24862fe60d5eb2cb97d952a4ec3c348f370e21ddbe62e4d03fb2d2f85497cf56",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:27.161Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1492,18 +1351,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-3.pdf",
-            "sha256": "da84d53dbd82cb7fedd1100f4f7011d059ba550d8b487cb64804be03c2d93ed8",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:30.669Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1553,18 +1401,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-4.pdf",
-            "sha256": "d3c42a26f06d9beb0480b7b0e578435489020fdf40f203cc977a0795d1c54414",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:33.751Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1600,18 +1437,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-5.pdf",
-            "sha256": "675e0c2019099f49523b278300d529eb920d1945feea5a101984533ef34277b4",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:38.627Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1647,18 +1473,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-6.pdf",
-            "sha256": "0c229911ebd3b224e2667a7d2eaaa3e855f1edd6ae880f281670e0452cdc4f17",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:41.821Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1694,18 +1509,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-7.pdf",
-            "sha256": "b1728467f4968ae38b53c2710ee46519f075fe6b67bb1fdb01427b5f84f26399",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:45.981Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1783,18 +1587,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/supplementary-8.pdf",
-            "sha256": "50247cffe0db0e67f1922ca5dc9531ca98a8e8233b549903f9d653cf1297a14b",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r7hosei.files/r7hosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:49.596Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1844,18 +1637,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-1.pdf",
-            "sha256": "732e50d2f3bd2854600579225a6914bacbb7a88cece1eebc3f5cd901b9c43c38",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:52.785Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1905,18 +1687,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-2.pdf",
-            "sha256": "5b9994dbddbf5ce741923194b0e5a76a7d0a938702cd0772bcd949290c482235",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:55.963Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1952,18 +1723,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-3.pdf",
-            "sha256": "b69ccafa9bcd08f50c5e4162c43da7a0990e34528f2c97f9e9cea820571c1538",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:53:59.340Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1999,18 +1759,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-4.pdf",
-            "sha256": "9aad820d89fc15e51fe7749c2d89d91c9620a8ac291c2e82d5a5bc2f82684523",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:03.017Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2046,18 +1795,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-5.pdf",
-            "sha256": "288f351c6ee9e94ae33ca077f32c673bf913b76ef926ff998b24d9966585d5a6",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:07.453Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2093,18 +1831,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-6.pdf",
-            "sha256": "53a5c999e1fdbbe42e83a78fcef7f2b9383b6b1f4f9b177cb06640885d22b880",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:12.057Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2168,18 +1895,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-7.pdf",
-            "sha256": "7c2ff5bfe2e836a72d413aa191f197d301a3263a9d1bac9be6074e9376aa874b",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:16.471Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2215,18 +1931,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/supplementary-8.pdf",
-            "sha256": "20b6bff68ba65f99eded633695a9fb54d8a0c969c54a85cf4c2e26a02c225be1",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r6hosei.files/r6hosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:19.358Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2262,18 +1967,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-1.pdf",
-            "sha256": "0d69175dbdb15f725aa6768d22e78b5398b388194827cac7df4137344082ed93",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:22.755Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2337,18 +2031,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-2.pdf",
-            "sha256": "c084303716e673549b438c79ad84fa3ee52694a73981498579f80f73e3e510c2",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:25.997Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2398,18 +2081,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-3.pdf",
-            "sha256": "55575b960b219e55f9d19e5db18b665ba46601cc556a7b0a22754a9483433f67",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:29.063Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2445,18 +2117,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-4.pdf",
-            "sha256": "b43433381366df225e79545a28ae1bc0bdcf07c8e39d4310dc960862e5c07f48",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:32.076Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2492,18 +2153,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-5.pdf",
-            "sha256": "596f8f270922cec3f184e511255b09f5acac30cbd00c79d68f97adc08f83cee6",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:35.393Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2539,18 +2189,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-6.pdf",
-            "sha256": "5fe760a52cb9b2d12b583b5fc6f54252d03d70b8b9e6f7f9295ff78a5a7725be",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:38.555Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2614,18 +2253,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/supplementary-7.pdf",
-            "sha256": "9fbece4f54b577db0ea33569576650dbaa4a32b85ce0b9167bce931db1c496dd",
-            "final_url": "https://www.city.taito.lg.jp/kusei/zaisei/yosan/hosei/hoseiyosansyo/r5hosei.files/r5hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:54:41.896Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2753,93 +2381,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-1.pdf",
-            "sha256": "0790a03640f75b930d5b4cbe8d77a02f23d94384e7214a930252ebe9c19129b5",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/00_R8hyoukaichiran.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-3.pdf",
-            "sha256": "18dceaaeba6462d448156a1361baefa16b22f4e421a76ca9a1226de3741fe150",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/01_R8soumubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-15.pdf",
-            "sha256": "ec1a5a39f776a2ce129137275650306a41259492b31de2df640b1d383eac1977",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/02_R8kikikanrishitsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-14.pdf",
-            "sha256": "d1b03b91fda8fd63d40470b93124bb533676f0fd9747d28c529d6f29206b0796",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/03_R8kokusaitoshikouryusuishinshitsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-9.pdf",
-            "sha256": "70a9311a9afc8908a1800ab97c04daffb344ad966eacbc821b80374965d4df40",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/04_R8kuminbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-10.pdf",
-            "sha256": "753b1bd25f3cdf5447050b5e960017c2d7983db42be61b38fa9fb4a4cabecadf",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/05_R8kodomokateibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-12.pdf",
-            "sha256": "a2a219f0781bdf0c173bd06933db923e7782b4a9ca9b1e75d2c8ca485a02b115",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/06_R8bunkasangyoukankoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-13.pdf",
-            "sha256": "b87fd12cdef005484f85241f66917e469ab1f48f709b5791f8f21c3185157c86",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/07_R8sangyoushinkoutantou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-11.pdf",
-            "sha256": "94a8d231b1eda06e3ae76c4e017e7b14c0233c34ee2d13db5544e2124e7d1211",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/08_R8fukushibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-2.pdf",
-            "sha256": "0d70df73afabe00b3cfd7a210a8f503621c53d3d4cf24b2c8c07498fde7ab4bb",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/09_R8kenkoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-6.pdf",
-            "sha256": "4ed286d48e4b8c0b11d69308f249511362eee5a88078b47752c286633baa6207",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/10_R8kankyouseisoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-4.pdf",
-            "sha256": "25dac05a1205860b40d0a6efbc7ce3235e57cae8932cef3afa28a75d0008751b",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/11_R8toshidukuribu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-8.pdf",
-            "sha256": "64da75b4ae92c81fa6b8d7d98740d42592aac635e619ec72169b3f0707d1c85e",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/12_R8dobokutantou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-7.pdf",
-            "sha256": "501f481580f4c305f0e4f7271ec0e0c034bf45261e18db3bad2797a5184c0e80",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/13_R8kyouikuiinkai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-5.pdf",
-            "sha256": "3d5fc71cadb21d99dd666a05820833ab532a088d099d2e7b01298fe43f7afec4",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/14_R8senkyokanriiinkai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2025/evaluation-settlement-16.pdf",
-            "sha256": "fee508a9d7eed27bd5b3b1a1e715ba6b7cc6aeeccdb4d97358a1753a9b0a2a2a",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R08gyouseihyouka.files/15_R8kugikai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:26:50.295Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2922,63 +2464,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-3.pdf",
-            "sha256": "34acfa2a670143dabb507bce45fcf1787b10063c47aeea00f8e97f82f2a8cb03",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/00_R7hyoukaichiran.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-4.pdf",
-            "sha256": "58d93d1970e16301b0a52862e996d81f3f48116dbef48cd581a627a4accf09b5",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/01_R7kikakuzaiseibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-9.pdf",
-            "sha256": "fa088a66b4dc605582104fe48a0827d66e69a1f2f5ffca2114f15cc7026bae1e",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/02_R7soumubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-5.pdf",
-            "sha256": "788f372cff68e7781e30fec1270604b8e41ed99dac1527ee06e2a2a7dd8f6ae4",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/03_R7kuminbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-2.pdf",
-            "sha256": "317eb79b58ecc77e4ed62f464c66bbbce61c8bba1267cde201df83ae36166c21",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/04_R7bunkasangyoukankoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-7.pdf",
-            "sha256": "dadaf8e1abf9bb26eb5a57914988159298a9bf1f9eb8b13b8ff71690b2b0d50f",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/05_R7fukushibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-8.pdf",
-            "sha256": "f7cce6b57034721eb1b670a750daab8d7f8b60ef74cff8598f757a712e6d6a3e",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/06_R7kenkoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-6.pdf",
-            "sha256": "7d3aa40a25179d4d2a3efe6332567823704f603710da39aaec9c1fc0ef377858",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/07_R7kankyouseisoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-1.pdf",
-            "sha256": "15495cde91e4efc54d6d136e4bc50fc468614b4fc5653a6a94ace1ebe05c853b",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/08_R7tosidukuribu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2024/evaluation-settlement-10.pdf",
-            "sha256": "fc0f7f4b77b212823c4e93d4c3cf5c5f8f4e37f8e81631d0c7e0c5be7262b700",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/09_R7kyouikuiinkai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:09:29.240Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3061,63 +2547,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-4.pdf",
-            "sha256": "5ffb9e5c6a9fc2d6bcf30be1beda475396b6c8d1b38f80082bfff57bfe410b4b",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/00_R6hyoukaitiran.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-3.pdf",
-            "sha256": "5b43f3fbabe3f641521f262452c2e28cb41ecfa739447d7d88bed960a256ff14",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/01_R6kikakuzaiseibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-10.pdf",
-            "sha256": "efcbe8954ef6511c4d974e6ffef65d4b4e44d48ba24acc76e4a4b63e61106e98",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/02_R6soumubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-2.pdf",
-            "sha256": "483dfa6bc6ccf620005e8258ebe2912c83554fef4ba33487e09470f777e1d0da",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/03_R6kuminbu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-8.pdf",
-            "sha256": "a8dc28831d4bd02f91949c87d84bd99dc7c69d7874dac23d7c14b533ec0066ee",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/04_R6bunkasangyoukankoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-6.pdf",
-            "sha256": "89e85e82e1bb0bb4a8a5ff6ef620697fdb32a6aa20fd1728dd0a8a7871a843cf",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/05_R6hukusibu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-5.pdf",
-            "sha256": "6fc229f08bce7b04b8f14a6755f1948ccd4713d4bd6d34b5931d5e09795cb961",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/06_R6kenkoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-1.pdf",
-            "sha256": "2cf640afc4fc577894efd1dd060c02c1c1ca5797c9e1663a2e8be2b53a10b435",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/07_R6kankyouseisoubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-9.pdf",
-            "sha256": "af7cd0348ac69b618a90298b1b726e70a30dafb282e5e403e304a8e7021cc3b2",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/08_R6tosidukuribu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131067/2023/evaluation-settlement-7.pdf",
-            "sha256": "a61f726ea106dd8275c35436a83fa8ef401bb84ca32f0e799632903ea84894f6",
-            "final_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/kako/R06gyouseihyouka.files/09_R6kyouikuiinkai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:33:54.926Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

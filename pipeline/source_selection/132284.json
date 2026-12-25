@@ -232,53 +232,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-8.pdf",
-            "sha256": "ed30d06026635c6601cb723f77fdb2257001c028f2cda3c64a2117f850a3a175",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5ippan_2_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-2.pdf",
-            "sha256": "5e2a8246e52b4892d070b22d3dda7771035f9459441acb0d26a3612297820638",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kokuho_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-5.pdf",
-            "sha256": "84134c20544b3de07657455c3eb89a296d4d3f1b68671bd2c85b15dd82ffa11f",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kouki_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-1.pdf",
-            "sha256": "2998a8efc3dec2767d8d6572412ea91436a98431fcb70ab5c80432abe175fd9a",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kaigo_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-3.pdf",
-            "sha256": "67b26d5476e7abdb110d359ac710f14f834a9447177e27093ba4c5f9cb8ce44b",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5tokura_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-4.pdf",
-            "sha256": "7a33470e61b2e79b912a88710038c56420434a30e4aa4e13ac524f08a5fe2de6",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5tv_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-7.pdf",
-            "sha256": "ab50df2a7982d3ca572ed906d7d202ee20b027c5d48507d06a32670bf127b53c",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5hikida_mi_n.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/initial-6.pdf",
-            "sha256": "95b313e9ef596373769acc0dda0f7aeb24823c61572ef3aba61d707873958657",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5gesui_mi_n.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:04:02.010Z"
-      }
+      ]
     },
     {
       "target": {
@@ -310,18 +264,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-1.pdf",
-            "sha256": "cd4b4e5c92533e3e751a2e2f2cb7327a2653dfa067c0788240f24236233640ff",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei1_mi.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:58:36.453Z"
-      }
+      ]
     },
     {
       "target": {
@@ -353,18 +296,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-2.pdf",
-            "sha256": "d36681a40f1a9b9cc7a087963265b095a017fec9db5e92c448b3000d24284792",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:58:39.327Z"
-      }
+      ]
     },
     {
       "target": {
@@ -396,18 +328,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-3.pdf",
-            "sha256": "9a6b844ef574808e80658896c4fdf98d73896522b4a0cd36a01fc1a83fa07eb1",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:58:42.678Z"
-      }
+      ]
     },
     {
       "target": {
@@ -439,18 +360,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-4.pdf",
-            "sha256": "490251edcd9cae7a165f7234c01fc1c7d657fe32924dd1a5cee101ef8c1872bb",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5-Ippan-hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:58:46.586Z"
-      }
+      ]
     },
     {
       "target": {
@@ -500,23 +410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-5-2.pdf",
-            "sha256": "3e689c3b48b71f35427f6f7abed147098f30993c6adfb5bc33ca701187fa4e6d",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-5-1.pdf",
-            "sha256": "3cceb1c2697e1937c0e1e5f98ae77772f3278005a43bcf9ef8bd03c84375a57a",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5hikidahosei_5m.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:58:51.608Z"
-      }
+      ]
     },
     {
       "target": {
@@ -602,33 +496,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-6-1.pdf",
-            "sha256": "2648b2caa01f1cde468ca4202d687f4b3fc659200b4633cade908faa1fe39145",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-6-3.pdf",
-            "sha256": "d269dd13eecdd44e246e3e55cd6bc91d625ee491136e7af6676685987cfe5c78",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kokuhohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-6-2.pdf",
-            "sha256": "75a25bd458f37265b3d595fdcbdd2265d21be3c4a4a7a8fef8880dc3e039d13f",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kaigohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-6-4.pdf",
-            "sha256": "f6ea84cf552ae58225ca2fcfd0a3c104e6cd756d4b7a854867f85707ab72409f",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5hikidahosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:00.474Z"
-      }
+      ]
     },
     {
       "target": {
@@ -660,18 +528,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-7.pdf",
-            "sha256": "437efe2ea31e9b92bd18122a9b2e081314394be5542786118d90abfe8173ef63",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:03.210Z"
-      }
+      ]
     },
     {
       "target": {
@@ -797,43 +654,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-3.pdf",
-            "sha256": "7c20e976cfe3500389a94c234d9f7463c4f0b98035ef079099e6ba782848b561",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-4.pdf",
-            "sha256": "aed054831c9822776ab540ad65168f2c47ceec479a2b978429e3daf4ff6b85e1",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kokuho-hosei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-1.pdf",
-            "sha256": "233a93c42debd0469e9b21b37329264d56798a633e8e91ac2dc8f9f6d4a84d47",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kouki-hosei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-5.pdf",
-            "sha256": "c0340f8e908e319b4f2f944033e943c3ebd698a9f598287db3c81fc0472b2694",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kaigo-hosei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-6.pdf",
-            "sha256": "cb5051a3435b23516c37f5aed0ec516a8d9b47d4fbebda6963ab242b577843b7",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5hikida-hosei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-8-2.pdf",
-            "sha256": "341c08880fead9388d923e8e6bbace4e0239f3105e0dd1edd74da94c234b89f0",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5gesui-hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:16.061Z"
-      }
+      ]
     },
     {
       "target": {
@@ -865,18 +686,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-9.pdf",
-            "sha256": "c75009a4713cca1753d8a71cb9d5a32817cf32d901ee2c8c326da5e14bd9f275",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:19.321Z"
-      }
+      ]
     },
     {
       "target": {
@@ -908,18 +718,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-10.pdf",
-            "sha256": "4212af1abb915a04fe99cfaeb8d3c03d1bba3f355ec7407678c28a37c5231f3b",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5-Ippan-hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:22.000Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1071,48 +870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-6.pdf",
-            "sha256": "b9c0a70c0ea1127ac8c357e5406f59177e8c8732f5b97db7acbc40c89862961b",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5Ippan-hosei11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-3.pdf",
-            "sha256": "5c3b578da9c1625ed0fd77f2464cb088037afdb3c8d6e349a0b7644f90754222",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kokuhohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-5.pdf",
-            "sha256": "b2b75a337b107a9b95da067399bf26cbdb93604eb33f71895684563e0396d715",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kokihohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-1.pdf",
-            "sha256": "35c28c22badc229f9d0eb5303096e1b2b675e705a7e2af0a5b39dd62e9385f37",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5kaigohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-2.pdf",
-            "sha256": "53c6b377c4645edfd745876ee512f1f65733e37e5c3e0520da548069ab469828",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5tokurahosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-7.pdf",
-            "sha256": "fc5af894ca3d5ce38cb1674c45563678e3a3752c6fb78346ba6030d65e138cbe",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5hikidahosei_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/supplementary-11-4.pdf",
-            "sha256": "60dce66607bb00b4486182e66371bafb66f2a5925318e2c2d3d2e0de2089c724",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15218/R5gesuihohosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:59:34.493Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1295,23 +1053,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/settlement-2.pdf",
-            "sha256": "effdecf87658290befd47a4bd864c0f7c5c09ea67c8632250862e18ca6ee3ac5",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R05kessansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/settlement-1.pdf",
-            "sha256": "2b14056941c3edd9aa8baed0375ff3cda4630118250fdff83b339a8560f38068",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R05kessansho_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:04:09.595Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1542,53 +1284,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-4.pdf",
-            "sha256": "414e51ee0afa43dfefa5ce3974bff42ed6fa47d8ff73381891226a4c178d50e5",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-7.pdf",
-            "sha256": "a109f046945f640dcce367457b1c464cb51220a0acb05a0989375e1f35ff8271",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-6.pdf",
-            "sha256": "71255bd9b7a3a45e7498282c9508a3b1473d4a7c59d30ad89b4955a45a60f5bb",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-1.pdf",
-            "sha256": "000a1005641f6a6b8c888c96658e7348b9eddab0259b2510fa2d8f42f54fbfc2",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-2.pdf",
-            "sha256": "1b3334097c303bd775f14d2aa0b744251da6cbc7892af43fcdcf552a0243d789",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6tokura.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-3.pdf",
-            "sha256": "3c8a462815274b562f9e9de1a8e4c667680ee004a6fab3fe407d21af29bdbd7f",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6terebi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-8.pdf",
-            "sha256": "a3e41884d3b89649b7ac171384a24f8a3464d6080e388edbbf0055165a7c1ea5",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6hikida.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/initial-5.pdf",
-            "sha256": "41989824d95cfde11ce7e5088c63371990b61edb2a27bdfb3bc3dde33a326bda",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:44.733Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1638,23 +1334,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-1-1.pdf",
-            "sha256": "60d6a74ee68c05ee0729abaff4dd264368fa81493849a8039e904803c3dba7e7",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-1-2.pdf",
-            "sha256": "d4e9beb79661524969c846d32898cdc028cc06cd58c4cee75d883ca75faa9020",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6hikidahosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:00:04.783Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1704,23 +1384,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-2-2.pdf",
-            "sha256": "b878f273055372ff25d6af5c69aee3ce782d4769e21431a028b8139439549eac",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-2-1.pdf",
-            "sha256": "934759d82ce73e25e27612daa1433939c2cdedf2daf351becd8216bac5cd1718",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokuhohosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:00:16.770Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1854,43 +1518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-6.pdf",
-            "sha256": "d0df8d84152bcfd6db9a5e49b1dc8b89f476a6887e288b57168a1fc9e6d4bca7",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-3.pdf",
-            "sha256": "560c8645295d60f3408de371a80cf3317e926adbd239fd6beee182e83b8c12aa",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokuhohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-2.pdf",
-            "sha256": "2b68b464e2a03600355b234f800cb7745e6f88d671bc17f4e2ee4790c92485e2",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kaigohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-5.pdf",
-            "sha256": "cac0b7dae4463a3fbf5c116364add25d8b2e12fb74fac64a09e89e418f02837c",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6terebihosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-4.pdf",
-            "sha256": "80e7386815813b534bcff43090a177bb97f570a73110b0435afe626d7e548145",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6hikidahosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-3-1.pdf",
-            "sha256": "0dc3b4013820afb25e213d9d58b0540c8da3f275ad458bb8ed0d8ffd6ed79db1",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6gesuihohosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:00:36.787Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1922,18 +1550,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-4.pdf",
-            "sha256": "4452587d2d85b00c62ac6eb9f2b6c6159d841c29e646eed9d68c4365b516efcb",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:00:40.605Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1965,18 +1582,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-5.pdf",
-            "sha256": "2e04b043f52f9fc4b552427f2960054edda1d89c6b10832a4db26071d00f2555",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:00:44.981Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2110,43 +1716,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-6.pdf",
-            "sha256": "ebe7ad708fa325b276f8d2f79c1d96d505a2df223b086c88c200887d9f72635a",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-1.pdf",
-            "sha256": "1073655b33474372c800df7ed5795000104abb231213be3a37307c69a5ed1687",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokuhohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-5.pdf",
-            "sha256": "abe58f1b8e7701a4887427d6427421d4a17ff57ce1e131d9842fd3d3be7ab386",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokihohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-4.pdf",
-            "sha256": "8c372490a1ad9c3244d61e8cfba78e84999cb807045452773db7d7a2fe20af60",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kaigohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-3.pdf",
-            "sha256": "5efdfd50764b998f5b42304721bb0cc43988eba87976242aae88881666b815b4",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6terebihosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-6-2.pdf",
-            "sha256": "400a71a8da521884f48e8bb2cc5d0b69c95836df40589e189f5dd54bc0d2f9ff",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6gesuihohosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:01:01.195Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2178,18 +1748,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-7.pdf",
-            "sha256": "513ac0cf11779a07b9d7e3823c7291b45d58305e0cfcf86d5b41d10cf8ba2d36",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:01:04.598Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2311,43 +1870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-4.pdf",
-            "sha256": "dfb780bf2d62e79de9cba8c453598e776a69709e343f150135dd216fedc61562",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6Ippan-hosei8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-1.pdf",
-            "sha256": "0516aeff5470bc466895f6f0c140cb72e0fed10476eae7b5cd80aa1dd1180853",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokuhohosei_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-3.pdf",
-            "sha256": "2ebe9adc9f57f0ce68b845731c01460042b801bed49b27148e9210b40fd3ce09",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kokihosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-5.pdf",
-            "sha256": "f4990e0084eac2760d8e9ebc2ecfd914b404fb59d95cd2ce96d46f9f2ef7e497",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6kaigohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-6.pdf",
-            "sha256": "fcd9338480963066372c131f060c461dfd9ae1686465e53ca1a6c9a0ef55ce5a",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6tokurahosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/supplementary-8-2.pdf",
-            "sha256": "2b4806ecab0ac5c9e06bbb973632509fc20d20d525605856f62bd5b43dd020bb",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16699/R6hikidahosei_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:01:21.628Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2530,23 +2053,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/settlement-2.pdf",
-            "sha256": "b127d0061a0dc28f18f8888a78d6a17e77d61c201fbca1bfb05b5f570e412113",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R06kessansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/settlement-1.pdf",
-            "sha256": "82a8d16f234ec3f61d591adae3a01bdd2bcb2f93dceb4d53d853ae5f6adf8930",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R06kessansho_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:01:34.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2777,53 +2284,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-1.pdf",
-            "sha256": "049d127b5165418281d1ba8f8e2fc12c0d9221bfd2a443c838fbc3b4010f8786",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_0ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-7.pdf",
-            "sha256": "c36445cedcaa9b7a8bbef162429b577319f1bae75417b9727fcf95ec5a01d3aa",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_1kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-2.pdf",
-            "sha256": "0bda6fb2ef5ce838d965fb30dbfa0412b9010694fdb7b9acf2dc5589237085eb",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_2kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-3.pdf",
-            "sha256": "329117028284bc9d98236946cbc5cc39f017e763c4285e6aaf91b3b1b13676ef",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_3kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-5.pdf",
-            "sha256": "9c56712fbd7e3a4f7b95b20c175b8e2b723eb6bb50e5e5f0d41223846085a857",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_4tokura.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-6.pdf",
-            "sha256": "aeca00746315a5e24f91fde9f67bc9d0a667add37bfc40a09af7e5666fb4f752",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_5terebi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-8.pdf",
-            "sha256": "d19c9a4e73822c9e7bf8788f965482795426452e760ba0bd3a3b382194ee164b",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_6hikida.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/initial-4.pdf",
-            "sha256": "852053b2c4e642abe54aa062b6f8e12e92c30cef37779de143b378e042746733",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7_7gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:23.671Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2855,18 +2316,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-1.pdf",
-            "sha256": "88d782916a70a69ce9fbc9e3f2373e366f4f774ce283e6049c9d3b08470f625a",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:01:26.342Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2982,38 +2432,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-2-1.pdf",
-            "sha256": "4f224ecff120f613ed45f34a885608adb6e8936815fe12a5bd749961c0588c7d",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-2-2.pdf",
-            "sha256": "87de6cc6e6d3e1ce0d9a5453fa27b99eea34379da1edc2f216bb56e4cec7eb81",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokuhohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-2-5.pdf",
-            "sha256": "ffd145d2ce21bffd7c3e0833a58a91f68a7098eb3beee306ab43a63213db017c",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokihohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-2-3.pdf",
-            "sha256": "91fcc4668e206d2893d617e036e448943b1a23bd73b80cbdf3e0960a203f8812",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kaigohosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-2-4.pdf",
-            "sha256": "b1e155cea11760dd429598641b92a5a1895f208946a9f153b6a4e1f477e48d56",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7gesuihohosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:01:43.935Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3147,43 +2566,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-4.pdf",
-            "sha256": "799305f43a8f647b463720760b7c38ce3d92f56079efd49f63577e2ede9ffc63",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-6.pdf",
-            "sha256": "de0bcf6fed496523e628ac16502e600260f076d171089ff13252ea1895bd9901",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokuhohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-5.pdf",
-            "sha256": "8250beaf612e21d2c7fef4f02b3a93a8699dfd8676816a348fc895446d123d6d",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokihohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-1.pdf",
-            "sha256": "13c71c28e23488b7f805f252ec7dc70cba9488012f08074a1a603dfcf0048a26",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kaigohosei_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-3.pdf",
-            "sha256": "58272586ffa8719a5f180bba64eabc33b8296c32ab04b61b7be69534d2f6ee5e",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R6hikidahosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-3-2.pdf",
-            "sha256": "441112e1d30719c11963e34db8fd3055659493657cba6519c8b72dd2c939502e",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7gesuihohosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:04.276Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3215,18 +2598,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-4.pdf",
-            "sha256": "0c860ee167de891d792201a4c6fdb175c5049181cd559a9fb81ff63fa62b44d6",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:08.312Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3258,18 +2630,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-5.pdf",
-            "sha256": "e821f4268f54c37086595af09954c59862a9dc709d057bea29ad4cb3c741b284",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:11.616Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3391,43 +2752,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-6.pdf",
-            "sha256": "a59cf67b16cd583adb24c48fd3104d2c37a187f90489676f563d561474ea0c36",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-5.pdf",
-            "sha256": "8050e1c6a9ea793a0c81655fdd8afe39fa52ca910500ea2ef7ed1416a69cad71",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokuhohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-1.pdf",
-            "sha256": "1141af867d21bf738df6df0394f6849bf0fa79cd4fdeec664fa60088f189fcde",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kokihohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-2.pdf",
-            "sha256": "240cae95b6b52090fc12e3f6be45df203331b0bdd1064508c2250bf68ac64f15",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7kaigohosei_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-3.pdf",
-            "sha256": "5513a5533f08e056d34e91c6ff837e7affe48a4d995bf78afdf0f93d48e1e459",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7tokurahosei_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-6-4.pdf",
-            "sha256": "761bcb9ad4d74e2feefe0a407671e4b0953f1e3b45050d9111502d628fb02a25",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7hikidahosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:25.629Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3459,18 +2784,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2025/supplementary-7.pdf",
-            "sha256": "9d084841d811d5fd2350e724465df3e1d3825dd0f42cca3c51329746e2d1a858",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000018/18252/R7Ippan-hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:29.080Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3711,53 +3025,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-3.pdf",
-            "sha256": "1d95a57fbab801cdc420addb3c0153b0b0813a385236eb3d397ec39dcd134760",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_0ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-4.pdf",
-            "sha256": "4cec9bdef6ece67b46db5fff452e8ddb1ec8e3582cc9b04a5f296474713993ba",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_1kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-8.pdf",
-            "sha256": "e3d8604b072df488bfff3d0b483bf2c4d9b0a8475c3ec5e0998b68a3916a105b",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_2kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-2.pdf",
-            "sha256": "10e8ab07063563a1ad916430fd47f6e8a1d56456e220d103b0395f8cefbdfcea",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_3kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-7.pdf",
-            "sha256": "d7bde4f250049ae4f52fc480115ef0df2e4c80c16be2e911376818a479db6a25",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_4tokura.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-1.pdf",
-            "sha256": "10550f0f6a0ba4d8ab125987d0e4b549ab004aa0129f19f48e5e6c2c65b625db",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_5terebi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-5.pdf",
-            "sha256": "594fd958e331d10fa29e9cd5cce1552088e0b3d12a2822d5563bcbdafc21f067",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_6hikida.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/initial-6.pdf",
-            "sha256": "8d910c221c674ad79e7b258b424518b2b579bd2745a21f1b21ffa5cf1758a80c",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8_7gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:01:27.314Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3807,23 +3075,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2026/supplementary-1-2.pdf",
-            "sha256": "e28faf18bf7e39f29c95cd85747b1fb98430abbbdf8facf004742642ea831c5c",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8Ippan-hosei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2026/supplementary-1-1.pdf",
-            "sha256": "92247f785973ac4f8091933580075eb804b3db25d5fe9b35f7fcace84a4e91da",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000020/20096/R8kaigohosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:02:18.175Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3863,23 +3115,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2024/evaluation-settlement-1.pdf",
-            "sha256": "1cdadfc699740fb6c0129d9a314feab6d081dfa97c02699f904a5a2a556452fa",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16060/61.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2024/evaluation-settlement-2.pdf",
-            "sha256": "a611ca3d5f5a7c992631f0c0be82aef4eeeb289bc1ddbcf9474b3d9eebe0a75d",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16060/62.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:24:26.455Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3906,23 +3142,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132284/2023/evaluation-settlement-1.pdf",
-            "sha256": "a4789affa8daf5d87d0734643b56d638133a70197f355bdbe9b4f947464674f6",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16060/1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132284/2023/evaluation-settlement-2.pdf",
-            "sha256": "d9cd0eaf8c3af76b1641139dbf071cb13b307bcc03f8e6c9fede5c0dd8d0ea9e",
-            "final_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000016/16060/2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:24:32.507Z"
-      }
+      ]
     }
   ]
 }

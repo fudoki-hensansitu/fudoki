@@ -202,53 +202,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-2.pdf",
-            "sha256": "454309225d490e1d76ee895bfe0018b2d4ffd868393865c5af267ad2610f195a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin07finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-7.pdf",
-            "sha256": "dcfb8b997ed10c8fa7e3a06e1566cbd1753a0a2db7e1531718398f082ea3e271",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin11finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-3.pdf",
-            "sha256": "5deb9aecedba22c675888f8653c9f61a7c4ac5d65ff4cfed80b1d9d30e88dc45",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin12finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-1.pdf",
-            "sha256": "3cc2ff9f68a516addaa18270c40332e3ec50f5aff4973758b6824c9469fd625d",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin13finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-4.pdf",
-            "sha256": "6a75782a59b2339be1f82fc2ff9cf13276b7c6c371b4bec1132bc7f34d7b892a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin14finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-6.pdf",
-            "sha256": "beaf21cd55cb06d9d7316ea8b40a04070be677a0e09f5e75d5e134a168a82c4c",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin15finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-5.pdf",
-            "sha256": "bd875d8011670eb264df9fb6c59d6dde65a3ce7bea334b0404aed81f25bc04e0",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin16finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2026/initial-8.pdf",
-            "sha256": "1c769ee61cd65f74441d1606d1df5100fc4b6e4386a9032de4b5f2e18ddf2633",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/R8yosansyo.files/fuc26b07fin06finance.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T15:08:08.191Z"
-      }
+      ]
     },
     {
       "target": {
@@ -401,23 +355,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/settlement-1.pdf",
-            "sha256": "67a4b3b89621b108c7e2c2555a0e2b6d18ccc75b1242e722022d0fa0b1556366",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/7kessansho.files/fuc26b07gaf04g_account_f_statement.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/settlement-2.pdf",
-            "sha256": "d0a90af39bf310b985c4172345ef890781c912ffa15ce70a874e9cc4c0a54d71",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/7kessansho.files/fuc26b07sap04s_account_public_e_fs.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:33:00.863Z"
-      }
+      ]
     },
     {
       "target": {
@@ -570,23 +508,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/settlement-1.pdf",
-            "sha256": "6016f9762ffdd0472cb92ce08256e52ea30ffafaf199aea0b1f80d16d4831bd7",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/6kessansho.files/fuc25b07gaf03g_account_f_statement.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/settlement-2.pdf",
-            "sha256": "6be311f16918ee56342d639571cee1be3e0c654536ac9643ab00a430c4d38e54",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/6kessansho.files/fuc25b07sap03s_account_public_e_fs.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:55:25.137Z"
-      }
+      ]
     },
     {
       "target": {
@@ -787,53 +709,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-2.pdf",
-            "sha256": "223ea9e52a108c9c091896c585d1eab004ece6bb203d57e6eaa05d5de26e3dd1",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin03finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-4.pdf",
-            "sha256": "91dc0aee64b129f8f7a9b1b46e4af013400d9245e62aafa14a6817d8085d54de",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin08finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-5.pdf",
-            "sha256": "9437ccca231376963dbf1f368e24b8431bc306a75368e29568e19a18e8619401",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin09finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-1.pdf",
-            "sha256": "0a36bb41c3b0cca4dd007de1df4ec5610aae189fe1ece2481d4c9cb9ab3da88b",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin10finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-3.pdf",
-            "sha256": "26fe2907f53c7ad9bd10a2e9acd5e4564a578eca02898c580f6fa28f464aadd4",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin11finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-7.pdf",
-            "sha256": "a6c58ac4a83c015ee81118cabe6e2d6109a841018e432fd12852ffc15a487c82",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin12finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-6.pdf",
-            "sha256": "a4b93fcd551f2aeb7710b2199efd37e52832b247511af98d3882c78b843711de",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin07finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/initial-8.pdf",
-            "sha256": "97474a5260644fe43a25e8387aafd7eb851feee1b4b55277289ad22473daf2f0",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin02finance.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T15:08:13.294Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1038,53 +914,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-4.pdf",
-            "sha256": "574f8276f1497e50444a9c07a50248cbd8086426299fea145198f1bf66b3c734",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin03finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-7.pdf",
-            "sha256": "c4f7498d29834d47cc9bda22b08483b47f8a52867089ef08971013d2f390017d",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin07finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-3.pdf",
-            "sha256": "56ff00fcf86e7ed26dfcbca41181894d860cad1680f15213c05243667f28411e",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin08finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-1.pdf",
-            "sha256": "13fa623b909ca2fce0163ccd65f87f2ebad3774aa3807f39647bc1fcdd88f2fe",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin09finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-5.pdf",
-            "sha256": "8af773e7cebde58e8b79887041992f20c164b62f7dab4251af10195e7edcbd01",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin10finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-2.pdf",
-            "sha256": "4529b4a04a59e1546e58d2fd8837b6eaf2a4e57beac35a43a96657af093f3f08",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin11finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-6.pdf",
-            "sha256": "ae1994115ca19d017cf21100b264b01242194e905697544d0d2a1fe984cd1c27",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin12finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/initial-8.pdf",
-            "sha256": "1ed6ed99eca0db61f392a6bab1208fd9bf390b8683bb013cad79b7197e5005e0",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin02finance.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T15:08:18.279Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1249,53 +1079,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-3.pdf",
-            "sha256": "3f0418648fb2477c7df92af8636e1a8ae1a03dd8bdca6fe397e020872fff3b1d",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin03finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-7.pdf",
-            "sha256": "fa76ec8e3f068473d70888d6cbdc09d3be8ee3e011e05bb1ea10beac02aa55aa",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin07finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-4.pdf",
-            "sha256": "9955a195982a3b0a747b420d8e7305314cdeb345c67c582cbfcc934e1b42ac53",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin08finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-1.pdf",
-            "sha256": "047f33363a5e3594376d825459c119520c74013131f2e96dedbb20b7021c01f1",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin09finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-2.pdf",
-            "sha256": "08f41cbdabc169217c211ef571bdd6ae0470311613c318a5ce10b5984707495a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin10finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-5.pdf",
-            "sha256": "b88cc51320b1280f98bbc6e16001d41e092d368bd3d2bb48bd5b04dd31a87ea4",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin11finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-6.pdf",
-            "sha256": "f5a55bccb16ba1c790bb98c2ecedc409e4788f5c546e702e4c9dd8b3b6ee49c3",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin12finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/initial-8.pdf",
-            "sha256": "d6693a78527addcebaed248bc63201102567bf43dfe8502a1bd11e9a31c3c098",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin02finance.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T15:08:22.900Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1452,23 +1236,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/settlement-2.pdf",
-            "sha256": "8f3b44d0e4eacb6cee64f510ebc5987bc6d31cfd78132993a7eeb9815f7f9ee6",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/5kessansho.files/fuc24b07gaf02g_account_f_statement.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/settlement-1.pdf",
-            "sha256": "2130c49aa1786f6ec9c03cb308c660616e0d158a83570a705e43309043c2572f",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/5kessansho.files/fuc24b07sap02s_account_public_e_fs.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:31:56.019Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1500,18 +1268,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-1.pdf",
-            "sha256": "898283d52384f7ed506f274639136a39c5fd87efc8843afef0be8b3177a4a595",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin20finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:20.088Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1543,18 +1300,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-2.pdf",
-            "sha256": "c8f86809446ca9a2cb4d250a184a33e48fc0cc51bd39613c2a3cb93d50013c96",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin21finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:23.473Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1586,18 +1332,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-3.pdf",
-            "sha256": "f5525c5866032b39db327f3e1ebc9380e7905b43d400f9417d9cf06cd548fcc4",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin22finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:26.473Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1647,23 +1382,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-4-1.pdf",
-            "sha256": "05b6fa02b921f4249a85ddf31da60d9b7141a1888065ce644212506c2be2a2ed",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin23finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-4-2.pdf",
-            "sha256": "975a3aa4fe0adceff40b3ce047b5d1bca6942cdcea4845e42dded3b13f19a2e3",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin24finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:35.298Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1713,23 +1432,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-5-2.pdf",
-            "sha256": "eaf1e2ab7cbb76602f45b4870c79a98012b2da34b5d59671ad0bb4493cb2583f",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin26finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-5-1.pdf",
-            "sha256": "443b35a631fedc30ccf246275f3d51570106a0088f2746cff92cdd16890784c2",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc23b07fin25finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:42.179Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1761,18 +1464,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-6.pdf",
-            "sha256": "7670cae0fe192fc2699e4941fa7221153e6266f9bb4075b8296e314b0915acc3",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin13finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:07:46.557Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1898,43 +1590,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-3.pdf",
-            "sha256": "7286cb55629600db505fe372f4e5cab60de919a66a6876d1f9c2dbc1cd33b47a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin14finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-2.pdf",
-            "sha256": "547c979c83ff3f170d736fd834b5e3cf0219c01d9a557febbb3b8e0cd02cb880",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin15finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-4.pdf",
-            "sha256": "8035f6d572ce6cbfcd304c798a3efd633369f0dd2263984286bc52f82d14f804",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin16finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-6.pdf",
-            "sha256": "b310b0b6d54efb17453b33460b2698f13945780eba21d816a7e1140b8b43c53a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin17finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-1.pdf",
-            "sha256": "4dc1142f89c69b1daa919d0a4a99329741066c6bab99e9afab2b4c5b5319b890",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin18finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/supplementary-7-5.pdf",
-            "sha256": "804a8cc9f0ffccffb4ba0799aae2f9a7d1675888b1c961320dd4bf7c3504fee7",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/5yosansyo.files/fuc24b07fin19finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:08:06.414Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1984,23 +1640,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-1-1.pdf",
-            "sha256": "03bcb6e970b6db75a198a971c3f4ebd1d93ecbf7e9eb364dfc2e2dca2b97e642",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin21finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-1-2.pdf",
-            "sha256": "174dcc746177da39a74ec1dc9043672f54717727be9cb00f397643f76ec2608a",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin25finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:20:32.959Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2050,23 +1690,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-2-2.pdf",
-            "sha256": "f3ed63d63fb19df07f849921a8f0c433fb9134797051f534d0b007700175b164",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin22finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-2-1.pdf",
-            "sha256": "3d97c491d098bd540504b26179506f66bb56eddaa3e9f60f0ea6fb7ba5f2fd82",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin23finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:08:23.953Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2098,18 +1722,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-3.pdf",
-            "sha256": "ccba0471a7e1ac4235d15e5b6939e8d6246ec6049493473d037ac11f39076f84",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin24finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:08:27.930Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2141,18 +1754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-4.pdf",
-            "sha256": "849ad69c5591d1b2d76b95cadcb961c554727f20c632bcad42ff24e81179d8a2",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin26finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:20:36.302Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2296,48 +1898,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-6.pdf",
-            "sha256": "ee4268ac7023b29cc1878e2ab3b026009d932962e882aada3120f17125bc82ba",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin27finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-1.pdf",
-            "sha256": "08f09534df2b1a67bcf0bf3c062d6f3df76b532dba9393a6069763a4524432b4",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin28finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-3.pdf",
-            "sha256": "4e0f5b24261662882367f1f97145a66c27bae1970b4292e40ad3d8e266456c31",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin29finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-2.pdf",
-            "sha256": "19081c11d7ea41838be261d79316484c83251ed52ad8bc571516a661a83c608b",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin30finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-4.pdf",
-            "sha256": "762f189274e5230ee83b17f34a4aac372fbe2b8bf43308c83e1b15e4d639c0cd",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin31finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-5.pdf",
-            "sha256": "b0c64f5e320cc39a972a0fe44133cf108749265f492ec3b8c1ab66cb013fc9c5",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin32finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/supplementary-5-7.pdf",
-            "sha256": "f4779be35bde4b5ecf017f86f366584ca644a11c9bc6c7999bb5ab1bb81cf3be",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/6yosansyo.files/fuc24b07fin33finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:20:57.626Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2427,33 +1988,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-1-3.pdf",
-            "sha256": "6c042676e729e92e9ea432046936600036c75faa82269d29c6b9da584cb50ac6",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin13finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-1-1.pdf",
-            "sha256": "1c6c37607b7f7c6e980f2c3b2a4a7727bb662a9e959f6fd714a854a8c07badab",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin14finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-1-2.pdf",
-            "sha256": "42e3478e8f0002364a34cb7a638606c9e2aa2574dc8844f61e76db99c770f993",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin15finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-1-4.pdf",
-            "sha256": "aabe725419da80605dc5f42c0923b41610420760e839afa76661cd4f4a6686d7",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin16finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:09:12.671Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2521,28 +2056,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-2-3.pdf",
-            "sha256": "bf1a09a55fcb7e69a0e294711e5fba84d9b6a3b1a1a55a96439322a4d61ab1b8",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin17finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-2-1.pdf",
-            "sha256": "2eff136cbdb114c8875003663eef92caf2d137c1148f2d84e7b3ed7bded45620",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc25b07fin18finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-2-2.pdf",
-            "sha256": "76762cbf80371cb9626bc6ad5d0a745687225c935b46e8cedb079cab3fcb5a7c",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin25finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:21:04.933Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2574,18 +2088,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-3.pdf",
-            "sha256": "6c234dee2a1cbc017b38722febced7ac8dd7a0d900c45953a80085e53e985556",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin01finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:09:29.397Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2617,18 +2120,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-4.pdf",
-            "sha256": "4ba51f95f13155be7422ada09e83935a5ec810a099ee5f8363de5f6e87e8d5f0",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin02finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:09:33.248Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2772,48 +2264,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-2.pdf",
-            "sha256": "65176aac47a8a153ab061264e8d4b235bf077bb0b67a766eabeff9630d208ca3",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin18finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-1.pdf",
-            "sha256": "61c2398cfd04caf2b7bc826367806e336bde20e910006b50bd8cce70989e0b4c",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin23finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-3.pdf",
-            "sha256": "a0655fc0a105648b9b83978b7970b9c2f716edb030b8bed39d0c7adb95baa2cb",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin22finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-6.pdf",
-            "sha256": "bd203d7c613723a4962fc60745f130e838cb9fa5a1603db380edfff54b58cd29",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin20finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-4.pdf",
-            "sha256": "a21b6fbfea63e7e689314410c0447a4280c96db7ae170f12ba4856b6df3c87f2",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin24finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-7.pdf",
-            "sha256": "ec00c7ea325de6f2532176488802f9e74f006d757872cee8ca863cc82a303db9",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin21finance.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/supplementary-5-5.pdf",
-            "sha256": "a4f89f7aab47c9cad0bb78e2cd012d5ae4086ccd96d2f53d63faa2618d5f0bb8",
-            "final_url": "https://www.city.fuchu.tokyo.jp/gyosei/zaise/yosan/yosansyo/fuc26b07fin18finance.files/fuc26b07fin19finance.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:09:48.699Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3074,153 +2525,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-12.pdf",
-            "sha256": "6e18614f3653a295345b388948ff46e3e619f0c41ba21b491d62ee764b6e37e2",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e28administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-10.pdf",
-            "sha256": "66f18a47c6f5177813043e1088e4cbb5339e4fbead86c614e10f05b6796aa13d",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e29administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-1.pdf",
-            "sha256": "1ae68d9f19fa7adc5ffd23b1081557c96d1658018d6d152add4f52917d460f87",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e30administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-19.pdf",
-            "sha256": "a3da924db720ef559fde89233d090284cad9506e3866f22054b93f319bd43a3c",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e31administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-17.pdf",
-            "sha256": "8a345329e11b6b5b57ba5d91a73596bfa6369faa2921a10dce6607e589f6b6db",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e32administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-27.pdf",
-            "sha256": "e95874c0ba654ed4bd3b85f1ab0697f15529f51fff0ab2f6408fec8dd9ad7c11",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e33administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-20.pdf",
-            "sha256": "b399c80cc3786d159dc9a133c688f481a8f03cb9a96d24a45f422999c9b13997",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e34administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-6.pdf",
-            "sha256": "496b9ae224b7f58f19ddccb2e2d1ed1395702e65ea005a1f1595eaf76b973827",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e35administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-23.pdf",
-            "sha256": "c5ef533fe8ed2920ac420b7e128192edca27ff2d1059287d69275cc312acdb88",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e36administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-15.pdf",
-            "sha256": "797ee2f1cebbe10c3d6db7a073d0ef37f8f6d5d11f2806a35a851ff14703ed56",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e37administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-24.pdf",
-            "sha256": "d65b664981f9a335a513b444e0cfad60823ce3afd0b12c3283c7f4c35eae011d",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e38administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-22.pdf",
-            "sha256": "be09d5db03f6ab534e2551f5065eb8be1930b7a3068c5ea9b424065cdd1fce50",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e39administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-5.pdf",
-            "sha256": "474963413871435916a2775bb2c1e67e1d73dc41caa249eace03986058634585",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e40administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-2.pdf",
-            "sha256": "29b44e7be9363ee4d024b32b6f109b6029ade6796ca38437b25020f4cb523c59",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e41administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-16.pdf",
-            "sha256": "89c61032c846b6e151684642c107507132038f8a410f5b2d1525e7733ce075c3",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e42administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-21.pdf",
-            "sha256": "b4991f42d855baab514366a4099be5fdfc22533b4733a0d7139a012fb1d52531",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e43administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-25.pdf",
-            "sha256": "de2975e394849e5defc087c6c610022095373ac4c7ca917d841713960dcda0e0",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e44administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-14.pdf",
-            "sha256": "6e61978d6863ba85417c9f26953d47442fd92255c754bf74557dc05a8cc6cec1",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e45administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-13.pdf",
-            "sha256": "6e457ac8138bba1a7e42b8500f39ff72a7dd55c7727e6b3f666bbbda15e29de1",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e46administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-18.pdf",
-            "sha256": "8bef521d397b9f848f79c870effe7ec2c5f49d2365356b1c75b9abaf16ff802f",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e47administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-11.pdf",
-            "sha256": "6d25487f1d323cf236db0ba296c6589a2eda152d0880bbbb64fc14f160b5d7ed",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e48administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-9.pdf",
-            "sha256": "60980fa4d84dfed190e5cb8d0a087fb6650bc99415c5785d01dafc3bfe83620a",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e49administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-3.pdf",
-            "sha256": "353635e0f1491570a3c7136118967fd3e58ee34c01a3da98e42ff58885e58697",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e50administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-4.pdf",
-            "sha256": "40447671d2b3cb5ef05df001ecae7d1046201de2144238f095f6f2b96deb2e2b",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e51administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-7.pdf",
-            "sha256": "4f852a8498c8706e62d4da3a32973eb72a6fb64ef6ee9a40907e4cb04c6cbc88",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e52administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-28.pdf",
-            "sha256": "f7210c8da85a8995c4a97707ad5a9878a1fa303aba67db96ea37375c10cd4ab6",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e53administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-26.pdf",
-            "sha256": "e4140d8d74786d1222b3f47ee975e062c83b849e84d8d609a7c0a323a95cb927",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e54administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2025/evaluation-settlement-8.pdf",
-            "sha256": "540512906a86c750d03b4ae0e74c326ea802103f37e696e2539301c56e5b1150",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R7gyouseihyouka.files/fuc26b07a_e55administrative_evaluation.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:04:31.454Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3429,153 +2734,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-16.pdf",
-            "sha256": "8b27c99f79da66036f2109376749c8fc13f3822529514b4dd1448edc69e9a753",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e28administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-10.pdf",
-            "sha256": "35cf9cd514a88cdf58e538bb6f3b4a0f8173689b4259b1e8d77c56e9f8ae41c8",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e29administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-7.pdf",
-            "sha256": "272b0395e3a4eaa0c958846c5eea38ef0554ed98a73d0ab5cc0878dadef171a6",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e30administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-13.pdf",
-            "sha256": "528036f093981cbc24b00fba70039764946238281103833efd5538e18adfd12e",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e31administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-18.pdf",
-            "sha256": "9968cae15c67f757e0bbb45548b60fc7cc984d1931a25f7f4cdc4e827ac2c368",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e32administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-1.pdf",
-            "sha256": "00af5d93744b83e8e55dcc565c91f8eabebf1b61888eaf354e7a6726a53cb0dd",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e33administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-9.pdf",
-            "sha256": "2fb8725fb970f7ad782c8f4a41ee57e22c3ce8cdb627640e204a9ca392c1cefe",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e34administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-15.pdf",
-            "sha256": "5b4419a740a2ac639681d73de06415016232a87ea548762db871f88817e0572b",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e35administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-3.pdf",
-            "sha256": "0c2177f47aabf1a4e3fe8ce06f2b8adb888f1354505cae24abbfc33f4c44693c",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e36administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-8.pdf",
-            "sha256": "2f11dfa4fdac29e24a5f15e89801d7400a6f804a64213d9f66023d37f2763572",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e37administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-25.pdf",
-            "sha256": "d80fa98b0c32795a3d574c616d1c2e886a3443452d4edcb4660308d59af5ec94",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e38administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-23.pdf",
-            "sha256": "c8de70e2da156754dc6ff8fd3fb5cccf69c48a55ff5bc2b024d6c47e4f4cb278",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e39administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-20.pdf",
-            "sha256": "b73790f41d350eba2752a6463bec0259d788b91e31584339a6ef2327623e313a",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e40administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-12.pdf",
-            "sha256": "46e47cc62047f957dfac9463671e68d6c63300fdca4275f8a669087091cb70cd",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e41administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-6.pdf",
-            "sha256": "258ca6bd0c5b9124ed45c5239f635505e8d3ba8b46bc395a8050a680eade7770",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e42administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-4.pdf",
-            "sha256": "155f20d12f07e26760145d27e6b0118a09fae411235f7981f5aa2b6e30dc08a6",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e43administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-17.pdf",
-            "sha256": "973356c08f8cf7d8c6ff9eb8252054d8332caa7fe8a5346a4e58670a456af05d",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e44administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-21.pdf",
-            "sha256": "baed8a1478ddc1dd812f486c30e45a61b835e4ddfb0e304b4a749d993c59050b",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e45administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-19.pdf",
-            "sha256": "b5995432e458064974ec015eb41144057ac76c4b092d1d46f1010162f671521e",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e46administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-27.pdf",
-            "sha256": "eba472e6841f1744d838e2130c779c38ecab9606c9c9fa6e135126cf0aa77565",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e47administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-2.pdf",
-            "sha256": "042e7abed71e48d741f2a244b1866fc9f80b1aa8636f365edce339ccc5131db2",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e48administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-28.pdf",
-            "sha256": "ebc2f32619ad3f18a45fba782d936d27eecb696eab9795e3efc818e52d193ecf",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e49administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-24.pdf",
-            "sha256": "cfd4e25ef3d0b3e31d27152e0258f26331f4a885d7e1b9ea351c4e05c7d46f7d",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e50administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-11.pdf",
-            "sha256": "3793921a62ff713a8cfe5b43cf1bd4f7c536d76a81c0f6e01cd379259cbcb4e6",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e51administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-22.pdf",
-            "sha256": "bef9c6160e1a1fea05600542e363e1fa85a41cee65692868120188b004e453b8",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e52administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-5.pdf",
-            "sha256": "1db1b26f9aa2dab178e4b8562f114847bbc433af89721aeecc0271d31c681176",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e53administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-14.pdf",
-            "sha256": "5298a6189a8af0880bc1e20159155d6e1714bdea8ef8aacea8f9e9afced305d0",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e54administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2024/evaluation-settlement-26.pdf",
-            "sha256": "dc054bb09ab202a82fa1ef6808a872454b6fd2244ee06eb3ceb816cb9e1a0966",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R6gyouseihyouka.files/fuc25b07a_e55administrative_evaluation.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:16:22.015Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3784,153 +2943,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-4.pdf",
-            "sha256": "210c0f1593bf0248625b38ac0c76e7f96dd3b9b3c309a680955164a7f291cf98",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e28administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-2.pdf",
-            "sha256": "0f0626066e382c07cb4581ae3bfb20221cd08e3f95900de4c3500c17516b4dc1",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e29administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-22.pdf",
-            "sha256": "c336ceadb3abdf8b5aca328be0ea5f36879f5d51424d35bad80cb7ab382a46e0",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e30administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-25.pdf",
-            "sha256": "ea5e5cf7b62a9553f98c61dd195ef9b17d9153b8fa345c86c6326a3bcc274b74",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e31administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-20.pdf",
-            "sha256": "b9edf9d94cb591d907da6a975ae66457b2d143985b23bbabda015b407f0f9867",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e32administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-12.pdf",
-            "sha256": "794c749b7d88e2f435247e6a9d5e7d5dc62b8dc544abad4e0bb4f6b2be4a636e",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e33administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-6.pdf",
-            "sha256": "3c47e0f921ffe89de65d1b011222da1a3b911e425a16f243d58349660b51c081",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e34administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-28.pdf",
-            "sha256": "fcc87568cdfd760eea27af4ba8e42fc19c4cfc9132db1b4f3a478d79c0693cdb",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e35administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-23.pdf",
-            "sha256": "cc49c553d579f57ee7fe1ffa3c400511eb02f11bdd9c0b44f12bead4b8df7d3a",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e36administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-21.pdf",
-            "sha256": "bc8de875b6511cebd9e7ad353a57737d23a98780161e930c7a25284626316ace",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e37administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-17.pdf",
-            "sha256": "9f0ec2f50bff3d3b8d56cb20e7303b8ec02f73b64cac91eaac9cb817fda2a7ad",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e38administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-16.pdf",
-            "sha256": "887bea0983037c5bfda28335cfa20e845fe9847d49d0b1142404c485e5293add",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e39administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-5.pdf",
-            "sha256": "23f57370933cae5ef2ae0b846464dfc02e4dd06ec35fbb7cc6bbc0e5663fda36",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e40administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-27.pdf",
-            "sha256": "fc5f9e8761df9c263125317af18ce2d0e901c1d59c4747f29efff4e797228c3a",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e41administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-9.pdf",
-            "sha256": "51381085329552340b97454a4b5ecb6739f72d26b3b9c16b6ed84c503669ab32",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e42administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-8.pdf",
-            "sha256": "4a17f4faea4d0d6cd9dbfa3bfb9a4ea97c3e0c9ffd20c29d2ef9ec792f21e21d",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e43administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-3.pdf",
-            "sha256": "1045dbcd1b16fd4c18d8600e494be3473ad0346999b1e3336488ee04c09f9684",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e44administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-13.pdf",
-            "sha256": "7b3fe3509cc6998ea65252e5ea20974c106e45d20bc8c79c3bef7078e36004cb",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e45administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-11.pdf",
-            "sha256": "5f64df5dea27af3ec7af14f59683ed1c43ca9ef587160a5964dd3763c6787971",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e46administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-1.pdf",
-            "sha256": "088d19a0c5674b4d6d22e3f9434957585b99bb8f82452b9f67a8aa02a887549e",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e47administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-19.pdf",
-            "sha256": "acb2eb16f3e6cc1e8ea23e53372b9f61feeb0661c5b433f009b6d69426c30ebe",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e48administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-14.pdf",
-            "sha256": "7b7f4cf92245403bbb82e0eb3da3329f2f1e03ba7375f6fad38e7ad1db79c38a",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e49administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-24.pdf",
-            "sha256": "e0f89e4988930bf2f7cc287ad6e2bea7db57c80549fa7276bdd8a2c73a80a357",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e50administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-26.pdf",
-            "sha256": "ec6418d919430c44da2d6ec65832570bd48cc08468ab1c068a1428606d2284ee",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e51administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-15.pdf",
-            "sha256": "7ca7395f01481d203199233537c6b41da82a22f2a95dccfa7ace48e0b610f706",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e52administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-10.pdf",
-            "sha256": "557bd96053e7f415b0bb4a7062bbb57634ab84163961da84b5e1405f1adcc6a3",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e53administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-7.pdf",
-            "sha256": "3f420dea993097dc851cdfab9ce75ef37af7b87cdc433e9386a4403e831d70a5",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e54administrative_evaluation.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132063/2023/evaluation-settlement-18.pdf",
-            "sha256": "a3ffe9fa9c58949378d71f57ab08a1c3812bd31435b3201e22b7497e762cdc69",
-            "final_url": "http://www.city.fuchu.tokyo.jp/gyosei/kekaku/kekaku/gyosei/gyosehyoka/R5gyouseihyouka.files/fuc24b07a_e55administrative_evaluation.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:49:28.690Z"
-      }
+      ]
     }
   ]
 }

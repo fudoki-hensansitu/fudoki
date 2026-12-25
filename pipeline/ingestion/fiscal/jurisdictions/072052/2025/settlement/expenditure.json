@@ -31,6 +31,31 @@
           "table_id": "general-expenditure"
         }
       ]
+    },
+    {
+      "id": "odagawa-property-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6"
+        }
+      ],
+      "options": {
+        "account": "小田川財産区特別会計",
+        "table_id": "odagawa-property-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/odagawa_property_expenditure_summary_2025.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "odagawa-property-expenditure"
+        }
+      ]
     }
   ]
 }

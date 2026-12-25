@@ -122,18 +122,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2026/initial.pdf",
-            "sha256": "2a45b29d4917d5e771ecb89210fb6ce6733de6e83f1f36b1623cb3738d500573",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/061/895/r8tousyoyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:03:46.532Z"
-      }
+      ]
     },
     {
       "target": {
@@ -264,18 +253,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/settlement.pdf",
-            "sha256": "d6f058873af9b102ca864338a57da7c5c95161d1a4d2e95104f4dc92380af935",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/007/526/kessansyo.r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:03:50.944Z"
-      }
+      ]
     },
     {
       "target": {
@@ -406,18 +384,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/initial.pdf",
-            "sha256": "58a243ae8f8de2676450c98ca7488dbcdf7c379c7543bf71dbba5bb5d059ea3a",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/044/308/r5_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:53:33.827Z"
-      }
+      ]
     },
     {
       "target": {
@@ -538,18 +505,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/initial.pdf",
-            "sha256": "b14d9d94775c14160e454aab2fd738f95b881b9f036e3637733efed3cb670a8d",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/050/373/r6yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:53:40.996Z"
-      }
+      ]
     },
     {
       "target": {
@@ -670,18 +626,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/initial.pdf",
-            "sha256": "df61cd0b7839a53b384e9886dff936466e4db2f435b6af19565b290d87206bb7",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/056/064/r7yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:53:48.808Z"
-      }
+      ]
     },
     {
       "target": {
@@ -802,18 +747,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/settlement.pdf",
-            "sha256": "0c876a32711c64cd338d9080fb189296b0d0dddfb7cb51e45e73cf6ca6d5dbf7",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/007/526/kessansyo.r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:53:53.343Z"
-      }
+      ]
     },
     {
       "target": {
@@ -845,18 +779,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-1.pdf",
-            "sha256": "dd6358bef47e837ce0e59bb2c531782fbd532c568826f3050ac37c3ab35649fa",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/045/354/r5_hosei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:00.256Z"
-      }
+      ]
     },
     {
       "target": {
@@ -888,18 +811,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-2.pdf",
-            "sha256": "907a883b092cc87d449f31a7372cd65bd476834ed76616a5db293bee0bea83b4",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/046/508/r5hoseiyosan2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:05.911Z"
-      }
+      ]
     },
     {
       "target": {
@@ -931,18 +843,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-3.pdf",
-            "sha256": "39a955d0400b95f6181b72b5ebb42a541e111f280794d97165184f614d0f86fb",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/046/948/r5hosei3yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:11.209Z"
-      }
+      ]
     },
     {
       "target": {
@@ -984,18 +885,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-4.pdf",
-            "sha256": "dfbe576a5f24a8734b389eb5f070489f0c79179f18c661eddf964ae9c398c053",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/048/825/r5hosei4yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:17.121Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1027,18 +917,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-5.pdf",
-            "sha256": "6ab33313beff0b0009dd8cf528d48f834e7ba2dd2d6df93cddf69895b6bbbaf9",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/049/921/r5hosei5yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:22.635Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1070,18 +949,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-6.pdf",
-            "sha256": "36a06c8b5621d3ada184c5121c244bd9fb0e364f3be75afe3bf3260a0cd357f2",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/050/395/r5hoseiyosansyo6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:30.353Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1153,18 +1021,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/supplementary-7.pdf",
-            "sha256": "597d8192fe0e6876cd8bf6cc59e346608147132b7642a5a2a0d052ed0188d3ef",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/051/309/r5hosei7yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:40.551Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1196,18 +1053,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-1.pdf",
-            "sha256": "6d1d9afdad08d776fb68504bc126e426caab07f5f49587d08e7aa230c640d01b",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/052/558/r6hosei1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:45.513Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1239,18 +1085,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-2.pdf",
-            "sha256": "15c9ae5a1c57f6980ff68fa1a855a907e8abe7b5a3f39aee3f78ccbb35bb0eba",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/053/194/r6hosei2yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:53.545Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1292,18 +1127,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-3.pdf",
-            "sha256": "536189bb737c3d3cf6b3254800e91f0b90d7745f36ee0e5fff65ac565529f70a",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/054/873/r6hosei3yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:01.207Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1335,18 +1159,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-4.pdf",
-            "sha256": "9d2133a61be3eca33baffcc7a2bca240f1f9e6cf5a88d536970b0d74c153b595",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/054/874/r6hosei4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:07.919Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1378,18 +1191,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-5.pdf",
-            "sha256": "76e478aebb058212ec24ea726c1394717b13535885e9600b7482cb6321251760",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/601/r6hosei5yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:15.040Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1421,18 +1223,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-6.pdf",
-            "sha256": "ce8922f4165a3121c81f45b65a64fc70fc36980a3e6f53ac24479f616638728f",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/056/382/r6hosei6yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:21.769Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1504,18 +1295,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/supplementary-7.pdf",
-            "sha256": "d624674d8dc9e9fe007efc2feb58425d523c12b90c253336792bacf3223db239",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/056/455/r6hosei7yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:35.977Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1547,18 +1327,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/supplementary-1.pdf",
-            "sha256": "1f9c60cb0ec8647f535bcceb21d33d51784e3d5a807d9666d48c14e06cf45e79",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/058/430/r7hosei1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:41.677Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1600,18 +1369,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/supplementary-2.pdf",
-            "sha256": "6eec0462d57baafbba974617180d02d93726616dc68d3c295393c10afa2cf781",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/059/584/r7hosei2yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:47.010Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1643,18 +1401,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/supplementary-3.pdf",
-            "sha256": "0297ff8954235da9d8b21e7876ca003ee23c61d50eb6e17b5a416ba7589a71ce",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/060/763/r7hosei3yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:52.138Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1686,18 +1433,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/supplementary-4.pdf",
-            "sha256": "45ac16c30e162f7b82bd45d7984d1132bab72160c2e2a7cc845ac7606b53cd1c",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/061/909/r7hosei4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:33:56.384Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1769,18 +1505,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2025/supplementary-5.pdf",
-            "sha256": "84adadf407963256c2add3c191296bde4428585d152bbf8fa0ca62e55e0075b7",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/062/054/r7hosei5yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:34:13.488Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1812,18 +1537,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2026/supplementary-1.pdf",
-            "sha256": "f8c88dd0b8c7927a3320c14af521fd495c155fdad817a4aa82e18868d8eedf2e",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/064/263/r8hosei1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:34:19.544Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -1856,18 +1570,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2024/evaluation-settlement.pdf",
-            "sha256": "08934b21cb2cd294da48e8a4f2c9977877decf72df246a22062bb860fb60b513",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/060/042/r7_02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:14:25.365Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1950,63 +1653,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-5.pdf",
-            "sha256": "8fab742a2d5cb0452db4754c6aabbd6f6f81eb041891e30530817bdf2ec0c9f7",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/1103182.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-8.pdf",
-            "sha256": "aefa952c93111abcd8d7b81e206cdcf8995b734f1cfb13fd767c6c35c113cd0f",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/120318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-9.pdf",
-            "sha256": "d26f07600306f74b885ff48115aabb92f08f020eb0f21183911094cbefffbe6c",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/130318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-2.pdf",
-            "sha256": "192b2f450425534a0073a926b44483afd57b2eec006261e68beb1443296e66b8",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/210318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-1.pdf",
-            "sha256": "037448b257e4ba4df188516c526398b5a357695a053fe507eb031b90baa8d757",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/220318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-10.pdf",
-            "sha256": "f613580e92bfdffcebab66040550e87c42f7f967fe76ac694f5325fb1dabda21",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-4.pdf",
-            "sha256": "4ec3a6778b9a3a632a32ff9d72b200c2762a1dd6a3d13260f4e70ed94763abff",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/31.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-7.pdf",
-            "sha256": "a4582baecb8ff8866f04f67ca255a3d15ff5e0632c9f7e0861ecee4688b33512",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/320318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-6.pdf",
-            "sha256": "98f8caf9f5ebdf5f2bbbcb4c590ac747d222b316e08de6af5a24f23c9dd7fd47",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/330318.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131199/2023/evaluation-settlement-3.pdf",
-            "sha256": "488446e7f0a4936fd5af50cbc1155a1ba8e13fc019378f2e0c1c2a90987a0d47",
-            "final_url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/055/271/99.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:47:06.467Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

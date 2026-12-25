@@ -134,18 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/initial.pdf",
-            "sha256": "2b0da61ed24d2fd2b510cf8796834e60a21fae31bfae942f2afa0f58e7adc0f8",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5tosyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:00:26.548Z"
-      }
+      ]
     },
     {
       "target": {
@@ -278,18 +267,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/initial.pdf",
-            "sha256": "8c9698e18182a8cbeddaaacaccc308e78b108ddcb872054c168abc31494ac177",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6tosyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:00:31.475Z"
-      }
+      ]
     },
     {
       "target": {
@@ -422,18 +400,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/initial.pdf",
-            "sha256": "19df29d253e3015f517c02b145164ae7ca1156d86c71a28c19ecc3b80a428a98",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7tosyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:00:35.490Z"
-      }
+      ]
     },
     {
       "target": {
@@ -566,18 +533,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/settlement.pdf",
-            "sha256": "06f3009fab3e2aa564547ad69db02ae73eb479dc8354a86ad99a8e6a7a790829",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58432/05kessan_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:00:39.347Z"
-      }
+      ]
     },
     {
       "target": {
@@ -710,18 +666,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2026/initial.pdf",
-            "sha256": "639759a32434ed9f7578a710d504af73ef691f1c3723841b1a187da001fbcad4",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/66965/r8toshoyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:34:10.190Z"
-      }
+      ]
     },
     {
       "target": {
@@ -854,18 +799,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/settlement.pdf",
-            "sha256": "5ebf56ec8b2bd5f9126dd78e2c6655bdf2a840d48766e39544aff8f0f5906e4d",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/66534/06kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:34:29.881Z"
-      }
+      ]
     },
     {
       "target": {
@@ -925,18 +859,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-1.pdf",
-            "sha256": "ba1d8a12a9572a8dba656fac1c14af2cf8df9f0dfb785dae1f0a4f37fad4aca3",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:41.208Z"
-      }
+      ]
     },
     {
       "target": {
@@ -972,18 +895,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-2.pdf",
-            "sha256": "db7b12d89a766073a397575d4e08d2e8341610aed35d3ec990c0c8da6314599b",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:44.712Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1023,18 +935,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-3.pdf",
-            "sha256": "150ffaebb487f651d0e11c4082800722eb5b1962d63a69409e581fbf54533b16",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei3ver2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:48.000Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1070,18 +971,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-4.pdf",
-            "sha256": "1b2ea241790f60767560916a7f600003a614dd28dc5c5d08ecbd88203f864407",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:52.360Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1131,18 +1021,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-5.pdf",
-            "sha256": "88ca407d06ddc29c59677b849954c49c34bc7af272c7cd7ddd0746bb357762e6",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:55.878Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1206,18 +1085,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-6.pdf",
-            "sha256": "6039d5ee5eb5e7b6883ead68381d0c24cbc2d11dcc8542ff526092d6b543e08d",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:59.089Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1281,18 +1149,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-7.pdf",
-            "sha256": "4d1f23bfccf3781dc4beae81f933846c9de3f6f74aafe085306021b9305c1236",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:03.116Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1370,18 +1227,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-8.pdf",
-            "sha256": "b14a30b9cd2b37265fce8b9bbdccf9a25baad48963900d45fc6a0f3e5fa80263",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:06.512Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1417,18 +1263,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-9.pdf",
-            "sha256": "d6025ae46c4291ed3dd2e0abb8df1e2d162c6c0c498e27594eb6b535734fefd4",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/r5hosei9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:10.161Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1464,18 +1299,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-10.pdf",
-            "sha256": "a3f10ccc782adfa1e5050269e937c405084cc1c6a5e2a93784cb082200c60175",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/documents40224r5hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:13.417Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1553,18 +1377,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/supplementary-11.pdf",
-            "sha256": "9ee3930618293260cc34fc7c9b7df6c41c7f534a8db02a2abb397ff72d591d63",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/40224/5hosei11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:16.760Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1614,18 +1427,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-1.pdf",
-            "sha256": "ef4f4c34633befc3cb27867623e9244a9fffc78d1fc61dba17883c643e2cd35e",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:21.023Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1661,18 +1463,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-2.pdf",
-            "sha256": "986dd7b0272b25dc5ce4ef24198baef817416395731d5b4fc2d369d6c4486317",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei2_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:25.119Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1708,18 +1499,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-3.pdf",
-            "sha256": "d2b8ebe53fb96baa6354a3203b8f45c8dcd42050b146632b1482801e9a00a3a7",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:28.500Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1755,18 +1535,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-4.pdf",
-            "sha256": "9719e26da5b645ef58e71b5a44b67ae66cc9ae42dbb593519d0afa9a14b8df06",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6tosyo4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:31.814Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1844,18 +1613,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-5.pdf",
-            "sha256": "b80ff4d391f7619d215dae38eb76f694105f64acd06fb14d3489920fd68a1392",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:36.351Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1891,18 +1649,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-6.pdf",
-            "sha256": "82363df00d61de4206794cd1ba90df3027d27c239b2d66b85be7a0615d697c45",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6tosyo06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:40.378Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1980,18 +1727,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-7.pdf",
-            "sha256": "5122ca14faca38abfbab241839a51b0b4a2e52e820e196b60627d1ad921b26f6",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:44.031Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2027,18 +1763,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-8.pdf",
-            "sha256": "6e8ef61daf0d53c4bfa26d7229379bcd8a04ac25f85b922a2b28e9cc66307cdd",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei8-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:50.685Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2102,18 +1827,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/supplementary-9.pdf",
-            "sha256": "109b5723a215a2c01efeb6111756a26ea1a0b14d1adc592e1c5765a7acd9042c",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/49549/r6hosei09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:54.861Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2163,18 +1877,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-1.pdf",
-            "sha256": "6263e7cfe2d997abc6d3b5b7a7b5fa5b0e5ff1feafbf1a476996364960668134",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei1gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:58.460Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2210,18 +1913,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-2.pdf",
-            "sha256": "47a6e0043aec22b20676803f4fab876455b36a5e66b21766f5763e9f6c12cfcf",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:01.744Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2312,18 +2004,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-4.pdf",
-            "sha256": "e0c10a4d04b1df30f46f791694d542d557f246a9e7864f0bfa8fdbf2fb19b376",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei4gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:06.541Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2359,18 +2040,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-5.pdf",
-            "sha256": "e907180d52773f9839ff89a964afbb1ec86bf9fe25dbdfbbff2ae336d98328ce",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei5gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:09.446Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2448,18 +2118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-6.pdf",
-            "sha256": "866efe01ec896345b9cac88b9f9a3672763fc02d3a3733d60edd51f268b1db66",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei6gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:12.861Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2495,18 +2154,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-7.pdf",
-            "sha256": "3539a492b15b8c160e31cc066b8706b7fffb7c61f9b699f1ab316e6e762d8d33",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei7gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:17.036Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2546,18 +2194,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-8.pdf",
-            "sha256": "05d3387c006c80883fb581fc604c7659736093f963bf17620b8fceb84bb86b12",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei8go.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:20.428Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2635,18 +2272,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2025/supplementary-9.pdf",
-            "sha256": "772cc1cb90a91ef404805272bd81ecbdfb6d2b87397e26e38c405fbbb7fcf34f",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/58935/r7hosei9gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:23.996Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2682,18 +2308,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2026/supplementary-1.pdf",
-            "sha256": "8629224f76c04338c1abdc382241c41b9b45006c991bb225143d781b53354e83",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/66965/r8hosei1go.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:27.351Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2743,18 +2358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2026/supplementary-2.pdf",
-            "sha256": "9ddf7d782bc846e14ea367b74643162d1ac21f60fd2331b9eea8ce30ecdf9c0c",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/66965/r8hosei2go.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:30.676Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2787,18 +2391,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2024/evaluation-settlement.pdf",
-            "sha256": "cb755b14ae90321886e4a4a944c0d827f485b2a10e44bab4e988a7d3cf0c9d6b",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/66967/2025hyouka_v2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:14:41.463Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2818,18 +2411,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131237/2023/evaluation-settlement.pdf",
-            "sha256": "dcb6808dffcf54300d88c9404a3e9ed32863fb5d44dd62309f78457e3f4801b8",
-            "final_url": "https://www.city.edogawa.tokyo.jp/documents/59207/2024hyouka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:47:37.968Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

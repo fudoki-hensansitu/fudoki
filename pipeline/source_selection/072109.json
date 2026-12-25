@@ -13,17 +13,6 @@
       "title": "令和８年度二本松市一般会計予算ほか特別会計予算",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072109/2026/initial.pdf",
-            "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593",
-            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:26:34.226Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1773204097_doc_20_0.pdf",
@@ -381,17 +370,6 @@
       "title": "令和７年度二本松市一般会計予算ほか特別会計予算",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072109/2025/initial.pdf",
-            "sha256": "2cf54149c5174cb4f0567d9cc646222d8f27652eaf8114165288092dbf0d4309",
-            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:26:43.469Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1747974249_doc_20_0.pdf",
@@ -769,17 +747,6 @@
       "title": "令和７年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf",
       "inspected_at": "2026-12-24T04:25:51+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072109/2025/settlement.pdf",
-            "sha256": "0831348ec84b3cef1aad5b5ab6f3bdcd4566f808a7497922516e119874bee378",
-            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:26:56.673Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1789519410_doc_77_0.pdf",
@@ -1041,17 +1008,6 @@
       "title": "令和６年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072109/2024/settlement.pdf",
-            "sha256": "b03de149c101f32551b88af60707ee0c1dd0c7422a1810e7dabc3e8531c50b9a",
-            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:27:05.998Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1759449875_doc_77_0.pdf",
@@ -1313,17 +1269,6 @@
       "title": "令和５年度二本松市一般会計・特別会計（公営企業会計を除く）歳入歳出決算及び基金の運用状況審査意見書",
       "landing_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",
       "inspected_at": "2026-12-24T04:02:05+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072109/2023/settlement.pdf",
-            "sha256": "c77a6729bb11bc3e3ce074b833e4a6da8488da72954c2664a71efcb9856d2915",
-            "final_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:27:27.295Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.nihonmatsu.lg.jp/data/doc/1727404324_doc_77_0.pdf",

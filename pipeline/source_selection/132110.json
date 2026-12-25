@@ -128,28 +128,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2026/initial-3.pdf",
-            "sha256": "a9d16011641ac2699eb44bdac827910d76889c0dab536cddd6d77c5fd2b35b2b",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000010.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2026/initial-1.pdf",
-            "sha256": "7cb2b50084b4b67daf0a2abbf7669a1ba8245e4328abf9a0d1f02a08fc503b69",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000011.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2026/initial-2.pdf",
-            "sha256": "9405a02653baa464772616e826c85820e17b9132453ecab114cd92e92380bbdf",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/124053/124053/att_0000012.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:15:21.982Z"
-      }
+      ]
     },
     {
       "target": {
@@ -274,33 +253,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2024/settlement-4.pdf",
-            "sha256": "768bfc2397e03ee3ef5c23a9478b7debc8430278ca205d5974f0906859726aa8",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000023.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/settlement-2.pdf",
-            "sha256": "219ef28da69821d70bcebfa98bb870578e7fc14d284a4491409ae44074c4620b",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000030.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/settlement-1.pdf",
-            "sha256": "0fee7bd060154efb0e106c23f8ed2c5f165a45ba2581020693bf10ebcc3896cd",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000031.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/settlement-3.pdf",
-            "sha256": "6b3306029be9729a2dd027c0f26bae369e46203d15e91f3d7b68e8310a356046",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/123847/123847/att_0000032.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:15:38.425Z"
-      }
+      ]
     },
     {
       "target": {
@@ -425,33 +378,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2023/settlement-3.pdf",
-            "sha256": "900aa6fd20a8aa722c0b0f0542dfa7d23610fd2c9fca9c98c326be49306793c2",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000012.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/settlement-4.pdf",
-            "sha256": "ccfa961e73ce7488cbb7b6efe034ff746cdb8fe75bb70b048b6d7b2f782df938",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000008.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/settlement-2.pdf",
-            "sha256": "798972176c8bb5fff837dc2238ea42d9ec0520ee48daae68104178f1d859b720",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000009.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/settlement-1.pdf",
-            "sha256": "2d30335dbfac7c324c71d12a8eb1f42fdec8b077301831a63e534ef5947c681b",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108494/108494/att_0000010.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:15:56.587Z"
-      }
+      ]
     },
     {
       "target": {
@@ -596,33 +523,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2023/initial-4.pdf",
-            "sha256": "b7dd484aeadc32b447bda330a2263284a6ecb4547375bdc5461f6773c20297af",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000012.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/initial-3.pdf",
-            "sha256": "9540031f8d95d5c35ba50d60267a09ea5982994626163354d4482cb06817da09",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000013.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/initial-1.pdf",
-            "sha256": "2aebded720ee81fd93fe421da93cfb7f2235b30dd7bf1fda5be4e9817d31296b",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000014.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2023/initial-2.pdf",
-            "sha256": "5bdae57e859a2e0d5ca354deb16577c408541da66ace2fc38aa51cf9f1864c4b",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/101629/101629/att_0000015.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:16:18.061Z"
-      }
+      ]
     },
     {
       "target": {
@@ -767,33 +668,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2024/initial-1.pdf",
-            "sha256": "0476d545ad22d68c16d32f8e1a82e009dc4cbd5cca9cf8c3282726cf9811f582",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000009.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/initial-4.pdf",
-            "sha256": "cee217f549fa7caf8c9b680964413b258fd6cbdf90cbeda361c60ff8d1d842a0",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000007.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/initial-2.pdf",
-            "sha256": "97131f4510c5dabc104accfdc84edfc33ede9990d6b02382ef3af39b4c379f45",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000008.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2024/initial-3.pdf",
-            "sha256": "a143b4d25d447e2df59382f46a510a706c41029a81e9a265f38c02c4856c69e6",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/108990/108990/att_0000010.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:16:40.652Z"
-      }
+      ]
     },
     {
       "target": {
@@ -938,33 +813,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2025/initial-4.pdf",
-            "sha256": "e4a6510aa42a618982a5f2290f0edbf3b968ec999250d3f94e395fddf837e6d0",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000007.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/initial-3.pdf",
-            "sha256": "890f22b141e6157fbf106b2953965bd56e21e0daffc519e3b80a4e29a1b57f95",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000008.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/initial-1.pdf",
-            "sha256": "184668d17704bf5725b97ee91e8e458390d112e0b7fab485dbacca249a5c7702",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000009.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/initial-2.pdf",
-            "sha256": "75a7ebebc9a22f82b118905be972385054933697c16728b85eedb1cb34ffd60e",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/115694/115694/att_0000010.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:17:04.310Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1089,33 +938,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2025/settlement-3.pdf",
-            "sha256": "5545cb8c0ede37a668cf935fd1780cf06df3286b0cdf5d075223032bac19cd13",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000026.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/settlement-1.pdf",
-            "sha256": "0b7548547993cd12dd44547ae37662e6d213236d980920068ed4df9aa50fce68",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000033.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/settlement-2.pdf",
-            "sha256": "16197d5787cf56212c049b0637d09a15f59c3a828914c03ff827e564b772eaac",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000034.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132110/2025/settlement-4.pdf",
-            "sha256": "efcbfac1e1bc735dda24b99ef8a57a4be3a89873a4ab2aee0260ac8fd1329d68",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/130681/130681/att_0000035.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T04:17:43.338Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1380,18 +1203,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2025/evaluation-settlement.pdf",
-            "sha256": "ca9776bfa687e0106e05f09eaee088b9b186df4adcbdfa35f321b08609d3dd6e",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000053.pdf"
-          }
-        ],
-        "archived_at": "2026-11-10T07:01:49.316Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1411,18 +1223,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2024/evaluation-settlement.pdf",
-            "sha256": "38dd4b88d6ad0f6a3280bd56e45af800c71cb0ac2083234aed88ceae68510188",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000049.pdf"
-          }
-        ],
-        "archived_at": "2026-11-10T07:02:01.022Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1442,18 +1243,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132110/2023/evaluation-settlement.pdf",
-            "sha256": "62409d0e9347967468275ee7201f0731bf361b1480c34860fa70152f354ff1ee",
-            "final_url": "https://www.city.kodaira.tokyo.jp/kurashi/files/71864/071864/att_0000050.pdf"
-          }
-        ],
-        "archived_at": "2026-11-10T07:02:12.509Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

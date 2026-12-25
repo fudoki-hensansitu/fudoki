@@ -164,33 +164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/initial-3.pdf",
-            "sha256": "39efc10fc8763d3d753ceacdcf74d86f5c12dc50d8824ec461a37ada5ffb5bf9",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448146.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2026/initial-2.pdf",
-            "sha256": "1e09fca40b505b4a231531e9148c494de962d8b74a2d5a8bacf6f787eafc2c9d",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448147.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2026/initial-1.pdf",
-            "sha256": "06d35c047a0717f17d0aa71888af148cb6647d9547005b081bb9c8a3819e875a",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448149.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2026/initial-4.pdf",
-            "sha256": "979dab6f189c0e11dcc5adf3fa6b97d8d51598ff29d36947699f5f8131eabfa1",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448145.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:48:36.280Z"
-      }
+      ]
     },
     {
       "target": {
@@ -323,18 +297,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/settlement.pdf",
-            "sha256": "ca3f8658f6dbe295978db484227ec1c7adbdc15eeb136f109fa406798511c1eb",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000465173.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:27:59.679Z"
-      }
+      ]
     },
     {
       "target": {
@@ -467,18 +430,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/settlement.pdf",
-            "sha256": "196c90b2156425b85d48e2b43cb628a8931b13186a43ebca5e69eccd8eebf17b",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000434896.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:48:57.981Z"
-      }
+      ]
     },
     {
       "target": {
@@ -584,18 +536,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/supplementary-1.pdf",
-            "sha256": "7d41e3852cf9fcf7beab1aba7f7044f14fcf09f156398607e58370abce2d5ece",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000451070.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:38.443Z"
-      }
+      ]
     },
     {
       "target": {
@@ -645,18 +586,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/supplementary-2.pdf",
-            "sha256": "53bc096880b6e484cbfea6bb17b4219fe7c91edc226248b9546fa8fca47aa77c",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000457207.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:41.025Z"
-      }
+      ]
     },
     {
       "target": {
@@ -706,18 +636,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/supplementary-3.pdf",
-            "sha256": "68771fd03dea2b75319435cd8852a1fa55926b6e7b3593e9ba4668dd23f75903",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000457208.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:44.896Z"
-      }
+      ]
     },
     {
       "target": {
@@ -767,18 +686,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/supplementary-4.pdf",
-            "sha256": "2a94fb1dcbb4e20a2306dff39b94ef599ae4178f419dd549b54da7cdb02d2c71",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000465275.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:48.814Z"
-      }
+      ]
     },
     {
       "target": {
@@ -884,18 +792,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2026/supplementary-5.pdf",
-            "sha256": "8e3494761ca328b09eafb626188e3eced9f72bb5b165d32c62f29283d0fa8251",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000465276.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:52.989Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1058,33 +955,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/initial-3.pdf",
-            "sha256": "4ceed3555d43fbc90435bffd3610abae9ee74aa85cea61f93aecbc42f398b2e5",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418406.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2025/initial-1.pdf",
-            "sha256": "064a79b56c873644994afb6f8ba94db2692496d0f5ea313077b154abb4b2adc5",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418407.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2025/initial-2.pdf",
-            "sha256": "18dde025204a2b806ab464ff9f179b568a2b599d9f21fa22d521def1975a9342",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418409.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2025/initial-4.pdf",
-            "sha256": "939953717f2f6d726728fed8d2612931d613dc52a8831388a11170c90a5fbd6b",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418405.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:48:43.945Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1247,33 +1118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/initial-1.pdf",
-            "sha256": "331ae31185ee378d6692d5b456a6c800a7a1079fa1daf7234a0456402ff3d56c",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000359800.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2024/initial-3.pdf",
-            "sha256": "ac765e8a46855c97f100e0eb39921ec9cd3cbdda85a2c7bdd161c447ac08be05",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000359801.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2024/initial-2.pdf",
-            "sha256": "3b9f4f28a4dd399b6ce8da6febaada8d547b531847e9fd93bef71a8d38db69b8",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000359803.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2024/initial-4.pdf",
-            "sha256": "015ecce375f5b4fbc8ed947bc65e8db494c8dc9aa5147a0a78684032cbc43b4e",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000359799.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:48:49.984Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1436,33 +1281,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/initial-1.pdf",
-            "sha256": "64bb977b1222589c491722c7b009728cfa2a1fb29d9d73b8d1075db3d9f62180",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000390733.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2023/initial-2.pdf",
-            "sha256": "b76c57982ee107c2baed0b19d6b33cbbbdf708e44d8b43410fddc9fc11fbc014",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000390735.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2023/initial-3.pdf",
-            "sha256": "bb7e15984da4ae2cc48665d87a53c20d1aef515880c92557cd67e3ab840de91d",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000390737.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131041/2023/initial-4.pdf",
-            "sha256": "bde6fbdd9e61f91c95889fe4107c21aac72ae873cf8b0c4a11cc1362be0deaca",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000390732.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:48:55.480Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1595,18 +1414,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/settlement.pdf",
-            "sha256": "7954a1ebb57d6038aa8092e03a2ff5bf991adde053e6f6936a03e4393e8cf254",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000404417.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:14:19.105Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1684,18 +1492,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-1.pdf",
-            "sha256": "c977ca936f8e275969b1a1fc04f924ceafb5eeca6fab6ed68c246abea75bd213",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000362094.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:28.335Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1745,18 +1542,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-2.pdf",
-            "sha256": "bb76a7605af8b3cb88eb5bed176c6c0b9cb2df2cb8909bfb3301c7432a501bc9",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000367877.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:31.506Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1806,18 +1592,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-3.pdf",
-            "sha256": "ee21c8e96fe8a904bcfbee1f71b802c5978d3dd398436c3c6fd69d93d6cbe354",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000369029.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:36.443Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1867,18 +1642,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-4.pdf",
-            "sha256": "eaa1b7de24c61739b0dcfcecd1f509e508b18052427f317fa56c008be954b908",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000369031.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:41.427Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1928,18 +1692,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-5.pdf",
-            "sha256": "8aab36c10e44d4299150dbfe760d0c504d07c5ce69e77859f17900a34bc29be9",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000370640.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:44.726Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2073,18 +1826,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-6.pdf",
-            "sha256": "26e32091c7ce59c7774be2fa30ae9781a49887e47cdf7ae2b29a2917aee42fb8",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000376795.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:47.531Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2162,18 +1904,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-7.pdf",
-            "sha256": "04630543d3ee39d4d3f92fdd43ecb49efba3bcd2a60a3426747d5fe5ff84396c",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000382216.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:52.251Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2307,18 +2038,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-8.pdf",
-            "sha256": "aa4c0cfdeac06f9fff9cbb213ab33e531782865ea11e8b26402626e2ea5aca6f",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000383796.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:55.386Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2368,18 +2088,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-9.pdf",
-            "sha256": "d32f060af360aa72b3de82e3a9c3b668dd4129d0051b8a28dc49fdffeecc0c58",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000387474.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:21:59.500Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2429,18 +2138,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-10.pdf",
-            "sha256": "aa5843a0c42e06f0fded1c35881d23206bb0cb5a3b4657627bcd84426dc258d4",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000389848.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:02.908Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2574,18 +2272,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-11.pdf",
-            "sha256": "8674edcb468526689cf084514ec20163c25773d329b561705d7549c3171f7f98",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000389849.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:06.771Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2635,18 +2322,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/supplementary-12.pdf",
-            "sha256": "a3bdae92c4ed99c2ca88a4c7c68556cac84ee03c9aca1266015715ab9a742dea",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000392455.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:09.594Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2724,18 +2400,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-1.pdf",
-            "sha256": "156fb95bc08be7c4edee0a6bf10a80b313d8f6e40d055bd24db7145a33931fa8",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000390292.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:12.821Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2813,18 +2478,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-2.pdf",
-            "sha256": "13cd2dbe6d20394f8965d6738a75f6497b37b647581196a8208b03a4a1e50aee",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000392463.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:15.941Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2874,18 +2528,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-3.pdf",
-            "sha256": "10f7f2d11e03d69859b16724d3df484b195ce8d4009639bcb224fe69b4eb0e30",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000395659.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:19.370Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2935,18 +2578,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-4.pdf",
-            "sha256": "2cec52f64451abc9f54f7dae221c47d0827609408e5d9226470c679840649d92",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000398991.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:24.109Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2996,18 +2628,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-5.pdf",
-            "sha256": "fca91c1714b77f0cfe3d8e4111c888e11773abe30c6402d1be8f2361f3e1a487",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000398992.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:29.852Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3057,18 +2678,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-6.pdf",
-            "sha256": "81b3ee235ff7d5f50bfc83e0dc3a579aed15661d53d07751cee49a1668c40a58",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000405771.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:34.910Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3118,18 +2728,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-7.pdf",
-            "sha256": "5e42063b4029ad16a207b4ba807a140f6d26a151799a2d14e48def15ef383702",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000408784.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:38.467Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3263,18 +2862,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-8.pdf",
-            "sha256": "f5a801f2d8717a9787c3f50edf394b1077f1610903639e6c008fc73592377b84",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000408783.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:42.628Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3351,18 +2939,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-10.pdf",
-            "sha256": "8917bb6fd6c3fd707d4d84717394aa79a9c1d1c6633828e59014885f4972d114",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000411212.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:48.529Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3496,18 +3073,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-11.pdf",
-            "sha256": "b016f192bd0592b071d7a15bed2777bbb3ba5fed0ee7d2af741261cfd4cef7b0",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000412752.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:52.718Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3557,18 +3123,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-12.pdf",
-            "sha256": "eeda4eee47ae8daeb7a51128365f10e34c7a057eb794f3b3310f38b241170c38",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000414205.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:22:56.254Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3618,18 +3173,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-13.pdf",
-            "sha256": "133842c4da2fe4385ef6c2a35891f516a4fa8c79b6024742cf4c8006a0475da0",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418410.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:00.276Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3763,18 +3307,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-14.pdf",
-            "sha256": "8bbfcdec95b81fcb7ba61d417235694bdd8a8077c84651afe7a09bb5218b5daf",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000418411.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:06.910Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3824,18 +3357,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/supplementary-15.pdf",
-            "sha256": "841a04aeadfd735a1bf6ad0efa60792add1de836d6a23250a28294cee32dbc0d",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000420885.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:09.729Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3913,18 +3435,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-1.pdf",
-            "sha256": "ff9df9863a03edcf316e294381ee20e3d9e8ba0b919485c232bede0ce2405ea5",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000420894.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:12.900Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3974,18 +3485,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-2.pdf",
-            "sha256": "7f0843b9718f7435c4818a46dcecd1ecb99832f6d90859c8a5690026500f5658",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000427041.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:16.517Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4035,18 +3535,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-3.pdf",
-            "sha256": "1ca80c1f7dd72d6349456f62d313b662b6185878847bea329e302e735be8c9fb",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000427042.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:20.034Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4096,18 +3585,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-4.pdf",
-            "sha256": "7ff54f06f4610d83e4a196a3f524eae3351a059b61befc3dc15985738ad47b65",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000435396.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:23.333Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4213,18 +3691,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-5.pdf",
-            "sha256": "389558fac59cfaa234eacefb605cc151025ab2b0af4bcddc61ad6daa7fa797d0",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000435397.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:27.040Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4274,18 +3741,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-6.pdf",
-            "sha256": "c445d302904fa7b2b013697f43ac01ac86959f5dc9331454605aacd889a3d0c3",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000437690.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:29.691Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4335,18 +3791,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-7.pdf",
-            "sha256": "0d7510180e2b1512c1d6f0c0af81a70c2cbbf20b06d09835e1e00fe613b67471",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000440298.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:33.335Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4396,18 +3841,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-8.pdf",
-            "sha256": "64a94bff96a7dfc66db42d88d79012ff6f14a728a7337a6b266c469a02747624",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000440299.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:37.261Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4541,18 +3975,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-9.pdf",
-            "sha256": "e1006c45aadf0334059f01c02c7bbadd5d457dbddd4b97d455891b83f54233e1",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000441727.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:40.945Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4602,18 +4025,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-10.pdf",
-            "sha256": "0ffe996838375777919d83d28ff19cc16f27b6ef0f2150585bf90d70e10643d0",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000444467.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:45.495Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4663,18 +4075,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-11.pdf",
-            "sha256": "8c2f727e4e9d149666d973b2fb520408aa65b8076c856f25fc4fd6e9bb0b8b2a",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000446840.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:48.516Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4724,18 +4125,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-12.pdf",
-            "sha256": "6a51430da4a1294f5e26909ef100cf5032c7830c6c5742dc0bb20dd80f3ea0d3",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448151.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:52.314Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4869,18 +4259,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-13.pdf",
-            "sha256": "0143e45216b686b7632a4c21b6241e37050298b95d24518e7fc365462555a2ee",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000448152.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:23:59.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4930,18 +4309,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/supplementary-14.pdf",
-            "sha256": "11e95195d5c5765a20edead32a5959c6dd218d6fe2ed39b309edb638e6547508",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000451043.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:02.330Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -4964,18 +4332,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2025/evaluation-settlement.pdf",
-            "sha256": "90f4fef58be1127423de1bbd8715e61a883977f4c88b0345bd9dbc07a0e0bf56",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000464174.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:00:39.330Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4995,18 +4352,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2024/evaluation-settlement.pdf",
-            "sha256": "ea1f54e1431c617ef8f995aa5b645deecf8966f3309b3f378188991fb99d86f1",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000433696.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:08:45.934Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5026,18 +4372,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131041/2023/evaluation-settlement.pdf",
-            "sha256": "d5ae1b29f29a98408284febe1467ec90c8bddd5e00d3e8521859d4aa77747630",
-            "final_url": "https://www.city.shinjuku.lg.jp/content/000375605.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:32:20.210Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

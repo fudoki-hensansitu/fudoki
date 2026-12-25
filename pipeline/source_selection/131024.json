@@ -152,43 +152,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-2.pdf",
-            "sha256": "9fdee11bea11b5801a2c357099f5592641ff312c789d352508e7decc1f0c84c6",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-3.pdf",
-            "sha256": "b4e0c1d8e187c8ad6b988f916e19565e64173b9dc2dc522ff5da165d31d5993a",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-5.pdf",
-            "sha256": "d92b301b57ba8c0496a3136f5795fb3807d95879056697ce37d6a066f477782d",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-1.pdf",
-            "sha256": "99d32ba7f18a8669af14f08dd7090ea48ad64b2032163b0c0e141dc81e8b6e11",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-4.pdf",
-            "sha256": "c53a2356406a65ec227a1adb0ba6fbd0c917e4ed7a6e2ae4c78756e5fab21e93",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2025/initial-6.pdf",
-            "sha256": "95899a316c3b52e4195c923a4bd79416ec4b6c080297b09562b820ee8fc667a2",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17087/r7_yosansho_2.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T10:33:03.042Z"
-      }
+      ]
     },
     {
       "target": {
@@ -339,43 +303,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-1.pdf",
-            "sha256": "1206591c8d18b44e9974e33cae704faacfa4567117cdb8c56fd63ea41f6f325a",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-5.pdf",
-            "sha256": "e9637a73952a691c9b91c79f15038558ee252ea0c89b9ff9f1db91efab9f5a23",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-2.pdf",
-            "sha256": "59d651d645e077dd7ec681603462ae21d2b85ada9b8abf66d9444d206375c824",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-4.pdf",
-            "sha256": "b627b605b2d0e960d6b41cf5fc889ec82fb04f9e34cecd1d45832a8f9acfe28a",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-3.pdf",
-            "sha256": "a8048f4a253c83ea7c07963ce6205d268ccd8e789de57950b46b1004ff3e8581",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2026/initial-6.pdf",
-            "sha256": "cd6a87145f6d5d98eed622c519b21a5e6c915b46a3210b7c8c816de899ec1b94",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18093/r8_yosansyo_2.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T10:33:09.308Z"
-      }
+      ]
     },
     {
       "target": {
@@ -476,18 +404,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/settlement.pdf",
-            "sha256": "3ee6181ceb5bbed03d05e1fd7bcabe2f97d12d25a944a413db14f58b4b33c7ec",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18763/r7_kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:23:35.590Z"
-      }
+      ]
     },
     {
       "target": {
@@ -519,18 +436,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2026/supplementary-1.pdf",
-            "sha256": "1ea1725dfe39b12078738c982c3bffa40def372ab1aebe78987305a6e9f0fdb6",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18350/r8_6yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:14.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -572,18 +478,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2026/supplementary-2.pdf",
-            "sha256": "171b80361be5bb5a65c7b1486c811e8be437afca0632f070ad26fc4582d4b5db",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18837/r8_9yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:17.792Z"
-      }
+      ]
     },
     {
       "target": {
@@ -684,18 +579,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/settlement.pdf",
-            "sha256": "4417470dc5e1fa3324a63fd1540330ba26f83f636814968bc7d6723398e7e334",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17562/r6_kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:48:57.340Z"
-      }
+      ]
     },
     {
       "target": {
@@ -846,43 +730,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-5.pdf",
-            "sha256": "ddeb6e57b21bda88b4d3596265987f4503c25439d114202cf0e18b07309e7c6a",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-4.pdf",
-            "sha256": "b56af21c39faf3c556d3877a873e33e7d080d8bbaebaed5cc08c17581ff6f821",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-2.pdf",
-            "sha256": "4ede94e7015264dc4dfe5728cdb41bc558e99bf1403789a36e7766ecd515234f",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-3.pdf",
-            "sha256": "899332e557a2596cd2386103f02f5c5d7802f12accbaa24213589a2ab2ec3f1b",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-1.pdf",
-            "sha256": "2cacccff61b3dd50090f3f4a107c8efb2bfc661e2b08f23fe076e566163ed230",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2024/initial-6.pdf",
-            "sha256": "a468c2cef9d41df40ce4603047ec9377cba56f9c56c4511b52f2afb7782296e3",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15502/r6_yosansho_2.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T10:32:56.676Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1033,43 +881,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-4.pdf",
-            "sha256": "8b84a1d3abfd3ed1b8a16d8e1c5c9b03fb78805af2c1a9faea110fea5716dc02",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-1.pdf",
-            "sha256": "176ec188dd8535b68da8d2b48bbafd7c4f6ed9fa3d7eed4c5024d3d959e491d2",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-3.pdf",
-            "sha256": "80adab60cf07b7838d0d1a7e5778b50dfe004862fefea06e4e832e293e6575e1",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-5.pdf",
-            "sha256": "a8d32b2424086a04b3303f49b0b221461864f3f94ec5e22bc03d67a2bdb42325",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-2.pdf",
-            "sha256": "488a2ee959da85678d208c65148e179433c5acc7bc8ebda672cccdda2add185b",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131024/2023/initial-6.pdf",
-            "sha256": "98ae1692f79020c8b72411f0fdd5597064b973c450a131625a438a54b250bc98",
-            "final_url": "https://www.city.chuo.lg.jp/documents/13824/r5yosannsyo_2.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T10:32:50.831Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1170,18 +982,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/settlement.pdf",
-            "sha256": "87da45d24a2b0e91ef2cde3b12706e9d8fec91d3c71da099f889d3f8a003ae3c",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16257/r5_kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:25:17.620Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1213,18 +1014,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-1.pdf",
-            "sha256": "bc18bc49a5b110bc4ab879cfb612349d3d494669f8250b154451637c07d3b1bb",
-            "final_url": "https://www.city.chuo.lg.jp/documents/14135/r5-4yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:34:54.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1256,18 +1046,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-2.pdf",
-            "sha256": "c74a0124ae45cf940764451d6fdbfd471be1a64654da00d339eb7d0243c5c307",
-            "final_url": "https://www.city.chuo.lg.jp/documents/14269/r5-5_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:34:57.821Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1299,18 +1078,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-3.pdf",
-            "sha256": "c22c0e1dce9179fd503caf07dbc2620700e5b6fd6349efffd014b59de6d44062",
-            "final_url": "https://www.city.chuo.lg.jp/documents/14416/r5-6_hosei_yosnsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:01.144Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1352,18 +1120,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-4.pdf",
-            "sha256": "2619cb175c05886aac20f124c8bfa075c939da86397f54fc69918cba972ff279",
-            "final_url": "https://www.city.chuo.lg.jp/documents/14750/r5-9_hosei_yosnsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:08.130Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1395,18 +1152,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-5.pdf",
-            "sha256": "e0f0fd17f48a1c0e91a3da3301860832a5b3d7a5d4e895325d09767916243a81",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15113/r5-11_hosei_yosnsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:11.525Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1438,18 +1184,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-6.pdf",
-            "sha256": "1329719ecaf2229fc66611a38eb2d1921ccb19af7d9c8a4f1cc017388e467a9f",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15175/r5_12hosei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:14.365Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1481,18 +1216,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-7.pdf",
-            "sha256": "57dba637e4bc818afe44d7f2de28510914a4fcb0dd8c0a7798c784916e183980",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15175/r5_12tsuikahosei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:17.432Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1554,18 +1278,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/supplementary-8.pdf",
-            "sha256": "514d391f94c9247f46fc5600862edb78ecde7b93923cf18dfcc7a51ae90462f3",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15491/r5_2hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:20.896Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1597,18 +1310,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-1.pdf",
-            "sha256": "4f1eeae0c39ed2ee528edd91871ce9e3dedadf80c8542587b3b5cb955e2c8f8c",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15856/r6_5_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:23.849Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1640,18 +1342,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-2.pdf",
-            "sha256": "10b99f3fbc9c60375b9aca5b2c284887a347a6efafd439daef65371efceb33bb",
-            "final_url": "https://www.city.chuo.lg.jp/documents/15977/r6_6_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:27.571Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1693,18 +1384,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-3.pdf",
-            "sha256": "6650a77f7f15ba548834c3dc3a1a4073548b0e6bcc5bd628edc5f49bf0b46834",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16318/r6_9_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:30.687Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1736,18 +1416,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-4.pdf",
-            "sha256": "7dc110cb5b85c8be723cd9e2f766d4f3644a4ce58f16420815aa6969ee942e3c",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16734/r6_11_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:34.014Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1779,18 +1448,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-5.pdf",
-            "sha256": "7d75d9b39011828cd05b6b0e3c798ffcf16c76c831ded720f538dfe548aa8324",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16785/r6_12_hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:37.443Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1842,18 +1500,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/supplementary-6.pdf",
-            "sha256": "8edba72ecbf12b78aad084ae29d6dc54c9b9545f1950005b33827a8960dec3e0",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16986/r6_2hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:43.089Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1885,18 +1532,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/supplementary-1.pdf",
-            "sha256": "bafdb2f711e122cd47ed3a357f7f08dd3e549c8a238fbb32a4e4aa18847f726b",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17365/r7_6_hosei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:47.421Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1938,18 +1574,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/supplementary-2.pdf",
-            "sha256": "bd137a614141aaf70150c46837025914edfe65ed2992e7fe9295ce6217786964",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17583/r7_9yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:52.887Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1981,18 +1606,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/supplementary-3.pdf",
-            "sha256": "59cc00204d206a5a03a328cb2e09d1d863bfe9aa7c36f10df13f261a3a259ca6",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17833/r7_11yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:56.332Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2024,18 +1638,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/supplementary-4.pdf",
-            "sha256": "c564aa04b7115d7790c994b4f0124a64d3ca3a313822435baaed01d7ecb2ddde",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17913/r7_12yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:59.278Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2087,18 +1690,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/supplementary-5.pdf",
-            "sha256": "1fe36d9cfda4f0ad9b8ba4961a208f1691c5ed51953c25992a2cbeea75f3cc02",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18068/r7_2hosei_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:04.450Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2121,18 +1713,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2025/evaluation-settlement.pdf",
-            "sha256": "916a44cf8b5fcf7aeb94b1944cd376fdcaad0f0cffedc96ad2a01e02c8e2ae25",
-            "final_url": "https://www.city.chuo.lg.jp/documents/18808/r8gyouseihyouka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T09:59:33.875Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2152,18 +1733,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2024/evaluation-settlement.pdf",
-            "sha256": "671eb6e9c10ff16f62ce7ccfa4a488631e8e2cc6b440608e1c526314f0c372c3",
-            "final_url": "https://www.city.chuo.lg.jp/documents/17649/99_zentaiban.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:08:03.726Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2183,18 +1753,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131024/2023/evaluation-settlement.pdf",
-            "sha256": "7a2519d559f184dc784065614d5c660f7ea5bc5da35de4faa6cc6c95b2bdc9ab",
-            "final_url": "https://www.city.chuo.lg.jp/documents/16489/r6gyouaseihyoukaall.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:32:15.546Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

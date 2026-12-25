@@ -214,48 +214,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-4.pdf",
-            "sha256": "71246f9922458d2b98beec96da7494a93933a3956f36ceac5dd2d8218a5500fa",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/R8_01ippan_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-6.pdf",
-            "sha256": "81a9a0aaddf4f4db18026ba0b3cd8f89649d6a95d553a098c41cf68710524572",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/R8_02kokuho_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-3.pdf",
-            "sha256": "401f29233247e00813365deb6b8929828a21bdbdf34656ff7092dd97810319ad",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/R8_03kouki_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-2.pdf",
-            "sha256": "34ec51b2275ba09e3393d21878876a26bf6b97c5119673c75905655d149467d1",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/R8_04kaigo_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-5.pdf",
-            "sha256": "811be6c8f592674216ce7a54c33148609aab9134d725ac5c69bfdeb5e6fb87e5",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/R8_05nishi_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-1.pdf",
-            "sha256": "08e9db9e8372d42528fd03e056455435b3b2acd61d0b156569bc2f9e4138dba8",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20511/yosan_No.17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/initial-7.pdf",
-            "sha256": "f33fa66a40d9f4567946313bc687826bf366c26d55e82f1a4f9fdbaaa06ff18b",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20511/yosan_No.18.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:00:56.962Z"
-      }
+      ]
     },
     {
       "target": {
@@ -428,33 +387,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/settlement-2.pdf",
-            "sha256": "0d1fd189cc9571587f98dd9ca12397e6e5459d0579803f827062a45336c0e1dd",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R7_kessansyo1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/settlement-1.pdf",
-            "sha256": "071f0f31f92dc44303b93ab55920d00e5d8c83c12b5ce04ab81217594ee9b96e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R7_kessansyo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/settlement-4.pdf",
-            "sha256": "c2779e5b76d5d4fe4464b7b1b083a6d5bbbb20313b12cc0250bb63c8deac8c4f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000021/21188/R7_kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/settlement-3.pdf",
-            "sha256": "5d5b318f89e185b1970d1fb1e8dd47e406dcefe070eb15cb21ccf2c323845fe3",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000021/21112/R7_gesuikessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:01:26.304Z"
-      }
+      ]
     },
     {
       "target": {
@@ -576,43 +509,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-3.pdf",
-            "sha256": "8627b4b33baebf067ba24de306efeb87814ebd1da25e23facf07670021ccda13",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08hosei01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-1.pdf",
-            "sha256": "150e77c4375a170c6f5dae39bf218a2a9e1479249273052af69c0ee775bb1cf0",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08kokuho01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-6.pdf",
-            "sha256": "d923da9358ebbfd6f225a89912d1213f8ba969693a2bbb282ab64713371c4fe7",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08kouki01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-2.pdf",
-            "sha256": "1df1ebfdb3393c7c04eaf4ee6dd3d814589b7390ee862b0188d158d3f67974e2",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08kaigo01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-4.pdf",
-            "sha256": "9cc2da2209ee6a0581157cf9989dc33aafc387c68385c9eec0d6328c8032254c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08nisiguti01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-1-5.pdf",
-            "sha256": "ad8c8e25500c6ae7f3ea36a05a7c7cf3b46e259870850608984e80078668d4ad",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20511/08gesui01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:03:08.515Z"
-      }
+      ]
     },
     {
       "target": {
@@ -644,18 +541,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-2.pdf",
-            "sha256": "eb6e04e3e2744c102518426ed1af44e3635e7707929b06f32d4e01f72d5a90fe",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08hosei02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:03:11.440Z"
-      }
+      ]
     },
     {
       "target": {
@@ -687,18 +573,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2026/supplementary-3.pdf",
-            "sha256": "94f113c7e678d7e441bf3f73907e425da8ca1fbc20bf0fc621e4a008c3fbc476",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20481/08hosei03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:03:14.462Z"
-      }
+      ]
     },
     {
       "target": {
@@ -871,33 +746,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/settlement-2.pdf",
-            "sha256": "62e02d51baff7156bcbaf9dfebf9509aea736f3d6b11f63ed275b9c05ed25f44",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R6kessan-01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/settlement-3.pdf",
-            "sha256": "9a0e63093ebc6e8c7a079c05b7410c9b6bbc3bcb25787a56405d405a7a48ffa8",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R6kessan-02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/settlement-1.pdf",
-            "sha256": "282b80a9f94861437f95f2fa1ce1a02933fa0a8842c8d60bf557ac6c00fd4022",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20070/R6_kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/settlement-4.pdf",
-            "sha256": "ce3ebc43492e5083744c5193f80e9fae9123dfa360669f59989afd0ac57ed107",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20047/R6_gesuikessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:11:16.796Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1110,48 +959,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-3.pdf",
-            "sha256": "3d6f8b89eee95dd22ba6acd5d6129b5d473378995030b8933e77f56eeb650aa8",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/R7yosan_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-6.pdf",
-            "sha256": "b2a5fac1fcecba9ebdd14d42b3e676232adbd02e64fda38b9ceda31900c42280",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19431/R7yosansyo_Kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-2.pdf",
-            "sha256": "37baacba4b444620402609068ba8cf0e766670bbe9fd76ab510fba16dd4bba0b",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19432/R7yosansyo_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-1.pdf",
-            "sha256": "34a3479086ab66a50053060cb4c215b357af562ca7cfd18cc6987a479072194b",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19433/R7yosansyo_Kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-5.pdf",
-            "sha256": "8978776cab43cae649facee953761647daa6fd25d20bd4441fddd20bcad97cb2",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19434/R7yosansyo_nishi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-7.pdf",
-            "sha256": "fb47eb3fd11c8f9d3b281982091842a36dc43caa3ec618c03461618f24ae37f7",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19427/R7suidouyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/initial-4.pdf",
-            "sha256": "3f5d26f9f368bf96e2f0facdd98d5ea903c8afd6645743ac80e3b5087ee3b7ba",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19427/R7gesuiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:16:00.253Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1364,48 +1172,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-2.pdf",
-            "sha256": "52ca3edf8f86af054eb9d6c3e86a0c8daa3e417a498d15e7369ecfbe7d441b5f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/R6ippan-yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-5.pdf",
-            "sha256": "84a2fd39d93a05d79683b992b3939442a2160b9dbf965c144c1570511aa054d2",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/R6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-7.pdf",
-            "sha256": "dedf2d05a0b30c0c456e540b06984b2a2d096b0b8da328f5ee9eb54fb9e1d26a",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18445/R6kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-4.pdf",
-            "sha256": "74700275579d1cbf070552fccb98dfebf0c27445017ece92f92207e1bf8436de",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18446/R6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-3.pdf",
-            "sha256": "618066eb3d26f7494460adf71b8a14d540b7571b70019878f3bf7957bff51afb",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18447/R6nishiguchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-1.pdf",
-            "sha256": "29ef138d48070c9bb0ab70238081f58ddae4b0cce5875c51c7e2e1da362d76bf",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18442/R6_suidoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/initial-6.pdf",
-            "sha256": "cc0184f1bc40beb6b4de371b7787b54540662d484d4751a2348991345d9ba2d3",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18442/R6_gesuiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:16:19.555Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1562,48 +1329,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-4.pdf",
-            "sha256": "8ab7daeac5735f06305e4a3208ca941ede02a484987ee990b699d768a823cee4",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/R5ippan-yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-1.pdf",
-            "sha256": "1167b6b182f6794d15922169ec0461a1c3b3ca5d6c500759b1fe5a9171a3640a",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17229/R5kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-6.pdf",
-            "sha256": "ac5e9d64e49ac2d844f2bc9a5681561763985947ea0b2686a77c19a5de9976db",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17230/R5kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-5.pdf",
-            "sha256": "8ddf9b90391dea33bc663bdb01e4e4b9e589320f33ddfc5be6fae991a45d3008",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17231/R5kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-3.pdf",
-            "sha256": "44520768b98ae3c37586873cfae1f66efe4b33555eea1bbd0fd6152a66b6a82c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17232/R5nishiguchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-7.pdf",
-            "sha256": "fbea6c13258145ba169de76d78beee2b11216a29fa7113b202bec9f37820def4",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17359/R5_suidoyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/initial-2.pdf",
-            "sha256": "23c4f659d0555dea161f5661b5ed470dbc90c7c2ee520c0af7e758c5b65c7dbc",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17359/R5_gesuiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:16:38.776Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1776,33 +1502,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/settlement-1.pdf",
-            "sha256": "0068344cd543ee3bd5e3c6662718ca63fc5aaed5581706c8982987d47f22022f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R5kessan-01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/settlement-4.pdf",
-            "sha256": "882641cb795b966af9a97149314e5ae0a7c15ec1e144fb6cdc140d57de274c1f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000001/1321/R5kessan-023.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/settlement-3.pdf",
-            "sha256": "4f7d6574446b65d736fdf9981a1378269682e2b9f6600437c1b3daa4f497e3db",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19038/R5_kessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/settlement-2.pdf",
-            "sha256": "30ea3164bcd7632e4b7f7de154b35534e71def152a200dd70327353ebe32b955",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19075/R5_gesuikessannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:17:17.632Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1906,38 +1606,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-1-2.pdf",
-            "sha256": "749f68d6ed94623ff5e2b256996bd873083f8e734531b4b4599f4296e95ace97",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei1_.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-1-5.pdf",
-            "sha256": "c272508519b61be6df5a1a4e2517057c699ec55d4c8f9e0672e1f5938956fc13",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17229/05kokuho01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-1-3.pdf",
-            "sha256": "837c71e63a31f9e545d5496bd753ac605aabf630602064dbf4016e407f05d045",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17230/05kouki01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-1-4.pdf",
-            "sha256": "9adb6c0df362542412e7ea3fc14d3a9f4ed8baa261be197974539dddb1077b03",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17231/05kaigo01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-1-1.pdf",
-            "sha256": "34df38496b09a2633ce3f02e7904c00d349903d05acefda05748d957d26742ff",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17232/05nishiguchi01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:35:56.513Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2023,33 +1692,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-2-2.pdf",
-            "sha256": "308806282fb68efae86ecf5a157e92d7b1230c38309dc1fcecdcd4b19a4a4acb",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei2_.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-2-4.pdf",
-            "sha256": "bbb256a2621d2e8c11fb1ca8b110caa9ada561054887b58ca0f84ed4814e40fe",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17230/05kouki02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-2-1.pdf",
-            "sha256": "1d1468688feb72ead3609c415e730532b06b4202cea48b27ae3cd9cc5e0b7c9e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17231/R5kaigo02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-2-3.pdf",
-            "sha256": "95206545e3ad10b17f48a4cb26fb019352bdc36263524d3eb20c0e94a01a930b",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17232/05nishiguchi02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:06.356Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2081,18 +1724,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-3.pdf",
-            "sha256": "a8d048bd9f38ab549e63412a4de6f3d38e8bca94f672f7e5655adea4bf34be38",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei3_.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:09.472Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2124,18 +1756,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-4.pdf",
-            "sha256": "08bb9e322a21d0aabcba2ea446dc69141fdbf607e1d542dfb6a0c3fe3324b507",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:13.396Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2167,18 +1788,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-5.pdf",
-            "sha256": "513ef90a63b07ed43e03f3f10eacbc626c20e13e57d3bbae9bb7ac09b56a772e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:17.436Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2210,18 +1820,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-6.pdf",
-            "sha256": "c0df89241156fb64effad8f95c010aac5a3ea22a92b4969361b97e069554b7ac",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:20.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2253,18 +1852,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-7.pdf",
-            "sha256": "c4a6a29c3f415ad544baee68afbcb6259a019474c5d784b9fc1939dcd2f57ceb",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:23.581Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2296,18 +1884,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-8.pdf",
-            "sha256": "e6d71d220829b81fea889878a3f7f02de22b4b16eac1ac099ba8abb3e74be24f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:26.779Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2339,18 +1916,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-9.pdf",
-            "sha256": "e1d4797e7cd38b942f2ef2bca7180d7e366d63f06cd512f31f7efea63273da77",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:30.919Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2382,18 +1948,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/supplementary-10.pdf",
-            "sha256": "1f2612ab63171ff1865a16d85126ddb82beafd800a94790e1540892b50d48c1e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000017/17228/05hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:34.330Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2497,38 +2052,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-1-2.pdf",
-            "sha256": "71a30d5d7201f84deb5bb9770243a14fdfb432c324d836ceb848b5777356ad46",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-1-4.pdf",
-            "sha256": "ca6544ea43470ae8bb1a6c9f79af64428dc87415ddc1ec5bbb6e91746784ebc2",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/06kokuho01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-1-3.pdf",
-            "sha256": "b752b3ee822ba147696536afac67be24c6455c3dafe9c843d9094bf8c7acffa3",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18445/06kouki01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-1-5.pdf",
-            "sha256": "d3954efc524a66c166a8e59d3236b43d80dc73ae6c64e905a96b93631dbcb7a6",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18446/06kaigo01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-1-1.pdf",
-            "sha256": "1ee7c97586f694260d3f172a309314e3407537b338e5e9c8731515e2cb50df5e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18447/06nishiguchi01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:36:47.416Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2632,38 +2156,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-2-2.pdf",
-            "sha256": "82af0732dd511fef3f3c004358fb597639f4b588f8fbff1244a700c7b8df764e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-2-3.pdf",
-            "sha256": "a02ef101e3f18ac4e8ea39b3824585f5f5731798621dd042f5c7533b631188f4",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/06kokuho02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-2-5.pdf",
-            "sha256": "e2e1cce1736cd5b102ffe472e41c27593e87249e3a6f5072af4435080d9df973",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18445/06kouki02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-2-1.pdf",
-            "sha256": "6a387a02a9f4e62e26e046a83392985ca7df26a21ceca6054330184a3387c2f1",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18446/06kaigo02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-2-4.pdf",
-            "sha256": "b743e284a3b3d11b114e1601bcc270613ca9e1a008c383203789f6c921ca61bb",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18447/06nishiguchi02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:00.714Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2731,28 +2224,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-3-2.pdf",
-            "sha256": "a535a79fed32d00c1e1cd7c82f7811124bb20715b0bad7fac61b0055628c65ec",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-3-3.pdf",
-            "sha256": "bb445a20bda042c91353ef9be26b25f4c4493e3451f4dbf01ab202ca8c0df94c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/06kokuho03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-3-1.pdf",
-            "sha256": "37ed54397366e478ad7f166779f12e71d1ce964dda3f8b6f2bf56ae6752e3c04",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18446/06kaigo03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:08.857Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2820,28 +2292,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-4-2.pdf",
-            "sha256": "5672d31147b70329219e2dbd4c1429e71d8043a240153969cb543cc9c60c5e57",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-4-1.pdf",
-            "sha256": "10073d48630fd5c462da60a409c47f0d8f4c22aaebea6e46ef16695954ce11b5",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/06kokuho04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-4-3.pdf",
-            "sha256": "83dcf3d635507262cf5516bb2b32bcabe7c5fb9ef497a786cdedccd7ba59546d",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18446/06kaigo04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:16.529Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2891,23 +2342,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-5-1.pdf",
-            "sha256": "6d123f893ecc47208e4d19c0b9046d7b1cc07a85c91c2e5d550b93cd0032e641",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-5-2.pdf",
-            "sha256": "c395ca8ff04c7af261920d5aecc1f0999018efc73fdbcd0e3c8161926b3dd590",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18444/06kokuho05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:23.015Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2939,18 +2374,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-6.pdf",
-            "sha256": "09dd4ace4cedfa84fef223b66e7066237c7401e91fa9b6bf978b3009a9bd2eef",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:26.920Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2982,18 +2406,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-7.pdf",
-            "sha256": "c7989a4e7f02b0a31e7421c752448797309fc8ed05cb08343b075282a97a3caf",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:31.541Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3025,18 +2438,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-8.pdf",
-            "sha256": "30c6a6a410ba353a33d6d3f672c1664db1f67c990b302829be268020e55914ed",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:35.672Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3068,18 +2470,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-9.pdf",
-            "sha256": "1f286046a8f201d818b02e54000a4f2c030d676ff3b449c1ca929f4a5a05340b",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:41.014Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3111,18 +2502,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/supplementary-10.pdf",
-            "sha256": "924ce19c366757e94f908d295c8b203f37d97cabc621c96cd921537d8e241f5e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000018/18443/06hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:44.415Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3226,38 +2606,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-1-4.pdf",
-            "sha256": "93ec2775da6082d95842706b8062d846685f4bc7ef696a69260f77f489a1fc4e",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-1-2.pdf",
-            "sha256": "48810733f4d42b6c8f0ffdde46bcbc6064a8a06f2a0568eea7d57237edbf5f90",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19431/07kokuho01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-1-5.pdf",
-            "sha256": "be77a65ce1838e92f28b54cc1c38ce721d07f4722c62035fc52c9827c11b95aa",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19432/07kouki01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-1-1.pdf",
-            "sha256": "46bf75beaf30882dd0b1d77f64e4dcb5cb2b3d6da45dafe1863bc4d0f1560927",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19433/07kaigo01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-1-3.pdf",
-            "sha256": "7a6b978e4344ebfbd84e1b8cd456277bd5cd408688016cc3e392b90034ce714a",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19434/07nishiguchi01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:37:55.491Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3361,38 +2710,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-2-1.pdf",
-            "sha256": "1c5198478f0c1d330119154d89a35f64aa696c750f87288507481409ebc80997",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-2-2.pdf",
-            "sha256": "53b00791a135202e74740bff4de26d06e269776f095a4139580b085f7fb45fbe",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19431/07kokuho02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-2-5.pdf",
-            "sha256": "94aa073ecfc69d0d0035fddf7ce23b9d755f29f3be5aca1c41b703ce7704c766",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19432/07kouki02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-2-4.pdf",
-            "sha256": "80c72063904cd4c3a8581bf8c76477ae14af77620875c46afa6cee8b3c39d988",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19433/07kaigo02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-2-3.pdf",
-            "sha256": "6e745f0790efe5a077e56d223ab96588043d5ebb07367f80a26ce9099771a4c6",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19434/07nishiguchi02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:06.364Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3478,33 +2796,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-3-4.pdf",
-            "sha256": "f1d28fbcb00b8e1a2fb635fbfc6d85261f4b41f626c1dd0bdcab22650734887a",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-3-3.pdf",
-            "sha256": "f19401cfeacf635152a81c1063d5a1cbbd0605ce44bf3edaf9dacfa95549d6b2",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19431/07kokuho03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-3-1.pdf",
-            "sha256": "9fd7d7eaf8b1fc62fee7ec99c51aaba9fbcde06d95506603b7d6ce3e554de3b7",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19432/07kouki03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-3-2.pdf",
-            "sha256": "c60f3f684915144b949194e9b4da5df5649b10a1e2c3b8594491ecf5e47745b1",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19433/07kaigo03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:16.309Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3554,23 +2846,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-4-1.pdf",
-            "sha256": "c3982d9bda32c815b97310ce290ae469aa852c1f94c53087aa15041010c50f13",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-4-2.pdf",
-            "sha256": "c70081d64548fc73ece7bdecc81cc9c03fd353f711f44c409eaf29df46be9f2f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19433/07kaigo04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:22.430Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3602,18 +2878,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-5.pdf",
-            "sha256": "519c982d6b7f5238f7c921be561f48c2e1a841df945d447e7cb55ef42bc4be42",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:25.825Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3645,18 +2910,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-6.pdf",
-            "sha256": "75b6d8bd45b2d157c69cc156d2510a3cbe69fc17636f369762c9447fd9dbe30c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:29.430Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3688,18 +2942,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-7.pdf",
-            "sha256": "16e470fd95f0800914059fa03767992b4b90a4349617d2d9ed9c5fa8a669ec39",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:34.388Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3731,18 +2974,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-8.pdf",
-            "sha256": "5470a8e41eae0012b9affa62dfc4decb65a73ba82ea1ab295a082e1de95ecf15",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:38.525Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3774,18 +3006,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-9.pdf",
-            "sha256": "02ae9932eba278f67e275540525a913eb2c1a5ed6766d91c9e4844f87c6da00d",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:42.152Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3817,18 +3038,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-10.pdf",
-            "sha256": "b68a0baaa9dc1662b887b3e3241cb1a0f79fcaff70a7903b28d7022ec61cb294",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:49.295Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3860,18 +3070,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2025/supplementary-11.pdf",
-            "sha256": "b5e8919c18c809222f5c1ca3ce5b89290972f9437212a163e7624c0d07618c90",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19430/07hosei11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:38:55.743Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3911,23 +3110,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2024/evaluation-settlement-1.pdf",
-            "sha256": "3b9d6c026b4068f47171801432aef338642bc304cbbef525451b0ee36aa2698f",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20270/04(shiryou3-2)concept5-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2024/evaluation-settlement-2.pdf",
-            "sha256": "63436873116af5eb4370368714c481842bdfed90bca2da07b593d6e916729a74",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000020/20270/04(shiryou3-2)concept5-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:18:59.357Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3989,48 +3172,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-6.pdf",
-            "sha256": "e7dab0f851bcda46c7adc13011d5557af3b522d4aec361ed449ea9be75c6fbbd",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-7.pdf",
-            "sha256": "f0bf46de8251a2ff03e4361c9ee03f4dbb3b8497611ef57869bd066f95af4d06",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-5.pdf",
-            "sha256": "c7cf360bd9b206a6a0837aa007fd992a94bd641e8a8dcac5c83a652081078b1c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-2.pdf",
-            "sha256": "42248cd5a4f2ab6336a357efdd969e85e636ea0a4af051efed4e38e5877f61ca",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-4.pdf",
-            "sha256": "b0dc4f59b701b5ed82ecc9f83113cad3b58c8faaccaf39bbdcb4ccf4092ad99c",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-1.pdf",
-            "sha256": "35985bf3c3d59a2e93c1dec42ffd6391aca421aaf94f2d6c67af14910c488803",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132276/2023/evaluation-settlement-3.pdf",
-            "sha256": "55c3d27f583a7bb5deca79e2dd85caa2bcaab61c31dc3362d20e837fe004b7b3",
-            "final_url": "https://www.city.hamura.tokyo.jp/cmsfiles/contents/0000019/19498/04-siryou3-2-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:54:20.755Z"
-      }
+      ]
     }
   ]
 }

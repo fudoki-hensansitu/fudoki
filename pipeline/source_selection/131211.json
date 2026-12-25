@@ -134,18 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2026/initial.pdf",
-            "sha256": "15bea200ab90cae6596d262a181eb040df1b9f8ae2eb16f026dd036e9ce598e1",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r8_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:56:23.456Z"
-      }
+      ]
     },
     {
       "target": {
@@ -478,83 +467,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-13.pdf",
-            "sha256": "ed806a4b6e01f3ca6eaa6b750ee58c3ef6a4d44291767d1c9753f80bbc518255",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/1_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-14.pdf",
-            "sha256": "f25c59af4f87079e686e26fdd9775c789f291e7fef7fe343c3b1838bda68a4c2",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/2_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-11.pdf",
-            "sha256": "3c79fa60b4be6f01036ee0e823c48f30cb69a59703c51ade87b0f1d11fc16440",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/3_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-12.pdf",
-            "sha256": "70ac1474472225fa88599946bcdfdd3aec574fd5b01c9fc42e8e249417b0992f",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/4_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-2.pdf",
-            "sha256": "4e565e182f27e639d56ad935f7e73d3e1a6c40d37ae02bc7ea5bf09917c39460",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/5_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-8.pdf",
-            "sha256": "95c9eb05fce66cd9b054f47a6a5070451439f9a9ddef74f4b394f0f6fb2e61dd",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/6_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-10.pdf",
-            "sha256": "e8fcc24c99b5dcbc322b65e6a3bc0fadd610347c8fa5a91fdcbf0513d1f63867",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/7_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-6.pdf",
-            "sha256": "8b69ff35a4d97d785e645da2432ec34bc1ab39ac9e70313870ad8a7cda3ec549",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/8_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-3.pdf",
-            "sha256": "54b1637061e9243672d0ff51913b6e474df0963b4e39fe5dc7224e753b1afe66",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/9_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-1.pdf",
-            "sha256": "3030d34ff5186995f805cb78f4be54e116a9f9e13fd041083b0acdc116a3536f",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/10_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-4.pdf",
-            "sha256": "59c98e1f1cb66b48c12b7db8428c44c3cd61bc972ada91032fdfd882f4532714",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/11_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-9.pdf",
-            "sha256": "ae87d3c685876a800197b35f43bf01eba93ec1ea6276bda8bb3ff033d49c3994",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/12_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-7.pdf",
-            "sha256": "90e47d38c86b469347959af05f0d9c76ecbc7f53f2d2c5fb097814a5b2a61077",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/13_setumeisyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/settlement-5.pdf",
-            "sha256": "68f76e902044d1ce1219a49d2f9c6d495d895d2ef347634d918dfd724517324c",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/14_setumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T18:54:38.938Z"
-      }
+      ]
     },
     {
       "target": {
@@ -590,18 +503,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2026/supplementary-1.pdf",
-            "sha256": "2e94645713eddcdb3386bdf09e8c33a8ebf4adf7fdaddf4749059211c02ea52a",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r8_1_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:39:34.115Z"
-      }
+      ]
     },
     {
       "target": {
@@ -651,18 +553,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2026/supplementary-2.pdf",
-            "sha256": "85860377bca88a0ed4ce29b98d50bd25cc8ba223e3aa256c53795633d9317b94",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r8_2_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:39:37.068Z"
-      }
+      ]
     },
     {
       "target": {
@@ -698,18 +589,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2026/supplementary-3.pdf",
-            "sha256": "0a2207594d4a35a35a73c39d47e4e0b23c9d1bd85499543b412ab38e01dbf349",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r8_3_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:39:39.769Z"
-      }
+      ]
     },
     {
       "target": {
@@ -773,18 +653,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2026/supplementary-4.pdf",
-            "sha256": "ebe498d10e535f658607673f4d199ad967e05e1327ca639396f9a9954e40acf7",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r8_4_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:39:42.881Z"
-      }
+      ]
     },
     {
       "target": {
@@ -935,33 +804,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/initial-4.pdf",
-            "sha256": "ff0ad9093c2e4489706aa95b64b1d71759993e40db9f648dd7df728069474886",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-tousyo1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2023/initial-3.pdf",
-            "sha256": "898293d5200f042694ba7e4b6d91324f2962eb887627fe7e8fc229a5df647c3e",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-tousyo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2023/initial-1.pdf",
-            "sha256": "02da1d18ef52a1bc91901010a352a2c0ab28bb85ebb83d4d29218a90cf704307",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-tousyo3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2023/initial-2.pdf",
-            "sha256": "6940afbf75f23892dccc05e2b0bccd9f1dc895284fd75d67bbb8d0815b438f40",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-tousyo4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:19:10.225Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1094,18 +937,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/initial.pdf",
-            "sha256": "17155fb2fa95583a78e662414d782d876d1d0d15fe2233e99efb91640934d0c2",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6tousyoyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:19:15.260Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1238,18 +1070,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/initial.pdf",
-            "sha256": "730cab534cf77c00abe17676926ac87c344bd83de44a879684d0de64924e078b",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:19:19.997Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1382,18 +1203,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/settlement.pdf",
-            "sha256": "159554f17b129997e2384b76b50a4b17341983b0faf10a89b268fba3f0c6459e",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45137/05setumeisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:19:25.179Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1429,18 +1239,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-1.pdf",
-            "sha256": "5ef85d8be4fb4264179d647bf853ca1aa2b08ebfa7b97569c797eda9559c6992",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-1gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:41:40.700Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1476,18 +1275,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-2.pdf",
-            "sha256": "83dcb29827b18f32cbcd8d29fd6e5a645bd914db97e261ab6b0d17741f5dbd46",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-2yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:41:46.242Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1523,18 +1311,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-3.pdf",
-            "sha256": "3e7ae0e8797fa12cb4d8c6a80f2efc1fc5e9f7442f4807781bd7c8b6f6a0db39",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-3yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:41:50.431Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1570,18 +1347,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-4.pdf",
-            "sha256": "eb51d236e4f6c1ef3989226539ef7889df0d85eabf93a9de3653f85eb21606c4",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:41:56.857Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1659,18 +1425,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-5.pdf",
-            "sha256": "59205f0ccb631e712cc328195a6406b5111517f6e47103dfa97651fe9dfdbb9c",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-5gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:01.964Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1734,18 +1489,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-6.pdf",
-            "sha256": "9e6bce3812c103d02cc464f5bbc7bc9d58a613b382fb3fa2512f7d6f1af2c9d0",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-6yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:06.500Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1781,18 +1525,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-7.pdf",
-            "sha256": "0880f5fbf1527c063c1e6ec0fb54605b95f7bd1f5396ae3e31f1e956897bfb13",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-7yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:10.302Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1828,18 +1561,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-8.pdf",
-            "sha256": "926b2f167f8b8d850d58f31a56e9aed78520b4cda1d843c1dbf12750bafe5552",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-8gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:13.784Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1917,18 +1639,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-9.pdf",
-            "sha256": "28d8b29fa7001cd4ba24a6ebc1857195a7eb4d6451976c7c9b64142499d4c495",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-9gouhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:18.726Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1964,18 +1675,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/supplementary-10.pdf",
-            "sha256": "861b1ce1b53149df9596ae4c24aaab8d1defd3d6f9ad827a529e93eb7be433e8",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r5-10gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:22.879Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2011,18 +1711,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-1.pdf",
-            "sha256": "0f712e6011016ccc82a4d4642699f8c76d7c38c4203e18177d9596637d35ea7c",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6-1gouhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:26.640Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2072,18 +1761,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-2.pdf",
-            "sha256": "0b92db6a4d237ea1a3b9350975fdba86d4f242eb75fb58555ea168e4781e5b1d",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6_2_setumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:31.071Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2161,18 +1839,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-3.pdf",
-            "sha256": "15336f6c53d10d679f46e8a3d32fdb440e568975548b2ddaf76a6d03127d4bc7",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/6-9setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:35.903Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2236,18 +1903,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-4.pdf",
-            "sha256": "d494fca14f9c2684e88610c0eae28c11ea69e827f12011311d2e37275eedd917",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:40.225Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2283,18 +1939,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-5.pdf",
-            "sha256": "5c0d9c2c361cad5158287ae8ddcaf19c8eac0d97afad09903ce4c6d8aeaff17e",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6-5setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:45.517Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2372,18 +2017,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/supplementary-6.pdf",
-            "sha256": "1635abfe54fb4e16a9d60f3e789bb7cbcf9338a06feaad0a275e6433151eccca",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r6-6setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:50.435Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2419,18 +2053,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-1.pdf",
-            "sha256": "544d658db5c987ab94a6e440c2b56b91c73ba8742fd777410a4a069465073b87",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-1setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:42:55.032Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2466,18 +2089,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-2.pdf",
-            "sha256": "0e2d68e171e18381a829b558f967fdd21409cc85fb6fda66e37f19d5e46e0d9c",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-2setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:01.524Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2513,18 +2125,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-3.pdf",
-            "sha256": "cf881cc4d4914727eb8896fad9ad4c5e7ccaf5df1a1d27579d75f3767d412741",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-3_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:05.682Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2588,18 +2189,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-4.pdf",
-            "sha256": "d721e59b9f9f084ac3a37c2442f10123fe743ca06c1de5517f561a95b96d62e1",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7_4_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:09.562Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2635,18 +2225,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-5.pdf",
-            "sha256": "e059dcba886b65bed35c6228ac456a8c4864cf369dc39c2397d38d8264c98624",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-5yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:13.637Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2696,18 +2275,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-6.pdf",
-            "sha256": "a5cc5debe2e133fa455256e270a01186fd86ab15cc7dfc8c39573dc75b2d0cc8",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7_6_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:17.995Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2771,18 +2339,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-7.pdf",
-            "sha256": "22ec8022f8bf40a2a0bc5a0816f5b48aa09db2e01a118bed371ffc3897bd1aa4",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-7_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:22.727Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2818,18 +2375,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-8.pdf",
-            "sha256": "588e666ee1d82c6bf4435fa2b56a4b529fec9aa7316005dfa57e9241a56109a0",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-8setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:26.217Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2865,18 +2411,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-9.pdf",
-            "sha256": "7364dd23428cd98e076c282bc9cad2059e3e13ef4d59ec0d7af70edba599197d",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-9setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:31.108Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2954,18 +2489,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/supplementary-10.pdf",
-            "sha256": "93e41da488b5ab8990e5ef9d5eb20483835688b5c84a2d3985be1e28995630fb",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/45135/r7-10_yosan_setsumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:43:36.550Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3002,28 +2526,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2025/evaluation-settlement-2.pdf",
-            "sha256": "2bbab4e37dffc31211e8cf60a8b10493a6f1e9931afdbdfecfd5401e9764bf6b",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/33840/1_katsudouhoukoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2025/evaluation-settlement-1.pdf",
-            "sha256": "16618ddc0e562ce9ed16b735cd0a1c706a09dd2c1d2e90df6011b1c7ef04551c",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/33840/2_katsudouhoukoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2025/evaluation-settlement-3.pdf",
-            "sha256": "a7f1d54b21190c7b8f8c7919e634da13ddf84aae4ff8aa4bab5a7e0396671929",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/33840/3_katsudouhoukoku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:28:35.143Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3050,23 +2553,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2024/evaluation-settlement-2.pdf",
-            "sha256": "ef38de5ca8712281ace3bf9e3cd0a1bb120ca7c85ba1f1663082f3a61a4738de",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/33840/r7kuminhyokahoukoku_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2024/evaluation-settlement-1.pdf",
-            "sha256": "bd890811eb1788c1b28924b1eaf7eb0759858babbd91a6eee046913fc9b54fc7",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/33840/r7kuminhyokahoukoku_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:14:31.953Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3100,28 +2587,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131211/2023/evaluation-settlement-2.pdf",
-            "sha256": "ce56a26bcd7acbb3b1293d83aa6976df75b4c39be860e863bac3c7ac2f9e5ad5",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/56050/6kekka_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2023/evaluation-settlement-3.pdf",
-            "sha256": "f7048bf2323659cbe534d58089c94f1deeaa7cf10a94b4a6ca5999cb0c72f493",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/56050/6kekka_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131211/2023/evaluation-settlement-1.pdf",
-            "sha256": "aab91366f741380e9a717bd5bcff54fd6dd40b21ba31b690894f3e811b76e611",
-            "final_url": "https://www.city.adachi.tokyo.jp/documents/56050/6kekka_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:47:19.133Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

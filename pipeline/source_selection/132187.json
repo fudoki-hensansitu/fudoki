@@ -172,28 +172,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2026/initial-2.pdf",
-            "sha256": "9ba297974064e7e62b97673c82a8f4e038c0225b12988f49ab2a50cbec53c77b",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/020/986/r8yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2026/initial-3.pdf",
-            "sha256": "bdb1d8bbf08dcb89d8d8a6b75eb952e8858ebdfbef544ddfe2ada18f0024d65e",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/020/986/r8yosansyotoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2026/initial-1.pdf",
-            "sha256": "21cc3df1ff96041f2a20662a3cdc606e2bb389173956ffceb62f1dcad0e0d60f",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/124/r8yosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:50:18.837Z"
-      }
+      ]
     },
     {
       "target": {
@@ -357,23 +336,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/settlement-2.pdf",
-            "sha256": "9bed92643b9348782a5ae9c3e94cef02b42cf2fb6c90b8224f6b7f57f5040dc6",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/020/596/r6kessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2024/settlement-1.pdf",
-            "sha256": "4fdfdc45856f8fa78cdb9f349da3fe5bd76a441940d64ba8207862e1499a6871",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/020/605/kessannsyo6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:50:28.276Z"
-      }
+      ]
     },
     {
       "target": {
@@ -544,28 +507,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/initial-1.pdf",
-            "sha256": "8f8f30f95851c85ffc966454905bb7772d02c3891960f0d99f6299cb447a243c",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/846/r7ippann2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2025/initial-2.pdf",
-            "sha256": "8faaa88bdc2d25a5ab0990cd32a23bd4dfcd6443364617c3c590c6caf492dc90",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/846/r7tokubetu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2025/initial-3.pdf",
-            "sha256": "ab189d8520aa6568faade2a8be91acd149d98923f780fef090eb49b5450f9096",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/974/7yosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:01:53.535Z"
-      }
+      ]
     },
     {
       "target": {
@@ -736,28 +678,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/initial-3.pdf",
-            "sha256": "b77bc54c6920912738417fa87cb0a3ff7224cfdd2e7a20a5865d0185f96d1c30",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/018/811/r6ippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2024/initial-1.pdf",
-            "sha256": "6c28c16c069c660880ae926371539bd0e074010a655fa94f3133f0179e4cb227",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/018/811/r6tokubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2024/initial-2.pdf",
-            "sha256": "b317bfc59a7a27a08be162ca49731146998fd32efb8aefacf3fe9fd480ff6b95",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/018/810/yosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:02:02.678Z"
-      }
+      ]
     },
     {
       "target": {
@@ -886,28 +807,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/initial-3.pdf",
-            "sha256": "957f1ab968e8b8d6eef2bbbea80f5f9240ff4b2f47cceb191f32ffdb279688ed",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/465/r5yosani.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2023/initial-2.pdf",
-            "sha256": "6551f930b026041f636e23fa9b76a6c019fe7b08bf0c3d8a83923e8709729eae",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/465/r5yosant.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2023/initial-1.pdf",
-            "sha256": "11529af59fbd25a2df751a245f5dcb5e996186127c98c4c5bd6812e81e8127a9",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/469/5yosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:02:14.689Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1062,23 +962,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/settlement-1.pdf",
-            "sha256": "0523a555e91df4d7bdf263b90449ba00640cd4a67c02f793d9ff187bf104aa55",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/266/r5kessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2023/settlement-2.pdf",
-            "sha256": "a3fcf6af1b15b021d95c241898a51a337bd0d178616242ec5e454d2a250a5a4e",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/478/r5kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:02:22.010Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1118,18 +1002,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-1.pdf",
-            "sha256": "3d2072456db31577989675d649a2c00219d5992450f08552751399833119cbf6",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5yosan1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:05.947Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1169,18 +1042,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-2.pdf",
-            "sha256": "6fec45743fc885883b3d2f9398b0b5151acf9581ee2afacba6def2d8bf3f40db",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/02ippann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:09.209Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1220,18 +1082,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-3.pdf",
-            "sha256": "55bc5f90804b297a97026ee5f46d6e45dabaa1216a7d8530d9e1cfd54c1a9ea1",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5yosann04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:12.885Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1271,18 +1122,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-4.pdf",
-            "sha256": "f7f5077d50d76c15b71c92c53a7e6a3afeb9ca973c764e25a9f1dfedd95fe834",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:16.307Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1358,18 +1198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-5.pdf",
-            "sha256": "89f8063ea66c40572eff2b961750a2fe9e593cd69b30745a37c3f1d56560ccdc",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:20.396Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1409,18 +1238,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-6.pdf",
-            "sha256": "f02c713f6daa9c39cbff15e63b4d0b1e64ee2cbc51b4744ab57b2f9447477cce",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5yosann6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:23.376Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1460,18 +1278,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-7.pdf",
-            "sha256": "9308f794cad6597c8092a16072959e3a19440c80b881279322b8916a97bb42ee",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5yosann7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:27.351Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1511,18 +1318,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-8.pdf",
-            "sha256": "13658e9f0e9553fc6120829b47d8bc80d791ae7dcd49a5bc8650db5c7da8783a",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5hosei8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:30.300Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1591,18 +1387,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/supplementary-10.pdf",
-            "sha256": "c66dfb9ec0ef4b2bda4cb740d1a1298f2be9f25e29a9edd6207cc1914b8595b2",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/017/497/r5hosei10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:33.426Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1671,18 +1456,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-1.pdf",
-            "sha256": "511b086747dd71399a5b29d7a1df4dae73f85d80b87c6a456f698c02881f2716",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/r6hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:36.503Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1722,18 +1496,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-2.pdf",
-            "sha256": "70c37a63ac8569e8f3d2a30cb462e77239cc22ecfbe82457938c2249410ca967",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/r6hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:39.511Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1809,18 +1572,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-3.pdf",
-            "sha256": "b7e136fb7edb8fc9632dda3de691a2e9e6b160ee99fae921c4395e8fbc5cef86",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/r6hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:43.168Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1860,18 +1612,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-4.pdf",
-            "sha256": "0431e2093f1b4545dd96afc12f7cff3e795a59ab6ddc3409aedddb37b56011a2",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/04hosei04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:46.520Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1911,18 +1652,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-5.pdf",
-            "sha256": "6c9251f9e2c5c81b316be87429f33a9e8e70164d7e34b2b859be3f6aabef4d8c",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/06hosei05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:49.573Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1962,18 +1692,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-6.pdf",
-            "sha256": "549281a3e9815db5dae3c71cf49eea8c4d1ea3e82d4ddf60fe4d218b6e92113b",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/r6hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:53.020Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2031,18 +1750,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/supplementary-7.pdf",
-            "sha256": "1d31c9b55a8573c2fb4778ebae9ab7545626cf04a7a9cc359b221fd5af138fd8",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/163/r06hosei7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:56.688Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2082,18 +1790,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-1.pdf",
-            "sha256": "22b8ab4438a4c25e0dc7489a62a2d15191a5a1cb7f78ba7ed041cd1d1867b2cd",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7yosann1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:31:59.567Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2133,18 +1830,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-2.pdf",
-            "sha256": "836cf27013f65e7d1c690290d3c27dd7c13b6f27e29a651f114bc3c7391fba5a",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:02.806Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2184,18 +1870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-3.pdf",
-            "sha256": "3c734e7858703d25f4ef61dd7eefadc0e09738961fd115454b6e13694869b555",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:08.016Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2235,18 +1910,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-4.pdf",
-            "sha256": "a4f71768f79ca46aefb2622ee368e4be516f8805c5bce946cb16f91491488aa9",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:11.239Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2340,18 +2004,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-5.pdf",
-            "sha256": "9dfc2c5c2d182180e89d8d8c0c1cf030f8f9efcf598583e49e3b5beaf86a52aa",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:14.673Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2391,18 +2044,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-6.pdf",
-            "sha256": "d390f38b654f9a06ac8db9a5d0558ebf32f07e6505de8df000513e1e953bd609",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:18.427Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2442,18 +2084,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-7.pdf",
-            "sha256": "4c29a7778c569f05800be2a9fd3f480a62fe4fa85a8f6f6eb4d97836a2115c69",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:22.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2493,18 +2124,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-8.pdf",
-            "sha256": "7eb4c9025dcd87a7c43dec9ffac5754e85caaa48bb0feda1c8abc7c179abbe32",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:25.320Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2562,18 +2182,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2025/supplementary-9.pdf",
-            "sha256": "76ecea18f9c931a90e5e11541383ae5bd5b5fb272aa031d9ec67afbe88cf4d27",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/966/r7hoseiyosan9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:28.482Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2639,23 +2248,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2026/supplementary-1-2.pdf",
-            "sha256": "a95c3225b73326943b121a569cdd1970cd4862e2e531631e0b6d15acfb8c40d7",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/123/r8hoseiyosan1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132187/2026/supplementary-1-1.pdf",
-            "sha256": "72dddc3f7296a107198e8b712e08aea029d320df7cc5f26640cd580c9a81d52d",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/124/r8hosei1-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:34:18.703Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2695,18 +2288,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2026/supplementary-2.pdf",
-            "sha256": "42dcfa651773f7e66cc88d5a734749464b391f9f1e8d909175ec67b25a1b96e0",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/123/r8yosan02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:36.540Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2746,18 +2328,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2026/supplementary-3.pdf",
-            "sha256": "0f907318e8132f233dcb85ce9f0a88d59a7c7306456c9642a748f9c66cd70299",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/123/r8yosan03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:39.809Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2833,18 +2404,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2026/supplementary-4.pdf",
-            "sha256": "d1e49947d031fe6010aaa51e5c8b7e9a5a79ed46bd5fd45063e35b07951d395e",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/021/123/r8yosansyo4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:32:43.481Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2877,18 +2437,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2024/evaluation-settlement.pdf",
-            "sha256": "300c5f3a436f17ee503d07a1c7c12fce2e09ea416e7aee021f24af43043405c5",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/003/477/r7tyousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T05:34:57.975Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2908,18 +2457,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132187/2023/evaluation-settlement.pdf",
-            "sha256": "085fe89c1c7fb7a832f1a87bc3539c187a67e24fee6126ac95cedbbedcbb2330",
-            "final_url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/003/477/r6chousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T05:35:00.693Z"
-      }
+      ]
     }
   ]
 }
