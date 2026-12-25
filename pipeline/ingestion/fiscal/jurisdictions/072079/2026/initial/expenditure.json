@@ -110,6 +110,9 @@
                   "bare_amounts": true,
                   "note_kinds": {
                     "・": "内訳",
+                    "（委託料": "内訳",
+                    "（負担金、補助及び交付金": "内訳",
+                    "（工事請負費": "内訳",
                     "特定財源内訳": "財源内訳",
                     "国庫支出金": "財源内訳",
                     "県支出金": "財源内訳",
@@ -131,7 +134,8 @@
                   }
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "wrap_reaches_edge": true
                 }
               }
             }

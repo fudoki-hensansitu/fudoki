@@ -1,11 +1,30 @@
 import unittest
 
-from ingestion.generic.layout import Band, Glyph, Logical
-from ingestion.generic.patterns.layout.running_titles import carried_names
+from ingestion.generic.layout import Band, Glyph, Logical, normalize, text
+from ingestion.generic.patterns.layout.running_titles import carried_names, title_segments
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
     return Glyph(text, x0, y0, x0 + height * len(text), y0 + height, 1, 0.0)
+
+
+class TitleSegmentsTest(unittest.TestCase):
+    def test_a_unit_note_split_across_runs_is_dropped(self):
+        runs = [[glyph('(項)', 60.0, 100.0)], [glyph('1', 84.0, 100.0)], [glyph('議会費', 95.0, 100.0)],
+                [glyph('（単位', 733.0, 100.0)], [glyph('千円）', 773.0, 100.0)]]
+        segments = title_segments(runs)
+        self.assertEqual([normalize(text(g)) for segment in segments for g in segment], ['(項)', '1', '議会費'])
+
+    def test_a_unit_note_in_one_run_is_dropped(self):
+        runs = [[glyph('(項)', 60.0, 100.0)], [glyph('1', 84.0, 100.0)], [glyph('議会費', 95.0, 100.0)],
+                [glyph('(単位千円)', 733.0, 100.0)]]
+        segments = title_segments(runs)
+        self.assertEqual([normalize(text(g)) for segment in segments for g in segment], ['(項)', '1', '議会費'])
+
+    def test_a_title_without_a_unit_note_is_kept(self):
+        runs = [[glyph('(項)', 60.0, 100.0)], [glyph('1', 84.0, 100.0)], [glyph('議会費', 95.0, 100.0)]]
+        segments = title_segments(runs)
+        self.assertEqual([normalize(text(g)) for segment in segments for g in segment], ['(項)', '1', '議会費'])
 
 
 class CarriedNamesTest(unittest.TestCase):
