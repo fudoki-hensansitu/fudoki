@@ -15,7 +15,7 @@ class StackedTables(unittest.TestCase):
 
     def test_the_rule_that_sets_names_in_parts_no_columns(self):
         found = PageRules(9, 842, 595, (Rule(514, 66, 550), Rule(521, 100, 140), Rule(602, 66, 550)), ())
-        self.assertEqual([r.position for r in dropped(found, {'indents': [518, 525]}).vertical], [514, 602])
+        self.assertEqual([r.position for r in dropped(found, {'indents': [5, 9]}).vertical], [514, 602])
 
     def test_a_first_table_that_goes_on_reaches_the_next_one(self):
         found = PageRules(279, 842, 595, (Rule(37, 66, 408), Rule(602, 66, 408), Rule(661, 66, 408), Rule(799, 66, 408),
