@@ -105,7 +105,7 @@
     },
     {
       "id": "national-health-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "39fd08136c6401a2d2a67bae70b9accf60661978061de9e1775aa04bfc17c7e6"
