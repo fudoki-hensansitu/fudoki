@@ -1,13 +1,12 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { createApp } from './app'
 import type { Db } from './shared/repository/db'
 import type { Database } from 'bun:sqlite'
-import { charId, insertJurisdiction, insertOrigin, insertSubject, testDb, testId } from './testing'
+import { authedApp, charId, insertJurisdiction, insertOrigin, insertSubject, testDb, testId } from './testing'
 import { tools as operations } from './app'
 
 let db: Db
 let sqlite: Database
-const app = createApp()
+const app = authedApp()
 
 const rpc = async (method: string, params: unknown = {}) => {
   const res = await app.request(
@@ -29,9 +28,13 @@ beforeEach(() => {
 })
 
 describe('公開の MCP の tool', () => {
-  test('どの tool も _meta を持たず、resource を出さない（MCP Apps の View はやめた）', async () => {
+  test('どの tool もログインが要ると宣言する（ChatGPT がログインの画面を出す条件）', async () => {
     const tools = (await rpc('tools/list')).result.tools as { name: string; _meta?: Record<string, unknown> }[]
-    expect(tools.filter((t) => t._meta).map((t) => t.name)).toEqual([])
+    expect(tools.length).toBeGreaterThan(0)
+    for (const t of tools) expect(t._meta, t.name).toEqual({ securitySchemes: [{ type: 'oauth2', scopes: ['offline_access'] }] })
+  })
+
+  test('resource を出さない（MCP Apps の View はやめた）', async () => {
     const init = (await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result
     expect(init.capabilities.resources).toBeUndefined()
     expect((await rpc('resources/list')).error).toBeDefined()

@@ -1,7 +1,6 @@
 import { errorBody } from './shared/domain'
 import type { Db } from './shared/repository/db'
 
-export const FREE_TIER_PER_DAY = 200
 const FREE_TIER_GUIDE = 'https://docs.fudoki.dev/limits'
 const FREE_TIER_CONTACT = 'support@fudoki.dev'
 export const LEDGER_RETRY_MS = 10 * 60_000
@@ -17,7 +16,7 @@ export function jstDay(now: number): { day: number; resetAt: number } {
 
 const jstDate = (day: number) => new Date(day * DAY_MS).toISOString().slice(0, 10)
 
-export interface Take {
+interface Take {
   ok: boolean
   used: number
   limit: number
@@ -25,44 +24,7 @@ export interface Take {
   hold?: string
 }
 
-export interface FreeTier {
-  reserve(ip: string): Promise<Take>
-  commit(ip: string, hold: string | undefined): Promise<void>
-  release(ip: string, hold: string): Promise<void>
-}
-
-export interface CounterNamespace {
-  idFromName(name: string): unknown
-  get(id: unknown): { fetch(request: Request): Promise<Response> }
-}
-
 const positive = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n > 0
-const count = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0
-
-export function freeTierOf(namespace: CounterNamespace | undefined, limit = FREE_TIER_PER_DAY): FreeTier | undefined {
-  if (!namespace) return undefined
-  const call = async (ip: string, path: 'reserve' | 'commit' | 'release', body: unknown) => {
-    const response = await namespace.get(namespace.idFromName(ip)).fetch(
-      new Request(`https://free-tier.internal/${path}`, { method: 'POST', body: JSON.stringify(body) })
-    )
-    if (!response.ok) throw new Error(`無料枠の記録に失敗: ${response.status}`)
-    return response.json() as Promise<Partial<Take>>
-  }
-  return {
-    async reserve(ip) {
-      const body = await call(ip, 'reserve', { limit })
-      if (typeof body.ok === 'boolean' && count(body.used) && positive(body.limit) && positive(body.resetAt) && (!body.ok || typeof body.hold === 'string'))
-        return body as Take
-      throw new Error('無料枠の記録の応答が不正')
-    },
-    async commit(ip, hold) {
-      await call(ip, 'commit', { hold })
-    },
-    async release(ip, hold) {
-      await call(ip, 'release', { hold })
-    },
-  }
-}
 
 interface Storage {
   get<T>(key: string): Promise<T | undefined>
@@ -175,22 +137,20 @@ export class FreeTierCounter {
 }
 
 export interface Quota {
-  window: 'day' | 'month'
   limit: number
   used: number
-  resetAt: number
+  resetTime: number
 }
 
-const secondsLeft = (quota: Quota, now: number) => Math.max(1, Math.ceil((quota.resetAt - now) / 1000))
+const secondsLeft = (quota: Quota, now: number) => Math.max(1, Math.ceil((quota.resetTime - now) / 1000))
 
-function windowSeconds({ window, resetAt }: Quota): number {
-  if (window === 'day') return DAY_MS / 1000
-  const reset = new Date(resetAt + JST_MS)
+function monthSeconds({ resetTime }: Quota): number {
+  const reset = new Date(resetTime + JST_MS)
   return (reset.getTime() - Date.UTC(reset.getUTCFullYear(), reset.getUTCMonth() - 1)) / 1000
 }
 
 export const freeTierHeaders = (quota: Quota, now: number): Record<string, string> => ({
-  'RateLimit-Policy': `"free";q=${quota.limit};w=${windowSeconds(quota)}`,
+  'RateLimit-Policy': `"free";q=${quota.limit};w=${monthSeconds(quota)}`,
   RateLimit: `"free";r=${Math.max(0, quota.limit - quota.used)};t=${secondsLeft(quota, now)}`,
 })
 
@@ -198,21 +158,15 @@ export const retryAfter = (quota: Quota, now: number) => ({ 'Retry-After': Strin
 
 const jstIso = (ms: number) => `${new Date(ms + JST_MS).toISOString().slice(0, 19)}+09:00`
 
-function quotaText({ window, resetAt }: Quota) {
-  if (window === 'day') return { unit: '1つの IP から1日', reset: '0時' }
-  const reset = new Date(resetAt + JST_MS)
-  return { unit: '1つの組織につき1か月', reset: `${reset.getUTCFullYear()}年${reset.getUTCMonth() + 1}月${reset.getUTCDate()}日 0時` }
-}
-
 export function exceededBody(quota: Quota, now: number) {
-  const { unit, reset } = quotaText(quota)
-  const resetAt = jstIso(quota.resetAt)
+  const reset = new Date(quota.resetTime + JST_MS)
+  const resetTime = jstIso(quota.resetTime)
   return errorBody(
     'FREE_TIER_EXCEEDED',
-    `風土記の無料枠（${unit} ${quota.limit.toLocaleString('en-US')} 回）を使い切りました。` +
-      `日本時間の${reset}（${resetAt}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
+    `風土記の無料枠（1つの組織につき1か月 ${quota.limit.toLocaleString('en-US')} 回）を使い切りました。` +
+      `日本時間の${reset.getUTCFullYear()}年${reset.getUTCMonth() + 1}月${reset.getUTCDate()}日 0時（${resetTime}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
     {
-      metadata: { limit: String(quota.limit), used: String(quota.used), window: quota.window, time_zone: 'Asia/Tokyo', reset_time: resetAt },
+      metadata: { limit: String(quota.limit), used: String(quota.used), window: 'month', time_zone: 'Asia/Tokyo', reset_time: resetTime },
       retrySeconds: secondsLeft(quota, now),
       links: [
         { description: '回数の上限', url: FREE_TIER_GUIDE },

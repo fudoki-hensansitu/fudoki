@@ -1,6 +1,6 @@
 {
   "name": "fudoki",
-  "version": "0.16.3",
+  "version": "0.17.0",
   "description": "風土記 puts the data that each Japanese municipality publishes in its own format into a form AI can read. Look up budgets, settlements, project evaluations and councils, with sources. Search Japanese municipal expenditure in initial budgets and settlements at project level, check coverage and accounting scope, inspect line-item breakdowns, and trace amounts to original documents. Read revenue in the same budgets and settlements by subject. For covered municipalities, read project evaluation sheets (grades and indicators) with their source document and page, and the text of that page. Follow projects across fiscal years, including when they started and ended. Read council meeting minutes speech by speech and the members named in them.",
   "author": {
     "name": "風土記",

@@ -5,7 +5,7 @@ description: 風土記のMCPで日本の自治体の当初予算・決算の歳�
 
 # 風土記の歳出を比較する
 
-接続先は `https://api.fudoki.dev/mcp`。認証不要の読み取り専用MCP。toolのdescriptionとschemaの列説明が正本で、ここと異なる場合はそちらに従う。
+接続先は `https://api.fudoki.dev/mcp`。読み取り専用MCPで、初めてつなぐとGoogleのログインが開く。ログインを求められたら、利用者にクライアントからのログインを頼む。toolのdescriptionとschemaの列説明が正本で、ここと異なる場合はそちらに従う。
 
 ## 収録範囲と比較の条件を確かめる
 
