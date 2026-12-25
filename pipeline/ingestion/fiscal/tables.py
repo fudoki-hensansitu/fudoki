@@ -68,10 +68,13 @@ def environment() -> str:
                                f'mupdf {MUPDF.read_text().strip()}', *packages)
 
 
-def key(document: dict) -> str:
+KNOWN_CODE: dict[tuple[frozenset[str], bool], manifest.Code] = {}
+
+
+def key(document: dict, *, known: dict[tuple[frozenset[str], bool], manifest.Code] | None = None) -> str:
     from ingestion.lib.source_inconsistencies import declared_for
 
-    material = {'environment': environment(), 'conversions': list(manifest.fingerprints(document).items()),
+    material = {'environment': environment(), 'conversions': list(manifest.fingerprints(document, known=known).items()),
                 'inconsistencies': {table['table_id']: declared for conversion in document['conversions']
                                     for table in conversion['expected_tables']
                                     if (declared := declared_for(document, table['table_id']))}}
@@ -87,7 +90,7 @@ def name_of(document: dict, value: str) -> str:
 def read_key(path: Path) -> str | None:
     try:
         document = manifest.read(path, check_code=False)
-        return name_of(document, key(document))
+        return name_of(document, key(document, known=KNOWN_CODE))
     except Exception as error:
         print(f'::warning title=key を決められない::{relative(path)}: {type(error).__name__}: {error}', flush=True)
         return None
@@ -159,7 +162,7 @@ def content(name: str) -> str:
 
 
 def load(document: dict, *, remote: bool = False) -> tuple[list[dict], Path]:
-    name = name_of(document, key(document))
+    name = name_of(document, key(document, known=KNOWN_CODE))
     if not restore(document, name, remote=remote):
         raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
     return json.loads((SETS / name / INDEX).read_text()), SETS / name
@@ -225,10 +228,10 @@ def convert_all(paths: list[Path], *, upload: bool) -> dict:
     return {'converted': len(paths) - len(failed), 'failed': failed}
 
 
-def jobs() -> int:
+def jobs(worker_memory: int = WORKER_MEMORY) -> int:
     cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
     memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
-    return max(1, min(MAX_JOBS, cpus, memory // WORKER_MEMORY))
+    return max(1, min(MAX_JOBS, cpus, memory // worker_memory))
 
 
 def groups(paths: list[Path]) -> list[list[Path]]:

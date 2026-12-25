@@ -14,6 +14,7 @@ class TableSetTest(manifest_test.ManifestFixture):
         self.sets = self.root / 'sets'
         self.enterContext(patch.object(tables, 'SETS', self.sets))
         self.environment = self.enterContext(patch.object(tables, 'environment', return_value='tools'))
+        self.enterContext(patch.dict(tables.KNOWN_CODE, clear=True))
 
     def key(self) -> str:
         return tables.key(manifest.read(self.path))
