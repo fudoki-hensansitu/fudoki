@@ -4,8 +4,10 @@ import hashlib
 import json
 import ast
 import re
+from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 import jsonschema
 
@@ -153,7 +155,7 @@ def _resource_references(path: Path) -> tuple[list[str], list | None]:
     return _derived('resources', path, make)
 
 
-def dependencies(conversion: dict, *, patterns: dict | None = None) -> list[str]:
+def code_entries(conversion: dict, *, patterns: dict | None = None) -> list[str]:
     pending = [conversion['converter'], options_schema(conversion)]
     workflow = conversion['options'].get('workflow')
     if workflow is not None:
@@ -170,9 +172,17 @@ def dependencies(conversion: dict, *, patterns: dict | None = None) -> list[str]
                                    for module in selections(profile['workflow']).values())
         pending.extend(module.removeprefix('ingestion.').replace('.', '/') + '.py'
                        for module in (selections(workflow) if patterns is None else patterns).values())
+    return pending
+
+
+def dependencies(conversion: dict) -> list[str]:
+    return code_files(code_entries(conversion), discovers=conversion['options'].get('workflow') is None)
+
+
+def code_files(entries: Iterable[str], *, discovers: bool) -> list[str]:
     def more(path: Path) -> list[Path]:
         relative = str(path.relative_to(INGESTION))
-        if relative == 'generic/runtime.py' and workflow is None:
+        if relative == 'generic/runtime.py' and discovers:
             return [INGESTION / 'generic/discovery.py']
         if relative == 'generic/discovery.py':
             return [INGESTION / (module.removeprefix('ingestion.').replace('.', '/') + '.py')
@@ -192,7 +202,7 @@ def dependencies(conversion: dict, *, patterns: dict | None = None) -> list[str]
             return False
         return True
 
-    found = closure([code_path(relative) for relative in pending], roots=(INGESTION.parent,), follow=follow, more=more)
+    found = closure([code_path(relative) for relative in entries], roots=(INGESTION.parent,), follow=follow, more=more)
     relatives = sorted(str(path.relative_to(INGESTION)) for path in found)
     for relative in relatives:
         code_path(relative)
@@ -388,9 +398,21 @@ def resolved_inputs(document: dict, conversion: dict, selection: dict | None = N
     return result
 
 
-def fingerprints(document: dict, conversions: list[dict] | None = None) -> dict[str, str]:
+class Code(NamedTuple):
+    files: list[dict]
+    resources: list[dict]
+
+
+def read_code(entries: Iterable[str], *, discovers: bool) -> Code:
+    files = code_files(entries, discovers=discovers)
+    return Code([{'path': path, 'sha256': sha_code(code_path(path))} for path in files],
+                [{'path': path, 'sha256': sha_code(PIPELINE / path)} for path in resources(files)])
+
+
+def fingerprints(document: dict, conversions: list[dict] | None = None, *,
+                 known: dict[tuple[frozenset[str], bool], Code] | None = None) -> dict[str, str]:
     selected = selection_for(document)
-    hashes = {}
+    known = {} if known is None else known
     result = {}
     for conversion in document['conversions'] if conversions is None else conversions:
         origins = resolved_inputs(document, conversion, selected)
@@ -399,28 +421,25 @@ def fingerprints(document: dict, conversions: list[dict] | None = None) -> dict[
         if workflow is not None:
             from ingestion.generic.workflow import selections
             patterns = selections(workflow)
-        files = dependencies(conversion, patterns=patterns)
-        if workflow is None and 'generic/discovery.py' in files:
+        entries, discovers = frozenset(code_entries(conversion, patterns=patterns)), workflow is None
+        if (entries, discovers) not in known:
+            known[entries, discovers] = read_code(entries, discovers=discovers)
+        code = known[entries, discovers]
+        files = {file['path'] for file in code.files}
+        if discovers and 'generic/discovery.py' in files:
             patterns = discovery_patterns()
-        for path in files:
-            if code_path(path) not in hashes:
-                hashes[code_path(path)] = sha_code(code_path(path))
         material = {'target': document['target'], 'direction': document['direction'],
                     'conversion': conversion,
                     'origins': [{k: item[k] for k in ('sha256', 'format', 'scope', 'pdf_type')} for item in origins],
-                    'code': [{'path': path, 'sha256': hashes[code_path(path)]} for path in files]}
+                    'code': code.files}
         if patterns is not None:
             material['patterns'] = [{'kind': kind, 'name': name, 'module': module}
                                     for (kind, name), module in patterns.items()]
         if 'generic/layout_settings.py' in files and 'workflow' not in conversion['options']:
             from ingestion.generic.layout_settings import load
             material['layout_settings'] = load(document['target'], document['direction'])
-        data = resources(files)
-        if data:
-            for path in data:
-                if PIPELINE / path not in hashes:
-                    hashes[PIPELINE / path] = sha_code(PIPELINE / path)
-            material['resources'] = [{'path': path, 'sha256': hashes[PIPELINE / path]} for path in data]
+        if code.resources:
+            material['resources'] = code.resources
         if any(origin.get('pdf_type') == 'text' for origin in origins):
             material['annotation_dictionary_sha256'] = sha_file(
                 INGESTION.parent / 'shared/fiscal_annotation_map.csv')

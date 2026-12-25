@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -10,7 +11,6 @@ import unicodedata
 from pathlib import Path
 
 import duckdb
-import yaml
 
 from ingestion.fiscal import manifest, tables
 from ingestion.lib.table_columns import AMOUNT_COLUMNS, DEPARTMENT_COLUMN, NODE_COLUMNS
@@ -256,16 +256,18 @@ def main() -> None:
     parser.add_argument('--build', action='store_true', help='Build and test the fiscal (expenditure and revenue) marts after preparation')
     parser.add_argument('--jurisdiction', action='append', metavar='CODE',
                         help='Load only these jurisdictions\' fiscal tables (repeatable), for serving:sync --jurisdiction')
+    parser.add_argument('--build-dir', type=Path, default=PIPELINE / '.build', help='warehouse.duckdb と dbt の出力を置く dir（既定は pipeline/.build）')
     args = parser.parse_args()
-    profile = yaml.safe_load((DBT / 'profiles.yml').read_text())['fudoki']['outputs']['dev']
-    warehouse = (DBT / profile['path']).resolve()
+    build_dir = args.build_dir.resolve()
+    warehouse = build_dir / 'warehouse.duckdb'
     result = prepare(warehouse, remote=args.remote, jurisdictions=set(args.jurisdiction or []))
     if args.build:
         built = subprocess.run(['dbt', 'build', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
+                                '--target-path', str(build_dir / 'dbt'), '--log-path', str(build_dir / 'logs'),
                                 '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
                                 'cofog_master', 'evaluation_settled_exception', 'fiscal_account_imbalance', 'fiscal_subject_excerpt', '+marts.evaluation', '+marts.project', '+marts.source',
                                 *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
-                               cwd=DBT, stdout=sys.stderr, check=False)
+                               cwd=DBT, env={**os.environ, 'FUDOKI_BUILD_DIR': str(build_dir)}, stdout=sys.stderr, check=False)
         if built.returncode:
             print_stored_failures(warehouse)
             raise subprocess.CalledProcessError(built.returncode, built.args)
