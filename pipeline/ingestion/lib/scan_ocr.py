@@ -504,6 +504,10 @@ def numbered_parts(text: str, ink: np.ndarray, box: tuple[int, int, int, int]) -
     return [(numbered[1], (x0, y0, name, y1)), (numbered[2], (name, y0, x1, y1))]
 
 
+def on_lines(middle: float, lines: Sequence[tuple[float, float]], slack: float = 1.0) -> bool:
+    return any(top - slack <= middle <= bottom + slack for top, bottom in lines)
+
+
 def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequence[Mapping]) -> list[list[float]]:
     number, read_areas = page["page_number"], []
     rules = pdf_rules.detect(path, number, dark=INK_LEVEL)
@@ -532,11 +536,12 @@ def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequen
                 files.append(Path(tmp) / f"{index}.png")
                 _png(np.ascontiguousarray(tightened(window[y0:y1, l:r], usual)), files[-1])
             texts = ["".join(t.split()) for t in paddle_ocr.recognize_crops(files, config)]
+        rows = [((a + line[0]) / scale, (a + line[1]) / scale) for line in lines]
         gone = superseded(page)
         inside = [o["id"] for other in page["regions"] for o in other["observations"]
                   if o["kind"] == "region" and o.get("bbox_pdf_pt") and o["id"] not in gone
                   and min(right, o["bbox_pdf_pt"][2]) - max(left, o["bbox_pdf_pt"][0]) > 3
-                  and ruled((o["bbox_pdf_pt"][1] + o["bbox_pdf_pt"][3]) / 2)]
+                  and on_lines((o["bbox_pdf_pt"][1] + o["bbox_pdf_pt"][3]) / 2, rows)]
         read = [part for text, (y0, y1, l, r, alone) in zip(texts, lines) if text
                 for part in (numbered_parts(text, ink[y0:y1, l:r], (l, y0, r, y1)) if alone else [(text, (l, y0, r, y1))])]
         page["regions"].append({"id": f"ink-lines-{region['id']}", "engine": config.recognition_model_name, "supersedes": inside,

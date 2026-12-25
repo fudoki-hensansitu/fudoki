@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from ingestion.lib.scan_ocr import ink_lines, numbered_parts, parted
+from ingestion.lib.scan_ocr import ink_lines, numbered_parts, on_lines, parted
 
 
 def printed(*marks, height=120, width=300):
@@ -28,6 +28,10 @@ class InkLines(unittest.TestCase):
     def test_what_is_printed_apart_on_a_line_is_read_apart(self):
         ink = printed((10, 40, 20, 50), (10, 40, 54, 84), (10, 40, 120, 150), (10, 40, 260, 290))
         self.assertEqual([line[2:4] for line in parted(ink, (10, 40, 20, 290, True))], [(20, 84), (120, 150), (260, 290)])
+
+    def test_a_row_left_unread_keeps_what_was_detected_there(self):
+        lines = [line[:2] for line in ink_lines(printed((10, 40, 20, 230), (60, 68, 20, 230)), 30)]
+        self.assertEqual([on_lines(middle, lines) for middle in (25, 64)], [True, False])
 
 
 if __name__ == '__main__':
