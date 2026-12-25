@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { ARCHIVE_BUCKET, evaluationObjectKey, evaluationObjectSlot, originObjectKey, originObjectSlot } from './storage'
 
 const nonEmptyString = z.string().min(1).refine(value => value.trim().length > 0, { message: 'Blank text is not allowed' })
 const sha256Schema = z.string().regex(/^[a-f0-9]{64}$/)
@@ -109,21 +108,10 @@ export const unresolvedCandidatesSchema = z.array(z.object({
 })
 export type UnresolvedCandidate = z.infer<typeof unresolvedCandidatesSchema>[number]
 
-export const archivedOriginSchema = z.object({
-  bucket: z.literal(ARCHIVE_BUCKET),
-  files: z.array(z.object({
-    key: nonEmptyString,
-    sha256: sha256Schema,
-    final_url: z.httpUrl(),
-  }).strict()).min(1),
-  archived_at: z.iso.datetime({ offset: true }),
-}).strict()
-export type ArchivedOrigin = z.infer<typeof archivedOriginSchema>
-
 const selectedFields = {
   status: z.literal('selected'),
   ...documentFields,
-  archive: archivedOriginSchema.nullable(),
+  archive: z.unknown().optional(),
 }
 const unselectedFields = {
   status: z.literal('unselected'),
@@ -137,54 +125,24 @@ export const sourceSelectionSchema = z.discriminatedUnion('status', [
 export type SourceSelection = z.infer<typeof sourceSelectionSchema>
 export type SelectedSource = Extract<SourceSelection, { status: 'selected' }>
 
-function checkArchive(
-  ctx: z.RefinementCtx,
-  path: (string | number)[],
-  files: { format: 'csv' | 'pdf'; sha256: string }[],
-  receipt: ArchivedOrigin,
-  slot: string,
-  singleKey: (format: 'csv' | 'pdf') => string,
-) {
-  if (receipt.files.length !== files.length) {
-    ctx.addIssue({ code: 'custom', path, message: 'Archive differs from the selected files' })
-    return
-  }
-  const keys = new Set<string>()
-  for (const [fileIndex, file] of files.entries()) {
-    const saved = receipt.files[fileIndex]!
-    const numberedPrefix = slot + '-'
-    const suffix = saved.key.startsWith(numberedPrefix) ? saved.key.slice(numberedPrefix.length) : ''
-    const numbered = /^[1-9]\d*\.(csv|pdf)$/.test(suffix) && suffix.endsWith(`.${file.format}`)
-    const single = saved.key === singleKey(file.format)
-    if ((!single && !numbered) || saved.sha256 !== file.sha256 || keys.has(saved.key)) {
-      ctx.addIssue({ code: 'custom', path: [...path, 'files', fileIndex], message: 'Archive differs from the selected target or file' })
-    }
-    keys.add(saved.key)
-  }
-}
+type RefinedSelection =
+  | { status: 'selected'; target: SourceTarget }
+  | { status: 'unselected'; target: SourceTarget; candidates: { id: string }[] }
 
-type RefinedSelection<T extends SourceTarget> =
-  | { status: 'selected'; target: T; files: { format: 'csv' | 'pdf'; sha256: string }[]; archive: ArchivedOrigin | null }
-  | { status: 'unselected'; target: T; candidates: { id: string }[] }
-
-function refineSelections<T extends SourceTarget>(slot: (target: T) => string, key: (target: T, format: 'csv' | 'pdf') => string) {
-  return (selections: RefinedSelection<T>[], ctx: z.RefinementCtx) => {
-    const targets = new Set<string>()
-    for (const [index, selection] of selections.entries()) {
-      const targetId = targetKey(selection.target)
-      if (targets.has(targetId)) ctx.addIssue({ code: 'custom', path: [index, 'target'], message: 'Duplicate target' })
-      targets.add(targetId)
-      if (selection.status === 'unselected') {
-        const ids = selection.candidates.map(candidate => candidate.id)
-        if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Duplicate candidate ID' })
-      } else if (selection.archive) {
-        checkArchive(ctx, [index, 'archive'], selection.files, selection.archive, slot(selection.target), format => key(selection.target, format))
-      }
+function refineSelections(selections: RefinedSelection[], ctx: z.RefinementCtx) {
+  const targets = new Set<string>()
+  for (const [index, selection] of selections.entries()) {
+    const targetId = targetKey(selection.target)
+    if (targets.has(targetId)) ctx.addIssue({ code: 'custom', path: [index, 'target'], message: 'Duplicate target' })
+    targets.add(targetId)
+    if (selection.status === 'unselected') {
+      const ids = selection.candidates.map(candidate => candidate.id)
+      if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', path: [index, 'candidates'], message: 'Duplicate candidate ID' })
     }
   }
 }
 
-export const sourceSelectionsSchema = z.array(sourceSelectionSchema).superRefine(refineSelections(originObjectSlot, originObjectKey))
+export const sourceSelectionsSchema = z.array(sourceSelectionSchema).superRefine(refineSelections)
 
 export const powerBiAcquisitionSchema = z.object({
   type: z.literal('powerbi'),
@@ -225,7 +183,7 @@ export const evaluationSelectionSchema = z.discriminatedUnion('status', [
 export type EvaluationSelection = z.infer<typeof evaluationSelectionSchema>
 export type SelectedEvaluation = Extract<EvaluationSelection, { status: 'selected' }>
 
-export const evaluationSelectionsSchema = z.array(evaluationSelectionSchema).superRefine(refineSelections(evaluationObjectSlot, evaluationObjectKey))
+export const evaluationSelectionsSchema = z.array(evaluationSelectionSchema).superRefine(refineSelections)
 
 export function targetKey(target: SourceTarget): string {
   return JSON.stringify([

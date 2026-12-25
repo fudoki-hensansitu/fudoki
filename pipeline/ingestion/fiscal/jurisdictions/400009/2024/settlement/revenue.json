@@ -1,0 +1,863 @@
+{
+  "schema_version": 2,
+  "target": {
+    "jurisdiction": "400009",
+    "fiscal_year": 2024,
+    "document_kind": "settlement"
+  },
+  "direction": "revenue",
+  "conversions": [
+    {
+      "id": "general-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "glyphs": {
+                "15435": "齢"
+              },
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。並びの外にある1字はここに書く。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "general-revenue"
+        }
+      ]
+    },
+    {
+      "id": "fiscal-adjustment-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "財政調整基金特別会計",
+        "table_id": "fiscal-adjustment-fund-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                },
+                "予算現額と収入済額との増減額": {
+                  "kind": "amount"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "fiscal-adjustment-fund-revenue"
+        }
+      ]
+    },
+    {
+      "id": "public-debt-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "公債管理特別会計",
+        "table_id": "public-debt-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "public-debt-revenue"
+        }
+      ]
+    },
+    {
+      "id": "municipal-promotion-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "市町村振興基金特別会計",
+        "table_id": "municipal-promotion-fund-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "municipal-promotion-fund-revenue"
+        }
+      ]
+    },
+    {
+      "id": "national-health-insurance-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "national-health-insurance-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "glyphs": {
+                "15435": "齢"
+              },
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。並びの外にある1字はここに書く。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "national-health-insurance-revenue"
+        }
+      ]
+    },
+    {
+      "id": "single-parent-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "母子父子寡婦福祉資金貸付事業特別会計",
+        "table_id": "single-parent-loan-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "single-parent-loan-revenue"
+        }
+      ]
+    },
+    {
+      "id": "disaster-relief-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "災害救助基金特別会計",
+        "table_id": "disaster-relief-fund-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "disaster-relief-fund-revenue"
+        }
+      ]
+    },
+    {
+      "id": "farming-support-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "就農支援資金貸付事業特別会計",
+        "table_id": "farming-support-loan-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "farming-support-loan-revenue"
+        }
+      ]
+    },
+    {
+      "id": "prefectural-forest-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "県営林造成事業特別会計",
+        "table_id": "prefectural-forest-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "prefectural-forest-revenue"
+        }
+      ]
+    },
+    {
+      "id": "forestry-improvement-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "林業改善資金助成事業特別会計",
+        "table_id": "forestry-improvement-loan-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "forestry-improvement-loan-revenue"
+        }
+      ]
+    },
+    {
+      "id": "coastal-fishery-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "沿岸漁業改善資金助成事業特別会計",
+        "table_id": "coastal-fishery-loan-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "coastal-fishery-loan-revenue"
+        }
+      ]
+    },
+    {
+      "id": "small-enterprise-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "小規模企業者等設備導入資金貸付事業特別会計",
+        "table_id": "small-enterprise-loan-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "small-enterprise-loan-revenue"
+        }
+      ]
+    },
+    {
+      "id": "public-land-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "公共用地先行取得事業特別会計",
+        "table_id": "public-land-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "public-land-revenue"
+        }
+      ]
+    },
+    {
+      "id": "prefectural-wharf-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "県営埠頭施設整備運営事業特別会計",
+        "table_id": "prefectural-wharf-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "glyphs": {
+                "22164": "芦"
+              },
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。並びの外にある1字はここに書く。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "prefectural-wharf-revenue"
+        }
+      ]
+    },
+    {
+      "id": "housing-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "住宅管理特別会計",
+        "table_id": "housing-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "備考": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の備考は過誤納金・徴収猶予分などの注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "housing-revenue"
+        }
+      ]
+    }
+  ]
+}

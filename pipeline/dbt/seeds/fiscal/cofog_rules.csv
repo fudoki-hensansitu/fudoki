@@ -582,3 +582,9 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1735,fukuoka-2024-18,400009,一般会計,,災害復旧費,教育施設災害復旧費,,高等学校災害復旧費,eq,,assigned,09.2,retained,目,,福岡県 高等学校の災害復旧の目を中等教育に分類する。名称からの判断。,true
 1736,fukuoka-2024-19,400009,一般会計,,災害復旧費,庁舎等災害復旧費,,庁舎等災害復旧費,eq,,assigned,01.3.3,retained,目,,福岡県 庁舎等の災害復旧の目をその他一般サービスに分類する。庁舎の共通の規則（vocab-office-building）と同じ扱い。名称からの判断。,true
 1737,fukuoka-2024-20,400009,一般会計,,諸支出金,財政調整基金特別会計繰出金,,財政調整基金特別会計繰出金,eq,,out-of-scope,,retained,目,,福岡県 財政調整基金特別会計への繰出の目は基金への積立で、金融資産への振替のため対象外とする（chuo-public-utility-payment-fund と同じ扱い）。名称からの判断。,false
+1738,kind-fallback-municipal-promotion-fund,,,市町村振興基金,,,,,,,assigned,01,retained,目,,市町村振興基金の会計の事務の目を一般公共サービス 01 に分類する。市町村への支援で、段階は名称から特定できない。一般会計への繰出は先の規則（kind-x-transfer-to-general）が対象外にする（例: 400009 福岡県）。,true
+1739,kind-x-small-enterprise-loan-advancement,,,小規模企業者等設備導入資金,,,,高度化資金助成費,eq,,out-of-scope,,retained,目,,小規模企業者等設備導入資金貸付事業の高度化資金助成費は、節が貸付金だけの目で、金融資産の取得のため対象外とする（kind-x-single-parent-loans と同じ。例: 400009 福岡県）。,false
+1740,kind-fallback-small-enterprise-loan,,,小規模企業者等設備導入資金,,,,,,,assigned,04.1,retained,目,,小規模企業者等への設備導入の資金の貸付の事務と助成を一般経済・商業 04.1 に分類する（kind-fallback-sme-advancement-loan と同じ。例: 400009 福岡県）。,false
+1741,kind-fallback-prefectural-wharf,,,県営埠頭,,,,,,,assigned,04.5.2,retained,目,,県営埠頭の整備・運営の目を水運 04.5.2 に分類する（fukuoka-2024-17 と同じ）。公債費の目は先の規則が受ける（例: 400009 福岡県）。,false
+1742,kind-x-prefectural-housing-deposit,,,県営住宅,,,,県営住宅敷金管理費,eq,,unclassifiable,,retained,目,,県営住宅の敷金の管理は預り金の受払いで、機能別の経費ではない（kind-fallback-metropolitan-housing-deposit と同じ。例: 400009 福岡県）。,false
+1743,kind-fallback-prefectural-housing,,,県営住宅,,,,,,,assigned,06.1,retained,目,,県営住宅の管理の特別会計の目を住宅開発 06.1 に分類する（kind-fallback-municipal-housing と同じ。例: 400009 福岡県）。,false

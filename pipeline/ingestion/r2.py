@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import IO
 
 WAITS = (15, 30, 45, 60, 60, 60, 60, 60)
@@ -19,8 +20,9 @@ WAITS = (15, 30, 45, 60, 60, 60, 60, 60)
 
 def objects(*args: str, stdout: IO[bytes] | int | None = None, quiet: bool = False) -> subprocess.CompletedProcess:
     command = ['cf', 'r2', 'objects', *args]
-    if args[:1] == ('get',) and (keys := s3_keys()):
-        return s3_get(command, keys, args[1], args[args.index('--bucket-name') + 1], stdout, quiet)
+    if args[0] in ('get', 'put') and (keys := s3_keys()):
+        body = Path(args[args.index('--file') + 1]).read_bytes() if args[0] == 'put' else None
+        return s3_object(command, keys, args[1], args[args.index('--bucket-name') + 1], body, stdout, quiet)
     for wait in (*WAITS, None):
         done = subprocess.run(command, stdout=subprocess.PIPE if stdout is None else stdout, stderr=subprocess.PIPE)
         if done.returncode == 0:
@@ -75,16 +77,19 @@ def derive_keys() -> tuple[str, str] | None:
             continue
         if token_id:
             return token_id, hashlib.sha256(token.encode()).hexdigest()
-    print('R2 S3 credentials not found; reading through cf', file=sys.stderr, flush=True)
+    print('R2 S3 credentials not found; using cf', file=sys.stderr, flush=True)
     return None
 
 
-def s3_get(command: list[str], keys: tuple[str, str], key: str, bucket: str, stdout: IO[bytes] | int | None, quiet: bool) -> subprocess.CompletedProcess:
+def s3_object(command: list[str], keys: tuple[str, str], key: str, bucket: str, upload: bytes | None,
+              stdout: IO[bytes] | int | None, quiet: bool) -> subprocess.CompletedProcess:
+    method = 'GET' if upload is None else 'PUT'
     account = os.environ['CLOUDFLARE_ACCOUNT_ID']
     host = f'{account}.r2.cloudflarestorage.com'
     path = '/' + urllib.parse.quote(f'{bucket}/{key}', safe='/-_.~')
     for wait in (*WAITS, None):
-        request = urllib.request.Request(f'https://{host}{path}', headers=signed_headers(host, path, keys))
+        request = urllib.request.Request(f'https://{host}{path}', data=upload, method=method,
+                                         headers=signed_headers(method, host, path, keys))
         status, body = None, bytearray()
         try:
             with urllib.request.urlopen(request, timeout=300) as response:
@@ -108,12 +113,12 @@ def s3_get(command: list[str], keys: tuple[str, str], key: str, bucket: str, std
             if status == 404:
                 stderr = f'The specified object does not exist: {bucket}/{key}\n'.encode()
             else:
-                stderr = f'R2 S3 GET failed ({status or error!r}): {bucket}/{key}\n'.encode()
+                stderr = f'R2 S3 {method} failed ({status or error!r}): {bucket}/{key}\n'.encode()
             if wait is None or (status is not None and status != 429 and status < 500):
                 if not quiet:
                     print(stderr.decode(), end='', file=sys.stderr, flush=True)
                 raise subprocess.CalledProcessError(1, command, None, stderr) from error
-            print(f'R2 S3 GET failed ({status or error!r}); retrying in {wait}s: {key}', file=sys.stderr, flush=True)
+            print(f'R2 S3 {method} failed ({status or error!r}); retrying in {wait}s: {key}', file=sys.stderr, flush=True)
             time.sleep(wait)
             if stdout is not None and not isinstance(stdout, int):
                 stdout.seek(0)
@@ -121,12 +126,12 @@ def s3_get(command: list[str], keys: tuple[str, str], key: str, bucket: str, std
     raise AssertionError('unreachable')
 
 
-def signed_headers(host: str, path: str, keys: tuple[str, str]) -> dict[str, str]:
+def signed_headers(method: str, host: str, path: str, keys: tuple[str, str]) -> dict[str, str]:
     now = datetime.datetime.now(datetime.timezone.utc)
     stamp, day = now.strftime('%Y%m%dT%H%M%SZ'), now.strftime('%Y%m%d')
     payload = 'UNSIGNED-PAYLOAD'
     signed = 'host;x-amz-content-sha256;x-amz-date'
-    canonical = f'GET\n{path}\n\nhost:{host}\nx-amz-content-sha256:{payload}\nx-amz-date:{stamp}\n\n{signed}\n{payload}'
+    canonical = f'{method}\n{path}\n\nhost:{host}\nx-amz-content-sha256:{payload}\nx-amz-date:{stamp}\n\n{signed}\n{payload}'
     scope = f'{day}/auto/s3/aws4_request'
     to_sign = f'AWS4-HMAC-SHA256\n{stamp}\n{scope}\n{hashlib.sha256(canonical.encode()).hexdigest()}'
     key = ('AWS4' + keys[1]).encode()
