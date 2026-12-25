@@ -81,12 +81,25 @@ def code_path(value: str) -> Path:
     return path
 
 
-def options_schema(conversion: dict) -> str:
-    return str(Path(conversion['converter']).with_name('options.schema.json'))
+TEXT_CONVERTER = 'fiscal/layouts/generic_text/convert.py'
+MIXED_CONVERTER = 'fiscal/layouts/generic_mixed/convert.py'
+
+
+def options_schemas(conversion: dict) -> list[str]:
+    own = str(Path(conversion['converter']).with_name('options.schema.json'))
+    return [*options_schemas({'converter': TEXT_CONVERTER}), own] if conversion['converter'] == MIXED_CONVERTER else [own]
+
+
+def read_options_schema(conversion: dict) -> dict:
+    schema, *added = (json.loads(code_path(relative).read_text()) for relative in options_schemas(conversion))
+    for extra in added:
+        schema['properties'].update(extra['properties'])
+    return schema
 
 
 FINGERPRINT_EXCLUDED = frozenset({'fiscal/manifest.py', 'lib/imports.py'})
-GENERIC_PDF_CONVERTERS = frozenset({'fiscal/layouts/generic_text/convert.py',
+GENERIC_PDF_CONVERTERS = frozenset({TEXT_CONVERTER,
+                                    MIXED_CONVERTER,
                                     'fiscal/layouts/generic_scan/convert.py',
                                     'fiscal/layouts/workflow_text/convert.py'})
 DISCOVERY_PATTERN_KINDS = ('layout', 'headers', 'subject', 'breakdown', 'repairs')
@@ -159,7 +172,7 @@ def _resource_references(path: Path) -> tuple[list[str], list | None]:
 
 
 def code_entries(conversion: dict, *, patterns: dict | None = None) -> list[str]:
-    pending = [conversion['converter'], options_schema(conversion)]
+    pending = [conversion['converter'], *options_schemas(conversion)]
     workflow = conversion['options'].get('workflow')
     if workflow is not None:
         from ingestion.generic.workflow import selections
@@ -290,8 +303,9 @@ def validate(document: dict, *, path: Path | None = None, check_code: bool = Tru
             if not conversion['converter'].startswith(allowed) or not conversion['converter'].endswith('/convert.py'):
                 raise ValueError('Converter must be a shared or target-local layout entry')
             code_path(conversion['converter'])
-            schema_path = code_path(options_schema(conversion))
-            jsonschema.Draft202012Validator(json.loads(schema_path.read_text())).validate(conversion['options'])
+            if conversion['converter'] == (TEXT_CONVERTER if conversion.get('ocr_inputs') else MIXED_CONVERTER):
+                raise ValueError(f'A text PDF with OCR pages is read by {MIXED_CONVERTER}, one without by {TEXT_CONVERTER}')
+            jsonschema.Draft202012Validator(read_options_schema(conversion)).validate(conversion['options'])
             if 'workflow' in conversion['options']:
                 if conversion['converter'] not in GENERIC_PDF_CONVERTERS:
                     raise ValueError('PDF workflow requires a generic PDF converter')

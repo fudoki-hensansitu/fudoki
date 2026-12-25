@@ -13,6 +13,7 @@ import statistics
 import unicodedata
 
 from ingestion.lib.node_tables import NodeTables
+from ingestion.lib.ocr_lookalikes import read_as_printed
 from ingestion.lib.ocr_names import AmountDictionary, correct_amount
 from ingestion.lib.pdf_rules import PageRules, Rule
 from shared.amount import number
@@ -455,7 +456,7 @@ class Builder:
 
     def node(self, parent: Node | None, axis: str, depth: int, level: str | None, code: str | None,
              name: str, line: Line, page: int, *, reuse: bool) -> Node:
-        identity = (parent.key if parent else None, axis, level, code, name)
+        identity = (parent.key if parent else None, axis, level, code, read_as_printed(name))
         if reuse and identity in self.by_identity:
             return self.by_identity[identity]
         ordinal = self.ordinals[identity]

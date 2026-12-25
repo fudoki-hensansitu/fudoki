@@ -201,7 +201,7 @@
     },
     {
       "id": "long-term-care-initial",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "6c28c16c069c660880ae926371539bd0e074010a655fa94f3133f0179e4cb227"

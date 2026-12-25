@@ -6,7 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-from ingestion.lib import node_tables, text_checks
+from ingestion.lib import node_tables, ocr_lookalikes, text_checks
 
 OCR_READING_CONVERTERS = frozenset({'fiscal/layouts/generic_scan/convert.py'})
 STATEMENT_READING_CONVERTERS = frozenset({'fiscal/layouts/settlement_statement/convert.py'})
@@ -40,7 +40,8 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
             corrections=[rule for rule in conversion['options'].get('name_corrections', ())
                          if reading == 'text' or 'observation_id' not in rule],
             headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())],
-            agreed={kind for entry in declared for kind in entry.get('unread_text', ())})
+            agreed={kind for entry in declared for kind in entry.get('unread_text', ())},
+            respell=lambda page, text: ocr_lookalikes.read_as_printed(text) if page in ocr_pages else text)
         result['ocr_pages'] = ocr_pages
         result['reading'] = reading
     except Exception as error:
