@@ -11,6 +11,11 @@ OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0},
             'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'y_range'], 'properties': {
                 'page': {'type': 'integer', 'minimum': 1},
                 'y_range': {'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0}}}}},
+        'continued': {
+            'type': 'array', 'minItems': 1, 'uniqueItems': True, 'items': {'type': 'integer', 'minimum': 1},
+            'description': 'Pages whose first table goes on from the page before under no header, its first row tight to the top rule '
+                           '(福岡県の予算の細節), above a table with a header of its own. The last column rule is carried down to the '
+                           'next table, so the first table is not taken for a headless note and keeps its row rules.'},
         'indents': {
             'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0},
             'description': 'Where the page draws a short rule that only sets 細節 in from 節 (福岡県の予算). '
@@ -22,6 +27,14 @@ TAB = 100.0
 
 def without_indents(found, indents):
     return replace(found, vertical=tuple(r for r in found.vertical if not indents[0] <= r.position <= indents[1]))
+
+
+def carried_down(found):
+    left, right = min(r.position for r in found.vertical), max(r.position for r in found.vertical)
+    column = max((r for r in found.vertical if left + SLACK < r.position < right - SLACK and r.start < found.height / 2),
+                 key=lambda r: r.position)
+    lower = min((r.start for r in found.vertical if r.start > column.end), default=column.end)
+    return replace(found, vertical=tuple(replace(r, end=lower + 1) if r is column else r for r in found.vertical))
 
 
 def within(found, tables):
@@ -37,6 +50,7 @@ def within(found, tables):
 def dropped(found, tall=TAB):
     if isinstance(tall, dict):
         found = within(found, tall.get('tables', ()))
+        found = carried_down(found) if found.page in tall.get('continued', ()) else found
         return without_indents(found, tall['indents']) if 'indents' in tall else found
     vertical = [r for r in found.vertical if not (r.start < EDGE and r.end > found.height - EDGE)]
     horizontal = [r for r in found.horizontal if EDGE < r.position < found.height - EDGE]
