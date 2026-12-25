@@ -853,7 +853,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         whole = normalize(text(line_of(label, money)))
-        bracketed_subject = (bracketed_subjects is not None and bool(label)
+        bracketed_subject = (group.subject and bracketed_subjects is not None and bool(label)
                              and bracketed_subjects.module.marked(label))
         if (above is not None and code is None and label and not money
                 and (opened := above.module.opens(entries, index, whole, previous)) is not None):
