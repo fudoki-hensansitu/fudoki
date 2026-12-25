@@ -22,7 +22,7 @@ def request(method: str, key: str = '', query: dict[str, str] | None = None, bod
     host = f'{os.environ["CLOUDFLARE_ACCOUNT_ID"]}.r2.cloudflarestorage.com'
     path = '/' + urllib.parse.quote(f'{BUCKET}/{key}' if key else BUCKET, safe='/-_.~')
     search = '&'.join(f'{urllib.parse.quote(k, safe="-_.~")}={urllib.parse.quote(v, safe="-_.~")}' for k, v in sorted((query or {}).items()))
-    for wait in (2, 5, 15, 30, None):
+    for wait in (2, 5, 15, 30, 60, 60, 120, None):
         now = datetime.datetime.now(datetime.timezone.utc)
         stamp, day = now.strftime('%Y%m%dT%H%M%SZ'), now.strftime('%Y%m%d')
         payload = hashlib.sha256(body or b'').hexdigest()
