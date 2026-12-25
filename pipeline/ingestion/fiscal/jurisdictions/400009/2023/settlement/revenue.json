@@ -181,7 +181,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "13f82b899aa655b8e5f37c0b280783a6e7ecc14428c42c0ab170704d544e1fd9",
+          "bytes": 1962713
         },
         {
           "id": "general-revenue-ocr-4",
@@ -208,7 +210,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "2b13f3fd22319a6916fe75c9d8eabfd6299fcdcf806e4e54afa09f387cebb93a",
+          "bytes": 2053152
         },
         {
           "id": "general-revenue-ocr-5",
@@ -235,7 +239,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "4eb1662127717e4fe3b9eab698f934f57ac9da6312d885885d96c773bf22524c",
+          "bytes": 2189347
         },
         {
           "id": "general-revenue-ocr-6",
@@ -262,7 +268,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "0e9642912098eb075eb502cbbeefab6ce351af0ffb4346c3945b709aa419ec71",
+          "bytes": 1973188
         },
         {
           "id": "general-revenue-ocr-7",
@@ -285,7 +293,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "1833cdd53b20d37130664cdab2bed8cc0cbd42f9c767d68f5af57d6e95277622",
+          "bytes": 1037836
         }
       ]
     },
@@ -397,7 +407,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "2927de7e43539f1044a621e558305498b7aa7d74edfbf93c36c6972559244e83",
+          "bytes": 159744
         }
       ]
     },
@@ -509,7 +521,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "099200c678cc34732bd617bc499d705c6bb2da919d117cad9ba57df7e838d3f9",
+          "bytes": 354594
         }
       ]
     },
@@ -621,7 +635,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "02f51461ff37d4677a880364c4407bfd21d2247f4f200f08227eb79eeda442c0",
+          "bytes": 231110
         }
       ]
     },
@@ -737,7 +753,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "cb07322d4c49bc22f42aa28852ecea4fe56a510b981bcafb54338d46a3877dbd",
+          "bytes": 1163514
         }
       ]
     },
@@ -851,7 +869,9 @@
             "dashed_rules": true,
             "ink_dark": 215,
             "clean_digits": true
-          }
+          },
+          "sha256": "3f8a44f8f8f2610c4e90fbe2ed4d215f127907a9ca0c4cec9b2b46129bc18850",
+          "bytes": 519574
         }
       ]
     },
