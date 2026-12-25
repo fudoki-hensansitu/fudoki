@@ -8,6 +8,7 @@ from pathlib import Path
 from ingestion.fiscal.layouts.settlement_statement.statement import Box, build
 from ingestion.generic.observe import Word
 from ingestion.generic.scan import _paddle_pieces, apply_name_corrections, apply_variant_chars
+from ingestion.lib.ocr_lookalikes import settle
 from ingestion.lib.ocr_names import AmountDictionary, AmountRule
 from ingestion.lib.pdf_rules import PageRules, detect
 from ingestion.lib.ocr_ink import superseded
@@ -87,4 +88,5 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
     corrections = AmountDictionary(hashlib.sha256(json.dumps(rules, ensure_ascii=False, sort_keys=True).encode())
                                    .hexdigest(), tuple(AmountRule(**rule) for rule in rules)) if rules else None
     result = build(options['table_id'], [(page_rules(p), observed[p]) for p in pages], corrections)
+    notes.extend(settle(result.tables.nodes, options.get('printed_names', ())))
     return {options['table_id']: {'node_tables': result.tables, 'notes': [*result.notes, *notes]}}

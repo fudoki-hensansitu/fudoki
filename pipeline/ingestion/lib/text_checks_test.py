@@ -1,5 +1,6 @@
 import unittest
 
+from ingestion.lib.ocr_lookalikes import read_as_printed
 from ingestion.lib.text_checks import chars_of, conserve
 
 
@@ -41,6 +42,12 @@ class TextConservationTests(unittest.TestCase):
         result = conserve(chars, [node('地域支援事業繰出金（介護予防・日常生活支', (100, 100, 200, 110))], [],
                           page_sizes=SIZES)
         self.assertEqual(result['totals']['dropped'], 5)
+
+    def test_a_misread_character_put_right_across_a_wrap_leaves_nothing(self):
+        chars = printed(((100, 100, 200, 110), '地域包括支援センタ'), ((100, 112, 140, 122), '一運営'))
+        result = conserve(chars, [node('地域包括支援センター運営', (100, 100, 200, 122))], [], page_sizes=SIZES,
+                          respell=lambda page, text: read_as_printed(text))
+        self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
     def test_agreed_kind_is_counted_apart_and_other_kinds_are_dropped(self):
         chars = printed(((100, 100, 160, 110), '道路費'), ((400, 100, 460, 110), '国庫支出金'), ((480, 100, 520, 110), '事業概要'))

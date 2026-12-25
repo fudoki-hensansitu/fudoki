@@ -9,7 +9,7 @@
   "conversions": [
     {
       "id": "general-settlement-1",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "29cd3fe0f3257ea105145da382bcfa6ad3fa4ca1dfe7727cc17b80c529c3f4db"
@@ -357,7 +357,7 @@
     },
     {
       "id": "general-settlement-2",
-      "converter": "fiscal/layouts/generic_text/convert.py",
+      "converter": "fiscal/layouts/generic_mixed/convert.py",
       "inputs": [
         {
           "sha256": "d988841d6005b0c0807093ceb8487c5b40d838576afba29f604116f08da766e5"

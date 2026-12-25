@@ -30,7 +30,7 @@ export default defineConfig({
     ],
     sidebar: [
       '/',
-      { label: 'AI に繋ぐ', items: ['/mcp', '/chatgpt', '/claude', '/codex', '/claude-code', '/cursor'] },
+      { label: 'AI に繋ぐ', items: ['/start', '/mcp', '/chatgpt', '/claude', '/codex', '/claude-code', '/cursor'] },
       { label: 'プログラムから使う', items: ['/rest'] },
       { label: 'データ', items: ['/data', '/evaluations'] },
       { label: 'ヘルプ', items: ['/support', '/privacy', '/terms'] },

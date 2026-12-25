@@ -863,6 +863,14 @@
             "observed_name": "5予備",
             "corrected_name": "5予備費",
             "reason": "原画の頁423は目「5 予備費」。墨の読み直しが末尾の「費」を落とした。"
+          },
+          {
+            "id": "p133-overtime",
+            "page": 133,
+            "code": "2",
+            "observed_name": "联外力務手当",
+            "corrected_name": "時間外勤務手当",
+            "reason": "原画133頁の節の欄は「2 時間外勤務手当」（169,000円）。"
           }
         ],
         "code_readings": [

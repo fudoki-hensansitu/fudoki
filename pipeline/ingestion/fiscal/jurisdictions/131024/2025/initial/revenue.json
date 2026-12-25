@@ -298,7 +298,17 @@
           "quirks": {
             "stacked_tables_apart": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p9-carryover",
+            "page": 9,
+            "code": "4",
+            "observed_name": "繰越这金",
+            "corrected_name": "繰越金",
+            "reason": "原画9頁の款の欄は「4 繰越金」。字の間の空きを1字と読んだ。"
+          }
+        ]
       },
       "expected_tables": [
         {
