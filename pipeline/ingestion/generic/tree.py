@@ -8,7 +8,7 @@ import hashlib
 import re
 import unicodedata
 
-from ingestion.generic.patterns import Quirk, document_quirk, load as load_pattern, quirk
+from ingestion.generic.patterns import WORKFLOW, Quirk, document_quirk, load as load_pattern, quirk
 from ingestion.generic.notes import kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
@@ -192,7 +192,8 @@ def code_columns(bands):
             if subject_bands and subject_bands[-1] is not bands[index - 1]:
                 break
             subject_bands.append(band)
-    return subject_bands, "bands", len(subject_bands)
+    levels = {band.header[-1] for band in subject_bands}
+    return subject_bands, "bands", len(levels)
 
 
 def column_groups(logical):
@@ -224,6 +225,7 @@ SUBJECT_MARK = re.compile(r'^(?:[〇○◯]|[OＯ](?=[^\x00-\x7f０-９Ａ-Ｚ�
 CARRY_OVER_TAG = re.compile(r'[(（]?(?:一部)?(?:繰越明許費?|逓次繰越|事故繰越し?)[)）]?')
 RATE_TAG = re.compile(r'[0-9]+/[0-9]+')
 PAREN_TAIL = re.compile(r'(?:[(（][^()（）]*[)）])+$')
+FUNDING_HEADING = '(特定財源の内訳'
 YEAR_LED = re.compile(r'^([0-9]{1,2})(?:19|20)[0-9]{2}年')
 COUNTED = re.compile(r'^[0-9０-９]+(?:番(?!号)|歳|階|年(?!金)|か月|ヶ月|箇所|世帯|人目|ミリ|キロ|メートル|インチ|時間(?!外))')
 ONLY_COUNT = re.compile(r'^[0-9]+(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$')
@@ -587,6 +589,15 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
             code, name = None, line_text
         entries.append((label, money, code, name))
     return entries
+
+
+def priced_row(logical: Logical, item: Item) -> bool:
+    centres = [sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in item.lines]
+    return any(band.kind == 'amount' and band.header and is_amount_kind(band.header[-1])
+               and any(is_amount(word.text) and any(abs((word.y0 + word.y1) / 2 - centre) <= 2.0
+                                                    for centre in centres)
+                       for word in band.words)
+               for band in logical.bands)
 
 
 def same_amount_cell(logical: Logical, previous: Item, item: Item) -> bool:
@@ -1087,6 +1098,11 @@ def _measure(item: Item, label: list[Glyph], code: str | None, joined: bool = Fa
             if band.x0 - 1 <= cx <= band.x1:
                 item.level = index
         item.level = item.level if item.level is not None else len(item.group.bands) - 1
+        fourth = ((WORKFLOW.get() or {}).get('hierarchy') or {}).get('subject', {}).get('fourth_level_axis')
+        if item.group.mode in ('bands', 'names') and not fourth:
+            head = item.group.bands[item.level].header
+            item.level = next((i for i, band in enumerate(item.group.bands)
+                               if band.header and head and band.header[-1] == head[-1]), item.level)
         if code is None and item.group.mode == 'bands' and (at_rule := document_quirk('unnumbered_names_at_rule')) is not None:
             item.level = at_rule.module.level(first.x0, item.group.bands, item.level, first.y1 - first.y0)
 
@@ -1920,6 +1936,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     summing: dict[str, list] = {}
     flushing: dict[str, tuple] = {}
     flush_heads: dict[int, bool] = {}
+    funding_blocks: dict[str, bool] = {}
     for logical in logicals:
         if scanned:
             margins, edges, limits, name_edges = (scan_margins, scan_edges, scan_limits, scan_name_edges) \
@@ -1970,7 +1987,18 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     digit_set.module.measure(group_items, digit_set.value)
             if group.subject and uncounted is not None:
                 group_items = uncounted.module.split(uncounted.value, group_items)
+            funding = funding_blocks.get(group.axis, False) if group.subject else False
             for position, item in enumerate(group_items):
+                if group.subject and item.code is None and not item.amounts and item.name and not TOTAL.search(item.name):
+                    if normalize(item.name).startswith(FUNDING_HEADING):
+                        funding = True
+                    elif funding and priced_row(logical, item):
+                        funding = False
+                    if funding:
+                        item.role = 'note'
+                        continue
+                if item.code is not None or item.amounts or item.level == -1 or TOTAL.search(item.name or ''):
+                    funding = False
                 if (TRANSFER.search(PAREN_TAIL.sub('', item.name)) and not group.subject
                         and not is_plain_name(layout, item)):
                     item.role = 'annotation'
@@ -1988,6 +2016,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                       and not is_plain_name(layout, item)
                       and (kind_of(PAREN_TAIL.sub('', item.name)) is not None or is_account_code(item.name))):
                     item.role = 'annotation'
+            if group.subject:
+                funding_blocks[group.axis] = funding
             found[id(group)] = group_items
         subject = next((g for g in ordered if g.subject), None)
         if subject is not None and (untitled(subject) or logical.opening) and logical.level_titles is not None:
