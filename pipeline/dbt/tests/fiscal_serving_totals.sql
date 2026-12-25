@@ -18,6 +18,7 @@ with settlement_nodes as (
 ), doc as (
     select e.jurisdiction_code, e.fiscal_year, e.document_kind, e.account_name,
         sum(s.amount_yen) filter (where s.level = 'kan') as kan_sum,
+        sum(s.amount_yen) filter (where s.level = 'moku') as moku_sum,
         sum(s.amount_yen) filter (where sp.is_leaf) as leaf_sum
     from {{ ref('expenditure_subject') }} s
     join {{ ref('expenditure') }} e using (expenditure_id)
@@ -43,3 +44,9 @@ from doc
 left join division_kou_without_moku d using (jurisdiction_code, fiscal_year, document_kind, account_name)
 left join declared_gaps g using (jurisdiction_code, fiscal_year, document_kind, account_name)
 where kan_sum <> leaf_sum + coalesce(d.amount, 0) + coalesce(g.amount, 0)
+  and not exists (
+    select 1 from {{ ref('fiscal_subject_excerpt') }} x
+    where x.jurisdiction_code = doc.jurisdiction_code and x.fiscal_year = doc.fiscal_year
+      and x.document_kind = doc.document_kind and x.account_name = doc.account_name
+      and x.printed_yen = doc.kan_sum and x.listed_yen = doc.moku_sum
+  )
