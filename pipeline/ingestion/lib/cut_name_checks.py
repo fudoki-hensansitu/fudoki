@@ -7,12 +7,14 @@ from ingestion.generic.layout import normalize
 
 def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
     priced = {amount['node_key'] for amount in amounts}
-    children, pages, ends = defaultdict(set), defaultdict(list), defaultdict(float)
+    children, pages, ends, levels = defaultdict(set), defaultdict(list), defaultdict(float), defaultdict(list)
     for node in nodes:
         children[node.get('parent_node_key')].add(node['node_key'])
         if node.get('x0') is None or node.get('physical_page') is None:
             continue
         pages[node['physical_page']].append(node)
+        if normalize(node.get('code_text') or ''):
+            levels[node['axis_header'], node.get('depth')].append(node['node_key'] in priced)
         if node['node_key'] in priced:
             ends[node['axis_header']] = max(ends[node['axis_header']], node['x1'])
     found = []
@@ -23,6 +25,9 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
                 continue
             above = _above(rows[:index], node)
             if above is None or above['node_key'] in priced or children[above['node_key']] - {node['node_key']}:
+                continue
+            beside = levels[above['axis_header'], above.get('depth')]
+            if children[above['node_key']] and 2 * sum(beside) <= len(beside):
                 continue
             numbered = bool(normalize(above.get('code_text') or ''))
             height = min(node['y1'] - node['y0'], above['y1'] - above['y0'])

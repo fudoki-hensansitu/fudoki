@@ -22,8 +22,14 @@ class CutNamesTest(unittest.TestCase):
         self.assertEqual(self.found(rows, {'b', 'c'}), [])
 
     def test_the_rest_of_a_name_read_as_its_only_child_is_cut(self):
-        rows = [node('a', '国庫補助金過年度', 100, '1'), {**node('b', '返還金', 112, x0=68), 'parent_node_key': 'a'}]
-        self.assertEqual(self.found(rows, {'b'}), [('1国庫補助金過年度', '返還金')])
+        rows = [node('a', '国庫補助金過年度', 100, '1'), {**node('b', '返還金', 112, x0=68), 'parent_node_key': 'a'},
+                node('c', '報酬', 140, '2'), node('d', '旅費', 160, '3')]
+        self.assertEqual(self.found(rows, {'b', 'c', 'd'}), [('1国庫補助金過年度', '返還金')])
+
+    def test_a_heading_among_headings_may_have_one_row(self):
+        rows = [node('a', '一般職給料', 100, '2'), {**node('b', '一般職給料', 112, x0=68), 'parent_node_key': 'a'},
+                node('c', '報酬', 140, '1')]
+        self.assertEqual(self.found(rows, {'b'}), [])
 
     def test_an_unnumbered_row_is_cut_only_when_it_fills_the_column(self):
         self.assertEqual(self.found([node('a', '指定管理', 100), node('b', '委託料', 112)], {'b'}), [('指定管理', '委託料')])

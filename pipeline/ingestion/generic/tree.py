@@ -16,6 +16,7 @@ from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Gl
                                       normalize, runs, text)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$)[0-9]|[〇○●◎□■◇◆]')
+BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
@@ -653,8 +654,9 @@ class PricedRows:
         height = first.y1 - first.y0
         alike = [priced for coded, offset, priced in self.rows
                  if coded == (item.code is not None) and abs(offset - (first.x0 - item.group.x0)) <= max(3, .5 * height)]
-        return (len(alike) >= 5 and sum(alike) >= .8 * len(alike)
-                and (item.code is not None or max(g.x1 for g in last) >= self.end - 2 * height))
+        if item.code is not None:
+            return len(alike) >= 5 and 2 * sum(alike) > len(alike)
+        return len(alike) >= 5 and sum(alike) >= .8 * len(alike) and max(g.x1 for g in last) >= self.end - 2 * height
 
     def follows(self, item: Item, label: list[Glyph]) -> bool:
         last = item.lines[-1]
@@ -671,19 +673,20 @@ class PricedRows:
         slack += (last.y1 - last.y0) * (1 if unclosed(item.name) else .5)
         return (self.follows(item, label)
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
-                and self.expects_amount(item))
+                and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
 
 
-def priced_rows(logicals: list[Logical]) -> dict[str, PricedRows]:
+def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
     found: dict[str, PricedRows] = defaultdict(PricedRows)
     for logical in logicals:
         for group in column_groups(logical):
             if group.subject:
                 continue
             for line in lines([w for band in group.bands for w in band.words]):
-                label, money = _split_line(line)
+                settings = (layout or {}).get(group.axis) or {}
+                label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
                 shown = normalize(text(label))
-                if not label or UNIT_CELL.match(shown) or shown[:1] in '(（' and shown[-1:] in ')）':
+                if not label or UNIT_CELL.match(shown) or BRACKETED.fullmatch(shown):
                     continue
                 found[group.axis].rows.append((_split_code(shown)[0] is not None, label[0].x0 - group.x0, bool(money)))
                 if money:
@@ -1902,12 +1905,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     taught = [logical for logical in logicals if not logical.ocr] or logicals
     margins = code_margins(taught)
     edges = number_edges(taught, pattern)
-    limits, priced = line_limits(taught), priced_rows(taught)
+    limits, priced = line_limits(taught), priced_rows(taught, layout)
     stacking = stacked_columns(taught)
     scanned = [logical for logical in logicals if logical.ocr] if taught is not logicals else []
     if scanned:
         scan_margins, scan_edges, scan_limits = code_margins(scanned), number_edges(scanned, pattern), line_limits(scanned)
-        scan_priced = priced_rows(scanned)
+        scan_priced = priced_rows(scanned, layout)
         text_taught = (margins, edges, limits, priced)
     skipped: list[Logical] = []
     gaps = document_quirk('code_gap_wraps')
