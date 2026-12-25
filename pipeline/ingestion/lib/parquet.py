@@ -71,16 +71,16 @@ def write_parquet(path: Path, rows: Iterable[Mapping[str, object]], *,
         with duckdb.connect() as connection:
             connection.execute(f"CREATE TABLE data ({_quote(order_column)} BIGINT, {', '.join(declarations)})")
             while batch := list(islice(source, batch_size)):
-                values: list[list[object]] = [[] for _ in range(len(names) + 1)]
-                for row in batch:
-                    if set(row) != name_set:
-                        raise ValueError("Record columns differ from declared schema")
-                    for column in columns:
-                        column.validate(row[column.name])
-                    values[0].append(count)
-                    for index, name in enumerate(names, 1):
-                        values[index].append(row[name])
-                    count += 1
+                if any(row.keys() != name_set for row in batch):
+                    raise ValueError("Record columns differ from declared schema")
+                values: list[list[object]] = [list(range(count, count + len(batch)))]
+                for column in columns:
+                    items = [row[column.name] for row in batch]
+                    if not set(map(type, items)) <= set(_PYTHON_TYPES[column.type]):
+                        for item in items:
+                            column.validate(item)
+                    values.append(items)
+                count += len(batch)
                 arrow = pyarrow.Table.from_arrays(
                     [pyarrow.array(items, type=field.type) for items, field in zip(values, schema)], schema=schema)
                 connection.register("batch", arrow)

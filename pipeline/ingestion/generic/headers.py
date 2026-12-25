@@ -100,6 +100,7 @@ def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: 
     return found if found is not None else joined
 
 
+@lru_cache(maxsize=2 ** 12)
 def dictionary_header(header: str, document_kind: str) -> str:
     from ingestion.lib.node_tables import phase_dictionary
     parts = header.split('／')

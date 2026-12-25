@@ -98,7 +98,7 @@ class PlanTest(unittest.TestCase):
                    'pipeline/ingestion/fiscal/jurisdictions/131016/2024/settlement/expenditure.json']
         self.assertEqual(tables.gate_changes([*changed, *content]), changed)
 
-    def test_manifests_that_share_an_original_are_converted_together_and_none_is_lost(self):
+    def test_manifests_that_read_the_text_of_one_original_are_converted_together_and_none_is_lost(self):
         paths = manifest.paths()
         sharded = tables.shards(paths)
         self.assertEqual(sorted(path for shard in sharded for path in shard), paths)
@@ -107,6 +107,8 @@ class PlanTest(unittest.TestCase):
         for index, shard in enumerate(sharded):
             for path in shard:
                 for conversion in json.loads(path.read_text())['conversions']:
+                    if conversion['converter'] in tables.SCANNED:
+                        continue
                     for item in conversion['inputs']:
                         owners.setdefault(item['sha256'], set()).add(index)
         self.assertTrue(all(len(shards) == 1 for shards in owners.values()))

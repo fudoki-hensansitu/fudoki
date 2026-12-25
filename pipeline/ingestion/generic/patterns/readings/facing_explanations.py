@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 import re
-import subprocess
-import tempfile
 import unicodedata
 from pathlib import Path
 
 from ingestion.fiscal.manifest import sha_file
+from ingestion.generic import observations
 from ingestion.generic.observe import Page, Word, observe
 from ingestion.generic.reading import Reading
+from ingestion.lib import page_image
 from ingestion.lib.node_tables import AMOUNT_COLUMNS, write_coverage_words
 from ingestion.lib.table_columns import node_columns, node_rows
 from ingestion.lib.parquet import write_parquet
@@ -86,12 +86,7 @@ def hidden_copies(pdf: Path, page: Page, report: dict) -> Page:
     pairs = [(a, b) for members in by_line.values() for a in members for b in members
              if abs(glyphs[b][0][0] - glyphs[a][0][0] - shift) < .3 and abs(glyphs[b][0][1] - glyphs[a][0][1]) < .3]
     pairs = chained_pairs(glyphs, pairs)
-    import numpy as np
-    from PIL import Image
-    with tempfile.TemporaryDirectory() as directory:
-        subprocess.run(['pdftoppm', '-f', str(page.number), '-l', str(page.number), '-r', '144', '-gray', '-png',
-                        str(pdf), str(Path(directory) / 'page')], check=True)
-        image = np.array(Image.open(next(Path(directory).glob('page*.png'))).convert('L'))
+    image = page_image.render(pdf, page.number, cropped=False)
     scale = image.shape[1] / page.width
 
     def ink(index: int) -> float:
@@ -241,7 +236,7 @@ class Reader(Reading):
         report = defaultdict(int)
         pdf = Path(source['path'])
         observed = [hidden_copies(pdf, Page(p.number, p.width, p.height, [w for w in p.words if w.text.strip()], p.rules), report)
-                    for p in observe(pdf, numbers_)]
+                    for p in observe(pdf, numbers_, observations.words(source, numbers_))]
         observed = self.drop_repeated(observed, options.get('repeated_pages', ()), report)
         folder = Path(destination)
         table_id = options['table_id']

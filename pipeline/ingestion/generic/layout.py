@@ -22,10 +22,12 @@ HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 
 
+@lru_cache(maxsize=2 ** 16)
 def normalize(text: str) -> str:
     return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text))
 
 
+@lru_cache(maxsize=2 ** 16)
 def is_amount(text: str) -> bool:
     text = normalize(text)
     return text in {normalize(d) for d in DASHES} or AMOUNT.fullmatch(text) is not None
