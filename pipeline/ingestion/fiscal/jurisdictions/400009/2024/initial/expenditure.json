@@ -92,7 +92,17 @@
               "説明": {
                 "pattern": "indent",
                 "options": {
-                  "bare_amounts": true
+                  "bare_amounts": true,
+                  "quirks": {
+                    "flush_headings": [
+                      {
+                        "page": 343,
+                        "y": 168.5,
+                        "reason": "目と同じ高さに印字した見出し。下の字下げした行の親で、金額を印字しない。原画で確かめた。",
+                        "beside_subject": true
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -8525,13 +8535,6 @@
             "reason": "説明の名前の横に印字した人数。金額ではないので取り込まない。"
           },
           {
-            "id": "p343-heading",
-            "page": 343,
-            "observation_id": "p343:ink-lines-setsumei:r2",
-            "observed": "公安委員会運営費",
-            "reason": "金額を印字しない見出し。下の「委員報酬」と「委員会活動費」の金額だけを読む。"
-          },
-          {
             "id": "p343-people-4",
             "page": 343,
             "observation_id": "p343:ink-lines-setsumei:r4",
@@ -8551,6 +8554,13 @@
             "observation_id": "p346:table:a0:result0:r27",
             "observed": "883,4429,271,200|び手数料",
             "reason": "取り込まない財源内訳の列の読みに、列の罫が「|」として混ざった。"
+          },
+          {
+            "id": "p348-drop-ink-14-a14-result0-r0",
+            "page": 348,
+            "observation_id": "p348:ink-14:a14:result0:r0",
+            "observed": "(单位：千円)",
+            "reason": "表の外に印字した単位が、前の表の最後の名前へ続いた。"
           },
           {
             "id": "p355-people-10",
@@ -8853,7 +8863,23 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p309-name-ink-lines-setsumei-r24-18",
+            "id": "p309-name-ink-lines-setsumei-r20-18",
+            "page": 309,
+            "observation_id": "p309:ink-lines-setsumei:r20",
+            "observed_name": "セン夕",
+            "corrected_name": "センタ",
+            "reason": "字形の似た字に読んだ。原画で確かめた。"
+          },
+          {
+            "id": "p309-name-ink-lines-setsumei-r21-19",
+            "page": 309,
+            "observation_id": "p309:ink-lines-setsumei:r21",
+            "observed_name": "一",
+            "corrected_name": "ー",
+            "reason": "字形の似た字に読んだ。原画で確かめた。"
+          },
+          {
+            "id": "p309-name-ink-lines-setsumei-r24-20",
             "page": 309,
             "observation_id": "p309:ink-lines-setsumei:r24",
             "observed_name": "一",
@@ -8861,7 +8887,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p315-name-ink-lines-moku-r2-19",
+            "id": "p315-name-ink-lines-moku-r2-21",
             "page": 315,
             "observation_id": "p315:ink-lines-moku:r2",
             "observed_name": "橋りよ",
@@ -8869,7 +8895,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p316-name-ink-lines-setsumei-r2-20",
+            "id": "p316-name-ink-lines-setsumei-r2-22",
             "page": 316,
             "observation_id": "p316:ink-lines-setsumei:r2",
             "observed_name": "橋りよ",
@@ -8877,7 +8903,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p319-name-ink-lines-setsumei-r3-21",
+            "id": "p319-name-ink-lines-setsumei-r3-23",
             "page": 319,
             "observation_id": "p319:ink-lines-setsumei:r3",
             "observed_name": "舖",
@@ -8885,7 +8911,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-setsumei-r2-22",
+            "id": "p320-name-ink-lines-setsumei-r2-24",
             "page": 320,
             "observation_id": "p320:ink-lines-setsumei:r2",
             "observed_name": "橋りよ",
@@ -8893,7 +8919,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-moku-r1-23",
+            "id": "p320-name-ink-lines-moku-r1-25",
             "page": 320,
             "observation_id": "p320:ink-lines-moku:r1",
             "observed_name": "橋りよ",
@@ -8901,7 +8927,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-setsumei-r4-24",
+            "id": "p320-name-ink-lines-setsumei-r4-26",
             "page": 320,
             "observation_id": "p320:ink-lines-setsumei:r4",
             "observed_name": "橋りよ",
@@ -8909,7 +8935,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-setsumei-r6-25",
+            "id": "p320-name-ink-lines-setsumei-r6-27",
             "page": 320,
             "observation_id": "p320:ink-lines-setsumei:r6",
             "observed_name": "橋りよ",
@@ -8917,7 +8943,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-moku-r4-26",
+            "id": "p320-name-ink-lines-moku-r4-28",
             "page": 320,
             "observation_id": "p320:ink-lines-moku:r4",
             "observed_name": "橋りよ",
@@ -8925,7 +8951,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p320-name-ink-lines-setsumei-r8-27",
+            "id": "p320-name-ink-lines-setsumei-r8-29",
             "page": 320,
             "observation_id": "p320:ink-lines-setsumei:r8",
             "observed_name": "橋りよ",
@@ -8933,7 +8959,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p325-name-ink-lines-setsumei-r0-28",
+            "id": "p325-name-ink-lines-setsumei-r0-30",
             "page": 325,
             "observation_id": "p325:ink-lines-setsumei:r0",
             "observed_name": "壞",
@@ -8941,7 +8967,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p325-name-ink-lines-setsumei-r10-29",
+            "id": "p325-name-ink-lines-setsumei-r10-31",
             "page": 325,
             "observation_id": "p325:ink-lines-setsumei:r10",
             "observed_name": "壞",
@@ -8949,7 +8975,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p325-name-ink-lines-setsumei-r19-30",
+            "id": "p325-name-ink-lines-setsumei-r19-32",
             "page": 325,
             "observation_id": "p325:ink-lines-setsumei:r19",
             "observed_name": "壞",
@@ -8957,7 +8983,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p327-name-ink-lines-setsumei-r13-31",
+            "id": "p327-name-ink-lines-setsumei-r13-33",
             "page": 327,
             "observation_id": "p327:ink-lines-setsumei:r13",
             "observed_name": "港濟",
@@ -8965,7 +8991,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p339-name-ink-lines-setsu-r0-32",
+            "id": "p339-name-ink-lines-setsu-r0-34",
             "page": 339,
             "observation_id": "p339:ink-lines-setsu:r0",
             "observed_name": "地城",
@@ -8973,7 +8999,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p349-name-ink-lines-setsumei-r4-33",
+            "id": "p349-name-ink-lines-setsumei-r4-35",
             "page": 349,
             "observation_id": "p349:ink-lines-setsumei:r4",
             "observed_name": "搜",
@@ -8981,7 +9007,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p349-name-ink-lines-setsumei-r6-34",
+            "id": "p349-name-ink-lines-setsumei-r6-36",
             "page": 349,
             "observation_id": "p349:ink-lines-setsumei:r6",
             "observed_name": "搜",
@@ -8989,7 +9015,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p359-name-ink-lines-setsumei-r2-35",
+            "id": "p359-name-ink-lines-setsumei-r2-37",
             "page": 359,
             "observation_id": "p359:ink-lines-setsumei:r2",
             "observed_name": "獎",
@@ -8997,7 +9023,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p380-name-ink-lines-setsumei-r21-36",
+            "id": "p380-name-ink-lines-setsumei-r21-38",
             "page": 380,
             "observation_id": "p380:ink-lines-setsumei:r21",
             "observed_name": "獎",
@@ -9005,7 +9031,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p381-name-ink-lines-setsumei-r5-37",
+            "id": "p381-name-ink-lines-setsumei-r5-39",
             "page": 381,
             "observation_id": "p381:ink-lines-setsumei:r5",
             "observed_name": "一",
@@ -9013,7 +9039,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p384-name-ink-lines-setsumei-r7-38",
+            "id": "p384-name-ink-lines-setsumei-r7-40",
             "page": 384,
             "observation_id": "p384:ink-lines-setsumei:r7",
             "observed_name": "歷史",
@@ -9021,7 +9047,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p409-name-ink-lines-setsumei-r2-39",
+            "id": "p409-name-ink-lines-setsumei-r2-41",
             "page": 409,
             "observation_id": "p409:ink-lines-setsumei:r2",
             "observed_name": "会計～",
@@ -9029,7 +9055,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p409-name-ink-lines-setsumei-r6-40",
+            "id": "p409-name-ink-lines-setsumei-r6-42",
             "page": 409,
             "observation_id": "p409:ink-lines-setsumei:r6",
             "observed_name": "会計～",
@@ -9037,7 +9063,7 @@
             "reason": "字形の似た字に読んだ。原画で確かめた。"
           },
           {
-            "id": "p409-name-ink-lines-setsumei-r11-41",
+            "id": "p409-name-ink-lines-setsumei-r11-43",
             "page": 409,
             "observation_id": "p409:ink-lines-setsumei:r11",
             "observed_name": "会計～",
@@ -9163,6 +9189,15 @@
             "observed_name": "感染症対応資金",
             "corrected_name": "新型コロナウイルス感染症対応資金",
             "reason": "2行に折り返した内訳の名前の1行目が、字下げが2行目と同じため外れた。原画で確かめた。"
+          },
+          {
+            "id": "p343-beside-subject",
+            "page": 343,
+            "code": "",
+            "observed_name": "公安委員会運営費",
+            "corrected_name": "公安委員会運営費",
+            "corrected_code": null,
+            "reason": "番号のない見出し。目と同じ高さの見出しとして開くときに付く空の番号を外す。"
           }
         ]
       },
@@ -20130,6 +20165,24 @@
             ],
             "reason": "同じ頁の上にある歳入の表。歳入の変換で読む。"
           }
+        ],
+        "name_corrections": [
+          {
+            "id": "p84-name-ink-lines-setsumei-r2-0",
+            "page": 84,
+            "observation_id": "p84:ink-lines-setsumei:r2",
+            "observed_name": "O元金",
+            "corrected_name": "元金",
+            "reason": "字形の似た字に読んだ。原画で確かめた。"
+          },
+          {
+            "id": "p84-name-ink-lines-setsumei-r4-1",
+            "page": 84,
+            "observation_id": "p84:ink-lines-setsumei:r4",
+            "observed_name": "O利子",
+            "corrected_name": "利子",
+            "reason": "字形の似た字に読んだ。原画で確かめた。"
+          }
         ]
       },
       "expected_tables": [
@@ -20755,7 +20808,15 @@
                 "options": {
                   "bare_amounts": true,
                   "quirks": {
-                    "headings": true
+                    "headings": true,
+                    "flush_headings": [
+                      {
+                        "page": 98,
+                        "y": 145.2,
+                        "reason": "目と同じ高さに印字した見出し。下の字下げした行の親で、金額を印字しない。原画で確かめた。",
+                        "beside_subject": true
+                      }
+                    ]
                   }
                 }
               }
@@ -21689,6 +21750,17 @@
             ],
             "name": "三池港荷役機械等整備事業費",
             "reason": "2〜3行に折り返して印字した名前を、1つの名前として読み直した。原画で確かめた。"
+          }
+        ],
+        "name_corrections": [
+          {
+            "id": "p98-beside-subject",
+            "page": 98,
+            "code": "",
+            "observed_name": "苅田港本港地区埠頭用地整備事業費",
+            "corrected_name": "苅田港本港地区埠頭用地整備事業費",
+            "corrected_code": null,
+            "reason": "番号のない見出し。目と同じ高さの見出しとして開くときに付く空の番号を外す。"
           }
         ]
       },
