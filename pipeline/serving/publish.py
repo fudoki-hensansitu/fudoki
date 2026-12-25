@@ -9,7 +9,7 @@
     ... --dry-run --snapshot <file> --report <md>   # 公開中の中身（前回の同期の写し）との差を Markdown に書く（PR の check）
     ... --queria                           # build の後に Queria 用の作業用カタログへ書き出す
 
-build は自治体を組（表が約1300ずつ）に分けて順に流し、組ごとの warehouse を `.build/batches/` に置く。
+build は自治体を組（表が約1300ずつ）に分けて、CPU とメモリの許す数だけ並べて流し、組ごとの warehouse を `.build/batches/<組>/` に置く。
 全部の組の build と検査が通ってから、組の warehouse をまとめて1つの表として読み、D1 へ1回だけ差分で書く。
 
 既定は `--since`（省略時は origin/main と HEAD の分岐点）から HEAD までの差分で範囲を決める。
@@ -43,6 +43,7 @@ import time
 import tomllib
 from collections import Counter
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ingestion.fiscal import manifest, tables
@@ -223,7 +224,7 @@ def declared_fiscal(codes: list[str]) -> list[str]:
 
 
 TABLES_PER_BATCH = 1300
-WAREHOUSE = PIPELINE / '.build/warehouse.duckdb'
+BATCH_MEMORY = 4 * 10 ** 9
 BATCHES = PIPELINE / '.build/batches'
 
 
@@ -370,17 +371,19 @@ def main() -> None:
 def build(groups: list[list[str]]) -> list[str]:
     shutil.rmtree(BATCHES, ignore_errors=True)
     BATCHES.mkdir(parents=True)
-    out = []
-    for i, codes in enumerate(groups):
-        started = time.time()
-        print(f'組 {i + 1}/{len(groups)}: {len(codes)} 自治体', flush=True)
-        run('uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote',
-            *[a for code in codes for a in ('--jurisdiction', code)])
-        path = BATCHES / f'{i:02}.duckdb'
-        shutil.move(WAREHOUSE, path)
-        out += ['--warehouse', str(path)]
-        print(f'組 {i + 1}/{len(groups)}: {time.time() - started:.0f} 秒', flush=True)
-    return out
+    with ThreadPoolExecutor(tables.jobs(BATCH_MEMORY)) as pool:
+        directories = pool.map(build_batch, (BATCHES / f'{i:02}' for i in range(len(groups))), groups)
+        return [arg for directory in directories for arg in ('--warehouse', str(directory / 'warehouse.duckdb'))]
+
+
+def build_batch(directory: Path, codes: list[str]) -> Path:
+    started = time.monotonic()
+    command = ['uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote', '--build-dir', str(directory),
+               *[a for code in codes for a in ('--jurisdiction', code)]]
+    done = subprocess.run(command, cwd=PIPELINE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+    print(f'$ {" ".join(command)}\n{done.stdout}組 {directory.name}: {len(codes)} 自治体 {time.monotonic() - started:.0f} 秒', flush=True)
+    done.check_returncode()
+    return directory
 
 
 if __name__ == '__main__':
