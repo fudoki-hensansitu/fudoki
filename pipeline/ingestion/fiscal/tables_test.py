@@ -107,7 +107,7 @@ class PlanTest(unittest.TestCase):
         for index, shard in enumerate(sharded):
             for path in shard:
                 for conversion in json.loads(path.read_text())['conversions']:
-                    if conversion.get('ocr_inputs'):
+                    if conversion['converter'] in tables.SCANNED:
                         continue
                     for item in conversion['inputs']:
                         owners.setdefault(item['sha256'], set()).add(index)

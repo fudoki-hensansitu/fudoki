@@ -31,11 +31,15 @@ def remembered(sha: str, settings: dict, make: Callable[[], object]) -> object:
     if path.exists():
         return json.loads(path.read_text())
     found = make()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    partial = path.with_suffix(f'.{os.getpid()}')
-    partial.write_text(json.dumps(found))
-    partial.replace(path)
+    save(path, found)
     return found
+
+
+def save(path: Path, found: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(f'.{path.name}.{os.getpid()}')
+    partial.write_text(json.dumps(found, ensure_ascii=False))
+    partial.replace(path)
 
 
 def _file(sha: str, asked: str) -> Path:

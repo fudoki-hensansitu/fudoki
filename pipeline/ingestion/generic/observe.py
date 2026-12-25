@@ -358,12 +358,11 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
                                merge_rules(_to_poppler(page, _segments(drawn(page), pdf)) + glyph_rules)))
             page.close()
     if cache is not None:
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({'pages': pages, 'character_map': character_map or {},
-                                     'stamped_notes': stamped_notes or [], 'observed': [
+        from ingestion.generic.observations import save
+        save(cache, {'pages': pages, 'character_map': character_map or {}, 'stamped_notes': stamped_notes or [], 'observed': [
             {'number': p.number, 'width': p.width, 'height': p.height,
              'words': [[w.text, w.x0, w.y0, w.x1, w.y1] for w in p.words],
-             'rules': [[r.x0, r.y0, r.x1, r.y1] for r in p.rules]} for p in result]}, ensure_ascii=False))
+             'rules': [[r.x0, r.y0, r.x1, r.y1] for r in p.rules]} for p in result]})
     return result
 
 

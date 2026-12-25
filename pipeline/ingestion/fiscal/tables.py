@@ -32,6 +32,7 @@ GATES = (Path(__file__).resolve(), ASSEMBLY)
 WORKFLOWS = re.compile(r'^\.github/(workflows/(ingestion-tables|ingestion-store-check)\.yml|actions/)')
 NOT_CONTENT = frozenset(PIPELINE / 'ingestion' / name for name in (
     'fiscal/manifest.py', 'fiscal/storage.py', 'fiscal/conservation.py', 'lib/imports.py', 'lib/digit_recheck.py'))
+SCANNED = frozenset(f'fiscal/layouts/{name}/convert.py' for name in ('generic_scan', 'settlement_statement'))
 MAX_SHARDS = 16
 MANIFESTS_PER_SHARD = 8
 MAX_JOBS = 4
@@ -230,7 +231,7 @@ def groups(paths: list[Path]) -> list[list[Path]]:
     for path in paths:
         group = [path]
         shas = {item['sha256'] for conversion in json.loads(path.read_text())['conversions']
-                if not conversion.get('ocr_inputs') for item in conversion['inputs']}
+                if conversion['converter'] not in SCANNED for item in conversion['inputs']}
         for other in {id(owner[sha]): owner[sha] for sha in shas if sha in owner}.values():
             group = other + group
             found.remove(other)
