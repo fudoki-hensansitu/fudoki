@@ -168,33 +168,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2020/settlement-1.pdf",
-            "sha256": "5839d97636a24ea4a036e8202fa99a39bda7cd9fa57f9668f78c53f4d3c487d9",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/settlement-2.pdf",
-            "sha256": "d746beb9864e16055789cebb8c543d6904aed5b053ef018fa48bb6b5118b7779",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/settlement-3.pdf",
-            "sha256": "f1f90d9a01db4a1abd581238fc045f51ead70e95f90985c9ef5136c7b8ae7a64",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/settlement-4.pdf",
-            "sha256": "f47e05ef408c4a4ea539ff422387e03b4d479c18b2a69ddf0eb83585db2ea81d",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:09:49.968Z"
-      }
+      ]
     },
     {
       "target": {
@@ -392,33 +366,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2021/settlement-1.pdf",
-            "sha256": "208ee071672d00d790ed7fa2325f35b1c6ccef51a480b31c86b35f014103ae44",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r3kessansho-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2021/settlement-2.pdf",
-            "sha256": "8477b068a4d5a998da2614391a1e932fa7d1d5d1693cbcfed3723cb7e6f9dc6e",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r3kessansho-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2021/settlement-3.pdf",
-            "sha256": "a07b565e9646532e43251b1ad17f3b1ee2630787eee61390ab5b6b885f63fecb",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r3kessansho-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2021/settlement-4.pdf",
-            "sha256": "acb62c97b2f97eb46f5d0356a2444d0c8ca1578407301cdb9305705e71e6190f",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r3kessansho-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:09:58.724Z"
-      }
+      ]
     },
     {
       "target": {
@@ -551,18 +499,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/initial.pdf",
-            "sha256": "ecda3050bbcf01961ba1725f3ddaa54031163beed1eb808ee6c9285c29485d28",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r4yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:26.064Z"
-      }
+      ]
     },
     {
       "target": {
@@ -719,33 +656,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/settlement-1.pdf",
-            "sha256": "2a5737008ae22202c6dca8e7f14ec22591b24dea815b629258d411a051cd58f8",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r4kessansho-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2022/settlement-2.pdf",
-            "sha256": "e51210e291d9f01fb330627f81f21a1f64aeec95e05ef68ffe697ec3e35dd759",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r4kessansho-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2022/settlement-3.pdf",
-            "sha256": "f7ea2024b1f20aef632ef56e511dd28b00678ce6f105df5c69bccc439779d40c",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r4kessansho-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2022/settlement-4.pdf",
-            "sha256": "f9a29838a1d2d1d22b7e096245014cc8afd539623d7eea5aef2da2b25106a43a",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r4kessansho-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:10:09.752Z"
-      }
+      ]
     },
     {
       "target": {
@@ -791,18 +702,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/supplementary-1.pdf",
-            "sha256": "0d93e7bbbd91482e91464e6c9a205332e0a43c774592205995ee78c125c72d3d",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r4yosansho-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:28.110Z"
-      }
+      ]
     },
     {
       "target": {
@@ -848,18 +748,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/supplementary-2.pdf",
-            "sha256": "314b16a64411807ae25c4b4010adbce30a22e4db56503e37c58cc76c6477e7c1",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r4yosansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:30.529Z"
-      }
+      ]
     },
     {
       "target": {
@@ -905,18 +794,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/supplementary-3.pdf",
-            "sha256": "78d01820ef92fb0b04fd9cbda61c4b5d2182bac37a7c72ad39d0b1e51b6b0e19",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r4yosansho-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:32.834Z"
-      }
+      ]
     },
     {
       "target": {
@@ -962,18 +840,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/supplementary-4.pdf",
-            "sha256": "67f1f627dc3fcfb203485de59e88b06acf3f4807a7d85711ad6f745d3cc82b59",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r4yosansho-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:34.814Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1106,18 +973,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/initial.pdf",
-            "sha256": "ea074363ada65ef50780dd1957a06be9744e90e75b8f7bf858771011704650cb",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:39.128Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1274,38 +1130,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/settlement-1.pdf",
-            "sha256": "4784b820c56ce13ac3d826e2410b60cd20e234fa42f6b55a5eb1f5e84bb89e33",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r5kessansho-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2023/settlement-2.pdf",
-            "sha256": "6ac3696dca35c9f0cd37004dca252c3b868f1d87b19beaee719cf68587604233",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r5kessansho-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2023/settlement-3.pdf",
-            "sha256": "73fa9ef92789f45f5f24249dc87b029c2f8df5fef62c5e44a51598ac5007595f",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r5kessansho-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2023/settlement-4.pdf",
-            "sha256": "9d9299ef3b5fa2f8578e6d8066f7d4e348c71e1e8fdfa100ec8b1a99478f5e81",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r5kessansho-6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2023/settlement-5.pdf",
-            "sha256": "9fbf4be1b326068265526a32ffac76804cff6705193224dd5754afbeed72cde3",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r5kessansho-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:10:25.456Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1351,18 +1176,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/supplementary-1.pdf",
-            "sha256": "810ca753064c1fc986a84afc58aa82fbbde01e9bbc6c57b26991d343f3389727",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:43.539Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1408,18 +1222,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/supplementary-2.pdf",
-            "sha256": "3f6fb21a1a68abd73063661c935db6544da91870e4a2e52f11c48c124afe60c5",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:45.713Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1465,18 +1268,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/supplementary-3.pdf",
-            "sha256": "1a320626f0d115f4dcf616223afe605657f6f3f5dd84cb090819eee6bea70221",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:47.603Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1522,18 +1314,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/supplementary-4.pdf",
-            "sha256": "dab0c2ec6a0a9aa2d1c8b3702e751c18b9073d219557a2b5bba9b58602c300bb",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho-4_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:49.643Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1579,18 +1360,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/supplementary-5.pdf",
-            "sha256": "64c9d1db5f3c06f3d08959c47b32d13ad2521d0f5d93ca82ba9584462d47db46",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r5yosansho-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:52.248Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1723,18 +1493,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/initial.pdf",
-            "sha256": "fe9b906bdac8a5ebb8d5aeae09cfa283b299ee15b538cc14373802a2d4fd85e3",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6kaikeiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:54.824Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1891,38 +1650,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/settlement-1.pdf",
-            "sha256": "063bf9201dd4db00d33c30bf092bb02cf3561750cfd401da2ae77727492557aa",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r6kessansho-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2024/settlement-2.pdf",
-            "sha256": "7d193a7dc56593b9d5bf4d61aa490ea5709ead7998e07889f5a5e56251691d0a",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r6kessansho-6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2024/settlement-3.pdf",
-            "sha256": "c270b3f1617065120090f2398c024162de1deb0016c91a9dec3a8e9d3164e77f",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r6kessansho-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2024/settlement-4.pdf",
-            "sha256": "c6b47001436e31f77a5a7261cf39bfb5709243fae39d353ab5dadb9f2d1dcf1c",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r6kessansho-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2024/settlement-5.pdf",
-            "sha256": "e1bfe2e66d49c572623065404c5e8a57a2978da4b4766ff3a6d8ba18917f8d59",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/15979/r6kessansho-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:10:39.395Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2000,23 +1728,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/supplementary-1-1.pdf",
-            "sha256": "b45c09632c1e7dc8b98e22d3476e39569998e8574d35478e920fa9d8833c3b76",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6yosansho-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2024/supplementary-1-2.pdf",
-            "sha256": "eefe74bb1a06d07261e6252af7cda0ceeedf550b7db84cd554e5eb902f67d16f",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6kaikeiyosan-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:10:45.412Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2062,18 +1774,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/supplementary-2.pdf",
-            "sha256": "9d65097a65ffc4e95b93d24e0a8ef87bc50f0dead4615db9630660636ae9a66c",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6yosansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:48:59.638Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2119,18 +1820,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/supplementary-3.pdf",
-            "sha256": "55595bf1f39e3552e597ac52eef31152ccfcabaa01f38ffe7cf90b5471ebca8d",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6yosansho-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:01.670Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2176,18 +1866,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/supplementary-4.pdf",
-            "sha256": "eefe74bb1a06d07261e6252af7cda0ceeedf550b7db84cd554e5eb902f67d16f",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r6kaikeiyosan-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:03.892Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2320,18 +1999,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/initial.pdf",
-            "sha256": "d8783bb65906f6780918a03286b6f0375c06562a8528f10784e682123a2f8235",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7kaikeiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:08.320Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2387,18 +2055,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/supplementary-1.pdf",
-            "sha256": "79b56968859ef18ea6b94f33c37b816d9c737f2b3b9b1018d8902cba79ac64fc",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7yosansho-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:10.355Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2444,18 +2101,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/supplementary-2.pdf",
-            "sha256": "2f2c0da4bfd02562236d95b35772ad0200a760efa57d126bae059e5033eb5ed6",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7yosansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:12.512Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2501,18 +2147,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/supplementary-3.pdf",
-            "sha256": "74a372a053be134e2c692dbbc8acad2c48f30da2a7341a20108614675b936fb5",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7yosansho-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:14.753Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2558,18 +2193,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/supplementary-4.pdf",
-            "sha256": "1d1292ff9c847439ecb8e5d31f6f7a462842a1c50ef4239bd10f4b1799730907",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7yosansho-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:16.767Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2615,18 +2239,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/supplementary-5.pdf",
-            "sha256": "6496961cefb5e3022a7b4e9fc0dabd4f596e3b5816bbb5833c6fab99ea934b68",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r7hoseiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:18.802Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2759,18 +2372,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2026/initial.pdf",
-            "sha256": "bbb4dee3ef9bde7b2d7db4544e066d591347bb8d261fc18f0c20fd2b85695d49",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r8kaikeiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:21.367Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2816,18 +2418,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2026/supplementary-1.pdf",
-            "sha256": "ac8fc17fdcd0e175f727e376deb1c905e12954763983c5bc20dcb691c2bc03e4",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r8yosansho-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:23.361Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2873,18 +2464,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2026/supplementary-2.pdf",
-            "sha256": "11275f5b50284a95a39cabfbd738a09ddb0801fd7d387f2ccbb636a9b4a89a24",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r8yosansho-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:25.361Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2930,18 +2510,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2026/supplementary-3.pdf",
-            "sha256": "2da75a0495f0d1cc91657eef1f4599d78eaa3bc76dfb42dbec63bae47ef07bdc",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/583/r8yosansho-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:49:27.397Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2964,18 +2533,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2025/evaluation-settlement.pdf",
-            "sha256": "37b6fe0da7bff496053510be8ce855bf5e170d426120a1f7b6ffab9bbfc6cf8c",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/34778/r7seika-zentai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:25:22.956Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2995,18 +2553,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2024/evaluation-settlement.pdf",
-            "sha256": "7f0eb9ad8d1b444fbf69c5ff78c7db00f35b9ef33a0e7edb5fca529ca9065915",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/33494/r6seika-zentai_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:08:16.020Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3026,18 +2573,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2023/evaluation-settlement.pdf",
-            "sha256": "24c19867467686285e3719a02b3a82b53c73fe17b28699c0c0a742a1457d419a",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/31964/r5seika-zentai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:32:07.506Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3057,18 +2593,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2022/evaluation-settlement.pdf",
-            "sha256": "6bc114e920fa04e3d45dba247d5d2975f7741d54519cfc0e5a8a9f2b503b4991",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/30592/r4seika-zentai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:46:17.813Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3088,18 +2613,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2021/evaluation-settlement.pdf",
-            "sha256": "8a04f280a7d19cd6e66a7d0e1af1a8e4d1160d458bb848dd54d61df9ea4215fe",
-            "final_url": "https://www.city.chiyoda.lg.jp/documents/28464/r3seika-zentai.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:46:20.764Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3175,58 +2689,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-4.pdf",
-            "sha256": "89af8a6a8a5efbd1e9f5fc0fbbc02f87f0d0b95ae485c1527e3254c180500ea4",
-            "final_url": "https://web.archive.org/web/20251008040747id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-9.pdf",
-            "sha256": "f665d0c0e80602c98e4c8da0422a2fff716809b517aa7d7bfa5a43b21513a9a4",
-            "final_url": "https://web.archive.org/web/20251008040855id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-6.pdf",
-            "sha256": "a0441ba80d68c65faa58aee5cc58e55c89d2f03c57e99ca8f685dea36a2d5186",
-            "final_url": "https://web.archive.org/web/20251008040929id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-3.pdf",
-            "sha256": "6c10c1acc552d587be807007445aa720851d4cfc1aab622710c70b5a3ec182cd",
-            "final_url": "https://web.archive.org/web/20251008041035id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-8.pdf",
-            "sha256": "d0851f80c78ee0ee91ab8357de057e30b5bc49e25857740626c6bd9ff8caf97d",
-            "final_url": "https://web.archive.org/web/20251008041109id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-1.pdf",
-            "sha256": "539cfbd59c41715abfe67edb5cf25fe22a9967f09b6cc5504b1e46a54f5d101b",
-            "final_url": "https://web.archive.org/web/20251008041143id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-2.pdf",
-            "sha256": "61a1e4cd880819b88cc08ac5bff749b6838a46ddce3fd88d5414ed1ce1262e25",
-            "final_url": "https://web.archive.org/web/20251008041250id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-5.pdf",
-            "sha256": "95ad9796e4c13d615ca0b0613939dabe3919fe3ae7d4a078e70337774642834b",
-            "final_url": "https://web.archive.org/web/20251008041323id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131016/2020/evaluation-settlement-7.pdf",
-            "sha256": "c98ce9ff4e924255a9ca930ccbb6b7aabdb3a7c85eb30cc581a87b266edec252",
-            "final_url": "https://web.archive.org/web/20251008041429id_/https://www.city.chiyoda.lg.jp/documents/27485/r2seika-9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:46:54.476Z"
-      }
+      ]
     }
   ]
 }

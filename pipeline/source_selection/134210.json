@@ -358,53 +358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-3.pdf",
-            "sha256": "762d5786c27bc939ed2eb343bf5b514b982becbb444972658f97c165452d87b0",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/0597926b10baaafaf83cc86e26df4b5b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-4.pdf",
-            "sha256": "7ef8db5182207ff4bc8c919d8cb02e13f60b3611554d26d631fa04c18e0ec53e",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/aed3c408bed039c388b9994a6d6c7f8b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-8.pdf",
-            "sha256": "f1a348dd9a6f89e2b865c6e0e023dd4424c9483e3aacffbada1d5652d4804803",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/66616ea251285e4755dd4844f19f29db.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-5.pdf",
-            "sha256": "8b5c6e8ad2db7dca6eeecfdeb7746c84cc7e22d81a434a08d2ff3c6104316f1f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/d7ee2b68ce4f39f73f9c76daca51a338.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-1.pdf",
-            "sha256": "1cf1c6bbdab1e7b907d5a52af88c806aa23be5b1387da5a814e43a60753af276",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/4248ea5f9067ac23bdc9ece4fa2b40b3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-6.pdf",
-            "sha256": "b9362e3da1890c470746b14955d1366852e1650403a613cb62213c0ce60af882",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/afd9f94dc3c664da9475515e66017962.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-7.pdf",
-            "sha256": "c601824d5d08ddfcb19e41b5c0f742a26090a2ba8065e3b40aece0e19f059201",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/2533e8a5870b22e00f8c47684dad1397.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/initial-2.pdf",
-            "sha256": "4877846ac9972f441352fcf30088631baa83a70712ef83efbb20cec62e0262c3",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/07547b18c959ab2d071448b4d82933a7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:27:26.594Z"
-      }
+      ]
     },
     {
       "target": {
@@ -613,28 +567,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2026/supplementary-1-2.pdf",
-            "sha256": "5f3c6425644dd4f4206b3571f5a1c2f48a803da40c73c3a4694920b3ef282164",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/07/5f9d3b8d41666b5fbe6f00c906dedd98.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/supplementary-1-1.pdf",
-            "sha256": "011f6d20c3628fc683148857e671eb8bebc2a41ebd30f3fdcf165987c1cb0567",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/07/1975dbda6cd9a4a1c02236bcce94d55b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2026/supplementary-1-3.pdf",
-            "sha256": "c605465e3fbfe9865fef208caf81a7475cb9f677b660e6e156f4bbf033b78b35",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/07/81a390d72e8813802bc2cdc38dfde8ca.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:27:32.709Z"
-      }
+      ]
     },
     {
       "target": {
@@ -991,53 +924,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-3.pdf",
-            "sha256": "294810f91ce1ffa701c238420388a567acf98bd47aa9ac3fb61b85092501cd93",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/ead542e4be76d07fe70b81f7e6752622.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-5.pdf",
-            "sha256": "45eb53fa59cba8c3b8a74f052306c9c92945e1781251fa689fd6d776c771a435",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/4da9ea2c6fa48b16c5c043aa52aa47ac.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-1.pdf",
-            "sha256": "0ec1e6ac35d6a27f3e3748e1116a80e1653b406750bd09e0e78979e7a7e6e729",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/bbc47a4133677b4008ccf1c75120f081.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-7.pdf",
-            "sha256": "bd3480a5b368602c7d1085438334a90384f6ccc8187a73b9c90dc01c087109a9",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/dd8ca02051b66467a06e6185ccf59cee.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-6.pdf",
-            "sha256": "57404a569ab7c4c086626d986fb35360ec980d38899111154f12bb8f5cd0d2f3",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/c2baf66db6e07aea55f8105cd02ef548.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-2.pdf",
-            "sha256": "1e813b9ddaa23ad6cd355aa69ec9a8dd3e00782de53a07960329c6bcbbe1499e",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/03d52fbfda5a913dd067268b8d5fe378.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-4.pdf",
-            "sha256": "2e456e0ce1475872c0179bc91d93e5fdfb2a8466d763a9ec44884a1d77a44701",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/d1fa95352563ac6ca95ba46829dd01dd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/initial-8.pdf",
-            "sha256": "c896189f84dfb27e527e450491d04152eeb534b7206f5322f622d5baca40bdb1",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/7540d07728a66f088e35bdb6ceb0970c.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:56:57.292Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1398,53 +1285,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-8.pdf",
-            "sha256": "f61b5142f5fe99e0742972d50fc516322256ee5a3c7b740fca7048ebb5713c61",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/2b5f107a1810a7e66edddf3a73f9ea60.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-5.pdf",
-            "sha256": "625030bcb116147a2f2405021336b0453782e02cfa2aeb6a17735bf11d6a909b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/8dbeef4ad47644e438d1b6a65154f4ac.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-1.pdf",
-            "sha256": "062a63fef0ffb5968ecae9adee1b54d6fb84b5979221fa0f81bb6fc7934ef6d5",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/3d3f4c8d94e1fde0aa5c0195b39b74f4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-6.pdf",
-            "sha256": "659164f5b68e094b300f061a7dc17d0f93b0b78a71c8e46c61b352615699b537",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/71fc63cecbf3c46463893cedf0dc27ca.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-2.pdf",
-            "sha256": "0af739f3218a98b33682c5bf80441d2fe6be523c3d150ef3967e57880f8cb358",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/73d8e1d4a9f8b7b5d97eeda3a528152b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-7.pdf",
-            "sha256": "7c9d55f6d7d2a6b63ba7c99a1aaf6ad1b80f51a5f64b72e06d6509080ea5a4fa",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/5c813a9b20322ccc2d9cf3a7dced07fe.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-3.pdf",
-            "sha256": "3b2652470dda280d55fb022ab7e56da0ca766652bcfc6eea27449e5cc94795f8",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/ecf30cc183f4ae549ea244314c361064.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/initial-4.pdf",
-            "sha256": "564a90b00753cb58eebf3091d71b8002880169ec45b1f06522272e8e9c546984",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/7cea3153d96f7a3af633c6295110ca32.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:57:12.764Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1853,58 +1694,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-7.pdf",
-            "sha256": "a4203a6ef94dce06fbdc11fc814d8b3c09c7c57efbb0b7f18d114a95eedd1a2f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/146e355a3d4e9883d113c2a6a88621a3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-8.pdf",
-            "sha256": "d0f2b4ef919db8a39ce329a8d8a6c94147b449dae9615e68d0d837f45efa9341",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/8a029e5f650a22e984564d3b5050c1b0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-3.pdf",
-            "sha256": "3dd4f53d78e2c9e8ba0ebd04744a7bccc1e719dcdfbe2fbd2a31e78c88f4b4c1",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/f2c3606f4afddb2171e568317a0dbffe.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-2.pdf",
-            "sha256": "2243e2dd7a11684847df0a332fe396874a00646e12e84d73f7d3f5daf2ed035c",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/6fd150e3f4dfaa1004d36808492e1ce2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-4.pdf",
-            "sha256": "3f8a82ee17b2346370fc7607bd8a5eda7868ff3259bebb46db94ccfc9d492de8",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/f699d3fa05585f88c00b1fc87faf79f2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-9.pdf",
-            "sha256": "e7db204b48a2b40ccc8812d6c8079672bdc0224b784c04cdbd1791b7012ee7c6",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/e9b41421b92265bfda036703396efce6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-5.pdf",
-            "sha256": "6bf5c9c2f70b3389a9078ab347491a1b5a9721ccf6707c34574f46cf6493946a",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/105f5ab746e13aea70baac5c152b0b0e.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-1.pdf",
-            "sha256": "04bf784c6b66b7cfcdc7f96cdd517b0533e225783499ff787bea2eb7a1c35feb",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/2024c9f04b83bf4aa500a0bc6941522f.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/initial-6.pdf",
-            "sha256": "99eaf2645be66483923c87d30f2a013adfc6d785209e11596aa7649f10668c23",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/4870db7bb1d0b00cd3c864a3680bcef3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:57:32.674Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2141,18 +1931,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/settlement.pdf",
-            "sha256": "4b468c75c40d3fb10e4c587af5c00aa8c4b0df6055bab584c43a8a3b06ea14a6",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/636ed024ea19b57d9a914ea043fc4c86.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:57:36.665Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2352,33 +2131,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-1-3.pdf",
-            "sha256": "908033462d00cf098b5a7ba251d216ff9e24be6b1c1c71c1517a21555bc6e540",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/998df19275186c4f13a60079dffd4539.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-1-2.pdf",
-            "sha256": "8193af16e948377fa68cafb36da18989ecd361a643107e8f1b440679592a93f8",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/e5a3c7ce5c269134698c9dbe97f9ef9f.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-1-4.pdf",
-            "sha256": "fe673b7acbfe6287a2c6d9efba7349a70b401298a664cada0d8f16426e52a1eb",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/fbdfd8a0e042851789731286b75eb97f.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-1-1.pdf",
-            "sha256": "3e2591c67e64d0dc832bbfe5e651871b2c5b776c905bc9ff951ebb3915e0e920",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/ffdd6604b57f8bcf8a7698b3a3c24e1f.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:28:37.235Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2612,38 +2365,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-2-1.pdf",
-            "sha256": "6e67a9880f3d0f542664a4ffeb402da2044029272d98e342206dae4253d209ae",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/64636a073f4e3815d838791244d9954b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-2-5.pdf",
-            "sha256": "e95ce218275218af88d1f6283f8b692116d236aaa47a7c5da34d5245fc4fcaba",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/ff4f923d7f226732d39cb0b0112b9126.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-2-4.pdf",
-            "sha256": "a96654c6fd9bb27a739ea47c25371a482226dea1f1d9785551abbe5e7a52fc38",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/693651d68750dec94fe1ecf09ba8e0f8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-2-3.pdf",
-            "sha256": "9f2a8cd179fba9e691f7643facee35ffe7547300008f125743784aad39402f2a",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/a47d6eddfaa26fa9fa59d77057689500.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-2-2.pdf",
-            "sha256": "9d3e0256d5e902868548d4ada43e7cfac60e74c620ffdb8f74ad4e70144d4a9b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/09d07a4816a129658b9ae3802a09d567.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:28:52.339Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2789,28 +2511,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-3-1.pdf",
-            "sha256": "175410b68394c5688cf95b5dfe4f8433bda7acd6d4b859d71ca3fcfe0f91b3fc",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/315afe9314f9cb7955b3f249a1b55f43.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-3-2.pdf",
-            "sha256": "89a10b9d3ab3657743fcb439abf0caf40f8f4eeab36d9765ac8fe54386cbd238",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/74f79b118b800b14391c9466cf6ec5d6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-3-3.pdf",
-            "sha256": "ecfc097a50b76db65a2cf2000be28347dafc36afeb595aecb260258dfd08c01c",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/ef31c2c05691873475b1122d9a1256f9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:02.965Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2868,18 +2569,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-4.pdf",
-            "sha256": "d3a3edaa98f214290456cf779ebb598d8ae8f888919f262e334f41b8e21ee16b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/463910ddcc9255c26d68a4078f30cf86.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:07.253Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2937,18 +2627,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-5.pdf",
-            "sha256": "86427ba2340303cd29b3a814a722885bcca19aabd462ffdce2c422ceacee06c9",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/353e723bd02d065c44dfc8790e728d92.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:12.942Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3006,18 +2685,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-6.pdf",
-            "sha256": "6ef5def180672bbe45fa290c9c24f3b70412d533d044f7d5393f302dbbcf9d42",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/31cb3aa09c34c2f9e72696601d208815.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:18.908Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3075,18 +2743,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-7.pdf",
-            "sha256": "fc02239fcd0385b57b590370e1e7a0c3f4549d6ac49890e4ce0efe5e9b484f35",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/dd875f2e454b46b7a7ab4631d20ffe97.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:24.125Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3140,18 +2797,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-8.pdf",
-            "sha256": "cfe776fc242815f8a553cd21f8e828562886d383847d0d35c14abeb4bee903b6",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/583337844d1b34185d8bd157e79e6eee.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:29.240Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3209,18 +2855,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2023/supplementary-9.pdf",
-            "sha256": "10e1e223d281a677e21ef42fd2ed3052020d1af86967b502751bd72cf566c81f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/5d1924edb6ac333dfcb105266a2ba448.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:34.836Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3536,53 +3171,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-2.pdf",
-            "sha256": "4958e140b8480273a7c09ee0a3532d4b42c8b2b9af309320371eaac31fc4fcae",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/52941711fcbbf46cab8725413e87a048.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-5.pdf",
-            "sha256": "7840685603c94f3b3266f3aa0f760fae8bff14b1d9d02e21c8c92a948d935d7c",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/bb2d8750880dae657030722debfe2d7a.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-1.pdf",
-            "sha256": "35209fb693d97337603e88d63e215f6f60291722bb70b90d2a2d8d951c64509a",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/7de024e80aba994a79ddafaaf12abd4e.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-6.pdf",
-            "sha256": "c1ac1d4ddb2bc1bc007454e11c0be6a2b368dc82b6ccbf5812fee256057f16e0",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/7236bc3448064212754fddf0ee2695ab.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-8.pdf",
-            "sha256": "fb45329d95f7ababb6fe07d8687150de16b291166495fcee32c2551dc4c8c307",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/e55dea371c877feff5ec594061d4fb3c.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-4.pdf",
-            "sha256": "50755dc8af717da5ffb48bbd31cce7a020d445b920cee9c438be4a0562d63044",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/7be9d60e5386f7d7f5a9675d6360fa77.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-3.pdf",
-            "sha256": "4d6afab7c28cb75e755175c5fd05db55c990f60a5b24b0e105f7d3ba3a8c62db",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/db2418196d17f01eb2c739a60c1e1886.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-1-7.pdf",
-            "sha256": "e49fe5cd07027148dc37e0cdddb6924cd0d1cd2b34868b6ed50a6a2936c20234",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/9eff6a37d86678f6612ba4f14de84821.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:29:53.705Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3898,53 +3487,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-6.pdf",
-            "sha256": "93d91b1eac99d7281df72dea885b8b39e5753aef56a1ab2e7931c08ee69d8f7e",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/b59ff16505d0cde2b4f409ed33525ff7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-1.pdf",
-            "sha256": "05ad3c24159dd29a05adf2fa97c28a25470a51fdf55770212314903fada59484",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/787b4eb15dad26f92d8e9f1d92bd9158.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-2.pdf",
-            "sha256": "241321122d7ee3dd516cc97d393ab77e90163fc0391808ce2cb4b16d32d2206b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/a79dcafc8bccc25f7e7b36e7f9ceb34e.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-4.pdf",
-            "sha256": "542f802ccff0d6f5a8a5dcc38e996f15e094b1c418dd4cac5cdc8862e3f8223d",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2020/01/b04bf9db8651f8a676e0f4f148ecfacd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-5.pdf",
-            "sha256": "81d4e084a8b58fa2a5ff12f8c996917ea8b9edd1378386539e583929372e2412",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/d27bd0adbfa023d217e3e62da2ea55f8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-3.pdf",
-            "sha256": "44b09c9c618f4200f3b9ad8558a4f5ec96f8cb12b0d38537bc8b2cea77a96a42",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/b82eb70292c815404f3823bfe5888f1d.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-8.pdf",
-            "sha256": "d39c1071b08de93779c4e1553b7810ef43e3b473c7c27d7a1fb96f5faacef65a",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/e96a6f5d158aa80765ad402b5914b34a.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-2-7.pdf",
-            "sha256": "a027b3b8819a43811a3f0fa814c67700bbe82e68ed20fa5e19e5db9ac014e318",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/ef53e40b2485ef416ce050e45361d101.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:15.041Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4186,43 +3729,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-1.pdf",
-            "sha256": "49ee156e8935db12b19c88adc45256d59884f558ea0023c501317707459cc896",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/bcf3bda62c57e9a703a5124791a56a39.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-4.pdf",
-            "sha256": "8d2583912b2a0bf73b47ca9d2c5ab8fee8d4f845e0c54baf43b985d00ad535b4",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/191047d745bb44af98dd3e25caf3f256.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-5.pdf",
-            "sha256": "ec18c9ad2dd0081ef9831bcf6560d3898e921353c9cc65b9f020ccab3b3d6c25",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/5b18d377424e8985560b9e6b51f7c14b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-2.pdf",
-            "sha256": "5c50853d98732771d3297caee78b128da50fb8206265f1a3fe233fa6a16b7ce7",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/e9019ae4023067e2fa3db99236a55e92.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-3.pdf",
-            "sha256": "6f5250365ba043d0e57280c601dcb9f50ff665c57f3ef425d3e202f8a7eadcc2",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/038f9550850feab5a2056567f4bc1af7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-3-6.pdf",
-            "sha256": "fc2b106593a7c345dc0d7b311981aa4258a153a89cde676dbf6ef256bf23dca8",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/86366482dcd88ad51cd77c1ad48f11b5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:30.231Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4308,23 +3815,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-4-1.pdf",
-            "sha256": "6c7aca7ddf9c1359815e5f99069ab4d30d7a455f5e0ed70adb8c394214ddb6b2",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2024/12/d21b1948f20b524a149058c0b446a17b.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-4-2.pdf",
-            "sha256": "b49ab8698f3b352124f4108b15f16f3178ae9e9f8bf75f8ab186e0d7e0730f5b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/07f37a9f5ea830591757e19a43e67b33.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:38.253Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4382,18 +3873,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2024/supplementary-6.pdf",
-            "sha256": "10f1b958347250debbb600d6705bc7ffc1f83fa898e260ec398e24e750c4630d",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/03/67be3c4cb97eec6cf00a0aba648e05c8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:43.648Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4727,53 +4207,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-7.pdf",
-            "sha256": "a4bd61a5af4eb4a43dc68fb35bf590231c5331c1efd31cca4ab6fce3345668d2",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/06/e40676670f422ad2ff920409c218bf9d.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-4.pdf",
-            "sha256": "929dc3b9a1c7cc8b08516310890bc8364918b473d63be80644cc8b8dae5f2f0f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/10/b4136a053d83b59b88264a2838fc706d.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-3.pdf",
-            "sha256": "552630b99a323b664238c26b55db43e1fed4ce573e03e1bda94a27026164279e",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/10/f73ee6c30f73daefabd75f711a36b8b9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-5.pdf",
-            "sha256": "96a7db9a6158559b462c6e297630237253ae2f72404742b33f330511310a9ca4",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/10/608401825ae072ac31ad84f6605e07af.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-6.pdf",
-            "sha256": "96ffc66dd35d85203ff717eda7b69e5aeb196af7e7a9cd86691521469bec892e",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/10/c64d8573cee72c7e8b450f25c9d2b9cd.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-1.pdf",
-            "sha256": "139198745173c725ad123799b6a1328c6bd9d9f1d84a2a849aed48e2da6dd7af",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/6eb4c7035ebe72bd32590bb03a7bd338.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-8.pdf",
-            "sha256": "fec0f458e6ebe65545068af7fde5839615f2ce9c93fe0a0115252e2b552e40e6",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/aaa076493583a46f4842b3c584c95ae4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-1-2.pdf",
-            "sha256": "2b4e68e5795addf236ea45f3c20cdc890767040d2055a6aab9f63109e1037cc2",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/6a8e304ecef34daa7cd42eb3949a5fd5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:05.424Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5009,43 +4443,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-5.pdf",
-            "sha256": "787d7c7c70557344e1020ad532468889cacb4e79ba095bfeb5752c0274bb42ec",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/10/1aa8b43c26e7a409c4206537e811c35e.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-1.pdf",
-            "sha256": "0f6b15c604b366050ec830723b30f9de9f4f642cdcc93ba585829070b9e5721f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/a7648daa3026b843c1f6aaba07b62de4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-4.pdf",
-            "sha256": "23e83cffb0b7ab1740ec72a698f67d0a01695437772a616029a3b468bbfb2c6f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/2df4487ee7e535b53224c030c9384aa3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-3.pdf",
-            "sha256": "1e87792e4510a7dffbab121ea9b5c9157c69c9355132727199f54130c7949b6b",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/fe6c45c790b66190c736963b4fe8928f.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-6.pdf",
-            "sha256": "8df9795f7710006faeb40626bbc90c17de4bc87cd32cc9b9efb09c46815173c1",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/e3826131358594a727932e5378e0afa1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-2-2.pdf",
-            "sha256": "193ac3eb03de6bf583bd8a88791f15a1a60e126c1ee6f1813830f7fe426264d1",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/584aae4cc2671111113d0225e40d2da4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:23.981Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5121,23 +4519,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-3-2.pdf",
-            "sha256": "fe2e1eeb42b2799db0dda0d46dfd9369c3a92710c2b1c74e06c8f9a0bc8fd725",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2025/12/bca4d344a07148bf6d90ef377a5bccf1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-3-1.pdf",
-            "sha256": "48defaff7a5ba7e1b1d75d59dbe5ed590679c3f022013c971c91e2ab6e820d4d",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/acc4394830a1dabef03ddbc6fdbce6ca.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:31.253Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5195,18 +4577,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-4.pdf",
-            "sha256": "dd82c3caeb5769f54dd2961dffeb3cefa2681292f65948ad248c184f1fe777fb",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/8b65a027d3bded8db3609474c119becd.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:35.882Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5264,18 +4635,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/134210/2025/supplementary-6.pdf",
-            "sha256": "b81ab2a01e93296036f7ad4f59e842cb367e3f9e51762366a2c478f458f6b96f",
-            "final_url": "https://www.vill.ogasawara.tokyo.jp/wp-content/uploads/sites/2/2026/04/21af8a9574c91bab0bb4090308ea1ab9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:40.435Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

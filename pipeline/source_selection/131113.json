@@ -126,33 +126,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2026/initial-2.pdf",
-            "sha256": "a9f49a590393fbd72608f7a6f2c1060034a95ffeae37a3c20a1bd5990de456df",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/02_r8_jikoubetsu_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2026/initial-3.pdf",
-            "sha256": "caddaf75444cf0325770ef5b7cb940111b579137b1a7508ba240f7b4d712ae32",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/03_r8_jikoubetsu_kokuminkenkouhoken.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2026/initial-4.pdf",
-            "sha256": "ea2366a8cab5b864d8e51ad75dc6907ca65605e8af530d2a1ad1fe93dbd13402",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/04_r8_jikoubetsu_koukikoureisyairyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2026/initial-1.pdf",
-            "sha256": "0392e792e6e0b027484a632c50227e828189244933c8dcbd2badf13653313821",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/05_r8_jikoubetsu_kaigohoken.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:35:44.350Z"
-      }
+      ]
     },
     {
       "target": {
@@ -253,18 +227,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/settlement.pdf",
-            "sha256": "be3694253cf57ac102d9a0c96d9e985c9154ea6843ef81ee52abb2a6783ec557",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/kessan/r06_kessan.files/11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:35:49.573Z"
-      }
+      ]
     },
     {
       "target": {
@@ -326,18 +289,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2026/supplementary-4.pdf",
-            "sha256": "caab8da700970cb7d2ac4fe73a95f0768b90259c31448329948f56ad2b80b2c6",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r8hosei.files/r08hosei_yosansyo04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:37:15.915Z"
-      }
+      ]
     },
     {
       "target": {
@@ -369,18 +321,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2026/supplementary-1.pdf",
-            "sha256": "b5d153c29fa7c9d5ffdbecad278fde963643e0bcb2eeef5064a90a2c2f88f285",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r8hosei.files/r08hosei_yosansyo01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:44:48.955Z"
-      }
+      ]
     },
     {
       "target": {
@@ -412,18 +353,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2026/supplementary-2.pdf",
-            "sha256": "fd075b64a9c2701264af1078b77d5bce0227897b31cfd47a351b9fdae176cb7a",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r8hosei.files/r08hosei_yosansyo02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:44:51.938Z"
-      }
+      ]
     },
     {
       "target": {
@@ -455,18 +385,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2026/supplementary-3.pdf",
-            "sha256": "28871c1ee526e819eaf4be67014b481b5ac3fcd4a295329900bb8afbef19deb1",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r8hosei.files/r08hosei_yosansyo03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:44:54.757Z"
-      }
+      ]
     },
     {
       "target": {
@@ -591,33 +510,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/initial-1.pdf",
-            "sha256": "15b52dcae9764b8f9c461cb5ee232506e68e4e90efe1877739128502f421b523",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r05-yosan.files/02_r5_jikoubetsu_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2023/initial-4.pdf",
-            "sha256": "c1809256c4a7f6cefa882a8a599d714f3d0498632a66dbd80e4b0fd562315109",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r05-yosan.files/03_r5_jikoubetsu_kokuminkenkouhoken.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2023/initial-3.pdf",
-            "sha256": "a355d723407b65a8df0e75f00813f016ae4673ad71d36dea07dfc68d2029cdf9",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r05-yosan.files/04_r5_jikoubetsu_koukikoureisyairyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2023/initial-2.pdf",
-            "sha256": "90ee6e11e5b0e5c5363fd99965fc7832b322bb1c5f4b5d145738254d925cdb5c",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r05-yosan.files/05_r5_jikoubetsu_kaigohoken.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:00:00.393Z"
-      }
+      ]
     },
     {
       "target": {
@@ -742,33 +635,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/initial-2.pdf",
-            "sha256": "54cdf433379e65642ddeed636950b63de9299eb3896b2108af4a1a9e4de6701a",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r06-yosan.files/02_r6_jikoubetsu_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2024/initial-1.pdf",
-            "sha256": "065239256fe32b6ede342d7092ed2f12b6e2426ba723b3d829f7123bb8cd3596",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r06-yosan.files/03_r6_jikoubetsu_kokuminkenkouhoken.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2024/initial-4.pdf",
-            "sha256": "fae443c16eb6460671da2c6be47d2778ac5ed1a4340a0fbd99c5ebaff89153b8",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r06-yosan.files/04_r6_jikoubetsu_koukikoureisyairyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2024/initial-3.pdf",
-            "sha256": "7b5a6d80d9b651e9b64bba169f17b54de125a70c8466675c27827fac19c7b7ea",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r06-yosan.files/05_r6_jikoubetsu_kaigohoken.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:01:24.628Z"
-      }
+      ]
     },
     {
       "target": {
@@ -893,33 +760,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/initial-2.pdf",
-            "sha256": "928c2074d5293f2f2b1bc7287936c86b49b03ee7850781b91e69a9bd98241df4",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r07-yosan.files/02_r7_jikoubetsu_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2025/initial-3.pdf",
-            "sha256": "965b8f9181e94bd495f305cce03d843053ae32ddc6bcfe7d3be85fa43407b2a1",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r07-yosan.files/03_r7_jikoubetsu_kokuminkenkouhoken.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2025/initial-1.pdf",
-            "sha256": "229f93aa27027f677e13146e09e03d92464769d9f48ca19de1d12e4bc425e0de",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r07-yosan.files/04_r7_jikoubetsu_koukikoureisyairyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131113/2025/initial-4.pdf",
-            "sha256": "a4901af3d41aa48980b82024ff8473d8a11e1b61f3185994fec19aff9a19c0b6",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r07-yosan.files/05_r7_jikoubetsu_kaigohoken.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:01:34.349Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1020,18 +861,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/settlement.pdf",
-            "sha256": "c02efad15ee1249bfb9ee1b71855f500757bc4e57f240190e91a3db16f0cea17",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/kessan/r05_kessan.files/20240829.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:01.615Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1073,18 +903,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-1.pdf",
-            "sha256": "db22ea6f4798e7e25c78620dfba67396ec28d6c94dbb727153a40ecca89e73cc",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:41.815Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1116,18 +935,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-2.pdf",
-            "sha256": "0244c81751e76f822d41bb158019f2afb09f7a5675fab5893a49eca8a53bcab0",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:44.977Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1159,18 +967,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-3.pdf",
-            "sha256": "5b5e7ae3b50715c8f0c62ea64d39abc1961cbe03e4bfdcc3e9a1a6f1e68a15c0",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:48.528Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1202,18 +999,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-4.pdf",
-            "sha256": "ee0dd852cb1766c3d82b953dcd54661531552de7ec52fdd517466bfb7568aa1d",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:51.675Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1245,18 +1031,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-5.pdf",
-            "sha256": "465750be407cc9bd193376dd4cce6463636a6d3553d0a7e10a6d68a05a4c3a17",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:55.358Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1288,18 +1063,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2023/supplementary-6.pdf",
-            "sha256": "f217215b12c6ac853640596182eb7b6d09379f85c1ff1ba70e2f627da5cc3ce6",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r05yosan/r5hosei.files/r05hosei_ippan06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:58.648Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1331,18 +1095,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/supplementary-1.pdf",
-            "sha256": "dd6d7e3bea8213f3646ef6d9f3ffff935dd13b99e380d78ffbbefd1b5ff23feb",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r6hosei.files/r06hosei_ippan01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:49:01.628Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1374,18 +1127,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/supplementary-2.pdf",
-            "sha256": "54d6bf6d0e0bf05b8145dbf71796ac55e0b3ebaad8717c122c6bdb6b5b7adc47",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r6hosei.files/r06hosei_ippan02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:49:06.224Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1417,18 +1159,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/supplementary-3.pdf",
-            "sha256": "b99a99f3cc3dfd5947e4e480a8c36c3d0318d9ae0432ddeb3e4a1f59b57bde1b",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r6hosei.files/r06hosei_ippan03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:49:09.660Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1460,18 +1191,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/supplementary-4.pdf",
-            "sha256": "a63f5eb31219907c83117b97833fcf435e83a056d9f4e6f218bb1ca71195fabe",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r6hosei.files/r06hosei_ippan04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:49:13.208Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1503,18 +1223,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2024/supplementary-5.pdf",
-            "sha256": "1b174c79be791f4a670973f9c9719da18b66e867762fa0f67c7dc8b829cf4f9d",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r06yosan/r6hosei.files/r06hosei_ippan05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:49:17.764Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1546,18 +1255,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-1.pdf",
-            "sha256": "672cc6e9a1c10c6f6a46721b34b4bbd206f2f9b965dfb4c390a4699d2e46d640",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:05.912Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1589,18 +1287,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-2.pdf",
-            "sha256": "390ba65563578205020764b8d612d38b9dd136eea373d8871ecd2eabecbaea13",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:11.917Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1662,18 +1349,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-3.pdf",
-            "sha256": "0ff11f55df4f00cd047e5cc69176e9b4684be27a3ffbc453e38c78dfb04e1760",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:17.543Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1705,18 +1381,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-4.pdf",
-            "sha256": "95b96dddcb019158aee9a7eaabf9733e1669a06f71ee51629adb03a5151dd27e",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:21.832Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1748,18 +1413,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-5.pdf",
-            "sha256": "6e1a66415632209ac1514d1e8439f46bdb93eef7d6b87a44ccfee86ffa159624",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:25.530Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1821,18 +1475,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131113/2025/supplementary-6.pdf",
-            "sha256": "78baeca765781ff951a9961cfbe0eb2cefcfbcabfb71442673f1a813119c3321",
-            "final_url": "https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r07yosan/r7hosei.files/07hosei_yosansho06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:03:30.268Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

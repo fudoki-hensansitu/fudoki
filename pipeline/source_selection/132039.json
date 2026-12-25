@@ -214,48 +214,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-5.pdf",
-            "sha256": "f15f7b53d8907612a75d71d367d82beba3ee7efd804d874fe2d5f41e0b62d4d1",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-3.pdf",
-            "sha256": "62e902133a4df1d67267a6d27e5ddc712069687fa7dd8775c13da7d73a9a2682",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-4.pdf",
-            "sha256": "c38a025978426932f97e5ccd6d8032839d1ff52646ed70da33b96fee0d8c2ea9",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-2.pdf",
-            "sha256": "340be188152d5198d2847302a96bf3f8ac048359504c111e246c1de484c103af",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-1.pdf",
-            "sha256": "10d9072513b81a5e615bd67097b2e06c17cca7085ff36b94ad0cdb349a638956",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-6.pdf",
-            "sha256": "fed79d888a405ffa17245a19daf2f294cefa8ffc8c004302c525f606322a09fc",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2026/initial-7.pdf",
-            "sha256": "774a91441a9344bf028fe7845c6b6ec860f156ef746e1f76d7a1c27cc66b1006",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/505/R8-03.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:57:31.790Z"
-      }
+      ]
     },
     {
       "target": {
@@ -492,63 +451,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-1.pdf",
-            "sha256": "28687b0c671f7a33266a0d5e1e66f2d7c372bb949fc41053ff5705b6a1d0e72f",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-6.pdf",
-            "sha256": "e4106ec7f171d2a2982f5af5383507d5d4ab2018600e2396146041a7a349a0fd",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-5.pdf",
-            "sha256": "a2feb715ccf0d41a7f3c6bae762d2d19b0225c2b586f9170c74cd6fa13a9af2c",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-2.pdf",
-            "sha256": "53f088db3a24f4489d38e6e3de06797d5191b96f61a78c6b086bdcc74ae7f447",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-4.pdf",
-            "sha256": "84743fdd8cf408d7c7f9cbe4e92cdea0708cabfe2407421286eb91db93e783b0",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R80901kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-3.pdf",
-            "sha256": "730ea15f16e6607a8d9153a1602c4495f2e9ffb2f783b146f8da2856b8da8ada",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R7kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-9.pdf",
-            "sha256": "a6b7c29029f9d90e5bfd71368e618b448d4fc9b797e826cba00e3e346aceee66",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_ippan_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-7.pdf",
-            "sha256": "06b8e1e138ac56f1691549c5cc25f14d2d426ca858d8aba81be26d2aab9b48d2",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kaigo_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-8.pdf",
-            "sha256": "4f68c260a5cfc5435c50654b5790ae769c59debfff4cdbc5e809c7efa7ab1313",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kokumin_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/settlement-10.pdf",
-            "sha256": "baa3c04edfe5d8fbe7d8edc778f448194e8595ab3cb18d41feba732b2955c541",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/963/R7meisai_kouki_sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:58:04.969Z"
-      }
+      ]
     },
     {
       "target": {
@@ -789,63 +692,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-1.pdf",
-            "sha256": "3e8e7803167c66a76efd31d364d80f82c511dd2e7e391a4b8ef68ba526be8b45",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-5.pdf",
-            "sha256": "e6132d40f1ea2e63274cb760ea2907f8dfb009d69a87ddff90c22c8c5c2b8bca",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-2.pdf",
-            "sha256": "4a9ed20e2219f0a39b06d87a1d238db73b7380cbe57fd5ab651bca27e0c69e3b",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-3.pdf",
-            "sha256": "6a7153fec8d09f9faf50326191f7420181eb3b1cc3d20b4a7eb6749a2d007cef",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_saishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-4.pdf",
-            "sha256": "6aeab12179c36a93d01e63194b2a0616074a41b44410e13af4f2ea3306168c8e",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R70903kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-6.pdf",
-            "sha256": "ef6f202677dff84b35460afb06f832c91dc99e225b19431eaec295d9c79e62c4",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R6kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-7.pdf",
-            "sha256": "250cde024c6434e872b63f369d2de9b9da2d504d88c029aa7098dcda4f92fe7a",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_ippan_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-10.pdf",
-            "sha256": "bf92576e5ec218cda341824da0f2d0534fae6446cf4264237cd239d22fbefad1",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kaigo_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-9.pdf",
-            "sha256": "a641cd19beb159a1b5e57e732726947041d86f4f8b28fcb91f7d5ca300a098e5",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kokumin_sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/settlement-8.pdf",
-            "sha256": "544dd93b34bc8a9996bc4aa5979f2d4751d62c3301ae30c20e2c9a2ec093dcc4",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/110/R6meisai_kouki_sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:57:57.351Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1058,48 +905,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-6.pdf",
-            "sha256": "a200885b913f393caf6f3aa9464f3373d54b1d364298b1c98b92ef03c8721159",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-5.pdf",
-            "sha256": "9243034ed8b84e84b701c1d2bbdf48d34c91d82d41efd3f57afefdf73c82c59a",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-1.pdf",
-            "sha256": "06ce752376ec18f2e0c5f2598f358a12d7264aeccfa5073d6c20e167b6dd37c8",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-4.pdf",
-            "sha256": "85a2b4b02539e3f64aa520adfad5001d43ab34fe26facd0676bd2e9fd52a87bb",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-3.pdf",
-            "sha256": "6da3ef3e82739ce3d233b40b33ae43271b55a57e5a58e40fb7586c07988d4f1b",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-2.pdf",
-            "sha256": "6a32490b69029637efee8d920a37a0711adeaffc6db0b5bc025ba3e9cde2d17b",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/initial-7.pdf",
-            "sha256": "91dbc4242b6d73dc12042fcc5720596d90132fcab1c721a7b90ad492a509325d",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/049/269/R7-03.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:57:34.955Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1312,48 +1118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-4.pdf",
-            "sha256": "cafbe040bc7627261dd06190a447855ccf3dd3400e2411ed10cb80a969f9d320",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-5.pdf",
-            "sha256": "d722a83b307f5a4733d965e9e7e7527dd48cbdacbada2a67f059af5a6b2da24c",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-1.pdf",
-            "sha256": "03882e6261a60418eed19472c22dee225e20b7d44b8084965013c6bf186875c9",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-2.pdf",
-            "sha256": "585d42760f93ec3713e1d090456152f0239a0861bdb0edb59ccbe2af0edd2795",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-6.pdf",
-            "sha256": "e950c482d6783f8dfe1622534588275b10942033506f958011672b8f62f293c5",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-3.pdf",
-            "sha256": "a588ed5f957a92cf57c1ea49860e89b74f8969b70273f442a80d1a224c3fd213",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2024/initial-7.pdf",
-            "sha256": "a1af857a4437aa8e6b7fb75347c5cf613aa000ed21ce5f0ff79d1afcd9ef49aa",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/046/439/R6-03.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:57:37.749Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1566,48 +1331,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-2.pdf",
-            "sha256": "1e473f4e191b4addf570d32047ecab62efb0307617760610fe3271bd05e23082",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-6.pdf",
-            "sha256": "e73a816a8c48590505426411fe22e5ede5e1023c07fe2d204015d5c6cdb9aa3d",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-3.pdf",
-            "sha256": "b3cb26f14511a435e0a07130ef40c6a4448be4a291c79ffa07cf64b9f4c25ea7",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-1.pdf",
-            "sha256": "0087fe12db34f333d08b2bc6f88723a48d4180d84c90776d1a6950bf872dbdb8",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-5.pdf",
-            "sha256": "d9c680cac92a447a76152b8f16e65e58c97e7b0420666409607a6b8078acf334",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-4.pdf",
-            "sha256": "cadb1fdae26d2e5fcef382f371e710679477299083485da87f6471d77b8d1efa",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/initial-7.pdf",
-            "sha256": "654848ec1f0e114aa6226b758ecba7afe3fa7976e83ead71631a7df01c787aa0",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/041/475/R5-03.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T16:50:57.317Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1852,63 +1576,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-1.pdf",
-            "sha256": "00bafcfae6cc494b21439402fe7f0f775b59c5cbd8b55694bd0d76aa2e6d3579",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsaishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-6.pdf",
-            "sha256": "c4732ee73098adbefbdfa153408d676b5905297a8e53255423f9ef4de0c9962b",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosaishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-3.pdf",
-            "sha256": "8ab9d4dbe70708bba3e98aa519003247094e383ec6b7aab57af23b4ee15d4579",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisaishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-4.pdf",
-            "sha256": "a048ff26262729517e81d851d1f000c70d0ace10098742138551ea551a236674",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosaishutsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-2.pdf",
-            "sha256": "3e729702340fdd007486216ccb9801d9768ca257cbc961994473f721f7b81022",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/005/710/R5kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-5.pdf",
-            "sha256": "c407712b2c52f7ba761706224ae75995ff07daf844bf9bb5debc2905d600b98d",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/034/118/R5kessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-10.pdf",
-            "sha256": "8a035a55ba12e130a0c2dcfff6d1339f2b2d18577e2ae959a1e4802bb6054859",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5ippannsainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-8.pdf",
-            "sha256": "7dfcb5f8cc8957e757a4b5ffa8af8ded4105366fc71df0e07cc01210c911896d",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kaihosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-9.pdf",
-            "sha256": "888cdc829a10eb44d5eb1a052ce2ad0ce2d15f88c53e48e400f86841fca25003",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5kokuhosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2023/settlement-7.pdf",
-            "sha256": "4ca098cbe519885bedd80d009b8045997387f388a90060c9a130489bc65c3a96",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/048/281/R5koukisainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T02:57:44.562Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2582,23 +2250,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2025/supplementary-1-2.pdf",
-            "sha256": "234ab3e8d62d6bfc2db3e55b62ad42bedbd0df6aeb8fa2048fbe3f7497d09f23",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/977/7giandai60gou.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/supplementary-1-1.pdf",
-            "sha256": "1fe842fc6a3db3c23419568ba127317da71b04cb14c52020dd381a46b5886e39",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/052/068/75.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:00.321Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2630,18 +2282,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2025/supplementary-2.pdf",
-            "sha256": "22dd0ea621d1ff93fdb67e76f0e74e635e0096197ed9cfc3664b39bcee77c523",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/599/giann/8giandai23gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:03.931Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2899,18 +2540,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2026/supplementary-1.pdf",
-            "sha256": "8a2f1794f0f12e368f6af5d9e242fede44d14a8721b4582ba3aa54f99c07658a",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/394/giann/8giandai40gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:07.896Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3085,83 +2715,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-3.pdf",
-            "sha256": "15e9971060c8a5dbacb3eef9d0bbdd8f11af02397512ac4d95178515c43d2680",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_00_gaiyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-13.pdf",
-            "sha256": "c64d544d5870fe1cfe0c58b6a666dddb646673ea5c494ae80761e6bf3ec5a263",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-7.pdf",
-            "sha256": "60c788a22534badca13b65352de33d2c726a5dd98157a8e04d04829b7be9cffd",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-10.pdf",
-            "sha256": "98c8aaaef95a5f38bf2d0bdeedede9ece028b77ca92d291089e9c6b4891d8cc9",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-6.pdf",
-            "sha256": "5392190250e60f3a0e202f4bbb7b879758352809e34a84a6f966de0e0f244b28",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-9.pdf",
-            "sha256": "77c2311cdfbd12d11b0b936134012ca8139529e7cf8805809b4765041bd34577",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-14.pdf",
-            "sha256": "e19fd70751c0080a63a744080b76aee0d96f024aa6a5da8075827b84e920037f",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-11.pdf",
-            "sha256": "b54358266bc640aba50f45e1125f2acce6addf1eb0505400a1ee82c735b0ec60",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-5.pdf",
-            "sha256": "2b7cf3673bd4cec333a865db0c1d229a6582cdf2004d8ca77e691e4446cd637b",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-1.pdf",
-            "sha256": "0b731fc21cff8ab6c0cd15de09f6eba797f95ee555dcf557577cf72600bd08d1",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-2.pdf",
-            "sha256": "0fd72bbef44f101c7e95f12b9793fd3b33f46fbd5c471ae1c8ac1c0d79833fbf",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-8.pdf",
-            "sha256": "6367bf259e3a76f87a92f1d36a9338df45157b3712f1e9ccc172ed01dd79dacf",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-12.pdf",
-            "sha256": "c42b387e876c3a895a1471c86d96aa8cce861aa17eafeedbf0deb30c46174958",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132039/2025/evaluation-settlement-4.pdf",
-            "sha256": "26b2bd987d8e196260685b7d1bd7e1669f85bd4b3f04cf3834c811e5d5cf98f9",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/054/973/R8_13.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:03:02.133Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3181,18 +2735,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2024/evaluation-settlement.pdf",
-            "sha256": "37ab5979f28e093192aaa033e334a3dd40a799376834bee3112b750e559910df",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/053/726/R7_jisshikekkasyu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:21:29.113Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3212,18 +2755,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132039/2023/evaluation-settlement.pdf",
-            "sha256": "aacf237563424c4733e9f75f9af3ca1c265b072431bb549d31eb6b8b511a7bc4",
-            "final_url": "https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/050/145/R6jisshikekkasyu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:47:58.999Z"
-      }
+      ]
     }
   ]
 }

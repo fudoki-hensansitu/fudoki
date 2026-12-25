@@ -302,18 +302,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092088/2026/initial.pdf",
-            "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1773881593_doc_359_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:44:24.313Z"
-      }
+      ]
     },
     {
       "target": {
@@ -614,18 +603,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092088/2025/initial.pdf",
-            "sha256": "98fa4f91199069074283f7d0cedcfd86dd7819c53965ee38cba4f16dd5e7956c",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1738891761_doc_570_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:44:35.106Z"
-      }
+      ]
     },
     {
       "target": {
@@ -926,18 +904,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092088/2024/initial.pdf",
-            "sha256": "d4a3acf506c48d10bb854b3aebb4f26c919dba054cb0aecfa7a5d4c3f5e3caf0",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1707805151_doc_143_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:44:45.898Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1026,23 +993,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092088/2024/settlement-1.pdf",
-            "sha256": "06dd03a88a681a0491c17c3a363cab0f14f95845f682899b69afbf86630d759b",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382919_doc_574_0.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092088/2024/settlement-2.pdf",
-            "sha256": "3bfd54534933e34d52c2c6c6f536b27d804930a4c6abf7d3ed352b004496e2dc",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1766382927_doc_574_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:44:58.479Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1371,18 +1322,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092088/2023/settlement.pdf",
-            "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a",
-            "final_url": "https://www.city.oyama.tochigi.jp/data/doc/1725002169_doc_570_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:45:12.013Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

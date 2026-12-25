@@ -13,22 +13,6 @@
       "title": "令和4年度いわき市当初予算説明書（一般会計・特別会計）",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1636440666502/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2022/initial-1.pdf",
-            "sha256": "6ff0686945a707746baeeab2f611180d9138b02d08f97409605623928117a2f8",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1636440666502/simple/R4nenndotousyoyosannsetumeisyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072044/2022/initial-2.pdf",
-            "sha256": "7730deb3f1d81e0234312da159da2e6ba429691e0ca1d7c991ef2e486675bbaf",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1636440666502/simple/R4nenndotousyoyosannsetumeisyotokkai.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:09:56.989Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1636440666502/simple/R4nenndotousyoyosannsetumeisyoippann.pdf",
@@ -494,22 +478,6 @@
       "title": "令和5年度いわき市当初予算説明書（一般会計・特別会計）",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1675670185830/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2023/initial-1.pdf",
-            "sha256": "a22333877562f5e07b75e31a841c25aba2198fc52fd3e6c96433cb8dda0a5bc6",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1675670185830/simple/R5nenndotousyoyosannsetumeisyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072044/2023/initial-2.pdf",
-            "sha256": "f52aa2f6b4cadd84d548320d3289760ebb95d979492b8fbe3d681cb3b0b53f15",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1675670185830/simple/R5nenndotousyoyosannsetumeisyotokkai.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:03.682Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1675670185830/simple/R5nenndotousyoyosannsetumeisyoippann.pdf",
@@ -975,22 +943,6 @@
       "title": "令和6年度いわき市当初予算説明書（一般会計・特別会計）",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1698135404978/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2024/initial-2.pdf",
-            "sha256": "923946dcc9bf53cb6ddc31c1870b477b328304e9120a0131115847698eb19940",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1698135404978/simple/reiwa6nenndotousyoyosannsetumeisyoippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072044/2024/initial-1.pdf",
-            "sha256": "561365586fd7e3b2d5f7fff2324560b080b406d33d9e328719db19706f5b26d3",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1698135404978/simple/reiwa6nenndotousyoyosannsetumeisyotokubetu.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:12.320Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1698135404978/simple/reiwa6nenndotousyoyosannsetumeisyoippann.pdf",
@@ -1456,22 +1408,6 @@
       "title": "令和7年度いわき市当初予算説明書（一般会計・特別会計）",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1729517378184/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2025/initial-2.pdf",
-            "sha256": "ab692714a40fbe4e43a1595b088cdbd5fc2e023090905e8638544b95a5b50028",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1729517378184/simple/R7tousyoyosannsetumeisyoippannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072044/2025/initial-1.pdf",
-            "sha256": "762b051faf00ff9e89d337d7078f9ab1dde116bb58c2c28947ec3fe94a0cca3c",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1729517378184/simple/R7tousyoyosannsetumeisyotokubetukaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:18.742Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1729517378184/simple/R7tousyoyosannsetumeisyoippannkaikei.pdf",
@@ -1937,22 +1873,6 @@
       "title": "令和8年度いわき市当初予算説明書（一般会計・特別会計）",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1761108064077/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2026/initial-1.pdf",
-            "sha256": "6423ae862351cdf70a35938b3ce730df890fd1dd45f44ef79268f2492b498322",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1761108064077/simple/r8yosannsetumeiippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072044/2026/initial-2.pdf",
-            "sha256": "db6c426856756ec7745f87cf8557732bfe327a71a2fe7f66afaf6453d06f5230",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1761108064077/simple/r8yosannsetumeitokubetu.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:24.897Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1761108064077/simple/r8yosannsetumeiippann.pdf",
@@ -2418,17 +2338,6 @@
       "title": "令和5年度いわき市歳入歳出決算事項別明細書",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1729081924918/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2023/settlement.pdf",
-            "sha256": "776bc793a3af937046633f73c5a17df19cb7da11efd7fc0d915404f400573e71",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1729081924918/simple/reiwa5nenndosainyuusaisyutukessannzikoubetumeisaisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:28.449Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1729081924918/simple/reiwa5nenndosainyuusaisyutukessannzikoubetumeisaisyo.pdf",
@@ -2758,17 +2667,6 @@
       "title": "令和6年度いわき市歳入歳出決算事項別明細書",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1763711744055/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2024/settlement.pdf",
-            "sha256": "e8ed8dff6f8d1bbe9b6a5216ec9e39b6f81090d708315ce995f20690837da70c",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1763711744055/simple/R6sainyusaisyutukessannzikoumeisaisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:31.350Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1763711744055/simple/R6sainyusaisyutukessannzikoumeisaisyo.pdf",
@@ -3098,17 +2996,6 @@
       "title": "令和7年度いわき市歳入歳出決算事項別明細書",
       "landing_url": "https://www.city.iwaki.lg.jp/www/contents/1789627427348/index.html",
       "inspected_at": "2026-12-24T13:01:00+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072044/2025/settlement.pdf",
-            "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a",
-            "final_url": "https://www.city.iwaki.lg.jp/www/contents/1789627427348/simple/sainyusaisyutukessanjikoubetsumeisaisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:34.379Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.iwaki.lg.jp/www/contents/1789627427348/simple/sainyusaisyutukessanjikoubetsumeisaisyo.pdf",

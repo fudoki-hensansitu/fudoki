@@ -186,43 +186,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-1.pdf",
-            "sha256": "41f3d67a60b7b7fc8239191d88737edd91b2c8262a2930c87e2713799ccadc6c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/02_R8saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-4.pdf",
-            "sha256": "9377b63b053226772d43a8e3946b2a22395fcfa98c5a05c08709043539ce860b",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/03_R8kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-3.pdf",
-            "sha256": "4da95c69dde7c8d364a0748a6e4ab480348b4b82a4a63036de8b7eac07a82f8f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/04_R8kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-2.pdf",
-            "sha256": "429b708bda9bcfbf9371859023d1abc86237e988dccfb0e67ee9659655fbe8c7",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/05_R8kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-5.pdf",
-            "sha256": "98ab0843ff7da43c370c7957196b9ad22646b41b70c43fbdfe41cc1826789cad",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/06_R8gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2026/initial-6.pdf",
-            "sha256": "3cbb672476d3ea39b3daaa9764c2edfcab9a9c8b554117d5e43f250e494ce48a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R8jikoubetsu.files/01_R8sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:54.563Z"
-      }
+      ]
     },
     {
       "target": {
@@ -679,128 +643,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-3.pdf",
-            "sha256": "0b1af0ae74a6964525621308a1390afa66d735edfd2ca534de8cd64230522b3c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/006.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-15.pdf",
-            "sha256": "afa69e1ef26553d8bf7ee4dacfa386c7d5cd37c57da2517579fe32e0b7ddf468",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/007.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-13.pdf",
-            "sha256": "92ee9177e55d79fbad3824f124db2080d50c3880c6509aaf5f5ea57f0f6a104e",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/008.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-11.pdf",
-            "sha256": "6ef99a9ffd61f3a1c673d7265782843d691ba1a4df46b50db0e239fe33560b9f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/009.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-8.pdf",
-            "sha256": "4c0fc03fd2f5be5563f9450b929944b0c6f72ab3115875772f89796c8ca7baef",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/010.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-10.pdf",
-            "sha256": "6aa8bdbf6f935d50dd62204b0edfd5ba16cbe35423a3a2a30603ebcedc832ebb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/011.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-5.pdf",
-            "sha256": "21ae69f707011445c58d9fe020455d2eee566d6ac5ddd826ef74ef0ab491c8bb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/012.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-19.pdf",
-            "sha256": "fbb1dd63fcd2fbc8d16d4892b3ff7ac29898d4465161002f6f82009a490ffb52",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/013.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-16.pdf",
-            "sha256": "bb78211be53fe8448451110dfbdf22a16543319f2f275077f09f062bc3cb53b2",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/014.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-4.pdf",
-            "sha256": "1ca1e9ff6daedbb806493d70fc163599ef9de8c10733c70e9bb2cf259f75dee4",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/015.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-7.pdf",
-            "sha256": "41796e3329a77b87edabf00027a667f5e038550960021af8a7f970628b253990",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/016.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-18.pdf",
-            "sha256": "e7516eb665447bc4b0b530e9094ae476e59412c169d384f26e2fce953620ac21",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/017.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-1.pdf",
-            "sha256": "01447ab37f9ab61a44aec25408fa92656a3fb9b19761d9b32a1f673c7f0a9259",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/018.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-9.pdf",
-            "sha256": "4ec973ba37ab06ca09de6b61379e03c9bddde12f0d28a42c1ac0bbbdef2394d4",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/021.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-14.pdf",
-            "sha256": "9978297a1e0dbd21684c4c1a67207e7b89c01849f82d0a9f7f763991ee62a9ad",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/024.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-2.pdf",
-            "sha256": "092597a4cdecb2ab9bec5954037f660ad18e229674dd20e5501250c3bf1bc2b0",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/027.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-6.pdf",
-            "sha256": "35fd578c29ea3b94513e724559d9719c8a1d2190455de5d2595dfc913eb25faf",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/030.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-17.pdf",
-            "sha256": "dd751d842400b28c3abe4955ea4674b35c927f8cf8519f48ae6ddf7fc0de887d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/037.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-12.pdf",
-            "sha256": "7c2107e75de46c5256e00caefc1f84ccdbdac878f10830d49e3fb1697f7edfdc",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/038.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-21.pdf",
-            "sha256": "c9a2003dc53c72b61e0a8a273507069714247a704337a4c2809719d604d76518",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/005.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-22.pdf",
-            "sha256": "ca2376ef5bb9904b64532284e0031558d78357e950c0d594961eb49d593c05fb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/020.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-23.pdf",
-            "sha256": "cf7d1f3f6bbcc30aafc76b93c18adadbbae972669243bcf336334dc217c3b433",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/023.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/settlement-20.pdf",
-            "sha256": "7e6adb914d4cf1a805f8d303ad35347422f25168fde1230f0a9f6b476e05e57f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/7nenndokessann.files/026.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:05:17.839Z"
-      }
+      ]
     },
     {
       "target": {
@@ -846,18 +689,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/supplementary-1.pdf",
-            "sha256": "e66e6f6f90308972a8c940bba327cf804681dc1b25a89797935fa4760e147541",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.files/hoseiyosan_R8_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:40:50.844Z"
-      }
+      ]
     },
     {
       "target": {
@@ -907,18 +739,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/supplementary-2.pdf",
-            "sha256": "d624694fabcacb66b002728eb5a73bc7554fe1d0be154af110bdb1275aeb9a24",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.files/hoseiyosan_R8_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:40:53.706Z"
-      }
+      ]
     },
     {
       "target": {
@@ -964,18 +785,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/supplementary-3.pdf",
-            "sha256": "9ad09c261928ac94cd88e4f69a1dedf7ce7955069a2684ebc20b7dd4b31ee7e1",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.files/hoseiyosan_R8_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:40:56.540Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1021,18 +831,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/supplementary-4.pdf",
-            "sha256": "3e8cf1587082e857c2e6ab401b207ddb1c715d3bb43efa3c951a6b06224c6d1b",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.files/hoseiyosan_R8_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:40:59.367Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1082,18 +881,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2026/supplementary-5.pdf",
-            "sha256": "b7454ac3b873e5e63add8b6c2f5a2e3fe2bd153123df05b91fa4af36bc73da54",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.files/hoseiyosan_R8_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:02.296Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1550,128 +1338,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-8.pdf",
-            "sha256": "7f7854adae1b755f200e16d46f5795b70b3d628d007159d647833cfc96ebaf5d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2506-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-11.pdf",
-            "sha256": "a0929347062c150bf9fb97d661083ac4996b7fdee791a91494da2a00f0df20c2",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2507-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-17.pdf",
-            "sha256": "eafa3b624a5343b4d63be3dc6e31b01c59de75f301db7b3275a39dbfb8d785ed",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2508-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-12.pdf",
-            "sha256": "a402e0aeeb472ba1b799a21c90c707327d9fe83ee2a55f132a1b2d73bead511c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2509-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-3.pdf",
-            "sha256": "4640e91ba561ba849e1278d6ab683329eb6e18ecbb2cdc657088fd006308462f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2510-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-2.pdf",
-            "sha256": "3f51ba066f9c358153cb8804fc4eb10128aacd04a657770f033555a68981e0d5",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2511-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-9.pdf",
-            "sha256": "81907eb7fa60dd45d91d89dbfda81f0a8eb440cd976195e090ca9809b4db5fb5",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2512-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-1.pdf",
-            "sha256": "10a7b67520124a6e4109e4a869b72c8457707bd5a29a875145f7861e32e707a6",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2513-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-7.pdf",
-            "sha256": "770e954af3a0f9879b1a65b346fb370d51fa37700b105fb69fb337086fe0d7a8",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2514-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-10.pdf",
-            "sha256": "8c28cd2ad5811d70da785ba86db2fa87b77e96be1584bae957654c677f3be14f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2515-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-15.pdf",
-            "sha256": "cd987376b35037a679866b415bf98f83e1655c13dcefd1ba2d18d39438780ce8",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2516-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-4.pdf",
-            "sha256": "64082dd58ce5cbe0071b1d2cec124ca2ec0141327d3e21b88fd0b6d098aa978f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2517-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-14.pdf",
-            "sha256": "c479b24f289f0d63c02e869c704a2b478a655952231dbc295f5a63821bcf9940",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2518-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-5.pdf",
-            "sha256": "6e40820d2a722ee72fc3030feffb4578d307e8fe9696a94466447ddaf1f0be7d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2521-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-6.pdf",
-            "sha256": "760da33937ef6165dbee885e3e6aa80d0e5ae335c3438e151b69685789828e31",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2524-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-18.pdf",
-            "sha256": "f006525b4817845ac864c69e5437ee908c68789b7bc664d9a416b1cacc7e7cfe",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2527-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-16.pdf",
-            "sha256": "ead881b39d88d02985e1ac1e5e6ce4803318e7a13915fd10b776806ffc8e528f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2530-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-13.pdf",
-            "sha256": "b010ce81e0e4269af9c95741a96a1c8b285df7e331f0dd96122918b372eaffa1",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2537-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-19.pdf",
-            "sha256": "f838f24ea4acc991d249a47547168eaba3048bf558542058e99327726d4d9132",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2538-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-22.pdf",
-            "sha256": "780d93d490abf72660c5a74e47d13dc29a3641860d2fdf11d1acda8970e9ce99",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2505-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-20.pdf",
-            "sha256": "14298395cc0cb1734776b47425e0739d7efb94022b877beb488b1ebbc73c9e2f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2520-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-23.pdf",
-            "sha256": "a68290a7bbcc3da4c01f1c54e024e99b1adfef90425d04dcee300a1690ec1529",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2523-OCR.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/settlement-21.pdf",
-            "sha256": "6854ff8c703fc3cecc1e639c315bdf835c27c687e6915b0d95be1fedc35fc14c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2526-OCR.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:05:26.799Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1856,43 +1523,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-2.pdf",
-            "sha256": "42639e18072bb594f0b2513e2c54e35d898d01c20cde4c857c7b3578e954f736",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/02_R7saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-4.pdf",
-            "sha256": "57fba9b573525eed7c4fa1e7af234128bfcafba2d4b0eebcf1f428f7d9806299",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/03_R7kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-3.pdf",
-            "sha256": "4826bf823c48c8ccd928b423fc71685afd1258430e0160e4c2516c78eafb9468",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/04_R7kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-1.pdf",
-            "sha256": "0cdab57b0c54d517cf7b28cad7703dbe79c6381dce5bfcb9d549cc0a1431961e",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/05_R7kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-5.pdf",
-            "sha256": "647061244f8dbbee67cccb90dadc0f81f1833967814396cf6b932f98a73a8f4d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/06_R7gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2025/initial-6.pdf",
-            "sha256": "00943522dea318a01901f92ed7dcebbde30eef357b3b343fa2457b7160b39c7b",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R7_Jikouetsu.files/01_R7sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:44.722Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2081,43 +1712,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-3.pdf",
-            "sha256": "b013228ecc80c2e1e41e51e75c77aaea31358b0896148ea71200eabab33ea7db",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/02_R6saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-1.pdf",
-            "sha256": "5bce3e83b45e012ea8b61a8f7b9c317b436f513319352685b590e6d358b9ad49",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/03_R6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-4.pdf",
-            "sha256": "d7f44cd3006d7182ca9820b50e3c0f91dcea67a90ffc982660d694eec197d0f2",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/04_R6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-5.pdf",
-            "sha256": "e68cf2e6ccc2e4f613f89d3aef99eec264eb3b89b601fed055f920fd3d6ef832",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/05_R6kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-2.pdf",
-            "sha256": "6bbf617fe118e89d300165a757cbd98b8284c2c2b6e88822a5681f2d5989f7a2",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/06_R6gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2024/initial-6.pdf",
-            "sha256": "bc8bff105c6c0ab1ab49ef63125d4d2e5a8f47da91f63d73efbe64c9a4aa1080",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R6_jikoubetu.files/01_R6sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:48.729Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2264,43 +1859,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-3.pdf",
-            "sha256": "288c4825f8de1238b0ee188ebc4cf9c3b2560dde364352e13ca028265b6efc00",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/02r5jikouippansaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-1.pdf",
-            "sha256": "21f21a3d7909060b41fbcdcceb44eaadebc6940edeb5d64cf66612cf675e4f07",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/03r5jikoukokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-5.pdf",
-            "sha256": "ed5f7f332fb0f0e0f258b69d9360b624680cf593fdcea92f3dabfeed1620da2f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/04r5jikoukaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-2.pdf",
-            "sha256": "2553fac28ce3f7264b600e09d2defc37ba7834a184069336b2d42eb3ffab6045",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/05r5jikoukouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-4.pdf",
-            "sha256": "28e437ab6a704d102dff72f746ea2990d07cd8f2ed5f2c803b715834a16529d5",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/06r5jikougesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/initial-6.pdf",
-            "sha256": "2b4f20ef3d51a52eec5412fa51a2f64615194a13a13c6f74ec1a5605b6296c5d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/yosanhensei/R05jikoubetsu.files/02r5jikouippansainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:05:01.801Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2757,128 +2316,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-8.pdf",
-            "sha256": "6ea4b4517b570a568d06564a6cf67accf140dfd6303b38d29c51ba7bad12bb97",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1006.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-4.pdf",
-            "sha256": "58ffb6711a80ebfb6d4bc4f7a093441d9542b5e1e6557eedc1fe7bfc3c440ec7",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1007.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-13.pdf",
-            "sha256": "b42b06fd43cd463addbf00b4f7893e9c6951b5c51f85be885983312e99970a15",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1008.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-10.pdf",
-            "sha256": "965d3c16606e00327561863fc8a480d53f91d9efc5fd38179b2401ec989b7639",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1009.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-14.pdf",
-            "sha256": "bf1e3be46dff3c3c5a1233c5ffae3e68a5f1be38399db7485f08b4f88ec5cf06",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1010.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-3.pdf",
-            "sha256": "503529ab32867d9fac79957460165c8ce7ef3ccee8cafb160a7591c586fdde8a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1011.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-2.pdf",
-            "sha256": "1cd47f77600b6c3a90a198e5544e053e32ea45ad9d6dd666833c9f47ac8543b5",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1012.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-11.pdf",
-            "sha256": "9d4d981afafb70d64901189ef4bb86110aef35c4f8fbf851061acaad26db1067",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1013.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-9.pdf",
-            "sha256": "7fef3f0b297b11af30e4edf66f7c5b39a4592f2b10c168c2cb3d85df1a3875b9",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1014.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-6.pdf",
-            "sha256": "5af9e76f9e8bfa2b01cc044e5d81b7534333a8c7c23e8030df50435c0568166c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1015.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-5.pdf",
-            "sha256": "597646baf5371aa4432eff0db07e22c417dd21f228ffdaf73752daaf7755c759",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1016.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-15.pdf",
-            "sha256": "d0c66e0105633ae3ba436e138046498088a758bc4d48987afae9b739d6a9d501",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1017.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-16.pdf",
-            "sha256": "e03d55de39d8815fdbc67ce19e13f7345e62867216dff67770e409512e8fb350",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1018.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-1.pdf",
-            "sha256": "15bfc582ffeee5349fc814140383cb194fb076c084dac9467766c37cf85a0586",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1021.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-19.pdf",
-            "sha256": "fde8307af13ba8249ec8f90e270f72938bb911f86c6ba693eff641847052ccb3",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1024.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-7.pdf",
-            "sha256": "68b1d03e07afb243315bfbc0690ba9900adaedcb3c901cb2b196cf61743d52a7",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1027.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-17.pdf",
-            "sha256": "e6ca9453ed82e795e41b9315fc167528b5848f8d31122f877624f7ca0935f25f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1030.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-12.pdf",
-            "sha256": "b3f64f9fe759da6ba699fe3e03f63b56c70199fb0b58b0b2b6c04df3f1e4cd46",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1037.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-18.pdf",
-            "sha256": "f817b36177d3e8ce42316653d0e7f38d291cdfb4e79749d2da01000d556cad7e",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1038.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-23.pdf",
-            "sha256": "957b9e55a85cb48d4c7c7b8f04dff8cfb368d78bc369d559aa8e466f1e927fa6",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1005.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-21.pdf",
-            "sha256": "45ccfb8755beeb28473701e473e2cca784c2a560bb2a3622e08937f03306b278",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1020.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-22.pdf",
-            "sha256": "489ee847c0a384692df20ccaff51f6d8abe80dd48dff6f1edd0ef519a0d0ae32",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1023.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132101/2023/settlement-20.pdf",
-            "sha256": "339f7c95d3ceafc6db3dc61efd5432371dc5ab532fefd120894b434dff144c2b",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa5nenndokessanns.files/1026.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:05:36.881Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2924,18 +2362,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-1.pdf",
-            "sha256": "75845cc49da75f12171150a1699db1a12e8179f9bbf01efd88eec1d6ba0e299a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:52:53.701Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2981,18 +2408,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-2.pdf",
-            "sha256": "9cadeb167be2b270eca3e9405101e968ad37addb4cc3a2ebde818da942d45fcb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:52:57.093Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3042,18 +2458,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-3.pdf",
-            "sha256": "083731a1d5c4ac5347e1ae26bc770cf07b9927e39d59dbbcf452f4aca1828b4d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:00.948Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3099,18 +2504,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-4.pdf",
-            "sha256": "a29aa48600a4932762a4ef3cd584e67e27225dd1cba955657f54539ec33587a2",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:04.614Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3156,18 +2550,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-5.pdf",
-            "sha256": "cdd949874c5ad6a5a2e5e12ce0db4bb638ebbfc7c218a59c0ffc13f58560b133",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:08.106Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3217,18 +2600,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-6.pdf",
-            "sha256": "9b4d7cb1f8d01abb807cf896abee98c78894e49e7f1f97880ebce61387b0c926",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:11.426Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3274,18 +2646,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-7.pdf",
-            "sha256": "e1df08d2998fd4c5f8f6786dad61cbad2551cdcbe8fe97ceffe21c772685ccd7",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:14.725Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3335,18 +2696,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-8.pdf",
-            "sha256": "639bf82e7eeb1d4010cfed981f5912ea4bcbd5d4eb7de114993ab2ec5453ca2d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:18.093Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3440,18 +2790,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-10.pdf",
-            "sha256": "f60f20070f86278c27c86390380d5a463f713aa9187e57964fdcff0757467d9e",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:24.522Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3497,18 +2836,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-11.pdf",
-            "sha256": "f1ddfd8957bb3af3f29ba9342936158f90d19405de6e771137b8108c51edfed4",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:27.763Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3558,18 +2886,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/supplementary-12.pdf",
-            "sha256": "2dd0ae44bab1d15278b63b86b21a2280e4b714112abc386d7a8b95096f44794f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_05.files/hoseiyosan_R5_12.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:30.842Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3611,18 +2928,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-1.pdf",
-            "sha256": "6a187216ec224753a5dfdbb935ed6b87e2d66ad91ad9fd48ab090bbfbf7de6a7",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:34.001Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3672,18 +2978,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-2.pdf",
-            "sha256": "e3f4a8763d26fdc5a43e9b9a15653ce73029792d72a2da8a4b5064538473a9d5",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:37.035Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3729,18 +3024,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-3.pdf",
-            "sha256": "5c4bb2554cbcfc4bb8182283644b1dcbcdd0f134fd0306744231bc77451ab90d",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:40.913Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3790,18 +3074,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-4.pdf",
-            "sha256": "490fd05bf8e16fdcd04737426fbb8d3a115d0f326c8739d57b4629817f87a2ad",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:44.008Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3847,18 +3120,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-5.pdf",
-            "sha256": "bf0b72bf3112f1e6827687244a023deccadbc01066437c987b5d139df6e604bb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:47.269Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3908,18 +3170,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-6.pdf",
-            "sha256": "64927bc0301e4dfe7a0f7d1d2f2555f11ae7c871c2a20057797a4eed17655925",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:50.353Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3965,18 +3216,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-7.pdf",
-            "sha256": "ec40eb4a4355481807eb71f3d00dad9f511cffcb21665e3709cb790014cc2b51",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:53.535Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4026,18 +3266,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/supplementary-8.pdf",
-            "sha256": "d8bf4564df0ddb1beb70173bcdba4d60f738eb48c74ba0d011fd083f9b9fcf9f",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_06.files/hoseiyosan_R6_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:56.499Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4131,18 +3360,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-1.pdf",
-            "sha256": "f8beec49e3ba45aacae9158d7bcca2bc0bb97b92694369d938cec9236ff9df14",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:02.846Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4192,18 +3410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-2.pdf",
-            "sha256": "94727236153d259ad2d3fcde10ceac0ed59b82c0ac7e12b819b7362f19d471fa",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:06.052Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4249,18 +3456,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-3.pdf",
-            "sha256": "ee7154a8f084abd7d5d19b6a0ae42b48573b328cc6de39d604f617707e679593",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:09.217Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4310,18 +3506,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-4.pdf",
-            "sha256": "e8f028720fc370d96166bdc0e74ce671d3d19eb434dac874261a3167d0cf1d08",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:12.427Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4363,18 +3548,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-5.pdf",
-            "sha256": "629f6e85a0560c3567612ce578a3d95afa2a73b0cb04fba157bff7884d04582a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:15.567Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4424,18 +3598,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-6.pdf",
-            "sha256": "ddf32f2441eeb811512062d4cac73022666500661089dba7e1a070e59f60778c",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:19.378Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4481,18 +3644,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-7.pdf",
-            "sha256": "24816185176d9adbf02f23e17d5f7ae4e475d2a516c32f0955e152376f1b685a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:22.562Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4538,18 +3690,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-8.pdf",
-            "sha256": "d131bb5be83f5c4e9f256a56cf5b11410c98430e6ad188099ac9b197c9e4bceb",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:26.786Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4595,18 +3736,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-9.pdf",
-            "sha256": "9b2a55937433217626c09c7278ba6b0c131c1b8bb0cf76a6f15928aca55f7efd",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:30.232Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4652,18 +3782,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-10.pdf",
-            "sha256": "8b0ac7d317c553bfaa135e160fbb757cf3af4d98b05c4b9b5e0e5cfaf27fd8ab",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:33.947Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4713,18 +3832,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/supplementary-11.pdf",
-            "sha256": "3ed57daa3959e0e6fdd871827f393622fd42a6daf95b42c952cd1eec2c32d168",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_07.files/hoseiyosan_R7_11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:37.404Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -4747,18 +3855,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2025/evaluation-settlement.pdf",
-            "sha256": "a277574ebbbdd240a8b404ded7222d541434f109226e4d1a2beabacb97627fa3",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/kaikaku/hyoukasaikouchikur4/D01016012022100.files/R8gyouseihyoukakekka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:05:56.841Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4778,18 +3875,7 @@
           "pdf_type": "scan",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2024/evaluation-settlement.pdf",
-            "sha256": "9435d566da19e5ed2d29e2c720f1e8757485f26cce62768ec06da015d2086934",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/kaikaku/hyoukasaikouchikur4/D01016012022100.files/R7gyouseihyoukakekka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:52:45.106Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4809,18 +3895,7 @@
           "pdf_type": "scan",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132101/2023/evaluation-settlement.pdf",
-            "sha256": "69950defda354801c41c428f6967eb816fd7149129f1b2a2b511cc2b8296307a",
-            "final_url": "https://www.city.koganei.lg.jp/shisei/zaiseiyosan/kaikaku/hyoukasaikouchikur4/D01016012022100.files/R6gyouseihyoukakekka0612.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:52:50.095Z"
-      }
+      ]
     }
   ]
 }

@@ -232,18 +232,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2026/initial.pdf",
-            "sha256": "1543530d2e15d2479b7de17261c0e592ce25e1cb8a667fa391b345775797acc8",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/69c20de5cc53f.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:06:07.087Z"
-      }
+      ]
     },
     {
       "target": {
@@ -474,18 +463,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2025/initial.pdf",
-            "sha256": "2f672e42fe5405e45816dc0c2d5725ebb1d81abe55659b1200e717d9105b245d",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/67e3a9e236db6.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:06:19.211Z"
-      }
+      ]
     },
     {
       "target": {
@@ -716,18 +694,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2024/initial.pdf",
-            "sha256": "20667589e1e65f7ced2ee664c38331ee367fac672921a1c7c2b029f0c8592768",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66020b9f056b6.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:06:31.273Z"
-      }
+      ]
     },
     {
       "target": {
@@ -958,18 +925,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2023/initial.pdf",
-            "sha256": "6fc57cf38b33209f6b15fc76ef98cd2d63d8c9755e5459ac7fcad6701a424860",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/641d535dda3f2.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:06:44.787Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1208,23 +1164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2025/settlement-2.pdf",
-            "sha256": "cf42208c5e53aaf3c18bd894919170ac2389c98b63101636280142a9f64e36b7",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4b7e7c1e.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092029/2025/settlement-1.pdf",
-            "sha256": "beb22eaed6639c0575b7585266d737709fb95fefb707490dafb0595bd94e1e4e",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/6a8ce4c8927fa.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:06:59.542Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1463,23 +1403,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2024/settlement-2.pdf",
-            "sha256": "fa8ac64e03af98f60af64ed865d5b986766f996bd689ebd372065152336dc22e",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68ad4ad51d8c2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092029/2024/settlement-1.pdf",
-            "sha256": "61f86e2b1cda5bdd106eecee9b592b1dbcb9b9e6710509a1871276f2885d7864",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/68d361af97c0d.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:07:18.729Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1718,23 +1642,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092029/2023/settlement-2.pdf",
-            "sha256": "98aab8f8bfa5d52d34a5ea96872f152a289db109ccbd67c299f3ca488443997b",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4aeaace07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092029/2023/settlement-1.pdf",
-            "sha256": "3c89212431fd271fccc388a26e132d81d92de59e764ed5edef5d80e77660b109",
-            "final_url": "https://www.city.ashikaga.tochigi.jp/manage/contents/upload/66cc4b0915e07.pdf"
-          }
-        ],
-        "archived_at": "2026-12-15T11:07:38.974Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

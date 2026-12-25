@@ -218,18 +218,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2026/initial.pdf",
-            "sha256": "cf673797287a3d7a9d76b7b946869d72139b3c2dc4b6a7307b49a4f388cad79e",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/68290.pdf"
-          }
-        ],
-        "archived_at": "2026-11-15T15:22:05.623Z"
-      }
+      ]
     },
     {
       "target": {
@@ -446,18 +435,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2025/initial.pdf",
-            "sha256": "92f0254b54cb34969a4cdf5de352785f1ad8b986e44e08f4823aa512a3d2c959",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/60659.pdf"
-          }
-        ],
-        "archived_at": "2026-11-15T15:22:10.815Z"
-      }
+      ]
     },
     {
       "target": {
@@ -674,18 +652,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2024/initial.pdf",
-            "sha256": "8abf792525f146f469b47ee4397e8267b05c93da12fc548e086d062cca6bd25f",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/54520.pdf"
-          }
-        ],
-        "archived_at": "2026-11-15T15:22:15.237Z"
-      }
+      ]
     },
     {
       "target": {
@@ -972,28 +939,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2025/settlement-1.pdf",
-            "sha256": "250ab5159763d8b4c8dac3120edf1789e33838a199b3b8719ff1866bc73b48fe",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/71939.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2025/settlement-3.pdf",
-            "sha256": "b50caefbdbf1eae22acce805566eb7e5f72c893aaabaff47b5d3207b936ea75f",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72053.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2025/settlement-2.pdf",
-            "sha256": "2894fef0493994992dbd20a12cc8f65cd8a1f5956a6d86ba72ee9a459d064ec8",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/72055.pdf"
-          }
-        ],
-        "archived_at": "2026-12-14T12:11:32.046Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1198,28 +1144,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2024/settlement-3.pdf",
-            "sha256": "ec420be07e210e24ec98dfbc500f7f051eb9001751c64d00435ff134fb056b22",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/64696.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2024/settlement-2.pdf",
-            "sha256": "b83b857cb2e781cdeefbc59a52f0209233b56baf15b276b9072d1531226b0c30",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65061.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2024/settlement-1.pdf",
-            "sha256": "18187cf01528fd759c7abd5c84dd4ad61269e02a3fe805c5271577f3b8f5628a",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/65063.pdf"
-          }
-        ],
-        "archived_at": "2026-12-14T12:11:46.457Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1424,28 +1349,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/092037/2023/settlement-1.pdf",
-            "sha256": "4ec7696e43a9fd3829e0a5a9d0152fe3aaac86300bf061398c35018b9e62ba48",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/56914.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2023/settlement-2.pdf",
-            "sha256": "6776bcf8c203d40029f7f012d6f827ce4b0f90c2566c6a4dc9b002b3bfaab1e1",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58156.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/092037/2023/settlement-3.pdf",
-            "sha256": "b35c564ea771a88e477236730fc34bfd451ebeb618789d7aa04fbaf1508ab851",
-            "final_url": "https://www.city.tochigi.lg.jp/uploaded/attachment/58162.pdf"
-          }
-        ],
-        "archived_at": "2026-12-14T12:12:01.109Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

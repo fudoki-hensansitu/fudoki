@@ -162,18 +162,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2026/initial.pdf",
-            "sha256": "c092a396a6139d75debe8cba960b302b8386653c55a5e7163a338765daada440",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R8yosan.files/r8setsumei_tosho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:48:12.895Z"
-      }
+      ]
     },
     {
       "target": {
@@ -294,18 +283,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/settlement.pdf",
-            "sha256": "cced2994de2438b24d4e446b325adba573a6fe55a458b010b85ebef2ab2b9f96",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R7kessan.files/R7kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:48:21.269Z"
-      }
+      ]
     },
     {
       "target": {
@@ -426,18 +404,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/settlement.pdf",
-            "sha256": "174af72dd454a4d658af50515f24b906a8a5094fa39b48b9c30ebafd781f51ae",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R6kessan.files/R6kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:50:06.723Z"
-      }
+      ]
     },
     {
       "target": {
@@ -616,23 +583,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/initial-1.pdf",
-            "sha256": "a2ca3eeae454aeb64d47b89ecdfe51182fbec8da76b61f367b4a5d0d5bf1ffba",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/R7setumei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131148/2025/initial-2.pdf",
-            "sha256": "ebbdf049b6142c1759eaf612bce52f51a7f7ce2339504e46881ac5b5cdd41695",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/R7_syuusei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:01.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -793,18 +744,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/initial.pdf",
-            "sha256": "be265dd48ce5d1d8a9e084d54a22ff9c48071b265b537abc1d20aca6185abade",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/tousyosetumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:07:28.586Z"
-      }
+      ]
     },
     {
       "target": {
@@ -965,18 +905,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/initial.pdf",
-            "sha256": "732577a26d5fc61452009b6d854f8cb687516b83252a5c6c914317b58e169310",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/tousyosetumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:07:32.043Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1097,18 +1026,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/settlement.pdf",
-            "sha256": "a450fa58242bd6a3233c188d05fc2851d73eee2aeb0c4049e68ae58e5ff378eb",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/r5kessan.files/R5kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:07:35.343Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1140,18 +1058,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-1.pdf",
-            "sha256": "c1819af1b81f0384ebe6468f3e073651cf41f73a012702692ce6bc0cd9b8b188",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:38.253Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1183,18 +1090,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-2.pdf",
-            "sha256": "4692e389d2960991fc2740c89a426e3f9f30d086b6d5865f1fd23e5ab1f9c9ac",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:43.321Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1226,18 +1122,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-3.pdf",
-            "sha256": "a0d7c559100c1d0e5d706ef103d627be70146d4f8440910d370a605d376a7c5f",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:47.190Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1279,18 +1164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-4.pdf",
-            "sha256": "2d73151443652d5269cfdfba223a89f72f9222d6a3da113037b21ecd6dcf07cf",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:52.268Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1322,18 +1196,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-5.pdf",
-            "sha256": "33d78cf50639fcd49b0e2f2c04d3675e48aa3c24ebc9d7b627dbb39a4e4cb1e7",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:30:57.337Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1375,18 +1238,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-6.pdf",
-            "sha256": "5a33504eee4a9f7989675edbc467d8f06be51a3095f4116e85e0688201152cbf",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:03.501Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1418,18 +1270,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-7.pdf",
-            "sha256": "2ba8c469c088b6f5ea89c31225ff6e30b8bc948bab4595ac454e4ea93feeea00",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:10.115Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1501,18 +1342,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-8.pdf",
-            "sha256": "76acc6f61456a9ad04cd7d9a7a510d90693ec8089a3baca26ad8b4aee0689c08",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:17.119Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1544,18 +1374,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/supplementary-9.pdf",
-            "sha256": "2609743599d627db4f1c894777eab8b70e631bb284ba4c4ebb660baef25928fc",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r5yosan.files/R5giann9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:22.179Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1587,18 +1406,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-1.pdf",
-            "sha256": "965106b8c8febd063ae9c47a52a1a09ef517bf753b726212447f4bde9e0cfcee",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:26.274Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1640,18 +1448,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-2.pdf",
-            "sha256": "2f00a0d24d7eeb070262302105035bbee54f9e72b92ba7ca6d3ccacf39f423bd",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:31.242Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1683,18 +1480,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-3.pdf",
-            "sha256": "5f465d5ac104460d3b6853eeb2424dd2c5f65e95a2cb2a21f5ba24fa5869f0f2",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:35.882Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1726,18 +1512,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-4.pdf",
-            "sha256": "18ca5c61e699a01c5f1e9aaccee1ba567a584bf2660a983d6548c3ee2c71f85b",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:40.633Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1769,18 +1544,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-5.pdf",
-            "sha256": "183c37a5068cc86e16da3efc3cd414fd908e73247b450432727f78b52a7902e8",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:44.340Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1812,18 +1576,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-6.pdf",
-            "sha256": "4e33a0350ad33b05829151ef36364fb3316ca6f95bd8744ac197b25b2c8cc414",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:48.371Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1895,18 +1648,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/supplementary-7.pdf",
-            "sha256": "5234c1359f956c43f7b5f7fa61ba6cea27a9d9421de930629cb837c19d558d28",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/r6yosan.files/R6giann7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:52.577Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1938,18 +1680,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/supplementary-1.pdf",
-            "sha256": "4c56861ea586788370c674b6030ea6c2099dfd44a10f7b410943664a7e7c4332",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/r7gian_hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:31:56.918Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1991,18 +1722,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/supplementary-2.pdf",
-            "sha256": "5e3c75ac56cbf7b8619f6efdc473bb39daa43e229e82eeec4497dbd98e26848a",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/r7gian_hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:03.027Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2034,18 +1754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/supplementary-3.pdf",
-            "sha256": "45a969763a7816f9be548e064f05d9d8216310281553b03c9c035b2f1c8d2dd8",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/r7gian_hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:07.633Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2077,18 +1786,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/supplementary-4.pdf",
-            "sha256": "6cd889ceebd497a1a9e70f68bb6237ef03f7ee5f5c6aa359355c2bd593726cfd",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/r7gian_hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:12.956Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2150,18 +1848,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/supplementary-5.pdf",
-            "sha256": "4a9d1ae07174c9a0528d90b8f7b6640263c1b6c3f9c589f4a0d7e00d2d7dac46",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R7yosan.files/r7gian_hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:18.773Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2193,18 +1880,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2026/supplementary-1.pdf",
-            "sha256": "1582cb609e1acef39068053b375925c8c12de0a563b4b5eb275c89e9c1316562",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R8yosan.files/r8gian_hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:24.560Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2236,18 +1912,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2026/supplementary-2.pdf",
-            "sha256": "773f662e00982400e57033053de2490b167ed20afd4a69d43bab3836c8bbd7f1",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R8yosan.files/r8gian_hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:32.616Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2279,18 +1944,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2026/supplementary-3.pdf",
-            "sha256": "5a0c99df6b46bb3ab7c0638dc391883de4619d4f8c81913d8f22cd621ed1aee2",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R8yosan.files/r8gian_hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:38.354Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2322,18 +1976,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2026/supplementary-4.pdf",
-            "sha256": "a45813829faac78ae7c2b36f2805e370e5948c37cf52d8e010db4d156ac24380",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/yosan/R8yosan.files/r8gian_hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:32:42.331Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2363,23 +2006,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2025/evaluation-settlement-1.pdf",
-            "sha256": "628b02ba7d8faafa8476a45d353a2ff850e275d5b0e941b0a80ef66bf3ec98b5",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R7kessan.files/R7shuyosesaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131148/2025/evaluation-settlement-2.pdf",
-            "sha256": "f3b089e84c0b3bc3d1189f125028d9be28427f4652ae9f40d120bd5e8beb9e5c",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R7kessan.files/R7shuyosesaku-bessatsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T07:45:38.526Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2399,18 +2026,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2024/evaluation-settlement.pdf",
-            "sha256": "57ba2206bfa4e0f57d08757bd8dbc70beefc3b989ffa5d1bf237fc95b1d44742",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R6kessan.files/R6shuyosesaku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:38.939Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2430,18 +2046,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131148/2023/evaluation-settlement.pdf",
-            "sha256": "85efe5dad9b70fe0a71cba5c33b3b164db682081d0aab0d79e0d3d98f7db176e",
-            "final_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/r5kessan.files/R5syuyousesakunoseika.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:37.923Z"
-      }
+      ]
     }
   ]
 }

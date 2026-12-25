@@ -91,17 +91,6 @@
       "title": "令和5年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
       "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1730348674_doc_123_1.pdf",
       "inspected_at": "2026-12-24T03:56:24+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072052/2023/settlement.pdf",
-            "sha256": "7a66f890871511aa69de31dbad042bcf472b23e8d288a83f944326845d1fe066",
-            "final_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1730348674_doc_123_1.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:08:19.941Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1730348674_doc_123_1.pdf",
@@ -283,17 +272,6 @@
       "title": "令和6年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
       "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1759454604_doc_123_0.pdf",
       "inspected_at": "2026-12-24T03:56:24+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072052/2024/settlement.pdf",
-            "sha256": "863b242ac3b2470fcf6a03c22863f4c84f534a0723e8904334ff520e5d563410",
-            "final_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1759454604_doc_123_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:08:23.011Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1759454604_doc_123_0.pdf",
@@ -475,17 +453,6 @@
       "title": "令和7年度白河市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く。）",
       "landing_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1790646426_doc_123_0.pdf",
       "inspected_at": "2026-12-24T03:56:24+00:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072052/2025/settlement.pdf",
-            "sha256": "b674015481245d09c94452e31ead7c0cd53b7b7fcfe7738bb133ab4e5efd5dd6",
-            "final_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1790646426_doc_123_0.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:08:25.644Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.shirakawa.fukushima.jp/data/doc/1790646426_doc_123_0.pdf",

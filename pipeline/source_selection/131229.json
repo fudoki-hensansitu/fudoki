@@ -208,53 +208,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-4.pdf",
-            "sha256": "5394231cc2b985850e9596ed140e784598a97bf6e86d3b564b129d082b2fb466",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05saishutu1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-3.pdf",
-            "sha256": "4d5bb3bc92c53cdfc674f16126af26dc4a12cc8ef22c7c00596be9b826878d6c",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05saishutu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-5.pdf",
-            "sha256": "8f404ea896448ca413f9b0ebaabc5e501ff228ee7ae5e5df562f7b039ad075f1",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-6.pdf",
-            "sha256": "e2e7117728f3c0a6554f82392caf942293e59e8b07fb3d90959024179525aaa1",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-1.pdf",
-            "sha256": "1e6ecd5649ee557dcdd5904a3774e11f8bfc8ae675d93b53d163a8d24b7bcbde",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-2.pdf",
-            "sha256": "2f32f380ac94a15efe345e6834e3c8becefd9b79da9c8aeee933eb60174a084d",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05youchi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-7.pdf",
-            "sha256": "fa02308687b961eddbb222ecab4a0f62a241658b6e61287711a7d2ecf32ecb18",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05chuushajou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2023/initial-8.pdf",
-            "sha256": "b7f107487c33817b94b38ac0f4786aecaff0e4823f06d732dfa27d47b7ec03aa",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/031/184/05sainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:33.150Z"
-      }
+      ]
     },
     {
       "target": {
@@ -290,18 +244,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-1.pdf",
-            "sha256": "4c8e6ca0ce3355a9337f21a6f1476764adac5f050a53631da2b43bb386dc6a7a",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/51jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:06.175Z"
-      }
+      ]
     },
     {
       "target": {
@@ -337,18 +280,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-2.pdf",
-            "sha256": "67926eb7ae04758177c854ef47a32d0ec962b7227a590442b7aae195da85be1c",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/52jihosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:09.536Z"
-      }
+      ]
     },
     {
       "target": {
@@ -426,18 +358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-3.pdf",
-            "sha256": "d21a34036b6fd97cd347da75d69da2abbeb92b9714a113360920dcfe9c8da65a",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/53jihosei.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:12.605Z"
-      }
+      ]
     },
     {
       "target": {
@@ -515,18 +436,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-4.pdf",
-            "sha256": "8696b26cb4a14aabddd1bfc466c51d07bc85197cfdec56ec9e67412c943f149e",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/4hosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:15.683Z"
-      }
+      ]
     },
     {
       "target": {
@@ -562,18 +472,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-5.pdf",
-            "sha256": "606989e5a7d28f355ec08275a9ff88191418b88d97ee137d68a66e60a70dad52",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/5hosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:18.752Z"
-      }
+      ]
     },
     {
       "target": {
@@ -609,18 +508,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-6.pdf",
-            "sha256": "19746556126f814680e362ed8a47dfde84b8cc459cae7fe836588f1bf0c644ff",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/6hosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:22.236Z"
-      }
+      ]
     },
     {
       "target": {
@@ -698,18 +586,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/supplementary-7.pdf",
-            "sha256": "2e74ceb8aec757945b79fa0af336aa9375f4ab198f90392b4a498709293eeaac",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/032/018/05_7hosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:25.613Z"
-      }
+      ]
     },
     {
       "target": {
@@ -850,18 +727,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/settlement.pdf",
-            "sha256": "82a1f3e90151d4e48c199d191819de0dd901f6e46705a5ec6908d91ac6985d6e",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/036/719/r05kessansyo.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:41:54.967Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1068,53 +934,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-1.pdf",
-            "sha256": "0b009260f3cf8526e1372527f1b43d4d7a913b2c64da342e6c53504f24db42a3",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6ippansaishutsugikai_fukushi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-3.pdf",
-            "sha256": "526150df9a9f711d16261ad19914c9cbd998162d53a642de6ef1ce2863d74346",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6ippansaishutsueisei_yobi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-6.pdf",
-            "sha256": "e2cdd6432b4c36d35d72ce7d1d097b9a2208404fae441785ffd76eff3972adc0",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-2.pdf",
-            "sha256": "225ec6cc96283a6086ca50be88025d11a8a6783f7620e23811b71aa1854a1c08",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6koki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-5.pdf",
-            "sha256": "bbae69f389a901e208febab8c04f864a892177764bd5b4144da1c5c7edae646a",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-7.pdf",
-            "sha256": "fa5c6a5cc0868903a1194fb77df85fb601f425629228f364d82a2db20229831b",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6yochi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-4.pdf",
-            "sha256": "5be503f6c584b47352e8bbe431332f3312b09dd5e5ae9ec4b29e6e28b9c8a3fb",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6tyushajo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2024/initial-8.pdf",
-            "sha256": "d8599aadefb437680e83c85cca75c02e97211770af791ea03c31a4ae2f4db1eb",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/034/422/r6ippansainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:37.810Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1150,18 +970,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-1.pdf",
-            "sha256": "78aa7ca505175b54f5a44edcff485305e0bb4a2f975fec1cb653436e4f09bb15",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:28.936Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1211,18 +1020,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-2.pdf",
-            "sha256": "db98e8468ffb4939e5905fc5d3d8a3ebad8260167c96ef76717eee5ff60edb0e",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:31.879Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1300,18 +1098,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-3.pdf",
-            "sha256": "b687250de3b39627bb2969c17cab6b995099d7b96538e511fd37d611892ddf37",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:35.068Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1347,18 +1134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-4.pdf",
-            "sha256": "85bedfa56783d953214c7b8b2a7cfcf09a193dc1cbe4dcb3a43fbe7afb805846",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:39.056Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1394,18 +1170,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-5.pdf",
-            "sha256": "304839ff13ba059bc72b0074c6fd2c306e0c660bc306044dc2508e27ddb82a46",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:41.915Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1455,18 +1220,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/supplementary-6.pdf",
-            "sha256": "93db539c9affa4e5a2b31ead995649f00040c678bf33d9e12a72f2050b0eb57e",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/416/r6hosei6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:45.298Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1607,18 +1361,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/settlement.pdf",
-            "sha256": "d2b8b24884196ff8408d89dc84b77f8e1d682d8abdcc50af72499f5d25d8a45b",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/040/046/kessansho6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:02:58.233Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1825,53 +1568,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-6.pdf",
-            "sha256": "c9dee32692a9d26e92f6676142cf7b40563224536a9ad27e09ad1bae4de3d7e0",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7saisyutsu1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-3.pdf",
-            "sha256": "79916ee9cba446cd3c37fc3f6473b0c67ea13c309197444b92b189c2be6bb5a7",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7saisyutsu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-1.pdf",
-            "sha256": "15c59c25d35011407a90c2164ec7409e36a669ac23f102526a1c3a4ec55f8f37",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7kokuhokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-5.pdf",
-            "sha256": "86884a0deefbd33df1b506714588a4c9bdb4a756c6fbdfa2d839c20ef0a5a8b7",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7koukikaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-2.pdf",
-            "sha256": "59af0cd9d3d0b8fb6c12cbe9bcdae3496a78d20ed4ee89073bf57d13685e67c0",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7kaigokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-4.pdf",
-            "sha256": "7d7296ac3879a2e4375ad8dd0257dc9e106fdd6827859dd079f54ae18758d647",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7youtikaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-7.pdf",
-            "sha256": "e7cc2ac46c969ca4cf0dc12b20e392ff6192a86f6edf1d40b62a8947ae6b426c",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7tyusyajokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2025/initial-8.pdf",
-            "sha256": "6ede0a3154f9eee60b557fddb11dd9cb5ea3ae18b724bc37156817b0ac1d79ba",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/037/610/r7sainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:42.042Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1907,18 +1604,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/supplementary-1.pdf",
-            "sha256": "6aef7f4e532353373aa9d87ff75652e973eb76aa139daea522185b8eff4f9454",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/038/969/r7hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:49.169Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1996,18 +1682,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/supplementary-2.pdf",
-            "sha256": "c91f30ac7a38881edf08e4eb529cfd94100aa026979bb9b415b350608fbc6102",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/038/969/r7hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:52.844Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2043,18 +1718,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/supplementary-3.pdf",
-            "sha256": "2b3d8a5ae5c2a88f4cafc0988701af1e3942b12a222be0326cd27e6f09a1b110",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/038/969/r7hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:56.307Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2090,18 +1754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/supplementary-4.pdf",
-            "sha256": "d8250f475b3c7f4279e9fe4f561723cbd4e26cffb1c9f14bfb7deed6378fc7b5",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/038/969/r7hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:53:59.494Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2165,18 +1818,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/supplementary-5.pdf",
-            "sha256": "adbf9832f14bf96666d6bceae9fea19ef743ac1ce90af09f9455b21f0f4985ae",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/038/969/r7hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:54:02.358Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2317,18 +1959,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/settlement.pdf",
-            "sha256": "af5b30eb58cd611bbe8617908914355fea6867c06adf2252d844c8bccbe80002",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/043/662/0702.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T17:34:34.337Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2535,53 +2166,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-5.pdf",
-            "sha256": "b70dc068f9f21dabcf2cd0260bf1e239a8b7ca8e1ed1428ecc28b08a7fefaf37",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8saisyutsu1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-4.pdf",
-            "sha256": "7ec5057a03cf4e51169b83010859fcc860748a616fc674bc89817c45472555a8",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8saisyutsu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-2.pdf",
-            "sha256": "5c5327a2e2396d00967a4048878c97c4500455d3670235897b055734bc719f83",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8kokuhokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-3.pdf",
-            "sha256": "70c4bb0a4041a4fb5a5b26412a670fa854a15915d83af849ae64a4d384e8a55c",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8koukikaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-6.pdf",
-            "sha256": "be33b37cb1ee73e5f9daf4545ebf990fc6add3cb10a5dbebb674b959fd06193d",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8kaigokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-1.pdf",
-            "sha256": "22b2b49094b60691243e88d2f1731a297be98a8c63272ee6797dfad2abbb4bd8",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8youtikaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-7.pdf",
-            "sha256": "dc309b9a9fc6c3f38429dc8a07a6aaef2e8f4a5526dda75846350ce9a7ae3547",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8tyusyajokaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/initial-8.pdf",
-            "sha256": "e60181f0dac672a0b4f71a170510206f54dacc607a1588865a33a8251c4d7f0d",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/041/005/r8sainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:45.333Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2651,23 +2236,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2026/supplementary-1-2.pdf",
-            "sha256": "bfd80787efd408a7d58203be3b8aa24d2fce5c8c9687f1580fcb53d061740f85",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/042/351/r8hosei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131229/2026/supplementary-1-1.pdf",
-            "sha256": "3d599b93951aefc22a962cd0dd4164b850cb849b2f1a2913f13d90a8474eb9be",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/042/351/r8hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:44.372Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2699,18 +2268,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2026/supplementary-2.pdf",
-            "sha256": "3d599b93951aefc22a962cd0dd4164b850cb849b2f1a2913f13d90a8474eb9be",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/042/351/r8hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:41:48.114Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2733,18 +2291,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2025/evaluation-settlement.pdf",
-            "sha256": "59ad5323d71786b358806c125a2f94eaed31cbc4b7020cc2a2374ce03d548c3d",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/043/420/bessi1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:28:38.576Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2764,18 +2311,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2024/evaluation-settlement.pdf",
-            "sha256": "e979da1ae48080011615b6cd549b86b816074efcd032664aa59a2269b486c791",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/040/044/03_07hyoukahyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:14:36.153Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2795,18 +2331,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131229/2023/evaluation-settlement.pdf",
-            "sha256": "25c72a017b74282f9ed15a74de715aceebbd00bf03885f441b7c14228d9aae5b",
-            "final_url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/036/521/03r6_hyoukahyou1-133.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:47:23.299Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

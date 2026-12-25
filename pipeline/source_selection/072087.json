@@ -13,22 +13,6 @@
       "title": "令和8年度喜多方市一般会計予算書並びに予算説明書・各特別会計予算書並びに予算説明書",
       "landing_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/54834.pdf",
       "inspected_at": "2026-12-24T12:57:43+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2026/initial-2.pdf",
-            "sha256": "61cc835325330b2d7e99d8fcd471b9413ae0a4153447f0eca8a899404e0f2119",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/54834.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072087/2026/initial-1.pdf",
-            "sha256": "5e1c4cbacb41a52792ec76dff16743fbc7f88ceb040b3adab1de61929d34d733",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/54835.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:45.587Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/54834.pdf",
@@ -310,22 +294,6 @@
       "title": "令和7年度喜多方市一般会計予算書並びに予算説明書・各特別会計予算書並びに予算説明書",
       "landing_url": "http://www.city.kitakata.fukushima.jp/uploaded/attachment/49253.pdf",
       "inspected_at": "2026-12-24T12:57:43+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2025/initial-1.pdf",
-            "sha256": "0eaa6e4b4c1ab5a33249ed0817694d31c879aac7ab12055ec8921a7ea0106786",
-            "final_url": "http://www.city.kitakata.fukushima.jp/uploaded/attachment/49253.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072087/2025/initial-2.pdf",
-            "sha256": "29f6442e626c0678ed360aa82a5887ca9c6ea8cbae18eb16cba416c4c11a0d5b",
-            "final_url": "http://www.city.kitakata.fukushima.jp/uploaded/attachment/49254.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:10:54.751Z"
-      },
       "files": [
         {
           "download_url": "http://www.city.kitakata.fukushima.jp/uploaded/attachment/49253.pdf",
@@ -635,22 +603,6 @@
       "title": "令和6年度喜多方市一般会計予算書並びに予算説明書・各特別会計予算書並びに予算説明書",
       "landing_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/43540.pdf",
       "inspected_at": "2026-12-24T12:57:43+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2024/initial-1.pdf",
-            "sha256": "19b9f10ba614d481977cc49f10b3afe3fce411ea430e96dd8c6da5e709f2a5d3",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/43540.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072087/2024/initial-2.pdf",
-            "sha256": "7f0d2fb68fb5f38e58906e767d54436db98088136d0219611a8248c2c5ce1887",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/43541.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:03.014Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/43540.pdf",
@@ -960,22 +912,6 @@
       "title": "令和5年度喜多方市一般会計予算書並びに予算説明書・各特別会計予算書並びに予算説明書",
       "landing_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/38148.pdf",
       "inspected_at": "2026-12-24T12:57:43+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2023/initial-2.pdf",
-            "sha256": "3eae19c6264ca62dd277877c390cad07ec8941b584dd787a3fc2d52837bb4580",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/38148.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072087/2023/initial-1.pdf",
-            "sha256": "2257f3c043d523609b954fee7925ba54d8ce4605b3b356845aff365103a64f87",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/38149.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:13.077Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/38148.pdf",
@@ -1285,22 +1221,6 @@
       "title": "令和4年度喜多方市一般会計予算書並びに予算説明書・各特別会計予算書並びに予算説明書",
       "landing_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/33656.pdf",
       "inspected_at": "2026-12-24T12:57:43+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2022/initial-2.pdf",
-            "sha256": "fb9e5bfc35c14e391576af7e3dfa7d46e0a3d4b4505682c26cfb24f6bdc96440",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/33656.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/072087/2022/initial-1.pdf",
-            "sha256": "a9fbd705339245c66e92a0d048fd286ad1ff23ce15e3d4f692757d6ad02576f3",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/33658.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:22.632Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/33656.pdf",
@@ -1610,17 +1530,6 @@
       "title": "令和7年度喜多方市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く）",
       "landing_url": "https://www.city.kitakata.fukushima.jp/soshiki/kansa/59742.html",
       "inspected_at": "2026-12-24T13:28:52+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2025/settlement.pdf",
-            "sha256": "0570e067be440a73782c41541141426cd76bcda350e369ec080a43a096a42e54",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59155.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:27.164Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59155.pdf",
@@ -1842,17 +1751,6 @@
       "title": "令和6年度喜多方市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く）",
       "landing_url": "https://www.city.kitakata.fukushima.jp/soshiki/kansa/59742.html",
       "inspected_at": "2026-12-24T13:28:52+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2024/settlement.pdf",
-            "sha256": "85894d02fe872d2cf06031985753e3f16c418021b93b8b5af8d6cb8895ae4cc5",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59154.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:32.066Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59154.pdf",
@@ -2074,17 +1972,6 @@
       "title": "令和6年度喜多方市各会計歳入歳出決算及び基金の運用状況に関する審査意見書（公営企業会計を除く）",
       "landing_url": "https://www.city.kitakata.fukushima.jp/soshiki/kansa/59742.html",
       "inspected_at": "2026-12-24T13:49:15+09:00",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072087/2023/settlement.pdf",
-            "sha256": "85894d02fe872d2cf06031985753e3f16c418021b93b8b5af8d6cb8895ae4cc5",
-            "final_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59154.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T05:11:36.025Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.kitakata.fukushima.jp/uploaded/attachment/59154.pdf",

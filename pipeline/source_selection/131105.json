@@ -134,18 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2026/initial.pdf",
-            "sha256": "6c202834a2185be92f588a653f96650e02f4173801a41415d8440b7150fb3f13",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/19674/r8_tosyososan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:43:24.584Z"
-      }
+      ]
     },
     {
       "target": {
@@ -278,18 +267,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/settlement.pdf",
-            "sha256": "1fb0ca2f660d35412575338d9496cf10ee5d2f3707a063401adb56b0cdb0105b",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/2232/06kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:49:41.952Z"
-      }
+      ]
     },
     {
       "target": {
@@ -422,18 +400,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2025/settlement.pdf",
-            "sha256": "f519167e438c0ee25e1cfcae0d3c940e748002a02929c893cb727cb3fa8594fb",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/2232/7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:43:28.915Z"
-      }
+      ]
     },
     {
       "target": {
@@ -483,18 +450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2026/supplementary-1.pdf",
-            "sha256": "1f1e67793d82f93c5d9753815977c4b592bacab9e4127bebb17faa77451960e0",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/20212/08-1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:38:48.445Z"
-      }
+      ]
     },
     {
       "target": {
@@ -628,18 +584,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2026/supplementary-2.pdf",
-            "sha256": "1a6d2e6e1572c908f44cdbae2a38b14945179bfb0fd94ffc059e92d8912648bd",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/20212/08-2yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:38:51.279Z"
-      }
+      ]
     },
     {
       "target": {
@@ -772,18 +717,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2025/initial.pdf",
-            "sha256": "cf6c5528aaf0f4569c800b2fbeb0a901e34dec1d42104c78890ea35b14b1fbd0",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/17255/r7_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:10:50.064Z"
-      }
+      ]
     },
     {
       "target": {
@@ -916,18 +850,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/initial.pdf",
-            "sha256": "f03085750225e95d91f377cfb9bd2b7cb9caaa6449c34d7a8847a52a8c6e28af",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/14553/r6_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:10:53.522Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1060,18 +983,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/initial.pdf",
-            "sha256": "24b89dbd76125813f3be25aca86e0d53dd5f970161e89a170139d0d3c1771e6e",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/2283/r5_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:10:56.747Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1204,18 +1116,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/settlement.pdf",
-            "sha256": "283dd1877fe9dd1a4cf6fcec17eb5fcd0e76f9ce21a9439458a2b156d808f345",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/2232/05kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:11:00.120Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1265,18 +1166,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/supplementary-1.pdf",
-            "sha256": "96012c1aa131fce0295d756481b7d59ae973c65ed379de1f5090d72adf2f88a9",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/7197/r5-1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:22.116Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1410,18 +1300,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/supplementary-2.pdf",
-            "sha256": "f3ecebd92728b193ae21d764bf7fd4893969be6c4b44b5e56996d6b49dab3df2",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/7197/r5-2yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:27.527Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1471,18 +1350,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/supplementary-3.pdf",
-            "sha256": "328afc978859e1f6124a08f175e57a10d963c79a1c3d2f7002903e97bd3aa2f6",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/7197/r5-3yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:31.201Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1616,18 +1484,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2023/supplementary-4.pdf",
-            "sha256": "52f07db78dec1747be6c9a0065855dc58af61f7d6f3af0fa6c07ea612e6e6c22",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/7197/r5-4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:35.170Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1705,18 +1562,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/supplementary-1.pdf",
-            "sha256": "123e23cedc213d9063d428c95b4c9388eb9d7f9c00448c3a4ee659215077cb6a",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/15607/r6-1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:38.874Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1850,18 +1696,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/supplementary-2.pdf",
-            "sha256": "034ca06f3967f87829b582af3f71f31ba2742ebbbbb734af6271b16d3caa46f5",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/15607/0609_hoseiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:43.055Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1911,18 +1746,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/supplementary-3.pdf",
-            "sha256": "0c1889a3600e76b2a00a1a8794fe71aca73204066486073f5b38ccc24a3a8ece",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/15607/r6-3yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:46.861Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2056,18 +1880,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2024/supplementary-4.pdf",
-            "sha256": "4ba80776e8d31421e87f8926de6de723a028775a42eb3d53ef5823ea47c8ca9a",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/15607/r6hosei_4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:51.534Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2201,18 +2014,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2025/supplementary-1.pdf",
-            "sha256": "88d6dbff79481aa1fe3ccfc189fa798beb89f991211c6626e2f7c1ea97bad365",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/18661/r7hosei_1yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:55.217Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2262,18 +2064,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2025/supplementary-3.pdf",
-            "sha256": "d6ad64e539bc5fe6631a9d0c9b781389898eeb0a56ac74ce656c1def189875f1",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/18661/07-3yosansyo_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:24:59.294Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2407,18 +2198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131105/2025/supplementary-4.pdf",
-            "sha256": "da6e55f4271a7cc2d3e3a9d1c116ec947a864492e569c33e46c319c26db5c2af",
-            "final_url": "https://www.city.meguro.tokyo.jp/documents/18661/r7hosei_4yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:25:04.338Z"
-      }
+      ]
     },
     {
       "target": {

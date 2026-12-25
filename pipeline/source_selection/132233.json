@@ -108,38 +108,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2026/initial-3.pdf",
-            "sha256": "c5741774970ad35863a4c74c5d285a62efbbce20d0257c0007bb28fb24eb5664",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/05_1hyousaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2026/initial-4.pdf",
-            "sha256": "ce0f6858e57d0f2f5d15096c72e7630a232ee48e9acef6a38247a2b5331c8c95",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/09_saisyutusoukatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2026/initial-1.pdf",
-            "sha256": "7bb8b782cd35d1884d11d666e6db53a206335c2b5a2cad0e1f30b4e89e57aba8",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/saisyutumeisai0327.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2026/initial-2.pdf",
-            "sha256": "abc62d0013d7acda305f01af97653446bfe7c234720f48d6626bb79573fac735",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r8yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2026/initial-5.pdf",
-            "sha256": "4a7a26a53c02481f91f3d470268e2da6e9abd7c6b96e198d245c1af171571a88",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/941/sainyuumeisai0327.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:12:20.865Z"
-      }
+      ]
     },
     {
       "target": {
@@ -282,23 +251,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/settlement-2.pdf",
-            "sha256": "64376cce5a4a70fd0badaa114a3c1ebfcacb03a011cf11628877630580e1679e",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2024/settlement-1.pdf",
-            "sha256": "5f66f8df12e13d234d7bcc20cd0792e38b6c74b7dbf78e7ef2e0ce3ea1f6f330",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/6kessannshinnsa.pdf"
-          }
-        ],
-        "archived_at": "2026-11-04T13:28:43.687Z"
-      }
+      ]
     },
     {
       "target": {
@@ -330,18 +283,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2026/supplementary-1.pdf",
-            "sha256": "20f523e751a3661ab96d3641822f2e5ed3ba1aaf9b546a03e4f15f0728effaa8",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:52.021Z"
-      }
+      ]
     },
     {
       "target": {
@@ -373,18 +315,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2026/supplementary-2.pdf",
-            "sha256": "fb9f2650bbc72b958940a2da92e0f4b25407b0998cc5fbd79f8d61a9b864eace",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:56.036Z"
-      }
+      ]
     },
     {
       "target": {
@@ -416,18 +347,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2026/supplementary-3.pdf",
-            "sha256": "8329da9e71f00228593249ead600a4f140d6bc34fd595b72e71efe23a2f142ae",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/022/073/r8-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:59.834Z"
-      }
+      ]
     },
     {
       "target": {
@@ -534,38 +454,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/initial-3.pdf",
-            "sha256": "b69ff37ca30fc3c224857e2b568dac21504ea52e4ea20b87bcd6e30d61196445",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/daiitisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2023/initial-1.pdf",
-            "sha256": "2c990700ef2e60e5794215269b945e00e9e04360b41b28179e9b6141161f4480",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/saisyutujikoubetumeisaisoukatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2023/initial-2.pdf",
-            "sha256": "6a646f27fbc3b3fdaf74236fdd18589bc6bf940ea56f0c0c93d1ad8642964441",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2023/initial-4.pdf",
-            "sha256": "c2b0027af1bad8dda52ff5330f925dc6828486a6cbf919c5508d96da28d88a5f",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/5050001.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2023/initial-5.pdf",
-            "sha256": "a6b88aadf956902dfd8ea10634de2a9b194a7a782d80ee568fd031676d5d8c39",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/489/jikoubetumeisaisainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T17:36:26.166Z"
-      }
+      ]
     },
     {
       "target": {
@@ -672,38 +561,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/initial-3.pdf",
-            "sha256": "c3ebce593b08854dfbfef9dfe72e1c32288a3065e6eef8bda383bbeb0ec75ed4",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6daiippyousaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2024/initial-1.pdf",
-            "sha256": "35e9214118adb9ac89ef58ebe3a29f45dc67f46bffa317d2547966d9131b6e50",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetusoukatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2024/initial-4.pdf",
-            "sha256": "ccc1367257452316169f05e049309a8e0e719cb1e60f8b1432842329ccabe8f9",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6saisyutuzikoubetumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2024/initial-2.pdf",
-            "sha256": "42a5c24ddd47f9e168252c30cf3de0e15a5aaabfb3b99c3119cfce56fc302d25",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/yosanr6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2024/initial-5.pdf",
-            "sha256": "7f87cb72495bb6fa12bdf6fa56bca4870a1568979122b3ea6ed4a9d5f2aaed07",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/029/r6sainyuuzikoubetumeisai.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:12:31.149Z"
-      }
+      ]
     },
     {
       "target": {
@@ -810,38 +668,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/initial-2.pdf",
-            "sha256": "74d243e9a008aed80f1de75f11fc847a17ebf411bd3b969254cf5995832ec33a",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/051hyousaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/initial-3.pdf",
-            "sha256": "de8f2c51f3aee8084712cd45c254fe85aede4845587d4ce9fb00598b9bbb1ec2",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/10saisyutusoukatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/initial-1.pdf",
-            "sha256": "680ae458c80f00747efb900f1208dfb856a0faea7cba78b31739f15891632a44",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/12saisyutumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/initial-4.pdf",
-            "sha256": "f816a5d8a2327feff9041c6484f745f8286a3ef832fe4928d9eee50cf2072eee",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/r7yosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/initial-5.pdf",
-            "sha256": "75d3cdcdf77a791a8af6f42bb625e16525778f5dcc812b3a333741d084294739",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/021/11sainyuumeisai.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:12:25.676Z"
-      }
+      ]
     },
     {
       "target": {
@@ -984,23 +811,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/settlement-1.pdf",
-            "sha256": "0c2c878f2f95b3f09a2b76de4a1401a9ceb21fdb62f34bc169895539ab348d14",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/014/620/kessanr5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2023/settlement-2.pdf",
-            "sha256": "1e185773e687a73af142b3c713a3b9757412e7782cdc169344c4a0390acb5646",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/5kessannsinnsa.pdf"
-          }
-        ],
-        "archived_at": "2026-11-04T13:28:49.784Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1131,18 +942,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/settlement.pdf",
-            "sha256": "40e3bf2dde00d3e52adb81c4d9ac7b3e8a0848b039983e93868f6f963f808c4a",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/002/858/7kessansinsa.pdf"
-          }
-        ],
-        "archived_at": "2026-11-04T13:28:53.417Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1174,18 +974,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-1.pdf",
-            "sha256": "8083e9d96334d5cae7d18e05d33ccbe391f1df6cd3c67fca1b6a5b346ad1a6ff",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:03.460Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1217,18 +1006,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-2.pdf",
-            "sha256": "0c89de4cdcff560ddb103f251bfc58fcc8ddd53618bc338d43c6eea3365361d7",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:06.837Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1260,18 +1038,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-3.pdf",
-            "sha256": "3203e465bd153a976063702c03524d5e9dc8251d72fa28aac46f050a19fcc924",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:10.346Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1303,18 +1070,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-4.pdf",
-            "sha256": "4075cc35a47af27e4634d979f0fcb8430fd18a8b48628ba0e97f97e753021a11",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:14.652Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1346,18 +1102,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-5.pdf",
-            "sha256": "667a17ca14bfea9913dae6dad6b2f3ae9b16a13ad9a69cad392f442a48acd29e",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:17.989Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1389,18 +1134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-6.pdf",
-            "sha256": "756a7edd3bb69dbbff4ae07ca393438dc061b92df329007517cf2a06f6a838b8",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:21.203Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1432,18 +1166,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-7.pdf",
-            "sha256": "6e15649f513312e55124862ac3a910815873b4af81e6a5af03f4ba29e8cc0553",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:24.484Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1475,18 +1198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-8.pdf",
-            "sha256": "ecd395190dce3304b0010638188d2cb2c03633002e9d7a0459df86d70dba5ff8",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:28.142Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1518,18 +1230,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-9.pdf",
-            "sha256": "5a9b9e8a8d036ddf2b073f9ec3851d06ef01b08d8ff3fc64d8581bcab5746514",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r59sennketu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:33.721Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1561,18 +1262,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-10.pdf",
-            "sha256": "0f3dd65268777b2b76566ca332d8b8d123a306ca3ea93d0caa6a4871237d1c85",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r510.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:36.901Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1604,18 +1294,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/supplementary-11.pdf",
-            "sha256": "c6f9c32b462f568c05d15bf2e12ce6d8d2a9b0a5a776ae3823800c7241c90d89",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/018/490/r5-11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:44.464Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1647,18 +1326,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-1.pdf",
-            "sha256": "03707d052d0fd17b3384e44e637943aae04a1c7c19078cd945659f1273383b7e",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:50.960Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1690,18 +1358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-2.pdf",
-            "sha256": "2fcb691ae15f01c71b3ebf23cb602b4ff6e25e9466a0b93b6e4b79139b465fdb",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:59.839Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1733,18 +1390,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-3.pdf",
-            "sha256": "0be161e055ad84c7c511f07947afdbfb7353bd7ac0f136643f8703c8b0b9bebc",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:11.980Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1776,18 +1422,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-4.pdf",
-            "sha256": "11a432e3a9d7c9c1ac0ac1862f65262bc3acfd76d846c5e7add15e2fc157ab47",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:17.654Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1819,18 +1454,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-5.pdf",
-            "sha256": "a5e5e8ee6cc4f5762923fe362785aa30a923ae2551fe6ed96718e4bc6d8965ba",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:21.106Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1862,18 +1486,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-6.pdf",
-            "sha256": "9f20fa878964779b56decd54be201b57cca742fab1b045e4fd1760fc1a0e5af0",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6--6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:26.526Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1905,18 +1518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-7.pdf",
-            "sha256": "c502d6fe9b154d784ffba9365f34a3741e94ea3ced37c5199f551c313119813e",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-7-.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:30.262Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1948,18 +1550,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-8.pdf",
-            "sha256": "d05ece285b64aa53e6bb9bb783f3eba071e1c8085f82422902549d628359129c",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:33.332Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1991,18 +1582,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/supplementary-9.pdf",
-            "sha256": "8ebee6c8f32d3f4076d725388166bef15d788d255b6d89fcdb421033b8ba54f7",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/023/r6-9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:36.513Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2034,18 +1614,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-1.pdf",
-            "sha256": "e7f13a716548e827fed9a683f80568f7fe842b84a1f8c9b9d6183685ba571383",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:39.816Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2077,18 +1646,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-2.pdf",
-            "sha256": "ebd849be61b093609783e890fe4bde24c2c74a51e6077115e37c85efb70c4667",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:43.380Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2120,18 +1678,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-3.pdf",
-            "sha256": "337b8917cac18a86919d97c77178005817df73169053ed703d96431008ae20f0",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:46.318Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2163,18 +1710,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-4.pdf",
-            "sha256": "45abc7db3b8f332c54788c44585377f87ac43051e3824382deb47031117fdecb",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:49.061Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2206,18 +1742,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-5.pdf",
-            "sha256": "9e5a8380db7813936459ffd2ac27bdb00fa3a4ada6a6051b6e0327f344da2b44",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:51.966Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2249,18 +1774,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-6.pdf",
-            "sha256": "a98b90ace4bf38ef884bd6db67e405c544e939058cc038889dead68d8d9f9a30",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:55.089Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2292,18 +1806,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-7.pdf",
-            "sha256": "e816be8914e732fae45754f6cc134b73d05ed7f215b0bc3f1b74eafa94a22c7f",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:57.979Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2335,18 +1838,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-8.pdf",
-            "sha256": "bd51051a57961a0070bcb14fd22bbb964427c68359f53d83c7f7bf954c2937e4",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:16:00.897Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2378,18 +1870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/supplementary-9.pdf",
-            "sha256": "5bd7f873f5801b8f35b331bac2b45d7cb05f680d12142bf89454841a638ef23a",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/961/r7-9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:16:04.951Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2608,158 +2089,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-19.pdf",
-            "sha256": "85dd93d3dd623c1c7f5887a5f5185a7985008581b0ee239e6745c758a01f06d5",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-1_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-15.pdf",
-            "sha256": "68eaed0bf3879549fde4b482659dac4ed5473191bb7eb9c9180109a859d87725",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-2_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-18.pdf",
-            "sha256": "768dde6654f7ba5671d18b037d3738ef1594780a467dcf880a53279f2bad71f9",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-3_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-9.pdf",
-            "sha256": "46d571b3015c3cf513a38ae874f01050c346f8fb4268a5df6ae301020149a091",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/1-4_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-16.pdf",
-            "sha256": "6d6e343c69e1a351e38d71db9f49f9b50de946625049804f14f91c16f01c0531",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-1_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-3.pdf",
-            "sha256": "21a9825df62b90c723dab8847643f694b9285f42e27325de5696a426677c8667",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-2_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-11.pdf",
-            "sha256": "56dae1f8435852f754d7dcac7bf1437c3c858f3a0c9e45dc9c448dedfb4376ea",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/2-3_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-10.pdf",
-            "sha256": "4bdb63307b25e096c2d68b5a16b2a9de32c17d9f9ad61b75ed8175017a5803ef",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-1_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-28.pdf",
-            "sha256": "e4bacf6a88bcb86473cfa7ec5a9136f4025b15aae009d6d8a749b2e472e842c6",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-2_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-13.pdf",
-            "sha256": "5f3555cc776a327a34412a39f6520418337b3bc955e733a78368856e1f7d0c72",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-3_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-22.pdf",
-            "sha256": "9b32389db63eca62cfec691182a6063dc7b83f99caa104800c2062db5ccc9f37",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/3-4_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-21.pdf",
-            "sha256": "8e38522a27cdb5a64d54aa62c0ce29d4eb9285b83e2ed86737cb19e7f24b9181",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-1_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-8.pdf",
-            "sha256": "3ac73f2b359de4457569603566fa33e7eee0fefbef28052652ab83d3d9fd30d6",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-2_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-1.pdf",
-            "sha256": "011a50e5786cd1261bc35d1e814ff1db5d78bdb8f1b1661578818e9c6b59ee20",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-3_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-14.pdf",
-            "sha256": "66abc32e4976af54954f4876e6653a8f09a59fe6a0bb2368607f4c63a6b842cf",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/4-4_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-4.pdf",
-            "sha256": "26632be1c08d49cc58460b3679e833764f7242276431bdbe3dca4f4b95aaabc9",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/5_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-6.pdf",
-            "sha256": "2b8f189199ca83deb3d0afadaf34fa253cf0e994a570e35e34f4834bb451c6b2",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/6_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-17.pdf",
-            "sha256": "723e7a1e47e82b218aaf3cf9618f04626e8040b7b7c45a54336ac04cdbdc238a",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/7_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-5.pdf",
-            "sha256": "2b38aa1c5fcc880da63da43bfd56fe689ad85b46408ba8cf3fed3f63b4d1ce91",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/8_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-12.pdf",
-            "sha256": "5c9b2e142279838a5a8ff14527c85bff6c8381a672ed17a941e8273f8448911c",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/9_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-25.pdf",
-            "sha256": "c8fbbe55dd07709acc4ba30b0aaa3e09e542660da71bb08ecb40a5d502a27641",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/10_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-2.pdf",
-            "sha256": "0cd40106a4c4d017480d462d73ba39f17ff235f81d875e5847ca046fed91e367",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/11_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-20.pdf",
-            "sha256": "8ca790997053efcff7f0720b91883ede57ae995b3dcec3e07960aa9826730fd2",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/12_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-24.pdf",
-            "sha256": "bd9c5d645425485bebb9f70d910c967bf25ddda8ad92fd9be5928292737b95aa",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/13_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-26.pdf",
-            "sha256": "d95046a465cbe1746b2e923443bcac059f00d8b7b5a45622a0c824bd89cd5680",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/14_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-7.pdf",
-            "sha256": "3403d3346f8e7ffcff6e7caed50aa690b081d917ad96f65e4379f0b2bb37c3ee",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/15_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-23.pdf",
-            "sha256": "a9c5881102a008c6c6c6a68dd9ff1c360aacbca99553f6819391e06f97e40411",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/16_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-27.pdf",
-            "sha256": "de94e3b6ed1bee86a3b36d058ccf48d49563b0e9ee12b3cd9152a21efa549a9d",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/17_r7kimatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132233/2025/evaluation-settlement-29.pdf",
-            "sha256": "f7529177c81c9e4310fc50c3b6c5106db9305f5adba1bee1db5c1d7f9bcf58e3",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/376/r7kimatsu/18_r7kimatu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T10:03:36.740Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2779,18 +2109,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2024/evaluation-settlement.pdf",
-            "sha256": "6ba31de46bf676ad7153bd50f267b223b708fe1cfda897bd803e7f55893d99ca",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/021/943/r7houkokusho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:18:47.810Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2810,18 +2129,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132233/2023/evaluation-settlement.pdf",
-            "sha256": "64be6134c134726ef26bef8c8f1e46e2f508de47784eec4324b7b97a82122f96",
-            "final_url": "https://www.city.musashimurayama.lg.jp/_res/projects/default_project/_page_/001/020/968/r6houkokusho_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:54:03.505Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

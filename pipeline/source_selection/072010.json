@@ -120,17 +120,6 @@
       "title": "令和5年度福島市各会計歳入歳出決算書",
       "landing_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/r5_fukushimashi_kessansyo.pdf",
       "inspected_at": "2026-12-24T03:59:05Z",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072010/2023/settlement.pdf",
-            "sha256": "705b81b0aa32361105ec8eba808bbb303c3621521223159df288e6c8efed5f25",
-            "final_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/r5_fukushimashi_kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:00:28.427Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/r5_fukushimashi_kessansyo.pdf",
@@ -460,17 +449,6 @@
       "title": "令和6年度福島市各会計歳入歳出決算書",
       "landing_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/R6kessansyo.pdf",
       "inspected_at": "2026-12-24T03:59:05Z",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072010/2024/settlement.pdf",
-            "sha256": "148d2aa641b44132afe294d4f5b8bb6b9f4eb28b82a5adfd63bff4f0caf962bd",
-            "final_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/R6kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:00:51.648Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/R6kessansyo.pdf",
@@ -800,17 +778,6 @@
       "title": "令和7年度福島市各会計歳入歳出決算書",
       "landing_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/20260925.pdf",
       "inspected_at": "2026-12-24T03:59:05Z",
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/072010/2025/settlement.pdf",
-            "sha256": "a65c0f1315f3b3d37f441d85817e9b47e4199f7513ffe18f2201c1d9b2779cf8",
-            "final_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/20260925.pdf"
-          }
-        ],
-        "archived_at": "2026-12-24T04:01:14.928Z"
-      },
       "files": [
         {
           "download_url": "https://www.city.fukushima.fukushima.jp/material/files/group/70/20260925.pdf",

@@ -218,18 +218,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2026/initial.pdf",
-            "sha256": "546c3750cecb2c75f00c2fc49352c4aefee0dd5e17e3300c49e16395deef639a",
-            "final_url": "https://www.toshimamura.org/fs/3/4/2/2/9/7/_/__1_____HP____.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:19:55.974Z"
-      }
+      ]
     },
     {
       "target": {
@@ -446,18 +435,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2025/settlement.pdf",
-            "sha256": "2c3d56c39af19ef250be97696f378a0c81a35a44a0cfcc829f91fb5462931739",
-            "final_url": "https://www.toshimamura.org/fs/3/5/8/7/7/5/_/__7_____.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:20:02.415Z"
-      }
+      ]
     },
     {
       "target": {
@@ -579,23 +557,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2026/supplementary-1-2.pdf",
-            "sha256": "a0ec62bf8dfb082c55a2b77ceaf7a21aaf440d0a36462ef6728bd982b107a6fe",
-            "final_url": "https://www.toshimamura.org/fs/3/4/5/5/6/3/_/HP_080528.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133621/2026/supplementary-1-1.pdf",
-            "sha256": "78b47853fbb5b212224ec7563ee7b91af0a096bcd185bda9bfa02341fa04c689",
-            "final_url": "https://www.toshimamura.org/fs/3/5/9/9/9/0/_/2606_2_______.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:34:21.438Z"
-      }
+      ]
     },
     {
       "target": {
@@ -653,18 +615,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2026/supplementary-2.pdf",
-            "sha256": "78b47853fbb5b212224ec7563ee7b91af0a096bcd185bda9bfa02341fa04c689",
-            "final_url": "https://www.toshimamura.org/fs/3/5/9/9/9/0/_/2606_2_______.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:20:18.632Z"
-      }
+      ]
     },
     {
       "target": {
@@ -953,23 +904,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2024/settlement-1.pdf",
-            "sha256": "437fefea9a9ac01bfdc041c29fce0a6373a88d69086a5c9ce0faa718ec0d5cb7",
-            "final_url": "https://www.toshimamura.org/fs/2/9/8/4/3/2/_/R06___.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133621/2024/settlement-2.pdf",
-            "sha256": "9bd5248628a7480c5c9bcfaca8740561b3a4159b6ae2d44e0e7fb7d7feaee61e",
-            "final_url": "https://www.toshimamura.org/fs/2/9/8/4/0/1/_/__3___.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:08:02.828Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1226,18 +1161,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2025/initial.pdf",
-            "sha256": "36eb19471ca72f080ffd27bbab8838d2594378245b982cbd79e0471dcde5fd1c",
-            "final_url": "https://www.toshimamura.org/fs/2/7/1/2/4/8/_/__1___.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:20:32.480Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1494,18 +1418,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2024/initial.pdf",
-            "sha256": "1724ed7ab5e50319832f46385b449b2a6a8a32c15d396c23a11fb8225b0b3fc5",
-            "final_url": "https://www.toshimamura.org/fs/3/6/0/0/9/2/_/_1_______.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:20:42.933Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1722,18 +1635,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2023/settlement.pdf",
-            "sha256": "a4da9a38819a6052ed59428e485bb261ab21b5066544a6ee908337f5d2f2e25a",
-            "final_url": "https://www.toshimamura.org/fs/2/7/4/0/8/5/_/R5___.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:20:47.942Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2006,18 +1908,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2023/initial.pdf",
-            "sha256": "7db43ef69aafff3c724c891e678272d5b249cd642bc226e74a7de6abd96a1c94",
-            "final_url": "https://web.archive.org/web/20241007153759/https://www.toshimamura.org/fs/1/5/8/9/9/3/_/__5_1_HP0314.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:26:52.070Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2183,18 +2074,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2023/supplementary-3.pdf",
-            "sha256": "1724ed7ab5e50319832f46385b449b2a6a8a32c15d396c23a11fb8225b0b3fc5",
-            "final_url": "https://www.toshimamura.org/fs/3/6/0/0/9/2/_/_1_______.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:25:07.196Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2320,18 +2200,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2023/supplementary-4.pdf",
-            "sha256": "1724ed7ab5e50319832f46385b449b2a6a8a32c15d396c23a11fb8225b0b3fc5",
-            "final_url": "https://www.toshimamura.org/fs/3/6/0/0/9/2/_/_1_______.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:25:15.919Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2549,18 +2418,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2024/supplementary-3.pdf",
-            "sha256": "36eb19471ca72f080ffd27bbab8838d2594378245b982cbd79e0471dcde5fd1c",
-            "final_url": "https://www.toshimamura.org/fs/2/7/1/2/4/8/_/__1___.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:25:31.301Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2618,18 +2476,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2024/supplementary-4.pdf",
-            "sha256": "36eb19471ca72f080ffd27bbab8838d2594378245b982cbd79e0471dcde5fd1c",
-            "final_url": "https://www.toshimamura.org/fs/2/7/1/2/4/8/_/__1___.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:25:47.548Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2787,18 +2634,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2025/supplementary-3.pdf",
-            "sha256": "546c3750cecb2c75f00c2fc49352c4aefee0dd5e17e3300c49e16395deef639a",
-            "final_url": "https://www.toshimamura.org/fs/3/4/2/2/9/7/_/__1_____HP____.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:26:01.730Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2948,18 +2784,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2025/supplementary-4.pdf",
-            "sha256": "546c3750cecb2c75f00c2fc49352c4aefee0dd5e17e3300c49e16395deef639a",
-            "final_url": "https://www.toshimamura.org/fs/3/4/2/2/9/7/_/__1_____HP____.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:26:14.999Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3017,18 +2842,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133621/2025/supplementary-5.pdf",
-            "sha256": "546c3750cecb2c75f00c2fc49352c4aefee0dd5e17e3300c49e16395deef639a",
-            "final_url": "https://www.toshimamura.org/fs/3/4/2/2/9/7/_/__1_____HP____.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:26:29.218Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

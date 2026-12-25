@@ -300,58 +300,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-2.pdf",
-            "sha256": "2ccc7571acb6d5310ad2ed814e58e45fec8ceaa322f1e36389b74ac24ba53a1b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0207180.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-3.pdf",
-            "sha256": "6014739dbda4fb74ca9ad3b4c888103ec6ba363c6b63cd9c376838855a9e4774",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/020373.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-4.pdf",
-            "sha256": "8e7e99bee0b3c174bf1d5fb8e6f37faef74e532806675054f45f0263603ffccd",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0201.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-5.pdf",
-            "sha256": "994f105855c4bbe57ca6fdd07c14b1e49b2f29772a40d57974460a71afc0ca3e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0206150.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-6.pdf",
-            "sha256": "a6d067d5860a4f2a7ba71386522ec1227fd97b2020fb0c1e6c9bbf4be0c45e4e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/020499.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-7.pdf",
-            "sha256": "c37bdd1179bafcbe340aabe6b2b3657116c0d7fc592ae51a572f742150a88f46",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0205120.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-8.pdf",
-            "sha256": "d2b80d66ed9f720741a1c9bc5a9f75f0c74b47d8e8208867277403b8bbd7c98f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0208200.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-9.pdf",
-            "sha256": "ea42677037479113ca3e18dfd25b9744895e408b739bbf8114e7f78d6cc8725d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/0202.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/settlement-1.pdf",
-            "sha256": "20168a756de88051fdc37f61d56492dcdc83ffcfb46f5d1251ebd34581aa86d6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/002/458/r2kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:02:39.294Z"
-      }
+      ]
     },
     {
       "target": {
@@ -424,33 +373,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/initial-1.csv",
-            "sha256": "84cecb682efb1b4aabf9e6235a512f10481181faee9934414204b90224c21757",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r3saisyututokubetukaikei.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2021/initial-2.csv",
-            "sha256": "a07936e490aff00641e9b65b335ed154176f0d053359602f76ec66702ea79c46",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r3sainyuuippannkaikei.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2021/initial-3.csv",
-            "sha256": "c85c8f17bdb67f5715a3a98bf3d997621bfd867501bfee15684ccfd4052f27d1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r3sainyuutokubetukaikei.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2021/initial-4.csv",
-            "sha256": "d1f90d5c0dcc607ddd4582b14b9c96681e5089dfee2664bca05a95ba075d1cf0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r3saisyutuippannkaikei.csv"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:02.173Z"
-      }
+      ]
     },
     {
       "target": {
@@ -595,23 +518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/settlement-1.pdf",
-            "sha256": "5589e08e517fc38dc867f434597f4a04ac652c8368f5fc2dfda26c997e8d86b6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/r3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2021/settlement-2.pdf",
-            "sha256": "d704ccfed81d000f64475100c63b8fe34ccf8818afd175d18f1fd561262a20e4",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/002/458/r3kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:02:46.615Z"
-      }
+      ]
     },
     {
       "target": {
@@ -643,18 +550,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-15.pdf",
-            "sha256": "e4bcddbdfc4aaa1e4390d4dcdbc64034ae66a1ef41662e7045a7ab5ea72cbba3",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/r3_15gouhoseigaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:30.424Z"
-      }
+      ]
     },
     {
       "target": {
@@ -755,38 +651,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/initial-1.csv",
-            "sha256": "0a7be92857672d8ffbf208e7b8ddc615a454f6bd8ff1f075e1a791c118014351",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r4sainyuuippannkaikei01.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/initial-2.csv",
-            "sha256": "4ccb155bd86b154b5c5ebf1e64be52660355fc7aa4e9b731d17752046e569e9b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r4saisyututokubetukaikei.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/initial-3.pdf",
-            "sha256": "7f8fe246915530e38149667e46a7cc483b63d1e34d655c6d37108e55464b1e08",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/0402_tokukai_p135-.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/initial-4.csv",
-            "sha256": "9b65776c2d53a9f36c06bf4ea769524d9dd017cdc796e0fba78e7b220b01d526",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r4sainyuutokubetukaikei.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/initial-5.csv",
-            "sha256": "e94593f2cce5bde405f4e953fe0b133133c719556e79287413eb0af8a95efd63",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r4saisyutuippannkaikei01.csv"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:10.985Z"
-      }
+      ]
     },
     {
       "target": {
@@ -931,23 +796,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/settlement-1.pdf",
-            "sha256": "141bee9285995185f4d33f2cb2a2a849c66fb4bd5fb2a46d0a05880da689c8ce",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/R4kessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/settlement-2.pdf",
-            "sha256": "a36cce7cd7c6671cb396a77109d016121b5d4a1065ebe2dbee49f8cd0709f6af",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/871/0503teirei_sicho70.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:30:08.131Z"
-      }
+      ]
     },
     {
       "target": {
@@ -989,18 +838,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-1.pdf",
-            "sha256": "36efa34f895ee78e70dbe44652d4b4a945a44c94d5b8dfeb0e96a3af38bac2ba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4_1gouhoseigaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:38.183Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1032,18 +870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-2.pdf",
-            "sha256": "6948a77914d704830a9d77a5bcff659231af73f99ed7ce82c03f3f26f1f89159",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r410gou12gatutuikahosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:54.953Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1133,23 +960,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-3-1.pdf",
-            "sha256": "6948a77914d704830a9d77a5bcff659231af73f99ed7ce82c03f3f26f1f89159",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r410gou12gatutuikahosei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-3-2.pdf",
-            "sha256": "b7c983f60d4c4e83f94318d4bd8a8008e092e34dfa9e53688f373280e8d659f0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo1-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:23.867Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1211,18 +1022,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-4.pdf",
-            "sha256": "b7c983f60d4c4e83f94318d4bd8a8008e092e34dfa9e53688f373280e8d659f0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo1-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:52.836Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1264,18 +1064,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-12.pdf",
-            "sha256": "a7228fa425fcea60124e7cf3fc794cc8a81dbc1f30c64d380ab5c079e16f2722",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo20.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:40.535Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1317,18 +1106,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-13.pdf",
-            "sha256": "e886a1e2447c9c81a13e67605a392425b9f5679c769037e30ee8e41f8ca1b9dc",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo21.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:44.062Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1370,18 +1148,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-14.pdf",
-            "sha256": "7eba38a686f54d6f890132c3c079633f9687a7e5220c654f99ad7292ee6d30fd",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo23.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:23:47.128Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1482,38 +1249,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/initial-1.csv",
-            "sha256": "60b60504fb0297c2b50f4b12b4b0e9bfb6d289ab0abf2724a51ec3a254c6d098",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r5tokubetukaikeisainyuu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/initial-2.pdf",
-            "sha256": "8fd0f3f31c4be1d5222ff8f4dc2d9ffa1b3c937702847b745a189f2e55f70ea3",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/05tokubetsukaikeiyosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/initial-3.csv",
-            "sha256": "9df4468f195127ebb5f578b90e0cc1606d277ad6fad03cc5f677f806156be219",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r5ippannkaikeisainyuu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/initial-4.csv",
-            "sha256": "a9127d06f52ca2034ed4cb607260dfe3579b5aaeddf8c642ebd5821b25313ab4",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r5ippannkaikeisaisyutu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/initial-5.csv",
-            "sha256": "fe8bcf1d436cd196d7f8d860f5a6a32154a1370a4cc8961fec7d6b4296b26651",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r5tokubetukaikeisaisyutu.csv"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:33.019Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1658,23 +1394,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/settlement-1.pdf",
-            "sha256": "1dbc080ce2f4ba22d83f8c14e1c5eb8ae17cc02542b1a7c7e2af7e8e093b1680",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/015/727/0603teirei_sicyo02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/settlement-2.pdf",
-            "sha256": "ec60c098905b02915045f83995e56561f7e941fd180f13f8df54f1706bbe530d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/R5-kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:30:14.783Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1798,23 +1518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-1-1.pdf",
-            "sha256": "8ac2ed5c44d358a6db77980f19998b94952aa3e040da5ecf07c4d6aaa68621fc",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/065/0502teirei_sicho30-34.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-1-2.pdf",
-            "sha256": "fd57c9946c80822247f698ad7554c1ff3604cd929ca37ee9bc0f20b5245392a0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/010/509/0501teirei_sicyo24.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:44.568Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1932,23 +1636,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-2-1.pdf",
-            "sha256": "0ac45284cdd992364717e06c730f0da36f19a2a5cab561840ad80cde2892f87e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/871/0503teirei_sicho71-74.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-2-2.pdf",
-            "sha256": "3365fadeca62e98df7aef4de139b5fc24d836851aa7e571120e7c630bc77bdba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicyo106-110.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:12.568Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2066,28 +1754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-3-1.pdf",
-            "sha256": "1af4a78be6c43ce94427b15dbdd1401cebaad137d13ae059e44a6da9cf026336",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/065/0502teirei_sicho29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-3-2.pdf",
-            "sha256": "3365fadeca62e98df7aef4de139b5fc24d836851aa7e571120e7c630bc77bdba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicyo106-110.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-3-3.pdf",
-            "sha256": "8e5deafa17b2b6613484c3f87d842d8274a9258110c963c6483861f5a60e6abb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicho_86-87.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:51.201Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2233,28 +1900,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-4-1.pdf",
-            "sha256": "305801ed076b907a76804a9d85c06fba1b163429f6e836e169de0bd01585b1eb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/0601teirei_sicyo3-7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-4-2.pdf",
-            "sha256": "3365fadeca62e98df7aef4de139b5fc24d836851aa7e571120e7c630bc77bdba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicyo106-110.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-4-3.pdf",
-            "sha256": "8ac2ed5c44d358a6db77980f19998b94952aa3e040da5ecf07c4d6aaa68621fc",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/065/0502teirei_sicho30-34.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:24:58.117Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2324,23 +1970,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-5-1.pdf",
-            "sha256": "0ac45284cdd992364717e06c730f0da36f19a2a5cab561840ad80cde2892f87e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/871/0503teirei_sicho71-74.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-5-2.pdf",
-            "sha256": "305801ed076b907a76804a9d85c06fba1b163429f6e836e169de0bd01585b1eb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/0601teirei_sicyo3-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:04.895Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2382,18 +2012,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-6.pdf",
-            "sha256": "2b28e43c83217a4649da35f84f79e1a777a650542c45cab6bc2787d6b61b59cb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012/871/0503teirei_sicho85.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:09.424Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2435,18 +2054,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-7.pdf",
-            "sha256": "8e5deafa17b2b6613484c3f87d842d8274a9258110c963c6483861f5a60e6abb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicho_86-87.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:11.790Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2488,18 +2096,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-8.pdf",
-            "sha256": "3365fadeca62e98df7aef4de139b5fc24d836851aa7e571120e7c630bc77bdba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/013/663/0504teirei_sicyo106-110.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:14.212Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2541,18 +2138,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-9.pdf",
-            "sha256": "14e97721d6d04fe7e4da2d601fb0a7027e6f308b5263e85eb22ad085ba119c0e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/0601teirei_sicyo2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:16.231Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2594,18 +2180,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-10.pdf",
-            "sha256": "305801ed076b907a76804a9d85c06fba1b163429f6e836e169de0bd01585b1eb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/0601teirei_sicyo3-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:02.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2647,18 +2222,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/supplementary-11.pdf",
-            "sha256": "ce80d051efef7b7725ff2aea60bc5e137e7324112abc1aa339478b67067a39d1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/sicyo_39.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:05.024Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2811,33 +2375,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/initial-1.csv",
-            "sha256": "085be12b1a0682d1d45bad5b97bc5390e8318f0933029b6bccd04beccccd458a",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r6ippannkaikeisaisyutu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/initial-2.csv",
-            "sha256": "3cb0dfed19aa46a773dce5040d377c0941dfa6a0466e8f9b73656618c270a571",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r6ippannkaikeisainyuu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/initial-3.pdf",
-            "sha256": "e821b5892219b03311ae2aeed78b375f8ef2551efb3e7a5820087a0f8b779609",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/06tokkai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/initial-4.pdf",
-            "sha256": "c1dcfc1d4edf44224dc3979976d80dc57243b7133db52d0f20a16537231161be",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/06ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:36:50.189Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2998,23 +2536,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/settlement-1.pdf",
-            "sha256": "90b6d74e2b330f843ce0329b690f8cb6b0162b931574142f22e4be0d08c4a7a0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/381/R7-3teirei_sicyo63.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/settlement-2.pdf",
-            "sha256": "b85f78b54c97935a5a131d3039c5542c312b1e0cc974e3af03eeb5b27f4699c5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/929/R6kessann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:30:20.592Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3146,28 +2668,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-1-1.pdf",
-            "sha256": "2559f4b20c59e40e6c8a2d4ebae5e4074213d61ef9ed658eea2083e300f64401",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/015/727/0603teirei_sicyo03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-1-2.pdf",
-            "sha256": "45aa596338a73a68cd15a115f5310cf7eef8fdcae98a4b133422c09bca856252",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/950/sicyo_45-47.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-1-3.pdf",
-            "sha256": "e8090af494a1fb5669f00169d8f10b16ced3e32d3bbdba400644ddab019db3e8",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/321/sicyo_40-41.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:36.343Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3313,28 +2814,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-2-1.pdf",
-            "sha256": "2559f4b20c59e40e6c8a2d4ebae5e4074213d61ef9ed658eea2083e300f64401",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/015/727/0603teirei_sicyo03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-2-2.pdf",
-            "sha256": "45aa596338a73a68cd15a115f5310cf7eef8fdcae98a4b133422c09bca856252",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/950/sicyo_45-47.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-2-3.pdf",
-            "sha256": "514b74f3e3aaa132c527c7546331743347aada1b6efbb29f236f9cc4884e8832",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/sycho_109-113.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:44.146Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3488,33 +2968,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-3-1.pdf",
-            "sha256": "3624a28679ae4e840f9ab49b15990a1cf0f48a2d23efa0e226ac0ce6193786f5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/0604teirei_sicyo90-91.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-3-2.pdf",
-            "sha256": "514b74f3e3aaa132c527c7546331743347aada1b6efbb29f236f9cc4884e8832",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/sycho_109-113.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-3-3.pdf",
-            "sha256": "71458fd301c79f1626f73bb300504ba119aeb5da8c2b97afdb6000f484645dd7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/950/sysho_60.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-3-4.pdf",
-            "sha256": "ab1be1c1f9130e6d11f3c3d94b474722b94488e50204cf53a299be05e5e835fb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/R7teirei_sicyo02-05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:53.731Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3584,23 +3038,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-4-1.pdf",
-            "sha256": "514b74f3e3aaa132c527c7546331743347aada1b6efbb29f236f9cc4884e8832",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/sycho_109-113.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-4-2.pdf",
-            "sha256": "98a65e7844235e621f033eef8792845e74866ef442f0f50e8e05ece89fc088cf",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/950/sycho_63.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:25:58.848Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3670,23 +3108,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-5-1.pdf",
-            "sha256": "2559f4b20c59e40e6c8a2d4ebae5e4074213d61ef9ed658eea2083e300f64401",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/015/727/0603teirei_sicyo03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-5-2.pdf",
-            "sha256": "ab1be1c1f9130e6d11f3c3d94b474722b94488e50204cf53a299be05e5e835fb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/R7teirei_sicyo02-05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:05.035Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3728,18 +3150,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-7.pdf",
-            "sha256": "3624a28679ae4e840f9ab49b15990a1cf0f48a2d23efa0e226ac0ce6193786f5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/0604teirei_sicyo90-91.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:54.490Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3781,18 +3192,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-8.pdf",
-            "sha256": "514b74f3e3aaa132c527c7546331743347aada1b6efbb29f236f9cc4884e8832",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/361/sycho_109-113.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:57.693Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3834,18 +3234,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-9.pdf",
-            "sha256": "11788ac42ba1da1d612ea968215adea4792d82071942f308f1aa690c0e51be73",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/R7teirei_sicyo01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:00.015Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3887,18 +3276,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-10.pdf",
-            "sha256": "ab1be1c1f9130e6d11f3c3d94b474722b94488e50204cf53a299be05e5e835fb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/R7teirei_sicyo02-05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:41.859Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3940,18 +3318,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-11.pdf",
-            "sha256": "5764a9345e85236c4a3acad6861471f61f085a5273f31b0b83c1a0f93db084b7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/7teirei_sicyo33.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:24:44.265Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4104,33 +3471,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/initial-1.csv",
-            "sha256": "9bf3db1296cc3862e6b9ba26542ea07b0f4b72ccc939c63a3df90fe7a0a176a1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r7ippannkaikeisainyuu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/initial-2.pdf",
-            "sha256": "ab8fe3a85f0f9966a1ac06c0e5fcaa3df11325c55b1d08c9e18f8c189371a7a9",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/07tokkai-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/initial-3.csv",
-            "sha256": "d8364d50219eddbe3faea25ef2e9cff8ab86f09ba40a7e0c22a20164c632bb86",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/885/r7ippannkaikeisaisyutu.csv"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/initial-4.pdf",
-            "sha256": "74ebc9a52a54c08e42be30d774a26a2c44bf360e41beef7517b0a17c9f2059b7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/07ippan-1.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T03:37:00.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4275,23 +3616,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/settlement-1.pdf",
-            "sha256": "054c816e2b6f528c7dfedae4958540f4910730ed650f47ca51e4aaf226d4c085",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/021/205/R8-3teirei_sicyo70-73.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/settlement-2.pdf",
-            "sha256": "e12816d456d7cc308108ebb872f418c79a9e49b41f8f3ce5300b6d72c1a85531",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/021/205/R8-3teirei_sicyo74.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:02:58.166Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4429,23 +3754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-1-1.pdf",
-            "sha256": "026e46546c702dd141d527c9e7633499ae2bd3eb3199cfa6ab134c6b7db5d379",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/909/7teirei_sicyo34.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-1-2.pdf",
-            "sha256": "41c85cb60bafebd0176fe41b9365008c230db5370516bc2b49e7a8c2182ac4f6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/381/R7-3teirei_sicyo64-68.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:17.738Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4591,28 +3900,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-2-1.pdf",
-            "sha256": "09e7802691b4ee850c7095339887ccd102fda94af0a5eb4c37f02c268de7527d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo107-111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-2-2.pdf",
-            "sha256": "6a0053199f6ad2a52d68fafba97ee510aada2894df88c14f6662ff7055841bca",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo79-82.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-2-3.pdf",
-            "sha256": "df6920fa38ea961f15fb92629bba2e38e79b61236fcffb352eb10a8229cb488d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/017/506/R7-2teirei_sicyo39.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:27.051Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4758,28 +4046,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-3-1.pdf",
-            "sha256": "09e7802691b4ee850c7095339887ccd102fda94af0a5eb4c37f02c268de7527d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo107-111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-3-2.pdf",
-            "sha256": "bb7742f16d976ce1b4ec8126e474fec8e62a7148d286540954c1f9b47adebeb6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/017/506/R7-2teirei_sicyo58.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-3-3.pdf",
-            "sha256": "eea07329e6c3683d36989b3547719602800d34785b4693b1cd23aef5d5d1a454",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo3-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:34.891Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4889,23 +4156,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-4-1.pdf",
-            "sha256": "41c85cb60bafebd0176fe41b9365008c230db5370516bc2b49e7a8c2182ac4f6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/381/R7-3teirei_sicyo64-68.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-4-2.pdf",
-            "sha256": "eea07329e6c3683d36989b3547719602800d34785b4693b1cd23aef5d5d1a454",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo3-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:40.900Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4947,18 +4198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-5.pdf",
-            "sha256": "cdabf4b6f5fc08ff35b73572de67152478e797a74ef021e728adce0c3cd6a3d0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/381/R7-3teirei_sicyo78.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:28.315Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5000,18 +4240,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-6.pdf",
-            "sha256": "6a0053199f6ad2a52d68fafba97ee510aada2894df88c14f6662ff7055841bca",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo79-82.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:31.144Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5053,18 +4282,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-7.pdf",
-            "sha256": "09e7802691b4ee850c7095339887ccd102fda94af0a5eb4c37f02c268de7527d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo107-111.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:34.043Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5106,18 +4324,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-8.pdf",
-            "sha256": "a2e4d55d278b18333675bf33c55213b0562dbc8ee69a96398c6a4dc61d194b62",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/018/981/R7-4teirei_sicyo114.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:36.419Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5159,18 +4366,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-10.pdf",
-            "sha256": "284b01d7729231209823705b4ef14548b8f48b3bd26ba986e59faacf6311dd8a",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/488/R8-1rinji_sicyo2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:17.662Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5212,18 +4408,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-11.pdf",
-            "sha256": "eea07329e6c3683d36989b3547719602800d34785b4693b1cd23aef5d5d1a454",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo3-7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:20.705Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5265,18 +4450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-12.pdf",
-            "sha256": "3f08d804f340932c86d9c61b59ea53e05ae26f3663f5b5bdc159662e94d8c08e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo36.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:22.965Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5318,18 +4492,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-13.pdf",
-            "sha256": "f4b7f64956c58812232cbc8b713cdb5a393b82d95109c5c6ad75f8fe95eddb9a",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo38.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:25.650Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5474,23 +4637,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2026/initial-1.pdf",
-            "sha256": "8f8fc60ba84483c8f4deec02ffc72503f0606e7d9fa3113eb83eb1f7249ab6c2",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/08ippan-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2026/initial-2.pdf",
-            "sha256": "a991d897f8fb97774bbf48ce3c990d7a91057b80763a5cfdc83d3265f3661c47",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/897/08tokubetu-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:50.333Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5600,23 +4747,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-1-1.pdf",
-            "sha256": "941eaabb9ff1673bcf0b931b611511be321dbef4b7ea2285b9840ea06e7ac1f0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/021/205/R8-3teirei_sicyo75-78.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-1-2.pdf",
-            "sha256": "97d7dc95fc533657edc57f4e7ce4fba5bf65e624c8306a930bca1828009e564d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/019/604/R8-1teirei_sicyo39-40.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:26:56.392Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5686,23 +4817,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-2-1.pdf",
-            "sha256": "941eaabb9ff1673bcf0b931b611511be321dbef4b7ea2285b9840ea06e7ac1f0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/021/205/R8-3teirei_sicyo75-78.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-2-2.pdf",
-            "sha256": "e41ba84cad8455fc1f5ac8311b92bb479a9f697c1d80976874b2696724b0f8ca",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/020/294/R8-2teirei_sicyo41.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T09:27:02.137Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5744,18 +4859,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-3.pdf",
-            "sha256": "885b586813ccec37dfd1ee2ad811396973915889f66eb8183de48750f1bbb6d0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/020/294/R8-2teirei_sicyo69.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:25:57.919Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5797,18 +4901,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2026/supplementary-4.pdf",
-            "sha256": "941eaabb9ff1673bcf0b931b611511be321dbef4b7ea2285b9840ea06e7ac1f0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/021/205/R8-3teirei_sicyo75-78.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T08:26:01.210Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5877,18 +4970,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-2.pdf",
-            "sha256": "c2246db86f1379aa9e6a3ba9b5b365faa793789a4432c6e8d868a9c6c44620bb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/03hoseiyosan4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:05.368Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5930,18 +5012,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-3.pdf",
-            "sha256": "3caf076f579312b10fe782b35826f13d7dbe062298a99b2d4d3cc0550f8e8fc9",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/0306hoseiyosanngaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:09.004Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5983,18 +5054,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-4.pdf",
-            "sha256": "146b20c56a94079eddcbc4b8fd6843f777d10184165f1ad8e22c7108dd33c9f5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/0306tsuikahoseiyosanngaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:12.223Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6036,18 +5096,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-5.pdf",
-            "sha256": "ef2f8f4e4372483e59f20048a0bf4567cca41cc58d22b3f4a9d2e2562d40a2a8",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/0307hoseiyosangaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:15.376Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6149,18 +5198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-6.pdf",
-            "sha256": "c964c19f84dce1a0f93812f7e5ddc310464bb53f34078008fdd84269b7809d83",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/9hoseigaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:18.890Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6202,18 +5240,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-7.pdf",
-            "sha256": "015dd6def3a2e6037fc2adb9ad2bbe0564800e75c2007d62cff7f9ba560d671c",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/9tsuikahoseigaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:22.144Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6255,18 +5282,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-8.pdf",
-            "sha256": "c71819176fe409547b93ee3d3f75fbac1c7292926198e0945266089ea69a9fba",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/8gougaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:25.129Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6308,18 +5324,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-9.pdf",
-            "sha256": "ec44a98b0ea2b7cfca6f9daca015c031c54bb893ac382c066f497555e8b812f2",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/9gougaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:28.161Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6401,18 +5406,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-10.pdf",
-            "sha256": "4dd46f9bcecfb755cacfba1b2e5bc98efaa50110f457912e4faad485aa59bb8c",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/12gatuhoseiyosandai10gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:31.138Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6481,18 +5475,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-12.pdf",
-            "sha256": "f184cdb90bcb85eedec0b09f3f723cee6cd4540067fd3db1f445ecf824f04c8f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/12gougaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:37.267Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6614,18 +5597,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-13.pdf",
-            "sha256": "ca0737cc62d36a6ccaa51309f5289d7e88808c8ce04b644fb1b1b4befcf115d6",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/r3_13gouhoseigaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:40.399Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6667,18 +5639,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2021/supplementary-14.pdf",
-            "sha256": "9be0e2ebe4c3f8c8914d147471258f70ce8bd7f27637603c304bdffe4334fceb",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/900/3gatutuikahoseiyosandai14gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:43.608Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6720,18 +5681,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-5.pdf",
-            "sha256": "25eb83e1ead5b331258e210d0c24e495fd7817ff589bf8eed6c03bf4640e8c81",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r47gatuhoseir4.5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:46.850Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6833,18 +5783,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-6.pdf",
-            "sha256": "4e4f70e7636a6857e885fd02143f91d81732f5e3b20c3cf79e262ee69135183c",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4nen9gatu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:50.926Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6886,18 +5825,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-7.pdf",
-            "sha256": "ecb346787dde81e396d153a98be26d05d382e7688a7c9cee1f7f6d55d1606e5d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4nen9gatutuika.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:54.367Z"
-      }
+      ]
     },
     {
       "target": {
@@ -6939,18 +5867,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-8.pdf",
-            "sha256": "e36261488eede643978630a5fccbddc18b6b0d1fd771e0cdc4872e123d7a8e63",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4nen10gatu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:03:57.711Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7052,18 +5969,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-9.pdf",
-            "sha256": "a98e0b87b65025407ba3727abf5d08f02607a9ec46bdb003dac2d58b0ead9485",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4-9gou12gatu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:04:01.786Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7185,18 +6091,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-10.pdf",
-            "sha256": "6948a77914d704830a9d77a5bcff659231af73f99ed7ce82c03f3f26f1f89159",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r410gou12gatutuikahosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:04:05.741Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7238,18 +6133,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/supplementary-11.pdf",
-            "sha256": "0ce2b6a502320d321b4da82edc2ae1200fe97508a940609218cf540db0b82bfe",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/899/r4-11gou12gatutika2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:04:08.945Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7291,18 +6175,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/supplementary-6.pdf",
-            "sha256": "6768a69e196b6a004e2108d6512d339aa747f7b4b2988690e9bd7707f66e25d5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/261/R6-10gatsuhoseisenketsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:04:13.309Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7344,18 +6217,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2025/supplementary-9.pdf",
-            "sha256": "bdd2c4114a0ebe5809a0cff9bd32cce143e723948bb6cc8a32501465999ed11f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/891/R7-1gatyuhosei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:04:16.150Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7496,88 +6358,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-4.pdf",
-            "sha256": "42cb879925be63c86d6b4a1e8f78987bced00107b2e43e4af01db720aca87f8d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024doboku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-5.pdf",
-            "sha256": "4d240df1ae0005a3254ef25787714a28c48d07468755f23fe7d1cb0b86e3ac04",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024eisei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-12.pdf",
-            "sha256": "996fcbf5a41c5e591d50c3cf73fcc9cd7172204f216152ceb2deee9e1e0a72aa",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-7.pdf",
-            "sha256": "6025bc5fa119abc0e5a98b512e65d7e99d2035ef1cc40917eeced44fa9e9bade",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-11.pdf",
-            "sha256": "967da42adf5f7b3d4070e6140fb9e46e30e4c9ee08391c8a326afc7311adb0e8",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-3.pdf",
-            "sha256": "41454790c0dc448c808f53260851d13c5eea1a19e8245a76bf07fdca6c82ac80",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-15.pdf",
-            "sha256": "fc7c9d88393577d42f80c6470e5f24dfa25791c9bf1fad7f5c2a2255531f40ad",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-14.pdf",
-            "sha256": "f851c44bf59ffadbf94d12c3e7d6ee1bf60a73ac6ce944077b8e5c64ead64ba7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024kyouiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-2.pdf",
-            "sha256": "2a3016c93d4b1265a247142afad50b61da58d153441f22e23930385a388f1dca",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024minsei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-13.pdf",
-            "sha256": "bc7b85406de7e4c54d50580ce85774fa39ef48ec4129b6933f0711ff7eadf7b1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024minsei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-1.pdf",
-            "sha256": "0cefa51737db5930aa039de068368cf7511b5d8e2e168302f95734ef6eddd29d",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024nourin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-8.pdf",
-            "sha256": "613de7cd55ad0e9b3d1927605a7992e62c7aaefd5c0edf5205c22bd9e71cd93b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024roudou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-10.pdf",
-            "sha256": "92ceab058ebff5480e4612f128d74a7d0e49f063ac2100c721053bf103dc8ce1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024shoubou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-6.pdf",
-            "sha256": "525ad43dca74a4808ec2ac989023bd99b032e69240cd7edce30d0ec5bd7970bc",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024shoukou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2024/evaluation-settlement-9.pdf",
-            "sha256": "7f9d759e058fec64081a2a423ee635f4dbac2d4609e2c20ff862943084ddc8e7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024soumu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:49:26.759Z"
-      }
+      ]
     },
     {
       "target": {
@@ -7702,93 +6483,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-12.pdf",
-            "sha256": "c7566f15fa3182c97bc1c1f82147729ab24005af0d0f49c6c79d7ad97ae87116",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023doboku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-16.pdf",
-            "sha256": "d2031030da36cd9c3a047f8e82487b6f66e06a93446392a7694f826232597ee0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023gesuikarute.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-4.pdf",
-            "sha256": "252001c10f0d4dfcd856746b3f436ed2db3d1b8b97e8f135ba2a8f9c963d5b96",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-1.pdf",
-            "sha256": "0e7129392de9543f6af57e6a00d43bc235737d5c3bc00ca8bac95cd21a1d128e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023kaigokarute.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-6.pdf",
-            "sha256": "5301298787db59e06b1e23734b09b94565713d695805e16a0b81ffec2729a3e1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023kokuhokarute.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-3.pdf",
-            "sha256": "1affe661367153529c6e3cc3c7f7ec5fcabcd16d9cad103b06e77ff23ef4c35a",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023koukikarute.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-9.pdf",
-            "sha256": "9ae2366f33b4fb5d6d568354eb512580f10c6daa7b54ac026fce01b665db4af2",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023minnsei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-10.pdf",
-            "sha256": "a5fad4ec1ef09e5c8c922b3030c415a6a4e9e2842e934bfc3aa5abfaf53303a5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023minnsei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-8.pdf",
-            "sha256": "6bd96bbf444b3c837bf404ce91cda9eb8e7d361679f1492aed8b818c2b7819a5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sineisei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-2.pdf",
-            "sha256": "133d19e6437676be370392c1a46f559b570571530266f2bd14c6d35823c6de9b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sinkyouiku1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-14.pdf",
-            "sha256": "cfe378a2c876f62076074b04623e5bbd14eae005985e22d8c25949283bd4cc3f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sinkyouiku2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-15.pdf",
-            "sha256": "d1f1c8d7722e4f5d653f37da4a4d9a8ec1d1a33418ff0258677fc6817015e74e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sinnourin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-7.pdf",
-            "sha256": "58461fba40d787e4f5b339891c78f946602079d1746d8940c241e090e5b4b515",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sinroudou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-11.pdf",
-            "sha256": "aa8a05a7845486c9a845a66b3e049393809ed331474321327a1184576db2cb6f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023sinsyoukou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-5.pdf",
-            "sha256": "2bebdc538e90c87a7fc5069b5f47dbfd2cc02e8fa5fe66426fe0dd504766b60e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2023/evaluation-settlement-13.pdf",
-            "sha256": "c82c288342659514c331e046ae6f9f595d6af2b00056361d62c986baacee5fb1",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/384/2023syoubou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:50:39.278Z"
-      }
+      ]
     },
     {
       "target": {
@@ -8151,263 +6846,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-40.pdf",
-            "sha256": "b680351ebbe94f58564478307eb3f7de3734588a0fd79d03e51128b8e190ad59",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202201gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-48.pdf",
-            "sha256": "dbcdb9b43b024845834addd25cc94a29738425c77b8448bef8310977886ec746",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-33.pdf",
-            "sha256": "a2402c4b4a7a46196e22d014ad9e86dc2f8ffbe5f74d9595015a24a1cf5f1056",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-19.pdf",
-            "sha256": "74ca28f2a5dbc4cb5de2a27fb95aae36855d1c7191ab81f80483cc9b40d94b7f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-4.pdf",
-            "sha256": "0942c75c9cbb414a218ae1314a6256c5463efa110c1bffe8409163a12d9af55c",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-43.pdf",
-            "sha256": "c75d4513972b11552e7dc9604f0753a3aca58a85a461908b74261c43d0aace4f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-17.pdf",
-            "sha256": "46fb9a9e07a89d34dfe397249f7cf4fc896360c5bf1550bb904fcce95918ef62",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-21.pdf",
-            "sha256": "7cd5722bcbeb133d3d05d3dfd5b44981ef6faf9e695d56c9b870a33a6ba65ecd",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-29.pdf",
-            "sha256": "92ea1e1e04f9bb9d9488179ad9ba86eaf445e97105d11204d7040162663fc7e7",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-28.pdf",
-            "sha256": "9271eb0c2449dd239855b04f0066a7301cf16c181634aa2b9b8916ecb66c8844",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202202soumu9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-7.pdf",
-            "sha256": "0e4e00f9d763489a7e80c80bdbf737d405254fbc84d47380f0c2dbd503e36574",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-50.pdf",
-            "sha256": "f4deb1ec802211d04cb59fb3e698f0a20f861f09fdb7674e4c82c6dee40817ec",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-9.pdf",
-            "sha256": "108c604131293c5b243a8cdd073c34857f95dfc2d4fb98bb2f01c5acca8e6640",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-20.pdf",
-            "sha256": "760066dba44b385dc42d04a2d6e6b6d342ac7ef7487845e272d86fd0a173b9f4",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-45.pdf",
-            "sha256": "d0d76d184339e85202d92182536676ac6dc114c4a23d8240c882aa66de834b44",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-11.pdf",
-            "sha256": "1a0dfd0b4c288a1dda93da11ed36dd18202b18529eb64c34ca53836c21855796",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-41.pdf",
-            "sha256": "bd65511eb54419de8e817b7da77d2f1da997dcbaa2412318ba04a7a0be0092b3",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-30.pdf",
-            "sha256": "962b0f3cde86a05d6fe8f09d52dc43097c9c9714a55b559d9b82c73090f3a8df",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-18.pdf",
-            "sha256": "5abf194954aa059ea777c27e6c480d9943198200c2423deffa33ebca34f2f990",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-31.pdf",
-            "sha256": "9cda8fd478956a52add9a182700b8af9f66882d95114fb211af6c5e8db684ad4",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-39.pdf",
-            "sha256": "b3c75d4ca8730c507e179b3a1a2099b0cfb46bc8acccc15e175533a90628af09",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-5.pdf",
-            "sha256": "09d337347c2d17973089de42aebde81b1257ae69596b8b13f20caf5e4f17bc18",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-49.pdf",
-            "sha256": "eba973174a22db611f9ba5eca0c23dbb9f791ac947939a2b37965fefbde5ab79",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-25.pdf",
-            "sha256": "895ccf930c3a87a2dcf6bf430f843df7e82ee36057bc85939c84a9a98efc158f",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202203minsei9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-23.pdf",
-            "sha256": "7da8a99412117fa05486a37c4bb53fd745dcb36a16f304c914bec3f47c517ef0",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202204eisei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-42.pdf",
-            "sha256": "c015ac0d6cf8531e851119b54f06662d7a309dc69e4abe8210e8a65187ca3002",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202204eisei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-32.pdf",
-            "sha256": "9cfe1bbb1ad38a03332609cde95773008a3905e09711f6124853a2073eaced9a",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202204eisei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-36.pdf",
-            "sha256": "ab40b1e9941bd166dcdca1824b11b7eb73c3bb0be7dd53de81771d707a83335e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202204eisei4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-1.pdf",
-            "sha256": "048b4178ae82436b96a1be3af6a6e58c2c32f6848cb1befe28e9c1aadc1df4c3",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202205rodo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-3.pdf",
-            "sha256": "08c54d5fbb544068ea8b99ece8b0717aca22d0fd1bb543b48ad2d8fbd8b78c27",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202206nourin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-16.pdf",
-            "sha256": "44df5f3d3032078d765d3f66a0655a56ff32dc56fc66168176b100d7233d0648",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202207syoko.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-8.pdf",
-            "sha256": "0f315f9ce769e3ffe81ab5ade95522c7c6016ca5c8ee8d6947da7831592d2481",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202208doboku1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-14.pdf",
-            "sha256": "31adde18fc3d62b104cfc6c30d8cc4064aaf2682a341e64df70be28c8ecb63e5",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202208doboku2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-15.pdf",
-            "sha256": "39667ce6d72ff1ed17e325da50fd8919a6e76f2a59a47fb38793f6a0a67f150c",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202208doboku3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-6.pdf",
-            "sha256": "0ae111d30853c53f0b862ae98ca7fd4475361ec632a03a8db1b71743229c8ca4",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202208doboku4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-34.pdf",
-            "sha256": "a56aa0a7c2fd93d59a850824a0cbe92ff25f389f4fca66ad1434690e7885ba2b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202209syobo1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-38.pdf",
-            "sha256": "afc7a0e291d8422f5377177f0254e702b180b56d5cbdbad0f3bb1cd2c043c6ee",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202209syobo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-12.pdf",
-            "sha256": "2b7371f95734390ba0065f0414263819cdc8b748800f344daa087a8590a51657",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-27.pdf",
-            "sha256": "91b2d07fc71c3d8bb9065a25bb527cff0c86115883dd1df33b67e32354ef9b45",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-35.pdf",
-            "sha256": "a85a34336a351c3af9a27f33e67e67d609b4019e48d38cb0477cfbdc8de81f96",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-44.pdf",
-            "sha256": "c98177ffb75926ee5879298d2d7d989dad83e8607f3efa32c69ba9e1eb3e7003",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-10.pdf",
-            "sha256": "19212987c3e3447636d9d8473cf541defafbaa2e03ddb31f3f448a9eab8f7329",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-24.pdf",
-            "sha256": "8540156febbeabcf8492d9ebfb3e903eb1a2802cad2861a0f57196513aa0fb37",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-26.pdf",
-            "sha256": "8c33f0b3147ee8632b5732560840f045dc356ebdff05a9d40d95be67d37785e3",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-13.pdf",
-            "sha256": "30917d7021321394721963f0cc3a6883d0ba4476dc6598ef3b1c5ccbf6a74091",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-2.pdf",
-            "sha256": "057dfc228274124e6d2fe0804d119f8057f3dab9a08abeb383fba5fdd5d7b699",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/202210kyoiku9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-22.pdf",
-            "sha256": "7d4c25ed729ecd14927a15a5fe620fa1dd8a1a5e4b21dbdd59f297082212294e",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/2022gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-37.pdf",
-            "sha256": "af8b9339ba70ec7e8d88caf030efa57a79391bec1f625245b80583e9b0b09ce2",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/2022kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-47.pdf",
-            "sha256": "d67feb60b7457b824c36fd599298db39fd4ea8c9207939632118c4db60ac7eda",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/2022kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2022/evaluation-settlement-46.pdf",
-            "sha256": "d44b82dba8531993a23433106617de4975729fd19870196fdd408d19534d555b",
-            "final_url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/014/433/2022kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:52:28.473Z"
-      }
+      ]
     },
     {
       "target": {
@@ -8682,193 +7121,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-10.pdf",
-            "sha256": "5efc6e0eb3d303ffb24582bc90ffb08bbc1a4f0723bdd908bc8f94bdaa6d170d",
-            "final_url": "https://web.archive.org/web/20250328085341id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202001gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-36.pdf",
-            "sha256": "fc125006372691e7e8e8dc364d9fca8c6b54e007fbc3c3b63327dcf4833d893c",
-            "final_url": "https://web.archive.org/web/20250328083957id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-14.pdf",
-            "sha256": "70ed7fcd43b32dc72d87bb8f6bf5de5b50f1117874d3de23842da3ab3859f1e2",
-            "final_url": "https://web.archive.org/web/20250328082504id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-4.pdf",
-            "sha256": "1be123fcffd762eeddf5e24960cb62040ebb040d55cda36fbe9720d738238310",
-            "final_url": "https://web.archive.org/web/20250327175956id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-30.pdf",
-            "sha256": "c317877684dade9e38b092fed318f9173289f0ceea0980bfd65d639e806dc7a5",
-            "final_url": "https://web.archive.org/web/20250327174715id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-11.pdf",
-            "sha256": "5f17eabdc8706e5e96a128dfc16286dc5c975a5e51515de72e22688e22ced74a",
-            "final_url": "https://web.archive.org/web/20250327173524id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-33.pdf",
-            "sha256": "eb8bbe05212d92d2912f76e899c486e216b1128477f297ff0891bb09ad02d32f",
-            "final_url": "https://web.archive.org/web/20250328094714id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202002soumu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-16.pdf",
-            "sha256": "76d298f961cffbbcbc6d64de0c59bb1ffc48bf1fb5b9005dc7c1d82d6bd0f091",
-            "final_url": "https://web.archive.org/web/20250327162241id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-9.pdf",
-            "sha256": "5ddc8691415c7d1b7a9750080ccc9523f88b3a2665215a8a9fd6e686c082c070",
-            "final_url": "https://web.archive.org/web/20250327165308id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-7.pdf",
-            "sha256": "53ba2c816071d6a0b1adf4d86f455ff466e56e75d09bfaf2092c659adf489020",
-            "final_url": "https://web.archive.org/web/20250327171511id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-12.pdf",
-            "sha256": "61667595fbfb55f1241afbe6ae2f882fc3bf347b3b058cb02ea14a2be93cc801",
-            "final_url": "https://web.archive.org/web/20250327174212id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-22.pdf",
-            "sha256": "a5635bdfda15208ce77302f5a99dbdeedd7a525cc9744ad5180747104f247e59",
-            "final_url": "https://web.archive.org/web/20250327155721id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-35.pdf",
-            "sha256": "f05477c653120bc95492c80ed01d600930080c98af6dc6879ef22766803099ac",
-            "final_url": "https://web.archive.org/web/20250327163319id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-24.pdf",
-            "sha256": "aad0fd62913588a9533fb808e31fc33e0a922aef57d5101507d6ba7ed4e0602e",
-            "final_url": "https://web.archive.org/web/20250327170639id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-5.pdf",
-            "sha256": "3bf94d6b7115df486e50a077c519a9c508ef595e55f5c82004d10df9a5d05ccd",
-            "final_url": "https://web.archive.org/web/20250327172507id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei8.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-32.pdf",
-            "sha256": "e94eaa4345168ec0b9926ab839005ab582766ee3bfc54daf03c7c69b91c4318c",
-            "final_url": "https://web.archive.org/web/20250327175210id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202003minsei9.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-13.pdf",
-            "sha256": "6cb6aafee1abdd441f2fd8c1defa97eb89c2a759250b4b5139b8cbcbcc70c941",
-            "final_url": "https://web.archive.org/web/20250327171401id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202004eisei1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-26.pdf",
-            "sha256": "bcac6687c244372fa76dc88f7a8c5656422a1aa8c223fc4a425eb9c8597afda3",
-            "final_url": "https://web.archive.org/web/20250328092246id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202004eisei2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-2.pdf",
-            "sha256": "08595bd8e3c00bd542ac8d57a75be3a9e121ab8d3cbeead7af86e2ef0815bf14",
-            "final_url": "https://web.archive.org/web/20250327165555id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202004eisei3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-17.pdf",
-            "sha256": "7a38ad76fe4710bef534eb53fc1a078680315e2f3a361694f48f29c0a0dddc69",
-            "final_url": "https://web.archive.org/web/20250327162711id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202005rodo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-28.pdf",
-            "sha256": "c0e8f0186f32acd8e8d750e74a4036f0f6ac7f6550bfab04225a94ca99cafcbe",
-            "final_url": "https://web.archive.org/web/20250327165954id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202006nourin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-3.pdf",
-            "sha256": "0e9da2c2041b98128c1731c0ce61b48dc020ece2484eb40f61d1834df9a64d0d",
-            "final_url": "https://web.archive.org/web/20250327170231id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202008doboku1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-15.pdf",
-            "sha256": "7246d96f7931f111cc1ebbc4dabcac4041e333b73ba03d77f1f30c38978fa9a6",
-            "final_url": "https://web.archive.org/web/20250327172049id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202008doboku2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-1.pdf",
-            "sha256": "04f51aa91f4a2f3bb1e3da1899021cd6e85ab6ac40e5c0644ec094b222b7264c",
-            "final_url": "https://web.archive.org/web/20250327174930id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202008doboku3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-20.pdf",
-            "sha256": "90d0ba5533bd5ed67721626c9b6383a57088d16edfbe8d289ee8035a56891eeb",
-            "final_url": "https://web.archive.org/web/20250328084551id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202009syobo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-31.pdf",
-            "sha256": "d3951a0395b0935a4a4b7e932693afabe831808023b1890cbe8d363e80fba601",
-            "final_url": "https://web.archive.org/web/20250327170908id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-29.pdf",
-            "sha256": "c187f919290c80fbd172cf6603facf943c0713f685fb53521dd891d92e772803",
-            "final_url": "https://web.archive.org/web/20250327172816id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-19.pdf",
-            "sha256": "84f0f493defe43df1f6f312a7ab69bbf45fc14b2e56a2e946759718752128a60",
-            "final_url": "https://web.archive.org/web/20250327175651id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-27.pdf",
-            "sha256": "bf9ece603afef5d5b473e6942c8da36b4d2a38dd0524846877ae703d5952cbe1",
-            "final_url": "https://web.archive.org/web/20250327162042id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-21.pdf",
-            "sha256": "91a815d84ba858cfd6f9ec671e8078f97c4a4bdd7c67818880836f763b745cd0",
-            "final_url": "https://web.archive.org/web/20250328091109id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-34.pdf",
-            "sha256": "ec0684aab4392a6f496dca4f49e3ca2c4f4a7323fd0e651cf6dd1823787b263e",
-            "final_url": "https://web.archive.org/web/20250328093726id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-25.pdf",
-            "sha256": "b574f5da900302928d683ac6408d6a684409bd4ec672ecaf34539fa70fd2b157",
-            "final_url": "https://web.archive.org/web/20250327173947id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/202010kyoiku7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-8.pdf",
-            "sha256": "5d4ab93f14aa4d123c0c8f7a8a2cfcbadc81e484988b91a96155b13519ea7eaf",
-            "final_url": "https://web.archive.org/web/20250327164831id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2020kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-6.pdf",
-            "sha256": "42a0ab508d383bd7fd919ad0a070f303c45ccfff559591dd3eb274763d151111",
-            "final_url": "https://web.archive.org/web/20250328082933id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2020kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-18.pdf",
-            "sha256": "7e2e1f5045213f385cfc4dbd4018778e63140ce45a5ec2e64709ab3c776d5315",
-            "final_url": "https://web.archive.org/web/20250327174529id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2020kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132241/2020/evaluation-settlement-23.pdf",
-            "sha256": "a9d9fd23845e6ac8f6d335ddd75e22d36660c9cf969fe03303d9ee829ec9a723",
-            "final_url": "https://web.archive.org/web/20250328084627id_/https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2020gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T23:54:53.116Z"
-      }
+      ]
     }
   ]
 }
