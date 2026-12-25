@@ -641,7 +641,10 @@ def _signed_amounts(words: list[Glyph]) -> list[Glyph]:
     return [joined.get(id(w), w) for w in words if id(w) not in gone]
 
 
-def line_limits(logicals: list[Logical]) -> dict[str, float]:
+ENOUGH_LINES = 10
+
+
+def line_limits(logicals: list[Logical], beside_amounts: bool = False) -> dict[str, float]:
     ends: dict[str, list[float]] = defaultdict(list)
     for logical in logicals:
         for group in column_groups(logical):
@@ -649,8 +652,10 @@ def line_limits(logicals: list[Logical]) -> dict[str, float]:
                 continue
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line)
-                if label and not UNIT_CELL.match(normalize(text(label))):
+                if label and (money or not beside_amounts) and not UNIT_CELL.match(normalize(text(label))):
                     ends[group.axis].append(max(g.x1 for g in label))
+    if beside_amounts:
+        ends = {axis: values for axis, values in ends.items() if len(values) >= ENOUGH_LINES}
     if any(logical.ocr for logical in logicals):
         from ingestion.generic.scan import dense_limit
         return {axis: dense_limit(values) for axis, values in ends.items()}
@@ -660,7 +665,7 @@ def line_limits(logicals: list[Logical]) -> dict[str, float]:
 def items(group: Group, header: str, margins: set[int] | None = None,
           roles: dict[int, str] | None = None, limit: float | None = None, ocr: bool = False,
           amount_brackets: bool = False, settings: dict | None = None, joined_codes: bool = False,
-          column_amounts: list[Glyph] | None = None) -> list[Item]:
+          column_amounts: list[Glyph] | None = None, amount_limit: float | None = None) -> list[Item]:
     numbers = quirk(settings, 'full_width_numbers')
     entries = entries_of(group, margins, amount_brackets, bool((settings or {}).get('bare_amounts')),
                          numbers, quirk(settings, 'long_numbers'), quirk(settings, 'glued_number_stops'),
@@ -897,8 +902,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         bracketed = shown[:1] in ('（', '(', '【', '[') and shown[-1:] in ('）', ')', '】', ']')
         closing = quirk(settings, 'bracket_line_closes_name')
         closed = closing is not None and previous is not None and closing.module.closes(previous)
-        reaches = (previous is not None and bool(money) and bool(previous.lines) and not closed
-                   and (limit is None or max(g.x1 for g in previous.lines[-1]) >= limit - 4 * (previous.lines[-1][0].y1 - previous.lines[-1][0].y0)))
+        reaches = previous is not None and bool(money) and bool(previous.lines) and not closed
+        if reaches and limit is not None:
+            end = max(g.x1 for g in previous.lines[-1])
+            reaches = (end >= limit - 4 * (previous.lines[-1][0].y1 - previous.lines[-1][0].y0)
+                       or amount_limit is not None and previous.code is not None and end >= amount_limit)
         marked = bool(label) and re.match(r'[〇○●◎□■◇◆]', label[0].text) is not None
         lost = quirk(settings, 'lost_circle_marks')
         marked = marked or (lost is not None and lost.module.marked(label, previous))
@@ -1842,12 +1850,13 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     taught = [logical for logical in logicals if not logical.ocr] or logicals
     margins = code_margins(taught)
     edges = number_edges(taught, pattern)
-    limits = line_limits(taught)
+    limits, amount_limits = line_limits(taught), line_limits(taught, beside_amounts=True)
     stacking = stacked_columns(taught)
     scanned = [logical for logical in logicals if logical.ocr] if taught is not logicals else []
     if scanned:
         scan_margins, scan_edges, scan_limits = code_margins(scanned), number_edges(scanned, pattern), line_limits(scanned)
-        text_taught = (margins, edges, limits)
+        scan_amount_limits = line_limits(scanned, beside_amounts=True)
+        text_taught = (margins, edges, limits, amount_limits)
     skipped: list[Logical] = []
     gaps = document_quirk('code_gap_wraps')
     labelled = document_quirk('labelled_amount_cells')
@@ -1858,7 +1867,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     flush_heads: dict[int, bool] = {}
     for logical in logicals:
         if scanned:
-            margins, edges, limits = (scan_margins, scan_edges, scan_limits) if logical.ocr else text_taught
+            margins, edges, limits, amount_limits = (
+                (scan_margins, scan_edges, scan_limits, scan_amount_limits) if logical.ocr else text_taught)
         ordered = groups(logical, pattern)
         if not any(g.subject for g in ordered) and not prints_phase(logical):
             skipped.append(logical)
@@ -1882,7 +1892,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                               and group.x1 - 1 <= band.x0 for w in band.words if is_amount(w.text)]
                 group_items = items(group, header, margins.get(group.axis), roles, limits.get(group.axis), logical.ocr,
                                     bool(layout and layout.get(group.axis, {}).get('amount_brackets')),
-                                    (layout or {}).get(group.axis), column_amounts=column)
+                                    (layout or {}).get(group.axis), column_amounts=column,
+                                    amount_limit=amount_limits.get(group.axis))
             elif group.mode == 'indent':
                 group_items = items(group, group.axis, joined_codes=not logical.ocr,
                                     settings={'quirks': {'repeated_subject_headings': True}}

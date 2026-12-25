@@ -51,6 +51,19 @@ class UnclosedBracketTest(unittest.TestCase):
         self.assertEqual(names, ['職員費57人(再任用短時間職員1人、産休・育休代替者3人含む)'])
 
 
+class AmountOnTheSecondLineTest(unittest.TestCase):
+    def names(self, first: str, amount_limit: float | None) -> list[str]:
+        words = [glyph('4', 60.0, 100.0), glyph(first, 72.0, 100.0), glyph('費（課）', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('1', 72.0, 124.0), glyph('報酬', 84.0, 124.0), glyph('553', 260.0, 124.0, 4.0)]
+        return [item.name for item in items(group(words), '説明', limit=290.0, amount_limit=amount_limit)]
+
+    def test_a_name_as_wide_as_the_names_beside_amounts_goes_on(self):
+        self.assertEqual(self.names('スマートフォン活用支援事業', 176.0), ['スマートフォン活用支援事業費(課)', '報酬'])
+
+    def test_a_shorter_heading_keeps_the_next_row_apart(self):
+        self.assertEqual(self.names('活用支援事業', 176.0), ['活用支援事業', '費(課)', '報酬'])
+
+
 class NameUnderItsAmountTest(unittest.TestCase):
     def names(self, first: str, second: str) -> list[str]:
         words = [glyph(first, 60.0, 100.0), glyph('86', 285.0, 100.0, 4.0), glyph(second, 74.0, 112.0),
