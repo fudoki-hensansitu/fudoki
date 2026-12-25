@@ -3017,6 +3017,200 @@
                     "table_id": "late-stage-medical-expenditure"
                 }
             ]
+        },
+        {
+            "id": "hospital-bond-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u75c5\u9662\u4e8b\u696d\u50b5\u7ba1\u7406\u4e8b\u696d\u7279\u5225\u4f1a\u8a08",
+                "table_id": "hospital-bond-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u7279\u5b9a\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u4e00\u822c\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            },
+                            "\u8aac\u660e": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5206\u62c5\u91d1\u53ca\u3073\u8ca0\u62c5\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4f7f\u7528\u6599\u53ca\u3073\u624b\u6570\u6599": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u56fd\u5eab\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u770c\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8ca1\u7523\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5bc4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8af8\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u7e70\u5165\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4ea4\u901a\u5b89\u5168\u5bfe\u7b56\u7279\u5225\u4ea4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        288,
+                        289
+                    ]
+                ],
+                "excluded_boxes": [
+                    {
+                        "id": "p289-funding-1",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            130.5,
+                            555,
+                            161.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-2",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            163.4,
+                            555,
+                            194.8
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-3",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            196.2,
+                            555,
+                            227.7
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-4",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            294.9,
+                            555,
+                            326.3
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-5",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            327.8,
+                            555,
+                            359.2
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-6",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            360.7,
+                            555,
+                            392.1
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-7",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            426.4,
+                            555,
+                            457.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p289-funding-8",
+                        "page": 289,
+                        "bbox": [
+                            190,
+                            492.2,
+                            555,
+                            523.6
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "hospital-bond-expenditure"
+                }
+            ]
         }
     ]
 }

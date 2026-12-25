@@ -275,6 +275,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1206,vocab-closed-landfill,,一般会計,,,,,廃棄物処分地,contains,,assigned,05.1,retained,目,,旧廃棄物処分地の管理は廃棄物管理に分類する。名称からの判断。,false
 1207,vocab-sports-ground-pool,,一般会計,,,,,グラウンド|プール|体育総務,contains,,assigned,08.1,retained,目,,市民グラウンド・プール・体育総務は運動施設・スポーツとして 08.1 に分類する。,false
 1208,vocab-environment-maintenance,,一般会計,,,,,環境整備費,eq,,unclassifiable,,retained,目,,環境整備費は環境衛生・環境保護のどちらか名称だけでは分けられないため分類不能。金額は保持する。,false
+1299,kind-x-hospital-bond-loans,,,病院事業債管理,,,,貸付金,eq,,out-of-scope,,retained,目,,病院事業債管理事業特別会計の貸付金の目は、市立病院への貸付で金融資産の取得のため、COFOG の対象（経費・非金融資産への純投資）ではない（kind-x-single-parent-loans と同じ扱い。例: 092088 小山市）。,false
 1300,keyword-culture-admin,,一般会計,,,,,文化デザイン|文化総務|文化行政,contains,,assigned,08.2,retained,目,,文化の振興・行政を UN COFOG 08.2 文化サービスに分類する。名称からの判断で定義の確認が要るため暫定とする。,true
 1301,keyword-sewer-promotion,,一般会計,,,,,水洗化促進,contains,,assigned,05.2,retained,目,,水洗化（下水道接続）の促進を UN COFOG 05.2 排水管理に分類する。名称からの判断で定義の確認が要るため暫定とする。,true
 1302,keyword-staff-cleaning,,一般会計,,,,,清掃職員,contains,,assigned,05.1,retained,目,,清掃事業の職員経費を UN COFOG 05.1 廃棄物管理に分類する。名称からの判断で定義の確認が要るため暫定とする。,true
@@ -596,3 +597,4 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1748,iwaki-2026-04,072044,一般会計,,(諸支出金),(普通財産取得費),,(土地取得費),eq,,assigned,01.3.3,retained,目,,いわき市 廃止された（諸支出金）の（普通財産取得費）の項に属する（土地取得費）の目を財産管理（01.3.3 その他一般サービス）に置く。諸支出金の普通財産取得費の規則（vocab-property-acquisition）と同じ扱いだが、廃止の款・項・目の名前が括弧付きのためその規則に当たらない。取得した土地の用途で機能が変わる境界のため暫定とする。,true
 1749,nihonmatsu-2026-01,072109,一般会計,,衛生費,保健衛生費,,水道施設費,eq,,assigned,06.3,retained,目,,二本松市 水道の施設を給水に分類する。名称からの判断（檜原村 上水道施設費 06.3 と同じ）。,true
 1750,nihonmatsu-2026-02,072109,一般会計,,衛生費,保健衛生費,,放射能対策費,eq,,assigned,05.3,retained,目,,二本松市 放射能への対策を汚染防止に分類する。COFOG 05.3 は放射線に対する防護を含む。名称からの判断。,true
+1398,kind-fallback-hospital-bond-management,,,病院事業債管理,,,,,,,assigned,07.3,retained,目,,市立病院への貸付と病院事業債の元利償還を担う特別会計の目を病院サービス 07.3 に分類する（例: 092088 小山市）。元金・利子は先の規則が取る。,false
