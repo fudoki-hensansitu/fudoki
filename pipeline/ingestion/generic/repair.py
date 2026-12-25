@@ -227,8 +227,9 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
         offset = load_pattern("repairs", "line_clips").offset([found for found, _ in cached.values()]) if cached else 0.0
         for page in pages:
             traced = document_quirk('traced_glyphs')
+            restored = traced is not None and isinstance(traced.value, dict)
             if traced is not None:
-                glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map)
+                glyphs, paths = traced.module.glyphs(pdf_path, page.number, character_map, traced.value)
             else:
                 glyphs, paths = cached.get(page.number) or read(page.number)
             glyphs = [g for g in glyphs if g[0][2] > 0 and g[0][0] < page.width and g[0][3] > 0 and g[0][1] < page.height]
@@ -241,7 +242,7 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
                 visible is load_pattern("repairs", "line_clips").SHOWN for _, _, visible in glyphs)
             if flat_shown:
                 glyphs = load_pattern("repairs", "line_clips").moved(glyphs, offset)
-            if all(visible for _, _, visible in glyphs) and not flat_shown:
+            if all(visible for _, _, visible in glyphs) and not flat_shown and not restored:
                 continue
             drawn = [rule for rule in page.rules if shifted is not None or _drawn(rule, paths)]
             if 'line_clips' in repairs:
@@ -250,8 +251,8 @@ def drop_invisible(pdf_path: Path, pages: list[Page], report: Report, repairs: f
             page.rules = drawn
             hidden = sum(1 for _, _, visible in glyphs if not visible)
             report.hidden_glyphs += hidden
-            if hidden >= REBUILD_SHARE * len(glyphs) or flat_shown:
-                joins = (shifted.module.joins if shifted else
+            if hidden >= REBUILD_SHARE * len(glyphs) or flat_shown or restored:
+                joins = (shifted.module.joins if shifted else traced.module.joins if restored else
                          load_pattern("repairs", "spaced_codes").joins if 'spaced_codes' in repairs else None)
                 page.words = words_from_glyphs([(box, char) for box, char, visible in glyphs if visible], report, page.rules,
                                                'overprint' in repairs, joins=joins)
