@@ -34,22 +34,19 @@ class ManifestFixture(unittest.TestCase):
         self.patch.start()
         self.target = {'jurisdiction': '131016', 'fiscal_year': 2024, 'document_kind': 'initial'}
         originals = []
-        archived = []
         conversions = []
-        for index, (ident, data) in enumerate([('one', '名称,金額\n事業A,"1,000"\n'), ('two', '名称,金額\n事業B,0\n')], 1):
+        for ident, data in [('one', '名称,金額\n事業A,"1,000"\n'), ('two', '名称,金額\n事業B,0\n')]:
             file = self.root / f'{ident}.csv'
             file.write_text(data)
             sha = manifest.sha_file(file)
             self.files[sha] = str(file)
             originals.append({'format': 'csv', 'sha256': sha, 'download_url': f'https://example.test/{ident}.csv',
                               'scope': [{'account': '一般会計', 'direction': 'expenditure'}]})
-            archived.append({'sha256': sha, 'key': f'fiscal/source-selection/131016/2024/initial-{index}.csv'})
             conversions.append({'id': ident, 'converter': 'fiscal/layouts/csv/convert.py',
                 'inputs': [{'sha256': sha}],
                 'options': {'encoding': 'utf-8', 'table_id': ident},
                 'expected_tables': [{'table_id': ident}]})
-        self.selection = {'target': self.target, 'status': 'selected', 'files': originals,
-                          'archive': {'bucket': 'fudoki-inputs', 'files': archived}}
+        self.selection = {'target': self.target, 'status': 'selected', 'files': originals}
         self.ledger = self.source / '131016.json'
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         self.document = {'schema_version': 2, 'target': self.target, 'direction': 'expenditure',

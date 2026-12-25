@@ -24,7 +24,7 @@ from ingestion.fiscal import manifest
 from ingestion.lib import imports, poppler
 from ingestion.paths import CACHE, PIPELINE
 
-PREFIX = 'fiscal/tables/'
+PREFIX = 'tables/'
 SETS = CACHE / 'tables'
 INDEX = 'tables.json'
 MUPDF = PIPELINE / 'mupdf.version'
@@ -114,7 +114,12 @@ def restore(document: dict, name: str, *, remote: bool = False) -> bool:
         return False
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix='.') as directory:
-        return archive.extract(f'{PREFIX}{name}.tar', Path(directory)) and place(document, Path(directory), destination)
+        stored = archive.get(PREFIX + name)
+        if stored is None:
+            return False
+        for file, data in stored.items():
+            (Path(directory) / file).write_bytes(data)
+        return place(document, Path(directory), destination)
 
 
 def check(document: dict, directory: Path) -> None:
@@ -150,7 +155,7 @@ def restore_all(found: dict[str, str], *, remote: bool = False) -> set[str]:
         try:
             return restore(json.loads((PIPELINE / path).read_text()), name, remote=remote)
         except BROKEN as error:
-            print(f'::warning title=壊れた表の組::{PREFIX}{name}.tar: {type(error).__name__}: {error}（R2 から消せば変換し直す）', flush=True)
+            print(f'::warning title=壊れた表の組::{archive.index_key(PREFIX + name)}: {type(error).__name__}: {error}（R2 から消せば変換し直す）', flush=True)
             return False
 
     with ThreadPoolExecutor(max_workers=16) as pool:
@@ -186,7 +191,7 @@ def keep(document: dict, converted: dict) -> str:
 
 
 def put(name: str) -> None:
-    archive.put(f'{PREFIX}{name}.tar', {path.name: path for path in (SETS / name).iterdir()})
+    archive.put(PREFIX + name, {path.name: path.read_bytes() for path in (SETS / name).iterdir()})
 
 
 def convert_one(path: Path, upload: bool) -> str | None:
@@ -271,8 +276,8 @@ def plan(since: str | None) -> dict:
     from ingestion.generic import observations
 
     found = names(manifest.paths())
-    stored = r2.listing(PREFIX, manifest.BUCKET)
-    missing = [PIPELINE / path for path, name in found.items() if name is not None and f'{PREFIX}{name}.tar' not in stored]
+    stored = r2.listing(archive.INDEX + PREFIX, manifest.BUCKET)
+    missing = [PIPELINE / path for path, name in found.items() if name is not None and archive.index_key(PREFIX + name) not in stored]
     changed = [] if since is None else subprocess.run(
         ['git', 'diff', '--name-only', since, 'HEAD'], cwd=PIPELINE.parent, check=True, capture_output=True, text=True).stdout.splitlines()
     return {'missing': len(missing), 'shards': [[relative(path) for path in shard] for shard in shards(missing)],

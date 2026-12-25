@@ -7,12 +7,13 @@
 - 自治体ごとの差は宣言に置き、取得・変換のコードは自治体・年度・会計で複製しない
 - schema・宣言は最小の形から始め、必須化や汎用の枠は実例が出てから足す
 - 生成物には生成手段を残す。観測と provenance ファイルは commit しない
-- ネットワークを叩く script は CI で回さない（例外は `archive-origins.yml`）
+- ネットワークを叩く script は CI で回さない（例外は、選定した出典を R2 に置く `source_selection/archive.ts`）
 
 ## 保存
 
 - Git は宣言・入力の参照・判断の seed、非公開 R2 は出典・取り込みの表・OCR の観測。`.cache/`・`.build/` は作り直せる
-- 取り込みの表は、宣言・出典・コード・tool の版から決まる key で置き、書き換えない（`ingestion/fiscal/tables.py`）。置くのは CI だけ
+- R2 の物は中身の sha256 を名前にし、同じ中身を2つ置かない。出典は `origins/`、OCR の観測は `ocr/`、作り直せる表と評価の読み取りは `derived/`
+- 取り込みの表は、宣言・出典・コード・tool の版から決まる key の索引で引く（`ingestion/fiscal/tables.py`）。置くのは CI だけ
 - 合否だけを決める検査は `*_checks.py` に置き、key から外す。厳しくしたら変換済みの全表に `ingestion:verify --remote` を当てる
 - OCR は変換の外で一度だけ取って固定し、誤読は宣言で直す
 

@@ -1,5 +1,4 @@
 from copy import deepcopy
-import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -236,9 +235,8 @@ class OcrManifestTest(manifest_test.ManifestFixture):
             report = run.acquire_ocr(self.path, self.files)
         item = manifest.read(self.path)['conversions'][0]['ocr_inputs'][0]
         self.assertEqual(report['pinned']['one-pages']['status'], 'new')
-        cached = self.objects / manifest.ocr_key(self.document, 'one-pages')
-        self.assertEqual(storage.verify_ocr(cached, item), json.dumps({'text': 'first'}).encode())
-        self.assertTrue(cached.with_name('one-pages.run.json').exists())
+        self.assertEqual(storage.read_ocr(item), json.dumps({'text': 'first'}).encode())
+        self.assertTrue(storage.ocr_path(item['sha256'], '.run.json').exists())
         before = self.path.read_bytes()
         with self.acquire('second'):
             report = run.acquire_ocr(self.path, self.files, verify_only=True)
@@ -256,7 +254,8 @@ class OcrManifestTest(manifest_test.ManifestFixture):
             "\n    (destination / (options['table_id'] + '.ocr')).write_text("
             "repr([(o['id'], str(o['path'])) for item in inputs for o in item['ocr']]))"), 1))
         convert.convert(self.path, self.files, self.root / 'saved')
-        cached = str(self.objects / manifest.ocr_key(self.document, 'one-pages'))
+        pin = manifest.read(self.path)['conversions'][0]['ocr_inputs'][0]
+        cached = str(storage.ocr_path(pin['sha256']))
         self.assertEqual((self.root / 'saved/one.ocr').read_text(), repr([('one-pages', cached)]))
         self.assertEqual((self.root / 'saved/two.ocr').read_text(), '[]')
         before = manifest.fingerprints(manifest.read(self.path))
@@ -265,41 +264,6 @@ class OcrManifestTest(manifest_test.ManifestFixture):
         after = manifest.fingerprints(manifest.read(self.path))
         self.assertNotEqual(before['one'], after['one'])
         self.assertEqual(before['two'], after['two'])
-
-    def test_cleanup_keeps_declared_observations_and_removes_stale_ones(self):
-        prefix = manifest.ocr_key(self.document, 'x').rsplit('/', 1)[0] + '/'
-        wanted = {prefix + 'one-pages.json.gz', prefix + 'one-pages.run.json'}
-        stale = {prefix + 'old.json.gz', prefix + 'old.run.json'}
-        keys = wanted | stale | {prefix + 'notes.txt'}
-        deleted = []
-
-        def listing(command):
-            start = command[command.index('--prefix') + 1]
-            after = command[command.index('--start-after') + 1] if '--start-after' in command else ''
-            return json.dumps([{'key': k} for k in sorted(keys) if k.startswith(start) and k > after]).encode()
-
-        def delete(command, **kwargs):
-            keys.discard(command[4])
-            deleted.append(command[4])
-        document = deepcopy(self.document)
-        with patch.object(manifest, 'read', return_value=document), \
-                patch.object(storage.subprocess, 'check_output', side_effect=listing), \
-                patch.object(storage.subprocess, 'run', side_effect=delete):
-            self.assertEqual(storage.cleanup(document), 2)
-        self.assertEqual(set(deleted), stale)
-        self.assertEqual(keys, wanted | {prefix + 'notes.txt'})
-
-
-class GzipTest(unittest.TestCase):
-    def test_observation_gzip_is_byte_stable(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(storage, 'OBJECTS', Path(tmp)):
-            document = {'target': {'jurisdiction': '132055', 'fiscal_year': 2025, 'document_kind': 'settlement'},
-                        'direction': 'expenditure'}
-            item = {'id': 'pages'}
-            first = storage.write_ocr(document, item, b'{"a":1}', {}).read_bytes()
-            second = storage.write_ocr(document, item, b'{"a":1}', {}).read_bytes()
-            self.assertEqual(first, second)
-            self.assertEqual(gzip.decompress(first), b'{"a":1}')
 
 
 if __name__ == '__main__':

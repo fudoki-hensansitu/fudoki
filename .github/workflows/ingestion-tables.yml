@@ -25,11 +25,19 @@ jobs:
       indexes: ${{ steps.plan.outputs.indexes }}
       put: ${{ steps.plan.outputs.put }}
       observation: ${{ steps.plan.outputs.observation }}
+      originals: ${{ steps.originals.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: ./.github/actions/pipeline-setup
+      - id: originals
+        if: github.event_name != 'pull_request_target'
+        name: 選定した出典のうち R2 に無いものを置く
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bun pipeline/source_selection/archive.ts --write
       - id: plan
         working-directory: pipeline
         env:
@@ -47,6 +55,16 @@ jobs:
           jq -r '"変換する管理 JSON: \(.missing)",
             (if .gate_changes == [] then empty else "検査のコードが変わったので R2 に置かない: \(.gate_changes | join(", "))" end)' \
             "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
+
+  originals:
+    needs: plan
+    if: needs.plan.outputs.originals == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo '::error::R2 に置けなかった出典がある。tables / plan の「選定した出典のうち R2 に無いものを置く」の log を見る'
+          exit 1
 
   convert:
     needs: plan
