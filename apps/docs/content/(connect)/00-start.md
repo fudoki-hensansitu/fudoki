@@ -87,7 +87,7 @@ codex mcp login fudoki
 
 - 接続先: `https://api.fudoki.dev/mcp`（リモート MCP、Streamable HTTP、OAuth）。API キーは使わない
 - できること: 自治体の記録を読むだけ。Google から受け取るのは名前・メールアドレス・画像で、メールやファイルは見ない
-- 料金: 無料の枠がある。使い切っても、勝手に課金されない
+- 料金: 毎月の無料枠がある。使い切ると止まり、勝手に課金されない
 - 規約: <https://docs.fudoki.dev/terms> 、個人情報の扱い: <https://docs.fudoki.dev/privacy>
 
 ## うまくいかないとき

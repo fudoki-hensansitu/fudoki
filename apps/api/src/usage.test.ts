@@ -3,13 +3,13 @@ import { gaPayload } from './api-analytics'
 import { createApp } from './app'
 import { MAX_KEY_LENGTH } from './auth'
 import type { Db } from './shared/repository/db'
-import { platformStub, TEST_API_KEY, TEST_RESET_AT, TEST_ORGANIZATION_ID, testAssemblyDb, testDb } from './testing'
+import { platformStub, TEST_API_KEY, TEST_FREE, TEST_RESET_AT, TEST_ORGANIZATION_ID, testAssemblyDb, testDb } from './testing'
 import { PLATFORM_TIMEOUT_MS, type UsageRpc } from './usage'
 import { callWebOp } from './web-ops'
 
 type ErrorResponse = { error: { code: number; message: string; status: string; details: Record<string, unknown>[] } }
 
-describe('REST の API キーと無料枠', () => {
+describe('REST の API キーと残高', () => {
   const app = createApp()
   let db: Db
   let touched: string[]
@@ -58,43 +58,46 @@ describe('REST の API キーと無料枠', () => {
     expect(platform.refunds).toEqual([])
   })
 
-  test('通すときは platform に毎回1度だけ聞き、残りを header で返す', async () => {
-    for (const left of [999, 998]) {
+  test('通すときは platform に毎回1度だけ聞き、残高の円を header で返す', async () => {
+    for (const left of ['99.9', '99.8']) {
       const res = await send('/v1/jurisdictions')
       expect(res.status).toBe(200)
-      expect(res.headers.get('RateLimit-Policy')).toBe(`"free";q=1000;w=${31 * 86400}`)
-      expect(res.headers.get('RateLimit')).toStartWith(`"free";r=${left};t=`)
+      expect(res.headers.get('Fudoki-Remaining-Yen')).toBe(left)
+      expect(res.headers.get('RateLimit')).toBeNull()
     }
-    expect(platform.counts).toEqual(Array(2).fill({ apiKey: TEST_API_KEY, surface: 'rest' }))
+    expect(platform.counts).toEqual(Array(2).fill({ apiKey: TEST_API_KEY, surface: 'rest', priceClass: 'standard' }))
     expect(platform.refunds).toEqual([])
   })
 
-  test('使い切ると 429 で、理由・戻る時刻・相談先を返し、検索も取り消しもしない', async () => {
-    platform = platformStub({ used: 1000 })
+  test('残高が値段に足りないと 429 で、理由・残高・値段・無料枠が戻る日時を返し、検索も取り消しもしない', async () => {
+    platform = platformStub({ credits: { [TEST_FREE]: 2_900_000, 'grant:1': 100_000 }, priceMicros: 5_000_000 })
     const res = await send('/v1/jurisdictions')
     expect(res.status).toBe(429)
     expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0)
-    expect(res.headers.get('RateLimit')).toStartWith('"free";r=0;')
+    expect(res.headers.get('Fudoki-Remaining-Yen')).toBe('3')
     const { error } = (await res.json()) as ErrorResponse
     expect(error).toMatchObject({ code: 429, status: 'RESOURCE_EXHAUSTED' })
     expect(error.details[0]).toEqual({
       '@type': 'type.googleapis.com/google.rpc.ErrorInfo',
-      reason: 'FREE_TIER_EXCEEDED',
+      reason: 'INSUFFICIENT_BALANCE',
       domain: 'api.fudoki.dev',
-      metadata: { limit: '1000', used: '1000', window: 'month', time_zone: 'Asia/Tokyo', reset_time: TEST_RESET_AT },
+      metadata: { remaining_yen: '3', price_yen: '5', free_reset_time: TEST_RESET_AT },
     })
     expect(searched()).toEqual([])
     expect(platform.refunds).toEqual([])
   })
 
-  test('2xx でない応答は、数えた日の1回分を取り消し、残りを減らさない', async () => {
+  test('2xx でない応答は、2つの残高から引いた分もそのまま取り消し、戻した後の残高を header で返す', async () => {
+    platform = platformStub({ credits: { [TEST_FREE]: 2_900_000, 'grant:1': 1_000_000_000 }, priceMicros: 5_000_000 })
     for (const path of ['/v1/jurisdictions/999999', '/v1/jurisdictions?prefecture_code=x', '/v1/no-such-path']) {
       const res = await send(path)
       expect(res.status, path).toBeGreaterThanOrEqual(400)
-      expect(res.headers.get('RateLimit')).toStartWith('"free";r=1000;')
+      expect(res.headers.get('Fudoki-Remaining-Yen')).toBe('1002.9')
     }
-    expect(platform.refunds).toEqual(Array(3).fill({ organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'rest' }))
-    expect(platform.used()).toBe(0)
+    expect(platform.refunds).toEqual(Array(3).fill({ organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'rest', taken: [{ source: TEST_FREE, amountMicros: 2_900_000 }, { source: 'grant:1', amountMicros: 2_100_000 }] }))
+    expect(platform.remainingMicros()).toBe(1_002_900_000)
+    const served = await send('/v1/jurisdictions')
+    expect(served.headers.get('Fudoki-Remaining-Yen')).toBe('997.9')
   })
 
   test('検索が落ちて 500 になっても取り消し、取り消しに失敗しても応答は変えず、送り直さない', async () => {
@@ -120,9 +123,9 @@ describe('REST の API キーと無料枠', () => {
   })
 
   describe('platform に確かめられないときは 503 で止め、検索しない', () => {
-    const call = { organizationId: 'u', day: '2026-12-24', surface: 'rest' }
-    const quota = { limit: 1000, used: 1, resetTime: TEST_RESET_AT }
-    const ok = { code: 'OK', call, quota }
+    const call = { organizationId: 'u', day: '2026-12-24', surface: 'rest', taken: [{ source: TEST_FREE, amountMicros: 100_000 }] }
+    const balance = { remainingMicros: 99_900_000, freeResetTime: TEST_RESET_AT }
+    const ok = { code: 'OK', call, balance }
     const answers: [string, UsageRpc | undefined][] = [
       ['binding が無い', undefined],
       ['例外', { ...platformStub(), countCall: () => Promise.reject(new Error('down')) }],
@@ -132,9 +135,14 @@ describe('REST の API キーと無料枠', () => {
           ['空の答え', undefined],
           ['知らない code', { code: 'ALLOWED' }],
           ['組織 ID が無い OK', { ...ok, call: { ...call, organizationId: undefined } }],
-          ['数えていない OK', { ...ok, quota: { ...quota, used: 0 } }],
-          ['日付の形が違う resetTime', { ...ok, quota: { ...quota, resetTime: '2027-01-01' } }],
-          ['ありえない月の resetTime', { ...ok, quota: { ...quota, resetTime: '2027-13-01T00:00:00+09:00' } }],
+          ['どこからも引いていない OK', { ...ok, call: { ...call, taken: [] } }],
+          ['0円だけ引いた OK', { ...ok, call: { ...call, taken: [{ source: TEST_FREE, amountMicros: 0 }] } }],
+          ['前の回数の形の OK', { code: 'OK', call: { organizationId: 'u', day: '2026-12-24', surface: 'rest' }, quota: { limit: 1000, used: 1, resetTime: TEST_RESET_AT } }],
+          ['小数の残高', { ...ok, balance: { ...balance, remainingMicros: 0.1 } }],
+          ['0より少ない残高', { ...ok, balance: { ...balance, remainingMicros: -1 } }],
+          ['値段が無い RESOURCE_EXHAUSTED', { code: 'RESOURCE_EXHAUSTED', organizationId: 'u', balance }],
+          ['日付の形が違う freeResetTime', { ...ok, balance: { ...balance, freeResetTime: '2027-01-01' } }],
+          ['ありえない月の freeResetTime', { ...ok, balance: { ...balance, freeResetTime: '2027-13-01T00:00:00+09:00' } }],
         ] as [string, unknown][]
       ).map(([name, answer]): [string, UsageRpc] => [name, { ...platformStub(), countCall: async () => answer }]),
     ]
@@ -175,7 +183,7 @@ describe('REST の API キーと無料枠', () => {
     const keys = { GA_API_SECRET: 'ga', API_CALLER_KEY: 'key' }
     await send('/v1/jurisdictions', undefined, keys)
     await send('/v1/no-such-path', undefined, keys)
-    platform = platformStub({ used: 1000 })
+    platform = platformStub({ credits: {} })
     await send('/v1/jurisdictions', undefined, keys)
     fetcher.mockRestore()
     const clientId = async (caller: string) => (await gaPayload({ surface: 'rest', endpoint: '', status: 200, client: '', exceeded: false, caller, day: 0 }, 'key')).client_id

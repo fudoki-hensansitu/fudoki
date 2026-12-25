@@ -1,5 +1,6 @@
 import { errorBody } from './shared/domain'
 import type { Db } from './shared/repository/db'
+import type { Balance } from './usage'
 
 const FREE_TIER_GUIDE = 'https://docs.fudoki.dev/limits'
 const FREE_TIER_CONTACT = 'support@fudoki.dev'
@@ -136,40 +137,34 @@ export class FreeTierCounter {
   }
 }
 
-export interface Quota {
-  limit: number
-  used: number
-  resetTime: number
+const YEN_MICROS = 1_000_000
+
+export function yenOf(micros: number): string {
+  const fraction = micros % YEN_MICROS
+  const digits = String(fraction).padStart(6, '0').replace(/0+$/, '')
+  return `${(micros - fraction) / YEN_MICROS}${digits && `.${digits}`}`
 }
 
-const secondsLeft = (quota: Quota, now: number) => Math.max(1, Math.ceil((quota.resetTime - now) / 1000))
+const secondsLeft = ({ freeResetTime }: Balance, now: number) => Math.max(1, Math.ceil((freeResetTime - now) / 1000))
 
-function monthSeconds({ resetTime }: Quota): number {
-  const reset = new Date(resetTime + JST_MS)
-  return (reset.getTime() - Date.UTC(reset.getUTCFullYear(), reset.getUTCMonth() - 1)) / 1000
-}
-
-export const freeTierHeaders = (quota: Quota, now: number): Record<string, string> => ({
-  'RateLimit-Policy': `"free";q=${quota.limit};w=${monthSeconds(quota)}`,
-  RateLimit: `"free";r=${Math.max(0, quota.limit - quota.used)};t=${secondsLeft(quota, now)}`,
-})
-
-export const retryAfter = (quota: Quota, now: number) => ({ 'Retry-After': String(secondsLeft(quota, now)) })
+export const retryAfter = (balance: Balance, now: number) => ({ 'Retry-After': String(secondsLeft(balance, now)) })
 
 const jstIso = (ms: number) => `${new Date(ms + JST_MS).toISOString().slice(0, 19)}+09:00`
 
-export function exceededBody(quota: Quota, now: number) {
-  const reset = new Date(quota.resetTime + JST_MS)
-  const resetTime = jstIso(quota.resetTime)
+export function insufficientBalanceBody({ balance, priceMicros }: { balance: Balance; priceMicros: number }, now: number) {
+  const reset = new Date(balance.freeResetTime + JST_MS)
+  const freeResetTime = jstIso(balance.freeResetTime)
+  const remaining = yenOf(balance.remainingMicros)
+  const price = yenOf(priceMicros)
   return errorBody(
-    'FREE_TIER_EXCEEDED',
-    `風土記の無料枠（1つの組織につき1か月 ${quota.limit.toLocaleString('en-US')} 回）を使い切りました。` +
-      `日本時間の${reset.getUTCFullYear()}年${reset.getUTCMonth() + 1}月${reset.getUTCDate()}日 0時（${resetTime}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
+    'INSUFFICIENT_BALANCE',
+    `風土記の残高は ${remaining} 円で、この呼び出しの値段 ${price} 円に足りません。` +
+      `無料枠は日本時間の${reset.getUTCFullYear()}年${reset.getUTCMonth() + 1}月${reset.getUTCDate()}日 0時（${freeResetTime}）に戻ります。追加で使う場合は ${FREE_TIER_CONTACT} へ連絡してください。`,
     {
-      metadata: { limit: String(quota.limit), used: String(quota.used), window: 'month', time_zone: 'Asia/Tokyo', reset_time: resetTime },
-      retrySeconds: secondsLeft(quota, now),
+      metadata: { remaining_yen: remaining, price_yen: price, free_reset_time: freeResetTime },
+      retrySeconds: secondsLeft(balance, now),
       links: [
-        { description: '回数の上限', url: FREE_TIER_GUIDE },
+        { description: '料金と無料枠', url: FREE_TIER_GUIDE },
         { description: '追加で使う場合の連絡先', url: `mailto:${FREE_TIER_CONTACT}` },
       ],
     }
