@@ -275,7 +275,17 @@ def leftover() -> None:
     held = {item['etag']: item['key'] for item in new}
     with ThreadPoolExecutor(24) as pool:
         indexes = [item['key'] for item in new if item['key'].startswith('derived/index/')]
-        listed = {f'derived/objects/{json.loads(body[0])["sha256"]}' for body in pool.map(lambda key: s3.request('GET', key), indexes)}
+        def target(key: str) -> str:
+            index = json.loads(s3.request('GET', key)[0])
+            if set(index) == {'tables.tar'}:
+                s3.request('PUT', key, body=json.dumps({'sha256': index['tables.tar']}).encode(), headers={'Content-Type': 'application/json'})
+                rewritten.append(key)
+                return 'derived/objects/' + index['tables.tar']
+            return 'derived/objects/' + index['sha256']
+
+        rewritten: list[str] = []
+        listed = set(pool.map(target, indexes))
+        print('最初の写しの形の索引を、今の形に書き直した', len(rewritten), rewritten[:3])
     assert listed <= {item['key'] for item in new}, '索引の指す中身が無い'
     rows = []
     for item in objects:
