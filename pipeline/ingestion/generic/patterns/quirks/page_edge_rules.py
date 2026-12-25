@@ -1,13 +1,33 @@
 from dataclasses import replace
 
 SCOPE = 'document'
-OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0}]}
+OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0}, {
+    'type': 'object', 'additionalProperties': False, 'required': ['tables'],
+    'properties': {'tables': {
+        'type': 'array', 'minItems': 1,
+        'description': 'The band of rows whose rules are read on a page that stacks two tables of different columns '
+                       '(福岡県の特別会計の予算: the end of 歳入 above the start of 歳出).',
+        'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'y_range'], 'properties': {
+            'page': {'type': 'integer', 'minimum': 1},
+            'y_range': {'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0}}}}}}}]}
 EDGE = 2.0
 SLACK = 2.0
 TAB = 100.0
 
 
+def within(found, tables):
+    band = next((t['y_range'] for t in tables if t['page'] == found.page), None)
+    if band is None:
+        return found
+    top, bottom = band
+    vertical = [replace(r, start=max(r.start, top), end=min(r.end, bottom)) for r in found.vertical
+                if min(r.end, bottom) - max(r.start, top) > 1]
+    return replace(found, vertical=tuple(vertical), horizontal=tuple(r for r in found.horizontal if top <= r.position <= bottom))
+
+
 def dropped(found, tall=TAB):
+    if isinstance(tall, dict):
+        return within(found, tall['tables'])
     vertical = [r for r in found.vertical if not (r.start < EDGE and r.end > found.height - EDGE)]
     horizontal = [r for r in found.horizontal if EDGE < r.position < found.height - EDGE]
     long = [r.position for r in vertical if r.end - r.start >= .5 * found.height]

@@ -196,6 +196,39 @@
               "const": true,
               "description": "For a scan with letterspaced names whose first and last characters the detector drops: two re-reads of one line that read across each other are joined into one, and a mark still missed is read with the rest of its line in the cell by the engine, its characters taken only where that reading differs from OCR's by one insertion at the mark. Omission leaves the observation as the engine read it."
             },
+            "ink_lines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "bbox_normalized": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                },
+                "required": [
+                  "id",
+                  "bbox_normalized"
+                ]
+              },
+              "minItems": 1,
+              "description": "Ruled columns the recognizer reads line by line without the detector. `bbox_normalized` holds one column with the two rules beside it. Each printed line is cut at the blank rows, its wide gaps are closed, and it is read whole; a number centred beside two or three lines is read on its own. These readings replace the detector's inside the column. For a scan whose letterspaced two-line names the detector boxes down instead of across, or whose △ it joins to the next column; omission leaves the observation as the engine read it."
+            },
+            "head_counts": {
+              "const": true,
+              "description": "Split a number of people printed apart from a name on the same line (福岡県の説明 `職員費　54人`) into a reading of its own, so the declaration can drop it. The text stays as read; omission leaves the observation as the engine read it."
+            },
             "dashed_rules": {
               "const": true,
               "description": "The scan draws vertical dashed rules (調布市, between the levels of the 款・項・目 codes). Their dashes are not missed ink and are whitened where missed ink is read again, so the digit beside them is read alone."
