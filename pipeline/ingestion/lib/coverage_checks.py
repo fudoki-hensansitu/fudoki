@@ -37,7 +37,7 @@ QUANTITY_PHRASE = re.compile(
     r'(?:[^0-9円]|[0-9][0-9,]*(?:人|名|件|食|回|日|個|台|戸|世帯|本|床|箇所|校|番|丁目|歳|か月|カ月|ヶ月|ヵ月|号|基|m2|㎡|km|m|ｍ|年|月|路線|園|冊|区画|泊))+'
     r'|(?:令和|平成|昭和|大正|明治)[0-9]+[～〜~](?:令和|平成|昭和)?[0-9]+年度?[^0-9円]*'
     r'|[0-9][0-9,]*円(?:×?延|×)?[0-9][0-9,]*(?:人|名|件|回|日|個|台|戸|世帯|本|冊|校|園)'
-    r'|' + CALCULATION_PHRASE.pattern + '|' + UNIT_PRICE_WORDS.pattern)
+    r'|' + UNIT_PRICE_WORDS.pattern)
 
 
 ABBREVIATED_DATE = re.compile(r'[0-9]{2,6}(?:から|より)(?:流用|充用)[^0-9円]*')
@@ -525,8 +525,8 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
     non_amount_boxes, lines, merged_lines = _notation_context(
         words, lambda text: (_document_notation(text) or FISCAL_YEAR_DOCUMENT_NUMBER.fullmatch(text)
                              or QUANTITY_PHRASE.fullmatch(text) or ORDINAL_PHRASE.fullmatch(text) or ABBREVIATED_DATE.fullmatch(text)),
-        strong=lambda text: bool(FISCAL_YEAR_DOCUMENT_NUMBER.fullmatch(text) or UNIT_PRICE_WORDS.fullmatch(text)
-                                 or CALCULATION_PHRASE.fullmatch(text)),
+        strong=lambda text, numbers_apart: bool(FISCAL_YEAR_DOCUMENT_NUMBER.fullmatch(text) or UNIT_PRICE_WORDS.fullmatch(text)
+                                 or not numbers_apart and CALCULATION_PHRASE.fullmatch(text)),
         strong_boxes=document_boxes)
     for word in normalized:
         if word['covered'] in (None, 'non_amount') and (word['page'], tuple(word['bbox'])) in document_boxes:

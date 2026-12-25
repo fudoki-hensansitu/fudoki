@@ -510,9 +510,10 @@ class NodeTablesTests(unittest.TestCase):
         self.assertEqual((result['counts'], recheck.asked), ({'non_amount': 3}, []))
 
     def test_an_amount_beside_a_calculation_stays_blocked(self):
-        words = [(1, (10., 10., 30., 19.), '500'), (1, (35., 10., 120., 19.), '223,200円×1人×12月')]
-        result = check_digit_coverage(words, NodeTables([], []), amount_columns=[{'header': '金額', 'x_range': [10, 120]}])
-        self.assertEqual([word['text'] for word in result['uncovered']], ['500'])
+        for amount, calculation in (('500', '223,200円×1人×12月'), ('5', '23,200円×1人×12月')):
+            words = [(1, (10., 10., 30., 19.), amount), (1, (35., 10., 120., 19.), calculation)]
+            result = check_digit_coverage(words, NodeTables([], []), amount_columns=[{'header': '金額', 'x_range': [10, 120]}])
+            self.assertEqual([word['text'] for word in result['uncovered']], [amount])
 
     def test_split_document_number_and_percent_unit_leave_nearby_money_blocked(self):
         words = [(1, (10., 10., 20., 19.), '令和'), (1, (21., 10., 25., 19.), '7'),
