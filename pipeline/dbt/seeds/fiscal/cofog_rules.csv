@@ -601,3 +601,5 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1760,fukuoka-2026-01,400009,一般会計,,生活労働費,人材育成活躍推進費,,人材育成活躍推進費,eq,,unclassifiable,,retained,目,,福岡県 人材育成・活躍推進の目は、男女共同参画・女性支援とスポーツの事業を併せ、機能を1つに決められない（県民生活対策費 fukuoka-2024-13 を引き継ぐ目）。,false
 1761,oyama-market-facility,092088,栃木県南地方卸売市場特別会計,,総務費,施設管理費,,施設管理費,eq,,assigned,04.1,retained,目,,栃木県南地方卸売市場特別会計の施設管理費は市場の施設の整備・運営で、一般経済・商業 04.1 に分類する（kind-fallback-market と同じ）。款が総務費のため somu（29）が先に当たるので、会計を限った規則で受ける。名称からの判断のため暫定とする。,true
 1762,kind-fallback-flood-drainage,,,湛水防除,,,,,,,assigned,05.2,retained,目,,湛水防除（排水機場による排水）の特別会計の目を UN COFOG 05.2 排水管理に置く（下水道事業の会計 kind-fallback-sewer と同じ。例: 092088 小山市）。予備費の目は先の規則（vocab-contingency-any-account）が受ける。名称からの判断のため暫定とする。,true
+1763,iwaki-2026-05,072044,,財産区,管理会費,管理会費,,管理会費,eq,,assigned,01.3.3,retained,目,,いわき市 財産区の管理会の運営（委員報酬・事務費）を財産の管理としてその他一般サービスに分類する。名称からの判断。,true
+1764,iwaki-2026-06,072044,,財産区,財産費,財産管理費,,一般管理費,eq,,assigned,01.3.3,retained,目,,いわき市 財産区の財産の一般管理をその他一般サービスに分類する。財産費の項に属する目を 01.3.3 に置く規則（fallback-kou-property）と同じ扱い。名称からの判断。,true
