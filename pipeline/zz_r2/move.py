@@ -337,7 +337,52 @@ def leftover() -> None:
         print('LIST', data[start:start + 8000])
 
 
+OLD_SIDE = 'c251b9b39db109f2806cf15b40c72c77a973fca8ed97e6b26b2ced1ea45dfc0a'
+
+
+def remove() -> None:
+    """12/25 18:43 に返事をもらった古い側の一覧だけを消す。原本と OCR は、新しい側に同じ中身があるときだけ。"""
+    text = (OUT / 'approved/leftover.jsonl').read_bytes()
+    assert sha(text) == OLD_SIDE, '一覧が違う'
+    rows = [json.loads(line) for line in text.decode().splitlines()]
+    plan = tables.plan(None)
+    assert plan['missing'] == 0, f'新しい側に無い表がある: {plan["missing"]}'
+    before = {item['key']: item for item in s3.listing()}
+    for jurisdiction, declared in readings.by_jurisdiction(run.sheet_sources(run.origins()['sheets'])).items():
+        assert archive.index_key(readings.key(jurisdiction, declared)) in before, f'新しい側に無い読み取り: {jurisdiction}'
+    indexes = [key for key in before if key.startswith(archive.INDEX)]
+    with ThreadPoolExecutor(24) as pool:
+        listed = {archive.OBJECTS + json.loads(body[0])['sha256'] for body in pool.map(lambda key: s3.request('GET', key), indexes)}
+    assert listed <= before.keys(), '索引の指す中身が無い'
+
+    def reason(row: dict) -> str:
+        key = row['key']
+        if key not in before:
+            return '既に無い'
+        if key.startswith(('origins/', 'ocr/', archive.INDEX)) or key in listed:
+            return '使っている'
+        if (before[key]['etag'], before[key]['size']) != (row['etag'], row['size']):
+            return '数えた後に変わった'
+        if row['kind'] in ('原本', 'OCR', 'inputs'):
+            copy = before.get(row['same'])
+            if copy is None or not row['same'].startswith(('origins/', 'ocr/')) or (copy['etag'], copy['size']) != (row['etag'], row['size']):
+                return '新しい側に同じ中身が無い'
+        return '消す'
+
+    decided = [(row, reason(row)) for row in rows]
+    print(dict(collections.Counter(state for _, state in decided)), [(row['key'], state) for row, state in decided if state != '消す'][:10])
+    targets = [row['key'] for row, state in decided if state == '消す']
+    with ThreadPoolExecutor(32) as pool:
+        list(pool.map(lambda key: s3.request('DELETE', key), targets))
+    after = {item['key']: item for item in s3.listing()}
+    print('消した', len(targets), sum(before[key]['size'] for key in targets), 'まだ有る', len(after.keys() & set(targets)))
+    print('一覧に無いのに消えた物', len(before.keys() - after.keys() - set(targets)))
+    others = [key for key in after if not key.startswith(('origins/', 'ocr/', 'derived/'))]
+    print('古い名前で残った物', len(others), others[:20])
+    print('残り', len(after), sum(item['size'] for item in after.values()))
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:]:
-        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check, 'leftover': leftover, 'adopt': adopt}[name]()
+        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check, 'leftover': leftover, 'adopt': adopt, 'remove': remove}[name]()
