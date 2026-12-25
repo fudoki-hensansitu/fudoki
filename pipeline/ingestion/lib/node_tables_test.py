@@ -112,6 +112,22 @@ class NodeTablesTests(unittest.TestCase):
         nodes.append(named('b', 'p', '説明', ' '))
         self.assertIn("名前の無いノード: p1 '11'", check_tree(nodes, amounts)['issues'])
 
+    def test_a_breakdown_amount_left_on_a_subject_beside_its_own_amount_stops(self):
+        nodes=[node('p',axis='款項目'),node('q',axis='款項目'),node('s','q','節')]
+        nodes[0]['level_header']=nodes[1]['level_header']='目'
+        amounts=[amount('p','469,819','本年度予算額'),amount('q','1','本年度予算額'),amount('s','1','節／金額')]
+        self.assertTrue(check_tree(nodes,amounts,'initial')['passed'])
+        amounts.append(amount('p','469,819','節／金額'))
+        checked=check_tree(nodes,amounts,'initial')
+        self.assertFalse(checked['passed'])
+        self.assertEqual(checked['issues'],["内訳の金額が科目に残る: p1 'p' 節／金額"])
+
+    def test_a_subject_that_only_prints_its_amount_in_the_breakdown_column_passes(self):
+        nodes=[node('p',axis='款項目'),node('q',axis='款項目'),node('s','q','節')]
+        nodes[0]['level_header']=nodes[1]['level_header']='目'
+        amounts=[amount('p','5','節／金額'),amount('p','4','前年度予算額'),amount('s','1','節／金額')]
+        self.assertTrue(check_tree(nodes,amounts,'initial')['passed'])
+
     def test_missing_leaf_print_is_zero_and_units_are_not_converted(self):
         nodes=[node('p'),node('a','p'),node('b','p')]
         amounts=[amount('p','15'),amount('a','10')]
