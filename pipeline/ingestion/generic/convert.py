@@ -525,6 +525,19 @@ def correct_names(nodes: list[dict], rules: list[dict] | None) -> list[str]:
             notes.append(f'{rule["observed_name"]}→{rule["corrected_name"]}（' + ('字形表' if 'corrected_code' not in rule else '読み')
                          + 'で直っていた）')
             continue
+        if not found and observed is not None:
+            for n in nodes:
+                if n['physical_page'] != rule['page'] or n['code_text'] != rule.get('code') \
+                        or ('y' in rule and abs(n['y0'] - rule['y']) > 3) \
+                        or not isinstance(n['name_text'], str) or not n['name_text'].startswith(observed):
+                    continue
+                rest = n['name_text'][len(observed):]
+                if not rest or not rule['corrected_name'].endswith(rest):
+                    continue
+                fixed = rule['corrected_name'][:len(rule['corrected_name']) - len(rest)]
+                if len(fixed) == len(observed) and sum(a != b for a, b in zip(fixed, observed)) <= 2:
+                    found = [n]
+                    break
         if len(found) != 1:
             raise ValueError(f'A name correction must find one node: {rule["id"]} ({len(found)})')
         found[0]['name_text'] = rule['corrected_name']

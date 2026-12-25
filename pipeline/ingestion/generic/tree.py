@@ -791,19 +791,18 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
-    union_rows = sorted({r for b in group.bands for r in b.rows})
-
-    def _union_cell(y: float) -> tuple[float, float]:
-        above = [r for r in union_rows if r <= y + .5]
-        below = [r for r in union_rows if r > y + .5]
-        return (above[-1] if above else group.bands[0].body_top,
-                below[0] if below else group.bands[0].body_bottom)
+    def _union_cell(band: Band, y: float) -> tuple[float, float]:
+        rows = sorted({r for b in group.bands if b.x0 <= band.x1 and b.x1 >= band.x0 for r in b.rows})
+        above = [r for r in rows if r <= y + .5]
+        below = [r for r in rows if r > y + .5]
+        return (above[-1] if above else band.body_top,
+                below[0] if below else band.body_bottom)
 
     cells: dict[tuple, list[int]] = defaultdict(list)
     for index, (label, money, code, name) in enumerate(entries):
         anchor = label[0] if label else money[0][0]
         y = (anchor.y0 + anchor.y1) / 2
-        cells[_union_cell(y)].append(index)
+        cells[_union_cell(band_of(anchor), y)].append(index)
     marks = tuple((settings or {}).get('marks') or ())
     breaks = quirk(settings, 'blank_line_breaks')
 
@@ -982,7 +981,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                         or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
-                   and _union_cell(label[0].y0) == _union_cell(previous.lines[-1][0].y0))
+                   and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                               and closes_parts(entries, index, previous, remainder))
@@ -995,7 +994,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and not beside(label)
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous))
-                              and _union_cell(label[0].y0) == _union_cell(previous.lines[-1][0].y0))
+                              and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         if wrapped and opened_department is None and not bracketed_subject:
@@ -2797,6 +2796,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         continue
                     header = '／'.join(band.header)
                     own_kind = False
+                    waiting_kind = False
                     if band.inline:
                         word = normalize(''.join(g.text for g in line if g not in money and g.text not in SIGNS))
                         kind = kind_heading(word, band.header[-1]) if word else None
@@ -2806,6 +2806,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         if kind is None and not word and waiting is not None \
                                 and 0 < sum((g.y0 + g.y1) / 2 for g in money) / len(money) - waiting[1] <= 2.2 * (money[0].y1 - money[0].y0):
                             kind = waiting[0]
+                            waiting_kind = True
                         waiting = None
                         if kind is None and not word and is_amount_kind(band.header[-1]):
                             kind = band.header[-1]
@@ -2841,6 +2842,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         unpaid = False
                     if stacked is not None and stacked[1] == _cell(band, y) \
                             and not (own_kind and is_amount_kind(stacked[0])) \
+                            and not waiting_kind \
                             and not header.endswith(f'／{stacked[0]}'):
                         header = f'{header}／{stacked[0]}'
                         unpaid = False

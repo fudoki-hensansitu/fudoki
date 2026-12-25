@@ -42,6 +42,19 @@ class NodeNameCorrectionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             correct_names([node(9, '14', '別の名前')], [rule])
 
+    def test_a_rule_finds_a_node_joined_with_its_wrapped_continuation(self):
+        rule = {'id': 'p65-y399', 'page': 65, 'code': '18', 'y': 398.6,
+                'observed_name': '負担金、補助及U', 'corrected_name': '負担金、補助及び交付金'}
+        nodes = [node(65, '18', '負担金、補助及U交付金', 398.6)]
+        correct_names(nodes, [rule])
+        self.assertEqual(nodes[0]['name_text'], '負担金、補助及び交付金')
+
+    def test_a_joined_node_whose_continuation_is_not_in_the_correction_stops(self):
+        rule = {'id': 'p65-y399', 'page': 65, 'code': '18', 'y': 398.6,
+                'observed_name': '負担金、補助及U', 'corrected_name': '負担金、補助及び交付金'}
+        with self.assertRaises(ValueError):
+            correct_names([node(65, '18', '負担金、補助及U償還金', 398.6)], [rule])
+
 
 class ObservationNameCorrectionTest(unittest.TestCase):
     def rule(self) -> dict:
