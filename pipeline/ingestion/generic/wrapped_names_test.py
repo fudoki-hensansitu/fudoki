@@ -1,6 +1,6 @@
 import unittest
 
-from ingestion.generic.layout import Band, Glyph
+from ingestion.generic.layout import Band, Glyph, normalize, text
 from ingestion.generic.patterns import building
 from ingestion.generic.tree import Group, items
 
@@ -70,6 +70,34 @@ class BareNumberTest(unittest.TestCase):
         words = [glyph('委託料その', 60.0, 100.0), glyph('１', 60.0, 112.0), glyph('600', 260.0, 112.0, 4.0)]
         names = [item.name for item in items(group(words), '説明')]
         self.assertEqual(''.join(names), '委託料その1')
+
+
+class WrapReachesEdgeTest(unittest.TestCase):
+    def names(self, words, settings=None):
+        settings = {'quirks': {'wrap_reaches_edge': True}, **(settings or {})}
+        return [item.name for item in items(group(words), '説明', settings=settings, limit=300.0, edge=290.0)]
+
+    def test_a_short_tail_under_a_line_that_reaches_the_edge_continues_it(self):
+        words = [glyph('あ' * 29, 60.0, 100.0), glyph('託料', 60.0, 112.0)]
+        self.assertEqual(self.names(words), ['あ' * 29 + '託料'])
+
+    def test_an_amountless_line_under_a_short_line_stays_apart(self):
+        words = [glyph('会議録調製業務委託料', 60.0, 100.0), glyph('議場等設備保守点検業務委託料', 60.0, 112.0)]
+        self.assertEqual(self.names(words), ['会議録調製業務委託料', '議場等設備保守点検業務委託料'])
+
+    def test_an_amountless_line_under_a_short_line_glues_without_the_quirk(self):
+        words = [glyph('会議録調製業務委託料', 60.0, 100.0), glyph('議場等設備保守点検業務委託料', 60.0, 112.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明')],
+                         ['会議録調製業務委託料議場等設備保守点検業務委託料'])
+
+    def test_an_amount_kind_tail_under_a_line_that_reaches_the_edge_continues_the_name(self):
+        words = [glyph('あ' * 30, 60.0, 100.0), glyph('事業', 74.0, 112.0), glyph('13,984', 260.0, 112.0, 4.0)]
+        found = items(group(words), '説明', settings={'quirks': {'wrap_reaches_edge': True}},
+                      limit=300.0, edge=290.0)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0].name, 'あ' * 30 + '事業')
+        self.assertEqual([(header, normalize(text(run))) for header, run in found[0].amounts],
+                         [('説明', '13,984')])
 
 
 if __name__ == '__main__':

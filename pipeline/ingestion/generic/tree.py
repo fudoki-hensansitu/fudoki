@@ -668,10 +668,29 @@ def line_limits(logicals: list[Logical]) -> dict[str, float]:
     return {axis: max(values) for axis, values in ends.items()}
 
 
+def text_edges(logicals: list[Logical]) -> dict[str, float]:
+    ends: dict[str, list[float]] = defaultdict(list)
+    for logical in logicals:
+        for group in column_groups(logical):
+            if group.subject:
+                continue
+            for line in lines([w for band in group.bands for w in band.words]):
+                label, money = _split_line(line)
+                if label and not UNIT_CELL.match(normalize(text(label))):
+                    ends[group.axis].append(max(g.x1 for g in label))
+    edges = {}
+    for axis, values in ends.items():
+        counts = Counter(round(value) for value in values)
+        top = max(counts.values())
+        edge = max(value for value in counts if counts[value] == top)
+        edges[axis] = max(v for v in values if round(v) == edge)
+    return edges
+
+
 def items(group: Group, header: str, margins: set[int] | None = None,
           roles: dict[int, str] | None = None, limit: float | None = None, ocr: bool = False,
           amount_brackets: bool = False, settings: dict | None = None, joined_codes: bool = False,
-          column_amounts: list[Glyph] | None = None) -> list[Item]:
+          column_amounts: list[Glyph] | None = None, edge: float | None = None) -> list[Item]:
     numbers = quirk(settings, 'full_width_numbers')
     entries = entries_of(group, margins, amount_brackets, bool((settings or {}).get('bare_amounts')),
                          numbers, quirk(settings, 'long_numbers'), quirk(settings, 'glued_number_stops'),
@@ -705,6 +724,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     remainder = quirk(settings, 'bracketed_remainder')
     department = quirk(settings, 'department_line')
     short_wrapped = quirk(settings, 'short_wrapped_names')
+    edge_quirk = quirk(settings, 'wrap_reaches_edge')
     tails = quirk(settings, 'bracket_tails')
     bracketed_subjects = document_quirk('bracketed_subjects')
     bracket_heading = quirk(settings, 'bracket_heading_amount_below')
@@ -897,6 +917,15 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         if ocr:
             from ingestion.generic.scan import total_row
         total_row_here = ocr and total_row(label_text)
+        if (edge_quirk is not None and previous is not None and code is None and money and is_amount_kind(label_text)
+                and not total_row_here and not previous.amounts and previous.lines
+                and edge_quirk.module.reaches(previous.lines[-1], edge)
+                and not (kind_names is not None and kind_names.module.ends_name(previous))):
+            previous.name += label_text
+            for run in money:
+                previous.amounts.append((header, run))
+            previous.lines.append(label)
+            continue
         if (previous is not None and code is None and money and is_amount_kind(label_text) and not total_row_here
                 and not (kind_names is not None and kind_names.module.ends_name(previous))):
             for run in money:
@@ -910,6 +939,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         closed = closing is not None and previous is not None and closing.module.closes(previous)
         reaches = (previous is not None and bool(money) and bool(previous.lines) and not closed
                    and (limit is None or max(g.x1 for g in previous.lines[-1]) >= limit - 4 * (previous.lines[-1][0].y1 - previous.lines[-1][0].y0)))
+        edge_reaches = (edge_quirk is not None and previous is not None and bool(previous.lines)
+                        and edge_quirk.module.reaches(previous.lines[-1], edge))
         marked = bool(label) and re.match(r'[〇○●◎□■◇◆]', label[0].text) is not None
         lost = quirk(settings, 'lost_circle_marks')
         marked = marked or (lost is not None and lost.module.marked(label, previous))
@@ -921,7 +952,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                    and not (beside(label) and any(beside(line) and not beside(line) & beside(label) for line in previous.lines))
                    and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                    and not (headings is not None and headings.module.indented_under(label, previous))
-                   and (not money or bracketed
+                   and (not money and (edge_quirk is None or (edge_reaches and edge_quirk.module.falls_short(label, edge)))
+                        or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
                    and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
@@ -1658,7 +1690,8 @@ def _value(item: Item) -> int | None:
 
 
 def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int],
-                 subject_starts: tuple[float, ...] = (), run_state: dict | None = None) -> list[Item]:
+                 subject_starts: tuple[float, ...] = (), run_state: dict | None = None,
+                 edge: float | None = None) -> list[Item]:
     result = []
     marks = settings.get('marks', {})
     ordered_marks = sorted(marks, key=lambda mark: (-len(normalize(mark)), mark))
@@ -1669,6 +1702,7 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
     rows = quirk(settings, 'rows')
     spaced = document_quirk('letter_spaced_lines')
     overlap = quirk(settings, 'wrapped_line_overlap')
+    edge_quirk = quirk(settings, 'wrap_reaches_edge')
     unnumbered = quirk(settings, 'unnumbered_shift')
     highlights = quirk(settings, 'listed_highlights')
     whole = quirk(settings, 'whole_name_notes')
@@ -1789,7 +1823,11 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
                 and (settings.get('wrap') == 'amount_on_last_line' or normalize(text(previous.lines[0])).startswith(prefixes))
                 and item.page == previous.page
                 and bisect_right(subject_starts, previous.anchor) == bisect_right(subject_starts, item.anchor)
-                and ((abs(item.indent - previous.indent) <= 3 + float(settings.get('name_start_slack', 0))
+                and (edge_quirk is None or (edge_quirk.module.reaches(previous.lines[-1], edge)
+                                           and (item.amounts or edge_quirk.module.falls_short(item.lines[-1], edge))))
+                and (((abs(item.indent - previous.indent) <= 3 + float(settings.get('name_start_slack', 0))
+                       or (edge_quirk is not None and edge_quirk.module.reaches(previous.lines[-1], edge)
+                           and abs(item.indent - previous.indent) <= max(g.y1 - g.y0 for g in item.glyphs)))
                       and -max(spaced.module.overlap(max(g.y1 - g.y0 for g in item.glyphs)) if spaced is not None else 0,
                                float(overlap.value) * max(g.y1 - g.y0 for g in item.glyphs) if overlap is not None else 0)
                       <= item.y0 - previous.y1 <= max(g.y1 - g.y0 for g in item.glyphs))
@@ -1882,11 +1920,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     margins = code_margins(taught)
     edges = number_edges(taught, pattern)
     limits = line_limits(taught)
+    text_name_edges = text_edges(taught)
+    name_edges = text_name_edges
     stacking = stacked_columns(taught)
     scanned = [logical for logical in logicals if logical.ocr] if taught is not logicals else []
     if scanned:
         scan_margins, scan_edges, scan_limits = code_margins(scanned), number_edges(scanned, pattern), line_limits(scanned)
-        text_taught = (margins, edges, limits)
+        scan_name_edges = text_edges(scanned)
+        text_taught = (margins, edges, limits, text_name_edges)
     skipped: list[Logical] = []
     gaps = document_quirk('code_gap_wraps')
     labelled = document_quirk('labelled_amount_cells')
@@ -1898,7 +1939,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     funding_blocks: dict[str, bool] = {}
     for logical in logicals:
         if scanned:
-            margins, edges, limits = (scan_margins, scan_edges, scan_limits) if logical.ocr else text_taught
+            margins, edges, limits, name_edges = (scan_margins, scan_edges, scan_limits, scan_name_edges) \
+                if logical.ocr else text_taught
         ordered = groups(logical, pattern)
         if not any(g.subject for g in ordered) and not prints_phase(logical):
             skipped.append(logical)
@@ -1922,7 +1964,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                               and group.x1 - 1 <= band.x0 for w in band.words if is_amount(w.text)]
                 group_items = items(group, header, margins.get(group.axis), roles, limits.get(group.axis), logical.ocr,
                                     bool(layout and layout.get(group.axis, {}).get('amount_brackets')),
-                                    (layout or {}).get(group.axis), column_amounts=column)
+                                    (layout or {}).get(group.axis), column_amounts=column,
+                                    edge=name_edges.get(group.axis))
             elif group.mode == 'indent':
                 group_items = items(group, group.axis, joined_codes=not logical.ocr,
                                     settings={'quirks': {'repeated_subject_headings': True}}
@@ -2138,7 +2181,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if layout and group.axis in layout:
                     found[id(group)] = apply_layout(found[id(group)], layout[group.axis], column_amount_items,
                                                    subject_starts,
-                                                   run_state=note_run_states.setdefault(group.axis, {}))
+                                                   run_state=note_run_states.setdefault(group.axis, {}),
+                                                   edge=(scan_name_edges if scanned and logical.ocr else text_name_edges).get(group.axis))
                 note_breakdown(found[id(group)], subject_starts,
                                1 if (layout or {}).get(group.axis, {}).get('single_part_notes') else 2)
     tails: dict[str, Item] = {}

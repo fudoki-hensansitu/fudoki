@@ -236,6 +236,7 @@
     "name_tails_over_pages": "ingestion.generic.patterns.quirks.name_tails_over_pages",
     "wrapped_names_over_pages": "ingestion.generic.patterns.quirks.wrapped_names_over_pages",
     "wrapped_line_overlap": "ingestion.generic.patterns.quirks.wrapped_line_overlap",
+    "wrap_reaches_edge": "ingestion.generic.patterns.quirks.wrap_reaches_edge",
     "numbers_set_right": "ingestion.generic.patterns.quirks.numbers_set_right",
     "office_departments": "ingestion.generic.patterns.quirks.office_departments",
     "wrapped_departments": "ingestion.generic.patterns.quirks.wrapped_departments",
