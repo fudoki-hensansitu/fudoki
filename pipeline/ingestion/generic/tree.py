@@ -950,7 +950,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 previous.amounts.append((header, run))
             previous.lines.append(label)
             continue
-        if (previous is not None and code is None and money and is_amount_kind(label_text) and not total_row_here
+        if (previous is not None and code is None and money and is_amount_kind(label_text) and kind_of(label_text) is None
+                and not total_row_here
                 and not (kind_names is not None and kind_names.module.ends_name(previous))):
             for run in money:
                 previous.amounts.append((f'{header}／{label_text}', run))
