@@ -246,6 +246,31 @@ def delete() -> None:
     print('残り', len(after), sum(i['size'] for i in after.values()))
 
 
+def check() -> None:
+    """切り替えた後のコードで、新しい名前から全部読めるか。"""
+    import subprocess
+
+    from ingestion.fiscal import storage
+
+    paths = manifest.paths()
+    plan = tables.plan(None)
+    print('表: 宣言', len(paths), '置き直しが要る', plan['missing'], str(plan['shards'])[:500])
+    found = {path: name for path, name in tables.names(paths).items() if name}
+    print('表: 読めた', len(tables.restore_all(found, remote=True)), '/', len(set(found.values())))
+    sources = run.sheet_sources(run.origins()['sheets'])
+    readings.restore(sources)
+    wanted = [source for source in sources if not ('ocr' in source and source['ocr'] is None)]
+    print('評価の読み取り: 読めた', sum(run.reading_cache(source).is_file() for source in wanted), '/', len(wanted))
+    pins = {item['sha256']: item for path in paths for _, item in manifest.ocr_inputs(json.loads(path.read_text())) if 'sha256' in item}
+    pins |= {pin['sha256']: pin for source in wanted if (pin := source.get('ocr'))}
+    references = {source['sha256']: source['reference'] for source in sources[::50]}
+    with ThreadPoolExecutor(16) as pool:
+        print('OCR: 読めた', len(list(pool.map(lambda pin: storage.read_ocr(pin, remote=True), pins.values()))), '/', len(pins))
+        print('原本（評価の一部）: 読めた', len(list(pool.map(lambda r: storage.fetch(r, remote=True), references.values()))), '/', len(references))
+    print(subprocess.run(['bun', 'source_selection/archive.ts'], cwd=PIPELINE, check=True, capture_output=True, text=True).stdout[:3000])
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete}[sys.argv[1]]()
+    for name in sys.argv[1:]:
+        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check}[name]()
