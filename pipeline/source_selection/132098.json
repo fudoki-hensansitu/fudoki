@@ -206,28 +206,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2026/initial-3.pdf",
-            "sha256": "f9e99acf44bde0c045f1d5a8ded72b318ee7a8461e01de0efaed231ee74e750e",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_26/2026yosansyo.files/R8_yosansyo_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/initial-2.pdf",
-            "sha256": "ad69f98dd692de315210ae4d0c2a0088a3b91eae94d301825175be96b35bc616",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2026machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/initial-1.pdf",
-            "sha256": "3ad24458201f1c6d7990f80eb0fc4aee52ac03c9dac476d75fd441d8191e9087",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan_2026.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:45:19.687Z"
-      }
+      ]
     },
     {
       "target": {
@@ -392,28 +371,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/settlement-2.pdf",
-            "sha256": "bc81d4ddd0bdb97198d93761c2e40232674c9b1c4e4ffc90dd2e0ec0ab7517f5",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2024_kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/settlement-3.pdf",
-            "sha256": "f4ab2a37fe04c8dd1816cf7a9eac47ced147025ff6b5075b7b415cf25f364e10",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2024machidagesuikessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/settlement-1.pdf",
-            "sha256": "0a99db4dc5a5088d687748a1f17f3b2c7df8e5dbeadfa97bfe08cfed7373f45d",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/kesan2024.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:05:46.091Z"
-      }
+      ]
     },
     {
       "target": {
@@ -556,23 +514,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/settlement-2.pdf",
-            "sha256": "a8315debb114272c77e6d3c88a81490a712a75f3b995ba755c97438fcef8f0a0",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2025_kessansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/settlement-1.pdf",
-            "sha256": "07f60402c04f17c9ca58b5c24f86f34d248da0fc3260631ae5177bfaa1c7c6f2",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/kesan2025.pdf"
-          }
-        ],
-        "archived_at": "2026-10-13T01:24:07.266Z"
-      }
+      ]
     },
     {
       "target": {
@@ -733,38 +675,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/initial-3.pdf",
-            "sha256": "dd31ba063559e1afeb1225a2a08efc285e544b05986e4d28f80ec490552ad841",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_23/2023yosangaiyou.files/R5_4-1shisyutukamoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/initial-4.pdf",
-            "sha256": "e4800833c198822ac3b489ff4988611944e62522572523f67936a0ac2b7468c2",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_23/2023yosangaiyou.files/R5_4-2shisyutukamoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/initial-1.pdf",
-            "sha256": "5dff4f0c4da14e666e0b5f5ba0d97a9bc2445329dc699bb8c6e4ba5ff3e55383",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2023machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/initial-2.pdf",
-            "sha256": "78283fbf6b31084e15721a283bb25e08229dec4c57e7524f761adf3f68241fc7",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2023.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/initial-5.pdf",
-            "sha256": "ed9f30a09aec99381733e359c2a898395d559f69ee76e9a1119571ea696c07c3",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_23/2023yosangaiyou.files/R5_2-3yosannogaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T14:35:26.137Z"
-      }
+      ]
     },
     {
       "target": {
@@ -903,33 +814,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/initial-2.pdf",
-            "sha256": "0ad072500477d4cf00120827299f6d7662a12dc76aec0c23cc5362330d7c58ee",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_24/2024yosangaiyou.files/R6_3-2yosannogaiyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/initial-3.pdf",
-            "sha256": "62936f02260175b5d38de078e4398a449406bd3f453cf27a7fd9fbde8e7ddbc8",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2024machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/initial-1.pdf",
-            "sha256": "0a1ab2ff720bf6c3b2b05ada0ff81dd7fd44982fc2e2cc8493d2bbf703845d0c",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2024.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/initial-4.pdf",
-            "sha256": "b7493f1236a42feee3ea180d9af5411bcdcbbd28b7de48bf593bed2207d5ecb4",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_24/2024yosangaiyou.files/R6_2-5yosannogaiyou.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T14:35:32.027Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1068,33 +953,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/initial-2.pdf",
-            "sha256": "72105d7a248da97af9cdc4d266b11678a5e7814ae2199283840d6392858e91f3",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_25/2025yosangaiyou.files/R7-bubetuyosangaiyou-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/initial-1.pdf",
-            "sha256": "62a1b7e74d99119dcb5c3ff6fef4d5ae81e37a3ba07a66aa70107f900ade9b29",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2025machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/initial-3.pdf",
-            "sha256": "ec402ebeaa74d18013a95ca763c9d2b11fd775b41992b612c9359986794ce7dc",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2025.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/initial-4.pdf",
-            "sha256": "14778b4bc0b432492d6a8e2a4223ce8e8b15bc120e98bec81c76b107a3e2f202",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/tousyo_25/2025yosangaiyou.files/R7-yosannogaiyou-5.pdf"
-          }
-        ],
-        "archived_at": "2026-11-23T14:35:38.078Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1259,28 +1118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/settlement-2.pdf",
-            "sha256": "87cc00ed88eda922a15cc4e350e5581a218e7722dac1b157efae663aec97b785",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2023_kessansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/settlement-1.pdf",
-            "sha256": "08a4e58f494a84c999d6cb7c38107d21797ebae0c5779034bf5b0fa90858020f",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/2023machidagesuikessann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/settlement-3.pdf",
-            "sha256": "d523b3e39c4911640dd13f71cc0f267c71a179b90ca0b214181caa3740fbc110",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/kesan2023.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:30:46.962Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1352,28 +1190,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-1-2.pdf",
-            "sha256": "a39f3db02519d6d0733aac8bbd0113ad5fc0c3af3ff45629dec28cc84f1ac09a",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202301machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-1-3.pdf",
-            "sha256": "b4876c8cab62c4b1d57efd86f6f22f5753e1493f3134466413e6c2e702d819cb",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202309machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-1-1.pdf",
-            "sha256": "66230929d2b3b5a046103b7d7753a1efc7b751b3a63b6983828fd3ae21ad961b",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2023_001.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:14:48.182Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1423,23 +1240,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-2-1.pdf",
-            "sha256": "378aae7934b86ca8aae6a677207c300cab98a743098c3cbffad3df0035369392",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202306.files/gaiyou0506-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-2-2.pdf",
-            "sha256": "4b9697a13bf9decfe570abd852f880654c3547ac3dec20772f9f71f4ac522d8e",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202303machidagesuiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:14:55.583Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1471,18 +1272,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-3.pdf",
-            "sha256": "03c01e7e44f6a6833271980edcebbb88d33028156b6509b92da250490a2ee966",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202306.files/gaiyou0506-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:14:58.886Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1514,18 +1304,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-4.pdf",
-            "sha256": "3d49ce663ea3f024f896efc639b11525f309492c21c514d80ee470c3dfa11425",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202309.files/gaiyou0509.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:03.589Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1597,18 +1376,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-5.pdf",
-            "sha256": "b5dc123761570e264107d325d13e2059e302bc5c987d42c7adb2443b94818953",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202309.files/gaiyou0509_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:07.658Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1651,18 +1419,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-7.pdf",
-            "sha256": "990bd8a54742bb1d93707a933b0bfa454baeae0944714234253cbc162f9a867d",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202311.files/gaiyou1110.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:11.715Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1724,18 +1481,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-8.pdf",
-            "sha256": "680cb35c8905c10b441588dff9ff90f7b0a4b251657f1868ee250f81535ac27c",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202312.files/gaiyou1222-1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:15.657Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1818,18 +1564,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/supplementary-10.pdf",
-            "sha256": "3cf8c36cb92d188e9bc96057c5a7a59603e4167f5fea1543cc0d8e0cc211d6e0",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_23/hosei202303.files/jigyoubetsuichiran0503_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:19.442Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1901,28 +1636,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-1-3.pdf",
-            "sha256": "f9dbe5126bebb936e22cd91ce012d288beb2b7adffd728d7db991205e0eea9b5",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_24/hosei202406.files/gaiyou0606_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-1-1.pdf",
-            "sha256": "8416ac45995f07794ebc7c95b78c10c0e82ae7121ddd60616517141e4ea6570e",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202409machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-1-2.pdf",
-            "sha256": "eee9ce0b908955c62e3280e1fc73dbeb09ab71319742bd2215b88ee0642f3845",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2024_001.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:27.462Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1994,28 +1708,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-2-1.pdf",
-            "sha256": "3c3fc4353cf46753183e42f3aa47ba1a03a2810bd5ea025491ea884a9cbc023a",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_24/hosei202409.files/gaiyou0609_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-2-2.pdf",
-            "sha256": "5551961b06af29228e7a18909f0e7268b50f171c607129b13181d5564f9988f3",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202403machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-2-3.pdf",
-            "sha256": "d4eb493c760cb5495c6672786180d683b0ffd011d9866083ea4ba2331fdc4d3f",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2024_002.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:34.626Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2087,18 +1780,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-3.pdf",
-            "sha256": "c854b71d6bef4e06deca90f15f9e1f70928508689bb4faee38c3b945c5214197",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_24/hosei202409.files/gaiyou0609_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:38.103Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2160,18 +1842,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/supplementary-4.pdf",
-            "sha256": "cf236bcf9d5926df51d9c83a2629f9deba6f7e0311dcfdfbcec3786b185af60b",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_24/202412hosei.files/gaiyou0612.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:41.703Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2249,28 +1920,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-1-1.pdf",
-            "sha256": "a104e922f800f9a543085e27179e8efacdcef457d7dc6620ed532b6730c6aa85",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/hosei202506.files/gaiyou0706_1.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-1-3.pdf",
-            "sha256": "cb8833b97a890d00cadb85e929dd9075800d73e7fe4ae42eb45a4bee04ebd599",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202509machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-1-2.pdf",
-            "sha256": "a295b42741bf473e7c79eafc4fe7b937b2ce4cfbd527e6d6a8fb77cdd3ed1b19",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202505machidagesuiyosan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:49.088Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2360,33 +2010,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-2-2.pdf",
-            "sha256": "54f8505afc3f8e6d6cfb2d3eaf4a1e5141d2c1ad10516a5ba462ec5ab65bc796",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/hosei202509.files/gaiyou0709_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-2-4.pdf",
-            "sha256": "d3257eaf51ffa5d43f0c30ce5b078c81539aa09bd99a12364dff05807687c7ba",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202603machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-2-1.pdf",
-            "sha256": "52f89ac63a62e090865063b27915e616d316c4fd2bdaa6f3e5a828585153de1a",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202511machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-2-3.pdf",
-            "sha256": "d1cc2cbb96344402f50345c37c06c049695e1a4f28a656facfc29b49383b8d51",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan2025_002.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:59.488Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2438,18 +2062,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-3.pdf",
-            "sha256": "91c6b01170726a56d937cc48d4170375ee883d1310c13609c24e20e9fbf8939d",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/hosei202509.files/gaiyou0709_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:04.104Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2523,23 +2136,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-4-2.pdf",
-            "sha256": "de7f18e0b0b9778f1e6bf9e8fa4e131052604c1db1fbc9efc4669be605547ee4",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/202512hosei.files/gaiyou0712.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-4-1.pdf",
-            "sha256": "c60c33cddab5be9ce06f2e6b61054d4e58fd2ef01f6c0fcdcbde4408fb5abc3a",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan_2026-004.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:10.901Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2582,18 +2179,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-6.pdf",
-            "sha256": "929057c6b68a758b6f281c48f213e8a537929e8b8ee3f9d26facd31e2135c093",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/202501hosei.files/gaiyou0701.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:14.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2665,18 +2251,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/supplementary-7.pdf",
-            "sha256": "0c74edfb80f85d28bbc5be5bfc2c571bbe5cd52ebcf9a94ef4e9a16812a35b61",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_25/hosei202503.files/hosei0703_02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:20.881Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2786,33 +2361,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-1-4.pdf",
-            "sha256": "d77d207d25c11828103983cf2c53bc378211d981bb7538cb428ff15468bc17e2",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202606.files/yosansyo0806_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-1-1.pdf",
-            "sha256": "1113f99f9f187759a52d5c7df299e40bef3b8daeecb5b7d5545a44fce838c182",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202606.files/gaiyou0806_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-1-2.pdf",
-            "sha256": "9280f23a40f80430507267bae96ed75e776541a542ab73c21e768b639e00a872",
-            "final_url": "https://www.city.machida.tokyo.jp/kurashi/suido/grsui/gesuidoujigyou/yosankessan.files/202606machidagesuiyosan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-1-3.pdf",
-            "sha256": "b3437760c414f053895e1efb2a635805284a68ab9d60ad938c29845e00ff4235",
-            "final_url": "https://machida-city-hospital-tokyo.jp/media/yosan_2026-001.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:31.413Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2862,23 +2411,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-2-1.pdf",
-            "sha256": "2e9240103c3c065aab28e5c437ff84962c37eca5d0a84dcfeecd1909da7c743b",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202609.files/yosansyo0809_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-2-2.pdf",
-            "sha256": "7c2b2a49da6fdf1aa717f59db6bcc18702b6a5ff0c5cd476d8cf5b509a888ba1",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202609.files/gaiyou0809_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:37.460Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2988,23 +2521,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-3-2.pdf",
-            "sha256": "8574f8f7c3d97fc5fde5d89c455b95b43b629a0b0096c498428aa2614680a499",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202609.files/yosansyo0809_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2026/supplementary-3-1.pdf",
-            "sha256": "687f773a51249e7e6d4425ac429ad6f8736febe039c57dfba6df1ded9506b5e4",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/siyosan/hosei_26/hosei202609.files/gaiyou0809_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:44.994Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [
@@ -3189,113 +2706,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-17.pdf",
-            "sha256": "dce7adc942f051e36892f1d57dff6b1cd75d5120894c581a98e1f3cf06d0ae14",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/05_2025_kodomo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-14.pdf",
-            "sha256": "c4656c6a02c5d4fbb8a38314f1919f8695623aabe42574cd2e522c8db7b368cb",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/06-1_2025_gakkou_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-9.pdf",
-            "sha256": "a50771d7e2632c81518e195606882f7b990831b2ecd85beec3c0ff3d410e43c1",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/06-2_2025_gakkou_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-18.pdf",
-            "sha256": "e132111b34993d226ba3203b3fe9f13292d8a9c111940a18f67c65423e491b25",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/07_2025_syougaigakusyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-5.pdf",
-            "sha256": "5f615f60803b2dbbf3aeed7411b176980539370fc7f6a7e9a002936479d55202",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/08_2025_chiikihukushi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-2.pdf",
-            "sha256": "16f8f3c67849598f5fbff021d59940ecfac07f1e95016aef866e7daf76480f33",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/09_2025_ikiikiseikatsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-7.pdf",
-            "sha256": "723f23748b4cbd9a2246732a685df30e6d744db2e5229c4a59a44b8c9e23c75f",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/10_2025_hokenjo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-19.pdf",
-            "sha256": "ed4cbdb6d10ecd2a8105251530721ad628c638b4bad4979756d89422639cacba",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/11_2025_bunsupo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-3.pdf",
-            "sha256": "181b60819be72f5b6b84953cf4bd6aa5310afd6b8f8eb174193f86867274c121",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_zenhan.files/12_2025_keizainougyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-8.pdf",
-            "sha256": "a1e8b6ba568f9b2d582d6f674cc472670c839d3d9e3e466566b1151c152dda3c",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/13_2025_shiminbu_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-20.pdf",
-            "sha256": "f5a3eff7e317ac7af015b0a82483751b63b65081f7ba11b6ce516c33e1ccf42d",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/14_2025_shiminbu_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-1.pdf",
-            "sha256": "05f7ad168fa839cc15d9541e4d0c1e9cf9cd47966c0f383680fb4fddd4e283d7",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/15_2025_bousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-13.pdf",
-            "sha256": "c434d0b72c14910a729464701d9a7b84121fd1a831a2b3cab03e56b2b4636bc8",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/16_2025_kankyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-10.pdf",
-            "sha256": "b81b223ff66ac66e750d20e634c8be3266e300ca939393cf45b219163ea5a84d",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/17_2025_douro.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-11.pdf",
-            "sha256": "bddeada523f3c9affaa11458ce0534975ad79ed3e50478e4d26ebd4792f0f094",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/18_2025_toshi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-6.pdf",
-            "sha256": "62b6f0a36da57526f9d03475be9faecb688ad854fcb08a18d5af8b85be27718b",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/19_2025_gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-12.pdf",
-            "sha256": "c1bad5e22b96c4d1ee3f7951eadd1f953be4513994c27bb37500d65e147637ee",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/20_2025_seisakukeiei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-16.pdf",
-            "sha256": "d6ba9b8b5e09c209b94ef3d4d6b3f6a12ecf2273ea42f86fd8a7ef93d8ce8b88",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/21_2025_soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-15.pdf",
-            "sha256": "c83e3eee637768ecf347bfdeac279cb91e26817000d4fca6536d9bbffa0f9bf3",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/22_2025_zaimu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2025/evaluation-settlement-4.pdf",
-            "sha256": "32a5cc9363ef8960e0c8e267db256debcbd621a1a8f7655b060978cd97e7b8c9",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2025_gyouseihyouka_kouhan.files/23_2025_kaikeisenkan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:05:35.200Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3448,113 +2859,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-3.pdf",
-            "sha256": "0cff5959d913fea7a3bb5555c126284f5c3bd31d8f20bacafbf09e7501c76eec",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/05_2024kodomo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-16.pdf",
-            "sha256": "bf07cc9d9f901cf0a8191e7393cbd3a6b91dc08b05b99082716088681ac4c1ae",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/gakkoukyouiku_zenhan2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-7.pdf",
-            "sha256": "3d88eafc3e874e27215706420d4a677772d678e7c2fe40a2d66c3681aa22ef27",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/gakkoukyouiku_kouhan2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-4.pdf",
-            "sha256": "1879d159ef78d8716e674ca553f3ead63ee7f454b7c9b1f7b71e67964fb797d1",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/08_2024syougaigakusyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-14.pdf",
-            "sha256": "bec33e102514a53f909c413cba1ff0a83ac2096a1ee5e9af6e61023e4999f394",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/09_2024chiikifukushi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-9.pdf",
-            "sha256": "4a78b9e1cc242420227be07e0a83a29f8c1a29ea94b65eeda7387550185d2d26",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/10_2024ikiikiseikatu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-10.pdf",
-            "sha256": "5affad66274a5907b742b47bb5a9f95b68eba16802497add8ff56c6da25d55cc",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/11_2024hokenzyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-15.pdf",
-            "sha256": "beeacda78f16775da88f61b51fd486c118e7faa8cff1f106777eebc7ef1b0b47",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/12_bunkasupotu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-13.pdf",
-            "sha256": "931a38644c6daab8cbd4604eed0b8abfda17aae40c627a6b9fc4a4a7dcd3e155",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_zenhan.files/13_2024keizzainougyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-1.pdf",
-            "sha256": "075793f8fb771ee7c2527ded7c20794f8af136c6290510db6692cc527b7a48e6",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/14_shiminbu_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-11.pdf",
-            "sha256": "643dd0a872558689469f32ed6d0f07c6842384f716f1aef517a3272073a0f1a1",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/15_2024shiminbu_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-5.pdf",
-            "sha256": "1a78d1bcaa7ecf670965ac4af1d90ac87e9cfddf2a3a60faad75322bbec8578b",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/16_2024bousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-19.pdf",
-            "sha256": "cf6519b4af685b2f6f3c2dc9cef59400f1aa68452d741284b282500e29e9345f",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/17_2024kankyoushigen.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-6.pdf",
-            "sha256": "35a43565731c5b2cffa1036da874820a7a8a92319100aa25ad538fbc202b37d1",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/18_2024douro.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-2.pdf",
-            "sha256": "09f6455af9a664e28b2531d288c06868096c006d7697decea70fdc25293fb240",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/19_2024toshidukuri.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-12.pdf",
-            "sha256": "8dc6b35ba9003a2b9643350e2841cdcc511a3fa0ad384b814111f3956c952ef6",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/20_2024gesuidou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-17.pdf",
-            "sha256": "cd7b9f405ad9f00b92bdb86f3badc84c4fcbb31d5d5ab4bbf6ebf743f10ee3be",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/21_2024seisakukeiei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-18.pdf",
-            "sha256": "cec40a0e1e2ba859c3eb004ed6f4c1b76eb65aa34d8176ee10c407cec11f5f48",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/22_2024soumubu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-20.pdf",
-            "sha256": "e08f697430889cece03a7f7b9d301f6ad5d1f9de32f2f47d4b2c481cfb4e435d",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/2024zaimubu2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2024/evaluation-settlement-8.pdf",
-            "sha256": "41999ac7e9ecca192523ca2a84164c032db28372d45128621daad16ed3a7df12",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2024_gyouseihyouka_kouhan.files/24_2024kaikeisenkan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:17:40.228Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3714,118 +3019,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-14.pdf",
-            "sha256": "863c6a015c4ec37e1d1020193d6362bc3adb6fb9e1051d615f0da136872eb570",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/04_2023kodomo_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-9.pdf",
-            "sha256": "620e108742e6df2281fdc2d8e7a0f554aac48eb78b41b8ed8fa051825154bde9",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/04_2023kodomo_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-16.pdf",
-            "sha256": "90aed7acb8c9cafbaf0892ceabf8389ecb30a39e3c34b8d1a977fb555ec12f22",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/05_2023gakkou_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-8.pdf",
-            "sha256": "5ec7a388cc5e25b6dfc92494ed068822b8b3a2a479ca27e19d72020b5a34b9f3",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/05_2023gakkou_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-4.pdf",
-            "sha256": "3b7354c5abdade7675ce6bf458db31c0c7e0a9a92c28576bd3b739fb5c00751e",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/06_2023syougaigakusyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-1.pdf",
-            "sha256": "11356fae0bec848c69eb3d417b4d5fc87ae801b3c44d177afae0842a71b2eb78",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/07_2023tiiki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-18.pdf",
-            "sha256": "a03c20e7560790d98c5134b26bcaa5933756d00edc58e7386bce208200068e1e",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/08_2023ikiiki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-21.pdf",
-            "sha256": "f17f79abb0f5121affaff11415076376055a0ba18776522f31ed40b132f53553",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/09_2023hokenjo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-19.pdf",
-            "sha256": "d4230f29e5eb1e30230bddea6ce00b972ede2eecaf8ef88918e16ac40807e721",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/10_2023bunsupo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-17.pdf",
-            "sha256": "9fa8de1c1f266b13e1f8496f807a64be6f5c2b91c17d81b17804493e4fd52229",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_zenhan.files/11_2023keizai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-12.pdf",
-            "sha256": "712b91e4423f640071e481bd5c5960cfe3e8ae39f8f72405de9af50a84af39b8",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/12_2023siminbu_zenhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-6.pdf",
-            "sha256": "592b06ac932cc42bc64863f72287391986222d8e215b474d5633895b70f06d40",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/12_2023siminbu_kouhan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-15.pdf",
-            "sha256": "8daf068fe18ca2d660e11e8ab97011f4e91214e6b79ac55ffb21e6c11b7a4e16",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/13_2023bousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-10.pdf",
-            "sha256": "6f97247e0bf01cdd1fc58b7d1bd8c2809ee0e6739ceff4092e6ba6445b629076",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/14_2023kankyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-5.pdf",
-            "sha256": "4c01cc218a474f2e15c01fa4e45231305ca8788856871d4c68af2ef8f4f2673e",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/15_2023douro.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-2.pdf",
-            "sha256": "1c6e75be2a05656105ffb498b1e35094cca45d56d26d6ab8d28394ba210f0dd5",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/16_2023toshi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-20.pdf",
-            "sha256": "eefb8c1b7e44b8d5e8d3772798f4f8b466aaccde542d70ec523ec4e196d97258",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/17_2023gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-7.pdf",
-            "sha256": "5ce5ba277575531b89ec8a854dc0a359f01e03873df4facac03376da2ee6f242",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/18_2023seisaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-11.pdf",
-            "sha256": "70767f9247ff33f97dac828c248845b0e1cc9a3729f795e2120e2a40d765b43b",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/19_2023soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-13.pdf",
-            "sha256": "7d67a030270d4fa736a32ce2c8ed654c83ed0f7511c35c120e4eb0aa7779aded",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/20_2023zaimu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132098/2023/evaluation-settlement-3.pdf",
-            "sha256": "1e9076b6374bbd7556d0b8862ae6f023bf2bd850e7d205f912e71ba5f0db4ed0",
-            "final_url": "https://www.city.machida.tokyo.jp/shisei/gyouzaisei/shin_ko-kaikei/kessan/2023_gyouseihyouka_kouhan.files/21_2023gyousei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:52:39.806Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

@@ -147,18 +147,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133817/2024/settlement.pdf",
-            "sha256": "062949a829c54573e01d3fa392bca055e7a557dae7ba40693cab9db3188287b8",
-            "final_url": "https://www.vill.miyake.tokyo.jp/gyousei/zaisei/files/zaiseinoaramasiR7.12.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:13:32.269Z"
-      }
+      ]
     },
     {
       "target": {
@@ -256,18 +245,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133817/2023/settlement.pdf",
-            "sha256": "45362946b4a1284647438757438b9c98e936f647bc1d6b1e440cc8622a8100f3",
-            "final_url": "https://www.vill.miyake.tokyo.jp/gyousei/zaisei/files/R6.12_armashi.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:17:28.435Z"
-      }
+      ]
     },
     {
       "target": {

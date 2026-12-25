@@ -164,18 +164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133647/2022/initial.pdf",
-            "sha256": "a7dcbcfce8d2ae3a50b58d7df5f74258b554a9f383bd813da6727d1d73f1e37c",
-            "final_url": "https://www.vill.kouzushima.tokyo.jp/images/2023/03/20220401-yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:27:36.570Z"
-      }
+      ]
     },
     {
       "target": {

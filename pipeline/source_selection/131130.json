@@ -118,18 +118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2026/initial.pdf",
-            "sha256": "352d9ee92f149e49f98c221c7c8e09ca6028c2dfc8e1570141987a71c95bb27c",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/c85b01cbe55648f3b5ca9e2a24f1acdc/yosan08_yosansho08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:49:44.285Z"
-      }
+      ]
     },
     {
       "target": {
@@ -230,18 +219,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/settlement.pdf",
-            "sha256": "b90aa8553e8299db0ad7f12511b47810435d1136c5368528664d5846c2bebe00",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/f872999810b9409f959ca0f30577b2a0/kessan06_kessansho06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:49:56.761Z"
-      }
+      ]
     },
     {
       "target": {
@@ -283,18 +261,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2026/supplementary-1.pdf",
-            "sha256": "c73041ef6ebb5e10fe2ed918b21f2991cd8be963110bd6742fc20b1f6eb945e7",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/ae5415d702d943f381973573c888b268/hoseiyosan08_hoseiyosansho01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:35:02.684Z"
-      }
+      ]
     },
     {
       "target": {
@@ -326,18 +293,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2026/supplementary-2.pdf",
-            "sha256": "796b64512e13a863f7db590841ba67c20975c7fdb109e2db4f5350a14cbc4e8b",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/136b5154442446eea12a08ee392e3070/hoseiyosan08_hoseiyosansho02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:35:07.385Z"
-      }
+      ]
     },
     {
       "target": {
@@ -454,18 +410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/initial.pdf",
-            "sha256": "3e2efbe4d6e69588962a6f12ccfc2237b7a016913fdfb0415df3f600c54e5902",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/adb12cdac1e243b08bf17586deb3b4e6/yosan07_yosansho07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:13:01.150Z"
-      }
+      ]
     },
     {
       "target": {
@@ -582,18 +527,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/initial.pdf",
-            "sha256": "7695fb66a9374a9e5cb64b3c0b9f63725206fda9d83a5d1be169de05e93ce8b6",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/015bac93f649407c8b1b77e74679a5d0/yosan06_yosansho06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:13:04.941Z"
-      }
+      ]
     },
     {
       "target": {
@@ -710,18 +644,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/initial.pdf",
-            "sha256": "a8ae22986c9e5d85568dad9143b58fe2628b5d14ceb69b840c19b2b3fbfb6995",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/e0b774174e384a5da3a056344280fea2/yosan05_yosansho05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:13:09.531Z"
-      }
+      ]
     },
     {
       "target": {
@@ -822,18 +745,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/settlement.pdf",
-            "sha256": "23ea40851def66052f9f40e6a6d19bf86848595124ef9734c1be2ffea66801e8",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/72d2c88064e7400fa214b1f8a15719e6/kessan05_kessansho05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:13:12.980Z"
-      }
+      ]
     },
     {
       "target": {
@@ -865,18 +777,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-1.pdf",
-            "sha256": "1ed0db6cd0056203d304d261f416ebb94acf634c353ad38d786556c5fcec335c",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/35ab91e7ea534ba9aa1c56fc7ad5161f/yosan05_hoseiyosansyo01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:01.874Z"
-      }
+      ]
     },
     {
       "target": {
@@ -908,18 +809,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-2.pdf",
-            "sha256": "f76a2d73f56f5e15d150947707dc120d6beee8ffec53a460f37d33045f4bd029",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/88e3f3caf01745bea0df42713dd3bcb1/yosan05_hoseiyosansyo02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:05.354Z"
-      }
+      ]
     },
     {
       "target": {
@@ -951,18 +841,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-3.pdf",
-            "sha256": "056d0e6296b45bb7c810bea44b5cc1282a37a4f2bfc2bd77bf0f96a46e529d1a",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/5716af24df3c44c789051e1e7f1c84f6/yosan05_hoseiyosansyo03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:08.449Z"
-      }
+      ]
     },
     {
       "target": {
@@ -994,18 +873,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-4.pdf",
-            "sha256": "500794f07a54d7242a5dcda737e82d9e591be46b59a25d9edcf92758ccae0eaf",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/da07201c1e6846ffa7b28e0c02eb1295/yosan05_hoseiyosansyo04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:11.350Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1037,18 +905,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-5.pdf",
-            "sha256": "0eda50143e96ebb849f34946e39e31539aee8f6fa38c48564bb82baff714660c",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/463a30dc6c2e449b92b51d760d39e108/yosan05_hoseiyosansyo05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:14.258Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1080,18 +937,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-6.pdf",
-            "sha256": "a7998c35a9c394ce89eed3182e52f4e7df80468f9051992f269f887fae302c38",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/8b6930286bf74771bf11bf025e8410ac/yosan05_hoseiyosansyo06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:17.458Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1123,18 +969,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-7.pdf",
-            "sha256": "258a6f7ac69b434eae7d94ec15f0523d56bf12e4da6bf774e7d425e20bd16473",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/594fbcf9b90042238c4ac7a393ab976e/yosan05_hoseiyosansyo07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:21.743Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1166,18 +1001,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-8.pdf",
-            "sha256": "ad7313e5a1eaca2c7f4d91126e3a40d4109fdd797f6b5209a394ef38434f40f8",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/27b96075374a4b38ad0d05ab67565e1b/yosan05_hoseiyosansyo08.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:24.657Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1209,18 +1033,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/supplementary-9.pdf",
-            "sha256": "75dc268b9f824c907e7b1c35f6025f12bccaaf2bfa54bfdbd4ba53b046cb20f4",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/a1d557b97cc0478fbe651b8206c30f48/yosan05_hoseiyosansyo09.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:27.565Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1252,18 +1065,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-1.pdf",
-            "sha256": "b8965cb4279fc3a2e95bb34585d7c1a00ae2439085775e3c925938a94ddf2159",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/0d496407d4114d739c3c43cc3f7ba209/hoseiyosan06_hoseiyosansyo01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:30.404Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1295,18 +1097,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-2.pdf",
-            "sha256": "ff28b8d098c1b0c76991a3402852f25b9dd616446362d0892aa73563ef1f4e5d",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/97b90cbb213a4af0bf45e8b5d1056419/hoseiyosan06_hoseiyosansyo02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:33.490Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1338,18 +1129,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-3.pdf",
-            "sha256": "98fd3c25a89e82d90d664d638679182512deea80715359d45081ef1dce015798",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/4d1dfb0ce0e54404976d3f76349a6196/hoseiyosan06_hoseiyosansyo03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:36.649Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1381,18 +1161,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-4.pdf",
-            "sha256": "b9ca3e109de13827eac9e422301409e817b1151f397d04dafcb5b8ddc9e91405",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/a16460581ccb493399a09684d8adc139/hoseiyosan06_hoseiyosansyo04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:39.788Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1424,18 +1193,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-5.pdf",
-            "sha256": "680c90aed03803390ceb3d8bd2d5031f536f5d7719229507ed16491f6dfa7c80",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/ff1cbc23a05348b0a1743b51d2b2f88d/hoseiyosan06_hoseiyosansyo05%20.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:43.520Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1467,18 +1225,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/supplementary-6.pdf",
-            "sha256": "32453e6483875604d8c801e62e7c59c8d23c14975d95ae569fb7cef7fa276834",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/83f41424c33c4757a1b65a05249c6a83/hoseiyosan06_hoseiyosansyo06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:47.247Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1521,18 +1268,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-1.pdf",
-            "sha256": "d650e62ab0d9fb5423185e5364876dfc843bab3cbf2886e40cca521fbe82d50b",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/27c70db0c38248a8ad604a2170b5e1a5/hoseiyosan07_hoseiyosansho01.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:50.342Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1564,18 +1300,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-2.pdf",
-            "sha256": "51fe4a17c1ea38f3837380e6035ec32048aceb789d1256b1bdc95e09e11f9a39",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/e0697fa6f45848039f7c4940c82ec2b6/hoseiyosan07_hoseiyosansho02.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:53.331Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1607,18 +1332,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-3.pdf",
-            "sha256": "5ca140bb670d64f6f5e1af80d1b844daf957d8badb7040bf575314923fdc81fd",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/3edc5ce240e544aba2c5dad9c90f55ca/hoseiyosan07_hoseiyosansho03.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:56.040Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1660,18 +1374,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-4.pdf",
-            "sha256": "02d9f7f2fc9b55de69e61eedf4cb6be3e401561bbc3522f21cc201a3888d5249",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/7aad581e0bd744a088f797bff36f421a/hoseiyosan07_hoseiyosansho04.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:46:58.842Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1703,18 +1406,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-5.pdf",
-            "sha256": "f508c7f69a4943cae2fb3a9a925be442aa75d3b26f63e02419db8ee68913e3e8",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/7ac7b66e821e4f49a5a1820b426586f2/hoseiyosan07_hoseiyosansho05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:47:01.619Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1746,18 +1438,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-6.pdf",
-            "sha256": "8b44020c17d3ab7fb1c93914c1fe0e6a6fee37562133038f2346b3bf707a62c8",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/37386b6962e94b9b871ac47670b87a67/hoseiyosan07_hoseiyosansho06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:47:04.923Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1799,18 +1480,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/supplementary-7.pdf",
-            "sha256": "297a99bdf649893e47006249482ef98afb61a1d80a5f7b5dec558a2fd0282ed7",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/2cb70019713f4c00988eb06d4e34bf76/hoseiyosan07_hoseiyosansho07.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:47:07.547Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -1833,18 +1503,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2025/evaluation-settlement.pdf",
-            "sha256": "7ce0c3c8bae1b11956811723362200da246c452bcd88be191b184d04d601c971",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/5da8dac0f2204f3fb15ec947cf9cf624/syuyounasesaku07.pdf"
-          }
-        ],
-        "archived_at": "2026-11-10T06:59:01.145Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1864,18 +1523,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2024/evaluation-settlement.pdf",
-            "sha256": "f7bb8a2966ec3506ce5b815eafe38cd8150b743d65dd1093b9ab8afb34a1811c",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/3488b777f4464ca1bcbfc0aed6ea9f20/syuyounasesaku06.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:34.450Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1895,18 +1543,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131130/2023/evaluation-settlement.pdf",
-            "sha256": "6d8e3ab9b886681c20a066edb6ca39d9c06a616dc35f6bbbb73df22f75becc30",
-            "final_url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/eb718b4a2c654ed59f5c07e4570dbc55/syuyounasesaku05.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:34.755Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

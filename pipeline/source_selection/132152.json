@@ -148,38 +148,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2026/initial-2.pdf",
-            "sha256": "3207bf4e796921e9c2e13fa8ce232559aeaca0148823f56356f8b5acbaefb981",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R8_tousyo_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2026/initial-4.pdf",
-            "sha256": "c5d8d1b04559c5fe55057c7263ead3d8bcd354cd2d87a5818939568fb5e456d9",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R8_tousyo_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2026/initial-3.pdf",
-            "sha256": "754c8a1e88ac7c5b32534f1e3926658d9b16e040b556ad1e43ce65053d7d8ae4",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R8_tousyo_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2026/initial-1.pdf",
-            "sha256": "2358603ba0aabcec31a49814632b37a798b0c3617ef0952e6641218cd15df644",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R8_tousyo_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2026/initial-5.pdf",
-            "sha256": "f0c66dce44bde42fb3f0d6665853ed752c63b9aceab2cf6a960fb2b84202af23",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R8_tousyo_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:55:23.023Z"
-      }
+      ]
     },
     {
       "target": {
@@ -294,18 +263,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/settlement.pdf",
-            "sha256": "c3082e107a8186cbca8050cab0e14820b240db01812ed61c6ea87200f93c9e9f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/r7_3_r6kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:07:30.282Z"
-      }
+      ]
     },
     {
       "target": {
@@ -355,23 +313,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2026/supplementary-1-2.pdf",
-            "sha256": "f005b02d408d4fa8526e24f0027e8f903cbcb9dac8bf1e3a4e2e98ec171bb0ca",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_1_gian31.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2026/supplementary-1-1.pdf",
-            "sha256": "2c7a5f6e26187c6b1dea9b33609d2a5a42c10cf2bf00fd0709dc7bec198f2f15",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_3_gian64.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:15:59.667Z"
-      }
+      ]
     },
     {
       "target": {
@@ -403,18 +345,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2026/supplementary-2.pdf",
-            "sha256": "99cdc6130d9d20deab123095b6b1ad908c8d54f076d524d281d524d646f06c4c",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_2_gian44.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:16:03.138Z"
-      }
+      ]
     },
     {
       "target": {
@@ -446,18 +377,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2026/supplementary-3.pdf",
-            "sha256": "e2ea6ad1ca2894bb41f40651467778f8cfef4dbdd8603c48c2ec9a7bce8980e8",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_2_gian45.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:16:07.056Z"
-      }
+      ]
     },
     {
       "target": {
@@ -489,18 +409,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2026/supplementary-4.pdf",
-            "sha256": "acd7b221133b7d1b923fcdb04f8af30f1650ee655410dc64c36e1ab7cb9e1b89",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_3_gian63.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:16:11.413Z"
-      }
+      ]
     },
     {
       "target": {
@@ -617,38 +526,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/initial-2.pdf",
-            "sha256": "603dc25e9098b941c163b3e6fb2d5f1843a41dc8a85eadec26e0b020e8e8ab51",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_tousyo_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/initial-4.pdf",
-            "sha256": "e859c5d5ae470c99c4c29888dba608186d4bee769df6c4dae1d30e30d0beed80",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_tousyo_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/initial-1.pdf",
-            "sha256": "1af470d2a387c38ffa0a1e8cd531db45afccf24d4ca1803722c22eef315fd360",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5tousyokaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/initial-3.pdf",
-            "sha256": "84962d54f39d1f300b8615be89e6701afbd78c8a40b3f2eb2892671a3640f550",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_tousyo_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/initial-5.pdf",
-            "sha256": "eb1cb84aefb87e5bca980c50c57f0736eedb8709398aad7db8b41704cdbd3f47",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_tousyo_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:58:45.371Z"
-      }
+      ]
     },
     {
       "target": {
@@ -795,38 +673,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/initial-5.pdf",
-            "sha256": "f53902af0e878105ad689f6874c27765d36a05c8ca54bf4835d2c08e8dccac60",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_tousyo_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/initial-1.pdf",
-            "sha256": "118504bb6591880a621b44e0fe02b69bf76056724298b28320105c5c5024ba4c",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_tousyo_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/initial-4.pdf",
-            "sha256": "c405dcd036706a66441548318bae9fd97009eb0c543f81824f698f7fe6425f06",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_tousyo_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/initial-2.pdf",
-            "sha256": "2d299096f642b1c5828272c577d310fc9afad93be79fdaca68a120667baa6d20",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_tousyo_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/initial-3.pdf",
-            "sha256": "8282d530fc04ef66f5335214578c1e809031756d7e051f09989ae5605fcb5b5d",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_tousyo_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:59:01.221Z"
-      }
+      ]
     },
     {
       "target": {
@@ -973,38 +820,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/initial-3.pdf",
-            "sha256": "6da3e3763101f5e393002011edc9a473b4d886a1467edc78466bb2091a0810eb",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R7_tousyo_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/initial-1.pdf",
-            "sha256": "2225ad3d48800bc47820961cb32f0afa443b5309a67bc7956ca32452220bfc07",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R7_tousyo_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/initial-4.pdf",
-            "sha256": "cb1a6b5252b01ef057286a413421216283066b03964ec60d4a00b02fa3df4fb7",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R7_tousyo_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/initial-5.pdf",
-            "sha256": "fd021aec3010eee3cb8f573cecead635f7a7e5c2f59d357c98f0662f78a3afc6",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R7_tousyo_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/initial-2.pdf",
-            "sha256": "5f9608b50e0fe7d9c62352803e89c20e82aff5c27ec4ff9fd26b7a686277b2f6",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R7_tousyo_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:59:16.451Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1119,18 +935,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/settlement.pdf",
-            "sha256": "5efe60220046870c34fd2e2cce76c179b531a3f2b3cfd6d8fc422b246b0fb3ed",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/r6_3_r5kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:59:21.803Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1245,18 +1050,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/settlement.pdf",
-            "sha256": "07383e3a59124efacb1ebf072f1ee6bd0758837b469901b42c83b9b8824fde1d",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/73/08_3_R7kessansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:59:33.442Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1372,38 +1166,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-1-2.pdf",
-            "sha256": "144a5a11fb4e22b147674f7970630016b200103eea3c339b2355988bedf7d341",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_1gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-1-3.pdf",
-            "sha256": "2e84944dba1ec7ea86caa95b0e3cbbc8567bf4d09ac3a98a6d5a82181af1b01a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_1gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-1-5.pdf",
-            "sha256": "d26e4ec6cb909009973f398e940e183581b8edbe63e5d88e683578e9ede417c3",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_1gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-1-4.pdf",
-            "sha256": "85f29c4f2a08ad095a73d4dc1c642b3de95eab750bad57ce6176770bb4d87f00",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_1gou_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-1-1.pdf",
-            "sha256": "01970a9d91bc1b2472018628957ffc92c31ac9a6cc5ef802817e4564ac938470",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_1gou_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:12:44.692Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1519,38 +1282,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-2-5.pdf",
-            "sha256": "f80e013da3b7b54ca473ab63ab715f842046cc4ce88b08c415dfde1f44ffa714",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_2gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-2-4.pdf",
-            "sha256": "aa1338b80007b27e1949085c5301572405dc0ba74aa63f0d84ce0c1b29ea5ef6",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_2gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-2-3.pdf",
-            "sha256": "4745ab6a6afa8d998501fd482ce11789c2a08486a909221ff088d8d65efec98d",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_2gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-2-2.pdf",
-            "sha256": "1602a81dae8d0e9f62118478325c5983236dce235cac237d1a8eff9e91b98a59",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_2gou_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-2-1.pdf",
-            "sha256": "00888fd96834105ef3a28983d291659f4fa0dfce604e66d5191db4a3560149db",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_2gou_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:12:59.334Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1636,33 +1368,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-3-2.pdf",
-            "sha256": "a4a4b46e2190396fe363d3f16d2f361f0985813e91125ecb7d54d6ebc8c4922d",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_3gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-3-4.pdf",
-            "sha256": "e04794da4f0f75f0692de26e8b01f67fb5dc6b6f06113b179b14eab484031598",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_3gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-3-1.pdf",
-            "sha256": "7414ecfa1d0efc2a1809073a16b3b071585634e8237d0a198391d091e87d7540",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_3gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-3-3.pdf",
-            "sha256": "bf21f350124a6894db82a7c693b6c781207733f8489919816aa258f25215972b",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_3gou_kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:10.880Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1712,23 +1418,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-4-2.pdf",
-            "sha256": "da92f3de65f0b8037dd37be4fe88017710601ae262537f70cfb32eac6945b21c",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_4gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-4-1.pdf",
-            "sha256": "7cd0ffc657308ad133a91d52fa5621bbb1619fa5e66195004a1ac9119db84afd",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_4gou_kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:21.667Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1760,18 +1450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-5.pdf",
-            "sha256": "3aadc1d600f000e7651d4d645626464273511a3514625edf5eb09754e12e5b53",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_5gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:25.158Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1803,18 +1482,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-6.pdf",
-            "sha256": "3818010a9042009057725ca333c284fd93cc14c1c25476e93e93b77789aed843",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_6gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:28.555Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1846,18 +1514,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-7.pdf",
-            "sha256": "bd5da501396cfacd7575d91747bdc2b8002c0f5dc54ca663685a42709d64fded",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_7gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:32.043Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1889,18 +1546,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-8.pdf",
-            "sha256": "09dd2e93aae26af5224bc7abbb562cd6c3628dc3da4186474bb6927a285a8ec5",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_8gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:35.899Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1932,18 +1578,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/supplementary-9.pdf",
-            "sha256": "5f2860d7936a208c2993ad478621a0fe8b2eab84ed49dc5050d90d7e67caa598",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R5_9gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:39.850Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2059,38 +1694,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-1-5.pdf",
-            "sha256": "fba80de2cb8ff66e97a8481f58433d84f3d51f926769e242cd1ec8b86fa6c1bc",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_1gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-1-1.pdf",
-            "sha256": "1f72d0cc9278a8d0504c493a4496b6369d494d195f75df5495c095002525602b",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_1gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-1-2.pdf",
-            "sha256": "4ad21762be7c50e108e078f20d7087aab870d863a7537022c17296f45273c1ce",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_1gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-1-4.pdf",
-            "sha256": "fa56b9a75a15c2edcf47f957fed6c6db5c8b619af44571ea333f95e3faf2d111",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_1gou_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-1-3.pdf",
-            "sha256": "9e34ee6f22f1ffbc570e9a70f7f0ba691dfb62e16ae41ead1b81f5a09c2abf63",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_1gou_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:13:54.927Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2188,33 +1792,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-2-2.pdf",
-            "sha256": "8d6fa720e55cd9f62e6edc652c86ef21f4ba95c884937e4507531e366886a1a1",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_2gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-2-1.pdf",
-            "sha256": "4ead665eb35e38e551ff5e16d4d8ef0901414af6d5979535525fafbc4af50cdf",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_2gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-2-4.pdf",
-            "sha256": "d74c0118991e36eccd508c5b0efd46ef176bc7e39ffcb5bade8da7f013f66188",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_2gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-2-3.pdf",
-            "sha256": "9ab30147b5933924e200c2e0b1280aaf915d74cc49ea030d99791caeeb0fabc9",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_2gou_gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:05.753Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2282,28 +1860,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-3-3.pdf",
-            "sha256": "e63e299386fb4f2864a2ea9651b28b855641ac914a5ff3933a3a56ee78caeade",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_3gou_ippankaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-3-2.pdf",
-            "sha256": "4bd75953eb9f8a030b2245a215dd9d445c722ba1f8cf7b5cf6ed53b1438c8a71",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_3gou_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-3-1.pdf",
-            "sha256": "2f776db2ca50d6f42ea380689b261424141ce9a8c0286414980dac8f161595d3",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_3gou_kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:16.440Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2335,18 +1892,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-4.pdf",
-            "sha256": "77cac99fc3b08e7b2476c87305d6c4b59e8fdfe76ac6f2a4656a3886eae0de56",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_4gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:19.737Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2378,18 +1924,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-5.pdf",
-            "sha256": "fc7b557be5ca06069a101ca92c0571338415d14ec27616188cdf9c231ab99c64",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_5gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:23.541Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2421,18 +1956,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-6.pdf",
-            "sha256": "9d0aab8754e9787658aeed16e249f84708f4727b3544e8582fef9a0e1d60e265",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_6gou_ippannkaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:27.491Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2464,18 +1988,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-7.pdf",
-            "sha256": "a96364bc9f24a350b167476a7adaff810285a5c2eee5e1b3953cdbbc77640dd1",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_7gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:33.355Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2507,18 +2020,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/supplementary-8.pdf",
-            "sha256": "38b2ccbfd8b774e8291b5c4cc9245aa83f7a1c23fa3935782d86a6910d5ade50",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/R6_8gou_ippankaikei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:14:36.588Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2634,38 +2136,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-1-1.pdf",
-            "sha256": "4eb03a2d17c562d70620306a4a47de7e99e2c2615b85c1c2f5870415af9e1e70",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/07_2_gian46-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-1-3.pdf",
-            "sha256": "9abde9b08123bacf776d9fc2bdf94f1777afbd5db59952d9336f6a1673d65085",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian77.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-1-2.pdf",
-            "sha256": "8ef40c54db97f6e2ab413ac693d3f0f8535d7965c8f9d7d3b1886b2978599296",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R7_1gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-1-5.pdf",
-            "sha256": "c8a60954c546597192fb63799472d5773be994c2b412eb6f1e767db62a485ea2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian79.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-1-4.pdf",
-            "sha256": "bce7f1089e3dc352603d25f7f80994e761fae6b7b6c1de09beb917f6ee0b2868",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian80.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:03.501Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2781,38 +2252,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-2-2.pdf",
-            "sha256": "3109705eaa4dd66e06ea5b3e8c92d29c31f29f6b81838830897385626b787a97",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/7/07_2_gian47.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-2-3.pdf",
-            "sha256": "3abae8fd339da1c971c8a3d238843b2b5e62af7c0c717cd82571dc583df2a1d9",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-2-4.pdf",
-            "sha256": "52281792a401287d153261abab5d148e3f2c0f86e341d766ea0eb9c89ac1205d",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian78.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-2-1.pdf",
-            "sha256": "1a6b55734fc3fa6ac9440bf6595cf6417f5c03d06db68a3189fb7e3b1eb2e9d2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-2-5.pdf",
-            "sha256": "a419a98cdfe5314cfb2345cf718bb148f693dea6a7b5976a8a897d0df6108d37",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/08_1_gian20.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:21.074Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2862,23 +2302,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-3-2.pdf",
-            "sha256": "6e0f799b569361ba7982314828d17b3d35f6ad60c5f519965f46b3c7ab4c276a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_3_gian60.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-3-1.pdf",
-            "sha256": "359c856ed907a05f01fe31e64784a878d0e7fe2d97dfc6ce0ad52601eb0740f4",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/08_1_gian18.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:31.292Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2910,18 +2334,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-4.pdf",
-            "sha256": "ee3057dae5c491a5b55ccd312f2e3c8c739eca516409f8b94c298537db336bd9",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian61.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:34.927Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2953,18 +2366,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-5.pdf",
-            "sha256": "1b75225cb54a4714cd9652ab2d1738db17696ef5fc78ba0b175bbd1d88916fd4",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian76.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:41.912Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2996,18 +2398,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-6.pdf",
-            "sha256": "f6ac79945bfe466c266c877ea161b68e9caeed341466f250c923220e35bb73a5",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian85.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:45.557Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3039,18 +2430,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-7.pdf",
-            "sha256": "e4d29d0eb92a5678ddadfa9903c976f409a4e43a0651bdfa8b13b2ebe107d185",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_4_gian862.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:48.684Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3082,18 +2462,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-8.pdf",
-            "sha256": "84c66252233dedfe47f9360e42bef8d59ae9dd481ba95c65c39b7507f25a0a64",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_8_senketsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:53.534Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3125,18 +2494,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-9.pdf",
-            "sha256": "decc3ad6a3e4422a8eff5ed2d09ce92e1c45b4afdbca46d23887088ed2e08c1a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_9_gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:15:58.582Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3168,18 +2526,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-10.pdf",
-            "sha256": "b5b5dddf54a5c4193bf9dbf3fb9479b2d6eb460b578a920ddcab7815420e3eeb",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_10_gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:16:08.224Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3211,18 +2558,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2025/supplementary-11.pdf",
-            "sha256": "5570fc77a210107edeb711ed4d24b2db742de084d4eab868b2955b65ed0658d2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/07_11_gian.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:16:12.813Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3542,223 +2878,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-4.pdf",
-            "sha256": "13ce3b75b429963e6e562ae922c784d7d5ac8328a3d799ed3ddc931d0d39bc15",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-13.pdf",
-            "sha256": "44325da16d04bd79839f1eed95429e98934379b1b96685fea0f0da16420ae329",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-30.pdf",
-            "sha256": "aeabc4c10d79649b6324e0a028b8787acc060c6e77e5c209a8db0fd240b778df",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-38.pdf",
-            "sha256": "d361d787618d87047cf72428ca5d1c8140ecb4d63888f7400f62d4aa66b6f696",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-5.pdf",
-            "sha256": "15b4578b5422feaa8439f7d5e2a738f4582e1230f8bbc5356a6cd7e24fe9f5ab",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-19.pdf",
-            "sha256": "5ef28c52413d3223f8c2369bc44aa1fab00399ceee454ea175ab9891778953e1",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-39.pdf",
-            "sha256": "d6710a0717adea3106af99e3e36713d4cd7904eae7f7551afe31ca1c01a222e0",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-18.pdf",
-            "sha256": "5d131074a2694083c8f84b02e3454755d974954aed2b1935bd5272e9028f08dc",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-27.pdf",
-            "sha256": "97966690feecfd7ca04ed4756d4adead9e9d5e333eaeb023d6a2026333755dbf",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-42.pdf",
-            "sha256": "f56eda80e6bac811038d2a49146332328393b71c078aafb52f4e692083b1af39",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-7.pdf",
-            "sha256": "1c9be18d5c24769da09a61c933bd2ab97fd5d807a8c74722c293d27eca8d53a2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-14.pdf",
-            "sha256": "5481be514f837e4341aadf633a4757feba791d37ad00f44db748e63ef2e9732e",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-1.pdf",
-            "sha256": "0475f3b4f36b65d1426bd59ae138552e9ca59b7ce8d741cd34194b1e856ff078",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-8.pdf",
-            "sha256": "2513e6d9d62a51ece2e8d1626c137a460db5d6a866e6156c894d333506f9b40a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-2.pdf",
-            "sha256": "0a6ac1569222aa049e37a1cb5635dd8e8be5800299476272775db162df0c88f3",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-25.pdf",
-            "sha256": "9016c6b54bc2f62495029d77063a376ad4db9741bf322e945891a081aaf598fc",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-9.pdf",
-            "sha256": "2ef436ebb2a47ad80f40eb87ae8e9b5709b93285238b532dbe566f5ddc621133",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-15.pdf",
-            "sha256": "57069fdd7089e9decc25b6a9781a67d0f9ca2ade89dba411f12716fcbbc442b7",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-11.pdf",
-            "sha256": "344e6165c5fcbf5925d268673dfe185cda23b442cc4a4b31f9688ebd11c004ea",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-37.pdf",
-            "sha256": "d11c5ec345a1f976acae78c7573f8c7634421e1c73a8a6a06188c19a3b118fbf",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-41.pdf",
-            "sha256": "dfa4123baf114593417d57ba3073e2bd93b15a7b22652ed86ef463fa07f9032f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-26.pdf",
-            "sha256": "95cc3cf3a9bac1dd7b80468672ec4b6d5048d63ad11f86a9f6053064b9c08a26",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-10.pdf",
-            "sha256": "32518369eb73fb1a874391a8917ed08198bd46081b416a16d5b611fbf99b2b92",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-40.pdf",
-            "sha256": "d8d8156d74870fa1282aca5f7e66998dbe3a4d835fcc7cffa565ead7f5152573",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-35.pdf",
-            "sha256": "c24d84f507bfb033cfd7d03e1ac31fd22afb0dbbbb3b5a198e01620c8b691fae",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-31.pdf",
-            "sha256": "b2f45635123c04b191f6c9ba846d694e313af734b3823347e0aead3aa105bbc8",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-17.pdf",
-            "sha256": "5a59946c3a363cd618ef839a12d5d8ce988e61d8e3b31853a128b9146c3e9dc8",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-12.pdf",
-            "sha256": "3aa3ba94eabd3f21554667a03c667af4092f943463f90fac761e83f7997f9d14",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-29.pdf",
-            "sha256": "a89a6eedd87e1ba00432da189f10ed624fd6117325a997d09ff5e44dd3391011",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_sesaku29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-6.pdf",
-            "sha256": "16cb0ffebccd62ea24c25b5ab4a053546ece87ecad9de7ba1b8e0cdeb2b679a5",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-32.pdf",
-            "sha256": "bbd4d91b901e541fce37929e69e25229a84311940262c10be1fffdbdadb09557",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-36.pdf",
-            "sha256": "cb8114000d140d0534da9fcb9136e28a3952e831a338e5a41a672d661f3515ff",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-34.pdf",
-            "sha256": "bd9af661111eedac0614063ce9150f6f9eb0e94aacc81cf4964dd15092874b5c",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-24.pdf",
-            "sha256": "8122d6b79af17d3b84215d02f8285461859a59d3c6e0002de42ef73f57ffd55b",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-16.pdf",
-            "sha256": "59d660c56535b0a41814585b328b8d26c7c7f690fabed6097995ae8d545232d5",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-21.pdf",
-            "sha256": "69fa3e32c8042754193f62f674dcf4eaf0f13c43422882776cb67fb41c68ea35",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-23.pdf",
-            "sha256": "7a1824a9725f056ce5c861989c589006c9fc98e783bf63d4ea96c637625f5585",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-20.pdf",
-            "sha256": "6098cc40e2a968a8216b82cce362f2a93ed1e205aba310a55483d4bbb3b34a3f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-3.pdf",
-            "sha256": "0af213152a17ff3638037edd9d9fcfdb6762c3eb272280db6abc6db7118c4b26",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-33.pdf",
-            "sha256": "bcbe0d9605ce18af03ac4ce8b77fa579552ca45277bd30e357c46b01978800c1",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-22.pdf",
-            "sha256": "742cc2f3291ac7a53efabda22b9228b8af50086e4b33cfc95288cd8c08e61d79",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2024/evaluation-settlement-28.pdf",
-            "sha256": "9f76933582fb68557adfb0b5494d75e3e9cf3ef94fdb2f9e265c2af3d78d4087",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R6_jimu13.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:23:03.947Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4086,238 +3206,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-10.pdf",
-            "sha256": "49ea4a7d1b2a610d9dbc69834debe2874f2a601ee73c6dca43ad232612f9c37f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-32.pdf",
-            "sha256": "b244862e356950889b32b42f8e3e606ca92467f65350783142dd39db93e57fb2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-7.pdf",
-            "sha256": "331cbd43ccd346736fe2a6234b573825818fe7197810094d57a564fea8f6d13e",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-3.pdf",
-            "sha256": "2492cf029c745a3e7d55091cba3cfa19c6ed05d7c1b0629c704a23942d710fb9",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-28.pdf",
-            "sha256": "aa3a307c5db1c7511063d93cc6c281d5a8ef224405feee73b59e8e51d1420152",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-20.pdf",
-            "sha256": "915a5055203ac48b93b1b5d314c52239cf12fc32bbebae712b117bf6efd79922",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-27.pdf",
-            "sha256": "a45e9d16f59de8a0ef360bd4c18fc995bb54542f9747291034ce6fe299f0b467",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-44.pdf",
-            "sha256": "eefa0f677d436de08da87e7c09c2adf55f5a3355b941e91fd21274ae1d8a4e9c",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-6.pdf",
-            "sha256": "31b07a38fe28fbb18aa659f7aac50fc32acd228bdd81582dda87a94c0cd6855e",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-38.pdf",
-            "sha256": "dcb4a794143b986cfd86af8b3c7fca20af436fa8d1484960770b81f3d30203e7",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-17.pdf",
-            "sha256": "86465e6f6c2d8c1ca527048d9b69940a5ffb6a38ce5daf47e0995ce110cf8200",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-26.pdf",
-            "sha256": "a3cbecef202cd337c404097164d03961fae6e39319d3a472412bbb009117da09",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-36.pdf",
-            "sha256": "d1128449f635c3755455dd3849ac171261bea48e5de57c1427fd5f43b93ab843",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-23.pdf",
-            "sha256": "9c7421343f3624164f71e57a8021c3de249512703352dd9a56ca1f12b08039f0",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-40.pdf",
-            "sha256": "e633eeae4f5640d2a61462b187f6227575ed121c3fd3da685e1ac5d04115c431",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-11.pdf",
-            "sha256": "549e33bcce8a5ea764fcfb6c3b42e42f5c94d8ff707b47faecf01b5891136259",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-2.pdf",
-            "sha256": "13974fc99eb7353699f50e329f0956d9f4cd68fa331cb38d31866764cc372847",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku17.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-37.pdf",
-            "sha256": "da21192d11aa11c5645f45b94925474e90f379c1cfc885276f5941b577cc85ea",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-29.pdf",
-            "sha256": "aa817b260281de10d8ebbf4fc5b077c94fafd40f408e5a27b102e0523fdb5aad",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-42.pdf",
-            "sha256": "e92493289bb45a99e23f61f887336c1be40f66882dd8a4e05dba155511055cbf",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku20.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-15.pdf",
-            "sha256": "7c09e19821916be95cca320c2822c57c1d1a52b74d26d397c6ddc20aa81e66bc",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku21.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-4.pdf",
-            "sha256": "2b500768116bb4ee7ea90563a7ed7030a6e59759952f050f2b8fd9002d12ea33",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku22.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-24.pdf",
-            "sha256": "a013281fd2f108251fe7039d54fbb1fac32310b2285a6a713d9c2ab4df2988fd",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku23.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-39.pdf",
-            "sha256": "e2b2769b4f97152c600922c35f509ecb671bf7cec46a85a1c97cefc9d06235a7",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-1.pdf",
-            "sha256": "0bb353d37d0a0d1e223d3e2b784aa2fee1f999df2ab7076c586135e6bd9cde71",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-43.pdf",
-            "sha256": "ed21a2bcc64c5e50f84032910adf31bbbe1e5c0db85567c1dee5e13d8f48190f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku26.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-25.pdf",
-            "sha256": "a25a870e89360840d7578b57328e533984f9a7950ff40eea4d08a5b75076312a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-5.pdf",
-            "sha256": "2f2e8f1b9a07184862e848875dbb2dc6d42ce9b390ca511fd346600ea0a7586b",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-31.pdf",
-            "sha256": "aed52dd5d6b807247d2fc6dc89f45aea366fec24b27287e33f08e067f5e86177",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_sesaku29.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-16.pdf",
-            "sha256": "82908a459f24c6c84a75b98fff8eb33a9c6f04c4fd110fd100eea7f388f7d0ed",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-13.pdf",
-            "sha256": "64cb152d61bd588ae3bf167eea174c5eeca64bb4fba9180cdf9e2216c24db3d8",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-8.pdf",
-            "sha256": "3ba29a3ba341ef073f1be592c1145d9df07e27d77e5600991ab154fc50f5c8f8",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-30.pdf",
-            "sha256": "acf9117c3d5fdf5a4686455f19634dd1ef07dbcff7f0d3a9254b220bd82bdf00",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-45.pdf",
-            "sha256": "ff755557554d5093d4770f6f36e8b94d03bbbaae8a04d9df14f5044b29878913",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-12.pdf",
-            "sha256": "59a6c90eb6ad646f513c5dc99bf4fd7015d638a1ba4083894e3ee57158e217fa",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-35.pdf",
-            "sha256": "cf9ec0008a97424c8cb71d5d516abe41bb9de05775dfa3264c8ffa0c4855f1b3",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-33.pdf",
-            "sha256": "c140b869db0e70e86318eb7b3ded2230c2e6088a6b4bed3d62f779dab8ebf0e6",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-34.pdf",
-            "sha256": "c95067664686ee9e1a5fe20d650cf4ba2df420e6cdd91ccbe8a6ea92312fe9ee",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-21.pdf",
-            "sha256": "94e7c12e87b962228fe744039df2e9f145ed7827dcf6c5619790adea5a70583f",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-41.pdf",
-            "sha256": "e65f48ab771066b93dc04acfd87c3f9f9405a59c225abef6e25b598967fc3fa4",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-9.pdf",
-            "sha256": "3cd8875e08eaf88af35a932ef188b846ff6b9380dfd720fe45666829126debe2",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-18.pdf",
-            "sha256": "8ac7cc9e01fbc284690a59e1e64d30a40f8b40dffd9bbe358fc7a44e6865e45b",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-19.pdf",
-            "sha256": "8d3de5dc90f699a049c821770f82bbee40f04ca6954dffbba53b48804d9d17c7",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-22.pdf",
-            "sha256": "990ae6184b68c7100bccfa15aa398169ba44868f71d20dcdddc9dfe3c7690d9a",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132152/2023/evaluation-settlement-14.pdf",
-            "sha256": "7591b0f059da6bc5c6e0c9d9ceb240513733931ed2ba7ad951f97ed618f27d95",
-            "final_url": "https://www.city.kunitachi.tokyo.jp/material/files/group/6/R5_jimu16.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:24:21.770Z"
-      }
+      ]
     }
   ]
 }

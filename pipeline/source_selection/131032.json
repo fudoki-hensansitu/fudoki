@@ -134,18 +134,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2026/initial.pdf",
-            "sha256": "30225621e8c45780e4d0376770f0b89d60a5c3043b1bdc7cffc85043827ce58b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/175849/20260206155248.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:27:59.827Z"
-      }
+      ]
     },
     {
       "target": {
@@ -270,33 +259,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/settlement-4.pdf",
-            "sha256": "dbc461f9232c5f815e55e0663bf8268cf6339f1fd5b25773e06d9b3cc17ea1f4",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r6_2ippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/settlement-2.pdf",
-            "sha256": "8baaddb9e3359bfe1df6cb06b50d74b574d66d827ef30f7a1c52675a6b9623ab",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r6_3kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/settlement-3.pdf",
-            "sha256": "bd254af6e84696116bbda2587b60519a0526dcc806d30a9b1d20a33d5cd76d7c",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r6_4kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/settlement-1.pdf",
-            "sha256": "3d28c25871a7ae58d49724a9138a28673e04f74f72ff3c6744e222537aaabc38",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r6_5kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:28:09.167Z"
-      }
+      ]
     },
     {
       "target": {
@@ -591,83 +554,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-4.pdf",
-            "sha256": "12b269664d2d03c3c3030288c228f9eebf0137155dbe8f4c0661a59e59f9dd0d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/06_sainyukuzei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-11.pdf",
-            "sha256": "a186b3d81bf75c268fcb740a16eeeb01d8400cf379f467d4d86a1de621eff7fb",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/07_sanyutosishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-6.pdf",
-            "sha256": "506307fdaacf6df85c56e3b964e0717ec6653fb3894cc715d31e7b87768d024e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/08_gikaihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-12.pdf",
-            "sha256": "afe95485d9bd5462f0c1704ad1296263d7d1f71f3a2c690339bddb5034225e9f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/09_soumuhi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-8.pdf",
-            "sha256": "548a438cda0512ff0fe2fd1726dd12399464e10e28d0cd0f47a5fe0b4a07e686",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/10_kannkyouhi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-2.pdf",
-            "sha256": "0cdf2ebd12a749311ac91833d54097ae26b1ab1a4b3c8534138013555dcecd5b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/11_minseihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-1.pdf",
-            "sha256": "031157451634d35d083fe8bc86ca38fa8272cb155845b8f83ffe052aba8ad3ea",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/12_eiseihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-3.pdf",
-            "sha256": "11b91c46934647c9d2a9c759c5d685989151be658a628a63be207b034c62aba6",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/13_sankeihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-9.pdf",
-            "sha256": "785d291a1a0a5c32627db23fce61dbbcbe3ada9ec8ed16c3e5454ac0c5fff7cb",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/14_dobokuhi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-13.pdf",
-            "sha256": "c7c4f687df959da1214f1f028ca5b698077c0ef381c35b22cc9762954a28684e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/15_kyouikuhi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-7.pdf",
-            "sha256": "526385059aca67e01bf7807843aeb0f37f07140e1deaf3cad51f51d8d489e235",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/16_kousaihinado.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-10.pdf",
-            "sha256": "933cb1ffb9a718b2c03b0f40a699e881f3be8cdd43dcb5e3daec0091792b9ef3",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/18_kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-5.pdf",
-            "sha256": "1b6b9f8c2015e695313819a4e02ebcc3aeb031acb3676ffda6a37cdb50f1514f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/19_kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/initial-14.pdf",
-            "sha256": "dd03c1a6acdffa91297ce24bf8b286ebd7915459aba950c89385f39d29aaf1ab",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/157449/20_kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:44:52.642Z"
-      }
+      ]
     },
     {
       "target": {
@@ -962,83 +849,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-12.pdf",
-            "sha256": "b96528608f7f7730c6ecf636067149d235893dc16f92f927a2d0239ad8df5e0f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/06sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-11.pdf",
-            "sha256": "b915c0d6e18109ab0ac1a52835674918ae480f5614ba8f0286e854d43b222686",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/07sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-14.pdf",
-            "sha256": "ed09580a2727a1d3c8bc6c1a16c84f113a1ff5c0ae912e6f75f865c1faf89b5f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/08saishutugikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-5.pdf",
-            "sha256": "80ef922b77141f82790db1c8b3048690e5206f804a7b88fca5d660bbaf894c0b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/09saishutusoumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-4.pdf",
-            "sha256": "3ba5c60b2e2ee1f2d55ee9111e6d7f6de93c4f1c05d4bdf3c564a85a0b85fd34",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/10saishutukankyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-6.pdf",
-            "sha256": "897af953ca932a6947edc4511c317aa32c435b285916da5aa69699bbddbd0dcc",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/11saishutuminsei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-1.pdf",
-            "sha256": "03ec4074e6758ca08a0bf097c57885b3e2d492417eb47842b2bcee25c79c1832",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/12saishutueisei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-10.pdf",
-            "sha256": "acf6bf18cbfc1828809cbca76cac8f3bbda3c4e47c53ad00f324f9c5ffde65cf",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/13saishutusannkei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-13.pdf",
-            "sha256": "bd3747107e3c216394bcfa43a8369b3d6db9512e65b1bae33fbb9fed5f9ca76d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/14saishutudoboku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-7.pdf",
-            "sha256": "9071d4e2cb81e2a209849546ed1fbc36a8590824ba196c0c3a333ad16a45169e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/15saishutukyouiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-9.pdf",
-            "sha256": "a90149b00cf589024c627b8bfbd898a53d5a52ea060d9bb8f7e10c74f3ae5dd7",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/16saishutukousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-8.pdf",
-            "sha256": "a7e7d904b96f1dd8dbf87dbacb503bfb3fa2992a21d353e4a5b332a9295c174c",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/18kokuhosetumei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-2.pdf",
-            "sha256": "152d5392f38ac4e8c5ad6065e8db827e0d26a33e679207fbae4e146e7dea47a4",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/19koukisetumei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/initial-3.pdf",
-            "sha256": "33167cf0470e7ed079eb54b33cdc5d99014572cd7d102ce152ad53a225c58590",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/147037/20kaigosetumei.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:22.392Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1333,83 +1144,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-3.pdf",
-            "sha256": "1b7e36f95bc09264057ea5094f55d1c9f6aba89e3e5a67a351f54d21cc4992f1",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-7.pdf",
-            "sha256": "8847b1a109cd3fcfef34f1f33f3e4196ccd716c77d0278eb805bae8bdcb40ee3",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-8.pdf",
-            "sha256": "8fee0368317494e65c6b632b5e6a988f1c866aecb6edc8007ba3fe1bd6764963",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-5.pdf",
-            "sha256": "51eb2e523a1259fefe1978ef3d78769676315ce246ea14ae175735b214224597",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-11.pdf",
-            "sha256": "d67d22359a20f9ee18463905e51d1142d9925a9be749d930c629bc19fcb1ceb3",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-4.pdf",
-            "sha256": "456e94c086bd44db2050805510dcf45fc0fa0be529261ec8316feb5a18d48760",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-12.pdf",
-            "sha256": "d9dfef3099664055b0295e64bb24f6f7955aed0d3a3173508b07d3045d5dc859",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-14.pdf",
-            "sha256": "e293ab5589eebcdc1bc36244a3da117d27943a1760701e7e68c43f26533e7ec8",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-2.pdf",
-            "sha256": "166a970db064eadd380059b8e16c21b30095d3e4b65e5d705e5713b418fdcb5a",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/14.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-13.pdf",
-            "sha256": "de647a3519348b507f68db901eea0d61eca0111092061f6d8e2588d534e40ca9",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/15.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-10.pdf",
-            "sha256": "c044c7a2dde9afe61e149d17ab7bdc06f4b82a1c6dbfa1a0db65a0487d7379a8",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/16.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-9.pdf",
-            "sha256": "b66b6625385d902e86ec2dde7dbd5389122c7575fe6245417343fd0f88c7aacc",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/18.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-1.pdf",
-            "sha256": "0720a5721dc5758d2c16cfe339a521bd8832cbb2c11d972c2a9895cd7038243c",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/19.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/initial-6.pdf",
-            "sha256": "5672d5c37d0b312d01a02e5ab772a2c772522269bb6748535282cab45924ecb9",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/133635/20.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:45:58.980Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1534,33 +1269,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/settlement-1.pdf",
-            "sha256": "22a6a3fcda6fbde7d62e1318dfd019370dcac9979083ca3654d28cbe0c772611",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_2ippann.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/settlement-4.pdf",
-            "sha256": "da8f193c677ae53bca7f9f30de9579983fbbd0a34c245888372d765fb6e0858b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_3kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/settlement-2.pdf",
-            "sha256": "4019120d6000c7c62ccb7a20925b6f2a64feda0ad41e8ef1bd44bb2bb194a094",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_4kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/settlement-3.pdf",
-            "sha256": "b7fb1a6a6f56edec743a18d7dd57810f7b3c4cb328998bfcec2eaa0f23650496",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_5kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:46:06.709Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1685,33 +1394,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/settlement-2.pdf",
-            "sha256": "834af589eb18ff2b4946aa2315e796f9d50a73daeb7d02efa42ccf0dfdfce470",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/02r7zikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/settlement-1.pdf",
-            "sha256": "5f9c4e7cc18f57bb125c11549ecf9e0d1598748230d3fb414ce3558f20703587",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/03r7kokuhozikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/settlement-4.pdf",
-            "sha256": "c7b8f885d7d16270fe3c0a502fb6dcedff616c5ed542c737933527a4d7852cc1",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/04r7koukizikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/settlement-3.pdf",
-            "sha256": "b0686e8049d20e43d669dc722791cf6aaafb6c2dc98b0e149af2af730e32b613",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/77605/05r7kaigozikoubetu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-13T08:28:58.855Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1773,18 +1456,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2026/supplementary-1.pdf",
-            "sha256": "568a3b2f6d6d2e462e99ae26030d7e62663e5217e32de2e54cf682e966ab790e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r8ippan1goukaigo1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:23.212Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1826,18 +1498,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-1.pdf",
-            "sha256": "485bd87c30d4096aca82a50eb00471ea131fd36c87fc50e33571a27b2cfbca0d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:28.412Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1879,18 +1540,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-2.pdf",
-            "sha256": "84b25b6a0705db67d9b00305e1dc86b3714e5b623ae655848a9bf20282932a10",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippannigouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:32.071Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1952,18 +1602,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-3.pdf",
-            "sha256": "bb639f695fd783999eb34a4afdd1b9fc16fcac372ceb4e7c830453cf927df73d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan3goukaigo1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:37.469Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2005,18 +1644,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-4.pdf",
-            "sha256": "6cd590974aa31c67982b849404c60e0a2c76f624daf3098ff79d0fe30c9c1261",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan4gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:42.137Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2078,18 +1706,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-5.pdf",
-            "sha256": "2a8b330e6cbc57de046f995e10ba376adf0d72e105ca303cd4590a344d3dd412",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan5goukokuho1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:47.067Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2131,18 +1748,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-6.pdf",
-            "sha256": "275fe5874007f9e04c527957f89ba83e107d3f51638d6bafdc60e945a05c26ec",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan6gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:51.524Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2184,18 +1790,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-7.pdf",
-            "sha256": "35b6ac276ace103d24618025845728246894e0c0202dc5e413b54bf87ccd8956",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan7gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:02:57.950Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2277,18 +1872,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/supplementary-8.pdf",
-            "sha256": "22cd2c28de7feb1afa49c0e2bc193882a76e71b7e115d2e2dcfeed69ca2a3bfb",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r7ippan8goukkuho2goukouki1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:03.953Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2330,18 +1914,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-1.pdf",
-            "sha256": "4df141b4ec51c5452446ec23da5d6bb36f50fc474ab801d2e911ec94d108b270",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/rokunenichigouhosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:07.328Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2383,18 +1956,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-2.pdf",
-            "sha256": "93820a4b8bd3ac94b14defc6e76a0b1889da93afa300cc7464451ff393683376",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/rokunennnigouhosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:12.031Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2456,18 +2018,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-3.pdf",
-            "sha256": "8c430151bc7dc6c2f8c354b60e7dc17531eb5dca45f4bb554299c088e854271c",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/rokunennsanngouhosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:16.629Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2509,18 +2060,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-4.pdf",
-            "sha256": "8f138684a72aa5bd01607ec5a7e28a31f53f309691c4aa46428c21daab5c6fb8",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/hoseiyosannyonngou_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:20.768Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2562,18 +2102,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-5.pdf",
-            "sha256": "4cfd36d70d03f8c805d89c117844d9f508f4ffe0540e2ddb693ca89adbdc1f21",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/gogouhoseiyosann_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:25.380Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2635,18 +2164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-6.pdf",
-            "sha256": "406dd46d07c0a3615700df8aed855fc892e4041692721950763c58a4959e19dd",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/rokugouhoseiyosann_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:31.675Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2688,18 +2206,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-7.pdf",
-            "sha256": "b380de1f20b4bcf9b4e538d169e48a7a07578990370cff1deb6717b16d971cef",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/7gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:35.834Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2781,18 +2288,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/supplementary-8.pdf",
-            "sha256": "c76c32f1c2823d1667a1c989c7f0ce2ea567e0af72e4262137eab410f97f2050",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r6saisyuuyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:41.118Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2834,18 +2330,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-1.pdf",
-            "sha256": "3563f65a5f4a71d270e7bccb75a796424c99a27d82871456f8708bd1f3a4da60",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_1_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:46.150Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2887,18 +2372,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-2.pdf",
-            "sha256": "1ca35bd50ab07a81fc6ef2db432ea179b42bf90d624a76c84d02a05216a096b5",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_2_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:49.895Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2940,18 +2414,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-3.pdf",
-            "sha256": "99529058b404465e411ed1e0762cda1685f94c5a0d92c4b7170dd0bca255ad53",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_3_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:53.322Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2993,18 +2456,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-4.pdf",
-            "sha256": "7b8e277ca1d3c8e1f5fd4207234d0675afe921a08b2c1ceceaf317d1b023d497",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_4_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:03:57.210Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3066,18 +2518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-5.pdf",
-            "sha256": "6de3d190605587ae60af27c06b98bbee1f583982624a0bc4a30a941928450692",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_5_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:00.601Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3119,18 +2560,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-6.pdf",
-            "sha256": "76d7f8f3804c3dd1d265f76dfdb97d1b5cf892488256c22ed37492e0c2525bfb",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_6_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:06.264Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3202,18 +2632,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-7.pdf",
-            "sha256": "7461ca82faf328b0b87cfb0d7c2c5d2f6cbb471df9080c9efe7878f2413f989f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_7_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:11.317Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3255,18 +2674,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-8.pdf",
-            "sha256": "2f88892ab3a5c45902dc8617cee1028f6ec080a8f7c64932de7fb6fb945ee896",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/r5_8_yosanshosetsumeisho_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:17.057Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3308,18 +2716,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-9.pdf",
-            "sha256": "976d25a40feff7a3634f1a264e67bf249992fdd2ee7b87692217de0660bd34cd",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/hosei9_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:20.553Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3401,18 +2798,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/supplementary-10.pdf",
-            "sha256": "ca6d0f96a43f22baebc27ef85e11a5e7462c36d2bf3fee9686b7567dde5e90a2",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/144360/hosei10_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:04:24.597Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -3610,143 +2996,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-8.pdf",
-            "sha256": "35065e7777f149a7c34a99839532224f11a6d80de5a07e38a383d41a846ccd27",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902144706.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-13.pdf",
-            "sha256": "8862fd5510fdf396ffd4285fc9854c792db6f4fb90d93316b146bda9a5fce82f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902144740.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-16.pdf",
-            "sha256": "a17b47b154c3232d877d2d6dc70352fe0d3db86b5140af5a2b9cf000138de58e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902144813.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-9.pdf",
-            "sha256": "4a3359fdb39a71dd7144456db5010ff2f00391686a21b5ad547383652ed1496b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902144901.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-21.pdf",
-            "sha256": "d841c31b54d48252265e770ce6750bb2fcfb185bc44ab7ae65081923ef82994a",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902144933.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-14.pdf",
-            "sha256": "8b4bb937e88cdf6ce2f77be2c73f15b9be2d52c713ec46109361b308f8ef2a75",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145054.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-23.pdf",
-            "sha256": "e15af38fc2d9a96290cb651ce209f58bb2d6a0f1b20313f391cbb007d2807b4d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145121.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-20.pdf",
-            "sha256": "d6cd65d5825a171142a21b0476ba890dc4bb7868212b2064c49e7444af0cbc71",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145146.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-12.pdf",
-            "sha256": "7abf15c2c9bea450842d710ebf3d0e18231925ab09bff5b73b671d9015c3b494",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145226.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-15.pdf",
-            "sha256": "9d2ec9b2be510e952fbe37f408a2ea45cb7de99be1f534c39f53b9129214e5ef",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145251.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-1.pdf",
-            "sha256": "08dde3812f13e29ee848c2d8fc985eb41b4ceafe56140fc2c8dc2d10517e5906",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145315.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-17.pdf",
-            "sha256": "a7a8c19e4bf9ada9b397a9a676467a0ba687ae99b7da5fe2fddf273f058295d7",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145335.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-18.pdf",
-            "sha256": "aef144a9352f8474daedabd6b0e359f308a9bf0e97f2628b839fba0b9360fc4f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145356.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-22.pdf",
-            "sha256": "dba3167d2817295b0e483ffb0188661238428fb2f80bab61fe7b37480c9648c7",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145416.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-3.pdf",
-            "sha256": "0c2b03ec5ca7dd4deaffb43045ba8b0a57474c58711f076b0dd55e609e94b835",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145454.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-25.pdf",
-            "sha256": "e935dcdbd6152cf27afa3b2765477bcdba2968d6ef716a1819d380e9298e15b0",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145517.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-4.pdf",
-            "sha256": "1085293f228a5ccd6452797a9091412fd2829ceaa7cf14a470c3d2c035bd9fe2",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145539.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-5.pdf",
-            "sha256": "1cffbc7b38946bc75f6ac9722d882391827a2b125ca847d471a6cf053032d1b2",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145600.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-10.pdf",
-            "sha256": "5477e71e77042e528457de4c26df88f0347884ec3034a2c59ab6ad468b4a0ddd",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145622.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-7.pdf",
-            "sha256": "30eab777f1f53faa023f747f42596bb01dd9d35db5fe0ed3fe3e9f911c52b553",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145651.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-24.pdf",
-            "sha256": "e2489432a5f166c253f7be79b97ed50ed8f46c4a401de55f6dd6315e8815ec44",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145711.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-26.pdf",
-            "sha256": "f0b7fb6869c83b9a036625a104e0b09a5c6929420a354e8ce084ef5e2bf9810d",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145731.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-19.pdf",
-            "sha256": "cbc13bd1fa1363ac2802edfcc438f42c3e939ba5634078721785f619ae163d58",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145753.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-6.pdf",
-            "sha256": "2da4ad4ac86c209a22cc605329163c5604315639a62f308343fc22316eb84258",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145824.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-11.pdf",
-            "sha256": "6a8d05a5fffd4bc7bec543be087f0d849316b0d8e50d40417b8820296094ee5f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145846.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2025/evaluation-settlement-2.pdf",
-            "sha256": "08e4bca84971bc2ff484775aaeb3237524fb2b89aedd08d99426d2c3f8fec57e",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/179907/20260902145919.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:00:26.499Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3787,33 +3037,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2024/evaluation-settlement-2.pdf",
-            "sha256": "d372b455345f8cbd074edaafe0ab6d5f9cfc8f2d3fb9b565a793055caee412ef",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/176055/20260220153518.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/evaluation-settlement-4.pdf",
-            "sha256": "fd425a1d6eaf0d77820bbd16cbf46bd39b2bbf0b2836d7c8259dbb338cfc0bee",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/176055/20260220153608.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/evaluation-settlement-1.pdf",
-            "sha256": "09e018d8063112a931459ed12b9fea1966ce80ceee0357c12287383fb3995d45",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/176055/20260323185218.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2024/evaluation-settlement-3.pdf",
-            "sha256": "d456ca4c73f5ca189ae0f2eb42dc70eda7e0fc6cbfbf2d20b2077460ccb8410f",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/176055/20260220153843.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:20:53.817Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3854,33 +3078,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131032/2023/evaluation-settlement-2.pdf",
-            "sha256": "733bbade1d7cc18be218987e02082a451a8a307ce004b966fd1fe7c61c3f55f5",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/156903/asheet01tougou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/evaluation-settlement-1.pdf",
-            "sha256": "6f828b1f5a47ea1084f6b693e6c3144773f86cb4bd11be604820bb0df1ede6f7",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/156903/asheet02shukushou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/evaluation-settlement-4.pdf",
-            "sha256": "ed7a051b1c2a433cf040374c27734a7141547544a3d181eed9c6e8a38b38954b",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/156903/asheet03haisi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131032/2023/evaluation-settlement-3.pdf",
-            "sha256": "a5213ee9d35ddc802a1a1070dc9216cb41fde61260d1b2049d240d1b5e245894",
-            "final_url": "https://www.city.minato.tokyo.jp/documents/156903/asheet04keizoku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T08:21:01.410Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

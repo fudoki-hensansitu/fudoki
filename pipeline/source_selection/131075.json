@@ -118,18 +118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2026/initial.pdf",
-            "sha256": "28ab6f8b7de81474db5109f3d4cc2da9239c06323e88da28f53410b2276bff05",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R8yosansyo.files/R8_tousyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:34:01.803Z"
-      }
+      ]
     },
     {
       "target": {
@@ -246,18 +235,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/settlement.pdf",
-            "sha256": "484d721b2f292d307bc5a12777b821728c6eed0b19e0fc4999909ed1e5303cf7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/kaikei/kessansyo/r6kessan.files/r6kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:34:05.964Z"
-      }
+      ]
     },
     {
       "target": {
@@ -289,18 +267,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2026/supplementary-2.pdf",
-            "sha256": "c1bd12043f3c16d4af6551093c6eee6cf208be455c6a0eaa2ea6233b271c2836",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R8yosansyo.files/R8_tousilyo_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:26.546Z"
-      }
+      ]
     },
     {
       "target": {
@@ -332,18 +299,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2026/supplementary-3.pdf",
-            "sha256": "b043cc3a8c35dd28bfb7ea99e2dfd371f93a78881e28a0623d737c9d31a1e329",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R8yosansyo.files/R8_tuujiyou_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:29.797Z"
-      }
+      ]
     },
     {
       "target": {
@@ -375,18 +331,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2026/supplementary-4.pdf",
-            "sha256": "82d66df30eab91f2673362c99ba534bdd9b367d619c9c75b053b21aa6bef0998",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R8yosansyo.files/R8_hosei4_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:32.745Z"
-      }
+      ]
     },
     {
       "target": {
@@ -418,18 +363,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2026/supplementary-5.pdf",
-            "sha256": "f6b22ec262e7ead3c65160599faf7dc919e40f2fb0700fc996035cc35a7f861e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R8yosansyo.files/R8_hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:32:36.192Z"
-      }
+      ]
     },
     {
       "target": {
@@ -573,18 +507,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/initial.pdf",
-            "sha256": "71b58bd84cf3a0b117074b268d017d50e932a38fea7cda2b7b364d36fc0f88e1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_tousyo_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:50:55.019Z"
-      }
+      ]
     },
     {
       "target": {
@@ -701,18 +624,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/initial.pdf",
-            "sha256": "fd7293773334cd00ef029a1307402913d2789b63ed1dfedda39d49fd1b5a2356",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_tousyo_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:50:59.434Z"
-      }
+      ]
     },
     {
       "target": {
@@ -829,18 +741,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/initial.pdf",
-            "sha256": "3a050559891d0f3008fc4d251a749ed3eeb7ab12344b0a13d282027ac9ba93c2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_tousyo_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:04.370Z"
-      }
+      ]
     },
     {
       "target": {
@@ -957,18 +858,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/settlement.pdf",
-            "sha256": "8edbc34d33d0672faad93c625e7b5d36acdc5fd54b7815a1b6e6ffe9847d06fd",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/kaikei/kessansyo/r5kessan.files/r5kessansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:09.254Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1010,18 +900,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-2.pdf",
-            "sha256": "d0eff0f0aeae81c118d32ece6ba416c8572c05ca0aa68373ea87268114685fcf",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R52hoseiyosann_s.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:11.934Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1053,18 +932,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-3.pdf",
-            "sha256": "1ba0177460c95988988eab595402e35b2cac4af42f59f34101d183c2f30eb237",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:16.159Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1096,18 +964,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-4.pdf",
-            "sha256": "c492d6f400c8b4a569974c1dd06561943794ac1be8def7b148e91ecffb7b249d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/r5hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:20.131Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1139,18 +996,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-5.pdf",
-            "sha256": "0b7a4aab3a3dce8ec5e660db497e8d1a6fb90761c606a50a5a055896504b94dc",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/05-05yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:24.003Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1182,18 +1028,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-6.pdf",
-            "sha256": "c5a34f9595c550ccca9cc8ed07099b3217affa7a0e2b442f93f176f17e682efd",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei06_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:26.863Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1255,18 +1090,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-7.pdf",
-            "sha256": "f08be2c0d0dd96a6ed768ddca3875e2c59acc7e74e02cc89d8abf32b631259b2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei07_ippan_hosei02_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:30.102Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1328,18 +1152,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-8.pdf",
-            "sha256": "a4bf9e6d299969b52bfb65da2d7fb8a28e9c9740da404ed20da55870ec7b18d5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei08_ippan_hosei03_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:34.459Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1371,18 +1184,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-9.pdf",
-            "sha256": "cbf69b968ac4c3e2d4cbd89bccf691b912ec1249b07896a6e01c6018bffd34f0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei09_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:37.389Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1414,18 +1216,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-10.pdf",
-            "sha256": "a646aae69337b07378de69dd16624cb2a750363a2ab31602d57bff0c29e64827",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei10_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:40.274Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1457,18 +1248,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/supplementary-11.pdf",
-            "sha256": "7e0695e8244d94815dd26b7ed24d546ec9e72b9f62493312ad34f5fd4eb5380d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R5_yosannsyo.files/R5_hosei11_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:43.721Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1500,18 +1280,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-2.pdf",
-            "sha256": "109b20546cbaf57d8b0849c895056d10d870943ec2784c872e056a6fdaa98461",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei2_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:47.127Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1543,18 +1312,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-3.pdf",
-            "sha256": "1b84c7721e6784db847c7400b9c6034a5c1049223f93220ae4340d580342db5c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei3_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:50.136Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1586,18 +1344,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-4.pdf",
-            "sha256": "50d62c0a903abeb9be197480814a56766ec717921a9aed95155c60ed140bb36f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei4_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:53.243Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1629,18 +1376,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-5.pdf",
-            "sha256": "5ccc476bb3ec9938cb4327f7cfb5488a3086138ad06a3ae0ea2ed231ef91d99b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei5_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:56.149Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1672,18 +1408,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-6.pdf",
-            "sha256": "3b7b08d497349bc5b3fd857c6b147f11c1ffd6c9217aed59c2e968f76a35b40c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei6_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:51:59.134Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1715,18 +1440,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-7.pdf",
-            "sha256": "9cf14d0f38789b3891395ceea63da8ab1181edf907600d0ce60ff7ad7eb37464",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei7_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:02.070Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1788,18 +1502,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-8.pdf",
-            "sha256": "bf2002a5a18bb33e5742afdb55d4e82a9da640f5acf1c3bf5ab5f2a26818b4f7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei08_ippan_hosei02_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:05.180Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1861,18 +1564,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-9.pdf",
-            "sha256": "ebce3d69dd0cda6192b1c8163dd8e0c6e12bbb4be0cff48252e5aa091c3a3268",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei09_ippan_hosei03_tokubetsu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:08.631Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1904,18 +1596,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-10.pdf",
-            "sha256": "a34a94cc8842ad6531d92cb6368ddd9491c65e9a77e92ea6b4f5f7a01bbcae93",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei10_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:11.432Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1947,18 +1628,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-11.pdf",
-            "sha256": "5a62325a031313f3401b8be56009bca333a150d9445cb2ac4b160ff95bef3a31",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei11_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:14.567Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1990,18 +1660,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-12.pdf",
-            "sha256": "9e9f5fb740a163b7a21d896597b138a06467e90bbddb833d09eed61f2b4907aa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei12_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:17.879Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2033,18 +1692,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/supplementary-13.pdf",
-            "sha256": "12489f4bac79914b6ed2937e7f1d6223f44b78831dc64483b0d280870cda9c6c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R6_yosannsyo.files/R6_hosei13_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:21.387Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2076,18 +1724,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-2.pdf",
-            "sha256": "7775b8aba869a9715a91869651327ca2ce2eac852a6744df07be702fa20df9cb",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_hosei2_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:24.385Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2129,18 +1766,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-3.pdf",
-            "sha256": "d518ea479e2739a0127ccbd7ca0478c1d29c97e8b7c8aff1ba64288cc6807c1e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7hosei3tokouki2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:27.518Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2172,18 +1798,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-4.pdf",
-            "sha256": "cd27ac1ff123470a52e4de3ce20531bbef886cf1fc1b7e5f05be8f89723fc3ac",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_hosei4_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:30.870Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2215,18 +1830,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-5.pdf",
-            "sha256": "74aaa352f51f8d180d214ec7d9a10eb4565f7c353aeb02a5cc72cdae3c46c71b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_hosei5_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:33.732Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2258,18 +1862,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-6.pdf",
-            "sha256": "b328aa9790163708667e4f441318a0a47bd7c99b281cfe7cf6da02ca532d264f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_hosei6_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:37.118Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2331,18 +1924,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-7.pdf",
-            "sha256": "f3bc54a9ece8e3fc7e86814d1d32d4def857d50879609feedd1a23c2c75c29b5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7hosei7_ippan_2_kokuhokaigo_3_kouki.pdf.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:40.991Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2404,18 +1986,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-8.pdf",
-            "sha256": "100060dd2f6ef434043b9e4e50a74b724538079c848d8564f97b9d25f4517e3b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7hosei8_ippan_3_kokuhokaigo_4_kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:45.591Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2447,18 +2018,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-9.pdf",
-            "sha256": "831b9e6e99fc72ff146e0141dc75bcb2e909a1162fe53a63f430e88f210d6d73",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7_hosei9_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:48.936Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2490,18 +2050,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-10.pdf",
-            "sha256": "46dedda7224b17e2619d04972adbcbf45274a9c528f00d76036c2dfde36943ac",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7hosei10_ippan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:53.412Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2543,18 +2092,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/supplementary-11.pdf",
-            "sha256": "d2af19fdedd39c6e2f0a50075dfb54e8ec243dad4523b70bdebf4ed84eb3402c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/zaisei/yosansyo/R7_yosannsyo.files/R7hosei11_ippan_4_kaigo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:52:57.103Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2948,283 +2486,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-13.pdf",
-            "sha256": "2f31ba2810db3c3d3364338de936714c6d0d14fbc8ae9efa36630f9eb86e625b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-23.pdf",
-            "sha256": "68928d9edc4de6eb26eb03c9de3d19b5dfe596fffc7202e606204a3f177495d9",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/112.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-32.pdf",
-            "sha256": "90f3967ac5eda69e23a8c5b8454e0eafc74db6821c13d2d1244f44948ab707b7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/121.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-52.pdf",
-            "sha256": "ee29fe9e8a034fadc542d88d2745f7377ddedad442e418ecb123390de5e280a9",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/122.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-4.pdf",
-            "sha256": "0f00fe71b2efc307ada6ba33a914fc08097f3b4d933b0e3cb60776fe8fb4899c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/123.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-42.pdf",
-            "sha256": "c8f0011efdf1f392fe3fedb7e9f41397202c280cdf046b75327d28d174a848aa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/131.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-27.pdf",
-            "sha256": "74f8008a7d5c6a3ccd4c41f7c24fa97387d78ae122ada5b4dd1b7b21c25128cd",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/132.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-49.pdf",
-            "sha256": "e1e0163119bc6ab312b2219d3e215d257de964e365e2ee3bba6a9b98ad62cf95",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/211.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-53.pdf",
-            "sha256": "ef8a5f66386398cd122529c6702bb33bd8b98981830051dfc85a1cffeaf3b3b3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/212.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-40.pdf",
-            "sha256": "b89ee63d527a843964d3c42226c1dfd67fdf1e5c1a056318a53895bdb89a12e5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/221.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-9.pdf",
-            "sha256": "25ac51651821abe6441f277383c31c4827e1398e1a9caeb2688cbce303c9bcc5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-34.pdf",
-            "sha256": "9850de51049d5e9d3f6a13d0bbc735b3b79cade850f28d6c4525bbe90171398a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/311.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-45.pdf",
-            "sha256": "d6c63a300b828da5903b3440ff21aa4bc275964a1e17d7b811c025014fc6de15",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/312.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-22.pdf",
-            "sha256": "63c24881c97b6b5ffe3d921236008c9ed12e3db86c3748213700bb9430980eb8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/313.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-30.pdf",
-            "sha256": "81af1e3290e1b364e6c7dc06b356dca1d72211157d75e4d5a8084faa64634ffa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/321.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-1.pdf",
-            "sha256": "06adeb7f96bc87f3f1122b9706e921abd2715139b70b56c7b70eb2c2142a4d67",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/322.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-28.pdf",
-            "sha256": "7516d54d06e703373d49bf66a3848f5109306949dd892766fc5349d3348491ff",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/331.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-44.pdf",
-            "sha256": "d50d518f9cf0420dce4a5b4662ad3f4b421f85d53db0325ea097e926c44805d0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/411.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-48.pdf",
-            "sha256": "d927eb148ab8c9ca0ef3aa977770851349adf2e6561557dce8a7218aba86cbf8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/412.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-41.pdf",
-            "sha256": "c1fa04bcddc94de5d9b121f5283546c3430702db0289923e42d7e307f3e7e54b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/413.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-19.pdf",
-            "sha256": "546662b758c72ed559fdb0040c7f12a0db123e6d65222a2bfe05e93347d14765",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/421.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-17.pdf",
-            "sha256": "36651cc4fba4ebb0adee323afb8113497e7e3d3a5fd523c46384a2c2313e219a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/422.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-51.pdf",
-            "sha256": "ec4aced277d6c9c8836120d232a45f260539448c836524e5f4617e5a9a3feb52",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/423.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-37.pdf",
-            "sha256": "ac4c78b7a176788236d33d4949d618a074e8eddda73721c867c9c4f232d67e39",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/424.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-50.pdf",
-            "sha256": "e53df2c142e1244b00850d5554d1cc1ea9ed55c6d303fa22bd3d24a37f501362",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/431.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-6.pdf",
-            "sha256": "1d88e58d385cbe5c0282899ff23bf587156fddee80798652d7ae5e8d658b3af7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/432.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-12.pdf",
-            "sha256": "2e6e6d3d79d400a5be639b8dac66293c69388836154f5a8c11b6b949d9a57d79",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/433.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-25.pdf",
-            "sha256": "70aaf39925dac37dbc6a463b6282fb53c1126e6917f3c6b87b925cb59dd0c59a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/434.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-8.pdf",
-            "sha256": "254c5d878ac9749ce41c4f6e6a4fcac8c5418785aebc02fb56d853fb6409b469",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/441.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-54.pdf",
-            "sha256": "fa43e5f2268cce8a3c331e4c39c1ba29a221bd36a765b3fa79c5ef3233419bb5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/442.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-2.pdf",
-            "sha256": "0dea7c21f9e16f898e3c675a3845bbd58ca0ac578c134babd15d0e50f6bc09c7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/451.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-14.pdf",
-            "sha256": "359cefc37c805dd64c9f107642ee91c804e78566be8963b76eb8c532d1c96cf3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/452.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-7.pdf",
-            "sha256": "1e94b9f146373ca7644e7a3aaa8eccf7ac78d9e481369c8319cf174836dcffce",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/453.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-43.pdf",
-            "sha256": "d4487c37b5f60221e61fb0c6d73c681626ea10ec8da67b4c7f059a086616b1e4",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/454.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-36.pdf",
-            "sha256": "a4fdddea6ea5ba70f360f2fdea2c2595c84b084299ff6d20acae8d75ab0c56b0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/461.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-39.pdf",
-            "sha256": "b4ef6ffe35578edafe5c0d66c0305c2d8feb229059063aacf814fc71b3044acc",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/462.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-21.pdf",
-            "sha256": "5d0e7fe48da8ddbc1d805b7ee647ce1bc95c06ba9fa308304d9db324cf744cac",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/463.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-38.pdf",
-            "sha256": "b1765d5a5af1c378e76a150aeb80ddb3dcb5cc35a400d61cf7fe8764f14ca317",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/471.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-47.pdf",
-            "sha256": "d8a4c3deebaf2d0d1dcb30c98bfd6b2fb3778b0e561d74f11ef91b11cfa8dad3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/472.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-3.pdf",
-            "sha256": "0ee5b1f61bc0a6a419b75b1822176c2263fc872702c8cabc3c9cc88cce43f30b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/473.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-16.pdf",
-            "sha256": "364aa82f95d2023dfb42c904d06b06e8820a1ea9ac504d69af97015f4a35f7cf",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/474.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-5.pdf",
-            "sha256": "1cee6371ea50dd7102cddfd346a03b6012cc6b4253a014b3ea0cf3e9a25592c1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/481.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-15.pdf",
-            "sha256": "361364f7fc20ac0eebdb19e124a0947c76caf872311cb5cd145f3229d5189a1c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/482.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-10.pdf",
-            "sha256": "27bc113d053fec529caa837158392dd138f7834cf976c2f82b5691c1e3efeeaa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/483.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-11.pdf",
-            "sha256": "282e4fa5f43af17a3464c65a31041be19191d09b1aa4d0512e21dea67a70fd12",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/511.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-24.pdf",
-            "sha256": "689de7390e2098ad47ef7f38b489999b8596ff49bf34b6f85acd5e5f453ec4d4",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/512.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-20.pdf",
-            "sha256": "5480ee7f54738767cf2679a7f2fdb8cd603f3df3143849b94f7875c3005e17cf",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/513.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-35.pdf",
-            "sha256": "a22934ee18e5e9143a3d771d53cb1b52e080b1ecdbc8a8cd79c6e5a5ac712f72",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/521.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-31.pdf",
-            "sha256": "85d9244283cd2a347c1fd1e1f845988c9db6b03d475bd9e0bdb42145ed73ade5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/522.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-46.pdf",
-            "sha256": "d883638e58ca63e8c7dcc0b22869b18727058af10c6911a4bd1f8b40493011bd",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/531.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-33.pdf",
-            "sha256": "952117afd2ed1ca286c6fde7876688de34ef1baea08157dd8c0b11bd4528fb04",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/532.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-18.pdf",
-            "sha256": "3e901c4366637aa129dae92bc7363e00c5fa4cadc5dcb0ebf955de57bfee739f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/533.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-26.pdf",
-            "sha256": "711e4052e0130fbabe4729a586383428fc85cf7c6e5678bbca3b9eb9bd655e14",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/541.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2025/evaluation-settlement-29.pdf",
-            "sha256": "7da2657660dd6311c76ae8284480edd40d9fc7853c62ca36c104e14bd5ae89c1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r8hyouka.files/542.pdf"
-          }
-        ],
-        "archived_at": "2026-10-22T04:28:21.984Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3615,283 +2877,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-16.pdf",
-            "sha256": "51d6e4d43eab7167cad19311409b336d38b4dc14ab2fd081afb9d218f446fe0a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-52.pdf",
-            "sha256": "f3e451920592e30d05fb2350e1ba07a2449a5829578f1607c2a3ddf94700ea48",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-112.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-53.pdf",
-            "sha256": "fca791689922c019f6bc08e0c25e96fbc7006cf1e7b8e3bbcc8e388cb93bc6c1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-121.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-1.pdf",
-            "sha256": "02cdce28afeaca54ccc59ab5ea77b7494394d6fa28ebf3348c10f74319eaccf6",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-122.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-46.pdf",
-            "sha256": "e99c44f1fe22712f79bcefc8a2af2ae8212a38697f7e3d25ebc44875aaad02ca",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-123.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-43.pdf",
-            "sha256": "d50fa6f36c5d4aec4939451b061f0791f655376613a8f23c377ebfd8adf8476c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-131.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-31.pdf",
-            "sha256": "ac820891cbedbe06eb500be0e7dfe26290c0dd5d739287e5c4747196703ed43a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-132.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-10.pdf",
-            "sha256": "2edb3ee556e7fe8d684e4f5ead36f7d05051f2eb1275630f0229a052bbb14490",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-211.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-44.pdf",
-            "sha256": "d8fef644f7d3f1cd0ca1dc3eb5ddc31612053d64deaee1ead88fb635fa0399f2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-212.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-24.pdf",
-            "sha256": "7f200b7e4619eca682ccc7cbf6656b8f27878ab6fc1317e77169012a65eda941",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-221.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-51.pdf",
-            "sha256": "f256d539da2ab24decb6c604cf651aecc67f98e25d2ccb3caa53a2c2d05d6cb7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-34.pdf",
-            "sha256": "b55c17c26573cd085fadb1aa472d496edcaed056adb52cde14c1293e282fa1eb",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-311.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-39.pdf",
-            "sha256": "c930daa36102f1be747b3fc47242939bd44c46370f29d0406c899b23dfce3dae",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-312.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-27.pdf",
-            "sha256": "93e1f47548f31a5ba72305c2657fb93255a6ddef1ce36b7c76c072889192d89f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-313.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-12.pdf",
-            "sha256": "3c43ea006eb1d1c5daa071ad704f6e2ba7b5adf0c40d8d4f9d955741c318f509",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-321.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-6.pdf",
-            "sha256": "1cc7fc7d943c83448efed506d79313c30136912222a667d2825e9baa834cad62",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-322.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-13.pdf",
-            "sha256": "3ed14306be17ec0d5799fe45f383b212d9285d5ecc180c2f8920ae6f4051a3e0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-331.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-35.pdf",
-            "sha256": "b5d16556997eb6644225af570bcdd467c6619ccea893aecc44f39e25ecd02f74",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-411.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-8.pdf",
-            "sha256": "2719d569cb1f9e1a69bd9bffce8ff2afa8db9d39ecc0e6d0ebfd9ecc99663c8c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-412.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-45.pdf",
-            "sha256": "ddfdcdc81b3be87b7c3df53802c4db123caad05008737373467096a1ce275813",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-413.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-17.pdf",
-            "sha256": "55b82c892ad7bd7b4a10b9e80e673c374c930b022ddc40b7ef1c68bc44866a77",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-421.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-49.pdf",
-            "sha256": "ef8005f0cae9690f196183cfa52ea7e399842056f459290f4d23a7d9f440528a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-422.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-42.pdf",
-            "sha256": "d08bf436ad401fa9a07ae094cb42d56da38fe815e48bdf78c45c4831f0569cb4",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-423.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-7.pdf",
-            "sha256": "21893107554e7541e66f94cf48a727de7f681f78a76e1edfbfcf1b755ffcff5f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-424.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-29.pdf",
-            "sha256": "9dd7500da27f9880945af7787f86e0988f1bd958db47e8c0f23f3b13ef9ad849",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-431.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-15.pdf",
-            "sha256": "47252e673dae051ee2ed1c9d63dfd9f38cf73933b19f80c4d1c81a3d082d6862",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-432.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-20.pdf",
-            "sha256": "6e92c06d857c5f252db3321d90cbb9712f32e0211d562c8fe45ba9690c8ac580",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-433.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-14.pdf",
-            "sha256": "41ec640f3b171e63f7d80612d4f7fce04b5e6187a9c324330446d1a2edd99534",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-434.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-4.pdf",
-            "sha256": "13141578e311bf5172e6f7d7bfd20cde706d26b5d8e4b5a56841a0679f9e1873",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-441.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-19.pdf",
-            "sha256": "6dc7fe88c7b12670311983b5d4c7d0c9e9f6d04eb1c33fda92c8ae6d2e81e516",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-442.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-26.pdf",
-            "sha256": "8e50ac3137b35d33767e57097dcbe9ff3cff2c123fc7b21744a33430351f8e32",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-451.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-11.pdf",
-            "sha256": "30b8ad342ffb66838a506d1716b9e340da5ad20fe267fc69b978be0e05250a14",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-452.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-5.pdf",
-            "sha256": "1402545b3581afdc146f3f5df34e43a5eb1d0074805fdda08426deb136d7549e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-453.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-32.pdf",
-            "sha256": "ae6bbeaf5065316d745b26c0c88eb2d0ed0c8332e9fae44bb905fd6003835c70",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-454.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-37.pdf",
-            "sha256": "c1049afc893f8b9a0c4860ed0e31bb8f1a10dabec3ba39ec5a8805bccf32d3da",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-461.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-30.pdf",
-            "sha256": "a0c117fbdc7010a676761d5e591d6f9174dd1643b5044fb0ddd862198450e309",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-462.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-47.pdf",
-            "sha256": "e99c9101704d32e54e5d1b6d2d2d76b776c805657d12bcad3364c2272ec2b984",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-463.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-28.pdf",
-            "sha256": "9d76298d36ab010f92cb61f2de08085375e3c20b58171f13109de65a6ba5497a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-471.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-22.pdf",
-            "sha256": "73c6ad0abdd87948fdba231561751ab9cd4b49343bacd74a619db9ce05e6123c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-472.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-33.pdf",
-            "sha256": "aedc0f364935cb2e1d2752ad4aa2fe4a55b6cd93918d6645cfb1c9c2fefdf9d2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-473.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-21.pdf",
-            "sha256": "7027ab0fdf39078d44a602b4d17095cc0ac6e03b188bda02d19922e90207aefa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-474.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-2.pdf",
-            "sha256": "090a472161df60c0d40fdc40cfe773cfe06af07e369bc5c020ee76e1043612e9",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-481.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-54.pdf",
-            "sha256": "fefc4bf9d8a36781bf6ed9f8de9f6a808cb3c7f78bd35f9313874c5c91154db2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-482.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-25.pdf",
-            "sha256": "8a27adefbc5ae1d932374ea496e7f005af7c81152e404560118150f9dc4697a6",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-483.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-23.pdf",
-            "sha256": "75ba38ec135aa3782d26b307c7c75a35ae2f623a2c5a793e97a2e9386bfc4725",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-511.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-38.pdf",
-            "sha256": "c6aa15eed7710f01118aa696d193eba62996f2f5c0a15a3f2eb5b73db31c4ef4",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-512.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-50.pdf",
-            "sha256": "f05980d5c511e5fa14606eea4507fbac6c49072cdc449805a1e32fc2b34f2daa",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-513.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-18.pdf",
-            "sha256": "5a3a61dd44a28175baae7663905cc02640f6f45e9936f5e2bd4c6368c1c4845b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-521.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-41.pdf",
-            "sha256": "cf5ca1d7213c064e758488ae2b898bd054eea9c7eae6bfd4b5e23458984fa9b6",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-522.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-9.pdf",
-            "sha256": "27c30f55b50dba6a1cce9c36238c289060857e75af01c1ce4fc0592b910155bb",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-531.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-3.pdf",
-            "sha256": "0d17d5a86b01802e2dfad0c678014d4c88b07f9e09e036421b223a8b0e5a1b0c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-532.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-40.pdf",
-            "sha256": "cdc02fec6f0f9361c13a39bbf102a062b7a5bb0e4649d4ea109259f7f0e4c83e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-533.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-48.pdf",
-            "sha256": "ed34ec078a380b2f4c60550f77a1f377b154c838d3cc40d1284bd1dea22271b2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-541.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2024/evaluation-settlement-36.pdf",
-            "sha256": "b8686cf56ee3ddeb72b829b4038ef0069a9b19db59dceef72b3c428deecd6f3f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/R7_gyousei_hyouka.files/r7-542.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:17.876Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4485,428 +3471,7 @@
           "pdf_type": "scan",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-68.pdf",
-            "sha256": "be5ae54c3fae4a6492890e51dfd84440fde277305ba8dea6979aad543534d1d1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kikaku_211.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-25.pdf",
-            "sha256": "3aa433d64175e4d6f31f825cfedcee8310b2ed7b2419d48ff3e95387a2c70808",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kikaku_541.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-80.pdf",
-            "sha256": "ef029fe34c513c3abe37ca25105109e5d36d9ddac9e72089c96a315e81fb99c1",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kikaku_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-60.pdf",
-            "sha256": "a5edaeeee33ed3d7e261ed7cb396d236e2170f3d3574659b09e26ed6a67aaac2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6facility_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-1.pdf",
-            "sha256": "0a5523e5a4a1daead079156ea69047974acd2db9e0f9964e737531d36f9d62d5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6soumu_531v2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-31.pdf",
-            "sha256": "4523ea866d7716e26e86f1944b4223badbf7992a1ff5fe9076d7be89f772d01d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6soumu_532.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-51.pdf",
-            "sha256": "83a7d1cf982847c1da8b7bfb96af373ddcf2ee6dbe6e9b7a7b4df1d4100495f3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6soumu_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-17.pdf",
-            "sha256": "2c13be9a52020e53e0ac982efa9a35dc8359dab19f75fa942dfd0855bd007a37",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kumin_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-57.pdf",
-            "sha256": "950a4bf2db1c07f3236e002d0013973f4aa0a1c2ab605119b9c94e9d4c608708",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-29.pdf",
-            "sha256": "42b84392edfe7e6ad2ef384b5580f5bc61a9647f0302c692741a7cffde09e14f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_112.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-61.pdf",
-            "sha256": "a65cd131bff9bde80bb752f430e62da210865bdfd8c4bc00292c22d2f989323f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_121.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-10.pdf",
-            "sha256": "1edd3aed09af6e0389809f59207e04a38c70ebdc0efe903602fabf1bb898ac0f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_511.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-7.pdf",
-            "sha256": "1d569de4af59c5b564f79e7f633b0c9f2248bfd4d6c8510d225c271695499752",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_512.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-54.pdf",
-            "sha256": "8e60f1109c731a3438ae681dfbdeb5ec2b90bf66b08c87b1f7a62b04413faf78",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_513.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-23.pdf",
-            "sha256": "3321885214fec6d7cbbef6c22970568299fd9348a1d86949c094b89fa5e9b1c5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_521.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-64.pdf",
-            "sha256": "aca54b5ccdcfa1347c14e031d193bcbb2549be23133cf4b2c73d6eda0a3c4614",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_522.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-22.pdf",
-            "sha256": "31cec7b8fa8619780d0513901a53944a20c5d57a97493fc6fdc604d2d457d50f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_533.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-4.pdf",
-            "sha256": "1400fd7d0f913c21cec34ef254337ab756256e282189a999f0ea36980569d437",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_541.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-50.pdf",
-            "sha256": "7a490f4af2625182d8b49ee95d958f44033d7bc01ef74a006a137dd499291e28",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6chiiki_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-46.pdf",
-            "sha256": "69501f0a7eb79fcdc0338c5bbd7fb87db2a13ead7a430f1cdbb44b30ea6b9120",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_121.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-27.pdf",
-            "sha256": "3e88be91104bc38a034155ac0401482578af576081ea8c4fcd347bb256818897",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_122.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-53.pdf",
-            "sha256": "8da9660b5b3c8b06a5937fe1b8e8499b4e2a54c2f3946b32b661055c6aafecde",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_123.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-62.pdf",
-            "sha256": "a86f3f24b2c73564c4307da3502fd74993b5bf5a1ce214d0066c7c8da03f91b6",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_311.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-45.pdf",
-            "sha256": "68962a3d47b34e3215180d9c2451f64176a7e8d18a8662bb26f5472133fc5c0b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_312.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-65.pdf",
-            "sha256": "acb5bedc4fb6ae6a317bca840b014bf933fd3fa974e5e09e6abb5dd792f43214",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_313.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-21.pdf",
-            "sha256": "30daf798cd2524a5d57b57be360c5a22d994d61cc795447b1b3e8ba7922bebb8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_321.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-6.pdf",
-            "sha256": "1b60ad4cbf09456ed9fd664fca6c3be670ee59733d5e136c5294dd8acef98391",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_322.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-11.pdf",
-            "sha256": "1ff4f1d6c6a80f0f835e25a52de082804f30a9491cba2755654e8eba2e8c46ce",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_331.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-13.pdf",
-            "sha256": "27c49ab7a7ec95b3d981088f5dfbaa943173b0321225d54edccce29981121a89",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_424.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-52.pdf",
-            "sha256": "8d1a29911375abaa4bb8295ee8eb5796d1d873de4523b0a4069569223a1fc664",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6sangyou_542.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-48.pdf",
-            "sha256": "729a397aacda0cae74cac11da2a93afd74679dcdd18d8fce020b528cce6456b8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-42.pdf",
-            "sha256": "666dd673ff06682d0da8d325597531210776ea69d476db4b83599dcd9ffc0575",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_421.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-20.pdf",
-            "sha256": "30078cfe9c1191716eb67e3edd844d80eba1d9b4a34fe20ce57460f1bce0c08a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_422.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-72.pdf",
-            "sha256": "d22cffe031fe9458cf3e7582f903ca8590dc7f64ffa9a00c875f0f9165ac244a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_423.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-39.pdf",
-            "sha256": "606850bfa51a1b47d4bce4d22cf9e305eb70fb9c4db5f78845ef2483904b6ca5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_431.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-74.pdf",
-            "sha256": "d7e6676906072774a92fbc41003409e9eb72a033195daf8c7fd6f08c912a81d0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_432.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-37.pdf",
-            "sha256": "5ca5c3d64926f4321924bc4a053d09ad047ff37a3698db2123a5cf4d7af693e5",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_433.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-76.pdf",
-            "sha256": "e49470f9ff79c642dce2824c9ff5de3e30b3bf3a27c206edab4109068ab70d4f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_434.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-35.pdf",
-            "sha256": "576c46e0d65b37a1f95a5d3d78602acd19a62c863ab4d22ecb3a49fd649d45f3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_441.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-82.pdf",
-            "sha256": "f44023d76f1c8fe1a38b8721d8cf88fe8f8b284e9b63b6867d8e96e7e54bef3d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_442.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-81.pdf",
-            "sha256": "f13fcdf25403afa376e7891e582217172d075440d94f48eeb15ba34d442fd2a0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6fukushi_463.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-41.pdf",
-            "sha256": "6622805b370390165ff06fb4d7ad960114d89c1668e172b0227cb15c61c20999",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_442.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-12.pdf",
-            "sha256": "2654cd043191334b6909c90a472335fa48937499a524c6ba74ba5ac3f16b7b50",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_452.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-44.pdf",
-            "sha256": "680182da13ca686643f0cac5b75e87d286d5b7e357f2af2ccf7b6710330574dc",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_453.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-2.pdf",
-            "sha256": "0d8c6d90f2272df1b9cdf44923732c5149ba12f6a6c8da26c9ea91c3a4ac65e7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_454.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-73.pdf",
-            "sha256": "d742075fceb0d32f6b3986ab74ead616ab1f90a5edd258e62443af0ef96ef22a",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kodomo_461.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-14.pdf",
-            "sha256": "29acd338f81449b63786d98a7d1d6381e35d53385224946ce11aa2ee76c60a9c",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kodomo_462.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-67.pdf",
-            "sha256": "b6ec89fcdb7a9e0589959b8bf8c580d608569424169c5f59643d2ed23f271081",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kodomo_463.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-38.pdf",
-            "sha256": "5f0fdef367cdac26e87ddc5c42a660b25c495cc4908a36bacb44ef1adf5382ef",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_131.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-34.pdf",
-            "sha256": "4d576e58656cacba24706b9f74d69b2072e38f6c0cd60cd422d0e9d872281b48",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_132.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-78.pdf",
-            "sha256": "e75ee60ecf888274330b166bce98241251f6ed6743fd5f08e8da4df6f02e28d4",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_211.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-63.pdf",
-            "sha256": "aa02a63e6c0735bdfc41a51aea6840a01b1d4f2a089a585ce698de7e306007b7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_212.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-28.pdf",
-            "sha256": "3f59d65d479985be6b7538385fbb286f0f0a2f10608adf36afdb37d4a6eb1c77",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-19.pdf",
-            "sha256": "2ced2397dba5e915205761ac99ad42b14843cc7e7656fd8dc273f89488d1d909",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshikeikaku_411.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-77.pdf",
-            "sha256": "e6a9dcae7aa16cec797164484d97f1faf488648594833691f16482d3e07ab8d3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kiki_411.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-47.pdf",
-            "sha256": "71462d76730ff1ebfe588236fc6443bce681db2cbb1aa427d5104f2296780d3e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kiki_412.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-30.pdf",
-            "sha256": "44f3a4a63fb584abd88ba04c698a9f7c2c58677aff9a44e8b3da8e762fb7798d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kiki_413.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-3.pdf",
-            "sha256": "13380d07f1ef328fa7fa263db814eaa274b997a5f20e8955ec7322356f500226",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-66.pdf",
-            "sha256": "b2cf33346c334cf35d9dee360a0f3fca1812440f851293e985b97890463d299e",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_122.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-55.pdf",
-            "sha256": "920a01a60ff60475b667200ce44acf96a77d5cda987f2c75f289aa31109a1eb0",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_131.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-70.pdf",
-            "sha256": "c87c3e8c95d92efa13d9146ae400ff6b9adeb0086cebbb54e98210b37ad953ff",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_132.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-15.pdf",
-            "sha256": "29ebbead3d1011d305caaa05b535e7c7b2c098ba97647927becf457cb73c0eb3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_221.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-69.pdf",
-            "sha256": "c5de3f00ef8f8df08212eda1ff861e5e32d59d2b688c6af2bafa3270bf93e1bf",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-71.pdf",
-            "sha256": "caef3fa8b82ec23adcd19d331839084145cbf0d157cc8354cd6b80fe7c9da990",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_411.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-36.pdf",
-            "sha256": "5bd5925a73a9e3d47cfc5db3dd1597e2b74f2a29cf77c3a04fec575da0982ab7",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_412.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-9.pdf",
-            "sha256": "1e7170b5a65f8101b6d7b7e26985f5ce3b78ff4ad6fa4dde857e208aae1135bf",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_413.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-26.pdf",
-            "sha256": "3cc2e29eb66d14e2344f12b2faee695c1f294a27702aa0bdc5c09dd6de85fdd8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6toshiseibi_481.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-40.pdf",
-            "sha256": "64b34960819169d2aad6e462b5cb117017cd50e9e46819de2a2e8ac2accff140",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6rittai_221.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-49.pdf",
-            "sha256": "7663ceccdb5611617f6c87bbe64592ea6f12e68edd3916fe49978857d6633235",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6rittai_222.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-16.pdf",
-            "sha256": "2bc76fc48a93e7939fc0499cca57a763f9d5f3f2e0e35fce6c9e28b7af03b246",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6shigen_132.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-75.pdf",
-            "sha256": "e3aba1cd3aa1b68c938cc0e7c28af2edc6b24d32f4a99670a044b6a9f2b73bc2",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6shigen_481.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-18.pdf",
-            "sha256": "2c6b42293a34376eeecc74ddb7bb7915e678076bb476b5afe6ef2b4891290771",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6shigen_482.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-32.pdf",
-            "sha256": "4aac371e369eccad8d227aa846d42b31eb8c1a93fd9e80b31ea8849d0623713f",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6shigen_483.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-79.pdf",
-            "sha256": "e7864f5ce8324b83e4149278ba383b442708fea5e94cc0e2f4af4b6ec547838b",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_111.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-58.pdf",
-            "sha256": "9a1961374636a60a047d372a87245d47f1fff5d75626efba4ccaaeee5351cb73",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_471.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-5.pdf",
-            "sha256": "1602e8ae7214fba404f50f35377edab015bb4670f0b06529d75bff1c7f828018",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_473.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-56.pdf",
-            "sha256": "948b3a63774986be756f1eecf160f9740055bf792c3368c4285eeb40e3b69167",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_474.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-8.pdf",
-            "sha256": "1dd62ef927b33fa21a477280a9dd9a3335926a4de83f0cd715923e40b6ab9f09",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_521.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-24.pdf",
-            "sha256": "3923d68ce9631c08cc35ead7eda5b0059bee665ac9cc21ee5e60e2c1f0671e2d",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_531.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-59.pdf",
-            "sha256": "9d48b6ff4badcbc730131d91515034904cb64a654efca6177be845cc230708f8",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_451-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-33.pdf",
-            "sha256": "4bffd4cdb6c8f328a56a8a35c6266e87267d4fc91e6957c9efcc42000fb638c3",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6hoken_451-2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-83.pdf",
-            "sha256": "f87ba42aee272cf9bb419aa5c850d03fe35602402e33e35098a6825df1215663",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_472-1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131075/2023/evaluation-settlement-43.pdf",
-            "sha256": "66984852a1b5944ed196ebbf80ff79ac261c836051640111f82f7fb9f3966565",
-            "final_url": "https://www.city.sumida.lg.jp/kuseijoho/gyoseikaikaku_zaisei/gyousei_hyouka/r6gyouseihyouka.files/r6kyouiku_472-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:20.278Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

@@ -122,18 +122,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2026/initial.pdf",
-            "sha256": "fe2f3ce192cd07b653f3d9f204db8ff65d8919db44733a6d3c41eeca8a6bafee",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/2026tousyoyosan_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:36:43.243Z"
-      }
+      ]
     },
     {
       "target": {
@@ -270,28 +259,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/settlement-1.pdf",
-            "sha256": "1eb3b028d1b794bbb498b77270f0d5fac27dbc05b90ab2c375673979508f353c",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_24.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2024/settlement-3.pdf",
-            "sha256": "70761df182cc4e55039a334ce79a01c683e2927ab48f3c2e99447a7daea2f1ac",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_25.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2024/settlement-2.pdf",
-            "sha256": "3711afe760a2317126877d5fee6868cf6df4c2bb4abe0a67516ed085662ecddf",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_26.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:37:02.031Z"
-      }
+      ]
     },
     {
       "target": {
@@ -412,18 +380,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/initial.pdf",
-            "sha256": "5974452f6f468f40a10a594333793500bdb446d365bf94da75284481d0cfa3a7",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20230208174032_9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:47:46.322Z"
-      }
+      ]
     },
     {
       "target": {
@@ -544,18 +501,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/initial.pdf",
-            "sha256": "bdc1b18012b83eda929753f045caa90b9b7a09f1ca7866f4165ca3193633ee2f",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20240208145918_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:47:49.786Z"
-      }
+      ]
     },
     {
       "target": {
@@ -710,33 +656,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/initial-4.pdf",
-            "sha256": "9794b3b5a280217136b0e887f38960fd6d518e7886540a2ea8cb7d85e4c1d99f",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/2025tousyoyosan_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2025/initial-1.pdf",
-            "sha256": "02dbdaf563e38896957b6d879561df9143ea1060661257c9bb99755baf32922a",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/2025tousyoyosan_5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2025/initial-2.pdf",
-            "sha256": "1b110f75c7cc954c93cb7994708e36c18501c8ef321a7063e2e00c1374bfb48a",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/2025tousyoyosan_6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2025/initial-3.pdf",
-            "sha256": "5f1a8a14f62f301402a4aafec23852d692a756b6af594f785fc593772f498afd",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/2025tousyoyosan_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:04.380Z"
-      }
+      ]
     },
     {
       "target": {
@@ -873,28 +793,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/settlement-1.pdf",
-            "sha256": "25c77d9e75934642215277cf4fed9fdbaf38f6909150ecb99356adec4943f58c",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_27.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2023/settlement-3.pdf",
-            "sha256": "835dcf9b5c8cc0ff89081f25c69f61247d3e46f766a37f08067fa7ed6c9856e3",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_28.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2023/settlement-2.pdf",
-            "sha256": "4afcde42e4337d03369c5e96177b1dbce17f44e0cef238925c1b6e26c0088542",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20210301101047_29.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:48:16.155Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1031,28 +930,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/settlement-1.pdf",
-            "sha256": "0f7d8057eb11f36c334d2fc7c445de9b63b62948274e823b751924345c4c8dba",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/751/r7/r7_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2025/settlement-3.pdf",
-            "sha256": "c837ae00dc7485c9a106f31ce76e3a83a40ef326ffd049d149136547ea4c1add",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/751/r7/r7_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131091/2025/settlement-2.pdf",
-            "sha256": "40b87c7964bbc688953b3d12cf234bb38fd4d4c1b9d038bf5726f15a007e6b16",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/751/r7/r7_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-23T10:09:11.049Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1094,18 +972,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-1.pdf",
-            "sha256": "e83fc1a4074016d8accda6f3e61d21d30730fe0caba115250a197c8ac09484d7",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20230427144154_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:12.439Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1147,18 +1014,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-2.pdf",
-            "sha256": "8a90adac51090bb9d055b46abf4db4a68ce378edf1c863c1f429acfc87e9cef7",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20230524135008_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:15.271Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1200,18 +1056,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-3.pdf",
-            "sha256": "c108f63591416c7cd82a189c85f2711165754e887abe8a7055d805e701e540f2",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20230524135008_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:18.396Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1253,18 +1098,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-4.pdf",
-            "sha256": "31f56435f00c45dd4b233cb5e58bfcca9f012df415b15a168d821b46ca913277",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20230912090108_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:22.825Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1306,18 +1140,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-5.pdf",
-            "sha256": "4cc387e56f1d9b06c5b2066f23ac8c3313e3afc7c0e2e4f2a9d1fd78962405ec",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20231108174541_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:26.476Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1359,18 +1182,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-6.pdf",
-            "sha256": "e4f3837f455db04250545b93cbc0e29ff8c5b925d6ecf27006378b11199376fd",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20231211182007_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:29.372Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1412,18 +1224,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-7.pdf",
-            "sha256": "2b4c1e0476348fce4afd973e29fd6f7d37b1baaa5b26931256e6e24733e9844c",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20231226085742_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:32.395Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1525,18 +1326,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/supplementary-8.pdf",
-            "sha256": "38b46605c5ef8a386d73c4ac7d7d9dcc1abcd3d87c29efc09fb0de52b567d344",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20240208155539_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:35.256Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1578,18 +1368,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-1.pdf",
-            "sha256": "95341a73064201484a86f60b62736a8d0951e60ea55efe3c64c146e7f8c665e6",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202401hosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:38.324Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1631,18 +1410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-2.pdf",
-            "sha256": "ad9791181a818c17870955cd4bc6a0a3fcec5295f3b44d12c7077f9c6e079f9b",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202402hosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:41.297Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1684,18 +1452,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-3.pdf",
-            "sha256": "117a09346496f9a39846cb8094b0e80388267acb3c595e63df3859f33990943e",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202403hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:44.142Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1737,18 +1494,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-4.pdf",
-            "sha256": "41273d9f5bd52525682cd578438782bd96d95fc460462edcc706bfe90a384d4a",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202404hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:47.287Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1790,18 +1536,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-5.pdf",
-            "sha256": "783e246d847e49508bf099556d15ba5e22d1e43a52e6f54a6667a7dc073a2cf4",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202405hosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:50.832Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1843,18 +1578,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-6.pdf",
-            "sha256": "5bbf090a28385812bd49759049b293e918760dd2d4462003547e540c6ed69239",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202406hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:53.760Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1956,18 +1680,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/supplementary-7.pdf",
-            "sha256": "18297a31fa4c0a3b7fdf0cd812a245e0448d29c6d6a96138383d7fca55f1c0fc",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202407hosei_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:47:58.609Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2009,18 +1722,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-1.pdf",
-            "sha256": "aa1176544a730646178cb6bb02b6b79aecf41aba468aba69d1b5771269d9a3df",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202406hosei_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:01.375Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2062,18 +1764,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-2.pdf",
-            "sha256": "2fd5c993e4cafdac72108adbb30bbf90a95714ebf98f2f3027ff616be85b1011",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202502hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:04.504Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2115,18 +1806,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-3.pdf",
-            "sha256": "19dcaa54377a9de43fdbccad6b64d3585e68743cad02e30d6e6663f6f1db4358",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202503hosei_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:07.492Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2168,18 +1848,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-4.pdf",
-            "sha256": "23432a9de73755f4f5666a0281755dc23b668e6d95b040a6a6024bfca8930d54",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202504hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:10.258Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2221,18 +1890,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-5.pdf",
-            "sha256": "fc10a847e58c815a5d667bf7dab0096b6da9e0417c26feb714093b2d581ca4f3",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202505hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:13.828Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2274,18 +1932,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-6.pdf",
-            "sha256": "19d0d597aaf44a4390a26d15c99faac6607042accdad8c1017e638d8c4a78db6",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202506hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:16.936Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2387,18 +2034,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2025/supplementary-7.pdf",
-            "sha256": "c97e4e38378ee87bd4933f3ef6cf7da9ecdd88ce4c65744d8fbdba26e7fba823",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202507hosei_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:21.411Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2440,18 +2076,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2026/supplementary-1.pdf",
-            "sha256": "8958b22aad90df4fbcf35faaa9407cd0e5f6300f9a8c835f40865e30eef05bea",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202601hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:24.262Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2493,18 +2118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2026/supplementary-2.pdf",
-            "sha256": "48fd77005d7281bf15fa184b5582471a800aee90dc6f30b19003291d06492252",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202502hosei_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:27.126Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2546,18 +2160,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2026/supplementary-3.pdf",
-            "sha256": "ce5e92dd4e5be36780fe7f2d310afde93a83ffce522093eef8af0bd08cbe928d",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202603hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T07:48:30.139Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2590,18 +2193,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2024/evaluation-settlement.pdf",
-            "sha256": "1ea4d762894c7eabb02f553f07f9b3cc95a41c9623330b7656375005fc8765a0",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20240222105532_36.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:11:26.032Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2621,18 +2213,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131091/2023/evaluation-settlement.pdf",
-            "sha256": "ae4743f92c80b2449947a587bb88c16df155979f8e0950f112a1ddb4ef20348b",
-            "final_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/20240222105532_19.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:37:28.527Z"
-      }
+      ]
     }
   ]
 }

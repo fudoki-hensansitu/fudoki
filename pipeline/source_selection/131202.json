@@ -158,53 +158,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-2.pdf",
-            "sha256": "21b97e720b77edc7f59e332fe7acbf265535c61ce3a0906fd30c7929e599ab93",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08ippansaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-4.pdf",
-            "sha256": "ff2601e134630845f49d4aeaa0ac96a6edab6f2244a932cd80f1259b6c7b8692",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08kokuhosaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-1.pdf",
-            "sha256": "03e236db61fa57a931b0ab2573d33688dd858abbebaffe56dab91397cb006ce1",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08kaigosaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-3.pdf",
-            "sha256": "aa0513929bb1fcb3f3ebd09b2304a2edfcc6e2f95cd314f76c52e0ede709a96f",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08koukisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-5.pdf",
-            "sha256": "59aa51aaa085325263df7f2a2b04f6a26f4a7c17e3b746ef92b9b607e3171f4a",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08ippansainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-8.pdf",
-            "sha256": "f7e3ca324672d35e7177ef880718cd2a751ba897aa25a7a9b8ba9fd99afea146",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08kokuhosainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-6.pdf",
-            "sha256": "6f109dde08baba06270d0f2a1fc94855eb1283020c15adfd8f615ae922b4599a",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08kaigosainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2026/initial-7.pdf",
-            "sha256": "803ad27216f555f366cdd6fc8989a8ff1391b08669bf727d3fd558c62b500127",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/r08tosho/R8yosansetumeisyopdf.files/R08koukisainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T07:10:40.679Z"
-      }
+      ]
     },
     {
       "target": {
@@ -315,18 +269,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/settlement.pdf",
-            "sha256": "90bbbc910a30d46de55c91ffc470aa94ca6b02f4456afa76e33221e5c3aaab3c",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/kessan/r6/06kessansyo.files/02_06jikoubetumeisaisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:51:55.974Z"
-      }
+      ]
     },
     {
       "target": {
@@ -483,53 +426,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-4.pdf",
-            "sha256": "fd4aeb3cc115ff27249cb3d87a7ffd9d107772c39679c73acecbe488eca1beec",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07ippansaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-3.pdf",
-            "sha256": "c5f1363b6f3ef49d4417b5826bad280d5d183352d66015e05de7aeacc7043977",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07kokuhosaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-1.pdf",
-            "sha256": "1ca139ea026b62a5ee5894849870a32efbd1278e99cf89dfd13bc9c1a932f7ae",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07kaigosaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-2.pdf",
-            "sha256": "6cda3031451613dc12c2027e7bc839a6d041c22fdca02b63b2b931813741f62b",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07koukisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-7.pdf",
-            "sha256": "aacd92c525ba94994ee60ca4fa7307d871b061c916067a8e109640bd83261ee0",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07ippansainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-8.pdf",
-            "sha256": "da1ad8835cf6aa9fecbc6497fd11512a20cc405199d25cb6ab6ebae1f6734109",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07kokuhosainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-5.pdf",
-            "sha256": "3dcb2cb8914dbf286d15038473e7fce7a82019aafb41d273354b1813b482391e",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07kaigosainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2025/initial-6.pdf",
-            "sha256": "a5e26fe1da555c053688aee82ecc92d01f5417fa60f5f7b02b90c29c0a922edc",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/r07tosho/R7yosansetumeisyopdf.files/07koukisainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T07:10:30.586Z"
-      }
+      ]
     },
     {
       "target": {
@@ -686,53 +583,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-3.pdf",
-            "sha256": "b738c7cff55c9879e13393059a189417228f104f27c687e078192b31607a3af4",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06ippannsaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-4.pdf",
-            "sha256": "beab615c17c2e936ec2e321f29486b942d542572c13609560f203b298e2e5695",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06kokuhokaikeisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-1.pdf",
-            "sha256": "5bd2c7ad08d4e69b3d84d16c2f9641769fc614b8987e263ce36fa763d92d3ebb",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06kaigokaikeisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-2.pdf",
-            "sha256": "84e0907b53edc37e4e39c9f7c31ca6debe4e3318d5c74669b23a0ae0c8277cd7",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06koukikaikeisaisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-8.pdf",
-            "sha256": "e7dac6c7fc69c9d895beec542ca0781c7745d0960e74bdfbad5abdf34d59591b",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06ippannsainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-7.pdf",
-            "sha256": "c63805620e7a990377e15324b86ae2bb827a53243b53a118b48c9d9be9d271c0",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06kokuhokaikeisainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-6.pdf",
-            "sha256": "57db13e8d9a0c7db6c0a98cc7d8945bc5af84a9bfaa1ea4bb86fa15b99d8bbbb",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06kaigokaikeisainyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2024/initial-5.pdf",
-            "sha256": "14eb675df2ad5dcaf1c44e1a7111b5f2c49c8870dc9600146932e6fa1a3468d3",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/r06tosho/reiwa6pdf.files/06koukikaikeisainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T07:10:06.891Z"
-      }
+      ]
     },
     {
       "target": {
@@ -925,63 +776,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-1.pdf",
-            "sha256": "74260397614ac0b6520a414289a36c00b2d0b8916bbcfde65818684b0b99f357",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/01iltupannsaisilyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-2.pdf",
-            "sha256": "7da62acb77286bffe12ad8eeab00f8f7eaf9632b8a02fe6ac142443884ce7073",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/16kokuhosaisilyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-5.pdf",
-            "sha256": "b61718fb809c19bb7a545a1f7ba71b241956eebcc5fe8988b1c4c4fd3dc98e00",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/18kaigosaisilyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-3.pdf",
-            "sha256": "8679489b7045c22e3ef4bde42c9fc6127439a94d9322d3efe77a9fe80644c9d3",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/20koukisaisilyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-4.pdf",
-            "sha256": "9db7981386604738abd757dc04ae72237fed4fa14275087c595160e4b3302d31",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/22tilyuusilyazilyousaisilyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-8.pdf",
-            "sha256": "5b08924f0bdf4ab29757e5915e7502a07664d5ded16dc4c064c60a1bc8816d94",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/02iltupannsainilyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-7.pdf",
-            "sha256": "40e9e87282c3cda731f9e6c896575d72174f1fc3a84fe6b55f37db4331b42a8e",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/15kokuhosainilyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-10.pdf",
-            "sha256": "7224cb40030cb539888b76c14524b57571a232f61318240930f4a16d7bcd058f",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/17kaigosainilyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-9.pdf",
-            "sha256": "6139b20c4c0c2260917dec9451624efaaf24e978500ba88df7fdc5be7459b2e1",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/19koukisainilyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131202/2023/initial-6.pdf",
-            "sha256": "241eeac25490e136ef57121b29560088a5aaa8e17823890801a11508ba823afe",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/r05tosho/222222.files/21tilyuusilyazilyousainilyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-17T07:11:30.128Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1102,18 +897,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/settlement.pdf",
-            "sha256": "197225b2b4ca4c25d2703359ce8c02c6536600d981405faeb8a373769d7ecacf",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/kessan/r5/05kessansyo.files/02_05jikoubetumeisaisyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T05:44:30.025Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1145,18 +929,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-1.pdf",
-            "sha256": "b04817ad74079f41430a8f873c9f3a5afcee57d5775ac6df3d7119d744f9f3be",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/1111111.files/R5douzihoseiyosannsilyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:04.101Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1188,18 +961,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-2.pdf",
-            "sha256": "cc5c41004bdd5eb864afac2a809d8f3f110aaa2a2da0aa13aac9bfbf634d2c90",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/hoseiyosan.files/6gatsuhoseiyosannsilyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:09.244Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1261,18 +1023,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-3.pdf",
-            "sha256": "00645efe100a2ab3578ae4de457b07460daaff631221d831b791d63d6c8fa221",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/10hoseiyosan.files/0510gatuhoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:13.346Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1314,18 +1065,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-4.pdf",
-            "sha256": "72c52b28ea0ce3055f5dc9cf395d7c2b42cd0356ca6f2d4206e4ece389a46a28",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/0511hoseiyosan.files/0511gatuhoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:18.056Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1357,18 +1097,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-5.pdf",
-            "sha256": "688b8c00ce141067e171e48a7125c68424fdae735a248482c3682e5e7955eac2",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/0502hoseiyosan.files/0502gatuhoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:22.446Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1440,18 +1169,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2023/supplementary-6.pdf",
-            "sha256": "5ff44c272c487352ae02ee4e10c3792d451818ebb925aef5d7d56b07aad6643f",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r05/05saisyuhosei.files/05saisyuhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:27.745Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1503,18 +1221,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-1.pdf",
-            "sha256": "2478aad3aeb3d5d307b14faf7cb8e8989f88bf9738a66774985537b14212fe0c",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/R0609hosei.files/R0609hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:31.978Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1546,18 +1253,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-2.pdf",
-            "sha256": "8fa176abbc4764895e02b81024a000edad6ac59851448f097de3882c160ef63f",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/R0610hoseiyosan.files/R0610hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:36.212Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1589,18 +1285,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-3.pdf",
-            "sha256": "3adaf528e54d5858160a474d6fb2b98e43e92b64caba7bb6148eae0de21ac5e0",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/R0611hoseiyosan.files/R0611hoseiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:40.148Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1632,18 +1317,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-4.pdf",
-            "sha256": "71f523c1dd1927b911a5358bddd7d929de37947e41e8aa0483c0d88fa0f410fe",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/R0612hosei.files/R0612hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:44.137Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1675,18 +1349,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-5.pdf",
-            "sha256": "e54954049126f9beedf946e37d770c899d2f235c913aeeb7c93f8210775e05e3",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/R0702hosei.files/0702hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:48.705Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1748,18 +1411,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2024/supplementary-6.pdf",
-            "sha256": "539371f9aa3758afa966b083aead76fb1fd9ccc913a6f0b874af6423ba7bdee7",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r06/hoseiyosandai6.files/0703hoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:53.426Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1821,18 +1473,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2025/supplementary-1.pdf",
-            "sha256": "37bf063ecb75c2bde1e19a961cf45266015bb1deec03b90ad94c910deca65c5e",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/R0710hosei.files/R0710hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:44:59.177Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1891,18 +1532,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2025/supplementary-3.pdf",
-            "sha256": "e7245c777bc8191e01b6df2dfe0ea83837c18c3f8ae06e454c32384370e4801e",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/R0712hosei.files/R0712hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:45:05.041Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1934,18 +1564,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2025/supplementary-4.pdf",
-            "sha256": "450bac8c7ba0a60f66a9cbd068804aebad04f364b30fab3f3f11f346b817f8f5",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/R0801hosei.files/R0701hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:45:10.213Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2007,18 +1626,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2025/supplementary-5.pdf",
-            "sha256": "483781ab2d4e8ed70129c8a16617459e43041dc5a285ebc3947ce122c522a6bf",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r07/R0803hosei.files/R0803hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:45:14.331Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2080,18 +1688,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131202/2026/supplementary-1.pdf",
-            "sha256": "e991c0c2d0191bc51c4924e149d0dcfdcb43e25fc023c32569a07adb47e918a2",
-            "final_url": "https://www.city.nerima.tokyo.jp/kusei/zaisei/yosan/r08/R810hoseiyosan.files/R0810hoseiyosann.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:45:18.531Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],

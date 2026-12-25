@@ -118,18 +118,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2026/initial.pdf",
-            "sha256": "3bd7b32656021f795361f8174ff0b380c3174330f234b37e28627bd1ae803e82",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/20260205141545.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:50:47.060Z"
-      }
+      ]
     },
     {
       "target": {
@@ -230,18 +219,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/settlement.pdf",
-            "sha256": "e185ff9a9bc1f23648791beee1aaba17c2bceb89457980531a64a1001b8dbbe1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57121/kessannsho_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T14:50:51.073Z"
-      }
+      ]
     },
     {
       "target": {
@@ -358,18 +336,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/initial.pdf",
-            "sha256": "be8e7abdcf83a663e855c631d0824c34c01562e0031e8c893122216b3d0b85a5",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r7_toshimaku_yosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:35.697Z"
-      }
+      ]
     },
     {
       "target": {
@@ -486,18 +453,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/initial.pdf",
-            "sha256": "61004dd874c7c9089e6daa0b8f2ddb3dfbf765968072bd6cd8557d7208405f6c",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r6_toshimaku_yosannsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:38.904Z"
-      }
+      ]
     },
     {
       "target": {
@@ -614,18 +570,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/initial.pdf",
-            "sha256": "39fd08136c6401a2d2a67bae70b9accf60661978061de9e1775aa04bfc17c7e6",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5_toshimaku_yosannsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:42.323Z"
-      }
+      ]
     },
     {
       "target": {
@@ -726,18 +671,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/settlement.pdf",
-            "sha256": "436ffeab0e0411578cb157a0f39035b3282c15f965533e1c086801e690b353e4",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57121/kessannho_5shiori.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T03:49:45.399Z"
-      }
+      ]
     },
     {
       "target": {
@@ -779,18 +713,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2026/supplementary-1.pdf",
-            "sha256": "b70705ccecb44f627a4e69cd8f36c0b455c72267a3195b00facdf23ae83f61ec",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/08hosei-2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:02.892Z"
-      }
+      ]
     },
     {
       "target": {
@@ -822,18 +745,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2026/supplementary-2.pdf",
-            "sha256": "45b3f85648127c6cba011376f1eb66ebb14c7c7e6914546ec1b4adb0d5178477",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/08hosei-3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:08.985Z"
-      }
+      ]
     },
     {
       "target": {
@@ -865,18 +777,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2026/supplementary-3.pdf",
-            "sha256": "887cdfbbe0e5a92dba6c82314822149192a68b112abd2adefab0dd1d1084a64a",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/08hosei-4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:15.348Z"
-      }
+      ]
     },
     {
       "target": {
@@ -908,18 +809,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-1.pdf",
-            "sha256": "5f9519f39385842fb2aed4b389940ebcaf84ed385c5313fdc872a9fd40670834",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r7hosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:21.060Z"
-      }
+      ]
     },
     {
       "target": {
@@ -951,18 +841,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-2.pdf",
-            "sha256": "166603bae71465a8dfc3136745c06f44cd49f179fd8de3b1b0d53c11f92b1431",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:31.742Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1014,18 +893,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-3.pdf",
-            "sha256": "fd886c22b88ea84e47a8710ffca09ff28e98b79f4539251a8d27441b2d117287",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:36.377Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1067,18 +935,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-4.pdf",
-            "sha256": "8d7f84f7caec9715730abbf9357890b727ea5dfad2b1f94a70b12b8ac06e890e",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:42.438Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1140,18 +997,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-5.pdf",
-            "sha256": "f74e0a4cb8f4c9189687e95bf6d47ee6673f06a27f1fb809a2862f4cc3d194b4",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:37:49.285Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1183,18 +1029,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-6.pdf",
-            "sha256": "f8a2e51a1b08985e8d0c0ad36f18a8e8c48c09dcc3b5a3b965dcaec343b0c081",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:02.258Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1226,18 +1061,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-7.pdf",
-            "sha256": "ad97498b008c7c1fa87d26ac7d2bead9c3cac4731f7eb0fc3af9a814b01a43bd",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:10.386Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1269,18 +1093,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-8.pdf",
-            "sha256": "d3ac5b586ca148d3064b282b87cab692edcc4a450f194cd86b8a9322380218a0",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:16.608Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1312,18 +1125,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2025/supplementary-9.pdf",
-            "sha256": "e72e5082e7c7931c9c8062bcb36e5bd7230095f2ddf942e7ec03e1542f6e3544",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/07hosei_9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:23.324Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1355,18 +1157,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-1.pdf",
-            "sha256": "236692e1d3fded4c7dffb78c35d52ecfe2c47c6b3be03b5ce5af34c754969c3b",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:28.565Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1398,18 +1189,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-2.pdf",
-            "sha256": "4d123b4eea151b4366668b63fd6177eab875e7ecc9b34827fa63eef20072114b",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:34.473Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1441,18 +1221,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-3.pdf",
-            "sha256": "0fd3aa693e18f22327fe792a2f3f4943993aebd6c6ee7384bc764bb8b9c06f2a",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:39.406Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1494,18 +1263,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-4.pdf",
-            "sha256": "f04bcd3096fef8056d64a7c94c3faa5fdfbc72d174978210de655ef065815703",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:44.968Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1557,18 +1315,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-5.pdf",
-            "sha256": "268b564adf63c8e6cd0a400d5ce864d20035c890ac917737930b0e37d5d5d29f",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:49.487Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1600,18 +1347,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-6.pdf",
-            "sha256": "02eb9aa690844a10676ead18393c0cf8939fe51586bf48b7032a7e7ef37773af",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:53.606Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1653,18 +1389,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-7.pdf",
-            "sha256": "3369538fd489d51273f4cac6208cbf61fd4a19f0d370027799b3072b0696ae80",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:38:57.948Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1696,18 +1421,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-8.pdf",
-            "sha256": "91bcbebc4faced3a03d707ce528504ea6e632fb7f0781bb914539952fa405206",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_8.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:01.585Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1739,18 +1453,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-9.pdf",
-            "sha256": "8dcbb9dbeb556a5e2a09f8cc52cb39b8ef386af41e477cae23bcd22c361a27dc",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:06.843Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1782,18 +1485,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-10.pdf",
-            "sha256": "ec2cf1ba64b554e23b5bde24409d9374915f0520f9b39c30561a77e1f4a5c77e",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_10.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:12.639Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1845,18 +1537,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/supplementary-11.pdf",
-            "sha256": "7c627c92bde2f5a1c79cf77832e13f2b4e000cf7977eda54f4fe5a9afefe92a7",
-            "final_url": "https://www.city.toshima.lg.jp/documents/57120/r6hosei_11.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:20.289Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1888,18 +1569,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-1.pdf",
-            "sha256": "b976710115a5b2f99c0832aa8d606bc37f0c7735b7fbb3a6d1c47daf721abe26",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:28.156Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1931,18 +1601,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-2.pdf",
-            "sha256": "4de469168c440d450abf3f7e4763da4782be2404554e6c48d1fbfb9d39dbba32",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:33.872Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1974,18 +1633,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-3.pdf",
-            "sha256": "ef2d32b217fdfedf49147918a0dbc799cd249f680dbf1fc08af8492eb6a31fca",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei3.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:38.579Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2017,18 +1665,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-4.pdf",
-            "sha256": "6989c9d7bfb1966854b08930c2cdc2fb947a8d899b00ee533627e5d06ccca106",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei4.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:42.437Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2090,18 +1727,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-5.pdf",
-            "sha256": "55f83fbd2d8f6c9f603e6ea818d828ad30653f5724a7c9564f541c7f3f6bd968",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:47.151Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2153,18 +1779,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-6.pdf",
-            "sha256": "c555affcfc21a29610b53f3e64c5c7b4d649b0ca48f69aff168c4fe8af74d710",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei_yosan_6th.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:51.891Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2206,18 +1821,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-7.pdf",
-            "sha256": "35e9ffa8d712b49c5d0c9c7c731fa8fd3960252255495614b71bc61a92c7316d",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei_yosan_7th.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:39:58.464Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2249,18 +1853,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-8.pdf",
-            "sha256": "ebb9b6d05b86eff10b84ee1f703a2493062e1dc1512b62d78f331124b94c1cf8",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei8_1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:40:08.545Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2292,18 +1885,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/supplementary-9.pdf",
-            "sha256": "cde8aaea85506c4cef41ed0a099a5c2a8b6942916b1dba4a4e6fdc59a0c5bbe1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei9.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T08:40:15.000Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -2336,18 +1918,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2024/evaluation-settlement.pdf",
-            "sha256": "1297f0260b5b8a9508c1792e63ed259c393fd87e6f981c96ffe29d0f7a75e019",
-            "final_url": "https://www.city.toshima.lg.jp/documents/53895/20250905161631.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:12:30.698Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2605,188 +2176,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-9.pdf",
-            "sha256": "31c009bf2f4fdc1ca9dfcebb18ecbb8f8e12a7d910a706e24eb966766eebd1d4",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/01_tvkouhou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-15.pdf",
-            "sha256": "512757f79c8e6cc14d44d09c89c2a1661ea8f8a14c7f462a1a3571d3e45f0ef1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/02_jyouhouka.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-22.pdf",
-            "sha256": "bb4e04d2f26015b4a194089604aef85fe5b8bd56b5ed146ffc7ea8b498e7b66b",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/03_chiikibousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-10.pdf",
-            "sha256": "390488a63c0363d56adcd9bd4122dd008fd2a6f3425309d682c5e23cd0f0a97d",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/04_dannjyobyoudou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-18.pdf",
-            "sha256": "6d6b755313f1bcb1ac81e9cd936d16c6ff2d60cd8854333f889e671ac38158a0",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/05_kuminkatudou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-8.pdf",
-            "sha256": "2e1bf31b4463c02b7bcd063670968e37df3799dfa50c06385a34e56583831b86",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/06_kuminhiroba.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-31.pdf",
-            "sha256": "f19cfde68e1ed82e6bf939bc086dcaedc7904e3edae61708dc8ddf500059efa1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/07_cashuless.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-5.pdf",
-            "sha256": "1cbb7226dd1d45fd848661ca1cdfc89ddfb16f880fc0f2a7e5628f15869d3fa1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/08_farmers.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-33.pdf",
-            "sha256": "fa0967383a61669bdb9dd41ac110615eec9f88a0de2dfe20ba100f725617cb33",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/09_shutenngai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-19.pdf",
-            "sha256": "9277186c13f165136006a525b2c977e5bee5032ab73b54e947350ec63f908832",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/10_inbaunodo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-34.pdf",
-            "sha256": "fbb2a822bcef101283f3338a21cbc3a19048f4d4ce00486b99e3e15c579d3ea7",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/11_kituennjyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-1.pdf",
-            "sha256": "05392b01795a1b1d1e120e81867920bda1face01336c31e205afce63341f0edf",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/12_seinenkouken.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-4.pdf",
-            "sha256": "12691116921b794c9d0628e95da47aa69eef99e758f4c7e5fd0466e8296adc02",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/13ikidurasa.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-7.pdf",
-            "sha256": "2bd1eb7832cfd7ae4b3cc46c6c30e9b4e6e05c48f732c4b7da9a476504f412a6",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/14yobousessyu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-14.pdf",
-            "sha256": "4b4a5221db5004dc6edd10497b9827afa189eb7c8d7026ab5954828258447a59",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/15supottokennsui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-13.pdf",
-            "sha256": "410d171a7a2b22cba6a4d6dd1848d1d09e966b6ed98ff1c254cae77fa979a455",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/16supottonagasaki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-24.pdf",
-            "sha256": "c375c47ba4a7bba8f66e39ec0b1038f579cf1eb28ecc04ae259796c9b865593d",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/17ikuziherupa-.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-27.pdf",
-            "sha256": "d58166f9f718606a7903c47ec3f1239a8728a496e80296c0478c63172e535d4b",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/18hukutoshinn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-35.pdf",
-            "sha256": "fbeee8ce8702252b5422e1302bd924197733f477ac07cfbfc8faa015f322dd59",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/19annsinn.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-16.pdf",
-            "sha256": "587493fbbac3b34984cd3d057ce96ac91c856ea54780e66b16eb5e48a54ebfa2",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/20zitensya.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-26.pdf",
-            "sha256": "c9a6560cef7433b4e82a0dbd1864e11f7b333879b4c4352706f87d9cd764ab67",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/21sdgsninaite.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-29.pdf",
-            "sha256": "de4a717e83d5e17d14dad68ed90b3e206055f20763db60977473af7050081e7c",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/22hatarakikata.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-6.pdf",
-            "sha256": "25507fec3854259d63813c50fe2d5785868d2d67365e4d3316f91d101d40fafb",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki01_ictsuisinkeihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-23.pdf",
-            "sha256": "bf52bbdbe9cc2b29ecf669ebcba8ea8230f68d31db7b6e1cf1f01e9d387a567a",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki02_sougoumadoguchigyoumuitaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-25.pdf",
-            "sha256": "c953fd8dd558b0a54c4974b04f42da2a33a8910c779621958494270aeef59d1c",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki03_tosimamiraibunkazaidankeihi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-17.pdf",
-            "sha256": "5bc44abf10b0d48eb3af0b85b203075b1808b0e21a6a563a2896b097ae054c51",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki04_monodukurimesse.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-28.pdf",
-            "sha256": "d635950969fb1d4931ea01266ce9d99b01f1b0cd2ee1fd859fe317b9ec7bc3d8",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki05_ikebukurohigasiguchikannkouannnaijyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-32.pdf",
-            "sha256": "f7c7c28e4812ded59f6c1dc8cf3579d57b5df7d69668eab704d601ce06bfc048",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki06_poisute.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-20.pdf",
-            "sha256": "a83f39177fd29cb736180305b2020b3ea6132aa810dd5fe910ea3e1d6346e79c",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki07_patorol.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-2.pdf",
-            "sha256": "0a8b73befb6a216313cd5c2fdda1ab0cde5a2c157f2edd978dbbaa68f2d158a1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki08_gankenshin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-3.pdf",
-            "sha256": "105622f5c9d3edc431696ad6afcf3dd7ed3f8c95dfc4e3ea111b2af60ea6714e",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki09_rinjihoikujyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-21.pdf",
-            "sha256": "ac1d4c97f0e9fe0bfb114a8a01d38bfb91562b66a80dc8e69c08a4b56239925b",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki10_sirituhoikjyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-11.pdf",
-            "sha256": "3d139a15995e0cc25108a3e287b29291bf3d672ec16a58f24b8e60dcfe4c415f",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki11_chiikigatahoiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-12.pdf",
-            "sha256": "3dde1e439c122dc97103bce0c0638f731b046502ee2bc008c9e38eb6f14049c1",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shnki12_kouen.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/131164/2023/evaluation-settlement-30.pdf",
-            "sha256": "e44ce971b24627f9917bfb5bed663523c60d91726545ea46545bd8626e24bc97",
-            "final_url": "https://www.city.toshima.lg.jp/documents/49231/shinki13_ictkatuyou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:39:11.898Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

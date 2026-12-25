@@ -148,38 +148,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2026/initial-1.pdf",
-            "sha256": "64ad2be7abb31614bdbbc5fac2682b5a10152bf382102ca8a2e1881a31178d07",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/944/r8ippannkaikeiyosannsyo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/initial-3.pdf",
-            "sha256": "b5bbced26c5221f81186a9356f1d245bf3366734c9117a9d7d2103d1baa2813e",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/945/r8kokuhoyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/initial-2.pdf",
-            "sha256": "84f8597bfc69226cfaeb1e0fe113859a57c66ca761968298cfdb63bfd71e3f7b",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/945/r8gesuidouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/initial-4.pdf",
-            "sha256": "bdbc124eedc7b047a71a19ba1b9bd8c3e97556473c1651fd8395b22af6a26989",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/945/r8tyuusyajyouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/initial-5.pdf",
-            "sha256": "f14e1017ad175031cb6b8656a8dc3b56a2ea9809f407cb1c266c45e60c3553c9",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/945/r8kaigoyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:56:56.114Z"
-      }
+      ]
     },
     {
       "target": {
@@ -330,28 +299,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/settlement-3.pdf",
-            "sha256": "cc8fe152102b675abdd8b6b1e1d3eb191ef789f211381164a8114d3fecca4838",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/775/r7ippannkaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/settlement-1.pdf",
-            "sha256": "55219fb3c04d2cca0ecb4fea979111040beccafdedd596ec09a553317bbaeb3d",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/775/r7tokubetukaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/settlement-2.pdf",
-            "sha256": "5895d36a90fcc7cff9ea3b63202e608876d114abd7f1d4cf05c7e5664665f60b",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/775/r7gesuidou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:57:17.675Z"
-      }
+      ]
     },
     {
       "target": {
@@ -502,28 +450,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/settlement-1.pdf",
-            "sha256": "156ea24bdccb118fa9c5cfb9894b15a5181c3b7ead325d7ccaae94cb50cf6efa",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/558/r6kessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/settlement-3.pdf",
-            "sha256": "8a10209708f57295a1bc8b9bf59b4f450e887958787d59eecefef34d39cc1843",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/558/r6tokubetukaikeikessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/settlement-2.pdf",
-            "sha256": "308a7ca0671db90a15fbbfef904d71a7285dcc41f1f0a1cee5fd5efda7db1378",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/558/r6gesuidoukessannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T00:57:58.046Z"
-      }
+      ]
     },
     {
       "target": {
@@ -670,38 +597,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/initial-3.pdf",
-            "sha256": "477578c6f8dbeb3921e05c6a79191fada5c09a6dfaff6d4ab29c40cd54f58d0b",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/710/r7ippannkaikeiyosannsyosaisyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/initial-4.pdf",
-            "sha256": "540029c032b5528b9541a30bb3f1fd98f303e3401686bf2e75d6d1378d834f99",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/711/r7gesuidouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/initial-1.pdf",
-            "sha256": "177c95c26fbaa884fe12a627babec6939dde87f28ad462ac08d7c7e474b2edd7",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/711/r7tyuusyajyouyosannsyo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/initial-2.pdf",
-            "sha256": "27736796ecca488802dfe961d4331c3ababdd671e1f08590f38efd0c79b8c4e9",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/711/r7kaigoyosannsyo2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/initial-5.pdf",
-            "sha256": "9a1cde48413790a7022d57bdf856ab8319bcd436b1b54a5f07d5ccf9d73727aa",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/711/r7koukiyosannsyo2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:47:03.349Z"
-      }
+      ]
     },
     {
       "target": {
@@ -876,43 +772,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-1.pdf",
-            "sha256": "23323f2a2137ca2ef6c003289d4cabf2bc1a1bbc33ce61cc0ee29a956532b5eb",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/487/r6ippannkaikeiyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-2.pdf",
-            "sha256": "536b70f4db6b86e8f07c66bc59bf36a1667ad7583432843fd92aa7243b6793d7",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/657/r6kokuhoyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-5.pdf",
-            "sha256": "d5418121782e28cc3897b90c001df4ce0ac8318f9a623bf010e1e58872618c71",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/657/r6gesuidouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-6.pdf",
-            "sha256": "e49553e75ff8e6448ec049c2984e5667d3090afe216f4669f4506e588322ae3d",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/657/r6tyuusyajyouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-3.pdf",
-            "sha256": "60cbdd47fe5cb6ac1397974125e7d8beca5f3a09c3e6e21fe8b2a9bd823c1573",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/657/r6kaigoyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/initial-4.pdf",
-            "sha256": "cd1e9d7e63161f2f3dd983dfd9e0fbc511f51fd9653d8d57d1f9dc4fa5f82425",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/657/r6koukiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:47:16.209Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1087,43 +947,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-5.pdf",
-            "sha256": "e661215c23cecb30092ff97bdc69f7f1dc7891c0f0ea27f11892b71cf43000a6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/471/r5ippannyosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-6.pdf",
-            "sha256": "fad524d8045c5b746c6048f9c740a3a6f329f73da2fa9e3a90e23eabc5986a19",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/472/r5kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-3.pdf",
-            "sha256": "69b0eed4b2f2a64900070fd375aafb086fbf89d020af4bf034c2c3e8e82f5af4",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/472/r5gesuidou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-4.pdf",
-            "sha256": "946138da36c886fd1c55a68409e6d8ae7468f1b1bd3a860b6d682dde2093d150",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/472/r5tyuusyazyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-2.pdf",
-            "sha256": "5047bf8013637b1a742f77e86167a9f0b97ab3889cd629d8667d4aef9bfe21b6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/472/r5kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/initial-1.pdf",
-            "sha256": "1c01b1cb32592c87dd08f51eec567a49efa4c87b0f03626d2b597ca60fd043dd",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/472/r5kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:47:31.863Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1234,28 +1058,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/settlement-3.pdf",
-            "sha256": "f67269ab0d0d760ffdea224a4cb0da9e9a5a2964d95550d495789f7c19780d02",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/319/r5kessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/settlement-2.pdf",
-            "sha256": "b044a6de4f3d8e20bae3a9ccfd2f2968ff621a703e906ec9954f727938217f26",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/319/r5tokubetukaikeikessannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/settlement-1.pdf",
-            "sha256": "6006467b02a1dca563926f0d4713771f05e0c67147944204b69ea7fabfc1db18",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/319/r5gesuidoukessannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T06:47:44.402Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1489,38 +1292,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-1-5.pdf",
-            "sha256": "d62adba8ef2428f90e3b5cac1a97159b1df8f0a236459b47fa437812e6b7716c",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-1-1.pdf",
-            "sha256": "029d88c1ae84ef3fc75175fed7c1e7aa291eeb862ea90e253731740bced4f9b7",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kokuho1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-1-2.pdf",
-            "sha256": "35857e7e9707bfa2e50d6835a97c3848cdc49116f5bd268b604d293672c6b929",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5tyuusyajyou1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-1-4.pdf",
-            "sha256": "783ca87c159eacbe878874a3a8078b8bad0493d19e75618d8fafdab59f8737a6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kaigo1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-1-3.pdf",
-            "sha256": "768012021c81391c67baacff3f1a74bba1b00c1bb65430be2eab1768625b3b4a",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kouki1gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:35.096Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1684,33 +1456,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-2-3.pdf",
-            "sha256": "52738941846d3286c6c7397bea05944d4bae2ba7575e9f26426b590be46d20d6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5hosei2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-2-1.pdf",
-            "sha256": "29292732802e6eec8b06d60f0c2b2c7db44e236d5225f37e9c0300dcf5322424",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kokuho2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-2-2.pdf",
-            "sha256": "47a0ad7f46cf166b524542f078b5f7284531593705ae9140d241416844610c20",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kaigo2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-2-4.pdf",
-            "sha256": "c121300c2acb6c21fe2a083fc7cdb33ff40eba51d0d48e1676d1819de490a24d",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kouki2.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:43.449Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1812,23 +1558,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-3-1.pdf",
-            "sha256": "6ec015a47d84f82601693781a145dd86d7a161f25651290eccd2dde3e480cdee",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5hosei3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-3-2.pdf",
-            "sha256": "e93e9590ee2643c01fed1ea148ee5e06d6db5e73ec22071e967ca2fb73b53c44",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/475/r5kouki3gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:48.998Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1886,18 +1616,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-4.pdf",
-            "sha256": "8c088c18de8db15ffd31010a66f70361128cb7da50ae489500d59a1bdd7cc384",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5hosei4gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:52.560Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1955,18 +1674,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-5.pdf",
-            "sha256": "4e7c8879dda9e888dee1a6c3da8d8668714d830e09d24bd13c1a5e57397a8fe9",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann5gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:15:56.659Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2024,18 +1732,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-6.pdf",
-            "sha256": "8cb8aeb648da1ddeae4166bc7fabf80498134a74dae4d76a0029b94016e9acfe",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5hosei6gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:00.112Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2093,18 +1790,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-7.pdf",
-            "sha256": "6fc2e5989bade7b33e771f9b1cd5cfb6ada82e025fec9d32b5a6d81695eee95c",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann7gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:03.619Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2136,18 +1822,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-8.pdf",
-            "sha256": "7b78777b8dc16be56695e3075dbc010c76b61385cb7b4e6bc108b7129747aca0",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann8gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:06.719Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2205,18 +1880,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-9.pdf",
-            "sha256": "926514f809da5523536a67184bfd95944868429a13ba9a42b07d5ce55430af81",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann9gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:09.877Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2274,18 +1938,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-10.pdf",
-            "sha256": "e4102cac5fa669215ccef59e633f0f5d1a70d83d62032f9e4b69fb72b27b1cc1",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippannn10gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:13.366Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2343,18 +1996,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-11.pdf",
-            "sha256": "812e860168d0cb60ac55c028c4084d5dae8d0e0774c4ce85282c47c9f3a573a3",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann11gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:17.007Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2412,18 +2054,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/supplementary-12.pdf",
-            "sha256": "0d37401d141d622a99afd832f56f57ce0a3239136d6f215445dc3ab411fef187",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/011/474/r5ippann12gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:20.427Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2657,38 +2288,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-1-1.pdf",
-            "sha256": "565231c7b41b72e6183ed3bcfb44bcf4bb785dc2a85427cf34fe559030582e20",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-1-2.pdf",
-            "sha256": "63bd5c331a1640acccbc5426672c9a33d6f685f6f75f22dbf0b93f031e356670",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kokuho1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-1-5.pdf",
-            "sha256": "d31c2eeba32fa8b23f38badb018c6bd0bc29d72357322438c9b723c3634e7b87",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6tyuusyazyou1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-1-3.pdf",
-            "sha256": "92b6f4ee45070d77159860b6fa01fb7f57fd42695d56b2da8e0e169bf11481e7",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kaigo1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-1-4.pdf",
-            "sha256": "94cbd725b699b4e9b4f93108413c6e35c25eca615da19f05073002949dcc5a34",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:30.656Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2834,28 +2434,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-2-2.pdf",
-            "sha256": "3f4dff89e4bdf292ec111b2bd409eba87f220556fbef051e6058acb5f6ae03ed",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-2-3.pdf",
-            "sha256": "fbc93f1e8e635f2a4156528be593c4a352c2bd43b017aa26569d53ed53c47eed",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kaigo2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-2-1.pdf",
-            "sha256": "39f0026690180e000ebbd892d26c466e8246dd77e1c301a862568eb4052ae3a7",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kouki2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:37.646Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3001,28 +2580,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-3-3.pdf",
-            "sha256": "f3adbbd0c67d9a735326914ee0700ba68b3fd9b59dd44851831e8e30a85d503a",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-3-1.pdf",
-            "sha256": "249a091d1eb53f948a14553efdcbf3e3209855af7d3a46391aeba11cf58be1db",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kaigo3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-3-2.pdf",
-            "sha256": "41a7cdf4a785a520c8d7626008e5c26d0461f9c6b9f299bb3d7f48007138dc1b",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/318/r6kouki3gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:45.506Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3080,18 +2638,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-4.pdf",
-            "sha256": "ec246ccddda09459eb83feb9e5b0292fc0ac22ee262a915948b8979a5a179f20",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann4gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:48.788Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3149,18 +2696,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-5.pdf",
-            "sha256": "8844551c7b40c5dcbde8069567352e58624dad8fec2da899f5e750160e1c16e1",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann5gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:52.359Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3218,18 +2754,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-6.pdf",
-            "sha256": "e60f973937782751696fb300afb981504c62e09d81a23500c8626fd1472f5ff6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann6gou1.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:56.048Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3287,18 +2812,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-7.pdf",
-            "sha256": "f1c59a451fcf746d7487c8b4895198f943ef51af618f0cd1b13d7df92a61f218",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann7gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:16:59.149Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3356,18 +2870,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-8.pdf",
-            "sha256": "942950df0ee948e7c12b1f814f8e960c11fdc5440456944832e24c53b774079f",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann8gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:02.834Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3425,18 +2928,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-9.pdf",
-            "sha256": "d4027ecb5575245dca10c96bdc999ea374c40dda91ec708ef9791d781aafc85c",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann9gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:06.285Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3494,18 +2986,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/supplementary-10.pdf",
-            "sha256": "07862ce6e78fde3a42e53b69c1dd67d8945fb6b9d3d0155ad3630dfdd2ed3020",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/013/971/r6ippann10gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:09.465Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3739,38 +3220,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-1-1.pdf",
-            "sha256": "2cbc9817dc72b501dc01f1f445fd946d18ff1a70e74f7a9b19229bfae0693fbf",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-1-5.pdf",
-            "sha256": "8809acc8ec51c4511b5f96c3cf6e1368b1f02f356c2f87a89d67f9f2dfda5e77",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kokuho1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-1-2.pdf",
-            "sha256": "55701d0938fb3e90d895e50b2b9160255ee253e4d0308d97bb95cc5a443efa91",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7tyuusyazyou1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-1-3.pdf",
-            "sha256": "5fd59110517bd771c363726eb5861a96282c23ddea382d9fda7f4e9eba3acd54",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kaigo1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-1-4.pdf",
-            "sha256": "6e40b94b24e9bd412bc8d50668187f3634528d56abf3881dfd18a068d8109d11",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:20.245Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3978,38 +3428,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-2-4.pdf",
-            "sha256": "934f019e392b4db17f5a251a211daf9e86a33331f8d5e4fbb33b23b8568de942",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-2-3.pdf",
-            "sha256": "6e550df5e237b647493c64e85b3717a96f3557890a768671948a306dc305cc72",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kokuho2go.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-2-5.pdf",
-            "sha256": "f11a858af57d074f32739fb1672a305d98d7039e31f5ab99b6f6831698881c9c",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7tyuusyazyou2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-2-2.pdf",
-            "sha256": "2fdf9f42131e36dab295955abfa229a1c1018d71c3875a801ced6603fa7054ef",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kaigo2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-2-1.pdf",
-            "sha256": "156058480b6df360705c579d84d0561fdcff891ad0d3689ecf1ca8dc347f40a6",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kouki2go.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:32.695Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4111,23 +3530,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-3-1.pdf",
-            "sha256": "9c3d52d728033838cc2b4e5c5ffffe1e8f550a790c676c94597b3bf8ceee8aac",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-3-2.pdf",
-            "sha256": "f1dec4800a3bb98158d629d2104ed34fb08826baa84c10a28685c29d141fb38b",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/389/r7kaigo3gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:38.276Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4185,18 +3588,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-4.pdf",
-            "sha256": "647045eb56d2fe9bbff3d7942ba314e23293aeec532a81bb0d897f079dcb2944",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann4gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:41.459Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4254,18 +3646,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-5.pdf",
-            "sha256": "ba60be73254701ab449344be7471b025bb12a5fcb7cdd7fbdfdc24b703b0d2ab",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann5gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:44.864Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4323,18 +3704,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-6.pdf",
-            "sha256": "69e6e9f5773b0f9aaa70e4613e1c10501b73c1745f9281f37c9ee15f632c09a0",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann6gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:48.255Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4392,18 +3762,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-7.pdf",
-            "sha256": "6a0b14d8a2ca5867e2121702de7b7e8135260be1d3f4be1f323bb29a6eec19b1",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann7gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:53.543Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4461,18 +3820,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-8.pdf",
-            "sha256": "ddfb3187a9439b75ec6fa8fb8f85bcc7215228c1577de74c4a12dff9b5d76c8a",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann8gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:17:56.905Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4530,18 +3878,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/supplementary-9.pdf",
-            "sha256": "c99bce60df1f150898fa5a8f2c9effe7c88f5db1d0420e363d817af62d5f6db4",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/069/r7ippann9gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:18:00.595Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4775,38 +4112,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-1-2.pdf",
-            "sha256": "63b3eaac4b4c7121bdfac5cf3c0914a1ccdc0fc3c95f89cec782d5eb78f10834",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/012/r8ippann1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-1-1.pdf",
-            "sha256": "0a3bc5e0bb382add9a6012c98412143cdf3c5ed1a630033ca455107ed7a7d34e",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/823/r8kokuho1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-1-5.pdf",
-            "sha256": "e6d70790d5221e864d78e51a5256f9a7f515622333733345b9acd7b3674c5241",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/823/r8tyuusyajyou1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-1-3.pdf",
-            "sha256": "be5c0fda350eedeef31621d6522d87456fb59d5e3f11e01e9fa34fd4aff5f2e4",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/823/r8kaigo1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-1-4.pdf",
-            "sha256": "ccc1ce585e1360ac02d6b195fdd0430e0709853404bcfe817f6561d4a2f2dda1",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/823/r8kouki1gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:18:12.570Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4864,18 +4170,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-2.pdf",
-            "sha256": "47b40fac784aff8d5ef1a0743c5bf4234ba0939ca7e2c08ac719ae90e3c31c36",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/012/r8ippann2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:18:16.036Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4933,18 +4228,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2026/supplementary-3.pdf",
-            "sha256": "44fa59a5ca487a085428953ba00cdc741f76907133bbea1838b7b0f16bb35e70",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/012/r8ippann3gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T09:18:19.479Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
@@ -4974,23 +4258,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2025/evaluation-settlement-1.pdf",
-            "sha256": "3151b1cca7553de6579566dbfbe19f32b06768314cbc1b703c1c9a3a3b355fa0",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/224/r8houkoku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2025/evaluation-settlement-2.pdf",
-            "sha256": "c91db9c74f3f4ce451bc5cabb707edfdb84bdfbee590dfec07685e223efee868",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/016/224/r8gaibuhoukoku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T10:06:38.223Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5017,23 +4285,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2024/evaluation-settlement-1.pdf",
-            "sha256": "42ebfb1fd985a8a9a73c81921b9786805b97bf074ff7c166e456a45067b0beb2",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/319/r7gyouseihyoukahoukokusyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2024/evaluation-settlement-2.pdf",
-            "sha256": "8c82c44ff6893671e6eed2c5924ca1ff5113164f6ce0c987e30b48db192768aa",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/015/319/r7gaibuhyouka.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:18:41.915Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5060,23 +4312,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132217/2023/evaluation-settlement-2.pdf",
-            "sha256": "eaeb3fe4a1d68643a9284c8f7ce14f2c0266ee555cc5023ef934f474c75ec6ae",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/828/r6sesakuhyoukasi-to.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132217/2023/evaluation-settlement-1.pdf",
-            "sha256": "4c9626fbe6ec6f4e9b48edd7d0f6cc8c0edb23cb860cde0217587fd08af28c53",
-            "final_url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/014/828/r6siminnannke-to.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:53:59.957Z"
-      }
+      ]
     }
   ],
   "minutes_selection": {

@@ -198,48 +198,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-6.pdf",
-            "sha256": "ded0d4b1ebcb24c5ef66f28fe40e8677e5afa5279bd7859a28bbb3e4b752f2e7",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022602.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-1.pdf",
-            "sha256": "1d9c691f9ba84d9dab64a162f592a0ecde8e9438a53d917516945b16298a9243",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022603.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-7.pdf",
-            "sha256": "fbb278519c3f4bf31ed13211abac51120628e0a041cf678a9271c7252976bbfe",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022604.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-2.pdf",
-            "sha256": "1e46b63e66ebe84d19ee9c5cffff4d9a12f38784218995eecb4e7957af3e8932",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022605.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-4.pdf",
-            "sha256": "7c4ee3a9336d0a55c01d164ec93b2920728c0846b501f443b775bf191f662f67",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022606.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-5.pdf",
-            "sha256": "ae4a75c4d992f9ddf19d178a67f38ca500b9063a749c8130b324e84d6bceb38f",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022607.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2026/initial-3.pdf",
-            "sha256": "38d78ad0e4f0c87c80458e199650eac58047e10194f2c92670d7e2a89e014985",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/132/2026022608.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T15:56:51.842Z"
-      }
+      ]
     },
     {
       "target": {
@@ -358,23 +317,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2024/settlement-2.pdf",
-            "sha256": "d678c3be06cb4a37f46f8756f6540daccc0bb4f394078e12975671d0401359e5",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r7kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/settlement-1.pdf",
-            "sha256": "3755096eb4783adabdeaf048399efe33bc1878b9d45dd024cd5fe01e34d4c10c",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r7gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:22:41.770Z"
-      }
+      ]
     },
     {
       "target": {
@@ -571,48 +514,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-7.pdf",
-            "sha256": "e8355794d11ed1a1ab980797c42f8d2a02237448ede66abcebd141f11d5a2fc8",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7ippan1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-3.pdf",
-            "sha256": "a6af216f782191908439cfc360ced6075c3cac8147ddd59848eb2ab609c67531",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7ippan2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-1.pdf",
-            "sha256": "007b10b5cf1bd7ea5fe673938269bf5aff3a64bd3a3500fe3301e826d2affb72",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7ippan3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-6.pdf",
-            "sha256": "c9f67e99ad876b3e46cd97e13f1df11bbfebedf0225099adc3d466001f1cbe79",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-5.pdf",
-            "sha256": "c3f1f6685661a0dbfba1ae21f030a640d25781d375a7ce15e95ab4933abfc709",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-4.pdf",
-            "sha256": "a8006b9cc75a0b531b49fec3d926ab55aef8686789c7e4ca0ce6f074f1c49e0a",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/initial-2.pdf",
-            "sha256": "5b43386110141c6d48a9359c7c341957528e58f690e8ffdb664e43b92436d30c",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/033/797/r7gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:14:00.533Z"
-      }
+      ]
     },
     {
       "target": {
@@ -809,48 +711,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-7.pdf",
-            "sha256": "f97c30d328ed2d2ce738c5af345bbcec9530d3ac28999260e514a68f3a033ef7",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6ippan1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-4.pdf",
-            "sha256": "83ef83d0f2de505c20cb6dfa2ca7bd3b29f1ccc3df7c0d4a6e0c81bcc618e0bd",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6ippan2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-1.pdf",
-            "sha256": "014d226280b6abec2fa267f1c51455b937ac7b2f8981de256f5b7a01829307cb",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6ippan_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-6.pdf",
-            "sha256": "bd58c1f40486359e2173e60fc44a0bf65faaa087d8e761c9beda46d429f7dcbc",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-3.pdf",
-            "sha256": "82aa9adc03ca99db684b12faf50a6355340603922f16d7e203bf7b4555f00e02",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-2.pdf",
-            "sha256": "3b25306f4ff96a84781e4b24de21f05ca3e84d933c8127b3743ac45e64be2d70",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/initial-5.pdf",
-            "sha256": "9d15b87f3eb018ce147fda878a59dd98548c31922b22b46b56d911957e9199be",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/032/062/r6gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:14:29.331Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1017,48 +878,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-3.pdf",
-            "sha256": "4a6ac9bd14285d6c2164b6bdb8ccfbe06c0004c8603d284a7682a56904ed78e6",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5ippann_1.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-5.pdf",
-            "sha256": "997349393900c88f641ba5d23e539a3f931d2e28d91125fbcdd55bceadecdf45",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5ippann_2.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-7.pdf",
-            "sha256": "fdfea9b4dc9b6d681ea359aca23df5f6462783fcf22f60e472e3d8aaab2e1d71",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5ippan_3.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-4.pdf",
-            "sha256": "672ece337ff99b2447352153365f0a8ba358d3b3cf0cdb73ddaf90b4ea6f9e54",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5kokuho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-1.pdf",
-            "sha256": "0a95785c495056c35a940e7aa40bbe6152c171c13950e57f4c7f8bd998b13d06",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-2.pdf",
-            "sha256": "2136ef36c26a8aebe726cb178ce6599db7e2d27e7deb874ad9443202199ec0c4",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5kouki.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/initial-6.pdf",
-            "sha256": "bdb929bc022904309363f484590ea676383a810ac6878b49b378abaa72587bd5",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/029/765/r5gesui.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:14:54.103Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1177,23 +997,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2023/settlement-2.pdf",
-            "sha256": "c9b100e9cf36070e1512f02b2800314ab3be99ac190c91ca65d8acd4335ec894",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r6kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/settlement-1.pdf",
-            "sha256": "2364fdab4a3a2bfb6da7ce059909dc740f875d492cd9a3c2e676dcb599911f88",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r6gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:23:00.606Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1312,23 +1116,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2025/settlement-1.pdf",
-            "sha256": "1ec5e2d67c79f788f5b5e5e5d93ee737a60379406c547b1b166b784942f8ba56",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r8kessan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2025/settlement-2.pdf",
-            "sha256": "6aa0e484ac44b0ea2050099dc800148e546262af9607fbbcbaea0499a9c79cd3",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/003/618/r8gesuikessan.pdf"
-          }
-        ],
-        "archived_at": "2026-11-05T07:23:11.218Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1882,68 +1670,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-1.pdf",
-            "sha256": "0393c9a7256ef85d80a7f67b4aa4a282ec66846862b2c8959e893b12af8b85b4",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/01gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-5.pdf",
-            "sha256": "71e1578bfba553bb7c95ed62c1d1ae0607dee8addbd687bfbea855fb48670a7b",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/02seisaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-8.pdf",
-            "sha256": "ad70971ea4c4fd9aee79802b28c48c488ed04834a05d11a047109ef92768ce44",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/03soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-7.pdf",
-            "sha256": "a39c84235807cabc23a8c90657023c6e973d7be3367380e75a75e4d3060afd71",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/04simin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-2.pdf",
-            "sha256": "191129100e48f3de7fc1a81c943e36f9271605744ddc69c4009abb633a652477",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/05kenko.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-11.pdf",
-            "sha256": "e45b6affb655ac9381c519a2f791ccb7547f85b5b8ba6ea020a62602fb6d7195",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/06hukushi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-9.pdf",
-            "sha256": "c1ae6addb5eb7ca2ff4d12c892eb952e200892b3c36ee4dfb8c474e9565d38c0",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/07kodomo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-10.pdf",
-            "sha256": "ce5b8276f6c2ba764fc876f679b0c69c270a0722e8dd1bb08ef31c2828df5a28",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/08machidukuri.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-4.pdf",
-            "sha256": "7088421c3f43f0ea7f47ed68939395bdb4279082a79d35fb0399a854ad85e6f6",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/09kensetsu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-3.pdf",
-            "sha256": "3e152aa919421c4e0b1637ed2f2c326af892e85d9dfb2ac006065c6fe122bfd6",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/10kansa.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2024/evaluation-settlement-6.pdf",
-            "sha256": "7f3122046aa0c9b27d87e641529de47db47d0e048e1dd9a3f87761fedd4b7e37",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/037/388/11kyouiku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-14T16:17:59.789Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2047,78 +1774,7 @@
           "pdf_type": "text",
           "pages": null
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-4.pdf",
-            "sha256": "55b6bd3609d3d5ba71c3e372b63212f11d70603d3b59dfe0bdcebec11fd3be51",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/01gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-1.pdf",
-            "sha256": "24716060a5586c4db5c7d11195dc31e07565b1733c5ac39bed5303c37f0162d0",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/02seisaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-5.pdf",
-            "sha256": "5d66951950e348a23b3957077d9538aaeec63b5357c1267b4186fe21c709d7cf",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/03soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-7.pdf",
-            "sha256": "6e5783dda22915aaca18b63a9a678c25fc1f2a2047f96a902a0cc9edab4a3c84",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/04simin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-9.pdf",
-            "sha256": "97d454751b9f6cb4fa5edacbe928432cecd549cb2b84d0f0076621fcef2d3f73",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/05kenko.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-3.pdf",
-            "sha256": "4847c40cde2ce93fa46d34e17f0a8dc547a6ef6d3a17d9aebccf06339aa6f711",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/06hukusi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-13.pdf",
-            "sha256": "e62df5577aba07561d7a59e6e71cf2ab403f061443df8f7213e5c09194e2d27f",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/07kodomo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-6.pdf",
-            "sha256": "67a93c586ad299c405bce61b19b602213800d7688b60840096702e25892c4a72",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/08matidukuri.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-10.pdf",
-            "sha256": "9be35cc486be8de850c6c3a8a3d778cb72053214b5ea4d524a6447c9797ae375",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/09kensetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-12.pdf",
-            "sha256": "c4bd4312615da3d862a4a41655b7cee72578ed73475952b1cd290c81e666eca3",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/10kaikei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-2.pdf",
-            "sha256": "2a468f8d7edfcf649f6ab00a282175ef729f9261fb4db626c34d431cc47ab3c8",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/11senkan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-11.pdf",
-            "sha256": "a3e11178749ca2999fba0892f42ec72d1c3015b9a9bbe995871c8cda39a0d0cd",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/12kansa.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132144/2023/evaluation-settlement-8.pdf",
-            "sha256": "8f6bbf37d098371dedb185029737ac79c4473ec427f0a155e23792a29656805c",
-            "final_url": "https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/034/122/13kyouiku.pdf"
-          }
-        ],
-        "archived_at": "2026-10-15T12:53:14.220Z"
-      }
+      ]
     }
   ]
 }

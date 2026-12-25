@@ -358,28 +358,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2026/initial-2.pdf",
-            "sha256": "485a2bf2294d6ecdc4cf1ae3775195f7ff4bbc6dfcf6df5ca80e179475361173",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000002/2051/R8_ippan_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2026/initial-1.pdf",
-            "sha256": "351a0d7de2ff7aea32b188eee37cf617ad8364141cae44a82218031f088ca1c8",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000002/2051/R8_tokubetu_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2026/initial-3.pdf",
-            "sha256": "f1bbe3d6849063657fd3408ac180764b09a4fed30dfc1e1fac0f4b284087418e",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000002/2051/R8_kouei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-07T16:17:35.272Z"
-      }
+      ]
     },
     {
       "target": {
@@ -660,23 +639,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2024/settlement-3.pdf",
-            "sha256": "b9e056af78a992ca94fb7a8af20c3d421c26993d79033f34884753a170f317f0",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1972/R6kessan_ippan.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2024/settlement-2.pdf",
-            "sha256": "afe3342a7c10585a1a750447f58bf16028348ae944fdad66b9413392453f8b05",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1972/R6kessan_tokubetu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T01:19:25.626Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1033,28 +996,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2025/initial-3.pdf",
-            "sha256": "fd55569cef76744bd077731b4b7b5a9da1d2201a466f20cba386d2eb4cbcca67",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1869/R7_ippan_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2025/initial-2.pdf",
-            "sha256": "fa4ee00c2030435d4d2ac3098a5a272d6b276e21bf902c88de1c435b8d926f5f",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1869/R7_tokubetu_yosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2025/initial-1.pdf",
-            "sha256": "c49ac78199ed1756f6282d52dc44ddeab59a14fbf933651a5ef6a9dbddf267a3",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1869/R7_kouei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:18:31.654Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1411,28 +1353,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2024/initial-2.pdf",
-            "sha256": "52457ba40b4870ac6406cddbfe7e9c43bbe9cea72987ba53b486b9eff619d17e",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1674/R6_ippan_yosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2024/initial-1.pdf",
-            "sha256": "17d2b63ae19fa6158fce0c4c3b05cbae00cce2b8c4e24c9ccecc9bf8c7681617",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1674/R6_tokubetu_yosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/133078/2024/initial-3.pdf",
-            "sha256": "f7ccf643de5355663802f7d736652a39e7311018de2bbee0fd69e588aac8a76b",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1674/R6_kouei_yosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:18:42.884Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1489,18 +1410,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2023/initial.pdf",
-            "sha256": "857ae0ffdc37bcfb8c6e2159c69b6f29701cdf91dd240b8fd17f46e2437ef7dc",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1515/R05_ippan_yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:18:46.224Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1773,18 +1683,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/133078/2023/settlement-2.pdf",
-            "sha256": "b929228299b8c0eeb8027b3422fbdc8b77327e43dfc1b32316d1ccab4c713328",
-            "final_url": "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000001/1781/R5kessan.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T04:18:56.297Z"
-      }
+      ]
     },
     {
       "target": {

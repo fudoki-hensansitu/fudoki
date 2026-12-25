@@ -274,73 +274,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-1.pdf",
-            "sha256": "0e371f35a5ebd201b14c1ca57afc126b41efc1afa75059ecad0970a2b76fda3d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/505/r8ippann_saishutujikoubetumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-3.pdf",
-            "sha256": "25b8d6c4e8e41845c76da7eec07d41cb7777c822344fab4391b6576052a03926",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kokuho_saishutujikoubetumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-5.pdf",
-            "sha256": "6d81e947b4d156b6b3c0717505bee67a179c8a32c79140003648ee0f89666774",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kukaku_saishutumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-7.pdf",
-            "sha256": "c6d7fafed79d176a61924f4180036b385757036c37498017ba12b8239642caa3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kaigo_saishutujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-2.pdf",
-            "sha256": "247a90075e3db1aeb35f002da40a555b696757d8d51fe46186aa7a831297a304",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kouki_saishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-6.pdf",
-            "sha256": "8b4313d2653f0976c3f883e736f4d186769224e0779d329832c4247f18b085bf",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8byouin_annashi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-4.pdf",
-            "sha256": "362254b0b25af7c9e281122bc9b5bea823bb508aaddcccded89cad67244eec6c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8gesuido_annashi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-9.pdf",
-            "sha256": "58b6c281b57483e864f4835f648a4c53dd97a6538557f37a86886b839741797e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/505/r8ippann_sainyujikoubetumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-12.pdf",
-            "sha256": "ca02c37bf48be2b560c6ceff10c644da35d8de4aed7c37704465f45b013b2a56",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kokuho_sainyujikoubetumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-8.pdf",
-            "sha256": "21bcff083947cb4e37ab537f0e0224a14e30868fdc49821717655f9f6e42b635",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kukaku_sainyuumeisai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-11.pdf",
-            "sha256": "c79b903fd1306ad58359591f510ca2aada53094b6060fd0185f3196195bfcc7c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kaigo_sainyujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/initial-10.pdf",
-            "sha256": "67f4765582306b2e1bdc11a19d908ddef3be4c6f2889acc2fc4830adb49dbf65",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/506/r8kouki_sainyu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:41.576Z"
-      }
+      ]
     },
     {
       "target": {
@@ -749,123 +683,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-5.pdf",
-            "sha256": "37ec821cb97628f94be3cff57b3213189e46cee4d9a1879f1f7ffa29bfaa7706",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0401gikai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-17.pdf",
-            "sha256": "edf2b1bfb60550f6e6027d05411f8f9cb430194255bbcb3f6a5f5fca9dd4ee2d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0501soumu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-3.pdf",
-            "sha256": "09294a0164932adadfcd9637e2850c821ed19adaadedce0b7b1ed51eac42b5e4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0601minnsei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-14.pdf",
-            "sha256": "c9a085131482d2ac22bca10ba8e29904d1dfa941bb1a829bf06b24fc4c77f1b9",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0701eisei.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-6.pdf",
-            "sha256": "52d9200b9f720963fc984677b650269c39081c6a75323f3a0032dfed6a7c6566",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0801roudou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-13.pdf",
-            "sha256": "9fcdb8c4c1082c294ab77a83f61b0b50475482fce810b6cbdc4ff8fb988da143",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0901nougyou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-7.pdf",
-            "sha256": "605f94ac82a3ea90a655833ad23d2338483226ff682824be8db99e09f7677375",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1001shoukou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-12.pdf",
-            "sha256": "8f7a05d44f3e6deb22d8b0d3034a5087d9e37a34ad3d15c9687fc773913f95fd",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1101doboku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-11.pdf",
-            "sha256": "8bcb788d754a45d936dbca80bd850d998cb4c6237ee6087f91dc92788f3594d3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1201shoubou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-4.pdf",
-            "sha256": "0f12bb24276125ff19f62e0849837bb86f3cb1bc77ee5ee0923a9f2e8fb78ca4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1301kyouiku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-9.pdf",
-            "sha256": "73f74f86041d795961fe5713e1495255d481735b237f9d03237ceeea5fa58b99",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1401kousai.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-15.pdf",
-            "sha256": "d603fc43f8137c121098292d2864854c3f66f5914589b6753d73735e25a96a83",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1501shosishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-10.pdf",
-            "sha256": "7a03a26d1812ac645ad9ab2c6a46a32473f5e02124288f08fa1ccdac778bb6ea",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1601yobi.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-1.pdf",
-            "sha256": "008d956662ec98f503e43b64603e51efb32388cccbd70984b3d68c3a262b081b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/2002saishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-16.pdf",
-            "sha256": "dbf1aafe33b5fddfcc0781dcac937663b8630ef33c6a945e6641cd1c0c63c36e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/2403saishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-8.pdf",
-            "sha256": "66b71af59da731f2bebf59f68d274b923261a706d66a02000126419c062c4a0c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/2808saishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-2.pdf",
-            "sha256": "03d74f42ba7c84a3734e641510872d9cfec0d935ef5ccda50e340674bf73ab3f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/3209saishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-22.pdf",
-            "sha256": "9ff5d145933ac92ac53d635961966ca73d9851bd3276dc6aec771eaa9eb1e419",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/0301sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-21.pdf",
-            "sha256": "8d0f813833cbf2b7102d61027b19c8657d5636426fa1e137c08b746f93a99318",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/1902sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-19.pdf",
-            "sha256": "59d76439ffcdc161e113bb0facfbc0c60e74b127fd5389531bba49396697a6f5",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/2303sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-20.pdf",
-            "sha256": "6c12c5241e105adcd45af95b3d2cfddb99bdde178bb37b7b99a37e403ab0c0fe",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/2708sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/settlement-18.pdf",
-            "sha256": "5696198c83982107c128721c3ba8e19a3b52e5e5898201790d71de21ee92e244",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/031/982/3109sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:33.304Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1350,133 +1168,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-16.pdf",
-            "sha256": "ab4dfdd34be294ede7645a11dda73a896cfc78b7eecdd3e53caeb0c4d60bf82a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/027/reiwa6nenndo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-19.pdf",
-            "sha256": "e32504477b081c250fc49633cd6bc907e50b5cc3a21bab3fb0959423cb8da1dd",
-            "final_url": "https://hospital.city.hino.tokyo.jp/images/introduction/financial_results/pdf/r06_balance_sheet.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-1.pdf",
-            "sha256": "187b208748de65afa6a75f41ee051b0e3ded687cb537a943e35173cf35a5c365",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i016.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-13.pdf",
-            "sha256": "9980c10237325d6dfa9a39a05e7e2336ddd080509091a5716f9f4d503c93db77",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i026.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-8.pdf",
-            "sha256": "4c9ee1145223334fa99236bfa110fb2896718ab10a5a1b7b892fca2a13c3810a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i036.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-17.pdf",
-            "sha256": "ab558c23f4934e068c4a6952ddb11bc041c64c2b97730781d984f24c02f2f850",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i046.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-14.pdf",
-            "sha256": "a22673283898b1fde8785422e8412b479e571271a23d056e27ca68c594b66065",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i056.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-15.pdf",
-            "sha256": "a95819c768a9cf1da2ce0d33c9c23a7a6c86588eca3ecedd05bf9115c3b3f0dc",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i066.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-12.pdf",
-            "sha256": "954628369dfd4c42ec53daa2a4f90c32b2530d278ac949f5a9a56b56ff94e4ec",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i076.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-9.pdf",
-            "sha256": "7a210dbde27db971168f8c429ddc69644ed544a5fb5044cd51113923078b83a2",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i086.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-7.pdf",
-            "sha256": "3f9d025c6fab12c170a1a4b7e26b48afd15807fe230a03e8dd36cf2f99e027e5",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i096.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-4.pdf",
-            "sha256": "2d59d30b53a93ffd53373c25eff0934bbaad1451435e70c5697e661720813c46",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i106.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-3.pdf",
-            "sha256": "219ed5f246e139758f0b3fcba0abec4a92707526a52f58a409032f015db1478c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i116.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-5.pdf",
-            "sha256": "34e30c027e238ffee8376979072b9a227b1e2d178ede6bbd85461fe779e32c0f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i126.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-11.pdf",
-            "sha256": "8e0e0c8bc3e9e29da530a3d09d72ba17813fc761bb8c4f8ac67b7add09f91a13",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/i136.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-2.pdf",
-            "sha256": "1dc3e25f73472abedba6336dd42608ab84c2ba9e6a3a05c66db5917bb5525b31",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/02saisyutu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-10.pdf",
-            "sha256": "7e3fe58466ced202d97d9ada689c54b24b244901c957f80a8295c67442cd7d21",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/03saisyutu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-6.pdf",
-            "sha256": "3e173ada4b353ec017f2c3653ae27f01620709da67b1cb65e0a7d9dfb394b619",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/08saisyutu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-18.pdf",
-            "sha256": "d55e1625e843f6c5be204deb02aeb5db10f77ebd150ef2db6a00a4491ced395c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/09saisyutu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-24.pdf",
-            "sha256": "d40cb44f53c2a09056afe0fc4b20bc872cd842bcab44572ee67c6b07681e8df6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/01sainyuujikou6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-23.pdf",
-            "sha256": "bb87e9449aed06b2f68566f9b1b059adf26ab9354c3e1f3b5314fa39f8365659",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/02sainyuu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-22.pdf",
-            "sha256": "96ff10fd698171861c492caf851cd127574ed0c82bf8ce0ea61d2483e3436d87",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/03sainyuu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-20.pdf",
-            "sha256": "408f45ba8270360daff6ea879b614f1e9f921ce244391a197aae35c2c0270a01",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/08sainyuu6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/settlement-21.pdf",
-            "sha256": "548c40d13d7b1a777e135bd3a907a293332cf7382f980b1f6a4aef251ae31e3a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/797/09sainyuu6.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:14.946Z"
-      }
+      ]
     },
     {
       "target": {
@@ -1713,73 +1405,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-1.pdf",
-            "sha256": "0cd89905a8d687127f0803ee426f0965fbb1b107ce6076d4b494d7401d6795b0",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/423/8.saisyutujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-3.pdf",
-            "sha256": "73ad9fbe9a5e5d6c18ed69f9eced1fb49b07250bc20ae053a0b8985df7efa02d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/5.kokuhosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-2.pdf",
-            "sha256": "30fb1d3b8359e08fdfce06f1e9e80e52196a412efc6f3ba07b483439e36b2074",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/5.kukakusaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-7.pdf",
-            "sha256": "f7d19896d5575d4a7d97f3a54355242f102f57ba6f912ca4c94f9fe2404125fe",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/5.kaigosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-4.pdf",
-            "sha256": "80a7efe54af7cbd88eff2f6c04d09d31962d2c7d8a8690fc5847bc05dc066325",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/5.koukisaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-5.pdf",
-            "sha256": "e7fec32931c0942d0a8dc533cbb5ef729a8d0ac55baa51dde6308bea15f66171",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/r7byouinyosansho.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-6.pdf",
-            "sha256": "ee7266aafa683e3833e54cb30e58d48d57e2826f4f21474a0cf2dd689a0c47c4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/r7gesuiyosansho.pdf.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-10.pdf",
-            "sha256": "4ca8e282546165ab3f2764fb8bde347499a392db6fd829991c737d7f09285d5e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/423/7.sainyuujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-8.pdf",
-            "sha256": "14503f61c263cd2f85412c89dacc2cdb8d119e8376e6f39761c4798cead686f6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/4.kokuhosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-11.pdf",
-            "sha256": "e71203ea4f7065e16f76f4279091cdaadaf0aa3d4989f2bb26a74bd55b8f5181",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/4.kukakusainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-12.pdf",
-            "sha256": "ff79b51e5ef542e6bd8712d55008d179f7760775ca1214b2545435161d45ff09",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/4.kaigosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/initial-9.pdf",
-            "sha256": "24c87460a9b32a21d51ef8c25c192fbc3d9736857383d561d980726eb426186b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/424/4.koukisainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:24.849Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2016,73 +1642,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-3.pdf",
-            "sha256": "87062b4c09ff1caa7f6ea5462cc9e33f70128772f52ee3f6b351532074d2b588",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/883/8.saisyutujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-6.pdf",
-            "sha256": "b04f613839c3eec01cb9bf8fd2ea57d63b6e4497f3be29668331659cb4a598ec",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/5.kokuhosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-4.pdf",
-            "sha256": "9aaa2906dac23b52b20714b268fb0fcc01dd467b02673355095ead85be141823",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/5.kukakusaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-2.pdf",
-            "sha256": "76d586232f679153cc29208fcbc893914e9119b4e15a2a29ad5dbb0112fcbabe",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/5.kaigosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-7.pdf",
-            "sha256": "b17e80d583fba03bd943b00b07f33d75e3605fe319bc6877b4985f6102187904",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/5.koukisaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-1.pdf",
-            "sha256": "680c881690f6bc7d585a55ef1a154417522db17b879a612e68a7be57ebfe078a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/r6byouinyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-5.pdf",
-            "sha256": "a391529b604df4dba8508bf33e135c4fd4e3d0b21f18278ff38918017f12bfc9",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/r6gesuiyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-12.pdf",
-            "sha256": "be71991341f4fe10f5af8bd03d816c0d3cdc0deefaf7308a7bf4ee93d0f6f4d3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/883/7.sainyuujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-8.pdf",
-            "sha256": "0809219e33c5f67e59dfb182f1f7712ace0addb4fdbc9139320b2e67c8f58e0e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/4.kokuhosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-10.pdf",
-            "sha256": "4194192c00f13cef30dfac685e6d17662dfe44e2e04515f7efe4033b44e5912e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/4.kukakusainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-11.pdf",
-            "sha256": "45757b5459a71934e05c56a5d2fcfc285826616db4cbed3ba08dec45c54d81c7",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/4.kaigosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/initial-9.pdf",
-            "sha256": "12d58d1ee50899f77171e51741e2231081ca48fd51e3e1898e894192069b97a3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/025/926/4.koukisainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:04:04.834Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2319,73 +1879,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-1.pdf",
-            "sha256": "1ac594fe2d5e386445e14391cfdaf7a139760273b3673d0682ac90581a60f9bd",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/301/8.saishutujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-5.pdf",
-            "sha256": "ada1c941c69a11f6b6f2527387eba32a68fdee963128a7f6845023391792dc15",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/5.kokuhosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-2.pdf",
-            "sha256": "35dbccfc9844d42879ee13097cc4626f7c074ef3aacb24fe969350a21a076deb",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/5.kukakusaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-6.pdf",
-            "sha256": "b124abd18504d80bb861d899f366fdd91f3cc4a72b6b3801d590913f9acaa1b6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/5.kaigosaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-4.pdf",
-            "sha256": "69b74c260b310845d130b66db55b75ff65dd5888763d86c6fb18f3d0a40314b1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/5.koukisaishutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-7.pdf",
-            "sha256": "d06873fb7f7b211f2e0eecf4c6ed372bc950b44fd48927388a71c1a4a6f9b9a6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/r5.byouin.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-3.pdf",
-            "sha256": "66af38b473543e1f3aaa04bc8ec880cbaafa6f49207e3cd5b4e6013368824f11",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/r5.gesui.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-8.pdf",
-            "sha256": "029f240687e2c792b35c60fe67bc1529ac42d25aa5632ffe1da9fff41fe81bc1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/301/7.sainyuujikoubetu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-12.pdf",
-            "sha256": "e35f5edec28df3c99ba58c10fb3bd086211ae6f52eff88e2bbb3191d3f084c83",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/4.kokuhosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-9.pdf",
-            "sha256": "06686094218af39f1fdca7e8fcd40c937a8d228a1cd5ccef85fdd6c69b213916",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/4.kukakusainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-10.pdf",
-            "sha256": "730ea1983ab42fbed69f2fb35ebdeac687b08323e1352c52e1b97dbc187418a9",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/4.kaigosainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/initial-11.pdf",
-            "sha256": "d4d777394625e3802fe524f5efa51a57f2508fb9cb8dcec584d50815cbec6cc7",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/303/4.koukisainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:03:47.372Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2838,133 +2332,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-10.pdf",
-            "sha256": "6756ba133dcc91605a32f9f74995192cf93dfd47d4138e7f2e3a7ba7d9e71d04",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i01.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-6.pdf",
-            "sha256": "3752140ae162f60251dc28e9c70c7c7856d362a73f660c55ad70a729903eca50",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i02.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-1.pdf",
-            "sha256": "03760eff7909b8e618cbb98f4547e82921f9a56efeef7fb146e4d6dbacdc0ec1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i03.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-3.pdf",
-            "sha256": "2033edf93230f84f55edf901617c52249d88e5cb1684961d3a0369b899770004",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i04.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-14.pdf",
-            "sha256": "b991a450ed2234e66ee8e009745b258c2fcd949632a941ef6b5801506c6b00cf",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i05.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-17.pdf",
-            "sha256": "e21cbbeb09b58f6978b8f0763ba938cc6f0b2cc2c2760a060fc530aac15e7747",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i06.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-8.pdf",
-            "sha256": "3f4907bd694bac237282ada2451a7fd28cde96fe182db6b6fc3033a346afdb4b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i07.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-12.pdf",
-            "sha256": "7d706647def3836abe92267af16eaded6b9003d4edfa40b9fe099a2d2bc3fa3f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i08.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-4.pdf",
-            "sha256": "3094fcf15336cf32c16371da5a2a09b8ce4a487c74c804eff132cc9e5084cdf6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i09.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-7.pdf",
-            "sha256": "3bc4447324d0b4a908fc3c2e86b161cbacf5c7aae68d82d56fbbe32217f59f95",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i10.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-19.pdf",
-            "sha256": "f23ddd692b9631c3732ee56740ebeb9fcc170139f0d5cc51aae565501abc2ecf",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i11.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-13.pdf",
-            "sha256": "98f6e967e065452bb1b354d05a1758a885b9178d5a27607a6eb12d5acf2ae093",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i12.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-16.pdf",
-            "sha256": "d65e30cbdb7d34d173a1e7455309b660eced903af4b6f2eacef50625d8c78f72",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/i13.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-18.pdf",
-            "sha256": "e99250d9722f488130882497b74e8c7e8ccbbfb0977e2167e25118b2751ff433",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/02saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-9.pdf",
-            "sha256": "4ef4432d99d6d454527d633464d6234af3a7d7ab466489a40509fa8fac1d07ff",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/03saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-11.pdf",
-            "sha256": "7b8fb1ca886b601cb29f6e8a1d7d271c88a808e041777af0d81c411bef4843eb",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/08saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-5.pdf",
-            "sha256": "35e09fb86f73bb40f63eed21504099baf96e13157c7fe29a051d976b372fd24b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/09saisyutu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-15.pdf",
-            "sha256": "c167022e9f0c71dce9e439d0fbc3620659e2f8f51d53659011a3c7346f0902ab",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/029/071/reiwa5nenndo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-2.pdf",
-            "sha256": "16e5cd09080d9b060ff60b5e5e1e64608124e5c0d45c28eedd198b27cfb4f324",
-            "final_url": "https://hospital.city.hino.tokyo.jp/images/introduction/financial_results/pdf/r05_balance_sheet.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-21.pdf",
-            "sha256": "549a0838e804a4c0867249899b4bf87ad9917816e1af46cdfc0369d9fb2619f5",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/01sainyuujikou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-23.pdf",
-            "sha256": "da3df1e78f7ca3121160cd71e0cfd5a872518cef02830a804ce41d9553632923",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/02sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-22.pdf",
-            "sha256": "be8e9aff305804f5e99552e8b1ac1326d6fd5632c84dff066033add951305da3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/03sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-24.pdf",
-            "sha256": "fba98e2ac974853cc4c25e5cebaecf037cb675b87c74cfbd95c8056a995f8093",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/08sainyuu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/settlement-20.pdf",
-            "sha256": "465945ed20cf771e46dca52a2104149926c2a978856ca9c044af9c0540eff357",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/027/523/09sainyuu.pdf"
-          }
-        ],
-        "archived_at": "2026-11-16T16:03:55.502Z"
-      }
+      ]
     },
     {
       "target": {
@@ -2996,18 +2364,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-1.pdf",
-            "sha256": "c50fe76d01746f7cce22dea5526d29da4f52b88b8b4dad02ae21b313008f516e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/1gouyosansyo.r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:30.261Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3039,18 +2396,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-2.pdf",
-            "sha256": "36ede9bb0e8712e948369d9d50a0ed50b21c68785ec985373509b249963face3",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/2gouyosansyo.r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:33.538Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3100,23 +2446,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-3-2.pdf",
-            "sha256": "6a46080f9ea5be6ba73575e65424f6f5872b04bcf5444b508b83f8fc6e552d94",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/3gouyosansyo.r5.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-3-1.pdf",
-            "sha256": "473fa84b570df8a8751c0c492d9636da6007e2023e6ab1f3cb20924124928953",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kokuho.1gouyosansyo.r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:40.223Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3148,18 +2478,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-4.pdf",
-            "sha256": "8c1b8ec6befd2d8dcfd7ce305cedfeae7e1fe9a5a474a98923657bb68b861d82",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/4gouyosansyo.r5.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:43.606Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3191,18 +2510,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-5.pdf",
-            "sha256": "51ba3841ae12584916316995e1bcde4b5cefabe3a17a66af5ad664792534c3ef",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/5gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:46.882Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3270,28 +2578,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-6-2.pdf",
-            "sha256": "8baeb9e223ef9fd38b327c87c2449dd07fa4a2bdb037e2c87fa39b0438ae1365",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/6gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-6-3.pdf",
-            "sha256": "92e93038c350fe7d9d0fdbc8929769f1e3a10ecb6a8677ab28dc6dd01f4e4815",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kaigo_1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-6-1.pdf",
-            "sha256": "3bca90e4796200756bce46729907e9ef772239d1361c54a85f07629483cfd3fe",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kouki_1gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:25:57.523Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3341,23 +2628,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-7-1.pdf",
-            "sha256": "2947f6130fac0bae8675beccacca2f83f7916566575ef00e9c68450b0194afc8",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/7gouyosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-7-2.pdf",
-            "sha256": "d441b77beb00265cd798cdc01953559821a06f5ba30279cab5d51db40ecc43eb",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kago2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:06.165Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3443,33 +2714,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-8-2.pdf",
-            "sha256": "6f9d1a56a430e354d7fae50529de4d13c75805b8fe82cac9e28c7569980a9b8e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/8gouyosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-8-3.pdf",
-            "sha256": "9eab04cb2d5cb0a891907ffb947b5295b105e0e49dade1c20b96f16c5fb16fe1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kokuho2gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-8-4.pdf",
-            "sha256": "d85769bfd53f0efd03f60b8d0be30d23d26b9ecb7bc4c9fbc93b1fa2533c7c96",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kaigo3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-8-1.pdf",
-            "sha256": "055b57f6375b785d812c5f11ac960462bbd73e9b245d928c6fd22ee0094715a7",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kouki2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:14.838Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3501,18 +2746,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-9.pdf",
-            "sha256": "05718d4a45df4f18b4a437e0fec40b8eb2d3f285bbf3000058f4bb97bc51d200",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/9gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:17.623Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3544,18 +2778,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-10.pdf",
-            "sha256": "3c3994dc31fc38856808f2aa66a604d996a49a4c26aa59dadf51e1b6a4d9aac1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/10gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:20.791Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3659,38 +2882,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-11-2.pdf",
-            "sha256": "6c93e45e81b0f1ae30c0acbaeb3f4be657183aed3fbabfbad3937c4987fe51ba",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/11gouyosansyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-11-5.pdf",
-            "sha256": "d3673ac3f2cf3888338113d3192fc6cc4e19f439e33c12dac0953665ed7089d9",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kokuho3gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-11-4.pdf",
-            "sha256": "c515362531c5d68f7b4a284232760299377b15cb67735914a88010f51a429938",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kukaku1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-11-3.pdf",
-            "sha256": "7ed01a66e79b1a14262ed4b50145a7105f9913453033f739aaa924620ec0a370",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kaigo4gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-11-1.pdf",
-            "sha256": "440017cd34875958b275ac50a5e667f1fcdf8ecfcab54d2b455826a45f4c3411",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/kouki3gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:36.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3722,18 +2914,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2023/supplementary-12.pdf",
-            "sha256": "4b3b0c751a2b0700b86823e1602a3147e7447d412a8360ffd065e8674b625e1a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/023/708/12gouyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:39.769Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3765,18 +2946,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-1.pdf",
-            "sha256": "3fc1aff09a50468dc1cf7c941c4cf94283283db89208ffc49111f528b6ee2a66",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/1gouyosansho.r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:42.733Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3808,18 +2978,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-2.pdf",
-            "sha256": "9696b445b52e7056f0b78f3a7e242bd91b81da14897316a3a42436e3b5375e2b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/2gouippanyosannsho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:45.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3869,23 +3028,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-3-2.pdf",
-            "sha256": "8305f16299af4f7e5f626dba934c9349119c348fb1468201fa18f21f968a77dd",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/3gouippanyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-3-1.pdf",
-            "sha256": "728b4ad73223d7bd6960b3ec598d674185076a64bfba60dd11e0af87f25c04f4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kokuho1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:52.808Z"
-      }
+      ]
     },
     {
       "target": {
@@ -3917,18 +3060,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-4.pdf",
-            "sha256": "cabd3087825c6ca62f2cc3c49a40e084160038d05794217cf9e5eac7753c24ad",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/4gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:26:56.351Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4032,38 +3164,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-5-1.pdf",
-            "sha256": "678d2d46f939aafac16e867efd5d219c3f7384d3bd26ea0fef4e713e8680e00f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/5gouippanyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-5-4.pdf",
-            "sha256": "cd8c91e048b957b8b900358776d96dc00462e72426d81152beebde479d7dfab7",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kokuho2gouu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-5-5.pdf",
-            "sha256": "e22ed74413e1112fed68c3464e685db1deac423dd34c322009c44ffba4de7f08",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kukaku1gouu.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-5-3.pdf",
-            "sha256": "bfe950774870239282dc45f1dc74c272f77a6bfa693ab1f6bab546b88e1b0729",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kaigo1gou.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-5-2.pdf",
-            "sha256": "b7166c98952ae321febd299bbd25adfb9cfabebf846c719246b7680ca0402a13",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kouki1gouu.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:06.248Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4113,23 +3214,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-6-2.pdf",
-            "sha256": "79eb8c4a75138a61cddec4982796eeb4005a6278c39fb9231e6b9a92f1593b5d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/6gouippanyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-6-1.pdf",
-            "sha256": "066444b2e5d4c856ceaafa9150a59ca4b8895db3aab7d15f881ce05f767bb6a4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kaigo2gou.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:11.497Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4161,18 +3246,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-7.pdf",
-            "sha256": "c211fbfbbb4a1727d55d120517bc94b213f9ae3497c3ce3c5e9f8c1e9c9070b4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/ippann7gouyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:14.671Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4222,23 +3296,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-8-1.pdf",
-            "sha256": "2faf76843f8ec3571125a4397e877e190f3b2b0eb7e0257b2c90413eeb4c4ce9",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/ippann8gouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-8-2.pdf",
-            "sha256": "ee1218b4b15bd6a89d9ccf7d4a283621549b2e265cab4111b84811ef1755cc44",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kaigo3gouyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:19.859Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4324,33 +3382,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-9-4.pdf",
-            "sha256": "ad32f16a89c589c71e790c6222f6a490d374feefb72701bec05fb27016804ee0",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/ippannkaikei9gouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-9-2.pdf",
-            "sha256": "51c19dbfad46e28637878b2fa55ea6e4f732064bc05c97244c1b23109fac07e4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/3goukokuhoyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-9-1.pdf",
-            "sha256": "2c1dffe386a94ce33f9ab89c8d4a0b6baa1277128eaf6499eb58a2612f52e8d8",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kaigo4gouyosannsyo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-9-3.pdf",
-            "sha256": "7efe1f81e4621f329e10ab0879ff3fca53dcf2f7fa83defc28371b12ecc612c6",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/2goukoukiyosannsyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:27.671Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4454,38 +3486,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-10-1.pdf",
-            "sha256": "2b82b3e56567abbcce55f3800e6e8862aa677ce47dd811bd27911d6d7d5939fc",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/10gouyosansho.r6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-10-4.pdf",
-            "sha256": "e62b8180dc7e5731fc6f56763f0b25e89fd7d9ede1d75a4b39d83ca579c12ae5",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kokuho4gou.r6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-10-2.pdf",
-            "sha256": "96f4dbcc82de7b4f5b7fd997b27ef7d715ce444394879a44f42701ae93bc448d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kukaku2gou.r6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-10-3.pdf",
-            "sha256": "aa88cf8a48004a58970cead92cc58cb0224389b30b332017763dc031835697da",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kaigo5gou.r6.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-10-5.pdf",
-            "sha256": "ef18b39c037c46c2e8e8235cb2bf929a8a259cadd7f0892bf491ce365f635c78",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/kouki3gou.r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:37.266Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4517,18 +3518,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2024/supplementary-11.pdf",
-            "sha256": "757ceed36d53069af1898a6e4cbe6a73f32ee560ce74b48b0edc2fd6376c258c",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/395/11gouyosansho.r6.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:40.262Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4560,18 +3550,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-1.pdf",
-            "sha256": "b7988caaff8f450220878f0425373186b56600b7cb9df1e7f5282bab49508a49",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/1gouyosansho.r7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:44.111Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4603,18 +3582,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-2.pdf",
-            "sha256": "73b7d98754f78a073ffa5ac64167e89eb794c7f5eed0e33190e81de793257a96",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/2gouyosansho.r7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:47.087Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4700,33 +3668,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-3-2.pdf",
-            "sha256": "8e75a82fc79166b9efebb6b786a39a2b2c27b5a40d4a85f7eb45361c6c3d67f5",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/3gouyosansho.r7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-3-1.pdf",
-            "sha256": "84f55b1933ba7f07a56f701ddcd08468776aa01d10acccbf6bf69f099340f876",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kokuho1gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-3-3.pdf",
-            "sha256": "e3d69c8b2a488e42b4be272caa0045c4e173a645aae2249bfcdd64f1e445d161",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kaigo1gouyosansho..pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-3-4.pdf",
-            "sha256": "ea1735851b4593aaa6ccf8ccefcae0dcfef708f92ac384c5ab00e1b03cb39d10",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kouki1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:27:57.168Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4758,18 +3700,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-4.pdf",
-            "sha256": "1ebcc99a48e77e5784cb6e948cafe5b0a2867d844784f3b5c5c2fd1437c0a6b4",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/4gouyosansho.r7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:02.946Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4909,48 +3840,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-7.pdf",
-            "sha256": "f692cb2d5ae73e691778d2a227b9be129d6570a016e1406ecff6b820d2345b8d",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/5gouyosansho.r7.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-5.pdf",
-            "sha256": "cad432bf4ac991ca38f5636cc6cdc3cd138a1180f87c4f5ad316036194fb7cce",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kokuho2gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-3.pdf",
-            "sha256": "5e816b722a50b4dcdc1951ba58f71c69515103dc6d5aee7fa676c9020e2f6456",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kokuho3gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-6.pdf",
-            "sha256": "eaa0d71be5f526f0115ddfc3e29e5019d955ab006e6016b3ce14ee53382d5072",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kukaku1gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-4.pdf",
-            "sha256": "b4d118d92b67d865439b3c03dc65f5c8b335b62e65a9dde7446adf16ac8a8361",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kaigo2gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-1.pdf",
-            "sha256": "1de2eed3bb319a02e505b6780ee70cb276857d0615d0c93498deec777f328f9e",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kaigo3gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-5-2.pdf",
-            "sha256": "385608e54dcafa855103bbbcf104e055f455a7ab03552e93a475cae72f828d5a",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kouki2gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:31.218Z"
-      }
+      ]
     },
     {
       "target": {
@@ -4982,18 +3872,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-6.pdf",
-            "sha256": "d9341b8632736b2d2c7cee1034250b9243c1bd168224878dde40808da5a5d1af",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/6gouyosansho.r7.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:34.299Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5025,18 +3904,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-7.pdf",
-            "sha256": "32240506d857feed3033863db293d3c20600280f8570f41116fec4a81ebbbb90",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/7gouhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:39.507Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5068,18 +3936,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-8.pdf",
-            "sha256": "a404d7463d9a368562802e2e21b8897eb62d363d9e3429d3752fa7b7f7f6f764",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/8gouhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:42.950Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5111,18 +3968,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-9.pdf",
-            "sha256": "45a00207c9019c462a9587336b636a0279ac8f43ac6f49bc75392bbc6e04a8d0",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/9gouhoseiyosansyo.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:46.552Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5226,38 +4072,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-10-2.pdf",
-            "sha256": "2ca0a07808626b24bf097547e18921222e125952489728adf88744c474a49293",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/10gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-10-1.pdf",
-            "sha256": "20ad7203c4b590f580fb8c3a08706e5c390359aa25f5bac35c4c3d4ed574734f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/kokuho_4.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-10-4.pdf",
-            "sha256": "6de264628ff5992a8ca14e5af9dec25ad997ec3530b2b97c76cea2181d794ca8",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/2gou_kukaku.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-10-5.pdf",
-            "sha256": "d82ec904d0a6962a8cea18e2903e52c7170cb19ac071abcabeb6200277a77724",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/4gou_kaigo.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-10-3.pdf",
-            "sha256": "3a7724e7dc50ca3373d9bdb919d8456fbb360f8a51706e4e0177b5ca9e36d96b",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/3gou_kouki.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:28:56.386Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5289,18 +4104,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2025/supplementary-11.pdf",
-            "sha256": "43381091b371284f2e47bc9b0fb223ed201bc196ee7405c81b7abd63c64adc14",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/028/667/11gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:00.524Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5332,18 +4136,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-1.pdf",
-            "sha256": "a43c418c7a0ef1f2d7634b6d20acc2107c7eb01c666265b0de6490cafeefc727",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r81yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:03.441Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5375,18 +4168,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-2.pdf",
-            "sha256": "d4e256d07cffc42829a20fb3ae5e9675c1cd49f2dcf902eec21ae7c12185ba6f",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r82yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:06.851Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5418,18 +4200,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-3.pdf",
-            "sha256": "d27b1488ba194818c2df8c2804320c4b9da68d4a9a36fcc669792599aeaa0cc7",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r83yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:10.621Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5461,18 +4232,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-4.pdf",
-            "sha256": "ff9984436a8e12f3ef0c3b495ad3e75cad81db4e37c0055d5a7e7fa5dc590409",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r84yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:13.809Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5504,18 +4264,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-5.pdf",
-            "sha256": "7196837350f4360f6e85953df9bc73252fd1e3007a30ae323a6c307948364dfc",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r85yosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:17.125Z"
-      }
+      ]
     },
     {
       "target": {
@@ -5601,33 +4350,7 @@
             }
           ]
         }
-      ],
-      "archive": {
-        "bucket": "fudoki-inputs",
-        "files": [
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-6-2.pdf",
-            "sha256": "26bee62906cd0f6562e541a180a9449436a31b7b3d4abd46bdaeaf782c7b2280",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/r86yosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-6-3.pdf",
-            "sha256": "8ed72a9d1d4e572ab228e370ad981d4d0d2347110515fba8ec1516dbc8bb9544",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/kokuho1gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-6-4.pdf",
-            "sha256": "e61fb8814414fb1fc1b652b90da9e8dd4851bcf9da305865e507252d248b7a71",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/kaigo1gouyosansho.pdf"
-          },
-          {
-            "key": "fiscal/source-selection/132128/2026/supplementary-6-1.pdf",
-            "sha256": "11c995804a9c722542f1f99067195bb23109947f73de6277a7471e9cee1558c1",
-            "final_url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/030/792/kouki1gouyosansho.pdf"
-          }
-        ],
-        "archived_at": "2026-10-08T10:29:29.315Z"
-      }
+      ]
     }
   ],
   "unresolved_candidates": [],
