@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-import subprocess
 
 import numpy as np
 
-DPI = 144
+from ingestion.lib.page_image import DPI, render
+
 DARK = 128
 
 
@@ -30,40 +31,30 @@ class PageRules:
     horizontal: tuple[Rule, ...]
 
 
-def render(pdf: Path, page: int, dpi: int = DPI) -> np.ndarray:
-    data = subprocess.check_output(['pdftoppm', '-cropbox', '-gray', '-r', str(dpi), '-f', str(page), '-l', str(page),
-                                    str(pdf)])
-    magic, size, depth, pixels = data.split(b'\n', 3)
-    if magic != b'P5' or depth != b'255':
-        raise ValueError('Unexpected pdftoppm output; expected 8-bit PGM')
-    width, height = map(int, size.split())
-    return np.frombuffer(pixels, np.uint8, count=width * height).reshape(height, width)
-
-
 def _runs(dark: np.ndarray, minimum: int) -> list[tuple[int, int, int]]:
-    padded = np.zeros((dark.shape[0] + 2, dark.shape[1]), np.int8)
-    padded[1:-1] = dark
-    edges = np.diff(padded, axis=0)
-    found = []
-    for column in range(dark.shape[1]):
-        starts = np.flatnonzero(edges[:, column] == 1)
-        ends = np.flatnonzero(edges[:, column] == -1)
-        for start, end in zip(starts, ends):
-            if end - start >= minimum:
-                found.append((column, int(start), int(end)))
-    return found
+    columns = np.flatnonzero(np.count_nonzero(dark, axis=0) >= max(minimum, 1))
+    padded = np.zeros((len(columns), dark.shape[0] + 2), bool)
+    padded[:, 1:-1] = dark[:, columns].T
+    column, edge = np.nonzero(padded[:, 1:] != padded[:, :-1])
+    starts, ends = edge[::2], edge[1::2]
+    long = ends - starts >= minimum
+    return list(zip(columns[column[::2][long]].tolist(), starts[long].tolist(), ends[long].tolist()))
 
 
 def _merge(runs: list[tuple[int, int, int]], scale: float) -> tuple[Rule, ...]:
     groups: list[list[tuple[int, int, int]]] = []
+    ending: dict[int, set[int]] = defaultdict(set)
     for run in runs:
-        for group in groups:
-            last = group[-1]
-            if 0 < run[0] - last[0] <= 2 and run[1] < last[2] and last[1] < run[2]:
-                group.append(run)
-                break
+        near = [index for index in ending[run[0] - 1] | ending[run[0] - 2]
+                if run[1] < groups[index][-1][2] and groups[index][-1][1] < run[2]]
+        if near:
+            index = min(near)
+            ending[groups[index][-1][0]].remove(index)
+            groups[index].append(run)
         else:
+            index = len(groups)
             groups.append([run])
+        ending[run[0]].add(index)
     rules = [Rule(round(sum(r[0] + 0.5 for r in g) / len(g) * scale, 1),
                   round(min(r[1] for r in g) * scale, 1), round(max(r[2] for r in g) * scale, 1),
                   round((g[-1][0] - g[0][0] + 1) * scale, 2))

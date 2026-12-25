@@ -2,10 +2,11 @@ from __future__ import annotations
 
 FINGERPRINT_RESOURCES = ['shared/fiscal_amount_map.csv', 'shared/amount.py']
 
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 import csv
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, lru_cache
 import hashlib
 import json
 import math
@@ -103,7 +104,12 @@ def _coverage_word(word):
 
 
 def _word_key(text):
-    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(text)))
+    return _compact(str(text))
+
+
+@lru_cache(maxsize=2 ** 16)
+def _compact(text):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text))
 
 
 NON_AMOUNT_WORD = re.compile(
@@ -237,6 +243,18 @@ def check_table_coverage(wide_path, tables, *, require=True, control_tables=(), 
                          f"{len(result['uncovered'])} blocked ({stopped} by Jev) of {result['digit_words']} "
                          f"({len(result['reported'])} reported prose) e.g. {examples}")
     return result
+
+
+class ByTop:
+    def __init__(self, entries):
+        self._entries = list(entries)
+        self._order = sorted(range(len(self._entries)), key=lambda index: self._entries[index][0][1])
+        self._tops = [self._entries[index][0][1] for index in self._order]
+        self.tallest = max((box[3] - box[1] for box, _ in self._entries), default=0) + 1e-6
+
+    def between(self, top, bottom):
+        found = self._order[bisect_left(self._tops, top):bisect_right(self._tops, bottom)]
+        return [self._entries[index] for index in sorted(found)]
 
 
 def _contains(outer, inner, tolerance):
@@ -537,6 +555,7 @@ def phase_dictionary() -> dict[tuple[str, str], str]:
         return {(row['document_kind'], row['header']): row['phase'] for row in csv.DictReader(stream)}
 
 
+@lru_cache(maxsize=2 ** 12)
 def amount_phase(header: str, document_kind: str, axis: str, level: str | None) -> str | None:
     header = header.replace('/', '／')
     last = header.split('／')[-1]

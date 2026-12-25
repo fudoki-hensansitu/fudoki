@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 from shared.amount import number
-from ingestion.lib.node_tables import NodeTables, _coverage_word, _exclusion_hit, _position, _contains, _word_key, _notation_context, _document_notation
+from ingestion.lib.node_tables import ByTop, NodeTables, _coverage_word, _exclusion_hit, _position, _contains, _word_key, _notation_context, _document_notation
 
 CELL = re.compile(r'[△▲\-0-9,()]+円?')
 
@@ -143,10 +143,15 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
     for amount in (adopted or tables).amounts:
         if amount['physical_page'] is not None:
             positioned[amount['physical_page']].append(amount)
+    amounts_on = {page: ByTop(((a['x0'], a['y0'], a['x1'], a['y1']), a) for a in found if a['y0'] is not None)
+                  for page, found in positioned.items()}
     label_nodes = defaultdict(list)
     for node in (adopted or tables).nodes:
         if node['physical_page'] is not None:
             label_nodes[node['physical_page']].append(node)
+    labels_on = {page: ByTop(((n['x0'], n['y0'], n['x1'], n['y1']), n) for n in found if n['x0'] is not None)
+                 for page, found in label_nodes.items()}
+    nothing = ByTop(())
     owners = sorted((a['physical_page'], a['y0'], subject(a['node_key']), a['unit_text'])
                     for a in tables.amounts if a['physical_page'] is not None
                     and a['y0'] is not None and subject(a['node_key']) is not None)
@@ -218,12 +223,12 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             {'page': page, 'bbox': w[1]}, excluded[page], .5) is None]
         if not words:
             continue
-        label_start = next((i for i, w in enumerate(words) if any(
-            r['keyword'] in unicodedata.normalize('NFKC', ''.join(v[2] for v in words[i:]))
-            and not r['keyword'] in unicodedata.normalize('NFKC', ''.join(v[2] for v in words[i + 1:]))
-            for r in scope_dictionary)), None)
-        kind = next((r['kind'] for r in scope_dictionary if r['keyword'] in
-                     unicodedata.normalize('NFKC', ''.join(w[2] for w in words))), None)
+        printed_line = unicodedata.normalize('NFKC', ''.join(w[2] for w in words))
+        rests = [printed_line, *(unicodedata.normalize('NFKC', ''.join(w[2] for w in words[i:]))
+                                 for i in range(1, len(words) + 1))]
+        label_start = next((i for i in range(len(words)) if any(
+            r['keyword'] in rests[i] and r['keyword'] not in rests[i + 1] for r in scope_dictionary)), None)
+        kind = next((r['kind'] for r in scope_dictionary if r['keyword'] in printed_line), None)
         parts = []
         for w in words:
             key = unicodedata.normalize('NFKC', w[2])
@@ -251,14 +256,15 @@ def add_annotations(tables, scope, *, raw_rows=(), adopted=None):
             if number(value) is None:
                 continue
             box = _union(cell)
+            near_amounts, near_labels = amounts_on.get(page, nothing), labels_on.get(page, nothing)
             if any(_contains((a['x0'], a['y0'], a['x1'], a['y1']), box, .5)
                    or (a['x0'] - .5 <= (box[0] + box[2]) / 2 <= a['x1'] + .5
-                       and abs(a['y0'] - box[1]) <= 2) for a in positioned[page]):
+                       and abs(a['y0'] - box[1]) <= 2)
+                   for _, a in near_amounts.between(box[1] - near_amounts.tallest - 2, box[1] + 2)):
                 continue
-            if any(n['physical_page'] == page and n['x0'] is not None
-                   and _contains((n['x0'], n['y0'], n['x1'], n['y1']), box, .5)
+            if any(_contains((n['x0'], n['y0'], n['x1'], n['y1']), box, .5)
                    and _word_key(value) in (_word_key(n.get('code_text') or ''), _word_key(n.get('name_text') or ''))
-                   for n in label_nodes[page]):
+                   for _, n in near_labels.between(box[1] - near_labels.tallest - .5, box[1] + .5)):
                 continue
             names = [w for w in label if w[1][2] <= box[0] + .5]
             preceding_money = [c for c in parts if c[-1][1][2] < box[0]

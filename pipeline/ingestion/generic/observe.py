@@ -1,14 +1,14 @@
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 import json
 import re
 import unicodedata
-import subprocess
-import tempfile
 
 from ingestion.generic.pdf_words import Word, drop_hidden_copies, words
+from ingestion.lib.page_image import render
 
 
 @dataclass(frozen=True)
@@ -48,12 +48,16 @@ OPENING = '（〔【「『［｛'
 
 def rule_glyphs(items: list[Word], chars: list | None = None) -> tuple[list[Word], list[Rule]]:
     kept, rules = [], []
+    middle = lambda char: (char['top'] + char['bottom']) / 2
+    order = sorted(range(len(chars or ())), key=lambda index: middle(chars[index])) if chars else []
+    heights = [middle(chars[index]) for index in order] if chars else []
     for word in items:
         if not any('\u2500' <= c <= '\u257f' for c in word.text):
             kept.append(word)
             continue
-        inside = sorted((c for c in chars or () if word.x0 - .5 <= (c['x0'] + c['x1']) / 2 <= word.x1 + .5
-                         and word.y0 - 1 <= (c['top'] + c['bottom']) / 2 <= word.y1 + 1), key=lambda c: c['x0'])
+        level = sorted(order[bisect_left(heights, word.y0 - 1):bisect_right(heights, word.y1 + 1)])
+        inside = sorted((c for c in (chars[index] for index in level) if word.x0 - .5 <= (c['x0'] + c['x1']) / 2 <= word.x1 + .5),
+                        key=lambda c: c['x0']) if chars else []
         if [c['text'] for c in inside] == list(word.text):
             boxes = [(c['x0'], c['x1']) for c in inside]
         else:
@@ -284,12 +288,7 @@ def _joined(strokes: list[dict], gap: float = 1.0) -> list[dict]:
 
 
 def _inked(pdf: Path, page, rects: list[dict]) -> list[bool]:
-    import numpy as np
-    from PIL import Image
-    with tempfile.TemporaryDirectory() as directory:
-        subprocess.run(['pdftoppm', '-f', str(page.page_number), '-l', str(page.page_number), '-r', '144', '-gray', '-png',
-                        str(pdf), str(Path(directory) / 'page')], check=True)
-        image = np.array(Image.open(next(Path(directory).glob('page*.png'))).convert('L'))
+    image = render(pdf, page.page_number, cropped=False)
     scale = image.shape[1] / float(page.width)
     dark = []
     for rect in rects:
@@ -348,6 +347,7 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             return [Page(p['number'], p['width'], p['height'], [Word(*w) for w in p['words']],
                          [Rule(*r) for r in p['rules']]) for p in data['observed']]
     import pdfplumber
+    from ingestion.generic.page_graphics import drawn, letters
     result = []
     first, last = min(pages), max(pages)
     poppler = words(pdf, first, last, character_map)
@@ -357,16 +357,17 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             page = document.pages[number - 1]
             items = drop_hidden_copies(pdf, number, width, items)
             items = covered_by_notes(page, items, [note for note in stamped_notes or () if note['page'] == number])
-            items, glyph_rules = rule_glyphs(items, page.chars)
-            result.append(Page(number, width, height, items, merge_rules(_to_poppler(page, _segments(page, pdf)) + glyph_rules)))
+            framed = any('\u2500' <= c <= '\u257f' for word in items for c in word.text)
+            items, glyph_rules = rule_glyphs(items, letters(page) if framed else ())
+            result.append(Page(number, width, height, items,
+                               merge_rules(_to_poppler(page, _segments(drawn(page), pdf)) + glyph_rules)))
             page.close()
     if cache is not None:
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({'pages': pages, 'character_map': character_map or {},
-                                     'stamped_notes': stamped_notes or [], 'observed': [
+        from ingestion.generic.observations import save
+        save(cache, {'pages': pages, 'character_map': character_map or {}, 'stamped_notes': stamped_notes or [], 'observed': [
             {'number': p.number, 'width': p.width, 'height': p.height,
              'words': [[w.text, w.x0, w.y0, w.x1, w.y1] for w in p.words],
-             'rules': [[r.x0, r.y0, r.x1, r.y1] for r in p.rules]} for p in result]}, ensure_ascii=False))
+             'rules': [[r.x0, r.y0, r.x1, r.y1] for r in p.rules]} for p in result]})
     return result
 
 
