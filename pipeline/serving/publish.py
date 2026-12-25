@@ -37,7 +37,6 @@ import json
 import math
 import os
 import re
-import resource
 import shutil
 import subprocess
 import time
@@ -225,7 +224,7 @@ def declared_fiscal(codes: list[str]) -> list[str]:
 
 
 TABLES_PER_BATCH = 1300
-BATCH_MEMORY = 5 * 10 ** 9
+BATCH_MEMORY = 4 * 10 ** 9
 BATCHES = PIPELINE / '.build/batches'
 
 
@@ -382,8 +381,7 @@ def build_batch(directory: Path, codes: list[str]) -> Path:
     command = ['uv', 'run', 'python', 'dbt/scripts/prepare.py', '--build', '--remote', '--build-dir', str(directory),
                *[a for code in codes for a in ('--jurisdiction', code)]]
     done = subprocess.run(command, cwd=PIPELINE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
-    peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 2 ** 20
-    print(f'$ {" ".join(command)}\n{done.stdout}組 {directory.name}: {len(codes)} 自治体 {time.monotonic() - started:.0f} 秒（ここまでの最大メモリ {peak:.1f} GB）', flush=True)
+    print(f'$ {" ".join(command)}\n{done.stdout}組 {directory.name}: {len(codes)} 自治体 {time.monotonic() - started:.0f} 秒', flush=True)
     done.check_returncode()
     return directory
 
