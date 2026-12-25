@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+import ingestion.generic.layout_settings
 from ingestion.lib.source_inconsistencies import declared_for
 
 
