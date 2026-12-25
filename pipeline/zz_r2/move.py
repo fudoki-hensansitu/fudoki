@@ -1,6 +1,7 @@
 """一度だけ使う。R2 の物を種類に分け（inventory）、使っている物を新しい名前へ写す（copy）。"""
 from __future__ import annotations
 
+import base64
 import collections
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -187,6 +188,56 @@ def copy() -> None:
         print(prefix, len(group), sum(i['size'] for i in group), '中身の種類', len({i['etag'] for i in group}))
 
 
+APPROVED = '3e908dc85017cef3bb0e7c6cd256bcf3ab6b735327811363821878ab16d1c317'
+
+
+def approved() -> list[dict]:
+    """12/25 に数えて本人の返事をもらった一覧（inventory の run の artifact）。"""
+    text = (OUT / 'approved/unused.jsonl').read_bytes()
+    assert sha(text) == APPROVED, '一覧が違う'
+    return [json.loads(line) for line in text.decode().splitlines()]
+
+
+def show() -> None:
+    approved()
+    data = base64.b64encode(gzip.compress((OUT / 'approved/unused.jsonl').read_bytes(), 9)).decode()
+    for start in range(0, len(data), 4000):
+        print('LIST', data[start:start + 4000])
+
+
+def delete() -> None:
+    used = every_reference()
+    print({name: len(value) if isinstance(value, set) else value for name, value in used.items()})
+    before = {item['key']: item for item in s3.listing()}
+    origins, ocr = ledger(), observations()
+
+    def remove(item: dict) -> str:
+        key = item['key']
+        if key not in before:
+            return '既に無い'
+        parts = set(re.findall(r'[0-9a-f]{64}', key))
+        if key in origins or key in ocr or key.removesuffix('.run.json') + '.json.gz' in ocr or key in used['keys'] or parts & used['shas']:
+            return '参照がある'
+        body = s3.request('GET', key)[0]
+        plain = sha(gzip.decompress(body)) if key.endswith('.json.gz') else None
+        if sha(body) != item['sha256'] or before[key]['etag'] != item['etag']:
+            return '数えた後に変わった'
+        if item['sha256'] in used['shas'] or plain in used['shas']:
+            return '参照がある'
+        s3.request('DELETE', key)
+        return '消した'
+
+    items = approved()
+    with ThreadPoolExecutor(24) as pool:
+        results = list(pool.map(remove, items))
+    print(dict(collections.Counter(results)), [i['key'] for i, r in zip(items, results) if r != '消した'][:20])
+    after = {item['key']: item for item in s3.listing()}
+    gone = {i['key'] for i, r in zip(items, results) if r == '消した'}
+    print('消した', len(gone), sum(before[key]['size'] for key in gone), 'まだ有る', len(gone & after.keys()))
+    print('一覧に無いのに消えた物', len(before.keys() - after.keys() - gone))
+    print('残り', len(after), sum(i['size'] for i in after.values()))
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    {'inventory': inventory, 'copy': copy}[sys.argv[1]]()
+    {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete}[sys.argv[1]]()
