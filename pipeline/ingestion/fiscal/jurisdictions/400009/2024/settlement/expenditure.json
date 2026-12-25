@@ -62,6 +62,759 @@
           "table_id": "general-expenditure"
         }
       ]
+    },
+    {
+      "id": "fiscal-adjustment-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "財政調整基金特別会計",
+        "table_id": "fiscal-adjustment-fund-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                },
+                "不用額": {
+                  "kind": "amount"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "fiscal-adjustment-fund-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "public-debt-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "公債管理特別会計",
+        "table_id": "public-debt-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "public-debt-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "municipal-promotion-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "市町村振興基金特別会計",
+        "table_id": "municipal-promotion-fund-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "municipal-promotion-fund-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "national-health-insurance-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "national-health-insurance-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "kind": "amount",
+                  "heading": "予備費支出及び流用増減"
+                },
+                "予算現額／弾力条項適用額": {
+                  "kind": "amount"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "short_yen_notes": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "glyphs": {
+                "15435": "齢"
+              },
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。並びの外にある1字はここに書く。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "national-health-insurance-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "single-parent-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "母子父子寡婦福祉資金貸付事業特別会計",
+        "table_id": "single-parent-loan-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "single-parent-loan-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "disaster-relief-fund-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "災害救助基金特別会計",
+        "table_id": "disaster-relief-fund-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "disaster-relief-fund-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "farming-support-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "就農支援資金貸付事業特別会計",
+        "table_id": "farming-support-loan-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "farming-support-loan-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "prefectural-forest-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "県営林造成事業特別会計",
+        "table_id": "prefectural-forest-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "prefectural-forest-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "forestry-improvement-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "林業改善資金助成事業特別会計",
+        "table_id": "forestry-improvement-loan-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "forestry-improvement-loan-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "coastal-fishery-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "沿岸漁業改善資金助成事業特別会計",
+        "table_id": "coastal-fishery-loan-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "coastal-fishery-loan-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "small-enterprise-loan-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "小規模企業者等設備導入資金貸付事業特別会計",
+        "table_id": "small-enterprise-loan-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "small-enterprise-loan-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "public-land-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "公共用地先行取得事業特別会計",
+        "table_id": "public-land-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "public-land-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "prefectural-wharf-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "県営埠頭施設整備運営事業特別会計",
+        "table_id": "prefectural-wharf-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "prefectural-wharf-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "housing-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417"
+        }
+      ],
+      "options": {
+        "account": "住宅管理特別会計",
+        "table_id": "housing-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "header": {
+                "ignore_frame_title": true
+              },
+              "columns": {
+                "予算現額／予備費支出及び流用増減額": {
+                  "heading": "予備費支出及び流用増減"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "characters"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "numbered"
+              }
+            }
+          },
+          "quirks": {
+            "spread_columns": true,
+            "traced_glyphs": {
+              "glyph_order": "ms_gothic",
+              "reason": "文字の層の一部の字に文字コードの対応が無く、字形の番号だけが残っている。番号は MS ゴシックの並びで、対応の分かる字はすべてこの並びと一致し、戻した字は頁の画像と照合した。"
+            }
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "housing-expenditure"
+        }
+      ]
     }
   ]
 }
