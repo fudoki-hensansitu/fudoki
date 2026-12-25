@@ -30,4 +30,4 @@
 ## 保存
 
 - 手元の `ingestion:convert` は検査を通して cache に置くだけ。スレッドが R2 に書くのは OCR 結果（`ingestion:ocr --save`）だけ。
-- R2 を読めないときは、台帳の URL から出典を落とし、sha256 が台帳と合えば `pipeline/.cache/objects/<key>` に置いて変換してよい。key は merge 後に台帳へ書き戻された archive のもの。
+- R2 を読めないときは、台帳の URL から出典を落とし、sha256 が台帳と合えば `pipeline/.cache/objects/origins/<sha256>.<pdf|csv>` に置いて変換してよい。

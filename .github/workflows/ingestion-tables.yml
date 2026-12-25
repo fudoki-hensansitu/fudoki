@@ -30,6 +30,12 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/pipeline-setup
+      - if: github.event_name != 'pull_request_target'
+        name: 選定した出典のうち R2 に無いものを置く
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bun pipeline/source_selection/archive.ts --write
       - id: plan
         working-directory: pipeline
         env:

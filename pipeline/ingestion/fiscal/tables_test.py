@@ -50,9 +50,7 @@ class TableSetTest(manifest_test.ManifestFixture):
         with self.assertRaises(tables.Missing):
             tables.load(document)
 
-        class Shown:
-            stdout = stored[f'{tables.PREFIX}{name}.tar']
-        with patch.object(archive.r2, 'objects', return_value=Shown):
+        with patch.object(archive, 'download', side_effect=stored.get):
             self.assertEqual(tables.load(document, remote=True)[0], kept)
         self.assertEqual(tables.content(name), content)
         document['conversions'][0]['options']['encoding'] = 'utf-8-sig'

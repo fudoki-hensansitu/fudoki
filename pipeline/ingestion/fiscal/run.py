@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ingestion.fiscal import manifest, tables, verify
 from ingestion.fiscal.convert import convert, recheck_store_path
-from ingestion.fiscal.storage import cleanup, fetch_ocr, original_files, save_ocr, write_ocr
+from ingestion.fiscal.storage import fetch_ocr, original_files, save_ocr, write_ocr
 from ingestion.lib import digit_recheck, heavy_lock, poppler
 from ingestion.paths import BUILD
 
@@ -53,8 +53,7 @@ def acquire_ocr(path: Path, local_files: dict[str, str], *, verify_only: bool = 
         report[item['id']] = {'status': status, 'sha256': sha, 'bytes': len(data)}
         if verify_only:
             continue
-        write_ocr(result, item, data, run)
-        item['sha256'], item['bytes'] = sha, len(data)
+        item.update(write_ocr(data, run))
     if not verify_only and result != document:
         manifest.write(path, result)
     return {'verified' if verify_only else 'pinned': report}
@@ -91,8 +90,6 @@ def main() -> None:
     ocr.add_argument('--id', action='append', help='Only these OCR input IDs')
     ocr.add_argument('--verify', action='store_true', help='Re-read and compare with the pinned SHA; write nothing')
     ocr.add_argument('--save', action='store_true', help='Upload the pinned observations to R2 (the one R2 write left to a thread)')
-    clean = sub.add_parser('cleanup', help='Delete the OCR observations in R2 that the manifest no longer declares')
-    clean.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
     manifest_arg = getattr(args, 'manifest', None)
     manifests = [manifest_arg] if isinstance(manifest_arg, Path) else manifest_arg
@@ -118,7 +115,8 @@ def main() -> None:
         saved = [item['id'] for _, item in manifest.ocr_inputs(document) if not args.id or item['id'] in args.id]
         for _, item in manifest.ocr_inputs(document):
             if item['id'] in saved:
-                save_ocr(document, item)
+                fetch_ocr(document, item)
+                save_ocr(item)
         print(json.dumps({'saved': saved}, ensure_ascii=False))
     elif args.command == 'ocr':
         if args.inputs is None:
@@ -173,8 +171,6 @@ def main() -> None:
                 failed |= item.get('coverage', {}).get('status') == verify.MISMATCH
         print(json.dumps({'manifests': len(runs), 'missing': len(missing), 'tables': summary}, ensure_ascii=False))
         raise SystemExit(1 if failed or missing else 0)
-    else:
-        print(json.dumps({'removed': cleanup(manifest.read(args.manifest))}))
 
 
 if __name__ == '__main__':

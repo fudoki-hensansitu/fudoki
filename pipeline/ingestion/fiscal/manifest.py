@@ -54,9 +54,12 @@ def object_key(document: dict, table_id: str) -> str:
             f'{document_slot(target)}/{document["direction"]}/{table_id}.parquet')
 
 
-def ocr_key(document: dict, ocr_id: str, suffix: str = '.json.gz') -> str:
-    table_key = object_key(document, 'placeholder')
-    return f'{table_key.rsplit("/", 1)[0]}/ocr/{ocr_id}{suffix}'
+def origin_key(sha256: str, format: str) -> str:
+    return f'origins/{sha256}.{format}'
+
+
+def ocr_key(sha256: str, suffix: str = '.json.gz') -> str:
+    return f'ocr/{sha256}{suffix}'
 
 
 def ocr_inputs(document: dict) -> list[tuple[dict, dict]]:
@@ -337,36 +340,19 @@ def selection_for(document: dict) -> dict:
     target = document['target']
     ledger = json.loads((PIPELINE / 'source_selection' / f'{target["jurisdiction"]}.json').read_text())
     matches = [item for item in ledger['selections'] if item['target'] == target]
-    if len(matches) != 1 or matches[0]['status'] != 'selected' or not matches[0]['archive']:
-        raise ValueError('Ingestion requires one selected, archived source target')
-    selected = matches[0]
-    archive = selected['archive']
-    files = selected['files']
-    if archive['bucket'] != BUCKET or len(files) != len(archive['files']):
-        raise ValueError('Original archive differs from the selected files')
-    shas = set()
-    keys = set()
-    for file, receipt in zip(files, archive['files'], strict=True):
-        slot = f'fiscal/source-selection/{target["jurisdiction"]}/{target["fiscal_year"]}/{document_slot(target)}'
-        if (file['sha256'] != receipt['sha256'] or file['sha256'] in shas or receipt['key'] in keys
-                or not re.fullmatch(re.escape(slot) + r'(?:-[1-9][0-9]*)?\.' + re.escape(file['format']), receipt['key'])):
-            raise ValueError('Original hash/key is not a unique selected archive object')
-        shas.add(file['sha256'])
-        keys.add(receipt['key'])
-    return selected
+    if len(matches) != 1 or matches[0]['status'] != 'selected':
+        raise ValueError('Ingestion requires one selected source target')
+    return matches[0]
 
 
 def resolved_inputs(document: dict, conversion: dict, selection: dict | None = None) -> list[dict]:
     selected = selection if selection is not None else selection_for(document)
-    origins = {file['sha256']: (file, receipt) for file, receipt in
-               zip(selected['files'], selected['archive']['files'], strict=True)}
+    origins = {file['sha256']: file for file in selected['files']}
     result = []
     for requested in conversion['inputs']:
         if requested['sha256'] not in origins:
             raise ValueError('Conversion original is not in the selected source')
-        file, receipt = origins[requested['sha256']]
-        if receipt['sha256'] != requested['sha256']:
-            raise ValueError('Original receipt differs from the plan')
+        file = origins[requested['sha256']]
         scopes = [{key: value for key, value in scope.items() if key != 'direction'}
                   for scope in (file['scope'] or []) if scope['direction'] == document['direction']]
         if not scopes or len({scope['account'] for scope in scopes}) != len(scopes):
@@ -383,7 +369,7 @@ def resolved_inputs(document: dict, conversion: dict, selection: dict | None = N
                     raise ValueError('Selected PDF scope needs pages')
                 scope['pages'] = ranges
         result.append({'sha256': requested['sha256'], 'format': file['format'], 'scope': scopes,
-                       'bucket': selected['archive']['bucket'], 'key': receipt['key'],
+                       'bucket': BUCKET, 'key': origin_key(requested['sha256'], file['format']),
                        'download_url': file['download_url'], 'pdf_type': file.get('pdf_type')})
     return result
 

@@ -3,7 +3,7 @@ import { evaluationSelectionsSchema, jurisdictionSelectionsSchema, minutesSelect
 
 const target = { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'initial' as const }
 const selection: SelectedSource = {
-  target, status: 'selected', title: '令和6年度予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z', archive: null,
+  target, status: 'selected', title: '令和6年度予算', landing_url: 'https://example.com/budget', inspected_at: '2026-10-07T00:00:00Z',
   files: [{ download_url: 'https://example.com/budget.pdf', format: 'pdf', sha256: 'a'.repeat(64), pdf_type: 'text',
     scope: [{ account: '一般会計', direction: 'expenditure', pages: [{ start: 8, end: 20 }] },
       { account: '駐車場事業特別会計', direction: 'revenue', pages: [{ start: 21, end: 23 }] }] }],
@@ -18,7 +18,7 @@ test('a selected record holds only the chosen document, and only an unselected o
   for (const extra of [{ reason: '目次と明細を確認。' }, { candidates: [] }, { candidates: [candidate] }, { selected_candidate_id: 'annual' }, { id: 'annual' }]) {
     expect(sourceSelectionsSchema.safeParse([{ ...selection, ...extra }]).success).toBe(false)
   }
-  for (const extra of [{ archive: null }, { files }, { title }, { reason: undefined }, { candidates: undefined }, { candidates: [candidate, candidate] }]) {
+  for (const extra of [{ files }, { title }, { reason: undefined }, { candidates: undefined }, { candidates: [candidate, candidate] }]) {
     expect(sourceSelectionsSchema.safeParse([{ ...unselected, ...extra }]).success).toBe(false)
   }
   const minutes = { status: 'selected', url: 'https://example.com/minutes', since: 2024, inspected_at }
@@ -63,13 +63,10 @@ test('all selected files need hashes and content scopes; CSV rejects pages and P
   expect(sourceCandidateSchema.safeParse({ ...candidate, files: [candidate.files[0], candidate.files[0]] }).success).toBe(false)
 })
 
-test('references, targets, metadata and file receipts are strict and consistent', () => {
+test('references, targets and metadata are strict and consistent', () => {
   expect(sourceSelectionsSchema.safeParse([selection, selection]).success).toBe(false)
   expect(sourceCandidateSchema.safeParse({ ...candidate, inspected_at: null }).success).toBe(false)
   expect(sourceCandidateSchema.safeParse({ ...candidate, bytes: 10 }).success).toBe(false)
-  const archive = { bucket: 'fudoki-inputs', archived_at: '2026-10-07T00:01:00Z', files: [{ key: 'fiscal/source-selection/132047/2024/initial.pdf', sha256: 'a'.repeat(64), final_url: 'https://example.com/budget.pdf' }] }
-  expect(sourceSelectionsSchema.safeParse([{ ...selection, archive }]).success).toBe(true)
-  expect(sourceSelectionsSchema.safeParse([{ ...selection, archive: { ...archive, files: [{ ...archive.files[0], key: 'fiscal/source-selection/132047/2023/initial.pdf' }] } }]).success).toBe(false)
   const ledger = { jurisdiction: '132047', name: '三鷹市', official_url: 'https://www.city.mitaka.lg.jp/', selections: [selection], unresolved_candidates: [] }
   expect(jurisdictionSelectionsSchema.safeParse(ledger).success).toBe(true)
   expect(jurisdictionSelectionsSchema.safeParse({ ...ledger, gaps: [] }).success).toBe(false)
@@ -90,30 +87,10 @@ test('evaluation selections need hashes but no accounts, and do not need a settl
     { ...explanation, files: [{ ...file, scope: candidate.files[0]!.scope }] },
     { ...explanation, reason: '決算と同じ頁に掲載。' },
     { ...explanation, candidates: [] },
-    { ...explanation, archive: {} },
   ]) expect(jurisdictionSelectionsSchema.safeParse({ ...ledger, evaluation_selections: [changed] }).success).toBe(false)
   expect(jurisdictionSelectionsSchema.safeParse({ ...ledger, evaluation_selections: [explanation, explanation] }).success).toBe(false)
   const duplicated = [file, { ...file, download_url: 'https://example.com/copy.pdf' }]
   expect(jurisdictionSelectionsSchema.safeParse({ ...ledger, evaluation_selections: [{ ...explanation, files: duplicated }] }).success).toBe(false)
-})
-
-test('an evaluation archive must use evaluation-settlement keys that match the selected files', () => {
-  const settlement = { jurisdiction: '132047', fiscal_year: 2024, document_kind: 'settlement' as const }
-  const file = { download_url: 'https://example.com/results.pdf', sha256: 'c'.repeat(64), format: 'pdf' as const, pdf_type: 'text' as const, pages: null }
-  const base = { ...selection, target: settlement, files: [file] }
-  const receipt = (key: string, sha256 = file.sha256) => ({ bucket: 'fudoki-inputs' as const, archived_at: '2026-10-14T00:00:00Z', files: [{ key, sha256, final_url: file.download_url }] })
-  const prefix = 'fiscal/source-selection/132047/2024/'
-  expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: receipt(`${prefix}evaluation-settlement.pdf`) }]).success).toBe(true)
-  expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: receipt(`${prefix}evaluation-settlement-2.pdf`) }]).success).toBe(true)
-  for (const archive of [
-    receipt(`${prefix}settlement.pdf`),
-    receipt(`${prefix}settlement-evaluation.pdf`),
-    receipt(`${prefix}evaluation-settlement.csv`),
-    receipt('fiscal/source-selection/132047/2023/evaluation-settlement.pdf'),
-    receipt(`${prefix}evaluation-settlement.pdf`, 'd'.repeat(64)),
-    { ...receipt(`${prefix}evaluation-settlement.pdf`), candidate_id: 'results' },
-  ]) expect(evaluationSelectionsSchema.safeParse([{ ...base, archive }]).success).toBe(false)
-  expect(evaluationSelectionsSchema.safeParse([{ target: settlement, status: 'unselected', reason: '未公表。', candidates: [], archive: receipt(`${prefix}evaluation-settlement.pdf`) }]).success).toBe(false)
 })
 
 test('an evaluation file is a PDF, or a CSV taken from a Power BI report with its acquisition', () => {
@@ -121,11 +98,7 @@ test('an evaluation file is a PDF, or a CSV taken from a Power BI report with it
   const acquisition = { type: 'powerbi' as const, table: '01 メイン（済）', columns: ['番号', '事務事業名'], order_by: ['番号'] }
   const file = { download_url: 'https://app.powerbi.com/view?r=abc', sha256: 'c'.repeat(64), format: 'csv' as const, acquisition }
   const base = { ...selection, target: settlement, files: [file] }
-  const receipt = (key: string) => ({ bucket: 'fudoki-inputs' as const, archived_at: '2026-10-23T00:00:00Z', files: [{ key, sha256: file.sha256, final_url: file.download_url }] })
-  const prefix = 'fiscal/source-selection/132012/2025/'
-  expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: null }]).success).toBe(true)
-  expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: receipt(`${prefix}evaluation-settlement.csv`) }]).success).toBe(true)
-  expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: receipt(`${prefix}evaluation-settlement.pdf`) }]).success).toBe(false)
+  expect(evaluationSelectionsSchema.safeParse([base]).success).toBe(true)
   for (const broken of [
     { ...file, acquisition: undefined },
     { ...file, acquisition: { ...acquisition, order_by: ['存在しない列'] } },
@@ -133,5 +106,5 @@ test('an evaluation file is a PDF, or a CSV taken from a Power BI report with it
     { ...file, acquisition: { ...acquisition, columns: [] } },
     { ...file, acquisition: { ...acquisition, type: 'tableau' } },
     { ...file, pdf_type: 'text' },
-  ]) expect(evaluationSelectionsSchema.safeParse([{ ...base, archive: null, files: [broken] }]).success).toBe(false)
+  ]) expect(evaluationSelectionsSchema.safeParse([{ ...base, files: [broken] }]).success).toBe(false)
 })

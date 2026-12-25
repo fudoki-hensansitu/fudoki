@@ -38,8 +38,6 @@ class DirectNodeTest(manifest_test.ManifestFixture):
         for file in self.selection['files']:
             file.update(format='pdf', pdf_type='scan')
             file['scope'][0]['pages'] = [{'start': 1, 'end': 1}]
-        for receipt in self.selection['archive']['files']:
-            receipt['key'] = receipt['key'].replace('.csv', '.pdf')
         self.ledger.write_text(json.dumps({'selections': [self.selection]}))
         self.document['conversions'] = [dict(self.document['conversions'][0], converter='fiscal/layouts/nodes/convert.py',
                                              options={'table_id': 'one', 'child': '1,000'})]

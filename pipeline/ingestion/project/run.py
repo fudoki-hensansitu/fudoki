@@ -10,7 +10,8 @@ from functools import cache
 from itertools import repeat
 from pathlib import Path
 
-from ingestion.fiscal.storage import fetch, object_path
+from ingestion.fiscal.manifest import origin_key
+from ingestion.fiscal.storage import fetch, object_path, read_ocr
 from ingestion.lib import imports, poppler
 from ingestion.paths import CACHE, PIPELINE
 from ingestion.project import sheet
@@ -42,16 +43,17 @@ def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[d
         selection = json.loads((selections / f'{entry["jurisdiction"]}.json').read_text(encoding='utf-8'))
         for item in selection.get('evaluation_selections', []):
             year = item['target']['fiscal_year']
-            if item['status'] != 'selected' or not item['archive'] or ('years' in entry and year not in entry['years']):
+            if item['status'] != 'selected' or ('years' in entry and year not in entry['years']):
                 continue
-            for stored in item['archive']['files']:
+            for file in item['files']:
                 out.append({'jurisdiction': entry['jurisdiction'], 'fiscal_year': year,
                             **({'layout': entry['layout']} if 'layout' in entry else {}),
                             **({'workflow': entry['workflow']} if 'workflow' in entry else {}),
-                            **({'ocr': entry['ocr'].get('observations', {}).get(stored['sha256'])} if 'ocr' in entry else {}),
+                            **({'ocr': entry['ocr'].get('observations', {}).get(file['sha256'])} if 'ocr' in entry else {}),
                             'directions': entry.get('directions', {}),
-                            'title': item['title'], 'landing_url': item['landing_url'], 'url': stored['final_url'],
-                            'sha256': stored['sha256'], 'reference': {'key': stored['key'], 'sha256': stored['sha256']}})
+                            'title': item['title'], 'landing_url': item['landing_url'], 'url': file['download_url'],
+                            'sha256': file['sha256'], 'format': file['format'],
+                            'reference': {'key': origin_key(file['sha256'], file['format']), 'sha256': file['sha256']}})
     return out
 
 
@@ -91,9 +93,9 @@ def read_cached(path: Path, origin: dict, *, remote: bool = False) -> object:
     if saved.exists():
         return json.loads(saved.read_text(encoding='utf-8'))
     if 'ocr' in origin:
-        from ingestion.project.sheet import ocr, ocr_words
+        from ingestion.project.sheet import ocr_words
 
-        result = sheet.read(path, origin['workflow'], ocr_words.pages(ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)))
+        result = sheet.read(path, origin['workflow'], ocr_words.pages(read_ocr(origin['ocr'], remote=remote)))
     elif 'workflow' in origin:
         result = sheet.read(path, origin['workflow'])
     else:
@@ -127,9 +129,7 @@ def page_texts_cached(origin: dict) -> list[str]:
     if saved.exists():
         return json.loads(saved.read_text(encoding='utf-8'))
     if 'ocr' in origin:
-        from ingestion.project.sheet import ocr
-
-        texts = ocr_page_texts(ocr.fetch(origin['sha256'], origin['ocr']))
+        texts = ocr_page_texts(read_ocr(origin['ocr']))
     else:
         from source_text.layout import page_texts
 
@@ -142,7 +142,7 @@ def page_texts_cached(origin: dict) -> list[str]:
 
 
 def has_pages(origin: dict) -> bool:
-    return object_path(origin['reference']).suffix.lower() == '.pdf'
+    return origin['format'] == 'pdf'
 
 
 def page_text_rows(origins: dict[str, dict]) -> list[tuple]:
@@ -170,9 +170,7 @@ def read_origin(origin: dict, remote: bool, page_texts: bool) -> list:
                          origin, remote=remote)
     if sheets and page_texts and has_pages(origin) and not page_text_cache(origin).exists():
         if 'ocr' in origin:
-            from ingestion.project.sheet import ocr
-
-            ocr.fetch(origin['sha256'], origin['ocr'], remote=remote)
+            read_ocr(origin['ocr'], remote=remote)
         else:
             fetch(origin['reference'], remote=remote)
     return sheets

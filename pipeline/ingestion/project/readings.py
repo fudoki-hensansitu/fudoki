@@ -1,4 +1,4 @@
-"""事業評価の読んだ結果と頁の文字を、自治体ごとに出典と読み方から決まる key で R2 に置く。
+"""事業評価の読んだ結果と頁の文字を、自治体ごとに出典と読み方から決まる名前で R2 に置く。
 
     python -m ingestion.project.readings    # 手元で読み終えた自治体のうち、R2 に無いものを置く
 """
@@ -9,13 +9,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import tempfile
 
 from ingestion import archive, r2
 from ingestion.fiscal.manifest import BUCKET
 from ingestion.project import run
 
-PREFIX = 'fiscal/project-readings/'
+PREFIX = 'project-readings/'
 
 
 def files(sources: list[dict]) -> list[Path]:
@@ -24,7 +23,7 @@ def files(sources: list[dict]) -> list[Path]:
 
 def key(jurisdiction: str, sources: list[dict]) -> str:
     names = '\n'.join(path.name for path in files(sources))
-    return f'{PREFIX}{jurisdiction}-{hashlib.sha256(names.encode()).hexdigest()[:32]}.tar'
+    return f'{PREFIX}{jurisdiction}-{hashlib.sha256(names.encode()).hexdigest()[:32]}'
 
 
 def by_jurisdiction(sources: list[dict]) -> dict[str, list[dict]]:
@@ -40,24 +39,22 @@ def restore(sources: list[dict]) -> None:
         wanted = {path.name: path for path in files(declared)}
         if all(run.reading_cache(source).is_file() for source in declared):
             continue
-        run.CACHE.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=run.CACHE) as directory:
-            if not archive.extract(key(jurisdiction, declared), Path(directory)):
-                continue
-            for path in Path(directory).iterdir():
-                if path.name in wanted:
-                    wanted[path.name].parent.mkdir(parents=True, exist_ok=True)
-                    os.replace(path, wanted[path.name])
+        for file, data in (archive.get(key(jurisdiction, declared)) or {}).items():
+            if (path := wanted.get(file)) is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_name(f'.{file}.{os.getpid()}.tmp')
+                temporary.write_bytes(data)
+                os.replace(temporary, path)
 
 
 def save() -> list[str]:
-    stored = r2.listing(PREFIX, BUCKET)
+    stored = r2.listing(archive.INDEX + PREFIX, BUCKET)
     saved = []
     for jurisdiction, declared in by_jurisdiction(run.sheet_sources(run.origins()['sheets'])).items():
         name = key(jurisdiction, declared)
-        if name in stored or not all(run.reading_cache(source).is_file() for source in declared):
+        if archive.index_key(name) in stored or not all(run.reading_cache(source).is_file() for source in declared):
             continue
-        archive.put(name, {path.name: path for path in files(declared) if path.is_file()})
+        archive.put(name, {path.name: path.read_bytes() for path in files(declared) if path.is_file()})
         saved.append(jurisdiction)
     return saved
 
